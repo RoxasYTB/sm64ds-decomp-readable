@@ -4,6 +4,7 @@
  * Puff_ClearAll; dMgJump3DMario_c and the Trampoline Marios claim a puff
  * through Puff_Spawn. Draw, Update and Clear act on one record; the pool
  * functions call them on each puff. */
+#include "units.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "math/Approach.h"
@@ -91,10 +92,10 @@ void Puff_Spawn(int x, int y) {
         sPuffs[i].x = v;
         sPuffs[i].y = y << 12;
         sPuffs[i].mVelX = 0;
-        sPuffs[i].mVelY = -0x400;
+        sPuffs[i].mVelY = -FX32_CONST(0.25);
         sPuffs[i].mActive = 1;
         sPuffs[i].mAngle = 0;
-        sPuffs[i].mScale = 0x1000;
+        sPuffs[i].mScale = FX32_CONST(1.0);
         sPuffs[i].mSpread = 0x30000;
         sPuffs[i].mTimer = 90;
         sPuffNextIndex++;
@@ -109,9 +110,9 @@ void Puff::Clear() {
 void Puff::Update() {
     if (mActive == 0)
         return;
-    mAngle += 0x200;
+    mAngle += DEG(2.8125);
     mSpread = FX_MUL(mSpread, mScale);
-    mVelY -= 0x40;
+    mVelY -= FX32_CONST(0.015625);
     ApproachLinear(mScale, 0x800, 0x10);
     if (ApproachLinear2(mTimer, 0, 1) != 0) {
         if (mIndex != 2)

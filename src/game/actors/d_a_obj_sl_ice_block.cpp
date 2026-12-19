@@ -28,6 +28,9 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SL_ICE_BLOCK_INIT_RESOURCES_DELAY_TIMER_FRAMES 100
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSlIceBlock_c_ActorId {
     ACTOR_SL_ICEBLOCK_SHOT = 93,
@@ -121,14 +124,14 @@ int daObjSlIceBlock_c::InitResources() {
             return 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
+        mMeshCollider.SetFile((KCL_File *)gSlIceBrockCollisionFile.filePtr, mClsnMat, FX32_CONST(1.0), mAngle.y,
                               sObjSlIceBlockClps);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
         mMeshCollider.edgeContacts = false;
         mMeshCollider.Enable(this);
         mHorzSpeed = FX32_CONST(45);
-        mDelayTimer = 100;
-        mPrevAngle.y = -0x4000;
+        mDelayTimer = OBJ_SL_ICE_BLOCK_INIT_RESOURCES_DELAY_TIMER_FRAMES;
+        mPrevAngle.y = -DEG(90);
         mMinPosY = mPos.y - FX32_CONST(200);
     } else {
         mDelayTimer = mNumToBigIce * 20;

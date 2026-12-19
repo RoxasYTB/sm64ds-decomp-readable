@@ -63,6 +63,12 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_KI_HASIRA_BEHAVIOR_TURN_TIMER_FRAMES 10
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_KI_HASIRA_CLSN_SCALE 0x199
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -106,7 +112,7 @@ s32 daObjKi_Hasira_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *k = dBgW_Kc::LoadFile(RockPillar_ClsnFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjKiHasiraClps);
+    mMeshCollider.SetFile(k, mClsnMat, OBJ_KI_HASIRA_CLSN_SCALE, mAngle.y, sObjKiHasiraClps);
 
     Spawn(ACTOR_KI_HASIRA_DAI, 0, mPos, 0, mAreaId, -1);
     return 1;
@@ -136,7 +142,7 @@ s32 daObjKi_Hasira_c::Behavior() {
         if (mTarget != 0) {
             if (Vec3_Dist(&mPos, &targetPos) < FX32_CONST(1300)) {
                 mState++;
-                mTurnTimer = 10;
+                mTurnTimer = OBJ_KI_HASIRA_BEHAVIOR_TURN_TIMER_FRAMES;
                 Sound::PlayBank3(NCS_SE_SCT_PILLAR_MOVE, mCamSpacePos);
             }
         }
@@ -145,7 +151,7 @@ s32 daObjKi_Hasira_c::Behavior() {
     case STATE_TURN: /* turn to face them for ten frames */
         if (mTarget != 0) {
             s16 angle = Vec3_HorzAngle(&mPos, &targetPos);
-            ApproachLinear(mAngle.y, angle, 0x400);
+            ApproachLinear(mAngle.y, angle, DEG(5.625));
             if (DecIfAbove0_Byte(&mTurnTimer) == 0)
                 mState++;
         }
@@ -165,7 +171,7 @@ s32 daObjKi_Hasira_c::Behavior() {
             Particle::System::NewSimple(0x107, crashPos.x, crashPos.y, crashPos.z);
             dustPos = crashPos;
             LandingDustAt(dustPos, true);
-            gCamera->ShakeFromPoint(&mPos, 0x5dc000);
+            gCamera->ShakeFromPoint(&mPos, FX32_CONST(1500));
             Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
             MarkForDestruction();
         }

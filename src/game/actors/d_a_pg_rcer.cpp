@@ -1,7 +1,7 @@
 //cpp
 /* daPgRcer_c -- the Cool Cool Mountain racing penguin (PENGUIN_RACER).
  * The path comes from param1. A fall past 0x7d0000 or the cheat volume
- * sets mPlayerCheated; NumStars() == 0x96 selects the big penguin.
+ * sets mPlayerCheated; NumStars() == PG_RCER_TOTAL_STARS selects the big penguin.
  *
  * Remaining reconstruction:
  * - Actor position and scale triples are scalar members in dActor_c;
@@ -28,6 +28,24 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "player_talk_ids.h"
+
+#define PG_RCER_TOTAL_STARS 150 /* NumStars() once every star is collected */
+#define PG_RCER_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define PG_RCER_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define PG_RCER_MSG_STATE_SHOW_INIT_TEXT 0xab
+#define PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2 0xa7
+
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_RCER_NUM_ANIM_FILES 7
+#define PG_RCER_NUM_MODEL_FILES 3
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES 90
+
+/* Opacity (0..31) of the drop shadow. */
+#define PG_RCER_SHADOW_ALPHA 15
 
 /* daPgRcer_c::mActionStep in StateShowInitText. */
 #define INIT_TEXT_STEP_TURN_TO_PLAYER 0
@@ -140,10 +158,10 @@ int daPgRcer_c::InitResources()
 
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gOV019PenguinModelFile), 1, 1);
 
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < PG_RCER_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPgRcerAnimFiles[i]);
 
-    for (int j = 0; j < 3; j++) {
+    for (int j = 0; j < PG_RCER_NUM_MODEL_FILES; j++) {
         SharedFilePtr *t = sPgRcerModelFiles[j];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gOV019PenguinModelFile.filePtr,
@@ -153,7 +171,7 @@ int daPgRcer_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    if (NumStars() == 0x96) {
+    if (NumStars() == PG_RCER_TOTAL_STARS) {
         mdCcAc_c.Init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         mScale.x = 0x1999;
         mScale.y = FX32_ONE;
@@ -168,9 +186,9 @@ int daPgRcer_c::InitResources()
         mWithMeshClsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     }
 
-    mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), 2);
+    mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), PG_RCER_STAR_MARKER_TYPE);
     SetState(STATE_WAIT_FOR_MARIO);
-    mPath.FromID(param1 & 0xff);
+    mPath.FromID(param1 & PG_RCER_PARAM_PATH_ID_MASK);
     mPathNodeIndex = 0;
     mPath.GetNode(mPos, mPathNodeIndex);
     AdvancePathNode();
@@ -203,9 +221,9 @@ void daPgRcer_c::OnPendingDestroy()
 int daPgRcer_c::CleanupResources()
 {
     gOV019PenguinModelFile.Release();
-    for (int i = 0; i < 7; i++)
+    for (int i = 0; i < PG_RCER_NUM_ANIM_FILES; i++)
         sPgRcerAnimFiles[i]->Release();
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < PG_RCER_NUM_MODEL_FILES; i++)
         sPgRcerModelFiles[i]->Release();
     return 1;
 }
@@ -277,11 +295,11 @@ int daPgRcer_c::StateShowInitText() {
             z = mPos.z;
             pos.z = z;
             pos.y = y + FX32_CONST(400);
-            eq = (NumStars() == 0x96);
+            eq = (NumStars() == PG_RCER_TOTAL_STARS);
             if (eq != 0)
-                msg = 0xab;
+                msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT;
             else
-                msg = 0xa7;
+                msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2;
             if (mTalkPlayer->ShowMessage(*this, (short)msg, &pos, 1, 2) != 0) {
                 ++mActionStep;
             }
@@ -296,7 +314,7 @@ int daPgRcer_c::StateShowInitText() {
                 SetState(STATE_PREPARE_FOR_RACE);
             } else if (choice == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
-                mTalkWaitTimer = 90;
+                mTalkWaitTimer = PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES;
                 mTalkPlayer->HasFinishedTalking();
                 SetState(STATE_WAIT_FOR_MARIO);
             }
@@ -313,7 +331,7 @@ int daPgRcer_c::InitStatePrepareForRace() {
     mTerminalVelocity = -FX32_CONST(60);
     mSpeed.y = FX32_CONST(22);
     mActionStep = PREPARE_STEP_RELEASE_TALK;
-    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, FX32_CONST(21.4), 0);
+    Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
     PlayBank3SoundAt(NCS_SE_SCT_SPN_JUMP, &mCamSpacePos);
     mAction = STATE_PREPARE_FOR_RACE;
     return 1;
@@ -327,7 +345,7 @@ int daPgRcer_c::StatePrepareForRace() {
         }
         break;
     case PREPARE_STEP_TURN_TO_START:
-        UpdateAngle(mPrevAngle.y, mTargetAngY, 2, 0x800);
+        UpdateAngle(mPrevAngle.y, mTargetAngY, 2, DEG(11.25));
         mAngle.y = mPrevAngle.y;
         UpdatePos(&mdCcAc_c);
         UpdateFloorAndWalls(&mWithMeshClsn);
@@ -342,7 +360,7 @@ int daPgRcer_c::StatePrepareForRace() {
             mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         }
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-            Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, FX32_CONST(21.4), 0);
+            Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
             PlayBank3SoundAt(NCS_SE_SCT_READY_GO_SHOT, &mCamSpacePos);
             SetState(STATE_RACE);
         }
@@ -439,7 +457,7 @@ int daPgRcer_c::StateRace() {
         if (mPlayerCheckpoints > 1) {
             int val = GetTargetSpeed(mPlayerCheckpoints - mPenguinCheckpoints);
             if (mPlayerCheated != 0 || mPlayerFinished != 0) {
-                val = 0x65000;
+                val = FX32_CONST(101);
             }
             ApproachLinear(mHorzSpeed, val, FX32_CONST(0.5));
         }
@@ -493,7 +511,7 @@ int daPgRcer_c::StateFinishRace() {
         mPath.GetNode(node, n - 1);
         mPathDist = Vec3_Dist(&mPos, &node);
         mTargetAngY = Vec3_HorzAngle(&mPos, &node);
-        ApproachLinear(mAngle.y, mTargetAngY, 0x200);
+        ApproachLinear(mAngle.y, mTargetAngY, DEG(2.8125));
         mPrevAngle.y = mAngle.y;
         if (mPathDist < mHorzSpeed) {
             mHorzSpeed = mPathDist;
@@ -596,7 +614,7 @@ void daPgRcer_c::UpdateModelMatrix() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), PG_RCER_SHADOW_ALPHA);
 }
 
 void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
@@ -627,7 +645,7 @@ void daPgRcer_c::AdvancePathNode() {
 }
 
 int daPgRcer_c::FollowPath() {
-    UpdateAngle(mPrevAngle.y, mTargetAngY, 2, 0x600);
+    UpdateAngle(mPrevAngle.y, mTargetAngY, 2, DEG(8.4375));
     int n = mPathNodeIndex;
     if (n >= (int)mPath.NumNodes() - 2) {
         mAngle.y = mPrevAngle.y;

@@ -34,6 +34,11 @@ enum daDpLift_c_AssetId { ASSET_DP_LIFT_BMD = 0x05e1, ASSET_DP_LIFT_KCL = 0x05e2
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
+#define DPLIFT_NUM_MARKERS 10
+#define DPLIFT_SHAKE_AMPLITUDE 10 /* raw fx32 units, so the shake is tiny */
+#define DPLIFT_SHAKE_FRAMES 8
+#define DPLIFT_KCL_SCALE 0x199 /* SetFile's scale argument */
+
 /* Lift model, collision file (ov025 .bss) and marker model (ov002 .bss).
  * This TU's two handles are defined at the end of this file so the
  * constructors do not enter .text. */
@@ -54,7 +59,7 @@ s32 daDpLift_c::CleanupResources() {
 
 s32 daDpLift_c::Render() {
     mModel.Render(0);
-    for (int i = mNextMarker; i < 10; i++) {
+    for (int i = mNextMarker; i < DPLIFT_NUM_MARKERS; i++) {
         Matrix4x3_FromTranslation(&mModel2.mat4x3, mMarkerPositions[i].x >> 3,
                                   mMarkerPositions[i].y >> 3, mMarkerPositions[i].z >> 3);
         mModel2.Render(0);
@@ -76,9 +81,9 @@ s32 daDpLift_c::Behavior() {
         break;
     case STATE_SHAKE: {
         s16 ang = mShakeTimer << 12;
-        s32 wave = FX_MUL(FX_SinIdx((u16)ang >> 4), 10);
+        s32 wave = FX_MUL(FX_SinIdx((u16)ang >> 4), DPLIFT_SHAKE_AMPLITUDE);
         mPos.y = mBasePos.y + wave;
-        if (mShakeTimer == 8) {
+        if (mShakeTimer == DPLIFT_SHAKE_FRAMES) {
             mState = STATE_SINK;
             mSpeed.y = -FX32_CONST(10);
         }
@@ -98,9 +103,9 @@ s32 daDpLift_c::Behavior() {
     }
     case STATE_SETTLE: {
         s16 ang = mShakeTimer << 12;
-        s32 wave = FX_MUL(FX_SinIdx((u16)ang >> 4), 10);
-        mPos.y = wave + 0x80000;
-        if (mShakeTimer >= 8) {
+        s32 wave = FX_MUL(FX_SinIdx((u16)ang >> 4), DPLIFT_SHAKE_AMPLITUDE);
+        mPos.y = wave + FX32_CONST(128);
+        if (mShakeTimer >= DPLIFT_SHAKE_FRAMES) {
             mSpeed.y = 0;
             mPos.y = FX32_CONST(128);
         }
@@ -121,7 +126,7 @@ s32 daDpLift_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gDpLiftCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sDpLiftClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, DPLIFT_KCL_SCALE, mAngle.y, sDpLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
@@ -135,8 +140,8 @@ s32 daDpLift_c::InitResources() {
        spacing is `long`, NitroSDK's fx32 (this tree's fx32 is an int): with
        an int the compiler turns (i + 1) * spacing into a running sum, where
        the cartridge multiplies it out per marker. */
-    long spacing = 0x1cc000;
-    for (int i = 0; i < 10; i++) {
+    long spacing = FX32_CONST(460);
+    for (int i = 0; i < DPLIFT_NUM_MARKERS; i++) {
         mMarkerPositions[i] = mPos;
         mMarkerPositions[i].y -= (i + 1) * spacing;
     }

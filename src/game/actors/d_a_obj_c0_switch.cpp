@@ -41,6 +41,9 @@ enum d_a_obj_c0_switch_AssetId { ASSET_C0_SWITCH_BMD = 0x05a9, ASSET_C0_SWITCH_K
 #include "SharedFilePtr.h"
 #include "SaveBlock.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_C0_SWITCH_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_c0_switch_ActorId {
     ACTOR_C0_SWITCH = 34,
@@ -93,7 +96,7 @@ int daObjC0_Switch_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(gC0SwitchCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjC0SwitchClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_C0_SWITCH_CLSN_SCALE, mAngle.y, sObjC0SwitchClps);
     return 1;
 }
 

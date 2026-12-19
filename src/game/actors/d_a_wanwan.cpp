@@ -44,6 +44,14 @@
 #define ESCAPE_STEP_WAIT_DESPAWN 9
 
 /* daWanwan_c::mState, the index into sWanwanStates that SetState takes; the names are the table's own strings. */
+#define WANWAN_NUM_LINKS 7                /* chain links: mLinkPos / mLinkModels / mLinkShadows entries */
+#define WANWAN_VULN_FLAGS 0x26ff0         /* mdCcAcPos_c hit mask */
+#define WANWAN_SHADOW_ALPHA 15
+#define WANWAN_SHADOW_DEPTH_SCALE FX32_CONST(0.09375) /* shadow radius lost per unit of height above ground */
+#define WANWAN_LINK_SCALE 0xb68           /* fx32 scale of the chain links and of the link positions' spread */
+#define WANWAN_BROKEN_CHAIN_SCALE_BONUS 0x190 /* extra link scale while attacking with a broken chain */
+#define WANWAN_TURN_STEP 0x190            /* angle step toward mTargetAngY per frame */
+#define WANWAN_AIM_STEP 0x320             /* angle step toward the player per frame */
 #define STATE_WAIT 0
 #define STATE_WALK 1
 #define STATE_ATTACK 2
@@ -110,11 +118,11 @@ int daWanwan_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gWanwanWaitAnimationFile);
     dExtFrameCtrl_c::LoadFile(gWanwanAttackAnimationFile);
 
-    for (int i = 0; i < 7; i++)
+    for (int i = 0; i < WANWAN_NUM_LINKS; i++)
         mLinkModels[i].SetFile((BMD_File *)gWanwanChainModelFile.filePtr, 1, 1);
 
     mShadowModel.InitCylinder();
-    for (int i = 0; i < 7; i++)
+    for (int i = 0; i < WANWAN_NUM_LINKS; i++)
         mLinkShadows[i].InitCylinder();
 
     mVertAccel = -FX32_CONST(2);
@@ -125,7 +133,7 @@ int daWanwan_c::InitResources() {
         v.x = sWanwanContactOffset[0];
         v.y = sWanwanContactOffset[1];
         v.z = sWanwanContactOffset[2];
-        mdCcAcPos_c.Init(this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26ff0);
+        mdCcAcPos_c.Init(this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_ENEMY, WANWAN_VULN_FLAGS);
     }
 
     SetState(STATE_WALK);
@@ -142,7 +150,7 @@ int daWanwan_c::InitResources() {
             dst->mLinkPos[0].y = mPos.y;
             dst->mLinkPos[0].z = mPos.z;
             dst = (daWanwan_c *)((char *)dst + sizeof(Vector3));
-        } while (cnt < 7);
+        } while (cnt < WANWAN_NUM_LINKS);
     }
 
     mSpawnPos.x = mPos.x;
@@ -214,7 +222,7 @@ int daWanwan_c::Render() {
         p->Render(0);
         j++;
         p = p + 1;
-        if (j >= 7)
+        if (j >= WANWAN_NUM_LINKS)
             break;
     }
     return 1;
@@ -248,17 +256,17 @@ void daWanwan_c::UpdateModelTransform() {
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
     t = mPos.y - mSpawnPos.y;
-    if (t <= 0x1000)
-        t = 0x1000;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(350) - FX_MUL(t, 0x180), t + 0x28000,
-                        0xf);
+    if (t <= FX32_CONST(1))
+        t = FX32_CONST(1);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(350) - FX_MUL(t, WANWAN_SHADOW_DEPTH_SCALE), t + FX32_CONST(40),
+                        WANWAN_SHADOW_ALPHA);
     identity = IDENTITY_MATRIX4X3;
     sm = mLinkShadows;
     i = 0;
     m = mLinkModels;
     e = this;
     o = this;
-    for (; i < 7; i++) {
+    for (; i < WANWAN_NUM_LINKS; i++) {
         m->mat4x3 = identity;
         o->mLinkModels[0].mat4x3.t.x = e->mLinkPos[0].x >> 3;
         o->mLinkModels[0].mat4x3.t.y = e->mLinkPos[0].y >> 3;
@@ -266,7 +274,7 @@ void daWanwan_c::UpdateModelTransform() {
         t = e->mLinkPos[0].y - mSpawnPos.y;
         if (t <= 0x1000)
             t = 0x1000;
-        DropShadowRadHeight(*sm, m->mat4x3, FX32_CONST(120) - FX_MUL(t, 0x180), t + 0x28000, 0xf);
+        DropShadowRadHeight(*sm, m->mat4x3, FX32_CONST(120) - FX_MUL(t, WANWAN_SHADOW_DEPTH_SCALE), t + FX32_CONST(40), WANWAN_SHADOW_ALPHA);
         m++;
         e = (daWanwan_c *)((char *)e + sizeof(Vector3));
         o = (daWanwan_c *)((char *)o + sizeof(dExtSimpleModel_c));
@@ -307,15 +315,15 @@ void daWanwan_c::UpdateChainSegments() {
     dst = &mLinkDelta[1];
     state = mState;
     bound = mLinkFloorY;
-    scale = 0xb68;
-    yoff = -0x5000;
+    scale = WANWAN_LINK_SCALE;
+    yoff = -FX32_CONST(5);
 
-    if (state == 2 || state == 4) {
+    if (state == STATE_ATTACK || state == STATE_BOMB_DAMAGE) {
         if (mChainBroken == 0) {
-            scale += 0x7800;
+            scale += FX32_CONST(7.5);
             yoff = 0;
         } else {
-            scale += 0x190;
+            scale += WANWAN_BROKEN_CHAIN_SCALE_BONUS;
         }
     }
 
@@ -337,7 +345,7 @@ void daWanwan_c::UpdateChainSegments() {
     rotated.z = 0;
     i = 1;
 
-    for (; i < 7; i++, bound++) {
+    for (; i < WANWAN_NUM_LINKS; i++, bound++) {
         if (i == 0)
             prev = &saved;
         else
@@ -426,11 +434,11 @@ void daWanwan_c::CapChainToPivot() {
     rotated.y = 0;
     rotated.z = 0;
 
-    cursor = (u32)&mLinkPos[6];
-    i = 6;
+    cursor = (u32)&mLinkPos[WANWAN_NUM_LINKS - 1];
+    i = WANWAN_NUM_LINKS - 1;
     do {
         cur = (Vector3 *)cursor;
-        target = (i == 6) ? &prevpos : cur + 1;
+        target = (i == WANWAN_NUM_LINKS - 1) ? &prevpos : cur + 1;
         Vec3_Sub(&diff, cur, target);
         dir.x = diff.x;
         dir.y = diff.y;
@@ -448,7 +456,7 @@ void daWanwan_c::CapChainToPivot() {
         cur->y = delta.y;
         cur->z = delta.z;
         Vec3_Sub(&scaled, cur, &sum);
-        Vec3_MulScalar(&mul, &scaled, 0xb68);
+        Vec3_MulScalar(&mul, &scaled, WANWAN_LINK_SCALE);
         sum.x = mul.x;
         sum.y = mul.y;
         sum.z = mul.z;
@@ -469,11 +477,11 @@ void daWanwan_c::PinChainToHead() {
     p = &mLinkPos[0];
     i = 0;
     do {
-        Vec3_MulScalar(&scaled, &diff, (7 - i) / 7);
+        Vec3_MulScalar(&scaled, &diff, (WANWAN_NUM_LINKS - i) / WANWAN_NUM_LINKS);
         VEC_Add(p, &scaled, p);
         i++;
         p++;
-    } while (i < 7);
+    } while (i < WANWAN_NUM_LINKS);
 }
 
 /* Hit response. Egg (actor 9, hit 0x2000) pops the scale into state 0.
@@ -484,7 +492,7 @@ void daWanwan_c::HandleCylinderHit() {
     unsigned id;
     int ang;
 
-    if ((unsigned)(mState - 3) <= 1)
+    if ((unsigned)(mState - STATE_ESCAPE_DEMO) <= STATE_BOMB_DAMAGE - STATE_ESCAPE_DEMO)
         return;
     id = mdCcAcPos_c.otherOwner;
     if (id == 0)
@@ -517,7 +525,7 @@ void daWanwan_c::HandleCylinderHit() {
             SetState(STATE_GIANT_DAMAGE);
             mPrevAngle.y = other->mAngle.y;
         }
-        if (AngleDiff(ang, mAngle.y) < 0x4000) {
+        if (AngleDiff(ang, mAngle.y) < DEG(90)) {
             Vector3 v;
             v.x = mPos.x;
             v.y = mPos.y;
@@ -543,7 +551,7 @@ void daWanwan_c::RestrictToChain() {
     int lim;
     Vec3_Sub(&v, &mPos, &mSpawnPos);
     len = VEC_Mag(&v);
-    lim = mChainExtension * 7 + kRestLift;
+    lim = mChainExtension * WANWAN_NUM_LINKS + kRestLift;
     if (len <= lim)
         return;
     v.x = FX_MUL(v.x, FX_Div(lim, len));
@@ -630,7 +638,7 @@ void daWanwan_c::StateWaitInit() {
 /* State 0 update: scale back to 1.0, then idle. */
 void daWanwan_c::StateWaitMain() {
     mSpeed.y = 0;
-    ApproachLinear(mScale.x, FX32_ONE, 0x500);
+    ApproachLinear(mScale.x, FX32_ONE, FX32_CONST(0.3125));
     mScale.z = mScale.x;
     mScale.y = mScale.z;
     if (DecIfAbove0_Short(&mActionTimer) != 0)
@@ -651,10 +659,10 @@ void daWanwan_c::StateWalkInit() {
 void daWanwan_c::StateWalkMain() {
     if (TryStartReleaseCutscene())
         return;
-    ApproachAngle(&mAngle.x, 0, 4, 0x200, 0x80);
+    ApproachAngle(&mAngle.x, 0, 4, DEG(2.8125), DEG(0.703125));
     DecIfAbove0_Short(&mActionTimer);
-    ApproachLinear(mChainExtension, kChainSlack, 0x1000);
-    ApproachLinear(mAngle.y, mTargetAngY, 0x190);
+    ApproachLinear(mChainExtension, kChainSlack, FX32_ONE);
+    ApproachLinear(mAngle.y, mTargetAngY, WANWAN_TURN_STEP);
     ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.25));
     if (mIsOnGround) {
         int d = DistToCPlayer();
@@ -663,7 +671,7 @@ void daWanwan_c::StateWalkMain() {
         mHorzSpeed = FX32_CONST(10);
         mSpeed.y = FX32_CONST(20);
         mUnusedAngle = 0;
-        if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < 0x800 && mActionTimer == 0) {
+        if (d < FX32_CONST(1280) && AngleDiff(mTargetAngY, mAngle.y) < DEG(11.25) && mActionTimer == 0) {
             SetState(STATE_ATTACK);
         }
     }
@@ -695,14 +703,14 @@ void daWanwan_c::StateAttackInit() {
     }
 
     a = (unsigned short)Vec3_VertAngle(&mPos, &tgt);
-    mSpeed.y = -FX_MUL(FX_SinIdx(a >> 4), 0x8c000);
+    mSpeed.y = -FX_MUL(FX_SinIdx(a >> 4), FX32_CONST(140));
     v = mSpeed.y;
-    if (v < 0x5000)
-        v = 0x5000;
-    else if (v > 0x2d000)
-        v = 0x2d000;
+    if (v < FX32_CONST(5))
+        v = FX32_CONST(5);
+    else if (v > FX32_CONST(45))
+        v = FX32_CONST(45);
     mSpeed.y = v;
-    mHorzSpeed = FX_MUL(FX_CosIdx(a >> 4), 0x8c000);
+    mHorzSpeed = FX_MUL(FX_CosIdx(a >> 4), FX32_CONST(140));
     mActionTimer = 60;
 }
 
@@ -710,7 +718,7 @@ void daWanwan_c::StateAttackInit() {
 void daWanwan_c::StateAttackMain() {
     if (TryStartReleaseCutscene())
         return;
-    if (!ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) &&
+    if (!ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, FX32_CONST(16), 0x800) &&
         !DecIfAbove0_Short(&mActionTimer))
         SetState(STATE_WALK);
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
@@ -744,7 +752,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         partnerPos.x = src[0];
         partnerPos.y = src[1];
         partnerPos.z = src[2];
-        ApproachAngle(&mAngle.x, 0, 4, 0x200, 0x80);
+        ApproachAngle(&mAngle.x, 0, 4, DEG(2.8125), DEG(0.703125));
     }
     camera = gCamera;
     angleToPlayer = HorzAngleToCPlayer();
@@ -753,7 +761,7 @@ void daWanwan_c::StateEscapeDemoMain() {
     switch (mReleaseStep) {
     case ESCAPE_STEP_FACE_PLAYER:
         camera->mFocusActor = this;
-        if (ApproachLinear(mAngle.y, angleToPlayer, 0x320) != 0 &&
+        if (ApproachLinear(mAngle.y, angleToPlayer, WANWAN_AIM_STEP) != 0 &&
             DecIfAbove0_Short(&mActionTimer) == 0)
             mReleaseStep++;
         mPrevAngle.y = mAngle.y;
@@ -765,7 +773,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         camera->mFocusActor = this;
         ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.25));
         if (mIsOnGround != 0) {
-            mPrevAngle.y = (s16)(angleToAnchor + 0x2000);
+            mPrevAngle.y = (s16)(angleToAnchor + DEG(45));
             mAngle.y = mPrevAngle.y;
             mSpeed.y = FX32_CONST(50);
             mHorzSpeed = FX32_CONST(30);
@@ -797,11 +805,11 @@ void daWanwan_c::StateEscapeDemoMain() {
         }
         {
             Vector3 target = partnerPos;
-            target.x += FX_MUL(FX_SinIdx((u16)fence->mAngle.y >> 4), 0x96000);
-            target.z += FX_MUL(FX_CosIdx((u16)fence->mAngle.y >> 4), 0x96000);
+            target.x += FX_MUL(FX_SinIdx((u16)fence->mAngle.y >> 4), FX32_CONST(150));
+            target.z += FX_MUL(FX_CosIdx((u16)fence->mAngle.y >> 4), FX32_CONST(150));
             if (Vec3_ApproachHorz(&mPos, &target, mReleaseSpeed) != 0) {
                 mReleaseStep++;
-                mPrevAngle.y = (s16)(Vec3_HorzAngle(&mPos, &partnerPos) + 0x8000);
+                mPrevAngle.y = (s16)(Vec3_HorzAngle(&mPos, &partnerPos) + DEG(180));
                 mHorzSpeed = FX32_CONST(40);
                 mSpeed.y = FX32_CONST(10);
                 fence->Break();
@@ -855,11 +863,11 @@ void daWanwan_c::StateBombDamageInit() {
 /* State 4 update. The early exits fall out of the bottom: the ROM leaves r0
  * alone on those paths, and a valueless return is not available to the host. */
 void daWanwan_c::StateBombDamageMain() {
-    ApproachLinear(mScale.x, FX32_ONE, 0x500);
+    ApproachLinear(mScale.x, FX32_ONE, FX32_CONST(0.3125));
     mScale.z = mScale.x;
     mScale.y = mScale.z;
-    ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
-    if (ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
+    ApproachAngle(&mAngle.x, -DEG(90), 4, DEG(22.5), DEG(5.625));
+    if (ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, FX32_CONST(16), 0x800) == 0) {
         if (DecIfAbove0_Short(&mActionTimer) == 0)
             SetState(STATE_WALK);
     }

@@ -128,6 +128,28 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS 4   /* entries of sHatenaBlockPrizeSpawners / sHatenaBlockVsPrizeSpawners rows */
+
+#define OBJ_HATENA_BLOCK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
+/* The last argument of each model's SetFile. */
+#define OBJ_HATENA_BLOCK_HATENA_KARABOX_POLYGON_ID 0x19 /* SetFile: the model's polygon ID */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES 7
+#define OBJ_HATENA_BLOCK_ENTER_POPPED_BOUNCE_TIMER_FRAMES 300
+#define OBJ_HATENA_BLOCK_SPAWN_PRIZE_SHELL_DESPAWN_TIMER_FRAMES 180
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT 8
+#define OBJ_HATENA_BLOCK_COUNT_PARAM_MASK 0xff
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_HATENA_BLOCK_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_HATENA_BLOCK_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -318,7 +340,7 @@ int daObjHatenaBlock_c::InitResources()
     switch (actorID - ACTOR_HATENA_BLOCK) {
     case BLOCK_KIND_HATENA:   /* HATENA_BLOCK */
         modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, 0x19);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, OBJ_HATENA_BLOCK_HATENA_KARABOX_POLYGON_ID);
         mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), ANIM_LOOP, FX32_ONE, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
@@ -355,7 +377,7 @@ int daObjHatenaBlock_c::InitResources()
     mShadowMat = mModel.mat4x3;
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gHatenaBoxCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gHatenaBlockClps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_HATENA_BLOCK_CLSN_SCALE, mAngle.y, gHatenaBlockClps);
     }
     mHomePosY = mPos.y;
     mContentType = (unsigned char)param1;
@@ -365,7 +387,7 @@ int daObjHatenaBlock_c::InitResources()
         mStarId = (unsigned char)(param1 >> 8);
         if (mStarId == STAR_ID_NONE)
             mStarId = 0;
-        mStarTracked = TrackStar(mStarId, 2);
+        mStarTracked = TrackStar(mStarId, OBJ_HATENA_BLOCK_STAR_MARKER_TYPE);
     }
 
     if (IsActorID(this, ACTOR_VS_ITEM_BLOCK)) {
@@ -581,11 +603,11 @@ void daObjHatenaBlock_c::UpdateDropShadow() {
     if (!IsOffScreen(this) || IsVsMode())
         mFloorY = GetFloorY();
     height = mPos.y - mFloorY;
-    if (height <= 0x1000) height = 0x1000;
-    shadowScale = FX_MUL(height, 0x180);
-    shadowScale = 0xb4000 - shadowScale;
+    if (height <= FX32_CONST(1.0)) height = FX32_CONST(1.0);
+    shadowScale = FX_MUL(height, FX32_CONST(0.09375));
+    shadowScale = FX32_CONST(180.0) - shadowScale;
     paddedHeight = height + FX32_CONST(532);
-    if (shadowScale < 0xa000) shadowScale = 0xa000;
+    if (shadowScale < FX32_CONST(10.0)) shadowScale = FX32_CONST(10.0);
     if (paddedHeight < FX32_CONST(512)) paddedHeight = FX32_CONST(512);
     mClipOffsetY = -((int)((height + FX32_CONST(20)) + ((unsigned)(height + FX32_CONST(20)) >> 31)) >> 1);
     mClipRadius = (int)(paddedHeight + ((unsigned)paddedHeight >> 31)) >> 4;
@@ -594,7 +616,7 @@ void daObjHatenaBlock_c::UpdateDropShadow() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = (mPos.y - FX32_CONST(32)) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, shadowScale, height + FX32_CONST(20), shadowScale, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, shadowScale, height + FX32_CONST(20), shadowScale, OBJ_HATENA_BLOCK_SHADOW_ALPHA);
 }
 
 /* Puts the mesh collider where the model is: the model matrix with the
@@ -659,8 +681,8 @@ void daObjHatenaBlock_c::UpdateIdle() {
 void daObjHatenaBlock_c::EnterBouncing() {
     Vector3 pos = mPos;
     Earthquake(pos, FX32_CONST(1500));
-    mBounceAng = 0x4000;
-    mBounceTimer = 7;
+    mBounceAng = DEG(90);
+    mBounceTimer = OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES;
 }
 
 /* STATE_BOUNCING update routine.
@@ -706,10 +728,10 @@ void daObjHatenaBlock_c::UpdateBouncing() {
     if (DecIfAbove0_Short(&mBounceTimer) != 0) {
 
         mScale.y = FX_MUL(FX_SinIdx((u16)mBounceAng >> 4) + 0x1000, 0x999) + 0x666;
-        mScale.x = FX_MUL(0x1000 - FX_SinIdx((u16)mBounceAng >> 4), 0x1000) + 0x1000;
+        mScale.x = FX_MUL(0x1000 - FX_SinIdx((u16)mBounceAng >> 4), 0x1000) + FX32_CONST(1.0);
         mScale.z = mScale.x;
         mBounceYOffs = (0x1000 - FX_SinIdx((u16)mBounceAng >> 4)) * 0xd;
-        mBounceAng += 0x1000;
+        mBounceAng += DEG(22.5);
 
         return;
     }
@@ -735,27 +757,27 @@ void daObjHatenaBlock_c::UpdateBouncing() {
         break;
     }
     ch = mHitterParam;
-    if (ch < 0) ch = 0; else if (ch > 3) ch = 3;
+    if (ch < 0) ch = 0; else if (ch > OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS - 1) ch = OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS - 1;
     typ = actorID;
     switch (typ - ACTOR_HATENA_BLOCK) {
     case BLOCK_KIND_ITEM: {   /* ITEM_BLOCK */
-        PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
+        PMF (*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = sHatenaBlockPrizeSpawners;
         u8 content = mContentType;
         (this->*tbl[content][0])();
         break;
     }
     case BLOCK_KIND_VS_ITEM: {   /* VS_ITEM_BLOCK */
-        PMF (*tbl)[4] = sHatenaBlockVsPrizeSpawners;
+        PMF (*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = sHatenaBlockVsPrizeSpawners;
         u8 content = mContentType;
-        if (ch >= 4) ch = 0;
+        if (ch >= OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS) ch = 0;
         (this->*tbl[content][ch])();
         break;
     }
     case BLOCK_KIND_HATENA:     /* HATENA_BLOCK */
         if (SaveData::HasPlayerLostCap() == 0 || gCurrentSublevel == SUBLEVEL_HABATAKE) {
-            PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
+            PMF (*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = sHatenaBlockPrizeSpawners;
             u8 content = mContentType;
-            if (ch >= 4) ch = 0;
+            if (ch >= OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS) ch = 0;
             (this->*tbl[content][ch])();
         } else {
             SpawnPrizeBobOmb();
@@ -786,7 +808,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
 /* STATE_POPPED enter routine: mBounceTimer = 0x12c (300 frames) and vertical
    acceleration -0x8000 (-8 units). */
 void daObjHatenaBlock_c::EnterPopped() {
-    mBounceTimer = 300;
+    mBounceTimer = OBJ_HATENA_BLOCK_ENTER_POPPED_BOUNCE_TIMER_FRAMES;
     mVertAccel = -FX32_CONST(8);
 }
 
@@ -799,7 +821,7 @@ void daObjHatenaBlock_c::UpdatePopped() {
     if (r != 0)
         return;
     r = DistToCPlayer();
-    if (r <= 0x64000)
+    if (r <= FX32_CONST(100))
         return;
     ChangeState(STATE_IDLE);
 }
@@ -908,7 +930,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     Vector3 vel(0, FX32_CONST(17), 0);
     rnd = RandomIntInternal(&gActorRng.value);
     {
-        int vsum = rnd + (g->mAngleY + 0x8000);
+        int vsum = rnd + (g->mAngleY + DEG(180));
         o->mPrevAngle.x = 0;
         o->mPrevAngle.y = (short)vsum;
         o->mPrevAngle.z = 0;
@@ -925,7 +947,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
 void daObjHatenaBlock_c::SpawnPrizeCoins() {
     Vector3 pos;
     GetPrizeSpawnPos(&pos, this);
-    int count = (param1 >> 8) & 0xff;
+    int count = (param1 >> OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT) & OBJ_HATENA_BLOCK_COUNT_PARAM_MASK;
     if (count == 0xff)
         count = 1;
     Vector3 from = pos;
@@ -967,7 +989,7 @@ void daObjHatenaBlock_c::SpawnPrizeShell() {
     GetPrizeSpawnPos(&v, this);
     void *a = dActor_c::Spawn(ACTOR_SHELL, 0, v, 0, mAreaId, -1);
     if (a)
-        ((daShl_c *)a)->mDespawnTimer = 180;
+        ((daShl_c *)a)->mDespawnTimer = OBJ_HATENA_BLOCK_SPAWN_PRIZE_SHELL_DESPAWN_TIMER_FRAMES;
 }
 
 /* FEATHER prize: spawns a FEATHER at the prize point with rotation taken
@@ -986,7 +1008,7 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
     if (IsVsMode()) {
         rot.y = mAngle.y;
     } else {
-        rot.y = gCamera->mAngleY + 0x4000;
+        rot.y = gCamera->mAngleY + DEG(90);
     }
     dActor_c::Spawn(ACTOR_FEATHER, 0, pos, &rot, mAreaId, -1);
 }

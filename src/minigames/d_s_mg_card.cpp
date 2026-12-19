@@ -12,6 +12,21 @@
  *   - the ov004 and ov006 helpers are unnamed in symbols.txt.
  */
 
+#define CARD_RANK_PAIR           1 /* EvaluateHand results, best last */
+#define CARD_RANK_TWO_PAIR       2
+#define CARD_RANK_THREE_OF_KIND  3
+#define CARD_RANK_FULL_HOUSE     4
+#define CARD_RANK_FOUR_OF_KIND   5
+#define CARD_RANK_FIVE_OF_KIND   6
+#define CARD_BUTTON_HALF_W       0x48 /* the touch box around (CARD_HUD_X, CARD_HUD_Y) */
+#define CARD_BUTTON_HALF_H       0x14
+#define CARD_ROW_FIRST_X         0x2c /* x of the first card of a row, then CARD_ROW_STEP apart */
+#define CARD_ROW_STEP            0x28
+#define CARD_PAYOUT_SPRITE_X     40
+#define CARD_PAYOUT_ROW_Y        0xc
+#define CARD_PAYOUT_ROW_STEP     0x10
+#define CARD_PAYOUT_OVERLAY_Y    56
+
 #include "dScMgCard_c.h"
 #include "nitro/hw/registers.h"
 #include "types.h"
@@ -38,6 +53,23 @@
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
+
+#define CARD_HAND_SIZE   5 /* cards in each hand */
+#define CARD_NUM_FACES   6 /* distinct card faces; the value 6 stands for no face */
+#define CARD_NO_FACE     6
+#define CARD_MAIN_OBJ_PLTT_BYTES 0x20
+#define CARD_SUB_OBJ_PLTT_BYTES  0x100
+#define CARD_SPRITE_CENTER       24 /* px from a card's position to its sprite origin */
+#define CARD_HALF_SECOND   30
+#define CARD_ONE_SECOND    60
+#define CARD_RESULT_DELAY  90
+#define CARD_CREDITS_X     0xc
+#define CARD_CREDITS_Y     0xc
+#define CARD_TALLY_X       0xe0
+#define CARD_TALLY_Y       0x14
+#define CARD_HUD_X         0x80
+#define CARD_HUD_Y         0x58
+#define CARD_PAYOUT_X      0x14
 
 /* dMgCardObj_c::mState and dMgDilarCardObj_c::mState, as their Update
    dispatches them (see dMgCardObj_c::Update). */
@@ -150,9 +182,9 @@ s32 dScMgCard_c::InitResources()
     subTiles = LoadFile(sCardNcgByLanguage[GetGameLanguage()]);
     subPalette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(mainTiles, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(mainPalette, 0, 0x20);
+    GX_LoadOBJPltt(mainPalette, 0, CARD_MAIN_OBJ_PLTT_BYTES);
     DecompressLZ16(subTiles, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(subPalette, 0, 0x100);
+    GXS_LoadOBJPltt(subPalette, 0, CARD_SUB_OBJ_PLTT_BYTES);
     Deallocate(mainTiles);
     Deallocate(mainPalette);
     Deallocate(subTiles);
@@ -184,15 +216,15 @@ s32 dScMgCard_c::InitResources()
         return 0;
 
     {
-        int y = 0x2c;
+        int y = CARD_ROW_FIRST_X; /* the row position, in pixels before << 12 */
         int i;
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < CARD_HAND_SIZE; i++) {
             pos[0] = y << 12;
             pos[1] = FX32_CONST(128);
             mArray1[i].DealIn(pos);
             pos[1] = FX32_CONST(16);
             mArray2[i].DealIn(pos);
-            y += 0x28;
+            y += CARD_ROW_STEP;
         }
     }
 
@@ -220,17 +252,17 @@ void dScMgCard_c::StartRound(int mode)
     int i;
 
     mDealCount = 0;
-    mPlayerHandFace = 6;
-    mPlayerHandFace2 = 6;
-    mDealerHandFace = 6;
-    mDealerHandFace2 = 6;
+    mPlayerHandFace = CARD_NO_FACE;
+    mPlayerHandFace2 = CARD_NO_FACE;
+    mDealerHandFace = CARD_NO_FACE;
+    mDealerHandFace2 = CARD_NO_FACE;
     mDealer.StartShuffle(4, 5, &mDealCount);
 
     mDealer.mReserved = 1;
     mDealer.mHand = 2;
     dScMgCard_c::FillWeights(5);
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         mArray1[i].Redeal();
         mArray2[i].Redeal();
     }
@@ -275,7 +307,7 @@ int dScMgCard_c::CanEndState(int mode)
                 mStateTimer = 0;
             } else {
                 MgCoins_StartRefund();
-                mStateTimer = 30;
+                mStateTimer = CARD_HALF_SECOND;
             }
             mState += 1;
         }
@@ -299,11 +331,11 @@ int dScMgCard_c::CanEndState(int mode)
         dScMgBase_c *g = gMgScene;
         if ((g != 0 ? g->mCredits : 0) != 0)
             return 1;
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < CARD_HAND_SIZE; i++) {
             mArray1[i].FlyOff();
             mArray2[i].FlyOff();
         }
-        mStateTimer = 60;
+        mStateTimer = CARD_ONE_SECOND;
         mState += 1;
         break;
     }
@@ -408,14 +440,14 @@ void dScMgCard_c::UpdateState()
             v5 = gTouchInfo[gActivePlayerSlot].x;
             v4 = gTouchInfo[gActivePlayerSlot].y;
             if (dScMgCard_c::AllInState(mArray1, CARD_IN_HAND) != 0) {
-                r = v5 - 0x80;
+                r = v5 - CARD_HUD_X;
                 if (r < 0)
                     r = -r;
-                if (r < 0x48) {
-                    r = v4 - 0x58;
+                if (r < CARD_BUTTON_HALF_W) {
+                    r = v4 - CARD_HUD_Y;
                     if (r < 0)
                         r = -r;
-                    if (r < 0x14) {
+                    if (r < CARD_BUTTON_HALF_H) {
                         sCardSwapRequested = 1;
                         sCardSelectLocked[0] = 1;
                         mState++;
@@ -428,14 +460,14 @@ void dScMgCard_c::UpdateState()
                     }
                 }
             } else {
-                r = v5 - 0x80;
+                r = v5 - CARD_HUD_X;
                 if (r < 0)
                     r = -r;
-                if (r < 0x48) {
-                    r = v4 - 0x58;
+                if (r < CARD_BUTTON_HALF_W) {
+                    r = v4 - CARD_HUD_Y;
                     if (r < 0)
                         r = -r;
-                    if (r < 0x14) {
+                    if (r < CARD_BUTTON_HALF_H) {
                         sCardSwapRequested = 1;
                         sCardSelectLocked[0] = 1;
                         mState++;
@@ -452,7 +484,7 @@ void dScMgCard_c::UpdateState()
                             i++;
                             if (r == 3)
                                 cnt3++;
-                        } while (i < 5);
+                        } while (i < CARD_HAND_SIZE);
                         if (cnt3 < 2)
                             Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ONLY);
                         else
@@ -517,7 +549,7 @@ void dScMgCard_c::UpdateState()
         do {
             mArray2[j].mState = CARD_IN_HAND;
             j++;
-        } while (j < 5);
+        } while (j < CARD_HAND_SIZE);
         mState++;
         break;
     case 9:
@@ -541,11 +573,11 @@ void dScMgCard_c::UpdateState()
                 mArray1[k].mLiftFlag = 1;
                 mArray2[k].mLiftFlag = 1;
                 k++;
-            } while (k < 5);
+            } while (k < CARD_HAND_SIZE);
             dScMgCard_c::SettleHand(mArray1);
             dScMgCard_c::SettleHand(mArray2);
             Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_POKER);
-            mStateTimer = 60;
+            mStateTimer = CARD_ONE_SECOND;
             mState++;
         }
         break;
@@ -559,13 +591,13 @@ void dScMgCard_c::UpdateState()
                 Mg_ShowBanner(t4 + MG_BANNER_NO_PAIR, 0x80, 0x48, 0, -1, 1);
                 Mg_ShowBanner(t5 + MG_BANNER_NO_PAIR, 0x80, 0x78, 0, -1, 2);
                 if (t4 != t5) {
-                    mDealerHandFace = 6;
-                    mDealerHandFace2 = 6;
-                    mPlayerHandFace = 6;
-                    mPlayerHandFace2 = 6;
+                    mDealerHandFace = CARD_NO_FACE;
+                    mDealerHandFace2 = CARD_NO_FACE;
+                    mPlayerHandFace = CARD_NO_FACE;
+                    mPlayerHandFace2 = CARD_NO_FACE;
                 } else if (mDealerHandFace != mPlayerHandFace) {
-                    mDealerHandFace2 = 6;
-                    mPlayerHandFace2 = 6;
+                    mDealerHandFace2 = CARD_NO_FACE;
+                    mPlayerHandFace2 = CARD_NO_FACE;
                 }
             }
             r = dScMgCard_c::CompareHands(mArray1, mArray2);
@@ -574,7 +606,7 @@ void dScMgCard_c::UpdateState()
                 a0 = g ? g->mCredits : 0;
                 a1 = g ? g->mHudScore : 0;
                 Mg_SaveRecordPair(a0, a1 - 1);
-                mStateTimer = 90;
+                mStateTimer = CARD_RESULT_DELAY;
             } else if (r == 1) {
                 g = gMgScene;
                 {
@@ -588,9 +620,9 @@ void dScMgCard_c::UpdateState()
                     r = g ? g->mHudScore : 0;
                     Mg_SaveRecordPair(prod, r + 1);
                 }
-                mStateTimer = 30;
+                mStateTimer = CARD_HALF_SECOND;
             } else {
-                mStateTimer = 90;
+                mStateTimer = CARD_RESULT_DELAY;
             }
             mState++;
         }
@@ -633,7 +665,7 @@ void dScMgCard_c::UpdateState()
         break;
     }
 
-    for (n = 0; n < 5; n++) {
+    for (n = 0; n < CARD_HAND_SIZE; n++) {
         mArray1[n].Update();
         mArray2[n].Update();
     }
@@ -676,18 +708,18 @@ s32 dScMgCard_c::Render()
         }
 
         i = 0;
-        y = 0xc;
-        for (; i < 6; i++) {
+        y = CARD_PAYOUT_ROW_Y;
+        for (; i < CARD_NUM_FACES; i++) {
             if (i != hiddenRank)
-                RenderOamMainScreen(sCardPayoutRowSprites[i], 40, y, -1, -1);
-            y += 0x10;
+                RenderOamMainScreen(sCardPayoutRowSprites[i], CARD_PAYOUT_SPRITE_X, y, -1, -1);
+            y += CARD_PAYOUT_ROW_STEP;
         }
 
-        RenderOamMainScreen(sCardPayoutOverlaySprite, 40, 56, -1, -1);
+        RenderOamMainScreen(sCardPayoutOverlaySprite, CARD_PAYOUT_SPRITE_X, CARD_PAYOUT_OVERLAY_Y, -1, -1);
     }
 
-    DrawCredits(0xc, 0xc, 0);
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawCredits(CARD_CREDITS_X, CARD_CREDITS_Y, 0);
+    DrawScoreTally(CARD_TALLY_X, CARD_TALLY_Y, 1);
 
     if (this->mScore < this->mHudScore)
         this->mScore = this->mHudScore;
@@ -745,7 +777,7 @@ s32 dScMgCard_c::CleanupResources()
  * symbol is address-only. */
 void dScMgCard_c::FillWeights(int v) {
     int i;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < CARD_NUM_FACES; i++) {
         sCardFaceWeights[i] = v;
     }
 }
@@ -759,13 +791,13 @@ int dScMgCard_c::DrawCardValue(void)
   int value = 0;
   int sum = 0;
   int i;
-  for (i = 0; i < 6; i++)
+  for (i = 0; i < CARD_NUM_FACES; i++)
   {
       sum += sCardFaceWeights[i];
   }
 
   sum = RAND_FX_SCALE(sum);
-  for (i = 0; i < 6; i++)
+  for (i = 0; i < CARD_NUM_FACES; i++)
   {
       sum -= sCardFaceWeights[i];
       if (sum < 0) {
@@ -784,7 +816,7 @@ int dScMgCard_c::DrawCardValue(void)
 int dScMgCard_c::FindInState(const dMgCardObj_c *hand, int state)
 {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         if (state == hand->mState)
             return i;
         hand++;
@@ -798,7 +830,7 @@ int dScMgCard_c::CountInState(const dMgCardObj_c *hand, int state)
 {
     int count = 0;
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         if (state == hand->mState)
             count++;
         hand++;
@@ -811,7 +843,7 @@ int dScMgCard_c::CountInState(const dMgCardObj_c *hand, int state)
 int dScMgCard_c::AllInState(const dMgCardObj_c *hand, int state)
 {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         if (state != hand->mState)
             return 0;
         hand++;
@@ -824,7 +856,7 @@ int dScMgCard_c::AllInState(const dMgCardObj_c *hand, int state)
 int dScMgCard_c::AllLifted(const dMgCardObj_c *hand)
 {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         if (hand->mLift < FX32_CONST(4))
             return 0;
         hand++;
@@ -840,8 +872,8 @@ int dScMgCard_c::AllLifted(const dMgCardObj_c *hand)
  * not break ties. Coined name; the ROM's symbol is address-only. */
 int dScMgCard_c::CompareHands(const dMgCardObj_c *handA, const dMgCardObj_c *handB)
 {
-    short countsA[6];
-    short countsB[6];
+    short countsA[CARD_NUM_FACES];
+    short countsB[CARD_NUM_FACES];
     /* Integer round-trips preserve the pinned compiler's histogram stores. */
     short *countA = (short *)(int)countsA;
     short *countB = (short *)(int)countsB;
@@ -866,22 +898,22 @@ int dScMgCard_c::CompareHands(const dMgCardObj_c *handA, const dMgCardObj_c *han
     countB[5] = 0;
 
     bestCountA = 0;
-    bestFaceA = 6;
+    bestFaceA = CARD_NO_FACE;
     nextCountA = 0;
-    nextFaceA = 6;
+    nextFaceA = CARD_NO_FACE;
     bestCountB = 0;
     nextCountB = 0;
-    bestFaceB = 6;
-    nextFaceB = 6;
+    bestFaceB = CARD_NO_FACE;
+    nextFaceB = CARD_NO_FACE;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         countsA[handA->mValue]++;
         handA++;
         countsB[handB->mValue]++;
         handB++;
     }
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < CARD_NUM_FACES; i++) {
         if (bestCountA <= countsA[i]) {
             nextCountA = bestCountA;
             nextFaceA = bestFaceA;
@@ -932,21 +964,21 @@ int dScMgCard_c::CompareHands(const dMgCardObj_c *handA, const dMgCardObj_c *han
  * name; the ROM's symbol is address-only. */
 int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
 {
-    s16 counts[6] = {0};
+    s16 counts[CARD_NUM_FACES] = {0};
     int i;
     int j;
     int result = 0;
     int bestCount = 0;
     int nextCount = 0;
-    s16 bestFace = 6;
+    s16 bestFace = CARD_NO_FACE;
     s16 nextFace = bestFace;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         counts[hand->mValue]++;
         hand++;
     }
 
-    for (j = 0; j < 6; j++) {
+    for (j = 0; j < CARD_NUM_FACES; j++) {
         s16 count = counts[j];
         if (bestCount <= count) {
             nextCount = bestCount;
@@ -967,16 +999,16 @@ int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
 
     switch (bestCount) {
     case 2:
-        result = (nextCount == 2) ? 2 : 1;
+        result = (nextCount == 2) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
         break;
     case 3:
-        result = (nextCount == 2) ? 4 : 3;
+        result = (nextCount == 2) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
         break;
     case 4:
-        result = 5;
+        result = CARD_RANK_FOUR_OF_KIND;
         break;
     case 5:
-        result = 6;
+        result = CARD_RANK_FIVE_OF_KIND;
         break;
     default:
         break;
@@ -997,7 +1029,7 @@ int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
 void dScMgCard_c::MarkSingles(dMgCardObj_c *hand){
     int i;
     dMgCardObj_c *card;
-    short counts[6];
+    short counts[CARD_NUM_FACES];
     short *count = (short *)(int)counts;
     count[0] = 0;
     count[1] = 0;
@@ -1006,11 +1038,11 @@ void dScMgCard_c::MarkSingles(dMgCardObj_c *hand){
     count[4] = 0;
     count[5] = 0;
     card = hand;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         counts[card->mValue]++;
         card++;
     }
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         if (counts[hand->mValue] == 1)
             hand->mState = CARD_DISCARD;
         hand++;
@@ -1025,7 +1057,7 @@ void dScMgCard_c::MarkSingles(dMgCardObj_c *hand){
  * whether the order changed at all. Coined name; the ROM's symbol is
  * address-only. */
 int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
-    s16 counts[6];
+    s16 counts[CARD_NUM_FACES];
     Five order;
     s16 i;
     s32 j;
@@ -1044,18 +1076,18 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
     count[2] = bestCount;
     count[3] = bestCount;
     count[4] = bestCount;
-    bestFace = 6;
+    bestFace = CARD_NO_FACE;
     nextCount = bestCount;
     nextFace = bestFace;
     i = bestCount;
     count[5] = bestCount;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         s32 idx = hand[i].mValue;
         counts[idx] = (s16)(counts[idx] + 1);
     }
     p = hand;
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < CARD_NUM_FACES; i++) {
         s32 v = counts[i];
         if (bestCount <= v) {
             nextCount = bestCount;
@@ -1072,7 +1104,7 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
         if (bestCount > 1) {
             if (nextCount > 1) {
                 p = hand;
-                for (t = 0; t < 5; t++) {
+                for (t = 0; t < CARD_HAND_SIZE; t++) {
                     s32 c = p->mValue;
                     if (bestFace == c) {
                         break;
@@ -1128,7 +1160,7 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
 
     {
         dMgCardObj_c *q = hand;
-        for (j = 0; j < 5; j++) {
+        for (j = 0; j < CARD_HAND_SIZE; j++) {
             s32 c = q->mValue;
             if ((bestFace == c && bestCount > 1) || (nextFace == c && nextCount > 1))
                 q->mComboFlag = 1;
@@ -1137,13 +1169,13 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
             q++;
         }
     }
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < CARD_HAND_SIZE; j++) {
         s32 v = order.v[j];
         dMgCardObj_c *ptr = &hand[v];
         ptr->SetHome(j);
     }
 
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < CARD_HAND_SIZE; j++) {
         if (j != order.v[j]) {
             return 1;
         }
@@ -1156,7 +1188,7 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
  * of one hand to state 9. Coined name; the ROM's symbol is address-only. */
 void dScMgCard_c::SettleHand(dMgCardObj_c *hand) {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < CARD_HAND_SIZE; i++) {
         hand->mState = CARD_SETTLE;
         hand++;
     }
@@ -1184,7 +1216,7 @@ void dMgCardObj_c::DealIn(const s32 *src)
     mPos.y = GetOffscreenY();
     mPos.x = FX32_CONST(128);
     delta.SetDiff(&mTarget, &mPos);
-    step.SetScaled(&delta, 0x100);
+    step.SetScaled(&delta, FX32_CONST(0.0625));
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -1206,7 +1238,7 @@ void dMgCardObj_c::Redeal()
     mPos.y = GetOffscreenY();
     mPos.x = FX32_CONST(128);
     delta.SetDiff(&mTarget, &mPos);
-    step.SetScaled(&delta, 0x100);
+    step.SetScaled(&delta, FX32_CONST(0.0625));
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -1346,7 +1378,7 @@ void dMgCardObj_c::Render()
     if (mState == CARD_IDLE) return;
     idx = (mValue + 1) * 5 + (mLift >> 12);
     e = sCardFaceSprites[idx];
-    Hud_RenderSprite(sCardObjSprites[e], (mPos.x >> 12) + 24, (mPos.y >> 12) + 24, -1, -1);
+    Hud_RenderSprite(sCardObjSprites[e], (mPos.x >> 12) + CARD_SPRITE_CENTER, (mPos.y >> 12) + CARD_SPRITE_CENTER, -1, -1);
 }
 
 /* dMgCardObj_c::GetOffscreenY -- vtable slot 2. The y the card starts flying
@@ -1354,7 +1386,7 @@ void dMgCardObj_c::Render()
  * through the virtual slot, so the dealer's override carries the same value. */
 s32 dMgCardObj_c::GetOffscreenY()
 {
-    return -0x60000;
+    return -FX32_CONST(96);
 }
 
 /* dScMgCard_c::RenderHud -- the hand-rank table and the hold prompt. States 4
@@ -1372,7 +1404,7 @@ void dScMgCard_c::RenderHud()
     if (state > 3 && state < 0x11) {
         int y = 0xb0;
         int i;
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < CARD_NUM_FACES; i++) {
             int highlight = 0;
             if ((i == mDealerHandFace && i == mPlayerHandFace) ||
                 (i == mDealerHandFace2 && i == mPlayerHandFace2)) {
@@ -1382,7 +1414,7 @@ void dScMgCard_c::RenderHud()
             } else if (i == mPlayerHandFace || i == mPlayerHandFace2) {
                 if (mFrameCounter & 0x10) highlight = 1;
             }
-            Hud_RenderSprite(sCardPayoutHighlightSprites[i][highlight], 0x14, y, -1, -1);
+            Hud_RenderSprite(sCardPayoutHighlightSprites[i][highlight], CARD_PAYOUT_X, y, -1, -1);
             y -= 0x10;
         }
     }
@@ -1391,9 +1423,9 @@ void dScMgCard_c::RenderHud()
     if (dScMgCard_c::AllLifted(mArray1) == 0)
         return;
     if (dScMgCard_c::AllInState(mArray1, CARD_IN_HAND) == 0)
-        Hud_RenderSprite(sCardHudSprites[0], 0x80, 0x58, -1, -1);
+        Hud_RenderSprite(sCardHudSprites[0], CARD_HUD_X, CARD_HUD_Y, -1, -1);
     else
-        Hud_RenderSprite(sCardHudSprites[1], 0x80, 0x58, -1, -1);
+        Hud_RenderSprite(sCardHudSprites[1], CARD_HUD_X, CARD_HUD_Y, -1, -1);
 }
 
 /* dMgCardObj_c::SetHome -- aim the card at home slot n (the row pitch is
@@ -1414,7 +1446,7 @@ void dMgCardObj_c::FlyOff() {
     mHome.x = -FX32_CONST(40);
     mHome.y = mPos.y;
     int t = mPos.x;
-    s32 ip = 0x80000 - t;
+    s32 ip = FX32_CONST(128) - t;
     mFlyDelay = ip / 0x10000;
     mStep.x = FX32_CONST(16);
     mStep.y = 0;
@@ -1427,7 +1459,7 @@ void dMgCardObj_c::FlyOff() {
  * carries the full set of its own slots. */
 s32 dMgDilarCardObj_c::GetOffscreenY()
 {
-    return -0x60000;
+    return -FX32_CONST(96);
 }
 
 /* dMgDilarCardObj_c::Update -- vtable slot 1, the dealer's card motion.
@@ -1513,7 +1545,7 @@ void dMgDilarCardObj_c::Render()
   int k;
   if(mState==CARD_IDLE) return;
   k = sCardFaceSprites[(mValue + 1) * 5 + (mLift >> 12)];
-  Hud_RenderSprite(sCardObjSprites[k], (mPos.x >> 12) + 24, (mPos.y >> 12) + 24, -1, -1);
+  Hud_RenderSprite(sCardObjSprites[k], (mPos.x >> 12) + CARD_SPRITE_CENTER, (mPos.y >> 12) + CARD_SPRITE_CENTER, -1, -1);
 }
 
 /* -------------------------------------------------------------------------- */

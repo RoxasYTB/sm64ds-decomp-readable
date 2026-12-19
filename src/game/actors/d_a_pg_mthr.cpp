@@ -42,6 +42,19 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_MTHR_NUM_ANIM_FILES 2
+#define PG_MTHR_NUM_TEX_PAT_FILES 2
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_MTHR_STATE_TALK_ENTER_TALK_TIMER_FRAMES 60
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define PG_MTHR_SLOT_PARAM_MASK 0xf
+
+/* Opacity (0..31) of the drop shadow. */
+#define PG_MTHR_SHADOW_ALPHA 15
+
 /* sPgMthrStates indices: the state ChangeState installs. */
 #define STATE_STAND 0
 #define STATE_TALK 1
@@ -102,9 +115,9 @@ int daPgMthr_c::InitResources()
 {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gPgMthrPenguinModelFile);
     mAnmModel.SetFile(m, 1, 1);
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPgMthrAnimFiles[i]);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++) {
         SharedFilePtr *t = sPgMthrTexPatFiles[i];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gPgMthrPenguinModelFile.filePtr, *(BTP_File *)t->filePtr);
@@ -165,9 +178,9 @@ void daPgMthr_c::OnPendingDestroy()
 int daPgMthr_c::CleanupResources()
 {
     gPgMthrPenguinModelFile.Release();
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
         sPgMthrAnimFiles[i]->Release();
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++)
         sPgMthrTexPatFiles[i]->Release();
     return 1;
 }
@@ -229,7 +242,7 @@ int daPgMthr_c::StateTalkEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mTalkStep = 0;
-    mTalkTimer = 60;
+    mTalkTimer = PG_MTHR_STATE_TALK_ENTER_TALK_TIMER_FRAMES;
     mCurrentStateId = STATE_TALK;
     return 1;
 }
@@ -268,7 +281,7 @@ int daPgMthr_c::StateTalkUpdate() {
                 unsigned starParam;
                 unsigned char slot;
                 mGaveStar = 1;
-                slot = (unsigned char)(param1 & 0xf);
+                slot = (unsigned char)(param1 & PG_MTHR_SLOT_PARAM_MASK);
                 starParam = slot | 0x40;
                 dActor_c::Spawn(ACTOR_POWER_STAR, starParam, mPos, 0, mAreaId, -1);
             }
@@ -327,7 +340,7 @@ void daPgMthr_c::UpdateModelAndShadow() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), PG_MTHR_SHADOW_ALPHA);
     if (mLookAngX != 0 || mLookAngY != 0) {
         Matrix4x3 *bone = &mAnmModel.data.transforms[LOOK_BONE];
         gScratchMtx = *bone;
@@ -401,7 +414,7 @@ void daPgMthr_c::TurnHeadToward(char *b) {
     dist = Vec3_HorzDist(&mPos, &who->mPos);
     horzAngle = Vec3_HorzAngle(&mPos, &who->mPos);
 
-    if (dist < LOOK_RANGE && AngleDiff(horzAngle, mAngle.y) < 0x1400) {
+    if (dist < LOOK_RANGE && AngleDiff(horzAngle, mAngle.y) < DEG(28.125)) {
         tz = who->mPos.z;
         ty = who->mPos.y + FX32_CONST(1600);
         tx = who->mPos.x;

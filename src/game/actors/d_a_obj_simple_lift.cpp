@@ -59,6 +59,12 @@ enum daObjSimpleLift_c_AssetId {
 
 #include "daObjSimpleLift_c.h"
 #include "decl_common.h"
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SIMPLE_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES 15
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_SIMPLE_LIFT_CLSN_SCALE 0x199
 extern const u16 sSimpleLiftMoveTimers[8] = {
     69, 80, 78, 80, 60, 150, 50, 0,
 };
@@ -151,8 +157,8 @@ int daObjSimpleLift_c::Behavior() {
     if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
         if (DecIfAbove0_Short(&mMoveTimer) == 0) {
             mMoveTimer = sSimpleLiftMoveTimers[mVariant];
-            mPrevAngle.y += 0x8000;
-            mPauseTimer = 15;
+            mPrevAngle.y += DEG(180);
+            mPauseTimer = OBJ_SIMPLE_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
         } else {
             UpdatePos(0);
         }
@@ -208,10 +214,10 @@ int daObjSimpleLift_c::InitResources() {
     int v = mVariant;
     if (v == 6) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sSimpleLiftAssets[v].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleLiftAssets[v].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleLiftAssets[v].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_SIMPLE_LIFT_CLSN_SCALE, mAngle.y, *sSimpleLiftAssets[v].clps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;

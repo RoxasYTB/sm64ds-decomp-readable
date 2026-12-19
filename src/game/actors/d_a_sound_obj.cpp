@@ -148,7 +148,7 @@ int daSoundObj_c::InitResources()
             break;
         if (actor != this) {
             actor->MarkForDestruction();
-            Sound::PlaySub(current, 127, 0, FX32_CONST(127), 0);
+            Sound::PlaySub(current, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
 
@@ -164,7 +164,7 @@ int daSoundObj_c::Behavior()
     if (done != 0 || mSoundID != gSubSoundID || (mCounter > 10 && gSubVolume <= 127)) {
         MarkForDestruction();
         if (gSubSoundID != NCS_BGM_CLEAR) {
-            Sound::PlaySub(gSubSoundID, 127, 0, FX32_CONST(127), 0);
+            Sound::PlaySub(gSubSoundID, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
     if (param1 != 6) {

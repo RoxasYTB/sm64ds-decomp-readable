@@ -80,8 +80,8 @@ int daWater_Hakidasi_c::State0() {
             delta.x = 0;
             delta.y = 0;
             delta.z = 0;
-            Matrix4x3_FromRotationY(&gScratchMtx, (s16)(HorzAngleToCPlayer() + 0x8000));
-            Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -0x4000);
+            Matrix4x3_FromRotationY(&gScratchMtx, (s16)(HorzAngleToCPlayer() + DEG(180)));
+            Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -DEG(90));
             MTX_MultVec43(&vec, &gScratchMtx, &delta);
             playerPos = &player->mPos;
             vec.x = playerPos->x;

@@ -20,6 +20,17 @@ enum d_s_mg_memory_AssetId {
     ASSET_D_2D_MG_CARD_I_NCG_BIN = 0x00b9
 };
 
+#define MEMORY_PLAYER_REST_X     12  /* a player's rest x is 12 + 16 * player (pixels) */
+#define MEMORY_PLAYER_REST_STEP  16
+#define MEMORY_PLAYER_REST_Y     44  /* the rest y is -44 */
+#define MEMORY_ARRIVE_RADIUS     3   /* a player this close to its rest spot stops */
+#define MEMORY_CARD_ARRIVE_RADIUS 6  /* same for a flying card */
+#define MEMORY_CARD_TOUCH_HALF_W 0x10
+#define MEMORY_CARD_TOUCH_HALF_H 0x16
+#define MEMORY_MAX_MISSES        3
+#define MEMORY_COINS_PER_LIFE    6   /* payout per miss left */
+#define MEMORY_FLIP_ALL_FRAMES   32
+
 #include "dScMgMemory_c.h"
 #include "nitro/hw/registers.h"
 #include "common.h"
@@ -149,15 +160,15 @@ void dScMgMemory_c::HideCursor() {
 void dScMgMemory_c::PlayerWait(int /* player */) {}
 
 void dScMgMemory_c::PlayerMove(int player) {
-    int targetX = player * 16 + 12;
+    int targetX = player * MEMORY_PLAYER_REST_STEP + MEMORY_PLAYER_REST_X;
     int dx, dy;
 
     dx = targetX - (mPlayers[player].x >> 12);
-    dy = -44 - (mPlayers[player].y >> 12);
+    dy = -MEMORY_PLAYER_REST_Y - (mPlayers[player].y >> 12);
 
     mPlayers[player].angle = cstd::atan2(dy, dx);
 
-    mPlayers[player].speed += 0x200;
+    mPlayers[player].speed += FX32_CONST(0.125);
 
     {
         fx16 c = FX_CosIdx((u16)mPlayers[player].angle >> 4);
@@ -169,15 +180,15 @@ void dScMgMemory_c::PlayerMove(int player) {
     }
 
     dx = targetX - (mPlayers[player].x >> 12);
-    dy = -44 - (mPlayers[player].y >> 12);
+    dy = -MEMORY_PLAYER_REST_Y - (mPlayers[player].y >> 12);
 
-    if (dx < -3)
+    if (dx < -MEMORY_ARRIVE_RADIUS)
         return;
-    if (dx > 3)
+    if (dx > MEMORY_ARRIVE_RADIUS)
         return;
-    if (dy < -3)
+    if (dy < -MEMORY_ARRIVE_RADIUS)
         return;
-    if (dy > 3)
+    if (dy > MEMORY_ARRIVE_RADIUS)
         return;
 
     mPlayers[player].x = targetX << 12;
@@ -197,7 +208,7 @@ void dScMgMemory_c::PlayerDrop(int player) {
     mPlayers[player].y = FX32_CONST(12);
     mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
-    mPlayers[player].speed = 0xc00;
+    mPlayers[player].speed = FX32_CONST(0.75);
 }
 
 void dScMgMemory_c::InitPlayers() {
@@ -243,7 +254,7 @@ void dScMgMemory_c::CheckFinished() {
            / score / left / misses (s32 or u8) local, `int *credits =
            &mCredits`, `*&mCredits` and `*(int *)(char *)&mCredits`; only the
            inline call moves the load. */
-        Mg_SaveRecordPair(*WordAt((char *)&mCredits) + (3 - mMisses) * 6, mHudScore + 1);
+        Mg_SaveRecordPair(*WordAt((char *)&mCredits) + (MEMORY_MAX_MISSES - mMisses) * MEMORY_COINS_PER_LIFE, mHudScore + 1);
     }
     if (mMisses >= mMaxMisses) {
         mResultTimer = 64;
@@ -425,16 +436,16 @@ void dScMgMemory_c::CardSelect(int card) {
     }
     touchDeltaX = gTouchInfo[playerSlot].x - (mCards[card].x >> 12);
     touchDeltaY = gTouchInfo[playerSlot].y - (mCards[card].y >> 12);
-    if (touchDeltaX < (-0x10)) {
+    if (touchDeltaX < (-MEMORY_CARD_TOUCH_HALF_W)) {
         return;
     }
-    if (touchDeltaX > 0x10) {
+    if (touchDeltaX > MEMORY_CARD_TOUCH_HALF_W) {
         return;
     }
-    if (touchDeltaY < (-0x16)) {
+    if (touchDeltaY < (-MEMORY_CARD_TOUCH_HALF_H)) {
         return;
     }
-    if (touchDeltaY > 0x16) {
+    if (touchDeltaY > MEMORY_CARD_TOUCH_HALF_H) {
         return;
     }
     mSelectedValues[selectionIndex] = mCards[card].value;
@@ -471,13 +482,13 @@ void dScMgMemory_c::CardMove(int card) {
         mCards[card].y += FX_MUL(s, mCards[card].speed);
     }
 
-    if (dx < -6)
+    if (dx < -MEMORY_CARD_ARRIVE_RADIUS)
         return;
-    if (dx > 6)
+    if (dx > MEMORY_CARD_ARRIVE_RADIUS)
         return;
-    if (dy < -6)
+    if (dy < -MEMORY_CARD_ARRIVE_RADIUS)
         return;
-    if (dy > 6)
+    if (dy > MEMORY_CARD_ARRIVE_RADIUS)
         return;
 
     mCards[card].x = targetX << 12;
@@ -570,7 +581,7 @@ void dScMgMemory_c::ResultTurnCards() {
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
     mSubstate = RESULT_FINISH;
     ShowCursor();
-    mCardTimer = 32;
+    mCardTimer = MEMORY_FLIP_ALL_FRAMES;
 }
 
 void dScMgMemory_c::ResultReward() {
@@ -580,7 +591,7 @@ void dScMgMemory_c::ResultReward() {
             return;
         if (mPairsFound < mTargetPairs)
             return;
-        MgCoins_StartPayout(6 * (3 - mMisses));
+        MgCoins_StartPayout(MEMORY_COINS_PER_LIFE * (MEMORY_MAX_MISSES - mMisses));
         return;
     }
     if (gMgCoinsStatus == 1) {

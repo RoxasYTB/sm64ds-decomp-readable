@@ -44,7 +44,7 @@ int daObjWanwanShutter_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gBWanShutterCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sWanwanShutterClpsBlock);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sWanwanShutterClpsBlock);
     }
     return 1;
 }

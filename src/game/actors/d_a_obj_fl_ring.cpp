@@ -47,6 +47,12 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES 150
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_FL_RING_CLSN_SCALE 0x199
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -114,14 +120,14 @@ s32 daObjFl_Ring_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *k = dBgW_Kc::LoadFile(*sFlRingFiles.mClsnFile);
-    mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, *sFlRingFiles.mClps);
+    mMeshCollider.SetFile(k, mClsnMat, OBJ_FL_RING_CLSN_SCALE, mAngle.y, *sFlRingFiles.mClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)StoodOnCallback);
 
     /* The ring's own Z channel carries its spin rate, not an angle: it rests
        at -0x100 per frame unless the map row gave it one. */
-    mPrevAngle.z = -0x100;
+    mPrevAngle.z = -DEG(1.40625);
     if (mAngle.z != 0)
         mPrevAngle.z = mAngle.z;
     return 1;
@@ -138,7 +144,7 @@ s32 daObjFl_Ring_c::Behavior() {
             break;
         if (ApproachAngle(&mPrevAngle.z, 0, 0xf, 0x30, 2) != 0)
             break;
-        mCooldown = 150;
+        mCooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
         mState = 1;
         Sound::PlayBank3(NCS_SE_SCT_VOLCANO, mCamSpacePos);
         break;
@@ -146,9 +152,9 @@ s32 daObjFl_Ring_c::Behavior() {
     case 1:
         /* Stopped: spawn while the cooldown runs, then spin back up. */
         if (DecIfAbove0_Short(&mCooldown) == 0) {
-            if (ApproachAngle(&mPrevAngle.z, -0x100, 0xf, 0x30, 2) != 0)
+            if (ApproachAngle(&mPrevAngle.z, -DEG(1.40625), 0xf, 0x30, 2) != 0)
                 break;
-            mCooldown = 150;
+            mCooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
             mState = 0;
             break;
         }

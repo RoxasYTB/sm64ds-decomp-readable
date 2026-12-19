@@ -559,7 +559,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
             if (v >= 0x14000)
                 mHorzSpeed = v + 0xa000;
             else
-                mHorzSpeed = FX_MUL(v, 0x800) + 0x14000;
+                mHorzSpeed = FX_MUL(v, 0x800) + FX32_CONST(20.0);
             mHorzSpeed = FX_MUL(mHorzSpeed, 0x14cc);
             mSpeed.y = FX32_CONST(12);
             mEatingPlayer = 0;

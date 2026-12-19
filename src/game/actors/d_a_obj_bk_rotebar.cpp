@@ -29,6 +29,13 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BK_ROTEBAR_INIT_RESOURCES_PAUSE_TIMER_FRAMES 60
+#define OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES 60
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BK_ROTEBAR_CLSN_SCALE 0x199
+
 struct KCL_File;
 struct CLPS_Block;
 
@@ -46,21 +53,21 @@ s32 daObjBk_Rotebar_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gBkRotebarCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjBkRotebarClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_BK_ROTEBAR_CLSN_SCALE, mAngle.y, sObjBkRotebarClps);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
-    mPauseTimer = 60;
+    mPauseTimer = OBJ_BK_ROTEBAR_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
     return 1;
 }
 
 s32 daObjBk_Rotebar_c::Behavior() {
     if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
-        mPrevAngle.y += 0x100;
+        mPrevAngle.y += DEG(1.40625);
         mAngle.y = mPrevAngle.y;
         mTurnSound = Sound::PlayLong(mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
         if ((mPrevAngle.y & 0x7fff) == 0)
-            mPauseTimer = 60;
+            mPauseTimer = OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES;
     }
 
     UpdateModelPosAndRotY();

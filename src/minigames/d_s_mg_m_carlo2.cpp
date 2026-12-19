@@ -11,6 +11,13 @@
  *     symbols.txt.
  */
 
+#define MCARLO2_BOARD_COLS   5
+#define MCARLO2_BOARD_CARDS  20 /* the board is 5 columns x 4 rows */
+#define MCARLO2_DECK_CARDS   40
+#define MCARLO2_CARD_STEP_X  32 /* column spacing of the board, in pixels */
+#define MCARLO2_BOARD_LEFT   0x30
+#define MCARLO2_ROW_STEP_Y   0x30
+
 #include "dScMgMCarlo2_c.h"
 #include "nitro/hw/registers.h"
 #include "dScMgCard_c.h"
@@ -309,7 +316,7 @@ s32 dScMgMCarlo2_c::Render()
         DrawBlinkSprite(0xe0, 0xa0);
 
     lifted = sMCarlo2CardsTail;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < MCARLO2_BOARD_CARDS; i++) {
         if (lifted == 0)
             break;
         if (lifted->mStep.y > 0)
@@ -318,7 +325,7 @@ s32 dScMgMCarlo2_c::Render()
     }
 
     flat = sMCarlo2CardsTail;
-    for (j = 0; j < 20; j++) {
+    for (j = 0; j < MCARLO2_BOARD_CARDS; j++) {
         if (flat == 0)
             break;
         if (flat->mStep.y == 0)
@@ -342,7 +349,7 @@ void dMgMCarlo2CardObj_c::Init(int slot){
     if (slot >= MC2_BOARD_SLOTS) {
         mDealDelay = 1;
     } else {
-        mDealDelay = (((slot % 5) << 1) + 1);
+        mDealDelay = (((slot % MCARLO2_BOARD_COLS) << 1) + 1);
     }
     mLift = 0;
     if (slot == MC2_LAST_SLOT)
@@ -378,8 +385,8 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
         sMCarlo2CardsMoving++;
     }
 
-    mTarget.x = ((slot % 5) * 32 + 0x30) << 12;
-    mTarget.y = ((slot / 5) * 0x30) << 12;
+    mTarget.x = ((slot % MCARLO2_BOARD_COLS) * MCARLO2_CARD_STEP_X + MCARLO2_BOARD_LEFT) << 12;
+    mTarget.y = ((slot / MCARLO2_BOARD_COLS) * MCARLO2_ROW_STEP_Y) << 12;
     mSlot = slot;
 
     delta.SetDiff(&mTarget, &mPos);
@@ -394,7 +401,7 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
 }
 
 void dMgMCarlo2CardObj_c::FlipAway(int order) {
-    mDealDelay = ((4 - order % 5) * 2);
+    mDealDelay = ((MCARLO2_BOARD_COLS - 1 - order % MCARLO2_BOARD_COLS) * 2);
     mState = MC2_CARD_LEAVING;
 }
 
@@ -404,8 +411,8 @@ int dMgMCarlo2CardObj_c::IsPairWith(dMgMCarlo2CardObj_c *other)
     if (other->mFace == mFace) {
         theirs = other->mSlot;
         mine = mSlot;
-        dx = mine % 5 - theirs % 5;
-        dy = mine / 5 - theirs / 5;
+        dx = mine % MCARLO2_BOARD_COLS - theirs % MCARLO2_BOARD_COLS;
+        dy = mine / MCARLO2_BOARD_COLS - theirs / MCARLO2_BOARD_COLS;
         if (dx < 0)
             dx = -dx;
         if (dx < 2) {
@@ -544,7 +551,7 @@ void dScMgMCarlo2_c::SetupBoard(dMgMCarlo2CardObj_c* base)
                 p->Init(j);
                 p = p + 1;
                 j = j + 1;
-            } while (j < 40);
+            } while (j < MCARLO2_DECK_CARDS);
         }
         sMCarlo2CardTail = 0;
         sMCarlo2Cards = base;
@@ -553,8 +560,8 @@ void dScMgMCarlo2_c::SetupBoard(dMgMCarlo2CardObj_c* base)
         sMCarlo2SecondPick = 0;
         sMCarlo2BoardDelay[0] = 0;
         sMCarlo2CardsMoving = 0;
-        sMCarlo2CardsWanted = 0x28;
-        sMCarlo2DeckSize = 0x28;
+        sMCarlo2CardsWanted = MCARLO2_DECK_CARDS;
+        sMCarlo2DeckSize = MCARLO2_DECK_CARDS;
         sMCarlo2BoardStep = 0;
         sMCarlo2Score = 0;
         sMCarlo2DealProgress = 0;
@@ -577,7 +584,7 @@ void dScMgMCarlo2_c::SetupBoard(dMgMCarlo2CardObj_c* base)
                     sMCarlo2CardTail = t;
                 h = h + 1;
                 i++;
-            } while (i < 39);
+            } while (i < MCARLO2_DECK_CARDS - 1);
         }
     } while (HasRemovablePair() == 0);
 }
@@ -586,9 +593,9 @@ int dScMgMCarlo2_c::HasRemovablePair()
 {
     dMgMCarlo2CardObj_c *p, *q;
     p = sMCarlo2Cards;
-    while (p != 0 && p->mSlot < 20) {
+    while (p != 0 && p->mSlot < MCARLO2_BOARD_CARDS) {
         q = p->mNext;
-        while (q != 0 && q->mSlot < 20) {
+        while (q != 0 && q->mSlot < MCARLO2_BOARD_CARDS) {
             if (p->IsPairWith(q) != 0) return 1;
             q = q->mNext;
         }

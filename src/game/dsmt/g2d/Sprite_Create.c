@@ -30,7 +30,7 @@ Ov007Sprite *Sprite_Create(int count) {
 
         sprite->worldHeight = 0;
         sprite->worldWidth = sprite->worldHeight;
-        sprite->scaleY = 0x1000;
+        sprite->scaleY = FX32_CONST(1.0);
         sprite->scaleX = sprite->scaleY;
         sprite->rotZ = 0;
         sprite->rotY = sprite->rotZ;
@@ -42,11 +42,11 @@ Ov007Sprite *Sprite_Create(int count) {
         }
     }
 
-    sprite->cornerColors[3] = 0x7fff;
+    sprite->cornerColors[3] = GX_RGB(31, 31, 31);
     sprite->cornerColors[2] = sprite->cornerColors[3];
     sprite->cornerColors[1] = sprite->cornerColors[2];
     sprite->cornerColors[0] = sprite->cornerColors[1];
-    sprite->color = 0x7fff;
+    sprite->color = GX_RGB(31, 31, 31);
     sprite->polygonId = 0x23;
     sprite->alpha = 0x1f000;
     sprite->texRepeat = 3;
@@ -55,7 +55,7 @@ Ov007Sprite *Sprite_Create(int count) {
     sprite->texT = 0;
     sprite->texS = sprite->texT;
     sprite->polygonAttr = 0;
-    sprite->shadowScaleY = 0x1000;
+    sprite->shadowScaleY = FX32_CONST(1.0);
     sprite->shadowScaleX = sprite->shadowScaleY;
     sprite->shadowAlphaDrop = 25;
     sprite->shadowPolygonId = 0x24;

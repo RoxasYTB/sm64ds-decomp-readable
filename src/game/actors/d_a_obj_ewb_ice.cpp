@@ -355,7 +355,7 @@ int daObjEwbIce_c::InitResources() {
     {
         u8 variant = mVariant;
         kcl = dBgW_Kc::LoadFile(*((EwbIceFileSlot *)sEwbIceCollisionColumn)[variant].file);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y,
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y,
                               *(((EwbIceClpsSlot *)sEwbIceClpsColumn)[variant].clps));
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);

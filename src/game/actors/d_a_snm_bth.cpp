@@ -13,6 +13,15 @@
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SNM_BTH_TRY_SPAWN_TIMER_FRAMES 22
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define SNM_BTH_MSG_BEHAVIOR 0xbb
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SNM_BTH_POS_SHIFT 3
 #pragma defer_codegen off
 
 #include "daSnmBth_c.h"
@@ -168,17 +177,17 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
         return 0;
     mPos = sSnowmanBreathOrigin;
     angle = Vec3_HorzAngle(&mPos, &player.mPos);
-    if (angle > 0x2af8)
-        angle = 0x2af8;
-    if (angle < 0x9de)
-        angle = 0x9de;
+    if (angle > DEG(60.425))
+        angle = DEG(60.425);
+    if (angle < DEG(13.876))
+        angle = DEG(13.876);
     {
         s32 random = RandomIntInternal(&gActorRng.value);
-        mAngleX = 0xc1c;
-        mAngleY = (s16)(angle + ((random & 0x1fff) - 0x1000));
+        mAngleX = DEG(17.03);
+        mAngleY = (s16)(angle + ((random & 0x1fff) - DEG(22.5)));
     }
     mAngleZ = 0;
-    mTimer = 22;
+    mTimer = SNM_BTH_TRY_SPAWN_TIMER_FRAMES;
     return 1;
 }
 
@@ -195,7 +204,7 @@ int daSnmBth_c::IsPlayerInRange()
     mTalkPlayer = player;
 
     Vector3 playerPos;
-    Vec3_Asr(&playerPos, &player->mPos, 3);
+    Vec3_Asr(&playerPos, &player->mPos, SNM_BTH_POS_SHIFT);
     gScratchMtx = mInvModelMat;
 
     Vector3 localPos;
@@ -270,7 +279,7 @@ int daSnmBth_c::Behavior()
             pos.y = mPos.y;
             pos.z = mPos.z;
             pos.y = pos.y + FX32_CONST(300);
-            if (mTalkPlayer->ShowMessage(*this, 0xbb, &pos, 0, 0) == 0) {
+            if (mTalkPlayer->ShowMessage(*this, SNM_BTH_MSG_BEHAVIOR, &pos, 0, 0) == 0) {
                 break;
             }
             mTalkState++;
@@ -320,7 +329,7 @@ int daSnmBth_c::InitResources()
     mPos.z = 0x46988e;
     mAngle.y = 0x5d30;
     Vector3 pos;
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, SNM_BTH_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     MTX_Inverse43(&gScratchMtx, &gScratchMtx);

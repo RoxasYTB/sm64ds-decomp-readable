@@ -30,6 +30,16 @@ enum daDonketu_c_AssetId {
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_COIN 288
 
+#define DONKETU_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define DONKETU_KILL_WITH_COINS 2 /* its result that makes it drop a coin */
+#define DONKETU_ROT_JITTER_MASK 0x3ff
+#define DONKETU_COIN_SPAWN_PARAM 2 /* spawnParam */
+#define DONKETU_TURN_FRAMES 10
+#define DONKETU_TURN_STEP 0x700
+#define DONKETU_RUN_FRAMES 44
+#define DONKETU_STEP_FRAME_1 4 /* animation frames that play the step sound */
+#define DONKETU_STEP_FRAME_2 7
+
 /* The Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sDonketuFileTable;
 
@@ -50,18 +60,18 @@ int daDonketu_c::InitResources() {
  * plus a 10-bit roll, and launches upward.
  */
 int daDonketu_c::Behavior() {
-    int outcome = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3);
+    int outcome = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, DONKETU_KILL_MODE);
     if (outcome != 0) {
-        if (outcome == 2) {
+        if (outcome == DONKETU_KILL_WITH_COINS) {
             Vector3 pos(mPos.x, mPos.y + FX32_CONST(310), mPos.z);
             u32 roll = RandomIntInternal(&gActorRng.value);
-            int yrot = mPrevAngle.y + 0x8000 + ((roll >> 8) & 0x3ff);
+            int yrot = mPrevAngle.y + DEG(180) + ((roll >> 8) & DONKETU_ROT_JITTER_MASK);
             Vector3_16 rot;
             rot.x = 0;
             rot.z = 0;
             rot.y = yrot;
 
-            dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 2, pos, &rot, mAreaId, -1);
+            dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, DONKETU_COIN_SPAWN_PARAM, pos, &rot, mAreaId, -1);
             if (coin) {
                 coin->mHorzSpeed = FX32_CONST(10);
                 coin->mSpeed.x = 0;
@@ -93,11 +103,11 @@ void daDonketu_c::UpdateDeathState() {
     pos.z = pz;
     u32 roll = RandomIntInternal(&gActorRng.value);
     Vector3_16 rot;
-    s16 ang = (mPrevAngle.y + 0x8000 + ((roll >> 8) & 0x3ff));
+    s16 ang = (mPrevAngle.y + DEG(180) + ((roll >> 8) & DONKETU_ROT_JITTER_MASK));
     rot.x = 0;
     rot.z = 0;
     rot.y = ang;
-    dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 2, pos, &rot, mAreaId, -1);
+    dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, DONKETU_COIN_SPAWN_PARAM, pos, &rot, mAreaId, -1);
     if (coin) {
         coin->mHorzSpeed = FX32_CONST(10);
         coin->mSpeed.x = 0;
@@ -117,23 +127,23 @@ void daDonketu_c::UpdateDeathState() {
  * and a shorter cycle. The ROM uses r0 as a scratch register in both arms, which
  * mwcc only does when nothing is returned, so the slot is void. */
 void daDonketu_c::UpdateRunState() {
-    if (mStateTimer < 10) {
+    if (mStateTimer < DONKETU_TURN_FRAMES) {
         mHorzSpeed = 0;
-        if (TurnTowardPlayer(0x700))
+        if (TurnTowardPlayer(DONKETU_TURN_STEP))
             return;
-        if (mStateTimer == 9)
+        if (mStateTimer == DONKETU_TURN_FRAMES - 1)
             mStateTimer = 0;
     } else {
         mHorzSpeed = FX32_CONST(15);
-        if (mStateTimer > 44)
+        if (mStateTimer > DONKETU_RUN_FRAMES)
             mStateTimer = 0;
     }
 }
 
 /* Frames 4 and 7 of the walk cycle are the two footfalls. */
 void daDonketu_c::PlayStepSound() {
-    if (mAnmModel.WillHitFrame(4) == 0) {
-        if (mAnmModel.WillHitFrame(7) == 0)
+    if (mAnmModel.WillHitFrame(DONKETU_STEP_FRAME_1) == 0) {
+        if (mAnmModel.WillHitFrame(DONKETU_STEP_FRAME_2) == 0)
             return;
     }
     PlayBank3SoundAt(NCS_SE_SCT_DON_WALK, &mCamSpacePos);

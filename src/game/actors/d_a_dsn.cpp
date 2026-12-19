@@ -45,6 +45,10 @@ enum daDsn_c_AssetId {
 #include "ParticleIds.h"
 #include "dsn_state_ids.h"
 
+#define DSN_HOLD_RISE 10
+#define DSN_HOLD_SLAM 5
+#define DSN_TRIGGER_WAIT 0x5a
+
 extern ModelFile gDosuneModelFile;
 extern ClsnFile gDosuneCollisionFile;
 extern TexSeqFile gDosuneTextureSequenceFile;
@@ -126,7 +130,7 @@ int daDsn_c::Behavior() {
             mTextureSequence.currFrame = (((unsigned)frame - 1) << 16) >> 4;
             frame = (unsigned short)(mTextureSequence.currFrame >> 12);
             if (frame == 0)
-                mHoldTimer = 10;
+                mHoldTimer = DSN_HOLD_RISE;
         } else {
             if (mHoldTimer != 0)
                 mHoldTimer--;
@@ -150,7 +154,7 @@ int daDsn_c::Behavior() {
                 else
                     StateSlam();
             } else {
-                mHoldTimer = 5;
+                mHoldTimer = DSN_HOLD_SLAM;
             }
         }
         break;
@@ -158,7 +162,7 @@ int daDsn_c::Behavior() {
         StateRest();
         if (mState == DSN_STATE_RECOVER) {
             if (mTriggered != 0) {
-                mTimer = 0x5a;
+                mTimer = DSN_TRIGGER_WAIT;
                 mTriggered = 0;
             }
         }
@@ -166,7 +170,7 @@ int daDsn_c::Behavior() {
     case DSN_STATE_RECOVER:
         if (mTriggered != 0) {
             mTriggered = 0;
-            mTimer = 0x5a;
+            mTimer = DSN_TRIGGER_WAIT;
         }
         StateRecover();
         break;
@@ -201,7 +205,7 @@ void daDsn_c::OnHitByMegaChar(daPly_c &player) {
 
 /* Vtable slot 29. Constant aim height, 206.0 in 20.12. */
 int daDsn_c::OnAimedAtWithEgg() {
-    return 0xce000;
+    return FX32_CONST(206);
 }
 
 /* Source order is construction order: model file 0x2f4, collision file 0x2f6,

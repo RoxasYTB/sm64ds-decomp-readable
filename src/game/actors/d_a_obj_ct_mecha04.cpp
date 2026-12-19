@@ -42,6 +42,12 @@ enum daObjCtMecha04_c_AssetId {
 #include "Sound.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_MECHA04_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA04_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -152,7 +158,7 @@ int daObjCtMecha04_c::InitResources() {
 
     variant = mVariant;
     collisionFile = dBgW_Kc::LoadFile(*sCtMecha04CollisionColumn[variant][0]);
-    mMeshCollider.SetFile((KCL_File *)collisionFile, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)collisionFile, mClsnMat, OBJ_CT_MECHA04_CLSN_SCALE, mAngle.y,
                           *sCtMecha04ClpsColumn[variant][0]);
 
     mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
@@ -197,9 +203,9 @@ int daObjCtMecha04_c::Behavior() {
                     /* New direction, held for 0xa + 0x14 * (0..6) ticks. */
                     mDirectionTimer = (s16)(((int)randomValue % 7) * 20 + 10);
                     if (randomValue >= 0x7fff) {
-                        mTargetBeltSpeed = 0x1000;
+                        mTargetBeltSpeed = FX32_CONST(1.0);
                     } else {
-                        mTargetBeltSpeed = -0x1000;
+                        mTargetBeltSpeed = -FX32_CONST(1.0);
                     }
                 }
             } else {
@@ -247,11 +253,11 @@ void daObjCtMecha04_c::UpdateShadow() {
     mShadowMat.t.z = mPos.z >> 3;
 
     if (IsLargeBelt(this)) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), OBJ_CT_MECHA04_SHADOW_ALPHA);
         return;
     }
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), OBJ_CT_MECHA04_SHADOW_ALPHA);
 }
 
 /* No separate body lives here. The inline virtual destructor in the directly

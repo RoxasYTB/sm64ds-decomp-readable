@@ -25,6 +25,11 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #include "SaveBlock.h"
 #include "nitro/fx/fx_cp.h"
 
+#define OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_WL_POLELIFT_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -48,7 +53,7 @@ s32 daObjWlPolelift_c::InitResources() {
         return 0;
 
     shadow.InitCuboid();
-    path.FromID(param1 & 0xff);
+    path.FromID(param1 & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
     numNodes = path.NumNodes();
     moveSpeed = 1;
 
@@ -177,7 +182,7 @@ void daObjWlPolelift_c::UpdateModelTransform() {
 void daObjWlPolelift_c::UpdateShadow() {
     dropShadowMtx = model.mat4x3;
     dropShadowMtx.t.y = groundY >> 3;
-    DropShadowScaleXYZ(shadow, dropShadowMtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), 0xf);
+    DropShadowScaleXYZ(shadow, dropShadowMtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), OBJ_WL_POLELIFT_SHADOW_ALPHA);
 }
 
 /* _ZN17daObjWlPolelift_cD1Ev and _ZN17daObjWlPolelift_cD0Ev are NOT written

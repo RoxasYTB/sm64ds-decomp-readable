@@ -92,7 +92,7 @@ int daObjWc_Obj03_c::Behavior()
     if (mWaterID == 0) return 1;
     CheckClsnWithPlayer();
     if (mActive != 0) {
-        mAngle.y += 0x400;
+        mAngle.y += DEG(5.625);
         daObjWc_Mizu_c *water = (daObjWc_Mizu_c *)dActor_c::FindWithID(mWaterID);
         if (water != 0) {
             if (mPos.y == water->mPos.y) {

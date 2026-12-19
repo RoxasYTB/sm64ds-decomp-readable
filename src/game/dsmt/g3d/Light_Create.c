@@ -15,7 +15,7 @@ Ov007Light *Light_Create(int id) {
         VecFx32 zero = {0, 0, 0};
         light->target = zero;
     }
-    light->color = 0x7fff;
+    light->color = GX_RGB(31, 31, 31);
     light->enabled = 1;
     Light_UpdateDirection(light);
     return light;

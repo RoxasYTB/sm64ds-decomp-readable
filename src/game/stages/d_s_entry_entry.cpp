@@ -280,7 +280,7 @@ void EntryMesh::DrawGrid() {
     G3_LoadMtx43(&mtx);
     G3_MtxMode(GX_MTXMODE_POSITION);
     G3_LoadMtx43(&mtx);
-    G3_LightVector(GX_LIGHTID_3, 0, 0, -0x1000);
+    G3_LightVector(GX_LIGHTID_3, 0, 0, -FX16_CONST(1.0));
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     SendMaterial();
 

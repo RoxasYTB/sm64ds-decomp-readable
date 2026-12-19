@@ -73,7 +73,7 @@ int daObjKi_Fune_c::InitResources() {
     SharedFilePtr *collisionFile = sKiFuneCollisionFiles[idx];
     KCL_File *collision = dBgW_Kc::LoadFile(*collisionFile);
     CLPS_Block *clps = (CLPS_Block *)clpsBlocks[idx];
-    mMeshCollider.SetFile(collision, mClsnMat, 0x1000, mAngle.y, *clps);
+    mMeshCollider.SetFile(collision, mClsnMat, FX32_CONST(1.0), mAngle.y, *clps);
     if (mModelIndex == 0) {
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
@@ -95,7 +95,7 @@ int daObjKi_Fune_c::Behavior() {
     }
     mMeshCollider.SetClipRadius(FX32_CONST(8192));
     if (mModelIndex == 0) {
-        mBobAngle += 0xda;
+        mBobAngle += DEG(1.198);
         mAngle.x = (s16)((FX_SinIdx((u16)mBobAngle >> 4) << 10) >> 12);
         if (DistToCPlayer() < FX32_CONST(3000)) {
             mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRIDGESLOPE, mCamSpacePos, 0);

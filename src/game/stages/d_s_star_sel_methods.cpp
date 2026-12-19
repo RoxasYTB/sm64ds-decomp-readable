@@ -450,7 +450,7 @@ s32 dScStarSel_c::Render() {
             Matrix4x3_FromTranslation(&gScratchMtx, x, FX32_CONST(40), 0);
             if (i - 1 == mSelectedPlate) {
                 Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, (gGlobalTimer * 0x300));
-                Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, 0x1400, 0x1400, 0x1400);
+                Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, FX32_CONST(1.25), FX32_CONST(1.25), FX32_CONST(1.25));
             }
             idx = IsStarCollectedInLevel(gNextSublevel, i) == 0;
             plate = &models[idx];
@@ -485,16 +485,16 @@ s32 dScStarSel_c::Render() {
             if (mAnimMode == STAR_SEL_ANIM_FACE) {
                 switch (mFaceAnimStep) {
                 case 0:
-                    mFaceScaleX += 0x400;
-                    if (mFaceScaleX >= 0x1800) {
-                        mFaceScaleX = 0x1800;
+                    mFaceScaleX += FX32_CONST(0.25);
+                    if (mFaceScaleX >= FX32_CONST(1.5)) {
+                        mFaceScaleX = FX32_CONST(1.5);
                         mFaceAnimStep = 1;
                     }
                     break;
                 case 1:
-                    mFaceScaleX -= 0x400;
-                    if (mFaceScaleX <= 0x1000) {
-                        mFaceScaleX = 0x1000;
+                    mFaceScaleX -= FX32_CONST(0.25);
+                    if (mFaceScaleX <= FX32_CONST(1.0)) {
+                        mFaceScaleX = FX32_CONST(1.0);
                         mFaceAnimStep = 2;
                     }
                     break;
@@ -505,22 +505,22 @@ s32 dScStarSel_c::Render() {
                     }
                     break;
                 case 3:
-                    mFaceScaleX += 0x100;
-                    mFaceAngle += 0x1000;
+                    mFaceScaleX += FX32_CONST(0.0625);
+                    mFaceAngle += DEG(22.5);
                     break;
                 }
                 mFaceScaleY = mFaceScaleX;
             } else if (mAnimMode == STAR_SEL_ANIM_CHARACTER) {
                 mIconScaleX =
-                    (0x1000 - FX_CosIdx((u16)(s16)(mPulseAngle - 0x4000) >> 4)) * 10 + 0x1000;
-                mIconScaleY = 0x1000;
-                mPulseAngle = (mPulseAngle + 0x1000) & 0x7fff;
-                if (mPulseAngle == 0x4000) {
+                    (0x1000 - FX_CosIdx((u16)(s16)(mPulseAngle - DEG(90)) >> 4)) * 10 + 0x1000;
+                mIconScaleY = FX32_CONST(1.0);
+                mPulseAngle = (mPulseAngle + DEG(22.5)) & 0x7fff;
+                if (mPulseAngle == DEG(90)) {
                     mAnimFlip ^= 1;
                 }
                 if (mIdleIconScale != 0) {
-                    mIdleIconScale += 0x1000;
-                    if (mIdleIconScale >= 0x10000) {
+                    mIdleIconScale += FX32_CONST(1.0);
+                    if (mIdleIconScale >= FX32_CONST(16.0)) {
                         mIdleIconScale = 0;
                     }
                 }
@@ -634,7 +634,7 @@ s32 dScStarSel_c::Behavior() {
             if (mExitDelay == 0 ||
                 (SublevelToLevel(gNextSublevel) > COURSE_RAINBOW_CRUISE && IsButtonInputValid() != 0)) {
                 StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_BLACK);
-                gSceneColorFader.color = 0x7fff;
+                gSceneColorFader.color = GX_RGB(31, 31, 31);
                 if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
                     gNextStarId = mSelectedPlate + 1;
                 } else {
@@ -944,7 +944,7 @@ s32 dScStarSel_c::InitResources() {
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     ::Initialise3dGraphics(0);
-    G3X_SetClearColor(0x7FFF, 0x1F, 0x7FFF, 0x3F, false);
+    G3X_SetClearColor(GX_RGB(31, 31, 31), 0x1F, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), false);
     GX::DisableAllBanks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
@@ -1220,9 +1220,9 @@ s32 dScStarSel_c::InitResources() {
     mPickedChar = 0xFF;
     mCursorShown = 0;
     mCursorTarget = 0;
-    mFaceScaleX = 0x1000;
-    mFaceScaleY = 0x1000;
-    mIdleIconScale = 0x1000;
+    mFaceScaleX = FX32_CONST(1.0);
+    mFaceScaleY = FX32_CONST(1.0);
+    mIdleIconScale = FX32_CONST(1.0);
     mFaceAngle = 0;
     mAnimMode = 0;
     mFaceAnimStep = 0;

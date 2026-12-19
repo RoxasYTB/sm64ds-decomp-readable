@@ -12,6 +12,77 @@
  * registry). Retail does not store that spelling.
  */
 
+#define MINIGM_SOUND_GROUP      0x27
+#define MINIGM_SOUND_BANK       5
+#define MINIGM_NUM_RECORDS      5 /* records kept per game */
+#define MINIGM_FOG_SHIFT        2      /* fog is off; the shift and offset are the usual defaults */
+#define MINIGM_FOG_OFFSET       0x1000
+#define MINIGM_SUB_BG3_PRIORITY 3
+#define MINIGM_SUB_BG0_PRIORITY 2
+#define MINIGM_BG_SCREEN_OFFSET 4 /* the screen map of group g's background is in sMiniGmBgFiles[base + 4] */
+#define MINIGM_ICON_TILES_W     6 /* an icon is six tiles wide, MINIGM_GAMES_PER_GROUP tall */
+#define MINIGM_ICON_ROW_SKIP    0x1a /* 32 tiles per screen row minus MINIGM_ICON_TILES_W */
+#define MINIGM_ICON_ROW_BYTES   0xc0 /* one icon row's tiles in the char data: six 32-byte tiles */
+#define MINIGM_CHAR_ROW_BYTES   0x400 /* one row of 32 tiles */
+#define MINIGM_ICON_TILES_H     MINIGM_GAMES_PER_GROUP /* an icon is nine tiles tall */
+#define MINIGM_SCREEN_TILES_W   32
+#define MINIGM_SLOT_ROW_TILES   (MINIGM_ICON_TILES_H * MINIGM_SCREEN_TILES_W) /* tile numbers spanned by one row of icon slots */
+#define MINIGM_CHAR_SLOT_BYTES  (MINIGM_ICON_TILES_H * MINIGM_CHAR_ROW_BYTES) /* the char data of one icon slot */
+#define MINIGM_SLOT_COLUMNS     4 /* icon slots per row of the char data */
+#define MINIGM_TILE_BYTES       0x20
+#define MINIGM_ICON_PLTT_BYTES  0x200 /* one icon palette file; its second 16 colours are used */
+#define MINIGM_NUM_GFX_SLOTS    10 /* icon slots in the sub screen */
+#define MINIGM_ICON_STRIDE      4  /* games of one group are 4 apart in the game numbering */
+#define MINIGM_ANY_BUTTON_MASK  0xfff /* A, B, Select, Start, the pad, L, R, X, Y */
+#define MINIGM_PAGE1_FIRST_ROW  6
+#define MINIGM_PAGE1_LAST_ROW   8
+#define MINIGM_PAGE0_LAST_ROW   5
+#define MINIGM_RECORD_LABEL_DX  16 /* px left of the record's x for its label */
+#define MINIGM_RECORD_NUMBER_DX 4  /* px left of the record's x for its number */
+#define MINIGM_RECORD_SCORE_DX  0x14 /* the same for the mode that has no label */
+#define MINIGM_TIME_MINUTES_DX  0x10 /* px left of the time's x for its minutes */
+#define MINIGM_TIME_COLON_DY    8    /* px above the row for the colon sprite */
+#define MINIGM_TIME_TENTHS_DX   8
+#define MINIGM_TIME_HUNDREDTHS_DX 0x10
+#define MINIGM_PERCENT          100u
+#define MINIGM_DIGIT_RADIX      10
+#define MINIGM_DIGIT_PITCH      8 /* px between two digits of a record */
+#define MINIGM_BADGE_DY         0x30
+#define MINIGM_TAB_X            24
+#define MINIGM_TAB_Y0           0x18 /* y of the first group tab, px */
+#define MINIGM_TAB_BADGE_Y0     0x28
+#define MINIGM_TAB_PITCH        0x30
+#define MINIGM_TAB_TOUCH_W      0x30
+#define MINIGM_TAB_TOUCH_TOP    2
+#define MINIGM_TAB_TOUCH_BOTTOM 0x2e
+#define MINIGM_BUMP_START       0xa  /* page arrows swell between these timer values, then settle at the turn length */
+#define MINIGM_BUMP_PEAK        0xe
+#define MINIGM_EXIT_BUMP_START  0x14 /* the exit button swells likewise */
+#define MINIGM_EXIT_BUMP_PEAK   0x18
+#define MINIGM_BUMP_DIV         16
+#define MINIGM_PREV_ARROW_X     80
+#define MINIGM_NEXT_ARROW_X     224
+#define MINIGM_ARROW_Y          96
+#define MINIGM_EXIT_X           232
+#define MINIGM_EXIT_Y           160
+#define MINIGM_EXIT_HALF        16 /* the exit button's touch box is this far around its centre */
+#define MINIGM_ARROW_TOUCH_Y0   0x40
+#define MINIGM_ARROW_TOUCH_Y1   0x80
+#define MINIGM_PREV_TOUCH_X0    0x38
+#define MINIGM_PREV_TOUCH_X1    0x58
+#define MINIGM_GRID_X           0x40 /* page 0's grid of 3 x 2 game cells, px */
+#define MINIGM_GRID_Y           0x18
+#define MINIGM_ROW_X            0x60 /* page 1's single row of 3 cells */
+#define MINIGM_ROW_Y            0x38
+#define MINIGM_CELL_W           0x30
+#define MINIGM_CELL_H           0x48
+#define MINIGM_GRID_ROWS        2
+#define MINIGM_GRID_COLS        3
+#define MINIGM_PAGE1_FIRST_GAME 0x18 /* group-relative game number of page 1's first cell */
+#define MINIGM_BG_SCROLL_STEP   8
+#define MINIGM_NUM_FREE_GAMES   8 /* the first eight games need no unlocking; their "seen" flags come after the others' */
+#define MINIGM_SCENE_PARAM_MASK 0xff
+
 #include "dScMiniGm_c.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/g3imm_light.h"
@@ -42,6 +113,25 @@
 #include "owner_language_ids.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
+#define MINIGM_NUM_GAMES        36
+#define MINIGM_NUM_GROUPS       4
+#define MINIGM_GAMES_PER_GROUP  9
+#define MINIGM_ALL_UNLOCKED_FLAG 0x80000000 /* gSaveBlock.mg.unlocked: set once every game has been unlocked */
+#define MINIGM_BG_PLTT_BYTES    0x200
+#define MINIGM_OBJ_PLTT_BYTES   0x100
+#define MINIGM_BG0_CHAR_BYTES   0x8000
+#define MINIGM_SCREEN_FILL      0x1f
+#define MINIGM_SCREEN_FILL_BYTES 0x1000
+#define MINIGM_MUSIC_FADE_FRAMES 30
+#define MINIGM_SCROLL_DELAY     30
+#define MINIGM_PAGE_TURN_FRAMES 18
+#define MINIGM_EXIT_FRAMES      28
+#define MINIGM_BLINK_PERIOD     0x40
+#define MINIGM_BLINK_HALF       0x20
+#define MINIGM_TIME_BASE        60u /* record times split into 60-unit minutes/seconds */
+#define MINIGM_CAPTION_X        128
+#define MINIGM_CAPTION_Y        164
+
 #define ASSET_D_2D_MG_BG_MENU1_NCG_BIN     0x004e
 #define ASSET_D_2D_MG_BG_MENU2_NCG_BIN     0x0053
 #define ASSET_D_2D_MG_BG_MENU_1_NCL_BIN    0x0058
@@ -269,23 +359,23 @@ s32 dScMiniGm_c::InitResources()
     LoadTextNarcs();
     LoadArchive(0);
     gWipeMainScreenOnly = 0;
-    Sound::LoadGroupAndSetBank(0x27, 5);
+    Sound::LoadGroupAndSetBank(MINIGM_SOUND_GROUP, MINIGM_SOUND_BANK);
     Disable3dEngines();
 
-    if (!(gSaveBlock.mg.unlocked & 0x80000000)) {
+    if (!(gSaveBlock.mg.unlocked & MINIGM_ALL_UNLOCKED_FLAG)) {
         tbl = sMiniGmRows;
-        for (i = 0; i < 36; i++) {
-            for (j = 0; j < 5; j++) {
+        for (i = 0; i < MINIGM_NUM_GAMES; i++) {
+            for (j = 0; j < MINIGM_NUM_RECORDS; j++) {
                 SetRecord(i, j, tbl->recordDefaults.v[j]);
             }
             tbl++;
         }
-        gSaveBlock.mg.unlocked |= 0x80000000;
+        gSaveBlock.mg.unlocked |= MINIGM_ALL_UNLOCKED_FLAG;
         gMgSaveDirty = 1;
     }
 
     tbl2 = sMiniGmRows;
-    for (i2 = 0; i2 < 36; i2++) {
+    for (i2 = 0; i2 < MINIGM_NUM_GAMES; i2++) {
         flag = 0;
         if (tbl2->scoreCap != 0) {
             if (tbl2->ownRecords == 1) {
@@ -293,7 +383,7 @@ s32 dScMiniGm_c::InitResources()
                     flag = 1;
                 }
             } else {
-                for (j2 = 0; j2 < 5; j2++) {
+                for (j2 = 0; j2 < MINIGM_NUM_RECORDS; j2++) {
                     if ((u32)GetRecord(i2, j2) > (u32)tbl2->scoreCap) {
                         flag = 1;
                     }
@@ -301,7 +391,7 @@ s32 dScMiniGm_c::InitResources()
             }
         }
         if (flag != 0) {
-            for (j3 = 0; j3 < 5; j3++) {
+            for (j3 = 0; j3 < MINIGM_NUM_RECORDS; j3++) {
                 SetRecord(i2, j3, tbl2->recordDefaults.v[j3]);
             }
             gMgSaveDirty = 1;
@@ -310,7 +400,7 @@ s32 dScMiniGm_c::InitResources()
     }
 
     if (gMgMenuPage == 1) {
-        mSubBgScrollX = 0xb0;
+        mSubBgScrollX = DEG(0.967);
     } else {
         mSubBgScrollX = 0;
     }
@@ -340,7 +430,7 @@ s32 dScMiniGm_c::InitResources()
     GX_SetBGScrOffset(0);
     GX_DispOn();
     GXS_DispOn();
-    G3X_SetFog(false, 0, 2, 0x1000);
+    G3X_SetFog(false, 0, MINIGM_FOG_SHIFT, MINIGM_FOG_OFFSET);
     InitialiseVramGlobals();
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -358,8 +448,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_MENU_1_NCL_BIN);
-    DC_FlushRange(f, 0x200);
-    GX_LoadBGPltt(f, 0, 0x200);
+    DC_FlushRange(f, MINIGM_BG_PLTT_BYTES);
+    GX_LoadBGPltt(f, 0, MINIGM_BG_PLTT_BYTES);
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_MENU_1_NSC_BIN);
@@ -381,8 +471,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN);
-    DC_FlushRange(f, 0x100);
-    GX_LoadOBJPltt(f, 0, 0x100);
+    DC_FlushRange(f, MINIGM_OBJ_PLTT_BYTES);
+    GX_LoadOBJPltt(f, 0, MINIGM_OBJ_PLTT_BYTES);
     Deallocate(f);
 
     G2S_SetBG2Priority(1);
@@ -392,7 +482,7 @@ s32 dScMiniGm_c::InitResources()
     G2S_SetBG2Offset(0, 0);
     SetSubBg2Offset(0, 0);
 
-    G2S_SetBG3Priority(3);
+    G2S_SetBG3Priority(MINIGM_SUB_BG3_PRIORITY);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                           GX_BG_CHARBASE_0x04000);
     G2S_BG3Mosaic(false);
@@ -404,11 +494,11 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_MENU_2_NCL_BIN);
-    DC_FlushRange(f, 0x200);
-    GXS_LoadBGPltt(f, 0, 0x200);
+    DC_FlushRange(f, MINIGM_BG_PLTT_BYTES);
+    GXS_LoadBGPltt(f, 0, MINIGM_BG_PLTT_BYTES);
     Deallocate(f);
 
-    G2S_SetBG0Priority(2);
+    G2S_SetBG0Priority(MINIGM_SUB_BG0_PRIORITY);
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
                       GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_23);
     G2S_BG0Mosaic(false);
@@ -417,10 +507,10 @@ s32 dScMiniGm_c::InitResources()
 
     dst = (char *)G2S_GetBG0CharPtr();
     charFill = 0;
-    MI_CpuFill16(dst, charFill, 0x8000);
+    MI_CpuFill16(dst, charFill, MINIGM_BG0_CHAR_BYTES);
     dst = (char *)G2S_GetBG0ScrPtr();
-    scrFill = 0x1f;
-    MI_CpuFill16(dst, scrFill, 0x1000);
+    scrFill = MINIGM_SCREEN_FILL;
+    MI_CpuFill16(dst, scrFill, MINIGM_SCREEN_FILL_BYTES);
 
     LoadGroupIcons();
 
@@ -439,8 +529,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN);
-    DC_FlushRange(f, 0x100);
-    GXS_LoadOBJPltt(f, 0, 0x100);
+    DC_FlushRange(f, MINIGM_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(f, 0, MINIGM_OBJ_PLTT_BYTES);
     Deallocate(f);
 
     mPageFlipped = 0;
@@ -502,7 +592,7 @@ void dScMiniGm_c::LoadGroupIcons() {
     DecompressLZ16(f, G2S_GetBG2ScrPtr());
     Deallocate(f);
 
-    f = LoadFile(sMiniGmBgFiles[gMgGroupBase + 4]);
+    f = LoadFile(sMiniGmBgFiles[gMgGroupBase + MINIGM_BG_SCREEN_OFFSET]);
     DecompressLZ16(f, G2S_GetBG3ScrPtr());
     Deallocate(f);
 
@@ -514,11 +604,11 @@ void dScMiniGm_c::LoadGroupIcons() {
     m = 0;
     pInit = 0;
     resetVal = 0;
-    copyLen = 0xc0;
-    flushSize = 0x200;
-    t = 0x20;
-    fill = 0x1f;
-    nbytes = 2;
+    copyLen = MINIGM_ICON_ROW_BYTES;
+    flushSize = MINIGM_ICON_PLTT_BYTES;
+    t = MINIGM_TILE_BYTES;
+    fill = MINIGM_SCREEN_FILL;
+    nbytes = sizeof(u16);
     plttSize = t;
 
     do {
@@ -542,13 +632,13 @@ void dScMiniGm_c::LoadGroupIcons() {
                     dstp = destOff ? dstp : dstp; /* register-dest pin; arms identical */
                     valA = (u16)fill;
                     MI_CpuFill16(dstp, valA, nbytes);
-                    destOff += 2;
+                    destOff += sizeof(u16);
                     off += 1;
                     col += 1;
-                } while (col < 6);
-                off += 0x1a;
+                } while (col < MINIGM_ICON_TILES_W);
+                off += MINIGM_ICON_ROW_SKIP;
                 row += 1;
-            } while (row < 9);
+            } while (row < MINIGM_GAMES_PER_GROUP);
         } else {
             int row;
             int destOff;
@@ -560,7 +650,7 @@ void dScMiniGm_c::LoadGroupIcons() {
             int p;
 
             f = LoadFile(sMiniGmIconChars[gMgGroupBase + j]);
-            DecompressLZ16(f, (char *)G2S_GetBG0CharPtr() + 0x8000);
+            DecompressLZ16(f, (char *)G2S_GetBG0CharPtr() + MINIGM_BG0_CHAR_BYTES);
             Deallocate(f);
 
             row = m;
@@ -568,11 +658,11 @@ void dScMiniGm_c::LoadGroupIcons() {
             do {
                 idx = mGfxSlot;
                 ch = (char *)G2S_GetBG0CharPtr();
-                scr = ch + (idx / 4) * 0x2400 + (idx % 4) * 0xc0 + destOff;
+                scr = ch + (idx / MINIGM_SLOT_COLUMNS) * MINIGM_CHAR_SLOT_BYTES + (idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_ROW_BYTES + destOff;
                 ch = (char *)G2S_GetBG0CharPtr();
-                MI_CpuCopy32(ch + 0x8000 + destOff, scr, copyLen);
-                destOff += 0x400;
-            } while (++row < 9);
+                MI_CpuCopy32(ch + MINIGM_BG0_CHAR_BYTES + destOff, scr, copyLen);
+                destOff += MINIGM_CHAR_ROW_BYTES;
+            } while (++row < MINIGM_GAMES_PER_GROUP);
 
             f = LoadFile(sMiniGmIconPalettes[gMgGroupBase + j]);
             DC_FlushRange(f, flushSize);
@@ -593,33 +683,33 @@ void dScMiniGm_c::LoadGroupIcons() {
                     scr = (char *)G2S_GetBG0ScrPtr();
                     dstp = scr + destOff;
                     dstp = idx ? dstp : dstp; /* register-dest pin; arms identical */
-                    valB = (u16)(q + (p + ((idx % 4) * 6 + ((idx / 4) * 0x120 + (idx << 12)))));
+                    valB = (u16)(q + (p + ((idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_TILES_W + ((idx / MINIGM_SLOT_COLUMNS) * MINIGM_SLOT_ROW_TILES + (idx << 12)))));
                     MI_CpuFill16(dstp, valB, nbytes);
-                    destOff += 2;
+                    destOff += sizeof(u16);
                     off += 1;
                     q += 1;
-                } while (q < 6);
-                off += 0x1a;
-                p += 0x20;
+                } while (q < MINIGM_ICON_TILES_W);
+                off += MINIGM_ICON_ROW_SKIP;
+                p += MINIGM_TILE_BYTES;
                 rowB += 1;
-            } while (rowB < 9);
+            } while (rowB < MINIGM_GAMES_PER_GROUP);
 
             {
                 mGfxSlot++;
-                if (mGfxSlot >= 10)
+                if (mGfxSlot >= MINIGM_NUM_GFX_SLOTS)
                     mGfxSlot = resetVal;
             }
         }
-        j += 4;
+        j += MINIGM_ICON_STRIDE;
         i += 1;
-    } while (i < 9);
+    } while (i < MINIGM_GAMES_PER_GROUP);
 }
 
 void dScMiniGm_c::LoadIconPalette(int index) {
     void *file = LoadFile(sMiniGmIconPalettes[index]);
-    DC_FlushRange(file, 0x200);
+    DC_FlushRange(file, MINIGM_ICON_PLTT_BYTES);
     u32 slot = mGfxSlots[index / 4];
-    GXS_LoadBGPltt((u16 *)file + 16, slot << 5, 0x20);
+    GXS_LoadBGPltt((u16 *)file + 16, slot << 5, MINIGM_TILE_BYTES); /* 16 colours of 2 bytes, skipping the first palette */
     Deallocate(file);
 }
 
@@ -634,7 +724,7 @@ s32 dScMiniGm_c::CleanupResources()
 
 s32 dScMiniGm_c::Behavior()
 {
-    if ((gPadDataPressed[gActivePlayerSlot << 1] & 0xfff) != 0) {
+    if ((gPadDataPressed[gActivePlayerSlot << 1] & MINIGM_ANY_BUTTON_MASK) != 0) {
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
     if (gMgSaveDirty == 1) {
@@ -661,15 +751,15 @@ s32 dScMiniGm_c::Behavior()
         if (mExitTimer == 1) {
             dScene_c::SetAndStopColorFader();
             ExitMinigameMenu();
-            Sound::StopLoadedMusic_Layer1(30);
+            Sound::StopLoadedMusic_Layer1(MINIGM_MUSIC_FADE_FRAMES);
             mExiting = 1;
             return 1;
         }
     } else {
         mArrowBobPhase += 1;
-        if (mArrowBobPhase >= 0x40) mArrowBobPhase = 0;
+        if (mArrowBobPhase >= MINIGM_BLINK_PERIOD) mArrowBobPhase = 0;
         mIconBlinkPhase += 1;
-        if (mIconBlinkPhase >= 0x40) mIconBlinkPhase = 0;
+        if (mIconBlinkPhase >= MINIGM_BLINK_PERIOD) mIconBlinkPhase = 0;
     }
     UpdateGroupTabs();
     UpdatePageArrows();
@@ -694,10 +784,10 @@ void dScMiniGm_c::DrawRecords() {
         return;
 
     if (gMgMenuPage == 1) {
-        end = 8;
-        i = 6;
+        end = MINIGM_PAGE1_LAST_ROW;
+        i = MINIGM_PAGE1_FIRST_ROW;
     } else {
-        end = 5;
+        end = MINIGM_PAGE0_LAST_ROW;
         i = 0;
     }
     for (; i <= end; i++) {
@@ -707,46 +797,46 @@ void dScMiniGm_c::DrawRecords() {
                 if (type == 1) {
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
-                    OAM::RenderSub(sMiniGmRecordLabels[0], x - 16, y, -1, 0);
+                    OAM::RenderSub(sMiniGmRecordLabels[0], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = GetRecord(gMgGroupBase + i * 4, 0);
-                    DrawNumber(x - 4, y, val);
-                } else if (type == 2) {
+                    DrawNumber(x - MINIGM_RECORD_NUMBER_DX, y, val);
+                } else if (type == 2) { // scoring mode 2: second label
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
-                    OAM::RenderSub(sMiniGmRecordLabels[1], x - 16, y, -1, 0);
+                    OAM::RenderSub(sMiniGmRecordLabels[1], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = GetRecord(gMgGroupBase + i * 4, 0);
-                    DrawNumber(x - 4, y, val);
-                } else if (type == 4) {
+                    DrawNumber(x - MINIGM_RECORD_NUMBER_DX, y, val);
+                } else if (type == 4) { // scoring mode 4: third label
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
-                    OAM::RenderSub(sMiniGmRecordLabels[2], x - 16, y, -1, 0);
+                    OAM::RenderSub(sMiniGmRecordLabels[2], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = GetRecord(gMgGroupBase + i * 4, 0);
-                    DrawNumber(x - 4, y, val);
-                } else if (type == 3) {
+                    DrawNumber(x - MINIGM_RECORD_NUMBER_DX, y, val);
+                } else if (type == 3) { // scoring mode 3: a bare number
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     x = sMiniGmRecordPos[i].x;
                     y = sMiniGmRecordPos[i].y;
-                    DrawNumber(x - 0x14, y, val);
-                } else if (type == 5) {
+                    DrawNumber(x - MINIGM_RECORD_SCORE_DX, y, val);
+                } else if (type == 5) { // scoring mode 5: a time
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
-                    major = u / 60u;
-                    DrawNumber(x - 0x10, y, major);
-                    OAM::RenderSub(sMiniGmRecordLabels[4], x, y - 8, -1, 0);
+                    major = u / MINIGM_TIME_BASE;
+                    DrawNumber(x - MINIGM_TIME_MINUTES_DX, y, major);
+                    OAM::RenderSub(sMiniGmRecordLabels[4], x, y - MINIGM_TIME_COLON_DY, -1, 0); // label 4: the colon between minutes and seconds
 
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
-                    rem = u % 60u;
-                    pct = rem * 100u;
-                    DrawNumber(x + 8, y, pct / 600u);
+                    rem = u % MINIGM_TIME_BASE;
+                    pct = rem * MINIGM_PERCENT;
+                    DrawNumber(x + MINIGM_TIME_TENTHS_DX, y, pct / (MINIGM_TIME_BASE * MINIGM_DIGIT_RADIX));
 
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
-                    rem = u % 60u;
-                    pct = rem * 100u / 60u;
-                    DrawNumber(x + 0x10, y, pct % 10u);
+                    rem = u % MINIGM_TIME_BASE;
+                    pct = rem * MINIGM_PERCENT / MINIGM_TIME_BASE;
+                    DrawNumber(x + MINIGM_TIME_HUNDREDTHS_DX, y, pct % MINIGM_DIGIT_RADIX);
                 }
             }
         }
@@ -761,8 +851,8 @@ void dScMiniGm_c::DrawNumber(int x, int y, int val) {
     int n = 1;
     {
         int q = val;
-        while (q >= 10) {
-            q = q / 10;
+        while (q >= MINIGM_DIGIT_RADIX) {
+            q = q / MINIGM_DIGIT_RADIX;
             n++;
         }
     }
@@ -770,22 +860,22 @@ void dScMiniGm_c::DrawNumber(int x, int y, int val) {
     if (val <= 0)
         return;
     do {
-        int dig = val % 10;
+        int dig = val % MINIGM_DIGIT_RADIX;
         OAM::RenderSub(sMiniGmDigits[dig], x + xx, y, -1, 0);
-        val = val / 10;
-        xx -= 8;
+        val = val / MINIGM_DIGIT_RADIX;
+        xx -= MINIGM_DIGIT_PITCH;
     } while (val > 0);
 }
 
 void dScMiniGm_c::DrawNewBadges() {
-    int g = mIconBlinkPhase >= 0x20;
+    int g = mIconBlinkPhase >= MINIGM_BLINK_HALF;
     int start, end;
     if (gMgMenuPage == 1) {
-        start = 6;
-        end = 8;
+        start = MINIGM_PAGE1_FIRST_ROW;
+        end = MINIGM_PAGE1_LAST_ROW;
     } else {
         start = 0;
-        end = 5;
+        end = MINIGM_PAGE0_LAST_ROW;
     }
     if (mPageFlipped == 1)
         return;
@@ -795,7 +885,7 @@ void dScMiniGm_c::DrawNewBadges() {
             continue;
         if (IsNew(gMgGroupBase + i * 4) == 0)
             continue;
-        OAM::RenderSub(sMiniGmNewBadge[g], sMiniGmBadgePos[i].x, sMiniGmBadgePos[i].y + 0x30, -1,
+        OAM::RenderSub(sMiniGmNewBadge[g], sMiniGmBadgePos[i].x, sMiniGmBadgePos[i].y + MINIGM_BADGE_DY, -1,
                        0);
     }
 }
@@ -810,60 +900,60 @@ s32 dScMiniGm_c::Render()
     int scale;
 
     if (gMgSaveDirty == 1) {
-        OAM::Render(0, sMiniGmSavingCaption, 128, 164, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, sMiniGmSavingCaption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
     } else {
-        OAM::Render(0, sMiniGmCaption, 128, 164, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, sMiniGmCaption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
     }
 
-    y0 = 0x18;
-    y1 = 0x28;
-    for (i = 0; i < 4; i++) {
+    y0 = MINIGM_TAB_Y0;
+    y1 = MINIGM_TAB_BADGE_Y0;
+    for (i = 0; i < MINIGM_NUM_GROUPS; i++) {
         int k = i;
         int j;
-        if (mIconBlinkPhase >= 0x20)
+        if (mIconBlinkPhase >= MINIGM_BLINK_HALF)
             blink = 1;
         else
             blink = 0;
-        for (j = 0; j < 9; j++) {
+        for (j = 0; j < MINIGM_GAMES_PER_GROUP; j++) {
             if (IsUnlocked(sMiniGmGroupBases[i] + j * 4) != 0 &&
                 IsNew(j * 4 + sMiniGmGroupBases[i]) != 0) {
-                OAM::RenderSub(sMiniGmNewBadge[blink], 24, y1, -1, 0);
+                OAM::RenderSub(sMiniGmNewBadge[blink], MINIGM_TAB_X, y1, -1, 0);
                 break;
             }
         }
         if (mGroupBase != sMiniGmGroupBases[i])
-            k += 4;
-        OAM::RenderSub(sMiniGmGroupTabs[k], 24, y0, -1, 0);
-        y1 += 0x30;
-        y0 += 0x30;
+            k += MINIGM_NUM_GROUPS;
+        OAM::RenderSub(sMiniGmGroupTabs[k], MINIGM_TAB_X, y0, -1, 0);
+        y1 += MINIGM_TAB_PITCH;
+        y0 += MINIGM_TAB_PITCH;
     }
 
     if (mPageFlipped == 0) {
         if (gMgMenuPage != 0) {
             t = mPrevPageTimer;
-            if (t < 0xa)
-                scale = 0x1000;
-            else if (t < 0xe)
-                scale = (((t - 0xa) << 12) / 16) + 0x1000;
+            if (t < MINIGM_BUMP_START)
+                scale = FX32_CONST(1.0);
+            else if (t < MINIGM_BUMP_PEAK)
+                scale = (((t - MINIGM_BUMP_START) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             else
-                scale = (((0x12 - t) << 12) / 16) + 0x1000;
-            if (mArrowBobPhase < 0x20)
-                OAM::Render(1, sMiniGmPageArrows[0], 80 - mArrowBobPhase / 2, 96, -1, 0, scale, 0);
+                scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
+            if (mArrowBobPhase < MINIGM_BLINK_HALF)
+                OAM::Render(1, sMiniGmPageArrows[0], MINIGM_PREV_ARROW_X - mArrowBobPhase / 2, MINIGM_ARROW_Y, -1, 0, scale, 0);
             else
-                OAM::Render(1, sMiniGmPageArrows[0], 80 - (64 - mArrowBobPhase) / 2, 0x60, -1, 0,
+                OAM::Render(1, sMiniGmPageArrows[0], MINIGM_PREV_ARROW_X - (MINIGM_BLINK_PERIOD - mArrowBobPhase) / 2, MINIGM_ARROW_Y, -1, 0,
                             scale, 0);
         } else if (HasSecondPage() != 0) {
             t = mNextPageTimer;
-            if (t < 0xa)
-                scale = 0x1000;
-            else if (t < 0xe)
-                scale = (((t - 0xa) << 12) / 16) + 0x1000;
+            if (t < MINIGM_BUMP_START)
+                scale = FX32_CONST(1.0);
+            else if (t < MINIGM_BUMP_PEAK)
+                scale = (((t - MINIGM_BUMP_START) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
             else
-                scale = (((0x12 - t) << 12) / 16) + 0x1000;
-            if (mArrowBobPhase < 0x20)
-                OAM::Render(1, sMiniGmPageArrows[1], mArrowBobPhase / 2 + 224, 96, -1, 0, scale, 0);
+                scale = (((MINIGM_PAGE_TURN_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
+            if (mArrowBobPhase < MINIGM_BLINK_HALF)
+                OAM::Render(1, sMiniGmPageArrows[1], mArrowBobPhase / 2 + MINIGM_NEXT_ARROW_X, MINIGM_ARROW_Y, -1, 0, scale, 0);
             else
-                OAM::Render(1, sMiniGmPageArrows[1], (64 - mArrowBobPhase) / 2 + 224, 0x60, -1, 0,
+                OAM::Render(1, sMiniGmPageArrows[1], (MINIGM_BLINK_PERIOD - mArrowBobPhase) / 2 + MINIGM_NEXT_ARROW_X, MINIGM_ARROW_Y, -1, 0,
                             scale, 0);
         }
     }
@@ -872,13 +962,13 @@ s32 dScMiniGm_c::Render()
     DrawNewBadges();
 
     t = mExitTimer;
-    if (t < 0x14)
-        scale = 0x1000;
-    else if (t < 0x18)
-        scale = (((t - 0x14) << 12) / 16) + 0x1000;
+    if (t < MINIGM_EXIT_BUMP_START)
+        scale = FX32_CONST(1.0);
+    else if (t < MINIGM_EXIT_BUMP_PEAK)
+        scale = (((t - MINIGM_EXIT_BUMP_START) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
     else
-        scale = (((0x1c - t) << 12) / 16) + 0x1000;
-    OAM::Render(1, sMiniGmExitButton, 232, 160, -1, 0, scale, 0);
+        scale = (((MINIGM_EXIT_FRAMES - t) << 12) / MINIGM_BUMP_DIV) + FX32_ONE;
+    OAM::Render(1, sMiniGmExitButton, MINIGM_EXIT_X, MINIGM_EXIT_Y, -1, 0, scale, 0);
     return 1;
 }
 
@@ -907,7 +997,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
             if (f58 != gMgGroupBase) {
                 gMgGroupBase = f58;
                 LoadGroupIcons();
-                mScrollDelay = 30;
+                mScrollDelay = MINIGM_SCROLL_DELAY;
             }
         }
     }
@@ -924,17 +1014,17 @@ void dScMiniGm_c::UpdateGroupTabs() {
             int i;
             int lo;
             int hi;
-            for (i = 0, lo = 2, hi = 0x2e; i < 4; i++, lo += 0x30, hi += 0x30) {
+            for (i = 0, lo = MINIGM_TAB_TOUCH_TOP, hi = MINIGM_TAB_TOUCH_BOTTOM; i < MINIGM_NUM_GROUPS; i++, lo += MINIGM_TAB_PITCH, hi += MINIGM_TAB_PITCH) {
                 int e = sMiniGmGroupBases[i];
                 if (gMgGroupBase != e) {
                     unsigned char ix = gActivePlayerSlot;
                     TouchInfo *touch = &gTouchInfo[ix];
-                    if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
+                    if (touch->x <= MINIGM_TAB_TOUCH_W && touch->y >= lo && touch->y <= hi) {
                         gMgGroupBase = e;
                         mGroupBase = e;
                         Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         LoadGroupIcons();
-                        mScrollDelay = 30;
+                        mScrollDelay = MINIGM_SCROLL_DELAY;
                     }
                 }
             }
@@ -949,15 +1039,15 @@ void dScMiniGm_c::UpdateGroupTabs() {
             int i;
             int lo;
             int hi;
-            for (i = 0, lo = 2, hi = 0x2e; i < 4; i++, lo += 0x30, hi += 0x30) {
+            for (i = 0, lo = MINIGM_TAB_TOUCH_TOP, hi = MINIGM_TAB_TOUCH_BOTTOM; i < MINIGM_NUM_GROUPS; i++, lo += MINIGM_TAB_PITCH, hi += MINIGM_TAB_PITCH) {
                 int e = sMiniGmGroupBases[i];
                 if (mGroupBase != e) {
                     unsigned char ix = gActivePlayerSlot;
                     TouchInfo *touch = &gTouchInfo[ix];
-                    if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
+                    if (touch->x <= MINIGM_TAB_TOUCH_W && touch->y >= lo && touch->y <= hi) {
                         mGroupBase = e;
                         Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-                        mScrollDelay = 30;
+                        mScrollDelay = MINIGM_SCROLL_DELAY;
                     }
                 }
             }
@@ -991,25 +1081,25 @@ void dScMiniGm_c::UpdatePageArrows() {
         if (has == 0) return;
         if (gMgMenuPage == 0) {
             u8 v = gTouchInfo[idx].x;
-            if (v < 0xd8) return;
-            if (v > 0xf8) return;
-            if (gTouchInfo[idx].y < 0x40)
+            if (v < MINIGM_EXIT_X - MINIGM_EXIT_HALF) return;
+            if (v > MINIGM_EXIT_X + MINIGM_EXIT_HALF) return;
+            if (gTouchInfo[idx].y < MINIGM_ARROW_TOUCH_Y0)
                 return;
-            if (gTouchInfo[idx].y > 0x80)
+            if (gTouchInfo[idx].y > MINIGM_ARROW_TOUCH_Y1)
                 return;
             Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-            mNextPageTimer = 18;
+            mNextPageTimer = MINIGM_PAGE_TURN_FRAMES;
             return;
         } else {
             u8 v = gTouchInfo[idx].x;
-            if (v < 0x38) return;
-            if (v > 0x58) return;
-            if (gTouchInfo[idx].y < 0x40)
+            if (v < MINIGM_PREV_TOUCH_X0) return;
+            if (v > MINIGM_PREV_TOUCH_X1) return;
+            if (gTouchInfo[idx].y < MINIGM_ARROW_TOUCH_Y0)
                 return;
-            if (gTouchInfo[idx].y > 0x80)
+            if (gTouchInfo[idx].y > MINIGM_ARROW_TOUCH_Y1)
                 return;
             Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-            mPrevPageTimer = 18;
+            mPrevPageTimer = MINIGM_PAGE_TURN_FRAMES;
             return;
         }
     }
@@ -1037,22 +1127,22 @@ void dScMiniGm_c::UpdateGameSelect()
     }
     if (ok != 0) {
         if (gMgMenuPage == 0) {
-            for (row = 0; row < 2; row++) {
-                for (int col = 0; col < 3; col++) {
-                    if (gTouchInfo[gActivePlayerSlot].x >= 0x40 + col * 0x30 &&
-                        gTouchInfo[gActivePlayerSlot].x < 0x70 + col * 0x30 &&
-                        gTouchInfo[gActivePlayerSlot].y >= 0x18 + row * 0x48 &&
-                        gTouchInfo[gActivePlayerSlot].y < 0x60 + row * 0x48)
-                        sel = gMgGroupBase + (row * 0xc + col * 4);
+            for (row = 0; row < MINIGM_GRID_ROWS; row++) {
+                for (int col = 0; col < MINIGM_GRID_COLS; col++) {
+                    if (gTouchInfo[gActivePlayerSlot].x >= MINIGM_GRID_X + col * MINIGM_CELL_W &&
+                        gTouchInfo[gActivePlayerSlot].x < MINIGM_GRID_X + MINIGM_CELL_W + col * MINIGM_CELL_W &&
+                        gTouchInfo[gActivePlayerSlot].y >= MINIGM_GRID_Y + row * MINIGM_CELL_H &&
+                        gTouchInfo[gActivePlayerSlot].y < MINIGM_GRID_Y + MINIGM_CELL_H + row * MINIGM_CELL_H)
+                        sel = gMgGroupBase + (row * MINIGM_GRID_COLS * MINIGM_ICON_STRIDE + col * MINIGM_ICON_STRIDE);
                 }
             }
         } else {
-            for (int col = 0; col < 3; col++) {
-                if (gTouchInfo[gActivePlayerSlot].x >= 0x60 + col * 0x30 &&
-                    gTouchInfo[gActivePlayerSlot].x < 0x90 + col * 0x30 &&
-                    gTouchInfo[gActivePlayerSlot].y >= 0x38 &&
-                    gTouchInfo[gActivePlayerSlot].y < 0x80)
-                    sel = gMgGroupBase + (0x18 + col * 4);
+            for (int col = 0; col < MINIGM_GRID_COLS; col++) {
+                if (gTouchInfo[gActivePlayerSlot].x >= MINIGM_ROW_X + col * MINIGM_CELL_W &&
+                    gTouchInfo[gActivePlayerSlot].x < MINIGM_ROW_X + MINIGM_CELL_W + col * MINIGM_CELL_W &&
+                    gTouchInfo[gActivePlayerSlot].y >= MINIGM_ROW_Y &&
+                    gTouchInfo[gActivePlayerSlot].y < MINIGM_ROW_Y + MINIGM_CELL_H)
+                    sel = gMgGroupBase + (MINIGM_PAGE1_FIRST_GAME + col * MINIGM_ICON_STRIDE);
             }
         }
     }
@@ -1082,7 +1172,7 @@ void dScMiniGm_c::UpdateGameSelect()
     gMgMenuRow.level = mStartLevel;
     dScene_c::StartSceneFade(sMiniGmRows[gMgLastSelected[0]].id,
                              sMiniGmRows[gMgLastSelected[0]].sceneParam, 0);
-    Sound::StopLoadedMusic_Layer1(30);
+    Sound::StopLoadedMusic_Layer1(MINIGM_MUSIC_FADE_FRAMES);
     mExiting = 1;
     gMiniGmLaunchedGame = 1;
 }
@@ -1108,13 +1198,13 @@ void dScMiniGm_c::UpdateExitButton() {
     }
     if (!ok) return;
     unsigned char x = gTouchInfo[i].x;
-    if (x < 0xd8) return;
-    if (x > 0xf8) return;
+    if (x < MINIGM_EXIT_X - MINIGM_EXIT_HALF) return;
+    if (x > MINIGM_EXIT_X + MINIGM_EXIT_HALF) return;
     unsigned char y = gTouchInfo[i].y;
-    if (y < 0x90) return;
-    if (y > 0xb0) return;
+    if (y < MINIGM_EXIT_Y - MINIGM_EXIT_HALF) return;
+    if (y > MINIGM_EXIT_Y + MINIGM_EXIT_HALF) return;
     Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
-    mExitTimer = 28;
+    mExitTimer = MINIGM_EXIT_FRAMES;
 }
 
 void dScMiniGm_c::UpdatePageScroll() {
@@ -1130,17 +1220,17 @@ void dScMiniGm_c::UpdatePageScroll() {
         return;
     if (gMgMenuPage == 0) {
         if (mSubBgScrollX >= 0) {
-            mSubBgScrollX -= 8;
+            mSubBgScrollX -= MINIGM_BG_SCROLL_STEP;
             if (mSubBgScrollX <= 0) {
                 mSubBgScrollX = 0;
                 mPageFlipped = 0;
             }
         }
     } else {
-        if (mSubBgScrollX <= 0xb0) {
-            mSubBgScrollX += 8;
-            if (mSubBgScrollX >= 0xb0) {
-                mSubBgScrollX = 0xb0;
+        if (mSubBgScrollX <= DEG(0.967)) {
+            mSubBgScrollX += MINIGM_BG_SCROLL_STEP;
+            if (mSubBgScrollX >= DEG(0.967)) {
+                mSubBgScrollX = DEG(0.967);
                 mPageFlipped = 0;
             }
         }
@@ -1151,8 +1241,8 @@ void dScMiniGm_c::UpdatePageScroll() {
 
 int dScMiniGm_c::HasSecondPage() {
     int i, j;
-    for (i = 0; i < 4; i++) {
-        for (j = 6; j < 9; j++) {
+    for (i = 0; i < MINIGM_NUM_GROUPS; i++) {
+        for (j = MINIGM_PAGE1_FIRST_ROW; j < MINIGM_GAMES_PER_GROUP; j++) {
             if (IsUnlocked(j * 4 + i))
                 return 1;
         }
@@ -1161,17 +1251,17 @@ int dScMiniGm_c::HasSecondPage() {
 }
 
 int dScMiniGm_c::IsUnlocked(int n) {
-    if (n < 8) {
+    if (n < MINIGM_NUM_FREE_GAMES) {
         return 1;
     }
-    return IsMinigameUnlocked(n - 8);
+    return IsMinigameUnlocked(n - MINIGM_NUM_FREE_GAMES);
 }
 
 int dScMiniGm_c::IsNew(int n) {
-    if (n < 8) {
-        return IsMinigameUnseen(n + 0x1c);
+    if (n < MINIGM_NUM_FREE_GAMES) {
+        return IsMinigameUnseen(n + MINIGM_NUM_GAMES - MINIGM_NUM_FREE_GAMES);
     } else {
-        return IsMinigameUnseen(n - 8);
+        return IsMinigameUnseen(n - MINIGM_NUM_FREE_GAMES);
     }
 }
 
@@ -1179,15 +1269,15 @@ void dScMiniGm_c::ClearNew(int n) {
     int seen = IsNew(n);
     if (seen == 0)
         return;
-    if (n < 8)
-        MarkMinigameSeen(n + 0x1c);
+    if (n < MINIGM_NUM_FREE_GAMES)
+        MarkMinigameSeen(n + MINIGM_NUM_GAMES - MINIGM_NUM_FREE_GAMES);
     else
-        MarkMinigameSeen(n - 8);
+        MarkMinigameSeen(n - MINIGM_NUM_FREE_GAMES);
     gMgSaveDirty = 1;
 }
 
 int dScMiniGm_c::GetSaveTable(int i) {
-    return ((u32)sMiniGmRows[i].sceneParam >> 8) & 0xff;
+    return ((u32)sMiniGmRows[i].sceneParam >> 8) & MINIGM_SCENE_PARAM_MASK;
 }
 
 int dScMiniGm_c::GetRecord(int b, int c) {

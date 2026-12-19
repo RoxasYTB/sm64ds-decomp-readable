@@ -48,6 +48,28 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+#define MORAY_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define MORAY_NUM_SEGMENT_POS 7
+#define MORAY_NUM_SEGMENT_ANGLE 7
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MORAY_STATE_RETREAT_INIT_STATE_TIMER_FRAMES 100
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define MORAY_PATH_ID_PARAM_MASK 0xff
+#define MORAY_VARIANT_PARAM_SHIFT 8
+#define MORAY_VARIANT_PARAM_MASK 15
+#define MORAY_STAR_PARAM_SHIFT 12
+#define MORAY_STAR_PARAM_MASK 15
+
+/* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
+#define MORAY_BLEND_FRAMES 8
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MORAY_POS_SHIFT 3
+
 #pragma defer_codegen off
 
 
@@ -146,13 +168,13 @@ void daMoray_c::UpdateHitCylinders() {
     out.y = 0;
     out.z = 0;
 
-    r4 = 0x52000;
+    r4 = FX32_CONST(82);
 
     if (gCurrentStarId == 1 && this->mState != &sPathSwimState) {
         vb.y = -FX32_CONST(296);
         vb.z = FX32_CONST(124);
         va.x = FX32_CONST(5600);
-        va.y = 0xfee90000;
+        va.y = -FX32_CONST(4464);
         va.z = FX32_CONST(1630);
         Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
         MTX_MultVec43(&vb, &gScratchMtx, &out);
@@ -172,7 +194,7 @@ void daMoray_c::UpdateHitCylinders() {
 
     idx = this->mCylSegment;
     if (idx == 5)
-        r4 = 0xb8000;
+        r4 = FX32_CONST(184);
     vb.y = 0;
     vb.x = 0;
     vb.z = 0;
@@ -219,7 +241,7 @@ void daMoray_c::UpdateHitCylinders() {
     hv.x = this->mPos.x;
     hv.y = this->mPos.y;
     hv.z = this->mPos.z;
-    ((daPly_c *)p)->Hurt(hv, 3, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)p)->Hurt(hv, MORAY_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Retreat execute. When the timer set by the retreat init runs out, stops,
@@ -242,7 +264,7 @@ int daMoray_c::StateRetreatMain() {
    Behavior counts the timer down each frame; daMoray_c::StateRetreatMain is the only
    state in this file that tests it for 0. */
 int daMoray_c::StateRetreatInit() {
-    this->mStateTimer = 100;
+    this->mStateTimer = MORAY_STATE_RETREAT_INIT_STATE_TIMER_FRAMES;
     this->mHorzSpeed = FX32_CONST(20);
     return 1;
 }
@@ -277,7 +299,7 @@ int daMoray_c::StatePathSwimMain() {
 
     Vec3_Sub(&diff, &this->mPos, &node);
     len = VEC_Mag(&diff);
-    if (len == 0 || len <= 0xa000) {
+    if (len == 0 || len <= FX32_CONST(10)) {
         if (this->mVariant == 1 && this->mPathNodeIndex == 0) {
             this->mPathNodeIndex = 1;
             SetState(&sRetreatState);
@@ -296,7 +318,7 @@ int daMoray_c::StatePathSwimMain() {
 
 /* Path-swim init: the looping swim animation. */
 int daMoray_c::StatePathSwimInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimAnimationFile.filePtr, 8, ANIM_LOOP, FX32_ONE, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -334,7 +356,7 @@ int daMoray_c::StateLungeMain() {
 
 /* Lunge init: bite animation with flag bit 30, and the lunge sound. */
 int daMoray_c::StateLungeInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, ANIM_PLAY_ONCE, FX32_ONE,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE,
                                  0);
     PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     return 1;
@@ -367,7 +389,7 @@ int daMoray_c::StateSwimOutMain() {
 int daMoray_c::StateSwimOutInit() {
     this->mUnusedIdleWord = 0;
     PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, ANIM_LOOP, FX32_ONE, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -412,10 +434,10 @@ int daMoray_c::StateDenWaitMain() {
         playerPos.z = pos->z;
         entrance = gCurrentStarId;
 
-        thrHorz = 0x3e8000;
+        thrHorz = FX32_CONST(1000);
         thrAng = 0x3300;
-        thrVert = 0x418000;
-        thrVert += 0x3e8000;
+        thrVert = FX32_CONST(1048);
+        thrVert += FX32_CONST(1000);
 
         if (entrance == 1) {
             local.z = 0;
@@ -425,8 +447,8 @@ int daMoray_c::StateDenWaitMain() {
             world.x = 0;
             world.y = 0;
             world.z = 0;
-            thrHorz = 0x495000;
-            thrVert = 0x6ee000;
+            thrHorz = FX32_CONST(1173);
+            thrVert = FX32_CONST(1774);
             Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
             Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngle.x);
             MTX_MultVec43(&local, &gScratchMtx, &world);
@@ -454,7 +476,7 @@ int daMoray_c::StateDenWaitMain() {
 /* Den-wait init: the idle animation. */
 int daMoray_c::StateDenWaitInit() {
     this->mUnusedIdleWord = 0;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, ANIM_LOOP, FX32_ONE, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -478,7 +500,7 @@ void daMoray_c::UpdatePose() {
     dActor_c *star;
     u32 starUniqueID;
 
-    Vec3_Asr(&asr, &this->mPos, 3);
+    Vec3_Asr(&asr, &this->mPos, MORAY_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     localOffset.z = 0;
     localOffset.z = -FX32_CONST(400);
@@ -497,7 +519,7 @@ void daMoray_c::UpdatePose() {
     ApproachLinear(this->mSegmentAngle[6], this->mSegmentAngle[7], 0x40);
     modelMtx = &this->mBlendAnmModel.mat4x3;
     this->mSegmentAngle[5] = this->mSegmentAngle[6];
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < MORAY_NUM_SEGMENT_POS; i++) {
         Matrix4x3 *dst;
         mSegmentPos[i].x = 0;
         mSegmentPos[i].y = 0;
@@ -530,7 +552,7 @@ void daMoray_c::UpdatePose() {
     MTX_Concat43(&this->mBlendAnmModel.data.transforms[4], &this->mBlendAnmModel.mat4x3,
                  &this->mStarMtx);
     Matrix4x3_FromTranslation(&gScratchMtx, FX32_CONST(40), 0, 0);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0x4000, -0x8000, this->mStarSpinAngle);
+    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, DEG(90), -DEG(180), this->mStarSpinAngle);
     MTX_Concat43(&gScratchMtx, &this->mStarMtx, &this->mStarMtx);
     gScratchMtx = this->mStarMtx;
     this->mStarPos.x = gScratchMtx.t.x;
@@ -610,7 +632,7 @@ s32 daMoray_c::Behavior()
             star->mPos.x = mStarPos.x;
             star->mPos.y = mStarPos.y;
             star->mPos.z = mStarPos.z;
-            mStarSpinAngle += 0x1000;
+            mStarSpinAngle += DEG(22.5);
         }
     }
 
@@ -640,9 +662,9 @@ s32 daMoray_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gMoraySwimAnimationFile);
     dExtFrameCtrl_c::LoadFile(gMoraySwimStartAnimationFile);
 
-    mPathID = param1 & 0xff;
-    mVariant = (param1 >> 8) & 15;
-    mStarParam = (param1 >> 12) & 15;
+    mPathID = param1 & MORAY_PATH_ID_PARAM_MASK;
+    mVariant = (param1 >> MORAY_VARIANT_PARAM_SHIFT) & MORAY_VARIANT_PARAM_MASK;
+    mStarParam = (param1 >> MORAY_STAR_PARAM_SHIFT) & MORAY_STAR_PARAM_MASK;
     if (mVariant == 0xff)
         mVariant = 0;
     if (mPathID < 0)
@@ -721,7 +743,7 @@ s32 daMoray_c::InitResources()
         }
     }
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < MORAY_NUM_SEGMENT_ANGLE; i++) {
         /* array index form -> add r0,r4,ip,lsl#1 (not strength-reduced i*2) */
         mSegmentAngle[i] = 0;
         mSegmentAngle[7] = 0;

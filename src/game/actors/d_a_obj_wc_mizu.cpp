@@ -93,7 +93,7 @@ int daObjWc_Mizu_c::InitResources() {
     UpdateClsnPosAndRot();
 
     k = dBgW_Kc::LoadFile(daObjWc_Obj07_c_ClsnFile);
-    mMeshCollider.SetFile((KCL_File *)k, mClsnMat, 0x1000, mAngle.y, sObjWcMizuClps);
+    mMeshCollider.SetFile((KCL_File *)k, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjWcMizuClps);
     mMeshCollider.Enable(this);
 
     mTrueAreaID = mAreaId;
@@ -137,7 +137,7 @@ int daObjWc_Mizu_c::Behavior() {
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
     }
 
-    mPhaseAngle += 0x200;
+    mPhaseAngle += DEG(2.8125);
     mWaterHeight = FX_SinIdx((u16)mPhaseAngle >> 4) * 15 + mPos.y;
     gWaterHeight = mWaterHeight;
     UpdateModelTransform();

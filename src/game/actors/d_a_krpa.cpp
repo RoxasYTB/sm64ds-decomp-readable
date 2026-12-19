@@ -46,6 +46,14 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KRPA_ENTER_IDLE_STATE_TIMER_FRAMES 115
+#define KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES 115
+#define KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES 45
+
+/* Opacity (0..31) of the drop shadow. */
+#define KRPA_SHADOW_ALPHA 15
+
 /* sKrpaStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 #define STATE_SPIT 1
@@ -269,7 +277,7 @@ extern const u32 sKrpaIdleScaleCurve[] = {
 int daKrpa_c::EnterIdle() {
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     this->mFrameController.SetFrames(sKrpaIdleScaleCurve, 0x64, 1);
-    this->mStateTimer = 115;
+    this->mStateTimer = KRPA_ENTER_IDLE_STATE_TIMER_FRAMES;
     this->mStateIndex = STATE_IDLE;
     return 1;
 }
@@ -280,7 +288,7 @@ int daKrpa_c::ExecuteIdle() {
                 this->ChangeState(STATE_SPIT);
         }
     } else {
-        this->mStateTimer = 115;
+        this->mStateTimer = KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES;
     }
     this->mAnmModel.Advance();
     u32 frame = this->mFrameController.NextFrame();
@@ -304,8 +312,8 @@ int daKrpa_c::ExecuteSpit() {
         Vector3 firePos;
         int cosv = FX_CosIdx((u16)this->mAngle.y >> 4);
         int sinv = FX_SinIdx((u16)this->mAngle.y >> 4);
-        int offZ = FX_MUL(cosv, 0x50000);
-        int offX = FX_MUL(sinv, 0x50000);
+        int offZ = FX_MUL(cosv, FX32_CONST(80));
+        int offX = FX_MUL(sinv, FX32_CONST(80));
         int x = this->mPos.x + offX;
         int z = this->mPos.z + offZ;
         int y = this->mPos.y - FX32_CONST(41);
@@ -355,7 +363,7 @@ int daKrpa_c::EnterKnockedAway() {
     this->mScale.x = FX32_ONE;
     this->mScale.y = FX32_ONE;
     this->mScale.z = FX32_ONE;
-    this->mStateTimer = 45;
+    this->mStateTimer = KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES;
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, this->mPos.x, this->mPos.y, this->mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, this->mPos.x, this->mPos.y, this->mPos.z);
@@ -365,7 +373,7 @@ int daKrpa_c::EnterKnockedAway() {
 /* The collision update veneer is retained because it is the retail call
  * destination; the rest are ordinary real class calls. */
 int daKrpa_c::ExecuteKnockedAway() {
-    this->mAngle.x = this->mAngle.x - 0x1000;
+    this->mAngle.x = this->mAngle.x - DEG(22.5);
     this->mAnmModel.Advance();
     this->UpdatePos(&this->mdCcAcPos_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&this->mWithMeshClsn);
@@ -389,7 +397,7 @@ void daKrpa_c::UpdateModelAndShadow() {
     this->mMatrix.t.y = this->mPos.y >> 3;
     this->mMatrix.t.z = this->mPos.z >> 3;
     DropShadowRadHeight(this->mShadowModel, this->mMatrix, this->mScale.x * 0x46,
-                        this->mGroundDistance, 0xf);
+                        this->mGroundDistance, KRPA_SHADOW_ALPHA);
 }
 
 void daKrpa_c::TrackClosestPlayer() {
@@ -403,7 +411,7 @@ void daKrpa_c::TrackClosestPlayer() {
         return;
     }
     this->mPlayer = player;
-    ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), 0x800);
+    ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), DEG(11.25));
 }
 static inline int IsBeingEaten(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
@@ -430,7 +438,7 @@ void daKrpa_c::HandlePlayerHit() {
     if ((this->mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
         return;
     this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-    this->mAngle.y = (short)(this->mPrevAngle.y + 0x8000);
+    this->mAngle.y = (short)(this->mPrevAngle.y + DEG(180));
     player->IncMegaKillCount();
     this->ChangeState(STATE_KNOCKED_AWAY);
 }

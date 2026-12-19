@@ -34,6 +34,11 @@ enum d_a_i_donketu_AssetId {
 #include "daIDonketu_c.h"
 #include "SharedFilePtr.h"
 
+#define I_DONKETU_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define I_DONKETU_STAR_IDX_PARAM_MASK 0xf
+
 /* The Chill Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sIDonketuFileTable;
 
@@ -49,8 +54,8 @@ daIDonketu_c *daIDonketu_c_classInit(void) {
 int daIDonketu_c::InitResources() {
     mFileTable = &sIDonketuFileTable;
     int r = InitResourcesCommon();
-    mStarIdx = param1 & 0xf;
-    mStarSlot = TrackStar(mStarIdx, 2);
+    mStarIdx = param1 & I_DONKETU_STAR_IDX_PARAM_MASK;
+    mStarSlot = TrackStar(mStarIdx, I_DONKETU_STAR_MARKER_TYPE);
     return r;
 }
 

@@ -33,8 +33,10 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                trivial_literals_in_function_bodies: 0, 1 and -1; a shift count
                (x >> 12); a power-of-two factor, divisor or modulus (x * 2,
                n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);
-               the number inside a unit macro, a tuning value written in its unit
-               (FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800). Named
+               the numbers inside a unit macro (include/units.h), a value written
+               in its unit: FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800;
+               DEG(90) is a quarter turn, not 0x4000; GX_RGB(31, 16, 0) is a
+               colour by channel, not 0x21f. Named
                constants are numeric #defines, enumerators and file-scope
                const/constexpr scalars.
   addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit
@@ -157,6 +159,8 @@ class Parsed:
         code, self.comments = srcaddr.split_code_comments(text)
         self.raw_lines = text.split("\n")
         code_lines = code.split("\n")
+        # a line carries a comment when blanking the comments changed it
+        self.commented = [raw != c for raw, c in zip(self.raw_lines, code_lines)]
         self.line_kinds = []        # 'blank' | 'comment' | 'code'
         for raw, c in zip(self.raw_lines, code_lines):
             if c.strip():
@@ -179,6 +183,7 @@ class Parsed:
 
     def scan(self, code):
         self.func_bodies = []       # text of each function body
+        self.func_offsets = []      # offset of each body in the file
         self.structs = []           # (kind, name, member names)
         self.enums = []             # (name, enumerators)
         self.consts = 0             # file-scope const/constexpr scalars
@@ -212,6 +217,7 @@ class Parsed:
                     body = code[start + 1:i]
                     if kind == "func":
                         self.func_bodies.append(body)
+                        self.func_offsets.append(start + 1)
                     elif kind == "struct":
                         self.structs.append(("struct", name, members(body)))
                     elif kind == "enum":
@@ -288,14 +294,31 @@ P_PAD = re.compile(r"(?i)^_?pad\w*$")
 P_SHIFT = re.compile(r"(?:<<|>>)=?\s*\(?\s*$")
 P_FACTOR = re.compile(r"(?<![*/%])(?:[*/%])=?\s*$")
 P_INDEX = re.compile(r"\[\s*$")
-P_UNIT = re.compile(r"\bFX(?:32|16)_CONST\(\s*-?\s*$")
+UNIT_MACROS = ("FX32_CONST", "FX16_CONST", "DEG", "GX_RGB")
+P_UNIT_CALL = re.compile(r"\b(?:" + "|".join(UNIT_MACROS) + r")\s*$")
+
+
+def in_unit_macro(body, pos):
+    """True when body[pos] sits inside the parentheses of a unit macro call."""
+    depth = 0
+    for i in range(pos - 1, max(-1, pos - 120), -1):
+        c = body[i]
+        if c == ")":
+            depth += 1
+        elif c == "(":
+            if depth == 0:
+                return bool(P_UNIT_CALL.search(body[max(0, i - 16):i]))
+            depth -= 1
+        elif c in ";{}":
+            return False
+    return False
 P_NEG = re.compile(r"(?:^|[=(,?:+*/&|<>!~\[{]|\breturn|\bcase)\s*-\s*$")
 
 
 def trivial_kind(body, m, v):
     pre = body[max(0, m.start() - 24):m.start()]
     post = body[m.end():m.end() + 2]
-    if P_UNIT.search(pre):
+    if in_unit_macro(body, m.start()):
         return "unit_macro_argument"
     if v == 1 and P_NEG.search(pre):
         return "minus_one"
@@ -305,6 +328,42 @@ def trivial_kind(body, m, v):
         return "power_of_two_factor"
     if isinstance(v, int) and v <= 3 and P_INDEX.search(pre) and post.lstrip().startswith("]"):
         return "component_index"
+    return None
+
+
+def in_local_table(body, pos):
+    """True when body[pos] is inside a brace initializer (`T t[] = { ... }`): table data."""
+    depth = 0
+    for i in range(pos - 1, -1, -1):
+        c = body[i]
+        if c == "}":
+            depth += 1
+        elif c == "{":
+            if depth:
+                depth -= 1
+                continue
+            j = i - 1
+            while j >= 0 and body[j] in " \t\n":
+                j -= 1
+            if j < 0:
+                return False
+            if body[j] == "=":
+                return True
+            if body[j] not in ",{":
+                return False
+        elif c == ";" and depth == 0:
+            return False
+    return False
+
+
+def data_kind(p, off, body, m):
+    """A literal left as data on purpose: on a line with a comment that says what it is,
+    or in a local table (brace initializer). Counted apart from the magic numbers."""
+    if in_local_table(body, m.start()):
+        return "local_table"
+    ln = p.code_with_asm.count("\n", 0, off + m.start())
+    if ln < len(p.commented) and p.commented[ln]:
+        return "commented_line"
     return None
 
 
@@ -330,6 +389,7 @@ def tree_stats(rev):
     magic = 0
     magic_by_value = collections.Counter()
     trivial = collections.Counter()
+    data = collections.Counter()
     func_bodies = 0
     addr = collections.Counter()
     addr_comments = 0
@@ -398,7 +458,7 @@ def tree_stats(rev):
             if m and re.fullmatch(r"[\s()\-+~|&<>*/xXuUlLa-fA-F0-9]+", m.group(2).replace("\\\n", " ")) \
                     and re.search(r"\d", m.group(2)):
                 define_n += 1
-        for body in p.func_bodies:
+        for off, body in zip(p.func_offsets, p.func_bodies):
             func_bodies += 1
             for m in NUMBER.finditer(body):
                 s = m.group(1)
@@ -411,6 +471,10 @@ def tree_stats(rev):
                 kind = trivial_kind(body, m, v)
                 if kind:
                     trivial[kind] += 1
+                    continue
+                kind = data_kind(p, off, body, m)
+                if kind:
+                    data[kind] += 1
                     continue
                 magic += 1
                 magic_by_value[s.lower()] += 1
@@ -447,6 +511,7 @@ def tree_stats(rev):
             "function_bodies": func_bodies,
             "magic_literals_in_function_bodies": magic,
             "trivial_literals_in_function_bodies": dict(trivial),
+            "data_literals_in_function_bodies": dict(data),
             "named_defines": define_n,
             "enumerators": enumerator_n,
             "const_scalars": const_n,

@@ -23,6 +23,15 @@ enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_B
 
 #pragma defer_codegen off
 
+#define HUWA_COIN_COUNT 3
+#define HUWA_POS_SHIFT 3
+#define HUWA_SHADOW_ALPHA 15
+#define HUWA_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define HUWA_KILL_WITH_COINS 2 /* its result that makes her drop coins */
+#define HUWA_TURN_STEP 0x200
+#define HUWA_CLIFF_ARG 0x2888 /* IsGoingOffCliff's fourth argument */
+#define HUWA_HIT_FLAGS 0xa6efe0
+
 #include "common.h"
 #include "decl_Enemy.h"
 #include "daHuwa_c.h"
@@ -73,7 +82,7 @@ daHuwa_c::~daHuwa_c() {}
 /* Vtable slot 29. 0x3c000 is 60.0; KillByInvincibleChar receives it and
  * does not read it. */
 s32 daHuwa_c::OnAimedAtWithEgg() {
-    return 0x3c000;
+    return FX32_CONST(60);
 }
 
 /* Poof, three coins, bone-1 particle, sound 0xd5, then the death table.
@@ -93,7 +102,7 @@ void daHuwa_c::KillWithCoins() {
     coins.x = mPos.x;
     coins.y = mPos.y;
     coins.z = mPos.z;
-    SpawnCoins(coins, 3, FX32_CONST(10), 0);
+    SpawnCoins(coins, HUWA_COIN_COUNT, FX32_CONST(10), 0);
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
     MTX_Concat43(&mAnmModel.data.transforms[1], &gScratchMtx, &gScratchMtx);
@@ -102,7 +111,7 @@ void daHuwa_c::KillWithCoins() {
     dust.y = gScratchMtx.t.y;
     dust.z = gScratchMtx.t.z;
     VEC_Subtract(&dust, &mPos, &dust);
-    Vec3_LslInPlace(&dust, 3);
+    Vec3_LslInPlace(&dust, HUWA_POS_SHIFT);
     VEC_Add(&dust, &mPos, &dust);
 
     Particle::System::NewSimple(kPtclHuwahuwaDefeat, dust.x, dust.y, dust.z);
@@ -131,7 +140,7 @@ void daHuwa_c::HandleCylinderHit() {
     flags = mdCcAc_c.hitFlags;
     if ((flags & kHitMega) != 0) {
         int height;
-        knock.x = -0x2000;
+        knock.x = DEG(-45);
         knock.y = 0;
         knock.z = 0;
         height = OnAimedAtWithEgg();
@@ -184,7 +193,7 @@ void daHuwa_c::HandleCylinderHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+    player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
 }
 
 /* Yaw the model, plant its translation at pos>>3, then the drop shadow.
@@ -197,9 +206,9 @@ void daHuwa_c::UpdateModelTransform() {
     if (IsInYoshiMouth(this))
         return;
     if (mWithMeshClsn.IsOnGround() != 0) {
-        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(30), 15);
+        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(30), HUWA_SHADOW_ALPHA);
     } else {
-        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(150), 15);
+        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(150), HUWA_SHADOW_ALPHA);
     }
 }
 
@@ -217,9 +226,9 @@ int daHuwa_c::Render() {
 }
 
 int daHuwa_c::Behavior() {
-    int killed = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3);
+    int killed = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, HUWA_KILL_MODE);
     if (killed != 0) {
-        if (killed == 2)
+        if (killed == HUWA_KILL_WITH_COINS)
             KillWithCoins();
         return 1;
     }
@@ -255,7 +264,7 @@ int daHuwa_c::Behavior() {
         } else {
             mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
         }
-        ApproachLinear(mAngle.y, mTargetAngY, 0x200);
+        ApproachLinear(mAngle.y, mTargetAngY, HUWA_TURN_STEP);
         mPrevAngle.y = mAngle.y;
         break;
     }
@@ -270,7 +279,7 @@ int daHuwa_c::Behavior() {
     UpdatePos(0);
     UpdateWMClsn(mWithMeshClsn, 0);
 
-    if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), 0x2888, 1, 1, FX32_CONST(50)) != 0) {
+    if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), HUWA_CLIFF_ARG, 1, 1, FX32_CONST(50)) != 0) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;
@@ -288,7 +297,7 @@ int daHuwa_c::InitResources() {
     mAnmModel.SetAnim((BCA_File *)gHuwahuwaMoveAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_ENEMY, 0xa6efe0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_ENEMY, HUWA_HIT_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mHomePos.x = mPos.x;
@@ -302,9 +311,9 @@ int daHuwa_c::InitResources() {
 
 void daHuwa_c::OnTurnIntoEgg(daPly_c &player) {
     if (!player.IsCollectingCap())
-        player.RegisterEggCoinCount(3, 0, 0);
+        player.RegisterEggCoinCount(HUWA_COIN_COUNT, 0, 0);
     else
-        GivePlayerCoins(player, 3, 0);
+        GivePlayerCoins(player, HUWA_COIN_COUNT, 0);
     KillAndTrackInDeathTable();
 }
 

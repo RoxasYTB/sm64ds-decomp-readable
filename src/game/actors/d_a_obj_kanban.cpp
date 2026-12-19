@@ -93,19 +93,19 @@ int daObjKanban_c::Behavior() {
             case 0:
                 if (Vec3_HorzDist(&tpos, &pos) < FX32_CONST(50)) {
                     mState += 1;
-                } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), 0x800)) {
+                } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), DEG(11.25))) {
                     mState += 1;
                     tgt->SetSignAnim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 }
                 break;
             case 1:
-                if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
+                if (Vec3_ApproachHorz(&tgt->mPos, &pos, FX32_CONST(10))) {
                     tgt->SetSignAnim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                     mState += 1;
                 }
                 break;
             case 2:
-                if (ApproachLinear(tgt->mAngle.y, (s16)(mAngle.y + 0x8000), 0x800)) {
+                if (ApproachLinear(tgt->mAngle.y, (s16)(mAngle.y + DEG(180)), DEG(11.25))) {
                     mMessageID = 0;
                     if (param1 != 0xffff)
                         mMessageID = param1;
@@ -135,7 +135,7 @@ int daObjKanban_c::Behavior() {
                 if (isPlayer != 0) {
                     const Vector3 &plyPos = other->mPos;
                     opos = plyPos;
-                    if (AngleDiff(Vec3_HorzAngle(&mPos, &opos), mAngle.y) < 0x4000) {
+                    if (AngleDiff(Vec3_HorzAngle(&mPos, &opos), mAngle.y) < DEG(90)) {
                         if (static_cast<daPly_c *>(other)->StartTalk(*this, 0))
                             mTalkingPlayer = static_cast<daPly_c *>(other);
                     }

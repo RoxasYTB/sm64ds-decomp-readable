@@ -16,6 +16,25 @@ enum dScMgCup_c_AssetId {
     ASSET_D_2D_MG_CUP_NCL_BIN = 0x00c6
 };
 
+#define CUP_NUM_CUPS         3
+#define CUP_FX_POOL_SIZE     32
+#define CUP_FX_FRAMES_PER_ROW 6
+#define CUP_FX_RISE          6       /* row 1 effects drift up this many Q12 units a frame */
+#define CUP_FX_FRAME_DELAY   3
+#define CUP_FX_FIRST_FRAME   5       /* row 0 plays frames 5 down to 0 */
+#define CUP_FX_FIRST_FRAME_ROW1 7    /* row 1 plays frames 7 down to 0 */
+#define CUP_NO_REVEAL        0xff
+#define CUP_OAM_LIST_END     0xffff  /* attr3 that ends a DrawOamList run */
+#define CUP_HIT_RIGHT        0x10    /* a touch this far (pixels) from a cup's position still hits it */
+#define CUP_HIT_LEFT         0x28
+#define CUP_HIT_BELOW        0x18
+#define CUP_HIT_ABOVE        0x20
+#define CUP_SHUFFLE_VOLUME_MAX 0x1f4
+#define CUP_SHUFFLE_LIFT     FX32_CONST(20) /* the cups swing this far (Q12) around the middle */
+#define CUP_DELAY_HALF_S     30
+#define CUP_DELAY_1S         60
+#define CUP_DELAY_2_5S       150
+
 #include "dScMgCup_c.h"
 #include "nitro/hw/registers.h"
 #include "types.h"
@@ -135,7 +154,7 @@ CupFx::~CupFx() {}
 
 int CupFx_FindFree(CupFx *fx, int, int, int) {
     int slot;
-    for (slot = 0; slot < 32; slot++) {
+    for (slot = 0; slot < CUP_FX_POOL_SIZE; slot++) {
         if (fx[slot].active == 0)
             break;
     }
@@ -144,7 +163,7 @@ int CupFx_FindFree(CupFx *fx, int, int, int) {
 
 void CupFx_MoveForCup(CupFx *fx, int cup, int dx, int dy) {
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
         if (fx[i].active != 0 && cup == fx[i].cup)
             fx[i].Move(dx, dy);
     }
@@ -152,7 +171,7 @@ void CupFx_MoveForCup(CupFx *fx, int cup, int dx, int dy) {
 
 int CupFx_Spawn(CupFx *fx, int kind, int x, int y, signed char cup) {
     int slot = CupFx_FindFree(fx, kind, x, y);
-    if (slot >= 0 && slot < 0x20) {
+    if (slot >= 0 && slot < CUP_FX_POOL_SIZE) {
         fx[slot].Init(kind, x, y, cup);
         return slot;
     }
@@ -161,7 +180,7 @@ int CupFx_Spawn(CupFx *fx, int kind, int x, int y, signed char cup) {
 
 void CupFx_DrawForCup(CupFx *fx, int cup) {
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
         if (fx[i].active != 0 && cup == fx[i].cup)
             fx[i].Draw();
     }
@@ -169,7 +188,7 @@ void CupFx_DrawForCup(CupFx *fx, int cup) {
 
 void CupFx_UpdateAll(CupFx *fx) {
     int i;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
         if (fx[i].active)
             fx[i].Update();
     }
@@ -177,7 +196,7 @@ void CupFx_UpdateAll(CupFx *fx) {
 
 void CupFx_ClearAll(CupFx *fx) {
     int i;
-    for (i = 0; i < 32; i++)
+    for (i = 0; i < CUP_FX_POOL_SIZE; i++)
         fx[i].active = 0;
 }
 
@@ -189,7 +208,7 @@ void CupFx::Move(int dx, int dy) {
 }
 
 void CupFx::Draw() {
-    int frameIndex = frame + row * 6;
+    int frameIndex = frame + row * CUP_FX_FRAMES_PER_ROW;
     OAM::Render(1, sCupFxSprites[sCupFxFrameSprites[frameIndex]], x >> 12, y >> 12, -1, -1,
                 sCupFxScales[frameIndex], 0);
 }
@@ -198,10 +217,10 @@ void CupFx::Update() {
     x += vx;
     y += vy;
     if (row != 0)
-        y -= 6;
+        y -= CUP_FX_RISE;
     if (DecIfAbove0_Byte(&delay))
         return;
-    delay = 3;
+    delay = CUP_FX_FRAME_DELAY;
     frame -= 1;
     if (frame < 0)
         active = 0;
@@ -222,10 +241,10 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
     vx = 0;
     vy = 0;
     if (row != 0)
-        frame = 7;
+        frame = CUP_FX_FIRST_FRAME_ROW1;
     else
-        frame = 5;
-    delay = 3;
+        frame = CUP_FX_FIRST_FRAME;
+    delay = CUP_FX_FRAME_DELAY;
 }
 
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
@@ -268,7 +287,7 @@ void dScMgCup_c::DrawOamList(OamAttr *list, int x, int y, int scale, int cupCont
                 }
             }
         }
-        if (entry->attr3 == 0xffff)
+        if (entry->attr3 == CUP_OAM_LIST_END)
             break;
         entry++;
     }
@@ -282,7 +301,7 @@ void dScMgCup_c::UpdateAnim(int cupIndex) {
             mAnim[cupIndex] = 1;
     } else if (mCupContents[cupIndex] != 0) {
         mAnim[cupIndex] = 5;
-        if (mRevealCup == 0xff && mCorrect != 1)
+        if (mRevealCup == CUP_NO_REVEAL && mCorrect != 1)
             mRevealCup = cupIndex;
     } else {
         mAnim[cupIndex] = 2;
@@ -355,7 +374,7 @@ void dScMgCup_c::StateResult() {
     mTimer = mTimer - 1;
     if (mTimer > 0)
         return;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < CUP_NUM_CUPS; i++) {
         if (mRevealRequested[i] == 0) {
             mRevealRequested[i] = 1;
             UpdateAnim(i);
@@ -363,16 +382,16 @@ void dScMgCup_c::StateResult() {
     }
     score = mHudScore;
     if (mCorrect != 0) {
-        mTimer = 60;
+        mTimer = CUP_DELAY_1S;
         mModel.PlayCheer();
         score++;
     } else {
         SubCredits(1);
         if (mCredits > 0) {
-            mTimer = 150;
+            mTimer = CUP_DELAY_2_5S;
             mModel.PlayMiss();
         } else {
-            mTimer = 30;
+            mTimer = CUP_DELAY_HALF_S;
             mModel.PlayLose();
         }
         Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
@@ -399,10 +418,10 @@ void dScMgCup_c::StateSelect() {
     touchX = touch->x;
     touchY = touch->y;
 
-    for (cup = 0; cup < 3; cup++) {
+    for (cup = 0; cup < CUP_NUM_CUPS; cup++) {
         int dx = touchX - (mCup[cup].x >> 12);
         int dy = touchY - (mCup[cup].y >> 12);
-        if (dx > 0x10 || dx < -0x28 || dy > 0x18 || dy < -0x20)
+        if (dx > CUP_HIT_RIGHT || dx < -CUP_HIT_LEFT || dy > CUP_HIT_BELOW || dy < -CUP_HIT_ABOVE)
             continue;
 
         mRevealRequested[cup] = 1;
@@ -416,7 +435,7 @@ void dScMgCup_c::StateSelect() {
         }
 
         mState = CUP_RESULT;
-        mTimer = 60;
+        mTimer = CUP_DELAY_1S;
         FreeGfxSlotsById(MG_BANNER_NONE);
 
         /* The ROM loads touch y and x before it stores mTouchLocked. Without
@@ -452,9 +471,9 @@ void dScMgCup_c::StateShuffle() {
         int volume;
         if (absoluteSpeed < 0)
             absoluteSpeed = -absoluteSpeed;
-        volume = (absoluteSpeed * 0x1f4) / 0x1000;
-        if (volume >= 0x1f4)
-            volume = 0x1f4;
+        volume = (absoluteSpeed * FX32_CONST(0.1220703125)) / FX32_CONST(1);
+        if (volume >= CUP_SHUFFLE_VOLUME_MAX)
+            volume = CUP_SHUFFLE_VOLUME_MAX;
         mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2, 0, volume, 0, 0);
     }
 
@@ -463,7 +482,7 @@ void dScMgCup_c::StateShuffle() {
     {
         s16 speed = mShuffleSpeed;
         if ((speed >= 0 && mShuffleAngle >= 0x8000u) || (speed < 0 && mShuffleAngle <= 0x8000u)) {
-            mShuffleAngle = 0x8000;
+            mShuffleAngle = DEG(180);
         }
     }
 
@@ -476,7 +495,7 @@ void dScMgCup_c::StateShuffle() {
     }
     {
         int slot = mCupAtSlot[mSwapSlotA];
-        mCup[slot].y = mMid.y - FX_MUL(FX_SinIdx(mShuffleAngle >> 4), 0x14000);
+        mCup[slot].y = mMid.y - FX_MUL(FX_SinIdx(mShuffleAngle >> 4), CUP_SHUFFLE_LIFT);
     }
     {
         int slot = mCupAtSlot[mSwapSlotA];
@@ -496,7 +515,7 @@ void dScMgCup_c::StateShuffle() {
     }
     {
         int slot = mCupAtSlot[mSwapSlotB];
-        mCup[slot].y = mMid.y + FX_MUL(FX_SinIdx(mShuffleAngle >> 4), 0x14000);
+        mCup[slot].y = mMid.y + FX_MUL(FX_SinIdx(mShuffleAngle >> 4), CUP_SHUFFLE_LIFT);
     }
     {
         int slot = mCupAtSlot[mSwapSlotB];
@@ -509,14 +528,14 @@ void dScMgCup_c::StateShuffle() {
 
     {
         u16 angle = mShuffleAngle;
-        if (angle == 0x8000) {
+        if (angle == DEG(180)) {
             int cupB = mCupAtSlot[mSwapSlotB];
             int cupA = mCupAtSlot[mSwapSlotA];
             mCupAtSlot[mSwapSlotA] = cupB;
             mCupAtSlot[mSwapSlotB] = cupA;
             mSwapsRemaining -= 1;
             if (mSwapsRemaining == 0) {
-                mTimer = 30;
+                mTimer = CUP_DELAY_HALF_S;
                 mState = CUP_WAIT_FOR_INPUT;
             } else {
                 u32 delayRoll = RandomIntInternal(&gActorRng.value);
@@ -530,7 +549,7 @@ void dScMgCup_c::StateShuffle() {
                    the address calculation in this path. */
                 speed = -speed;
                 mShuffleSpeed = speed;
-                mShuffleAngle = mShuffleAngle + 0x8000;
+                mShuffleAngle = mShuffleAngle + DEG(180);
                 {
                     int cupB = mCupAtSlot[mSwapSlotB];
                     int cupA = mCupAtSlot[mSwapSlotA];
@@ -612,7 +631,7 @@ void dScMgCup_c::StateSetup() {
         return;
     }
 
-    for (cupIndex = 0; cupIndex < 3; cupIndex++) {
+    for (cupIndex = 0; cupIndex < CUP_NUM_CUPS; cupIndex++) {
         mRevealRequested[cupIndex] = 0;
         UpdateAnim(cupIndex);
     }
@@ -643,8 +662,8 @@ void dScMgCup_c::StateSetup() {
     mSparkleShuffles = 0;
     mCorrect = 0;
     mState = CUP_PREPARE_SHUFFLE;
-    mTimer = 30;
-    mRevealCup = 0xff;
+    mTimer = CUP_DELAY_HALF_S;
+    mRevealCup = CUP_NO_REVEAL;
     mShuffleSound = 0;
     FreeGfxSlotsById(MG_BANNER_NONE);
 
@@ -694,7 +713,7 @@ void dScMgCup_c::StartRound(int msg) {
         }
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < CUP_NUM_CUPS; i++) {
         if (mCupContents[i] != 0) {
             mAnim[i] = 3;
         } else {
@@ -704,14 +723,14 @@ void dScMgCup_c::StartRound(int msg) {
         mTick[i] = 0;
     }
 
-    mTimer = 60;
+    mTimer = CUP_DELAY_1S;
     mState = CUP_SETUP;
     mModel.mTouchLocked = 0;
     mModel.ResetPose();
 
     mLevel = mHudScore;
-    if (mLevel > 0x270e) {
-        mLevel = 0x270e;
+    if (mLevel > FX32_CONST(2.4409179688)) {
+        mLevel = FX32_CONST(2.4409179688);
     }
     Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
 }
@@ -765,7 +784,7 @@ s32 dScMgCup_c::Render() {
 s32 dScMgCup_c::Behavior() {
     int cupIndex;
     (this->*sCupStateTable[mState])();
-    for (cupIndex = 0; cupIndex < 3; cupIndex++) {
+    for (cupIndex = 0; cupIndex < CUP_NUM_CUPS; cupIndex++) {
         AnimStep *frame = &sCupAnimTable[mAnim[cupIndex]][mFrame[cupIndex]];
         int frameDuration = frame->ticks;
         if (frameDuration != 0) {
@@ -829,10 +848,10 @@ s32 dScMgCup_c::InitResources() {
 
     {
         int i;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < CUP_NUM_CUPS; i++) {
             mCup[i].x = sCupHomePositions[i].x;
             mCup[i].y = sCupHomePositions[i].y;
-            mCupScale[i] = 0x1000;
+            mCupScale[i] = FX32_CONST(1.0);
             mCupAtSlot[i] = i;
             mRevealRequested[i] = 1;
         }

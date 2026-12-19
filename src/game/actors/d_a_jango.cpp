@@ -56,6 +56,30 @@ enum daJango_c_AssetId {
 #include "Particle__System.h"
 #include "LevelRng.h"
 #include "nitro/fx/fx_cp.h"
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define JANGO_BEHAVIOR_TIMER_FRAMES 30
+#define JANGO_ENTER_FLY_PATH_STATE_TIMER_FRAMES 60
+#define JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES 2
+#define JANGO_UPDATE_CIRCLE_STATE_TIMER_FRAMES 30
+#define JANGO_ENTER_SWOOP_STATE_TIMER_FRAMES 50
+#define JANGO_UPDATE_SWOOP_STATE_TIMER_FRAMES 30
+#define JANGO_ENTER_HURT_STATE_TIMER_FRAMES 30
+#define JANGO_UPDATE_HURT_STATE_TIMER_FRAMES 30
+#define JANGO_HANDLE_CYLINDER_HIT_TIMER_FRAMES 30
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define JANGO_PATH_ID_PARAM_MASK 0xff
+#define JANGO_CARRIED_ITEM_PARAM_SHIFT 8
+#define JANGO_CARRIED_ITEM_PARAM_MASK 0xf
+#define JANGO_HELD_ITEM_PARAM_SHIFT 0xc
+#define JANGO_HELD_ITEM_PARAM_MASK 0xf
+
+/* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
+#define JANGO_BLEND_FRAMES 4
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define JANGO_POS_SHIFT 3
 /* decl_common.h deliberately NOT included; AngleDiff is declared locally. */
 extern "C" int AngleDiff(int a, int b);
 #include "PathPtr.h"
@@ -68,6 +92,16 @@ extern "C" int AngleDiff(int a, int b);
 #include "daObjMarioCap_c.h"
 #include "Sound.h"
 #include "Sublevel.h"
+
+#define JANGO_SILVER_STAR_MODE 2       /* mSilverStarFlag: it carries and drops a silver star (ACTOR_SILVER_STAR) */
+#define JANGO_NUM_PATH_NODES 4         /* mPathNodeCount: nodes of the 4-point route it flies */
+#define JANGO_PATH_PICK_PERIOD 8       /* mPathPickTick wraps at this; the path is re-picked when it wraps to 0 */
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define JANGO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | 0x30800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define JANGO_SHADOW_ALPHA 15
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -171,7 +205,7 @@ daJango_c *daJango_c_classInit() {
    Returns the constant 458752 (0x70000, which is 112.0 if read as fx32) and
    does nothing else. */
 s32 daJango_c::OnAimedAtWithEgg() {
-    return 458752;
+    return FX32_CONST(112);
 }
 
 /* Loads the model and the three animations, decodes the spawn parameter, sets
@@ -206,27 +240,27 @@ int daJango_c::InitResources()
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
 
-    mPathId = param1 & 0xff;
-    mCarriedItem = (param1 >> 8) & 0xf;
-    mHeldItemParam = (param1 >> 0xc) & 0xf;
+    mPathId = param1 & JANGO_PATH_ID_PARAM_MASK;
+    mCarriedItem = (param1 >> JANGO_CARRIED_ITEM_PARAM_SHIFT) & JANGO_CARRIED_ITEM_PARAM_MASK;
+    mHeldItemParam = (param1 >> JANGO_HELD_ITEM_PARAM_SHIFT) & JANGO_HELD_ITEM_PARAM_MASK;
     if (mPathId < 0)
         mPathId = 0;
     if (mCarriedItem == 0xff)
         mCarriedItem = 0;
     if (mCarriedItem == SPAWN_ITEM_SILVER_STAR) {
-        mSilverStarFlag = 2;
+        mSilverStarFlag = JANGO_SILVER_STAR_MODE;
         mCarriedItem = CARRIES_STAR;
     }
 
     PathPtr path1;
     path1.FromID(mPathId);
-    mPathNodeCount = 4;
+    mPathNodeCount = JANGO_NUM_PATH_NODES;
     mTerminalVelocity = -FX32_CONST(30);               /* fall speed capped at 30 units/frame */
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     /* Init(radius, height, flags, vulnFlags): radii 100 and 60 units, both 160 high. */
-    mdCcAc_c1.Init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x3eff0);
+    mdCcAc_c1.Init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, JANGO_VULN_FLAGS);
     mdCcAc_c2.Init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
@@ -237,7 +271,7 @@ int daJango_c::InitResources()
     mHeldActorID = 0;
 
     if (mCarriedItem == CARRIES_STAR) {
-        if (mSilverStarFlag != 2) {
+        if (mSilverStarFlag != JANGO_SILVER_STAR_MODE) {
             spawned = dActor_c::Spawn(ACTOR_STAR, mHeldItemParam | 0x50, mPos, 0, mAreaId, -1);
         } else {
             spawned = dActor_c::Spawn(ACTOR_SILVER_STAR, 0x50, mPos, 0, mAreaId, -1);
@@ -349,16 +383,16 @@ int daJango_c::Behavior()
             } else {
                 mHeldActorID = 0;
                 ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
-                mTimer = 30;
+                mTimer = JANGO_BEHAVIOR_TIMER_FRAMES;
                 ChangeState(sCircleState);
             }
         } else {
             mHeldActorID = 0;
             ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
-            mTimer = 30;
+            mTimer = JANGO_BEHAVIOR_TIMER_FRAMES;
             ChangeState(sCircleState);
         }
-    } else if (mCarriedItem == CARRIES_STAR && mSilverStarFlag != 2) {
+    } else if (mCarriedItem == CARRIES_STAR && mSilverStarFlag != JANGO_SILVER_STAR_MODE) {
         /* Holding nothing: a star carrier (not the silver-star variant)
            that is off screen removes itself. */
         if (IsOffScreen(this))
@@ -426,7 +460,7 @@ void daJango_c::UpdateModelAndShadow() {
     Vector3 v;
     dActor_c* actor;
 
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, JANGO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mBlendAnmModel.mat4x3 = gScratchMtx;
@@ -450,13 +484,13 @@ void daJango_c::UpdateModelAndShadow() {
             {
                 /* Offset (-13.0, 3.0, -4.0), rotation X/Y/Z = 0, -180, -95.6 degrees. */
                 Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(13), FX32_CONST(3), -FX32_CONST(4));
-                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, -0x8000, -FX32_CONST(4.25));
+                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, -DEG(180), -FX32_CONST(4.25));
             }
             else
             {
                 /* Offset (-7.0, 1.5, 0.0), rotation X/Y/Z = -67.5, -180, -90 degrees. */
-                Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(7), 0x1800, 0);
-                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x3000, -0x8000, -FX32_CONST(4));
+                Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(7), FX32_CONST(1.5), 0);
+                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -DEG(67.5), -DEG(180), -FX32_CONST(4));
             }
             MTX_Concat43(&gScratchMtx, &mHeldMat, &mHeldMat);
             actor->mCarryMatrix = &mHeldMat;
@@ -465,7 +499,7 @@ void daJango_c::UpdateModelAndShadow() {
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(24)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(64), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(64), FX32_CONST(600), JANGO_SHADOW_ALPHA);
 }
 
 /* Select a state: store the record (its address) in mState, then call the
@@ -499,13 +533,13 @@ int daJango_c::EnterFlyPathState() {
         out.x = 0; out.y = 0; out.z = 0;
         in.z = FX32_CONST(20);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -0x4000);
+        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -DEG(90));
         MTX_MultVec43(&in, &gScratchMtx, &out);
         mSpeed.y = out.y;
-        mStateTimer = 60;
+        mStateTimer = JANGO_ENTER_FLY_PATH_STATE_TIMER_FRAMES;
     }
 
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -537,8 +571,8 @@ int daJango_c::UpdateFlyPathState() {
     path.FromID(mPathId);
     zero[0] = 0; zero[1] = 0; zero[2] = 0; zero[3] = 0; zero[4] = 0; zero[5] = 0;
     path.GetNode(node, mPathNodeIndex);
-    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), 0xa, 0x200, 0x100);
-    ApproachAngle(&mPrevAngle.z, 0, 0xa, 0x100, 0x50);
+    ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.z, 0, 0xa, DEG(1.40625), DEG(0.44));
 
     idx = mPathNodeIndex - 1;
     if (idx < 0)
@@ -548,11 +582,11 @@ int daJango_c::UpdateFlyPathState() {
     len = VEC_Mag(&diff);
     /* len == 0 is already covered by len <= 0x14000, but the ROM keeps
        it as a test of its own. */
-    if (len == 0 || len <= 0x14000) {
-        mPathPickTick = 7;
-        if (mSilverStarFlag == 2 || (u8)(s8)(gCurrentSublevel - 0x18) <= 1) {
+    if (len == 0 || len <= FX32_CONST(20)) {
+        mPathPickTick = JANGO_PATH_PICK_PERIOD - 1;
+        if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (u8)(s8)(gCurrentSublevel - 0x18) <= 1) {
             mPathNodeIndex++;
-            if (mPathNodeIndex >= 4)
+            if (mPathNodeIndex >= JANGO_NUM_PATH_NODES)
                 mPathNodeIndex = 0;
         } else if (ChangeTarget() == 0) {
             u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8 & 3;
@@ -560,7 +594,7 @@ int daJango_c::UpdateFlyPathState() {
                 mPathNodeIndex = r;
             } else {
                 mPathNodeIndex++;
-                mPathNodeIndex &= 3;
+                mPathNodeIndex &= JANGO_NUM_PATH_NODES - 1;
             }
         }
         mPos.x = node.x;
@@ -572,14 +606,14 @@ int daJango_c::UpdateFlyPathState() {
         zero[2] = 0;
         zero[0] = 0;
         zero[1] = 0;
-        zero[2] = 0x14000;
+        zero[2] = FX32_CONST(20);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43((Vector3 *)zero, &gScratchMtx, &mSpeed);
         ChangeState(sCircleState);
         return 1;
     }
 
-    if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < 0x2000) {
+    if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < DEG(45)) {
         int s;
         zero[1] = mPos.y;
         s = FX_Div(FX32_CONST(20), len);
@@ -612,9 +646,9 @@ int daJango_c::EnterCircleState() {
         mHitPlayer = 0;
     }
     mLeaveDelay = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
-    if (mSilverStarFlag == 2 || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
-        mLeaveDelay = 2;
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
+        mLeaveDelay = JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES;
         mStateTimer = 0;
     }
     return 1;
@@ -657,17 +691,17 @@ int daJango_c::UpdateCircleState() {
 
     if (mTimer != 0) {
         if (mWithMeshClsn.IsOnWall() != 0) {
-            mTargetAngleY = (s16)(mPrevAngle.y + 0x4000);
+            mTargetAngleY = (s16)(mPrevAngle.y + DEG(90));
         } else {
             mTargetAngleY = Vec3_HorzAngle(&mPos, &mSpawnPos);
         }
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x1000);
-        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &mSpawnPos), 0x500);
-        ApproachLinear(mPrevAngle.z, 0, 0x500);
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(22.5));
+        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &mSpawnPos), DEG(7.03125));
+        ApproachLinear(mPrevAngle.z, 0, DEG(7.03125));
         if (Vec3_Dist(&mPos, &mSpawnPos) < FX32_CONST(500)) {
             mTimer = 0;
         } else {
-            mTimer = 30;
+            mTimer = JANGO_UPDATE_CIRCLE_STATE_TIMER_FRAMES;
         }
         UpdateCircleVelocity();
         return 1;
@@ -682,16 +716,16 @@ int daJango_c::UpdateCircleState() {
     }
 
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
-        ApproachAngle(&mPrevAngle.x, angV, 0xa, 0x400, 0x200);
+        ApproachAngle(&mPrevAngle.x, angV, 0xa, DEG(5.625), DEG(2.8125));
     } else {
-        ApproachLinear(mPrevAngle.x, angV, 0x300);
+        ApproachLinear(mPrevAngle.x, angV, DEG(4.21875));
     }
-    ApproachAngle(&mPrevAngle.z, angD, 0xa, 0x200, 0x100);
+    ApproachAngle(&mPrevAngle.z, angD, 0xa, DEG(2.8125), DEG(1.40625));
 
-    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == 2) {
-        mPrevAngle.y -= 0x200;
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == JANGO_SILVER_STAR_MODE) {
+        mPrevAngle.y -= DEG(2.8125);
     } else {
-        mPrevAngle.y -= 0x400;
+        mPrevAngle.y -= DEG(5.625);
     }
 
     if (mHeldActorID == 0 && mCarriedItem == CARRIES_NO_STAR) {
@@ -710,10 +744,10 @@ int daJango_c::UpdateCircleState() {
                     UpdateCircleVelocity();
                     return 1;
                 }
-                thr = 0x3e8000;
+                thr = FX32_CONST(1000);
                 ppos.y = mPos.y;
                 if (stage != 0x10) {
-                    thr = 0x2bc000;
+                    thr = FX32_CONST(700);
                 }
                 if (Vec3_Dist(&mPos, &ppos) < thr) {
                     if (!IsNoControl(player) && player->mIsVanish == 0)
@@ -726,10 +760,10 @@ int daJango_c::UpdateCircleState() {
         return 1;
     }
 
-    if (angD < 0x300) {
+    if (angD < DEG(4.21875)) {
         if (mStateParam == 1) {
-            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
-            if (mSilverStarFlag == 2 || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
+            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+            if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
                 mLeaveDelay--;
                 if (mLeaveDelay <= 0) {
                     mLeaveDelay = 0;
@@ -738,7 +772,7 @@ int daJango_c::UpdateCircleState() {
             mStateParam = 2;
         }
     } else if (mStateParam == 0) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
         mStateParam++;
     }
 
@@ -749,7 +783,7 @@ int daJango_c::UpdateCircleState() {
         }
     }
 
-    if (mSilverStarFlag != 2 && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_D && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_T &&
+    if (mSilverStarFlag != JANGO_SILVER_STAR_MODE && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_D && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_T &&
         (mCarriedItem != CARRIES_NO_STAR || mHeldActorID != 0) && ChangeTarget() != 0 &&
         mStateTimer != 0) {
         mStateTimer = 0;
@@ -761,7 +795,7 @@ int daJango_c::UpdateCircleState() {
         PathPtr path;
         path.FromID(mPathId);
         path.GetNode(node, mPathNodeIndex);
-        if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < 0x2000) {
+        if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < DEG(45)) {
             ChangeState(&sFlyPathState);
         }
     }
@@ -777,7 +811,7 @@ int daJango_c::UpdateCircleState() {
    speed 1.0). */
 int daJango_c::EnterSwoopState() {
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
-        mStateTimer = 50;
+        mStateTimer = JANGO_ENTER_SWOOP_STATE_TIMER_FRAMES;
     } else {
         mStateTimer = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) + 20;
     }
@@ -786,7 +820,7 @@ int daJango_c::EnterSwoopState() {
     mSpeed.z = 0;
     PlayBank3SoundAtPosition(SND_AT_SWOOP_ENTER, &mCamSpacePos);
     mStateParam = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 3) << 8) + 0x300;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -814,7 +848,7 @@ int daJango_c::UpdateSwoopState() {
     player = ClosestPlayer();
     if (player != 0) {
         if (player->mIsVanish == 1) {
-            mTimer = 30;
+            mTimer = JANGO_UPDATE_SWOOP_STATE_TIMER_FRAMES;
             ChangeState(sCircleState);
             return 1;
         }
@@ -841,8 +875,8 @@ int daJango_c::UpdateSwoopState() {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)mStateParam);
         ApproachLinear(mPrevAngle.x, pitch, (s16)mStateParam);
     } else {
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)(mStateParam + 0x500));
-        ApproachLinear(mPrevAngle.x, pitch, (s16)(mStateParam + 0x500));
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)(mStateParam + DEG(7.03125)));
+        ApproachLinear(mPrevAngle.x, pitch, (s16)(mStateParam + DEG(7.03125)));
     }
     v.z = FX32_CONST(30);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
@@ -850,7 +884,7 @@ int daJango_c::UpdateSwoopState() {
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
     HandleCylinderHit();
     if (mStateTimer == 0 || mWithMeshClsn.IsOnWall() != 0) {
-        mTimer = 30;
+        mTimer = JANGO_UPDATE_SWOOP_STATE_TIMER_FRAMES;
         ChangeState(sCircleState);
     }
     return 1;
@@ -870,7 +904,7 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
         found->mVertAccel = -FX32_CONST(2);
@@ -878,7 +912,7 @@ int daJango_c::EnterHurtState() {
         found->mCarryMatrix = 0;
         if (mCarriedItem == CARRIES_STAR) {
             ((fBase_c*)found)->MarkForDestruction();
-            if (mSilverStarFlag != 2) {
+            if (mSilverStarFlag != JANGO_SILVER_STAR_MODE) {
                 dActor_c::Spawn(ACTOR_STAR, mHeldItemParam | 0x40, mPos, &mAngle, mAreaId, -1);
             } else {
                 dActor_c::Spawn(ACTOR_SILVER_STAR, 0x10, mPos, &mAngle, mAreaId, -1);
@@ -889,7 +923,7 @@ int daJango_c::EnterHurtState() {
         }
         mStateParam = 0;
         mHeldActorID = 0;
-        mTimer = 30;
+        mTimer = JANGO_ENTER_HURT_STATE_TIMER_FRAMES;
     }
     PlayBank3SoundAtPosition(SND_AT_HURT_ENTER, &mCamSpacePos);
     Particle::System::NewSimple(PARTICLE_AT_HURT_ENTER, mPos.x, mPos.y, mPos.z);
@@ -907,7 +941,7 @@ int daJango_c::UpdateHurtState() {
     int f = mBlendAnmModel.currFrame;
     int fc = mBlendAnmModel.GetFrameCount();
     if ((int)((unsigned int)(f << 4) >> 16) >= fc - 1) {
-        mTimer = 30;
+        mTimer = JANGO_UPDATE_HURT_STATE_TIMER_FRAMES;
         ChangeState(sCircleState);
     }
     return 1;
@@ -923,7 +957,7 @@ int daJango_c::EnterRiseState() {
     mSpeed.y = 0;
     mSpeed.z = 0;
     mVertAccel = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -933,8 +967,8 @@ int daJango_c::EnterRiseState() {
    the animation speed to 1.0 and enters CIRCLE. */
 int daJango_c::UpdateRiseState() {
     mSpeed.y = FX32_CONST(20);
-    ApproachLinear(mPrevAngle.x, 0, 0x300);
-    ApproachLinear(mPrevAngle.z, 0, 0x300);
+    ApproachLinear(mPrevAngle.x, 0, DEG(4.21875));
+    ApproachLinear(mPrevAngle.z, 0, DEG(4.21875));
     if (mPos.y >= mPathNodePos.y - FX32_CONST(2)) {
         mSpeed.x = 0;
         mSpeed.y = 0;
@@ -1051,7 +1085,7 @@ int daJango_c::HandleCylinderHit() {
 
     mHitPlayer = 1;
     flag = 0;
-    if (mSilverStarFlag == 2 || pl->param1 == PLAYER_CHAR_YOSHI)
+    if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || pl->param1 == PLAYER_CHAR_YOSHI)
         flag = 1;
 
     pos.x = mPos.x;
@@ -1060,7 +1094,7 @@ int daJango_c::HandleCylinderHit() {
     r = pl->Hurt(pos, flag, FX32_CONST(12), 1, 0, 1);
     if (r == 0)
         return r;
-    mTimer = 30;
+    mTimer = JANGO_HANDLE_CYLINDER_HIT_TIMER_FRAMES;
     return ChangeState(sCircleState);
 }
 
@@ -1082,7 +1116,7 @@ int daJango_c::ChangeTarget() {
     int bestDist;
 
     mPathPickTick++;
-    mPathPickTick &= 7;
+    mPathPickTick &= JANGO_PATH_PICK_PERIOD - 1;
     if (mPathPickTick != 0)
         return 0;
 
@@ -1101,7 +1135,7 @@ int daJango_c::ChangeTarget() {
         ppos.y = pp[1];
         bestDist = FX32_CONST(65536);
         ppos.z = pp[2];
-        while (i < 4) {
+        while (i < JANGO_NUM_PATH_NODES) {
             path.GetNode(node, i);
             if (bestDist > Vec3_HorzDist(&node, &ppos)) {
                 bestIdx = i;
@@ -1142,7 +1176,7 @@ void daJango_c::UpdateCircleVelocity() {
     v[0].z = FX32_CONST(20);
     if (mCarriedItem == CARRIES_NO_STAR && mHeldActorID == 0) {
         if (mTimer == 0) {
-            mPrevAngle.y -= 0x100;
+            mPrevAngle.y -= DEG(1.40625);
         }
         v[0].z = FX32_CONST(40);
     }

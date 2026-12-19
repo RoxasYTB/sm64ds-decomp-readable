@@ -23,6 +23,9 @@
 #include "SharedFilePtr.h"
 #include "math/CalcLib.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_UKIYUKA_BEHAVIOR_REST_TIMER_FRAMES 60
+
 /* No source here: both destructor variants come from the ONE
  * inline body in include/daObjUkiyuka_c.h, which the class's descendants need
  * visible to inline its vptr store.
@@ -75,7 +78,7 @@ s32 daObjUkiyuka_c::Behavior() {
         if (d < 0)
             d = -d;
         if (d == 0)
-            mRestTimer = 60;
+            mRestTimer = OBJ_UKIYUKA_BEHAVIOR_REST_TIMER_FRAMES;
     }
     UpdateModelPosAndRotY();
     if (IsClsnInRange(0, 0) != 0)
@@ -90,7 +93,7 @@ int daObjUkiyuka_c::InitResourcesFrom(Resources *resources, int bobAmplitude) {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*resources->model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*resources->collision), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*resources->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           *resources->clps);
     mRestY = mPos.y;
     mBobAmplitude = bobAmplitude;

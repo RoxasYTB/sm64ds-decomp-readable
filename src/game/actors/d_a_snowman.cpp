@@ -48,6 +48,30 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define SNOWMAN_SQUASH_STEP 0x50 /* mScale change per frame while the snowman flattens; also the height at which it counts as flat */
+
+#define SNOWMAN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
+#define SNOWMAN_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define SNOWMAN_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SNOWMAN_ROTATE_TOWARD_PLAYER_TIMER_FRAMES_LIMIT 40
+#define SNOWMAN_STATE_MELT_EXECUTE_STATE_TIMER_FRAMES 20
+#define SNOWMAN_STATE_DEATH_EXECUTE_TIMER_FRAMES_LIMIT 40
+#define SNOWMAN_STATE_SPAWN_SNOWBALL_ENTER_STATE_TIMER_FRAMES 100
+#define SNOWMAN_STATE_ROTATE_ENTER_STATE_TIMER_FRAMES 20
+#define SNOWMAN_STATE_WALK_ENTER_STATE_TIMER_FRAMES 10
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define SNOWMAN_PATH_ID_PARAM_MASK 0xff
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SNOWMAN_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define SNOWMAN_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
@@ -201,13 +225,13 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
     if (idx != 1) {
         this->mInitAngleY = 0;
         this->mTimer = 0;
-    } else if (AngleDiff(ang, this->mAngle.y) > 0x200) {
+    } else if (AngleDiff(ang, this->mAngle.y) > DEG(2.8125)) {
         lim = -FX32_CONST(2);
-        this->mInitAngleY -= 0x100;
+        this->mInitAngleY -= DEG(1.40625);
         if (this->mInitAngleY < lim) {
             this->mInitAngleY = lim;
             this->mTimer++;
-            if (this->mTimer > 40) {
+            if (this->mTimer > SNOWMAN_ROTATE_TOWARD_PLAYER_TIMER_FRAMES_LIMIT) {
                 this->mStep = this->mAngle.y - ang;
                 SetState(&sDeathState);
                 return;
@@ -215,7 +239,7 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
         }
     } else {
         this->mTimer = 0;
-        ApproachAngle(&this->mInitAngleY, 0, 1, 0x500, 0x500);
+        ApproachAngle(&this->mInitAngleY, 0, 1, DEG(7.03125), DEG(7.03125));
     }
 
     ApproachAngle(&this->mAngle.x, this->mInitAngleY, sTurnParams[idx].divisor,
@@ -243,7 +267,7 @@ void daSnowman_c::CheckAttacks() {
     if (flags & DCC_EGG) {
         this->mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(found, 0);
-        this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
+        this->mPrevAngle.y = (this->HorzAngleToCPlayer() + DEG(180));
         hit = 1;
     }
     if (flags & DCC_FIRE) {
@@ -256,12 +280,12 @@ void daSnowman_c::CheckAttacks() {
         if (found->mIsMetal == 1) {
             this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
-            this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
+            this->mPrevAngle.y = (this->HorzAngleToCPlayer() + DEG(180));
             hit = 1;
         }
         if (flags & DCC_MEGA_CHARACTER) {
             Vector3_16 vv;
-            vv.x = -0x1200;
+            vv.x = -FX32_CONST(1.125);
             vv.y = 0;
             vv.z = 0;
             KillByInvincibleChar(vv, *found, 0);
@@ -272,13 +296,13 @@ void daSnowman_c::CheckAttacks() {
             this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
             this->mDeathSound = 2;
-            this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
+            this->mPrevAngle.y = (this->HorzAngleToCPlayer() + DEG(180));
             hit = 1;
         }
         if (hit == 0) {
             Vector3 hv;
             hv = this->mPos;
-            found->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
+            found->Hurt(hv, SNOWMAN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
         }
     }
     if (hit != 1) return;
@@ -287,7 +311,7 @@ void daSnowman_c::CheckAttacks() {
 
 /* Distance to the closest player; leaves that player's index behind. */
 int daSnowman_c::FindClosestPlayerDist() {
-    int min = 0x2710000;
+    int min = FX32_CONST(10000);
     int i = 0;
     Vector3 v;
     this->mClosestPlayerIdx = -1;
@@ -319,15 +343,15 @@ int daSnowman_c::FindClosestPlayerDist() {
 int daSnowman_c::StateMeltExecute() {
     Vector3 v;
     if (this->mType != 0 || this->mWithMeshClsn.IsOnGround() != 0) {
-        ApproachLinear(this->mScale.x, 0x1700, 0x50);
-        ApproachLinear(this->mScale.z, 0x1700, 0x50);
-        ApproachLinear(this->mScale.y, 0, 0x50);
+        ApproachLinear(this->mScale.x, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
+        ApproachLinear(this->mScale.z, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
+        ApproachLinear(this->mScale.y, 0, SNOWMAN_SQUASH_STEP);
         ApproachLinear(this->mSinkOffsetY, -FX32_CONST(4), 0x199);
         /* Every read of mStateTimer here is ldrh: it is counted down
            through DecIfAbove0_Short, which takes it unsigned. */
         if (this->mStateTimer == 0)
-            this->mStateTimer = 20;
-        if (this->mScale.y < 0x50) {
+            this->mStateTimer = SNOWMAN_STATE_MELT_EXECUTE_STATE_TIMER_FRAMES;
+        if (this->mScale.y < SNOWMAN_SQUASH_STEP) {
             if (this->mCapPhase == CAP_PHASE_CHECK) {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
@@ -376,14 +400,14 @@ int daSnowman_c::StateDeathExecute() {
     /* Source written as (>0 ? sub : add) so mwccarm inversion emits the
        ROM's le/add arm first, then the unconditional sub arm. */
     if (this->mStep > 0)
-        this->mInitAngleY -= 0x200;
+        this->mInitAngleY -= DEG(2.8125);
     else
-        this->mInitAngleY += 0x200;
+        this->mInitAngleY += DEG(2.8125);
 
     this->mPrevAngle.y += this->mInitAngleY;
-    ApproachAngle(&this->mAngle.x, -0x2800, 1, 0x500, 0x500);
+    ApproachAngle(&this->mAngle.x, -DEG(56.25), 1, DEG(7.03125), DEG(7.03125));
     this->mTimer++;
-    if (this->mTimer > 40) {
+    if (this->mTimer > SNOWMAN_STATE_DEATH_EXECUTE_TIMER_FRAMES_LIMIT) {
         if (this->mCapPhase == CAP_PHASE_CHECK) {
             v.x = this->mPos.x;
             v.y = this->mPos.y;
@@ -426,7 +450,7 @@ int daSnowman_c::StateBurrowExecute() {
         Particle::System::New(this->mParticleID2, kPtclSnowmanSinkB, pos.x, pos.y, pos.z, 0, 0);
 
     if (this->mHomePos.y > this->mPos.y) {
-        ApproachAngle(&this->mAngle.x, this->mInitAngleY, 1, 0x1000, 0x1000);
+        ApproachAngle(&this->mAngle.x, this->mInitAngleY, 1, DEG(22.5), DEG(22.5));
     }
     t = this->mHomePos.y - FX32_CONST(280);
     if (t > this->mPos.y) {
@@ -435,7 +459,7 @@ int daSnowman_c::StateBurrowExecute() {
         this->mVertAccel = 0;
         SetState(&sHideUnhideState);
     }
-    this->mPrevAngle.y += 0x2000;
+    this->mPrevAngle.y += DEG(45);
     this->mAngle.y = this->mPrevAngle.y;
     return 1;
 }
@@ -537,7 +561,7 @@ int daSnowman_c::StateSpawnSnowballEnter() {
     dActor_c *a = dActor_c::Spawn(kSnowballId, 0, this->mHandPos, 0, this->mAreaId, -1);
     if (a)
         this->mSnowballID = a->uniqueID;
-    this->mStateTimer = 100;
+    this->mStateTimer = SNOWMAN_STATE_SPAWN_SNOWBALL_ENTER_STATE_TIMER_FRAMES;
     this->mStep = 0;
     return 1;
 }
@@ -559,7 +583,7 @@ int daSnowman_c::StateRotateEnter() {
         this->mFlags = 0x18000002;
     else
         this->mFlags = 0x10000002;
-    this->mStateTimer = 20;
+    this->mStateTimer = SNOWMAN_STATE_ROTATE_ENTER_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -635,7 +659,7 @@ int daSnowman_c::StateHopExecute() {
     node.y = this->mPos.y;
     Vec3_Sub(&diff, &this->mPos, &node);
     len = VEC_Mag(&diff);
-    ApproachAngle(&this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &node), 1, 0x1000, 0x500);
+    ApproachAngle(&this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &node), 1, DEG(22.5), DEG(7.03125));
     if (len == 0 || len <= this->mHopStep)
         return 1;
     {
@@ -666,9 +690,9 @@ int daSnowman_c::StateWalkExecute() {
         PathPtr p;
         p.FromID(this->mPathId);
         p.GetNode(node, this->mPathNodeIndex);
-        ApproachAngle(&this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &node), 1, 0x1000, 0x500);
+        ApproachAngle(&this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &node), 1, DEG(22.5), DEG(7.03125));
 
-        if (AngleDiff(this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &node)) < 0x100 &&
+        if (AngleDiff(this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &node)) < DEG(1.40625) &&
             this->mWithMeshClsn.IsOnGround()) {
             int st = this->mStep;
             if (st != 0) {
@@ -702,7 +726,7 @@ int daSnowman_c::StateWalkEnter() {
     node.y = this->mPos.y;
     Vec3_Sub(&diff, &this->mPos, &node);
     len = VEC_Mag(&diff);
-    this->mHopStep = 0xa000;
+    this->mHopStep = FX32_CONST(10);
     this->mStep = 0;
     if (len == 0 || len <= this->mHopStep) {
         this->mPos.x = node.x;
@@ -713,7 +737,7 @@ int daSnowman_c::StateWalkEnter() {
             this->mPathNodeIndex = 0;
         this->mStep = 1;
     }
-    this->mStateTimer = 10;
+    this->mStateTimer = SNOWMAN_STATE_WALK_ENTER_STATE_TIMER_FRAMES;
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
@@ -740,7 +764,7 @@ void daSnowman_c::UpdateModelMatrices() {
     src.y = t;
     src.z = this->mPos.z;
     src.y = t + this->mSinkOffsetY;
-    Vec3_Asr(&dst, &src, 3);
+    Vec3_Asr(&dst, &src, SNOWMAN_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, dst.x, dst.y, dst.z);
 
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,
@@ -767,7 +791,7 @@ void daSnowman_c::UpdateModelMatrices() {
             actor->mPos.z = this->mCapPos.z;
 
             Matrix4x3_FromTranslation(&gScratchMtx, 0, FX32_CONST(4), 0);
-            Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, 0x2000, 0);
+            Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, DEG(45), 0);
             MTX_Concat43(&gScratchMtx, &this->mCapMatrix, &this->mCapMatrix);
             actor->mCarryMatrix = &this->mCapMatrix;
         }
@@ -778,7 +802,7 @@ void daSnowman_c::UpdateModelMatrices() {
     this->mHandPos.z = 0;
     gScratchMtx = this->mAnmModel.mat4x3;
     MTX_Concat43(&this->mAnmModel.data.transforms[3], &gScratchMtx, &gScratchMtx);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(12), -0x1000, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(12), -FX32_CONST(1), 0);
 
     this->mHandPos.x = gScratchMtx.t.x;
     this->mHandPos.y = gScratchMtx.t.y;
@@ -793,7 +817,7 @@ void daSnowman_c::UpdateModelMatrices() {
     Matrix4x3_FromTranslation(&gScratchMtx, this->mPos.x >> 3, (this->mPos.y - FX32_CONST(14)) >> 3,
                               this->mPos.z >> 3);
     this->mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(120), FX32_CONST(200), 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(120), FX32_CONST(200), SNOWMAN_SHADOW_ALPHA);
 }
 
 int daSnowman_c::CleanupResources()
@@ -916,7 +940,7 @@ int daSnowman_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpStAnimationFile);
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpEdAnimationFile);
 
-    mPathId = param1 & 0xff;
+    mPathId = param1 & SNOWMAN_PATH_ID_PARAM_MASK;
     mType = ((s32)param1 & 0xff00) >> 8;
     if (mPathId == 0xff)
         mPathId = 0;
@@ -963,7 +987,7 @@ int daSnowman_c::InitResources()
     mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(15), 0, 0);
 
     mCoinType = ENEMY_COIN_PLAIN;
-    mExtraCoinCount = 2;
+    mExtraCoinCount = SNOWMAN_EXTRA_COIN_COUNT;
 
     if (mType == 0) {
         PathPtr pp;
@@ -971,7 +995,7 @@ int daSnowman_c::InitResources()
         pp.GetNode(mPos, mPathNodeIndex);
         mPathNodeIndex = 1;
         mVertAccel = -FX32_CONST(2);
-        mFlags = 0x10000000;
+        mFlags = SNOWMAN_FLAGS_BASE;
         SetState(&sSnowmanWalkState);
     } else {
         mPos.y -= FX32_CONST(280);
@@ -992,7 +1016,7 @@ int daSnowman_c::InitResources()
 
 /* Slot 29. Callers add this to the actor's Y before the egg-aim particles. */
 s32 daSnowman_c::OnAimedAtWithEgg() {
-    return 0x98000;
+    return FX32_CONST(152);
 }
 
 daSnowman_c *daSnowman_c_classInit() {

@@ -35,6 +35,33 @@
 #include "GameMode.h"
 #include "ParticleIds.h"
 
+#define STAR_GROUND_Y_NONE 0x7fffffff /* mGroundY when the ground probe hits nothing */
+
+/* The last argument of each model's SetFile. */
+#define STAR_TRANSPARENT_STAR_POLYGON_ID 0x18 /* SetFile: the model's polygon ID */
+#define STAR_BASE_POLYGON_ID 0x18 /* SetFile: the model's polygon ID */
+#define STAR_BOX_POLYGON_ID 0x19 /* SetFile: the model's polygon ID */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define STAR_INIT_RESOURCES_STATE_TIMER_FRAMES 15
+#define STAR_INIT_RESOURCES_SPARKLE_TIMER_FRAMES 50
+#define STAR_BEHAVIOR_APPEAR_TIMER_FRAMES 42
+#define STAR_STATE_IDLE_APPEAR_TIMER_FRAMES 61
+#define STAR_STATE_IDLE_STATE_TIMER_FRAMES_LIMIT 15
+#define STAR_STATE_COLLECT_TALK_MUSIC_TIMER_FRAMES_LIMIT 120
+#define STAR_STATE_COLLECT_TALK_SEQ_TIMER_FRAMES 10
+#define STAR_STATE_SAVE_MESSAGE_MUSIC_TIMER_FRAMES_LIMIT 120
+#define STAR_STATE_WAIT_MARKER_STATE_TIMER_FRAMES 15
+#define STAR_STATE_SPIN_AND_END_SEQ_TIMER_FRAMES_LIMIT 100
+#define STAR_RETURN_TO_HOME_STATE_TIMER_FRAMES 15
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define STAR_RAW_PARAM_SHIFT 4
+#define STAR_RAW_PARAM_MASK 0xf
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define STAR_POS_SHIFT 3
+
 /* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
    0x8000 + n is file n of ARCHIVE/arc0.narc. */
 enum daStar_c_AssetId {
@@ -79,6 +106,34 @@ enum daStar_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 #include "player_talk_ids.h"
+
+#define STAR_EVENT_BIT_COLLECTING 0x1e    /* Event bit set while a star is being collected, cleared when the collection ends */
+#define STAR_NUM_RED_COINS 8              /* NumRedCoins() that makes the red-coin star appear */
+#define STAR_NUM_VS_STARS 5               /* NumVsStarsObtained() that triggers the VS finish */
+#define STAR_NUM_MARKER_SLOTS 12          /* star markers AddStarMarker walks */
+#define STAR_NUM_FREE_MARKERS 5           /* daStarBase_c pointers LinkRandomFreeMarker gathers */
+#define STAR_AIM_FRAMES 50               /* AimArcTo's flight time, frames */
+
+/* Opacity (0..31) of the drop shadow. */
+#define STAR_SHADOW_ALPHA 15
+
+#define STAR_PARAM_LOW_BITS_MASK 0x7f /* param1 bits InitResources compares against the two special kinds */
+#define STAR_PARAM_KIND8 0x7f         /* param1 low bits that make InitKind8 */
+#define STAR_PARAM_KIND9 0x6f         /* param1 low bits that make InitKind9 */
+#define STAR_FLAG_CHOICE_MASK 0xc00   /* mStarFlags: the save prompt's answer */
+#define STAR_FLAG_CHOICE_SHIFT 10
+#define STAR_VS_APPEAR_FRAMES 20      /* base of mAppearTimer when the VS star appears */
+#define STAR_VS_APPEAR_SCALE_STEP FX32_CONST(0.0625)
+#define STAR_SWITCH_APPEAR_FRAMES 5   /* base of mAppearTimer when the switch star appears */
+#define STAR_SWITCH_APPEAR_SCALE_STEP FX32_CONST(0.125)
+#define STAR_APPEAR_START_OFFSET 11   /* mAppearTimer starts this many frames past the base */
+#define STAR_APPEAR_END_OFFSET 10     /* ... and the star finishes appearing this many frames past it */
+#define STAR_DISAPPEAR_SCALE_STEP FX32_CONST(0.0625) /* scale lost per frame while the star shrinks away */
+#define STAR_SLOPE_LIMIT_ANGLE_IDX 341 /* sin/cos table index of 30 degrees: steeper floors are not stood on */
+#define STAR_CLSN_RADIUS_STAR 160     /* units, times mScale */
+#define STAR_CLSN_RADIUS_OTHER 100
+#define STAR_CAM_PUSH_DISTANCE 1000   /* units the intro camera is pushed along each try */
+#define STAR_CAM_MAX_TRIES 0x14       /* tries before the intro camera gives up and keeps mCamPos */
 
 /* daStar_c::mTalkStep in STATE_SAVE_MESSAGE (it starts at 2). */
 #define SAVE_STEP_WAIT_ANSWER 2
@@ -348,7 +403,7 @@ s32 daStar_c::InitResources()
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
         if (mAnmModel1.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0 ||
-            mAnmModel2.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, 0x18) == 0)
+            mAnmModel2.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, STAR_TRANSPARENT_STAR_POLYGON_ID) == 0)
             ret = 0;
     } else {
         LoadSilverStarAndNumber();
@@ -358,16 +413,16 @@ s32 daStar_c::InitResources()
     }
 
     p = param1;
-    k = p & 0x7f;
-    if (k == 0x7f) {
+    k = p & STAR_PARAM_LOW_BITS_MASK;
+    if (k == STAR_PARAM_KIND8) {
         InitKind8();
         return ret;
     }
-    if (k == 0x6f) {
+    if (k == STAR_PARAM_KIND9) {
         InitKind9();
         return ret;
     }
-    mKind = (p >> 4) & 0xf;
+    mKind = (p >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
@@ -418,7 +473,7 @@ s32 daStar_c::InitResources()
             } else {
                 return 0;
             }
-            if (NumVsStarsObtained() == 5) {
+            if (NumVsStarsObtained() == STAR_NUM_VS_STARS) {
                 mScale.x = FX32_ONE;
                 mScale.y = FX32_ONE;
                 mScale.z = FX32_ONE;
@@ -434,8 +489,8 @@ s32 daStar_c::InitResources()
         mState = STATE_BOUNCE;
         mSpeed.y = FX32_CONST(32);
         SetDefaultGravity();
-        mStateTimer = 15;
-        mSparkleTimer = 50;
+        mStateTimer = STAR_INIT_RESOURCES_STATE_TIMER_FRAMES;
+        mSparkleTimer = STAR_INIT_RESOURCES_SPARKLE_TIMER_FRAMES;
         mWithMeshClsn.StartDetectingWater();
     } else if (kind == KIND_2 || kind == KIND_4) {
         mState = STATE_LAUNCH;
@@ -469,7 +524,7 @@ s32 daStar_c::InitResources()
         MaybeAddStarMarker();
     ProbeGround();
     if (gStageResourcesReady == 0) {
-        Event::ClearBit(0x1e);
+        Event::ClearBit(STAR_EVENT_BIT_COLLECTING);
         Event::ClearBit(EVENT_COLLECTING_STAR);
         if (mKind != KIND_3) {
             if (IsVsMode() || IsSilverStar(this)) {
@@ -524,7 +579,7 @@ int daStarBase_c::InitResources()
     u8 kind;
     int r3;
 
-    raw = (param1 >> 4) & 0xf;
+    raw = (param1 >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
     kind = (u8)raw;
     mFlags = 0;
     v0.x = 0;
@@ -538,7 +593,7 @@ int daStarBase_c::InitResources()
         s32 pyb = mPos.y;
         s32 pz = mPos.z;
         s32 px = mPos.x;
-        s32 pyy = pyb + 0x1e000;
+        s32 pyy = pyb + FX32_CONST(30);
         pos.x = px;
         pos.y = pyy;
         pos.z = pz;
@@ -557,7 +612,7 @@ int daStarBase_c::InitResources()
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18);
+        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, STAR_BASE_POLYGON_ID);
         return 0;
     }
 
@@ -587,11 +642,11 @@ int daStarBase_c::InitResources()
 
     if (mState != 0) {
         dExtSimpleModel_c::LoadFile(gNumberModelFile);
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, 0x19) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, STAR_BOX_POLYGON_ID) == 0) {
             return 0;
         }
     } else {
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, STAR_BASE_POLYGON_ID) == 0) {
             return 0;
         }
     }
@@ -695,7 +750,7 @@ int daStarBase_c::Behavior()
                 mdCcAcPos_c.flags &= ~DCC_DISABLED;
             }
         } else {
-            mAppearTimer = 42;
+            mAppearTimer = STAR_BEHAVIOR_APPEAR_TIMER_FRAMES;
         }
         mBits.refresh = 0;
     }
@@ -715,7 +770,7 @@ int daStarBase_c::Behavior()
         }
         Matrix4x3_FromTranslation(&mModel.mat4x3, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
     } else {
-        mAngle.y += 0x400;
+        mAngle.y += DEG(5.625);
         Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
         mModel.mat4x3.t.x = mPos.x >> 3;
         mModel.mat4x3.t.y = mPos.y >> 3;
@@ -728,10 +783,10 @@ int daStarBase_c::Behavior()
         mShadowMtx.t.z = mPos.z >> 3;
         {
             int d = mPos.y - mGroundY;
-            int rad = 0xa0000;
+            int rad = FX32_CONST(160);
             if (mState != 0)
-                rad = 0xc8000;
-            this->DropShadowRadHeight(mShadowModel, mShadowMtx, rad, d + 0x28000, 0xf);
+                rad = FX32_CONST(200);
+            this->DropShadowRadHeight(mShadowModel, mShadowMtx, rad, d + FX32_CONST(40), STAR_SHADOW_ALPHA);
         }
     }
     if (mState != 0) {
@@ -876,21 +931,21 @@ void daStar_c::StateLaunch() {
             v0.z = op->z;
             v0.y = v0.y + FX32_CONST(200);
             area = gCurrentSublevel;
-            if (area == 0x11) {
+            if (area == SUBLEVEL_DESERT_PY) {
                 v1.x = v0.x;
                 v1.y = v0.y;
                 v1.z = v0.z;
-                AimArcTo(&v1, 0x64000);
-            } else if (area == 0xb && mStarID == 3) {
+                AimArcTo(&v1, FX32_CONST(100));
+            } else if (area == SUBLEVEL_SNOW_SLIDER && mStarID == 3) {
                 v2.x = v0.x;
                 v2.y = v0.y;
                 v2.z = v0.z;
-                AimArcTo(&v2, 0x46000);
+                AimArcTo(&v2, FX32_CONST(70));
             } else {
                 v3.x = v0.x;
                 v3.y = v0.y;
                 v3.z = v0.z;
-                AimArcTo(&v3, 0x190000);
+                AimArcTo(&v3, FX32_CONST(400));
             }
         }
     } else {
@@ -922,11 +977,11 @@ void daStar_c::StateRise() {
             yv = pp->y;
             v.y = yv;
             v.z = pp->z;
-            v.y = yv + 0xc8000;
+            v.y = yv + FX32_CONST(200);
             /* The ROM copies v word by word into a second vector and passes
              * that one's address (r1 = sp+0xc at the bl). */
             Vector3 w = v;
-            AimArcTo(&w, 0x190000);
+            AimArcTo(&w, FX32_CONST(400));
             mState = STATE_FLY_TO_MARKER;
         }
     }
@@ -1004,14 +1059,14 @@ void daStar_c::StateIdle() {
 
     if (mKind == KIND_6) {
         en = 0;
-        if (!mBits.switchStar && NumVsStarsObtained() == 5) {
-            lim = 0x14;
-            step = 0x100;
+        if (!mBits.switchStar && NumVsStarsObtained() == STAR_NUM_VS_STARS) {
+            lim = STAR_VS_APPEAR_FRAMES;
+            step = STAR_VS_APPEAR_SCALE_STEP;
             en = 1;
         } else {
             if (mBits.switchStar != 0 && mBits.switchOn != 0) {
-                lim = 5;
-                step = 0x200;
+                lim = STAR_SWITCH_APPEAR_FRAMES;
+                step = STAR_SWITCH_APPEAR_SCALE_STEP;
                 en = 1;
             }
         }
@@ -1020,7 +1075,7 @@ void daStar_c::StateIdle() {
                 mFlags |= CUTSCENE_FLAG;
                 gNextActorUpdateMask |= CUTSCENE_FLAG;
             } else if (mScale.x == FX32_ONE) {
-                mAppearTimer = lim + 11;
+                mAppearTimer = lim + STAR_APPEAR_START_OFFSET;
                 mBits.appeared = 1;
                 AddStarMarker();
                 mdCc_c.flags &= ~DCC_DISABLED;
@@ -1033,7 +1088,7 @@ void daStar_c::StateIdle() {
                 }
             } else if (mScale.x != FX32_ONE) {
                 spd = mScale.x;
-                if (mAppearTimer >= lim + 0xa) {
+                if (mAppearTimer >= lim + STAR_APPEAR_END_OFFSET) {
                     if (ApproachLinear(spd, FX32_ONE, step) != 0) {
                         AddStarMarker();
                         mdCc_c.flags &= ~DCC_DISABLED;
@@ -1049,11 +1104,11 @@ void daStar_c::StateIdle() {
                 }
             } else {
                 if (!mBits.switchStar)
-                    mAppearTimer = 61;
+                    mAppearTimer = STAR_STATE_IDLE_APPEAR_TIMER_FRAMES;
                 else
                     mAppearTimer = 0;
             }
-            if (mAppearTimer >= lim + 0xa &&
+            if (mAppearTimer >= lim + STAR_APPEAR_END_OFFSET &&
                 !mBits.appeared) {
                 mBits.appeared = 1;
                 Sound_PlayBank2_2D(NCS_SE_SYS_STAR_APPEAR);
@@ -1068,11 +1123,11 @@ void daStar_c::StateIdle() {
                 if (mStateTimer == 0)
                     Sound_PlayBank2_2D(NCS_SE_SYS_STAR_DISAPPEAR);
                 spd2 = mScale.x;
-                if (mStateTimer <= 15) {
+                if (mStateTimer <= STAR_STATE_IDLE_STATE_TIMER_FRAMES_LIMIT) {
                     mStateTimer += 1;
                     step2 = 0;
                 } else {
-                    step2 = 0x100;
+                    step2 = STAR_DISAPPEAR_SCALE_STEP;
                 }
                 if (ApproachLinear(spd2, 0, step2) != 0) {
                     mBits.appeared = 0;
@@ -1281,11 +1336,11 @@ void daStar_c::StateCollectTalk() {
     mPos.z = src[2];
     mPrevAngle.y = mPlayer->mAngle.y;
     if (mKind == KIND_9) {
-        if (mMusicTimer < 120) {
+        if (mMusicTimer < STAR_STATE_COLLECT_TALK_MUSIC_TIMER_FRAMES_LIMIT) {
             Sound::ChangeMusicVolume(0, FX32_CONST(127));
             mMusicTimer++;
         } else {
-            Sound::ChangeMusicVolume(0x40, FX32_CONST(12.7));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, FX32_CONST(12.7));
         }
     }
     if (mAnmModel1.Finished() != 0) {
@@ -1333,7 +1388,7 @@ void daStar_c::StateCollectTalk() {
 LA:
         if (mBits.answer == 0) {
             u16 *starFlags = &mStarFlags;
-            *starFlags = (*starFlags & ~0xc00) | ((gMsgChoiceResult & 3) << 10);
+            *starFlags = (*starFlags & ~STAR_FLAG_CHOICE_MASK) | ((gMsgChoiceResult & 3) << STAR_FLAG_CHOICE_SHIFT);
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
@@ -1345,7 +1400,7 @@ LA:
                 }
             }
         }
-        mSeqTimer = 10;
+        mSeqTimer = STAR_STATE_COLLECT_TALK_SEQ_TIMER_FRAMES;
         if (mPlayer->IsInNoControlKind(st2) == 0) {
             mTalkStep = SAVE_STEP_WAIT_ANSWER;
             mState = STATE_SAVE_MESSAGE;
@@ -1378,11 +1433,11 @@ LA:
  * adjusting the music. */
 void daStar_c::StateSaveMessage() {
     if (mKind == KIND_9) {
-        if (mMusicTimer < 120) {
+        if (mMusicTimer < STAR_STATE_SAVE_MESSAGE_MUSIC_TIMER_FRAMES_LIMIT) {
             Sound::ChangeMusicVolume(0, FX32_CONST(127));
             mMusicTimer++;
         } else {
-            Sound::ChangeMusicVolume(0x40, FX32_CONST(12.7));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, FX32_CONST(12.7));
         }
     }
     mPrevAngle.y = mPlayer->mAngle.y;
@@ -1391,7 +1446,7 @@ void daStar_c::StateSaveMessage() {
         if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u32 t = mBits.answer;
             if (t == 1) {
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mTalkStep++;
                 mPlayer->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
             } else if (t == 2) {
@@ -1491,7 +1546,7 @@ void daStar_c::StateWaitMarker() {
     if (!actor->mBits.hold) return;
 
     mBits.noPickup = 0;
-    mStateTimer = 15;
+    mStateTimer = STAR_STATE_WAIT_MARKER_STATE_TIMER_FRAMES;
     mState = STATE_BOUNCE;
     mSpeed.y = FX32_CONST(32);
     SetDefaultGravity();
@@ -1505,7 +1560,7 @@ void daStar_c::StateWaitMarker() {
 
         mBits.noPickup = 1;
         mHorzSpeed = FX32_CONST(12);
-        mPrevAngle.y = GetAngleToCamera(player->mPlayerNo) + 0x8000;
+        mPrevAngle.y = GetAngleToCamera(player->mPlayerNo) + DEG(180);
     }
 }
 
@@ -1534,7 +1589,7 @@ void daStar_c::StateSpinAndEnd() {
     unsigned short t;
 
     mSeqTimer += 1;
-    mAngle.y += 0x800;
+    mAngle.y += DEG(11.25);
     t = mSeqTimer;
     if (t >= 0x1e) {
         if (t == 0x1e) {
@@ -1545,7 +1600,7 @@ void daStar_c::StateSpinAndEnd() {
             UntrackStar(mMarkerSlot);
         }
         mBits.visible = 0;
-        if (mSeqTimer < 100)
+        if (mSeqTimer < STAR_STATE_SPIN_AND_END_SEQ_TIMER_FRAMES_LIMIT)
             return;
         StopCollectSoundObj();
         if (IsVsMode()) {
@@ -1617,12 +1672,12 @@ void daStar_c::AimArcTo(Vector3 *p, int n) {
         int s0 = cstd::sqrt(n);
         int s1 = cstd::sqrt(n + dy);
         int s2 = cstd::sqrt(n);
-        dy = (s0 * 0x32) / (s1 + s2);
+        dy = (s0 * STAR_AIM_FRAMES) / (s1 + s2);
     }
     {
         int left = -(n << 1);
         int den = dy * dy;
-        n = 0x32 - dy;
+        n = STAR_AIM_FRAMES - dy;
         mVertAccel = left / den;
     }
     if (p->y >= mPos.y) {
@@ -1637,7 +1692,7 @@ void daStar_c::AimArcTo(Vector3 *p, int n) {
         mSpeed.y = (dy + 1) * v;
     }
     mTerminalVelocity = -FX32_CONST(50);
-    mHorzSpeed = Vec3_HorzDist(&mPos, p) / 50;
+    mHorzSpeed = Vec3_HorzDist(&mPos, p) / STAR_AIM_FRAMES;
     mPrevAngle.y = Vec3_HorzAngle(&mPos, p);
 }
 
@@ -1656,7 +1711,7 @@ void daStar_c::StopMotion() {
 /* -------------------------------------------------------------------------- */
 /* Default gravity: -1.375 per frame squared, terminal speed -32.0. */
 void daStar_c::SetDefaultGravity() {
-    mVertAccel = -0x1600;
+    mVertAccel = -FX32_CONST(1.375);
     mTerminalVelocity = -FX32_CONST(32);
 }
 
@@ -1681,7 +1736,7 @@ void daStar_c::CheckPickup() {
     flags = mdCc_c.hitFlags;
     if (flags & DCC_PLAYER) {
         if (b->mIsNoControl != 0) return;
-        if (Event::GetBit(0x1e) != 0)
+        if (Event::GetBit(STAR_EVENT_BIT_COLLECTING) != 0)
             return;
         if (Collect(b) == 0)
             return;
@@ -1693,7 +1748,7 @@ void daStar_c::CheckPickup() {
     } else {
         if (flags & DCC_YOSHI_TONGUE) {
             if (b->mIsNoControl != 0) return;
-            if (Event::GetBit(0x1e) != 0)
+            if (Event::GetBit(STAR_EVENT_BIT_COLLECTING) != 0)
                 return;
             if (mKind != KIND_6) return;
             o = dActor_c::FindWithID(mMarkerID);
@@ -1770,7 +1825,7 @@ int daStar_c::Collect(daPly_c *player) {
     if (sb != 0) {
         {
             if (!IsVsMode()) {
-                Event::SetBit(0x1e);
+                Event::SetBit(STAR_EVENT_BIT_COLLECTING);
             } else {
                 GiveVsStars(player->mPlayerNo, 1);
             }
@@ -1865,12 +1920,12 @@ void daStar_c::CollectByEgg(daPly_c *player) {
 void daStar_c::MaybeAddStarMarker() {
     signed char g1 = gCurrentSublevel;
     int t;
-    if (g1 == 5) {
+    if (g1 == SUBLEVEL_CASTLE_2F) {
         if (mStarID == 5) {
             return;
         }
     }
-    if (g1 == 0x16) {
+    if (g1 == SUBLEVEL_HIGH_MT) {
         if (mStarID == 4) {
             if (gCurrentEntranceId != 4) {
                 return;
@@ -1897,7 +1952,7 @@ void daStar_c::AddStarMarker()
 {
     s8 i;
     if (mMarkerSlot >= 0) return;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < STAR_NUM_MARKER_SLOTS; i++) {
         if (STAR_MARKERS[i] != 0)
             continue;
 
@@ -1939,12 +1994,12 @@ void daStar_c::CheckBounds() {
     if (y > v) {
         v = -v;
     }
-    if (v <= 0x13880000) {
+    if (v <= FX32_CONST(80000)) {
         v = mPos.z;
         if (v < y) {
             v = -v;
         }
-        if (v <= 0x13880000) {
+        if (v <= FX32_CONST(80000)) {
             y = mPos.y;
             if ((y >= mMinPosY) && (y <= FX32_CONST(80000))) {
                 return;
@@ -2003,7 +2058,7 @@ void daStar_c::ReturnToHome() {
     mState = mHomeState;
     mSpeed.y = FX32_CONST(32);
     SetDefaultGravity();
-    mStateTimer = 15;
+    mStateTimer = STAR_RETURN_TO_HOME_STATE_TIMER_FRAMES;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2037,7 +2092,7 @@ void daStar_c::OnBounceLand() {
     r = mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType();
     if (r == SURFACE_TYPE_LAVA || r == SURFACE_TYPE_QUICKSAND_SINK) {
         w = mSafePos;
-        AimArcTo(&w, 0xc8000);
+        AimArcTo(&w, FX32_CONST(200));
         return;
     }
     if (r == SURFACE_TYPE_DEATH_PIT || r == SURFACE_TYPE_SAFE_PIT) {
@@ -2056,13 +2111,13 @@ void daStar_c::OnBounceLand() {
     }
     if (Vec3_Dist(&mPos, &v) < FX32_CONST(1200)) {
         mPrevAngle.y = Vec3_HorzAngle(&v, &mPos);
-        if (mFloorNormal.y >= FX_SinCosTable_[341 * 2 + 1]) {
+        if (mFloorNormal.y >= FX_SinCosTable_[STAR_SLOPE_LIMIT_ANGLE_IDX * 2 + 1]) {
             if (gCurrentSublevel != SUBLEVEL_PEACH_SLIDER)
                 return;
             if (mWithMeshClsn.GetFloorResult()->surface.clps.GetFloorClass() != 5)
                 return;
         }
-        mPrevAngle.y += 0x8000;
+        mPrevAngle.y += DEG(180);
     } else {
         dActor_c *q = FarthestPlayer();
         if (q != 0) {
@@ -2110,7 +2165,7 @@ void daStar_c::UpdateWater() {
                 gWaterHeight = mWaterHeight;
                 if (mWaterHeight >= mPos.y + FX32_CONST(60)) {
                     mBits.water = WATER_IN;
-                    mVertAccel = -0x700;
+                    mVertAccel = -FX32_CONST(0.4375);
                     mTerminalVelocity = -FX32_CONST(16);
                     mHorzSpeed = FX32_CONST(12);
                     mSpeed.y = 0;
@@ -2146,7 +2201,7 @@ void daStar_c::FinishCollection() {
     mPlayer->mFlags &= ~CUTSCENE_FLAG;
     mFlags &= ~CUTSCENE_FLAG;
     gNextActorUpdateMask &= ~CUTSCENE_FLAG;
-    Event::ClearBit(0x1e);
+    Event::ClearBit(STAR_EVENT_BIT_COLLECTING);
     Event::ClearBit(EVENT_COLLECTING_STAR);
 }
 
@@ -2163,13 +2218,13 @@ void daStar_c::UpdateModelMatrix() {
     int t;
 
     if (mKind == KIND_8) {
-        Vec3_Asr(&v, &mPos, 3);
+        Vec3_Asr(&v, &mPos, STAR_POS_SHIFT);
         Matrix4x3_FromTranslation(&mAnmModel1.mat4x3, v.x, v.y, v.z);
     } else if (mCarryMatrix != 0) {
         mAnmModel1.mat4x3 = *mCarryMatrix;
     } else if (!mBits.noSpin) {
         ang = &mAngle.y;
-        t = *ang + 0xc00;
+        t = *ang + DEG(16.875);
         *ang = t;
         Matrix4x3_FromRotationY(&mAnmModel1.mat4x3, mAngle.y);
         mAnmModel1.mat4x3.t.x = mPos.x >> 3;
@@ -2206,21 +2261,21 @@ void daStar_c::DrawShadow() {
         return;
 
     r2 = mScale.x;
-    rad = r2 * 0x64;
+    rad = r2 * STAR_CLSN_RADIUS_OTHER;
     flag2 = actorID;
     flag2 = flag2 == ACTOR_STAR;
     if (flag2 != false)
-        rad = r2 * 0xa0;
+        rad = r2 * STAR_CLSN_RADIUS_STAR;
 
     delta = mPos.y - mGroundY;
-    if (delta <= 0x1000)
-        delta = 0x1000;
+    if (delta <= FX32_CONST(1))
+        delta = FX32_CONST(1);
 
-    r8 = rad - FX_MUL(delta, 0x180);
-    if (r8 < 0xa000)
-        r8 = 0xa000;
+    r8 = rad - FX_MUL(delta, FX32_CONST(0.09375));
+    if (r8 < FX32_CONST(10))
+        r8 = FX32_CONST(10);
 
-    t = delta + 0x28000;
+    t = delta + FX32_CONST(40);
 
     mShadowMtx = IDENTITY_MATRIX4X3;
 
@@ -2228,7 +2283,7 @@ void daStar_c::DrawShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mShadowMtx, r8, t, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, r8, t, STAR_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2431,7 +2486,7 @@ void daStar_c::ProbeGround() {
     if (rc.DetectClsn())
         mGroundY = rc.clsnY;
     else
-        mGroundY = 0x7fffffff;
+        mGroundY = STAR_GROUND_Y_NONE;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2477,8 +2532,8 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
     dist = Vec3_Dist(&vec[0], &mCamPos);
 
     unsigned short mode = mCamSeq;
-    flag = ((mode == 100 && (dist > FX32_CONST(1000) || dist < FX32_CONST(500))) ||
-            (mode != 100 && dist > FX32_CONST(1000))) &&
+    flag = ((mode == STAR_CAM_SEQ_APPEAR_START && (dist > FX32_CONST(1000) || dist < FX32_CONST(500))) ||
+            (mode != STAR_CAM_SEQ_APPEAR_START && dist > FX32_CONST(1000))) &&
            IsAreaShowing(mSavedAreaId);
 
     while (1) {
@@ -2493,8 +2548,8 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
 
         if (flag) {
             short ang = Vec3_HorzAngle(&vec[0], &mCamPos);
-            vec[0].x = FX_SinIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * 1000 + vec[0].x;
-            vec[0].z = FX_CosIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * 1000 + vec[0].z;
+            vec[0].x = FX_SinIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].x;
+            vec[0].z = FX_CosIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].z;
             cam->SetPos(vec[0]);
         } else {
             if (!IsAreaShowing(mAreaId))
@@ -2522,7 +2577,7 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
             if (rl.DetectClsn()) {
                 r6 = (r6 + 1) & 0xff;
                 vec[0] = vec[1];
-                if (r6 >= 0x14) {
+                if (r6 >= STAR_CAM_MAX_TRIES) {
                     cam->SetPos(mCamPos);
                     return;
                 }
@@ -2627,7 +2682,7 @@ void daStar_c::StepCameraCutscene() {
  * star no longer exists. */
 void daStar_c::LinkRandomFreeMarker() {
     daStarBase_c *found;
-    daStarBase_c *arr[5] = {0};
+    daStarBase_c *arr[STAR_NUM_FREE_MARKERS] = {0};
     int cnt;
     unsigned int idx;
 
@@ -2642,7 +2697,7 @@ void daStar_c::LinkRandomFreeMarker() {
             arr[cnt] = found;
             cnt++;
         }
-    } while (cnt < 5);
+    } while (cnt < STAR_NUM_FREE_MARKERS);
 
     idx = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % (unsigned int)cnt;
     found = arr[idx];
@@ -2710,7 +2765,7 @@ void daStarBase_c::SpawnRedCoinStarIfNecessary()
     daStar_c *star;
     int y;
     if (mBits.spawned) return;
-    if (NumRedCoins() != 8) return;
+    if (NumRedCoins() != STAR_NUM_RED_COINS) return;
     v.x = mPos.x;
     y = mPos.y;
     v.y = y;

@@ -309,9 +309,9 @@ void dScMgD3DBase_c::AfterCleanupResources(unsigned int vfSuccess)
 {
     if (vfSuccess == 2) {
         CleanCommonModelDataArr();
-        G3_LightVector(GX_LIGHTID_0, 0, -0xb50, -0xb50);
+        G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
-        G3_LightVector(GX_LIGHTID_1, 0, -0xb50, -0xb50);
+        G3_LightVector(GX_LIGHTID_1, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
         G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
         D3D_ReleaseSubBg1(this);
         Ov004_Deallocate(sD3DLanguageFile);

@@ -82,6 +82,20 @@ enum daDossy_c_AssetId {
 #define ACTOR_PLAYER 191
 #define ACTOR_OBJ_MARIO_CAP 269
 
+#define DOSSY_NUM_ANIMS 3
+#define DOSSY_NUM_PLATFORMS 7 /* one collision platform per body part */
+#define DOSSY_HEAD_PLATFORM 2 /* the platform with the head callback and the neck rotation */
+#define DOSSY_CAP_SPAWN_PARAM 0x1210 /* spawnParam of the dropped cap */
+#define DOSSY_NECK_REACH 0x190
+#define DOSSY_POS_SHIFT 3
+#define DOSSY_CAP_FORWARD_REACH 0x96
+#define DOSSY_CAP_LIFT 0x1e
+#define DOSSY_HOME_FORWARD_REACH 0x82
+#define DOSSY_TURN_DIVISOR 100
+#define DOSSY_TURN_STEP 5
+#define DOSSY_WAIT_FRAMES 150
+#define DOSSY_RIDE_COOLDOWN 30
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -171,7 +185,7 @@ void daDossy_c::OnHeadStoodOn(dActor_c *other) {
 
 int daDossyCap_c::InitResources() {
     mModel.SetFile((BMD_File *)gWarioCapModelFile.filePtr, 1, -1);
-    mCapIcon.Link(this, 2, 2, 0);
+    mCapIcon.Link(this, 2, 2, 0); /* arguments of CapIcon::Link */
     mdCcAc_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mCarrier = 0;
     return 1;
@@ -183,19 +197,19 @@ int daDossy_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gDossyModelFile);
     mAnmModel.SetFile(f, 1, -1);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < DOSSY_NUM_ANIMS; i++)
         dExtFrameCtrl_c::LoadFile(*sDossyAnimFiles[i]);
     mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelMatrix();
     UpdatePlatformMatrices();
 
-    for (j = 0; j < 7; j++) {
+    for (j = 0; j < DOSSY_NUM_PLATFORMS; j++) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sDossyCollisionFiles[j]);
-        mPlatforms[j].mClsn.dBgW_KcMbg::SetFile(kcl, mPlatforms[j].mClsnNextMat, 0x1000, mAngle.y,
+        mPlatforms[j].mClsn.dBgW_KcMbg::SetFile(kcl, mPlatforms[j].mClsnNextMat, FX32_CONST(1.0), mAngle.y,
                                                 *sDorriePlatformClps[j]);
-        if ((unsigned)j <= 2) {
+        if ((unsigned)j <= DOSSY_HEAD_PLATFORM) {
             mPlatforms[j].mClsn.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-            if (j == 2)
+            if (j == DOSSY_HEAD_PLATFORM)
                 mPlatforms[j].mClsn.SetStoodOnCallback(daDossy_c::HeadStoodOnCallback);
             else
                 mPlatforms[j].mClsn.SetStoodOnCallback(daDossy_c::BodyStoodOnCallback);
@@ -218,7 +232,7 @@ int daDossy_c::InitResources() {
     mClsnPlayer = 0;
     mRider = 0;
     mPushDownHeight = mSinkHeight = 0;
-    if ((param1 & 0xff) == 1)
+    if ((param1 & 0xff) == 1) /* param1's low byte: 1 = the cap starts on her */
         mHasCap = 1;
     else
         mHasCap = 0;
@@ -250,7 +264,7 @@ int daDossyCap_c::Behavior() {
         return 1;
     int eaten = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
     if (eaten != 0) {
-        dActor_c *spit = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, 0x1210, mPos, &mAngle, mAreaId, -1);
+        dActor_c *spit = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, mPos, &mAngle, mAreaId, -1);
         if (spit != 0) {
             spit->mEatingPlayer = mEatingPlayer;
             mEatingPlayer->mObjInMouth = spit;
@@ -258,7 +272,7 @@ int daDossyCap_c::Behavior() {
             mFlags &= ~MFLAG_YOSHI_MOUTH_A;
             mEatingPlayer = 0;
             mCapIcon.Unlink();
-            mCapIcon.Link(this, 2, 0, 0);
+            mCapIcon.Link(this, 2, 0, 0); /* arguments of CapIcon::Link */
         }
         return 1;
     }
@@ -300,13 +314,13 @@ int daDossy_c::Behavior() {
 
     /* Her neck's horizontal reach pushes out the inner edge of the ring
        she swims in, or the outer edge once offCenter is 0x4000 or more. */
-    neck = FX_CosIdx((u16)offCenter >> 4) * 0x190;
+    neck = FX_CosIdx((u16)offCenter >> 4) * DOSSY_NECK_REACH;
     neckReach = FX_MUL(neck, FX_SinIdx((u16)mPlatforms[1].mRot.x >> 4));
-    if (offCenter < 0x4000) {
+    if (offCenter < DEG(90)) {
         inner = neckReach + FX32_CONST(1528);
-        outer = 0x97c000;
+        outer = FX32_CONST(2428);
     } else {
-        inner = 0x5f8000;
+        inner = FX32_CONST(1528);
         outer = neckReach + FX32_CONST(2428);
     }
 
@@ -350,11 +364,11 @@ int daDossy_c::Render() {
 int daDossy_c::CleanupResources() {
     int i;
     gWarioCapModelFile.Release();
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
         mPlatforms[i].mClsn.Disable();
         sDossyCollisionFiles[i]->Release();
     }
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < DOSSY_NUM_ANIMS; i++)
         sDossyAnimFiles[i]->Release();
     gDossyModelFile.Release();
     return 1;
@@ -369,7 +383,7 @@ void daDossy_c::UpdateModelMatrix() {
 
 void daDossyCap_c::UpdateModelMatrix() {
     Vector3 pos;
-    Vec3_Asr(&pos, &this->mPos, 3);
+    Vec3_Asr(&pos, &this->mPos, DOSSY_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngle.x);
@@ -385,7 +399,7 @@ void daDossy_c::UpdatePlatformMatrices() {
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     base = gScratchMtx;
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
         ModelBone *bone = &mAnmModel.data.bones[sPlatformBones[i]];
         {
             u16 tz = bone->rotZ;
@@ -396,7 +410,7 @@ void daDossy_c::UpdatePlatformMatrices() {
             rot.z = tz;
         }
         mPlatforms[i].mRot = rot;
-        if (i == 2) {
+        if (i == DOSSY_HEAD_PLATFORM) {
             mPlatforms[i].mRot.x += mPlatforms[1].mRot.x;
             mPlatforms[i].mRot.y += mPlatforms[1].mRot.y;
             mPlatforms[i].mRot.z += mPlatforms[1].mRot.z;
@@ -411,20 +425,20 @@ void daDossy_c::UpdatePlatformMatrices() {
         v.y = gScratchMtx.t.y;
         v.z = gScratchMtx.t.z;
         VEC_Subtract(&v, &mPos, &v);
-        Vec3_LslInPlace(&v, 3);
+        Vec3_LslInPlace(&v, DOSSY_POS_SHIFT);
         VEC_Add(&v, &mPos, &v);
-        if (i == 2) {
+        if (i == DOSSY_HEAD_PLATFORM) {
             s32 scaled;
             mHeadRotX = mPlatforms[2].mRot.x;
             mHomePos = v;
-            scaled = FX_SinIdx((u16)mHeadRotX >> 4) * 0x96;
+            scaled = FX_SinIdx((u16)mHeadRotX >> 4) * DOSSY_CAP_FORWARD_REACH;
             mCapPos = mHomePos;
             mCapPos.x += FX_MUL(scaled, FX_SinIdx((u16)mAngle.y >> 4));
-            mCapPos.y += 0x8c000 - FX_SinIdx((u16)mHeadRotX >> 4) * 0x1e;
+            mCapPos.y += FX32_CONST(140) - FX_SinIdx((u16)mHeadRotX >> 4) * DOSSY_CAP_LIFT;
             mCapPos.z += FX_MUL(scaled, FX_CosIdx((u16)mAngle.y >> 4));
-            mHomePos.x += FX_SinIdx((u16)mAngle.y >> 4) * 0x82;
+            mHomePos.x += FX_SinIdx((u16)mAngle.y >> 4) * DOSSY_HOME_FORWARD_REACH;
             mHomePos.y += FX32_CONST(80);
-            mHomePos.z += FX_CosIdx((u16)mAngle.y >> 4) * 0x82;
+            mHomePos.z += FX_CosIdx((u16)mAngle.y >> 4) * DOSSY_HOME_FORWARD_REACH;
         }
         Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y + mPlatforms[i].mRot.y);
@@ -462,7 +476,7 @@ void daDossy_c::UpdateSwim() {
             target = player->mAngle.y;
             speed = FX32_CONST(7);
         } else {
-            s16 a = cstd::atan2(0x7d0000, mDistToCenter - 0x7d0000);
+            s16 a = cstd::atan2(FX32_CONST(2000), mDistToCenter - FX32_CONST(2000.0));
             if ((s16)(mAngle.y - mAngToCenter) < 0)
                 a = -a;
             target = mAngToCenter + a;
@@ -470,7 +484,7 @@ void daDossy_c::UpdateSwim() {
         }
         ApproachLinear(mHorzSpeed, speed, FX32_CONST(0.25));
 
-        ApproachLinear(mAngVelY, (s16)(target - mAngle.y) / 100, 5);
+        ApproachLinear(mAngVelY, (s16)(target - mAngle.y) / DOSSY_TURN_DIVISOR, DOSSY_TURN_STEP);
 
         mAngle.y += mAngVelY;
         mPrevAngle.y = mAngle.y;
@@ -527,7 +541,7 @@ void daDossy_c::UpdateHeadDown() {
         if (Vec3_HorzDist(&mPos, &mClsnPlayer->mPos) < FX32_CONST(500))
             mStateTimer = 0;
     } else {
-        if (mStateTimer > 150) {
+        if (mStateTimer > DOSSY_WAIT_FRAMES) {
             mState++;
             mStateState = HEAD_UP_STEP_RAISE;
             mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -545,7 +559,7 @@ void daDossy_c::UpdateHeadUp() {
         mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         if (mRider == 0)
             return;
-        ((daPly_c *)mRider)->EndWatchEvent(5);
+        ((daPly_c *)mRider)->EndWatchEvent(5 /* argument of EndWatchEvent */);
         return;
     case HEAD_UP_STEP_WAIT_RIDER:
         if (mRider != 0) {
@@ -567,13 +581,13 @@ int daDossy_c::UpdatePlatformClsn() {
     int i;
 
     if (IsOffScreen(this)) {
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
             if (mPlatforms[i].mClsn.IsEnabled())
                 mPlatforms[i].mClsn.Disable();
         }
         return 1;
     }
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < DOSSY_NUM_PLATFORMS; i++) {
         if (!mPlatforms[i].mClsn.IsEnabled())
             mPlatforms[i].mClsn.Enable(this);
     }
@@ -603,10 +617,10 @@ int daDossyCap_c::ReleaseCapIfTouched() {
                 pos.y += FX32_CONST(80);
                 pos.x += FX_MUL(speed, FX_SinIdx(idx));
                 pos.z += FX_MUL(speed, FX_CosIdx(idx));
-                if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, 0x1210, pos, &this->mAngle, this->mAreaId, -1) != 0) {
+                if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, pos, &this->mAngle, this->mAreaId, -1) != 0) {
                     this->mCapIcon.Unlink();
-                    this->mCapIcon.Link(this, 2, 0, 0);
-                    this->mCarrier->mRideCooldown = 30;
+                    this->mCapIcon.Link(this, 2, 0, 0); /* arguments of CapIcon::Link */
+                    this->mCarrier->mRideCooldown = DOSSY_RIDE_COOLDOWN;
                 }
                 return 1;
             }

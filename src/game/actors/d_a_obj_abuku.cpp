@@ -33,6 +33,9 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES 300
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjAbuku_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -52,7 +55,7 @@ extern "C" SpawnInfo<daObjAbuku_c> g_profile_OBJ_ABUKU = {
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::InitResources() {
     mdCcAc_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
-    mLifeTimer = 300;
+    mLifeTimer = OBJ_ABUKU_INIT_RESOURCES_LIFE_TIMER_FRAMES;
     return 1;
 }
 
@@ -62,7 +65,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::Behavior() {
-    mSwayAngle += 0x400;
+    mSwayAngle += DEG(5.625);
     mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
     ApproachLinear(mDriftSpeed, FX32_CONST(6), 0x332);
     UpdatePos((dCc_c *)0);

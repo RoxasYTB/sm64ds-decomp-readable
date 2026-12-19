@@ -91,6 +91,13 @@ enum daObjBlockS_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES 60
+#define OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES 3
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BLOCK_S_CLSN_SCALE 0x199
+
 /* Actor profile IDs this file compares against (symbols/actor_debug_names.tsv). */
 enum {
     ACTOR_BLOCK_L   = 15,
@@ -132,6 +139,12 @@ void RunningSlidingDustAt(s32, s32, s32);
 int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
 #include "sound_data.h"
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define OBJ_BLOCK_S_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_GRAB | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE)
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_BLOCK_S_SHADOW_ALPHA 15
 
 int Slope_GetSlideLossFactor(int x);
 
@@ -199,7 +212,7 @@ void daObjBlockS_c::EnterBroken() {
     ResetToHome();
     UpdateModelMatrix();
     UpdateMeshCollider();
-    mFlags &= ~(ACTOR_FLAG_YOSHI_MOUTH_A | ACTOR_FLAG_YOSHI_MOUTH_B | 0x80000);
+    mFlags &= ~(ACTOR_FLAG_YOSHI_MOUTH_A | ACTOR_FLAG_YOSHI_MOUTH_B | ACTOR_FLAG_SPAT_OUT);
 }
 
 /* STATE_IN_MOUTH, update. mFlags 0x80000 sends the crate to STATE_SPIT_OUT;
@@ -274,8 +287,8 @@ void daObjBlockS_c::UpdateBouncing() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
         DecIfAbove0_Byte(&mBounceCount);
-        mSpeed.y = mBounceCount * 0xa000;
-        mHorzSpeed = mBounceCount * 0x5000;
+        mSpeed.y = mBounceCount * FX32_CONST(10);
+        mHorzSpeed = mBounceCount * FX32_CONST(5);
     }
     if (mHorzSpeed == 0 && mBounceCount == 0) {
         SetState(STATE_IDLE);
@@ -306,8 +319,8 @@ void daObjBlockS_c::EnterBouncing() {
     mClsnYOffset = 0;
     mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mBounceCount = 3;
-    mSpeed.y = mBounceCount * 0xa000;
-    mHorzSpeed = mBounceCount * 0x5000;
+    mSpeed.y = mBounceCount * FX32_CONST(10);
+    mHorzSpeed = mBounceCount * FX32_CONST(5);
     mEatingPlayer = 0;
     mHoldingPlayer = 0;
     mdCcAcPos_c1.flags &= ~DCC_EGG;
@@ -366,12 +379,12 @@ void daObjBlockS_c::EnterSpitOut() {
     mPos = mEatingPlayer->mPos;
 
     xw = FX_SinIdx((unsigned short)mAngle.y >> 4);
-    mPos.x += FX_MUL(xw, 0x50000);
+    mPos.x += FX_MUL(xw, FX32_CONST(80));
 
     mPos.y += FX32_CONST(80);
 
     zw = FX_CosIdx((unsigned short)mAngle.y >> 4);
-    mPos.z += FX_MUL(zw, 0x50000);
+    mPos.z += FX_MUL(zw, FX32_CONST(80));
 
     mFlags &= ~ACTOR_FLAG_SPAT_OUT;
 
@@ -633,7 +646,7 @@ void daObjBlockS_c::ResetToHome() {
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    mdCcAcPos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x4d390);
+    mdCcAcPos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, OBJ_BLOCK_S_VULN_FLAGS);
 
     a2.x = zero.x;
     a2.y = zero.y;
@@ -698,7 +711,7 @@ void daObjBlockS_c::HandleHits() {
 
     if ((mdCcAcPos_c1.hitFlags & CC_HIT_FIRE) != 0) {
         u32 *pp = &mdCcAcPos_c1.flags;
-        mBreakTimer = 60;
+        mBreakTimer = OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES;
         *pp = *pp & ~0x8000u;
     }
     if ((mdCcAcPos_c1.hitFlags & CC_HIT_EXPLOSION) != 0) {
@@ -794,7 +807,7 @@ void daObjBlockS_c::HandleWallHit() {
         }
     }
     if (((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this) != 0) {
-        mWallCooldown = 3;
+        mWallCooldown = OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES;
         return;
     }
     if (mWithMeshClsn.IsOnWall() == 0)
@@ -946,9 +959,9 @@ int daObjBlockS_c::UpdateFloorContact() {
 
     {
         s16 r5 = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
-        s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - 0x4000));
-        UpdateAngle(mAngle.x, r5, 4, 0x1000);
-        UpdateAngle(mAngle.z, r4, 4, 0x1000);
+        s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - DEG(90)));
+        UpdateAngle(mAngle.x, r5, 4, DEG(22.5));
+        UpdateAngle(mAngle.z, r4, 4, DEG(22.5));
     }
     return 1;
 }
@@ -979,14 +992,14 @@ void daObjBlockS_c::UpdateDropShadow() {
         mGroundY = rg.clsnY;
     }
     r5 = mPos.y - mGroundY;
-    if (r5 <= 0x1000) r5 = 0x1000;
-    r4 = FX32_CONST(100) - FX_MUL(r5, 0x180);
-    if (r4 < 0xa000) r4 = 0xa000;
+    if (r5 <= FX32_CONST(1)) r5 = FX32_CONST(1);
+    r4 = FX32_CONST(100) - FX_MUL(r5, FX32_CONST(0.09375));
+    if (r4 < FX32_CONST(10)) r4 = FX32_CONST(10);
     Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = (mPos.y - FX32_CONST(20)) >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), r4, OBJ_BLOCK_S_SHADOW_ALPHA);
 }
 
 /* Collider transform. Copies the model matrix (mModel's mat4x3, at 0xf0)
@@ -1035,9 +1048,9 @@ void daObjBlockS_c::UpdateModelMatrix() {
             if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
                 r5 = (r5 + 2) & 0xff;
             }
-            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, 0x3e8000, 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, FX32_CONST(0.5), FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, FX32_CONST(0.5), FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, FX32_CONST(0.5), FX32_CONST(1000), 4);
             {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;
@@ -1195,7 +1208,7 @@ int daObjBlockS_c::InitResources()
     mHomeAngleZ = mAngle.z;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*res->model), 1, -1);
     mShadowModel.InitCuboid();
-    mMeshCollider.SetFile((KCL_File *)dBgW_Kc::LoadFile(*res->collision), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)dBgW_Kc::LoadFile(*res->collision), mClsnMat, OBJ_BLOCK_S_CLSN_SCALE, mAngle.y,
                           *res->clps);
     mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mWithMeshClsn.StartDetectingWater();

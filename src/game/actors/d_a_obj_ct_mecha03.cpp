@@ -49,6 +49,9 @@ enum daObjCtMecha03_c_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA03_SHADOW_ALPHA 15
+
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
 #define CLOCK_SETTING_FAST 1
@@ -82,14 +85,14 @@ int daObjCtMecha03_c::InitResources() {
 
     mSwingDir = 1;
     mSwingAccel = sTTCPendulumInitialAccels[gLevelEntryBand];
-    mSwingAngle = 0x1964;
+    mSwingAngle = DEG(35.706);
     mAngle.z = mSwingAngle;
 
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 
     kcl = dBgW_Kc::LoadFile(gCtMechaObj03CollisionFile);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha03Clps);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjCtMecha03Clps);
 
     mMeshCollider.SetClipRadius(FX32_CONST(768));
     mMeshCollider.SetClipOffsetY(-FX32_CONST(512));
@@ -188,7 +191,7 @@ void daObjCtMecha03_c::UpdateShadow() {
         pos.x = bobPos.x;
         pos.z = bobPos.z;
         pos.y = bobY;
-        pos.y = bobY - 0xc8000;
+        pos.y = bobY - FX32_CONST(200);
     }
     dBgCh_Gnd rc;
     rc.SetObjAndPos(pos, 0);
@@ -199,7 +202,7 @@ void daObjCtMecha03_c::UpdateShadow() {
     mShadowMat.t.x = bobPos.x >> 3;
     mShadowMat.t.y = mGroundY >> 3;
     mShadowMat.t.z = bobPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(300), FX32_CONST(120), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(300), FX32_CONST(120), OBJ_CT_MECHA03_SHADOW_ALPHA);
 }
 /* No separate body lives here. The inline virtual destructor in the directly
  * included class header makes mwccarm emit retail's D1 then D0 order without

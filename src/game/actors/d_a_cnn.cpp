@@ -121,6 +121,18 @@ enum {
     kWaterBombActorID = 0xd0, /* WATERBOMB */
 };
 
+#define CNN_PITCH_RANGE_MASK 0xfff
+#define CNN_PITCH_MIN 0x1000 /* the target pitch is this plus a random 0..0xfff */
+#define CNN_YAW_RANGE_MASK 0x3fff
+#define CNN_AIM_STEP 0x100
+#define CNN_FIRE_FRAMES 120
+#define CNN_SHOT_FRAME 60 /* mTimer value at which the ball is spawned */
+#define CNN_BALL_SPAWN_PARAM 3 /* spawnParam */
+#define CNN_SHOT_SPEED 100 /* units per frame, times the sine or cosine of the barrel pitch */
+#define CNN_LOAD_DELAY 10
+#define CNN_LOAD_TURN_STEP 0x200
+#define CNN_SETTLE_STEP 0x800
+
 /* -------------------------------------------------------------------------- */
 daCnn_c *daCnn_c_classInit() {
     return new daCnn_c();
@@ -131,7 +143,7 @@ int daCnn_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gHoudaiModelFile);
     mModel.SetFile(file, 1, -1);
     mBarrelRestY = mModel.data.bones[1].transY;
-    mVariant = param1 & 3;
+    mVariant = param1 & 3; /* param1's low two bits */
     mTimer = 0;
     mPos.y -= FX32_CONST(80);
     mSpawnPos.x = mPos.x;
@@ -140,10 +152,10 @@ int daCnn_c::InitResources() {
     mHomeAngleY = mPrevAngle.y;
     mLoadStep = LOAD_STEP_RISE;
 
-    if (mVariant != 2) {
+    if (mVariant != 2) { /* variant 2 skips this block */
         if (mVariant == 1)
-            mAngle.x = 0x2000;
-        mTargetPitch = 0x2000;
+            mAngle.x = DEG(45);
+        mTargetPitch = DEG(45);
         mTargetAngleY = mAngle.y;
         mState = STATE_AIM;
         PickNextAim();
@@ -151,7 +163,7 @@ int daCnn_c::InitResources() {
     } else {
         mPos.y -= FX32_CONST(400);
         mTargetAngleY = mAngle.z;
-        mTargetPitch = 0x2000;
+        mTargetPitch = DEG(45);
         mState = STATE_WAIT_FOR_RIDER;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
@@ -197,20 +209,20 @@ int daCnn_c::CleanupResources() {
    heading. */
 void daCnn_c::PickNextAim() {
     int angleY;
-    mTargetPitch = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0xfff) + 0x1000);
+    mTargetPitch = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & CNN_PITCH_RANGE_MASK) + CNN_PITCH_MIN);
     angleY = mAngle.y;
     do {
-        mTargetAngleY = (mHomeAngleY + 0xe000 +
-                         ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & 0x3fff));
-    } while (AngleDiff(angleY, mTargetAngleY) < 0x800);
+        mTargetAngleY = (mHomeAngleY + DEG(315) +
+                         ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & CNN_YAW_RANGE_MASK));
+    } while (AngleDiff(angleY, mTargetAngleY) < DEG(11.25));
 }
 
 /* -------------------------------------------------------------------------- */
 /* State 0, aim. */
 void daCnn_c::StateAim() {
     short prevAngleY = mPrevAngle.y;
-    ApproachLinear(mPrevAngle.x, mTargetPitch, 0x100);
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x100);
+    ApproachLinear(mPrevAngle.x, mTargetPitch, CNN_AIM_STEP);
+    ApproachLinear(mPrevAngle.y, mTargetAngleY, CNN_AIM_STEP);
     mAngle.x = mPrevAngle.x;
     mAngle.y = mPrevAngle.y;
     {
@@ -222,7 +234,7 @@ void daCnn_c::StateAim() {
         return;
     if (mPrevAngle.y == mTargetAngleY) {
         mState = STATE_FIRE;
-        mTimer = 120;
+        mTimer = CNN_FIRE_FRAMES;
     }
 }
 
@@ -261,7 +273,7 @@ void daCnn_c::StateFire() {
         return;
     }
 
-    if (timer == 60) {
+    if (timer == CNN_SHOT_FRAME) {
         dActor_c *ball;
         const s16 *sinCos;
         s16 elevation;
@@ -271,22 +283,22 @@ void daCnn_c::StateFire() {
         pos.y += FX32_CONST(128);
 
         {
-            dActor_c *spawned = dActor_c::Spawn(kWaterBombActorID, 3, pos, 0, mAreaId, -1);
+            dActor_c *spawned = dActor_c::Spawn(kWaterBombActorID, CNN_BALL_SPAWN_PARAM, pos, 0, mAreaId, -1);
             const s16 *table = FX_SinCosTable_;
             s16 pitch = mPrevAngle.x;
-            int up = (s16)(0x4000 - pitch);
+            int up = (s16)(DEG(90) - pitch);
             int i = (u16)up >> 4;
             int sine = table[i * 2];
             sinCos = table;
             ball = spawned;
             ball->mSpeed.x = 0;
-            ball->mSpeed.y = sine * 100;
+            ball->mSpeed.y = sine * CNN_SHOT_SPEED;
             ball->mSpeed.z = 0;
         }
 
-        elevation = (0x4000 - mPrevAngle.x);
+        elevation = (DEG(90) - mPrevAngle.x);
         idx = (u16)elevation >> 4;
-        ball->mHorzSpeed = sinCos[idx * 2 + 1] * 100;
+        ball->mHorzSpeed = sinCos[idx * 2 + 1] * CNN_SHOT_SPEED;
 
         {
             s16 yaw = mPrevAngle.y;
@@ -329,14 +341,14 @@ void daCnn_c::StateFire() {
                               (const Vector3_16f *)(&rot), 0);
 
         Sound::PlayBank3(NCS_SE_SCT_TAIHOU, mCamSpacePos);
-        mRecoilSpeed = -0x1800;
+        mRecoilSpeed = -FX32_CONST(1.5);
         return;
     }
 
     mRecoil += mRecoilSpeed;
-    mRecoilSpeed += 0xc00;
-    if (mRecoilSpeed >= 0x800)
-        mRecoilSpeed = 0x800;
+    mRecoilSpeed += FX32_CONST(0.75);
+    if (mRecoilSpeed >= FX32_CONST(0.5))
+        mRecoilSpeed = FX32_CONST(0.5);
     if (mRecoil >= 0) {
         mRecoilSpeed = 0;
         mRecoil = mRecoilSpeed;
@@ -433,9 +445,9 @@ void daCnn_c::StateLoad() {
         break;
 
     case LOAD_STEP_TURN:
-        if (mTimer <= 10)
+        if (mTimer <= CNN_LOAD_DELAY)
             break;
-        if (!ApproachLinear(mAngle.y, mTargetAngleY, 0x200))
+        if (!ApproachLinear(mAngle.y, mTargetAngleY, CNN_LOAD_TURN_STEP))
             break;
         mLoadStep++;
         mTimer = 0;
@@ -443,9 +455,9 @@ void daCnn_c::StateLoad() {
         break;
 
     case LOAD_STEP_TILT_UP:
-        if (mTimer <= 10)
+        if (mTimer <= CNN_LOAD_DELAY)
             break;
-        if (!ApproachLinear(mAngle.x, 0x2000, 0x200))
+        if (!ApproachLinear(mAngle.x, DEG(45), CNN_LOAD_TURN_STEP))
             break;
         if (!Player_StartCannonAim(mPlayer))
             break;
@@ -455,7 +467,7 @@ void daCnn_c::StateLoad() {
         break;
 
     case LOAD_STEP_WAIT_FOR_SHOT:
-        mAngle.y = GetAngleToCamera(mPlayer->mPlayerNo) + 0x4000;
+        mAngle.y = GetAngleToCamera(mPlayer->mPlayerNo) + DEG(90);
         if (!mPlayer->IsBeingShotOutOfCannon())
             break;
         mLoadStep++;
@@ -465,11 +477,11 @@ void daCnn_c::StateLoad() {
     case LOAD_STEP_LOWER: {
         u8 settled = 0;
         mPos.y -= FX32_CONST(50);
-        if (ApproachLinear(mAngle.x, 0, 0x800))
+        if (ApproachLinear(mAngle.x, 0, CNN_SETTLE_STEP))
             settled++;
-        if (ApproachLinear(mAngle.y, mHomeAngleY, 0x800))
+        if (ApproachLinear(mAngle.y, mHomeAngleY, CNN_SETTLE_STEP))
             settled++;
-        if (settled != 2)
+        if (settled != 2) /* both axes are back at their rest angle */
             break;
         if (mPos.y > mSpawnPos.y - FX32_CONST(400))
             break;

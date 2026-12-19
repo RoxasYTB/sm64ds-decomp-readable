@@ -101,6 +101,13 @@
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OTS_ACT_BACK_UP_STATE_TIMER_FRAMES_LIMIT 15
+#define OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT 30
+
+/* Opacity (0..31) of the drop shadow. */
+#define OTS_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -349,17 +356,17 @@ void daOts_c::UpdateModelAndShadow() {
     this->mAnmModel.mat4x3.t.y = (this->mPos.y + tail().mModelYOffset) >> 3;
     this->mAnmModel.mat4x3.t.z = this->mPos.z >> 3;
     int d = this->mPos.y - tail().mFloorY; /* height above the floor, at least 1 unit */
-    if (d <= 0x1000)
-        d = 0x1000;
+    if (d <= FX32_CONST(1))
+        d = FX32_CONST(1);
     int rad = FX_MUL(d, 0x180); /* how much the shadow shrinks */
     int h = tail().mShadowRadius - rad;
-    if (h < 0xa000)
+    if (h < FX32_CONST(10))
         h = 0xa000; /* shadow radius, at least 10 units */
     Matrix4x3_FromRotationY(&tail().mShadowMtx, this->mAngle.y);
     tail().mShadowMtx.t.x = this->mPos.x >> 3;
     tail().mShadowMtx.t.y = this->mPos.y >> 3;
     tail().mShadowMtx.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, tail().mShadowMtx, h, d + 0x28000, 0xf);
+    DropShadowRadHeight(this->mShadowModel, tail().mShadowMtx, h, d + FX32_CONST(40), OTS_SHADOW_ALPHA);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -444,7 +451,7 @@ void daOts_c::CheckMarioCollision() {
     {
         if (!IsActorID(this, kBigBullyActorId) && (hitFlags & kHitMegaChar)) {
             Vector3_16 v;
-            v.x = 0x2000;
+            v.x = FX32_CONST(2);
             v.y = 0;
             v.z = 0;
             KillByInvincibleChar(v, *hitPlayer, mFileTable->eggAimHeight);
@@ -482,7 +489,7 @@ void daOts_c::CheckMarioCollision() {
 
     if (hitPlayer->IsOnShell() != 0) {
         hitPlayer->mHorzSpeed = -this->mHorzSpeed;
-        this->mPrevAngle.y = (s16)(this->mAngle.y + 0x8000);
+        this->mPrevAngle.y = (s16)(this->mAngle.y + DEG(180));
         this->mHorzSpeed = kHitSpeedLight;
         this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
@@ -511,7 +518,7 @@ void daOts_c::CheckMarioCollision() {
         }
     }
 
-    this->mPrevAngle.y = (s16)(this->mAngle.y + 0x8000);
+    this->mPrevAngle.y = (s16)(this->mAngle.y + DEG(180));
     {
         if (!IsActorID(this, kBigBullyActorId))
             this->mHorzSpeed = kHurtRecoilSpeed;
@@ -653,12 +660,12 @@ void daOts_c::ActKnockback() {
 void daOts_c::ActBackUp() {
     if (mStateTimer == 0) {
         if (mWithMeshClsn.IsOnGround()) {
-            mPrevAngle.y += 0x8000;
+            mPrevAngle.y += DEG(180);
         }
     }
     mHorzSpeed = kWalkSpeed;
-    ApproachLinear(mAngle.y, mPrevAngle.y, 0x200);
-    if (mStateTimer < 15)
+    ApproachLinear(mAngle.y, mPrevAngle.y, DEG(2.8125));
+    if (mStateTimer < OTS_ACT_BACK_UP_STATE_TIMER_FRAMES_LIMIT)
         return;
     mPrevAngle.y = mAngle.y;
     tail().mState = STATE_RETURN_HOME;
@@ -759,7 +766,7 @@ void daOts_c::CheckFloorDeath() {
  * at mHomePos (the death spot): config->particleId and particleId + 1, their
  * handles kept in mParticle0 / mParticle1. Returns 0. */
 int daOts_c::UpdateDeathSink() {
-    if (mStateTimer > 30) {
+    if (mStateTimer > OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT) {
         this->MarkForDestruction();
         return 1;
     }

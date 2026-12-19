@@ -41,6 +41,15 @@ enum daTor_c_AssetId {
 #include "cstd.h"
 #include "sound_data.h"
 
+/* The last argument of each model's SetFile. */
+#define TOR_SAND_TORNADO_POLYGON_ID 0x15 /* SetFile: the model's polygon ID */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define TOR_STATE2_STATE_TIMER_FRAMES_LIMIT 360
+#define TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT 900
+#define TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT 900
+#define TOR_STATE0_STATE_TIMER_FRAMES_LIMIT 60
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_ONIMASU 309
 
@@ -70,7 +79,7 @@ void daTor_c::UpdateSpin(s32 scale)
     s32 radiusScale = (wave + 0x1000) >> 1;
     s32 frameScale = FX_MUL(scale, 0x666);
     s32 radius = FX_MUL(radiusScale, 0x4cc);
-    radius += 0x1000;
+    radius += FX32_CONST(1.0);
     mScale.x = FX_MUL(radius, frameScale);
 
     u16 idx2 = mSpinPhase;
@@ -79,7 +88,7 @@ void daTor_c::UpdateSpin(s32 scale)
     mScale.y = FX_MUL(heightScale, frameScale);
 
     mScale.z = mScale.x;
-    mSpinPhase += 0x200;
+    mSpinPhase += DEG(2.8125);
     mHorzSpeed = FX32_CONST(14);
     mAngle.y += 0x2c00;
     mdCcAc_c.radius = mScale.x * 0x514;
@@ -110,7 +119,7 @@ void daTor_c::State2()
         dActor_c *actor = (dActor_c *)player;
         if (Vec3_HorzDist(&mHomePos, &actor->mPos) > FX32_CONST(2500))
             mState = TOR_STATE_WAIT;
-        if (mStateTimer > 360)
+        if (mStateTimer > TOR_STATE2_STATE_TIMER_FRAMES_LIMIT)
             mState = TOR_STATE_WAIT;
         return;
     }
@@ -140,15 +149,15 @@ void daTor_c::State1()
         }
 
         if (Vec3_HorzDist(&mHomePos, &playerPos) < mChaseRange && mTriggerCount == 0 &&
-            mChaseTimer < 900) {
+            mChaseTimer < TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT) {
             angle = Vec3_HorzAngle(&mPos, &playerPos);
             mAngleToPlayer = angle;
-            ApproachLinear(mPrevAngle.y, mAngleToPlayer, 0x200);
+            ApproachLinear(mPrevAngle.y, mAngleToPlayer, DEG(2.8125));
             /* ov002 helper wraps daPly_c::IsState(tornado): still being carried. */
             if (mCaughtActor != 0 && ((daPly_c *)mCaughtActor)->IsTornadoSpinning() != 0)
                 ++mTriggerCount;
         } else {
-            ApproachLinear(mPrevAngle.y, mAngleToHome, 0x200);
+            ApproachLinear(mPrevAngle.y, mAngleToHome, DEG(2.8125));
             if (Vec3_HorzDist(&mHomePos, &mPos) < FX32_CONST(200))
                 mState = TOR_STATE_VANISH;
         }
@@ -157,7 +166,7 @@ void daTor_c::State1()
         return;
     }
 
-    if (Vec3_Dist(&mPos, &playerPos) > FX32_CONST(3000) || mChaseTimer >= 900)
+    if (Vec3_Dist(&mPos, &playerPos) > FX32_CONST(3000) || mChaseTimer >= TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT)
         mState = TOR_STATE_VANISH;
 
     UpdatePos(0);
@@ -169,7 +178,7 @@ void daTor_c::State1()
         mPrevAngle.y = cstd::atan2(normal.x, normal.z);
     }
 
-    UpdateSpin(0x1000);
+    UpdateSpin(DEG(22.5));
 
     mParticleHandle0 =
         Particle::System::New(mParticleHandle0, kPtclTornadoA, mPos.x, mPos.y, mPos.z, 0, 0);
@@ -179,7 +188,7 @@ void daTor_c::State1()
 
 void daTor_c::State0()
 {
-    if (mChaseTimer >= 900) {
+    if (mChaseTimer >= TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT) {
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
         mPos.z = mHomePos.z;
@@ -200,7 +209,7 @@ void daTor_c::State0()
     } else {
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
         UpdateSpin((mStateTimer << 12) / 60);
-        if (mStateTimer >= 60)
+        if (mStateTimer >= TOR_STATE0_STATE_TIMER_FRAMES_LIMIT)
             mState = TOR_STATE_CHASE;
     }
 }
@@ -255,7 +264,7 @@ int daTor_c::Behavior()
 
 int daTor_c::InitResources()
 {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, 0x15);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, TOR_SAND_TORNADO_POLYGON_ID);
     dExtFrameCtrl_c::LoadFile(gSandTornadoAnimationFile);
     mAnmModel.SetMaterialPolygonIdAt(0x16, 1);
     mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
@@ -270,14 +279,14 @@ int daTor_c::InitResources()
     mSpinPhase = 0;
     mState = TOR_STATE_WAIT;
     mTriggerCount = 0;
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(30);
     {
         unsigned int t = param1 & 0xff;
         if (t == 0xff)
-            mChaseRange = 0x5dc000;
+            mChaseRange = FX32_CONST(1500);
         else
-            mChaseRange = t * 0x64000;
+            mChaseRange = t * FX32_CONST(100);
     }
     mParticleHandle0 = 0;
     mParticleHandle1 = 0;

@@ -23,6 +23,15 @@
 #include "nitro/fx/fx_cp.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PEACH_NUM_ANIMATION_FILES 7
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define PEACH_MSG_STATE3 0xd0
+
+/* Opacity (0..31) of the drop shadow. */
+#define PEACH_SHADOW_ALPHA 15
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -110,7 +119,7 @@ void daPeach_c::UpdateLookAt() {
     target.y = target.y - FX32_CONST(30);
     short yaw = Vec3_HorzAngle(&mPos, &target);
     short pitch = Vec3_VertAngle(&mPos, &target);
-    if (dist < 0x15e000 && AngleDiff(yaw, mAngle.y) < 0x3000) {
+    if (dist < FX32_CONST(350.0) && AngleDiff(yaw, mAngle.y) < DEG(67.5)) {
         mTargetLookVertAngle = pitch;
         mTargetLookHorzAngle = mAngle.y - yaw;
     } else {
@@ -118,7 +127,7 @@ void daPeach_c::UpdateLookAt() {
         mTargetLookHorzAngle = 0;
     }
     ApproachLinear(mLookHorzAngle, mTargetLookHorzAngle, 0x250);
-    ApproachLinear(mLookVertAngle, mTargetLookVertAngle, 0x100);
+    ApproachLinear(mLookVertAngle, mTargetLookVertAngle, DEG(1.40625));
 }
 
 /* The floor normal becomes a pitch at +0xa8 so Peach stands square on a
@@ -179,7 +188,7 @@ void daPeach_c::UpdateModel() {
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mLookHorzAngle);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mLookVertAngle);
     mAnmModel.data.transforms[18] = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(140), FX32_CONST(50), 15);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(140), FX32_CONST(50), PEACH_SHADOW_ALPHA);
 }
 
 int daPeach_c::InitState0() {
@@ -220,7 +229,7 @@ int daPeach_c::InitState4() {
 
 int daPeach_c::State1() {
     mAnmModel.SetAnim((BCA_File *)gPeachWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mHorzSpeed = 0x1800;
+    mHorzSpeed = FX32_CONST(1.5);
     mStateValue = 2;
     return 1;
 }
@@ -241,7 +250,7 @@ int daPeach_c::State3() {
             msgPos.y = mPos.y;
             msgPos.z = mPos.z;
             msgPos.y = msgPos.y + FX32_CONST(160);
-            if (mTalkPlayer->ShowMessage(*this, 0xd0, &msgPos, 0, 0) != 0)
+            if (mTalkPlayer->ShowMessage(*this, PEACH_MSG_STATE3, &msgPos, 0, 0) != 0)
                 mTalkState += 1;
         }
         break;
@@ -312,7 +321,7 @@ int daPeach_c::CleanupResources() {
     do {
         sPeachAnimationFiles[i]->Release();
         i++;
-    } while (i < 7);
+    } while (i < PEACH_NUM_ANIMATION_FILES);
     return 1;
 }
 
@@ -343,7 +352,7 @@ int daPeach_c::Behavior() {
 int daPeach_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gPeachModelFile);
     mAnmModel.SetFile(f, 1, -1);
-    for (int i = 0; i < 7; i++)
+    for (int i = 0; i < PEACH_NUM_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPeachAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;

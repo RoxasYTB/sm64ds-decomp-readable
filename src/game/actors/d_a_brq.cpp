@@ -44,6 +44,15 @@
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
+#define BRQ_NUM_ANIMS 2
+#define BRQ_COOLDOWN_FRAMES 60
+#define BRQ_START_FRAMES 15
+#define BRQ_DEFEAT_FRAMES 45
+#define BRQ_TURN_TARGET 1000
+#define BRQ_TURN_STEP 20
+#define BRQ_SCALE_PULSE 0x555 /* amplitude of the scale pulse, in FX_MUL */
+#define BRQ_SHADOW_ALPHA 0xf
+
 extern signed char gCurrentSublevel;
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -126,7 +135,7 @@ int daBrq_c::InitResources() {
     mModel.SetFile(bmd, 1, 1);
 
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < BRQ_NUM_ANIMS; i++) {
         dExtFrameCtrl_c::LoadFile(*sBrqAnimFiles[i]);
     }
 
@@ -191,7 +200,7 @@ int daBrq_c::CleanupResources() {
     do {
         sBrqAnimFiles[i]->Release();
         i++;
-    } while (i < 2);
+    } while (i < BRQ_NUM_ANIMS);
 
     gBirikyuElecTextureSequenceFile.Release();
     return 1;
@@ -214,7 +223,7 @@ void daBrq_c::UpdateState() {
 
 s32 daBrq_c::EnterCooldownState() {
     mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mStateTimer = 60;
+    mStateTimer = BRQ_COOLDOWN_FRAMES;
     mState = STATE_COOLDOWN;
     return 1;
 }
@@ -235,7 +244,7 @@ s32 daBrq_c::EnterActiveState() {
     mTextureSequence.speed = FX32_ONE;
     mTextureTransformer.SetFile(sBrqElecTexAnimation, ANIM_LOOP, FX32_ONE, 0);
     mTextureTransformer.speed = FX32_CONST(2);
-    mStateTimer = 15;
+    mStateTimer = BRQ_START_FRAMES;
     mTurnSpeed = 0;
     mSpinAngle = 0;
     mScale.x = FX32_ONE;
@@ -246,7 +255,7 @@ s32 daBrq_c::EnterActiveState() {
 }
 
 s32 daBrq_c::UpdateActiveState() {
-    ApproachLinear(mTurnSpeed, 1000, 20);
+    ApproachLinear(mTurnSpeed, BRQ_TURN_TARGET, BRQ_TURN_STEP);
 
     if ((u8)(param1 & 1)) {
         mPrevAngle.y = mPrevAngle.y + mTurnSpeed;
@@ -254,21 +263,21 @@ s32 daBrq_c::UpdateActiveState() {
         mPrevAngle.y = mPrevAngle.y - mTurnSpeed;
     }
 
-    mOrbitAngle = mOrbitAngle + 0xa00;
+    mOrbitAngle = mOrbitAngle + DEG(14.0625);
 
-    int orbitRadius = (u8)(param1 >> 1 & 1) ? 0xb4000 : 0x168000;
+    int orbitRadius = (u8)(param1 >> 1 & 1) ? FX32_CONST(180.0) : FX32_CONST(360.0);
 
     mOrbitCenter = mPos;
 
     mCylinderOffset.x = FX_MUL(orbitRadius, FX_SinIdx((u16)mPrevAngle.y >> 4));
-    mCylinderOffset.y = FX_MUL(0x14000, FX_SinIdx((u16)mOrbitAngle >> 4));
+    mCylinderOffset.y = FX_MUL(FX32_CONST(20), FX_SinIdx((u16)mOrbitAngle >> 4));
     mCylinderOffset.z = FX_MUL(orbitRadius, FX_CosIdx((u16)mPrevAngle.y >> 4));
 
     VEC_Add(&mOrbitCenter, &mCylinderOffset, &mOrbitCenter);
 
-    mSpinAngle = mSpinAngle + 0x4000;
+    mSpinAngle = mSpinAngle + DEG(90);
 
-    int scale = FX_MUL(0x555, FX_SinIdx((u16)mSpinAngle >> 4)) + 0x800;
+    int scale = FX_MUL(BRQ_SCALE_PULSE, FX_SinIdx((u16)mSpinAngle >> 4)) + FX32_CONST(0.5);
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
@@ -295,7 +304,7 @@ s32 daBrq_c::EnterDefeatedState() {
     mPos.z = mOrbitCenter.z;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mStateTimer = 45;
+    mStateTimer = BRQ_DEFEAT_FRAMES;
     mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y, mPos.z);
@@ -305,7 +314,7 @@ s32 daBrq_c::EnterDefeatedState() {
 
 
 s32 daBrq_c::UpdateDefeatedState() {
-    mAngle.x = (mAngle.x - 0x1000);
+    mAngle.x = (mAngle.x - DEG(22.5));
     mAnmModel.Advance();
     UpdatePos(&mdCcAcPos_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
@@ -354,7 +363,7 @@ void daBrq_c::UpdateModelTransform() {
         }
     }
 
-    DropShadowRadHeight(mShadowModel, mMat4x3, FX32_CONST(90), shadowDepth, 0xf);
+    DropShadowRadHeight(mShadowModel, mMat4x3, FX32_CONST(90), shadowDepth, BRQ_SHADOW_ALPHA);
 }
 
 s32 daBrq_c::HandlePlayerCollision() {
@@ -372,7 +381,7 @@ s32 daBrq_c::HandlePlayerCollision() {
 
     if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
-        mAngle.y = (mPrevAngle.y + 0x8000);
+        mAngle.y = (mPrevAngle.y + DEG(180));
         player->IncMegaKillCount();
         SetState(STATE_DEFEATED);
     } else {

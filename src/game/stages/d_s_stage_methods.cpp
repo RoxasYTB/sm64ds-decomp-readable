@@ -3839,7 +3839,7 @@ int GetMinimapScale(int idx) {
         if (idx < sNumMinimapScaleObjs)
             return sMinimapScaleObjs[idx];
     }
-    return 0xa00;
+    return FX32_CONST(0.625);
 }
 
 /* The six table setters below each store a pointer and its count. Each is
@@ -4184,7 +4184,7 @@ void dScStage_c::LoadFog() {
     mFog[1].mEnabled = 1;
     mFog[1].mShift = 6;
     mFog[1].mOffset = 0;
-    mFog[1].mColor = 0x6000;
+    mFog[1].mColor = GX_RGB(0, 0, 24);
     if (sNumFogObjs == 0) {
         return;
     }

@@ -39,6 +39,12 @@ enum daObjCtRotateBlock_c_AssetId {
 };
 
 #include "decl_common.h"
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES 6
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_ROTATE_BLOCK_CLSN_SCALE 0x199
 u8 sTTCRotatingSolidInitialDelays[4] = {
     120,
     40,
@@ -60,6 +66,9 @@ s16 sCtRotateBlockTurnSteps[2] = {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA 15
 
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
@@ -95,7 +104,7 @@ void daObjCtRotateBlock_c::UpdateShadow() {
     if (diff > 0x9c4000)
         return;
     b = 0x32000;
-    d = 0x190000;
+    d = FX32_CONST(400);
     if (mUnevenGround) {
         b = 0x17c000;
         d = b;
@@ -107,8 +116,8 @@ void daObjCtRotateBlock_c::UpdateShadow() {
     {
         int s = FX_SinIdx((u16)(s16)(mAngle.z << 1) >> 4);
         int sa = s < 0 ? -s : s;
-        int depthAdd = FX_MUL(sa, 0x64000);
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, d + depthAdd, b, d, 0xf);
+        int depthAdd = FX_MUL(sa, FX32_CONST(100));
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, d + depthAdd, b, d, OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA);
     }
 }
 
@@ -169,7 +178,7 @@ int daObjCtRotateBlock_c::Behavior() {
             if (mOffsetY < 0)
                 break;
             mOffsetY = 0;
-            mWaitTimer = 6;
+            mWaitTimer = OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES;
             mState++;
             break;
         case 2:
@@ -225,10 +234,10 @@ int daObjCtRotateBlock_c::InitResources() {
     idx = mVariant;
     if (idx == 0) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sCtRotateBlockFiles[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sCtRotateBlockFiles[idx].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sCtRotateBlockFiles[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_CT_ROTATE_BLOCK_CLSN_SCALE, mAngle.y, *sCtRotateBlockFiles[idx].clps);
     }
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);

@@ -730,7 +730,7 @@ bool dActor_c::IsPlayerInRange(const Vector3 &pos, s32 maxDist)
 /* Mirrors angToReflect, turned around, about the normal's heading. */
 s16 dActor_c::ReflectAngle(fx32 normalX, fx32 normalZ, s16 angToReflect) {
     s16 normalAngle = cstd::atan2(normalX, normalZ);
-    s16 delta = (s16)((angToReflect + 0x8000) - normalAngle);
+    s16 delta = (s16)((angToReflect + DEG(180)) - normalAngle);
     return (s16)(normalAngle - delta);
 }
 

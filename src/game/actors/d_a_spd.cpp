@@ -34,6 +34,20 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SPD_INIT_RESOURCES_TIMER_FRAMES 60
+#define SPD_ST_WAIT_INIT_TIMER_FRAMES 30
+#define SPD_ST_LEAP_MAIN_TIMER_FRAMES 60
+#define SPD_ST_RECOIL_MAIN_TIMER_FRAMES 60
+#define SPD_ST_KNOCKED_AWAY_INIT_TIMER_FRAMES 45
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define SPD_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+#define SPD_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define SPD_SHADOW_ALPHA 15
+
 /* mState values, named after the function that enters each one. */
 #define STATE_WAIT 0
 #define STATE_DROP 1
@@ -130,7 +144,7 @@ int daSpd_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, SPD_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(80), (Vector3_16 *)0, (Vector3_16 *)0);
     mWithMeshClsn.StartDetectingWater();
     mHome.x = mPos.x;
@@ -151,7 +165,7 @@ int daSpd_c::InitResources() {
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
     mEatingPlayer = 0;
-    mTimer = 60;
+    mTimer = SPD_INIT_RESOURCES_TIMER_FRAMES;
     mShadowMtx = IDENTITY_MATRIX4X3;
     UpdateModelAndShadow();
     return 1;
@@ -227,7 +241,7 @@ int daSpd_c::St_Wait_Init() {
     mAngle.y = ang;
     mAngle.z = z;
     mHorzSpeed = z;
-    mTimer = 30;
+    mTimer = SPD_ST_WAIT_INIT_TIMER_FRAMES;
     mdCcAc_c.Clear();
     mState = STATE_WAIT;
     return 1;
@@ -327,7 +341,7 @@ int daSpd_c::St_Leap_Main() {
     mAnmModel.Advance();
     mLeapDist -= FX32_CONST(15);
     if (mLeapDist <= 0) {
-        mTimer = 60;
+        mTimer = SPD_ST_LEAP_MAIN_TIMER_FRAMES;
         SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
@@ -359,7 +373,7 @@ int daSpd_c::St_Recoil_Init() {
 int daSpd_c::St_Recoil_Main() {
     mAnmModel.Advance();
     if (mWithMeshClsn.IsOnGround()) {
-        mTimer = 60;
+        mTimer = SPD_ST_RECOIL_MAIN_TIMER_FRAMES;
         SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
@@ -420,7 +434,7 @@ int daSpd_c::St_Eaten_Main() {
         mPos.y = src[1];
         mPos.z = src[2];
     }
-    if (IsFlagSet(this, 0x80000)) {
+    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT)) {
         SetState(STATE_SPIT);
     } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
@@ -437,9 +451,9 @@ int daSpd_c::St_Spit_Init() {
     mAngle.y = mEatingPlayer->mAngle.y;
     mPrevAngle.y = mAngle.y;
     mPos = mEatingPlayer->mPos;
-    mPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x5a000);
+    mPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), FX32_CONST(90));
     mPos.y += FX32_CONST(80);
-    mPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x5a000);
+    mPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), FX32_CONST(90));
     Vector3 v(mEatingPlayer->mPos.x, mEatingPlayer->mPos.y + FX32_CONST(80), mEatingPlayer->mPos.z);
     DetectRaycastClsn(v, mPos, 1);
     mEatingPlayer = 0;
@@ -450,7 +464,7 @@ int daSpd_c::St_Spit_Init() {
 
 int daSpd_c::St_Spit_Main() {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
-    mAngle.x = mAngle.x + 0x1000;
+    mAngle.x = mAngle.x + DEG(22.5);
     if (mWithMeshClsn.JustHitGround()) {
         if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == SURFACE_TYPE_DEATH_PIT) {
             KillWithCoins();
@@ -479,7 +493,7 @@ int daSpd_c::St_KnockedAway_Init() {
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mTimer = 45;
+    mTimer = SPD_ST_KNOCKED_AWAY_INIT_TIMER_FRAMES;
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     int yOffset1 = OnAimedAtWithEgg();
@@ -491,7 +505,7 @@ int daSpd_c::St_KnockedAway_Init() {
 }
 
 int daSpd_c::St_KnockedAway_Main() {
-    mAngle.x = mAngle.x - 0x1000;
+    mAngle.x = mAngle.x - DEG(22.5);
     mAnmModel.Advance();
     UpdatePos(&mdCcAc_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
@@ -525,8 +539,8 @@ void daSpd_c::UpdateModelAndShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
 
-    int dh = (mState == STATE_KNOCKED_AWAY) ? 0x190000 : 0xc8000;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(160), dh, 0xf);
+    int dh = (mState == STATE_KNOCKED_AWAY) ? FX32_CONST(400) : FX32_CONST(200);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(160), dh, SPD_SHADOW_ALPHA);
 }
 
 void daSpd_c::KillWithCoins() {
@@ -574,7 +588,7 @@ void daSpd_c::CheckInteractions() {
         return;
     }
 
-    if ((mdCcAc_c.hitFlags & 0x66fe0)
+    if ((mdCcAc_c.hitFlags & SPD_HIT_MASK)
         || hitPlayer->IsOnShell() != 0
         || hitPlayer->mIsMetal != 0) {
         Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
@@ -584,7 +598,7 @@ void daSpd_c::CheckInteractions() {
 
     if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
-        mAngle.y = (short)(mPrevAngle.y + 0x8000);
+        mAngle.y = (short)(mPrevAngle.y + DEG(180));
         hitPlayer->IncMegaKillCount();
         SetState(STATE_KNOCKED_AWAY);
         return;
@@ -646,7 +660,7 @@ void daSpd_c::TryLeapAtPlayer() {
     d = Vec3_Dist(&mPos, &p->mPos);
     if (d > FX32_CONST(1500)) return;
     ang = Vec3_HorzAngle(&mPos, &p->mPos);
-    if (AngleDiff(ang, mAngle.y) > 0x12c)
+    if (AngleDiff(ang, mAngle.y) > DEG(1.65))
         return;
     mLeapDist = d;
     mLeapAngle = ang;
@@ -656,7 +670,7 @@ void daSpd_c::TryLeapAtPlayer() {
 /* Vtable slot 29. Ignores `this` and returns a constant. */
 
 int daSpd_c::OnAimedAtWithEgg() {
-    return 204800;
+    return FX32_CONST(50);
 }
 
 /* Vtable slot 18. First non-inline virtual, so this is the key function:

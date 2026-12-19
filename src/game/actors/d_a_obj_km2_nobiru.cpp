@@ -74,11 +74,11 @@ int daObjKm2_Nobiru_c::Behavior() {
     s32 scaleY = mCollider.GetScaleY();
     if (mGrowing) {
         mCollider.SetScaleY(scaleY + 8);
-        if (mCollider.GetScaleY() > 0x1000)
+        if (mCollider.GetScaleY() > FX32_CONST(1.0))
             mGrowing = 0;
     } else {
         mCollider.SetScaleY(scaleY - 8);
-        if (mCollider.GetScaleY() < 0x800)
+        if (mCollider.GetScaleY() < FX32_CONST(0.5))
             mGrowing = 1;
     }
     return 1;
@@ -91,7 +91,7 @@ int daObjKm2_Nobiru_c::InitResources() {
 
     /* dBgW_Kc::SetEdgeToleranceShift stays a call because the direct
      * mCollider.edgeToleranceShift = 4 store makes InitResources differ. */
-    mCollider.SetFile(dBgW_Kc::LoadFile(PoleLift_ClsnFile), mColliderTransform, 0x1000, mAngle.y,
+    mCollider.SetFile(dBgW_Kc::LoadFile(PoleLift_ClsnFile), mColliderTransform, FX32_CONST(1.0), mAngle.y,
                       sObjKm2NobiruClps);
     mCollider.SetEdgeToleranceShift(4);
     mCollider.tolerantWallEdges = true;

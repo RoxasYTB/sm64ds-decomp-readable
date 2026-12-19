@@ -160,7 +160,7 @@ s32 dScMgJump2_c::InitResources() {
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
     this->mCameras[0].mPos.z = fov;
-    this->mCameras[0].mFovAngle = 0x800;
+    this->mCameras[0].mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(&mCameras[0]);
 
     this->mCameras[1].mLookAt.x = 0;
@@ -169,7 +169,7 @@ s32 dScMgJump2_c::InitResources() {
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
     this->mCameras[1].mPos.z = fov;
-    this->mCameras[1].mFovAngle = 0x800;
+    this->mCameras[1].mFovAngle = DEG(11.25);
     Camera_UpdateMatrices(&mCameras[1]);
 
     if (Heyho_InitPool(mHeyhos, 6) == 0)
@@ -204,7 +204,7 @@ s32 dScMgJump2_c::InitResources() {
 void dScMgJump2_c::BeginIntro() {
     mStateTimer = 120;
     mTextureOffsetT = 0;
-    mTextureScrollRate = 0x4000;
+    mTextureScrollRate = DEG(90);
     mState = &dScMgJump2_c::State_Intro;
 }
 
@@ -333,7 +333,7 @@ s32 dScMgJump2_c::Behavior() {
         Particle::System::NewCleanParticle(mParticleID, 0xf0, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0);
     Particle::System *system = Particle::System::FromUniqueID(mParticleID);
     if (system != 0) {
-        system->callbackScale = 0x4000;
+        system->callbackScale = FX32_CONST(4.0);
         system->emitInterval = 0x2c;
     }
     Jump2Popup_UpdateAll();
@@ -350,7 +350,7 @@ void Jump2_SetLights(void) {
     light0.x = 0;
     light0.y = 0;
     light0.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&light0, 0x2000);
+    Vec3_RotateX(&light0, DEG(45));
     Vec3_RotateY(&light0, 0);
     G3_LightVector(GX_LIGHTID_0, light0.x, light0.y, light0.z);
     light1.z = -FX32_CONST(0.998);
@@ -358,7 +358,7 @@ void Jump2_SetLights(void) {
     light1.y = 0;
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_Identity();
-    Vec3_RotateX(&light1, 0x2000);
+    Vec3_RotateX(&light1, DEG(45));
     Vec3_RotateY(&light1, 0);
     G3_LightVector(GX_LIGHTID_1, light1.x, light1.y, light1.z);
 }
@@ -508,7 +508,7 @@ void Jump2Popup::Tick() {
     }
     ApproachLinear(x, targetX, speed.x);
     ApproachLinear(y, targetY, speed.y);
-    speed.Scale(0xf00);
+    speed.Scale(FX32_CONST(0.9375));
 }
 
 void Jump2Popup::DrawNumber() {

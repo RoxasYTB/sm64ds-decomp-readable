@@ -57,6 +57,16 @@ enum d_a_hyuhyu_AssetId {
 #define ACTOR_HYUHYU 231
 #define ACTOR_OBJ_MARIO_CAP 269
 
+#define HYUHYU_PARAM_MASK 0xff /* param1's low byte: the variant, 0xff stands for 0 */
+#define HYUHYU_FLAGS_BASE 0x10000000 /* profile bit, consumer unrecovered */
+#define HYUHYU_POS_SHIFT 3
+#define HYUHYU_APPROACH_RATE 0xa
+#define HYUHYU_BREATH_FRAME 31 /* animation frame that plays the breath sound */
+#define HYUHYU_JITTER_MASK 3 /* a random 0..3 quarter steps of 0x1000 */
+#define HYUHYU_WAIT_TIME 100
+#define HYUHYU_GUST_TIME 40
+#define HYUHYU_PITCH_STEP 0x80
+
 struct BCA_File;
 struct BMD_File;
 
@@ -123,13 +133,13 @@ void daHyuhyu_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 int daHyuhyu_c::OnAimedAtWithEgg() {
-    return 0x1f000;
+    return FX32_CONST(31);
 }
 
 int daHyuhyu_c::InitResources() {
-    mVariant = param1 & 0xff;
+    mVariant = param1 & HYUHYU_PARAM_MASK;
     mTerminalVelocity = -FX32_CONST(30);
-    if (mVariant == 0xff)
+    if (mVariant == HYUHYU_PARAM_MASK)
         mVariant = 0;
     if (mVariant == 1) {
         mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(20), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
@@ -139,7 +149,7 @@ int daHyuhyu_c::InitResources() {
         return 1;
     }
     mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE);
-    mFlags = 0x10000000;
+    mFlags = HYUHYU_FLAGS_BASE;
     dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
@@ -222,7 +232,7 @@ int daHyuhyu_c::CleanupResources() {
 /* The model matrix: translation at 1/8 scale, then the rotation. */
 void daHyuhyu_c::UpdateModelTransform() {
     Vector3 pos;
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, HYUHYU_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -259,8 +269,8 @@ int daHyuhyu_c::StateWaitMain() {
             target.z = pos->z;
         }
         angle = Vec3_HorzAngle(&mPos, &target);
-        ApproachAngle(&mPrevAngle.y, angle, 0xa, 0x200, 0x100);
-        if (mStateTimer == 0 && Vec3_Dist(&mPos, &target) < 0x3e8000 && angle < 0x1000)
+        ApproachAngle(&mPrevAngle.y, angle, HYUHYU_APPROACH_RATE, DEG(2.8125), DEG(1.40625));
+        if (mStateTimer == 0 && Vec3_Dist(&mPos, &target) < FX32_CONST(1000.0) && angle < DEG(22.5))
             SetState(&sHyuhyuBlowState);
     }
     return 1;
@@ -288,10 +298,10 @@ int daHyuhyu_c::StateBlowMain() {
     pos.z = mPos.z;
 
     u16 frame = (u16)(mAnmModel.currFrame >> 12);
-    if (frame == 31)
+    if (frame == HYUHYU_BREATH_FRAME)
         PlayBank3SoundAtPosition(NCS_SE_SCT_HYU_BREATH, &mCamSpacePos);
 
-    if ((u16)(mAnmModel.currFrame >> 12) > 30) {
+    if ((u16)(mAnmModel.currFrame >> 12) > HYUHYU_BREATH_FRAME - 1) {
         rot.x = FX_SinIdx((u16)mAngle.y >> 4);
         rot.y = 0;
         rot.z = FX_CosIdx((u16)mAngle.y >> 4);
@@ -317,8 +327,8 @@ int daHyuhyu_c::StateBlowMain() {
                     {
                         s16 base = mPrevAngle.y;
                         heading =
-                            base + (s16)(0x2000 -
-                                         ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & 3)
+                            base + (s16)(DEG(45) -
+                                         ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & HYUHYU_JITTER_MASK)
                                           << 12));
                     }
 
@@ -331,7 +341,7 @@ int daHyuhyu_c::StateBlowMain() {
     }
 
     if (mAnmModel.Finished() != 0) {
-        mStateTimer = 100;
+        mStateTimer = HYUHYU_WAIT_TIME;
         SetState(&sHyuhyuWaitState);
     }
 
@@ -340,7 +350,7 @@ int daHyuhyu_c::StateBlowMain() {
 
 /* Gust, flying: enter. Live 40 frames. */
 int daHyuhyu_c::StateGustFlyInit() {
-    mStateTimer = 40;
+    mStateTimer = HYUHYU_GUST_TIME;
     return 1;
 }
 
@@ -351,7 +361,7 @@ int daHyuhyu_c::StateGustFlyMain() {
     fwd.x = 0;
     fwd.y = 0;
     fwd.z = FX32_CONST(30);
-    mPrevAngle.x -= 0x80;
+    mPrevAngle.x -= HYUHYU_PITCH_STEP;
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&fwd, &gScratchMtx, &mSpeed);

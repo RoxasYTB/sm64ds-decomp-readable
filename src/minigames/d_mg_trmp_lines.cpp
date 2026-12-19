@@ -7,6 +7,13 @@
  *
  * `#pragma defer_codegen off` keeps the bodies in the cartridge's order. */
 
+#define TRMP_LINE_LAST            (TRMP_LINE_GRID - 1) /* index of the last row or column */
+#define TRMP_LINE_NORMAL_COMPONENT 0x3ff              /* a packed normal holds three 10-bit components */
+#define TRMP_LINE_NORMAL_SCALE     0xff8              /* keeps x >> 3 within the 10 bits (1.0 would overflow) */
+#define TRMP_LINE_NORMAL_REG_MASK  0x3fffffff         /* the 30 payload bits of REG_NORMAL */
+#define TRMP_LINE_SCREEN_HALF_W    0x80
+#define TRMP_LINE_NUM_JUMPERS      5
+
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -38,6 +45,16 @@
 #define ASSET_RINGA_BMD 0x021a
 #define ASSET_RINGB_BMD 0x021b
 #define ASSET_RINGC_BMD 0x021c
+
+#define TRMP_LINE_GRID       4 /* a line is a 4 x 4 grid of vertices */
+#define TRMP_LINE_MAX_ALPHA  0x1f
+#define TRMP_LINE_SCREEN_H   0xc0
+#define TRMP_LINE_MAX_SCORE  999999
+#define TRMP_LINE_SCORE_STEP 100 /* base score of a bounce, doubled by each hit up to six */
+#define TRMP_LINE_LIFE_FRAMES 600
+#define TRMP_LINE_TEX_BYTES  0x400
+#define TRMP_LINE_PLTT_BYTES 0x20
+#define TRMP_LINE_SIZE       0x32c /* sizeof one sTrmpLines entry */
 
 /* A jumper's contactState, written when it lands on a line */
 #define TRMP_CONTACT_NONE     0
@@ -201,7 +218,7 @@ void TrmpItem::ProjectToScreen(unsigned short scoreValue) {
     int screenX, screenY;
     if (mPos.y > 0) {
         Camera_ProjectToScreen(sMgSubCamera, &mPos, &screenX, &screenY);
-        screenY = screenY - (Mg_GetTopScreenYOffset() + 0xc0);
+        screenY = screenY - (Mg_GetTopScreenYOffset() + TRMP_LINE_SCREEN_H);
     } else {
         Camera_ProjectToScreen(sMgMainCamera, &mPos, &screenX, &screenY);
     }
@@ -217,7 +234,7 @@ void TrmpItem::MotionSpinHover() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -241,7 +258,7 @@ void TrmpItem::MotionSpinDrift() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -264,7 +281,7 @@ void TrmpItem::MotionSpinSway() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -297,7 +314,7 @@ void TrmpItem::SetMotionHover() {
 
 void TrmpItem::MotionSway() {
     int distanceFromCenterY;
-    int xSpeed = 0x400;
+    int xSpeed = FX32_CONST(0.25);
 
     mPhase += 0x40;
 
@@ -324,7 +341,7 @@ void TrmpItem::MotionSpin() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    Vec3_RotateZ(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, DEG(1.40625));
     Vec3_NormalizeTo(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -422,7 +439,7 @@ void TrmpItem::StateAppear() {
 
 void TrmpItem::StartAppear() {
     ApproachLinear(sTrmpItemsActive, sTrmpItemCount, 1);
-    mAlpha = 0x1f;
+    mAlpha = TRMP_LINE_MAX_ALPHA;
     mVel.x = 0;
     mVel.y = 0;
     mVel.z = 0;
@@ -489,15 +506,15 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
         ((TrampolineJumperCounts *)jumper)->mItemPushCount += 1;
     }
 
-    Vec3_MulScalar(&endVelocityChange, &pushSum, 0x100);
+    Vec3_MulScalar(&endVelocityChange, &pushSum, FX32_CONST(0.0625));
     VEC_Add(velocity, &endVelocityChange, velocity);
 
     {
         int x = velocity->x;
-        if (x < -0x1000)
-            x = -0x1000;
-        else if (x > 0x1000)
-            x = 0x1000;
+        if (x < -FX32_CONST(1))
+            x = -FX32_CONST(1);
+        else if (x > FX32_CONST(1))
+            x = FX32_CONST(1);
         velocity->x = x;
     }
 
@@ -513,7 +530,7 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
         velocity->y = minYVelocity;
     }
 
-    if ((across < 0 ? -across : across) >= 0xE000)
+    if ((across < 0 ? -across : across) >= FX32_CONST(14))
         return;
 
     if (along < 0)
@@ -523,7 +540,7 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
 
     Vec3_MulScalar(&normalVelocityChange, &mForward, 0x70);
     if (across > 0)
-        Vec3_MulScalarInPlace(&normalVelocityChange, -0x1000);
+        Vec3_MulScalarInPlace(&normalVelocityChange, -FX32_CONST(1));
     {
         int yChange = normalVelocityChange.y;
         if (yChange > 0x80)
@@ -558,7 +575,7 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
         ApproachLinear(sTrmpItemsHit, MG_COUNTER_MAX, 1);
         hitCount = jumper->mItemHitCount;
         // Double the award for each prior hit, up to six doublings.
-        scoreIncrement = 100;
+        scoreIncrement = TRMP_LINE_SCORE_STEP;
         scoreDoublings = (hitCount > 6) ? 6 : hitCount;
         for (doubling = 0; doubling < scoreDoublings; doubling++)
             scoreIncrement <<= 1;
@@ -580,7 +597,7 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
             D3D_PlaySeAtX(NCS_SE_MGM_RING5, sTrmpItems[itemIndex].mPos.x);
             break;
         }
-        ApproachLinear(sTrmp2Score, 0xf423f, scoreIncrement);
+        ApproachLinear(sTrmp2Score, TRMP_LINE_MAX_SCORE, scoreIncrement);
         Trmp2Spinner_InitAll(jumper->mItemHitCount);
         sTrmpItems[itemIndex].ProjectToScreen((short)scoreIncrement);
         jumper->mItemHitCount++;
@@ -716,7 +733,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mSide.y = normalComponents->y;
         mSide.z = normalComponents->z;
     }
-    Vec3_RotateZ(&mSide, -0x4000);
+    Vec3_RotateZ(&mSide, -DEG(90));
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -844,9 +861,9 @@ void TrmpLine::PointDistance(Vector3 *referencePoint, const Vector3 *offsetVecto
     VecFx32 *restVertex = mRestVerts;
     int weightedAmplitude;
     int *gridWeight = sTrmpLineFlexWeights;
-    for (row = 0; row < 4; row++) {
+    for (row = 0; row < TRMP_LINE_GRID; row++) {
         int column;
-        for (column = 0; column < 4; column++) {
+        for (column = 0; column < TRMP_LINE_GRID; column++) {
             Vector3 delta;
             VEC_Subtract(restVertex, referencePoint, &delta);
             /* The long long widening is load-bearing (measured 2026-11-06).
@@ -878,8 +895,8 @@ void TrmpLine::ComputeNormals() {
     normal = mNormals;
     packedNormal = mPackedNormals;
 
-    for (row = 0; row < 4; row++) {
-        for (column = 0; column < 4; column++) {
+    for (row = 0; row < TRMP_LINE_GRID; row++) {
+        for (column = 0; column < TRMP_LINE_GRID; column++) {
             int *components;
 
             components = (int *)&columnEdge;
@@ -893,27 +910,28 @@ void TrmpLine::ComputeNormals() {
 
             if (column == 0)
                 VEC_Subtract(v, v + 1, &columnEdge);
-            else if (column == 3)
+            else if (column == TRMP_LINE_LAST)
                 VEC_Subtract(v - 1, v, &columnEdge);
             else
                 VEC_Subtract(v - 1, v + 1, &columnEdge);
 
             if (row == 0)
-                VEC_Subtract(v, v + 4, &rowEdge);
-            else if (row == 3)
-                VEC_Subtract(v - 4, v, &rowEdge);
+                VEC_Subtract(v, v + TRMP_LINE_GRID, &rowEdge);
+            else if (row == TRMP_LINE_LAST)
+                VEC_Subtract(v - TRMP_LINE_GRID, v, &rowEdge);
             else
-                VEC_Subtract(v - 4, v + 4, &rowEdge);
+                VEC_Subtract(v - TRMP_LINE_GRID, v + TRMP_LINE_GRID, &rowEdge);
 
             VEC_CrossProduct(&columnEdge, &rowEdge, normal);
             VEC_Normalize(normal, normal);
 
-            normal->x = FX_MUL(normal->x, 0xff8);
-            normal->y = FX_MUL(normal->y, 0xff8);
-            normal->z = FX_MUL(normal->z, 0xff8);
+            normal->x = FX_MUL(normal->x, TRMP_LINE_NORMAL_SCALE);
+            normal->y = FX_MUL(normal->y, TRMP_LINE_NORMAL_SCALE);
+            normal->z = FX_MUL(normal->z, TRMP_LINE_NORMAL_SCALE);
 
-            *packedNormal = ((normal->x >> 3) & 0x3ff) | (((normal->y >> 3) & 0x3ff) << 10) |
-                            (((normal->z >> 3) & 0x3ff) << 20);
+            *packedNormal = ((normal->x >> 3) & TRMP_LINE_NORMAL_COMPONENT) |
+                            (((normal->y >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 10) |
+                            (((normal->z >> 3) & TRMP_LINE_NORMAL_COMPONENT) << 20);
 
             normal++;
             packedNormal++;
@@ -962,7 +980,7 @@ void TrmpLine::Draw() {
             REG_DIF_AMB = diffuse[bounce] | (sTrmpLineAmbient[bounce] << 16);
         }
     }
-    REG_SPE_EMI = 0x8000;
+    REG_SPE_EMI = 0x8000; /* bit 15: use the shininess table */
 
     /* back face: row i then row i+1, normals negated */
     for (i = 0; i < 3; i++) {
@@ -972,14 +990,14 @@ void TrmpLine::Draw() {
         int *n1 = &mPackedNormals[(i + 1) * 4];
         int k;
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
-        for (k = 0; k < 4; k++) {
+        for (k = 0; k < TRMP_LINE_GRID; k++) {
             REG_TEXCOORD = sTrmpLineTexCoords[i * 4 + k];
-            REG_NORMAL = -*n0 & 0x3fffffff;
+            REG_NORMAL = -*n0 & TRMP_LINE_NORMAL_REG_MASK;
             n0++;
             G3_Vtx(v0->x >> 8, v0->y >> 8, v0->z >> 8);
             v0++;
             REG_TEXCOORD = sTrmpLineTexCoords[(i + 1) * 4 + k];
-            REG_NORMAL = -*n1 & 0x3fffffff;
+            REG_NORMAL = -*n1 & TRMP_LINE_NORMAL_REG_MASK;
             n1++;
             G3_Vtx(v1->x >> 8, v1->y >> 8, v1->z >> 8);
             v1++;
@@ -995,7 +1013,7 @@ void TrmpLine::Draw() {
         int *n1 = &mPackedNormals[(i + 1) * 4];
         int k;
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
-        for (k = 0; k < 4; k++) {
+        for (k = 0; k < TRMP_LINE_GRID; k++) {
             REG_TEXCOORD = sTrmpLineTexCoords[(i + 1) * 4 + k];
             REG_NORMAL = *n1;
             n1++;
@@ -1020,9 +1038,9 @@ void TrmpLine::StateFade() {
         mStatus = 0;
         return;
     }
-    mScale.x += 0x80;
-    mScale.y += 0x80;
-    mScale.z += 0x80;
+    mScale.x += FX32_CONST(0.03125);
+    mScale.y += FX32_CONST(0.03125);
+    mScale.z += FX32_CONST(0.03125);
     ComputeNormals();
 }
 
@@ -1061,10 +1079,10 @@ void TrmpLine::StateSettle() {
     amplitude = mFlexAmplitude;
 
     targetAmplitude = 0;
-    decayStep = 0x100;
+    decayStep = FX32_CONST(0.0625);
 
-    for (row = 0; row < 4; row++) {
-        for (column = 0; column < 4; column++) {
+    for (row = 0; row < TRMP_LINE_GRID; row++) {
+        for (column = 0; column < TRMP_LINE_GRID; column++) {
             position[0] = restPosition[0];
             position[1] = restPosition[1];
             position[2] = restPosition[2];
@@ -1119,10 +1137,10 @@ void TrmpLine::StateFlex() {
 
     targetAmplitude = 0;
     firstColumn = 0;
-    decayStep = 0x100;
+    decayStep = FX32_CONST(0.0625);
 
-    for (row = 0; row < 4; row++) {
-        for (column = firstColumn; column < 4; column++) {
+    for (row = 0; row < TRMP_LINE_GRID; row++) {
+        for (column = firstColumn; column < TRMP_LINE_GRID; column++) {
             position->x = restPosition->x;
             position->y = restPosition->y;
             position->z = restPosition->z;
@@ -1277,14 +1295,14 @@ int TrmpLine::PushJumper() {
                     TRMP_CONTACT_HARD_HIT;
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                      (sTrmpLinePushWeakPitchEnd * edgeRatio +
-                                      sTrmpLinePushWeakPitchMid * (0x1000 - edgeRatio)) >>
+                                      sTrmpLinePushWeakPitchMid * (FX32_CONST(1) - edgeRatio)) >>
                                          12);
             } else {
                 ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
                     TRMP_CONTACT_HIT;
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                      (sTrmpLinePushStrongPitchEnd * edgeRatio +
-                                      sTrmpLinePushStrongPitchMid * (0x1000 - edgeRatio)) >>
+                                      sTrmpLinePushStrongPitchMid * (FX32_CONST(1) - edgeRatio)) >>
                                          12);
             }
 
@@ -1328,7 +1346,7 @@ int TrmpLine::PushJumper() {
                 }
             }
         }
-    } while (++jumperIndex < 5);
+    } while (++jumperIndex < TRMP_LINE_NUM_JUMPERS);
     return 0;
 }
 
@@ -1396,9 +1414,9 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     mEnd[0] = endPoint[0];
     mEnd[1] = endPoint[1];
 
-    startPoint[0] = startPoint[0] - 0x80;
+    startPoint[0] = startPoint[0] - TRMP_LINE_SCREEN_HALF_W;
     startPoint[1] = -startPoint[1];
-    endPoint[0] = endPoint[0] - 0x80;
+    endPoint[0] = endPoint[0] - TRMP_LINE_SCREEN_HALF_W;
     endPoint[1] = -endPoint[1];
 
     const s16 *startCmp = startPoint;
@@ -1428,7 +1446,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     }
 
     Vec3_Add(&endpointSum, &startPosition, &endPosition);
-    Vec3_MulScalar(&midpoint, &endpointSum, 0x800);
+    Vec3_MulScalar(&midpoint, &endpointSum, FX32_CONST(0.5));
     mCenter.x = midpoint.x;
     mCenter.y = midpoint.y;
     mCenter.z = midpoint.z;
@@ -1459,7 +1477,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     mContactMotion.x = 0 - mNormal.x;
     mContactMotion.y = 0 - mNormal.y;
     mContactMotion.z = 0 - mNormal.z;
-    Vec3_MulScalarInPlace(&mContactMotion, 0x800);
+    Vec3_MulScalarInPlace(&mContactMotion, FX32_CONST(0.5));
 
     VEC_Subtract(&startPosition, &mCenter, &startPosition);
     VEC_Subtract(&endPosition, &mCenter, &endPosition);
@@ -1477,20 +1495,20 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
 
         row = 0;
         accum = 0;
-        rowFrac = -0x180;
+        rowFrac = -FX32_CONST(0.09375);
         cell = mVerts;
         mirror = mRestVerts;
         do {
             column = 0;
             negRowFrac = 0 - rowFrac;
-            colFrac = -0x180;
+            colFrac = -FX32_CONST(0.09375);
             colWeight = 0;
             do {
                 colAbs = (colFrac < 0) ? (0 - colFrac) : colFrac;
-                colW = 0x1000 - (0x180 - colAbs);
-                invColWeight = 0x1000 - colWeight;
+                colW = FX32_CONST(1) - (FX32_CONST(0.09375) - colAbs);
+                invColWeight = FX32_CONST(1) - colWeight;
                 rowAbs = (rowFrac < 0) ? negRowFrac : rowFrac;
-                rowW = 0x1000 - (0x180 - rowAbs);
+                rowW = FX32_CONST(1) - (FX32_CONST(0.09375) - rowAbs);
                 cornerW = FX_MUL(colW, rowW);
                 flag = 0;
                 weightA = FX_MUL(invColWeight, cornerW);
@@ -1510,20 +1528,20 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
                 mirror->z = cell->z;
 
                 column++;
-                colFrac += 0x100;
+                colFrac += FX32_CONST(0.0625);
                 colWeight += 0x555;
                 cell++;
                 mirror++;
-            } while (column < 4);
+            } while (column < TRMP_LINE_GRID);
             row++;
             accum += rowStep;
-            rowFrac += 0x100;
-        } while (row < 4);
+            rowFrac += FX32_CONST(0.0625);
+        } while (row < TRMP_LINE_GRID);
     }
 
     mWobblePhase = (s16)flag;
-    mWobbleSpeed = 0x1400;
-    mAlpha = 0x1F;
+    mWobbleSpeed = FX32_CONST(1.25);
+    mAlpha = TRMP_LINE_MAX_ALPHA;
     PointDistance(&mContactPoint, &mContactMotion);
     ComputeNormals();
 
@@ -1563,7 +1581,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
                 normalVelocity = VEC_DotProduct(&mNormal, &velocity);
                 VEC_DotProduct(&mAxis, &velocity);
 
-                if (normalVelocity < 0x100 && across <= selectedAcross && across > -0x24000) {
+                if (normalVelocity < FX32_CONST(0.0625) && across <= selectedAcross && across > -FX32_CONST(36)) {
                     s32 halfLength = mHalfWidth;
                     if (along > -halfLength && along < halfLength) {
                         selectedPosition = relativePosition;
@@ -1576,7 +1594,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
             }
         }
         jumperIndex++;
-    } while (jumperIndex < 5);
+    } while (jumperIndex < TRMP_LINE_NUM_JUMPERS);
 
     if (bestObj != 0) {
         mContactPoint.x = selectedPosition.x;
@@ -1595,13 +1613,13 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
             ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HARD_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                  (sTrmpLineWeakPitchEnd * edgeRatio +
-                                  sTrmpLineWeakPitchMid * (0x1000 - edgeRatio)) >>
+                                  sTrmpLineWeakPitchMid * (FX32_CONST(1) - edgeRatio)) >>
                                      0xC);
         } else {
             ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                  (sTrmpLineStrongPitchEnd * edgeRatio +
-                                  sTrmpLineStrongPitchMid * (0x1000 - edgeRatio)) >>
+                                  sTrmpLineStrongPitchMid * (FX32_CONST(1) - edgeRatio)) >>
                                      0xC);
         }
         ((TrampolineContactView *)bestObj)->lineNormal.x = mNormal.x;
@@ -1615,7 +1633,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
         return;
     }
 
-    mLifeTimer = 600;
+    mLifeTimer = TRMP_LINE_LIFE_FRAMES;
     mStatus = 1;
     SetStateFlex();
 }
@@ -1627,7 +1645,7 @@ void TrmpLine::DrawAll() {
     light.x = 0;
     light.y = 0;
     light.z = -FX32_CONST(0.998);
-    Vec3_RotateX(&light, -0x2000);
+    Vec3_RotateX(&light, -DEG(45));
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     int i;
@@ -1654,8 +1672,8 @@ void TrmpLine::ClearAll(u32) {
 }
 
 void TrmpLine::LoadTextures() {
-    sTrmpLineTexAddr = (void *)dExtSimpleModel_c::LoadTextureToVram(sTrmpLineTex, 0x400);
-    sTrmpLinePlttAddr = (void *)Vram_AllocPaletteFromEnd(sTrmpLinePltt, 0x20);
+    sTrmpLineTexAddr = (void *)dExtSimpleModel_c::LoadTextureToVram(sTrmpLineTex, TRMP_LINE_TEX_BYTES);
+    sTrmpLinePlttAddr = (void *)Vram_AllocPaletteFromEnd(sTrmpLinePltt, TRMP_LINE_PLTT_BYTES);
 }
 
 /* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */
@@ -1854,7 +1872,7 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
             startCopy[1] = startPoint[1];
             endCopy[0] = endPoint[0];
             endCopy[1] = endPoint[1];
-            slotOffset = slotIndex * 0x32c;
+            slotOffset = slotIndex * TRMP_LINE_SIZE;
             newLine = &sTrmpLines[slotIndex];
             newLine->Build(startCopy, endCopy);
             *(s16 *)((int)&sTrmpLines[0].mBouncesLeft + slotOffset) = 1;

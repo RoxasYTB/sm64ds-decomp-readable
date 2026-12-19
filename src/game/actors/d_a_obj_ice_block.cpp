@@ -42,6 +42,9 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 
+/* The last argument of each model's SetFile. */
+#define OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID 0x17 /* SetFile: the model's polygon ID */
+
 struct KCL_File;
 struct CLPS_Block;
 
@@ -67,14 +70,14 @@ daObjIceBlock_c *daObjIceBlock_c_classInit() {
 }
 
 s32 daObjIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, 0x17);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID);
     mCollider.Init(this, FX32_CONST(200), FX32_CONST(300), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gIceBlockLlCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gIceBlockClps);
-    mScale = 0x1000;
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, gIceBlockClps);
+    mScale = FX32_CONST(1.0);
     return 1;
 }
 

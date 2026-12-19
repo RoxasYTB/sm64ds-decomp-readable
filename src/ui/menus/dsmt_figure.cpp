@@ -205,7 +205,7 @@ void Ov007Figure::AimParticles() {
                 if (mag <= 0)
                     speed = 0;
                 else if (mag >= 0xfa0)
-                    speed = 0x1000;
+                    speed = FX32_CONST(1.0);
                 else
                     speed = FX_Div(mag, 0xfa0);
                 if (mag <= 0x1f4)

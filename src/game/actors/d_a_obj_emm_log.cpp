@@ -29,6 +29,9 @@ enum d_a_obj_emm_log_AssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK 0xff
+
 struct daObjEmmLog_c_Resources {
     SharedFilePtr *model;
     SharedFilePtr *collision;
@@ -50,11 +53,11 @@ s32 daObjEmmLog_c::InitResources() {
                           mAngle.y, *sEmmLogResources.clps);
 
     mBasePosY = mPos.y;
-    u8 amplitude = param1 & 0xff;
+    u8 amplitude = param1 & OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK;
     if (amplitude == 0xff || param1 == 0)
-        mBobAmplitude = 0x64000;
+        mBobAmplitude = FX32_CONST(100);
     else
-        mBobAmplitude = amplitude * 0xa000;
+        mBobAmplitude = amplitude * FX32_CONST(10);
 
     mBobPhase = mAngle.x;
     return 1;

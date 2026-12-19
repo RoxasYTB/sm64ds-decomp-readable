@@ -72,7 +72,7 @@ s32 daDgr_c::InitResources() {
     }
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gDonguruCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sDgrClps);
+        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sDgrClps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mAngle.y = 0;
@@ -107,14 +107,14 @@ s32 daDgr_c::Behavior() {
         }
     }
 
-    speedDivisor = 10 - mRollStage;
+    speedDivisor = 10 /* the stages mirror around 10 */ - mRollStage;
     if (speedDivisor < 0)
         speedDivisor *= -1;
-    speedDivisor = speedDivisor - 6;
+    speedDivisor = speedDivisor - 6; /* the turn stages then run 0..4 */
     if (speedDivisor < 0)
         speedDivisor = 0;
 
-    if (mPhaseTimer == speedDivisor + 8) {
+    if (mPhaseTimer == speedDivisor + 8 /* base phase length */) {
         mPhaseTimer = 0;
         mRollStage++;
         if (mRollStage == kRollStages) {
@@ -123,10 +123,10 @@ s32 daDgr_c::Behavior() {
         }
     }
 
-    if ((u32)(speedDivisor - 3) <= 1u)
-        speedDivisor = 4;
+    if ((u32)(speedDivisor - 3) <= 1u /* 3 or 4 */)
+        speedDivisor = 4; /* phase speed factors: 4, 2, 1 */
     else if ((u32)(speedDivisor - 1) <= 1u)
-        speedDivisor = 2;
+        speedDivisor = 2; /* speed factor 2 */
     else if (speedDivisor == 0)
         speedDivisor = 1;
 

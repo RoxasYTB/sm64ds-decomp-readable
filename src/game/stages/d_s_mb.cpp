@@ -159,7 +159,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
 
             do {
                 int y;
-                if (spriteAngle >= 0 && spriteAngle < 0x10000) {
+                if (spriteAngle >= 0 && spriteAngle < DEG(360)) {
                     u16 angle = spriteAngle;
                     y = (FX_SinIdx((u16)(s16)angle >> 4) >> 10) + 128;
                     anyOnArc = 1;
@@ -173,7 +173,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                 if (sprite->attr3 == OAM_ATTR3_LAST)
                     break;
                 sprite++;
-                spriteAngle -= 0x2000;
+                spriteAngle -= DEG(45);
             } while (1);
 
             if (mAdvancing != 0) {

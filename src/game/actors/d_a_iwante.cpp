@@ -83,6 +83,60 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define IWANTE_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
+#define IWANTE_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define IWANTE_UPDATE_TEXTURE_PATTERN_TEX_TIMER_FRAMES 8
+#define IWANTE_HAND_PATTERN6_EXECUTE_TIMER1_FRAMES 0x24
+#define IWANTE_BODY_PATTERN_RUNNING_EXECUTE_TIMER2_FRAMES 0x64
+#define IWANTE_BODY_PATTERN5_ENTER_TIMER1_FRAMES 30
+#define IWANTE_BODY_PATTERN4_EXECUTE_TIMER2_FRAMES 0x1e
+#define IWANTE_BODY_PATTERN4_ENTER_TIMER1_FRAMES 30
+#define IWANTE_BODY_DECISION_EXECUTE_TIMER2_FRAMES 0x64
+#define IWANTE_INIT_RESOURCES_TIMER2_FRAMES 0x64
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define IWANTE_PART_IDX_PARAM_MASK 0xFF
+#define IWANTE_STAR_ID_PARAM_SHIFT 0xC
+#define IWANTE_STAR_ID_PARAM_MASK 0xF
+
+#define IWANTE_NUM_DUST_PUFFS 20          /* mDustPos / mDustParticle1 / mDustParticle2 entries */
+#define IWANTE_HORZ_ACCEL_STEP_MAX 0x2710 /* mHorzAccelStep stops growing here */
+
+/* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
+#define IWANTE_BLEND_FRAMES 4
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define IWANTE_CLSN_SCALE 0x199
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define IWANTE_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define IWANTE_SHADOW_ALPHA 15
+
+#define IWANTE_NUM_HANDS 2                   /* sCompletionCount counts defeated hands up to this */
+#define IWANTE_SPECIAL_PATTERN_PICKS 3       /* body picks between the special patterns (see sSpecialPatternThreshold) */
+#define IWANTE_HAND_HIT_POINTS 3
+#define IWANTE_PART_IDX_UNSET 0xFF           /* param1 low byte that is read as part 0 */
+#define IWANTE_ARENA_X_EXTENT 800            /* units each side of the center a hand may move */
+#define IWANTE_ARENA_X_EXTENT_HAND_2 900     /* the wider side of the second hand */
+#define IWANTE_ARENA_X_WIDEN 80              /* units the x extent grows by once a hand is gone */
+#define IWANTE_ARENA_Z_MIN (-FX32_CONST(3841)) /* z limit nearest the camera */
+#define IWANTE_ARENA_Z_MAX (-FX32_CONST(1850)) /* z limit nearest the wall */
+#define IWANTE_ARENA_Z_WIDEN FX32_CONST(140)   /* the z limit nearest the wall moves back by this once a hand is gone */
+#define IWANTE_FLAGS_STEP 0x2000000          /* mFlags value pattern steps store; the bit's consumer is unrecovered */
+#define IWANTE_ARRIVE_WAIT_FRAMES 10         /* mTimer1 after a hand reaches its target */
+#define IWANTE_LATE_HAND_WAIT_FRAMES 0x12    /* mTimer1 of the hand that arrived second */
+#define IWANTE_NEAR_PLAYER_WAIT_FRAMES 0x24  /* mTimer1 when the player is standing close under the hand */
+#define IWANTE_ACCEL_STEP_SLOW 0x1a          /* mHorzAccelStep gained per frame while mTimer1 runs */
+#define IWANTE_ACCEL_STEP_FAST 0x130         /* mHorzAccelStep gained per frame afterwards */
+#define IWANTE_DUST_PARTICLE_A 0x13a
+#define IWANTE_DUST_PARTICLE_B 0x13b
+#define IWANTE_DUST_CYCLE_FRAMES 38          /* mDustCounter frames before the dust puffs are cleared */
+
 /* daIwante_c::mSubState in HandPattern9Execute: aim and charge at the player. */
 #define P9_STEP_LOWER 0
 #define P9_STEP_AIM 1
@@ -426,7 +480,7 @@ int daIwante_c::CheckAttacked() {
         if (actor == 0)
             return 0;
 
-        if (AngleDiff(mAngle.y, HorzAngleToCPlayer()) >= 0x4000)
+        if (AngleDiff(mAngle.y, HorzAngleToCPlayer()) >= DEG(90))
             return 0;
 
         hit = 0;
@@ -460,12 +514,12 @@ int daIwante_c::CheckAttacked() {
         if (hit != 0) {
             if (mHitPoints > 0) {
                 if (mPartIdx == PART_HAND_2) {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                            FX32_ONE, 0);
                     mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE,
                                              FX32_ONE, 0);
                 } else {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                            FX32_ONE, 0);
                     mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE,
                                              FX32_ONE, 0);
@@ -480,7 +534,7 @@ int daIwante_c::CheckAttacked() {
                 int side = mPartIdx;
                 sHandsAlive = (u8)(y ^ side);
                 sCompletionCount = (u8)(x + 1);
-                sSpecialPatternThreshold = -3;
+                sSpecialPatternThreshold = -IWANTE_SPECIAL_PATTERN_PICKS;
             }
             PlayBank3SoundAtPosition(SE_HAND_DEFEATED, &mCamSpacePos);
             SetState(&sHandDefeatState);
@@ -543,7 +597,7 @@ void daIwante_c::UpdateTexturePattern() {
         else
             mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                      0);
-        mTexTimer = 8;
+        mTexTimer = IWANTE_UPDATE_TEXTURE_PATTERN_TEX_TIMER_FRAMES;
     }
     mTexPhase ^= 1;
 }
@@ -560,12 +614,12 @@ void daIwante_c::BeginVulnerable() {
     if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) != 0)
         return;
     mdCcAcPos_c.vulnFlags |= HIT_HAND_VULNERABLE | HIT_MEGA;
-    mFlags = 0x10000000;
+    mFlags = IWANTE_FLAGS_BASE;
     mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitRAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     }
     mStateWork1 = 1;
 }
@@ -578,10 +632,10 @@ void daIwante_c::BeginVulnerable() {
  * HIT_SPIN_OR_GROUND_POUND, and sets mFlags to 0. */
 void daIwante_c::EndVulnerable() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     mBlendAnmModel.speed = FX32_ONE;
@@ -602,10 +656,10 @@ void daIwante_c::EndVulnerable() {
 void daIwante_c::SetLoweredPose() {
 
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 
@@ -613,10 +667,10 @@ void daIwante_c::SetLoweredPose() {
         mMeshCollider2.Disable();
 
     if (mPartIdx == PART_HAND_1) {
-        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitRCollisionFile.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitRCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                mAngle.y, sIwanteClps0);
     } else {
-        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitLCollisionFile.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitLCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                mAngle.y, sIwanteClps1);
     }
 
@@ -660,7 +714,7 @@ int daIwante_c::FollowPhase() {
             return 3;
         }
     }
-    if ((unsigned char)(m + 0xfc) <= 5
+    if ((unsigned char)(m + 0xfc) <= 5 /* m is PATTERN_4 .. PATTERN_9 */
         && mState == &sHandWaitingState) {
         if (m == PATTERN_4) {
             SetState(&sHandPattern4State);
@@ -733,22 +787,22 @@ void daIwante_c::PoundGround(int strength) {
  * 0x8c000 (140.0) when a hand is gone. When a bound is hit the position is
  * clamped, mHorzSpeed is zeroed and 1 is returned; otherwise 0. */
 int daIwante_c::ClampToArena() {
-    int b1 = 0x320;
-    int lo = -0x320;
+    int b1 = IWANTE_ARENA_X_EXTENT;
+    int lo = -IWANTE_ARENA_X_EXTENT;
     int ip = mPartIdx;
-    if (ip == PART_HAND_2) { b1 = 0x384; lo = -0x384; }
+    if (ip == PART_HAND_2) { b1 = IWANTE_ARENA_X_EXTENT_HAND_2; lo = -IWANTE_ARENA_X_EXTENT_HAND_2; }
     unsigned char flag = sHandsAlive;
     int v = mPos.x;
-    if (flag != HANDS_BOTH) lo -= 0x50;
+    if (flag != HANDS_BOTH) lo -= IWANTE_ARENA_X_WIDEN;
     lo = lo << 0xc;
     if (v < lo) {
         mPos.x = lo;
         mHorzSpeed = 0;
         return 1;
     }
-    b1 = 0x320;
-    if (ip == PART_HAND_1) b1 = 0x384;
-    if (flag != HANDS_BOTH) b1 += 0x50;
+    b1 = IWANTE_ARENA_X_EXTENT;
+    if (ip == PART_HAND_1) b1 = IWANTE_ARENA_X_EXTENT_HAND_2;
+    if (flag != HANDS_BOTH) b1 += IWANTE_ARENA_X_WIDEN;
     b1 = b1 << 0xc;
     if (v > b1) {
         mPos.x = b1;
@@ -756,14 +810,14 @@ int daIwante_c::ClampToArena() {
         return 1;
     }
     int z = mPos.z;
-    int n = 0xff0ff000;
+    int n = IWANTE_ARENA_Z_MIN;
     if (z < n) {
         mPos.z = n;
         mHorzSpeed = 0;
         return 1;
     }
-    n = 0xff8c6000;
-    if (flag != HANDS_BOTH) n += 0x8c000;
+    n = IWANTE_ARENA_Z_MAX;
+    if (flag != HANDS_BOTH) n += IWANTE_ARENA_Z_WIDEN;
     if (z > n) {
         mPos.z = n;
         mHorzSpeed = 0;
@@ -806,9 +860,9 @@ int daIwante_c::HandDefeatEnter() {
     mSubState = 0;
     mHorzSpeed = -FX32_CONST(10);
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     return 1;
 }
@@ -874,7 +928,7 @@ int daIwante_c::HandPattern9Execute() {
             }
 
             ang = Vec3_HorzAngle(&mPos, &mTargetPos);
-            ApproachAngle(&mAngle.y, ang, 2, 0x400, 0x200);
+            ApproachAngle(&mAngle.y, ang, 2, DEG(5.625), DEG(2.8125));
         }
 
         if (mStateWork1 == 1) {
@@ -884,7 +938,7 @@ int daIwante_c::HandPattern9Execute() {
                     mSubState = P9_STEP_HIT;
                 break;
             }
-            Vec3_ApproachHorz(&mPos, &mTargetPos, 0x37000);
+            Vec3_ApproachHorz(&mPos, &mTargetPos, FX32_CONST(55));
             if (ClampToArena() == 1 || Vec3_HorzDist(&mPos, &mTargetPos) <= FX32_CONST(55)) {
                 EndVulnerable();
                 mSubState = P9_STEP_RESTORE_COLLISION;
@@ -898,10 +952,10 @@ int daIwante_c::HandPattern9Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                        mAngle.y, sIwanteClps2);
             else
-                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                        mAngle.y, sIwanteClps3);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -920,8 +974,8 @@ int daIwante_c::HandPattern9Execute() {
 
     case P9_STEP_RETURN:
         SetRestHitVolume();
-        ApproachAngle(&mAngle.y, 0, 2, 0x400, 0x200);
-        Vec3_ApproachHorz(&mPos, &mRestPos, 0x37000);
+        ApproachAngle(&mAngle.y, 0, 2, DEG(5.625), DEG(2.8125));
+        Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(55));
         if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(55)) {
             mPos.x = mRestPos.x;
             mPos.y = mRestPos.y;
@@ -992,13 +1046,13 @@ int daIwante_c::HandPattern8Execute() {
             mTargetPos.z = -FX32_CONST(1850);
         }
         if (sHandsReady == PART_HAND_1) {
-            mPrevAngle.y = -0x4000;
+            mPrevAngle.y = -DEG(90);
             mTargetPos.x = FX32_CONST(820);
             if (mPartIdx == PART_HAND_1) {
                 mTargetPos.x -= FX32_CONST(242);
             }
         } else {
-            mPrevAngle.y = 0x4000;
+            mPrevAngle.y = DEG(90);
             mTargetPos.x = -FX32_CONST(370);
             if (mPartIdx == PART_HAND_1) {
                 mTargetPos.x -= FX32_CONST(242);
@@ -1019,13 +1073,13 @@ int daIwante_c::HandPattern8Execute() {
         sPattern8Hands |= mPartIdx;
         if (sPattern8Hands != HANDS_BOTH)
             break;
-        mTimer1 = 0xa;
+        mTimer1 = IWANTE_ARRIVE_WAIT_FRAMES;
         if (sHandsReady == PART_HAND_1) {
             if (mPartIdx == PART_HAND_2)
-                mTimer1 = 0x12;
+                mTimer1 = IWANTE_LATE_HAND_WAIT_FRAMES;
         } else {
             if (mPartIdx == PART_HAND_1)
-                mTimer1 = 0x12;
+                mTimer1 = IWANTE_LATE_HAND_WAIT_FRAMES;
         }
         mTargetPos.y = mRestPos.y + FX32_CONST(26);
         mSubState = P8_STEP_CLOSE_IN;
@@ -1039,7 +1093,7 @@ int daIwante_c::HandPattern8Execute() {
         mPos.x = mTargetPos.x;
         mPos.y = mTargetPos.y;
         mPos.z = mTargetPos.z;
-        PoundGround(0x7d0000);
+        PoundGround(FX32_CONST(2000));
         mTimer1 = 0xf;
         mSubState = P8_STEP_HOP;
         break;
@@ -1051,7 +1105,7 @@ int daIwante_c::HandPattern8Execute() {
             mSpeed.y = FX32_CONST(124);
             mVertAccel = -FX32_CONST(20);
             mHorzSpeed = FX32_CONST(30);
-            mFlags = 0x2000000;
+            mFlags = IWANTE_FLAGS_STEP;
             break;
         }
         if (mVertAccel == 0)
@@ -1062,7 +1116,7 @@ int daIwante_c::HandPattern8Execute() {
         mSpeed.y = 0;
         mVertAccel = 0;
         mHorzSpeed = 0;
-        PoundGround(0x7d0000);
+        PoundGround(FX32_CONST(2000));
         mTimer1 = 0xf;
         mStateWork0 += 1;
         if (mStateWork0 < 3)
@@ -1077,7 +1131,7 @@ int daIwante_c::HandPattern8Execute() {
         }
         if (sPattern8Hands != 0)
             break;
-        Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
+        Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(40));
         if (Vec3_HorzDist(&mPos, &mRestPos) > FX32_CONST(40))
             break;
         sHandsReady = 0;
@@ -1171,8 +1225,8 @@ int daIwante_c::HandPattern7Execute() {
     case P7_STEP_FLY:
         ApproachLinear(mPos, mTargetPos, FX32_CONST(40));
         if (Vec3_Dist(&mPos, &mTargetPos) <= FX32_CONST(40)) {
-            mTimer1 = 0xa;
-            mFlags = 0x2000000;
+            mTimer1 = IWANTE_ARRIVE_WAIT_FRAMES;
+            mFlags = IWANTE_FLAGS_STEP;
             mPos.x = mTargetPos.x;
             mPos.y = mTargetPos.y;
             mPos.z = mTargetPos.z;
@@ -1184,11 +1238,11 @@ int daIwante_c::HandPattern7Execute() {
         if (mTimer1 == 0)
             ApproachLinear(mPos, mTargetPos, FX32_CONST(50));
         if (Vec3_Dist(&mPos, &mTargetPos) <= FX32_CONST(50)) {
-            PoundGround(0x7d0000);
+            PoundGround(FX32_CONST(2000));
             mPos.x = mTargetPos.x;
             mPos.y = mTargetPos.y;
             mPos.z = mTargetPos.z;
-            mTimer1 = 0xa;
+            mTimer1 = IWANTE_ARRIVE_WAIT_FRAMES;
             mSubState = P7_STEP_RETURN;
             if (GetPlayerDepthBand() == 0) {
                 daPly_c *p = ClosestPlayer();
@@ -1197,12 +1251,12 @@ int daIwante_c::HandPattern7Execute() {
                     v.x = pp->x;
                     v.y = pp->y;
                     v.z = pp->z;
-                    mTimer1 = 0x24;
+                    mTimer1 = IWANTE_NEAR_PLAYER_WAIT_FRAMES;
                     if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(1024)) {
                         if (v.x < mPos.x)
-                            mPrevAngle.y = -0x4000;
+                            mPrevAngle.y = -DEG(90);
                         else
-                            mPrevAngle.y = 0x4000;
+                            mPrevAngle.y = DEG(90);
                         mHorzAccelStep = 0;
                         mHorzSpeed = 0;
                         mSubState = P7_STEP_SIDEWAYS_RUN;
@@ -1212,11 +1266,11 @@ int daIwante_c::HandPattern7Execute() {
         }
         break;
     case P7_STEP_SIDEWAYS_RUN:
-        if (mHorzAccelStep < 0x2710) {
+        if (mHorzAccelStep < IWANTE_HORZ_ACCEL_STEP_MAX) {
             if (mTimer1 != 0)
-                mHorzAccelStep += 0x1a;
+                mHorzAccelStep += IWANTE_ACCEL_STEP_SLOW;
             else
-                mHorzAccelStep += 0x130;
+                mHorzAccelStep += IWANTE_ACCEL_STEP_FAST;
         }
         ApproachLinear(mHorzSpeed, FX32_CONST(600), mHorzAccelStep);
         if (ClampToArena() == 1) {
@@ -1255,10 +1309,10 @@ int daIwante_c::HandPattern7Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                        mAngle.y, sIwanteClps2);
             else
-                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                        mAngle.y, sIwanteClps3);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -1270,7 +1324,7 @@ int daIwante_c::HandPattern7Execute() {
         break;
     case P7_STEP_RETURN:
         if (mTimer1 == 0) {
-            Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
+            Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(40));
             if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(40)) {
                 sHandsReady ^= mPartIdx;
                 mPos.x = mRestPos.x;
@@ -1363,7 +1417,7 @@ int daIwante_c::HandPattern6Execute() {
         }
         break;
     case P6_STEP_WALK:
-        Vec3_ApproachHorz(&mPos, &mTargetPos, 0x28000);
+        Vec3_ApproachHorz(&mPos, &mTargetPos, FX32_CONST(40));
         if (Vec3_HorzDist(&mPos, &mTargetPos) <= FX32_CONST(40)) {
             mSubState = P6_STEP_RETURN;
             if (GetPlayerDepthBand() == 0) {
@@ -1373,12 +1427,12 @@ int daIwante_c::HandPattern6Execute() {
                     v.x = pp->x;
                     v.y = pp->y;
                     v.z = pp->z;
-                    mTimer1 = 0x24;
+                    mTimer1 = IWANTE_HAND_PATTERN6_EXECUTE_TIMER1_FRAMES;
                     if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(1024)) {
                         if (v.x < mPos.x)
-                            mPrevAngle.y = -0x4000;
+                            mPrevAngle.y = -DEG(90);
                         else
-                            mPrevAngle.y = 0x4000;
+                            mPrevAngle.y = DEG(90);
                         mHorzAccelStep = 0;
                         mHorzSpeed = 0;
                         mSubState = P6_STEP_SIDEWAYS_RUN;
@@ -1388,11 +1442,11 @@ int daIwante_c::HandPattern6Execute() {
         }
         break;
     case P6_STEP_SIDEWAYS_RUN:
-        if (mHorzAccelStep < 0x2710) {
+        if (mHorzAccelStep < IWANTE_HORZ_ACCEL_STEP_MAX) {
             if (mTimer1 != 0)
-                mHorzAccelStep += 0x1a;
+                mHorzAccelStep += IWANTE_ACCEL_STEP_SLOW;
             else
-                mHorzAccelStep += 0x130;
+                mHorzAccelStep += IWANTE_ACCEL_STEP_FAST;
         }
         ApproachLinear(mHorzSpeed, FX32_CONST(600), mHorzAccelStep);
         if (ClampToArena() == 1) {
@@ -1431,10 +1485,10 @@ int daIwante_c::HandPattern6Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                        mAngle.y, sIwanteClps2);
             else
-                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                        mAngle.y, sIwanteClps3);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -1445,7 +1499,7 @@ int daIwante_c::HandPattern6Execute() {
         }
         break;
     case P6_STEP_RETURN:
-        Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
+        Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(40));
         if (Vec3_HorzDist(&mPos, &mRestPos) <= FX32_CONST(40)) {
             sHandsReady ^= mPartIdx;
             mPos.x = mRestPos.x;
@@ -1498,7 +1552,7 @@ int daIwante_c::HandPattern5Execute() {
         if (sHandsReady == mPartIdx) {
             mVertAccel = -FX32_CONST(10);
             mSpeed.y = FX32_CONST(100);
-            mFlags = 0x2000000;
+            mFlags = IWANTE_FLAGS_STEP;
             mSubState = P5_STEP_LAND;
         } else {
             SetLoweredPose();
@@ -1514,7 +1568,7 @@ int daIwante_c::HandPattern5Execute() {
         mPos.y = mRestPos.y;
         mSpeed.y = 0;
         mVertAccel = 0;
-        PoundGround(0x7d0000);
+        PoundGround(FX32_CONST(2000));
         sCompletionCount += 1;
         if (sHandsAlive != HANDS_BOTH)
             sCompletionCount += 1;
@@ -1569,10 +1623,10 @@ int daIwante_c::HandPattern5Execute() {
             mMeshCollider2.Disable();
 
         if (mPartIdx == PART_HAND_1) {
-            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                    mAngle.y, sIwanteClps2);
         } else {
-            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                    mAngle.y, sIwanteClps3);
         }
 
@@ -1638,7 +1692,7 @@ int daIwante_c::HandPattern4Execute() {
                 mPos.y = mRestPos.y;
                 mSpeed.y = 0;
                 mVertAccel = 0;
-                PoundGround(0x7d0000);
+                PoundGround(FX32_CONST(2000));
                 if ((sHandsReady & mPartIdx) != 0)
                     sHandsReady ^= mPartIdx;
                 mSubState = P4_STEP_HOP;
@@ -1702,7 +1756,7 @@ int daIwante_c::HandRiseExecute() {
                 mVertAccel = -FX32_CONST(2);
             } else {
                 mSpeed.y = FX32_CONST(10);
-                mVertAccel = -0x800;
+                mVertAccel = -FX32_CONST(0.5);
             }
             mStateWork0 = 1;
             PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
@@ -1710,14 +1764,14 @@ int daIwante_c::HandRiseExecute() {
         return 1;
     }
 
-    Vec3_ApproachHorz(&mPos, &mRestPos, 0x14000);
+    Vec3_ApproachHorz(&mPos, &mRestPos, FX32_CONST(20));
     if (mVertAccel != 0) {
         int v = mRestPos.y;
         if (v >= mPos.y) {
             mPos.y = v;
             mSpeed.y = 0;
             mVertAccel = 0;
-            PoundGround(0x7d0000);
+            PoundGround(FX32_CONST(2000));
         }
     }
 
@@ -1735,10 +1789,10 @@ int daIwante_c::HandRiseExecute() {
  * (speed 0) and clears the work words. */
 int daIwante_c::HandRiseEnter() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     mBlendAnmModel.speed = 0;
@@ -1754,11 +1808,11 @@ int daIwante_c::HandRiseEnter() {
  * state (sBodyDecisionState). */
 int daIwante_c::BodyPatternRunningExecute() {
     if (sHandsAlive == 0) {
-        mTimer2 = 0x64;
+        mTimer2 = IWANTE_BODY_PATTERN_RUNNING_EXECUTE_TIMER2_FRAMES;
         SetState(&sBodyTalkState);
         return 1;
     }
-    if (sCompletionCount >= 2) {
+    if (sCompletionCount >= IWANTE_NUM_HANDS) {
         sFightPhase = PHASE_REST;
         SetState(&sBodyDecisionState);
     }
@@ -1901,7 +1955,7 @@ s32 daIwante_c::BodyPattern5Execute() {
 int daIwante_c::BodyPattern5Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
-    mTimer1 = 30;
+    mTimer1 = IWANTE_BODY_PATTERN5_ENTER_TIMER1_FRAMES;
     mSubState = 0;
     return 1;
 }
@@ -1921,7 +1975,7 @@ int daIwante_c::BodyPattern4Execute() {
         if (GetPlayerDepthBand() != -FX32_CONST(3154)) {
             if (sHandsReady == 0) {
                 sFightPhase = PHASE_REST;
-                mTimer2 = 0x1e;
+                mTimer2 = IWANTE_BODY_PATTERN4_EXECUTE_TIMER2_FRAMES;
                 SetState(&sBodyDecisionState);
             }
             return 1;
@@ -1946,7 +2000,7 @@ int daIwante_c::BodyPattern4Execute() {
 int daIwante_c::BodyPattern4Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
-    mTimer1 = 30;
+    mTimer1 = IWANTE_BODY_PATTERN4_ENTER_TIMER1_FRAMES;
     mSubState = 0;
     return 1;
 }
@@ -1971,7 +2025,7 @@ int daIwante_c::BodyDecisionExecute() {
     int v;
 
     if (sHandsAlive == 0) {
-        mTimer2 = 0x64;
+        mTimer2 = IWANTE_BODY_DECISION_EXECUTE_TIMER2_FRAMES;
         SetState(&sBodyTalkState);
         return 1;
     }
@@ -1984,20 +2038,20 @@ int daIwante_c::BodyDecisionExecute() {
     sCompletionCount = 0;
     sHandsReady = 0;
     v = GetPlayerDepthBand();
-    if (v == -0xc52000) {
+    if (v == -FX32_CONST(3154)) {
         sFightPhase = PATTERN_4;
         SetState(&sBodyPattern4State);
         return 1;
     }
 
-    if (mPickCount > sSpecialPatternThreshold + 3) {
+    if (mPickCount > sSpecialPatternThreshold + IWANTE_SPECIAL_PATTERN_PICKS) {
         if (sHandsAlive == HANDS_BOTH) {
             sSpecialPatternThreshold++;
             sSpecialPatternThreshold &= 1;
             sFightPhase = PATTERN_8;
             SetState(&sBodyPattern8State);
         } else {
-            sSpecialPatternThreshold = -3;
+            sSpecialPatternThreshold = -IWANTE_SPECIAL_PATTERN_PICKS;
             sFightPhase = PATTERN_9;
             SetState(&sBodyPattern9State);
         }
@@ -2005,7 +2059,7 @@ int daIwante_c::BodyDecisionExecute() {
     }
 
     v = GetPlayerDepthBand();
-    if (v == -0xb50000) {
+    if (v == -FX32_CONST(2896)) {
         sFightPhase = PATTERN_5;
         SetState(&sBodyPattern5State);
         return 1;
@@ -2098,7 +2152,7 @@ int daIwante_c::BodyTalkExecute() {
             msgid = MSG_BEFORE_FIGHT;
             if (sHandsAlive == 0) {
                 msgid = MSG_AFTER_FIGHT;
-                Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
+                Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
             }
 
             mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
@@ -2118,7 +2172,7 @@ int daIwante_c::BodyTalkExecute() {
                     Sound_SetRange4();
                     SetState(&sBodyDecisionState);
                 } else {
-                    Sound::ChangeMusicVolume(0x7f, FX32_CONST(21.4));
+                    Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
                     Sound::StopLoadedMusic_Layer3();
                     Sound_SetRange0();
                     star.x = 0;
@@ -2165,7 +2219,7 @@ int daIwante_c::BodyDormantExecute() {
                 sCompletionCount += 1;
         }
     }
-    if (sCompletionCount > 2) {
+    if (sCompletionCount > IWANTE_NUM_HANDS) {
         sCompletionCount = 0;
         sFightPhase = PHASE_RISE;
         SetState(&sBodyTalkState);
@@ -2207,7 +2261,7 @@ void daIwante_c::UpdateCollisionMatrix() {
  * radius 0x140000 (320.0) and height 0x258000 (600.0). */
 void daIwante_c::UpdateModelMatrices() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, IWANTE_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     if (mPartIdx == PART_MAIN)
@@ -2221,14 +2275,14 @@ void daIwante_c::UpdateModelMatrices() {
     {
         int d;
         if (mPartIdx == PART_HAND_2)
-            d = 0x64000;
+            d = FX32_CONST(100);
         else
-            d = -0x64000;
+            d = -FX32_CONST(100);
         Matrix4x3_FromTranslation(&gScratchMtx, (mPos.x + d) >> 3, (mPos.y - FX32_CONST(8)) >> 3,
                                   (mPos.z + FX32_CONST(160)) >> 3);
     }
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(320), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(320), FX32_CONST(600), IWANTE_SHADOW_ALPHA);
 }
 
 /* Disables the collision if it is still enabled; the body (mPartIdx 0) alone
@@ -2332,7 +2386,7 @@ int daIwante_c::Behavior() {
             if (mState != &sHandDefeatState) {
                 if (mAngle.y != 0) {
                     vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
-                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - 0x4000));
+                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - DEG(90)));
                     MTX_MultVec43(&vin, &gScratchMtx, &vout);
                     mDustPos[idx].x += vout.x;
                     mDustPos[idx].z += vout.z;
@@ -2347,7 +2401,7 @@ int daIwante_c::Behavior() {
             } else {
                 if (mAngle.y != 0) {
                     vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
-                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - 0x4000));
+                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - DEG(90)));
                     MTX_MultVec43(&vin, &gScratchMtx, &vout);
                     mDustPos[idx].x += vout.x;
                     mDustPos[idx].z += vout.z;
@@ -2362,17 +2416,17 @@ int daIwante_c::Behavior() {
             }
         }
 
-        for (int i = 0; i < 20; i++) {
+        for (int i = 0; i < IWANTE_NUM_DUST_PUFFS; i++) {
             if (mDustPos[i].x != 0 || mDustPos[i].y != 0 || mDustPos[i].z != 0) {
-                mDustParticle1[i] = NewDust(mDustParticle1[i], 0x13a, mDustPos[i]);
-                mDustParticle2[i] = NewDust(mDustParticle2[i], 0x13b, mDustPos[i]);
+                mDustParticle1[i] = NewDust(mDustParticle1[i], IWANTE_DUST_PARTICLE_A, mDustPos[i]);
+                mDustParticle2[i] = NewDust(mDustParticle2[i], IWANTE_DUST_PARTICLE_B, mDustPos[i]);
             }
         }
 
         mDustCounter++;
-        if (mDustCounter > 38) {
+        if (mDustCounter > IWANTE_DUST_CYCLE_FRAMES) {
             mDustCounter = 0;
-            for (int j = 0; j < 20; j++) {
+            for (int j = 0; j < IWANTE_NUM_DUST_PUFFS; j++) {
                 mDustPos[j].x = 0;
                 mDustPos[j].y = 0;
                 mDustPos[j].z = 0;
@@ -2428,12 +2482,12 @@ int daIwante_c::InitResources() {
     Vector3 v;
     Vector3 w;
 
-    mPartIdx = param1 & 0xFF;
-    if (mPartIdx == 0xFF)
+    mPartIdx = param1 & IWANTE_PART_IDX_PARAM_MASK;
+    if (mPartIdx == IWANTE_PART_IDX_UNSET)
         mPartIdx = 0;
-    mStarId = (param1 >> 0xC) & 0xF;
-    mStarTracked = TrackStar(mStarId, 2);
-    if (mPartIdx > 2)
+    mStarId = (param1 >> IWANTE_STAR_ID_PARAM_SHIFT) & IWANTE_STAR_ID_PARAM_MASK;
+    mStarTracked = TrackStar(mStarId, IWANTE_STAR_MARKER_TYPE);
+    if (mPartIdx > PART_HAND_2)
         mPartIdx = 0;
 
     switch (mPartIdx) {
@@ -2469,7 +2523,7 @@ int daIwante_c::InitResources() {
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteRhandModelFile.filePtr,
                                  *(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr);
         break;
-    case 2:
+    case PART_HAND_2:
         if (mBlendAnmModel.SetFile((BMD_File *)gIwanteLhandModelFile.filePtr, 1, -1) == 0)
             return 0;
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteLhandModelFile.filePtr,
@@ -2487,7 +2541,7 @@ int daIwante_c::InitResources() {
         mdCcAcPos_c.Init(this, w, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     }
 
-    for (int i = 0; i < 20; i++) {
+    for (int i = 0; i < IWANTE_NUM_DUST_PUFFS; i++) {
         mDustPos[i].x = 0;
         mDustPos[i].y = 0;
         mDustPos[i].z = 0;
@@ -2512,7 +2566,7 @@ int daIwante_c::InitResources() {
             mHandUniqueID1 = r->uniqueID;
         v.x = mPos.x;
         v.x -= FX32_CONST(396);
-        r = dActor_c::Spawn(ACTOR_IWANTE, 2, v, 0, mAreaId, -1);
+        r = dActor_c::Spawn(ACTOR_IWANTE, PART_HAND_2, v, 0, mAreaId, -1);
         if (r != 0)
             mHandUniqueID2 = r->uniqueID;
         sPickedHandToggle = 0;
@@ -2521,12 +2575,12 @@ int daIwante_c::InitResources() {
         sSpecialPatternThreshold = 1;
         sFightPhase = PHASE_DORMANT;
         sHandsAlive = HANDS_BOTH;
-        mMeshCollider2.SetFile((KCL_File *)(gIwanteCollisionFile.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                mAngle.y, sIwanteClps4);
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
         mMeshCollider2.Enable(this);
-        mTimer2 = 0x64;
+        mTimer2 = IWANTE_INIT_RESOURCES_TIMER2_FRAMES;
         SetState(&sBodyDormantState);
     } else {
         mRestPos.x = mPos.x;
@@ -2536,11 +2590,11 @@ int daIwante_c::InitResources() {
         mSpawnPos.y = mPos.y;
         mSpawnPos.z = mPos.z;
         if (mPartIdx == PART_HAND_1) {
-            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                    mAngle.y, sIwanteClps2);
             mRestPos.x -= FX32_CONST(799);
         } else {
-            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, IWANTE_CLSN_SCALE,
                                    mAngle.y, sIwanteClps3);
             mRestPos.x += FX32_CONST(799);
         }
@@ -2556,7 +2610,7 @@ int daIwante_c::InitResources() {
 }
 
 int daIwante_c::OnAimedAtWithEgg() {
-    return 163840;
+    return FX32_CONST(40);
 }
 
 /* -------------------------------------------------------------------------- */

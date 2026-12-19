@@ -189,7 +189,7 @@ void dFdWipe_c::AdvanceFade()
             fx32 scale = FX_MUL(0x1000 - currInterp, 0x20000);
             Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, -0x1000);
             Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, scale, scale, scale);
-            Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, 0x4000);
+            Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, DEG(90));
             model.data.Render(&gScratchMtx, 0);
         }
     }

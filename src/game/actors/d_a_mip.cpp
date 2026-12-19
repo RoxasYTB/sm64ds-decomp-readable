@@ -53,6 +53,58 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+#define MIP_COLOR_VARIANT_GLOWING 5       /* mColorVariant of the rare glowing rabbit */
+#define MIP_MAX_GLOWING_RABBITS 8         /* sGlowingRabbitsFound stops counting here */
+#define MIP_KEY_RABBIT_ID 7               /* mRabbitId of the rabbit tied to FILE_FLAGS1_RABBIT_7_KEY_TAKEN */
+#define MIP_PARAM_RABBIT_ID_MASK 0xf00    /* param1 bits 8..11: mRabbitId */
+#define MIP_PARAM_RABBIT_ID_SHIFT 8
+#define MIP_PARAM_CHARACTER_MASK 0xf000   /* param1 bits 12..15: mCharacterId */
+#define MIP_PARAM_CHARACTER_SHIFT 0xc
+
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE 0x11b
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE_2 0x123
+#define MIP_MSG_STATE_CAUGHT_MAIN 0x12b
+#define MIP_MSG_STATE_CAUGHT_MAIN_2 0x12c
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE_3 0x11f
+#define MIP_MSG_STATE_CAUGHT_MAIN_BASE_4 0x127
+#define MIP_MSG_STATE_CAUGHT_MAIN_3 0x143
+#define MIP_MSG_STATE_CAUGHT_MAIN_4 0x142
+#define MIP_MSG_STATE_CAUGHT_MAIN_5 0x12d
+#define MIP_MSG_STATE_CAUGHT_MAIN_6 0x12e
+#define MIP_MSG_STATE_CAUGHT_MAIN_7 0x147
+#define MIP_MSG_STATE_CAUGHT_MAIN_8 0x146
+#define MIP_MSG_STATE_CAUGHT_MAIN_9 0x13c
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES 30
+#define MIP_BEHAVIOR_SPIT_OUT_TIMER_FRAMES_LIMIT 5
+#define MIP_BEHAVIOR_EATEN_TIMER_FRAMES_LIMIT 150
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define MIP_PATH_ID_PARAM_MASK 0xff
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define MIP_MSG_STATE_SAVE_TALK_MAIN 0x148
+
+/* Music volume (of 127) while the jingle plays on the sub channel. */
+#define MIP_VOLUME_DUCKED_JINGLE 18
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MIP_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define MIP_SHADOW_ALPHA 15
+
+#define MIP_MUSIC_FADE_DUCK 0x15ccc    /* Sound::PlaySub's fade argument (fx32, about 21.8) when a rabbit jingle starts */
+#define MIP_MUSIC_FADE_RESTORE 0x7444  /* fade argument (fx32, about 7.3) when the area music comes back */
+#define MIP_MUSIC_FADE_OUT 0x8777      /* fade argument (fx32, about 8.5) for the end of a catch jingle */
+#define MIP_RABBIT_ID_ALT_VOICE 6      /* mRabbitId whose talk, caught and eaten lines differ from the others */
+#define MIP_ID_UNSET 0xff              /* mPathId / mRabbitId value that means none */
+#define MIP_STARS_GLOW_TIER_HIGH 81    /* NumStars() from which a rabbit may glow most often */
+#define MIP_STARS_GLOW_TIER_LOW 40     /* NumStars() from which a rabbit may glow at all */
+#define MIP_GLOW_PARTICLE 0x10d        /* particle the glowing rabbit emits */
+
 /* daMip_c::mActionStep in StateCaughtMain. */
 #define CAUGHT_STEP_MESSAGE 0
 #define CAUGHT_STEP_WAIT_TALK_END 1
@@ -233,7 +285,7 @@ int daMip_c::StateSaveTalkMain()
     int state;
 
     mTargetAngY = Vec3_HorzAngle(&mPos, &player->mPos);
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, DEG(7.03125), DEG(7.03125));
 
     gb = gMsgChoiceResult;
     vec = mPos;
@@ -242,7 +294,7 @@ int daMip_c::StateSaveTalkMain()
     state = mActionStep;
     switch (state) {
     case 0:
-        if (player->ShowMessage(*this, 0x148, &vec, 0, 0)) {
+        if (player->ShowMessage(*this, MIP_MSG_STATE_SAVE_TALK_MAIN, &vec, 0, 0)) {
             Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
             mActionStep++;
         }
@@ -251,7 +303,7 @@ int daMip_c::StateSaveTalkMain()
         if (gMsgBoxOpen == 0) {
             if (gb == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mActionStep++;
             } else if (gb == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
@@ -304,14 +356,14 @@ int daMip_c::StateTalkMain()
     switch (player->GetTalkState()) {
     case PLAYER_TALK_STARTING:
         pos.y = pos.y + FX32_CONST(70);
-        if (mRabbitId == 7) {
+        if (mRabbitId == MIP_KEY_RABBIT_ID) {
             id = 0x13d;
         }
-        if (mRabbitId == 6) {
+        if (mRabbitId == MIP_RABBIT_ID_ALT_VOICE) {
             id = 0x13a;
         }
-        if (ApproachLinear(mPrevAngle.y, angle, 0x800)) {
-            if (Sound::PlaySub(NCS_BGM_USAGI_0, 0x12, 0x7f, 0x15ccc, 0)) {
+        if (ApproachLinear(mPrevAngle.y, angle, DEG(11.25))) {
+            if (Sound::PlaySub(NCS_BGM_USAGI_0, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, 0)) {
                 Message::PrepareTalk();
                 player->ShowMessage(*this, id, &pos, 0, 0);
             }
@@ -320,7 +372,7 @@ int daMip_c::StateTalkMain()
     case PLAYER_TALK_ACTIVE:
         break;
     default:
-        if (Sound::PlaySub(NCS_BGM_USAGI_0, 0x7f, 0, 0x7444, 0)) {
+        if (Sound::PlaySub(NCS_BGM_USAGI_0, SOUND_VOLUME_MAX, 0, MIP_MUSIC_FADE_RESTORE, 0)) {
             Message::EndTalk();
             SetState(&sReleasedState);
         }
@@ -400,7 +452,7 @@ int daMip_c::StateReleasedInit()
 {
     extern AnimFile gMipWaitAnimationFile;
 
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mCatchState = 1;
     mdCcAc_c.vulnFlags &= ~DCC_GRAB;
     mdCcAc_c.flags |= DCC_TOUCH;
@@ -442,8 +494,8 @@ int daMip_c::StateCaughtMain()
 
         if (mCatchState != 0) {
             s16 ang = Vec3_HorzAngle(&mPos, &pv);
-            ApproachLinear(mPrevAngle.y, ang, 0x800);
-            if (AngleDiff(mPrevAngle.y, ang) > 0x200)
+            ApproachLinear(mPrevAngle.y, ang, DEG(11.25));
+            if (AngleDiff(mPrevAngle.y, ang) > DEG(2.8125))
                 return 1;
         }
 
@@ -451,62 +503,62 @@ int daMip_c::StateCaughtMain()
             pos = mPos;
             soundId = 0;
 
-            if (mRabbitId != 7) {
+            if (mRabbitId != MIP_KEY_RABBIT_ID) {
                 if (IsRabbitCaught(mRabbitId, pl->param1) == 0) {
                     if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
-                        Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, false);
-                        if (mRabbitId != 6) {
-                            msg = (s16)((s32)pl->param1 + 0x11b);
+                        Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, false);
+                        if (mRabbitId != MIP_RABBIT_ID_ALT_VOICE) {
+                            msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE);
                             soundId = NCS_SE_SCT_USAGI_1_CAUGHT;
                         } else {
-                            msg = (s16)((s32)pl->param1 + 0x123);
+                            msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE_2);
                             soundId = NCS_SE_SCT_USAGI_0_CAUGHT;
                         }
                     } else {
-                        if (mRabbitId != 6)
-                            msg = 0x12b;
+                        if (mRabbitId != MIP_RABBIT_ID_ALT_VOICE)
+                            msg = MIP_MSG_STATE_CAUGHT_MAIN;
                         else
-                            msg = 0x12c;
+                            msg = MIP_MSG_STATE_CAUGHT_MAIN_2;
                     }
                 } else {
                     if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
                         if (mIsGlowing == 0) {
-                            Sound::PlaySub(NCS_BGM_USAGI_0, 0x12, 0x7f, 0x15ccc, false);
-                            if (mRabbitId != 6) {
-                                msg = (s16)((s32)pl->param1 + 0x11f);
+                            Sound::PlaySub(NCS_BGM_USAGI_0, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, false);
+                            if (mRabbitId != MIP_RABBIT_ID_ALT_VOICE) {
+                                msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE_3);
                                 soundId = NCS_SE_SCT_USAGI_1_CAUGHT;
                             } else {
-                                msg = (s16)((s32)pl->param1 + 0x127);
+                                msg = (s16)((s32)pl->param1 + MIP_MSG_STATE_CAUGHT_MAIN_BASE_4);
                                 soundId = NCS_SE_SCT_USAGI_0_CAUGHT;
                             }
                         } else {
-                            Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, false);
-                            if (SaveData::NumGlowingRabbitsFound() == 7) {
-                                msg = 0x143;
+                            Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, false);
+                            if (SaveData::NumGlowingRabbitsFound() == MIP_MAX_GLOWING_RABBITS - 1) {
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_3;
                                 soundId = NCS_SE_SCT_USAGI_0_EATEN;
                             } else {
                                 soundId = NCS_SE_SCT_USAGI_1_EATEN;
-                                msg = 0x142;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_4;
                             }
                         }
                     } else {
                         if (mIsGlowing == 0) {
-                            if (mRabbitId != 6)
-                                msg = 0x12d;
+                            if (mRabbitId != MIP_RABBIT_ID_ALT_VOICE)
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_5;
                             else
-                                msg = 0x12e;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_6;
                         } else {
-                            if (SaveData::NumGlowingRabbitsFound() == 7)
-                                msg = 0x147;
+                            if (SaveData::NumGlowingRabbitsFound() == MIP_MAX_GLOWING_RABBITS - 1)
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_7;
                             else
-                                msg = 0x146;
+                                msg = MIP_MSG_STATE_CAUGHT_MAIN_8;
                         }
                     }
                 }
             } else {
-                msg = 0x13c;
+                msg = MIP_MSG_STATE_CAUGHT_MAIN_9;
             }
 
             pos.y += FX32_CONST(100);
@@ -524,8 +576,8 @@ int daMip_c::StateCaughtMain()
 
     if (pl->GetTalkState() != PLAYER_TALK_NONE) {
         if (gMsgBoxOpen != 0 && gMsgState == MSG_STATE_CLOSED &&
-            (mRabbitId == 7 || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
-            Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0, 0x8777, false);
+            (mRabbitId == MIP_KEY_RABBIT_ID || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
+            Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, 0, MIP_MUSIC_FADE_OUT, false);
         }
         return 1;
     }
@@ -534,7 +586,7 @@ int daMip_c::StateCaughtMain()
     mdCcAc_c.flags = mdCcAc_c.flags & ~DCC_CHAR_MOVEMENT;
     mHorzSpeed = 0;
 
-    if (mRabbitId == 7) {
+    if (mRabbitId == MIP_KEY_RABBIT_ID) {
         pos7 = mPos;
         pos7.y += FX32_CONST(50);
         {
@@ -550,7 +602,7 @@ int daMip_c::StateCaughtMain()
     }
 
     if (IsRabbitCaught(mRabbitId, pl->param1) == 0 ||
-        (mIsGlowing != 0 && SaveData::NumGlowingRabbitsFound() == 7)) {
+        (mIsGlowing != 0 && SaveData::NumGlowingRabbitsFound() == MIP_MAX_GLOWING_RABBITS - 1)) {
         posR = mPos;
         {
             u32 param = mRabbitId;
@@ -574,14 +626,14 @@ int daMip_c::StateCaughtMain()
             mTalkState = 0;
         }
         if (mIsGlowing == 0) {
-            Sound::PlaySub(NCS_BGM_USAGI_0, 0x7f, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_USAGI_0, SOUND_VOLUME_MAX, 0, MIP_MUSIC_FADE_RESTORE, 0);
             Message::EndTalk();
         }
     }
 
     mTalkingPlayer = 0;
 
-    if (mIsGlowing == 0 || SaveData::NumGlowingRabbitsFound() == 8) {
+    if (mIsGlowing == 0 || SaveData::NumGlowingRabbitsFound() == MIP_MAX_GLOWING_RABBITS) {
         SetState(&sReleasedState);
     } else {
         pl->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
@@ -673,7 +725,7 @@ int daMip_c::StateFleeMain() {
     pathptr.FromID(mPathId);
     pathptr.GetNode(node, mPathNodeIndex);
     ang = Vec3_HorzAngle(&mPos, &node);
-    ApproachAngle(&mPrevAngle.y, ang, 1, 0x1000, 0x1000);
+    ApproachAngle(&mPrevAngle.y, ang, 1, DEG(22.5), DEG(22.5));
     idx = mPathNodeIndex + mPathDir;
     if (idx < 0) {
         idx = mNumPathNodes - 1;
@@ -683,7 +735,7 @@ int daMip_c::StateFleeMain() {
     }
     pathptr.GetNode(node2, idx);
     lim = FX32_CONST(38);
-    if (mRabbitId == 7) {
+    if (mRabbitId == MIP_KEY_RABBIT_ID) {
         lim = lim >> 1;
     }
     {
@@ -703,7 +755,7 @@ int daMip_c::StateFleeMain() {
         }
     } else {
         ang = Vec3_HorzAngle(&mPos, &node);
-        if (AngleDiff(ang, mPrevAngle.y) < 0x2000) {
+        if (AngleDiff(ang, mPrevAngle.y) < DEG(45)) {
             ysave = mPos.y;
             {
                 int s = FX_Div(lim, len);
@@ -808,7 +860,7 @@ int daMip_c::StateIdleMain()
     const Vector3 &playerPos = player->mPos;
     pp = playerPos;
     int lim = FX32_CONST(1000);
-    if (mRabbitId == 7) lim = FX32_CONST(750);
+    if (mRabbitId == MIP_KEY_RABBIT_ID) lim = FX32_CONST(750);
 
     if (Vec3_HorzDist(&mPos, &pp) < lim) {
         int t = mRabbitId;
@@ -829,8 +881,8 @@ int daMip_c::StateIdleMain()
     u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8;
     if (mRabbitId == 1) {
         if (Vec3_HorzDist(&mPos, &pp) < FX32_CONST(1200)) {
-            mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + 0x8000;
-            mStateTimer = 30;
+            mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + DEG(180);
+            mStateTimer = MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES;
         }
     }
 
@@ -847,7 +899,7 @@ int daMip_c::StateIdleMain()
             (mActionStep)++;
             break;
         case IDLE_STEP_RUN_END:
-            mStateTimer = (s16)((r & 0x1f) + 30);
+            mStateTimer = (s16)((r & 0x1f) + MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES);
             mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             mActionStep = IDLE_STEP_WAIT;
             break;
@@ -861,7 +913,7 @@ int daMip_c::StateIdleMain()
         mActionStep = IDLE_STEP_RUN_START;
     }
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, DEG(7.03125), DEG(7.03125));
     return 1;
 }
 
@@ -894,14 +946,14 @@ void daMip_c::UpdateMatrixAndShadow()
 {
     Matrix4x3 result;
     Vector3 t;
-    Vec3_Asr(&t, &mPos, 3);
+    Vec3_Asr(&t, &mPos, MIP_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
     MTX_Concat43(mAnmModel.data.transforms, &mAnmModel.mat4x3, &result);
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(14)) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
 /* While carried, the matrix comes from UpdateCarry plus one of four hold
@@ -924,7 +976,7 @@ void daMip_c::UpdateCarriedMatrix()
     mAnmModel.mat4x3 = *res;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(12)) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
 /* Second shadow, on the far side of the mirror plane at x = 0x1086000. */
@@ -949,10 +1001,10 @@ void daMip_c::UpdateMirrorShadow()
         t = mPos.y;
         vd.y = t;
         vd.z = vd.z + res.z;
-        Matrix4x3_FromTranslation(&gScratchMtx, vd.x >> 3, (t - 0xc000) >> 3, vd.z >> 3);
+        Matrix4x3_FromTranslation(&gScratchMtx, vd.x >> 3, (t - FX32_CONST(12)) >> 3, vd.z >> 3);
     }
     mMirrorMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel2, mMirrorMtx, FX32_CONST(70), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel2, mMirrorMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
 /* Seven releases, straight-line. Not address order, so not a table walk.
@@ -992,7 +1044,7 @@ int daMip_c::Render()
     if (IsInYoshiMouth(this))
         return 1;
 
-    mScale.x = 0x1500;
+    mScale.x = FX32_CONST(1.3125);
     mScale.z = mScale.x;
     mScale.y = mScale.z;
 
@@ -1023,7 +1075,7 @@ void daMip_c::RenderMirrorImage()
     Matrix4x3 saved;
     saved = mAnmModel.mat4x3;
     mAnmModel.mat4x3.t.x = FX32_CONST(1057.5) - mAnmModel.mat4x3.t.x;
-    MTX_Scale43_Veneer(&gScratchMtx, -0x1000, 0x1000, 0x1000);
+    MTX_Scale43_Veneer(&gScratchMtx, -FX32_CONST(1.0), FX32_CONST(1.0), FX32_CONST(1.0));
     MTX_Concat33(&mAnmModel.mat4x3, &gScratchMtx, &mAnmModel.mat4x3);
     mAnmModel.ClearMaterialFlags(0x80);
     mAnmModel.SetMaterialFlags(0x40);
@@ -1085,13 +1137,13 @@ int daMip_c::Behavior()
         mIsDisabled = 0;
     }
 
-    if (mRabbitId == 7 && !(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN))
+    if (mRabbitId == MIP_KEY_RABBIT_ID && !(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN))
         gCastleKeyRabbit = this;
 
     if (mIsGlowing != 0) {
         Vector3 pv = mPos;
         pv.y += FX32_CONST(60);
-        mGlowParticle = Particle::System::New(mGlowParticle, 0x10d, pv.x, pv.y, pv.z, 0, 0);
+        mGlowParticle = Particle::System::New(mGlowParticle, MIP_GLOW_PARTICLE, pv.x, pv.y, pv.z, 0, 0);
     }
 
     {
@@ -1109,20 +1161,20 @@ int daMip_c::Behavior()
                         t = mRabbitId;
                         if (t != 7) {
                             if (IsRabbitCaught(t, talker->param1) == 0) {
-                                Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, 0);
-                                if (mRabbitId != 6) { soundId = NCS_SE_SCT_USAGI_1_EATEN; messageId = 0x11e; }
+                                Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, 0);
+                                if (mRabbitId != MIP_RABBIT_ID_ALT_VOICE) { soundId = NCS_SE_SCT_USAGI_1_EATEN; messageId = 0x11e; }
                                 else { soundId = NCS_SE_SCT_USAGI_0_EATEN; messageId = 0x126; }
                             } else if (mIsGlowing == 0) {
-                                Sound::PlaySub(NCS_BGM_USAGI_0, 0x12, 0x7f, 0x15ccc, 0);
-                                if (mRabbitId != 6) { soundId = NCS_SE_SCT_USAGI_1_EATEN; messageId = 0x122; }
+                                Sound::PlaySub(NCS_BGM_USAGI_0, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, 0);
+                                if (mRabbitId != MIP_RABBIT_ID_ALT_VOICE) { soundId = NCS_SE_SCT_USAGI_1_EATEN; messageId = 0x122; }
                                 else { soundId = NCS_SE_SCT_USAGI_0_EATEN; messageId = 0x12a; }
                             } else {
-                                Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, 0);
-                                if (SaveData::NumGlowingRabbitsFound() == 7) { messageId = 0x145; soundId = NCS_SE_SCT_USAGI_0_EATEN; }
+                                Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, 0);
+                                if (SaveData::NumGlowingRabbitsFound() == MIP_MAX_GLOWING_RABBITS - 1) { messageId = 0x145; soundId = NCS_SE_SCT_USAGI_0_EATEN; }
                                 else { soundId = NCS_SE_SCT_USAGI_1_EATEN; messageId = 0x144; }
                             }
                         } else {
-                            Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, 0);
+                            Sound::PlaySub(NCS_BGM_USAGI_1, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, MIP_MUSIC_FADE_DUCK, 0);
                             messageId = 0x13b; soundId = NCS_SE_SCT_USAGI_0_EATEN;
                         }
                         pos.y += FX32_CONST(100);
@@ -1143,14 +1195,14 @@ int daMip_c::Behavior()
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
         mdCcAc_c.Clear();
         if (mEatenByYoshi != 0) {
-            if (mSpitOutTimer == 5)
+            if (mSpitOutTimer == MIP_BEHAVIOR_SPIT_OUT_TIMER_FRAMES_LIMIT)
                 mHorzSpeed = 0;
             if (mSpitOutTimer == 0)
                 mdCcAc_c.Update();
         }
         if (mEatenByYoshi == 1) {
             mEatenTimer++;
-            if (mEatenTimer > 150) {
+            if (mEatenTimer > MIP_BEHAVIOR_EATEN_TIMER_FRAMES_LIMIT) {
                 mEatenByYoshi = 0;
                 mEatenTimer = 0;
             }
@@ -1238,24 +1290,24 @@ int daMip_c::InitResources()
     mShadowModel1.InitCylinder();
     mShadowModel2.InitCylinder();
 
-    mPathId = param1 & 0xff;
-    if (mPathId == 0xff)
+    mPathId = param1 & MIP_PATH_ID_PARAM_MASK;
+    if (mPathId == MIP_ID_UNSET)
         mPathId = 0;
 
     /* dActor_c declares param1 u32, but the ROM shifts these two with ASR, not
        LSR -- so this call site reads it signed. Without the casts the function
        comes out two words different; the flat header called 0x008 an s32, which
        is why this was invisible before the rebase. */
-    mRabbitId = ((s32)param1 & 0xf00) >> 8;
-    if (mRabbitId == 0xff)
+    mRabbitId = ((s32)param1 & MIP_PARAM_RABBIT_ID_MASK) >> MIP_PARAM_RABBIT_ID_SHIFT;
+    if (mRabbitId == MIP_ID_UNSET)
         mRabbitId = 0;
 
-    mCharacterId = ((s32)param1 & 0xf000) >> 0xc;
+    mCharacterId = ((s32)param1 & MIP_PARAM_CHARACTER_MASK) >> MIP_PARAM_CHARACTER_SHIFT;
     if (mCharacterId == MIP_NO_CHARACTER)
         mCharacterId = PLAYER_CHAR_MARIO;
 
     rabbitId = mRabbitId;
-    if (rabbitId != 7) {
+    if (rabbitId != MIP_KEY_RABBIT_ID) {
         if (!(gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE))
             return 0;
     }
@@ -1266,7 +1318,7 @@ int daMip_c::InitResources()
             return 0;
     }
 
-    mVertAccel = -0x1000;
+    mVertAccel = -FX32_CONST(1.0);
     mTerminalVelocity = -FX32_CONST(30);
     mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE);
     mTalkingPlayer = 0;
@@ -1285,7 +1337,7 @@ int daMip_c::InitResources()
     mScale.z = mScale.x;
     mScale.y = mScale.z;
 
-    if (mRabbitId == 7) {
+    if (mRabbitId == MIP_KEY_RABBIT_ID) {
         if (gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN)
             return 0;
         mIsDisabled = 1;
@@ -1303,7 +1355,7 @@ int daMip_c::InitResources()
     if (mCharacterId == PLAYER_CHAR_YOSHI)
         mColorVariant = 0;
 
-    if (mRabbitId == 7) {
+    if (mRabbitId == MIP_KEY_RABBIT_ID) {
         mColorVariant = 0;
     } else {
         closest = ClosestPlayer();
@@ -1312,26 +1364,26 @@ int daMip_c::InitResources()
             v = ((daPly_c *)closest)->param1;
             if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
                 v = 1;
-            if (IsRabbitCaught(mRabbitId, v) != 0 && sGlowingRabbitsFound < 8) {
+            if (IsRabbitCaught(mRabbitId, v) != 0 && sGlowingRabbitsFound < MIP_MAX_GLOWING_RABBITS) {
                 u32 rnd = (u32)RandomIntInternal(&gActorRng.value) >> 8;
-                if (NumStars() >= 0x51) {
+                if (NumStars() >= MIP_STARS_GLOW_TIER_HIGH) {
                     if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
                         if ((rnd & 0xf) == 0)
-                            mColorVariant = 5;
+                            mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     } else {
                         if ((rnd & 7) == 0)
-                            mColorVariant = 5;
+                            mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     }
-                } else if (NumStars() >= 0x28) {
+                } else if (NumStars() >= MIP_STARS_GLOW_TIER_LOW) {
                     if (((daPly_c *)closest)->param1 == PLAYER_CHAR_YOSHI) {
                         if ((rnd & 0x1f) == 0)
-                            mColorVariant = 5;
+                            mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     } else {
                         if ((rnd & 0xf) == 0)
-                            mColorVariant = 5;
+                            mColorVariant = MIP_COLOR_VARIANT_GLOWING;
                     }
                 }
-                if (mColorVariant == 5) {
+                if (mColorVariant == MIP_COLOR_VARIANT_GLOWING) {
                     sGlowingRabbitsFound += 1;
                     mIsGlowing = 1;
                 }
@@ -1341,7 +1393,7 @@ int daMip_c::InitResources()
 
     if (gCurrentSublevel == SUBLEVEL_CASTLE_2F) {
         if (mAreaId == 3)
-            mFlags = 0x8280;
+            mFlags = ACTOR_FLAG_CARRY_HIGH | ACTOR_FLAG_NOT_THROWABLE | ACTOR_FLAG_GRABBABLE;
     }
     mMaterialColor = (mColorVariant << 1) + mAnmModel.data.materials->texImageParam;
     SetState(&sMipIdleState);

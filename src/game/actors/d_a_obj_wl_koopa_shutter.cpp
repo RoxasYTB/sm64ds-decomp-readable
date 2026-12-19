@@ -29,6 +29,9 @@ enum daObjWlKoopaShutter_c_AssetId {
 #include "SharedFilePtr.h"
 #include "SaveBlock.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE 0x199
+
 /* BSS file homes (symbols.txt); Init loads them, Cleanup releases them. */
 extern ModelFile BowserShutter_ModelFile;
 extern ClsnFile BowserShutter_ClsnFile;
@@ -71,7 +74,7 @@ s32 daObjWlKoopaShutter_c::InitResources() {
     UpdateClsnPosAndRot();
     {
         KCL_File *k = dBgW_Kc::LoadFile(BowserShutter_ClsnFile);
-        mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjWlKoopaShutterClps);
+        mMeshCollider.SetFile(k, mClsnMat, OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE, mAngle.y, sObjWlKoopaShutterClps);
     }
     if (gSaveBlock.file.flags1 & 0x204)
         return 0;

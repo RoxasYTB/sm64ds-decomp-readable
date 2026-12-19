@@ -31,6 +31,12 @@
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_GURAGURA_TILT_TOWARD_SETTLE_DELAY_FRAMES 10
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_GURAGURA_POS_SHIFT 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -71,7 +77,7 @@ void daObjGuragura_c::UpdateModelMatrix() {
     Matrix4x3 q;
     Vector3 v;
     Matrix4x3_FromQuaternion(reinterpret_cast<const Quaternion *>(mTilt), &q);
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_GURAGURA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     MTX_Concat43(&q, &gScratchMtx, &gScratchMtx);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
@@ -122,7 +128,7 @@ s32 daObjGuragura_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*descriptor->model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           *descriptor->clps);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     return 1;
@@ -145,7 +151,7 @@ void daObjGuragura_c::TiltToward(unsigned char *rider) {
     axis.y = FX32_ONE;
     Quaternion_FromVector3(mTiltTarget, &axis, &v);
     Quaternion_Normalize(mTiltTarget);
-    mSettleDelay = 10;
+    mSettleDelay = OBJ_GURAGURA_TILT_TOWARD_SETTLE_DELAY_FRAMES;
 }
 
 /* dBgW callback InitResourcesFrom installs: drops the collider and forwards

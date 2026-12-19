@@ -10,5 +10,5 @@ void Menu_Init3DEngine(void) {
     G3X_AlphaBlend(true);
     G3X_SetShading(GX_SHADING_TOON);
     G3_SwapBuffers(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
-    G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
+    G3X_SetClearColor(0, 0, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), 0);
 }

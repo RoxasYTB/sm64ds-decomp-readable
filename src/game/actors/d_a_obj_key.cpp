@@ -66,6 +66,13 @@ enum daObjKey_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_KEY_STATE_FLY_TO_CENTER_STATE_TIMER_FRAMES_LIMIT 70
+#define OBJ_KEY_STATE_STAR_JUMP_STATE_TIMER_FRAMES_LIMIT 30
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_KEY_KIND_PARAM_MASK 7
+
 #pragma defer_codegen off
 
 /* daObjKey_c::mStep in StateFlyToCenter. */
@@ -321,7 +328,7 @@ void daObjKey_c::StateFlyToCenter()
     case FLY_STEP_FLY:
         {
         mStateTimer++;
-        if (mStateTimer < 70)
+        if (mStateTimer < OBJ_KEY_STATE_FLY_TO_CENTER_STATE_TIMER_FRAMES_LIMIT)
             break;
         mStep++;
         mStateTimer = 0;
@@ -518,7 +525,7 @@ void daObjKey_c::StateStarJump()
     case JUMP_STEP_RETURN_CAMERA:
         {
         mStateTimer++;
-        if (mStateTimer < 30)
+        if (mStateTimer < OBJ_KEY_STATE_STAR_JUMP_STATE_TIMER_FRAMES_LIMIT)
             return;
         cam->SetLookAt(mSavedCamLookAt);
         cam->SetPos(mSavedCamPos);
@@ -830,7 +837,7 @@ int daObjKey_c::InitResources()
 {
     Vector3 offset7;
     Vector3 offset;
-    int kind = param1 & 7;
+    int kind = param1 & OBJ_KEY_KIND_PARAM_MASK;
     mState = kind;
     LoadKeyModels(mState);
     dExtFrameCtrl_c::LoadFile(*&gPowerStarWaitAnimationFile);

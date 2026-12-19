@@ -62,6 +62,9 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_RC_HANE_POS_SHIFT 3
+
 /* Externs: the union of the legacy files', kept at their legacy spelling.
  *
  * gRcHaneModelFile is a real ModelFile in ov036 carrying no coined
@@ -101,8 +104,8 @@ s32 daObjRc_Hane_c::InitResources() {
     mPlaySound = (param1 >> 8) & 1;
     if (mReverseMotion != 0) {
         mAngle.x += 0x2400;
-        mAngle.y += 0x8000;
-        mAngle.z += 0x8000;
+        mAngle.y += DEG(180);
+        mAngle.z += DEG(180);
     }
 
     /* Behavior rocks AROUND these, so they have to be the placed angles. */
@@ -165,7 +168,7 @@ s32 daObjRc_Hane_c::Render() {
 void daObjRc_Hane_c::UpdateModelTransform() {
     Vector3 v;
 
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_RC_HANE_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
 
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);

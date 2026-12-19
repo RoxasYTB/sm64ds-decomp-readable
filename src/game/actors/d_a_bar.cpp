@@ -11,6 +11,8 @@
 #include "daBar_c.h"
 #include "SpawnInfo.h"
 
+#define BAR_PARAM_MASK 0xff /* param1's low byte is the height */
+
 enum {
     kHeightParamBias = 10, /* subtracted from the param byte first */
     kHeightMul = 10,       /* then x10 */
@@ -39,7 +41,7 @@ extern "C" SpawnInfo<daBar_c> g_profile_BAR = {
 };
 
 s32 daBar_c::InitResources() {
-    s32 height = (((param1 & 0xff) - kHeightParamBias) * kHeightMul) << 12;
+    s32 height = (((param1 & BAR_PARAM_MASK) - kHeightParamBias) * kHeightMul) << 12;
     if (height <= 0)
         height = kMinHeight;
     s32 halfHeight = height >> 1;

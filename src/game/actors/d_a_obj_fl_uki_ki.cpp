@@ -72,7 +72,7 @@ s32 daObjFl_UkiKi_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(FloatingFloorLllBig_ClsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sFlUkiKiClpsBlock);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlUkiKiClpsBlock);
 
     /* The platform carries the mesh along by velocity rather than by its
        transform -- it slides straight up and down. */
@@ -87,7 +87,7 @@ s32 daObjFl_UkiKi_c::InitResources() {
  * (mPhaseAngle advances 0x400 of 0x10000 a frame). */
 s32 daObjFl_UkiKi_c::Behavior() {
     mPos.y = FX_SinIdx((u16)mPhaseAngle >> 4) * 30 + mOriginalPosY;
-    mPhaseAngle += 0x400;
+    mPhaseAngle += DEG(5.625);
 
     UpdateModelPosAndRotY();
     if (IsClsnInRange(0, 0))

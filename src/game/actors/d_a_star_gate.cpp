@@ -42,6 +42,10 @@ enum d_a_star_gate_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES 28
+#define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES_LIMIT 8
+
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
 void ShowArea(int areaID);
@@ -149,7 +153,7 @@ int daStarGate_c::Render()
         mModel.mat4x3.t.z = (mPos.z + mSpeed.z) >> 3;
         mModel.Render(0);
 
-        Matrix4x3_FromRotationY(&mModel.mat4x3, (s16)(mAngle.y + 0x8000));
+        Matrix4x3_FromRotationY(&mModel.mat4x3, (s16)(mAngle.y + DEG(180)));
         mModel.mat4x3.t.x = (mPos.x - mSpeed.x) >> 3;
         mModel.mat4x3.t.y = (mPos.y - mSpeed.y) >> 3;
         mModel.mat4x3.t.z = (mPos.z - mSpeed.z) >> 3;
@@ -196,12 +200,12 @@ daPly_c *daStarGate_c::CalculateRelativePlayerPos() {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::IsInFrontOfPlayer(daPly_c *player) {
     int a;
-    if (Abs(mScale.x) <= 0x82000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x78000) {
+    if (Abs(mScale.x) <= FX32_CONST(130) && Abs(mScale.y) <= FX32_CONST(50) && Abs(mScale.z) <= FX32_CONST(120)) {
         if (mScale.z < 0)
             a = mAngle.y;
         else
-            a = mAngle.y + 0x8000;
-        if (AngleDiff((short)a, player->mAngle.y) < 0x2000)
+            a = mAngle.y + DEG(180);
+        if (AngleDiff((short)a, player->mAngle.y) < DEG(45))
             return true;
     }
     return false;
@@ -215,7 +219,7 @@ void daStarGate_c::TryOpenDoor(daPly_c *player) {
     if (z < 0)
         a = mAngle.y;
     else
-        a = mAngle.y + 0x8000;
+        a = mAngle.y + DEG(180);
     if (player->TryEnterStarDoor(mPos, a))
         ChangeState(&ST_OPEN_CLOSE, player);
     SetTouchScreenDelay();
@@ -327,11 +331,11 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
     if (ApproachLinear(mHorzSpeed, mTerminalVelocity, FX32_CONST(8)) != 0) {
         if (mTerminalVelocity != 0) {
             if (mCloseDoorTimer == 0) {
-                mCloseDoorTimer = 28;
+                mCloseDoorTimer = STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES;
             } else if (DecIfAbove0_Byte(&mCloseDoorTimer) == 0) {
                 mTerminalVelocity = 0;
                 PlayBank3SoundAtPosition(NCS_SE_SCT_AUTODOOR_CLOSE, &mCamSpacePos);
-            } else if (mCloseDoorTimer == 8) {
+            } else if (mCloseDoorTimer == STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES_LIMIT) {
                 gCamera->GoBehindPlayer(gLocalPlayerId);
             }
         } else if (ready != 0) {

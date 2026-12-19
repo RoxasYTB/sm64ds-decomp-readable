@@ -12,6 +12,16 @@
  * The compiler emits the functions in reverse source order, so the file
  * lists them from the last one in the cartridge to the first. */
 
+#define MGCOINS_POOL            20  /* coin sprites in play at once */
+#define MGCOINS_BET_CAP         5
+#define MGCOINS_STATUS_LOSE     2
+#define MGCOINS_STATUS_PAYOUT   3
+#define MGCOINS_STATUS_REFUND   4
+#define MGCOINS_WAIT_SHORT      0x10 /* frames between coin steps; 0x3c is one second */
+#define MGCOINS_WAIT_ONE_SECOND 0x3c
+#define MGCOINS_WAIT_REFUND     0x1e
+#define MGCOINS_WAIT_PAYOUT     0x18
+
 #include "types.h"
 #include "PlayerInput.h"
 #include "dScMgBase_c.h"
@@ -79,7 +89,7 @@ extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
 #pragma section coinframes begin
 int sMgCoinRiseFrames = 20;
 #pragma section coinframes end
-int sMgCoinsBetCap = 5;    /* cap MgCoins_AddBetCoin raises the count to */
+int sMgCoinsBetCap = MGCOINS_BET_CAP;    /* cap MgCoins_AddBetCoin raises the count to */
 int gMgCoinsShowDelta = 1; /* nonzero: sequences also show their count */
 extern OamAttr *sMgCoinsButtonSpritesEnglish[];
 extern OamAttr *sMgCoinsButtonSpritesSpanish[];
@@ -143,11 +153,11 @@ Sprite sMgCoins[0x14];
 /* Reset every sprite and the sequence state. */
 void MgCoins_Reset(void) {
     int i;
-    for (i = 0; i < 20; i++)
+    for (i = 0; i < MGCOINS_POOL; i++)
         sMgCoins[i].Reset();
     sMgCoinsIndex = 0;
     gMgCoinsInPlay = 0;
-    sMgCoinsBetCap = 5;
+    sMgCoinsBetCap = MGCOINS_BET_CAP;
     sMgCoinsToStep = 0;
     sMgCoinsPayoutLeft = 0;
     sMgCoinsWait = 0;
@@ -181,7 +191,7 @@ void MgCoins_Update(void) {
     }
 
     p = sMgCoins;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < MGCOINS_POOL; i++) {
         p->Update();
         p++;
     }
@@ -233,7 +243,7 @@ void MgCoins_Draw(void) {
     if (sMgCoinsDeltaShown != 0) {
         MgCoins_DrawDelta(sMgCoinsDelta);
     }
-    for (p = sMgCoins, i = 0; i < 20; i++) {
+    for (p = sMgCoins, i = 0; i < MGCOINS_POOL; i++) {
         p->Draw();
         p++;
     }
@@ -258,8 +268,8 @@ void MgCoins_PlaceBet(int n) {
 
 /* Raise the count toward 5 by c and launch, the first c with a delay. */
 void MgCoins_RaiseBet(int c) {
-    sMgCoinsBetCap = 5;
-    ApproachLinear(gMgCoinsInPlay, 5, c);
+    sMgCoinsBetCap = MGCOINS_BET_CAP;
+    ApproachLinear(gMgCoinsInPlay, MGCOINS_BET_CAP, c);
     sMgCoinsIndex = 0;
     sMgCoinsSlowLaunches = c;
     sMgCoinsLaunchPending = 1;
@@ -319,7 +329,7 @@ void MgCoins_StepLaunch(void) {
             return;
         }
         sMgCoinsIndex = b + 1;
-        sMgCoinsWait = 0x18;
+        sMgCoinsWait = MGCOINS_WAIT_PAYOUT;
     }
 }
 
@@ -342,7 +352,7 @@ void MgCoins_StepLaunchQuick(void) {
         }
         sMgCoins[sMgCoinsIndex].Launch(&inA);
         Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
-        sMgCoinsWait = 0x18;
+        sMgCoinsWait = MGCOINS_WAIT_PAYOUT;
         if (sMgCoinsIndex == gMgCoinsInPlay - 1) {
             sMgCoinsLaunchPending = 0;
             gMgCoinsStatus = 1;
@@ -370,7 +380,7 @@ void MgCoins_StepLaunchQuick(void) {
 
 /* Start MgCoins_StepLose over every sprite in play. */
 void MgCoins_StartLose(void) {
-    gMgCoinsStatus = 2;
+    gMgCoinsStatus = MGCOINS_STATUS_LOSE;
     sMgCoinsWait = 0;
     sMgCoinsToStep = gMgCoinsInPlay;
     if (gMgCoinsShowDelta != 0) {
@@ -384,7 +394,7 @@ void MgCoins_StartLose(void) {
 /* Start MgCoins_StepSpend over x sprites. */
 void MgCoins_StartSpend(int x) {
     int cond = gMgCoinsShowDelta;
-    gMgCoinsStatus = 2;
+    gMgCoinsStatus = MGCOINS_STATUS_LOSE;
     sMgCoinsWait = 0;
     sMgCoinsToStep = x;
     if (cond != 0) {
@@ -398,7 +408,7 @@ void MgCoins_StartSpend(int x) {
 /* Start MgCoins_StepLoseOneMore with one more sprite still to step
    (sMgCoinsToStep + 1; 1 after a finished run). */
 void MgCoins_StartLoseOneMore(void) {
-    gMgCoinsStatus = 2;
+    gMgCoinsStatus = MGCOINS_STATUS_LOSE;
     sMgCoinsWait = 0;
     sMgCoinsToStep = sMgCoinsToStep + 1;
     sMgCoinsSoundPending = 1;
@@ -407,8 +417,8 @@ void MgCoins_StartLoseOneMore(void) {
 
 /* Start MgCoins_StepRefund over every sprite in play, after 0x1e frames. */
 void MgCoins_StartRefund(void) {
-    gMgCoinsStatus = 4;
-    sMgCoinsWait = 0x1e;
+    gMgCoinsStatus = MGCOINS_STATUS_REFUND;
+    sMgCoinsWait = MGCOINS_WAIT_REFUND;
     sMgCoinsToStep = gMgCoinsInPlay;
     sMgCoinsStep = MgCoins_StepRefund;
 }
@@ -432,12 +442,12 @@ void MgCoins_StepLose(void) {
         sMgCoinsLastLost = sMgCoinsIndex;
         ApproachLinear(sMgCoinsIndex, 0, 1);
         if (ApproachLinear(sMgCoinsToStep, 0, 1) == 0)
-            sMgCoinsWait = 0x10;
+            sMgCoinsWait = MGCOINS_WAIT_SHORT;
         return;
     }
     if (sMgCoins[sMgCoinsLastLost].mVisible != 0)
         return;
-    sMgCoinsWait = 0x3c;
+    sMgCoinsWait = MGCOINS_WAIT_ONE_SECOND;
     sMgCoinsStep = MgCoins_StepHoldThenFinish;
 }
 
@@ -458,12 +468,12 @@ void MgCoins_StepLoseOneMore(void) {
         sMgCoinsLastLostAlt = sMgCoinsIndex;
         ApproachLinear(sMgCoinsIndex, 0, 1);
         if (ApproachLinear(sMgCoinsToStep, 0, 1) == 0)
-            sMgCoinsWait = 0x10;
+            sMgCoinsWait = MGCOINS_WAIT_SHORT;
         return;
     }
     if (sMgCoins[sMgCoinsLastLostAlt].mVisible != 0)
         return;
-    sMgCoinsWait = 0x3c;
+    sMgCoinsWait = MGCOINS_WAIT_ONE_SECOND;
     sMgCoinsStep = MgCoins_StepHoldThenFinish;
 }
 
@@ -493,15 +503,15 @@ void MgCoins_StepSpend(void) {
         }
         sMgCoins[sMgCoinsIndex].Spend();
         sMgCoinsLastSpent = sMgCoinsIndex;
-        if (ApproachLinear(sMgCoinsIndex, 0x14, 1) != 0)
+        if (ApproachLinear(sMgCoinsIndex, MGCOINS_POOL, 1) != 0)
             sMgCoinsIndex = 0;
         if (ApproachLinear(sMgCoinsToStep, 0, 1) == 0)
-            sMgCoinsWait = 0x10;
+            sMgCoinsWait = MGCOINS_WAIT_SHORT;
         return;
     }
     if (sMgCoins[sMgCoinsLastSpent].mVisible != 0)
         return;
-    sMgCoinsWait = 0x3c;
+    sMgCoinsWait = MGCOINS_WAIT_ONE_SECOND;
     sMgCoinsStep = MgCoins_StepSpendHold;
 }
 
@@ -539,14 +549,14 @@ void MgCoins_StartPayout(int count) {
     int i;
     int cond;
     Sprite* it = sMgCoins;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < MGCOINS_POOL; i++) {
         it->Hide();
         it++;
     }
     cond = gMgCoinsShowDelta;
     sMgCoinsPayoutLeft = count;
     sMgCoinsWait = 0;
-    gMgCoinsStatus = 3;
+    gMgCoinsStatus = MGCOINS_STATUS_PAYOUT;
     if (cond != 0) {
         sMgCoinsDelta = count;
         sMgCoinsDeltaShown = 1;
@@ -567,8 +577,8 @@ void MgCoins_StepPayoutLayout(void) {
         return;
     step = 8;
     n = sMgCoinsPayoutLeft;
-    if (n > 0x14) limit = 0x14; else limit = n;
-    if (n > 0x14) step >>= 1;
+    if (n > MGCOINS_POOL) limit = MGCOINS_POOL; else limit = n;
+    if (n > MGCOINS_POOL) step >>= 1;
     idx = 0;
     if (limit > 0) {
         e = sMgCoins;
@@ -610,7 +620,7 @@ void MgCoins_StepPayoutNext(void) {
     Vector2 sp;
 
     e = sMgCoins;
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < MGCOINS_POOL; i++) {
         if (e->mVisible != 0)
             return;
         e++;
@@ -656,7 +666,7 @@ void MgCoins_StepPayoutNext(void) {
         sMgCoinsWait = 0;
         return;
     }
-    sMgCoinsWait = 0x3c;
+    sMgCoinsWait = MGCOINS_WAIT_ONE_SECOND;
     sMgCoinsStep = MgCoins_StepPayoutFinish;
 }
 
@@ -729,7 +739,7 @@ void Sprite::Launch(Vector2 *in) {
     mTarget.x = in->x;
     mTarget.y = in->y;
     loc0.SetDiff(&mTarget, &mPos);
-    loc2.SetScaled(&loc0, 0x100);
+    loc2.SetScaled(&loc0, FX32_CONST(0.0625));
     mStep.x = loc2.x;
     mStep.y = loc2.y;
     {
@@ -754,7 +764,7 @@ void Sprite::SendOff() {
     Vector2 b;
     mTarget.x = FX32_CONST(128);
     a.SetDiff(&mTarget, &mPos);
-    b.SetScaled(&a, 0xc0);
+    b.SetScaled(&a, FX32_CONST(0.046875));
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -811,7 +821,7 @@ void Sprite::Spend() {
     mTarget.x = FX32_CONST(128);
     mTarget.y = ((-Mg_GetTopScreenYOffset()) - 0x10) << 12;
     a.SetDiff(&mTarget, &mPos);
-    b.SetScaled(&a, 0xc0);
+    b.SetScaled(&a, FX32_CONST(0.046875));
     mStep.x = b.x;
     mStep.y = b.y;
     {
@@ -861,7 +871,7 @@ void Sprite::Return() {
     mTarget.x = FX32_CONST(12);
     mTarget.y = FX32_CONST(12);
     v1.SetDiff(&mTarget, &mPos);
-    v2.SetScaled(&v1, 0xc0);
+    v2.SetScaled(&v1, FX32_CONST(0.046875));
     mStep.x = v2.x;
     mStep.y = v2.y;
     a = mStep.x;
@@ -902,7 +912,7 @@ void Sprite::PlacePayout(Vector2 *in) {
     mTarget.x = FX32_CONST(12);
     mTarget.y = FX32_CONST(12);
     a.SetDiff(&mTarget, &mPos);
-    b.SetScaled(&a, 0x100);
+    b.SetScaled(&a, FX32_CONST(0.0625));
     mStep.x = b.x;
     mStep.y = b.y;
     {

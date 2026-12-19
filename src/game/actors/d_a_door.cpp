@@ -154,6 +154,27 @@ enum DoorSaveFlag {
    spawns beside the player. */
 enum { ACTOR_OBJ_KEY = 0x11a };
 
+#define DOOR_POS_SHIFT 3
+#define DOOR_CHAR_ROOM_FRAMES 64
+#define DOOR_VOLUME_RESTORE_FRAME 10 /* mTimer value at which the music volume comes back */
+#define DOOR_DEBUT_FRAMES 120
+#define DOOR_INTRO_BEFORE_END 0x28 /* the character intro starts this many frames before the animation ends */
+#define DOOR_KEY_VOICE_BEFORE_END 0x1c
+#define DOOR_END_BEFORE_END 0x18
+#define DOOR_KEY_COLLECT_ANIM 2 /* SetCollectAnim's argument for the key beside the player */
+#define DOOR_KUPPA_MSG 0x87 /* StartKuppaMsgBgm's argument */
+#define DOOR_MSG_ARG 2 /* ShowMessage's last argument */
+#define DOOR_RABBIT_KEY_INDEX 6 /* the door whose message depends on the glowing rabbits */
+#define DOOR_STAR_KEY_INDEX 5
+#define DOOR_MSG_RABBITS_FOUND 0x28
+#define DOOR_MSG_RABBITS_MISSING 0x23
+#define DOOR_MSG_NEED_KEY 0x17
+#define DOOR_ANY_KEY_BITS 0xbe /* flags1 bits 1 to 5 and 7: DOOR_SAVE_HAVE_KEY << key index */
+#define DOOR_LAST_PLAIN_KEY_MODEL 0xb /* with DOOR_FIRST_KEY_MODEL, the variants checked against the key bits */
+#define DOOR_KEY_MODEL_BIAS 7 /* UnloadKeyModels takes the variant minus this */
+#define DOOR_KEY_IDX_BIAS 8 /* mKeyModelIdx is the variant minus this */
+#define DOOR_KEY_MODEL_SKIPPED 0xc /* the variant whose mKeyModelIdx is reset to 0 */
+
 /* One state: the 16-byte {enter, execute} pointer-to-member pair
    sCharIntroState .. sWaitState are built from. The player is
    handed over as an int. */
@@ -301,7 +322,7 @@ int daDoor_c::St_CharIntro_Main(int p) {
         if (param1 != DOOR_LAST_KEY_MODEL) {
             SaveData::SetCharacterIntro(mKeyModelIdx - 1);
         } else {
-            Sound::ChangeMusicVolume(0x7f, FX32_CONST(12.7));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(12.7));
         }
         SetState(&sStayClosedState, p);
     }
@@ -345,18 +366,18 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
             if (param1 != DOOR_LAST_KEY_MODEL) {
                 unsigned int ch = sKeyModelCharacters[mKeyModelIdx - 1];
                 if (ch == gSaveBlock.file.mCharacter)
-                    ch = 3;
+                    ch = SAVE_CHAR_YOSHI;
                 pl->SetRealCharacter(ch);
                 if (gDoorCharacterIntroActive != 0) {
                     pl->mHasNoCap = 1;
                     Sound_PlayBank3_2D(NCS_SE_SCT_ENTER_CHARROOM);
-                    mTimer = 64;
+                    mTimer = DOOR_CHAR_ROOM_FRAMES;
                     Sound::ChangeMusicVolume(0, FX32_CONST(25.4)); /* 25.4 as fx32 */
                 } else {
                     Sound_PlayBank3_2D(NCS_SE_SCT_ENTER_CHARROOM_1);
                 }
             } else {
-                mTimer = 64;
+                mTimer = DOOR_CHAR_ROOM_FRAMES;
                 if (gDoorCharacterIntroActive != 0)
                     Sound_PlayBank2_2D(NCS_SE_SYS_EMPTY_ROOM);
                 else
@@ -375,8 +396,8 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                 mTimer += 1;
             }
         } else {
-            if (gDoorCharacterIntroActive == 0 && mTimer == 10 && param1 == DOOR_LAST_KEY_MODEL) {
-                Sound::ChangeMusicVolume(0x7f, FX32_CONST(12.7));
+            if (gDoorCharacterIntroActive == 0 && mTimer == DOOR_VOLUME_RESTORE_FRAME && param1 == DOOR_LAST_KEY_MODEL) {
+                Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(12.7));
             }
         }
     }
@@ -413,7 +434,7 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
     mModel.Advance();
     if (gDoorCharacterIntroActive != 0) {
         int f = mModel.currFrame;
-        if ((unsigned)(f << 4) >> 16 > (u16)(mModel.GetFrameCount() - 0x28))
+        if ((unsigned)(f << 4) >> 16 > (u16)(mModel.GetFrameCount() - DOOR_INTRO_BEFORE_END))
             UpdateCharIntro(player);
     }
 
@@ -435,16 +456,16 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
         }
         PlayBank3SoundAtPosition(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END, &mCamSpacePos);
     } else if (mKeyModelIdx != 0) {
-        if (mModel.WillHitFrame((u16)(mModel.GetFrameCount() - 0x1c)) != 0) {
+        if (mModel.WillHitFrame((u16)(mModel.GetFrameCount() - DOOR_KEY_VOICE_BEFORE_END)) != 0) {
             gCamera->mFlags &= ~DOOR_CAMERA_FLAGS;
             if (param1 != DOOR_LAST_KEY_MODEL) {
-                Sound::PlayCharVoice(gSaveBlock.file.mCharacter, 0x21, mCamSpacePos);
+                Sound::PlayCharVoice(gSaveBlock.file.mCharacter, NCS_SE_VO_AFTER_CHG, mCamSpacePos);
             } else if (gDoorCharacterIntroActive == 0) {
                 player->PlayMammaMiaSound();
             }
         }
     } else {
-        if (mModel.WillHitFrame((u16)(mModel.GetFrameCount() - 0x18)) != 0) {
+        if (mModel.WillHitFrame((u16)(mModel.GetFrameCount() - DOOR_END_BEFORE_END)) != 0) {
             if (gNextSublevel >= 0)
                 mModel.speed = 0;
             gCamera->GoBehindPlayer(gLocalPlayerId);
@@ -460,7 +481,7 @@ int daDoor_c::St_OpenClose_Main(daPly_c *player) {
    Was a C source. */
 int daDoor_c::St_OpenClose_InitNearEnd() {
     int n = mModel.GetFrameCount();
-    int f = ((unsigned short)(n - 0x18)) << 12;
+    int f = ((unsigned short)(n - DOOR_END_BEFORE_END)) << 12;
     mModel.currFrame = f;
     mTimer = 0;
     return 1;
@@ -518,13 +539,13 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     p->OpenBigDoor();
 
     /* 75 units forward and 110 to the side, or 110 the other way. */
-    static Vector3 sFrontOff(0x4b000, 0, FX32_CONST(110));
-    static Vector3 sBackOff(0x4b000, 0, -FX32_CONST(110));
+    static Vector3 sFrontOff(FX32_CONST(75), 0, FX32_CONST(110));
+    static Vector3 sBackOff(FX32_CONST(75), 0, -FX32_CONST(110));
 
     PlacePlayer(p, &sFrontOff, &sBackOff);
 
     /* Key sits 76 units back and 109 to the side of the player. */
-    static Vector3 sKeyOff(-0x4c000, 0, FX32_CONST(109));
+    static Vector3 sKeyOff(-FX32_CONST(76), 0, FX32_CONST(109));
 
     e = &gDoorVariantTable[param1];
 
@@ -533,7 +554,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     {
         void *actor = dActor_c::Spawn(ACTOR_OBJ_KEY, e->keyIndex, pos, &p->mAngle, p->mAreaId, -1);
         if (actor != 0) {
-            ((daObjKey_c *)actor)->SetCollectAnim(2);
+            ((daObjKey_c *)actor)->SetCollectAnim(DOOR_KEY_COLLECT_ANIM);
         }
     }
 
@@ -589,7 +610,7 @@ int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
    shared countdown at 0x87 (135). Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Init() {
     PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
-    daDoor_c::StartKuppaMsgBgm(0x87);
+    daDoor_c::StartKuppaMsgBgm(DOOR_KUPPA_MSG);
     return 1;
 }
 
@@ -625,7 +646,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                 if (NumStars() < entry->starsNeeded) {
                     if (daDoor_c::IsKuppaMsgBgmOver() == 0)
                         return 1;
-                    if (b->ShowMessage(*this, entry->msg, &mSpeed, 0, 2) != 0) {
+                    if (b->ShowMessage(*this, entry->msg, &mSpeed, 0, DOOR_MSG_ARG) != 0) {
                         SetState(&sTalkingToPlayerState, (int)b);
                         return 1;
                     }
@@ -644,22 +665,22 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                             return 1;
                         {
                             int msg;
-                            if (entry->keyIndex == 6) {
-                                msg = SaveData::NumGlowingRabbitsFound() ? 0x28 : 0x23;
+                            if (entry->keyIndex == DOOR_RABBIT_KEY_INDEX) {
+                                msg = SaveData::NumGlowingRabbitsFound() ? DOOR_MSG_RABBITS_FOUND : DOOR_MSG_RABBITS_MISSING;
                             } else {
                                 int idx2 = param1;
                                 int sel = 1;
                                 int inRange =
-                                    (unsigned)idx2 >= DOOR_FIRST_KEY_MODEL && (unsigned)idx2 <= 0xb;
+                                    (unsigned)idx2 >= DOOR_FIRST_KEY_MODEL && (unsigned)idx2 <= DOOR_LAST_PLAIN_KEY_MODEL;
                                 if (!inRange) {
-                                    if (!(gSaveBlock.file.flags1 & 0xbe))
+                                    if (!(gSaveBlock.file.flags1 & DOOR_ANY_KEY_BITS))
                                         sel = 0;
                                 }
-                                msg = sel ? entry->msg : 0x17;
+                                msg = sel ? entry->msg : DOOR_MSG_NEED_KEY;
                             }
-                            if (b->ShowMessage(*this, (short)msg, &mSpeed, 0, 2) != 0) {
+                            if (b->ShowMessage(*this, (short)msg, &mSpeed, 0, DOOR_MSG_ARG) != 0) {
                                 SetState(&sTalkingToPlayerState, (int)b);
-                                if (entry->keyIndex == 5)
+                                if (entry->keyIndex == DOOR_STAR_KEY_INDEX)
                                     gSaveBlock.file.flags2 |= FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
                                 return 1;
                             }
@@ -682,7 +703,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
    0x7f000 (127.0 as fx32) and the sub-channel volume gSubVolume is
    zero. Was a C source. */
 int daDoor_c::IsKuppaMsgBgmOver() {
-    return *sKuppaMsgBgmCountdown == 0 && gMusicVolume == 0x7f000 && gSubVolume == 0;
+    return *sKuppaMsgBgmCountdown == 0 && gMusicVolume == (SOUND_VOLUME_MAX << 12) && gSubVolume == 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -694,7 +715,7 @@ int daDoor_c::FadeOutKuppaMsgBgm() {
     int r = daDoor_c::UpdateKuppaMsgBgm();
     if (r == 0)
         return 0;
-    return Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x7f, 0, 0x7222, 0);
+    return Sound::PlaySub(NCS_BGM_KUPPAMSG, SOUND_VOLUME_MAX, 0, FX32_CONST(7.1333), 0);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -706,7 +727,7 @@ int daDoor_c::FadeOutKuppaMsgBgm() {
 int daDoor_c::UpdateKuppaMsgBgm() {
     int r = DecIfAbove0_Short(sKuppaMsgBgmCountdown);
     if (r) {
-        Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x14, 0x7f, FX32_CONST(21.4), 0);
+        Sound::PlaySub(NCS_BGM_KUPPAMSG, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
     }
     return sKuppaMsgBgmCountdown[0] == 0;
 }
@@ -732,11 +753,11 @@ int daDoor_c::UpdateCharIntro(daPly_c *player) {
     if (param1 != DOOR_LAST_KEY_MODEL) {
         if (mTimer == 0) {
             if ((player)->TryStartCharacterIntro() != 0) {
-                Sound::PlaySub(NCS_BGM_DEBUT, 0, 0x7f, FX32_CONST(21.4), 0);
-                mTimer = 120;
+                Sound::PlaySub(NCS_BGM_DEBUT, 0, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                mTimer = DOOR_DEBUT_FRAMES;
             }
         } else if (DecIfAbove0_Byte(&mTimer) == 0) {
-            Sound::PlaySub(NCS_BGM_DEBUT, 0x7f, 0, 0x7222, 0);
+            Sound::PlaySub(NCS_BGM_DEBUT, SOUND_VOLUME_MAX, 0, FX32_CONST(7.1333), 0);
             mTimer += 1;
             return 0;
         }
@@ -757,7 +778,7 @@ int daDoor_c::UpdateCharIntro(daPly_c *player) {
 void daDoor_c::PlacePlayer(daPly_c *pl, Vector3 *a, Vector3 *b) {
     Vector3 *v;
     if (mScale.z > 0) {
-        pl->mAngle.y = mAngle.y + 0x8000;
+        pl->mAngle.y = mAngle.y + DEG(180);
         v = a;
     } else {
         pl->mAngle.y = mAngle.y;
@@ -803,13 +824,13 @@ static inline int Abs(int v) {
    it otherwise. Was a C source. */
 int daDoor_c::IsInFrontOfPlayer(daPly_c *r1) {
     int a;
-    if (Abs(mScale.x) <= 0x4b000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x6e000) {
+    if (Abs(mScale.x) <= FX32_CONST(75) && Abs(mScale.y) <= FX32_CONST(50) && Abs(mScale.z) <= FX32_CONST(110)) {
         if (mScale.z < 0)
             a = mAngle.y;
         else
-            a = mAngle.y + 0x8000;
+            a = mAngle.y + DEG(180);
         a = (short)a;
-        if (AngleDiff(a, r1->mAngle.y) < 0x2000)
+        if (AngleDiff(a, r1->mAngle.y) < DEG(45))
             return 1;
     }
     return 0;
@@ -858,7 +879,7 @@ s32 daDoor_c::CleanupResources() {
     if (mKeyFile != 0) {
         unsigned int v = param1;
         if (v >= DOOR_FIRST_KEY_MODEL && v <= DOOR_LAST_KEY_MODEL)
-            UnloadKeyModels(v - 7);
+            UnloadKeyModels(v - DOOR_KEY_MODEL_BIAS);
         mKeyFile->Release();
     }
     return 1;
@@ -961,7 +982,7 @@ s32 daDoor_c::InitResources() {
     param1 = GetParam1() >> 0x10;
 
     /* 75 units along the door's facing. */
-    static Vector3 sDoorOff(0x4b000, 0, 0);
+    static Vector3 sDoorOff(FX32_CONST(75), 0, 0);
 
     Vec3_RotateYAndTranslate(&mPos, &mPos, mAngle.y, &sDoorOff);
 
@@ -979,10 +1000,10 @@ s32 daDoor_c::InitResources() {
         } else if (e->keyIndex >= 0) {
             unsigned int t = param1;
             if (t >= DOOR_FIRST_KEY_MODEL && t <= DOOR_LAST_KEY_MODEL) {
-                mKeyModelIdx = (t - 8);
+                mKeyModelIdx = (t - DOOR_KEY_IDX_BIAS);
                 LoadKeyModels(mKeyModelIdx + 1);
                 mKeyFile = gKeyModelFiles[mKeyModelIdx + 1];
-                if (param1 == 0xc)
+                if (param1 == DOOR_KEY_MODEL_SKIPPED)
                     mKeyModelIdx = 0;
             } else {
                 mKeyFile = &gKoopaKeyModelFile;
@@ -997,7 +1018,7 @@ s32 daDoor_c::InitResources() {
     mModel.SetAnim((BCA_File *)an, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     /* The model matrix takes the position >> 3. */
-    Vec3_Asr(&scaledPos, &mPos, 3);
+    Vec3_Asr(&scaledPos, &mPos, DOOR_POS_SHIFT);
     MtxStack::transS(scaledPos.x, scaledPos.y, scaledPos.z);
     MtxStack::YrotM(mAngle.y);
     mModel.mat4x3 = gScratchMtx;
@@ -1025,7 +1046,7 @@ s32 daDoor_c::InitResources() {
     }
     CalculateRelativePlayerPos();
 
-    if (Abs(mScale.x) <= 0x4b000 && Abs(mScale.y) <= 0x32000 && Abs(mScale.z) <= 0x1f4000)
+    if (Abs(mScale.x) <= FX32_CONST(75) && Abs(mScale.y) <= FX32_CONST(50) && Abs(mScale.z) <= FX32_CONST(500))
         SetState(&sOpenCloseNearEndState, r4);
     else
         SetState(&sStayClosedState, r4);

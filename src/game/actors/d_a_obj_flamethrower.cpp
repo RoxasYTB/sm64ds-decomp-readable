@@ -217,7 +217,7 @@ int daObjFlamethrower_c::Behavior() {
                 }
                 if (gCurrentSublevel == kBigBoosHaunt) {
                     s16 wave = FX_SinIdx(((u16)(s16)(i * 0x1000)) >> 4);
-                    mFlamePositions[i].y = mPos.y + FX_MUL(wave, -0xaa000);
+                    mFlamePositions[i].y = mPos.y + FX_MUL(wave, -FX32_CONST(170));
                 }
                 mColliders[i].pos = mFlamePositions[i];
             }

@@ -29,6 +29,10 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES 90
+#define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT 45
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjHeart_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -87,15 +91,15 @@ s32 daObjHeart_c::Behavior() {
                     Sound::PlayBank3(NCS_SE_SCT_HEART_TOUCH, mCamSpacePos);
                 }
             }
-            mHealTimer = 90;
+            mHealTimer = OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES;
         }
     } else {
         mWasTouched = 0;
     }
 
-    if (mHealTimer > 45)
+    if (mHealTimer > OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT)
         spin = 0x8000;
-    ApproachAsymptoticMinStep(&mAnimSpeed, spin, 0x400, FX32_CONST(2), 0x80);
+    ApproachAsymptoticMinStep(&mAnimSpeed, spin, FX32_CONST(0.25), FX32_CONST(2), FX32_CONST(0.03125));
     mAnmModel.speed = mAnimSpeed;
     mAnmModel.Advance();
     mdCcAc_c.Clear();
@@ -107,7 +111,7 @@ s32 daObjHeart_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_CONST(1.0);
     UpdateModelMatrix();
     return 1;
 }

@@ -60,6 +60,29 @@ enum dScMgCoin_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+#define COIN_COLS             8 /* coin blocks per row; a row is 8 x 32 = 256 px wide */
+#define COIN_NUM_ROWS_EMPTY   3 /* rows that get their own pair of kept-empty blocks */
+#define COIN_NUM_HOP_SIDES    2
+#define COIN_CENTER_X         0x80
+#define COIN_PAN_RANGE        0x3c /* stereo pan is limited to +/- this */
+#define COIN_ALL_TRACKS       0xffff /* PlaySoundWithTrackPan track mask */
+#define COIN_SPARKLE_SPEED    0x2000
+#define COIN_SPARKLE_FRAMES   0x18
+#define COIN_COUNT_IN_FRAMES  128
+#define COIN_HIT_DELAY        64
+#define COIN_END_DELAY        192
+#define COIN_RESULT_DELAY     112
+#define COIN_PERFECT_BANNER_AT 32 /* mCountdown value at which the perfect banner is shown */
+#define COIN_BANNER_X         0x80
+#define COIN_BLINK_X          0xe0
+#define COIN_BLINK_Y          0xa0
+#define COIN_BG3_CHAR_OFFSET  0x4000
+#define COIN_BG_PLTT_OFFSET   0x1e0
+#define COIN_BG_PLTT_BYTES    0x20
+#define COIN_SCREEN_BYTES     0x800 /* one 32x32 BG screen */
+#define COIN_OBJ_PLTT_BYTES   0x100
+#define COIN_TOP_SCREEN_Y_OFFSET 0x20
+
 /* Indices into sCoinBagStateTable, named after the state each row runs. */
 #define BAG_IDLE        0
 #define BAG_RISE        1
@@ -340,9 +363,9 @@ void dScMgCoin_c::Bag_Draw() {
         u8 idx_l = mBouncer[0].sprite;
 
         mtx.m00 = FX_MUL(FX_SinCosTable_[i + 1], 0x1000);
-        mtx.m01 = FX_MUL(FX_SinCosTable_[i], 0x1000);
-        mtx.m10 = -FX_MUL(FX_SinCosTable_[i], 0x1000);
-        mtx.m11 = FX_MUL(FX_SinCosTable_[i + 1], 0x1000);
+        mtx.m01 = FX_MUL(FX_SinCosTable_[i], FX32_CONST(1));
+        mtx.m10 = -FX_MUL(FX_SinCosTable_[i], FX32_CONST(1));
+        mtx.m11 = FX_MUL(FX_SinCosTable_[i + 1], FX32_CONST(1));
         Mg_RenderSpriteBothPalMtx(sCoinBagSprites[idx_l], xr >> 12, yr >> 12, -1, &mtx);
     }
 }
@@ -571,12 +594,12 @@ void dScMgCoin_c::Caption_Reset() {
 void dScMgCoin_c::DrawResultPrompt() {
     if (mPhase != kResultPhase)
         return;
-    if (mCountdown > 128)
+    if (mCountdown > COIN_COUNT_IN_FRAMES)
         return;
     if (mCountdown == 0)
         return;
 
-    DrawBlinkSprite(0xe0, 0xa0);
+    DrawBlinkSprite(COIN_BLINK_X, COIN_BLINK_Y);
 }
 
 void dScMgCoin_c::DrawResultNumbers() {
@@ -654,10 +677,10 @@ void dScMgCoin_c::Sparkle_Burst(int coinIndex) {
             mSparkles[i].x = mCoins[coinIndex].x + (sCoinSparkleSpawnOffsets[i * 2] << 12);
             mSparkles[i].y = mCoins[coinIndex].y + (sCoinSparkleSpawnOffsets[i * 2 + 1] << 12);
             {
-                mSparkles[i].vx = FX_MUL(FX_CosIdx(sCoinSparkleAngles[i] >> 4), 0x2000);
-                mSparkles[i].vy = FX_MUL(FX_SinIdx(sCoinSparkleAngles[i] >> 4), 0x2000);
+                mSparkles[i].vx = FX_MUL(FX_CosIdx(sCoinSparkleAngles[i] >> 4), COIN_SPARKLE_SPEED);
+                mSparkles[i].vy = FX_MUL(FX_SinIdx(sCoinSparkleAngles[i] >> 4), COIN_SPARKLE_SPEED);
             }
-            mSparkles[i].life = 0x18;
+            mSparkles[i].life = COIN_SPARKLE_FRAMES;
         }
     }
 }
@@ -802,14 +825,14 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
     Sparkle_Burst(idx);
     mCoins[idx].visible = 0;
     mPhase = PHASE_SETTLE;
-    mCountdown = 64;
+    mCountdown = COIN_HIT_DELAY;
 
-    pan = ((mCoins[idx].x >> 12) - 0x80) >> 1;
-    if (pan >= 0x3c)
-        pan = 0x3c;
-    if (pan <= -0x3c)
-        pan = -0x3c;
-    PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_BLOCK, 0xffff, pan);
+    pan = ((mCoins[idx].x >> 12) - COIN_CENTER_X) >> 1;
+    if (pan >= COIN_PAN_RANGE)
+        pan = COIN_PAN_RANGE;
+    if (pan <= -COIN_PAN_RANGE)
+        pan = -COIN_PAN_RANGE;
+    PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_BLOCK, COIN_ALL_TRACKS, pan);
     Sound::PlayBank2_2D(NCS_SE_MGT_COIN_WARIO_VO_1);
 
     mCoins[idx].state = COIN_STATE_SETTLED;
@@ -838,12 +861,12 @@ void dScMgCoin_c::LayOutCoins() {
     int row;
     int i;
 
-    for (k = 0; k < 3; k++) {
-        a[k] = MG_RAND(8);
+    for (k = 0; k < COIN_NUM_ROWS_EMPTY; k++) {
+        a[k] = MG_RAND(COIN_COLS);
     }
 
-    for (k = 0; k < 3; k++) {
-        b[k] = (a[k] + MG_RAND(6) + 1) & 7;
+    for (k = 0; k < COIN_NUM_ROWS_EMPTY; k++) {
+        b[k] = (a[k] + MG_RAND(6) + 1) & (COIN_COLS - 1);
     }
 
     row = 0;
@@ -854,7 +877,7 @@ void dScMgCoin_c::LayOutCoins() {
         col++;
         mCoins[i].placed = 1;
         mCoins[i].visible = 1;
-        if (col >= 8) {
+        if (col >= COIN_COLS) {
             col = 0;
             row++;
         }
@@ -862,10 +885,10 @@ void dScMgCoin_c::LayOutCoins() {
 
     mCoins[a[0]].keepEmpty = 1;
     mCoins[b[0]].keepEmpty = 1;
-    mCoins[a[1] + 8].keepEmpty = 1;
-    mCoins[b[1] + 8].keepEmpty = 1;
-    mCoins[a[2] + 0x10].keepEmpty = 1;
-    mCoins[b[2] + 0x10].keepEmpty = 1;
+    mCoins[a[1] + COIN_COLS].keepEmpty = 1;
+    mCoins[b[1] + COIN_COLS].keepEmpty = 1;
+    mCoins[a[2] + 2 * COIN_COLS].keepEmpty = 1;
+    mCoins[b[2] + 2 * COIN_COLS].keepEmpty = 1;
 }
 
 /* Finds the first resting block (state 4) that belongs to coin id, kicks it
@@ -879,12 +902,12 @@ void dScMgCoin_c::KickBlockUnderCoin(int id) {
             mBlocks[i].state = BLOCK_FALL_IN;
             mBlocks[i].vy = -FX32_CONST(4.5);
             mBlocks[i].delay = 0;
-            int pan = ((mCoins[id].x >> 12) - 0x80) >> 1;
-            if (pan >= 0x3c)
-                pan = 0x3c;
-            if (pan <= -0x3c)
-                pan = -0x3c;
-            PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_PUNCH, 0xffff, pan);
+            int pan = ((mCoins[id].x >> 12) - COIN_CENTER_X) >> 1;
+            if (pan >= COIN_PAN_RANGE)
+                pan = COIN_PAN_RANGE;
+            if (pan <= -COIN_PAN_RANGE)
+                pan = -COIN_PAN_RANGE;
+            PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_PUNCH, COIN_ALL_TRACKS, pan);
             return;
         }
     }
@@ -926,15 +949,15 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
 
     oldVy = mBlocks[i].vy;
     mBlocks[i].y += oldVy;
-    mBlocks[i].vy += 0x600;
+    mBlocks[i].vy += FX32_CONST(0.375);
 
     if (oldVy <= 0 && mBlocks[i].vy >= 0) {
-        int v = ((mBlocks[i].x >> 12) - 0x80) >> 1;
-        if (v >= 0x3c)
-            v = 0x3c;
-        if (v <= -0x3c)
-            v = -0x3c;
-        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_COIN, 0xffff, v);
+        int v = ((mBlocks[i].x >> 12) - COIN_CENTER_X) >> 1;
+        if (v >= COIN_PAN_RANGE)
+            v = COIN_PAN_RANGE;
+        if (v <= -COIN_PAN_RANGE)
+            v = -COIN_PAN_RANGE;
+        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_COIN, COIN_ALL_TRACKS, v);
     }
 
     {
@@ -968,7 +991,7 @@ void dScMgCoin_c::Block_StateResting(int) {}
    sCoinBlockDropRowY, takes the coin's x and rests (state 4). */
 void dScMgCoin_c::Block_StateDropOnCoin(int index) {
     mBlocks[index].y += mBlocks[index].vy;
-    mBlocks[index].vy += 0x400;
+    mBlocks[index].vy += FX32_CONST(0.25);
     int rowY = sCoinBlockDropRowY[mBlocks[index].row];
     if ((mBlocks[index].y >> 12) <= rowY)
         return;
@@ -993,7 +1016,7 @@ void dScMgCoin_c::Block_StateWander(int i) {
 
     mBlocks[i].x += mBlocks[i].vx;
     mBlocks[i].y += mBlocks[i].vy;
-    mBlocks[i].vy += 0x400;
+    mBlocks[i].vy += FX32_CONST(0.25);
     Block_ClampToWalls(i);
 
     row = mBlocks[i].row;
@@ -1002,10 +1025,10 @@ void dScMgCoin_c::Block_StateWander(int i) {
         mBlocks[i].y = rowY * 0x1000;
         mBlocks[i].vy = 0;
         if (mBlocks[i].vx == 0) {
-            if (MG_RAND(2))
-                mBlocks[i].vx = 0xc00;
+            if (MG_RAND(COIN_NUM_HOP_SIDES))
+                mBlocks[i].vx = FX32_CONST(0.75);
             else
-                mBlocks[i].vx = -0xc00;
+                mBlocks[i].vx = -FX32_CONST(0.75);
         }
     }
     {
@@ -1016,7 +1039,7 @@ void dScMgCoin_c::Block_StateWander(int i) {
 
     first = (row - 3) * 8;
     x = mBlocks[i].x >> 12;
-    for (j = 0; j < 8; j++) {
+    for (j = 0; j < COIN_COLS; j++) {
         int d = (mCoins[first + j].x >> 12) - x;
         int limit = 2;
         if (IsAltVariant() != 0)
@@ -1029,7 +1052,7 @@ void dScMgCoin_c::Block_StateWander(int i) {
             continue;
         mCoins[first + j].value++;
         mBlocks[i].state = BLOCK_DROP_ON_COIN;
-        mBlocks[i].vy = 0x200;
+        mBlocks[i].vy = FX32_CONST(0.125);
         mBlocks[i].coin = first + j;
         return;
     }
@@ -1045,7 +1068,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
 
     mBlocks[i].x += mBlocks[i].vx;
     mBlocks[i].y += mBlocks[i].vy;
-    mBlocks[i].vy += 0x400;
+    mBlocks[i].vy += FX32_CONST(0.25);
     Block_ClampToWalls(i);
 
     hops = mBlocks[i].hops;
@@ -1058,16 +1081,16 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
             return;
 
         mBlocks[i].vx = sCoinBlockHopVX[MG_RAND(3)];
-        mBlocks[i].vy = -0x2e00;
+        mBlocks[i].vy = -FX32_CONST(2.875);
         mBlocks[i].y = (sCoinBlockHopRowY[stage] - sCoinBlockHopRowHeight[stage]) << 12;
         mBlocks[i].hops--;
 
-        pan = ((mBlocks[i].x >> 12) - 0x80) >> 1;
-        if (pan >= 0x3c)
-            pan = 0x3c;
-        if (pan <= -0x3c)
-            pan = -0x3c;
-        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGM_COIN_BOUNCE, 0xffff, pan);
+        pan = ((mBlocks[i].x >> 12) - COIN_CENTER_X) >> 1;
+        if (pan >= COIN_PAN_RANGE)
+            pan = COIN_PAN_RANGE;
+        if (pan <= -COIN_PAN_RANGE)
+            pan = -COIN_PAN_RANGE;
+        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGM_COIN_BOUNCE, COIN_ALL_TRACKS, pan);
 
         if (mBlocks[i].hops == 0)
             mBlocks[i].stage++;
@@ -1076,7 +1099,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
     } else {
         unsigned int r;
         mBlocks[i].hops = 1;
-        r = MG_RAND(8);
+        r = MG_RAND(COIN_COLS);
         if (r == 2 || r == 5)
             mBlocks[i].hops++;
     }
@@ -1148,7 +1171,7 @@ void dScMgCoin_c::SpawnBlocks() {
     int i;
     n = IsAltVariant() != 0 ? 0x10 : 0x28;
     for (i = 0; i < n; i++) {
-        mBlocks[i].x = ((MG_RAND(8) << 5) + 0x10) << 12;
+        mBlocks[i].x = ((MG_RAND(COIN_COLS) << 5) + 0x10) << 12;
         mBlocks[i].y = -FX32_CONST(240);
         mBlocks[i].active = 1;
         mBlocks[i].visible = 1;
@@ -1230,11 +1253,11 @@ void dScMgCoin_c::Phase_StateResult() {
     int touched = 0;
     if (gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0)
         touched = 1;
-    if (touched != 0 && mCountdown <= 128) {
+    if (touched != 0 && mCountdown <= COIN_COUNT_IN_FRAMES) {
         mCountdown = 0;
         Sound::PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
     } else {
-        mCountdown = 128;
+        mCountdown = COIN_COUNT_IN_FRAMES;
     }
     if (mCountdown > 0)
         return;
@@ -1260,7 +1283,7 @@ void dScMgCoin_c::Phase_StateScoreDelay() {
         mCaptionLatch = 0;
         Caption_Trigger();
     }
-    mCountdown = 192;
+    mCountdown = COIN_END_DELAY;
     mPhase = PHASE_RESULT;
 }
 
@@ -1295,10 +1318,10 @@ void dScMgCoin_c::Phase_StateSettle() {
 
     if (mCountdown != 0) {
         mCountdown -= 1;
-        if (mCountdown == 32 && mClearedAll == 0)
+        if (mCountdown == COIN_PERFECT_BANNER_AT && mClearedAll == 0)
             this->Caption_Finish();
-        if (mCountdown == 32 && mClearedAll != 0) {
-            Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x80, -1, -1, MG_BANNER_STYLE_AUTO);
+        if (mCountdown == COIN_PERFECT_BANNER_AT && mClearedAll != 0) {
+            Mg_ShowBanner(MG_BANNER_PERFECT, COIN_BANNER_X, -COIN_BANNER_X, -1, -1, MG_BANNER_STYLE_AUTO);
             Mg_PlayJingle((void *)NCS_BGM_PERFECT);
         }
         if (mCountdown <= 0)
@@ -1307,7 +1330,7 @@ void dScMgCoin_c::Phase_StateSettle() {
     }
     g = gMgScene;
     Mg_SubmitScore(g != 0 ? g->mCredits : 0);
-    mCountdown = 112;
+    mCountdown = COIN_RESULT_DELAY;
     mPhase = PHASE_SCORE_DELAY;
 }
 
@@ -1343,7 +1366,7 @@ void dScMgCoin_c::Phase_StatePlay() {
         }
     }
     mPhase = PHASE_SETTLE;
-    mCountdown = 64;
+    mCountdown = COIN_HIT_DELAY;
     mClearedAll = 1;
     {
         int t;
@@ -1432,21 +1455,21 @@ int dScMgCoin_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
 
     a = LoadFile(ASSET_D_2D_MG_BG_WRECKING_CREW_NCG_BIN);
-    DecompressLZ16(a, (void *)((int)G2_GetBG3CharPtr() + 0x4000));
+    DecompressLZ16(a, (void *)((int)G2_GetBG3CharPtr() + COIN_BG3_CHAR_OFFSET));
     Deallocate(a);
 
     a = LoadFile(ASSET_D_2D_MG_BG_WRECKING_CREW_NCL_BIN);
-    GX_LoadBGPltt(a, 0x1e0, 0x20);
+    GX_LoadBGPltt(a, COIN_BG_PLTT_OFFSET, COIN_BG_PLTT_BYTES);
     Deallocate(a);
 
     a = LoadFile(ASSET_D_2D_MG_BG_WRECKING_CREW_UP_NSC_BIN);
-    GX_LoadBG3Scr(a, 0, 0x800);
+    GX_LoadBG3Scr(a, 0, COIN_SCREEN_BYTES);
     Deallocate(a);
 
     b = LoadFile(ASSET_D_2D_MG_WRECKING_CREW_NCG_BIN);
     a = LoadFile(ASSET_D_2D_MG_WRECKING_CREW_NCL_BIN);
     DecompressLZ16(b, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(a, 0, 0x100);
+    GX_LoadOBJPltt(a, 0, COIN_OBJ_PLTT_BYTES);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(3);
@@ -1454,19 +1477,19 @@ int dScMgCoin_c::InitResources() {
                           GX_BG_CHARBASE_0x10000);
 
     d = LoadFile(ASSET_D_2D_MG_BG_WRECKING_CREW_NCG_BIN);
-    DecompressLZ16(d, ((char *)G2S_GetBG3CharPtr() + 0x4000));
+    DecompressLZ16(d, ((char *)G2S_GetBG3CharPtr() + COIN_BG3_CHAR_OFFSET));
     Deallocate(d);
 
     d = LoadFile(ASSET_D_2D_MG_BG_WRECKING_CREW_NCL_BIN);
-    GXS_LoadBGPltt(d, 0x1e0, 0x20);
+    GXS_LoadBGPltt(d, COIN_BG_PLTT_OFFSET, COIN_BG_PLTT_BYTES);
     Deallocate(d);
 
     d = LoadFile(ASSET_D_2D_MG_BG_WRECKING_CREW_DOWN_NSC_BIN);
-    GXS_LoadBG3Scr(d, 0, 0x800);
+    GXS_LoadBG3Scr(d, 0, COIN_SCREEN_BYTES);
     Deallocate(d);
 
     DecompressLZ16(b, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(a, 0, 0x100);
+    GXS_LoadOBJPltt(a, 0, COIN_OBJ_PLTT_BYTES);
     Deallocate(b);
     Deallocate(a);
 
@@ -1479,7 +1502,7 @@ int dScMgCoin_c::InitResources() {
     this->Bag_Show();
     mWins = 0;
     mUnusedMode = 2;
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(COIN_TOP_SCREEN_Y_OFFSET);
     mPlayerScore = Mg_GetTopRecord();
     mRunDuringFade = 1;
     return 1;

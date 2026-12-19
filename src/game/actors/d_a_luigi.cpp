@@ -32,6 +32,9 @@
 #include "SaveBlock.h"
 #include "math/CalcLib.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define LUIGI_POS_SHIFT 3
+
 #define CurrentPlayer() gPlayers[gLocalPlayerId]
 
 /* Material bits ClearMaterialFlags clears and SetMaterialFlags sets. The reflected
@@ -113,7 +116,7 @@ int daLuigi_c::InitResources() {
 
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gLWaitAnimationFile), ANIM_LOOP, kFxOne, 0);
 
-    Vec3_Asr(&t, &mPos, 3);
+    Vec3_Asr(&t, &mPos, LUIGI_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
 

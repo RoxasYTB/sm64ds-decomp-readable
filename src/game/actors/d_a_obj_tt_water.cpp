@@ -84,7 +84,7 @@ int daObjTtWater_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *mc = dBgW_Kc::LoadFile(gTtObjWaterCollisionFile);
-    mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, sObjTtWaterClps);
+    mMeshCollider.SetFile(mc, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjTtWaterClps);
     mMeshCollider.Enable(this);
     mMinPosY = mPos.y - FX32_CONST(60);
     return Event::GetBit(0xe) == 0;

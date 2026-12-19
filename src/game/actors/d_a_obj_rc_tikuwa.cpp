@@ -35,6 +35,9 @@ enum daObjRc_Tikuwa_c_AssetId { ASSET_RC_TIKUWA_BMD = 0x06af, ASSET_RC_TIKUWA_KC
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_RC_TIKUWA_BEHAVIOR_CLSN_TIMER_FRAMES_LIMIT 15
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjRc_Tikuwa_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -79,7 +82,7 @@ s32 daObjRc_Tikuwa_c::Behavior() {
             mClsnTimer += 1;
             mHadClsn = 0;
         }
-        if (mClsnTimer >= 15)
+        if (mClsnTimer >= OBJ_RC_TIKUWA_BEHAVIOR_CLSN_TIMER_FRAMES_LIMIT)
             mState = TIKUWA_STATE_FALL;
         break;
     case TIKUWA_STATE_FALL:
@@ -123,7 +126,7 @@ s32 daObjRc_Tikuwa_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *kcl = dBgW_Kc::LoadFile(gRcTikuwaCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjRcTikuwaClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjRcTikuwaClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);

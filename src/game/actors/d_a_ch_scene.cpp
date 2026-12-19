@@ -74,12 +74,12 @@ extern "C" SpawnInfo<daChScene_c> g_profile_CH_SCENE = {
 /* -------------------------------------------------------------------------- */
 s32 daChScene_c::InitResources() {
     if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && gCurrentStarId != 1) {
-        if (IsStarCollectedInLevel(8, 1) != 0)
+        if (IsStarCollectedInLevel(SUBLEVEL_KAIZOKU_IRIE, 1) != 0)
             return 0;
     }
 
-    if ((unsigned char)(param1 >> 24) == 0x12) {
-        if (IsStarCollectedInLevel(0x12, 1) != 0) {
+    if ((unsigned char)(param1 >> 24) == SUBLEVEL_WATER_LAND) {
+        if (IsStarCollectedInLevel(SUBLEVEL_WATER_LAND, 1) != 0) {
             mPos.x += FX32_CONST(2050);
         }
     }
@@ -91,8 +91,8 @@ s32 daChScene_c::InitResources() {
         mScale.x = FX32_CONST(16000);
         mScale.y = FX32_CONST(16000);
     } else {
-        mScale.x = (((param1 & 15) + 1) * 0x64000) >> 1;
-        mScale.y = (((param1 >> 4) & 15) + 1) * 0x64000;
+        mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1; /* param1 low nibble: width in steps of 100 units */
+        mScale.y = (((param1 >> 4) & 15) + 1) * FX32_CONST(100); /* param1 second nibble: height in steps of 100 units */
     }
 
     if (mAngle.x == 0) {
@@ -130,7 +130,7 @@ s32 daChScene_c::Behavior() {
             if (gNextSublevel < 0) {
                 LoadDestinationLevel();
                 dScene_c::SetAndStopColorFader();
-                gSceneColorFader.color = 0x7fff;
+                gSceneColorFader.color = GX_RGB(31, 31, 31);
             }
         }
     } else {
@@ -147,21 +147,21 @@ s32 daChScene_c::Behavior() {
                                 dCamera_c *cam;
                                 mAngle.z = 0;
                                 if (out2.y > FX32_CONST(256)) {
-                                    mAngle.z = 2;
+                                    mAngle.z = 2; /* exit band, read by LoadDestinationLevel */
                                 } else if (out2.y > FX32_CONST(96)) {
                                     mAngle.z = 1;
                                 }
                                 cam = gCamera;
                                 if (player->IsInNoControlKind(PLAYER_NOCTRL_ENTER_DOOR)) {
                                     LoadDestinationLevel();
-                                    StartExitFaderWipe(6);
+                                    StartExitFaderWipe(6); /* StartExitFaderWipe's wipe kind: 6 for an entered door, 5 for a warp */
                                     cam->SetFlag_3();
                                 } else {
                                     player->SetNoControlState(PLAYER_NOCTRL_WARP, -1, 0);
                                     if (mAngle.x != 0) {
                                         dActor_c *o;
                                         LoadDestinationLevel();
-                                        StartExitFaderWipe(5);
+                                        StartExitFaderWipe(5); /* wipe kind 5, see above */
                                         cam->SetFlag_3();
                                         o = dActor_c::FindWithActorID(ACTOR_DOKAN, 0);
                                         while (o != 0) {
@@ -178,10 +178,10 @@ s32 daChScene_c::Behavior() {
                                         }
                                     } else {
                                         int t = (signed char)(int)((param1 >> 24));
-                                        if (t == 0x1b || t == 0x12) {
+                                        if (t == SUBLEVEL_CLOCK_TOWER || t == SUBLEVEL_WATER_LAND) {
                                             LoadDestinationLevel();
                                             dScene_c::SetAndStopColorFader();
-                                            gSceneColorFader.color = 0x7fff;
+                                            gSceneColorFader.color = GX_RGB(31, 31, 31);
                                         }
                                         mHorzSpeed = out2.z;
                                         cam->LookAtExit(*this);
@@ -225,8 +225,8 @@ void daChScene_c::LoadDestinationLevel() {
     {
         u32 v = param1;
         u32 hi = v >> 24;
-        u32 mid = (v >> 8) & 0xff;
-        if (mid == 0xff)
+        u32 mid = (v >> 8) & 0xff; /* the byte at bits 8-15 of param1 */
+        if (mid == 0xff /* means -1 */)
             mid = -1;
         LoadLevel((s8)hi, (u8)(v >> 16), -1, 0, (s8)mid);
     }

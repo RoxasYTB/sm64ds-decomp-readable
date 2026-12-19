@@ -56,6 +56,14 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BK_BOTAOSI_ON_HIT_BY_MEGA_CHAR_WOBBLE_TIMER_FRAMES 1600
+#define OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES_LIMIT 800
+#define OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES 1600
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_BK_BOTAOSI_SHADOW_ALPHA 15
+
 /* daObjBk_Botaosi_c::mState values. */
 #define STATE_STAND 0
 #define STATE_WOBBLE 1
@@ -88,7 +96,7 @@ void daObjBk_Botaosi_c::OnHitByMegaChar(daPly_c &player) {
         return;
     player.IncMegaKillCount();
     mState = STATE_FALL;
-    mWobbleTimer = 1600;
+    mWobbleTimer = OBJ_BK_BOTAOSI_ON_HIT_BY_MEGA_CHAR_WOBBLE_TIMER_FRAMES;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -137,12 +145,12 @@ void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
     }
 
     if (mState == STATE_WOBBLE) {
-        if (mWobbleTimer >= 800) {
+        if (mWobbleTimer >= OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES_LIMIT) {
             if (other->mPos.y > mPos.y + FX32_CONST(100))
                 mState++;
         }
     }
-    mWobbleTimer = 1600;
+    mWobbleTimer = OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -156,10 +164,10 @@ void daObjBk_Botaosi_c::UpdateShadow() {
     u16 yaw;
     int lean = 0;
     int sine = FX_SinIdx((u16)mAngle.x >> 4);
-    int tilt = FX_MUL(sine, 0x7d0000);
-    yaw = 0x8000;
+    int tilt = FX_MUL(sine, FX32_CONST(2000));
+    yaw = DEG(180);
     if (tilt <= 0) {
-        yaw += 0x8000;
+        yaw += DEG(180);
         tilt = -tilt;
     }
     lean = lean + tilt;
@@ -177,7 +185,7 @@ void daObjBk_Botaosi_c::UpdateShadow() {
     }
     if (mState >= STATE_FALL)
         mShadowMat.t.y = mFrontFloorY >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(200), FX32_CONST(300), lean, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(200), FX32_CONST(300), lean, OBJ_BK_BOTAOSI_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -225,7 +233,7 @@ int daObjBk_Botaosi_c::Behavior() {
         } else {
             mWobbleTimer -= 8;
         }
-        mWobbleAng += 0x400;
+        mWobbleAng += DEG(5.625);
         break;
     }
     case STATE_FALL: {
@@ -233,8 +241,8 @@ int daObjBk_Botaosi_c::Behavior() {
         mFallAngVel += amt >> 16;
         mAngle.x += mFallAngVel;
         if (mKnockDir == -1) {
-            if (mAngle.x < -0x4000) {
-                mAngle.x = -0x4000;
+            if (mAngle.x < -DEG(90)) {
+                mAngle.x = -DEG(90);
                 mFallAngVel = 0;
                 mState++;
 
@@ -252,8 +260,8 @@ int daObjBk_Botaosi_c::Behavior() {
             if (mPos.y > limit) {
                 mPos.y = limit;
             }
-            if (mAngle.x > 0x4000) {
-                mAngle.x = 0x4000;
+            if (mAngle.x > DEG(90)) {
+                mAngle.x = DEG(90);
                 mFallAngVel = 0;
                 mState++;
 
@@ -289,10 +297,10 @@ int daObjBk_Botaosi_c::InitResources() {
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           sObjBkBotaosiClps);
 
-    mAngle.y += 0x8000;
+    mAngle.y += DEG(180);
     a.x = 0;
     a.y = 0;
     a.z = -FX32_CONST(250);

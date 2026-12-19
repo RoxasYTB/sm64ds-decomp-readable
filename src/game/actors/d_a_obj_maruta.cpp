@@ -39,6 +39,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES 10
+#define OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES 14
+#define OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES 120
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -148,7 +153,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
                 }
                 v = mRollAngVel;
                 if (v < 0x110 && v > 0xf0)
-                    mRollAngVel = 0x100;
+                    mRollAngVel = DEG(1.40625);
             }
         }
         if (Vec3_Dist(&mPos, &mRestPos) < FX32_CONST(2))
@@ -157,7 +162,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
         horz = Vec3_HorzAngle(&mPos, &mHitPos);
         AngleDiff(horz, mAngle.y);
         ang = AngleDiff(horz, mAngle.y);
-        if (ang > 0x4000) {
+        if (ang > DEG(90)) {
             mRollAngVel -= 0x10;
         } else {
             mRollAngVel += 0x10;
@@ -179,26 +184,26 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     len = VEC_Mag(&offset);
     ang = Vec3_HorzAngle(&mPos, &mRestPos);
     ang = AngleDiff(ang, mAngle.y);
-    if (ang >= 0x7f00)
-        ang = 0x8000;
-    if (ang <= 0x100)
+    if (ang >= DEG(178.59375))
+        ang = DEG(180);
+    if (ang <= DEG(1.40625))
         ang = 0;
     if (len > *maxDist) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;
     }
-    if (ang == mPathAngDiff || ang == 0x8000) {
+    if (ang == mPathAngDiff || ang == DEG(180)) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;
-        mHitTimer = 10;
+        mHitTimer = OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES;
     }
     mAngle.x += mRollAngVel;
     if ((mAngle.x & 0x1fff) < 0x210 && mRollAngVel != 0) {
         if (mSoundTimer == 0) {
             Sound::PlayBank3(NCS_SE_SCT_LOGROLL, mCamSpacePos);
-            mSoundTimer = 14;
+            mSoundTimer = OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES;
         }
     } else {
         DecIfAbove0_Short(&mSoundTimer);
@@ -223,7 +228,7 @@ int daObjMaruta_c::InitResourcesFrom(ResourceDescriptor *arg) {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*arg->model), 1, -1);
     UpdateModelTransform();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*arg->collision), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*arg->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           *(arg->clps));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&daObjMaruta_c::StoodOnCallback);
@@ -251,7 +256,7 @@ void daObjMaruta_c::HandlePlayerContact(dActor_c *other) {
         Vector3 *position = &other->mPos;
         mHitPos = *position;
         mHitByPlayer = 1;
-        mHitTimer = 120;
+        mHitTimer = OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES;
 
         half = mHorzSpeed >> 1;
         position->x += FX_MUL(half, FX_SinIdx((u16)mAngle.y >> 4));

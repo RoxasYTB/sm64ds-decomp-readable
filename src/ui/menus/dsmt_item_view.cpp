@@ -161,7 +161,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
     thresh = pops ? 0x18 : 8;
     pv = gMenuWork->states[1];
     posX = layout->homeX << 12;
-    scale = 0x1000;
+    scale = FX32_CONST(1.0);
 
     if (t == 0) {
         InputLock_Set(0);
@@ -222,9 +222,9 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 if (w <= 0x1000) {
                     c = FX_MUL(w, 0x1000);
                 } else if (w <= 0x3000) {
-                    c = FX_MUL(w - 0x1000, 0x800) + 0x1000;
+                    c = FX_MUL(w - 0x1000, 0x800) + FX32_CONST(1.0);
                 } else {
-                    c = FX_MUL(w - 0x3000, -0x2000) + 0x2000;
+                    c = FX_MUL(w - 0x3000, -0x2000) + FX32_CONST(2.0);
                 }
                 scale = FX32_ONE - FX_MUL(c, 0x4b0);
             } else {
@@ -234,11 +234,11 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 if (w <= 0x1000) {
                     c = FX_MUL(w, 0x800);
                 } else if (w <= 0x3000) {
-                    c = FX_MUL(w - 0x1000, 0x400) + 0x800;
+                    c = FX_MUL(w - 0x1000, 0x400) + FX32_CONST(0.5);
                 } else {
-                    c = FX_MUL(w - 0x3000, -0x1000) + 0x1000;
+                    c = FX_MUL(w - 0x3000, -0x1000) + FX32_CONST(1.0);
                 }
-                scale = FX_MUL(c, 0x640) + 0x1000;
+                scale = FX_MUL(c, 0x640) + FX32_CONST(1.0);
             }
         } else {
             u16 s2;
@@ -261,7 +261,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 if (w <= 0x1000) {
                     c = FX_MUL(w, 0x1000);
                 } else if (w <= 0x3000) {
-                    c = FX_MUL(w - 0x1000, -0x2ec) + 0x1000;
+                    c = FX_MUL(w - 0x1000, -0x2ec) + FX32_CONST(1.0);
                 } else {
                     c = FX_MUL(w - 0x3000, -0xa28) + 0xa28;
                 }
@@ -274,7 +274,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         u16 s;
         p = view->sprite;
         next = 0;
-        p->scaleY = 0x1000;
+        p->scaleY = FX32_CONST(1.0);
         p->scaleX = p->scaleY;
         s = item->id;
         switch (s) {

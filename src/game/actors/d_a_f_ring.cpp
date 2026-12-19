@@ -19,6 +19,11 @@ enum daFRing_c_AssetId {
 
 #pragma defer_codegen off
 
+#define FRING_REACH_PER_FRAME 0x22
+#define FRING_LAST_FRAME 70 /* the shockwave stops hurting from this frame */
+#define FRING_POLYGON_ID 0x13 /* SetFile: the model's polygon ID */
+#define FRING_MATERIAL_FLAGS 0x4000
+
 #include "decl_common.h"
 #include "daFRing_c.h"
 #include "daPly_c.h"
@@ -64,8 +69,8 @@ s32 daFRing_c::Behavior() {
     mFrame++;
     daPly_c *player = ClosestPlayer();
     unsigned int frame = mFrame;
-    int reach = frame * 0x22;
-    if (player != 0 && frame < 70 && player->mIsAirborne == 0) {
+    int reach = frame * FRING_REACH_PER_FRAME;
+    if (player != 0 && frame < FRING_LAST_FRAME && player->mIsAirborne == 0) {
         int dist = Vec3_HorzDist(&mPos, &player->mPos);
         int band0 = reach * sShockwaveBandScales[0];
         int band1 = reach * sShockwaveBandScales[1];
@@ -90,14 +95,14 @@ s32 daFRing_c::Behavior() {
 }
 
 s32 daFRing_c::InitResources() {
-    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile), 1, 0x13);
-    mAnmModel2.SetFile((BMD_File *)gKpaShwaveModelFile.filePtr, 1, 0x13);
+    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile), 1, FRING_POLYGON_ID);
+    mAnmModel2.SetFile((BMD_File *)gKpaShwaveModelFile.filePtr, 1, FRING_POLYGON_ID);
 
     dExtFrameCtrl_c::LoadFile(gKpaShwaveAnimationFile);
     dExtAnmTexPat_c::LoadFile(gKpaShwaveTextureSequenceFile);
 
-    mAnmModel1.SetMaterialFlags(0x4000);
-    mAnmModel2.SetMaterialFlags(0x4000);
+    mAnmModel1.SetMaterialFlags(FRING_MATERIAL_FLAGS);
+    mAnmModel2.SetMaterialFlags(FRING_MATERIAL_FLAGS);
 
     mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -111,8 +116,8 @@ s32 daFRing_c::InitResources() {
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
-    mMaterialChanger1.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, 0x1000, 0);
-    mMaterialChanger2.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, 0x1000, 0);
+    mMaterialChanger1.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
+    mMaterialChanger2.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);

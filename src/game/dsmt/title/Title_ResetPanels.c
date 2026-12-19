@@ -18,6 +18,6 @@ void Title_ResetPanels(void) {
     subPanel->scrollY = 0;
     subPanel->fineScrollY = 0;
     subPanel->fineScrollX = subPanel->fineScrollY;
-    BgLayer_Scroll(mainPanel, 0, -192, 0);
-    BgLayer_Scroll(subPanel, 0, -192, 0);
+    BgLayer_Scroll(mainPanel, 0, -DEG(1.0546875), 0);
+    BgLayer_Scroll(subPanel, 0, -DEG(1.0546875), 0);
 }

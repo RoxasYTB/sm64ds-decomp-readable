@@ -282,7 +282,7 @@ void ScreenFade_Start(void) {
         int color;
         ModelComponents *parts = sScreenFade->model->model;
         if (kind == SCREEN_FADE_FROM_WHITE) {
-            color = 0x7FFF;
+            color = GX_RGB(31, 31, 31);
         } else {
             color = 0;
         }

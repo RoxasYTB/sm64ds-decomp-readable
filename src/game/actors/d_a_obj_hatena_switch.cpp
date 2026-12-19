@@ -43,6 +43,20 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_HATENA_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES 8
+#define OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES 75
+#define OBJ_HATENA_SWITCH_BEHAVIOR_PRESS_TIMER_FRAMES 8
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OBJ_HATENA_SWITCH_MSG_BEHAVIOR 0x183
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_HATENA_SWITCH_CLSN_SCALE 0x199
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_HATENA_SWITCH_POS_SHIFT 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -125,10 +139,10 @@ s32 daObjHatenaSwitch_c::InitResources() {
     UpdateModelTransform();
 
     KCL_File *staticClsn = dBgW_Kc::LoadFile(gHatenaSwitchStartCollisionFile);
-    mStaticMeshCollider.SetFile(staticClsn, mClsnMat, 0x199, mAngle.y, gHatenaSwitchStaticClps);
+    mStaticMeshCollider.SetFile(staticClsn, mClsnMat, OBJ_HATENA_SWITCH_CLSN_SCALE, mAngle.y, gHatenaSwitchStaticClps);
 
     KCL_File *movingClsn = dBgW_Kc::LoadFile(gHatenaSwitchEndCollisionFile);
-    mMovingMeshCollider.SetFile(movingClsn, mClsnMat, 0x199, mAngle.y, gHatenaSwitchMovingClps);
+    mMovingMeshCollider.SetFile(movingClsn, mClsnMat, OBJ_HATENA_SWITCH_CLSN_SCALE, mAngle.y, gHatenaSwitchMovingClps);
 
     mStaticMeshCollider.SetStoodOnCallback(&daObjHatenaSwitch_c::AfterClsnCallback);
 
@@ -142,7 +156,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
     }
 
     UpdateClsnTransform();
-    mPressTimer = 8;
+    mPressTimer = OBJ_HATENA_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES;
     mTalkingPlayer = 0;
     return 1;
 }
@@ -150,7 +164,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
 s32 daObjHatenaSwitch_c::Behavior() {
     if (mSoundDelay != 0) {
         if (DecIfAbove0_Short(&mSoundDelay) == 0)
-            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x8777, false);
+            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, 0x8777, false);
     }
 
     if (mTalking != 0) {
@@ -158,18 +172,18 @@ s32 daObjHatenaSwitch_c::Behavior() {
         if (player != 0) {
             switch (player->GetTalkState()) {
             case PLAYER_TALK_STARTING:
-                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), false);
-                mSoundDelay = 75;
+                Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), false);
+                mSoundDelay = OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES;
                 if (mAnmModel.Finished() != 0) {
                     Message::PrepareTalk();
-                    player->ShowMessage(*this, 0x183, 0, 1, 2);
+                    player->ShowMessage(*this, OBJ_HATENA_SWITCH_MSG_BEHAVIOR, 0, 1, 2);
                 }
                 break;
             case PLAYER_TALK_ACTIVE:
                 break;
             default:
                 if (gMsgChoiceResult == 1) {
-                    Message::DisplaySaving(0x295);
+                    Message::DisplaySaving(MSG_SAVING);
                 } else if (gMsgChoiceResult == 2) {
                     if (player->HasFinishedTalking() != 0) {
                         Message::EndTalk();
@@ -215,7 +229,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 mTalking = 1;
             }
         } else if (pressed == 0) {
-            mPressTimer = 8;
+            mPressTimer = OBJ_HATENA_SWITCH_BEHAVIOR_PRESS_TIMER_FRAMES;
         }
     }
 
@@ -257,7 +271,7 @@ s32 daObjHatenaSwitch_c::CleanupResources() {
 
 void daObjHatenaSwitch_c::UpdateModelTransform() {
     Vector3 shifted;
-    Vec3_Asr(&shifted, &mPos, 3);
+    Vec3_Asr(&shifted, &mPos, OBJ_HATENA_SWITCH_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, shifted.x, shifted.y, shifted.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;

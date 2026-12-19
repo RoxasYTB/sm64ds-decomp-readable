@@ -56,6 +56,16 @@ enum {
                                the particle path in StateSlam */
 };
 
+#define DSNBASE_RISE_TIME 40
+#define DSNBASE_REST_RANGE 10 /* a random 0..9 plus DSNBASE_REST_MIN */
+#define DSNBASE_REST_MIN 20
+#define DSNBASE_REST_TIME 10
+#define DSNBASE_HOVER_RANGE 30 /* a random 0..29 plus DSNBASE_HOVER_MIN */
+#define DSNBASE_HOVER_MIN 10
+#define DSNBASE_SHADOW_GROW 0x60 /* shadow growth per unit of height */
+#define DSNBASE_SHADOW_ALPHA 0xf
+#define DSNBASE_KCL_SCALE 0x199 /* SetFile's scale argument */
+
 /* ROM ordinals 0 and 1 -- ov091 daDsnBase_c (D0, 0x68) and daDsnBase_c (D1,
  * 0x54). No source here: both destructor variants come from the ONE
  * inline body in include/daDsnBase_c.h, which the class's descendants need
@@ -109,7 +119,7 @@ void daDsnBase_c::StateRecover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0) {
         mState = DSN_STATE_RISE;
-        mTimer = 40;
+        mTimer = DSNBASE_RISE_TIME;
     }
 }
 
@@ -121,7 +131,7 @@ void daDsnBase_c::StateRest() {
     mState = DSN_STATE_RECOVER;
     unsigned int roll = RandomIntInternal(&gActorRng.value);
     unsigned int rollHigh = roll >> 16;
-    mTimer = (rollHigh % 10 + 20);
+    mTimer = (rollHigh % DSNBASE_REST_RANGE + DSNBASE_REST_MIN);
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -142,7 +152,7 @@ void daDsnBase_c::StateSlam() {
     mPos.y = mGroundY;
     mSpeed.y = 0;
     mState = DSN_STATE_REST;
-    mTimer = 10;
+    mTimer = DSNBASE_REST_TIME;
     if (IsActorID(this, kDosunActorID)) {
         HugeLandingDust(true);
     } else {
@@ -176,7 +186,7 @@ void daDsnBase_c::StateRise() {
         return;
     mPos.y = mRiseY;
     mState = DSN_STATE_HOVER;
-    mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 30 + 10);
+    mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % DSNBASE_HOVER_RANGE + DSNBASE_HOVER_MIN);
 }
 
 /* The per-frame shadow refresh both Behaviors run after the state step.
@@ -185,25 +195,25 @@ void daDsnBase_c::StateRise() {
  * translation shifted. mClipRadius is also WakeNearYoshiEgg's trigger
  * radius. The braced clamp is load-bearing; see the file comment. */
 void daDsnBase_c::UpdateDropShadow() {
-    int shadowDrop = 0x20000;
+    int shadowDrop = FX32_CONST(32);
     int heightAboveGround = mPos.y - mGroundY;
     if (heightAboveGround <= FX32_CONST(20)) {
         heightAboveGround = FX32_CONST(20);
         shadowDrop = 0;
     }
-    int radius = FX_MUL(heightAboveGround, 0x60);
+    int radius = FX_MUL(heightAboveGround, DSNBASE_SHADOW_GROW);
     DsnBaseFileTable *files = mFileTable;
     int scaleX = files->shadowExtentX - radius;
-    if (scaleX < 0xa000)
-        scaleX = 0xa000;
+    if (scaleX < FX32_CONST(10.0))
+        scaleX = FX32_CONST(10.0);
     int scaleZ = files->shadowExtentZ - radius;
-    if (scaleZ < 0xa000)
-        scaleZ = 0xa000;
+    if (scaleZ < FX32_CONST(10.0))
+        scaleZ = FX32_CONST(10.0);
     mClipRadius = heightAboveGround + FX32_CONST(140);
     {
         int clamped = mClipRadius;
-        if (clamped < 0x200000)
-            clamped = 0x200000;
+        if (clamped < FX32_CONST(512))
+            clamped = FX32_CONST(512);
         mClipRadius = clamped;
     }
     mClipRadius >>= 3;
@@ -211,7 +221,7 @@ void daDsnBase_c::UpdateDropShadow() {
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = (mPos.y - shadowDrop) >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, scaleX, heightAboveGround + FX32_CONST(40), scaleZ, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMtx, scaleX, heightAboveGround + FX32_CONST(40), scaleZ, DSNBASE_SHADOW_ALPHA);
 }
 
 /* Vtable slot 3, inherited by both leaves -- and the key function, so this
@@ -264,7 +274,7 @@ s32 daDsnBase_c::Init() {
     files = mFileTable;
     kcl = dBgW_Kc::LoadFile(*files->collision);
     clps = files->clps;
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *clps);
+    mMeshCollider.SetFile(kcl, mClsnMat, DSNBASE_KCL_SCALE, mAngle.y, *clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.Enable(this);
 
@@ -295,7 +305,7 @@ s32 daDsnBase_c::Init() {
 
         mRiseY = mPos.y + FX32_CONST(400);
         mPos.y = mGroundY;
-        mTimer = 40;
+        mTimer = DSNBASE_RISE_TIME;
         mVertAccel = -FX32_CONST(4);
         mTerminalVelocity = -FX32_CONST(60);
         mHorzSpeed = FX32_CONST(12);

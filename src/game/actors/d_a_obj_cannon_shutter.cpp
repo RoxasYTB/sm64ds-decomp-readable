@@ -39,6 +39,9 @@ enum d_a_obj_cannon_shutter_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CANNON_SHUTTER_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_cannon_shutter_ActorId {
     ACTOR_CANNON_SHUTTER = 14,
@@ -88,7 +91,7 @@ int daObjCannonShutter_c::InitResources() {
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gCannonShutterCollisionFile);
         /* 0x199 is 409/4096, i.e. a collider scale of 0.1. */
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, gCannonShutterClps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_CANNON_SHUTTER_CLSN_SCALE, mAngle.y, gCannonShutterClps);
     }
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

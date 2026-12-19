@@ -245,7 +245,7 @@ void daTrsTrap_c::UpdateBookshelf() {
     case BOOKSHELF_STATE_WAIT_BOOKS:
         if ((mBookFlags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0 && Vec3_Dist(&mPos, &pp) < FX32_CONST(800)) {
             short a = Vec3_HorzAngle(&mPos, &pp);
-            if (a <= -0x7000 || a >= 0x7000)
+            if (a <= -DEG(157.5) || a >= DEG(157.5))
                 mBookFlags |= BOOKSHELF_FLAG_PLAYER_NEAR;
         }
         {
@@ -455,7 +455,7 @@ int daTrsTrap_c::InitResources() {
         mIndex = TRAP_STAIRCASE;
         if (mStepIndex == 0) {
             bit = param1 & 1;
-            dx = (bit ^ 1) * 0xc8000;
+            dx = (bit ^ 1) * FX32_CONST(200);
             if (bit)
                 mVisible = 0;
             mPos.y = mPos.y - FX32_CONST(600) + dx;
@@ -500,7 +500,7 @@ int daTrsTrap_c::InitResources() {
         int m = mIndex;
         if (m == 3) {
             mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
-                                        0x1000, mAngle.y, *(sTrapClpsBlocks[m]));
+                                        FX32_CONST(1.0), mAngle.y, *(sTrapClpsBlocks[m]));
         } else {
             mMovingMeshCollider.SetFile((KCL_File *)(sTrapCollisionFiles[m]->filePtr), mClsnMat,
                                         0x199, mAngle.y, *(sTrapClpsBlocks[m]));

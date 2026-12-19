@@ -64,7 +64,7 @@ void Title_UpdateZoom(void) {
             if (curve <= 0x1000)
                 bounce = FX_MUL(curve, 0x1000);
             else if (curve <= 0x3000)
-                bounce = FX_MUL((curve - 0x1000), (-0x400)) + 0x1000;
+                bounce = FX_MUL((curve - 0x1000), (-0x400)) + FX32_CONST(1.0);
             else
                 bounce = (int)((((s64)1 - (curve - 0x3000)) * 0x800) >> 12) + 0x800;
 

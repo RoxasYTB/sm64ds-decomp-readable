@@ -62,6 +62,15 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK 15
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_OFF_SCREEN 0x8
@@ -201,7 +210,7 @@ void daObjRotateUpdownLift_c::ResetToHome() {
     mPos.x = mBasePos.x;
     mPos.y = mBasePos.y;
     mPos.z = mBasePos.z;
-    mWaypointIndex = (param1 & 15);
+    mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &offset);
     Vec3_Add(&pos, &mBasePos, &offset);
@@ -257,7 +266,7 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
 
     int sine = FX_SinIdx((u16)mAngle.x >> 4);
     int sineAbs = sine < 0 ? -sine : sine;
-    int scaled = FX_MUL(sineAbs, 0xa0000);
+    int scaled = FX_MUL(sineAbs, FX32_CONST(160));
     int variantA = mVariant;
     int base = shadowBaseY.v[variantA];
     int sum = base + scaled;
@@ -267,11 +276,11 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
 
     int variantB = mVariant;
     int h = mPos.y - mGroundY;
-    if (h <= 0x1000)
-        h = 0x1000;
+    if (h <= FX32_CONST(1))
+        h = FX32_CONST(1);
     int cap = clipCap.v[variantB];
-    if (h + 0x100000 >= cap)
-        cap = h + 0x100000;
+    if (h + FX32_CONST(256) >= cap)
+        cap = h + FX32_CONST(256);
     mClipOffsetY = -((int)(h + ((unsigned)h >> 31)) >> 1);
     mClipRadius = (int)(cap + ((unsigned)cap >> 31)) >> 4;
 
@@ -283,7 +292,7 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
     if (cosine < 0)
         cosine = -cosine;
     DropShadowScaleXYZ(mShadowModel, mShadowMat, sx, h,
-                       shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), 15);
+                       shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA);
 }
 
 /* Write the model matrix: full rotation, translation at 1/8 of position. */
@@ -435,7 +444,7 @@ int daObjRotateUpdownLift_c::Behavior()
         if (mWaypointIndex >= 10)
             mWaypointIndex = 0;
         if (mWaypointIndex > 3 && mWaypointIndex < 8)
-            mPitchStep = 0x2000;
+            mPitchStep = DEG(45);
         else
             mPitchStep = 0;
     }
@@ -489,7 +498,7 @@ int daObjRotateUpdownLift_c::InitResources()
             mVariant = 1;
     }
 
-    mWaypointIndex = (param1 & 15);
+    mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
 
     if (mWaypointIndex == 2) {
         Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);
@@ -513,7 +522,7 @@ int daObjRotateUpdownLift_c::InitResources()
 
     variant = mVariant;
     kcl = dBgW_Kc::LoadFile(*sRotateUpdownLiftCollisionColumn[variant].file);
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE, mAngle.y,
                           *(sRotateUpdownLiftClpsColumn[variant].clps));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 

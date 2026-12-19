@@ -51,6 +51,22 @@ enum daGrock_c_AssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
 #define ACTOR_PLAYER 191
 #define ACTOR_GORO_ROCK 221
 
+#define GROCK_STAR_SPAWN_STILL 2 /* howToSpawnStar for a still rock */
+#define GROCK_STAR_SPAWN_ROLLING 4 /* howToSpawnStar for the others */
+#define GROCK_STAR_MARKER 2 /* markerType */
+#define GROCK_POS_SHIFT 3
+#define GROCK_SHADOW_ALPHA 0xf
+#define GROCK_SINK_DEPTH 0x12c /* the surface normal times this offsets the particle position */
+#define GROCK_SLOPE_PUSH 5
+#define GROCK_MAX_SPEED 0x22 /* 34 units a frame, the cap above */
+#define GROCK_LAUNCH_SPEED 0x1e /* 30 units a frame, mHorzSpeed's initial value */
+#define GROCK_ROLL_PER_SPEED 0x43
+#define GROCK_SPAWN_TIME_NEAR 112 /* frames between spawns when closer than 6000 units */
+#define GROCK_SPAWN_TIME_FAR 224
+#define GROCK_SPAWN_YAW_JITTER 0xc00
+#define GROCK_STAR_SPAWN_COUNT 5
+#define GROCK_PARAM_MASK 0xf /* param1 nibbles: kind (bits 0-3), star id (bits 8-11) */
+
 /* Kind in param1's low nibble. */
 enum {
     kGrockSpawner = 0,
@@ -83,9 +99,9 @@ void daGrock_c::SpawnStar() {
     if (mStarID == STAR_ID_NONE)
         return;
     if (mType == kGrockStill) {
-        UntrackAndSpawnStar(mTrackStarID, mStarID, mPos, 2);
+        UntrackAndSpawnStar(mTrackStarID, mStarID, mPos, GROCK_STAR_SPAWN_STILL);
     } else {
-        UntrackAndSpawnStar(mTrackStarID, mStarID, mPos, 4);
+        UntrackAndSpawnStar(mTrackStarID, mStarID, mPos, GROCK_STAR_SPAWN_ROLLING);
     }
 }
 
@@ -94,12 +110,12 @@ void daGrock_c::SpawnStar() {
 void daGrock_c::UpdateModelTransform() {
     Vector3 shifted;
 
-    Vec3_Asr(&shifted, &mPos, 3);
+    Vec3_Asr(&shifted, &mPos, GROCK_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, shifted.x, shifted.y, shifted.z);
     mShadowMtx = gScratchMtx;
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(500), FX32_CONST(500), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(500), FX32_CONST(500), GROCK_SHADOW_ALPHA);
 }
 
 /* Cylinder hit. Mega always breaks the rock. Punch/kick/breakdance/slide
@@ -153,7 +169,7 @@ void daGrock_c::HandleCylinderHit() {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        ((daPly_c *)other)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+        ((daPly_c *)other)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
     }
 }
 
@@ -171,13 +187,13 @@ void daGrock_c::HandleMeshCollision() {
         hit->surface.CopyNormalTo(normal);
 
         pos = mPos;
-        pos.x -= normal.x * 0x12c;
-        pos.y -= normal.y * 0x12c;
-        pos.z -= normal.z * 0x12c;
+        pos.x -= normal.x * GROCK_SINK_DEPTH;
+        pos.y -= normal.y * GROCK_SINK_DEPTH;
+        pos.z -= normal.z * GROCK_SINK_DEPTH;
 
         if (mWithMeshClsn.JustHitGround() != 0) {
             if (mSpeed.y < (mVertAccel << 1) && normal.y >= FX32_CONST(0.75))
-                mSpeed.y = -mSpeed.y * 6 / 10;
+                mSpeed.y = -mSpeed.y * 6 / 10 /* keeps 60 percent of the fall speed */;
             pos.y += FX32_CONST(60);
             Particle::System::NewSimple(kPtclBigSteelieBounce, pos.x, pos.y, pos.z);
             PlayBank3SoundAt(NCS_SE_SCT_ROCKBOUND, &mCamSpacePos);
@@ -186,14 +202,14 @@ void daGrock_c::HandleMeshCollision() {
                                                     pos.y, pos.z, 0, 0);
             mRollSoundID = Sound::PlayLong(mRollSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
         }
-        mSpeed.x += normal.x * 5;
-        mSpeed.z += normal.z * 5;
+        mSpeed.x += normal.x * GROCK_SLOPE_PUSH;
+        mSpeed.z += normal.z * GROCK_SLOPE_PUSH;
         mHorzSpeed = Vec3_HorzLen(&mSpeed);
         mPrevAngle.y = cstd::atan2(mSpeed.x, mSpeed.z);
         if (mHorzSpeed >= FX32_CONST(34)) {
             mHorzSpeed = FX32_CONST(34);
-            mSpeed.x = FX_SinIdx((u16)mPrevAngle.y >> 4) * 0x22;
-            mSpeed.z = FX_CosIdx((u16)mPrevAngle.y >> 4) * 0x22;
+            mSpeed.x = FX_SinIdx((u16)mPrevAngle.y >> 4) * GROCK_MAX_SPEED;
+            mSpeed.z = FX_CosIdx((u16)mPrevAngle.y >> 4) * GROCK_MAX_SPEED;
         }
     }
 
@@ -204,7 +220,7 @@ void daGrock_c::HandleMeshCollision() {
     hit->surface.CopyNormalTo(wallNormal);
     {
         short wallAngle = cstd::atan2(wallNormal.x, wallNormal.z);
-        if (GetSubtraction(mPrevAngle.y, wallAngle) <= 0x1000)
+        if (GetSubtraction(mPrevAngle.y, wallAngle) <= DEG(22.5))
             return;
         mPrevAngle.y = ReflectAngle(wallNormal.x, wallNormal.z, mPrevAngle.y);
         UpdatePosWithHorzSpeedAndAng();
@@ -245,7 +261,7 @@ int daGrock_c::Behavior() {
 
             ApplyGravityAndMove();
             roll = &mAngle.x;
-            *roll = (s16)(*roll + (mHorzSpeed >> 12) * 0x43);
+            *roll = (s16)(*roll + (mHorzSpeed >> 12) * GROCK_ROLL_PER_SPEED);
             mAngle.y = mPrevAngle.y;
             HandleMeshCollision();
         }
@@ -286,7 +302,7 @@ int daGrock_c::Behavior() {
     } else {
         int dist = DistToCPlayer();
         if (dist > FX32_CONST(1500)) {
-            u32 threshold = (dist < FX32_CONST(6000)) ? 112 : 224;
+            u32 threshold = (dist < FX32_CONST(6000)) ? GROCK_SPAWN_TIME_NEAR : GROCK_SPAWN_TIME_FAR;
             if (mStateTimer >= threshold) {
                 u32 rnd;
 
@@ -294,8 +310,8 @@ int daGrock_c::Behavior() {
                 mStateTimer = 0;
                 Vector3_16 rot = mPrevAngle;
                 rnd = RandomIntInternal(&gActorRng.value);
-                rot.y = rot.y + (rnd >> 16) % 0xc00;
-                if (mType == kGrockStarSpawner && mSpawnCount >= 5 && mStarRockOut == 0) {
+                rot.y = rot.y + (rnd >> 16) % GROCK_SPAWN_YAW_JITTER;
+                if (mType == kGrockStarSpawner && mSpawnCount >= GROCK_STAR_SPAWN_COUNT && mStarRockOut == 0) {
                     daGrock_c *child;
 
                     mStarRockOut = 1;
@@ -316,7 +332,7 @@ int daGrock_c::Behavior() {
 
 int daGrock_c::InitResources() {
 
-    mType = (u8)(param1 & 0xf);
+    mType = (u8)(param1 & GROCK_PARAM_MASK);
     mStarID = STAR_ID_NONE;
     mTrackStarID = -1;
     mSpawnCount = 0;
@@ -335,7 +351,7 @@ int daGrock_c::InitResources() {
 
         if (mType == kGrockStill) {
             Vector3 offset;
-            mStarID = (u8)((param1 >> 8) & 0xf);
+            mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
@@ -348,19 +364,19 @@ int daGrock_c::InitResources() {
             mdCcAcPos_c.Init(this, offset, FX32_CONST(243), FX32_CONST(550), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
 
             if (mType == kGrockStar)
-                mStarID = (u8)((param1 >> 8) & 0xf);
+                mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
             mVertAccel = -FX32_CONST(4);
             mTerminalVelocity = -FX32_CONST(40);
             mHorzSpeed = FX32_CONST(30);
-            mSpeed.x = FX_SinIdx((u16)mPrevAngle.y >> 4) * 0x1e;
-            mSpeed.z = FX_CosIdx((u16)mPrevAngle.y >> 4) * 0x1e;
+            mSpeed.x = FX_SinIdx((u16)mPrevAngle.y >> 4) * GROCK_LAUNCH_SPEED;
+            mSpeed.z = FX_CosIdx((u16)mPrevAngle.y >> 4) * GROCK_LAUNCH_SPEED;
         }
     } else if (mType == kGrockStarSpawner) {
-        mStarID = (u8)((param1 >> 8) & 0xf);
+        mStarID = (u8)((param1 >> 8) & GROCK_PARAM_MASK);
     }
 
     if (mType != kGrockStarSpawner && mStarID != STAR_ID_NONE)
-        mTrackStarID = TrackStar(mStarID, 2);
+        mTrackStarID = TrackStar(mStarID, GROCK_STAR_MARKER);
     mDustParticleID = 0;
     mDeathState = ENEMY_DEATH_NONE;
     mSpawnerID = 0;

@@ -72,7 +72,7 @@ s32 daObjRc_Guruguru_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(*sRcGuruguruAssets.clsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, *sRcGuruguruAssets.clps);
+    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sRcGuruguruAssets.clps);
 
     /* The mesh follows the actor's position AND angles -- this platform turns,
        so the collision has to turn with it. */

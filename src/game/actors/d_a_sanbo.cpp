@@ -58,6 +58,22 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+#define SANBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SANBO_ENTER_MEGA_KILL_TIMER_FRAMES 45
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SANBO_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define SANBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+#define SANBO_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define SANBO_SHADOW_ALPHA 15
+
+
 /* mState values, named after the function that enters each one. */
 #define STATE_STACKED 0
 #define STATE_LEADER 1
@@ -131,7 +147,7 @@ int daSanbo_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, SANBO_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
 
     mVertAccel = -FX32_CONST(2);
@@ -444,11 +460,11 @@ int daSanbo_c::EnterMegaKill() {
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
     rnd = RandomIntInternal(&gActorRng.value);
-    mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - 0x4000));
-    mAngle.y = (mPrevAngle.y + 0x8000);
+    mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - DEG(90)));
+    mAngle.y = (mPrevAngle.y + DEG(180));
     mSpeed.y = FX32_CONST(40);
     mHorzSpeed = FX32_CONST(10);
-    mTimer = 45;
+    mTimer = SANBO_ENTER_MEGA_KILL_TIMER_FRAMES;
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
     mState = STATE_MEGA_KILL;
@@ -457,7 +473,7 @@ int daSanbo_c::EnterMegaKill() {
 
 int daSanbo_c::UpdateMegaKill() {
     if (IsActorID(this, SANBO_HEAD))
-        mAngle.x = (mAngle.x - 0x1000);
+        mAngle.x = (mAngle.x - DEG(22.5));
     UpdatePos(&mdCcAc_c);
     mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     if (mWithMeshClsn.JustHitGround() || !DecIfAbove0_Byte(&mTimer))
@@ -474,7 +490,7 @@ void daSanbo_c::UpdateModelAndShadow() {
         if (head) {
             int y;
 
-            Vec3_Asr(&cam, &mPos, 3);
+            Vec3_Asr(&cam, &mPos, SANBO_POS_SHIFT);
             Matrix4x3_FromTranslation(&gScratchMtx, cam.x, cam.y, cam.z);
 
             y = OnAimedAtWithEgg() >> 3;
@@ -489,7 +505,7 @@ void daSanbo_c::UpdateModelAndShadow() {
             mMatrix.t.y = mPos.y >> 3;
             mMatrix.t.z = mPos.z >> 3;
 
-            DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(160), FX32_CONST(700), 0xf);
+            DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(160), FX32_CONST(700), SANBO_SHADOW_ALPHA);
             return;
         }
     }
@@ -500,7 +516,7 @@ void daSanbo_c::UpdateModelAndShadow() {
     mModel.mat4x3.t.z = (mPos.z + mOffset.z) >> 3;
 
     if (mNextSegment == 0 || mState == STATE_KNOCKBACK || mState == STATE_MEGA_KILL) {
-        DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(130), FX32_CONST(700), 0xf);
+        DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(130), FX32_CONST(700), SANBO_SHADOW_ALPHA);
     }
 }
 
@@ -516,7 +532,7 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
             int z = FX_MUL(n0.z, mSpeed.z);
             int dot = x + z;
             int slope = FX_Div(dot, n0.y);
-            mSpeed.y = -(slope + 0x8000);
+            mSpeed.y = -(slope + FX32_CONST(8));
         }
     }
     if (clsn->IsOnWall()) {
@@ -526,7 +542,6 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
 
 #include "decl_Actor.h"
 #include "decl_Player.h"
-
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -613,7 +628,7 @@ void daSanbo_c::HandleAttacks() {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
             ChangeState(STATE_KNOCKBACK);
-        } else if ((flags & 0x26fe0) || player->IsOnShell() != 0 ||
+        } else if ((flags & SANBO_HIT_MASK) || player->IsOnShell() != 0 ||
                    player->mIsMetal != 0) {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
@@ -631,13 +646,13 @@ void daSanbo_c::HandleAttacks() {
                         vv1.x = mPos.x;
                         vv1.y = mPos.y;
                         vv1.z = mPos.z;
-                        player->Hurt(vv1, 2, FX32_CONST(12), 1, 0, 1);
+                        player->Hurt(vv1, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (mSpeed.y == 0 && prev->mSpeed.y == 0) {
                     vv2.x = mPos.x;
                     vv2.y = mPos.y;
                     vv2.z = mPos.z;
-                    player->Hurt(vv2, 2, FX32_CONST(12), 1, 0, 1);
+                    player->Hurt(vv2, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else if (state == 1) {
                 if (mPrevSegment == 0) {
@@ -645,19 +660,19 @@ void daSanbo_c::HandleAttacks() {
                         vv3.x = mPos.x;
                         vv3.y = mPos.y;
                         vv3.z = mPos.z;
-                        player->Hurt(vv3, 2, FX32_CONST(12), 1, 0, 1);
+                        player->Hurt(vv3, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (mWithMeshClsn.IsOnGround() != 0 && mPrevSegment->mSpeed.y == 0) {
                     vv4.x = mPos.x;
                     vv4.y = mPos.y;
                     vv4.z = mPos.z;
-                    player->Hurt(vv4, 2, FX32_CONST(12), 1, 0, 1);
+                    player->Hurt(vv4, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             } else {
                 vv5.x = mPos.x;
                 vv5.y = mPos.y;
                 vv5.z = mPos.z;
-                player->Hurt(vv5, 2, FX32_CONST(12), 1, 0, 1);
+                player->Hurt(vv5, SANBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
@@ -751,7 +766,7 @@ daSanbo_c *daSanbo_c::GetHead() {
 /* Constant height used by the segment particles and the head's shadow. */
 int daSanbo_c::OnAimedAtWithEgg()
 {
-    return 245760;
+    return FX32_CONST(60);
 }
 
 /* Returns a constant. The body ignores `this`. */

@@ -29,6 +29,22 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define PIANO_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+
+#define PIANO_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PIANO_NUM_CYLINDER_CLSN 2
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PIANO_INIT_STATE_ATTACK_ATTACK_TIMER_FRAMES 30
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define PIANO_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define PIANO_SHADOW_ALPHA 15
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -74,7 +90,7 @@ int daPiano_c::InitResources() {
         cylinder++;
     }
     f = dBgW_Kc::LoadFile(sPianoCollisionFile);
-    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x199, mAngle.y, sPianoClpsBlock);
+    mMeshCollider.SetFile((KCL_File *)f, mClsnMat, PIANO_CLSN_SCALE, mAngle.y, sPianoClpsBlock);
     UpdateModelMatrix();
     UpdateClsnMatrix();
     UpdateShadows();
@@ -185,7 +201,7 @@ void daPiano_c::StateSearch() {
     int dist;
     int j;
 
-    bestDist = 0x7fffffff;
+    bestDist = PIANO_DIST_NONE;
     for (i = 0; i < gNumPlayers; i++) {
         cand = gPlayers[i];
         if (cand == 0)
@@ -206,7 +222,7 @@ void daPiano_c::StateSearch() {
     this->mCylinderClsn[0].pos = this->mPos;
     this->mCylinderClsn[1].pos = tip;
 
-    for (j = 0; j < 2; j++) {
+    for (j = 0; j < PIANO_NUM_CYLINDER_CLSN; j++) {
         this->mCylinderClsn[j].radius = FX32_CONST(155);
         this->mCylinderClsn[j].Clear();
     }
@@ -216,7 +232,7 @@ void daPiano_c::StateSearch() {
  * 30-frame windup before the bite. */
 void daPiano_c::InitStateAttack() {
     this->mAnmModel.speed = FX32_ONE;
-    this->mAttackTimer = 30;
+    this->mAttackTimer = PIANO_INIT_STATE_ATTACK_ATTACK_TIMER_FRAMES;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -241,7 +257,7 @@ void daPiano_c::StateAttack() {
 
     this->mHorzSpeed = FX32_CONST(5);
     victim = 0;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < PIANO_NUM_CYLINDER_CLSN; i++) {
         int id = this->mCylinderClsn[i].otherOwner;
         if (id != 0) {
             victim = static_cast<daPly_c *>(dActor_c::FindWithID(id));
@@ -249,7 +265,7 @@ void daPiano_c::StateAttack() {
                 /* The actor profile is PLAYER before the daPly_c-specific call. */
                 if (IsPlayerActor(victim)) {
                     hurtPos = this->mPos;
-                    victim->Hurt(hurtPos, 3, FX32_CONST(12), 1, 0, 1);
+                    victim->Hurt(hurtPos, PIANO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -289,7 +305,7 @@ void daPiano_c::StateAttack() {
     this->mCylinderClsn[0].pos = this->mPos;
     this->mCylinderClsn[1].pos = tip;
 
-    for (k = 0; k < 2; k++) {
+    for (k = 0; k < PIANO_NUM_CYLINDER_CLSN; k++) {
         this->mCylinderClsn[k].radius = FX32_CONST(155);
         this->mCylinderClsn[k].Clear();
         if (this->ClosestPlayer()->mIsVanish == 0)
@@ -363,9 +379,9 @@ void daPiano_c::UpdateShadows() {
     mShadowMats[1].t.y = mPos.y >> 3;
     mShadowMats[1].t.z = out.z >> 3;
 
-    DropShadowRadHeight(mShadowModel3, mShadowMats[2], FX32_CONST(240), FX32_CONST(80), 0xf);
-    DropShadowScaleXYZ(mShadowModel1, mShadowMats[0], FX32_CONST(160), FX32_CONST(80), FX32_CONST(272), 0xf);
-    DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], FX32_CONST(128), FX32_CONST(80), FX32_CONST(240), 0xf);
+    DropShadowRadHeight(mShadowModel3, mShadowMats[2], FX32_CONST(240), FX32_CONST(80), PIANO_SHADOW_ALPHA);
+    DropShadowScaleXYZ(mShadowModel1, mShadowMats[0], FX32_CONST(160), FX32_CONST(80), FX32_CONST(272), PIANO_SHADOW_ALPHA);
+    DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], FX32_CONST(128), FX32_CONST(80), FX32_CONST(240), PIANO_SHADOW_ALPHA);
 }
 
 /* _ZN9daPiano_cD1Ev and _ZN9daPiano_cD0Ev are NOT

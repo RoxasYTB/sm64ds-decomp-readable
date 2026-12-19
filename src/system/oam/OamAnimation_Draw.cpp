@@ -17,7 +17,7 @@ void OamAnimation_Draw(OamAnimation *anim, int x, int y) {
         return;
 
     int scaleX = anim->scaleX;
-    if (scaleX == 0x1000 && anim->scaleY == 0x1000 && (u16)anim->rotation == 0) {
+    if (scaleX == FX32_CONST(1.0) && anim->scaleY == FX32_CONST(1.0) && (u16)anim->rotation == 0) {
         int mode = anim->screen;
         if (mode == 2) {
             OAM::Render(0, (OamAttr *)anim->tile, x, y + 192, anim->palette, anim->priority, 0x1000,

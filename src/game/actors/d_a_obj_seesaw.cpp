@@ -243,7 +243,7 @@ int daObjSeesaw_c::InitResources() {
     {
         int i = mVariant;
         f = dBgW_Kc::LoadFile(*sSeesawAssets[i].clsnFile);
-        mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x1000, mAngle.y,
+        mMeshCollider.SetFile((KCL_File *)f, mClsnMat, FX32_CONST(1.0), mAngle.y,
                               *sSeesawAssets[i].clps);
     }
     /* dBgW::SetBeforeClsnCallback stores dBgW+0x18 (beforeClsnCallback). dBgW::SetStoodOnCallback
@@ -281,7 +281,7 @@ void daObjSeesaw_c::OnStoodOn(dActor_c *other) {
 
     s16 dv = acc / 0x1000;
     mAngleXSpeed += dv;
-    s16 lim = FX_MUL(r, 0x32000LL) / 0x1000;
+    s16 lim = FX_MUL(r, FX32_CONST(50)) / FX32_CONST(1);
     if (mAngleXSpeed > lim)
         mAngleXSpeed = lim;
     if (mAngleXSpeed < -lim)

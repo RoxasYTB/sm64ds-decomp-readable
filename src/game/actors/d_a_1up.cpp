@@ -103,6 +103,28 @@
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
+#define ONEUP_PARAM_MASK 0xf /* param1 nibbles: the mushroom type, then the unlock count */
+#define ONEUP_UNLOCK_SHIFT 4
+#define ONEUP_POS_SHIFT 3
+#define ONEUP_SLIDE_FACTOR 0xa /* floor normal times this is added to its horizontal speed */
+#define ONEUP_BOUNCE_DIV 10 /* a landing keeps 4/10 of the fall speed */
+#define ONEUP_FLIGHT_SPEED 0x1e
+#define ONEUP_BLINK_FRAMES 0x28 /* frames it blinks before UpdateExpiryCountdown removes it */
+#define ONEUP_LOGO_PARAM 8 /* param of the ACTOR_OBJ_1UPLOGO it spawns */
+#define ONEUP_SPAWNER_PARAM 0x25
+#define ONEUP_LAUNCH_HOP_FRAMES 5
+#define ONEUP_SHADOW_SHRINK 0x180
+#define ONEUP_SHADOW_ALPHA 0xf
+#define ONEUP_HEAL_AMOUNT 0x100
+#define ONEUP_SHOW_RANGE 3000 /* UpdateShown / IsPlayerInRange units */
+#define ONEUP_WAKE_RANGE 1000
+#define ONEUP_STOP_RANGE 5000
+#define ONEUP_TIMER_WRAP 0xffff /* one more increment wraps it to 0 */
+#define ONEUP_TRAIL_START_FRAME 17
+#define ONEUP_LAUNCH_FRAMES 37 /* the launch arc ends on this mStateTimer */
+#define ONEUP_EXPIRY_DELAY 0x1e /* UpdateExpiryCountdown's n: frames before it blinks */
+#define ONEUP_MOVE_FRAMES 300
+
 
 /* Actor IDs, from the profile ids in symbols/actor_debug_names.tsv: 276 and
    277 are this class's two profiles, 331 is the 1UP logo it spawns. */
@@ -225,10 +247,10 @@ void da1up_c::UpdatePhysics() {
 
     UpdatePosWithHorzSpeedAndAng();
     if (mWithMeshClsn.IsOnGround()) {
-        mSpeed.x += mFloorNormal.x * 0xa;
-        mSpeed.z += mFloorNormal.z * 0xa;
+        mSpeed.x += mFloorNormal.x * ONEUP_SLIDE_FACTOR;
+        mSpeed.z += mFloorNormal.z * ONEUP_SLIDE_FACTOR;
         if (mWithMeshClsn.JustHitGround()) {
-            mSpeed.y = -(mSpeed.y << 2) / 10;
+            mSpeed.y = -(mSpeed.y << 2) / ONEUP_BOUNCE_DIV;
         } else {
             mSpeed.y = 0;
         }
@@ -274,10 +296,10 @@ void da1up_c::SteerTowardPlayer() {
         int len = Vec3_HorzLen(&diff);
         short pitch = cstd::atan2(len, diff.y);
         short yaw = Vec3_HorzAngle(&mPos, &ppos);
-        ApproachLinear(mPrevAngle.y, yaw, 0x1000);
-        ApproachLinear(mPrevAngle.x, pitch, 0x1000);
-        mSpeed.y = FX_CosIdx((u16)mPrevAngle.x >> 4) * 0x1e;
-        mHorzSpeed = FX_SinIdx((u16)mPrevAngle.x >> 4) * 0x1e;
+        ApproachLinear(mPrevAngle.y, yaw, DEG(22.5));
+        ApproachLinear(mPrevAngle.x, pitch, DEG(22.5));
+        mSpeed.y = FX_CosIdx((u16)mPrevAngle.x >> 4) * ONEUP_FLIGHT_SPEED;
+        mHorzSpeed = FX_SinIdx((u16)mPrevAngle.x >> 4) * ONEUP_FLIGHT_SPEED;
     }
     CollectOnTouch();
 }
@@ -327,7 +349,7 @@ int da1up_c::UpdateExpiryCountdown(int n) {
     int v = mStateFrames;
     if (v < n)
         return 0;
-    if (v < n + 0x28) {
+    if (v < n + ONEUP_BLINK_FRAMES) {
         mBlinkOn = (v & 1) != 0;
     } else {
         KillAndTrackInDeathTable();
@@ -360,7 +382,7 @@ void da1up_c::OnTurnIntoEgg(daPly_c &player) {
         vec.y = mPos.y;
         vec.z = mPos.z;
         vec.y += FX32_CONST(180);
-        Spawn(ACTOR_OBJ_1UPLOGO, 8, vec, 0, mAreaId, -1);
+        Spawn(ACTOR_OBJ_1UPLOGO, ONEUP_LOGO_PARAM, vec, 0, mAreaId, -1);
         KillAndTrackInDeathTable();
     } else {
         player.InitMega();
@@ -403,7 +425,7 @@ void da1up_c::CollectOnTouch() {
             vec.z = mPos.z;
             vec.y += FX32_CONST(180);
             dActor_c::Spawn(
-                ACTOR_OBJ_1UPLOGO, 8, vec, 0, mAreaId, -1);
+                ACTOR_OBJ_1UPLOGO, ONEUP_LOGO_PARAM, vec, 0, mAreaId, -1);
         }
     }
     KillAndTrackInDeathTable();
@@ -416,15 +438,15 @@ void da1up_c::CollectOnTouch() {
    degrees): mSpeed.y = 30 units (0x1e) times the cosine of mPrevAngle.x plus
    2 units (0x2000); mHorzSpeed = -30 units times its sine. */
 void da1up_c::UpdateLaunchArc() {
-    if (mStateTimer < 5) {
+    if (mStateTimer < ONEUP_LAUNCH_HOP_FRAMES) {
         mSpeed.y = FX32_CONST(40);
         return;
     }
 
-    mPrevAngle.x -= 0x1000;
+    mPrevAngle.x -= DEG(22.5);
 
-    mSpeed.y = FX_CosIdx((u16)mPrevAngle.x >> 4) * 0x1e + 0x2000;
-    mHorzSpeed = FX_SinIdx((u16)mPrevAngle.x >> 4) * -0x1e;
+    mSpeed.y = FX_CosIdx((u16)mPrevAngle.x >> 4) * ONEUP_FLIGHT_SPEED + FX32_CONST(2);
+    mHorzSpeed = FX_SinIdx((u16)mPrevAngle.x >> 4) * -ONEUP_FLIGHT_SPEED;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -456,7 +478,7 @@ void da1up_c::UpdateModelAndShadow() {
         mModel.mat4x3.t.y = mPos.y >> 3;
         mModel.mat4x3.t.z = mPos.z >> 3;
     } else {
-        Vec3_Asr(&v1, &mPos, 3);
+        Vec3_Asr(&v1, &mPos, ONEUP_POS_SHIFT);
         Matrix4x3_FromTranslation(&mModel.mat4x3, v1.x, v1.y, v1.z);
     }
 
@@ -481,8 +503,8 @@ void da1up_c::UpdateModelAndShadow() {
             depth = rg.clsnY;
         }
         depth = mPos.y - depth;
-        if (depth <= 0x1000) depth = 0x1000;
-        radius = (mdCcAc_c.radius - FX32_CONST(10)) * 2 - FX_MUL(depth, 0x180);
+        if (depth <= FX32_ONE) depth = FX32_ONE;
+        radius = (mdCcAc_c.radius - FX32_CONST(10)) * 2 - FX_MUL(depth, ONEUP_SHADOW_SHRINK);
         if (radius < FX32_CONST(10)) radius = FX32_CONST(10);
         depth += FX32_CONST(60);
     } else {
@@ -490,7 +512,7 @@ void da1up_c::UpdateModelAndShadow() {
         radius = (mdCcAc_c.radius - FX32_CONST(10)) * 2;
     }
 
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, radius, depth, 0xf);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, radius, depth, ONEUP_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -520,7 +542,7 @@ void da1up_c::UnlockTargetAndRemove(int target, daPly_c *player) {
     }
     if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         GiveCoins(p->mPlayerNo, 1);
-        p->Heal(0x100);
+        p->Heal(ONEUP_HEAL_AMOUNT);
         if (p->mIsUnderwater)
             Sound::PlayBank3(SND3_COIN_UNDERWATER, mCamSpacePos);
         else
@@ -553,7 +575,7 @@ void da1up_c::UpdateFallThenWait() {
         CollectOnTouch();
         break;
     }
-    UpdateShown(0xbb8);
+    UpdateShown(ONEUP_SHOW_RANGE);
     UpdateTrailEffect();
 }
 
@@ -574,8 +596,8 @@ void da1up_c::UpdateRiseThenPopOut() {
     mPos.y = mSpawnPos.y + FX32_CONST(100);
     mMushroomType = MUSHROOM_POP_OUT_DRIFT;
     mState = STATE_START;
-    mStateTimer = 0xffff;
-    mStateFrames = 0xffff;
+    mStateTimer = ONEUP_TIMER_WRAP;
+    mStateFrames = ONEUP_TIMER_WRAP;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -592,7 +614,7 @@ void da1up_c::UpdateSpawner() {
     vec.z = mSpawnPos.z;
     vec.y = mSpawnPos.y + FX32_CONST(50);
     dActor_c::Spawn(
-        actorID, 0x25, vec, 0, mAreaId, -1);
+        actorID, ONEUP_SPAWNER_PARAM, vec, 0, mAreaId, -1);
 
     vec.y = mSpawnPos.y;
     vec.x = mSpawnPos.x - FX32_CONST(500);
@@ -610,7 +632,7 @@ void da1up_c::UpdateSpawner() {
 /* Dispatch-table index 12 (MUSHROOM_SPIN_TRIGGER_FOR_7). Turns mAngle.y by 0xc00
    (16.875 degrees) a frame, then runs index 8's handler. */
 void da1up_c::UpdateSpinTriggerFor7() {
-    mAngle.y += 0xc00;
+    mAngle.y += DEG(16.875);
     UpdateTriggerFor7();
 }
 
@@ -657,10 +679,10 @@ void da1up_c::UpdateHiddenChase() {
 
     case STATE_POP_OUT:
         UpdatePhysics();
-        if (mStateTimer > 17)
+        if (mStateTimer > ONEUP_TRAIL_START_FRAME)
             UpdateTrailEffect();
         UpdateLaunchArc();
-        if (mStateTimer != 37)
+        if (mStateTimer != ONEUP_LAUNCH_FRAMES)
             return;
 
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
@@ -675,7 +697,7 @@ void da1up_c::UpdateHiddenChase() {
 /* Dispatch-table index 11 (MUSHROOM_SPIN_TRIGGER_FOR_5). Turns mAngle.y by 0xc00
    (16.875 degrees) a frame, then runs index 6's handler. */
 void da1up_c::UpdateSpinTriggerFor5() {
-    mAngle.y += 0xc00;
+    mAngle.y += DEG(16.875);
     UpdateTriggerFor5();
 }
 
@@ -721,15 +743,15 @@ void da1up_c::UpdateHiddenFlee() {
     case STATE_STOPPED:
         UpdatePhysics();
         CollectOnTouch();
-        UpdateExpiryCountdown(0x1e);
+        UpdateExpiryCountdown(ONEUP_EXPIRY_DELAY);
         return;
     case STATE_POP_OUT:
         UpdatePhysics();
-        if (mStateTimer > 17) {
+        if (mStateTimer > ONEUP_TRAIL_START_FRAME) {
             UpdateTrailEffect();
         }
         UpdateLaunchArc();
-        if (mStateTimer != 37)
+        if (mStateTimer != ONEUP_LAUNCH_FRAMES)
             return;
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
         mState = STATE_MOVE;
@@ -751,7 +773,7 @@ void da1up_c::UpdateWaitThenFaceAway() {
 
     switch (mState) {
     case STATE_START:
-        if (IsPlayerInRange(0x3e8)) {
+        if (IsPlayerInRange(ONEUP_WAKE_RANGE)) {
             mSpeed.y = FX32_CONST(40);
             mState = STATE_MOVE;
         }
@@ -764,10 +786,10 @@ void da1up_c::UpdateWaitThenFaceAway() {
     case STATE_STOPPED:
         UpdatePhysics();
         CollectOnTouch();
-        UpdateExpiryCountdown(0x1e);
+        UpdateExpiryCountdown(ONEUP_EXPIRY_DELAY);
         break;
     }
-    UpdateShown(0xbb8);
+    UpdateShown(ONEUP_SHOW_RANGE);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -775,7 +797,7 @@ void da1up_c::UpdateWaitThenFaceAway() {
    3000-unit range check; no physics and no state. */
 void da1up_c::UpdateStationary() {
     CollectOnTouch();
-    UpdateShown(0xbb8);
+    UpdateShown(ONEUP_SHOW_RANGE);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -790,13 +812,13 @@ void da1up_c::AccelerateOnGround() {
         mHorzSpeed += FX32_CONST(25);
         mSpeed.y = 0;
     } else {
-        int t = FX_MUL(mHorzSpeed, 0xfae);
+        int t = FX_MUL(mHorzSpeed, FX32_CONST(0.98));
         mHorzSpeed = FX_Div(t, FX32_ONE);
     }
     if (mHorzSpeed > FX32_CONST(40)) {
         mHorzSpeed = FX32_CONST(40);
     }
-    if (IsPlayerInRange(0x1388) == 0) {
+    if (IsPlayerInRange(ONEUP_STOP_RANGE) == 0) {
         mState = STATE_STOPPED;
     }
 }
@@ -821,8 +843,8 @@ void da1up_c::UpdateWaitThenAccelerate() {
 
     switch (mState) {
     case STATE_START:
-        UpdateShown(0xbb8);
-        if (IsPlayerInRange(0x3e8)) {
+        UpdateShown(ONEUP_SHOW_RANGE);
+        if (IsPlayerInRange(ONEUP_WAKE_RANGE)) {
             mVertAccel = -FX32_CONST(4);
             mState = STATE_MOVE;
         }
@@ -831,7 +853,7 @@ void da1up_c::UpdateWaitThenAccelerate() {
         AccelerateOnGround();
         break;
     case STATE_STOPPED:
-        UpdateExpiryCountdown(0x1e);
+        UpdateExpiryCountdown(ONEUP_EXPIRY_DELAY);
         break;
     }
 
@@ -847,12 +869,12 @@ void da1up_c::UpdateWaitThenAccelerate() {
 void da1up_c::WalkAwayFromPlayer() {
     daPly_c *p = ClosestPlayer();
     if (p) {
-        mPrevAngle.y = Vec3_HorzAngle(&mPos, &p->mPos) + 0x8000;
+        mPrevAngle.y = Vec3_HorzAngle(&mPos, &p->mPos) + DEG(180);
     }
     CollectOnTouch();
     if (mWithMeshClsn.IsOnWall())
         mState = STATE_STOPPED;
-    if (IsPlayerInRange(0xbb8) == 0)
+    if (IsPlayerInRange(ONEUP_SHOW_RANGE) == 0)
         mState = STATE_STOPPED;
 }
 
@@ -872,7 +894,7 @@ void da1up_c::UpdatePopOutFlee() {
             Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         }
         UpdateLaunchArc();
-        if (mStateTimer == 37) {
+        if (mStateTimer == ONEUP_LAUNCH_FRAMES) {
             mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
             mState = STATE_MOVE;
             mHorzSpeed = FX32_CONST(8);
@@ -882,11 +904,11 @@ void da1up_c::UpdatePopOutFlee() {
         WalkAwayFromPlayer();
         break;
     case STATE_STOPPED:
-        UpdateExpiryCountdown(0x1e);
+        UpdateExpiryCountdown(ONEUP_EXPIRY_DELAY);
         CollectOnTouch();
         break;
     }
-    UpdateShown(0xbb8);
+    UpdateShown(ONEUP_SHOW_RANGE);
     UpdateTrailEffect();
 }
 
@@ -905,23 +927,23 @@ void da1up_c::UpdatePopOutDrift() {
         if (mStateTimer == 0)
             Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         UpdateLaunchArc();
-        if (mStateTimer != 37)
+        if (mStateTimer != ONEUP_LAUNCH_FRAMES)
             break;
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
         mState = STATE_MOVE;
         mHorzSpeed = FX32_CONST(2);
         break;
     case STATE_MOVE:
-        if (mStateTimer > 300)
+        if (mStateTimer > ONEUP_MOVE_FRAMES)
             mState = STATE_STOPPED;
         CollectOnTouch();
         break;
     case STATE_STOPPED:
-        UpdateExpiryCountdown(0x1e);
+        UpdateExpiryCountdown(ONEUP_EXPIRY_DELAY);
         CollectOnTouch();
         break;
     }
-    UpdateShown(0xbb8);
+    UpdateShown(ONEUP_SHOW_RANGE);
     UpdateTrailEffect();
 }
 
@@ -1039,7 +1061,7 @@ int da1up_c::InitResources() {
     BMD_File* f;
     int isOneUp, isMega;
 
-    mMushroomType = param1 & 0xf;
+    mMushroomType = param1 & ONEUP_PARAM_MASK;
 
     isOneUp = (actorID == ACTOR_ONEUPKINOKO);
     if (isOneUp) {
@@ -1092,7 +1114,7 @@ int da1up_c::InitResources() {
         mShown = 0;
     }
     mBlinkOn = 1;
-    mUnlockCount = (param1 >> 4) & 0xf;
+    mUnlockCount = (param1 >> ONEUP_UNLOCK_SHIFT) & ONEUP_PARAM_MASK;
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;

@@ -56,6 +56,93 @@ enum dScMgLuigi_c_AssetId {
 #include "mg_limits.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
+#define LUIGI_RAND_MASK   0x7fff /* RandomIntInternal gives 15 usable bits */
+#define LUIGI_MAX_LEVEL   9998
+#define LUIGI_MAX_TIME    0x32 /* mTime never exceeds this many seconds */
+#define LUIGI_START_TIME  10
+#define LUIGI_FRAMES_PER_SECOND 60
+#define LUIGI_ROUNDS_PER_SET 5
+#define LUIGI_NUM_CURTAINS   2
+#define LUIGI_NUM_CHARACTERS 4
+#define LUIGI_CHARACTER_MASK 3
+#define LUIGI_NUM_DIRECTIONS 2
+#define LUIGI_SPRITE_LIST_END 0xffff /* attr3 of the last sprite of a list */
+#define LUIGI_PENALTY_FRAMES       64
+#define LUIGI_PENALTY_FLASH_FRAMES 16
+#define LUIGI_PENALTY_SECONDS      10 /* taken off mTime by a wrong pick */
+#define LUIGI_BLINK_FRAMES         0x40
+#define LUIGI_PHASE_STEPS          16 /* a phase is picked in 16 steps of 0x1000 */
+#define LUIGI_PAN_RANGE            0x30
+
+/* Screen layout, px. */
+#define LUIGI_SCREEN_H        0xc0
+#define LUIGI_CENTER_X        0x80
+#define LUIGI_IRIS_HALF_H     96
+#define LUIGI_IRIS_MAX_X      255
+#define LUIGI_ICON_MIN_X      8
+#define LUIGI_ICON_MAX_X      0xf0
+#define LUIGI_ICON_MIN_Y      8
+#define LUIGI_ICON_MAX_Y      0xb8
+#define LUIGI_ICON_START_Y    0x60
+#define LUIGI_MARK_MIN_X      0x10
+#define LUIGI_MARK_MAX_X      0xe0
+#define LUIGI_BOUNCE_MAX_X    0xf8
+#define LUIGI_BOUNCE_MIN      8
+#define LUIGI_OFFSCREEN_RIGHT_X  0x110
+#define LUIGI_OFFSCREEN_BOTTOM_Y 0xd0
+#define LUIGI_OFFSCREEN_MARGIN   0x10
+#define LUIGI_HIT_RADIUS      0x10
+#define LUIGI_CURTAIN_STAGE_1_FRAMES 0x1a
+#define LUIGI_CURTAIN_STAGE_2_FRAMES 0x35
+#define LUIGI_CURTAIN_OFFSCREEN_RIGHT_X 0x140
+#define LUIGI_CURTAIN_OFFSCREEN_LEFT_X  0x40
+#define LUIGI_CURTAIN_DELAY   16
+#define LUIGI_CAPTION_X       128
+#define LUIGI_CAPTION_Y       16
+#define LUIGI_TIMER_X         0x80
+#define LUIGI_TIMER_Y         0x28
+#define LUIGI_TALLY_X         0xe0
+#define LUIGI_TALLY_Y         0x14
+#define LUIGI_BANNER_X        0x80
+#define LUIGI_BANNER_Y        0xa8
+
+/* Picture layouts: grids of pictures 0x20 px apart. */
+#define LUIGI_GRID2           2
+#define LUIGI_GRID2_X0        0x70
+#define LUIGI_GRID2_Y0        0x50
+#define LUIGI_GRID4           4
+#define LUIGI_GRID4_X0        0x50
+#define LUIGI_GRID4_Y0        0x30
+#define LUIGI_GRID_ROWS       6
+#define LUIGI_GRID_COLS       8
+#define LUIGI_GRID_X0         0x10
+#define LUIGI_GRID_Y0         0x10
+#define LUIGI_FALL_START_Y    5 /* pictures start this far above the screen */
+#define LUIGI_FIELD_COLS      13 /* scattered layout: cells of LUIGI_FIELD_CELL px */
+#define LUIGI_FIELD_ROWS      9
+#define LUIGI_FIELD_CELL      20
+#define LUIGI_FIELD_X0        8
+#define LUIGI_FIELD_Y0        16
+#define LUIGI_JITTER_LOW      2
+#define LUIGI_JITTER_RANGE    5
+#define LUIGI_MAX_PLACE_ATTEMPTS 100
+#define LUIGI_PANEL_TILES     8
+#define LUIGI_WANTED_PANEL_OFFSET 0x1d8
+
+/* Resource loading. */
+#define LUIGI_TOP_SCREEN_Y_OFFSET 0x30
+#define LUIGI_BG_PLTT_OFFSET  0x60
+#define LUIGI_BG_PLTT_BYTES   0x1a0
+#define LUIGI_TEXT_PLTT_OFFSET 0x40
+#define LUIGI_TEXT_PLTT_BYTES 0x20
+#define LUIGI_SUB_PLTT_OFFSET 0x1e0
+#define LUIGI_SUB_PLTT_BYTES  0x20
+#define LUIGI_OBJ_PLTT_BYTES  0x100
+#define LUIGI_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
+#define LUIGI_BG2_CHAR_OFFSET 0x4000
+#define LUIGI_MAIN_FILL       0x23e1
+#define LUIGI_SUB_FILL        0xf3e1
+
 #define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 typedef void (dScMgLuigi_c::*LuigiSlotHandler)(int);
@@ -137,13 +224,13 @@ void dScMgLuigi_c::AfterCleanupResources(u32 vfSuccess) {
  * It accesses shared scanline state and remains a free function. */
 void Luigi_PrepareScanlines(void) {
     extern int gWipeIrqTableIndex;
-    extern int gWipeScanlineTables[][192];
+    extern int gWipeScanlineTables[][LUIGI_SCREEN_H];
     int nextLine;
     OS_SetIrqCheckFlag(OS_IE_H_BLANK);
     nextLine = REG_VCOUNT + 1;
-    if (nextLine >= 0xc0) {
+    if (nextLine >= LUIGI_SCREEN_H) {
         Luigi_PushScanlineRecord();
-    } else if (nextLine <= 0xc0) {
+    } else if (nextLine <= LUIGI_SCREEN_H) {
         if (REG_DISPSTAT & DISPSTAT_HBLANK) {
             MI_CpuCopy32(&gWipeScanlineTables[gWipeIrqTableIndex][nextLine], (int *)REG_WIN0H_ADDR, 4);
         }
@@ -164,7 +251,7 @@ void Luigi_PushScanlineRecord(void) {
 
 void dScMgLuigi_c::BuildIrisTable(int irisIndex) {
     extern int gWipeIrqTableIndex;
-    extern struct IrisScanline gWipeScanlineTables[][0xc0];
+    extern struct IrisScanline gWipeScanlineTables[][LUIGI_SCREEN_H];
     extern int gWipeFillTableIndex;
     int writeBuffer;
     int radius;
@@ -177,16 +264,16 @@ void dScMgLuigi_c::BuildIrisTable(int irisIndex) {
         writeBuffer = 0;
     radius = mIris[irisIndex].radius >> 12;
 
-    for (scanline = 0; scanline < 96; scanline++) {
-        if (96 - radius <= scanline) {
-            int circleOffset = scanline - 96 + radius;
+    for (scanline = 0; scanline < LUIGI_IRIS_HALF_H; scanline++) {
+        if (LUIGI_IRIS_HALF_H - radius <= scanline) {
+            int circleOffset = scanline - LUIGI_IRIS_HALF_H + radius;
             int halfWidth = cstd::sqrt((circleOffset * (radius * 2 - circleOffset)));
             int left = (mIris[0].x >> 12) - halfWidth;
             int right = halfWidth + (mIris[0].x >> 12);
             if (left < 0)
                 left = 0;
-            if (right >= 255)
-                right = 255;
+            if (right >= LUIGI_IRIS_MAX_X)
+                right = LUIGI_IRIS_MAX_X;
             gWipeScanlineTables[writeBuffer][scanline].left = left;
             gWipeScanlineTables[writeBuffer][scanline].right = right;
         } else {
@@ -194,10 +281,10 @@ void dScMgLuigi_c::BuildIrisTable(int irisIndex) {
             gWipeScanlineTables[writeBuffer][scanline].left = 0;
         }
     }
-    for (sourceLine = 95, mirrorLine = 0; mirrorLine < 96; mirrorLine++, sourceLine--) {
+    for (sourceLine = LUIGI_IRIS_HALF_H - 1, mirrorLine = 0; mirrorLine < LUIGI_IRIS_HALF_H; mirrorLine++, sourceLine--) {
         mirroredLeft = gWipeScanlineTables[writeBuffer][sourceLine].left;
-        gWipeScanlineTables[writeBuffer][mirrorLine + 96].left = mirroredLeft;
-        gWipeScanlineTables[writeBuffer][mirrorLine + 96].right =
+        gWipeScanlineTables[writeBuffer][mirrorLine + LUIGI_IRIS_HALF_H].left = mirroredLeft;
+        gWipeScanlineTables[writeBuffer][mirrorLine + LUIGI_IRIS_HALF_H].right =
             gWipeScanlineTables[writeBuffer][sourceLine].right;
     }
     DC_FlushRange(gWipeScanlineTables, 0x600);
@@ -235,7 +322,7 @@ void dScMgLuigi_c::IrisGrow(int idx) {
 }
 
 void dScMgLuigi_c::IrisHold(int idx) {
-    mIris[idx].scale = 0x1000;
+    mIris[idx].scale = FX32_CONST(1.0);
 }
 
 void dScMgLuigi_c::UpdateIris() {
@@ -255,7 +342,7 @@ void dScMgLuigi_c::StartIris() {
     mIris[0].y = FX32_CONST(96);
     mIris[0].state = IRIS_HOLD;
     mIris[0].radius = FX32_CONST(64);
-    mIris[0].scale = 0x1000;
+    mIris[0].scale = FX32_CONST(1.0);
     gWipeIrqTableIndex = 0;
     BuildIrisTable(0);
 
@@ -270,7 +357,7 @@ void dScMgLuigi_c::StartIris() {
     gMainScreenWindows = 1;
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ, 1);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ, 0);
-    G2_SetWnd0Position(0, 0, 0, 0xc0);
+    G2_SetWnd0Position(0, 0, 0, LUIGI_SCREEN_H);
     OS_EnableIrqMask(OS_IE_H_BLANK);
     GX_HBlankIntr(1);
     if (enabled != 0)
@@ -294,14 +381,14 @@ void dScMgLuigi_c::DrawReward() {
         return;
     int x = mReward.x >> 0xc;
     int y = mReward.y >> 0xc;
-    if (x <= 8)
-        x = 8;
-    if (x >= 0xf0)
-        x = 0xf0;
-    if (y <= 8)
-        y = 8;
-    if (y >= 0xb8)
-        y = 0xb8;
+    if (x <= LUIGI_ICON_MIN_X)
+        x = LUIGI_ICON_MIN_X;
+    if (x >= LUIGI_ICON_MAX_X)
+        x = LUIGI_ICON_MAX_X;
+    if (y <= LUIGI_ICON_MIN_Y)
+        y = LUIGI_ICON_MIN_Y;
+    if (y >= LUIGI_ICON_MAX_Y)
+        y = LUIGI_ICON_MAX_Y;
     s32 language = GetGameLanguage();
     Mg_RenderSubSpriteMtx(sLuigiTextSpritesByLanguage[language][13], x - 8, y, 0);
     Mg_RenderSubSpriteMtx(sMgDigitSprites[25], x + 8, y, 0);
@@ -317,7 +404,7 @@ void dScMgLuigi_c::UpdateReward() {
 
     if (mReward.phase == 0) {
         mReward.y += mReward.velY;
-        mReward.velY -= 0x100;
+        mReward.velY -= FX32_CONST(0.0625);
         if (mReward.timer != 0) {
             mReward.timer--;
             if ((s16)mReward.timer < 0)
@@ -359,8 +446,8 @@ void dScMgLuigi_c::UpdateReward() {
         mReward.timer = 0;
         mReward.sparks -= 1;
         mTime += 1;
-        if (mTime >= 0x32) {
-            mTime = 0x32;
+        if (mTime >= LUIGI_MAX_TIME) {
+            mTime = LUIGI_MAX_TIME;
             mTimeTick = 0;
         }
         return;
@@ -377,7 +464,7 @@ void dScMgLuigi_c::StartReward(int pictureIndex) {
     mReward.phase = 0;
     mReward.shown = 1;
     mReward.sparks = 5;
-    mReward.velY = -3840;
+    mReward.velY = -FX32_CONST(0.9375);
 }
 
 OamAttr sLuigiCurtainOam[4] = {
@@ -421,18 +508,18 @@ u16 sLuigiPlaceLimits[20] = {
 
 void dScMgLuigi_c::DrawCurtains() {
     int curtainIndex;
-    for (curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
+    for (curtainIndex = 0; curtainIndex < LUIGI_NUM_CURTAINS; curtainIndex++) {
         if (mCurtain[curtainIndex].shown != 0) {
             int x = mCurtain[curtainIndex].x >> 0xc;
             int y = mCurtain[curtainIndex].y >> 0xc;
             OamAttr *entry = sLuigiCurtainSprite;
             for (;;) {
                 GXOamAttr *oam =
-                    (GXOamAttr *)Mg_RenderMainSpriteScaled(entry, x, y, -1, 1, 0x1000, 0);
+                    (GXOamAttr *)Mg_RenderMainSpriteScaled(entry, x, y, -1, 1, FX32_CONST(1.0), 0);
                 if (oam != 0) {
                     G2_SetOBJMode(oam, GX_OAM_MODE_OBJWND, oam->cParam);
                 }
-                if (entry->attr3 == 0xffff)
+                if (entry->attr3 == LUIGI_SPRITE_LIST_END)
                     break;
                 entry++;
             }
@@ -443,13 +530,13 @@ void dScMgLuigi_c::DrawCurtains() {
 void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
     int screenX;
     mCurtain[curtainIndex].count = mCurtain[curtainIndex].count + 1;
-    if (mCurtain[curtainIndex].count == 0x1a)
+    if (mCurtain[curtainIndex].count == LUIGI_CURTAIN_STAGE_1_FRAMES)
         Sound::PlayBank2_2D(NCS_SE_MGS_SNR1);
     mCurtain[curtainIndex].x += mCurtain[curtainIndex].velX;
     screenX = mCurtain[curtainIndex].x >> 12;
     if (curtainIndex == 0) {
-        mCurtain[curtainIndex].velX -= 0x140;
-        if (screenX < 0x80)
+        mCurtain[curtainIndex].velX -= FX32_CONST(0.078125);
+        if (screenX < LUIGI_CENTER_X)
             return;
         if (mCurtain[curtainIndex].velX <= 0)
             return;
@@ -458,8 +545,8 @@ void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
         FreeGfxSlotsById(MG_BANNER_LEVEL);
     } else {
-        mCurtain[curtainIndex].velX += 0x140;
-        if (screenX > 0x80)
+        mCurtain[curtainIndex].velX += FX32_CONST(0.078125);
+        if (screenX > LUIGI_CENTER_X)
             return;
         if (mCurtain[curtainIndex].velX >= 0)
             return;
@@ -478,8 +565,8 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
     screenX = mCurtain[curtainIndex].x >> 12;
 
     if (curtainIndex == 0) {
-        mCurtain[curtainIndex].velX += 0x140;
-        if (screenX >= 0x80 && mCurtain[curtainIndex].velX > 0) {
+        mCurtain[curtainIndex].velX += FX32_CONST(0.078125);
+        if (screenX >= LUIGI_CENTER_X && mCurtain[curtainIndex].velX > 0) {
             mCurtain[curtainIndex].x = FX32_CONST(128);
             mCurtain[curtainIndex].active = 0;
             mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
@@ -492,8 +579,8 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
         mCurtain[curtainIndex].sound =
             Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
     } else {
-        mCurtain[curtainIndex].velX -= 0x140;
-        if (screenX <= 0x80 && mCurtain[curtainIndex].velX < 0) {
+        mCurtain[curtainIndex].velX -= FX32_CONST(0.078125);
+        if (screenX <= LUIGI_CENTER_X && mCurtain[curtainIndex].velX < 0) {
             mCurtain[curtainIndex].x = FX32_CONST(128);
             mCurtain[curtainIndex].active = 0;
             mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
@@ -512,10 +599,10 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
 void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
     int screenX;
     mCurtain[curtainIndex].count = mCurtain[curtainIndex].count + 1;
-    if (mCurtain[curtainIndex].count == 0x35)
+    if (mCurtain[curtainIndex].count == LUIGI_CURTAIN_STAGE_2_FRAMES)
         Sound::PlayBank2_2D(NCS_SE_MGS_SNR1);
     if (curtainIndex == 0) {
-        if (mCurtain[curtainIndex].count <= 0x35) {
+        if (mCurtain[curtainIndex].count <= LUIGI_CURTAIN_STAGE_2_FRAMES) {
             mCurtain[curtainIndex].sound =
                 Sound_PlayIfNotActive(mCurtain[curtainIndex].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_SNRR1, 0);
         }
@@ -529,8 +616,8 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
     mCurtain[curtainIndex].x += mCurtain[curtainIndex].velX;
     screenX = mCurtain[curtainIndex].x >> 12;
     if (curtainIndex == 0) {
-        mCurtain[curtainIndex].velX += 0x140;
-        if (screenX > 0x80)
+        mCurtain[curtainIndex].velX += FX32_CONST(0.078125);
+        if (screenX > LUIGI_CENTER_X)
             return;
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
@@ -542,8 +629,8 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mPromptBlinkCount = 1;
         mPromptBlinkTimer = 0;
     } else {
-        mCurtain[curtainIndex].velX -= 0x140;
-        if (screenX < 0x80)
+        mCurtain[curtainIndex].velX -= FX32_CONST(0.078125);
+        if (screenX < LUIGI_CENTER_X)
             return;
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
@@ -562,19 +649,19 @@ void dScMgLuigi_c::CurtainStateBounce(int curtainIndex) {
     mCurtain[curtainIndex].x += mCurtain[curtainIndex].velX;
     screenX = mCurtain[curtainIndex].x >> 12;
     if (curtainIndex == 0) {
-        mCurtain[curtainIndex].velX -= 0x100;
-        if (screenX >= 0x140) {
+        mCurtain[curtainIndex].velX -= FX32_CONST(0.0625);
+        if (screenX >= LUIGI_CURTAIN_OFFSCREEN_RIGHT_X) {
             mCurtain[curtainIndex].x = FX32_CONST(320);
             mCurtain[curtainIndex].phase++;
-            mCurtain[curtainIndex].delay = 16;
+            mCurtain[curtainIndex].delay = LUIGI_CURTAIN_DELAY;
             mCurtain[curtainIndex].velX = -FX32_CONST(6);
         }
     } else {
-        mCurtain[curtainIndex].velX += 0x100;
-        if (screenX <= -0x40) {
+        mCurtain[curtainIndex].velX += FX32_CONST(0.0625);
+        if (screenX <= -LUIGI_CURTAIN_OFFSCREEN_LEFT_X) {
             mCurtain[curtainIndex].x = -FX32_CONST(64);
             mCurtain[curtainIndex].phase++;
-            mCurtain[curtainIndex].delay = 16;
+            mCurtain[curtainIndex].delay = LUIGI_CURTAIN_DELAY;
             mCurtain[curtainIndex].velX = FX32_CONST(6);
         }
     }
@@ -615,8 +702,8 @@ void dScMgLuigi_c::CurtainStart(int curtainIndex) {
         mCurtain[curtainIndex].velX = FX32_CONST(8);
 
     roundInSet = mLevel;
-    while (roundInSet >= 5)
-        roundInSet -= 5;
+    while (roundInSet >= LUIGI_ROUNDS_PER_SET)
+        roundInSet -= LUIGI_ROUNDS_PER_SET;
     if (roundInSet != 0) {
         mCurtain[curtainIndex].state = CURTAIN_SLOW;
         if (curtainIndex != 0)
@@ -637,7 +724,7 @@ int dScMgLuigi_c::CurtainsDone() {
             activeCurtains++;
         }
         curtainIndex++;
-    } while (curtainIndex < 2);
+    } while (curtainIndex < LUIGI_NUM_CURTAINS);
     return activeCurtains == 0;
 }
 
@@ -658,14 +745,14 @@ void dScMgLuigi_c::DrawTimer() {
     if (mState < STATE_PLAY)
         return;
     language = GetGameLanguage();
-    DrawOamSprite(sLuigiTextSpritesByLanguage[language][3], 128, 16, 0);
-    Mg_DrawNumberRotated(0x80, 0x28, mTime, 1, -1, 0x800, 0);
+    DrawOamSprite(sLuigiTextSpritesByLanguage[language][3], LUIGI_CAPTION_X, LUIGI_CAPTION_Y, 0);
+    Mg_DrawNumberRotated(LUIGI_TIMER_X, LUIGI_TIMER_Y, mTime, 1, -1, 0x800, 0);
 }
 
 void dScMgLuigi_c::TickTimer() {
     if (mTime != 0) {
         mTimeTick++;
-        if (mTimeTick < 0x3c)
+        if (mTimeTick < LUIGI_FRAMES_PER_SECOND)
             return;
         mTimeTick = 0;
         mTime--;
@@ -710,14 +797,14 @@ void dScMgLuigi_c::DrawPenalties() {
             int x = mPenalty[penaltyIndex].x >> 0xc;
             int y = mPenalty[penaltyIndex].y >> 0xc;
             s32 language;
-            if (x <= 0x10)
-                x = 0x10;
-            if (x >= 0xe0)
-                x = 0xe0;
-            if (y <= 8)
-                y = 8;
-            if (y >= 0xb8)
-                y = 0xb8;
+            if (x <= LUIGI_MARK_MIN_X)
+                x = LUIGI_MARK_MIN_X;
+            if (x >= LUIGI_MARK_MAX_X)
+                x = LUIGI_MARK_MAX_X;
+            if (y <= LUIGI_ICON_MIN_Y)
+                y = LUIGI_ICON_MIN_Y;
+            if (y >= LUIGI_ICON_MAX_Y)
+                y = LUIGI_ICON_MAX_Y;
             language = GetGameLanguage();
             Mg_RenderSubSpriteMtx(sLuigiTextSpritesByLanguage[language][14], x - 0x10, y, 0);
             Mg_RenderSubSpriteMtx(sMgDigitSprites[41], x, y, 0);
@@ -735,9 +822,9 @@ void dScMgLuigi_c::UpdatePenalties() {
                     if ((s16)mPenalty[i].timer < 0)
                         mPenalty[i].timer = 0;
                     mPenalty[i].y += mPenalty[i].velY;
-                    mPenalty[i].velY += 0x100;
+                    mPenalty[i].velY += FX32_CONST(0.0625);
                 } else {
-                    mPenalty[i].timer = 64;
+                    mPenalty[i].timer = LUIGI_PENALTY_FRAMES;
                     mPenalty[i].phase += 1;
                 }
             } else {
@@ -763,12 +850,12 @@ void dScMgLuigi_c::AddPenalty(int pictureIndex) {
             continue;
         mPenalty[penaltyIndex].active = 1;
         mPenalty[penaltyIndex].shown = 1;
-        mPenalty[penaltyIndex].timer = 16;
+        mPenalty[penaltyIndex].timer = LUIGI_PENALTY_FLASH_FRAMES;
         mPenalty[penaltyIndex].x = mPosX[pictureIndex];
         mPenalty[penaltyIndex].y = mPosY[pictureIndex];
-        mPenalty[penaltyIndex].velY = 0x1100;
+        mPenalty[penaltyIndex].velY = FX32_CONST(1.0625);
         mPenalty[penaltyIndex].phase = 0;
-        mTime -= 10;
+        mTime -= LUIGI_PENALTY_SECONDS;
         if ((s16)mTime < 0)
             mTime = 0;
         return;
@@ -799,7 +886,7 @@ void dScMgLuigi_c::TickPictureFlash(int pictureIndex) {
 
 void dScMgLuigi_c::MovePictureBounce(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
-        mMovePhase[pictureIndex] = LUIGI_RAND(16) << 12;
+        mMovePhase[pictureIndex] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
         mStarted[pictureIndex]++;
         return;
     }
@@ -816,18 +903,18 @@ void dScMgLuigi_c::MovePictureBounce(int pictureIndex) {
     int x = mPosX[pictureIndex] >> 0xc;
     int y = mPosY[pictureIndex] >> 0xc;
 
-    if (x > 0xf8) {
-        mMovePhase[pictureIndex] = 0x8000 - mMovePhase[pictureIndex];
+    if (x > LUIGI_BOUNCE_MAX_X) {
+        mMovePhase[pictureIndex] = DEG(180) - mMovePhase[pictureIndex];
         mPosX[pictureIndex] = FX32_CONST(248);
-    } else if (x < 8) {
-        mMovePhase[pictureIndex] = 0x8000 - mMovePhase[pictureIndex];
+    } else if (x < LUIGI_BOUNCE_MIN) {
+        mMovePhase[pictureIndex] = DEG(180) - mMovePhase[pictureIndex];
         mPosX[pictureIndex] = FX32_CONST(8);
     }
 
-    if (y > 0xb8) {
+    if (y > LUIGI_ICON_MAX_Y) {
         mMovePhase[pictureIndex] = -mMovePhase[pictureIndex];
         mPosY[pictureIndex] = FX32_CONST(184);
-    } else if (y < 8) {
+    } else if (y < LUIGI_BOUNCE_MIN) {
         mMovePhase[pictureIndex] = -mMovePhase[pictureIndex];
         mPosY[pictureIndex] = FX32_CONST(8);
     }
@@ -880,7 +967,7 @@ void dScMgLuigi_c::MovePictureSway(int idx) {
 /* Drift on a random angle, one of sixteen steps of 0x1000. */
 void dScMgLuigi_c::MovePictureDriftRandom(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
-        mMovePhase[pictureIndex] = LUIGI_RAND(16) << 12;
+        mMovePhase[pictureIndex] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
         mStarted[pictureIndex]++;
         return;
     }
@@ -903,14 +990,14 @@ void dScMgLuigi_c::MovePictureDriftByRow(int pictureIndex) {
         mStarted[pictureIndex]++;
         rowIndex = 0;
         columnIndex = pictureIndex;
-        if (pictureIndex >= 8) {
+        if (pictureIndex >= LUIGI_GRID_COLS) {
             do {
-                columnIndex -= 8;
+                columnIndex -= LUIGI_GRID_COLS;
                 rowIndex++;
-            } while (columnIndex >= 8);
+            } while (columnIndex >= LUIGI_GRID_COLS);
         }
         if (mRowDir[rowIndex] != 0) {
-            mMovePhase[pictureIndex] = 0x8000;
+            mMovePhase[pictureIndex] = DEG(180);
         } else {
             mMovePhase[pictureIndex] = 0;
         }
@@ -931,10 +1018,10 @@ void dScMgLuigi_c::MovePictureDriftByRow(int pictureIndex) {
 void dScMgLuigi_c::MovePictureDriftByColumn(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
         mStarted[pictureIndex]++;
-        if (mColDir[pictureIndex & 7] != 0) {
-            mMovePhase[pictureIndex] = 0x4000;
+        if (mColDir[pictureIndex & (LUIGI_GRID_COLS - 1)] != 0) {
+            mMovePhase[pictureIndex] = DEG(90);
         } else {
-            mMovePhase[pictureIndex] = 0xc000;
+            mMovePhase[pictureIndex] = DEG(270);
         }
         return;
     }
@@ -971,7 +1058,7 @@ void dScMgLuigi_c::MovePictureDriftByLevel(int pictureIndex) {
 /* Drift on a fixed angle of 0x6000. */
 void dScMgLuigi_c::MovePictureDriftFixed(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
-        mMovePhase[pictureIndex] = 0x6000;
+        mMovePhase[pictureIndex] = DEG(135);
         mStarted[pictureIndex]++;
         return;
     }
@@ -990,13 +1077,13 @@ void dScMgLuigi_c::MovePictureDriftFixed(int pictureIndex) {
 void dScMgLuigi_c::WrapPicture(int i) {
     int x = mPosX[i] >> 12;
     int y = mPosY[i] >> 12;
-    if (x > 0x110)
+    if (x > LUIGI_OFFSCREEN_RIGHT_X)
         mPosX[i] = -FX32_CONST(16);
-    if (x < -0x10)
+    if (x < -LUIGI_OFFSCREEN_MARGIN)
         mPosX[i] = FX32_CONST(272);
-    if (y > 0xd0)
+    if (y > LUIGI_OFFSCREEN_BOTTOM_Y)
         mPosY[i] = -FX32_CONST(16);
-    if (y < -0x10)
+    if (y < -LUIGI_OFFSCREEN_MARGIN)
         mPosY[i] = FX32_CONST(208);
 }
 
@@ -1031,9 +1118,9 @@ void dScMgLuigi_c::BeginCatch(int found) {
     mState = STATE_CATCH;
     mCatchWait = 0xc8;
     roundInSet = mLevel;
-    while (roundInSet >= 5)
-        roundInSet -= 5;
-    if (roundInSet != 4)
+    while (roundInSet >= LUIGI_ROUNDS_PER_SET)
+        roundInSet -= LUIGI_ROUNDS_PER_SET;
+    if (roundInSet != LUIGI_ROUNDS_PER_SET - 1)
         mCatchWait += 8;
     if (found == 0)
         mCatchWait = 0x80;
@@ -1059,7 +1146,7 @@ void dScMgLuigi_c::CheckTouch() {
     {
         int dx = gTouchInfo[playerSlot].x - (mPosX[target - 1] >> 12);
         int dy = gTouchInfo[playerSlot].y - (mPosY[target - 1] >> 12);
-        if (dx <= 0x10 && dx >= -0x10 && dy <= 0x10 && dy >= -0x10) {
+        if (dx <= LUIGI_HIT_RADIUS && dx >= -LUIGI_HIT_RADIUS && dy <= LUIGI_HIT_RADIUS && dy >= -LUIGI_HIT_RADIUS) {
             int level, soundTier;
 
             BeginCatch(1);
@@ -1087,18 +1174,18 @@ void dScMgLuigi_c::CheckTouch() {
             if (mKind[pictureIndex] != PICTURE_FLASH) {
                 int dx2 = gTouchInfo[playerSlot].x - (mPosX[pictureIndex] >> 12);
                 int dy2 = gTouchInfo[playerSlot].y - (mPosY[pictureIndex] >> 12);
-                if (dx2 <= 0x10 && dx2 >= -0x10 && dy2 <= 0x10 && dy2 >= -0x10) {
+                if (dx2 <= LUIGI_HIT_RADIUS && dx2 >= -LUIGI_HIT_RADIUS && dy2 <= LUIGI_HIT_RADIUS && dy2 >= -LUIGI_HIT_RADIUS) {
                     AddPenalty(pictureIndex);
                     mFound = 0;
                     mKind[pictureIndex] = PICTURE_FLASH;
-                    mBlink[pictureIndex] = 0x40;
+                    mBlink[pictureIndex] = LUIGI_BLINK_FRAMES;
                     if (mTime != 0) {
                         int targetIndex = mTarget;
-                        int targetOffsetX = (mPosX[targetIndex - 1] >> 12) - 0x80;
-                        int pan = (targetOffsetX * 0x30) >> 7;
-                        if (pan >= 0x30)
-                            pan = 0x30;
-                        if (pan <= -0x30)
+                        int targetOffsetX = (mPosX[targetIndex - 1] >> 12) - LUIGI_CENTER_X;
+                        int pan = (targetOffsetX * LUIGI_PAN_RANGE) >> 7;
+                        if (pan >= LUIGI_PAN_RANGE)
+                            pan = LUIGI_PAN_RANGE;
+                        if (pan <= -LUIGI_PAN_RANGE)
                             pan = -0x30;
                         PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, (mWanted << 3) + 0xbf, 0xffff, pan);
                         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
@@ -1126,16 +1213,16 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int firstCharacter;
         pictureIndex = 0;
         randomValue = RandomIntInternal(&gMinigameRng.value);
-        firstCharacter = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
+        firstCharacter = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
         randomValue = RandomIntInternal(&gMinigameRng.value);
-        mTarget = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
-        for (i = 0; i < 2; i++) {
-            for (column = 0; column < 2; column++) {
-                mPosX[pictureIndex] = (0x70 + column * 0x20) << 12;
-                mPosY[pictureIndex] = (0x50 + i * 0x20) << 12;
+        mTarget = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
+        for (i = 0; i < LUIGI_GRID2; i++) {
+            for (column = 0; column < LUIGI_GRID2; column++) {
+                mPosX[pictureIndex] = (LUIGI_GRID2_X0 + column * 0x20) << 12;
+                mPosY[pictureIndex] = (LUIGI_GRID2_Y0 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
-                mCharacter[pictureIndex] = (firstCharacter + pictureIndex) & 3;
+                mCharacter[pictureIndex] = (firstCharacter + pictureIndex) & LUIGI_CHARACTER_MASK;
                 if (mWanted == mCharacter[pictureIndex])
                     mTarget = pictureIndex + 1;
                 pictureIndex++;
@@ -1147,21 +1234,21 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int column;
         pictureIndex = 0;
         randomValue = RandomIntInternal(&gMinigameRng.value);
-        mTarget = (((randomValue >> 16) & 0x7fff) * 16 >> 15) + 1;
-        for (i = 0; i < 4; i++) {
-            for (column = 0; column < 4; column++) {
+        mTarget = (((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_GRID4 * LUIGI_GRID4) >> 15) + 1;
+        for (i = 0; i < LUIGI_GRID4; i++) {
+            for (column = 0; column < LUIGI_GRID4; column++) {
                 u8 characterOffset;
-                mPosX[pictureIndex] = (0x50 + column * 0x20) << 12;
-                mPosY[pictureIndex] = (0x30 + i * 0x20) << 12;
+                mPosX[pictureIndex] = (LUIGI_GRID4_X0 + column * 0x20) << 12;
+                mPosY[pictureIndex] = (LUIGI_GRID4_Y0 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
                 randomValue = RandomIntInternal(&gMinigameRng.value);
-                mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
+                mCharacter[pictureIndex] = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
                 if (mWanted == mCharacter[pictureIndex]) {
                     randomValue = RandomIntInternal(&gMinigameRng.value);
-                    characterOffset = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
+                    characterOffset = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
                     mCharacter[pictureIndex] += characterOffset + 1;
-                    mCharacter[pictureIndex] &= 3;
+                    mCharacter[pictureIndex] &= LUIGI_CHARACTER_MASK;
                 }
                 if (pictureIndex == mTarget - 1)
                     mCharacter[pictureIndex] = mWanted;
@@ -1174,21 +1261,21 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int column;
         pictureIndex = 0;
         randomValue = RandomIntInternal(&gMinigameRng.value);
-        mTarget = (((randomValue >> 16) & 0x7fff) * 0x30 >> 15) + 1;
-        for (i = 0; i < 6; i++) {
-            for (column = 0; column < 8; column++) {
+        mTarget = (((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_GRID_ROWS * LUIGI_GRID_COLS) >> 15) + 1;
+        for (i = 0; i < LUIGI_GRID_ROWS; i++) {
+            for (column = 0; column < LUIGI_GRID_COLS; column++) {
                 u8 characterOffset;
-                mPosX[pictureIndex] = (0x10 + column * 0x20) << 12;
-                mPosY[pictureIndex] = (0x10 + i * 0x20) << 12;
+                mPosX[pictureIndex] = (LUIGI_GRID_X0 + column * 0x20) << 12;
+                mPosY[pictureIndex] = (LUIGI_GRID_X0 + i * 0x20) << 12;
                 mActive[pictureIndex] = 1;
                 mKind[pictureIndex] = PICTURE_RESTART;
                 randomValue = RandomIntInternal(&gMinigameRng.value);
-                mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
+                mCharacter[pictureIndex] = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
                 if (mWanted == mCharacter[pictureIndex]) {
                     randomValue = RandomIntInternal(&gMinigameRng.value);
-                    characterOffset = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
+                    characterOffset = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
                     mCharacter[pictureIndex] += characterOffset + 1;
-                    mCharacter[pictureIndex] &= 3;
+                    mCharacter[pictureIndex] &= LUIGI_CHARACTER_MASK;
                 }
                 if (pictureIndex == mTarget - 1)
                     mCharacter[pictureIndex] = mWanted;
@@ -1200,20 +1287,20 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         int i;
         pictureIndex = 0;
         randomValue = RandomIntInternal(&gMinigameRng.value);
-        mTarget = (((randomValue >> 16) & 0x7fff) * 8 >> 15) + 1;
-        for (i = 0; i < 8; i++) {
+        mTarget = (((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_GRID_COLS >> 15) + 1;
+        for (i = 0; i < LUIGI_GRID_COLS; i++) {
             u8 characterOffset;
-            mPosX[pictureIndex] = (0x10 + i * 0x20) << 12;
-            mPosY[pictureIndex] = -(5 << 12);
+            mPosX[pictureIndex] = (LUIGI_GRID_X0 + i * 0x20) << 12;
+            mPosY[pictureIndex] = -(LUIGI_FALL_START_Y << 12);
             mActive[pictureIndex] = 1;
             mKind[pictureIndex] = PICTURE_RESTART;
             randomValue = RandomIntInternal(&gMinigameRng.value);
-            mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 3 >> 15;
+            mCharacter[pictureIndex] = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
             if (mWanted == mCharacter[pictureIndex]) {
                 randomValue = RandomIntInternal(&gMinigameRng.value);
-                characterOffset = (((randomValue >> 16) & 0x7fff) * 2 >> 15) + 1;
+                characterOffset = (((randomValue >> 16) & LUIGI_RAND_MASK) * 2 >> 15) + 1;
                 mCharacter[pictureIndex] += characterOffset;
-                if (mCharacter[pictureIndex] >= 3)
+                if (mCharacter[pictureIndex] >= LUIGI_NUM_CHARACTERS - 1)
                     mCharacter[pictureIndex] = 0;
             }
             if (pictureIndex == mTarget - 1)
@@ -1222,10 +1309,10 @@ void dScMgLuigi_c::PlaceBoardLayout() {
         }
     }
 
-    for (i = 0; i < 8; i++)
-        mColDir[i] = LUIGI_RAND(2);
-    for (i = 0; i < 6; i++)
-        mRowDir[i] = LUIGI_RAND(2);
+    for (i = 0; i < LUIGI_GRID_COLS; i++)
+        mColDir[i] = LUIGI_RAND(LUIGI_NUM_DIRECTIONS);
+    for (i = 0; i < LUIGI_GRID_ROWS; i++)
+        mRowDir[i] = LUIGI_RAND(LUIGI_NUM_DIRECTIONS);
     mFilled++;
 }
 
@@ -1253,12 +1340,12 @@ void dScMgLuigi_c::PlaceNextPicture() {
     pictureIndex = mTarget;
 
     randomValue = RandomIntInternal(&gMinigameRng.value);
-    mCharacter[pictureIndex] = ((randomValue >> 16) & 0x7fff) * 4 >> 15;
+    mCharacter[pictureIndex] = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
     {
         u8 *character = &mCharacter[pictureIndex];
         if (mWanted == mCharacter[pictureIndex]) {
-            *character += LUIGI_RAND(3) + 1;
-            *character &= 3;
+            *character += LUIGI_RAND(LUIGI_NUM_CHARACTERS - 1) + 1;
+            *character &= LUIGI_CHARACTER_MASK;
         }
     }
 
@@ -1266,18 +1353,18 @@ void dScMgLuigi_c::PlaceNextPicture() {
         int jitterX;
         int jitterY;
         do {
-            col = LUIGI_RAND(13);
-            row = LUIGI_RAND(9);
+            col = LUIGI_RAND(LUIGI_FIELD_COLS);
+            row = LUIGI_RAND(LUIGI_FIELD_ROWS);
         } while (col >= 6 && col <= 10 && row >= 4 && row <= 8);
 
-        jitterY = -2;
+        jitterY = -LUIGI_JITTER_LOW;
         jitterX = jitterY;
-        jitterX += LUIGI_RAND(5);
-        jitterY += LUIGI_RAND(5);
+        jitterX += LUIGI_RAND(LUIGI_JITTER_RANGE);
+        jitterY += LUIGI_RAND(LUIGI_JITTER_RANGE);
 
         if (sLuigiBoardFlags[boardIndex] != 0) {
-            mPosX[0] = (col * 20 + (jitterX + 8)) << 12;
-            mPosY[0] = (row * 20 + (jitterY + 16)) << 12;
+            mPosX[0] = (col * LUIGI_FIELD_CELL + (jitterX + LUIGI_FIELD_X0)) << 12;
+            mPosY[0] = (row * LUIGI_FIELD_CELL + (jitterY + LUIGI_FIELD_Y0)) << 12;
             mActive[0] = 1;
             mKind[0] = PICTURE_RESTART;
             mCharacter[0] = mWanted;
@@ -1286,8 +1373,8 @@ void dScMgLuigi_c::PlaceNextPicture() {
             return;
         } else {
             int targetIndex = capacity - 1;
-            mPosX[targetIndex] = (col * 20 + 8) << 12;
-            mPosY[targetIndex] = (row * 20 + 16) << 12;
+            mPosX[targetIndex] = (col * LUIGI_FIELD_CELL + LUIGI_FIELD_X0) << 12;
+            mPosY[targetIndex] = (row * LUIGI_FIELD_CELL + LUIGI_FIELD_Y0) << 12;
             mActive[targetIndex] = 1;
             mKind[targetIndex] = PICTURE_RESTART;
             mCharacter[targetIndex] = mWanted;
@@ -1297,7 +1384,7 @@ void dScMgLuigi_c::PlaceNextPicture() {
 
     attempts = 0;
     while (1) {
-        if (attempts >= 100) {
+        if (attempts >= LUIGI_MAX_PLACE_ATTEMPTS) {
             col++;
             if (col >= 12) {
                 row++;
@@ -1306,18 +1393,18 @@ void dScMgLuigi_c::PlaceNextPicture() {
                     row = 0;
             }
         } else {
-            col = LUIGI_RAND(13);
-            row = LUIGI_RAND(9);
+            col = LUIGI_RAND(LUIGI_FIELD_COLS);
+            row = LUIGI_RAND(LUIGI_FIELD_ROWS);
         }
         if (mGrid[col][row] == 0) {
             int jitterX;
             int jitterY;
-            jitterY = -2;
+            jitterY = -LUIGI_JITTER_LOW;
             jitterX = jitterY;
-            jitterX += LUIGI_RAND(5);
-            jitterY += LUIGI_RAND(5);
-            mPosX[pictureIndex] = (col * 20 + (jitterX + 8)) << 12;
-            mPosY[pictureIndex] = (row * 20 + (jitterY + 16)) << 12;
+            jitterX += LUIGI_RAND(LUIGI_JITTER_RANGE);
+            jitterY += LUIGI_RAND(LUIGI_JITTER_RANGE);
+            mPosX[pictureIndex] = (col * LUIGI_FIELD_CELL + (jitterX + LUIGI_FIELD_X0)) << 12;
+            mPosY[pictureIndex] = (row * LUIGI_FIELD_CELL + (jitterY + LUIGI_FIELD_Y0)) << 12;
             mGrid[col][row] = 1;
             break;
         }
@@ -1344,10 +1431,10 @@ void dScMgLuigi_c::PlaceNextPicture() {
     if (mFilled == 0)
         return;
 
-    mLevelPhase[0] = LUIGI_RAND(16) << 12;
-    mLevelPhase[1] = LUIGI_RAND(16) << 12;
-    mLevelPhase[2] = LUIGI_RAND(16) << 12;
-    mLevelPhase[3] = LUIGI_RAND(16) << 12;
+    mLevelPhase[0] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
+    mLevelPhase[1] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
+    mLevelPhase[2] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
+    mLevelPhase[3] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
 }
 
 void dScMgLuigi_c::ChooseTarget() {
@@ -1377,16 +1464,16 @@ void dScMgLuigi_c::ChooseTarget() {
     }
     if (t == 0xe || t == 0x10 || t == 0x11 || t == 0x13) {
         if (mWanted == 3) {
-            mWanted = (u8)LUIGI_RAND(3);
+            mWanted = (u8)LUIGI_RAND(LUIGI_NUM_CHARACTERS - 1);
         }
     }
 
-    for (tileRow = 0; tileRow < 8; tileRow++) {
-        dst = (u16 *)((char *)G2_GetBG3ScrPtr() + 0x1d8) + tileRow * 0x20;
+    for (tileRow = 0; tileRow < LUIGI_PANEL_TILES; tileRow++) {
+        dst = (u16 *)((char *)G2_GetBG3ScrPtr() + LUIGI_WANTED_PANEL_OFFSET) + tileRow * 0x20;
         sourceTile = sLuigiWantedPosterTiles[mWanted] + tileRow * 0x20;
-        for (tileColumn = 0; tileColumn < 8; tileColumn++) {
+        for (tileColumn = 0; tileColumn < LUIGI_PANEL_TILES; tileColumn++) {
             tile = ((u16 *)G2_GetBG3ScrPtr())[sourceTile];
-            MI_CpuFill16(dst, tile, 2);
+            MI_CpuFill16(dst, tile, sizeof(u16));
             sourceTile++;
             dst++;
         }
@@ -1438,7 +1525,7 @@ void dScMgLuigi_c::ResetBoard() {
         mPenalty[penaltyIndex].shown = 0;
     }
 
-    for (curtainIndex = 0; curtainIndex < 2; curtainIndex++) {
+    for (curtainIndex = 0; curtainIndex < LUIGI_NUM_CURTAINS; curtainIndex++) {
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].shown = 0;
     }
@@ -1451,15 +1538,15 @@ void dScMgLuigi_c::ResetBoard() {
     mIris[0].state = IRIS_HOLD;
     mIris[0].radius = 0;
 
-    for (column = 0; column < 13; column++) {
-        for (row = 0; row < 9; row++) {
+    for (column = 0; column < LUIGI_FIELD_COLS; column++) {
+        for (row = 0; row < LUIGI_FIELD_ROWS; row++) {
             mGrid[column][row] = 0;
         }
     }
 
     mIconOn = 0;
-    mIconX = 0x80;
-    mIconY = 0x60;
+    mIconX = LUIGI_CENTER_X;
+    mIconY = LUIGI_ICON_START_Y;
     mCatchWait = 0;
 
     mTarget = 0;
@@ -1506,9 +1593,9 @@ void dScMgLuigi_c::StateCatch() {
 
     if (mFound != 0) {
         int roundInSet = mLevel;
-        while (roundInSet >= 5)
-            roundInSet -= 5;
-        if (roundInSet != 4)
+        while (roundInSet >= LUIGI_ROUNDS_PER_SET)
+            roundInSet -= LUIGI_ROUNDS_PER_SET;
+        if (roundInSet != LUIGI_ROUNDS_PER_SET - 1)
             StartRound(-1);
         else
             Mg_SetSharedState(MG_STATE_NEXT_ROUND);
@@ -1529,7 +1616,7 @@ void dScMgLuigi_c::StatePlay() {
 
 void dScMgLuigi_c::StatePlace() {
     int i;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < LUIGI_GRID_COLS; i++)
         PlaceNextPicture();
     if (CurtainsDone() == 0)
         return;
@@ -1578,15 +1665,15 @@ void dScMgLuigi_c::StartRound(int mode) {
     if (mFound != 0) {
         mClears += 1;
         mLevel += 1;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > LUIGI_MAX_LEVEL)
+            mLevel = LUIGI_MAX_LEVEL;
     }
 
     if (mode == MG_STATE_GAME_OVER) {
-        mTime = 0xa;
+        mTime = LUIGI_START_TIME;
         mLevel = 0;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > LUIGI_MAX_LEVEL)
+            mLevel = FX32_CONST(2.4409179688);
 
         if (gMgScene != 0)
             gMgScene->mHudScore = 0;
@@ -1602,11 +1689,11 @@ void dScMgLuigi_c::StartRound(int mode) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
 
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
+    Mg_ShowBanner(MG_BANNER_LEVEL, LUIGI_BANNER_X, LUIGI_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 s32 dScMgLuigi_c::Render() {
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawScoreTally(LUIGI_TALLY_X, LUIGI_TALLY_Y, 1);
     DrawCurtains();
     DrawReward();
     DrawPenalties();
@@ -1644,11 +1731,11 @@ s32 dScMgLuigi_c::InitResources() {
     DecompressLZ16(arc, (void *)G2_GetBG3CharPtr());
 
     fileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI1_NCL_BIN);
-    GX_LoadBGPltt(fileData, 0x60, 0x1a0);
+    GX_LoadBGPltt(fileData, LUIGI_BG_PLTT_OFFSET, LUIGI_BG_PLTT_BYTES);
     Deallocate(fileData);
 
     fileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI1_NSC_BIN);
-    GX_LoadBG3Scr(fileData, 0, 0x800);
+    GX_LoadBG3Scr(fileData, 0, LUIGI_SCREEN_BYTES);
     Deallocate(fileData);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
@@ -1659,21 +1746,21 @@ s32 dScMgLuigi_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
 
     fileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_NCG_BIN);
-    DecompressLZ16(fileData, ((char *)G2_GetBG2CharPtr() + 0x4000));
+    DecompressLZ16(fileData, ((char *)G2_GetBG2CharPtr() + LUIGI_BG2_CHAR_OFFSET));
     Deallocate(fileData);
 
     fileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_NCL_BIN);
-    GX_LoadBGPltt(fileData, 0x40, 0x20);
+    GX_LoadBGPltt(fileData, LUIGI_TEXT_PLTT_OFFSET, LUIGI_TEXT_PLTT_BYTES);
     Deallocate(fileData);
 
     screenMap = (char *)G2_GetBG2ScrPtr();
-    fillMain = 0x23e1;
-    MI_CpuFill16(screenMap, fillMain, 0x800);
+    fillMain = LUIGI_MAIN_FILL;
+    MI_CpuFill16(screenMap, fillMain, LUIGI_SCREEN_BYTES);
 
     objectTiles = LoadFile(ASSET_D_2D_MG_LUIGI_NCG_BIN);
     fileData = LoadFile(ASSET_D_2D_MG_LUIGI_NCL_BIN);
     DecompressLZ16(objectTiles, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(fileData, 0, 0x100);
+    GX_LoadOBJPltt(fileData, 0, LUIGI_OBJ_PLTT_BYTES);
 
     G2S_SetBG2Priority(0);
     REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
@@ -1684,15 +1771,15 @@ s32 dScMgLuigi_c::InitResources() {
     {
         void *subFileData;
         subFileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_NCG_BIN);
-        DecompressLZ16(subFileData, (void *)((u32)G2S_GetBG2CharPtr() + 0x4000));
+        DecompressLZ16(subFileData, (void *)((u32)G2S_GetBG2CharPtr() + LUIGI_BG2_CHAR_OFFSET));
         Deallocate(subFileData);
 
         subFileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_NCL_BIN);
-        GXS_LoadBGPltt(subFileData, 0x1e0, 0x20);
+        GXS_LoadBGPltt(subFileData, LUIGI_SUB_PLTT_OFFSET, LUIGI_SUB_PLTT_BYTES);
         Deallocate(subFileData);
 
         subFileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_NSC_BIN);
-        GXS_LoadBG2Scr(subFileData, 0, 0x800);
+        GXS_LoadBG2Scr(subFileData, 0, LUIGI_SCREEN_BYTES);
         Deallocate(subFileData);
 
         gSubScreenLayers |= DISPLAY_LAYER_BG3;
@@ -1702,13 +1789,13 @@ s32 dScMgLuigi_c::InitResources() {
 
         subFileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN);
         screenMap = (char *)G2S_GetBG3ScrPtr();
-        fillSub = 0xf3e1;
-        MI_CpuFill16(screenMap, fillSub, 0x800);
+        fillSub = LUIGI_SUB_FILL;
+        MI_CpuFill16(screenMap, fillSub, LUIGI_SCREEN_BYTES);
         Deallocate(subFileData);
     }
 
     DecompressLZ16(objectTiles, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(fileData, 0, 0x100);
+    GXS_LoadOBJPltt(fileData, 0, LUIGI_OBJ_PLTT_BYTES);
     Deallocate(objectTiles);
     Deallocate(fileData);
 
@@ -1719,10 +1806,10 @@ s32 dScMgLuigi_c::InitResources() {
 
     mState = STATE_SETUP;
     Ov004_Deallocate(arc);
-    Mg_SetTopScreenYOffset(0x30);
-    mTime = 0xa;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
-    sMgResultsBannerX = 0x80;
+    Mg_SetTopScreenYOffset(LUIGI_TOP_SCREEN_Y_OFFSET);
+    mTime = LUIGI_START_TIME;
+    Mg_ShowBanner(MG_BANNER_LEVEL, LUIGI_BANNER_X, LUIGI_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
+    sMgResultsBannerX = LUIGI_BANNER_X;
     sMgResultsBannerY = ~0x1b;
     mHudScore = 0;
     return 1;

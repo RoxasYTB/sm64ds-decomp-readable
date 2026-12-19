@@ -118,6 +118,42 @@ int SurfaceInfo_TestFlag0x20(int *si);
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_COIN 288
 
+#define BMB_VARIANT_MASK 7 /* param1's low three bits pick the variant */
+#define BMB_HIT_MASK 0xa6d380 /* mdCc_c.Init's hit mask */
+#define BMB_HURT_DAMAGE 2
+#define BMB_KILL_EXPLODE 2 /* UpdateKillByInvincibleChar's result that sets it off */
+#define BMB_WM_CLSN_MODE 2 /* UpdateWMClsn's second argument */
+#define BMB_WM_CLSN_MODE_FAST 3 /* ... in Bob-omb Battlefield star 3 while it runs at speed 5 */
+#define BMB_FUSE_FRAMES 0x96 /* fuse when lit */
+#define BMB_FUSE_EXPLODE_FRAMES 4 /* the last fuse counts: it swells and explodes */
+#define BMB_FUSE_HURT_FRAME 2 /* fuse count at which the blast starts hurting */
+#define BMB_FUSE_CHAIN_FRAMES 2 /* fuse set when the other actor is King Bob-omb */
+#define BMB_FUSE_YOSHI_FRAMES 3
+#define BMB_FUSE_HELD_FRAMES 0x50 /* fuse while Yoshi holds it in his mouth */
+#define BMB_ACTOR_BOMBKING 0xbd /* actorID of King Bob-omb (PROFILE_BOMBKING) */
+#define BMB_STAR_FAST_WALK 3 /* star in Bob-omb Battlefield where UpdateWMClsn uses mode 3 while it runs at speed 5 */
+#define BMB_CARRY_WARIO_ROWS 2 /* gBmbCarryOffsets rows 2 and 3 are Wario's */
+#define BMB_TURN_TIMER 0x200
+#define BMB_MAX_THROW_INDEX 4 /* sThrowHorzSpeeds/sThrowVertSpeeds have five entries */
+#define BMB_FLAGS_BASE 0x10000000 /* mFlags profile bit with unrecovered consumer */
+#define BMB_FLAGS_YOSHI_MOUTH 0xe0000 /* mFlags bits 0x20000, 0x40000 (Yoshi's mouth) and 0x80000 (spat out) */
+#define BMB_FLAGS_YOSHI_MOUTH_U 0xe0000u
+#define BMB_CARRY_ANIM_FRAME 0xe /* carrier's grab animation frame before which the carry offset is the first row */
+#define BMB_POS_SHIFT 3
+#define BMB_EAT_HEAD_DIST 0x3c
+#define BMB_EAT_HEAD_LIFT 0x1e
+#define BMB_SHADOW_SCALE 0x50
+#define BMB_SHADOW_ALPHA 0xf
+#define BMB_RADIUS 0x3c /* collision radius at scale 1.0 */
+#define BMB_HEIGHT 0x50 /* collision height at scale 1.0 */
+#define BMB_HIT_EGG_THROWN 0x20000 /* mdCc_c.hitFlags bit tested with FindEgg */
+#define BMB_MAX_HIT_STATE 2 /* a kick or slide hit only throws it in states 0 to 2 */
+#define BMB_STEP_FRAME 0x10 /* walk frames 0 and 0x10 play the footstep */
+#define BMB_COIN_PARAM 2
+#define BMB_HEAL_AMOUNT 0x100
+#define BMB_SPIT_OUT_FRAMES 5
+#define BMB_UNUSED_STATE_LANDED 3
+
 /* ==========================================================================
  *
  * The registry factory.  It is the TOP of the cartridge's contiguous run
@@ -182,10 +218,10 @@ int daBmb_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mVariant = (unsigned char)(param1 & 7);
-    mNoticeAngle = 0x2000;
+    mVariant = (unsigned char)(param1 & BMB_VARIANT_MASK);
+    mNoticeAngle = DEG(45);
     BeginWalk();
-    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0xa6d380);
+    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, BMB_HIT_MASK);
     mTerminalVelocity = -FX32_CONST(55);
 
     if (mVariant == BMB_VARIANT_INERT) {
@@ -215,7 +251,7 @@ int daBmb_c::InitResources()
     mWithMeshClsn.StartDetectingWater();
     mShouldRender = 1;
     mCarryMatrix = 0;
-    mHurtDamage = 2;
+    mHurtDamage = BMB_HURT_DAMAGE;
     mDetonate = 0;
     mHomeAngleY = mAngle.y;
     return 1;
@@ -244,7 +280,7 @@ int daBmb_c::Behavior()
 
     killResult = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 0);
     if (killResult != 0) {
-        if (killResult == 2) {
+        if (killResult == BMB_KILL_EXPLODE) {
             Explode();
         }
         return 1;
@@ -271,7 +307,7 @@ int daBmb_c::Behavior()
             if ((mdCc_c.hitFlags & DCC_MEGA_CHARACTER) != 0) {
                 Vector3_16 spin;
                 daPly_c *player = (daPly_c *)dActor_c::FindWithID(mdCc_c.otherOwner);
-                spin.x = -0x2000;
+                spin.x = -DEG(45);
                 spin.y = 0;
                 spin.z = 0;
                 KillByInvincibleChar(spin, *player, FX32_CONST(50));
@@ -282,14 +318,14 @@ int daBmb_c::Behavior()
             }
 
             UpdatePos(&mdCc_c);
-            if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 3) {
+            if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == BMB_STAR_FAST_WALK) {
                 if (mHorzSpeed == FX32_CONST(5)) {
-                    UpdateWMClsn(mWithMeshClsn, 3);
+                    UpdateWMClsn(mWithMeshClsn, BMB_WM_CLSN_MODE_FAST);
                 } else {
-                    UpdateWMClsn(mWithMeshClsn, 2);
+                    UpdateWMClsn(mWithMeshClsn, BMB_WM_CLSN_MODE);
                 }
             } else {
-                UpdateWMClsn(mWithMeshClsn, 2);
+                UpdateWMClsn(mWithMeshClsn, BMB_WM_CLSN_MODE);
             }
 
             if (mWithMeshClsn.IsOnGround()) {
@@ -310,7 +346,7 @@ int daBmb_c::Behavior()
 
         if (mdCc_c.otherOwner != 0) {
             if ((mdCc_c.hitFlags & DCC_EXPLOSION) != 0) {
-                LightFuse(4);
+                LightFuse(BMB_FUSE_EXPLODE_FRAMES);
             }
             if (mState == STATE_THROWN) {
                 unsigned char b = mVariant;
@@ -318,9 +354,9 @@ int daBmb_c::Behavior()
                     other = dActor_c::FindWithID(mdCc_c.otherOwner);
                     if (other != 0) {
                         int flag2 = ((dActor_c *)other)->actorID;
-                        flag2 = flag2 == 0xbd;
+                        flag2 = flag2 == BMB_ACTOR_BOMBKING;
                         if (flag2 != false) {
-                            LightFuse(2);
+                            LightFuse(BMB_FUSE_CHAIN_FRAMES);
                             mdCc_c.flags |= DCC_EXPLOSION;
                         }
                     }
@@ -377,7 +413,7 @@ void daBmb_c::BeginWalk() {
     else
         mHorzSpeed = FX32_CONST(5);
     mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mTurnTimer = 512;
+    mTurnTimer = BMB_TURN_TIMER;
     mVertAccel = -FX32_CONST(2);
     mCarrier = 0;
 }
@@ -401,7 +437,7 @@ void daBmb_c::State0() {
     DecIfAbove0_Short(&mTurnTimer);
     if (mVariant != BMB_VARIANT_STILL) {
         if (mChasePlayer == 0) {
-            ApproachLinear(mHorzSpeed, FX32_CONST(5), 0x2aa);
+            ApproachLinear(mHorzSpeed, FX32_CONST(5), FX32_CONST(0.1665));
             NoticePlayer();
             if (mChasePlayer != 0) {
                 mHorzSpeed = 0;
@@ -410,7 +446,7 @@ void daBmb_c::State0() {
             } else {
                 if (mVariant == BMB_VARIANT_HOME_BOUND) {
                     s16 ang = Vec3_HorzAngle(&mPos, &mHomePos);
-                    ApproachLinear(mPrevAngle.y, ang, 0x200);
+                    ApproachLinear(mPrevAngle.y, ang, DEG(2.812));
                     mAngle.y = mPrevAngle.y;
                 } else {
                     if (mTurnTimer == 0 || Vec3_Dist(&mPos, &mHomePos) >= FX32_CONST(1280)) {
@@ -427,7 +463,7 @@ void daBmb_c::State0() {
                 if (IsGrabbed(mChasePlayer))
                     target = mPrevAngle.y;
             }
-            ApproachLinear(mPrevAngle.y, target, 0x800);
+            ApproachLinear(mPrevAngle.y, target, DEG(11.25));
             mAngle.y = mPrevAngle.y;
         }
         mAnmModel.speed = mHorzSpeed >> 3;
@@ -470,10 +506,10 @@ void daBmb_c::BeginTurn() {
 void daBmb_c::State1() {
     if (mChasePlayer == 0) {
         mAnmModel.speed = FX32_CONST(0.5);
-        ApproachLinear(mPrevAngle.y, mTargetAngY, 0x400);
+        ApproachLinear(mPrevAngle.y, mTargetAngY, DEG(5.625));
     } else {
         mAnmModel.speed = FX32_ONE;
-        ApproachLinear(mPrevAngle.y, mTargetAngY, 0x800);
+        ApproachLinear(mPrevAngle.y, mTargetAngY, DEG(11.25));
     }
     mAngle.y = mPrevAngle.y;
     mAnmModel.dExtFrameCtrl_c::Advance();
@@ -515,7 +551,7 @@ void daBmb_c::BeginCarried() {
     mVertAccel = 0;
     mHorzSpeed = 0;
     mAnmModel.SetAnim((BCA_File *)gBmbCarryAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    LightFuse(0x96);
+    LightFuse(BMB_FUSE_FRAMES);
     mdCc_c.flags |= DCC_CHAR_MOVEMENT;
     mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
 }
@@ -541,9 +577,9 @@ void daBmb_c::State3()
      *
      * The empty 0x100 arm is real -- on that bit this state does nothing at all,
      * and the else-branch is what carries the work. */
-    if (IsFlagSet(this, 0x400)) {
+    if (IsFlagSet(this, ACTOR_FLAG_THROWN)) {
         Throw();
-    } else if (IsFlagSet(this, 0x100)) {
+    } else if (IsFlagSet(this, ACTOR_FLAG_HELD)) {
     } else {
         BeginWalk();
     }
@@ -572,8 +608,8 @@ void daBmb_c::BeginThrown() {
     u32 idx = 0;
     if (p != 0) {
         idx = p->param1;
-        if (idx > 4)
-            idx = 4;
+        if (idx > BMB_MAX_THROW_INDEX)
+            idx = BMB_MAX_THROW_INDEX;
     }
     mHorzSpeed = a1.v[idx];
     mSpeed.y = a2.v[idx];
@@ -594,7 +630,7 @@ int daBmb_c::State4() {
         int r = mWithMeshClsn.IsOnWall();
         if (r == 0) return r;
     }
-    LightFuse(4);
+    LightFuse(BMB_FUSE_EXPLODE_FRAMES);
     mHorzSpeed = 0;
     return 0;
 }
@@ -604,7 +640,7 @@ int daBmb_c::State4() {
 void daBmb_c::BeginRespawn() {
     u8 variant;
 
-    mFlags &= ~0x10000000;
+    mFlags &= ~BMB_FLAGS_BASE;
     variant = mVariant;
     if (!(variant < BMB_VARIANT_INERT || variant == BMB_VARIANT_HOME_BOUND)) {
         KillAndTrackInDeathTable();
@@ -615,7 +651,7 @@ void daBmb_c::BeginRespawn() {
     mHorzSpeed = 0;
     mdCc_c.Clear();
 
-    mFlags &= 0xfff1fffe;
+    mFlags &= ~(BMB_FLAGS_YOSHI_MOUTH | MFLAG_CLIP_BEHAVIOR);
     mPos.x = mHomePos.x;
     mPos.y = mHomePos.y;
     mPos.z = mHomePos.z;
@@ -672,7 +708,7 @@ void daBmb_c::State5()
             return;
     }
     BeginWalk();
-    mFlags |= 0x10000001;
+    mFlags |= BMB_FLAGS_BASE | MFLAG_CLIP_BEHAVIOR;
     mShouldRender = 1;
 }
 
@@ -695,7 +731,7 @@ void daBmb_c::NoticePlayer() {
     if (AngleDiff(Vec3_HorzAngle(&mPos, &v), mAngle.y) >= mNoticeAngle)
         return;
     mChasePlayer = pl;
-    LightFuse(0x96);
+    LightFuse(BMB_FUSE_FRAMES);
 }
 
 /* ==========================================================================
@@ -726,7 +762,7 @@ void daBmb_c::UpdateAttachedPose() {
         mAnmModel.mat4x3 = *src;
     } else {
         daPly_c *player0;
-        if ((IsFlagSet(this, 0x4000) && ((player0 = mCarrier) != 0)) &&
+        if ((IsFlagSet(this, ACTOR_FLAG_CARRIED) && ((player0 = mCarrier) != 0)) &&
             (player0->mCarryMatrix != 0)) {
             dExtAnmModel_c *ret = (dExtAnmModel_c *)player0->GetBodyModel();
             u8 idx = 0;
@@ -734,15 +770,15 @@ void daBmb_c::UpdateAttachedPose() {
                 idx = 1;
             }
             if ((mCarrier->LostGrabbedObject() != 0) &&
-                ((((u32)(ret->currFrame << 4)) >> 0x10) < 0xe)) {
+                ((((u32)(ret->currFrame << 4)) >> 0x10) < BMB_CARRY_ANIM_FRAME)) {
                 idx = 1;
             }
             if (mCarrier->param1 == PLAYER_CHAR_WARIO) {
-                idx = (idx + 2);
+                idx = (idx + BMB_CARRY_WARIO_ROWS);
             }
-            ApproachAsymptoticMinStep(mCarryOff, gBmbCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
-            ApproachAsymptoticMinStep(&mCarryOff[1], gBmbCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
-            ApproachAsymptoticMinStep(&mCarryOff[2], gBmbCarryOffsets[idx].z, 0x800, 0x3e8000, 4);
+            ApproachAsymptoticMinStep(mCarryOff, gBmbCarryOffsets[idx].x, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
+            ApproachAsymptoticMinStep(&mCarryOff[1], gBmbCarryOffsets[idx].y, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
+            ApproachAsymptoticMinStep(&mCarryOff[2], gBmbCarryOffsets[idx].z, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
             Matrix4x3 *rmtx = UpdateCarry(*mCarrier, *(Vector3 *)mCarryOff);
             mAnmModel.mat4x3 = *rmtx;
         } else {
@@ -755,7 +791,7 @@ void daBmb_c::UpdateAttachedPose() {
             mAnmModel.mat4x3.t.z = mPos.z >> 3;
         }
     }
-    if (IsFlagSet(this, 0x4000) || (mFuse != 0)) {
+    if (IsFlagSet(this, ACTOR_FLAG_CARRIED) || (mFuse != 0)) {
         p.x = 0;
         p.y = 0;
         p.z = 0;
@@ -764,9 +800,9 @@ void daBmb_c::UpdateAttachedPose() {
         p.x = gScratchMtx.t.x;
         p.y = gScratchMtx.t.y;
         p.z = gScratchMtx.t.z;
-        Vec3_Lsl(&d, &p, 3);
+        Vec3_Lsl(&d, &p, BMB_POS_SHIFT);
         p = d;
-        if (IsFlagSet(this, 0x4000)) {
+        if (IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
             mCarryParticle =
                 Particle::System::New(mCarryParticle, kPtclBobOmbCarried, p.x, p.y, p.z, 0, 0);
         }
@@ -778,15 +814,15 @@ void daBmb_c::UpdateAttachedPose() {
                     p.x = gScratchMtx.t.x;
                     p.y = gScratchMtx.t.y;
                     p.z = gScratchMtx.t.z;
-                    Vec3_LslInPlace(&p, 3);
+                    Vec3_LslInPlace(&p, BMB_POS_SHIFT);
                     daPly_c *eater = mEatingPlayer;
                     Vector3_16 rot = eater->mAngle;
                     Vector3_16 head = (const Vector3_16 &)eater->mHeadBoneRot;
-                    rot.y = rot.y + 0x1800 - head.y;
-                    p.x += FX_SinIdx((u16)rot.y >> 4) * 0x3c;
+                    rot.y = rot.y + DEG(33.75) - head.y;
+                    p.x += FX_SinIdx((u16)rot.y >> 4) * BMB_EAT_HEAD_DIST;
                     p.y += FX32_CONST(20);
-                    p.y += FX_SinIdx((u16)head.y >> 4) * 0x1e;
-                    p.z += FX_CosIdx((u16)rot.y >> 4) * 0x3c;
+                    p.y += FX_SinIdx((u16)head.y >> 4) * BMB_EAT_HEAD_LIFT;
+                    p.z += FX_CosIdx((u16)rot.y >> 4) * BMB_EAT_HEAD_DIST;
                 }
             }
             mFuseParticle =
@@ -828,7 +864,7 @@ void daBmb_c::UpdateShadow() {
     mMatrix.t.y = v >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mMatrix, mScale.x * 0x50, FX32_CONST(30), 0xf);
+    DropShadowRadHeight(mShadowModel, mMatrix, mScale.x * BMB_SHADOW_SCALE, FX32_CONST(30), BMB_SHADOW_ALPHA);
 }
 
 /* ==========================================================================
@@ -839,7 +875,7 @@ extern "C" {
 void daBmb_c::PickUp(int a1) {
     if (mState == STATE_CARRIED || mState == STATE_THROWN)
         return;
-    if (mFuse > 4 || mFuse == 0) {
+    if (mFuse > BMB_FUSE_EXPLODE_FRAMES || mFuse == 0) {
         mCarrier = (daPly_c *)a1;
         BeginCarried();
     }
@@ -889,26 +925,26 @@ int daBmb_c::UpdateFuse() {
 
     {
         unsigned short st = mFuse;
-        if (st != 0 && st <= 4) {
+        if (st != 0 && st <= BMB_FUSE_EXPLODE_FRAMES) {
             mdCc_c.flags &= ~DCC_YOSHI_TONGUE;
             if (mFuse == 1) {
                 Explode();
                 return 0;
             }
             {
-                int v = ((5 - mFuse) << 12) / 4 + 0x1000;
+                int v = ((BMB_FUSE_EXPLODE_FRAMES + 1 - mFuse) << 12) / BMB_FUSE_EXPLODE_FRAMES + FX32_ONE;
                 mScale.z = v;
                 mScale.y = mScale.z;
                 mScale.x = mScale.y;
-                mdCc_c.radius = v * 0x3c;
-                mdCc_c.height = v * 0x50;
-                mWithMeshClsn.SetRadius(v * 0x3c);
-                mWithMeshClsn.SetHeight(v * 0x3c);
+                mdCc_c.radius = v * BMB_RADIUS;
+                mdCc_c.height = v * BMB_HEIGHT;
+                mWithMeshClsn.SetRadius(v * BMB_RADIUS);
+                mWithMeshClsn.SetHeight(v * BMB_RADIUS);
                 ((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this);
             }
             {
                 mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
-                if (mFuse == 2) {
+                if (mFuse == BMB_FUSE_HURT_FRAME) {
                     mdCc_c.flags |= DCC_EXPLOSION;
                 }
             }
@@ -924,8 +960,8 @@ int daBmb_c::UpdateFuse() {
 
 void daBmb_c::CheckInteractions() {
     int t;
-    if (FindEgg(mdCc_c) || (mdCc_c.hitFlags & 0x20000)) {
-        mFuse = 4;
+    if (FindEgg(mdCc_c) || (mdCc_c.hitFlags & BMB_HIT_EGG_THROWN)) {
+        mFuse = BMB_FUSE_EXPLODE_FRAMES;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mHorzSpeed = 0;
         return;
@@ -937,13 +973,13 @@ void daBmb_c::CheckInteractions() {
     }
     t = mdCc_c.hitFlags;
     if (t & DCC_FIRE) {
-        LightFuse(4);
+        LightFuse(BMB_FUSE_EXPLODE_FRAMES);
         return;
     }
     if (!(t & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))) return;
     t = mState;
     if (t < 0) return;
-    if (t > 2) return;
+    if (t > BMB_MAX_HIT_STATE) return;
     {
         dActor_c *hitter = dActor_c::FindWithID(mdCc_c.otherOwner);
         if (!hitter) return;
@@ -959,7 +995,7 @@ void daBmb_c::CheckInteractions() {
 
 void daBmb_c::UpdateState() {
     if (mState < STATE_NOTICE_HOP && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
-        if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(0x10) != 0) {
+        if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(BMB_STEP_FRAME) != 0) {
             PlayBank3SoundAt(NCS_SE_SCT_BMH_WALK, &mCamSpacePos);
         }
     }
@@ -1002,7 +1038,7 @@ void daBmb_c::Explode() {
     v.y = w;
     v.z = z;
     if (mCoinType) {
-        dActor_c::Spawn(ACTOR_COIN, 2, v, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_COIN, BMB_COIN_PARAM, v, 0, mAreaId, -1);
         mCoinType = ENEMY_COIN_NONE;
     }
     PlayBank3SoundAt(NCS_SE_SCT_BMH_EXPLOSION, &mCamSpacePos);
@@ -1019,7 +1055,7 @@ void daBmb_c::Explode() {
         w.x = mPos.x;
         w.y = mPos.y;
         w.z = mPos.z;
-        mCarrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1);
+        mCarrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
         mCarrier = 0;
     } else if (mdCc_c.otherOwner) {
         dActor_c *a = dActor_c::FindWithID(mdCc_c.otherOwner);
@@ -1053,7 +1089,7 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
     if (mCoinType == ENEMY_COIN_PLAIN) {
         Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
         GiveCoins(player.mPlayerNo, 1);
-        player.Heal(0x100);
+        player.Heal(BMB_HEAL_AMOUNT);
     }
     BeginRespawn();
 }
@@ -1066,18 +1102,18 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
  * frames later; variant 3, BeginWalk(); callers are Behavior and UpdateInertVariant
  */
 void daBmb_c::ExplodeWhenFallenBelowHome() {
-    if ((unsigned char)(mVariant + 0xfe) > 1)
+    if ((unsigned char)(mVariant + (0x100 - BMB_VARIANT_INERT)) > 1)
         return;
     if (mPos.y >= mHomePos.y - FX32_CONST(300))
         return;
     {
         unsigned short v = mFuse;
-        if (v > 4)
+        if (v > BMB_FUSE_EXPLODE_FRAMES)
             ;
         else if (v != 0)
             return;
     }
-    LightFuse(4);
+    LightFuse(BMB_FUSE_EXPLODE_FRAMES);
     mVariant = BMB_VARIANT_ACTIVATED;
     mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
     BeginWalk();
@@ -1090,7 +1126,7 @@ void daBmb_c::ExplodeWhenFallenBelowHome() {
  * ======================================================================== */
 
 void daBmb_c::ChaseClosestPlayer() {
-    LightFuse(0x96);
+    LightFuse(BMB_FUSE_FRAMES);
     mChasePlayer = ClosestPlayer();
     BeginWalk();
 }
@@ -1103,18 +1139,18 @@ int daBmb_c::UpdateEatenByYoshi() {
 
     int eatState = UpdateYoshiEat(mWithMeshClsn);
     if (eatState != 0) {
-        mFlags &= ~0x10000000u;
+        mFlags &= ~BMB_FLAGS_BASE;
 
         player = mEatingPlayer;
         if (player != 0) {
             if (player->IsInsideOfCannon() == 0 && player->IsBeingShotOutOfCannon() == 0) {
                 if (UpdateFuse() == 0) {
-                    mFlags &= ~0xe0000u;
+                    mFlags &= ~BMB_FLAGS_YOSHI_MOUTH_U;
                     mEatenByYoshi = 0;
                     return 1;
                 }
             } else {
-                LightFuse(3);
+                LightFuse(BMB_FUSE_YOSHI_FRAMES);
             }
         }
 
@@ -1122,30 +1158,30 @@ int daBmb_c::UpdateEatenByYoshi() {
             mVariant = BMB_VARIANT_ACTIVATED;
             mState = STATE_WALK;
             mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-            mTurnTimer = 512;
+            mTurnTimer = BMB_TURN_TIMER;
             mVertAccel = -FX32_CONST(2);
             mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
         }
 
         if (eatState == YOSHI_EAT_STATE_HELD) {
-            LightFuse(0x50);
+            LightFuse(BMB_FUSE_HELD_FRAMES);
         }
 
         if (eatState == YOSHI_EAT_STATE_SPAT_OUT) {
             if (mWithMeshClsn.IsOnGround() != 0) {
-                mUnusedState = 3;
+                mUnusedState = BMB_UNUSED_STATE_LANDED;
             }
         }
 
         if (mEatenByYoshi != 0) {
-            if (mSpitOutTimer == 5) {
+            if (mSpitOutTimer == BMB_SPIT_OUT_FRAMES) {
                 mdCc_c.flags &= ~DCC_YOSHI_TONGUE;
             }
         }
 
         if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0 ||
             (eatState == YOSHI_EAT_STATE_SPAT_OUT && mWithMeshClsn.IsOnGround() != 0)) {
-            LightFuse(4);
+            LightFuse(BMB_FUSE_EXPLODE_FRAMES);
             mEatenByYoshi = 0;
             return 1;
         }
@@ -1207,5 +1243,5 @@ int daBmb_c::UpdateInertVariant() {
  * ======================================================================== */
 
 s32 daBmb_c::OnAimedAtWithEgg() {
-    return 0x32000;
+    return FX32_CONST(50);
 }

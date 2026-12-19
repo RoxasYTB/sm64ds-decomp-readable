@@ -28,6 +28,9 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KP_FR_INIT_CHASE_STATE_TIMER_FRAMES 105
+
 /* The registry factory behind the KERONPA_FIRE profile. */
 daKpFr_c *daKpFr_c_classInit(void) {
     return new daKpFr_c();
@@ -40,6 +43,9 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 #include "decl_common.h"
 #include "dBgCh_Actr.h"
 #include "sound_data.h"
+
+/* Opacity (0..31) of the drop shadow. */
+#define KP_FR_SHADOW_ALPHA 15
 
 /* sKpFrStates indices: the state SetState installs. */
 #define STATE_CHASE 0
@@ -59,7 +65,7 @@ int daKpFr_c::InitResources()
         return 0;
     mdCcAc_c.Init(this, FX32_CONST(55), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
-    mVertAccel = -0x400;
+    mVertAccel = -FX32_CONST(0.25);
     mTerminalVelocity = -FX32_CONST(5);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
@@ -123,7 +129,7 @@ void daKpFr_c::CallStateBehavior() {
 int daKpFr_c::InitChase()
 {
     mHorzSpeed = FX32_CONST(10);
-    mStateTimer = 105;
+    mStateTimer = KP_FR_INIT_CHASE_STATE_TIMER_FRAMES;
     mStateResult = 0;
     return 1;
 }
@@ -180,7 +186,7 @@ void daKpFr_c::UpdateShadow() {
         shadowDepth = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
         shadowDepth = FX32_CONST(300);
-    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(100), shadowDepth, 15);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(100), shadowDepth, KP_FR_SHADOW_ALPHA);
 }
 
 /* GetFloorResult is not declared in the shared header yet; keep only that

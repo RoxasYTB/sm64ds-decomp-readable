@@ -15,6 +15,11 @@
 #include "Event.h"
 #include "daBmb_c.h"
 
+#define ESWITCH_EVENT_MASK 0x1f /* event bit id: param1's low five bits, or mAngle.z's */
+#define ESWITCH_DEFAULT_HOLD 150
+#define ESWITCH_ACTOR_BOMBHEI 0xce
+#define ESWITCH_SPAWN_PARAM 4 /* spawnParam */
+
 extern ModelFile gBombheiModelFile;
 
 daESwitch_c *daESwitch_c_classInit() {
@@ -26,11 +31,11 @@ daECreate_c *daECreate_c_classInit() {
 }
 
 int daESwitch_c::InitResources() {
-    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12, ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
-    mEventID = param1 & 0x1f;
+    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12 /* collision radius in units: 100 per step of mAngle.x */, ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
+    mEventID = param1 & ESWITCH_EVENT_MASK;
     mIsReusable = (param1 >> 5) & 1;
     if (mAngle.z <= 0)
-        mHoldDuration = 150;
+        mHoldDuration = ESWITCH_DEFAULT_HOLD;
     else
         mHoldDuration = mAngle.z;
     mHoldTimer = 0;
@@ -39,8 +44,8 @@ int daESwitch_c::InitResources() {
 }
 
 int daECreate_c::InitResources() {
-    mActorToSpawn = 0xce;
-    mEventBit = mAngle.z & 0x1f;
+    mActorToSpawn = ESWITCH_ACTOR_BOMBHEI;
+    mEventBit = mAngle.z & ESWITCH_EVENT_MASK;
     mPreviousEventBit = Event::GetBit(mEventBit);
     dExtSimpleModel_c::LoadFile(gBombheiModelFile);
     return 1;
@@ -75,7 +80,7 @@ int daESwitch_c::Behavior() {
 int daECreate_c::Behavior() {
     if (Event::GetBit(mEventBit) && mPreviousEventBit == 0) {
         daBmb_c *actor =
-            (daBmb_c *)dActor_c::Spawn(mActorToSpawn, 4, mPos, &mPrevAngle, mAreaId, -1);
+            (daBmb_c *)dActor_c::Spawn(mActorToSpawn, ESWITCH_SPAWN_PARAM, mPos, &mPrevAngle, mAreaId, -1);
         if (actor != 0)
             actor->ChaseClosestPlayer();
     }

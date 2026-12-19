@@ -40,8 +40,8 @@ extern "C" SpawnInfo<daChRoom_c> g_profile_CH_ROOM = {
     daChRoom_c_classInit, 0x015c, 0x015c, 0, 0, 0, 0, 0};
 
 int daChRoom_c::InitResources() {
-    mScale.x = (((param1 & 15) + 1) * 0x64000) >> 1;
-    mScale.y = (((param1 >> 4 & 15) + 1) * 0x64000);
+    mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1; /* param1 low nibble: width in steps of 100 units */
+    mScale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100)); /* param1 second nibble: height in steps of 100 units */
     mAngle.y = -mAngle.y;
     return 1;
 }

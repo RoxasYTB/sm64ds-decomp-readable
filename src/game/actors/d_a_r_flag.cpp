@@ -19,6 +19,9 @@ enum daRFlag_c_AssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_W
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define R_FLAG_BEHAVIOR_VICTORY_TIMER_FRAMES_LIMIT 90
+
 struct BMD_File;
 struct BCA_File;
 
@@ -71,7 +74,7 @@ int daRFlag_c::Behavior() {
                     mHasTouchedFlag = 1;
                     gRaceTimer.StopTimer();
                     mVictoryTimer = 1;
-                    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7F, FX32_CONST(107), 0);
+                    Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
                 }
             }
         }
@@ -79,8 +82,8 @@ int daRFlag_c::Behavior() {
 
     if (mVictoryTimer != 0) {
         mVictoryTimer += 1;
-        if (mVictoryTimer >= 90) {
-            if (Sound::PlaySub(NCS_BGM_GOAL, 0x7F, 0, 0x8777, 0) != 0) {
+        if (mVictoryTimer >= R_FLAG_BEHAVIOR_VICTORY_TIMER_FRAMES_LIMIT) {
+            if (Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, 0x8777, 0) != 0) {
                 mVictoryTimer = 0;
             }
         }

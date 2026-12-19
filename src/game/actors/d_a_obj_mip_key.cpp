@@ -24,6 +24,24 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES 10
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_MIP_KEY_KEY_KIND_PARAM_MASK 0xff
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OBJ_MIP_KEY_MSG_STATE_CARRIED 0x18b
+
+/* Music volume (of 127) while the jingle plays on the sub channel. */
+#define OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE 18
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_MIP_KEY_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_MIP_KEY_SHADOW_ALPHA 15
+
 /* daObj_Mip_Key_c::mTalkState, the save conversation while the key is carried. */
 #define TALK_STEP_START_JINGLE 0
 #define TALK_STEP_WAIT_CHOICE 1
@@ -60,7 +78,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 // End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
-    Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
+    Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, 0x7444, 0);
     Message::EndTalk();
     gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
@@ -89,18 +107,18 @@ int daObj_Mip_Key_c::StateCarried() {
 
     switch (mTalkState) {
     case TALK_STEP_START_JINGLE:
-        if (!Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0))
+        if (!Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0))
             break;
         mTalkState = TALK_STEP_WAIT_CHOICE;
     case TALK_STEP_WAIT_CHOICE:
         if (gMsgBoxOpen == 0) {
             if (mode == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mTalkState = TALK_STEP_WAIT_SAVED;
             } else if (mode == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mTalkState = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
             } else if (mode == 3) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
@@ -123,7 +141,7 @@ int daObj_Mip_Key_c::StateCarried() {
         break;
     case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
         if (gMsgBoxOpen == 0) {
-            Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, 0x7444, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
             MarkForDestruction();
@@ -131,18 +149,18 @@ int daObj_Mip_Key_c::StateCarried() {
         break;
     case TALK_STEP_MESSAGE: {
         int shown;
-        shown = mPlayer->ShowMessage(*this, 0x18b, 0, 1, 0);
+        shown = mPlayer->ShowMessage(*this, OBJ_MIP_KEY_MSG_STATE_CARRIED, 0, 1, 0);
         if (shown == 1) {
             mWaitForTalk = 1;
             mTalkState = TALK_STEP_START_JINGLE;
         }
     } break;
     case TALK_STEP_JINGLE_AND_CHOICE:
-        if (Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0)) {
+        if (Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                    Message::DisplaySaving(0x295);
+                    Message::DisplaySaving(MSG_SAVING);
                     mTalkState = TALK_STEP_WAIT_SAVED;
                 } else if (mode == 2) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
@@ -196,7 +214,7 @@ int daObj_Mip_Key_c::StateLoose() {
     daPly_c *player;
     Vector3 *ppos;
 
-    mAngle.x += 0x1000;
+    mAngle.x += DEG(22.5);
     if (mStateTimer != 0) {
         return 1;
     }
@@ -234,7 +252,7 @@ int daObj_Mip_Key_c::StateLoose() {
 // Loose entry: wait ten frames before chasing.
 
 int daObj_Mip_Key_c::StateLooseEnter() {
-    mStateTimer = 10;
+    mStateTimer = OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES;
     mSpeed.y = FX32_CONST(20);
     return 1;
 }
@@ -252,12 +270,12 @@ int daObj_Mip_Key_c::ChangeState(MipKeyState *p) {
 
 void daObj_Mip_Key_c::UpdateModelAndShadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_MIP_KEY_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(50)) >> 3, mPos.z >> 3);
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), 15);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), OBJ_MIP_KEY_SHADOW_ALPHA);
 }
 
 
@@ -302,7 +320,7 @@ int daObj_Mip_Key_c::InitResources() {
     if (mModel.SetFile(f, 1, -1) == 0)
         return 0;
     mShadowModel.InitCylinder();
-    mKeyKind = param1 & 0xff;
+    mKeyKind = param1 & OBJ_MIP_KEY_KEY_KIND_PARAM_MASK;
     mTerminalVelocity = -FX32_CONST(60);
     mMipUniqueId = 0;
     ChangeState(&sMipKeyLooseState);

@@ -51,6 +51,9 @@ enum daObjCtKaitendai_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_KAITENDAI_SHADOW_ALPHA 15
+
 /* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
 #define CLOCK_SETTING_FAST 1
@@ -141,7 +144,7 @@ int daObjCtKaitendai_c::Behavior() {
             u16 roll = ((u32)RandomIntInternal(&gActorRng.value) >> 16);
 
             mPrevAngle.x = ((roll % 7) * 0xc8);
-            if (roll >= 0x7fff) {
+            if (roll >= DEG(179.995)) {
                 mPrevAngle.x *= -1;
             }
         }
@@ -182,7 +185,7 @@ int daObjCtKaitendai_c::CleanupResources() {
 void daObjCtKaitendai_c::UpdateShadow() {
     mShadowMat = mModel.mat4x3;
     mShadowMat.t.y = (mGroundY + 0x32000) >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(200), 15);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(200), OBJ_CT_KAITENDAI_SHADOW_ALPHA);
 }
 
 /* The four resource handles (model files 0x5c4/0x5c6, collision files

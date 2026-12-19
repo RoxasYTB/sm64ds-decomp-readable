@@ -31,6 +31,18 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
 
+#define KIRAI_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define KIRAI_NUM_OTHER_BOMB_IDS 8
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT 28
+#define KIRAI_STATE_SWELLING_TIMER_FRAMES_LIMIT 28
+
+/* mOpacity of a fully opaque actor. */
+#define KIRAI_OPACITY_FULL 0xff
+
 /* sKiraiStates indices: the state mStateIndex holds. */
 #define STATE_ARMED 0
 #define STATE_SWELLING 1
@@ -81,7 +93,7 @@ void daKirai_c::Disarm() {
     mdCcAcPos_c.flags |= DCC_DISABLED;
     mStateIndex = STATE_SPENT;
     a = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < KIRAI_NUM_OTHER_BOMB_IDS; i++)
         mOtherBombIDs[i] = 0;
     j = 0;
     id = 0x11c;
@@ -141,7 +153,7 @@ void daKirai_c::Rearm() {
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mOpacity = 0xff;
+    mOpacity = KIRAI_OPACITY_FULL;
     mStateIndex = STATE_ARMED;
     mdCcAcPos_c.flags &= ~DCC_DISABLED;
     mTimer = 0;
@@ -173,7 +185,7 @@ void daKirai_c::StateSpent() {
     best = Vec3_Dist(&mPos, &v);
     bestActor = this;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < KIRAI_NUM_OTHER_BOMB_IDS; i++) {
         int id = mOtherBombIDs[i];
         if (id == 0)
             continue;
@@ -207,7 +219,7 @@ void daKirai_c::StateExploding() {
     if (mOpacity < 0xa)
         mOpacity = 0;
     mPos.y += mSpeed.y;
-    if (mTimer == 28)
+    if (mTimer == KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT)
         Disarm();
     mTimer++;
 }
@@ -220,7 +232,7 @@ void daKirai_c::StateSwelling() {
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
-    if (mTimer == 28)
+    if (mTimer == KIRAI_STATE_SWELLING_TIMER_FRAMES_LIMIT)
         Disarm();
     mTimer++;
 }
@@ -252,7 +264,7 @@ void daKirai_c::StateArmed() {
     hurtPos.x = mPos.x;
     hurtPos.y = mPos.y;
     hurtPos.z = mPos.z;
-    ((daPly_c *)a)->Hurt(hurtPos, 2, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)a)->Hurt(hurtPos, KIRAI_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     Disarm();
 }
 
@@ -295,7 +307,7 @@ int daKirai_c::InitResources() {
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mOpacity = 0xff;
+    mOpacity = KIRAI_OPACITY_FULL;
     z.x = 0;
     z.y = 0;
     z.z = 0;
