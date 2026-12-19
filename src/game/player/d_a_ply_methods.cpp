@@ -1233,6 +1233,18 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
 #define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
 #define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+#define PLAYER_MODEL_SETS 4                  /* per character: one body model, one capped head model, one cap-less head model (at +PLAYER_HEAD_NOCAP_BASE) */
+#define PLAYER_HEAD_NOCAP_BASE 4             /* mHeadModels index of the first cap-less head */
+#define PLAYER_MODEL_INDEX_YOSHI 3           /* index of Yoshi's body and head models (PLAYER_CHAR_YOSHI) */
+#define PLAYER_ID_SHIFT 6                    /* param1 >> 6 & 3: mPlayerNo */
+#define PLAYER_SUB_SHIFT 3                   /* param1 >> 3 & 7: cap/costume sub-index */
+#define SLIDE_FLAT_NORMAL_Y_SLIPPERY 0xf04   /* mFloorNormal.y above this on a slippery floor: slide stops (cos of the slope, 20.12) */
+#define SLIDE_FLAT_NORMAL_Y_VERY_SLIPPERY 0xf74
+#define SLIDE_FLAT_NORMAL_Y_DEFAULT 0xddb
+#define PLAYER_FALL_DAMAGE_BIG 4             /* health units lost, fall above FX32_CONST(3000) */
+#define PLAYER_FALL_DAMAGE_MEDIUM 2          /* health units lost, fall above FX32_CONST(1150) */
+#define PLAYER_INVINCIBLE_BLINK_BIT 2        /* mInvincibleTimer bit tested while electrocuted (St_Electrocute); other states test bit 0 */
+#define PLY_SHADOW_ALPHA 0xf                 /* DropShadowRadHeight last argument */
 #define PLY_BONE_FLY_TRAIL_A 14                /* body model bone that emits kPtclFlyJoint while flying */
 #define PLY_BONE_FLY_TRAIL_B 11                /* the other bone that emits kPtclFlyJoint */
 #define FLY_LOOP_PITCH_MAX 0x100               /* St_Fly: cap of the looping sound pitch */
@@ -19658,7 +19670,7 @@ void daPly_c::UpdateAirMovement(int accel, int decel) {
                 targetYaw = targetYaw + DEG(180);
                 targetSpeed = -targetSpeed;
             }
-            ApproachAngle(&mPrevAngle.y, targetYaw, 0x10, DEG(1.40625), 0);
+            ApproachAngle(&mPrevAngle.y, targetYaw, 0x10, DEG(1.40625), 0); // turn 1/16 of the gap, at most 1.40625 degrees
         } else {
             mPrevAngle.y = targetYaw;
         }
@@ -19712,17 +19724,17 @@ int daPly_c::TrySteepJump() {
     switch (GetFloorClass()) {
     case FLOOR_CLASS_VERY_SLIPPERY_A:
     case FLOOR_CLASS_VERY_SLIPPERY_B:
-        thr = 0xf74;
+        thr = SLIDE_FLAT_NORMAL_Y_VERY_SLIPPERY;
         break;
     case FLOOR_CLASS_SLIPPERY:
-        thr = 0xf04;
+        thr = SLIDE_FLAT_NORMAL_Y_SLIPPERY;
         break;
     default:
-        thr = 0xddb;
+        thr = SLIDE_FLAT_NORMAL_Y_DEFAULT;
         break;
     case FLOOR_CLASS_GRIPPY_A:
     case FLOOR_CLASS_GRIPPY_B:
-        thr = 0xddb;
+        thr = SLIDE_FLAT_NORMAL_Y_DEFAULT;
         break;
     }
     if (mFloorNormal.y > thr)
@@ -19749,7 +19761,7 @@ int daPly_c::CheckFallDamage() {
         mHurtDamage = 0;
         ChangeState(St_Hurt);
 
-        if (TakeDamage(4 * PLAYER_HEALTH_UNIT, 1) != 0) {
+        if (TakeDamage(PLAYER_FALL_DAMAGE_BIG * PLAYER_HEALTH_UNIT, 1) != 0) {
             {
                 u8 *p = &mStateStep;
                 *p &= 1;
@@ -19763,7 +19775,7 @@ int daPly_c::CheckFallDamage() {
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
     } else if (fallHeight > FX32_CONST(1150)) {
         if (FloorIsSlippery() == 0) {
-            if (TakeDamage(2 * PLAYER_HEALTH_UNIT, 1) != 0) {
+            if (TakeDamage(PLAYER_FALL_DAMAGE_MEDIUM * PLAYER_HEALTH_UNIT, 1) != 0) {
                 if (IsState(St_Hurt) != 0) {
                     {
                         u8 *p = &mStateStep;
@@ -19793,7 +19805,7 @@ int daPly_c::TryEnterBigFallLanding() {
 
     if (c == SUBLEVEL_SNOW_LAND || c == SUBLEVEL_SNOW_MT || c == SUBLEVEL_DESERT_LAND || c == SUBLEVEL_RAINBOW_MARIO) {
         int val = mSurfaceType;
-        if (val == SURFACE_TYPE_LAVA || val == 0xe) {
+        if (val == SURFACE_TYPE_LAVA || val == 0xe) { // 0xe has no name in CLPS.h; treated like lava here
             return 0;
         }
 
@@ -19937,7 +19949,7 @@ int daPly_c::ChangeState(daPly_c::State &state) {
     mStateFlags &= ~PLAYER_SF_NO_WALL_SLIDE;
 
     {
-        int v1 = 0x4000;
+        int v1 = FX32_CONST(4); // mVertAccel magnitude
         int v2 = FX32_CONST(75);
         v1 = -v1;
         v2 = -v2;
@@ -19990,7 +20002,7 @@ int daPly_c::CleanupResources() {
             delete mModels.mBodyModels[i];
         if (mModels.mHeadModels[i] != 0)
             delete mModels.mHeadModels[i];
-        j = i + 4;
+        j = i + PLAYER_HEAD_NOCAP_BASE;
         if (mModels.mHeadModels[j] != 0)
             delete mModels.mHeadModels[j];
         {
@@ -20017,7 +20029,7 @@ int daPly_c::CleanupResources() {
         if (mHeldObjQueue != 0)
             ::operator delete[]((void *)mHeldObjQueue);
     }
-    ((gPlayerAnimFiles[mCharFileBase + (param1 & 3)]))->Release();
+    ((gPlayerAnimFiles[mCharFileBase + (param1 & PLAYER_CHAR_INDEX_MASK)]))->Release();
     if (IsVsMode())
         ReleaseVsAnimFiles();
     gMarioModelFile.Release();
@@ -20164,7 +20176,7 @@ int daPly_c::Render() {
             return 1;
     }
     if (this->IsState(St_Electrocute)) {
-        if (mInvincibleTimer & 2)
+        if (mInvincibleTimer & PLAYER_INVINCIBLE_BLINK_BIT)
             return 1;
     } else {
         if (mInvincibleTimer & 1)
@@ -20200,7 +20212,7 @@ int daPly_c::Render() {
             Player_RenderMirrorReflection(bodyMdl, &mScale, mOpacity);
             if (mDrawnHasWings != 0) {
                 mModels.mAnmModel2.ApplyOpacity(mOpacity, 0);
-                if (mBodyModelId == 3) {
+                if (mBodyModelId == PLAYER_MODEL_INDEX_YOSHI) {
                     Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(1.7), -FX32_CONST(0.4), 0);
                     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, DEG(90));
                     MTX_Concat43(&gScratchMtx, &bodyMdl->data.transforms[PLY_BONE_SPINE], &gScratchMtx);
@@ -20232,7 +20244,7 @@ int daPly_c::Render() {
                         }
                     }
                 }
-                if (i == 3) {
+                if (i == PLAYER_MODEL_INDEX_YOSHI) {
                     mModels.mHeadModels[i]->dExtSimpleModel_c::Render(&mScale);
                 } else {
                     Matrix4x3 *dst = mModels.mHeadModels[i]->data.transforms;
@@ -20279,13 +20291,13 @@ extern "C" void Player_RenderMirrorReflection(dExtSimpleModel_c *obj, Vector3 *v
     if (!ip) {
         if (gCurrentSublevel != SUBLEVEL_CASTLE_2F)
             return;
-        if (gCurrentAreaId != 3)
+        if (gCurrentAreaId != 3) // area 3 of the castle 2F
             return;
     }
 
     if (ip) {
         int ok;
-        if (gMirrorLuigiFade == 0 || (gMirrorLuigiFadeDither & 0x20000) != 0)
+        if (gMirrorLuigiFade == 0 || (gMirrorLuigiFadeDither & 0x20000) != 0) // bit 17 of the dither phase
             ok = 1;
         else
             ok = 0;
@@ -20362,9 +20374,9 @@ int daPly_c::UpdateGrabbedPose() {
         ApproachLinear(mStateTarget.x, tgt.x, FX32_CONST(0.25));
         ApproachLinear(mStateTarget.y, tgt.y, FX32_CONST(0.25));
         ApproachLinear(mStateTarget.z, tgt.z, FX32_CONST(0.25));
-        ApproachAngle(&mAngle.x, angs.x, 0x10, DEG(22.5), DEG(1.40625));
-        ApproachAngle(&mAngle.y, angs.y, 0x10, DEG(22.5), DEG(1.40625));
-        ApproachAngle(&mAngle.z, angs.z, 0x10, DEG(22.5), DEG(1.40625));
+        ApproachAngle(&mAngle.x, angs.x, 0x10, DEG(22.5), DEG(1.40625)); // 1/16 of the gap, at most 22.5 degrees, at least 1.40625
+        ApproachAngle(&mAngle.y, angs.y, 0x10, DEG(22.5), DEG(1.40625)); // same
+        ApproachAngle(&mAngle.z, angs.z, 0x10, DEG(22.5), DEG(1.40625)); // same
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, mStateTarget.x, mStateTarget.y,
                                             mStateTarget.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
@@ -20410,7 +20422,7 @@ void daPly_c::GetShadowSize(int *p1, int *p2) {
     if (*p1 <= FX32_CONST(1)) *p1 = FX32_CONST(1);
     m = FX32_CONST(100);
     if (mIsMega != 0) {
-        m = mScale.y * 0x64;
+        m = mScale.y * 100; // mega: 100 units per unit of scale
     } else if (mIsBalloon != 0) {
         m = FX32_CONST(200);
     }
@@ -20492,7 +20504,7 @@ void daPly_c::UpdatePlayerMatrices() {
     if (mHideShadow != 0)
         return;
 
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, radius, depth, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMatrix, radius, depth, PLY_SHADOW_ALPHA);
 }
 
 // local extern: include-free shard, the call passes the object as an untyped pointer so it cannot use the header member
@@ -20516,7 +20528,7 @@ void daPly_c::UpdateBoneMatrices() {
 
     idx = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
 
-    if (idx == 3) {
+    if (idx == PLAYER_MODEL_INDEX_YOSHI) {
         comp = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         mModels.mHeadModels[idx]->Virtual10(comp->data.transforms[PLY_BONE_HEAD]);
     }
@@ -20648,7 +20660,7 @@ int daPly_c::Behavior() {
     struct C3;
     typedef int (C3::*PMF)();
     struct G_ee90 {
-        char pad[0x26c];
+        char pad[0x26c]; // up to flag26c
         s32 flag26c;
     };
     extern G_ee90 gDebugSettings;
@@ -20668,7 +20680,7 @@ int daPly_c::Behavior() {
     r2 = scale;
     if (mIsMega != 0) {
         scale = FX32_CONST(3.0);
-        r2 = 0x4200;
+        r2 = 0x4200; // 4.125 in fx32 (mega scale for the mesh clsn radius/height)
     } else if (mIsBalloon != 0) {
         scale = FX32_CONST(1.25);
         r2 = FX32_CONST(2);
@@ -20676,8 +20688,8 @@ int daPly_c::Behavior() {
     size = FX_MUL(r2, FX32_CONST(50));
     mMeshClsn.SetRadius(size);
     mMeshClsn.SetHeight(size);
-    mdCcAcPos_c.radius = scale * 0x28;
-    mul = 0x96;
+    mdCcAcPos_c.radius = scale * 0x28; // 40 units per unit of scale
+    mul = 0x96; // height factor: 150 units per unit of scale
     if (IsState(St_Crouch)
         || IsState(St_Crawl)
         || IsState(St_ButtSlide)
@@ -20685,7 +20697,7 @@ int daPly_c::Behavior() {
         || IsState(St_Dive)
         || IsState(St_SweepKick)
         || IsState(St_SlideKick)) {
-        mul = 0x5a;
+        mul = 0x5a; // low poses: 90 units per unit of scale
     }
     mdCcAcPos_c.height = mul * scale;
 
@@ -20848,9 +20860,9 @@ int daPly_c::Behavior() {
         u16 t = mInvincibleTimer;
         if (t != 0) {
             if (t == 1)
-                mdCcAcPos_c.vulnFlags |= 0x10000000;
+                mdCcAcPos_c.vulnFlags |= 0x10000000; // vulnerability bit 28: set when mInvincibleTimer is 1
             else
-                mdCcAcPos_c.vulnFlags &= ~0x10000000;
+                mdCcAcPos_c.vulnFlags &= ~0x10000000; // cleared for any other nonzero mInvincibleTimer
         }
     }
 
@@ -20914,11 +20926,11 @@ s32 daPly_c::InitResources() {
     int td, tx, tz;
 
     a = param1;
-    mPlayerNo = (a >> 6) & 3;
+    mPlayerNo = (a >> PLAYER_ID_SHIFT) & 3;
     n8 = a >> 8;
     b = param1;
-    sub = (b >> 3) & 7;
-    mCharacter = b & 7;
+    sub = (b >> PLAYER_SUB_SHIFT) & 7;
+    mCharacter = b & 7; // low 3 bits of param1
     pad_6da[0] = sub;
     changed = 0;
     if (!IsVsMode()) {
@@ -20947,7 +20959,7 @@ s32 daPly_c::InitResources() {
     if (changed != 0)
         StartCapChange();
     mTrailPos = daPly_AllocTrailPositions();
-    mTrailFlags = (u8 *)::operator new[](0x32);
+    mTrailFlags = (u8 *)::operator new[](0x32); // 0x32 bytes
     mHeldObjQueue = (dActor_c **)::operator new[](HELD_OBJ_QUEUE_SIZE * sizeof(dActor_c *));
     __builtin__clear((void *)mHeldObjQueue, HELD_OBJ_QUEUE_SIZE * sizeof(dActor_c *));
     mScale.x = FX32_ONE;
@@ -20963,14 +20975,14 @@ s32 daPly_c::InitResources() {
     mWaterSurfaceY = PLY_NO_FLOOR_Y;
     mToxicSurfaceY = PLY_NO_FLOOR_Y;
     mOpacity = PLAYER_OPACITY_MAX;
-    mFloorPathID = 0xff;
+    mFloorPathID = 0xff; // no path
     mPrevAreaId = mAreaId;
     f254 = gCarriedYoshiEggParams;
     if (f254 != 0) {
         if (param1 == PLAYER_CHAR_YOSHI) {
             mEggParams = f254;
             SpawnEgg();
-            if ((f254 & 0x80) != 0) {
+            if ((f254 & 0x80) != 0) { // egg param bit 7: silver star egg
                 if ((mLoadedResourceFlags & PLAYER_RES_SILVER_STARS) == 0) {
                     LoadSilverStarAndNumber();
                     mLoadedResourceFlags |= PLAYER_RES_SILVER_STARS;
@@ -20996,7 +21008,7 @@ s32 daPly_c::InitResources() {
     rc.StartDetectingWater();
     if (gCurrentSublevel == SUBLEVEL_PEACH_SLIDER) {
         gReturnSublevel = SUBLEVEL_CASTLE_1F;
-        gReturnEntranceId = 0xe;
+        gReturnEntranceId = 0xe; // entrance 14 of the castle 1F
     }
     if (StartWithFarCamera() != 0) mUseFarCamera = 1;
     mPeakY = mPos.y;
@@ -21150,13 +21162,13 @@ void daPly_c::LoadModelsAndAnims() {
                                               FX32_ONE, 0);
         mModels.mBodyTexParams[i] = Player_SaveTexImageParams(mModels.mBodyModels[i]);
         i++;
-    } while (i < 4);
+    } while (i < PLAYER_MODEL_SETS);
 
     ResetHeadAndSpineRot();
 
     i = 0;
     do {
-        if (i == 3) {
+        if (i == PLAYER_MODEL_INDEX_YOSHI) {
             mModels.mHeadModels[i] = new dExtAnmModel_c;
             mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*sHeadCapModelFiles[i]), 1,
                                             1);
@@ -21169,20 +21181,20 @@ void daPly_c::LoadModelsAndAnims() {
         }
         mModels.mHeadTexParams[i] = Player_SaveTexImageParams(mModels.mHeadModels[i]);
         i++;
-    } while (i < 4);
+    } while (i < PLAYER_MODEL_SETS);
 
     j = 0;
     do {
         p = new dExtSimpleModel_c;
         {
-            s32 idx = j + 4;
+            s32 idx = j + PLAYER_HEAD_NOCAP_BASE;
             mModels.mHeadModels[idx] = (dExtSimpleModel_c *)p;
             mModels.mHeadModels[idx]->SetFile(dExtSimpleModel_c::LoadFile(*sHeadNoCapModelFiles[j]),
                                               1, 1);
             mModels.mHeadTexParams[idx] = Player_SaveTexImageParams(mModels.mHeadModels[idx]);
         }
         j++;
-    } while (j < 4);
+    } while (j < PLAYER_MODEL_SETS);
 
     if (!IsVsMode()) {
         mModels.mSleepBubbleModel = new dExtSimpleModel_c;
@@ -21207,7 +21219,7 @@ void daPly_c::LoadModelsAndAnims() {
 
     mShadowModel.InitCylinder();
 
-    bodyId = GetBodyModelID(3, 0);
+    bodyId = GetBodyModelID(PLAYER_CHAR_YOSHI, 0);
     ma = mModels.mBodyModels[bodyId];
     mVsYoshiMaterialParam =
         (mPlayerNo << 1) + ((dExtAnmModel_c *)ma)->data.materials->texImageParam;
@@ -21245,13 +21257,13 @@ void daPly_c::LoadModelsAndAnims() {
 }
 
 void daPly_c::PlayCharacterSound() {
-    Sound_LoadVoiceGroup((void *)sCharacterSoundGroups[mCharacter & 3]);
+    Sound_LoadVoiceGroup((void *)sCharacterSoundGroups[mCharacter & PLAYER_CHAR_INDEX_MASK]);
 }
 
 void daPly_c::LoadCharacterVoices() {
     if (IsVsMode())
         return;
-    Sound_LoadGroupAboveVoices((void *)sCharacterVoiceGroups[param1 & 3]);
+    Sound_LoadGroupAboveVoices((void *)sCharacterVoiceGroups[param1 & PLAYER_CHAR_INDEX_MASK]);
 }
 
 void daPly_c::InitBodyClsn() {
@@ -21351,11 +21363,11 @@ void daPly_c::UpdateBoneRotations() {
         }
     }
 
-    md += 2;
-    r4p += 2;
+    md += 2; // skip the first two bones
+    r4p += 2; // same
     {
-        s16 i = 2;
-        if (mp->numBones > 2) {
+        s16 i = 2; // first two bones already copied
+        if (mp->numBones > 2) { // more bones than the two skipped
             do {
                 md->transX = r4p->transX;
                 md->transY = r4p->transY;
@@ -21402,7 +21414,7 @@ void Player_RotateToonTable(void *) {
     /* byte +4 kept: &dst[2] adds a word (measured). */
     unsigned short *src = (unsigned short *)((char *)dst + 4);
     int i;
-    for (i = 2; i < 32; i++) {
+    for (i = 2; i < 32; i++) { // 30 entries move down by two; the two saved at the top are appended
         *dst++ = *src++;
     }
     dst[0] = a;
@@ -21467,7 +21479,7 @@ ColorRamp::ColorRamp() {
         *copy++ = grey;
         i++;
     } while (i < 32);
-    REG_DISP3DCNT &= ~0x3002;
+    REG_DISP3DCNT &= ~0x3002; // clear bits 1, 12 and 13
 }
 }
 
