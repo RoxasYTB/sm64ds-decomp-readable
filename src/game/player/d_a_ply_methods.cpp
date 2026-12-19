@@ -1233,6 +1233,34 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
 #define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
 #define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+#define COLLECT_MESSAGE_DELAY_FRAMES 20       /* UpdateCollectEnd: mStateTimer before the collect message opens */
+#define STAR_EXIT_DELAY_FRAMES 60               /* UpdateStarExit: frames after the dance before the level exits */
+#define PREV_RETURN_EXIT 1                      /* gPrevReturnState: left the previous course alive (LEVEL_RETURN_EXIT, dScStage_c.h) */
+#define PREV_RETURN_DEATH 2                     /* gPrevReturnState: the player died there (LEVEL_RETURN_DEATH) */
+#define LEVEL_ENTER_BOUNCE_BACK_A 6             /* kind that lands bouncing back with the BKDWN anim; no entrance produces it */
+#define LEVEL_ENTER_BOUNCE_BACK_B 7             /* the same landing as BOUNCE_BACK_A */
+#define LEVEL_ENTER_UNUSED_E 0xe                /* listed in St_LevelEnter_Main but no entrance produces it */
+#define LEVEL_ENTER_PAINTING_WAIT_FRAMES 6      /* mStateWaitTimer of the painting exits */
+#define LEVEL_ENTER_STAND_WAIT_FRAMES 30        /* mStateWaitTimer of the standing entry (0 during the castle fall cutscene) */
+#define LEVEL_ENTER_LAUNCH_WAIT_FRAMES 32       /* mStateTimer before the launch out of a pipe or painting */
+#define LEVEL_ENTER_SHORT_LAUNCH_WAIT_FRAMES 2  /* the same wait for RETURN_LOST_LIFE and JUMP_OUT_SHORT */
+#define KEY_MODEL_KOOPA1 0                      /* mKeyModelId after SUBLEVEL_KOOPA1_BOSS */
+#define KEY_MODEL_KOOPA2 1                      /* mKeyModelId after SUBLEVEL_KOOPA2_BOSS */
+#define KEY_MODEL_EX_MARIO 2                    /* mKeyModelId after SUBLEVEL_EX_MARIO */
+#define KEY_MODEL_EX_LUIGI 3                    /* mKeyModelId after SUBLEVEL_EX_LUIGI */
+#define KEY_MODEL_EX_WARIO 4                    /* mKeyModelId after SUBLEVEL_EX_WARIO */
+#define RETURN_ENTRANCE_METAL_SWITCH_B1 7       /* gReturnEntranceId in SUBLEVEL_CASTLE_B1 after the metal switch course */
+#define RETURN_ENTRANCE_KOOPA1_1F 0xa           /* gReturnEntranceId in SUBLEVEL_CASTLE_1F after the first Bowser fight */
+#define RETURN_ENTRANCE_KOOPA2_B1 9             /* gReturnEntranceId in SUBLEVEL_CASTLE_B1 after the second Bowser fight */
+#define RETURN_ENTRANCE_EX_MARIO_PLAYROOM 3     /* gReturnEntranceId in SUBLEVEL_PLAYROOM after the Mario extra course */
+#define RETURN_ENTRANCE_EX_WARIO_2F 0xb         /* gReturnEntranceId in SUBLEVEL_CASTLE_2F after the Wario extra course */
+#define DOOR_REWARD_DELAY_FRAMES 2              /* mStateTimer when the door reward step starts */
+#define WAIT_BEFORE_WALK_FRAMES 20              /* StartWaitBeforeWalk: mStateTimer */
+#define WARP_WAIT_FRAMES 3                      /* StartWarp: mStateWaitTimer */
+#define DOOR_REWARD_STAR_MESSAGE 0x187          /* mAttachOffsetY: message the door-reward star shows */
+#define DOOR_REWARD_STAR_SPAWN_PARAM 0x6f       /* spawn parameter of the star given by the white door */
+#define STAR_DOOR_UNLOCK_MESSAGE 0x188          /* message shown once the star door is unlocked */
+#define STAR_DOOR_UNLOCK_MESSAGE_ALT 0x29       /* shown instead when mStateArg is set */
 #define JUMBO_STAR_FLY_WORK_START 0              /* JumboStarCutsceneFlying mStateWork: set the fly anim, init the spline */
 #define JUMBO_STAR_FLY_WORK_FOLLOW 1             /* mStateWork: follow the spline */
 #define JUMBO_STAR_FLY_WORK_DONE 2               /* mStateWork: spline finished, nothing left to do */
@@ -1246,6 +1274,8 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define BOWSER_QUAKE_WAIT_FRAMES 48              /* St_BowserEarthquake_Init: mStateTimer of the standing wait */
 #define HIT_DEATH_PLANE_NONE 0                   /* HitDeathPlane returnState (LEVEL_RETURN_NONE, dScStage_c.h): a safe pit, no life lost */
 #define HIT_DEATH_PLANE_DEATH 2                  /* HitDeathPlane returnState (LEVEL_RETURN_DEATH): the player died */
+/* The ROM tests "x is first or first + 1" as (u8)(x + 0x100 - first) <= 1; the add is kept (a subtract compiles differently). */
+#define U8_BIAS(first) (0x100 - (first))
 #define DEATH_SHOCK_FRAMES 100                   /* PLAYER_DEATH_ELECTROCUTED: mStateTimer */
 #define DEATH_EATEN_FRAMES 60                    /* PLAYER_DEATH_EATEN: mStateTimer */
 #define DEATH_EATEN_INVISIBLE_FRAMES 30          /* PLAYER_DEATH_EATEN: invisible once the timer is below this */
@@ -6601,26 +6631,26 @@ int daPly_c::ShowStarCountMessage() {
     if (gNewStarCollected != 0) {
         idx = -1;
         switch (NumStars()) {
-        case 1:
+        case 1: // star count that shows the next sStarCountMessages entry
             idx = 0;
             break;
-        case 3:
+        case 3: // star count that shows the next sStarCountMessages entry
             idx = 1;
             break;
-        case 8:
-            idx = 2;
+        case 8: // star count that shows the next sStarCountMessages entry
+            idx = 2; // index into sStarCountMessages
             break;
-        case 12:
-            idx = 3;
+        case 12: // star count that shows the next sStarCountMessages entry
+            idx = 3; // index into sStarCountMessages
             break;
-        case 30:
-            idx = 4;
+        case 30: // star count that shows the next sStarCountMessages entry
+            idx = 4; // index into sStarCountMessages
             break;
-        case 50:
-            idx = 5;
+        case 50: // star count that shows the next sStarCountMessages entry
+            idx = 5; // index into sStarCountMessages
             break;
-        case 80:
-            idx = 6;
+        case 80: // star count that shows the next sStarCountMessages entry
+            idx = 6; // index into sStarCountMessages
             break;
         }
 
@@ -6657,7 +6687,7 @@ int daPly_c::St_LevelEnter_Main() {
     case LEVEL_ENTER_RETURN: case LEVEL_ENTER_RETURN_LOST_LIFE: case LEVEL_ENTER_PAINTING: case LEVEL_ENTER_PAINTING_LOST_LIFE: case LEVEL_ENTER_RETURN_WITH_KEY: case LEVEL_ENTER_PAINTING_WITH_KEY:
         gCamera->mFocusActor = this;
         break;
-    case LEVEL_ENTER_FLY_ROLL: case LEVEL_ENTER_JUMP_OUT: case 14: case LEVEL_ENTER_FALL_WITH_STAR: case LEVEL_ENTER_JUMP_OUT_SHORT:
+    case LEVEL_ENTER_FLY_ROLL: case LEVEL_ENTER_JUMP_OUT: case LEVEL_ENTER_UNUSED_E: case LEVEL_ENTER_FALL_WITH_STAR: case LEVEL_ENTER_JUMP_OUT_SHORT:
     default:
         break;
     }
@@ -6703,7 +6733,7 @@ void daPly_c::LaunchLevelEnter() {
     case LEVEL_ENTER_PAINTING:
     case LEVEL_ENTER_PAINTING_WITH_KEY:
         this->mHorzSpeed = FX32_CONST(32);
-        mStateWaitTimer = 6;
+        mStateWaitTimer = LEVEL_ENTER_PAINTING_WAIT_FRAMES;
         break;
     case LEVEL_ENTER_RETURN_LOST_LIFE:
         this->mAngle.y = this->mAngle.y + DEG(180);
@@ -6844,7 +6874,7 @@ void daPly_c::UpdateLevelEnterLanding() {
             this->SetAnim(PLAYER_ANIM_KEY_GET, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             actor = Spawn(daPly_ACTOR_OBJ_KEY, mKeyModelId, mPos, &mAngle, this->mAreaId, -1);
             if (param1 == PLAYER_CHAR_WARIO) {
-                ((daObjKey_c *)actor)->SetCollectAnim(4);
+                ((daObjKey_c *)actor)->SetCollectAnim(4); // key collect anim 4 is Wario's; the other characters use anim 1
             } else {
                 ((daObjKey_c *)actor)->SetCollectAnim(1);
             }
@@ -6885,7 +6915,7 @@ void daPly_c::UpdateLevelEnterFall() {
         PlayLandingSoundOnce();
         mStateArg = 0;
         mStateWork = LEVEL_ENTER_PHASE_LANDING;
-        if (gPrevReturnState == 1 || gPrevReturnState == 2) {
+        if (gPrevReturnState == PREV_RETURN_EXIT || gPrevReturnState == PREV_RETURN_DEATH) {
             this->Heal(PLAYER_HEALTH_FULL);
         }
         switch (mStateStep)
@@ -6898,8 +6928,8 @@ void daPly_c::UpdateLevelEnterFall() {
             this->mHorzSpeed = 0;
             this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
-        case 6:
-        case 7:
+        case LEVEL_ENTER_BOUNCE_BACK_A:
+        case LEVEL_ENTER_BOUNCE_BACK_B:
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
             this->mHorzSpeed >>= 2;
@@ -6923,7 +6953,7 @@ void daPly_c::UpdateLevelEnterFall() {
             this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
         }
-        if (gPrevReturnState == 2) {
+        if (gPrevReturnState == PREV_RETURN_DEATH) {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_OUT, mCamSpacePos);
         }
     }
@@ -6987,7 +7017,7 @@ int daPly_c::St_LevelEnter_Init() {
         mStateWork = LEVEL_ENTER_PHASE_FINISH;
         {
             if (!IsCastleFallCutsceneRunning())
-                mStateWaitTimer = 30;
+                mStateWaitTimer = LEVEL_ENTER_STAND_WAIT_FRAMES;
             else mStateWaitTimer = 0;
         }
         break;
@@ -7013,7 +7043,7 @@ int daPly_c::St_LevelEnter_Init() {
         sinv = FX_SinCosTable_[idx + 1];
         mPos.x += FX_MUL(FX32_CONST(160), cosv);
         mPos.z += FX_MUL(FX32_CONST(160), sinv);
-        mStateTimer = 32;
+        mStateTimer = LEVEL_ENTER_LAUNCH_WAIT_FRAMES;
         mStateArg = 1;
         mVertAccel = 0;
         mStateWork = LEVEL_ENTER_PHASE_LAUNCH;
@@ -7023,7 +7053,7 @@ int daPly_c::St_LevelEnter_Init() {
     case LEVEL_ENTER_RETURN_LOST_LIFE:
         if (TryLoadReturnedKeyModel() != 0)
             mStateStep = LEVEL_ENTER_RETURN_WITH_KEY;
-        mStateTimer = 2;
+        mStateTimer = LEVEL_ENTER_SHORT_LAUNCH_WAIT_FRAMES;
         mStateArg = 1;
         mVertAccel = 0;
         mStateWork = LEVEL_ENTER_PHASE_LAUNCH;
@@ -7031,9 +7061,9 @@ int daPly_c::St_LevelEnter_Init() {
     case LEVEL_ENTER_JUMP_OUT:
     case LEVEL_ENTER_JUMP_OUT_SHORT: {
         u8 st2 = mStateStep;
-        if (st2 == LEVEL_ENTER_JUMP_OUT_SHORT) mStateTimer = 2;
+        if (st2 == LEVEL_ENTER_JUMP_OUT_SHORT) mStateTimer = LEVEL_ENTER_SHORT_LAUNCH_WAIT_FRAMES;
         else
-            mStateTimer = 32;
+            mStateTimer = LEVEL_ENTER_LAUNCH_WAIT_FRAMES;
         mStateArg = 1;
         mVertAccel = 0;
         mStateWork = LEVEL_ENTER_PHASE_LAUNCH;
@@ -7063,10 +7093,10 @@ int daPly_c::St_LevelEnter_Init() {
     {
         u8 c2 = gCurrentEntranceId;
         if (gCurrentSublevel == SUBLEVEL_CASTLE_1F) {
-            if (c2 == 0 || (c2 == 0xe && gPrevReturnState != 1)) {
+            if (c2 == 0 || (c2 == 0xe && gPrevReturnState != 1)) { // entrance 0, and entrance 14 unless the player left the last course alive
                 Sound_PlayBank2_2D(NCS_SE_SYS_RETURN_CASTLE);
             }
-        } else if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE && (c2 == 6 || c2 == 7 || (u32)(c2 - 9) <= 1)) {
+        } else if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE && (c2 == 6 || c2 == 7 || (u32)(c2 - 9) <= 1)) { // entrances 6, 7, 9 and 10 of the main castle
             Sound_PlayBank2_2D(NCS_SE_SYS_RETURN_CASTLE);
         }
     }
@@ -7081,11 +7111,11 @@ int daPly_c::TryLoadReturnedKeyModel() {
     extern u8 gPrevReturnState;
     if (gPrevReturnState == 1) {
         switch (gLastCourseSublevel) {
-        case SUBLEVEL_KOOPA1_BOSS: mKeyModelId = 0; break;
-        case SUBLEVEL_KOOPA2_BOSS: mKeyModelId = 1; break;
-        case SUBLEVEL_EX_MARIO: mKeyModelId = 2; break;
-        case SUBLEVEL_EX_LUIGI: mKeyModelId = 3; break;
-        case SUBLEVEL_EX_WARIO: mKeyModelId = 4; break;
+        case SUBLEVEL_KOOPA1_BOSS: mKeyModelId = KEY_MODEL_KOOPA1; break;
+        case SUBLEVEL_KOOPA2_BOSS: mKeyModelId = KEY_MODEL_KOOPA2; break;
+        case SUBLEVEL_EX_MARIO: mKeyModelId = KEY_MODEL_EX_MARIO; break;
+        case SUBLEVEL_EX_LUIGI: mKeyModelId = KEY_MODEL_EX_LUIGI; break;
+        case SUBLEVEL_EX_WARIO: mKeyModelId = KEY_MODEL_EX_WARIO; break;
         }
 
         if (mKeyModelId >= 0) {
@@ -7103,7 +7133,7 @@ void daPly_c::StartLevelEntry(int i) {
     unsigned char g;
     mStateStep = sLevelEnterKindByEntrance[i];
     g = gPrevReturnState;
-    if (g == 2) {
+    if (g == PREV_RETURN_DEATH) {
         unsigned char s = mStateStep;
         switch (s) {
         case LEVEL_ENTER_FALL:
@@ -7118,7 +7148,7 @@ void daPly_c::StartLevelEntry(int i) {
         }
         Heal(-PLAYER_HEALTH_FULL);
         Heal(PLAYER_HEALTH_UNIT);
-    } else if (g == 1) {
+    } else if (g == PREV_RETURN_EXIT) {
         if (mStateStep == LEVEL_ENTER_FALL) {
             mStateStep = LEVEL_ENTER_FALL_WITH_STAR;
         }
@@ -7150,7 +7180,7 @@ int daPly_c::TryNoControlSplash() {
         v = mNoCtrlKind;
         /* (u8)(v - 2) <= 1: PLAYER_NOCTRL_COLLECT or PLAYER_NOCTRL_KEY_EXIT. */
         if (v == PLAYER_NOCTRL_STAR_EXIT || v == PLAYER_NOCTRL_STAR_STAY ||
-            v == PLAYER_NOCTRL_WHITE_DOOR_STAR || (unsigned char)(v + 0xfe) <= 1) {
+            v == PLAYER_NOCTRL_WHITE_DOOR_STAR || (unsigned char)(v + U8_BIAS(PLAYER_NOCTRL_COLLECT)) <= 1) {
             if (mStateArg == 0) {
                 SpawnWaterSplash();
                 this->mVertAccel = 0;
@@ -7181,7 +7211,7 @@ void daPly_c::StartNoControlCamera() {
     if (s == PLAYER_NOCTRL_STAR_EXIT || s == PLAYER_NOCTRL_STAR_STAY || s == PLAYER_NOCTRL_WHITE_DOOR_STAR) {
         g->StartDanceCutscene(mPlayerNo, -1);
     } else if (s == PLAYER_NOCTRL_KEY_EXIT) {
-        g->StartDanceCutscene(mPlayerNo, 5);
+        g->StartDanceCutscene(mPlayerNo, 5); // cutscene 5 for the key exit, as noted at PLAYER_NOCTRL_KEY_EXIT
     } else {
         g->SetNoControlState(mPlayerNo);
     }
@@ -7410,7 +7440,7 @@ int daPly_c::UpdateDoorReward() {
     if (mStateArg == 0) {
         Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
         if (mStateTimer == 0) {
-            this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xf60);
+            this->mHorzSpeed = FX_MUL(this->mHorzSpeed, FX32_CONST(0.9609));
             if (mIsAirborne == 0) {
                 this->mHorzSpeed = 0;
                 this->mSpeed.y = 0;
@@ -7449,9 +7479,9 @@ int daPly_c::UpdateDoorReward() {
         } else {
             daStar_c *st;
             this->mSpeed.y = 0;
-            mAttachOffsetY = 0x187;
+            mAttachOffsetY = DOOR_REWARD_STAR_MESSAGE;
             StartNoControlCamera();
-            st = (daStar_c *)Spawn(daPly_ACTOR_STAR, 0x6f, mPos, &mAngle, this->mAreaId, -1);
+            st = (daStar_c *)Spawn(daPly_ACTOR_STAR, DOOR_REWARD_STAR_SPAWN_PARAM, mPos, &mAngle, this->mAreaId, -1);
             if (st != 0)
                 st->CollectNoPose(this);
         }
@@ -7488,7 +7518,7 @@ int daPly_c::UpdateUnlockKeyDoor() {
  * mAngleXSpeed, on the second it runs FinishDoorSequence. */
 int daPly_c::UpdateWalkIntoStarDoor() {
     int spd = this->mHorzSpeed >> 3;
-    if (spd < 0x400) spd = 0x400;
+    if (spd < FX32_CONST(0.25)) spd = FX32_CONST(0.25);
     this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, spd, 0);
     this->mPrevAngle.y = Vec3_HorzAngle(&mPos, &mStateTarget);
     this->mAngle.y = this->mPrevAngle.y;
@@ -7540,9 +7570,9 @@ int daPly_c::UpdateUnlockStarDoor() {
         }
         {
             u8 saved = mIsOpeningBigDoor;
-            unsigned int msg = 0x188;
+            unsigned int msg = STAR_DOOR_UNLOCK_MESSAGE;
             if (mStateArg)
-                msg = 0x29;
+                msg = STAR_DOOR_UNLOCK_MESSAGE_ALT;
             ShowMessage(*this, msg, &v, TALK_AFTER_END, TALK_CAMERA_FLAG_3);
             mIsOpeningBigDoor = saved;
         }
@@ -7574,7 +7604,7 @@ int daPly_c::UpdateMegaGrow() {
     int val;
     int id;
 
-    val = this->mScale.y + 0xf0;
+    val = this->mScale.y + FX32_CONST(0.0586);
     if (val >= FX32_CONST(3)) val = FX32_CONST(3);
     this->mScale.x = val;
     this->mScale.y = val;
@@ -7602,7 +7632,7 @@ int daPly_c::UpdateMegaGrow() {
     }
 
     dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
-    if ((unsigned int)(anim.currFrame << 4) >> 0x10 >= 0x2f) {
+    if ((unsigned int)(anim.currFrame << 4) >> 0x10 >= ANIM_MEGA_GROW_END_FRAME) {
         if (mIsUnderwater == 0) {
             if (CheckWaitCancels(0))
                 return 0;
@@ -7624,9 +7654,9 @@ int daPly_c::UpdateBooCageFall() {
     int *p0 = &this->mScale.x;
     int *p1 = &this->mScale.y;
     int *p2 = &this->mScale.z;
-    *p0 -= 0x80;
-    *p1 -= 0x80;
-    *p2 -= 0x80;
+    *p0 -= FX32_CONST(0.03125);
+    *p1 -= FX32_CONST(0.03125);
+    *p2 -= FX32_CONST(0.03125);
     if (this->mScale.x < 0) {
         this->mScale.x = 0;
         this->mScale.y = 0;
@@ -7769,7 +7799,7 @@ int daPly_c::UpdateCollectEnd() {
     }
 
     if (flag != 0) {
-        mStateTimer = 20;
+        mStateTimer = COLLECT_MESSAGE_DELAY_FRAMES;
         mStateStep = PLAYER_NOCTRL_STEP_OPEN_MESSAGE;
         this->mSpeed.y = 0;
         mFlags |= ACTOR_UPDATE_MASK_TALK;
@@ -7814,23 +7844,23 @@ int daPly_c::UpdateStarExit() {
             if (sub == 0) {
                 if (gCurrentSublevel == SUBLEVEL_METAL_SWITCH) {
                     gReturnSublevel = SUBLEVEL_CASTLE_B1;
-                    gReturnEntranceId = 7;
+                    gReturnEntranceId = RETURN_ENTRANCE_METAL_SWITCH_B1;
                 }
                 ExitLevel();
                 mStateStep = PLAYER_NOCTRL_STEP_STAND;
-            } else if (sub == 3) {
+            } else if (sub == PLAYER_NOCTRL_KEY_EXIT) {
                 switch (gCurrentSublevel) {
                 case SUBLEVEL_KOOPA1_BOSS:
                     gReturnSublevel = SUBLEVEL_CASTLE_1F;
-                    gReturnEntranceId = 0xa;
+                    gReturnEntranceId = RETURN_ENTRANCE_KOOPA1_1F;
                     break;
                 case SUBLEVEL_KOOPA2_BOSS:
                     gReturnSublevel = SUBLEVEL_CASTLE_B1;
-                    gReturnEntranceId = 9;
+                    gReturnEntranceId = RETURN_ENTRANCE_KOOPA2_B1;
                     break;
                 case SUBLEVEL_EX_MARIO:
                     gReturnSublevel = SUBLEVEL_PLAYROOM;
-                    gReturnEntranceId = 3;
+                    gReturnEntranceId = RETURN_ENTRANCE_EX_MARIO_PLAYROOM;
                     break;
                 case SUBLEVEL_EX_LUIGI:
                     gReturnSublevel = SUBLEVEL_MAIN_GARDEN;
@@ -7838,7 +7868,7 @@ int daPly_c::UpdateStarExit() {
                     break;
                 case SUBLEVEL_EX_WARIO:
                     gReturnSublevel = SUBLEVEL_CASTLE_2F;
-                    gReturnEntranceId = 0xb;
+                    gReturnEntranceId = RETURN_ENTRANCE_EX_WARIO_2F;
                     break;
                 }
                 ExitLevel();
@@ -7851,7 +7881,7 @@ int daPly_c::UpdateStarExit() {
     {
         int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(ANIM_STAR_DOOR_TIMER_START_FRAME))
-            mStateTimer = 60;
+            mStateTimer = STAR_EXIT_DELAY_FRAMES;
     }
     return 0;
 }
@@ -7865,9 +7895,9 @@ int daPly_c::WaitForNoControlLanding() {
     if (mIsAirborne == 0 || mIsUnderwater != 0) {
         this->mSpeed.y = 0;
         st = mNoCtrlKind;
-        if (st == 0 || st == 1 || st == 0x11 || (u8)(st + 0xfe) <= 1) {
+        if (st == PLAYER_NOCTRL_STAR_EXIT || st == PLAYER_NOCTRL_STAR_STAY || st == PLAYER_NOCTRL_WHITE_DOOR_STAR || (u8)(st + U8_BIAS(PLAYER_NOCTRL_COLLECT)) <= 1) {
             StartNoControlCamera();
-        } else if (st == 8) {
+        } else if (st == PLAYER_NOCTRL_CHANGE_CAP) {
             this->SetAnim(PLAYER_ANIM_PUTON_CAP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_NOCTRL_STEP_CHANGE_CAP;
         } else {
@@ -7931,7 +7961,7 @@ void daPly_c::StartWhiteDoorReward() {
     mHasNoCap = 0;
     mStateStep = PLAYER_NOCTRL_STEP_DOOR_REWARD;
     this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    mStateTimer = 2;
+    mStateTimer = DOOR_REWARD_DELAY_FRAMES;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     mStateArg = 0;
@@ -7945,7 +7975,7 @@ void daPly_c::StartCharacterIntro() {
     mHasNoCap = 0;
     mStateStep = PLAYER_NOCTRL_STEP_DOOR_REWARD;
     this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    mStateTimer = 2;
+    mStateTimer = DOOR_REWARD_DELAY_FRAMES;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     mStateArg = 0;
@@ -7976,7 +8006,7 @@ void daPly_c::StartPutOnCap() {
 void daPly_c::StartUnlockStarDoor() {
     this->mStateStep = PLAYER_NOCTRL_STEP_UNLOCK_STAR_DOOR;
     this->SetAnim(PLAYER_ANIM_STAR_OPEN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    dActor_c::Spawn(daPly_ACTOR_STAR, 0xffff, this->mPos, &this->mAngle, this->mAreaId, -1);
+    dActor_c::Spawn(daPly_ACTOR_STAR, 0xffff, this->mPos, &this->mAngle, this->mAreaId, -1); // spawn parameter 0xffff of the star the door unlock spawns
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
 }
@@ -8020,7 +8050,7 @@ void daPly_c::StartUnlockKeyDoor() {
 void daPly_c::StartWaitBeforeWalk() {
     mStateStep = PLAYER_NOCTRL_STEP_WAIT_BEFORE_WALK;
     this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    mStateTimer = 20;
+    mStateTimer = WAIT_BEFORE_WALK_FRAMES;
     this->mHorzSpeed=0;
     this->mSpeed.y = 0;
 }
@@ -8078,7 +8108,7 @@ void daPly_c::StartEnterDoor() {
 /* Starts PLAYER_NOCTRL_WARP (daChScene_c): no ground update, no body collision; hidden in two
  * sublevels. */
 void daPly_c::StartWarp() {
-    mStateWaitTimer = 3;
+    mStateWaitTimer = WARP_WAIT_FRAMES;
     mStateStep = PLAYER_NOCTRL_STEP_STAND;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
@@ -8160,7 +8190,7 @@ int daPly_c::IsInNoControlKind(unsigned char h) {
     case PLAYER_NOCTRL_STAR_STAY:
     case PLAYER_NOCTRL_COLLECT: {
         unsigned char s = mStateStep;
-        if (s == PLAYER_NOCTRL_STEP_COLLECT_END || (unsigned char)(s + 0xec) <= 1)
+        if (s == PLAYER_NOCTRL_STEP_COLLECT_END || (unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_OPEN_MESSAGE)) <= 1)
             return 1;
     } break;
     case PLAYER_NOCTRL_FACE_CAMERA: {
@@ -8170,7 +8200,7 @@ int daPly_c::IsInNoControlKind(unsigned char h) {
     } break;
     case PLAYER_NOCTRL_WATCH_EVENT: {
         unsigned char s = mStateStep;
-        if ((unsigned char)(s + 0xfc) <= 1)
+        if ((unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_HEAD_TURN)) <= 1)
             return 1;
     } break;
     case PLAYER_NOCTRL_WARP: {
@@ -8180,23 +8210,23 @@ int daPly_c::IsInNoControlKind(unsigned char h) {
     } break;
     case PLAYER_NOCTRL_ENTER_DOOR: {
         unsigned char s = mStateStep;
-        if ((unsigned char)(s + 0xf9) <= 1)
+        if ((unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_ENTER_DOOR_PUSH)) <= 1)
             return 1;
     } break;
     case PLAYER_NOCTRL_CHANGE_CAP: {
         unsigned char s = mStateStep;
-        if (s == PLAYER_NOCTRL_STEP_CHANGE_CAP || (unsigned char)(s + 0xec) <= 1)
+        if (s == PLAYER_NOCTRL_STEP_CHANGE_CAP || (unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_OPEN_MESSAGE)) <= 1)
             return 1;
     } break;
     case PLAYER_NOCTRL_BOO_CAGE: {
         unsigned char s = mStateStep;
-        if ((unsigned char)(s + 0xf5) <= 2)
+        if ((unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_BOO_CAGE_RISE)) <= 2)
             return 1;
     } break;
     case PLAYER_NOCTRL_ENTER_STAR_DOOR:
     case PLAYER_NOCTRL_WAIT_BEFORE_WALK: {
         unsigned char s = mStateStep;
-        if ((unsigned char)(s + 0xf2) <= 1)
+        if ((unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_WAIT_BEFORE_WALK)) <= 1)
             return 1;
     } break;
     case PLAYER_NOCTRL_UNLOCK_KEY_DOOR: {
@@ -8216,12 +8246,12 @@ int daPly_c::IsInNoControlKind(unsigned char h) {
     } break;
     case PLAYER_NOCTRL_PUT_CAP_BACK_ON: {
         unsigned char s = mStateStep;
-        if ((unsigned char)(s + 0xea) <= 1)
+        if ((unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_PUT_CAP_ON_LAND)) <= 1)
             return 1;
     } break;
     case PLAYER_NOCTRL_CHARACTER_INTRO: {
         unsigned char s = mStateStep;
-        if ((unsigned char)(s + 0xe8) <= 1)
+        if ((unsigned char)(s + U8_BIAS(PLAYER_NOCTRL_STEP_DOOR_REWARD)) <= 1)
             return 1;
     } break;
     }
@@ -8252,11 +8282,11 @@ void daPly_c::OpenBigDoor() {
  * PLAYER_NOCTRL_STEP_HEAD_TURN_END). */
 int daPly_c::EndWatchEvent(unsigned char a) {
     if (IsState(St_NoControl)) {
-        if (a == 4) {
+        if (a == PLAYER_NOCTRL_FACE_CAMERA) {
             this->ChangeState(St_Walk);
             return 1;
         }
-        if (a == 5)
+        if (a == PLAYER_NOCTRL_WATCH_EVENT)
             mStateStep = PLAYER_NOCTRL_STEP_HEAD_TURN_END;
     }
     return 0;
@@ -8272,7 +8302,7 @@ int daPly_c::SetNoControlState(unsigned char a_, int b, unsigned char c_) {
     if (this->IsState(St_DeadHit) || this->IsState(St_DeadPit)) return 0;
 
     flag = 0;
-    if (a <= 3) {
+    if (a <= PLAYER_NOCTRL_KEY_EXIT) {
         if (mIsNoControl != 0) return 0;
         flag = c;
     } else {
