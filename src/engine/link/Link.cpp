@@ -3129,7 +3129,7 @@ void Link_StepDownloadPlayParent(void) {
         gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
             gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
         for (i = 0; i < LINK_SETTINGS_SIZE; i++) {
-            dst[LINK_RECORD_SETTINGS] = dst[LINK_RECORD_SETTINGS + LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 2 * LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 3 * LINK_RECORD_SIZE] = src[LINK_RECORD_SETTINGS];
+            dst[LINK_RECORD_SETTINGS] = dst[LINK_RECORD_SETTINGS + LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 2 * LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 3 * LINK_RECORD_SIZE] = src[LINK_RECORD_SETTINGS]; // the settings byte in the records of players 1 to 3
             src++;
             dst++;
         }
