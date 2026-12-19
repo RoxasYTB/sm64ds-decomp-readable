@@ -23,6 +23,9 @@
 #include "nitro/gx/g3x.h"
 #include "nitro/hw/registers.h"
 
+#define GXSTAT_FIFO_COND_SHIFT 30 /* GXSTAT bits 30-31: the geometry FIFO interrupt condition */
+#define GXSTAT_FIFO_COND_MASK  0xc0000000
+
 #define MIi_GX_LENGTH_ONCE 0x1d8
 
 /* MI_CNT_SEND32: enable, 32-bit, destination fixed, start immediately */
@@ -77,11 +80,11 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaC
     {
         OSIntrMode lastIntrMode = OS_DisableInterrupts();
 
-        MIi_GXDmaParams.fifoCond = (REG_GXSTAT & 0xc0000000) >> 30;
+        MIi_GXDmaParams.fifoCond = (REG_GXSTAT & GXSTAT_FIFO_COND_MASK) >> GXSTAT_FIFO_COND_SHIFT;
         MIi_GXDmaParams.fifoFunc = OS_GetIrqFunction(OS_IE_GXFIFO);
 
         /* G3X_SetFifoIntrCond(GX_FIFOINTR_COND_UNDERHALF) */
-        REG_GXSTAT = (REG_GXSTAT & ~0xc0000000) | 0x40000000;
+        REG_GXSTAT = (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK) | (GX_FIFOINTR_COND_UNDERHALF << GXSTAT_FIFO_COND_SHIFT);
         OS_SetIrqFunction(OS_IE_GXFIFO, MIi_FIFOCallback);
         OS_EnableIrqMask(OS_IE_GXFIFO);
 
@@ -116,7 +119,7 @@ void MIi_DMACallback(void *arg) {
     OS_DisableIrqMask(OS_IE_GXFIFO);
 
     /* G3X_SetFifoIntrCond(MIi_GXDmaParams.fifoCond) */
-    REG_GXSTAT = (MIi_GXDmaParams.fifoCond << 30) | (REG_GXSTAT & ~0xc0000000);
+    REG_GXSTAT = (MIi_GXDmaParams.fifoCond << 30) | (REG_GXSTAT & ~GXSTAT_FIFO_COND_MASK);
     OS_SetIrqFunction(OS_IE_GXFIFO, MIi_GXDmaParams.fifoFunc);
 
     MIi_GXDmaParams.isBusy = 0;

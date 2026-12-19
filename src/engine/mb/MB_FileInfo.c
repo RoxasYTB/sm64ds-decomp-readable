@@ -24,6 +24,12 @@
 #include "private/mb_views.h"
 #include "private/arm9_a9db8_mb_parent.h"
 
+#define MB_OWN_BINARY_MAX_SIZE (16 * 1024 * 1024) /* the size assumed for the own binary when own_size is 0 */
+#define MB_ROM_ARCHIVE_NAME_LEN 3 /* "rom" */
+#define ROMHDR_CARD_CONTROL     0x60 /* the card control word of the cartridge header */
+#define MB_ROM_CTRL_BITS        0x00406000 /* ORed into it in the copy handed to the child */
+#define MB_FILE_ID_NONE         0xff
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -106,7 +112,7 @@ static BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size);
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *, MbDownloadFileInfoHeader *);
 
 u32 MB_GetSegmentLength(FSFile *file) {
-    enum { ROM_HEADER_SIZE_SMALL = 0x60 };
+    enum { ROM_HEADER_SIZE_SMALL = 0x60 }; // bytes of the cartridge header read into rom[]
 
     u8 rom[ROM_HEADER_SIZE_SMALL];
     const RomHeaderView *p = NULL;
@@ -152,17 +158,17 @@ BOOL MB_ReadSegment(FSFile *file, void *buf, u32 len) {
             p_rom = mem_rom;
 
             if (!mem_rom->own_size)
-                mem_rom->own_size = 16 * 1024 * 1024;
+                mem_rom->own_size = MB_OWN_BINARY_MAX_SIZE;
 
             FS_InitFile(own_bin);
-            FS_OpenFileDirect(own_bin, FS_FindArchive("rom", 3), 0,
+            FS_OpenFileDirect(own_bin, FS_FindArchive("rom", MB_ROM_ARCHIVE_NAME_LEN), 0,
                               (u32)(mem_rom->own_size + MB_AUTHCODE_SIZE), (u32)~0);
             file = own_bin;
             bak_pos = FS_GetPosition(file);
 
             MI_CpuCopy8(mem_rom, dst, ROM_HEADER_SIZE_FULL);
 
-            *(u32 *)((u32)dst + 0x60) |= 0x00406000;
+            *(u32 *)((u32)dst + ROMHDR_CARD_CONTROL) |= MB_ROM_CTRL_BITS;
         }
 
         if (rest >= ROM_HEADER_SIZE_FULL + p_rom->main.size + p_rom->sub.size) {
@@ -245,7 +251,7 @@ BOOL MB_RegisterFile(MBGameRegistry *game_reg, const void *buf) {
 
     auth_code = (const u8 *)buf + ROM_HEADER_SIZE_FULL + ((const RomHeaderView *)buf)->main.size +
                 ((const RomHeaderView *)buf)->sub.size;
-    fileID = 0xff;
+    fileID = MB_FILE_ID_NONE;
 
     enabled = OS_DisableInterrupts();
 
