@@ -11,11 +11,18 @@
  * first here and the functions come out in ROM order.
  */
 #include "types.h"
+#include "units.h"
 #include "Ov007Transition.h"
 #include "Ov007MenuMem.h"
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/hw/registers.h"
+
+/* A BG mosaic size byte: horizontal size in the low nibble, vertical in the high one. */
+#define TRANSITION_MOSAIC_H_MASK  0x0f
+#define TRANSITION_MOSAIC_V_MASK  0xf0
+#define TRANSITION_MOSAIC_V_SHIFT 4
+/* tr->planes and the masks below: bit n is BGn and bit 4 the OBJ layer (the GX_WND_PLANEMASK bits). */
 
 void Transition_Begin(Ov007Transition *tr);
 void Transition_Finish(Ov007Transition *tr);
@@ -30,45 +37,47 @@ void Transition_ApplyMosaic(Ov007Transition *tr, int t);
 void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
     unsigned char from = tr->fx.mosaic.from;
     unsigned char to = tr->fx.mosaic.to;
-    int loFrom = from & 15;
+    int loFrom = from & TRANSITION_MOSAIC_H_MASK;
     unsigned int flags = tr->planes;
-    int hiFrom = (from & 0xf0) >> 4;
-    int loTo = to & 15;
-    int hiTo = (to & 0xf0) >> 4;
+    int hiFrom = (from & TRANSITION_MOSAIC_V_MASK) >> TRANSITION_MOSAIC_V_SHIFT;
+    int loTo = to & TRANSITION_MOSAIC_H_MASK;
+    int hiTo = (to & TRANSITION_MOSAIC_V_MASK) >> TRANSITION_MOSAIC_V_SHIFT;
     int lo, hi;
 
-    if (t >= 0x1000) {
+    if (t >= FX32_CONST(1.0)) {
         lo = loTo;
     } else if (t <= 0) {
         lo = loFrom;
     } else {
-        lo = (int)((((s64)(0x1000 - t) * (loFrom << 12) + (s64)t * (loTo << 12)) >> 12)) >> 12;
+        lo = (int)((((s64)(FX32_CONST(1.0) - t) * (loFrom << 12) + (s64)t * (loTo << 12)) >> 12)) >> 12;
     }
 
-    if (t >= 0x1000) {
+    if (t >= FX32_CONST(1.0)) {
         hi = hiTo;
     } else if (t <= 0) {
         hi = hiFrom;
     } else {
-        hi = (int)((((s64)(0x1000 - t) * (hiFrom << 12) + (s64)t * (hiTo << 12)) >> 12)) >> 12;
+        hi = (int)((((s64)(FX32_CONST(1.0) - t) * (hiFrom << 12) + (s64)t * (hiTo << 12)) >> 12)) >> 12;
     }
 
     if (tr->screens & TRANSITION_SCREEN_MAIN) {
         REG_MOSAIC; /* read and dropped, as the ROM does */
-        if ((flags & 1) || (flags & 2) || (flags & 4) || (flags & 8))
-            REG_MOSAIC_BG = (unsigned char)(lo | (hi << 4));
-        if (flags & 0x10)
-            REG_MOSAIC_OBJ = (unsigned char)(lo | (hi << 4));
+        if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) ||
+            (flags & GX_WND_PLANEMASK_BG2) || (flags & GX_WND_PLANEMASK_BG3))
+            REG_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
+        if (flags & GX_WND_PLANEMASK_OBJ)
+            REG_MOSAIC_OBJ = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
     }
 
     if (!(tr->screens & TRANSITION_SCREEN_SUB))
         return;
 
-    if (flags & 0x10)
-        REG_DB_MOSAIC_OBJ = (unsigned char)(lo | (hi << 4));
+    if (flags & GX_WND_PLANEMASK_OBJ)
+        REG_DB_MOSAIC_OBJ = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 
-    if ((flags & 1) || (flags & 2) || (flags & 4) || (flags & 8))
-        REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << 4));
+    if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) ||
+            (flags & GX_WND_PLANEMASK_BG2) || (flags & GX_WND_PLANEMASK_BG3))
+        REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 }
 
 /* Blends BLDALPHA's eva/evb from..to at t on the transition's screens. */
@@ -77,24 +86,24 @@ void Transition_ApplyAlpha(Ov007Transition *tr, int t) {
     unsigned char c1 = tr->fx.alpha.evaTo;
     unsigned char c0 = tr->fx.alpha.evaFrom;
     int v2 = c1;
-    if (t < 0x1000) {
+    if (t < FX32_CONST(1.0)) {
         if (t <= 0)
             v2 = c0;
         else
-            v2 = (int)(((s64)(0x1000 - t) * (c0 << 12) + (s64)t * (c1 << 12)) >> 12) >> 12;
+            v2 = (int)(((s64)(FX32_CONST(1.0) - t) * (c0 << 12) + (s64)t * (c1 << 12)) >> 12) >> 12;
     }
     {
         unsigned char d1 = tr->fx.alpha.evbTo;
         unsigned char d0 = tr->fx.alpha.evbFrom;
         int vip = d1;
-        if (t < 0x1000) {
+        if (t < FX32_CONST(1.0)) {
             if (t <= 0)
                 vip = d0;
             else
-                vip = (int)(((s64)(0x1000 - t) * (d0 << 12) + (s64)t * (d1 << 12)) >> 12) >> 12;
+                vip = (int)(((s64)(FX32_CONST(1.0) - t) * (d0 << 12) + (s64)t * (d1 << 12)) >> 12) >> 12;
         }
         if (tr->effect == TRANSITION_EFFECT_CROSSFADE)
-            vip = 0x10 - v2;
+            vip = TRANSITION_ALPHA_FULL - v2;
         if (tr->screens & TRANSITION_SCREEN_MAIN)
             REG_BLDALPHA = (u16)(v2 | (vip << 8));
         if (tr->screens & TRANSITION_SCREEN_SUB)
@@ -108,12 +117,12 @@ void Transition_ApplyBrightness(Ov007Transition *tr, int t) {
     int brightness = tr->fx.brightness.to;
     int from = tr->fx.brightness.from;
 
-    if (t < 0x1000) {
+    if (t < FX32_CONST(1.0)) {
         if (t <= 0) {
             brightness = from;
         } else {
             brightness =
-                (int)(((s64)(0x1000 - t) * (from << 12) + (s64)t * (brightness << 12)) >> 12) >> 12;
+                (int)(((s64)(FX32_CONST(1.0) - t) * (from << 12) + (s64)t * (brightness << 12)) >> 12) >> 12;
         }
     }
     if (tr->screens & TRANSITION_SCREEN_MAIN)
@@ -152,11 +161,11 @@ void Transition_Clear(Ov007Transition *tr) {
     tr->planes = tr->fx.brightness.from;
 }
 
-/* Ends the transition (state 0, t = 0x1000) and turns its mosaic or blending off. */
+/* Ends the transition (state 0, t = FX32_CONST(1.0)) and turns its mosaic or blending off. */
 // @symbol Transition_Finish
 void Transition_Finish(Ov007Transition *tr) {
     tr->state = TRANSITION_IDLE;
-    tr->t = 0x1000;
+    tr->t = FX32_CONST(1.0);
     tr->request = 0;
     switch (tr->effect) {
     case TRANSITION_EFFECT_MOSAIC:
@@ -206,38 +215,38 @@ void Transition_Begin(Ov007Transition *tr) {
     case TRANSITION_EFFECT_MOSAIC: {
         s32 mask = tr->planes;
         if (tr->screens & TRANSITION_SCREEN_MAIN) {
-            if (mask & 1)
+            if (mask & GX_WND_PLANEMASK_BG0)
                 REG_BG0CNT |= BG_CONTROL_MOSAIC;
             else
                 REG_BG0CNT &= ~BG_CONTROL_MOSAIC;
-            if (mask & 2)
+            if (mask & GX_WND_PLANEMASK_BG1)
                 REG_BG1CNT |= BG_CONTROL_MOSAIC;
             else
                 REG_BG1CNT &= ~BG_CONTROL_MOSAIC;
-            if (mask & 4)
+            if (mask & GX_WND_PLANEMASK_BG2)
                 REG_BG2CNT |= BG_CONTROL_MOSAIC;
             else
                 REG_BG2CNT &= ~BG_CONTROL_MOSAIC;
-            if (mask & 8)
+            if (mask & GX_WND_PLANEMASK_BG3)
                 REG_BG3CNT |= BG_CONTROL_MOSAIC;
             else
                 REG_BG3CNT &= ~BG_CONTROL_MOSAIC;
         }
         if (!(tr->screens & TRANSITION_SCREEN_SUB))
             return;
-        if (mask & 1)
+        if (mask & GX_WND_PLANEMASK_BG0)
             REG_DB_BG0CNT |= BG_CONTROL_MOSAIC;
         else
             REG_DB_BG0CNT &= ~BG_CONTROL_MOSAIC;
-        if (mask & 2)
+        if (mask & GX_WND_PLANEMASK_BG1)
             REG_DB_BG1CNT |= BG_CONTROL_MOSAIC;
         else
             REG_DB_BG1CNT &= ~BG_CONTROL_MOSAIC;
-        if (mask & 4)
+        if (mask & GX_WND_PLANEMASK_BG2)
             REG_DB_BG2CNT |= BG_CONTROL_MOSAIC;
         else
             REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
-        if (mask & 8)
+        if (mask & GX_WND_PLANEMASK_BG3)
             REG_DB_BG3CNT |= BG_CONTROL_MOSAIC;
         else
             REG_DB_BG3CNT &= ~BG_CONTROL_MOSAIC;
@@ -304,8 +313,8 @@ void Transition_Update(Ov007Transition *tr) {
     if (tr->state == TRANSITION_RUNNING) {
         int *progress = &tr->t;
         *progress += tr->step;
-        if (tr->t > 0x1000) {
-            tr->t = 0x1000;
+        if (tr->t > FX32_CONST(1.0)) {
+            tr->t = FX32_CONST(1.0);
             switch (tr->endAction) {
             case TRANSITION_END_STOP:
                 Transition_Stop(tr);
@@ -345,8 +354,8 @@ void Transition_Update(Ov007Transition *tr) {
         break;
     case TRANSITION_CURVE_OUT_AND_BACK:
         eased = tr->t << 1;
-        if (eased > 0x1000)
-            eased = -(eased - 0x2000);
+        if (eased > FX32_CONST(1.0))
+            eased = -(eased - FX32_CONST(2.0));
         break;
     case TRANSITION_CURVE_SQUARED:
         eased = (int)(((long long)tr->t * tr->t) >> 12);
@@ -356,7 +365,7 @@ void Transition_Update(Ov007Transition *tr) {
     }
 
     if (tr->reversed == 1)
-        eased = 0x1000 - eased;
+        eased = FX32_CONST(1.0) - eased;
 
     switch (tr->effect) {
     case TRANSITION_EFFECT_MOSAIC:

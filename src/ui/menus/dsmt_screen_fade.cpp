@@ -67,6 +67,21 @@
 #define SCREEN_FADE_SUB_ONLY          0x08
 #define SCREEN_FADE_CLEAR_FIRST       0x10 /* clears the brightness before starting */
 
+/* Transition t advances by `step` per frame (t runs to FX32_CONST(1.0)). */
+#define SCREEN_FADE_STEP_LONG      60    /* about 68 frames */
+#define SCREEN_FADE_STEP_SHORT     0x100 /* 16 frames */
+#define SCREEN_FADE_STEP_CROSSFADE 0x190 /* about 11 frames */
+#define SCREEN_FADE_STEP_INSTANT   FX32_CONST(1.0) /* one frame: holds the end value */
+#define SCREEN_FADE_DIM_BRIGHTNESS -9 /* SCREEN_FADE_DIM fades to this brightness */
+/* the crossfade blends BG0 over BG2 and OBJ */
+#define SCREEN_FADE_CROSSFADE_TARGETS (GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_OBJ)
+/* The wipe model's distance in front of the camera, Q12; its mesh size is
+ * base + growth * scale before it is fitted to the view. */
+#define SCREEN_FADE_MODEL_DISTANCE 0x1064
+#define SCREEN_FADE_SIZE_GROWTH    0xd800
+#define SCREEN_FADE_SIZE_BASE      0x12c000
+#define SCREEN_FADE_COS_FACTOR     96 /* multiplies cos(fovy / 2) in the extent divisor */
+
 /* The 0x14-byte screen-fade record sScreenFade points at. */
 typedef struct Ov007Fade {
     Ov007Transition *transition; /* 0x00 */
@@ -140,12 +155,12 @@ void Ov007Camera::PlaceScreenFadeModel() {
     Matrix4x3 mat;
 
     Model_Init(model);
-    model->rotX = FX_DivS32(0x5a0000, 360);
+    model->rotX = FX_DivS32(0x5a0000, 360); /* 90 degrees: 0x5a0000 / 360 is 0x4000 */
     model->visible = 0;
 
     vec.y = 0;
     vec.x = 0;
-    vec.z = -0x1064;
+    vec.z = -SCREEN_FADE_MODEL_DISTANCE;
     MTX_Inverse43(&this->viewMatrix, &mat);
     MTX_MultVec43(&vec, &mat, &model->pos);
 }
@@ -158,10 +173,10 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     if (model->visible == 0)
         return;
     int fovyIdx = cam->fovy >> 4;
-    fx32 sinDist = FX_MUL(FX_SinIdx(fovyIdx), 0x1064);
-    fx32 size = model->scale.x * 0xd800 + 0x12c000;
+    fx32 sinDist = FX_MUL(FX_SinIdx(fovyIdx), SCREEN_FADE_MODEL_DISTANCE);
+    fx32 size = model->scale.x * SCREEN_FADE_SIZE_GROWTH + SCREEN_FADE_SIZE_BASE;
     fx32 scaled = FX_MUL(size, sinDist);
-    int cosScaled = FX_CosIdx(fovyIdx) * 96;
+    int cosScaled = FX_CosIdx(fovyIdx) * SCREEN_FADE_COS_FACTOR;
     fx32 extent = FX_Div(scaled, cosScaled);
     model->scale.z = FX_Div(extent, FX32_CONST(5));
     model->scale.x = model->scale.z;
@@ -196,44 +211,44 @@ void ScreenFade_Start(void) {
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x3F;
-        tr->step = 0x3C;
-        tr->fx.brightness.from = 16;
+        tr->planes = TRANSITION_PLANES_ALL;
+        tr->step = SCREEN_FADE_STEP_LONG;
+        tr->fx.brightness.from = TRANSITION_BRIGHTNESS_FULL;
         tr->fx.brightness.to = 0;
         break;
     case SCREEN_FADE_FROM_BLACK:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x3F;
-        tr->step = 0x3C;
-        tr->fx.brightness.from = -16;
+        tr->planes = TRANSITION_PLANES_ALL;
+        tr->step = SCREEN_FADE_STEP_LONG;
+        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
         tr->fx.brightness.to = 0;
         break;
     case SCREEN_FADE_FROM_BLACK_NO_OBJ:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_STOP;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x2F;
-        tr->step = 0x3C;
-        tr->fx.brightness.from = -16;
+        tr->planes = TRANSITION_PLANES_NO_OBJ;
+        tr->step = SCREEN_FADE_STEP_LONG;
+        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
         tr->fx.brightness.to = 0;
         break;
     case SCREEN_FADE_FROM_BLACK_SLOW:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_STOP;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x3F;
-        tr->step = 0x100;
-        tr->fx.brightness.from = -16;
+        tr->planes = TRANSITION_PLANES_ALL;
+        tr->step = SCREEN_FADE_STEP_SHORT;
+        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
         tr->fx.brightness.to = 0;
         break;
     case SCREEN_FADE_CLEAR:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x3F;
-        tr->step = 0x3C;
+        tr->planes = TRANSITION_PLANES_ALL;
+        tr->step = SCREEN_FADE_STEP_LONG;
         tr->fx.brightness.from = 0;
         tr->fx.brightness.to = 0;
         break;
@@ -241,37 +256,37 @@ void ScreenFade_Start(void) {
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x3F;
-        tr->step = 0x1000;
-        tr->fx.brightness.from = -16;
-        tr->fx.brightness.to = -16;
+        tr->planes = TRANSITION_PLANES_ALL;
+        tr->step = SCREEN_FADE_STEP_INSTANT;
+        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+        tr->fx.brightness.to = -TRANSITION_BRIGHTNESS_FULL;
         break;
     case SCREEN_FADE_BLACK_NO_OBJ:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x2F;
-        tr->step = 0x1000;
-        tr->fx.brightness.from = -16;
-        tr->fx.brightness.to = -16;
+        tr->planes = TRANSITION_PLANES_NO_OBJ;
+        tr->step = SCREEN_FADE_STEP_INSTANT;
+        tr->fx.brightness.from = -TRANSITION_BRIGHTNESS_FULL;
+        tr->fx.brightness.to = -TRANSITION_BRIGHTNESS_FULL;
         break;
     case SCREEN_FADE_DIM:
         tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->planes = 0x3D;
-        tr->step = 0x100;
+        tr->planes = TRANSITION_PLANES_NO_BG1;
+        tr->step = SCREEN_FADE_STEP_SHORT;
         tr->fx.brightness.from = 0;
-        tr->fx.brightness.to = -9;
+        tr->fx.brightness.to = SCREEN_FADE_DIM_BRIGHTNESS;
         break;
     case SCREEN_FADE_CROSSFADE:
         tr->effect = TRANSITION_EFFECT_CROSSFADE;
         tr->endAction = TRANSITION_END_HOLD;
         tr->curve = TRANSITION_CURVE_LINEAR;
-        tr->step = 0x190;
+        tr->step = SCREEN_FADE_STEP_CROSSFADE;
         tr->planes = 1;
-        tr->fx.alpha.planes2 = 0x14;
-        tr->fx.alpha.evaFrom = 16;
+        tr->fx.alpha.planes2 = SCREEN_FADE_CROSSFADE_TARGETS;
+        tr->fx.alpha.evaFrom = TRANSITION_ALPHA_FULL;
         tr->fx.alpha.evaTo = 0;
         tr->fx.alpha.evbFrom = 0;
         tr->fx.alpha.evbTo = 0;
@@ -305,7 +320,7 @@ void ScreenFade_Start(void) {
     }
 
     if (flags & SCREEN_FADE_CLEAR_FIRST) {
-        G2_SetBlendBrightness(0x3F, 0);
+        G2_SetBlendBrightness(TRANSITION_PLANES_ALL, 0);
     }
 
     if (flags & SCREEN_FADE_FORWARD) {
@@ -336,10 +351,10 @@ void ScreenFade_Update(void) {
         return;
     int progress = tr->t;
     if (started == 0 && (flags & SCREEN_FADE_FORWARD) != 0) {
-        G2_SetBlendBrightness(0x3f, 0);
+        G2_SetBlendBrightness(TRANSITION_PLANES_ALL, 0);
     }
     if (tr->reversed != 0)
-        progress = 0x1000 - progress;
+        progress = FX32_CONST(1.0) - progress;
     sScreenFade->model->scale.z = progress;
     sScreenFade->model->scale.x = sScreenFade->model->scale.z;
     if (tr->state != TRANSITION_HELD)
@@ -351,5 +366,5 @@ void ScreenFade_Update(void) {
     }
     if (tr->reversed == 0)
         return;
-    G2_SetBlendBrightness(0x3f, -16);
+    G2_SetBlendBrightness(TRANSITION_PLANES_ALL, -TRANSITION_BRIGHTNESS_FULL);
 }

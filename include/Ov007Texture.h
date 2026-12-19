@@ -8,6 +8,10 @@
  * fills and BindTexImageParam / Texture_BindPalette bind for drawing
  * (dsmt_texture.cpp);
  * Sprite_DrawQuad and Mesh_Draw read its size. */
+/* Ov007Texture::flags. */
+#define OV007_TEXTURE_HAS_TEXELS  0x1
+#define OV007_TEXTURE_HAS_PALETTE 0x2
+
 typedef struct Ov007Texture {
     /* 0x00: bit 0 = has texels (Texture_LoadTexels loads them),
      * bit 1 = has a palette (Texture_LoadPalette loads it) */
