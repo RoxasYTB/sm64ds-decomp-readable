@@ -28,6 +28,16 @@
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_STAR 178
 #define ACTOR_WATER_RING 244
+#define WATER_HAKIDASI_RINGS_NEEDED 5 /* rings to pass through before the star is rewarded */
+#define WATER_HAKIDASI_RINGS_DONE 0xa /* mRingsPassed once the star was spawned (never reset) */
+#define WATER_HAKIDASI_RING_SPAWN_INTERVAL 80 /* frames between two rings leaving the spout */
+#define WATER_HAKIDASI_REWARD_DELAY 30 /* frames after the last ring before the star appears */
+#define WATER_HAKIDASI_STAR_NO_MARKER 0x40 /* star spawn param bit: no map marker */
+#define WATER_HAKIDASI_RING_PARAM 2 /* spawn param of the water ring */
+#define WATER_HAKIDASI_RING_TILT 0x4000 /* the ring leaves the spout lying flat: 90 degrees about X */
+#define WATER_HAKIDASI_STAR_ID_MASK 0xf /* param1 bits 12-15 */
+#define WATER_HAKIDASI_KIND_MASK 0xf /* param1 low nibble: kinds above 1 never switch the rings off */
+#define WATER_HAKIDASI_PUSH_DIVISOR 30 /* the push speed is the remaining distance to 1000 units divided by this */
 
 /* The state table (defined at the end of this file). Its initializer names
  * the two non-virtual handlers; mwcc emits those as .data constants and
@@ -73,7 +83,7 @@ int daWater_Hakidasi_c::State0() {
     if (player != 0 && player->mIsMetal == 0) { /* daPly_c::mIsMetal */
         dist = DistToCPlayer();
         if (dist < FX32_CONST(1000)) {
-            dist = (FX32_CONST(1000) - dist) / 30;
+            dist = (FX32_CONST(1000) - dist) / WATER_HAKIDASI_PUSH_DIVISOR;
             vec.x = 0;
             vec.y = 0;
             vec.z = dist;
@@ -96,7 +106,7 @@ int daWater_Hakidasi_c::State0() {
         }
         mdCcAc_c.Clear();
         mdCcAc_c.dCc_c::Update();
-        if (dist > FX32_CONST(2000) && mRingsPassed < 5) {
+        if (dist > FX32_CONST(2000) && mRingsPassed < WATER_HAKIDASI_RINGS_NEEDED) {
             mRingsPassed = 0;
         }
     }
@@ -104,13 +114,13 @@ int daWater_Hakidasi_c::State0() {
     if (mNoRings == 0) {
         mParticle =
             Particle::System::New(mParticle, kPtclWaterSpoutRings, mPos.x, mPos.y, mPos.z, 0, 0);
-        if (mRingsPassed < 5) {
+        if (mRingsPassed < WATER_HAKIDASI_RINGS_NEEDED) {
             if (mStateTimer == 0) {
                 Vector3_16 rot = mAngle;
-                rot.x += 0x4000;
+                rot.x += WATER_HAKIDASI_RING_TILT;
                 /* Registry slot 0xf4 constructs daWater_Ring_c. */
                 ring = static_cast<daWater_Ring_c *>(
-                    dActor_c::Spawn(ACTOR_WATER_RING, 2, mPos, &rot, mAreaId, -1));
+                    dActor_c::Spawn(ACTOR_WATER_RING, WATER_HAKIDASI_RING_PARAM, mPos, &rot, mAreaId, -1));
                 if (ring != 0) {
                     mSpawnedIDs[mSpawnedHead] = ring->uniqueID;
                     mSpawnedHead++;
@@ -122,7 +132,7 @@ int daWater_Hakidasi_c::State0() {
                     ring->mSpeed.y = FX32_CONST(5);
                     ring->mSpeed.z = 0;
                 }
-                mStateTimer = 80;
+                mStateTimer = WATER_HAKIDASI_RING_SPAWN_INTERVAL;
             }
             hit = mPassedRing;
             if (hit != 0) {
@@ -179,15 +189,15 @@ int daWater_Hakidasi_c::State0() {
         mParticle = Particle::System::New(mParticle, kPtclWaterSpout, mPos.x, mPos.y, mPos.z, 0, 0);
     }
 
-    if (mRingsPassed == 5) {
+    if (mRingsPassed == WATER_HAKIDASI_RINGS_NEEDED) {
         rewardPos.x = mPos.x;
         rewardPos.y = mPos.y;
         rewardPos.z = mPos.z;
         rewardPos.y = rewardPos.y - FX32_CONST(100);
         mRewardTimer++;
-        if (mRewardTimer > 30) {
-            dActor_c::Spawn(ACTOR_STAR, mStarID | 0x40, rewardPos, &mAngle, mAreaId, -1);
-            mRingsPassed = 0xa;
+        if (mRewardTimer > WATER_HAKIDASI_REWARD_DELAY) {
+            dActor_c::Spawn(ACTOR_STAR, mStarID | WATER_HAKIDASI_STAR_NO_MARKER, rewardPos, &mAngle, mAreaId, -1);
+            mRingsPassed = WATER_HAKIDASI_RINGS_DONE;
         }
     }
     return 1;
@@ -255,9 +265,9 @@ s32 daWater_Hakidasi_c::Behavior() {
 s32 daWater_Hakidasi_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gWRingModelFile);
     dExtSimpleModel_c::LoadFile(gNumberModelFile);
-    mStarID = (param1 >> 0xc) & 0xf;
+    mStarID = (param1 >> 0xc) & WATER_HAKIDASI_STAR_ID_MASK;
     mNoRings = param1 & 1;
-    if ((param1 & 0xf) > 1)
+    if ((param1 & WATER_HAKIDASI_KIND_MASK) > 1)
         mNoRings = 0;
     if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE &&
         (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0)) {
