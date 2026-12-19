@@ -294,7 +294,7 @@ int daMip_c::StateSaveTalkMain()
         if (gMsgBoxOpen == 0) {
             if (gb == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mActionStep++;
             } else if (gb == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);

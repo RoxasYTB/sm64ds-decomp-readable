@@ -26,6 +26,8 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define OBJ_TBOX_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT 88
 #define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES 90
@@ -69,7 +71,7 @@ int daObjTbox_c::InitResources() {
     mOrder = param1;
     mStarID = param1 >> 8;
     if (mStarID != STAR_ID_NONE) {
-        mTrackedStarID = TrackStar(mStarID, 2);
+        mTrackedStarID = TrackStar(mStarID, OBJ_TBOX_STAR_MARKER_TYPE);
     }
     return 1;
 }

@@ -83,6 +83,8 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define IWANTE_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
 #define IWANTE_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
@@ -2464,7 +2466,7 @@ int daIwante_c::InitResources() {
     if (mPartIdx == 0xFF)
         mPartIdx = 0;
     mStarId = (param1 >> IWANTE_STAR_ID_PARAM_SHIFT) & IWANTE_STAR_ID_PARAM_MASK;
-    mStarTracked = TrackStar(mStarId, 2);
+    mStarTracked = TrackStar(mStarId, IWANTE_STAR_MARKER_TYPE);
     if (mPartIdx > 2)
         mPartIdx = 0;
 

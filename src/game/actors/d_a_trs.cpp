@@ -67,6 +67,8 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
+#define TRS_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
 /* The last argument of each model's SetFile. */
 #define TRS_TERESA_SETFILE_ARG 0x16
 
@@ -3312,7 +3314,7 @@ int daTrsIcon_c::InitResources()
 {
     mStarID = (param1 >> TRS_STAR_ID_PARAM_SHIFT) & TRS_STAR_ID_PARAM_MASK;
     mTrackStarID = -1;
-    mTrackStarID = TrackStar(mStarID, 2);
+    mTrackStarID = TrackStar(mStarID, TRS_STAR_MARKER_TYPE);
     return 1;
 }
 

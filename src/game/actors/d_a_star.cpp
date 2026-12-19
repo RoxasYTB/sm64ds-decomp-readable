@@ -1428,7 +1428,7 @@ void daStar_c::StateSaveMessage() {
         if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u32 t = mBits.answer;
             if (t == 1) {
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mTalkStep++;
                 mPlayer->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
             } else if (t == 2) {

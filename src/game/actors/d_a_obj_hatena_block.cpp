@@ -128,6 +128,8 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define OBJ_HATENA_BLOCK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
 /* The last argument of each model's SetFile. */
 #define OBJ_HATENA_BLOCK_HATENA_KARABOX_SETFILE_ARG 0x19
 
@@ -383,7 +385,7 @@ int daObjHatenaBlock_c::InitResources()
         mStarId = (unsigned char)(param1 >> 8);
         if (mStarId == STAR_ID_NONE)
             mStarId = 0;
-        mStarTracked = TrackStar(mStarId, 2);
+        mStarTracked = TrackStar(mStarId, OBJ_HATENA_BLOCK_STAR_MARKER_TYPE);
     }
 
     if (IsActorID(this, ACTOR_VS_ITEM_BLOCK)) {

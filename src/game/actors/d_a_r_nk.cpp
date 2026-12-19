@@ -42,6 +42,9 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define R_NK_PARAM_PATH_ID_MASK 0xf /* param1 bits holding the path id */
+#define R_NK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES 60
 #define R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES 60
@@ -235,7 +238,7 @@ int daRNk_c::InitResources()
     mTerminalVelocity = -FX32_CONST(60);   /* 60 units a frame */
     /* Mesh collision: 120 units by 120 units. */
     mWithMeshClsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
-    mPathPtr.FromID(param1 & 0xf);
+    mPathPtr.FromID(param1 & R_NK_PARAM_PATH_ID_MASK);
     mNumPathPts = mPathPtr.NumNodes();
     mCurPathPt = 0;
     mPrevPathPt.x = mPos.x;
@@ -250,7 +253,7 @@ int daRNk_c::InitResources()
     if (mPathPtToJumpAt2 <= 1)
         mPathPtToJumpAt2 = 0xff;
     mStarID = mAngle.x & 0xf;
-    mTrackedStar = TrackStar(mStarID, 2);
+    mTrackedStar = TrackStar(mStarID, R_NK_STAR_MARKER_TYPE);
     mFlagID = 0;
     mPlayer = 0;
     mIsRacing = 0;

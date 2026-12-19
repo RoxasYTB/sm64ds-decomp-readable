@@ -32,6 +32,8 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define OBJ_BLOCK_L_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_BLOCK_L_BYTE1_PARAM_SHIFT 8
 #define OBJ_BLOCK_L_BYTE1_PARAM_MASK 0xff
@@ -417,7 +419,7 @@ int daObjBlockL_c::InitResources() {
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
         if (mStarID != 0 && byte1 == 0xff)
-            mTrackStarID = TrackStar(mStarID, 2);
+            mTrackStarID = TrackStar(mStarID, OBJ_BLOCK_L_STAR_MARKER_TYPE);
     }
 
     idx = mVariant;

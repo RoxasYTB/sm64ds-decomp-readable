@@ -183,7 +183,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 break;
             default:
                 if (gMsgChoiceResult == 1) {
-                    Message::DisplaySaving(0x295);
+                    Message::DisplaySaving(MSG_SAVING);
                 } else if (gMsgChoiceResult == 2) {
                     if (player->HasFinishedTalking() != 0) {
                         Message::EndTalk();

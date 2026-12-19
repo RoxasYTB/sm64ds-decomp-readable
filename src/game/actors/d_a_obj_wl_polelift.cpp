@@ -25,6 +25,8 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #include "SaveBlock.h"
 #include "nitro/fx/fx_cp.h"
 
+#define OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_WL_POLELIFT_SHADOW_ALPHA 15
 
@@ -51,7 +53,7 @@ s32 daObjWlPolelift_c::InitResources() {
         return 0;
 
     shadow.InitCuboid();
-    path.FromID(param1 & 0xff);
+    path.FromID(param1 & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
     numNodes = path.NumNodes();
     moveSpeed = 1;
 

@@ -26,6 +26,8 @@ enum daObjEwmIceBlock_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
+#define OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_EWM_ICE_BLOCK_CLSN_SCALE 0x199
 
@@ -137,7 +139,7 @@ int daObjEwmIceBlock_c::InitResources() {
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEwmIceBlockFiles.collision), mClsnMat, OBJ_EWM_ICE_BLOCK_CLSN_SCALE,
                           mAngle.y, *sEwmIceBlockFiles.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mPath.FromID(param1 & 0xff);
+    mPath.FromID(param1 & OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK);
     mPathDir = 1;
     mHorzSpeed = FX32_CONST(10);
     return 1;

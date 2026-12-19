@@ -29,6 +29,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define PG_RCER_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define PG_RCER_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+
 /* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define PG_RCER_MSG_STATE_SHOW_INIT_TEXT 0xab
 #define PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2 0xa7
@@ -182,9 +185,9 @@ int daPgRcer_c::InitResources()
         mWithMeshClsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     }
 
-    mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), 2);
+    mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), PG_RCER_STAR_MARKER_TYPE);
     SetState(STATE_WAIT_FOR_MARIO);
-    mPath.FromID(param1 & 0xff);
+    mPath.FromID(param1 & PG_RCER_PARAM_PATH_ID_MASK);
     mPathNodeIndex = 0;
     mPath.GetNode(mPos, mPathNodeIndex);
     AdvancePathNode();

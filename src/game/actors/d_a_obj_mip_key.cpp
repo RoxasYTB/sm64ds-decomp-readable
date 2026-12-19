@@ -114,11 +114,11 @@ int daObj_Mip_Key_c::StateCarried() {
         if (gMsgBoxOpen == 0) {
             if (mode == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mTalkState = TALK_STEP_WAIT_SAVED;
             } else if (mode == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                Message::DisplaySaving(0x295);
+                Message::DisplaySaving(MSG_SAVING);
                 mTalkState = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
             } else if (mode == 3) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
@@ -160,7 +160,7 @@ int daObj_Mip_Key_c::StateCarried() {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                    Message::DisplaySaving(0x295);
+                    Message::DisplaySaving(MSG_SAVING);
                     mTalkState = TALK_STEP_WAIT_SAVED;
                 } else if (mode == 2) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
