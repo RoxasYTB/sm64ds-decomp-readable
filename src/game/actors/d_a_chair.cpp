@@ -35,6 +35,14 @@ enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
+/* daChair_c::mState. INIT arms the chair off a nearby Mad Piano; WAIT wobbles
+ * until the player comes close, then LAUNCH flies it at the player. A chair
+ * the piano bumps goes to TIP_OVER instead. */
+#define CHAIR_STATE_INIT 0
+#define CHAIR_STATE_WAIT 1
+#define CHAIR_STATE_LAUNCH 2
+#define CHAIR_STATE_TIP_OVER 3
+
 /* The chair model's shared file, defined at the end of this file so the
  * constructor does not enter .text. Init loads it, Cleanup releases it. */
 extern ModelFile gChairModelFile;
@@ -72,7 +80,7 @@ s32 daChair_c::InitResources() {
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
     mCylinder.Init(this, mClsnOffset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    mState = 0;
+    mState = CHAIR_STATE_INIT;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
@@ -83,16 +91,16 @@ s32 daChair_c::InitResources() {
 s32 daChair_c::Behavior() {
     MakeVanishLuigiWorkByPtr(&mCylinder);
     switch (mState) {
-    case 0:
+    case CHAIR_STATE_INIT:
         State0();
         break;
-    case 1:
+    case CHAIR_STATE_WAIT:
         State1();
         break;
-    case 2:
+    case CHAIR_STATE_LAUNCH:
         State2();
         break;
-    case 3:
+    case CHAIR_STATE_TIP_OVER:
         State3();
         break;
     }
@@ -152,7 +160,7 @@ int daChair_c::ApproachStateValue(s16 *pos, s16 *vel, s32 target, s16 thresh, s1
 void daChair_c::State0() {
     dActor_c *piano;
 
-    mState = 1;
+    mState = CHAIR_STATE_WAIT;
     mActionTimer = 1;
     mTargetAngle = 0;
     mStateValue0 = 0;
@@ -204,7 +212,7 @@ void daChair_c::State1() {
             mStateValue0 = 0xfa24;
         else
             mStateValue0 = 0x5dc;
-        mState = 3;
+        mState = CHAIR_STATE_TIP_OVER;
         return;
     }
 
@@ -237,7 +245,7 @@ void daChair_c::State1() {
 
     if (mStateTimer < 30)
         return;
-    mState = 2;
+    mState = CHAIR_STATE_LAUNCH;
     mStateValue0 = 0;
     mStateValue1 = 0;
     mStateValue2 = 0xc8;

@@ -450,7 +450,7 @@ void da1up_c::UpdateModelAndShadow() {
     struct Vector3 v2;
     struct Vector3 v1;
 
-    if ((unsigned)(mMushroomType - 0xb) <= 1) {
+    if ((unsigned)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
         mModel.mat4x3.t.x = mPos.x >> 3;
         mModel.mat4x3.t.y = mPos.y >> 3;
@@ -462,7 +462,7 @@ void da1up_c::UpdateModelAndShadow() {
 
     if (mShown == 0) return;
 
-    if ((unsigned)(mMushroomType - 0xb) <= 1) {
+    if ((unsigned)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         radius = FX32_CONST(80);
         depth = FX32_CONST(80);
     } else if (!mWithMeshClsn.IsOnGround()) {
@@ -518,7 +518,7 @@ void da1up_c::UnlockTargetAndRemove(int target, daPly_c *player) {
             break;
         }
     }
-    if ((unsigned int)(mMushroomType - 0xb) <= 1) {
+    if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         GiveCoins(p->mPlayerNo, 1);
         p->Heal(0x100);
         if (p->mIsUnderwater)
@@ -572,7 +572,7 @@ void da1up_c::UpdateRiseThenPopOut() {
     if (mPos.y < mSpawnPos.y + FX32_CONST(100))
         return;
     mPos.y = mSpawnPos.y + FX32_CONST(100);
-    mMushroomType = 0;
+    mMushroomType = MUSHROOM_POP_OUT_DRIFT;
     mState = STATE_START;
     mStateTimer = 0xffff;
     mStateFrames = 0xffff;
@@ -597,11 +597,11 @@ void da1up_c::UpdateSpawner() {
     vec.y = mSpawnPos.y;
     vec.x = mSpawnPos.x - FX32_CONST(500);
     dActor_c::Spawn(
-        actorID, 0xb, vec, 0, mAreaId, -1);
+        actorID, MUSHROOM_SPIN_TRIGGER_FOR_5, vec, 0, mAreaId, -1);
 
     vec.x = mSpawnPos.x + FX32_CONST(500);
     dActor_c::Spawn(
-        actorID, 0xb, vec, 0, mAreaId, -1);
+        actorID, MUSHROOM_SPIN_TRIGGER_FOR_5, vec, 0, mAreaId, -1);
 
     KillAndTrackInDeathTable();
 }
@@ -622,7 +622,7 @@ void da1up_c::UpdateTriggerFor7() {
     daPly_c *r = GetTouchingPlayer();
     if (!r)
         return;
-    UnlockTargetAndRemove(7, r);
+    UnlockTargetAndRemove(MUSHROOM_HIDDEN_CHASE, r);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -687,7 +687,7 @@ void da1up_c::UpdateTriggerFor5() {
     daPly_c *r = GetTouchingPlayer();
     if (!r)
         return;
-    UnlockTargetAndRemove(5, r);
+    UnlockTargetAndRemove(MUSHROOM_HIDDEN_FLEE, r);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -943,13 +943,13 @@ int da1up_c::CleanupResources() {
     extern ModelFile gScaleUpKinokoModelFile;
 
     int s = mMushroomType;
-    if (s != 0xb && s != 0xc) {
+    if (s != MUSHROOM_SPIN_TRIGGER_FOR_5 && s != MUSHROOM_SPIN_TRIGGER_FOR_7) {
         if (IsActorID(this, ACTOR_ONEUPKINOKO))
             gOneUpMushroomModelFile.Release();
         else
             gScaleUpKinokoModelFile.Release();
     }
-    if ((unsigned int)(mMushroomType - 0xb) <= 1)
+    if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1)
         Particle::System::NewSimple(PTCL_TYPE_11_12_CLEANUP, mPos.x, mPos.y + FX32_CONST(40), mPos.z);
     return 1;
 }
@@ -1043,7 +1043,7 @@ int da1up_c::InitResources() {
 
     isOneUp = (actorID == ACTOR_ONEUPKINOKO);
     if (isOneUp) {
-        if ((unsigned int)(mMushroomType - 0xb) <= 1) {
+        if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
             if (mModel.SetFile((BMD_File *)gCoinYellowPoly32ModelFile.filePtr, 1, 1) == 0)
                 return 0;
         } else {
@@ -1052,7 +1052,7 @@ int da1up_c::InitResources() {
                 return 0;
         }
     } else {
-        if ((unsigned int)(mMushroomType - 0xb) <= 1) {
+        if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
             if (mModel.SetFile((BMD_File *)gCoinYellowPoly32ModelFile.filePtr, 1, 1) == 0)
                 return 0;
         } else {
@@ -1065,9 +1065,9 @@ int da1up_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    if (mMushroomType == 6 || mMushroomType == 8 || (unsigned int)(mMushroomType - 0xb) <= 1) {
+    if (mMushroomType == MUSHROOM_TRIGGER_FOR_5 || mMushroomType == MUSHROOM_TRIGGER_FOR_7 || (unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
-        if ((unsigned int)(mMushroomType - 0xb) <= 1) {
+        if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
             mdCcAc_c.vulnFlags |= CC_VULN_YOSHI_TONGUE;
         }
     } else {
@@ -1086,7 +1086,7 @@ int da1up_c::InitResources() {
     if (sClipTestByType[mMushroomType] == 0) {
         mFlags &= ~ACTOR_FLAG_CLIP_TEST;
     }
-    if ((unsigned int)(mMushroomType - 0xb) <= 1) {
+    if ((unsigned int)(mMushroomType - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
         mShown = 1;
     } else {
         mShown = 0;

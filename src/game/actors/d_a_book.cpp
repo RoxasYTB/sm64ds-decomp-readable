@@ -291,7 +291,7 @@ void daBook_c::UpdateSwitchBook() {
 
     switch (mState) {
     case STATE_SWITCH_WAIT:
-        if ((partner->mBookFlags & 8) == 0)
+        if ((partner->mBookFlags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0)
             return;
         mState = STATE_SWITCH_RETRACT;
         mStateTimer = 0;
@@ -329,7 +329,7 @@ void daBook_c::UpdateSwitchBook() {
             return;
         {
             int idx = param1;
-            if ((partner->mBookFlags & 7) != sBookPushOrder[idx])
+            if ((partner->mBookFlags & BOOKSHELF_BOOKS_MASK) != sBookPushOrder[idx])
                 SpawnShootBook();
         }
         mTouchedPlayer = 0;
@@ -347,14 +347,14 @@ void daBook_c::UpdateSwitchBook() {
             mStateTimer = 10;
             return;
         }
-        if (partner->mState == 2) {
+        if (partner->mState == BOOKSHELF_STATE_SLIDE) {
             mPos.x += FX32_CONST(5);
             if (mPos.x < -FX32_CONST(1500))
                 return;
             MarkForDestruction();
             return;
         }
-        if (partner->mState != 3)
+        if (partner->mState != BOOKSHELF_STATE_WAIT_CHIME_END)
             return;
         MarkForDestruction();
         return;

@@ -8,6 +8,19 @@
  * are reached through the .bss dispatch table, not through this header. */
 #ifndef DATRSTRAP_C_H
 #define DATRSTRAP_C_H
+
+/* daTrsTrap_c::mState for the bookshelf. */
+#define BOOKSHELF_STATE_WAIT_BOOKS 0
+#define BOOKSHELF_STATE_OPEN_CHIME 1
+#define BOOKSHELF_STATE_SLIDE 2
+#define BOOKSHELF_STATE_WAIT_CHIME_END 3
+
+/* daTrsTrap_c::mBookFlags for the bookshelf: one bit per BOOK_SWITCH pushed
+ * (the right order is 1, then 1|2, then ALL), and PLAYER_NEAR once the player
+ * has stood in front of the shelf, which makes the book switches retract. */
+#define BOOKSHELF_BOOKS_MASK 7
+#define BOOKSHELF_BOOKS_ALL 7
+#define BOOKSHELF_FLAG_PLAYER_NEAR 8
 #include "types.h"
 #include "dExtSimpleModel_c.h"
 #include "dBgW_KcMbg.h"

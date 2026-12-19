@@ -71,12 +71,6 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* daTrsTrap_c::mState for the bookshelf. */
-#define BOOKSHELF_STATE_WAIT_BOOKS 0
-#define BOOKSHELF_STATE_OPEN_CHIME 1
-#define BOOKSHELF_STATE_SLIDE 2
-#define BOOKSHELF_STATE_WAIT_CHIME_END 3
-
 /* daTrsTrap_c::mState for a staircase step. */
 #define STAIRS_STATE_START 0
 #define STAIRS_STATE_RISE 1
@@ -246,14 +240,14 @@ void daTrsTrap_c::UpdateBookshelf() {
 
     switch (mState) {
     case BOOKSHELF_STATE_WAIT_BOOKS:
-        if ((mBookFlags & 8) == 0 && Vec3_Dist(&mPos, &pp) < FX32_CONST(800)) {
+        if ((mBookFlags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0 && Vec3_Dist(&mPos, &pp) < FX32_CONST(800)) {
             short a = Vec3_HorzAngle(&mPos, &pp);
             if (a <= -0x7000 || a >= 0x7000)
-                mBookFlags |= 8;
+                mBookFlags |= BOOKSHELF_FLAG_PLAYER_NEAR;
         }
         {
-            u8 m = mBookFlags & 7;
-            if (m == 7) {
+            u8 m = mBookFlags & BOOKSHELF_BOOKS_MASK;
+            if (m == BOOKSHELF_BOOKS_ALL) {
                 mState = BOOKSHELF_STATE_OPEN_CHIME;
                 return;
             }
@@ -261,7 +255,7 @@ void daTrsTrap_c::UpdateBookshelf() {
                 return;
             if (m == 3)
                 return;
-            mBookFlags &= 8;
+            mBookFlags &= BOOKSHELF_FLAG_PLAYER_NEAR;
         }
         return;
     case BOOKSHELF_STATE_OPEN_CHIME: {
@@ -294,8 +288,8 @@ void daTrsTrap_c::UpdateBookshelf() {
    wrong chime -- the order is 1, then 1|2, then all three. */
 void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
-    unsigned char v = mBookFlags & 7;
-    if (v != 1 && v != 3 && v != 7) {
+    unsigned char v = mBookFlags & BOOKSHELF_BOOKS_MASK;
+    if (v != 1 && v != 3 && v != BOOKSHELF_BOOKS_ALL) {
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
     }
