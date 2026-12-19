@@ -43,6 +43,25 @@
 #include "private/mb_common.h"
 #include "nitro/wm/wm_api.h"
 
+
+#define MB_GAME_INFO_SIZE        0x4b8 /* sizeof(MBGameInfo): icon, fixed part and member list */
+#define MB_ICON_CHAR_SIZE        0x200 /* the icon's character data */
+#define MB_ICON_PLTT_SIZE        0x20  /* the icon's 16-colour palette */
+#define MB_ICON_SIZE             (MB_ICON_CHAR_SIZE + MB_ICON_PLTT_SIZE)
+#define MB_MAX_CHILDREN          15    /* the member records of a game info: one per child aid */
+#define MB_FIXED_SEND_SIZE       0x358 /* the bytes of the record the fixed beacons carry, icon included */
+#define MB_FIXED_FRAGMENT_SIZE   0x62  /* the bytes of the record one fixed beacon carries */
+#define MB_FIXED_FRAGMENTS_WITH_ICON 9 /* the fixed part takes this many beacons, icon included */
+#define MB_FIXED_FRAGMENTS_NO_ICON   4 /* ...and this many when the icon is left out (dataAttr set) */
+#define MB_BEACON_SUM_SIZE       0x68  /* the bytes of a beacon the checksum covers */
+#define MB_BEACON_SIZE           0x70  /* the game info WM_SetGameInfo broadcasts */
+#define MB_VOLAT_MEMBERS_PER_BEACON 4  /* member records one volatile beacon carries */
+/* the beacon send state (mbss.state): 0 and 1 wait for the send status, 6 does nothing */
+#define MB_BEACON_INIT_FIXED     2
+#define MB_BEACON_SEND_FIXED     3
+#define MB_BEACON_INIT_VOLAT     4
+#define MB_BEACON_SEND_VOLAT     5
+
 /* local extern: MI_Memory.c's asm fills and copies; no header declares them. */
 extern u16 MBi_GetGgidLow(void);
 extern u16 MBi_GetGgidHigh(void);
@@ -122,17 +141,17 @@ void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent) {
     volatile unsigned short tmp;
     volatile int z;
     tmp = 0;
-    MI_CpuFill16(dst, tmp, 0x4b8);
+    MI_CpuFill16(dst, tmp, MB_GAME_INFO_SIZE);
     info->dataAttr = 0;
     if (MBi_ReadIconInfo(src->iconCharPathp, dst, 1) == 0 |
         MBi_ReadIconInfo(src->iconPalettePathp, dst, 0) == 0) {
         info->dataAttr = 1;
         z = 0;
-        MI_CpuFillFast(dst, z, 0x220);
+        MI_CpuFillFast(dst, z, MB_ICON_SIZE);
     }
     info->ggid = src->ggid;
     if (parent) {
-        MI_CpuCopy16(parent, &info->fixed.parent, 0x16);
+        MI_CpuCopy16(parent, &info->fixed.parent, sizeof(MBUserInfo));
     }
     info->fixed.maxPlayerNum = src->maxPlayerNum;
     MI_CpuCopy16(src->gameNamep, info->fixed.gameName,
@@ -155,9 +174,9 @@ int MBi_ReadIconInfo(const char *filePathp, char *iconp, int char_flag) {
     int sz;
     int param;
 
-    sz = char_flag ? 0x200 : 0x20;
+    sz = char_flag ? MB_ICON_CHAR_SIZE : MB_ICON_PLTT_SIZE;
     if (char_flag)
-        iconp += 0x20;
+        iconp += MB_ICON_PLTT_SIZE;
 
     if (filePathp == 0)
         return 0;
@@ -190,8 +209,8 @@ void MB_UpdateGameInfoMember(char *self, void *src, unsigned int flags, int s) {
     int i;
     int cnt;
     cnt = 1;
-    MI_CpuCopy16(src, gameInfo->volat.member, 0x14a);
-    for (i = 0; i < 15; i++) {
+    MI_CpuCopy16(src, gameInfo->volat.member, MB_MAX_CHILDREN * sizeof(MBUserInfo));
+    for (i = 0; i < MB_MAX_CHILDREN; i++) {
         if (flags & (2 << i))
             cnt = (cnt + 1) & 0xff;
     }
@@ -269,16 +288,16 @@ void MB_SendGameInfoBeacon(void) {
             if (MBi_ReadyBeaconSendStatus() != 0)
                 break;
             return;
-        case 2:
+        case MB_BEACON_INIT_FIXED:
             MBi_InitSendFixedBeacon();
             break;
-        case 3:
+        case MB_BEACON_SEND_FIXED:
             MBi_SendFixedBeacon();
             return;
-        case 4:
+        case MB_BEACON_INIT_VOLAT:
             MBi_InitSendVolatBeacon();
             break;
-        case 5:
+        case MB_BEACON_SEND_VOLAT:
             MBi_SendVolatBeacon();
             return;
         case 6:
@@ -321,7 +340,7 @@ int MBi_ReadyBeaconSendStatus(void) {
 
     MBi_ClearSendStatus();
     mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
-    mbss.state = 2;
+    mbss.state = MB_BEACON_INIT_FIXED;
     return 1;
 }
 
@@ -336,13 +355,13 @@ void MBi_InitSendFixedBeacon(void) {
         return;
     p = mbss.nowGameInfop;
     if (p->dataAttr == 0) {
-        mbss.fragmentMaxNum = 9;
+        mbss.fragmentMaxNum = MB_FIXED_FRAGMENTS_WITH_ICON;
         mbss.srcp = (u8 *)p;
     } else {
-        mbss.fragmentMaxNum = 4;
+        mbss.fragmentMaxNum = MB_FIXED_FRAGMENTS_NO_ICON;
         mbss.srcp = (u8 *)&p->fixed.parent;
     }
-    mbss.state = 3;
+    mbss.state = MB_BEACON_SEND_FIXED;
 }
 
 /* NitroSDK MBi_SendFixedBeacon, beacon send state 3: copy the next 0x62-byte
@@ -357,15 +376,15 @@ void MBi_SendFixedBeacon(void) {
     {
         u8 *p = (u8 *)mbss.nowGameInfop;
         u8 *cur = mbss.srcp;
-        unsigned lim = (unsigned)p + 0x358;
-        unsigned nxt = (unsigned)cur + 0x62;
+        unsigned lim = (unsigned)p + MB_FIXED_SEND_SIZE;
+        unsigned nxt = (unsigned)cur + MB_FIXED_FRAGMENT_SIZE;
         if (nxt <= lim) {
-            bsendBuf.data.fixed.size = 0x62;
+            bsendBuf.data.fixed.size = MB_FIXED_FRAGMENT_SIZE;
         } else {
             bsendBuf.data.fixed.size = (u8)(lim - (unsigned)cur);
             v = 0;
             MI_CpuFill16(bsendBuf.data.fixed.data + bsendBuf.data.fixed.size, v,
-                         0x62 - bsendBuf.data.fixed.size);
+                         MB_FIXED_FRAGMENT_SIZE - bsendBuf.data.fixed.size);
         }
     }
     MI_CpuCopy16(mbss.srcp, bsendBuf.data.fixed.data, bsendBuf.data.fixed.size);
@@ -379,14 +398,14 @@ void MBi_SendFixedBeacon(void) {
     bsendBuf.fileNo = mbss.nowGameInfop->fileNo;
     bsendBuf.beaconNo = mbss.beaconNo++;
     bsendBuf.data.fixed.sum = 0;
-    bsendBuf.data.fixed.sum = MBi_calc_cksum(&bsendBuf.data.fixed.sum, 0x68);
+    bsendBuf.data.fixed.sum = MBi_calc_cksum(&bsendBuf.data.fixed.sum, MB_BEACON_SUM_SIZE);
 
     if (++mbss.fragmentNo < mbss.fragmentMaxNum)
-        mbss.srcp += 0x62;
+        mbss.srcp += MB_FIXED_FRAGMENT_SIZE;
     else
-        mbss.state = 4;
+        mbss.state = MB_BEACON_INIT_VOLAT;
 
-    WM_SetGameInfo(0, (u16 *)&bsendBuf, 0x70, MBi_GetGgidLow(), MBi_GetGgidHigh(), MBi_GetTgid(),
+    WM_SetGameInfo(0, (u16 *)&bsendBuf, MB_BEACON_SIZE, MBi_GetGgidLow(), MBi_GetGgidHigh(), MBi_GetTgid(),
                    (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
 }
 
@@ -398,7 +417,7 @@ void MBi_SendFixedBeacon(void) {
 void MBi_InitSendVolatBeacon(void) {
     mbss.nowGameInfop->volat.broadcastedPlayerFlag = 1;
     mbss.seqNoVolat = mbss.nowGameInfop->seqNoVolat;
-    mbss.state = 5;
+    mbss.state = MB_BEACON_SEND_VOLAT;
 }
 
 /* NitroSDK MBi_SendVolatBeacon, beacon send state 5: fill the beacon with
@@ -440,30 +459,30 @@ void MBi_SendVolatBeacon(void) {
     bsendBuf.data.volat.changePlayerFlag = ptr->volat.changePlayerFlag;
 
     zero = 0;
-    MI_CpuFill16(bsendBuf.data.volat.member, zero, 0x58);
+    MI_CpuFill16(bsendBuf.data.volat.member, zero, MB_VOLAT_MEMBERS_PER_BEACON * sizeof(MBUserInfo));
 
     ptr = mbss.nowGameInfop;
     mask = ptr->volat.broadcastedPlayerFlag ^ ptr->volat.nowPlayerFlag;
     count = 0;
     dst = bsendBuf.data.volat.member[0];
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < MB_MAX_CHILDREN; i++) {
         if (mask & (2 << i)) {
-            MI_CpuCopy16(&mbss.nowGameInfop->volat.member[i], dst, 0x16);
+            MI_CpuCopy16(&mbss.nowGameInfop->volat.member[i], dst, sizeof(MBUserInfo));
             count++;
-            dst += 0x16;
+            dst += sizeof(MBUserInfo);
             mbss.nowGameInfop->volat.broadcastedPlayerFlag |= 2 << i;
-            if (count == 4) {
+            if (count == MB_VOLAT_MEMBERS_PER_BEACON) {
                 break;
             }
         }
     }
 
-    if (count < 4) {
+    if (count < MB_VOLAT_MEMBERS_PER_BEACON) {
         bsendBuf.data.volat.member[count][0] &= ~0xf0;
     }
 
     bsendBuf.data.volat.sum = 0;
-    bsendBuf.data.volat.sum = MBi_calc_cksum(&bsendBuf.data.volat.sum, 0x68);
+    bsendBuf.data.volat.sum = MBi_calc_cksum(&bsendBuf.data.volat.sum, MB_BEACON_SUM_SIZE);
 
     ptr = mbss.nowGameInfop;
     if (ptr->volat.broadcastedPlayerFlag == ptr->volat.nowPlayerFlag) {
@@ -473,6 +492,6 @@ void MBi_SendVolatBeacon(void) {
     a = MBi_GetGgidLow();
     b = MBi_GetGgidHigh();
     c = MBi_GetTgid();
-    WM_SetGameInfo(0, (u16 *)&bsendBuf, 0x70, a, b, c,
+    WM_SetGameInfo(0, (u16 *)&bsendBuf, MB_BEACON_SIZE, a, b, c,
                    (u8)(MBi_GetAttribute() | WM_ATTR_FLAG_MB));
 }
