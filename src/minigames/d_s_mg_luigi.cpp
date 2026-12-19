@@ -1601,7 +1601,7 @@ void dScMgLuigi_c::StartRound(int mode) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
 
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 s32 dScMgLuigi_c::Render() {
@@ -1720,7 +1720,7 @@ s32 dScMgLuigi_c::InitResources() {
     Ov004_Deallocate(arc);
     Mg_SetTopScreenYOffset(0x30);
     mTime = 0xa;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     sMgResultsBannerX = 0x80;
     sMgResultsBannerY = ~0x1b;
     mHudScore = 0;

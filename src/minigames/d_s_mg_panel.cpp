@@ -1579,7 +1579,7 @@ void dScMgPanel_c::StartRound(int flag) {
 
     mCredits = 3;
     mState = SCENE_INIT;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
     SetSubBg0Offset(0, 0);
 
     gSubScreenLayers &= ~1;
@@ -1736,7 +1736,7 @@ s32 dScMgPanel_c::InitResources() {
     mCredits = 3;
 
     Mg_SetTopScreenYOffset(0x20);
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
     mHudScore = 0;
     return 1;
 }

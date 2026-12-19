@@ -35,4 +35,8 @@
 #define MG_BANNER_FIVE_CARD       28
 #define MG_BANNER_NONE            29
 
+/* The style argument of Mg_ShowBanner (Banner_Init) that picks the banner's
+ * own style from its id. */
+#define MG_BANNER_STYLE_AUTO 0xd
+
 #endif

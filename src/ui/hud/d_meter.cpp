@@ -101,6 +101,29 @@ enum dMeter_c_AssetId {
 #include "meter_ids.h"
 #include "nitro/pad/pad.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN 0xa003
+#define ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN 0xa007
+#define ASSET_D_2D_CMN_ICON_E_NCL_BIN        0xa00a
+#define ASSET_D_2D_UPR_ICON_E_NCG_BIN        0xa00e
+#define ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN 0xa403
+#define ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN 0xa407
+#define ASSET_D_2D_CMN_ICON_F_NCL_BIN        0xa40a
+#define ASSET_D_2D_UPR_ICON_F_NCG_BIN        0xa40e
+#define ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN 0xa803
+#define ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN 0xa807
+#define ASSET_D_2D_CMN_ICON_G_NCL_BIN        0xa80a
+#define ASSET_D_2D_UPR_ICON_G_NCG_BIN        0xa80e
+#define ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN 0xac03
+#define ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN 0xac07
+#define ASSET_D_2D_CMN_ICON_I_NCL_BIN        0xac0a
+#define ASSET_D_2D_UPR_ICON_I_NCG_BIN        0xac0e
+#define ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN 0xb003
+#define ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN 0xb007
+#define ASSET_D_2D_CMN_ICON_S_NCL_BIN        0xb00a
+#define ASSET_D_2D_UPR_ICON_S_NCG_BIN        0xb00e
+
+
 /* The declarations below are the union of what the nineteen shards declared
  * locally, minus everything a shared header already supplies. What is left is
  * the sprite layer and a handful of globals the tree has not named yet; each
@@ -248,43 +271,43 @@ int dMeter_c::InitResources() {
     if (IsVsMode()) {
         void *h;
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-            h = LoadFile(0xB003);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_S_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xB007);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_S_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-            h = LoadFile(0xAC03);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_I_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xAC07);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_I_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-            h = LoadFile(0xA803);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_G_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xA807);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_G_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            h = LoadFile(0xA403);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_F_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xA407);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_F_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         } else {
-            h = LoadFile(0xA003);
+            h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN);
             DecompressLZ16(h, G2_GetOBJCharPtr());
             DecompressLZ16(h, G2S_GetOBJCharPtr());
             Deallocate(h);
-            h = LoadFile(0xA007);
+            h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN);
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         }
@@ -317,30 +340,30 @@ int dMeter_c::InitResources() {
         DecompressLZ16(h, G2S_GetOBJCharPtr());
         Deallocate(h);
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(0xB00E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_S_NCG_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(0xAC0E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_I_NCG_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(0xA80E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_G_NCG_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(0xA40E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_F_NCG_BIN);
         else
-            h = LoadFile(0xA00E);
+            h = LoadFile(ASSET_D_2D_UPR_ICON_E_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
         h = LoadFile(ASSET_D_2D_BTM_ICON_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
-            h = LoadFile(0xB00A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_S_NCL_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
-            h = LoadFile(0xAC0A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_I_NCL_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
-            h = LoadFile(0xA80A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_G_NCL_BIN);
         else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
-            h = LoadFile(0xA40A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_F_NCL_BIN);
         else
-            h = LoadFile(0xA00A);
+            h = LoadFile(ASSET_D_2D_CMN_ICON_E_NCL_BIN);
         GX_LoadOBJPltt(h, 0, 0x120);
         GXS_LoadOBJPltt(h, 0, 0x120);
         Deallocate(h);

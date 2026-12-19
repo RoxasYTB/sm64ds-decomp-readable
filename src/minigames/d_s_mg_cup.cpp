@@ -439,7 +439,7 @@ void dScMgCup_c::StateWaitForInput() {
     mTimer -= 1;
     if (mTimer > 0)
         return;
-    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, MG_BANNER_STYLE_AUTO);
     mState = CUP_SELECT;
 }
 
@@ -712,7 +712,7 @@ void dScMgCup_c::StartRound(int msg) {
     if (mLevel > 0x270e) {
         mLevel = 0x270e;
     }
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 /* Slot 9: submits cups in descending screen-y order. The animation frame

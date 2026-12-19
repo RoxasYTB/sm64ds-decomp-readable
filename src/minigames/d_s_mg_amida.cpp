@@ -1627,7 +1627,7 @@ void dScMgAmida_c::SetupRound() {
     mUnusedRoundFlag = 1;
     G2_BlendNone();
     G2S_SetBlendAlpha(4, 8, 6, 0x10);
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
 
     mStartBannerTimer = 60;
     mState = 1;

@@ -1447,7 +1447,7 @@ s32 dScMgSnowball_c::Behavior() {
         v = mCountdownTimer;
         if (v == 0x3c) {
             mState = 1;
-            Mg_ShowBanner(MG_BANNER_START, 0x80, 0x60, 0, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_START, 0x80, 0x60, 0, -1, MG_BANNER_STYLE_AUTO);
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);

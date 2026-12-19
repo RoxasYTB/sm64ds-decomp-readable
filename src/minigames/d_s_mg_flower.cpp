@@ -361,7 +361,7 @@ s32 dScMgFlower_c::Behavior() {
                     mPetalToggle = 0;
                     if (mPetalsLeft >= 1) {
                         FreeGfxSlotsById(0x1d);
-                        Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, 0xd);
+                        Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                         mFaceSprite = 3;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_KIRAI);
                     }
@@ -369,7 +369,7 @@ s32 dScMgFlower_c::Behavior() {
                     mPetalToggle = 1;
                     if (mPetalsLeft >= 1) {
                         FreeGfxSlotsById(0x1d);
-                        Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, 0xd);
+                        Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                         mFaceSprite = 1;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_SUKI);
                     }
@@ -404,13 +404,13 @@ s32 dScMgFlower_c::Behavior() {
                         mWinStreak += 1;
                         mLoseStreak = 0;
                         if (mWinStreak >= 3) {
-                            Mg_ShowBanner(MG_BANNER_LOVE, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_LOVE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI);
                             mScore += 3;
                             if (mScore > 0x270f)
                                 mScore = 0x270f;
                         } else {
-                            Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI2);
                             mScore += 1;
                             if (mScore > 0x270f)
@@ -421,10 +421,10 @@ s32 dScMgFlower_c::Behavior() {
                         mLoseStreak += 1;
                         mWinStreak = 0;
                         if (mLoseStreak >= 3) {
-                            Mg_ShowBanner(MG_BANNER_HATE, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_HATE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI);
                         } else {
-                            Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
                         }
                     }

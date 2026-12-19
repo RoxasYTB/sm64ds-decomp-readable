@@ -51,6 +51,19 @@
 #include "nitro/gx/gx_load.h"
 #include "mg_banner_ids.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_BG_TERESA1_NCG_BIN     0x009b
+#define ASSET_D_2D_MG_BG_TERESA1_NCL_BIN     0x009c
+#define ASSET_D_2D_MG_BG_TERESA1_OFF_NSC_BIN 0x009d
+#define ASSET_D_2D_MG_BG_TERESA1_ON_NSC_BIN  0x009e
+#define ASSET_D_2D_MG_BG_TERESA2_NCG_BIN     0x009f
+#define ASSET_D_2D_MG_BG_TERESA2_NCL_BIN     0x00a0
+#define ASSET_D_2D_MG_BG_TERESA2_NSC_BIN     0x00a1
+#define ASSET_D_2D_MG_TERESA_NCG_BIN         0x0101
+#define ASSET_D_2D_MG_TERESA_NCL_BIN         0x0102
+#define ASSET_D_2D_MG_TERESA_TEN_NCG_BIN     0x0103
+
+
 /* Indices into sTeresaBigBooStateTable, named after the state each row runs. */
 #define BIG_BOO_DROP_IN   0
 #define BIG_BOO_HOVER     1
@@ -817,7 +830,7 @@ void dScMgTeresa_c::BigBoo_StateRemove(int index) {
     mBigBoo[index].xVel = 0;
     mBigBoo[index].yVel = 0;
     mBigBoo[index].shown = 0;
-    data = LoadFile(0x103);
+    data = LoadFile(ASSET_D_2D_MG_TERESA_TEN_NCG_BIN);
     DecompressLZ16(data, G2_GetOBJCharPtr());
     mBigBoo[index].state = BIG_BOO_GONE;
     Deallocate(data);
@@ -992,7 +1005,7 @@ void dScMgTeresa_c::BigBoo_StateDropIn(int i) {
     mBigBoo[i].yVel = 0;
     mBigBoo[i].state = BIG_BOO_HOVER;
     mBigBoo[i].wait = 0x30;
-    Mg_ShowBanner(MG_BANNER_START, 0x80, 0x40, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_START, 0x80, 0x40, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 void dScMgTeresa_c::BigBoo_Update()
@@ -2089,7 +2102,7 @@ void dScMgTeresa_c::Scene_StateResult() {
         if (Mg_IsNewRecord() != 0) {
             mCountdownShown = 0;
         }
-        Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
         Mg_SetSharedState(MG_STATE_GAME_OVER);
     }
     mPromptEnabled = 0;
@@ -2270,8 +2283,8 @@ void dScMgTeresa_c::StartRound(int reset) {
     mSceneState = SCENE_INIT;
     FreeGfxSlotsById(0x1d);
     mBannerTimer = 32;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
-    void *h = LoadFile(0x101);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
+    void *h = LoadFile(ASSET_D_2D_MG_TERESA_NCG_BIN);
     DecompressLZ16(h, G2_GetOBJCharPtr());
     Deallocate(h);
 }
@@ -2327,20 +2340,20 @@ s32 dScMgTeresa_c::InitResources()
     G2_SetBG3Offset(0, 0);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                          GX_BG_CHARBASE_0x10000);
-    t = LoadFile(0x9b);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_NCG_BIN);
     DecompressLZ16(t, G2_GetBG2CharPtr());
     Deallocate(t);
-    t = LoadFile(0x9c);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_NCL_BIN);
     GX_LoadBGPltt(t, 0x60, 0x1a0);
     Deallocate(t);
-    t = LoadFile(0x9e);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_ON_NSC_BIN);
     GX_LoadBG3Scr(t, 0, 0x800);
     Deallocate(t);
-    t = LoadFile(0x9d);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA1_OFF_NSC_BIN);
     GX_LoadBG3Scr(t, 0x800, 0x800);
     Deallocate(t);
-    f1 = LoadFile(0x101);
-    f2 = LoadFile(0x102);
+    f1 = LoadFile(ASSET_D_2D_MG_TERESA_NCG_BIN);
+    f2 = LoadFile(ASSET_D_2D_MG_TERESA_NCL_BIN);
     DecompressLZ16(f1, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(f2, 0, 0x100);
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
@@ -2365,13 +2378,13 @@ s32 dScMgTeresa_c::InitResources()
     G2S_SetBG2Offset(0, 0);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
                           GX_BG_CHARBASE_0x08000);
-    t = LoadFile(0x9f);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA2_NCG_BIN);
     DecompressLZ16(t, G2S_GetBG2CharPtr());
     Deallocate(t);
-    t = LoadFile(0xa0);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA2_NCL_BIN);
     GXS_LoadBGPltt(t, 0x60, 0x1a0);
     Deallocate(t);
-    t = LoadFile(0xa1);
+    t = LoadFile(ASSET_D_2D_MG_BG_TERESA2_NSC_BIN);
     GXS_LoadBG2Scr(t, 0, 0x800);
     Deallocate(t);
     DecompressLZ16(f1, G2S_GetOBJCharPtr());
@@ -2386,7 +2399,7 @@ s32 dScMgTeresa_c::InitResources()
     SpawnBoos();
     mSceneState = SCENE_REVEAL;
     mBannerTimer = 32;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     sMgClearBannerX = 0x80;
     sMgClearBannerY = -128;
     mHudScore = 0;

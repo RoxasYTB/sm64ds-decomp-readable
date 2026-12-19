@@ -3416,7 +3416,7 @@ void dScMgSmartball_c::EndRound() {
     mDrainTimer = 0;
     mDraining = 1;
     mRoundEnded = 1;
-    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, MG_BANNER_STYLE_AUTO);
     Mg_PlayJingle((void *)NCS_BGM_PERFECT);
     for (i = 0; i < mBallCount; i++) {
         if (((i >= 0xd) ? 0 : mpBalls[i])->mIsActive)

@@ -287,7 +287,7 @@ s32 dScMgSound_c::InitResources() {
     mState = ROUND_PLAY;
     mIntroTimer = 32;
     Mg_ResetRecordBannerPos();
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     mHudScore = 0;
     return 1;
 }
@@ -423,7 +423,7 @@ void dScMgSound_c::StartRound(int mode) {
     DealNotes();
 
     mIntroTimer = 32;
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_OTOATE);
 }

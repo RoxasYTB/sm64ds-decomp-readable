@@ -47,6 +47,10 @@
 #include "mg_display_mode_ids.h"
 #include "owner_language_ids.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
+
+
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
 #define ASSET_D_2D_MG_BG_PAUSE_NSC_BIN  0x0067
@@ -3747,7 +3751,7 @@ void dScMgBase_c::InitEngines() {
     DecompressLZ16(p, (u8 *)G2_GetOBJCharPtr() + 0x4000);
     DecompressLZ16(p, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
     Ov004_Deallocate(p);
-    p = Ov004_LoadFile(0xc3);
+    p = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
     DC_FlushRange(p, 0x100u);
     GX_LoadOBJPltt(p, 0x100u, 0x100u);
     GXS_LoadOBJPltt(p, 0x100u, 0x100u);

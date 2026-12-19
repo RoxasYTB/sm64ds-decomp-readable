@@ -441,7 +441,7 @@ void FreeGfxSlotsById(int arg);
 void dScMgSlot3_c::StateIntro() {
     if (mReelDrawY == 0x50) {
         mMascot.LookAt(0);
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     }
 
     if (mReelDrawY > 0) {
@@ -477,7 +477,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
         mHudScore = 0;
         Mg_SubmitScore(mHudScore);
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     } else if (mode == MG_STATE_WIN) {
         if (mReelDifficulty < 5) {
             mReelDifficulty += 1;

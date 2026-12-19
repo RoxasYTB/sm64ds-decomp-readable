@@ -46,6 +46,11 @@ enum dScMgRoulette_c_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_ROULETTE_BMD      0x021d
+#define ASSET_ROULETTE_BALL_BMD 0x021e
+
+
 /* RouletteRacer::state: a chip's motion, as RouletteRacer_Update runs it. */
 #define RACER_MOVE       0 /* slides to its target */
 #define RACER_FREE       1 /* off the board; a touch picks it up */
@@ -1003,8 +1008,8 @@ short Roulette_TileAt(int x, int y) {
 }
 
 int RouletteBoard_LoadModels(RouletteBoard *board) {
-    board->mWheelFile = (BMD_File *)Ov004_LoadFile(0x21d);
-    board->mBallFile = (BMD_File *)Ov004_LoadFile(0x21e);
+    board->mWheelFile = (BMD_File *)Ov004_LoadFile(ASSET_ROULETTE_BMD);
+    board->mBallFile = (BMD_File *)Ov004_LoadFile(ASSET_ROULETTE_BALL_BMD);
     dExtSimpleModel_c::UpdateFileOffsets(*board->mWheelFile);
     dExtSimpleModel_c::UpdateFileOffsets(*board->mBallFile);
     if (board->mWheel.SetFile(board->mWheelFile, 1, -1) == 0)

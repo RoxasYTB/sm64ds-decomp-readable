@@ -26,6 +26,10 @@
 #include "sound_data.h"
 #include "mg_display_mode_ids.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
+
+
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
 
@@ -232,7 +236,7 @@ void dScMgD3DBase_c::InitEngines()
     file = Ov004_LoadFile(sD3DCommonNcgByLanguage[GetGameLanguage()]);
     sD3DLanguageFile = file;
     DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + 0x4000);
-    file = Ov004_LoadFile(0xc3);
+    file = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
     sD3DSubObjPalette = file;
     GX_LoadOBJPltt(file, 0x100u, 0x100u);
     GXS_LoadOBJPltt(sD3DSubObjPalette, 0x100u, 0x100u);

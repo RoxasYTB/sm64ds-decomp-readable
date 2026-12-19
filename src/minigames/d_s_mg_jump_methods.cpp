@@ -303,7 +303,7 @@ void dScMgJump_c::State_Intro()
         Jump3D_StartRoundLayout();
         BeginPlay();
     } else if (left == 0x77) {
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
     }
     Heyho_SeparateAll();
 }

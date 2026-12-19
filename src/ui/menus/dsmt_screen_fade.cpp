@@ -48,6 +48,7 @@
 #include "math/MtxStack.h"
 #include "Ov007MenuMem.h"
 #include "menu_sound_ids.h"
+#include "file_cache_ids.h"
 
 /* The 0x14-byte screen-fade record sScreenFade points at. */
 typedef struct Ov007Fade {
@@ -85,7 +86,7 @@ void ScreenFade_Create(void) {
     sScreenFade = (Ov007Fade *)MenuMem_Alloc(0, sizeof(Ov007Fade));
     sScreenFade->transition = Transition_Create();
     InitialiseVramGlobals();
-    file = FileCache_Get(0x24);
+    file = FileCache_Get(FILE_CACHE_WIPE_STAR_BMD);
     sScreenFade->model = Model_Create(file, 0);
     sScreenFade->model->visible = 0;
     sScreenFade->request = 0;
@@ -94,7 +95,7 @@ void ScreenFade_Create(void) {
 }
 
 void ScreenFade_Destroy(void) {
-    FileCache_Release(0x24);
+    FileCache_Release(FILE_CACHE_WIPE_STAR_BMD);
 
     if (sScreenFade->transition != 0) {
         Transition_Destroy(sScreenFade->transition);

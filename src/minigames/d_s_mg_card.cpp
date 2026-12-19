@@ -29,6 +29,11 @@
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_CARD_UP_NCG_BIN 0x00bd
+#define ASSET_D_2D_MG_CARD_UP_NCL_BIN 0x00be
+
+
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
@@ -139,8 +144,8 @@ s32 dScMgCard_c::InitResources()
     LoadCard2SubBg3(this);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gSubScreenLayers = 0x18;
-    mainTiles = LoadFile(0xbd);
-    mainPalette = LoadFile(0xbe);
+    mainTiles = LoadFile(ASSET_D_2D_MG_CARD_UP_NCG_BIN);
+    mainPalette = LoadFile(ASSET_D_2D_MG_CARD_UP_NCL_BIN);
     subTiles = LoadFile(sCardNcgByLanguage[GetGameLanguage()]);
     subPalette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(mainTiles, G2_GetOBJCharPtr());

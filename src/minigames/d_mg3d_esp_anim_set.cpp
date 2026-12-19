@@ -46,6 +46,14 @@
 #include "mg_banner_ids.h"
 #include "dExtFrameCtrl_c.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_3D_ESP_NCG_BIN    0x0008
+#define ASSET_D_2D_MG_3D_ESP_NCL_BIN    0x0009
+#define ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN 0x0012
+#define ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN 0x0013
+#define ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN 0x0014
+
+
 /* Indices into s3DEspPhaseTable, named after the state each row runs. */
 #define ESP_PHASE_DEAL    0
 #define ESP_PHASE_FADE    1
@@ -1103,7 +1111,7 @@ void dScMg3DEsp_c::Results() {
         } else {
             mIdleTimer = 0;
             mDone = 0;
-            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
             Mg_SetSharedState(MG_STATE_GAME_OVER);
             mEspModel.mMuted = 1;
         }
@@ -1174,7 +1182,7 @@ void dScMg3DEsp_c::StartRound(int a)
     }
     mEspModel.mMuted = 0;
     mEspModel.Reset();
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 /* Vtable slot 3. Releases the files of the two models; InitResources loads
@@ -1274,20 +1282,20 @@ s32 dScMg3DEsp_c::InitResources()
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(0x12);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN);
     DecompressLZ16(f, (void *)((unsigned)G2S_GetBG2CharPtr() + 0x4000));
     Deallocate(f);
 
-    f = LoadFile(0x13);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN);
     GXS_LoadBGPltt(f, 0x1e0, 0x20);
     Deallocate(f);
 
-    f = LoadFile(0x14);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN);
     GXS_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 
-    r5v = LoadFile(8);
-    r4v = LoadFile(9);
+    r5v = LoadFile(ASSET_D_2D_MG_3D_ESP_NCG_BIN);
+    r4v = LoadFile(ASSET_D_2D_MG_3D_ESP_NCL_BIN);
     DecompressLZ16(r5v, G2S_GetOBJCharPtr());
     GXS_LoadOBJPltt(r4v, 0, 0x100);
     Deallocate(r5v);
@@ -1307,7 +1315,7 @@ s32 dScMg3DEsp_c::InitResources()
 
     mRunDuringFade = 1;
 
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 
     sMgClearBannerX = 0x80;
     sMgClearBannerY = ~0x3f;

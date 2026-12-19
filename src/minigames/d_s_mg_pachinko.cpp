@@ -52,6 +52,12 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN        0x0005
+#define ASSET_D_2D_KOOPA_SHIP_UP_NSC_BIN       0x0006
+#define ASSET_D_2D_MG_BG_KOOPA_SHIP_UP_NCG_BIN 0x0046
+
+
 /* Indices into sPachinkoBgStateTable, named after the state each row runs. */
 #define BG_WAITING  0
 #define BG_RISE_IN  1
@@ -2179,7 +2185,7 @@ s32 dScMgPachinko_c::InitResources()
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                          GX_BG_CHARBASE_0x18000);
 
-    f = LoadFile(0x46);
+    f = LoadFile(ASSET_D_2D_MG_BG_KOOPA_SHIP_UP_NCG_BIN);
     DecompressLZ16(f, G2_GetBG2CharPtr());
     Deallocate(f);
 
@@ -2187,7 +2193,7 @@ s32 dScMgPachinko_c::InitResources()
     fillScr = 0x3073;
     MI_CpuFill16(b, fillScr, 0x1000);
 
-    f = LoadFile(6);
+    f = LoadFile(ASSET_D_2D_KOOPA_SHIP_UP_NSC_BIN);
     GX_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 
@@ -2243,7 +2249,7 @@ s32 dScMgPachinko_c::InitResources()
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x3000,
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
 
-    f = LoadFile(5);
+    f = LoadFile(ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN);
     GXS_LoadBG0Scr(f, 0, 0x800);
     Deallocate(f);
 

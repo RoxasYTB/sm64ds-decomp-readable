@@ -1807,7 +1807,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
         mTarget = mWiggler + k;
         mTarget->decoy = 0;
         mDelay = 60;
-        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, MG_BANNER_STYLE_AUTO);
         mTimeTick = 0x3c;
         mHit = 0;
         mPhase = &dScMgHanachan_c::Phase_WaitIntro;
