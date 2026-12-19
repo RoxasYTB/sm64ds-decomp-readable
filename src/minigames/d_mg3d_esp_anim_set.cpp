@@ -7,9 +7,8 @@
  *   arrays, indexed by element.
  * - EspCardOamAttr stands in for a card sprite's part record; RenderCards walks
  *   the list until f6 is 0xffff.
- * - dMg3DEspModel_c's unk_000..unk_008 are set by its constructor
- *   (0x8c000, 0x8c000, 0) and read nowhere in this unit, so they stay
- *   unnamed.
+ * - dMg3DEspModel_c's mUnusedPosX..mUnusedPosZ are set by its constructor
+ *   (0x8c000, 0x8c000, 0) and read nowhere in this unit (unused).
  */
 
 #pragma defer_codegen off
@@ -44,6 +43,36 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+#include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_ESP_CARD_BMD           0x01e7
+#define ASSET_ESP_CARD_BTP           0x01e8
+#define ASSET_ESP_CARD_OPEN_BCA      0x01e9
+#define ASSET_ESP_CARD_OPEN_WAIT_BCA 0x01ea
+#define ASSET_ESP_CARD_START_BCA     0x01eb
+#define ASSET_ESP_CARD_WAIT_BCA      0x01ec
+#define ASSET_ESP_HAMON_BCA          0x01ed
+#define ASSET_ESP_HAMON_BMD          0x01ee
+#define ASSET_ESP_IRIE_BMD           0x01ef
+#define ASSET_IRIE_BACK_BMD          0x0202
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_3D_ESP_NCG_BIN    0x0008
+#define ASSET_D_2D_MG_3D_ESP_NCL_BIN    0x0009
+#define ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN 0x0012
+#define ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN 0x0013
+#define ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN 0x0014
+
+
+/* Indices into s3DEspPhaseTable, named after the state each row runs. */
+#define ESP_PHASE_DEAL    0
+#define ESP_PHASE_FADE    1
+#define ESP_PHASE_AWAIT   2
+#define ESP_PHASE_RESOLVE 3
+
 extern "C" void Mg_ShowBanner(int, int, int, int, int, short);
 extern "C" void Mg_SetSharedState(s32);
 extern "C" void FreeGfxSlotsById(int);
@@ -203,8 +232,8 @@ void dMg3DEspAnimSet_c::InitResources()
     dExtAnmMaterial_c::Prepare(*bmd, sEsp3DMaterialAnim);
     for (i = 0; i < 3; i++) {
         mModels[i].SetFile(bmd, 1, -1);
-        mModels[i].SetAnim(bca, 0x40000000, mSpeed, 0);
-        mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, 0x40000000, mSpeed, 0);
+        mModels[i].SetAnim(bca, ANIM_PLAY_ONCE, mSpeed, 0);
+        mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, ANIM_PLAY_ONCE, mSpeed, 0);
         mModels[i].SetPolygonID((i + 1) & 0xff);
         mActive[i] = 0;
     }
@@ -257,13 +286,13 @@ void dMg3DEspModel_c::Behavior()
     if (mShowSparks == 0) return;
 
     mParticleSys =
-        Particle::System::New(mParticleSys, kPtclMg3DEspSparks, 0x48c000, 0x140000, 0x200000, 0, 0);
+        Particle::System::New(mParticleSys, kPtclMg3DEspSparks, FX32_CONST(1164), FX32_CONST(320), FX32_CONST(512), 0, 0);
 }
 
 void dMg3DEspModel_c::Hit()
 {
     if (mAnmModel.Finished() != 0 && mAnmModel.file == (BCA_File *)gEspCardOpenAnimFile.filePtr) {
-        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, 0, 0x800, 0);
+        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
     if (mAnmModel.WillHitFrame(0x10) == 0 && mAnmModel.WillHitFrame(0x50) == 0)
@@ -275,7 +304,7 @@ void dMg3DEspModel_c::Hit()
 
 void dMg3DEspModel_c::StartHit()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     if (mMuted == 0)
         Sound::PlayBank2_2D(NCS_SE_MGM_ESP_ROLL);
     mState = &dMg3DEspModel_c::Hit;
@@ -299,7 +328,7 @@ void dMg3DEspModel_c::Intro()
 
 void dMg3DEspModel_c::StartIntro()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.SetPeriod(0xf);
     mAnimSet.SetSpeed(0x1000);
     mAnimSet.SetRepeats(3);
@@ -321,7 +350,7 @@ void dMg3DEspModel_c::Wait()
 
 void dMg3DEspModel_c::StartWait()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, 0, 0x800, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMg3DEspModel_c::Wait;
 }
 
@@ -347,8 +376,8 @@ int dMg3DEspModel_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gEspCardOpenWaitAnimFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gEspCardModelFile.filePtr,
                              *(BTP_File *)gEspCardTexSeqFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, 0x800, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.InitResources();
     ResetTransform();
     Reset();
@@ -367,9 +396,9 @@ dMg3DEspModel_c::~dMg3DEspModel_c()
 }
 
 dMg3DEspModel_c::dMg3DEspModel_c()
-    : unk_000(0x8c000),
-      unk_004(0x8c000),
-      unk_008(0),
+    : mUnusedPosX(0x8c000),
+      mUnusedPosY(0x8c000),
+      mUnusedPosZ(0),
       mMuted(0),
       mTextureFrame(0),
       mPolygonID(0x1f)
@@ -821,7 +850,7 @@ void dScMg3DEsp_c::CardSeek(int i) {
     }
 
     mRoundState = 2;
-    mPhase = 0;
+    mPhase = ESP_PHASE_DEAL;
     mTimer = 144;
     if (mCorrect == 0) {
         mTimer += 64;
@@ -985,7 +1014,7 @@ void dScMg3DEsp_c::Await() {
     UpdateCards();
     if (mTouched == 0)
         return;
-    mPhase = 3;
+    mPhase = ESP_PHASE_RESOLVE;
     for (i = 0; i < 5; i++) {
         if (mCards[i].mActive != 0) {
             if (mCards[i].mState != 2) {
@@ -1009,7 +1038,7 @@ void dScMg3DEsp_c::Fade()
         return;
     mFade = 0;
     mFadeTick = 0;
-    mPhase = 2;
+    mPhase = ESP_PHASE_AWAIT;
     mTimer = 0;
 }
 
@@ -1023,8 +1052,8 @@ void dScMg3DEsp_c::Deal() {
     SetDifficulty();
     mEspModel.StartIntro();
     DealCards();
-    mPhase = 1;
-    FreeGfxSlotsById(0x1d);
+    mPhase = ESP_PHASE_FADE;
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1058,7 +1087,7 @@ void dScMg3DEsp_c::Results() {
                     idx -= 5;
                 if (gMgScene != 0) {
                     dScMgBase_c *g = gMgScene;
-                    if (g->mHudScore < 9999)
+                    if (g->mHudScore < MG_COUNTER_MAX)
                         g->mHudScore++;
                     if (g->mHudScore > g->mBestHudScore)
                         g->mBestHudScore = g->mHudScore;
@@ -1082,9 +1111,9 @@ void dScMg3DEsp_c::Results() {
             }
             if (rem == 0 && quot != 0) {
                 if (quot <= 2)
-                    Mg_SetNextBanner(0x14);
+                    Mg_SetNextBanner(MG_BANNER_ESPER);
                 else
-                    Mg_SetNextBanner(0x15);
+                    Mg_SetNextBanner(MG_BANNER_SUPER_ESPER);
                 Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
             } else {
                 mLevel++;
@@ -1095,7 +1124,7 @@ void dScMg3DEsp_c::Results() {
         } else {
             mIdleTimer = 0;
             mDone = 0;
-            Mg_ShowBanner(8, 0x80, 0xa0, 1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
             Mg_SetSharedState(MG_STATE_GAME_OVER);
             mEspModel.mMuted = 1;
         }
@@ -1146,7 +1175,7 @@ void dScMg3DEsp_c::Wait()
    shared results state shows a new record. See dScMgBase_c.h. */
 void dScMg3DEsp_c::OnNewRecord()
 {
-    FreeGfxSlotsById(8);
+    FreeGfxSlotsById(MG_BANNER_GAME_OVER);
 }
 
 /* Vtable slot 18. The name is a placeholder borrowed from dActor_c by slot
@@ -1156,17 +1185,17 @@ void dScMg3DEsp_c::StartRound(int a)
 {
     ResetRound();
     mRoundState = 0;
-    if (a == 0) {
+    if (a == MG_STATE_ROUND_CLEAR) {
         mLevel++;
         if (mLevel > 9998) mLevel = 9998;
-    } else if (a == 0x12) {
+    } else if (a == MG_STATE_GAME_OVER) {
         if (gMgScene != 0) gMgScene->mHudScore = 0;
         mLevel = 0;
         if (mLevel > 9998) mLevel = 9998; /* the ROM keeps this clamp; 16 bytes */
     }
     mEspModel.mMuted = 0;
     mEspModel.Reset();
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 /* Vtable slot 3. Releases the files of the two models; InitResources loads
@@ -1187,11 +1216,11 @@ s32 dScMg3DEsp_c::Render()
     RenderRows();
     RenderSlots();
     mCamera.mLookAt.x = 0;
-    mCamera.mLookAt.y = 0xd0000;
-    mCamera.mLookAt.z = 0x40000;
+    mCamera.mLookAt.y = FX32_CONST(208);
+    mCamera.mLookAt.z = FX32_CONST(64);
     mCamera.mPos.x = 0xffed3000;
-    mCamera.mPos.y = 0xe0000;
-    mCamera.mPos.z = 0x40000;
+    mCamera.mPos.y = FX32_CONST(224);
+    mCamera.mPos.z = FX32_CONST(64);
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
     /* dExtSimpleModel_c::data, at +8. Naming the member makes mwcc add the 8 in a separate instruction. */
@@ -1225,7 +1254,7 @@ s32 dScMg3DEsp_c::InitResources()
     void *r4v;
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
 
@@ -1234,11 +1263,11 @@ s32 dScMg3DEsp_c::InitResources()
     Mg_SetTopScreenYOffset(0x10);
 
     mCamera.mLookAt.x = 0;
-    mCamera.mLookAt.y = 0xd0000;
-    mCamera.mLookAt.z = 0x40000;
+    mCamera.mLookAt.y = FX32_CONST(208);
+    mCamera.mLookAt.z = FX32_CONST(64);
     mCamera.mPos.x = 0xffed3000;
-    mCamera.mPos.y = 0xe0000;
-    mCamera.mPos.z = 0x40000;
+    mCamera.mPos.y = FX32_CONST(224);
+    mCamera.mPos.z = FX32_CONST(64);
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
 
@@ -1246,7 +1275,7 @@ s32 dScMg3DEsp_c::InitResources()
         return 0;
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gEspIrieModelFile.filePtr, sEsp3DTextureAnim);
-    mTextureTransformer.SetFile(sEsp3DTextureAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sEsp3DTextureAnim, ANIM_LOOP, FX32_ONE, 0);
 
     if (mEspModel.InitResources() == 0)
         return 0;
@@ -1258,7 +1287,7 @@ s32 dScMg3DEsp_c::InitResources()
     mModel1.mat4x3 = sEsp3DIdentityMtx;
     mModel2.mat4x3 = identity;
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     /* sub BG2CNT, then the sub BG2 scroll offsets */
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
@@ -1266,20 +1295,20 @@ s32 dScMg3DEsp_c::InitResources()
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(0x12);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN);
     DecompressLZ16(f, (void *)((unsigned)G2S_GetBG2CharPtr() + 0x4000));
     Deallocate(f);
 
-    f = LoadFile(0x13);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN);
     GXS_LoadBGPltt(f, 0x1e0, 0x20);
     Deallocate(f);
 
-    f = LoadFile(0x14);
+    f = LoadFile(ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN);
     GXS_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 
-    r5v = LoadFile(8);
-    r4v = LoadFile(9);
+    r5v = LoadFile(ASSET_D_2D_MG_3D_ESP_NCG_BIN);
+    r4v = LoadFile(ASSET_D_2D_MG_3D_ESP_NCL_BIN);
     DecompressLZ16(r5v, G2S_GetOBJCharPtr());
     GXS_LoadOBJPltt(r4v, 0, 0x100);
     Deallocate(r5v);
@@ -1299,7 +1328,7 @@ s32 dScMg3DEsp_c::InitResources()
 
     mRunDuringFade = 1;
 
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 
     sMgClearBannerX = 0x80;
     sMgClearBannerY = ~0x3f;
@@ -1317,16 +1346,16 @@ dScMg3DEsp_c *dScMg3DEsp_c_classInit(void) {
  * Retail order: the four model handles, the five animation handles, the
  * texture sequence, then the seven state tables, which the initializer
  * fills from mwcc's {fn, 0} literal for each &dScMg3DEsp_c member. */
-ModelFileA gEspIrieModelFile(0x1ef);
-ModelFileA gIrieBackModelFile(0x202);
-ModelFileA gEspCardModelFile(0x1e7);
-ModelFileA gEspHamonModelFile(0x1ee);
-AnimFile gEspCardStartAnimFile(0x1eb);
-AnimFile gEspCardWaitAnimFile(0x1ec);
-AnimFile gEspCardOpenAnimFile(0x1e9);
-AnimFile gEspCardOpenWaitAnimFile(0x1ea);
-AnimFile gEspHamonAnimFile(0x1ed);
-TexSeqFile gEspCardTexSeqFile(0x1e8);
+ModelFileA gEspIrieModelFile(ASSET_ESP_IRIE_BMD);
+ModelFileA gIrieBackModelFile(ASSET_IRIE_BACK_BMD);
+ModelFileA gEspCardModelFile(ASSET_ESP_CARD_BMD);
+ModelFileA gEspHamonModelFile(ASSET_ESP_HAMON_BMD);
+AnimFile gEspCardStartAnimFile(ASSET_ESP_CARD_START_BCA);
+AnimFile gEspCardWaitAnimFile(ASSET_ESP_CARD_WAIT_BCA);
+AnimFile gEspCardOpenAnimFile(ASSET_ESP_CARD_OPEN_BCA);
+AnimFile gEspCardOpenWaitAnimFile(ASSET_ESP_CARD_OPEN_WAIT_BCA);
+AnimFile gEspHamonAnimFile(ASSET_ESP_HAMON_BCA);
+TexSeqFile gEspCardTexSeqFile(ASSET_ESP_CARD_BTP);
 
 dScMg3DEsp_cState s3DEspRoundTable[3] = {
     &dScMg3DEsp_c::Wait,

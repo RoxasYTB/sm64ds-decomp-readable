@@ -36,6 +36,16 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #include "ParticleIds.h"
 #include "sound_data.h"
 
+/* daDsnBase_c::mState values, named after the function each one runs. */
+#define STATE_RISE 0
+#define STATE_HOVER 1
+#define STATE_SLAM 2
+#define STATE_REST 3
+#define STATE_RECOVER 4
+#define STATE_FALL 5
+#define STATE_LAND_PAUSE 6
+#define STATE_TURN 7
+
 /* Grindel's file table (daDsnBase_c.h); overlay .data owns the bytes.
  * Sound.h declares PlayBank3SoundAt. */
 extern DsnBaseFileTable sDonkakuFileTable;
@@ -51,9 +61,9 @@ int daDkk_c::InitResources() {
     mFileTable = &sDonkakuFileTable;
     int r = Init();
     if (param1 & 1) {
-        mState = 6;
+        mState = STATE_LAND_PAUSE;
     } else {
-        mState = 0;
+        mState = STATE_RISE;
         dBgCh_Lin ray;
         Vector3 va;
         Vector3 vb;
@@ -67,13 +77,13 @@ int daDkk_c::InitResources() {
         vb.z = z;
         va.y = y;
         va.z = z;
-        vb.y = y + 0x7d0000;
+        vb.y = y + FX32_CONST(2000);
         ray.SetObjAndLine(va, vb, this);
         if (ray.DetectClsn()) {
             /* The first result is unused. */
             Vector3 p1 = ray.GetClsnPos();
             Vector3 p2 = ray.GetClsnPos();
-            mRiseY = p2.y - 0x190000;
+            mRiseY = p2.y - FX32_CONST(400);
         }
     }
     return r;
@@ -82,28 +92,28 @@ int daDkk_c::InitResources() {
 /* Eight states, then the shared model and collision update. */
 int daDkk_c::Behavior() {
     switch (mState) {
-    case 0:
+    case STATE_RISE:
         StateRise();
         break;
-    case 1:
+    case STATE_HOVER:
         StateHover();
         break;
-    case 2:
+    case STATE_SLAM:
         StateSlam();
         break;
-    case 3:
+    case STATE_REST:
         StateRest();
         break;
-    case 4:
+    case STATE_RECOVER:
         StateRecover();
         break;
-    case 5:
+    case STATE_FALL:
         StateFall();
         break;
-    case 6:
+    case STATE_LAND_PAUSE:
         StateLandPause();
         break;
-    case 7:
+    case STATE_TURN:
         StateTurn();
         break;
     }
@@ -122,23 +132,23 @@ void daDkk_c::StateFall() {
     Vector3 v[2];
     UpdatePos(0);
     if (mSpeed.y >= 0)
-        mVertAccel = -0x4000;
+        mVertAccel = -FX32_CONST(4);
     else
-        mVertAccel = -0x8000;
+        mVertAccel = -FX32_CONST(8);
     if (mPos.y > mGroundY)
         return;
     mPos.y = mGroundY;
     v[1].x = mPos.x;
     v[1].y = mPos.y;
     v[1].z = mPos.z;
-    Earthquake(v[1], 0x7d0000);
+    Earthquake(v[1], FX32_CONST(2000));
     mTimer = 60;
     mLandCount++;
-    mState = 6;
+    mState = STATE_LAND_PAUSE;
     v[0].x = mPos.x;
     v[0].y = mPos.y;
     v[0].z = mPos.z;
-    v[0].y = v[0].y + 0x3c000;
+    v[0].y = v[0].y + FX32_CONST(60);
     Particle::System::NewSimple(kPtclGrindelLanding, v[0].x, v[0].y, v[0].z);
     PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
@@ -151,12 +161,12 @@ void daDkk_c::StateLandPause() {
     if (mTimer != 0)
         return;
     if (mLandCount != 4) {
-        mState = 5;
-        mSpeed.y = 0x3c000;
+        mState = STATE_FALL;
+        mSpeed.y = FX32_CONST(60);
         PlayBank3SoundAt(NCS_SE_SCT_ENEMY_JUMP, &mCamSpacePos);
         return;
     }
-    mState = 7;
+    mState = STATE_TURN;
     mTurnTargetAngle = (mAngle.y + 0x8000);
 }
 
@@ -168,7 +178,7 @@ int daDkk_c::StateTurn() {
     if (arrived == 0)
         return arrived;
     mPrevAngle.y = mAngle.y;
-    mState = 6;
+    mState = STATE_LAND_PAUSE;
     mLandCount = 0;
     mTimer = 40;
     return 0x28;

@@ -24,9 +24,9 @@
  *   functions by 4 bytes (0x190, 0x98, 0x18c, 0x74 become 0x194, 0x9c,
  *   0x190, 0x78).
  * - InitStateDrag: deleting the stores of 0 to mPullHeight and
- *   mPullRadius is 0x90 against ROM 0x98. Deleting unk_190 = 0 is 0x94
+ *   mPullRadius is 0x90 against ROM 0x98. Deleting mUnusedWord = 0 is 0x94
  *   against ROM 0x98. The ROM zeroes both heights and then overwrites
- *   them; unk_190 is stored 0 and never read in this TU.
+ *   them; mUnusedWord is stored 0 and never read in this TU.
  * - Behavior: the spray position is `Vector3 pos = mPos; pos.y += lift;`
  *  . Passing mPos.x, mPos.y + 0x384000, mPos.z directly is 0xc8
  *   against ROM 0xe0.
@@ -160,7 +160,7 @@ int daWater_Tatumaki_c::InitStateDrag() {
         pos.y = playerPos->y;
         pos.z = playerPos->z;
         this->mPullAngle = Vec3_HorzAngle(&this->mPos, &pos);
-        this->unk_190 = 0;
+        this->mUnusedWord = 0;
         this->mPullHeight = 0;
         this->mPullRadius = 0;
         this->mPullPos.x = pos.x;
@@ -297,7 +297,7 @@ int daWater_Tatumaki_c::InitResources() {
 
     BMD_File *loadedModel = (BMD_File *)gWaterTatumakiModelFile.filePtr;
     dExtAnmTexSRT_c::Prepare(*loadedModel, sWhirlpoolBta);
-    mTextureTransformer.SetFile(sWhirlpoolBta, 0, kAnimSpeed, 0);
+    mTextureTransformer.SetFile(sWhirlpoolBta, ANIM_LOOP, kAnimSpeed, 0);
 
     mTextureTransformer.speed = kAnimSpeed;
     mAnmModel.speed = kAnimSpeed;
@@ -307,7 +307,7 @@ int daWater_Tatumaki_c::InitResources() {
     mCenter.z = mPos.z;
     mCenter.y -= kFunnelDepth;
 
-    mAnmModel.SetAnim((BCA_File *)gWaterTatumakiAnimationFile.filePtr, 0, kAnimSpeed, 0);
+    mAnmModel.SetAnim((BCA_File *)gWaterTatumakiAnimationFile.filePtr, ANIM_LOOP, kAnimSpeed, 0);
 
     SetState(&sSpinState);
     return 1;

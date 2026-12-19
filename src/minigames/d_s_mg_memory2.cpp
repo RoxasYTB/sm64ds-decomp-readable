@@ -10,7 +10,7 @@
  *   pointer both change that loop.
  * - CheckFinished's clear-bonus call reads mCredits through WordAt, as
  *   dScMgMemory_c's twin does; the plain read changes four words.
- *   unk_5407 is only cleared.
+ *   mUnusedCount is only cleared.
  * - Camera_InitDealerView sets mCamera and tail-calls
  *   Camera_UpdateMatrices. Render and InitResources call that wrapper.
  * - Mg_SaveRecordPair stays the linker name. Its body is not in this
@@ -35,6 +35,16 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "sound_data.h"
+#include "mg_limits.h"
+#include "mg_banner_ids.h"
+
+/* Indices into sMemory2StateTable, named after the state each row runs. */
+#define MEMORY2_SETUP  0
+#define MEMORY2_PLAY   1
+#define MEMORY2_JUDGE  2
+#define MEMORY2_RESULT 3
+#define MEMORY2_EXIT   4
+
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -250,7 +260,7 @@ void dScMgMemory2_c::PlayerDrop(int player) {
     }
     mPlayers[player].x = 0xc000;
     mPlayers[player].y = 0xc000;
-    mPlayers[player].unk_11 = 1;
+    mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
     mPlayers[player].speed = 0xc00;
 }
@@ -637,7 +647,7 @@ void dScMgMemory2_c::ResultWait() {
             Mg_SetSharedState(MG_STATE_WIN);
             scene = gMgScene;
             if (scene != 0) {
-                if (scene->mHudScore < 0x270f)
+                if (scene->mHudScore < MG_COUNTER_MAX)
                     scene->mHudScore += 1;
                 if (scene->mHudScore > scene->mBestHudScore)
                     scene->mBestHudScore = scene->mHudScore;
@@ -979,7 +989,7 @@ void dScMgMemory2_c::ResetGame() {
         mCards[i].angle = 0;
         mCards[i].animTimer = 0;
         mCards[i].value = 0;
-        mCards[i].unk_11 = 0;
+        mCards[i].unusedFlag = 0;
         mCards[i].visible = 0;
         mCards[i].active = 0;
         mCards[i].state = 0;
@@ -993,20 +1003,20 @@ void dScMgMemory2_c::ResetGame() {
         mPlayers[j].delay = 0;
         mPlayers[j].angle = 0;
         mPlayers[j].active = 0;
-        mPlayers[j].unk_11 = 0;
+        mPlayers[j].dropped = 0;
         mPlayers[j].state = 0;
     }
     mCursor.visible = 0;
     mCursor.enabled = 0;
     mCursor.frame = 0;
-    mState = 0;
+    mState = MEMORY2_SETUP;
     mSubstate = 0;
     mRoundTimer = 0;
     mCardTimer = 0;
     mResultTimer = 0;
     mPairsFound = 0;
     mSelectedCount = 0;
-    unk_5407 = 0;
+    mUnusedCount = 0;
     mMisses = 0;
     for (i = 0; i < 2; i++) {
         mSelectedValues[i] = 0;
@@ -1043,7 +1053,7 @@ void dScMgMemory2_c::StatePlay() {
 void dScMgMemory2_c::StateSetup() {
     SetupDifficulty();
     ShuffleCards();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     mDealer.PlayIdle();
     mState = STATE_PLAY;
 }
@@ -1072,7 +1082,7 @@ int dScMgMemory2_c::CanEndState(int /* mode */) {
         if (mDealer.IsIdle() == 0)
             return 0;
         mSubstate = RESULT_REWARD;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
     }
     return mState == STATE_EXIT;
 }
@@ -1135,7 +1145,7 @@ s32 dScMgMemory2_c::InitResources() {
     GXS_LoadOBJPltt(palette, 0, 0x100);
     Deallocate(art);
     Deallocate(palette);
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     ResetGame();
     /* 0x4660..0x471c is dScMgSingle3DBase_c's minigame camera. */
     Camera_InitDealerView(&mCamera);

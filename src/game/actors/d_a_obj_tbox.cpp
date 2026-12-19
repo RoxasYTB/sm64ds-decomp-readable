@@ -26,6 +26,10 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjTbox_c_ActorId {
     ACTOR_TREASURE_BOX = 13,
@@ -54,8 +58,8 @@ int daObjTbox_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gNumberModelFile);
     dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTBoxModelFile), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), 0x40000000, 0x1000, 0);
-    mCylinder.Init(this, 0x96000, 0x96000, 0x200004, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mCylinder.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     UpdateModelTransform();
     mOrder = param1;
     mStarID = param1 >> 8;
@@ -181,7 +185,7 @@ void daObjTbox_c::InitState1() {
     if (mIsLastChest != 0)
         mStateTimer = 45;
 
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
 }
 
 void daObjTbox_c::State1() {
@@ -193,7 +197,7 @@ void daObjTbox_c::State1() {
         spawnPos.x = mPos.x;
         spawnPos.y = mPos.y;
         spawnPos.z = mPos.z;
-        spawnPos.y += 0xc8000;
+        spawnPos.y += FX32_CONST(200);
 
         if (mIsLastChest == 0) {
             Vector3 numberPos;
@@ -206,7 +210,7 @@ void daObjTbox_c::State1() {
         if (player->mIsUnderwater != 0) {
             dActor_c *bubble = dActor_c::Spawn(ACTOR_OBJ_ABUKU, 0, spawnPos, 0, mAreaId, -1);
             bubble->mSpeed.x = 0;
-            bubble->mSpeed.y = 0x800;
+            bubble->mSpeed.y = FX32_CONST(0.5);
             bubble->mSpeed.z = 0;
         }
     }
@@ -217,7 +221,7 @@ void daObjTbox_c::State1() {
 
 void daObjTbox_c::InitState2() {
     if (mIsLastChest == 0)
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
 }
 
 void daObjTbox_c::State2() {
@@ -233,11 +237,11 @@ void daObjTbox_c::State2() {
         spawnPos.x = mPos.x;
         spawnPos.y = mPos.y;
         spawnPos.z = mPos.z;
-        spawnPos.y += 0xc8000;
+        spawnPos.y += FX32_CONST(200);
         UntrackAndSpawnStar(mTrackedStarID, mStarID, spawnPos, 4);
     }
 
-    mFlags |= 1;
+    mFlags |= MFLAG_CLIP_BEHAVIOR;
 }
 
 void daObjTbox_c::UpdateModelTransform() {

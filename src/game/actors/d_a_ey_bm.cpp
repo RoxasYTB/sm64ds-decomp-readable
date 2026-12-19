@@ -35,6 +35,14 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* The collider offset at sEyBmColliderOffset: Vector3's constructor keeps the three
  * stores in the sinit (bss, not .data). */
 extern Vector3 sEyBmColliderOffset;
@@ -44,15 +52,15 @@ extern Vector3 sEyBmColliderOffset;
  * PLAYER. These int-returning predicates are what make the ROM materialize
  * 0/1 before testing it. */
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* `new` calls the inherited fBase_c::operator new; the implicit constructor
@@ -69,14 +77,14 @@ int daEyBm_c::InitResources() {
     if (!mShadowModel.InitCylinder())
         return 0;
 
-    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, 0x200002, 0x8000);
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mWithMeshClsn.Init(this, 0x19000, 0x19000, 0, 0);
+    mdCcAcPos_c.Init(this, sEyBmColliderOffset, FX32_CONST(35), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
+    mWithMeshClsn.Init(this, FX32_CONST(25), FX32_CONST(25), 0, 0);
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mLifeTimer = 150;
     mMatrix = IDENTITY_MATRIX4X3;
     UpdateShadow();
@@ -142,10 +150,10 @@ void daEyBm_c::UpdateShadow() {
     ground.SetObjAndPos(mPos, this);
     fx32 depth;
     if (ground.DetectClsn())
-        depth = (mPos.y - ground.clsnY) + 0x1e000;
+        depth = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
-        depth = 0x1f4000;
-    DropShadowRadHeight(mShadowModel, mMatrix, 0x50000, depth, 0xf);
+        depth = FX32_CONST(500);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(80), depth, 0xf);
 }
 
 /*
@@ -160,7 +168,7 @@ void daEyBm_c::HurtPlayer() {
         return;
     if (!IsPlayerActor(found))
         return;
-    if (mdCcAcPos_c.hitFlags & 0x8000)
+    if (mdCcAcPos_c.hitFlags & DCC_YOSHI_TONGUE)
         return;
 
     daPly_c *player = (daPly_c *)found;
@@ -171,7 +179,7 @@ void daEyBm_c::HurtPlayer() {
     position.x = mPos.x;
     position.y = mPos.y;
     position.z = mPos.z;
-    player->Hurt(position, 1, 0xc000, 1, 0, 1);
+    player->Hurt(position, 1, FX32_CONST(12), 1, 0, 1);
     SpawnDestroyEffect();
 }
 

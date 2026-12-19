@@ -34,7 +34,7 @@ struct daWanwan_c : dEnemyBase_c {
     s32 mChainExtension;    /* 0x5f8 -- leash slack; RestrictToChain uses it * 7 */
     u16 mActionTimer;       /* 0x5fc -- DecIfAbove0_Short */
     u16 mSecretSound;       /* 0x5fe -- Sound::PlaySecretSound counter */
-    s16 unk_600;            /* 0x600 -- idle lunge and release enter store 0; unread */
+    s16 mUnusedAngle;            /* 0x600 -- idle lunge and release enter store 0; unread */
     s16 mTargetAngY;        /* 0x602 -- idle faces this; HorzAngleToCPlayer writes it */
     u8 mReleaseStep;        /* 0x604 -- release cutscene step, StateEscapeDemoMain */
     u8 mChainBroken;        /* 0x605 -- TryStartReleaseCutscene sets it; Behavior skips the leash */

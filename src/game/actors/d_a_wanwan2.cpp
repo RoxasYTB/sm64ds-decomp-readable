@@ -55,8 +55,8 @@
  *   recovered here. The sound IDs 0x39 and 0x3a are named by when they
  *   play, not by what they sound like.
  * - mMuteSoundTimer is counted down and tested by Behavior but nothing in this
- *   class's source sets it; unk_6c9, unk_6cc and unk_6d4 are set by
- *   InitResources and never read here; mUnk_768 is only constructed and
+ *   class's source sets it; mUnusedAlpha, mUnusedCount and mUnusedWord are set by
+ *   InitResources and never read here; mUnusedLinkAngles is only constructed and
  *   destroyed. The only state in the state table is the walking one, and
  *   the word at +0x440 of the star UpdateChainEndActor spawns is only
  *   known to be tested for 5.
@@ -79,6 +79,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -220,14 +221,14 @@ void daWanwan2_c::CheckChompContact() {
     flags = this->mdCcAcPos_c.hitFlags;
     if (flags & daWanwan2_HIT_EXPLOSION) {
         this->mHaltTimer = 90;
-        this->mScale.x = 0x2000; /* 2.0 */
+        this->mScale.x = FX32_CONST(2); /* 2.0 */
         this->mScale.y = this->mScale.x;
         this->mScale.z = this->mScale.y;
         return;
     }
     if (flags & daWanwan2_HIT_MEGA) {
         this->mHaltTimer = 90;
-        this->mScale.x = 0x2000; /* 2.0 */
+        this->mScale.x = FX32_CONST(2); /* 2.0 */
         this->mScale.y = this->mScale.x;
         this->mScale.z = this->mScale.y;
         return;
@@ -237,7 +238,7 @@ void daWanwan2_c::CheckChompContact() {
         enum Bool b = (enum Bool)(other->actorID == daWanwan2_ACTOR_YOSHI_EGG);
         if (b != FALSE && (flags & daWanwan2_HIT_EGG)) {
             this->mHaltTimer = 90;
-            this->mScale.x = 0x2000; /* 2.0 */
+            this->mScale.x = FX32_CONST(2); /* 2.0 */
             this->mScale.y = this->mScale.x;
             this->mScale.z = this->mScale.y;
             return;
@@ -254,7 +255,7 @@ void daWanwan2_c::CheckChompContact() {
         pos.x = this->mPos.x;
         pos.y = this->mPos.y;
         pos.z = this->mPos.z;
-        other->Hurt(pos, 2, 0xc000, 1, 0, 1);
+        other->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -358,7 +359,7 @@ void daWanwan2_c::UpdateChain() {
     vel = this->mLinkVel;
     heights = this->mLinkMinY;
 
-    in.z = -0xfa000; in.x = 0; in.y = 0;    /* 250 units behind */
+    in.z = -FX32_CONST(250); in.x = 0; in.y = 0;    /* 250 units behind */
     out.x = 0; out.y = 0; out.z = 0;
 
     Matrix4x3_FromRotationXYZExt(&gScratchMtx, this->mAngle.x, this->mAngle.y, this->mAngle.z);
@@ -397,7 +398,7 @@ void daWanwan2_c::UpdateChain() {
             src = &cur;
         delta.x = vel->x + (pos->x - src->x);
         delta.z = vel->z + (pos->z - src->z);
-        val = (pos->y + vel->y) - 0x2000 /* 2 units down */
+        val = (pos->y + vel->y) - FX32_CONST(2) /* 2 units down */
               + FX_MUL(FX_SinIdx((u16)(s16)(angOff + (this->mChainTimer << 12)) >> 4), -0xa000);
         if (val <= *heights) val = *heights;
         delta.y = val - src->y;
@@ -413,7 +414,7 @@ void daWanwan2_c::UpdateChain() {
         Vec3_Sub(&v54, pos, vel);
         Vec3_MulScalar(&v60, &v54, 0xbb8);
         vel->x = v60.x; vel->y = v60.y; vel->z = v60.z;
-        *heights = this->mPos.y - 0xc8000; /* 200 units below the chomp */
+        *heights = this->mPos.y - FX32_CONST(200); /* 200 units below the chomp */
         if (*heights - pos->y > 0xc8000) *heights = pos->y;
         angOff += 0x2000;
         vel++;
@@ -432,7 +433,7 @@ void daWanwan2_c::UpdateChain() {
    vtable directly, and that is the whole of the old claim. Was a C source. */
 // leftover: member form DIFFs
 int Wanwan2_ExecuteWalk(daWanwan2_c *c) {
-    c->mAnmModel.speed = 0x1000; /* 1.0 */
+    c->mAnmModel.speed = FX32_ONE; /* 1.0 */
     c->mAnmModel.Advance();
     c->UpdateChain();
     c->CheckChompContact();
@@ -445,7 +446,7 @@ int Wanwan2_ExecuteWalk(daWanwan2_c *c) {
    animation from gWanwan2WaitAnimationFile. Was a C source. */
 // leftover: member form DIFFs
 int Wanwan2_EnterWalk(daWanwan2_c *c) {
-    c->mAnmModel.SetAnim((BCA_File *)gWanwan2WaitAnimationFile.filePtr, 0, 0x1000, 0);
+    c->mAnmModel.SetAnim((BCA_File *)gWanwan2WaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -474,7 +475,7 @@ void daWanwan2_c::UpdateBodyAndLinkMatrices() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x15e000, 0x1f4000, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(350), FX32_CONST(500), 0xf);
     identity = IDENTITY_MATRIX4X3;
     i = 0;
     mdst = mModels;
@@ -483,7 +484,7 @@ void daWanwan2_c::UpdateBodyAndLinkMatrices() {
         mModels[i].mat4x3.t.x = mLinkPos[i].x >> 3;
         mModels[i].mat4x3.t.y = mLinkPos[i].y >> 3;
         mModels[i].mat4x3.t.z = mLinkPos[i].z >> 3;
-        DropShadowRadHeight(mShadowModels[i], mdst->mat4x3, 0x78000, 0x1f4000, 0xf);
+        DropShadowRadHeight(mShadowModels[i], mdst->mat4x3, FX32_CONST(120), FX32_CONST(500), 0xf);
         mdst++;
     }
 }
@@ -558,7 +559,7 @@ int daWanwan2_c::Behavior()
         return 1;
     }
 
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
 
     {
         ChompState *q = (ChompState *)mStatePair;
@@ -567,14 +568,14 @@ int daWanwan2_c::Behavior()
         }
     }
 
-    mHorzSpeed = 0x17000;
+    mHorzSpeed = FX32_CONST(23);
     UpdatePos(&mdCcAcPos_c);
 
     if (ProbeFloorBelow() != 0) {
         if (mMuteSoundTimer == 0) {
             PlayBank3SoundAtPosition(daWanwan2_SND_FLOOR_HIT, &mCamSpacePos);
         }
-        mSpeed.y = 0x14000;
+        mSpeed.y = FX32_CONST(20);
         HugeLandingDust(true);
     }
 
@@ -612,7 +613,7 @@ int daWanwan2_c::Behavior()
 
         Vec3_Sub(&diff, &mPos, &node);
 
-        if (VEC_Mag(&diff) < 0x190000) {
+        if (VEC_Mag(&diff) < FX32_CONST(400)) {
             mPathNodeIndex += 1;
             if (mPathNodeIndex >= mNumPathNodes) {
                 mPathNodeIndex = 0;
@@ -675,26 +676,26 @@ int daWanwan2_c::InitResources()
         mNumPathNodes = path.NumNodes();
     }
 
-    mVertAccel = -0x2000;           /* gravity: -2 units/frame per frame */
-    mTerminalVelocity = -0x3c000;   /* -60 units/frame */
+    mVertAccel = -FX32_CONST(2);           /* gravity: -2 units/frame per frame */
+    mTerminalVelocity = -FX32_CONST(60);   /* -60 units/frame */
 
     {
         Vector3 offset;
         offset.x = sContactBodyOffset[0];
         offset.y = sContactBodyOffset[1];
         offset.z = sContactBodyOffset[2];
-        mdCcAcPos_c.Init(this, offset, 0xaa000, 0x140000, 0x200004,
-                         0x6010); /* radius 170, height 320 units */
+        mdCcAcPos_c.Init(this, offset, FX32_CONST(170), FX32_CONST(320), DCC_CHAR_PROJECTILE | DCC_ENEMY,
+                         DCC_MEGA_CHARACTER | DCC_EGG | DCC_EXPLOSION); /* radius 170, height 320 units */
     }
 
-    unk_6c9 = 0x1f;
-    unk_6cc = 3;
+    mUnusedAlpha = 0x1f;
+    mUnusedCount = 3;
 
     mAngle.y = mPrevAngle.y;
     mTargetAngle = mAngle.y;
 
     mChainEndActorID = 0;
-    unk_6d4 = 0;
+    mUnusedWord = 0;
 
     /* Every link starts at the position it was placed at. */
     {
@@ -719,10 +720,10 @@ int daWanwan2_c::InitResources()
     }
 
     /* Raise it 100 units (0x64000). */
-    mPos.y += 0x64000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mPos.y += FX32_CONST(100);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
 
     /* Start in the walking state. */
     this->SetState(&sWanwan2WalkState);

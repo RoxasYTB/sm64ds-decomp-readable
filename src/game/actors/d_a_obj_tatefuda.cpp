@@ -79,6 +79,9 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 /* Local shadow declarations carried from the legacy files verbatim.
  * NOT reconciled against real project headers -- check include/*.h for
  * each of these before compiling; a real header should usually win. */
@@ -164,7 +167,7 @@ int daObjTatefuda_c::InitResources()
     int py = mPos.y;
     int pz = mPos.z;
     int px = mPos.x;
-    int py2 = py + 0x64000;
+    int py2 = py + FX32_CONST(100);
     Vector3 v(px, py2, pz);
     dBgCh_Gnd rg;
     rg.SetObjAndPos(v, 0);
@@ -178,7 +181,7 @@ int daObjTatefuda_c::InitResources()
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
     mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
 
-    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, 0x41000);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
 
     mPoundsLeft = 2;
     mHomePos.x = mPos.x;
@@ -187,10 +190,10 @@ int daObjTatefuda_c::InitResources()
     mHomeAngleX = mAngle.x;
     mHomeAngleY = mAngle.y;
     mHomeAngleZ = mAngle.z;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
 
-    mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mWithMeshClsn.StartDetectingWater();
 
     return 1;
@@ -237,10 +240,10 @@ int daObjTatefuda_c::Behavior()
     struct Vector3 vec, vec2;
 
     {
-        enum Bool b = (enum Bool)((mFlags & 0x4000000) != 0);
+        enum Bool b = (enum Bool)((mFlags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
         /* Bit 0x4000000 of mFlags and of the global word; neither is named
            yet. */
-        if (b != FALSE && (gNextActorUpdateMask & 0x4000000) && mHoldingPlayer != 0)
+        if (b != FALSE && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer != 0)
             mHoldingPlayer->DropActor();
     }
 
@@ -250,28 +253,28 @@ int daObjTatefuda_c::Behavior()
             ((dActor_c *)p)->mCarryMatrix != 0) {
             u32 *fp;
             AttachToHolder();
-            mClipRadius = 0x20000;
+            mClipRadius = FX32_CONST(32);
             fp = &mFlags;
-            *fp = *fp | 0x4000000;
+            *fp = *fp | ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         } else {
             u32 *fp;
-            mClipRadius = 0x10000;
+            mClipRadius = FX32_CONST(16);
             fp = &mFlags;
-            *fp = *fp & ~0x4000000;
+            *fp = *fp & ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         }
     }
 
     if (mHidden != 0) {
         /* mFlags bit 8 is dActor_c's "off screen" bit. */
-        enum Bool b = (enum Bool)((mFlags & 8) != 0);
-        if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > 0x7d0000)
+        enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
+        if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > FX32_CONST(2000))
             mHidden = 0;
         return 1;
     }
 
     if (mPoundsLeft == 0) {
-        enum Bool b = (enum Bool)((mFlags & 8) != 0);
-        if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > 0x7d0000) {
+        enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
+        if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > FX32_CONST(2000)) {
             mPoundsLeft = 2;
             mPos.y = mHomePos.y;
             UpdateModelPosAndRotY();
@@ -280,7 +283,7 @@ int daObjTatefuda_c::Behavior()
         }
     }
 
-    if (UpdateKillByMegaChar(-0x2000, 0, 0, 0x46000))
+    if (UpdateKillByMegaChar(-0x2000, 0, 0, FX32_CONST(70)))
         return 1;
 
     if (mBreakTimer != 0) {
@@ -289,7 +292,7 @@ int daObjTatefuda_c::Behavior()
             mMeshCollider.Disable();
         x = mPos.x;
         z = mPos.z;
-        y = mPos.y + 0x50000;
+        y = mPos.y + FX32_CONST(80);
         v.x = x;
         v.y = y;
         v.z = z;
@@ -302,7 +305,7 @@ int daObjTatefuda_c::Behavior()
             int x2, y2, z2;
             x2 = mPos.x;
             z2 = mPos.z;
-            y2 = mPos.y + 0x28000;
+            y2 = mPos.y + FX32_CONST(40);
             vec.x = x2;
             vec.y = y2;
             vec.z = z2;
@@ -311,7 +314,7 @@ int daObjTatefuda_c::Behavior()
             Reset();
             return 1;
         }
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x50000, 0x28000, 0x28000, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), 0xf);
         return 1;
     }
 
@@ -326,7 +329,7 @@ int daObjTatefuda_c::Behavior()
         if (s == STATE_THROWN) {
             RebuildModelMatrix();
         } else if (mPoundsLeft == 2 && (u32)s <= 1) {  /* STATE_IDLE or STATE_TALK */
-            DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x50000, 0x28000, 0x28000, 0xf);
+            DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), 0xf);
         }
     }
     return 1;
@@ -418,14 +421,14 @@ void daObjTatefuda_c::Carried()
  * collider's own flags word (mdCcAc_c.flags, dCc_c offset 0x18). */
 void daObjTatefuda_c::InitThrown()
 {
-    mHorzSpeed = 0x50000;
-    mSpeed.y = 0xa000;
+    mHorzSpeed = FX32_CONST(80);
+    mSpeed.y = FX32_CONST(10);
     mLastHolder = mHoldingPlayer;
     mHoldingPlayer = 0;
     {
         u32 *p = &mdCcAc_c.flags;
         *p |= 0x2000;
-        *p &= ~0x4000000;
+        *p &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
     }
 }
 
@@ -468,7 +471,7 @@ void daObjTatefuda_c::Thrown()
                     vec.x = mPos.x;
                     vec.y = mPos.y;
                     vec.z = mPos.z;
-                    found->Hurt(vec, 1, 0xc000, 1, 0, 1);
+                    found->Hurt(vec, 1, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -480,10 +483,10 @@ void daObjTatefuda_c::Thrown()
         mMeshCollider.Disable();
     }
 
-    b = mFlags & 8;
+    b = mFlags & MFLAG_OFF_SCREEN;
     b = b != 0;
     if (b) {
-        if (DistToCPlayer() > 0x7d0000) {
+        if (DistToCPlayer() > FX32_CONST(2000)) {
             Reset();
         }
     }
@@ -505,7 +508,7 @@ void daObjTatefuda_c::InitDropped()
     mPos.x = src->x;
     mPos.y = src->y;
     mPos.z = src->z;
-    *py += 0x64000;
+    *py += FX32_CONST(100);
     mLastHolder = mHoldingPlayer;
     mHoldingPlayer = 0;
 }
@@ -615,7 +618,7 @@ void daObjTatefuda_c::Talk()
        rather than into the store is the other half of it. */
     mx = mPos.x;
     mz = mPos.z;
-    my = mPos.y + 0x50000;
+    my = mPos.y + FX32_CONST(80);
     msgPos.x = mx;
     msgPos.y = my;
     msgPos.z = mz;
@@ -654,13 +657,13 @@ void daObjTatefuda_c::Talk()
         st = mTalkStep;
         switch (st) {
         case 0:
-            if (Vec3_HorzDist(&plPos, &tgt) < 0x32000) {
+            if (Vec3_HorzDist(&plPos, &tgt) < FX32_CONST(50)) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
             } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), 0x800) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
-                player->SetSignAnim(1, 0, 0x1000, 0);
+                player->SetSignAnim(1, 0, FX32_ONE, 0);
             }
             break;
         case 1:
@@ -673,14 +676,14 @@ void daObjTatefuda_c::Talk()
             if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
                 if (mPoundsLeft == 1) {
                     if ((player)->IsSignAnim(1) != 0 || (player)->IsSignAnim(0) != 0) {
-                        player->SetSignAnim(2, 0x40000000, 0x1000, 0);
+                        player->SetSignAnim(2, 0x40000000, FX32_ONE, 0);
                     } else if ((player)->IsSignAnim(2) != 0 && player->FinishedAnim() != 0) {
-                        player->SetSignAnim(3, 0x40000000, 0x1000, 0);
+                        player->SetSignAnim(3, 0x40000000, FX32_ONE, 0);
                     } else if ((player)->IsSignAnim(3) != 0 && player->FinishedAnim() != 0) {
                         player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                     }
                 } else {
-                    player->SetSignAnim(0, 0, 0x1000, 0);
+                    player->SetSignAnim(0, 0, FX32_ONE, 0);
                     player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                 }
             }
@@ -729,7 +732,7 @@ int daObjTatefuda_c::TryStartTalk() {
     unsigned int id = mdCcAc_c.otherOwner;
     if (id == 0)
         return 0;
-    if ((mdCcAc_c.hitFlags & 0x8000000) == 0)
+    if ((mdCcAc_c.hitFlags & DCC_TOUCHED) == 0)
         return 0;
     if (mPoundsLeft == 0)
         return 0;
@@ -769,18 +772,18 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
         if (!IsPlayerActor(other))
             return;
     }
-    if ((mdCcAc_c.hitFlags & 0x40000) != 0) {
+    if ((mdCcAc_c.hitFlags & DCC_FIRE) != 0) {
         mBreakTimer = 60;
         return;
     }
     {
         int ang = Vec3_HorzAngle(&mPos, &other->mPos);
-        if (other->param1 != 2)
+        if (other->param1 != PLAYER_CHAR_WARIO)
             return;
         if (AngleDiff(ang, mAngle.y) <= 0x4000)
             return;
     }
-    if ((mdCcAc_c.hitFlags & 0x1000) == 0)
+    if ((mdCcAc_c.hitFlags & DCC_GRAB) == 0)
         return;
     if (other->TryGrab(*this) == 0)
         return;
@@ -815,7 +818,7 @@ void daObjTatefuda_c::Kill()
     Vector3 pos;
     Vector3 dustPos;
     fx32 x = mPos.x;
-    fx32 y = mPos.y + 0x28000;
+    fx32 y = mPos.y + FX32_CONST(40);
     fx32 z = mPos.z;
     pos.x = x;
     pos.y = y;
@@ -876,7 +879,7 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
         UpdateClsnPosAndRot();
         mRespawnDelay = 30;
     } else {
-        mPos.y -= 0x2d000;
+        mPos.y -= FX32_CONST(45);
         mPoundsLeft -= 1;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
@@ -950,9 +953,9 @@ void daObjTatefuda_c::AttachToHolder() {
     mAngle.y = mPrevAngle.y;
 
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x8c00, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(8.75), 0);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -0x8c00, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -FX32_CONST(8.75), 0);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, sTatefudaHeldPoseOffsets[r4].x,
                                         sTatefudaHeldPoseOffsets[r4].y, sTatefudaHeldPoseOffsets[r4].z);
 
@@ -977,9 +980,9 @@ void daObjTatefuda_c::RebuildModelMatrix() {
     struct Vector3 v;
     Vec3_Asr(&v, &mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x8c00, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(8.75), 0);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -0x8c00, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -FX32_CONST(8.75), 0);
     mModel.mat4x3 = gScratchMtx;
 }
 
@@ -1021,7 +1024,7 @@ void daObjTatefuda_c::Reset()
   UpdateShadowMatrix();
   SetState(STATE_IDLE);
   mMegaKnockback = 0;
-  mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, 0x41000);
+  mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
   if (mMeshCollider.IsEnabled()) {
       mMeshCollider.Disable();
   }

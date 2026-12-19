@@ -64,7 +64,7 @@ int daObjEwmIceBlock_c::Behavior() {
     int delta;
     int len;
 
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     delta = mPathNodeIdx - mPathDir;
     looped = 0;
 
@@ -123,7 +123,7 @@ int daObjEwmIceBlock_c::Behavior() {
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    IsClsnInRange(0x5dc000, 0);
+    IsClsnInRange(FX32_CONST(1500), 0);
     return 1;
 }
 
@@ -136,7 +136,7 @@ int daObjEwmIceBlock_c::InitResources() {
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mPath.FromID(param1 & 0xff);
     mPathDir = 1;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     return 1;
 }
 

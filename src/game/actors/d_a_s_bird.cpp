@@ -21,6 +21,12 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_THINK_WHILE_INVISIBLE 0x10000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_SBIRD 343
+
 typedef void (daSBird_c::*BirdState)();
 
 struct SBirdStateTable {
@@ -56,7 +62,7 @@ void daSBird_c::AttachToLeader(int ownerID) {
 void daSBird_c::StateFly() {
     UpdatePos(0);
     dActor_c *owner = dActor_c::FindWithID(mOwnerID);
-    if (owner == 0 || owner->mPos.y > 0xbb8000) {
+    if (owner == 0 || owner->mPos.y > FX32_CONST(3000)) {
         MarkForDestruction();
         return;
     }
@@ -114,18 +120,18 @@ void daSBird_c::StateLaunchFlock() {
             copy.x = diff.x;
             copy.y = diff.y;
             copy.z = diff.z;
-            if (Vec3_HorzLen(&copy) > 0x7d0000)
+            if (Vec3_HorzLen(&copy) > FX32_CONST(2000))
                 return;
             int n = param1 & 0xf;
             if (n > 1) {
                 for (int i = 0; i < n - 1; i++) {
                     daSBird_c *follower =
-                        (daSBird_c *)dActor_c::Spawn(0x157, 0x10, mPos, 0, mAreaId, -1);
+                        (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, 0x10, mPos, 0, mAreaId, -1);
                     if (follower)
                         follower->AttachToLeader(uniqueID);
                 }
             }
-            mTargetPos.x = -0x14000;
+            mTargetPos.x = -FX32_CONST(20);
             mTargetPos.z = 0xff06a000;
         } else {
             return;
@@ -134,9 +140,9 @@ void daSBird_c::StateLaunchFlock() {
     }
     mPrevAngle.x = 5000 - Random() % 4000;
     mPrevAngle.y = Random() >> 16;
-    mFlySpeed = 0x28000;
+    mFlySpeed = FX32_CONST(40);
     mState = 3;
-    mFlags &= ~0x10000;
+    mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
 /* State 1. The leader waits for the closest player to come within 0x7d0 and
@@ -168,9 +174,9 @@ void daSBird_c::StateWaitForPlayer() {
             return;
     }
     mPrevAngle.x = 5000 - Random() % 4000;
-    mFlySpeed = 0x28000;
+    mFlySpeed = FX32_CONST(40);
     mState = 3;
-    mFlags &= ~0x10000;
+    mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
 /* State 0. A leader spawns (param1 & 0xf) - 1 followers scattered around it
@@ -187,12 +193,12 @@ void daSBird_c::StateSpawnFlock() {
                 pos.z = mPos.z + (int)((Random() % 400) - 160) * 0x1000;
                 rot.y = (short)(rot.y + (short)(Random() >> 16));
                 daSBird_c *follower =
-                    (daSBird_c *)dActor_c::Spawn(0x157, 0, pos, &rot, mAreaId, -1);
+                    (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, 0, pos, &rot, mAreaId, -1);
                 if (follower)
                     follower->AttachToLeader(uniqueID);
             }
         }
-        mTargetPos.x = -0x14000;
+        mTargetPos.x = -FX32_CONST(20);
         mTargetPos.z = 0xff06a000;
     }
     mState = 1;
@@ -220,7 +226,7 @@ s32 daSBird_c::Behavior() {
     Matrix4x3_ApplyInPlaceToRotationZ(&MtxStack::get(), mAngle.z);
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = MtxStack::get();
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x1e000, 0x7d0000, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(30), FX32_CONST(2000), 0xf);
     mAnmModel.Advance();
     return 1;
 }
@@ -229,11 +235,11 @@ s32 daSBird_c::InitResources() {
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gBirdModelFile);
     mAnmModel.SetFile(modelFile, 1, 1);
     BCA_File *animFile = dExtFrameCtrl_c::LoadFile(gBirdFlyAnimationFile);
-    mAnmModel.SetAnim((BCA_File *)animFile, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)animFile, ANIM_LOOP, FX32_ONE, 0);
     mShadowModel.InitCylinder();
-    mPos.y += 0xa000;
+    mPos.y += FX32_CONST(10);
     mVertAccel = 0;
-    mTerminalVelocity = -0x32000;
+    mTerminalVelocity = -FX32_CONST(50);
     mIsLeader = 1;
     mOwnerID = uniqueID;
     mTargetPos.x = mPos.x;

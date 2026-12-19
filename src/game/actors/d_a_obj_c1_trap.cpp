@@ -130,7 +130,7 @@ void daObjC1_Trap_c::OnCollision(dActor_c &other) {
     distance = Vec3_HorzDist(&spawnerPos, &otherPos);
     projection = FX_SinIdx((u16)relativeAngle >> 4);
     projectedDistance = FX_MUL(distance, projection);
-    if (projectedDistance < 0x10e000)
+    if (projectedDistance < FX32_CONST(270))
         spawner->mTrapActive = 1;
 }
 

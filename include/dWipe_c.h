@@ -1,5 +1,19 @@
 #ifndef DWIPE_C_H
 #define DWIPE_C_H
+
+/* dWipe_c::state. */
+#define WIPE_STATE_IDLE    0
+#define WIPE_STATE_OPENING 1
+#define WIPE_STATE_OPEN    2
+#define WIPE_STATE_CLOSING 3
+#define WIPE_STATE_CLOSED  4
+/* dWipe_c::type; WIPE_TYPE_FADE is the base's plain colour fade. */
+#define WIPE_TYPE_STAR   0
+#define WIPE_TYPE_FADE   1
+#define WIPE_TYPE_CIRCLE 2
+/* How long a timed wipe takes: the star wipe is quicker. */
+#define WIPE_STAR_FRAMES 45
+#define WIPE_FRAMES      60
 #include "dFdColor_c.h"
 
 /* Hardware screen wipe. Unlike dFdColor_c, which just drives a blend register,
@@ -20,7 +34,7 @@
 #ifdef __cplusplus
 struct dWipe_c : dFdColor_c {
     /* 0x0e/0x0f reuse dFdColor_c's tail padding -- see notes/scene-provenance.md. */
-    u8  unk_00e;         /* 0x0e */
+    u8  unusedFlag;         /* 0x0e */
     /* 0x0f -- the windows are armed; the destructors tear them down. UNSIGNED: the
        only two reads of this field in the image, the D1 and D0 destructors,
        both load it with `ldrb`. It was s8 here until

@@ -73,8 +73,8 @@ struct daBtn_c : dEnemyBase_c {
     /* Added to mAngle.x every frame while the body tips over (states 4 and 11)
        or rises again (state 6). */
     s32                          mPitchSpeed;           /* 0x3c8 */
-    s32                          unk_3cc;               /* 0x3cc -- zeroed with mPitchSpeed, no reader */
-    s32                          unk_3d0;               /* 0x3d0 -- zeroed with mPitchSpeed, no reader */
+    s32                          mUnusedPitchWordA;               /* 0x3cc -- zeroed with mPitchSpeed, no reader */
+    s32                          mUnusedPitchWordB;               /* 0x3d0 -- zeroed with mPitchSpeed, no reader */
     /* Behavior snapshots the live position into these every frame UNLESS
        dEnemyBase_c::IsGoingOffCliff says the next step leaves the ledge, in which
        case it restores the position FROM them instead. */

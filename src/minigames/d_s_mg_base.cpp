@@ -44,6 +44,24 @@
 #include "dScMgD3DBase_c.h"
 #include "Vector2.h"
 #include "Short2.h"
+#include "mg_display_mode_ids.h"
+#include "owner_language_ids.h"
+#include "mg_limits.h"
+#include "mg_profile_ids.h"
+#include "mg_banner_ids.h"
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
+
+
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+#define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
+#define ASSET_D_2D_MG_BG_PAUSE_NSC_BIN  0x0067
+
+/* MgMenuRow::musicMode, as Mg_GetMusicMode returns it. */
+#define MG_MUSIC_MODE_OFF   0 /* the music stops */
+#define MG_MUSIC_MODE_TRACK 1 /* Mg_GetMusicTrack's track plays */
+
 
 #pragma defer_codegen off
 
@@ -782,13 +800,13 @@ s32 GetGameLanguage(void)
 {
     switch (GetOwnerLanguage())
     {
-    case 5:
+    case OWNER_LANGUAGE_SPANISH:
         return 1;
-    case 2:
+    case OWNER_LANGUAGE_FRENCH:
         return 2;
-    case 3:
+    case OWNER_LANGUAGE_GERMAN:
         return 3;
-    case 4:
+    case OWNER_LANGUAGE_ITALIAN:
         return 4;
     default:
         return 0;
@@ -840,12 +858,12 @@ void Mg_SaveRecordPair(int first, int second) {
         v0 = gMgMenuRow.recordDefaults.v[0];
         v1 = gMgMenuRow.recordDefaults.v[1];
     } else {
-        if (v0 > 9999) v0 = 9999;
+        if (v0 > MG_COUNTER_MAX) v0 = MG_COUNTER_MAX;
     }
     if (v1 <= 0) {
         v1 = gMgMenuRow.recordDefaults.v[1];
     } else {
-        if (v1 > 9999) v1 = 9999;
+        if (v1 > MG_COUNTER_MAX) v1 = MG_COUNTER_MAX;
     }
     if (v0 == Mg_GetSavedRecord0()) {
         if (v1 == Mg_GetSavedRecord1()) return;
@@ -1203,7 +1221,7 @@ void MgFx::UpdateFlyTo() {
    0xff8, then adds mVecB into mVecA and mVecA into mPos. */
 void MgFx::UpdateDrift() {
     ApproachLinear2(mTimer, 0, 1);
-    mVecA.Scale(0xff8);
+    mVecA.Scale(FX32_CONST(0.998));
     mVecA.x += mVecB.x;
     mVecA.y += mVecB.y;
     mPos.x += mVecA.x;
@@ -1377,7 +1395,7 @@ int Mg_GetMusicMode(void) {
     if (gMgScene != 0) {
         return gMgMenuRow.musicMode;
     }
-    return 0;
+    return MG_MUSIC_MODE_OFF;
 }
 }
 }
@@ -1388,7 +1406,7 @@ extern "C" {
 int Mg_GetMusicTrack(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) return scene->mMusicTrack;
-    return 5;
+    return NCS_BGM_PLAYROOM;
 }
 }
 }
@@ -1402,9 +1420,9 @@ extern "C" {
    music mode 1, this loads the scene's track. */
 void Mg_RestoreMusic(void)
 {
-    Sound::PlaySub(0, 0x7f, 0, 0x7f000, 1);
+    Sound::PlaySub(0, 0x7f, 0, FX32_CONST(127), 1);
     if (gMgScene == 0) return;
-    if (Mg_GetMusicMode() != 1) return;
+    if (Mg_GetMusicMode() != MG_MUSIC_MODE_TRACK) return;
     Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
 }
 }
@@ -1419,7 +1437,7 @@ extern "C" {
 void Mg_PlayJingle(void* id) {
     if (gMgScene == 0) return;
     Mg_GetMusicMode();
-    Sound::PlaySub((unsigned int)id, 0x40, 0x7f, 0x7f000, 1);
+    Sound::PlaySub((unsigned int)id, 0x40, 0x7f, FX32_CONST(127), 1);
 }
 }
 }
@@ -1430,11 +1448,11 @@ extern "C" {
 void Mg_StartMusic(void) {
     if (gMgScene == 0) return;
     int r = Mg_GetMusicMode();
-    if (r == 0) {
+    if (r == MG_MUSIC_MODE_OFF) {
         Sound::StopLoadedMusic_Layer1(1);
         return;
     }
-    if (r != 1) return;
+    if (r != MG_MUSIC_MODE_TRACK) return;
     Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
 }
 }
@@ -1448,9 +1466,9 @@ extern "C" {
 void Mg_InitMusic(void) {
     if (gMgScene == 0)
         return;
-    if (Mg_GetMusicMode() == 0) {
+    if (Mg_GetMusicMode() == MG_MUSIC_MODE_OFF) {
         Sound::StopLoadedMusic_Layer1(1);
-        if (gMgMenuRow.id != 0x16f)
+        if (gMgMenuRow.id != MG_PROFILE_SOUND)
             return;
         Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
         return;
@@ -1748,7 +1766,7 @@ extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matri
    drawn has 0x200 subtracted from its charNo (attr2 bits 0..9). */
 extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2 *mtx) {
     GXOamAttr attr = *entry;
-    if (gMgScene->GetDisplayMode() == 2) {
+    if (gMgScene->GetDisplayMode() == MG_DISPLAY_D3D) {
         attr.charNo = (entry->charNo - 0x200) & 0x3ff;
     }
     Mg_RenderSpriteOnMtx(&attr, x, y, 0, -1, mtx);
@@ -1874,14 +1892,14 @@ void dScMgBase_c::RestoreScreenFromMenu() {
        0x4428 literal, 53 of 93 words off (#821, 2026-11-16). */
     GXS_LoadBGPltt((u16 *)mSavedBgPltt + 0x100, 0, 0x80);
 
-    if (GetDisplayMode() != 2) {
+    if (GetDisplayMode() != MG_DISPLAY_D3D) {
         MI_CpuCopy32(mSavedSubObjChars, (u8 *)G2S_GetOBJCharPtr() + 0x6000, 0x2000);
     }
 
     gMainScreenLayers = mSavedMainBgBits;
     gSubScreenLayers = mSavedSubBgBits;
 
-    if (GetDisplayMode() == 2)
+    if (GetDisplayMode() == MG_DISPLAY_D3D)
         return;
 
     GX_SetVisiblePlane(gMainScreenLayers);
@@ -1907,7 +1925,7 @@ void dScMgBase_c::CloseMenu() {
     mMenuOpen = 0;
     mTouchOptions.Close();
     int r = GetDisplayMode();
-    if (r != 0) Enable3dEngines();
+    if (r != MG_DISPLAY_2D) Enable3dEngines();
 }
 
 namespace SaveScreenForMenuExterns {
@@ -1937,7 +1955,7 @@ extern int GetGameLanguage(void);
 
 void dScMgBase_c::SaveScreenForMenu() {
     using SaveScreenForMenuExterns::GetGameLanguage;
-    if (GetDisplayMode() != 0)
+    if (GetDisplayMode() != MG_DISPLAY_2D)
         Disable3dEngines();
 
     mSavedScreenSwap = GX_GetDispSelect();
@@ -1973,9 +1991,9 @@ void dScMgBase_c::SaveScreenForMenu() {
     Message::OpenMessage(mSceneKind);
 
     gMainScreenLayers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
 
-    if (GetDisplayMode() != 2) {
+    if (GetDisplayMode() != MG_DISPLAY_D3D) {
         int *vram = (int *)((u8 *)G2S_GetOBJCharPtr() + 0x6000);
         MI_CpuCopy32(vram, mSavedSubObjChars, 0x2000);
         int idx = GetGameLanguage();
@@ -2178,7 +2196,7 @@ void Hud_RenderSprite(OamAttr *attr, int x, int y, int palette, int priority) {
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
                 return;
             OAM::Render(0, attr, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
@@ -2203,7 +2221,7 @@ extern "C" int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4
     if (scene == 0)
         return 0;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
                 return 0;
             return OAM::Render(0, (::OamAttr *)a0, a1, a2, a3, a4, a5, a6);
@@ -2221,7 +2239,7 @@ void Mg_RenderSubSpritePalMtx(void *attr, int x, int y, int palette, int priorit
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
                 return;
             OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
@@ -2240,7 +2258,7 @@ void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *m) {
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 0)
                 return;
             OAM::Render(false, a, b, c, -1, -1, m);
@@ -2261,7 +2279,7 @@ extern "C" void RenderOamMainScreen(OamAttr *oam, int x, int y, int palette, int
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
                 return;
             OAM::Render(0, oam, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
@@ -2282,7 +2300,7 @@ extern "C" int Mg_RenderMainSpriteScaled(OamAttr *a0, int a1, int a2, int a3, in
     if (scene == 0)
         return 0;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
                 return 0;
             return OAM::Render(0, a0, a1, a2, a3, a4, a5, a6);
@@ -2301,7 +2319,7 @@ void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int priori
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
                 return;
             OAM::Render(0, (OamAttr *)attr, x, y, palette, priority, mtx);
@@ -2319,7 +2337,7 @@ extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0)
         return;
-    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == 2) {
+    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == MG_DISPLAY_D3D) {
         if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen != 1)
             return;
         OAM::Render(false, attr, x, y, -1, -1, mtx);
@@ -2338,7 +2356,7 @@ void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4) {
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
                 OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, a4, 0x1000, 0x1000, 0,
                             -1);
@@ -2366,7 +2384,7 @@ extern "C" int Mg_RenderSpriteBothScaled(OamAttr *a0, int a1, int a2, int a3, in
     dScMgBase_c *scene = gMgScene;
     if (scene == 0)
         return 0;
-    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == 2) {
+    if (scene->mMenuOpen == 0 && scene->GetDisplayMode() == MG_DISPLAY_D3D) {
         if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
             int hp = sMgTopScreenYOffset;
             if (a2 >= -0x100 - hp && a2 < -hp) {
@@ -2397,7 +2415,7 @@ void RenderOamBothScreens(void *attr, int x, int y, int palette, int priority, M
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
                 OAM::Render(false, (OamAttr *)attr, x, y + 192 + sMgTopScreenYOffset, palette,
                             priority, mtx);
@@ -2420,7 +2438,7 @@ void Mg_RenderSpriteBothPalMtx(OamAttr *a0, int a1, int a2, int a3, Matrix2x2 *a
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
                 OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, a3, -1, a4);
                 return;
@@ -2442,7 +2460,7 @@ void Mg_RenderSpriteBothMtx(OamAttr *a0, int a1, int a2, Matrix2x2 *a3) {
     if (scene == 0)
         return;
     if (scene->mMenuOpen == 0) {
-        if (scene->GetDisplayMode() == 2) {
+        if (scene->GetDisplayMode() == MG_DISPLAY_D3D) {
             if (((dScMgD3DBase_c *)gMgScene)->mDrawSubScreen == 1) {
                 OAM::Render(0, a0, a1, a2 + 192 + sMgTopScreenYOffset, -1, -1, a3);
                 return;
@@ -2484,7 +2502,7 @@ void Mg_SetTopScreenYOffset(int v) {
  * caller has to be able to tell the three apart. */
 int dScMgBase_c::GetDisplayMode()
 {
-    return 0;
+    return MG_DISPLAY_2D;
 }
 
 void dScMgBase_c::OnPendingDestroy()
@@ -2628,7 +2646,7 @@ void dScMgBase_c::AfterCleanupResources(u32 vfSuccess)
             Mg_CommitRecords();
         gGraphCallback = 0;
         sMgGraphCallback.mScene = 0;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (sMgWorkBuffer != 0) {
             ::operator delete[](sMgWorkBuffer);
             sMgWorkBuffer = 0;
@@ -2660,7 +2678,7 @@ void Mg_ResetBannerLayout(void);
 bool dScMgBase_c::BeforeInitResources()
 {
     if (dScene_c::BeforeInitResources() == 0) return 0;
-    if (GetDisplayMode() == 0)
+    if (GetDisplayMode() == MG_DISPLAY_2D)
         Disable3dEngines();
     else
         Enable3dEngines();
@@ -2668,7 +2686,7 @@ bool dScMgBase_c::BeforeInitResources()
     if (sMgWorkBuffer == 0)
         sMgWorkBuffer = ::operator new[](0x4000);
     if (gMgScene != 0)
-        gMgScene->unk_0b0 = 0;
+        gMgScene->mUnusedHudWord = 0;
     mHudScore = 0;
     mBestHudScore = 0;
     mNewRecord = 0;
@@ -2721,12 +2739,12 @@ void FreeGfxSlotsById(int arg)
   int i;
   MgBanner *p;
   i = arg;
-  if (i == 0x1d)
+  if (i == MG_BANNER_NONE)
   {
     p = gMgBanners;
     for (i = 0; i < 3; i++)
     {
-        if (p->mFileIndex != 0x1d) {
+        if (p->mFileIndex != MG_BANNER_NONE) {
             Banner_Free(p);
         }
       p++;
@@ -2844,7 +2862,7 @@ void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6) {
 namespace Mg_ResetOverlaysExterns {
 extern "C" {
 void Mg_ResetOverlays(void) {
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     int i = 0;
     do {
         sMgFxPool[i].mTimer = 0;
@@ -2951,7 +2969,7 @@ void dScMgBase_c::DrawTally(int sb) {
             mTallyAnimTimer = 0;
             mTallyShown = sb;
         } else if (mTallyAnimTimer > 0) {
-            if (GetDisplayMode() == 2) {
+            if (GetDisplayMode() == MG_DISPLAY_D3D) {
                 mTallyAnimTimer += 2;
             } else {
                 mTallyAnimTimer += 1;
@@ -3010,7 +3028,7 @@ void dScMgBase_c::DrawTally(int sb) {
                 i += 1;
             } while (i < 5);
         }
-        if (GetDisplayMode() == 2) {
+        if (GetDisplayMode() == MG_DISPLAY_D3D) {
             int b = mTimeLimit;
             int c = mTallyAnimTimer;
             if (c == b || c == b + 1) {
@@ -3059,7 +3077,7 @@ void dScMgBase_c::DrawTally(int sb) {
                     i += 1;
                 } while (i < 5);
             }
-            if (GetDisplayMode() == 2) {
+            if (GetDisplayMode() == MG_DISPLAY_D3D) {
                 int b = mTimeLimit;
                 int c = mTallyAnimTimer;
                 if (c == b || c == b + 1) {
@@ -3314,8 +3332,8 @@ void dScMgBase_c::SubCredits(int val) {
     credits -= val;
     if (credits < 0)
         credits = 0;
-    else if (credits > 9999)
-        credits = 9999;
+    else if (credits > MG_COUNTER_MAX)
+        credits = MG_COUNTER_MAX;
     mCredits = credits;
 }
 
@@ -3324,8 +3342,8 @@ void dScMgBase_c::AddCredits(s32 delta) {
     s32 credits = mCredits + delta;
     if (credits < 0)
         credits = 0;
-    else if (credits > 9999)
-        credits = 9999;
+    else if (credits > MG_COUNTER_MAX)
+        credits = MG_COUNTER_MAX;
     mCredits = credits;
 }
 
@@ -3562,7 +3580,7 @@ void Mg_DrawNumberRotated(int x, int y, int value, int a3, int a4, int scale, u1
     int idx;
     int te, hu, th;
 
-    if (value >= 9999) value = 9999;
+    if (value >= MG_COUNTER_MAX) value = MG_COUNTER_MAX;
     te = hu = th = 0;
     while (value >= 1000) { value -= 1000; th++; }
     while (value >= 100) { value -= 100; hu++; }
@@ -3736,16 +3754,16 @@ void dScMgBase_c::InitEngines() {
     DecompressLZ16(p, (u8 *)G2_GetOBJCharPtr() + 0x4000);
     DecompressLZ16(p, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
     Ov004_Deallocate(p);
-    p = Ov004_LoadFile(0xc3);
+    p = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
     DC_FlushRange(p, 0x100u);
     GX_LoadOBJPltt(p, 0x100u, 0x100u);
     GXS_LoadOBJPltt(p, 0x100u, 0x100u);
     Ov004_Deallocate(p);
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     sMgGraphCallback.mScene = this;
     gGraphCallback = &sMgGraphCallback;
     Mg_ResetOverlays();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     gFrameStep = 1;
 }
 
@@ -3779,7 +3797,7 @@ void dScMgBase_c::InitMainScreenBg() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
     LoadCompressedFileAt(sMgPauseBgNcgByLanguage[f], (void *)G2_GetBG1CharPtr());
-    LoadCompressedFileAt(0x67, G2_GetBG1ScrPtr());
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_PAUSE_NSC_BIN, G2_GetBG1ScrPtr());
 }
 
 namespace InitSubScreenBgExterns {
@@ -3808,10 +3826,10 @@ void dScMgBase_c::InitSubScreenBg() {
     G2S_BG1Mosaic(false);
     G2S_SetBG1Priority(0);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
     LoadCompressedFileAt(sMgOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
-    LoadCompressedFileAt(0x5b, G2S_GetBG1ScrPtr());
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
 }
 
 namespace Mg_ResetBgOffsetsExterns {
@@ -3885,7 +3903,7 @@ inline u32 dScMgBase_c::GetParam1() const {
     return param1;
 }
 
-dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), unk_0c2(1) {
+dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
     using dScMgBase_cExterns::sMgSceneKindByGame;
     mMenuOpen = 0;
     mMenuScreenSaved = 0;
@@ -3900,8 +3918,8 @@ dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), unk_0c2(1) {
     mTallyShown = 0;
     mTallyAnimTimer = 0;
 
-    if (actorID == 0x16e || actorID == 0x185 ||
-        actorID == 0x16d || actorID == 0x182)
+    if (actorID == MG_PROFILE_LUIGI || actorID == MG_PROFILE_3DESP ||
+        actorID == MG_PROFILE_SLOT3 || actorID == MG_PROFILE_HANACHAN)
         mTimeLimit = 0x3c;
     else
         mTimeLimit = 0x78;

@@ -22,6 +22,9 @@ enum daBDonketu_c_AssetId {
 #include "SharedFilePtr.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_DONKETU 215
+
 /* The Big Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sBDonketuFileTable;
 
@@ -54,7 +57,7 @@ int daBDonketu_c::InitResources() {
 
         {
             int tz = mPos.z;
-            int ty = mPos.y + 0x32000;
+            int ty = mPos.y + FX32_CONST(50);
             int tx = mPos.x;
             probe.x = tx;
             probe.y = ty;
@@ -77,7 +80,7 @@ int daBDonketu_c::InitResources() {
             spawnPos.x = mPos.x + FX_SinIdx(idx) * 500 - 0x64000;
             spawnPos.z = mPos.z - FX_CosIdx(idx) * 500;
 
-            spawned = dActor_c::Spawn(0xd7, -1, spawnPos, (Vector3_16 *)0, mAreaId, -1);
+            spawned = dActor_c::Spawn(ACTOR_DONKETU, -1, spawnPos, (Vector3_16 *)0, mAreaId, -1);
             if (spawned != 0) {
                 ((daDonketu_c *)spawned)->mBigBullyID = uniqueID;
             } else {
@@ -145,7 +148,7 @@ void daBDonketu_c::UpdateDeathState() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x64000;
+    pos.y += FX32_CONST(100);
     UntrackAndSpawnStar(mTrackStarID, (mStarID | 0x40) & 0xff, pos, 4);
 }
 
@@ -158,7 +161,7 @@ void daBDonketu_c::UpdateRunState() {
         if (mStateTimer == 9)
             mStateTimer = 0;
     } else {
-        mHorzSpeed = 0x14000;
+        mHorzSpeed = FX32_CONST(20);
         if (mStateTimer > 0x23)
             mStateTimer = 0;
     }

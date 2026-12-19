@@ -100,6 +100,10 @@
 #include "math/CalcLib.h"
 #include "math/Approach.h"
 #include "math/MtxStack.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -196,8 +200,8 @@ int daOts_c::InitResourcesCommon()
         return 0;
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, 0, kAnimSpeedNormal, 0);
-    mdCcAc_c.Init(this, mFileTable->cylinderRadius, mFileTable->cylinderHeight, 0x200000,
+    mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP, kAnimSpeedNormal, 0);
+    mdCcAc_c.Init(this, mFileTable->cylinderRadius, mFileTable->cylinderHeight, DCC_ENEMY,
                   kHitAttackMask | kHitEgg);
     {
         if (IsActorID(this, kChillBullyActorId)) {
@@ -210,8 +214,8 @@ int daOts_c::InitResourcesCommon()
     tail().mPosBeforeMove.x = mPos.x;
     tail().mPosBeforeMove.y = mPos.y;
     tail().mPosBeforeMove.z = mPos.z;
-    mVertAccel = -0x4000;
-    mTerminalVelocity = -0x32000;
+    mVertAccel = -FX32_CONST(4);
+    mTerminalVelocity = -FX32_CONST(50);
     tail().mHorzDecel = mFileTable->horzDecel;
     tail().mModelYOffset = mFileTable->modelYOffset;
     mStateTimer = 0;
@@ -259,7 +263,7 @@ int daOts_c::BehaviorCommon()
         mHorzSpeed = kWalkSpeed;
         if (ReturnHomeIfSafe() != 0) {
             tail().mState = STATE_CHASE;
-            mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, 0,
+            mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP,
                               kAnimSpeedDouble, 0);
         }
         Step();
@@ -412,11 +416,11 @@ void daOts_c::CheckMarioCollision() {
     hitFlags = this->mdCcAc_c.hitFlags;
     if ((hitFlags & kHitAttackMask) || hitPlayer->mIsMetal != 0) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
-        if (hitPlayer->param1 == 2)
+        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
             this->mHorzSpeed = kHitSpeedHeavy;
         else
             this->mHorzSpeed = kHitSpeedLight;
-        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, 0,
+        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
         SpawnHitParticles((char *)hitPlayer);
         tail().mState = STATE_KNOCKED_BACK;
@@ -428,7 +432,7 @@ void daOts_c::CheckMarioCollision() {
     if (hitFlags & kHitEgg) {
         this->mPrevAngle.y = hitPlayer->mPrevAngle.y;
         this->mHorzSpeed = kHitSpeedLight;
-        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, 0,
+        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
         SpawnHitParticles((char *)hitPlayer);
         tail().mState = STATE_KNOCKED_BACK;
@@ -452,7 +456,7 @@ void daOts_c::CheckMarioCollision() {
     if (hitFlags & kHitBit40000) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
         this->mHorzSpeed = kHitSpeedBit40000;
-        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, 0,
+        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
         SpawnHitParticles((char *)hitPlayer);
         tail().mState = STATE_KNOCKED_BACK;
@@ -463,11 +467,11 @@ void daOts_c::CheckMarioCollision() {
 
     if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer) != 0) {
         this->mPrevAngle.y = hitPlayer->mAngle.y;
-        if (hitPlayer->param1 == 2)
+        if (hitPlayer->param1 == PLAYER_CHAR_WARIO)
             this->mHorzSpeed = kHitSpeedHeavy;
         else
             this->mHorzSpeed = kHitSpeedLight;
-        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, 0,
+        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimHit]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
         SpawnHitParticles((char *)hitPlayer);
         tail().mState = STATE_KNOCKED_BACK;
@@ -480,7 +484,7 @@ void daOts_c::CheckMarioCollision() {
         hitPlayer->mHorzSpeed = -this->mHorzSpeed;
         this->mPrevAngle.y = (s16)(this->mAngle.y + 0x8000);
         this->mHorzSpeed = kHitSpeedLight;
-        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, 0,
+        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
         this->PlayShellHitSound();
         SpawnHitParticles((char *)hitPlayer);
@@ -502,7 +506,7 @@ void daOts_c::CheckMarioCollision() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        if (hitPlayer->Hurt(v, 0, 0x14000, 1, 0, 1) != 0) {
+        if (hitPlayer->Hurt(v, 0, FX32_CONST(20), 1, 0, 1) != 0) {
             SpawnHitParticles((char *)hitPlayer);
         }
     }
@@ -514,7 +518,7 @@ void daOts_c::CheckMarioCollision() {
         else
             this->mHorzSpeed = kHurtRecoilSpeedBigBully;
     }
-    this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, 0, kAnimSpeedNormal,
+    this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP, kAnimSpeedNormal,
                             0);
     this->PlayShellHitSound();
 }
@@ -556,22 +560,22 @@ int daOts_c::ReturnHomeIfSafe() {
 void daOts_c::Step() {
     this->UpdatePos(0);
 
-    if (this->IsGoingOffCliff(this->mWithMeshClsn, mFileTable->cliffDown, 0x2888, 0, 1, 0x32000) !=
+    if (this->IsGoingOffCliff(this->mWithMeshClsn, mFileTable->cliffDown, 0x2888, 0, 1, FX32_CONST(50)) !=
             0 &&
         tail().mState != STATE_KNOCKED_BACK && tail().mState != STATE_LEDGE_TURN) {
         this->mPos.x = tail().mPosBeforeMove.x;
         this->mPos.z = tail().mPosBeforeMove.z;
         tail().mState = STATE_LEDGE_TURN;
-        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimLedgeTurn]->filePtr, 0,
+        this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimLedgeTurn]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
     }
 
     this->UpdateWMClsn(this->mWithMeshClsn, 0);
 
     if (this->mWithMeshClsn.IsOnGround() != 0 && IsTooFarAwayFromPlayer(kFarFromPlayer) != 0) {
-        this->mFlags |= 1;
+        this->mFlags |= MFLAG_CLIP_BEHAVIOR;
     } else {
-        this->mFlags &= ~1;
+        this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     }
 
     this->PlayStepSound();
@@ -597,7 +601,7 @@ void daOts_c::ActChaseMario() {
     if (IsPlayerInRange(tail().mHomePos.x, this->mPos.y, tail().mHomePos.z, kKeepChaseRange))
         return;
     tail().mState = STATE_RETURN_HOME;
-    mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, 0, kAnimSpeedNormal, 0);
+    mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP, kAnimSpeedNormal, 0);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -630,7 +634,7 @@ void daOts_c::ActKnockback() {
         this->mPrevAngle.y = this->mAngle.y;
         {
             BCA_File *anim = (BCA_File *)mFileTable->files[kAnimWalk]->filePtr;
-            this->mAnmModel.SetAnim(anim, 0, kAnimSpeedDouble, 0);
+            this->mAnmModel.SetAnim(anim, ANIM_LOOP, kAnimSpeedDouble, 0);
         }
         return;
     }
@@ -659,7 +663,7 @@ void daOts_c::ActBackUp() {
     mPrevAngle.y = mAngle.y;
     tail().mState = STATE_RETURN_HOME;
     BCA_File *f = (BCA_File *)mFileTable->files[kAnimWalk]->filePtr;
-    mAnmModel.SetAnim(f, 0, kAnimSpeedNormal, 0);
+    mAnmModel.SetAnim(f, ANIM_LOOP, kAnimSpeedNormal, 0);
     return;
 }
 
@@ -729,20 +733,20 @@ void daOts_c::CheckFloorDeath() {
     rg.SetObjAndPos(v, this);
     if (rg.DetectClsn() != 0) {
         tail().mFloorY = rg.clsnY;
-        if (this->mPos.y <= rg.clsnY + 0x14000) {
+        if (this->mPos.y <= rg.clsnY + FX32_CONST(20)) {
             int r = rg.surface.clps.GetSurfaceType();
             if (r == 4 || r == 5 || r == 0x13) {
                 tail().mState = STATE_REMOVE;
             } else if (r == 1) {
                 tail().mState = STATE_DYING;
-                this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimDeath]->filePtr, 0,
+                this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimDeath]->filePtr, ANIM_LOOP,
                                         kAnimSpeedNormal, 0);
-                this->mFlags &= ~1u;
+                this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
                 this->PlayDeathSound();
                 tail().mHomePos.x = this->mPos.x;
                 tail().mHomePos.y = this->mPos.y;
                 tail().mHomePos.z = this->mPos.z;
-                tail().mHomePos.y = rg.clsnY + 0x5000;
+                tail().mHomePos.y = rg.clsnY + FX32_CONST(5);
             }
         }
     }
@@ -759,7 +763,7 @@ int daOts_c::UpdateDeathSink() {
         this->MarkForDestruction();
         return 1;
     }
-    this->mPos.y = this->mPos.y - 0x5000;
+    this->mPos.y = this->mPos.y - FX32_CONST(5);
     this->mParticle0 =
         Particle::System::New(this->mParticle0, mFileTable->particleId, tail().mHomePos.x,
                               tail().mHomePos.y, tail().mHomePos.z, 0, 0);
@@ -859,7 +863,7 @@ void daOts_c::SpawnHitParticles(char *a1) {
 int daOts_c::OnAimedAtWithEgg()
 {
     BullyResourceConfig *config = mFileTable;
-    fx32 aimHeight = 0x14000;
+    fx32 aimHeight = FX32_CONST(20);
     if (config != 0)
         aimHeight = config->eggAimHeight;
 

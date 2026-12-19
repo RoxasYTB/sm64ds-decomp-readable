@@ -25,6 +25,7 @@ enum d_a_obj_ki_fune_AssetId {
 #include "Sound.h"
 #include "dBgW.h"
 #include "nitro/fx/fx_trig.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_ki_fune_ActorId {
@@ -78,7 +79,7 @@ int daObjKi_Fune_c::InitResources() {
     }
     mMeshCollider.Enable(this);
     mSoundHandle = 0;
-    unk_328 = 0;
+    mUnusedTimer = 0;
     if (gCurrentStarId > 1 && IsStarCollected(SublevelToLevel(8), 1) != 0) {
         if (mModelIndex != 0)
             return 0;
@@ -92,12 +93,12 @@ int daObjKi_Fune_c::Behavior() {
     if (mMeshCollider.IsEnabled() == 0) {
         mMeshCollider.Enable(this);
     }
-    mMeshCollider.SetClipRadius(0x2000000);
+    mMeshCollider.SetClipRadius(FX32_CONST(8192));
     if (mModelIndex == 0) {
         mBobAngle += 0xda;
         mAngle.x = (s16)((FX_SinIdx((u16)mBobAngle >> 4) << 10) >> 12);
-        if (DistToCPlayer() < 0xbb8000) {
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8b, mCamSpacePos, 0);
+        if (DistToCPlayer() < FX32_CONST(3000)) {
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRIDGESLOPE, mCamSpacePos, 0);
         }
         UpdateModelMatrix();
         UpdateClsnPosAndRot();

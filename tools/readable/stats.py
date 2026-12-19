@@ -28,9 +28,15 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                declarations inside a struct/class/union body (not methods).
   lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any
                non-comment text; asm-block lines counted apart), comment-only, blank.
-  constants    numeric literals other than 0 and 1 inside function bodies,
-               outside asm blocks ("magic numbers"); named constants are numeric
-               #defines, enumerators and file-scope const/constexpr scalars.
+  constants    numeric literals inside function bodies, outside asm blocks
+               ("magic numbers"), except the trivial ones, counted apart in
+               trivial_literals_in_function_bodies: 0, 1 and -1; a shift count
+               (x >> 12); a power-of-two factor, divisor or modulus (x * 2,
+               n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);
+               the number inside a unit macro, a tuning value written in its unit
+               (FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800). Named
+               constants are numeric #defines, enumerators and file-scope
+               const/constexpr scalars.
   addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit
                hex literals that point into RAM, TCM, the shared area, I/O or VRAM,
                and address-like numbers in comments (8 hex digits in main RAM or
@@ -266,12 +272,40 @@ def enumerators(body):
 # ---------------------------------------------------------------- placeholders
 
 P_FUNC = re.compile(r"func_|FUN_|^sub_[0-9a-fA-F]{6,8}$")  # sub_bg, sub_entry_address: names, not addresses
-P_DATA = re.compile(r"(?:^|_)data_[0-9a-fA-F]|(?:^|_)data_ov\d|DAT_|^bss_[0-9a-f]")
+# An address name holds the address itself: data_0209a3c4, data_ov002_020c1e44. A
+# word that merely starts with hex letters (NitroSDK's data_buf, data_bmp) is a name.
+P_DATA = re.compile(r"(?:^|_)data_[0-9a-fA-F]{6,8}(?![0-9a-zA-Z])|(?:^|_)data_ov\d|DAT_|^bss_[0-9a-f]{6,8}(?![0-9a-zA-Z])")
 P_MEMBER = re.compile(r"^(?:m_?)?[uU]nk_?[0-9a-fA-F]*$|^field_?[0-9a-fA-Fx]+$|^_0x[0-9a-fA-F]+$|^m?[uU]nk[0-9A-F_]+\w*$")
 P_LOCAL = re.compile(r"^(?:param_?\d+|arg_?\d+|var_?\w*\d+|local_\w+|temp_\w+|sp[0-9A-Fa-f]{1,3}|[ipubcsf]Var\d+|r\d{1,2})$")
 P_ADDR = re.compile(r"(?:^|_|[a-z])(?:0x)?[0-9a-fA-F]{7,8}(?:$|_|[A-Z]|v$|[EPRKNI]\d)")
 P_TYPE = re.compile(r"^(?:Unk|unk|Struct_|struct_|Ov\d{3}Unk|UnkStruct)\w*|_[0-9a-fA-F]{7,8}$|^Ov\d{3}_?Unk")
 P_PAD = re.compile(r"(?i)^_?pad\w*$")
+
+
+# Literals in a function body that are not magic numbers (constants, section of the
+# docstring): -1, a shift count, a power-of-two factor or divisor, a vector/matrix
+# component index, and the value inside a unit macro (FX32_CONST(2.5) is 2.5 units).
+P_SHIFT = re.compile(r"(?:<<|>>)=?\s*\(?\s*$")
+P_FACTOR = re.compile(r"(?<![*/%])(?:[*/%])=?\s*$")
+P_INDEX = re.compile(r"\[\s*$")
+P_UNIT = re.compile(r"\bFX(?:32|16)_CONST\(\s*-?\s*$")
+P_NEG = re.compile(r"(?:^|[=(,?:+*/&|<>!~\[{]|\breturn|\bcase)\s*-\s*$")
+
+
+def trivial_kind(body, m, v):
+    pre = body[max(0, m.start() - 24):m.start()]
+    post = body[m.end():m.end() + 2]
+    if P_UNIT.search(pre):
+        return "unit_macro_argument"
+    if v == 1 and P_NEG.search(pre):
+        return "minus_one"
+    if P_SHIFT.search(pre):
+        return "shift_count"
+    if isinstance(v, int) and v > 1 and v & (v - 1) == 0 and P_FACTOR.search(pre):
+        return "power_of_two_factor"
+    if isinstance(v, int) and v <= 3 and P_INDEX.search(pre) and post.lstrip().startswith("]"):
+        return "component_index"
+    return None
 
 
 def addr_ident(name):
@@ -295,6 +329,7 @@ def tree_stats(rev):
     enum_defs = enumerator_n = define_n = const_n = 0
     magic = 0
     magic_by_value = collections.Counter()
+    trivial = collections.Counter()
     func_bodies = 0
     addr = collections.Counter()
     addr_comments = 0
@@ -373,6 +408,10 @@ def tree_stats(rev):
                     continue
                 if v in (0, 1):
                     continue
+                kind = trivial_kind(body, m, v)
+                if kind:
+                    trivial[kind] += 1
+                    continue
                 magic += 1
                 magic_by_value[s.lower()] += 1
         # srcaddr's rules
@@ -381,11 +420,9 @@ def tree_stats(rev):
             addr_comments += len(srcaddr.comment_addresses(com))
             for line in code.split("\n"):
                 for m in srcaddr.HEX.finditer(line):
-                    cls = srcaddr.classify(int(m[1], 16))
+                    cls = srcaddr.site_class(path, line, m)
                     if cls == "other":
                         continue
-                    if path.startswith(srcaddr.DEF_DIRS) and line.lstrip().startswith("#define"):
-                        cls = "defs"
                     addr[cls] += 1
     return {
         "lines": dict(lines),
@@ -409,6 +446,7 @@ def tree_stats(rev):
         "constants": {
             "function_bodies": func_bodies,
             "magic_literals_in_function_bodies": magic,
+            "trivial_literals_in_function_bodies": dict(trivial),
             "named_defines": define_n,
             "enumerators": enumerator_n,
             "const_scalars": const_n,
@@ -789,7 +827,7 @@ def readme_block(st):
         ("Unknown members (`unk_...`)", b["types"]["members_placeholder"], h["types"]["members_placeholder"]),
         ("Enums", b["types"]["enum_definitions"], h["types"]["enum_definitions"]),
         ("Named constants (numeric `#define`s, enumerators, `const`s)", b["constants"]["named_constants_total"], h["constants"]["named_constants_total"]),
-        ("Magic numbers in function bodies (literals other than 0 and 1)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
+        ("Magic numbers in function bodies (literals other than 0, 1, -1, shift counts, power-of-two factors, component indices and unit values)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
         ("Address literals in the code (RAM, TCM, I/O, VRAM)", b["addresses"]["source_literals_total_excluding_defs"], h["addresses"]["source_literals_total_excluding_defs"]),
         ("Address-like numbers in comments", b["addresses"]["address_comments"], h["addresses"]["address_comments"]),
         ("Absolute pins in the mod link's linker script", sf["pins_before"], sf["pins_after"]),

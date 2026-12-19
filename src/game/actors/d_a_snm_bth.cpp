@@ -27,6 +27,13 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "Sound.h"
+#include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_PENGUIN_DEFENDER 258
+#define ACTOR_OBJ_MARIO_CAP 269
 
 /* This scene owns the position used by the breath effect. */
 extern Vector3 sSnowmanBreathOrigin;
@@ -42,7 +49,7 @@ extern ModelFile gWarioCapModelFile;
 /* Actor ID 0xbf is PLAYER. int-returning, so the ROM materializes the 0/1
  * before testing it; a direct `!=` does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 daSnmBth_c::~daSnmBth_c()
@@ -97,25 +104,25 @@ void SnowmanBreathParticle::HitPlayer()
     {
         s32 posX = mPos.x;
         s32 posZ = mPos.z;
-        s32 posY = mPos.y + 0x96000;
+        s32 posY = mPos.y + FX32_CONST(150);
         spawnPos.x = posX;
         spawnPos.y = posY;
         spawnPos.z = posZ;
     }
     dActor_c *cap = dActor_c::Spawn(
-        0x10d, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
+        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | 3, spawnPos, &rotation, 0, -1);
     if (cap == 0)
         return;
     cap->mSpeed.x = 0;
-    cap->mSpeed.y = 0x14000;
+    cap->mSpeed.y = FX32_CONST(20);
     cap->mSpeed.z = 0;
-    cap->mHorzSpeed = 0x1c000;
+    cap->mHorzSpeed = FX32_CONST(28);
 }
 
 void SnowmanBreathParticle::CheckSnowman()
 {
-    dActor_c *snowman = dActor_c::FindWithActorID(0x102, 0);
-    s32 threshold = mCollider.radius + 0x12b000;
+    dActor_c *snowman = dActor_c::FindWithActorID(ACTOR_PENGUIN_DEFENDER, 0);
+    s32 threshold = mCollider.radius + FX32_CONST(299);
     s32 distance = Vec3_Dist(&mPos, &snowman->mPos);
     if (distance >= threshold)
         return;
@@ -127,7 +134,7 @@ void SnowmanBreathParticle::UpdatePosition()
 {
     Matrix4x3_FromRotationY(&gScratchMtx, mAngleY);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngleX);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0, 0x50000);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0, FX32_CONST(80));
     Vector3 offset;
     offset.x = gScratchMtx.t.x;
     offset.y = gScratchMtx.t.y;
@@ -178,7 +185,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
     mPos = sSnowmanBreathOrigin;
-    mCollider.Init(mPos, 0x32000, 0x28000, 0x800002, 0x800000);
+    mCollider.Init(mPos, FX32_CONST(50), FX32_CONST(40), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_PLAYER_INTERACT);
     mTimer = 0;
 }
 
@@ -195,8 +202,8 @@ int daSnmBth_c::IsPlayerInRange()
     MTX_MultVec43(&playerPos, &gScratchMtx, &localPos);
     Vec3_LslInPlace(&localPos, 3);
 
-    if (localPos.x >= -0xe1000 && localPos.x <= 0xe1000 && localPos.y >= -0x5000 &&
-        localPos.y <= 0x300000 && localPos.z >= -0x430000 && localPos.z <= 0x430000)
+    if (localPos.x >= -FX32_CONST(225) && localPos.x <= FX32_CONST(225) && localPos.y >= -FX32_CONST(5) &&
+        localPos.y <= FX32_CONST(768) && localPos.z >= -FX32_CONST(1072) && localPos.z <= FX32_CONST(1072))
         return 1;
     return 0;
 }
@@ -262,14 +269,14 @@ int daSnmBth_c::Behavior()
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
-            pos.y = pos.y + 0x12c000;
+            pos.y = pos.y + FX32_CONST(300);
             if (mTalkPlayer->ShowMessage(*this, 0xbb, &pos, 0, 0) == 0) {
                 break;
             }
             mTalkState++;
             break;
         case 2:
-            if (mTalkPlayer->GetTalkState() == -1) {
+            if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
                 mTalkPlayer->HasFinishedTalking();
                 mTalkDone = 1;
             }
@@ -288,7 +295,7 @@ int daSnmBth_c::Behavior()
                     *idx = *idx % 50;
                 } while (b == 0);
             }
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x184, mCamSpacePos, 0);
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_HYK_BREATH, mCamSpacePos, 0);
         }
     }
 
@@ -309,7 +316,7 @@ int daSnmBth_c::InitResources()
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mPos.x = 0x3fa770;
-    mPos.y = 0xcb2000;
+    mPos.y = FX32_CONST(3250);
     mPos.z = 0x46988e;
     mAngle.y = 0x5d30;
     Vector3 pos;

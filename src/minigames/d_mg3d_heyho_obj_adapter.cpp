@@ -28,6 +28,14 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "LevelRng.h"
+#include "sound_data.h"
+#include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
+#include "mg_profile_ids.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_MG_P_HEYHO_MINI_BMD 0x0217
+#define ASSET_MG_P_HEYHO_WAIT_BCA 0x0218
 
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
@@ -895,10 +903,10 @@ int Heyho::LoadResources() {
     if (mAnmModel.SetFile(m, 1, -1) == 0) {
         return 0;
     }
-    mAnmModel.SetAnim(a, 0, 0x800, 0);
+    mAnmModel.SetAnim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.ClearMaterialFlags(1);
     mAnmModel.SetMaterialFlags(2);
-    int b = gCurrentScene->actorID == 0x175;
+    int b = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (b != 0) {
         mAnmModel.SetDiffuseColor(0x7fff);
         mAnmModel.SetAmbientColor(0x7d40);
@@ -936,9 +944,9 @@ void Heyho::StartMotionFlyIn(const HeyhoPath *path) {
         VEC_Add(&mPos, &sHeyho_StartMotionFlyIn_Left256, &mPos);
     }
 
-    mScale.x = 0x1400;
-    mScale.y = 0x1400;
-    mScale.z = 0x1400;
+    mScale.x = FX32_CONST(1.25);
+    mScale.y = FX32_CONST(1.25);
+    mScale.z = FX32_CONST(1.25);
     mSize = mPath.baseSize;
     mLean = 0;
     mDelay = 8;
@@ -1003,7 +1011,7 @@ void Heyho::MotionFlyIn() {
     ApproachLinear2(mDelay, 0, 1);
     if (mDelay != 1)
         return;
-    D3D_PlaySeAtX(0x1c5, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
 }
 
 /* ---- Heyho::StartMotionRegroup ---- */
@@ -1027,9 +1035,9 @@ void Heyho::StartMotionRegroup(const HeyhoPath *path) {
     }
 
     mDelay = 8;
-    mScale.x = 0x1400;
-    mScale.y = 0x1400;
-    mScale.z = 0x1400;
+    mScale.x = FX32_CONST(1.25);
+    mScale.y = FX32_CONST(1.25);
+    mScale.z = FX32_CONST(1.25);
     mSize = mPath.baseSize;
     mLean = 0;
     mSeparated = 0;
@@ -1099,17 +1107,17 @@ void Heyho::MotionRegroup() {
                 break;
             }
 
-            D3D_PlaySeAtX(0x1c5, mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
         }
     }
 
     ApproachLinear2(mDelay, 0, 1);
 
     if (mDelay == 1) {
-        D3D_PlaySeAtX(0x1c5, mPos.x);
+        D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
     }
 
-    if (VEC_Mag(&mVel) < 0x1000) {
+    if (VEC_Mag(&mVel) < FX32_ONE) {
         CheckHitB();
     } else {
         CheckHitA();
@@ -1143,9 +1151,9 @@ void Heyho::React() {
         mWaypoint.z = locals[2].z;
     }
 
-    mScale.x = 0x1400;
-    mScale.y = 0x1400;
-    mScale.z = 0x1400;
+    mScale.x = FX32_CONST(1.25);
+    mScale.y = FX32_CONST(1.25);
+    mScale.z = FX32_CONST(1.25);
     mMotion = &Heyho::MotionLeave;
 }
 
@@ -1194,7 +1202,7 @@ void Heyho::MotionHover() {
 
 /* ---- Heyho::StartMotionPatrolBob ---- */
 void Heyho::StartMotionPatrolBob() {
-    mVel.x = 0x800;
+    mVel.x = FX32_CONST(0.5);
     mVel.y = 0;
     mVel.z = 0;
     mMotion = &Heyho::MotionPatrolBob;
@@ -1207,9 +1215,9 @@ void Heyho::MotionPatrolBob() {
     mVel.y = FX_SinIdx((u16)mPhase >> 4) >> 3;
     VEC_Add(&mPos, &mVel, &mPos);
     v = mVel.x;
-    if (v < 0 && mPos.x < -0x68000)
+    if (v < 0 && mPos.x < -FX32_CONST(104))
         mVel.x = -v;
-    else if (v > 0 && mPos.x > 0x68000)
+    else if (v > 0 && mPos.x > FX32_CONST(104))
         mVel.x = -v;
     w = mVel.x;
     if (w > 0)
@@ -1222,7 +1230,7 @@ void Heyho::MotionPatrolBob() {
 /* ---- Heyho::StartMotionBobVertical ---- */
 void Heyho::StartMotionBobVertical() {
     mVel.x = 0;
-    mVel.y = 0x800;
+    mVel.y = FX32_CONST(0.5);
     mVel.z = 0;
     mMotion = &Heyho::MotionBobVertical;
     mLean = 0;
@@ -1615,18 +1623,18 @@ void Heyho::StartMotionCircleUpper() {
 /* ---- Heyho::MotionCircleUpper ---- */
 void Heyho::MotionCircleUpper() {
     int vx = mVel.x;
-    if (vx < 0 && mPos.x < -0x68000) {
+    if (vx < 0 && mPos.x < -FX32_CONST(104)) {
         mVel.y = -vx;
         mVel.x = 0;
-    } else if (vx > 0 && mPos.x > 0x68000) {
+    } else if (vx > 0 && mPos.x > FX32_CONST(104)) {
         mVel.y = -vx;
         mVel.x = 0;
     }
     int vy = mVel.y;
-    if (vy < 0 && mPos.y < 0x20000) {
+    if (vy < 0 && mPos.y < FX32_CONST(32)) {
         mVel.x = vy;
         mVel.y = 0;
-    } else if (vy > 0 && mPos.y > 0xc0000) {
+    } else if (vy > 0 && mPos.y > FX32_CONST(192)) {
         mVel.x = vy;
         mVel.y = 0;
     }
@@ -1650,18 +1658,18 @@ void Heyho::StartMotionCircleLower() {
 /* ---- Heyho::MotionCircleLower ---- */
 void Heyho::MotionCircleLower() {
     int vx = mVel.x;
-    if (vx < 0 && mPos.x < -0x68000) {
+    if (vx < 0 && mPos.x < -FX32_CONST(104)) {
         mVel.y = vx;
         mVel.x = 0;
-    } else if (vx > 0 && mPos.x > 0x68000) {
+    } else if (vx > 0 && mPos.x > FX32_CONST(104)) {
         mVel.y = vx;
         mVel.x = 0;
     }
     int vy = mVel.y;
-    if (vy < 0 && mPos.y < -0xc8000) {
+    if (vy < 0 && mPos.y < -FX32_CONST(200)) {
         mVel.x = -vy;
         mVel.y = 0;
-    } else if (vy > 0 && mPos.y > -0x20000) {
+    } else if (vy > 0 && mPos.y > -FX32_CONST(32)) {
         mVel.x = -vy;
         mVel.y = 0;
     }
@@ -1757,7 +1765,7 @@ void Heyho::MotionChase() {
         if (best != 0) {
             Vec3_Sub(&dir, &mPos, &bp);
             if (NormalizeVec3IfNonZero(&dir) == 0) {
-                dir.x = 0x1000;
+                dir.x = FX32_ONE;
                 dir.y = 0;
                 dir.z = 0;
             }
@@ -1812,7 +1820,7 @@ void Heyho::MotionChase() {
 /* ---- Heyho::StartMotionHitSpin ---- */
 void Heyho::StartMotionHitSpin() {
     mPhase = 0;
-    D3D_PlaySeAtX(0x1c8, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_MUGYU, mPos.x);
     mMotion = &Heyho::MotionHitSpin;
 }
 
@@ -1828,7 +1836,7 @@ void Heyho::MotionHitSpin() {
         mScale.z = r0;
         return;
     }
-    D3D_PlaySeAtX(0x1c7, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_KIERU, mPos.x);
     Settle();
 }
 
@@ -1851,7 +1859,7 @@ void Heyho::Settle() {
         a->callbackScale = t;
 
     ApproachLinear(sHeyhoUnsettledCount, 0, 1);
-    ApproachLinear(sJumpComboCount, 9999, 1);
+    ApproachLinear(sJumpComboCount, MG_COUNTER_MAX, 1);
 
     if (sHeyhoScorePopups != 0) {
         if (mPos.y > 0) {
@@ -1916,15 +1924,15 @@ void Heyho::CheckHitB() {
         Vec3_Sub(&a, (const Vector3 *)JumpAdapter(i)->GetPos(), &mPos);
         a.y -= half;
         if (a.y < 0) {
-            if (a.y > -0x18000)
+            if (a.y > -FX32_CONST(24))
                 a.y = 0;
             else
-                a.y += 0x18000;
+                a.y += FX32_CONST(24);
         } else {
-            if (a.x > 0x2000)
-                a.x -= 0x2000;
-            else if (a.x < -0x2000)
-                a.x += 0x2000;
+            if (a.x > FX32_CONST(2))
+                a.x -= FX32_CONST(2);
+            else if (a.x < -FX32_CONST(2))
+                a.x += FX32_CONST(2);
             else
                 a.x = 0;
         }
@@ -1941,7 +1949,7 @@ void Heyho::CheckHitB() {
         }
 
         d.x = 0;
-        d.y = 0x1000;
+        d.y = FX32_ONE;
         d.z = 0;
         if (VEC_DotProduct(&d, &a) > 0) {
             JumpAdapter(i)->mCommand = 1;
@@ -1970,15 +1978,15 @@ void Heyho::CheckHitA() {
 
         disp.y -= thresh >> 1;
         if (disp.y < 0) {
-            if (disp.y > -0x18000)
+            if (disp.y > -FX32_CONST(24))
                 disp.y = 0;
             else
-                disp.y += 0x18000;
+                disp.y += FX32_CONST(24);
         } else {
-            if (disp.x > 0x2000)
-                disp.x -= 0x2000;
-            else if (disp.x < -0x2000)
-                disp.x += 0x2000;
+            if (disp.x > FX32_CONST(2))
+                disp.x -= FX32_CONST(2);
+            else if (disp.x < -FX32_CONST(2))
+                disp.x += FX32_CONST(2);
             else
                 disp.x = 0;
         }
@@ -1996,7 +2004,7 @@ void Heyho::CheckHitA() {
         }
 
         up.x = 0;
-        up.y = 0x1000;
+        up.y = FX32_ONE;
         up.z = 0;
         if (VEC_DotProduct(&up, &disp) <= 0)
             continue;
@@ -2095,7 +2103,7 @@ void Heyho_SeparateAll(void) {
                     pj = &oj->mPos;
                     Vec3_Sub(&v1, pi, pj);
                     Vec3_Sub(&v2, ai, &oj->mVel);
-                    if (VEC_Mag(&v1) >= 0x12000)
+                    if (VEC_Mag(&v1) >= FX32_CONST(18))
                         continue;
                     if (VEC_Mag(&v2) >= 0x100)
                         continue;
@@ -2165,5 +2173,5 @@ int sHeyhoTakenRows[3];
 char *sJumpAdapters[3];
 }
 
-ModelFile gMgPHeyhoMiniModelFile(0x217);
-AnimFile gMgPHeyhoWaitAnimFile(0x218);
+ModelFile gMgPHeyhoMiniModelFile(ASSET_MG_P_HEYHO_MINI_BMD);
+AnimFile gMgPHeyhoWaitAnimFile(ASSET_MG_P_HEYHO_WAIT_BCA);

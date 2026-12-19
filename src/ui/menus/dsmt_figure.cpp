@@ -63,6 +63,7 @@
 #include "Particle__System.h"
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
+#include "file_cache_ids.h"
 
 /* Vector3 declares a constructor and destructor under C++, which makes its
  * assignment copy word by word. The ROM copies these with C's ldm/stm block
@@ -212,7 +213,7 @@ void Ov007Figure::AimParticles() {
                 else if (mag >= 0x3e8)
                     t = 0x1000;
                 else
-                    t = FX_Div(mag - 0x1f4, 0x1f4);
+                    t = FX_Div(mag - 0x1f4, FX32_CONST(0.122));
                 frames -= t;
                 VEC_Fx16Normalize(&motion, &motion);
                 *(Vec3sWords *)&sys->direction = *(Vec3sWords *)&motion;
@@ -245,7 +246,7 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
      * before movne #1); every int spelling tried swaps the two. */
     fig->particleIndex = (int)((index == 0) ? (char *)0 : (char *)1);
 
-    file = FileCache_Get(3);
+    file = FileCache_Get(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
     gFigureStarAnimFiles[index][0] = FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
     gFigureStarAnimFiles[index][1] = FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? 0xe : 0xf);
 
@@ -267,9 +268,9 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
  * animation file, 0xe) and its model. It always releases 0xe, even when
  * Figure_Create loaded 0xf instead. */
 void Ov007Figure::DestroyFigure() {
-    FileCache_Release(3);
+    FileCache_Release(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
     FileCache_Release(gFigureStarAnimSlots[this->figureIndex][this->index]);
-    FileCache_Release(0xe);
+    FileCache_Release(FILE_CACHE_OPENING_STAR_BCA);
     if (this->model != 0) {
         Model_Destroy(this->model);
         this->model = 0;

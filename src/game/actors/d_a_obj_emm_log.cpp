@@ -46,7 +46,7 @@ s32 daObjEmmLog_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEmmLogResources.collision), mClsnMat, 0x1000,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEmmLogResources.collision), mClsnMat, FX32_ONE,
                           mAngle.y, *sEmmLogResources.clps);
 
     mBasePosY = mPos.y;
@@ -61,7 +61,7 @@ s32 daObjEmmLog_c::InitResources() {
 }
 
 s32 daObjEmmLog_c::Behavior() {
-    mMeshCollider.SetClipRadius(0x600000);
+    mMeshCollider.SetClipRadius(FX32_CONST(1536));
 
     int s = FX_SinIdx((u16)mBobPhase >> 4);
     int m = FX_MUL(mBobAmplitude, s);
@@ -71,7 +71,7 @@ s32 daObjEmmLog_c::Behavior() {
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    IsClsnInRange(0x600000, 0);
+    IsClsnInRange(FX32_CONST(1536), 0);
     return 1;
 }
 

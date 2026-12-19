@@ -62,6 +62,29 @@ enum dScMgSnowball_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+
+/* Behavior's state (mState): count-in, rolling, goal reached, goal end delay, melting, over */
+#define SNOWBALL_COUNT_IN 0
+#define SNOWBALL_ROLLING  1
+#define SNOWBALL_GOAL     2
+#define SNOWBALL_GOAL_END 3
+#define SNOWBALL_MELT     4
+#define SNOWBALL_OVER     5
+
+/* mBits[].driftState: indices into sSnowballBitAStateTable and sSnowballBitBStateTable,
+   which have the same four rows. */
+#define BIT_DRIFT_PAUSE 0
+#define BIT_DRIFT_RIGHT 1
+#define BIT_DRIFT_LEFT  2
+#define BIT_DRIFT_STOP  3
+
+
+/* Indices into sSnowballBitStateTable, named after the state each row runs. */
+#define BIT_FALL_START     0
+#define BIT_FALL_SPEED_UP  1
+#define BIT_FALL_SLOW_DOWN 2
+
 
 /* Declarations the recovered sources need that no project header supplies.
  * Each one was checked against include/*.h first; these are the residue. */
@@ -158,7 +181,7 @@ void dScMgSnowball_c::SnowSpray_UpdateAll() {
                     return;
                 }
             }
-            mSprays[i].vel.z -= 0x200;
+            mSprays[i].vel.z -= FX32_CONST(0.125);
             VEC_Add(&mSprays[i].pos, &mSprays[i].vel, &mSprays[i].pos);
             if (mSprays[i].vel.z < 0 && mSprays[i].pos.z < 0) {
                 mSprays[i].active = 0;
@@ -208,7 +231,7 @@ int dScMgSnowball_c::IsInWater(int *point) {
     if (y >= (mScrollLimit << 16)) {
         return 0;
     }
-    if (y >= (mScroll.y + 0x1d0000)) {
+    if (y >= (mScroll.y + FX32_CONST(464))) {
         return 0;
     }
 
@@ -273,13 +296,13 @@ int dScMgSnowball_c::HitsBreakable(int *point) {
     for (i = 0; i < 128; i++) {
         if (mArray1Active[i] == 1) {
             int dx, dy;
-            if (point[0] >= mArray1[i].x + 0x10000)
+            if (point[0] >= mArray1[i].x + FX32_CONST(16))
                 continue;
-            if (point[0] < mArray1[i].x - 0x10000)
+            if (point[0] < mArray1[i].x - FX32_CONST(16))
                 continue;
-            if (point[1] >= mArray1[i].y + 0x8000)
+            if (point[1] >= mArray1[i].y + FX32_CONST(8))
                 continue;
-            if (point[1] < mArray1[i].y - 0x8000)
+            if (point[1] < mArray1[i].y - FX32_CONST(8))
                 continue;
             dy = mArray1[i].y - point[1];
             dx = mArray1[i].x - point[0];
@@ -318,7 +341,7 @@ int dScMgSnowball_c::HitsWall(int *point) {
         return 1;
     if (courseY >= mScrollLimit << 16)
         return 1;
-    if (courseY >= mScroll.y + 0x1d0000)
+    if (courseY >= mScroll.y + FX32_CONST(464))
         return 1;
     x = point[0];
     if (x < 0)
@@ -479,7 +502,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 mProbeHit[j] = 1;
                 mProbePush[j] = 1;
                 anyHit = 1;
-                if (mVel.Len() >= 0x800)
+                if (mVel.Len() >= FX32_CONST(0.5))
                     fastWallHit = 1;
                 hit.x = sample.x;
                 hit.y = sample.y;
@@ -519,7 +542,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 angle += 0x800;
             }
             response.Normalize();
-            if (mVel.Len() < 0x800)
+            if (mVel.Len() < FX32_CONST(0.5))
                 response.Scale(mVel.Len());
             else
                 response.Scale(pushDirY);
@@ -555,8 +578,8 @@ void dScMgSnowball_c::UpdateSnowball() {
             mBallSize = 0x4000;
         if (len >= 0x800) {
             int pz = mBallSize;
-            int py = (mScroll.y - hit.y) + 0x110000;
-            int px = hit.x - 0x80000;
+            int py = (mScroll.y - hit.y) + FX32_CONST(272);
+            int px = hit.x - FX32_CONST(128);
             part.x = px;
             part.y = py;
             part.z = pz;
@@ -577,7 +600,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 sys->callbackParam = (s16)((mBallSize - 0x4000) * 62 / 10 / 60 + 0x1ccc);
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
-            if (mState == 1) {
+            if (mState == SNOWBALL_ROLLING) {
                 PlayBank2AtScreenX(NCS_SE_MGM_SB_CRASH, hit.x);
                 if (mSoundPending == 1) {
                     PlayBank2AtScreenX(NCS_SE_MGM_SB_PENGUIN, mHitSound.x);
@@ -585,7 +608,7 @@ void dScMgSnowball_c::UpdateSnowball() {
                 }
             }
         }
-    } else if (fastWallHit == 1 && mState == 1) {
+    } else if (fastWallHit == 1 && mState == SNOWBALL_ROLLING) {
         PlayBank2AtScreenX(NCS_SE_MGM_SB_COL, hit.x);
     }
 
@@ -596,7 +619,7 @@ void dScMgSnowball_c::UpdateSnowball() {
     do {
         if (mProbePush[k] == 1) {
             rotPush.x = 0;
-            rotPush.y = 0x1000;
+            rotPush.y = FX32_ONE;
             rotPush.Rotate(k * 0x10000 / 32);
             push.x -= rotPush.x;
             push.y -= rotPush.y;
@@ -626,12 +649,12 @@ void dScMgSnowball_c::UpdateSnowball() {
 }
 
 void dScMgSnowball_c::UpdateCamera() {
-    int t = FX_Div(0xc0000, FX_SinCosTable_[64 * 2]);
+    int t = FX_Div(FX32_CONST(192), FX_SinCosTable_[64 * 2]);
     Vector3 v;
     int x, y;
     if (mScreensSwapped == 0) {
         mCamera.mLookAt.x = 0;
-        mCamera.mLookAt.y = 0xd0000;
+        mCamera.mLookAt.y = FX32_CONST(208);
         mCamera.mLookAt.z = 0;
         mCamera.mPos.x = 0;
         mCamera.mPos.y = 0;
@@ -640,7 +663,7 @@ void dScMgSnowball_c::UpdateCamera() {
         Camera_UpdateMatrices(&mCamera);
     } else {
         mCamera.mLookAt.x = 0;
-        mCamera.mLookAt.y = -0x60000;
+        mCamera.mLookAt.y = -FX32_CONST(96);
         mCamera.mLookAt.z = 0;
         mCamera.mPos.x = 0;
         mCamera.mPos.y = 0;
@@ -648,8 +671,8 @@ void dScMgSnowball_c::UpdateCamera() {
         mCamera.mFovAngle = 0x200;
         Camera_UpdateMatrices(&mCamera);
     }
-    y = mScroll.y - mPos.y + 0x110000;
-    x = mPos.x - 0x80000;
+    y = mScroll.y - mPos.y + FX32_CONST(272);
+    x = mPos.x - FX32_CONST(128);
     v.x = x;
     v.y = y;
     v.z = 0;
@@ -1198,7 +1221,7 @@ void dScMgSnowball_c::ResetScene() {
     Mg_SetTopScreenYOffset(0x50);
 
     y = mStartY;
-    mPos.x = 0x80000;
+    mPos.x = FX32_CONST(128);
     mPos.y = y << 12;
     mSoundPos = mPos;
     y = mPos.y;
@@ -1233,7 +1256,7 @@ void dScMgSnowball_c::ResetScene() {
 
     /* Constructed on the first call: mwcc emits the guard test, the three
        stores and the ~Vector3() registration inline here. */
-    static Vector3 sUnitY(0, 0x1000, 0);
+    static Vector3 sUnitY(0, FX32_ONE, 0);
 
     mSpinAxis = sUnitY;
     Vec3_NormalizeTo(&axis, &mSpinAxis);
@@ -1255,7 +1278,7 @@ void dScMgSnowball_c::ResetScene() {
     mScore = 0;
     mHitBreakable = 0;
     mAllWater = 0;
-    mState = 0;
+    mState = SNOWBALL_COUNT_IN;
     mUphillDebt = 0;
     mMeltStarted = 0;
 
@@ -1287,7 +1310,7 @@ s32 dScMgSnowball_c::Render() {
     }
     Mg_RenderSpriteBoth(sSnowballCourseMeterSprites[1], 240, 96, -1, 0);
 
-    light.z = -0xff8;
+    light.z = -FX32_CONST(0.998);
     light.y = 0;
     light.x = 0;
     Vec3_RotateX(&light, -0x2000);
@@ -1308,8 +1331,8 @@ s32 dScMgSnowball_c::Render() {
 
     for (int i = 0; i < 128; i++) {
         if (mArray1Active[i] == 1) {
-            if (mArray1[i].y >= mScroll.y - 0x20000 &&
-                mArray1[i].y < mScroll.y + 0x1a0000 + (Mg_GetTopScreenYOffset() << 0xc)) {
+            if (mArray1[i].y >= mScroll.y - FX32_CONST(32) &&
+                mArray1[i].y < mScroll.y + FX32_CONST(416) + (Mg_GetTopScreenYOffset() << 0xc)) {
                 if (mArray1Kind[i] == 1) {
                     int idx = (mAnimCounter / 4) & 7;
                     if (mArray1Hit[i] == 1)
@@ -1327,8 +1350,8 @@ s32 dScMgSnowball_c::Render() {
 
     for (int i = 0; i < 128; i++) {
         if (mArray2Active[i] == 1) {
-            if (mArray2[i].y >= mScroll.y - 0x40000 &&
-                mArray2[i].y < mScroll.y + 0x1c0000 + (Mg_GetTopScreenYOffset() << 0xc)) {
+            if (mArray2[i].y >= mScroll.y - FX32_CONST(64) &&
+                mArray2[i].y < mScroll.y + FX32_CONST(448) + (Mg_GetTopScreenYOffset() << 0xc)) {
                 switch (mArray2Kind[i]) {
                 case 0:
                 case 1:
@@ -1359,8 +1382,9 @@ s32 dScMgSnowball_c::Render() {
             Mg_DrawNumberRotated(0x80, 0x60, q, -1, -1, 0x800, 0);
         } else {
             int mode = mState;
-            if (mode == 1 || mode == 2 || (mode == 3 && mEndDelayTimer > 0) ||
-                (mode == 4 && mCrashTimer <= 60)) {
+            if (mode == SNOWBALL_ROLLING || mode == SNOWBALL_GOAL ||
+                (mode == SNOWBALL_GOAL_END && mEndDelayTimer > 0) ||
+                (mode == SNOWBALL_MELT && mCrashTimer <= 60)) {
                 int v = mTimeLeft;
                 int q60 = v / 60;
                 int centis = v % 60 * 100 / 60;
@@ -1427,23 +1451,23 @@ s32 dScMgSnowball_c::Behavior() {
     scrollStart = mScroll.y;
 
     switch (mState) {
-    case 0:
+    case SNOWBALL_COUNT_IN:
         mCountdownTimer -= 1;
         v = mCountdownTimer;
         if (v == 0x3c) {
-            mState = 1;
-            Mg_ShowBanner(0xc, 0x80, 0x60, 0, -1, 0xd);
+            mState = SNOWBALL_ROLLING;
+            Mg_ShowBanner(MG_BANNER_START, 0x80, 0x60, 0, -1, MG_BANNER_STYLE_AUTO);
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
         }
         break;
 
-    case 1:
+    case SNOWBALL_ROLLING:
         if (mCountdownTimer > 0) {
             mCountdownTimer -= 1;
             if (mCountdownTimer == 0)
-                FreeGfxSlotsById(0xc);
+                FreeGfxSlotsById(MG_BANNER_START);
         }
 
         slot = gActivePlayerSlot;
@@ -1463,7 +1487,7 @@ s32 dScMgSnowball_c::Behavior() {
             steer.y = ((ty - mTouch.y) << 12) / 296;
             mTouch.x = tx;
             mTouch.y = ty;
-            if (steer.Len() >= 0x400) {
+            if (steer.Len() >= FX32_CONST(0.25)) {
                 steer.x = 0;
                 steer.y = 0;
             }
@@ -1486,8 +1510,8 @@ s32 dScMgSnowball_c::Behavior() {
         }
 
         if (mVel.x != 0 || mVel.y != 0) {
-            if (mVel.Len() >= 0x8000 && mVel.Normalize() != 0)
-                mVel.Scale(0x8000);
+            if (mVel.Len() >= FX32_CONST(8) && mVel.Normalize() != 0)
+                mVel.Scale(FX32_CONST(8));
         }
         UpdateSnowball();
 
@@ -1509,7 +1533,7 @@ s32 dScMgSnowball_c::Behavior() {
         if (mBallSize >= 0x37000)
             mBallSize = 0x37000;
         moved.SetDiff(&mPos, &mSoundPos);
-        gate = moved.Len() >= 0x30000;
+        gate = moved.Len() >= FX32_CONST(48);
         if (gate != 0) {
             mSoundPos = mPos;
             if (mBallSize < 0x10000)
@@ -1520,7 +1544,7 @@ s32 dScMgSnowball_c::Behavior() {
                 PlayBank2AtScreenX(NCS_SE_MGM_SB_LARGE, mPos.x);
         }
 
-        mScroll.y = mPos.y - 0x190000;
+        mScroll.y = mPos.y - FX32_CONST(400);
         if (mScroll.y > scrollStart)
             mScroll.y = scrollStart;
         if (mScroll.y < 0)
@@ -1538,7 +1562,7 @@ s32 dScMgSnowball_c::Behavior() {
 
         if (mAllWater == 1 || mTimeLeft <= 0) {
             mMeltStarted = 1;
-            mState = 4;
+            mState = SNOWBALL_MELT;
             break;
         }
         mTimeLeft -= 1;
@@ -1554,22 +1578,22 @@ s32 dScMgSnowball_c::Behavior() {
         }
         if (mPos.y - mBallSize < (mGoalY << 12) + 0x10000) {
             Mg_SubmitScore(mScore);
-            mState = 2;
+            mState = SNOWBALL_GOAL;
             Sound::PlayBank2_2D(NCS_SE_MGH_SB_GOAL);
         }
         break;
 
-    case 2:
+    case SNOWBALL_GOAL:
         mCrashTimer += 1;
         if (mCrashTimer >= 60) {
-            Mg_SetNextBanner(4);
+            Mg_SetNextBanner(MG_BANNER_GOAL);
             Mg_SetSharedState(MG_STATE_FINISHED);
             mEndDelayTimer = 180;
-            mState = 3;
+            mState = SNOWBALL_GOAL_END;
         }
         /* fall through */
 
-    case 3:
+    case SNOWBALL_GOAL_END:
         mPromptEnabled = 0;
         if (mEndDelayTimer > 0)
             mEndDelayTimer -= 1;
@@ -1584,7 +1608,7 @@ s32 dScMgSnowball_c::Behavior() {
 
         if (mVel.x != 0 || mVel.y != 0) {
             speed = mVel.Len();
-            if (mPos.y < 0xc0000)
+            if (mPos.y < FX32_CONST(192))
                 speed -= 0x80;
             if (speed < 0) {
                 mVel.x = 0;
@@ -1596,7 +1620,7 @@ s32 dScMgSnowball_c::Behavior() {
 
         mPos.x += mVel.x;
         mPos.y += mVel.y;
-        if (mPos.y < 0xe8000)
+        if (mPos.y < FX32_CONST(232))
             mScreensSwapped = 0;
         else
             mScreensSwapped = 1;
@@ -1608,7 +1632,7 @@ s32 dScMgSnowball_c::Behavior() {
             mHeadingAngle = cstd::atan2(mVel.x, mVel.y);
         }
 
-        mScroll.y = mPos.y - 0x190000;
+        mScroll.y = mPos.y - FX32_CONST(400);
         if (mScroll.y > scrollStart)
             mScroll.y = scrollStart;
         if (mScroll.y < 0)
@@ -1617,7 +1641,7 @@ s32 dScMgSnowball_c::Behavior() {
             mScroll.y = scrollMax;
         break;
 
-    case 4:
+    case SNOWBALL_MELT:
         if (mCrashTimer < 60) {
             if (mVel.x != 0 || mVel.y != 0) {
                 speed = mVel.Len() + 0x100;
@@ -1633,11 +1657,11 @@ s32 dScMgSnowball_c::Behavior() {
                 if (mBallSize <= 0) {
                     int t1, t0;
                     mBallSize = 0;
-                    t1 = mScroll.y - mPos.y + 0x110000;
-                    t0 = mPos.x - 0x80000;
+                    t1 = mScroll.y - mPos.y + FX32_CONST(272);
+                    t0 = mPos.x - FX32_CONST(128);
                     part.x = t0;
                     part.y = t1;
-                    part.z = 0x20000;
+                    part.z = FX32_CONST(32);
                     id1 =
                         Particle::System::New(0, 0xf1, part.x << 3, part.y << 3, part.z << 3, 0, 0);
                     id2 =
@@ -1662,9 +1686,9 @@ s32 dScMgSnowball_c::Behavior() {
         } else {
             mCrashTimer += 1;
             if (mCrashTimer >= 90) {
-                Mg_SetNextBanner(0xe);
+                Mg_SetNextBanner(MG_BANNER_TIME_OVER);
                 Mg_SetSharedState(MG_STATE_RETRY_PROMPT);
-                mState = 5;
+                mState = SNOWBALL_OVER;
             }
         }
 
@@ -1676,7 +1700,7 @@ s32 dScMgSnowball_c::Behavior() {
         }
         break;
 
-    case 5:
+    case SNOWBALL_OVER:
         mPromptEnabled = 0;
         break;
     }
@@ -1736,7 +1760,7 @@ s32 dScMgSnowball_c::CleanupResources() {
 void dScMgSnowball_c::StartRound(int i) {
     Mg_SubmitScore(0);
     ResetScene();
-    if (i != 0x13)
+    if (i != MG_STATE_FINISHED)
         return;
     BuildCourse();
     RedrawCourse();
@@ -1782,7 +1806,7 @@ s32 dScMgSnowball_c::InitResources() {
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_YUKA_NSC_BIN, G2S_GetBG3ScrPtr());
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 0xc;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
 
     buf = Ov004_LoadFileByPath(&sSnowballBgNclPath);
     DC_FlushRange(buf, 0x100);
@@ -1854,7 +1878,7 @@ void dScMgSnowball_c::Bit_StateFallSlowDown(int idx) {
             mBits[idx].vy = 0x100;
         return;
     }
-    mBits[idx].fallState = 0;
+    mBits[idx].fallState = BIT_FALL_START;
 }
 
 void dScMgSnowball_c::Bit_StateFallSpeedUp(int idx) {
@@ -1869,14 +1893,14 @@ void dScMgSnowball_c::Bit_StateFallSpeedUp(int idx) {
             mBits[idx].fallTimer = 0;
         return;
     }
-    mBits[idx].fallState = 2;
+    mBits[idx].fallState = BIT_FALL_SLOW_DOWN;
     mBits[idx].fallTimer = (u8)(MgRandom(32) + 32);
 }
 
 void dScMgSnowball_c::Bit_StateFallStart(int i) {
     mBits[i].vy = 0;
     mBits[i].fallSpeed = (MgRandom(16) << 4) + 0x300;
-    mBits[i].fallState = 1;
+    mBits[i].fallState = BIT_FALL_SPEED_UP;
     mBits[i].fallTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -1901,7 +1925,7 @@ void dScMgSnowball_c::BitA_StateDriftStop(int idx) {
             mBits[idx].vx = 0;
         return;
     }
-    mBits[idx].driftState = 0;
+    mBits[idx].driftState = BIT_DRIFT_PAUSE;
 }
 
 void dScMgSnowball_c::BitA_StateDriftLeft(int i) {
@@ -1924,7 +1948,7 @@ void dScMgSnowball_c::BitA_StateDriftLeft(int i) {
             mBits[i].driftTimer = 0;
         return;
     }
-    mBits[i].driftState = 3;
+    mBits[i].driftState = BIT_DRIFT_STOP;
     mBits[i].driftTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -1948,7 +1972,7 @@ void dScMgSnowball_c::BitA_StateDriftRight(int index) {
             mBits[index].driftTimer = 0;
         return;
     }
-    mBits[index].driftState = 3;
+    mBits[index].driftState = BIT_DRIFT_STOP;
     mBits[index].driftTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -1989,7 +2013,7 @@ void dScMgSnowball_c::BitB_StateDriftStop(int i) {
         if (mBits[i].vx > 0)
             mBits[i].vx = 0;
     } else {
-        mBits[i].driftState = 0;
+        mBits[i].driftState = BIT_DRIFT_PAUSE;
     }
 }
 
@@ -2013,7 +2037,7 @@ void dScMgSnowball_c::BitB_StateDriftLeft(int idx) {
             mBits[idx].driftTimer = 0;
         return;
     }
-    mBits[idx].driftState = 3;
+    mBits[idx].driftState = BIT_DRIFT_STOP;
 }
 
 void dScMgSnowball_c::BitB_StateDriftRight(int index) {
@@ -2036,7 +2060,7 @@ void dScMgSnowball_c::BitB_StateDriftRight(int index) {
             mBits[index].driftTimer = 0;
         return;
     }
-    mBits[index].driftState = 3;
+    mBits[index].driftState = BIT_DRIFT_STOP;
 }
 
 void dScMgSnowball_c::BitB_StatePause(int idx) {
@@ -2066,7 +2090,7 @@ void dScMgSnowball_c::Bit_PickKind(int idx) {
     if (v == 5)
         b = 1;
     mBits[idx].kind = sSnowballBitKinds[b];
-    mBits[idx].driftState = 0;
+    mBits[idx].driftState = BIT_DRIFT_PAUSE;
 }
 
 typedef void (dScMgSnowball_c::*SnowballBitKindPmf)(int);
@@ -2080,10 +2104,10 @@ void dScMgSnowball_c::Bit_UpdateAll() {
             (this->*sSnowballBitKindTable[mBits[i].kind])(i);
             if ((mBits[i].y - mScroll.y) >> 12 >= 0xc8) {
                 mBits[i].x = MgRandom(32) << 15;
-                mBits[i].y = mScroll.y - 0x8000;
-                mBits[i].driftState = 0;
+                mBits[i].y = mScroll.y - FX32_CONST(8);
+                mBits[i].driftState = BIT_DRIFT_PAUSE;
                 mBits[i].kind = 0;
-                mBits[i].fallState = 0;
+                mBits[i].fallState = BIT_FALL_START;
             }
         }
     }
@@ -2108,8 +2132,8 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[i].fallTimer = 0;
         mBits[i].active = 0;
         mBits[i].kind = 0;
-        mBits[i].driftState = 0;
-        mBits[i].fallState = 0;
+        mBits[i].driftState = BIT_DRIFT_PAUSE;
+        mBits[i].fallState = BIT_FALL_START;
         mBits[i].visible = 0;
         mBits[i].spriteA = 0;
         mBits[i].spriteB = 1;
@@ -2119,11 +2143,11 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[j].x = MgRandom(32) << 15;
         r = RandomIntInternal(&gMinigameRng.value);
         q = (((r >> 16) & 0x7fff) * 0x18) >> 15;
-        mBits[j].y = mScroll.y - 0x8000 + (q << 15);
+        mBits[j].y = mScroll.y - FX32_CONST(8) + (q << 15);
         mBits[j].active = 1;
         mBits[j].visible = 1;
         mBits[j].kind = 0;
-        mBits[j].driftState = 0;
+        mBits[j].driftState = BIT_DRIFT_PAUSE;
         mBits[j].spriteA = MgRandom(5);
         r = RandomIntInternal(&gMinigameRng.value);
         v = mBits[j].spriteA + ((((r >> 16) & 0x7fff) * 4) >> 15) + 1;

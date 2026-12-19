@@ -2,6 +2,24 @@
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "mg_limits.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_MARIO_MODEL_MG_BMD 0x0216
+#define ASSET_2JMP1_BCA          0x801d
+#define ASSET_2JMP2_BCA          0x801e
+#define ASSET_HANG_UP_BCA        0x8071
+#define ASSET_JMPED_BCA          0x8077
+#define ASSET_JUMP_BCA           0x8078
+#define ASSET_ROLL_JUMP_BCA      0x808e
+#define ASSET_ROLL_JUMP_END_BCA  0x808f
+#define ASSET_SDOWN_BCA          0x8092
+#define ASSET_STRUGGLE_BCA       0x80a4
+#define ASSET_TRNED_BCA          0x80ab
+#define ASSET_TURN_BCA           0x80ac
+#define ASSET_WALK_BCA           0x80b4
+#define ASSET_WJMP_BCA           0x80be
+
 #pragma defer_codegen off
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -175,7 +193,7 @@ void dMgTrmpln2Mario_c::ApplyGravity() {
 }
 
 void dMgTrmpln2Mario_c::StateKnockedOut() {
-    if (mPos.y >= -0x120000)
+    if (mPos.y >= -FX32_CONST(288))
         return;
     mVel.y = 0;
     EnterHidden();
@@ -190,9 +208,9 @@ void dMgTrmpln2Mario_c::EnterByKind() {
     }
     mGravityStep = 0x100;
     mVel.x = 0;
-    mVel.y = 0x2000;
-    D3D_PlaySeAtX(0x1c9, mPos.x);
-    mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
+    mVel.y = FX32_CONST(2);
+    D3D_PlaySeAtX(NCS_SE_MGS_MVFALL1, mPos.x);
+    mAnmModel.SetAnim(sTrmpAnimStruggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.currFrame = 0;
     mState = &dMgTrmpln2Mario_c::StateKnockedOut;
 }
@@ -207,7 +225,7 @@ void dMgTrmpln2Mario_c::StateBounce() {
 
     if (mAnmModel.file == sTrmpAnimBounce) {
         if (mAnmModel.WillHitFrame(0xc) != 0 || mAnmModel.WillHitFrame(0x18) != 0) {
-            D3D_PlaySeAtX(0x1b5, mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
         }
     }
 
@@ -227,7 +245,7 @@ void dMgTrmpln2Mario_c::StateBounce() {
             int t;
 
             mAnim = 2;
-            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
@@ -356,10 +374,10 @@ void dMgTrmpln2Mario_c::BounceOffLineA() {
     mBounceVy = mVel.y;
     Clear();
     mWallBumpTimer = 0;
-    mAnmModel.SetAnim(sTrmpAnimBounce, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimBounce, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnmModel.currFrame = 0;
-    Sound_PlayBank1Panned(0, 4, mPos.x);
-    D3D_PlaySeAtX(0x1b5, mPos.x);
+    Sound_PlayBank1Panned(0, NCS_SE_VO_JUMP_B0, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
     pad_68 = 0;
     mState = &dMgTrmpln2Mario_c::StateBounce;
     StateBounce();
@@ -403,7 +421,7 @@ void dMgTrmpln2Mario_c::StateWallBounce() {
             mVel.y = v40;
 
             mAnim = 2;
-            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
@@ -511,7 +529,7 @@ void dMgTrmpln2Mario_c::BounceOffLineB() {
         mAnim = 1;
     }
 
-    mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
     mAnmModel.currFrame = 0;
     Sound_PlayBank1Panned(0, mAnim, mPos.x);
@@ -527,10 +545,10 @@ void dMgTrmpln2Mario_c::EnterBounce() {
     Clear();
     mWallBumpTimer = 0;
     mAnim = 0;
-    mAnmModel.SetAnim(sTrmpAnimBounce, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimBounce, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnmModel.currFrame = 0;
-    D3D_PlaySeAtX(0x110, mPos.x);
-    D3D_PlaySeAtX(0x1b5, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGH_YAHHA, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
     pad_68 = 0;
     mState = &dMgTrmpln2Mario_c::StateBounce;
     StateBounce();
@@ -541,32 +559,32 @@ void dMgTrmpln2Mario_c::StateRespawnWait() {
     int tbl;
     mTimer -= 1;
     if (mTimer == 0) {
-        mPos.y = 0x100000;
+        mPos.y = FX32_CONST(256);
         r = RAND_FX();
-        mPos.x = (r - 0x800) * 0xc0;
+        mPos.x = (r - FX32_CONST(0.5)) * 0xc0;
         mVel.y = 0;
         tbl = sTrmp2DriftScale;
         r = RAND_FX();
         mVel.x = FX_MUL((r - 0x800) << 1, tbl);
-        mAnmModel.SetAnim(sTrmpAnimWallJump, 0x40000000, 0x800, 0);
+        mAnmModel.SetAnim(sTrmpAnimWallJump, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
         mPrevPos.x = mPos.x;
         mPrevPos.y = mPos.y;
         mPrevPos.z = mPos.z;
         EnterFall();
     } else {
-        mPos.y = 0x100000;
+        mPos.y = FX32_CONST(256);
         mVel.y = 0;
     }
 }
 
 void dMgTrmpln2Mario_c::EnterRespawnWait() {
     mTimer = 60;
-    mPos.y = 0x100000;
+    mPos.y = FX32_CONST(256);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
     mVel.y = 0;
-    mAnmModel.SetAnim(sTrmpAnimWallJump, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimWallJump, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mState = &dMgTrmpln2Mario_c::StateRespawnWait;
 }
 
@@ -587,18 +605,18 @@ void dMgTrmpln2Mario_c::StateMissed() {
         mVel.x = FX_MUL(v, 0xc00);
         int x = mPos.x;
         if (x < -0x6c000)
-            mPos.x = -0x6c000;
+            mPos.x = -FX32_CONST(108);
         else if (x > 0x6c000)
-            mPos.x = 0x6c000;
+            mPos.x = FX32_CONST(108);
     }
 }
 
 void dMgTrmpln2Mario_c::EnterMissed() {
     if (sTrmp2Lives > 1)
-        D3D_PlaySeAtX(0x1ca, mPos.x);
+        D3D_PlaySeAtX(NCS_SE_MGS_MVFALL2, mPos.x);
     else
         Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
-    mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimStruggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     mTimer = 40;
     mState = &dMgTrmpln2Mario_c::StateMissed;
 }
@@ -630,11 +648,11 @@ void dMgTrmpln2Mario_c::StateFall() {
 
         mVel.x *= -1;
 
-        if (mVel.y > -0x800) {
+        if (mVel.y > -FX32_CONST(0.5)) {
             if (mItemPushCount == 0 && ApproachLinear(mWallBumpTimer, 5, 1) == 0) {
-                mVel.y = 0x800;
+                mVel.y = FX32_CONST(0.5);
                 mAnim = 2;
-                mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+                mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
                 mAnmModel.currFrame = 0;
                 Sound_PlayBank1Panned(0, mAnim, mPos.x);
@@ -671,7 +689,7 @@ void dMgTrmpln2Mario_c::StateFall() {
         }
     }
 
-    if (mPos.y >= -0xc8000)
+    if (mPos.y >= -FX32_CONST(200))
         return;
 
     EnterMissed();
@@ -715,7 +733,7 @@ void dMgTrmpln2Mario_c::EnterHidden() {
     mVel.z = gZeroVector3.z;
     mGravityStep = 0;
     mWallBumpTimer = 0;
-    mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMgTrmpln2Mario_c::StateHidden;
 }
 
@@ -851,13 +869,13 @@ void Trmp2Mario_DrawAll(void) {
     int i, n, off;
     v.x = 0;
     v.y = 0;
-    v.z = -0xff8;
+    v.z = -FX32_CONST(0.998);
     Vec3_RotateX(&v, -0x2000);
     Vec3_RotateY(&v, -0x3000);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
     w.x = 0;
     w.y = 0;
-    w.z = -0xff8;
+    w.z = -FX32_CONST(0.998);
     Vec3_RotateX(&w, -0x2000);
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -1004,7 +1022,7 @@ void dMgTrmpln3DMario_c::ApplyGravity() {
 }
 
 void dMgTrmpln3DMario_c::StateKnockedOut() {
-    if (mPos.y >= -0x120000)
+    if (mPos.y >= -FX32_CONST(288))
         return;
     mVel.y = 0;
     EnterOffstage();
@@ -1017,9 +1035,9 @@ void dMgTrmpln3DMario_c::EnterByKind() {
         return;
     mGravityStep = 0x100;
     mVel.x = 0;
-    mVel.y = 0x2000;
+    mVel.y = FX32_CONST(2);
     Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
-    mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimStruggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.currFrame = 0;
     mState = &dMgTrmpln3DMario_c::StateKnockedOut;
 }
@@ -1042,7 +1060,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
         UpdateAngle(mRotY, 0, 2, 0x1000);
         if (mAnmModel.Finished() == 0)
             return;
-        mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+        mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
 
@@ -1059,7 +1077,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
         return;
 
     PlayBank2AtScreenX(NCS_SE_MGS_GOLSTA, 0x100000);
-    ApproachLinear(sTrmpComboCount, 0x270f, 1);
+    ApproachLinear(sTrmpComboCount, MG_COUNTER_MAX, 1);
     sTrmpMariosInPlay -= 1;
     sTrmpMariosOnLedges -= 1;
 
@@ -1094,8 +1112,8 @@ void dMgTrmpln3DMario_c::EnterGoal() {
     mPos.y = sTrmpRowHeights[mHeightRow];
     mVel.x = 0;
     mVel.y = 0;
-    Sound_PlayBank1Panned(0, 0x10, mPos.x);
-    mAnmModel.SetAnim(sTrmpAnimRollJumpEnd, 0x40000000, 0x800, 0);
+    Sound_PlayBank1Panned(0, NCS_SE_VO_LAND_H, mPos.x);
+    mAnmModel.SetAnim(sTrmpAnimRollJumpEnd, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     sTrmpMariosOnLedges = sTrmpMariosOnLedges + 1;
     mState = &dMgTrmpln3DMario_c::StateGoal;
     StateGoal();
@@ -1123,10 +1141,10 @@ void dMgTrmpln3DMario_c::EnterLand() {
     mVel.x = gZeroVector3.x;
     mVel.y = gZeroVector3.y;
     mVel.z = gZeroVector3.z;
-    mAnmModel.SetAnim(sTrmpAnimHangUp, 0x40000000, 0x800, 0);
-    Sound_PlayBank1Panned(0, 0x17, mPos.x);
+    mAnmModel.SetAnim(sTrmpAnimHangUp, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
+    Sound_PlayBank1Panned(0, NCS_SE_VO_CLIMB, mPos.x);
     mState = &dMgTrmpln3DMario_c::StateLand;
-    mPos.y += 0x20000;
+    mPos.y += FX32_CONST(32);
     StateLand();
 }
 
@@ -1142,7 +1160,7 @@ void dMgTrmpln3DMario_c::StateFallToLedge() {
             } else {
                 EnterOnLedge();
             }
-            D3D_PlaySeAtX(0x1b4, mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGS_MLAND, mPos.x);
         } else {
             int lim = d[1] + 0x30000;
             if ((cur >= lim) && (idx == 1)) {
@@ -1151,7 +1169,7 @@ void dMgTrmpln3DMario_c::StateFallToLedge() {
         }
     } else {
         if ((mPos.y) <= sTrmpRowHeights[0]) {
-            D3D_PlaySeAtX(0x1b4, v);
+            D3D_PlaySeAtX(NCS_SE_MGS_MLAND, v);
             EnterOnGround();
             return;
         }
@@ -1159,12 +1177,12 @@ void dMgTrmpln3DMario_c::StateFallToLedge() {
     {
         int w = mPos.x;
         if (w > 0x70000) {
-            mPos.x = 0x70000;
+            mPos.x = FX32_CONST(112);
             mVel.x = 0;
             return;
         }
         if (w < (-0x70000)) {
-            mPos.x = -0x70000;
+            mPos.x = -FX32_CONST(112);
             mVel.x = 0;
         }
     }
@@ -1185,7 +1203,7 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
 
     if (mAnmModel.file == sTrmpAnimBounce) {
         if (mAnmModel.WillHitFrame(0xc) || mAnmModel.WillHitFrame(0x18)) {
-            D3D_PlaySeAtX(0x1b5, mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
         }
     }
 
@@ -1231,13 +1249,13 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
 
         if (mVel.y > 0) {
             mAnim = 2;
-            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + 0x80000);
+        PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + FX32_CONST(128));
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1333,12 +1351,12 @@ void dMgTrmpln3DMario_c::BounceOffLineA() {
         mAnim = 1;
     }
 
-    mAnmModel.SetAnim(sTrmpAnimBounce, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimBounce, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
     mAnmModel.currFrame = 0;
-    Sound_PlayBank1Panned(0, 4, mPos.x);
+    Sound_PlayBank1Panned(0, NCS_SE_VO_JUMP_B0, mPos.x);
 
-    D3D_PlaySeAtX(0x1b5, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
 
     pad_5c = 0;
     mState = &dMgTrmpln3DMario_c::StateHardBounce;
@@ -1395,13 +1413,13 @@ void dMgTrmpln3DMario_c::StateBounce() {
 
         if (mVel.y > 0) {
             mAnim = 2;
-            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+            mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
             mAnmModel.currFrame = 0;
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + 0x80000);
+        PlayBank2AtScreenX(NCS_SE_MGS_MCLASH, mPos.x + FX32_CONST(128));
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1480,7 +1498,7 @@ void dMgTrmpln3DMario_c::BounceOffLineB() {
         mAnim = 1;
     }
 
-    mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
     mAnmModel.currFrame = 0;
     Sound_PlayBank1Panned(0, mAnim, mPos.x);
@@ -1508,7 +1526,7 @@ void dMgTrmpln3DMario_c::JumpOff() {
 
     mAnim = 0;
 
-    mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(*sTrmpBounceAnimTable[mAnim], ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
     mAnmModel.currFrame = 0;
     Sound_PlayBank1Panned(0, mAnim, mPos.x);
@@ -1532,20 +1550,20 @@ void dMgTrmpln3DMario_c::StateMissed() {
     {
         int v = mPos.x;
         if (v < -0x6c000) {
-            mPos.x = -0x6c000;
+            mPos.x = -FX32_CONST(108);
             return;
         }
         if (v > 0x6c000)
-            mPos.x = 0x6c000;
+            mPos.x = FX32_CONST(108);
     }
 }
 
 void dMgTrmpln3DMario_c::EnterMissed() {
     if (sTrmp3DLives > 1)
-        D3D_PlaySeAtX(0x1ca, mPos.x);
+        D3D_PlaySeAtX(NCS_SE_MGS_MVFALL2, mPos.x);
     else
         Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
-    mAnmModel.SetAnim(sTrmpAnimStruggle, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimStruggle, ANIM_LOOP, FX32_CONST(0.5), 0);
     mTimer = 40;
     mState = &dMgTrmpln3DMario_c::StateMissed;
 }
@@ -1603,7 +1621,7 @@ void dMgTrmpln3DMario_c::StateFall() {
             }
         }
 
-        D3D_PlaySeAtX(0x1b3, v);
+        D3D_PlaySeAtX(NCS_SE_MGS_MCLASH, v);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1621,7 +1639,7 @@ void dMgTrmpln3DMario_c::StateFall() {
         }
     }
 
-    if (mPos.y >= -0xc8000)
+    if (mPos.y >= -FX32_CONST(200))
         return;
 
     EnterMissed();
@@ -1635,7 +1653,7 @@ void dMgTrmpln3DMario_c::EnterFall() {
 void dMgTrmpln3DMario_c::StateWalkBack() {
     short idx = mHeightRow;
     mPos.y = sTrmpRowHeights[idx];
-    if (mPos.x >= 0x5bff8)
+    if (mPos.x >= FX32_CONST(91.998))
         return;
     sTrmpMariosOnLedges--;
     JumpOff();
@@ -1645,11 +1663,11 @@ void dMgTrmpln3DMario_c::EnterWalkBack() {
     mGravityStep = 0;
     mPos.y = sTrmpRowHeights[mHeightRow];
     mPos.z = 0;
-    mVel.x = -0x1800;
+    mVel.x = -FX32_CONST(1.5);
     mVel.y = 0;
     mVel.z = 0;
     mRotY = -0x4000;
-    mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMgTrmpln3DMario_c::StateWalkBack;
 }
 
@@ -1658,28 +1676,28 @@ void dMgTrmpln3DMario_c::StateOnLedge() {
 
     if (mAnmModel.file == sTrmpAnimJumpEnd) {
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+            mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
             return;
         }
     }
 
     if (mAnmModel.file == sTrmpAnimWalk) {
         if (mVel.x > 0) {
-            if (mPos.x > 0x70000) {
-                mPos.x = 0x70000;
+            if (mPos.x > FX32_CONST(112)) {
+                mPos.x = FX32_CONST(112);
                 mVel.x = 0;
-                mAnmModel.SetAnim(sTrmpAnimTurn, 0x40000000, 0x800, 0);
+                mAnmModel.SetAnim(sTrmpAnimTurn, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             }
             return;
         }
         if (ApproachLinear(mRotY, 0x4000, 0x800) != 0)
-            mVel.x = 0x1000;
+            mVel.x = FX32_ONE;
         return;
     }
 
     if (mAnmModel.file == sTrmpAnimTurn) {
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim(sTrmpAnimTurnEnd, 0x40000000, 0x800, 0);
+            mAnmModel.SetAnim(sTrmpAnimTurnEnd, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             return;
         }
     }
@@ -1699,9 +1717,9 @@ void dMgTrmpln3DMario_c::EnterOnLedge() {
     mVel.y = z;
     mVel.z = z;
     if (mState == &dMgTrmpln3DMario_c::StateFallToLedge) {
-        mAnmModel.SetAnim(sTrmpAnimJumpEnd, 0x40000000, 0x800, 0);
+        mAnmModel.SetAnim(sTrmpAnimJumpEnd, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     } else {
-        mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+        mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     }
     {
         int *ctr = &sTrmpMariosOnLedges;
@@ -1713,7 +1731,7 @@ void dMgTrmpln3DMario_c::EnterOnLedge() {
 
 void dMgTrmpln3DMario_c::StateWalkIn() {
     mPos.y = sTrmpRowHeights[0];
-    if (mPos.x <= -0x5c008)
+    if (mPos.x <= -FX32_CONST(92.002))
         return;
     JumpOff();
 }
@@ -1725,11 +1743,11 @@ void dMgTrmpln3DMario_c::Trmp3DMario_EnterWalkIn() {
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
-    mVel.x = 0x1800;
+    mVel.x = FX32_CONST(1.5);
     mVel.y = 0;
     mVel.z = 0;
     mRotY = 0x4000;
-    mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     if (mState != &dMgTrmpln3DMario_c::StateOnGround) {
         sTrmpMariosInPlay += 1;
     }
@@ -1741,28 +1759,28 @@ void dMgTrmpln3DMario_c::StateOnGround() {
 
     if (mAnmModel.file == sTrmpAnimJumpEnd) {
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+            mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
             return;
         }
     }
 
     if (mAnmModel.file == sTrmpAnimWalk) {
         if (mVel.x < 0) {
-            if (mPos.x < -0x70000) {
-                mPos.x = -0x70000;
+            if (mPos.x < -FX32_CONST(112)) {
+                mPos.x = -FX32_CONST(112);
                 mVel.x = 0;
-                mAnmModel.SetAnim(sTrmpAnimTurn, 0x40000000, 0x800, 0);
+                mAnmModel.SetAnim(sTrmpAnimTurn, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             }
             return;
         }
         if (ApproachLinear(mRotY, -0x4000, 0x800) != 0)
-            mVel.x = -0x1000;
+            mVel.x = -FX32_ONE;
         return;
     }
 
     if (mAnmModel.file == sTrmpAnimTurn) {
         if (mAnmModel.Finished() != 0) {
-            mAnmModel.SetAnim(sTrmpAnimTurnEnd, 0x40000000, 0x800, 0);
+            mAnmModel.SetAnim(sTrmpAnimTurnEnd, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
             return;
         }
     }
@@ -1780,7 +1798,7 @@ void dMgTrmpln3DMario_c::EnterOnGround() {
     mVel.x = 0;
     mVel.y = 0;
     mVel.z = 0;
-    mAnmModel.SetAnim(sTrmpAnimJumpEnd, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimJumpEnd, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mState = &dMgTrmpln3DMario_c::StateOnGround;
 }
 
@@ -1794,13 +1812,13 @@ void dMgTrmpln3DMario_c::StateOffstage() {
 
 void dMgTrmpln3DMario_c::EnterOffstage() {
     mPos.y = sTrmpRowHeights[0];
-    mPos.x = -0x90000;
+    mPos.x = -FX32_CONST(144);
     mPos.z = 0;
     mVel.x = gZeroVector3.x;
     mVel.y = gZeroVector3.y;
     mVel.z = gZeroVector3.z;
     mGravityStep = 0;
-    mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
+    mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMgTrmpln3DMario_c::StateOffstage;
 }
 
@@ -1897,14 +1915,14 @@ void Trmp3DMario_DrawAll(void) {
 
     v.x = 0;
     v.y = 0;
-    v.z = -0xff8;
+    v.z = -FX32_CONST(0.998);
     Vec3_RotateX(&v, 0x2000);
     Vec3_RotateY(&v, 0);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
 
     w.x = 0;
     w.y = 0;
-    w.z = -0xff8;
+    w.z = -FX32_CONST(0.998);
     Vec3_RotateX(&w, -0x2000);
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
 
@@ -2043,20 +2061,20 @@ extern const volatile int sTrmp2DriftScaleDefault = 0x180;
 extern const volatile int sTrmp3DGravityStepDefault = 0xe0;
 extern const volatile int sTrmpRowBaseHeights[2] = {0x28000, -0x98000};
 
-ModelFileA sTrmpMarioModelFile(0x216);
-AnimFile sTrmpMarioJumpAnimFile(0x8078);
-AnimFile sTrmpMarioDoubleJump1AnimFile(0x801d);
-AnimFile sTrmpMarioWallJumpAnimFile(0x80be);
-AnimFile sTrmpMarioHangUpAnimFile(0x8071);
-AnimFile sTrmpMarioRollJumpEndAnimFile(0x808f);
-AnimFile sTrmpMarioWalkAnimFile(0x80b4);
-AnimFile sTrmpMarioDoubleJump2AnimFile(0x801e);
-AnimFile sTrmpMarioJumpEndAnimFile(0x8077);
-AnimFile sTrmpMarioTurnAnimFile(0x80ac);
-AnimFile sTrmpMarioTurnEndAnimFile(0x80ab);
-AnimFile sTrmpMarioRollJumpAnimFile(0x808e);
-AnimFile sTrmpMarioStruggleAnimFile(0x80a4);
-AnimFile sTrmpMarioSdownAnimFile(0x8092);
+ModelFileA sTrmpMarioModelFile(ASSET_MARIO_MODEL_MG_BMD);
+AnimFile sTrmpMarioJumpAnimFile(ASSET_JUMP_BCA);
+AnimFile sTrmpMarioDoubleJump1AnimFile(ASSET_2JMP1_BCA);
+AnimFile sTrmpMarioWallJumpAnimFile(ASSET_WJMP_BCA);
+AnimFile sTrmpMarioHangUpAnimFile(ASSET_HANG_UP_BCA);
+AnimFile sTrmpMarioRollJumpEndAnimFile(ASSET_ROLL_JUMP_END_BCA);
+AnimFile sTrmpMarioWalkAnimFile(ASSET_WALK_BCA);
+AnimFile sTrmpMarioDoubleJump2AnimFile(ASSET_2JMP2_BCA);
+AnimFile sTrmpMarioJumpEndAnimFile(ASSET_JMPED_BCA);
+AnimFile sTrmpMarioTurnAnimFile(ASSET_TURN_BCA);
+AnimFile sTrmpMarioTurnEndAnimFile(ASSET_TRNED_BCA);
+AnimFile sTrmpMarioRollJumpAnimFile(ASSET_ROLL_JUMP_BCA);
+AnimFile sTrmpMarioStruggleAnimFile(ASSET_STRUGGLE_BCA);
+AnimFile sTrmpMarioSdownAnimFile(ASSET_SDOWN_BCA);
 
 int sTrmpRowHeights[2] = {sTrmpRowBaseHeights[0], sTrmpRowBaseHeights[1]};
 int sTrmp3DFallSpeed = sTrmp3DFallSpeedDefault;

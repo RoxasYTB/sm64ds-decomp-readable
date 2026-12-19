@@ -34,6 +34,12 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* Behavior calls the main PMF, which sits 8 bytes into the state record. */
 typedef void (dEnemyBase_c::*PukuMainPMF)();
 struct PukuMainView {
@@ -78,15 +84,15 @@ int daPukupuku_c::InitResources() {
     v.x = sPukupukuColliderOffset.x;
     v.y = sPukupukuColliderOffset.y;
     v.z = sPukupukuColliderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x32000, 0x3c000, 0x200004, 0x8000);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(50), FX32_CONST(60), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_YOSHI_TONGUE);
 
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
-    mAnmModel.SetAnim((BCA_File *)gPukupukuSwimAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPukupukuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
     SetState((PukuStatePMF *)&sPukupukuSwimState);
     return 1;
@@ -112,7 +118,7 @@ int daPukupuku_c::Behavior() {
             (this->*(q->main))();
     }
     mAngle.y = mPrevAngle.y;
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
     UpdateModelMatrix();
     CheckPlayerHit();
@@ -127,7 +133,7 @@ int daPukupuku_c::Behavior() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daPukupuku_c::Render() {
@@ -171,14 +177,14 @@ int daPukupuku_c::InitStateSwim() {
     mTargetAngleY = ((r >> 8) & 0xf) << 0xc;
     r = RandomIntInternal(&gActorRng.value);
     mStateTimer = (s16)(((r >> 8) & 0x3f) + 50);
-    mHorzSpeed = 0x5000;
+    mHorzSpeed = FX32_CONST(5);
     return 1;
 }
 
 /* Swim main: past 1000.0 from home, head back home for 50 frames; turn toward
  * mTargetAngleY; pause when the timer runs out. */
 int daPukupuku_c::StateSwim() {
-    if (Vec3_Dist(&mPos, &mHomePos) > 0x3e8000) {
+    if (Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1000)) {
         mStateTimer = 50;
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
     }
@@ -205,7 +211,7 @@ int daPukupuku_c::StatePause() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Move the hit cylinder to its body offset, then hurt the player touching
@@ -231,7 +237,7 @@ void daPukupuku_c::CheckPlayerHit() {
                 hv.x = mPos.x;
                 hv.y = mPos.y;
                 hv.z = mPos.z;
-                a->Hurt(hv, 1, 0xc000, 1, 0, 1);
+                a->Hurt(hv, 1, FX32_CONST(12), 1, 0, 1);
             }
         }
     }

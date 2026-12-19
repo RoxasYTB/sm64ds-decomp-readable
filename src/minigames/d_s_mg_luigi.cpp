@@ -52,6 +52,8 @@ enum dScMgLuigi_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx.h"
 #include "nitro/gx/gx_load.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
 #define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
@@ -224,7 +226,7 @@ extern unsigned char gMainScreenLayers;
 }
 
 void dScMgLuigi_c::IrisGrow(int idx) {
-    mIris[idx].radius += 0x2000;
+    mIris[idx].radius += FX32_CONST(2);
     BuildIrisTable(idx);
     if ((mIris[idx].radius >> 12) < 0xa0)
         return;
@@ -249,10 +251,10 @@ void dScMgLuigi_c::StartIris() {
     extern unsigned char gMainScreenWindows;
     int enabled;
     mIris[0].active = 1;
-    mIris[0].x = 0x80000;
-    mIris[0].y = 0x60000;
+    mIris[0].x = FX32_CONST(128);
+    mIris[0].y = FX32_CONST(96);
     mIris[0].state = IRIS_HOLD;
-    mIris[0].radius = 0x40000;
+    mIris[0].radius = FX32_CONST(64);
     mIris[0].scale = 0x1000;
     gWipeIrqTableIndex = 0;
     BuildIrisTable(0);
@@ -339,7 +341,7 @@ void dScMgLuigi_c::UpdateReward() {
         {
             dScMgBase_c *scene = gMgScene;
             if (scene != 0) {
-                if (scene->mHudScore < 0x270f)
+                if (scene->mHudScore < MG_COUNTER_MAX)
                     scene->mHudScore += 1;
                 if (scene->mHudScore > scene->mBestHudScore)
                     scene->mBestHudScore = scene->mHudScore;
@@ -451,17 +453,17 @@ void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
             return;
         if (mCurtain[curtainIndex].velX <= 0)
             return;
-        mCurtain[curtainIndex].x = 0x80000;
+        mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0xd);
+        FreeGfxSlotsById(MG_BANNER_LEVEL);
     } else {
         mCurtain[curtainIndex].velX += 0x140;
         if (screenX > 0x80)
             return;
         if (mCurtain[curtainIndex].velX >= 0)
             return;
-        mCurtain[curtainIndex].x = 0x80000;
+        mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
     }
@@ -478,7 +480,7 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
     if (curtainIndex == 0) {
         mCurtain[curtainIndex].velX += 0x140;
         if (screenX >= 0x80 && mCurtain[curtainIndex].velX > 0) {
-            mCurtain[curtainIndex].x = 0x80000;
+            mCurtain[curtainIndex].x = FX32_CONST(128);
             mCurtain[curtainIndex].active = 0;
             mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
             if (curtainIndex == 0)
@@ -492,7 +494,7 @@ void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
     } else {
         mCurtain[curtainIndex].velX -= 0x140;
         if (screenX <= 0x80 && mCurtain[curtainIndex].velX < 0) {
-            mCurtain[curtainIndex].x = 0x80000;
+            mCurtain[curtainIndex].x = FX32_CONST(128);
             mCurtain[curtainIndex].active = 0;
             mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
             if (curtainIndex != 0)
@@ -530,10 +532,10 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mCurtain[curtainIndex].velX += 0x140;
         if (screenX > 0x80)
             return;
-        mCurtain[curtainIndex].x = 0x80000;
+        mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount != 0)
             return;
         mPromptEnabled = 1;
@@ -543,10 +545,10 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mCurtain[curtainIndex].velX -= 0x140;
         if (screenX < 0x80)
             return;
-        mCurtain[curtainIndex].x = 0x80000;
+        mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -562,18 +564,18 @@ void dScMgLuigi_c::CurtainStateBounce(int curtainIndex) {
     if (curtainIndex == 0) {
         mCurtain[curtainIndex].velX -= 0x100;
         if (screenX >= 0x140) {
-            mCurtain[curtainIndex].x = 0x140000;
+            mCurtain[curtainIndex].x = FX32_CONST(320);
             mCurtain[curtainIndex].phase++;
             mCurtain[curtainIndex].delay = 16;
-            mCurtain[curtainIndex].velX = -0x6000;
+            mCurtain[curtainIndex].velX = -FX32_CONST(6);
         }
     } else {
         mCurtain[curtainIndex].velX += 0x100;
         if (screenX <= -0x40) {
-            mCurtain[curtainIndex].x = -0x40000;
+            mCurtain[curtainIndex].x = -FX32_CONST(64);
             mCurtain[curtainIndex].phase++;
             mCurtain[curtainIndex].delay = 16;
-            mCurtain[curtainIndex].velX = 0x6000;
+            mCurtain[curtainIndex].velX = FX32_CONST(6);
         }
     }
     if (curtainIndex == 0) {
@@ -604,13 +606,13 @@ void dScMgLuigi_c::CurtainStart(int curtainIndex) {
     gMainScreenWindows = 4;
 
     mCurtain[curtainIndex].x = sLuigiCurtainX[curtainIndex] << 12;
-    mCurtain[curtainIndex].y = 0x60000;
+    mCurtain[curtainIndex].y = FX32_CONST(96);
     mCurtain[curtainIndex].shown = 1;
     mCurtain[curtainIndex].state = CURTAIN_UPDATE;
     if (curtainIndex != 0)
-        mCurtain[curtainIndex].velX = -0x8000;
+        mCurtain[curtainIndex].velX = -FX32_CONST(8);
     else
-        mCurtain[curtainIndex].velX = 0x8000;
+        mCurtain[curtainIndex].velX = FX32_CONST(8);
 
     roundInSet = mLevel;
     while (roundInSet >= 5)
@@ -618,9 +620,9 @@ void dScMgLuigi_c::CurtainStart(int curtainIndex) {
     if (roundInSet != 0) {
         mCurtain[curtainIndex].state = CURTAIN_SLOW;
         if (curtainIndex != 0)
-            mCurtain[curtainIndex].velX = -0x7000;
+            mCurtain[curtainIndex].velX = -FX32_CONST(7);
         else
-            mCurtain[curtainIndex].velX = 0x7000;
+            mCurtain[curtainIndex].velX = FX32_CONST(7);
     }
     mCurtain[curtainIndex].sound = 0;
 }
@@ -816,18 +818,18 @@ void dScMgLuigi_c::MovePictureBounce(int pictureIndex) {
 
     if (x > 0xf8) {
         mMovePhase[pictureIndex] = 0x8000 - mMovePhase[pictureIndex];
-        mPosX[pictureIndex] = 0xf8000;
+        mPosX[pictureIndex] = FX32_CONST(248);
     } else if (x < 8) {
         mMovePhase[pictureIndex] = 0x8000 - mMovePhase[pictureIndex];
-        mPosX[pictureIndex] = 0x8000;
+        mPosX[pictureIndex] = FX32_CONST(8);
     }
 
     if (y > 0xb8) {
         mMovePhase[pictureIndex] = -mMovePhase[pictureIndex];
-        mPosY[pictureIndex] = 0xb8000;
+        mPosY[pictureIndex] = FX32_CONST(184);
     } else if (y < 8) {
         mMovePhase[pictureIndex] = -mMovePhase[pictureIndex];
-        mPosY[pictureIndex] = 0x8000;
+        mPosY[pictureIndex] = FX32_CONST(8);
     }
 }
 
@@ -989,13 +991,13 @@ void dScMgLuigi_c::WrapPicture(int i) {
     int x = mPosX[i] >> 12;
     int y = mPosY[i] >> 12;
     if (x > 0x110)
-        mPosX[i] = -0x10000;
+        mPosX[i] = -FX32_CONST(16);
     if (x < -0x10)
-        mPosX[i] = 0x110000;
+        mPosX[i] = FX32_CONST(272);
     if (y > 0xd0)
-        mPosY[i] = -0x10000;
+        mPosY[i] = -FX32_CONST(16);
     if (y < -0x10)
-        mPosY[i] = 0xd0000;
+        mPosY[i] = FX32_CONST(208);
 }
 
 void dScMgLuigi_c::StopPicture(int idx) {
@@ -1330,7 +1332,7 @@ void dScMgLuigi_c::PlaceNextPicture() {
     if (mTarget >= (sLuigiBoardFlags[boardIndex] != 0 ? capacity : capacity - 1)) {
         if (boardIndex == 0xe || boardIndex == 0x10 || boardIndex == 0x11 || boardIndex == 0x13) {
             mPosX[pictureIndex] = mPosX[capacity - 1];
-            mPosY[pictureIndex] = mPosY[capacity - 1] - 0x14000;
+            mPosY[pictureIndex] = mPosY[capacity - 1] - FX32_CONST(20);
         }
         mFilled = 1;
         if (*targetFirst != 0)
@@ -1535,8 +1537,8 @@ void dScMgLuigi_c::StatePlace() {
         return;
     mState = STATE_PLAY;
     mBoardPending = 0;
-    unk_516c = 0xa;
-    unk_516e = 0;
+    mUnusedTimer = 0xa;
+    mUnusedCount = 0;
 }
 
 void dScMgLuigi_c::StateSetup() {
@@ -1580,7 +1582,7 @@ void dScMgLuigi_c::StartRound(int mode) {
             mLevel = 0x270e;
     }
 
-    if (mode == 0x12) {
+    if (mode == MG_STATE_GAME_OVER) {
         mTime = 0xa;
         mLevel = 0;
         if (mLevel > 0x270e)
@@ -1592,7 +1594,7 @@ void dScMgLuigi_c::StartRound(int mode) {
         Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
     }
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetBoard();
     ChooseBoard();
 
@@ -1600,7 +1602,7 @@ void dScMgLuigi_c::StartRound(int mode) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
 
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 s32 dScMgLuigi_c::Render() {
@@ -1719,7 +1721,7 @@ s32 dScMgLuigi_c::InitResources() {
     Ov004_Deallocate(arc);
     Mg_SetTopScreenYOffset(0x30);
     mTime = 0xa;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     sMgResultsBannerX = 0x80;
     sMgResultsBannerY = ~0x1b;
     mHudScore = 0;

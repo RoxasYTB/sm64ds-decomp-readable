@@ -320,9 +320,9 @@ s32 dScMgTrampoline_c::InitResources() {
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, FX_SinCosTable_[128 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]);
     this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
@@ -330,7 +330,7 @@ s32 dScMgTrampoline_c::InitResources() {
     this->mCameras[0].mFovAngle = 0x400;
     Camera_UpdateMatrices(&mCameras[0]);
     this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.y = FX32_CONST(130);
     this->mCameras[1].mLookAt.z = 0;
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
@@ -449,7 +449,7 @@ void dScMgTrampoline_c::StateIntro() {
     }
 
     {
-        int t = FX_Div(counter << 12, 0x5a000);
+        int t = FX_Div(counter << 12, FX32_CONST(90));
         /* Kept volatile: the ROM spills the previous point to the stack
            across the random draw; plain locals DIFF (measured 2026-11-08).
            Re-measured 2026-11-16 (#821 r22): a whole-struct copy
@@ -1009,7 +1009,7 @@ void TrmpScorePopup::TrmpFx_Unlink() {
 void TrmpScorePopup::Spawn(int y, int number) {
     x = 0x110000;
     this->y = y;
-    speed.x = -0x4000;
+    speed.x = -FX32_CONST(4);
     speed.y = 0;
     targetX = 0xc0000;
     targetY = y;

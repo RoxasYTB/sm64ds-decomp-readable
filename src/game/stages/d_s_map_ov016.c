@@ -148,31 +148,31 @@ LevelRec sKaizokuIrieLevelInfo = {(struct CLPS_Block *)&sKaizokuIrieClps,
                                 0x0000003f};
 
 CLPS_Block sObjKiFuneClps0 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjKiHasiraClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKiHasiraDaiClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00003fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sSlideBoxClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sKaizokuIrieArea0Star1Objects[2] = {
@@ -181,10 +181,10 @@ StandardEntry sKaizokuIrieArea0Star1Objects[2] = {
 };
 
 CLPS_Block sObjKiItaClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sKaizokuIrieArea0Star3Objects[2] = {
@@ -198,10 +198,10 @@ StandardEntry sKaizokuIrieArea0Star5Objects[2] = {
 };
 
 CLPS_Block sObjKiFuneClps1 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sKaizokuIrieArea0Star2Objects[2] = {
@@ -210,10 +210,10 @@ StandardEntry sKaizokuIrieArea0Star2Objects[2] = {
 };
 
 CLPS_Block sKiIwaClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sKaizokuIrieEntrances[4] = {
@@ -248,24 +248,24 @@ ObjSubTable sKaizokuIrieArea0ObjSubTables[9] = {
 };
 
 CLPS_Block128 sKaizokuIrieClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x000d,
-    {{0x00040fc0, 0x000000ff},
-     {0x00040fc8, 0x000000ff},
-     {0x00040fc4, 0x000000ff},
-     {0x00040fc5, 0x000000ff},
-     {0x00040fcc, 0x000000ff},
-     {0x00042fc8, 0x000000ff},
-     {0x00042fc4, 0x000000ff},
-     {0x01000fc0, 0x000000ff},
-     {0x00000fe0, 0x000000ff},
-     {0x01200fc0, 0x000000ff},
-     {0x00030fc4, 0x000000ff},
-     {0x00030fc5, 0x000000ff},
-     {0x01880fcc, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 12, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 8, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 PathNode sKaizokuIriePathNodes[22] = {

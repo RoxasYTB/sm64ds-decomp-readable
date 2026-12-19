@@ -84,7 +84,7 @@ int daObjFm_Battan_c::InitResources() {
 int daObjFm_Battan_c::Behavior() {
     switch (mState) {
     case 0:
-        if (DistToCPlayer() < 0x3e8000) {
+        if (DistToCPlayer() < FX32_CONST(1000)) {
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_WALL_DOWN, mCamSpacePos);
         }
@@ -105,7 +105,7 @@ int daObjFm_Battan_c::Behavior() {
             mStateTimer = 0;
 
             pos = mPos;
-            Earthquake(pos, 0x04000000);
+            Earthquake(pos, FX32_CONST(16384));
             Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
 
             offset.x = FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), -0x190000);
@@ -182,5 +182,5 @@ void daObjFm_Battan_c::UpdateShadow() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mPos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x258000, 0x32000, -depth, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(50), -depth, 0xf);
 }

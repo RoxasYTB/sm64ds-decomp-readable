@@ -26,6 +26,10 @@
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFire_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -41,7 +45,7 @@ static inline int IsBlueFlame(dActor_c *actor) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -85,7 +89,7 @@ s32 daObjFire_c::OnYoshiTryEat() {
 void daObjFire_c::OnTurnIntoEgg(daPly_c &player) {}
 
 int daObjFire_c::InitResources() {
-    mdCcAc_c.Init(this, 0x41000, 0x41000, 0x200002, 0x8000);
+    mdCcAc_c.Init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mFlamePos.x = mPos.x;
     mFlamePos.y = mPos.y;
     mFlamePos.z = mPos.z;
@@ -100,7 +104,7 @@ int daObjFire_c::Behavior() {
     pos.x = mFlamePos.x;
     pos.y = mFlamePos.y;
     pos.z = mFlamePos.z;
-    pos.y += 0x32000;
+    pos.y += FX32_CONST(50);
 
     if (DecIfAbove0_Byte(&mDisappearTimer) != 0) {
         mdCcAc_c.Clear();
@@ -128,7 +132,7 @@ int daObjFire_c::Behavior() {
         particlePos.x = mFlamePos.x;
         particlePos.y = mFlamePos.y;
         particlePos.z = mFlamePos.z;
-        particlePos.y -= 0x1b000;
+        particlePos.y -= FX32_CONST(27);
         Particle::System::NewSimple(kPtclFlameOutPuff, particlePos.x, particlePos.y, particlePos.z);
     }
 
@@ -138,7 +142,7 @@ int daObjFire_c::Behavior() {
             dActor_c *actor = FindWithID(id);
             if (actor != 0) {
                 if (IsPlayerActor(actor)) {
-                    if ((mdCcAc_c.hitFlags & 0x8000) == 0) {
+                    if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
                         ((daPly_c *)actor)->Burn();
                     }
                 }

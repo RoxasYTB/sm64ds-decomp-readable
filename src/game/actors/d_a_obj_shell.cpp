@@ -55,6 +55,7 @@ enum daObjShell_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+
 /* Actor ids are from symbols/actor_debug_names.tsv. */
 enum { ACTOR_PLAYER = 191 };
 
@@ -99,8 +100,8 @@ int daObjShell_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gObjShellCloseAnimationFile);
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gObjShellModelFile);
     mAnmModel.SetFile(modelFile, 1, -1);
-    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200004, 0);
+    mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     UpdateModelTransform();
     mState = STATE_SHUT;
     return 1;
@@ -132,20 +133,20 @@ int daObjShell_c::Behavior() {
         if (mAnmModel.WillHitFrame(0x19)) {
             PlayBank3SoundAt(NCS_SE_SCT_SHELL_CLOSE, &mCamSpacePos);
             Vector3 shutPuff = mPos;
-            shutPuff.y += 0x32000;
+            shutPuff.y += FX32_CONST(50);
             Particle::System::NewSimple(kPtclClamShut, shutPuff.x, shutPuff.y, shutPuff.z);
             mShutTimer = 10;
             mStateTimer = 0;
-            mdCcAc_c.flags &= ~1;
+            mdCcAc_c.flags &= ~DCC_DISABLED;
         } else {
-            if (mStateTimer > 150 && DistToCPlayer() < 0x1f4000) {
+            if (mStateTimer > 150 && DistToCPlayer() < FX32_CONST(500)) {
                 PlayBank3SoundAt(NCS_SE_SCT_SHELL_OPEN, &mCamSpacePos);
                 Vector3 lungePuff = mPos;
-                lungePuff.y += 0x32000;
+                lungePuff.y += FX32_CONST(50);
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);
                 mStateTimer = 0;
                 mState = STATE_LUNGE;
-                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             } else {
                 if (mShutTimer != 0)
                     mShutTimer--;
@@ -155,12 +156,12 @@ int daObjShell_c::Behavior() {
     case STATE_LUNGE:
         if (mStateTimer > 150) {
             mState = STATE_SHUT;
-            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mStateTimer = 0;
         } else {
             if (!mAnmModel.WillHitFrame(8)) {
                 if (mAnmModel.WillHitFrame(0xf))
-                    mdCcAc_c.flags |= 1;
+                    mdCcAc_c.flags |= DCC_DISABLED;
             }
         }
         break;
@@ -174,7 +175,7 @@ int daObjShell_c::Behavior() {
             int isPlayer = touched->actorID == ACTOR_PLAYER;
             if (isPlayer != 0) {
                 Vector3 hurtFrom = mPos;
-                touched->Hurt(hurtFrom, 2, 0xc000, 1, 0, 1);
+                touched->Hurt(hurtFrom, 2, FX32_CONST(12), 1, 0, 1);
             }
         }
     }

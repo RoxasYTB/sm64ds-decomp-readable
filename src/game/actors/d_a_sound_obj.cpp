@@ -43,6 +43,9 @@
 #include "daSoundObj_c.h"
 #include "Sound.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_SOUND_OBJ 359
+
 /* opt_loop_invariants is set once, for the whole file. The one loop in
    the file is InitResources' FindWithActorID walk, whose 0x167 and
    PlaySub constants the ROM loads inside the loop. With loop-invariant
@@ -139,12 +142,12 @@ int daSoundObj_c::InitResources()
     /* while(1)/break is the ROM's loop shape: for and
        assignment-in-condition forms both un-match InitResources. */
     while (1) {
-        actor = FindWithActorID(0x167, actor);
+        actor = FindWithActorID(ACTOR_SOUND_OBJ, actor);
         if (actor == 0)
             break;
         if (actor != this) {
             actor->MarkForDestruction();
-            Sound::PlaySub(current, 127, 0, 0x7f000, 0);
+            Sound::PlaySub(current, 127, 0, FX32_CONST(127), 0);
         }
     }
 
@@ -160,7 +163,7 @@ int daSoundObj_c::Behavior()
     if (done != 0 || mSoundID != gSubSoundID || (mCounter > 10 && gSubVolume <= 127)) {
         MarkForDestruction();
         if (gSubSoundID != 0x22) {
-            Sound::PlaySub(gSubSoundID, 127, 0, 0x7f000, 0);
+            Sound::PlaySub(gSubSoundID, 127, 0, FX32_CONST(127), 0);
         }
     }
     if (param1 != 6) {
@@ -199,7 +202,7 @@ int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter) {
             self->mCounterLimit = 1;
         counter[0]++;
     } else if (self->mCounterLimit == 0) {
-        if (Sound::PlaySub(self->mSoundID, 127, 0, 0xcb33, 1) != 0)
+        if (Sound::PlaySub(self->mSoundID, 127, 0, FX32_CONST(12.7), 1) != 0)
             return 1;
     }
     return 0;

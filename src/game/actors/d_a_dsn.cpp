@@ -21,7 +21,7 @@
  *   `(((unsigned)frame - 1) << 16) >> 4`.
  * - OnHitByMegaChar: `Vector3 poofPosCopy = poofPos` is ldm/stm and shrinks
  *   the function 0x9c to 0x94. The three field stores are the ROM copies.
- * - OnHitByMegaChar: Sound::Play(NCS_SEQARC_SCENE, 0x1e, &mCamSpacePos) grows it 0x9c to
+ * - OnHitByMegaChar: Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_HIT_LARGE, &mCamSpacePos) grows it 0x9c to
  *   0xa0 and the reloc is _ZN5Sound4PlayEjjRK7Vector3, not PlayBank3SoundAtPosition.
  *   PlayBank3SoundAtPosition is the bank-3 veneer the ROM calls.
  * - The seven cycle helpers (StateRise .. StateRecover, UpdateDropShadow,
@@ -43,6 +43,7 @@ enum daDsn_c_AssetId {
 #include "SharedFilePtr.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "dsn_state_ids.h"
 
 extern ModelFile gDosuneModelFile;
 extern ClsnFile gDosuneCollisionFile;
@@ -56,10 +57,10 @@ extern TexSeqFile gDosuneTextureSequenceFile;
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with two
  * entries, then the default entries. */
 CLPS_Block sDosuneClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x01001fc4, 0x000000ff}, {0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 DsnBaseFileTable sDosuneFileTable = {
     &gDosuneModelFile,
@@ -94,7 +95,7 @@ daDsn_c *daDsn_c_classInit() {
 int daDsn_c::InitResources() {
     mFileTable = &sDosuneFileTable;
     int result = Init();
-    mState = 0;
+    mState = DSN_STATE_RISE;
     mHoldTimer = 0;
     mTriggered = 0;
     return result;
@@ -112,12 +113,12 @@ int daDsn_c::InitResources() {
  * The calls are daDsnBase_c's cycle states plus the shadow update and the
  * egg-proximity wake. */
 int daDsn_c::Behavior() {
-    if (mState < 2) {
+    if (mState < DSN_STATE_SLAM) {
         if (mTriggered != 0)
-            mState = 2;
+            mState = DSN_STATE_SLAM;
     }
     switch (mState) {
-    case 0: {
+    case DSN_STATE_RISE: {
         unsigned short frame = (unsigned short)(mTextureSequence.currFrame >> 12);
         if (frame != 0) {
             /* (frame - 1) << 12, written as << 16 >> 4. One lsl #12 shrinks
@@ -134,10 +135,10 @@ int daDsn_c::Behavior() {
         }
         break;
     }
-    case 1:
+    case DSN_STATE_HOVER:
         StateHover();
         break;
-    case 2:
+    case DSN_STATE_SLAM:
         if (mTriggered != 0) {
             mTextureSequence.currFrame = 0;
             StateSlam();
@@ -153,16 +154,16 @@ int daDsn_c::Behavior() {
             }
         }
         break;
-    case 3:
+    case DSN_STATE_REST:
         StateRest();
-        if (mState == 4) {
+        if (mState == DSN_STATE_RECOVER) {
             if (mTriggered != 0) {
                 mTimer = 0x5a;
                 mTriggered = 0;
             }
         }
         break;
-    case 4:
+    case DSN_STATE_RECOVER:
         if (mTriggered != 0) {
             mTriggered = 0;
             mTimer = 0x5a;

@@ -74,6 +74,31 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* daEykn_c::mSubState outside the death state: the two blinks before a shot. */
+#define BLINK_STEP_IDLE 0
+#define BLINK_STEP_CLOSE_1 1
+#define BLINK_STEP_OPEN_1 2
+#define BLINK_STEP_WAIT_OPEN_1 3
+#define BLINK_STEP_CLOSE_2 4
+#define BLINK_STEP_OPEN_2 5
+#define BLINK_STEP_WAIT_OPEN_2 6
+#define BLINK_STEP_DONE 7
+
+/* daEykn_c::mSubState in the death state. */
+#define DIE_STEP_WOBBLE 0
+#define DIE_STEP_PLAY_ANIM 1
+#define DIE_STEP_SHRINK 2
+#define DIE_STEP_DESPAWN 3
+
+/* gEyknStates indices: the state SetState installs. */
+#define STATE_WAIT 0
+#define STATE_ATTACK 1
+#define STATE_DIE 2
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
+
 ModelFile gEyknModelFile(0x02f7);                 // EYEKUN_BMD
 TexSeqFile gEyknCloseTextureSequenceFile(0x02f8); // EYEKUN_CLOSE_BTP
 TexSeqFile gEyknOpenTextureSequenceFile(0x02fb);  // EYEKUN_OPEN_BTP
@@ -180,36 +205,36 @@ int daEykn_c::UpdateCircling()
 int daEykn_c::UpdateEyeAnim()
 {
     switch (mSubState) {
-    case 0:
+    case BLINK_STEP_IDLE:
         return 0;
-    case 1:
-    case 4:
-        mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    case BLINK_STEP_CLOSE_1:
+    case BLINK_STEP_CLOSE_2:
+        mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mTextureSequence.SetFlags(0x40000000);
-        mTextureSequence.speed = 0x1000;
+        mTextureSequence.speed = FX32_ONE;
         mTextureSequence.currFrame = 0;
         mSubState++;
         /* fall through */
-    case 2:
-    case 5:
+    case BLINK_STEP_OPEN_1:
+    case BLINK_STEP_OPEN_2:
         if (mTextureSequence.Finished() != 0) {
-            mTextureSequence.SetFile(*(BTP_File *)gEyknOpenTextureSequenceFile.filePtr, 0, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gEyknOpenTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
                                      0);
             mTextureSequence.SetFlags(0x40000000);
-            mTextureSequence.speed = 0x1000;
+            mTextureSequence.speed = FX32_ONE;
             mTextureSequence.currFrame = 0;
             mSubState++;
         }
         mTextureSequence.Advance();
         return 0;
-    case 3:
-    case 6:
+    case BLINK_STEP_WAIT_OPEN_1:
+    case BLINK_STEP_WAIT_OPEN_2:
         if (mTextureSequence.Finished() != 0)
             mSubState++;
         mTextureSequence.Advance();
         return 0;
-    case 7:
-        mSubState = 0;
+    case BLINK_STEP_DONE:
+        mSubState = BLINK_STEP_IDLE;
         return 1;
     default:
         return 0;
@@ -218,17 +243,17 @@ int daEykn_c::UpdateEyeAnim()
 
 void daEykn_c::ResetEyeAnim()
 {
-    mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTextureSequence.SetFlags(0x40000000);
-    mTextureSequence.speed = 0x1000;
+    mTextureSequence.speed = FX32_ONE;
     mTextureSequence.currFrame = 0;
-    mSubState = 0;
+    mSubState = BLINK_STEP_IDLE;
 }
 
 /* Starts the blink that ends in a shot. Returns 0 if one is already running. */
 int daEykn_c::StartEyeAnim()
 {
-    if (mSubState == 0) {
+    if (mSubState == BLINK_STEP_IDLE) {
         mSubState++;
         return 1;
     }
@@ -249,7 +274,7 @@ void daEykn_c::LookForPlayer()
         return;
     int px = p->mPos.x;
     int pz = p->mPos.z;
-    int py = p->mPos.y + 0x8c000;
+    int py = p->mPos.y + FX32_CONST(140);
     Vector3 v;
     v.x = px;
     v.y = py;
@@ -258,7 +283,7 @@ void daEykn_c::LookForPlayer()
         return;
     mTarget = p;
     mCircleTimer = kCircleFrames;
-    SetState(1);
+    SetState(STATE_ATTACK);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -273,7 +298,7 @@ void daEykn_c::CheckAttacks()
     dActor_c *egg = FindEgg(mdCcAcPos_c);
     if ((egg != 0 && IsActorID(egg, kYoshiEgg)) || FindExplosionActor(mdCcAcPos_c) != 0) {
         Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-        SetState(2);
+        SetState(STATE_DIE);
         return;
     }
 
@@ -290,7 +315,7 @@ void daEykn_c::CheckAttacks()
             Particle::System::New(mParticleID0, kDeathPtcl0, mPos.x, mPos.y, mPos.z, 0, 0);
         mParticleID1 = Particle::System::NewCleanParticle(mParticleID1, kDeathPtcl1, mPos.x, mPos.y,
                                                           mPos.z, 0);
-        SetState(2);
+        SetState(STATE_DIE);
         return;
     }
 
@@ -298,7 +323,7 @@ void daEykn_c::CheckAttacks()
     hv.x = mPos.x;
     hv.y = mPos.y;
     hv.z = mPos.z;
-    f->Hurt(hv, 2, 0xc000, 1, 0, 1);
+    f->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daEykn_c::UpdateModelTransform()
@@ -346,7 +371,7 @@ int daEykn_c::St_Die_Main()
     }
 
     switch (mSubState) {
-    case 0: {
+    case DIE_STEP_WOBBLE: {
         s16 sinv = FX_SinIdx(mWobblePhase >> 4);
         mAngle.x = (FX_MUL(mWobbleAmp, sinv));
         mWobblePhase = ((s16)mWobblePhase + 0xe000);
@@ -356,13 +381,13 @@ int daEykn_c::St_Die_Main()
         }
         break;
     }
-    case 1:
+    case DIE_STEP_PLAY_ANIM:
         mAnmModel.Advance();
         if (mAnmModel.Finished() != 0) {
             mSubState++;
         }
         break;
-    case 2: {
+    case DIE_STEP_SHRINK: {
         int scale;
         if (ApproachLinear(mScale, 0xa4, 0xa4) != 0) {
             mSubState++;
@@ -380,7 +405,7 @@ int daEykn_c::St_Die_Main()
         }
         break;
     }
-    case 3: {
+    case DIE_STEP_DESPAWN: {
         if (IsActorID(this, kSmallMrI)) {
             /* Plain field copies are 13 words off. */
             int yadj, zcopy, y, z, x;
@@ -426,15 +451,15 @@ int daEykn_c::St_Die_Init()
         mDeathSpinSpeed = 0x2500;
     else
         mDeathSpinSpeed = -0x2500;
-    mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.SetFlags(0x40000000);
-    mAnmModel.speed = 0x2800;
+    mAnmModel.speed = FX32_CONST(2.5);
     mAnmModel.currFrame = 0;
-    mSubState = 0;
+    mSubState = DIE_STEP_WOBBLE;
     mSubTimer = kCircleFrames;
     mWobblePhase = 0;
     PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
-    mFlags &= ~1;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mStateID = 2;
     mWobbleAmp = 0x500;
     return 1;
@@ -463,7 +488,7 @@ int daEykn_c::St_Attack_Main()
         pl = mTarget;
         py = pl->mPos.y;
         pz = pl->mPos.z;
-        yoff = py + 0x78000;
+        yoff = py + FX32_CONST(120);
         target1.x = pl->mPos.x;
         target1.y = yoff;
         target1.z = pz;
@@ -478,10 +503,10 @@ int daEykn_c::St_Attack_Main()
     if ((s16)(mAngle.y - mTurnRefAngleY) == 0) {
         if (DecIfAbove0_Byte(&mShotTimer) == 0 && StartEyeAnim() != 0)
             mShotTimer = 83;
-        unk_212 = 0xf0;
+        mUnusedTimer = 0xf0;
     }
 
-    if (mSubState == 7) {
+    if (mSubState == BLINK_STEP_DONE) {
         daPly_c *pl2;
         s32 py2;
         s32 pz2;
@@ -536,7 +561,7 @@ int daEykn_c::St_Attack_Main()
             Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
             PlayBank3SoundAt(NCS_SE_SCT_EYE_SHOT, &mCamSpacePos);
             mCircleTimer = kCircleFrames;
-            unk_212 = 0xf0;
+            mUnusedTimer = 0xf0;
             mShotTimer = 83;
             mCircleAngle = 0;
             ResetEyeAnim();
@@ -561,13 +586,13 @@ int daEykn_c::St_Attack_Main()
     }
 
     if (UpdateCircling() != 0) {
-        SetState(2);
+        SetState(STATE_DIE);
     } else if (Vec3_Dist(&mPos, &target1) > kWatchRange) {
-        SetState(0);
+        SetState(STATE_WAIT);
     } else if (mTarget->mIsVanish != 0) {
-        SetState(0);
+        SetState(STATE_WAIT);
     } else if (DetectRaycastClsn(target3, mPos, false) != 0) {
-        SetState(0);
+        SetState(STATE_WAIT);
     }
 
     CheckAttacks();
@@ -576,7 +601,7 @@ int daEykn_c::St_Attack_Main()
 
 int daEykn_c::St_Attack_Init()
 {
-    unk_212 = 0xf0;
+    mUnusedTimer = 0xf0;
     mShotTimer = 0;
     mCircleAngle = 0;
     mStateID = 1;
@@ -685,23 +710,23 @@ s32 daEykn_c::InitResources()
     if (IsActorID(this, kSmallMrI)) {
         Vector3 v;
         v.x = 0;
-        v.y = -0x4b000;
+        v.y = -FX32_CONST(75);
         v.z = 0;
-        mdCcAcPos_c.Init(this, v, 0x55000, 0x96000, 0x200004, 0x42000);
-        dActor_c::mScale.x = 0x1000;
-        dActor_c::mScale.y = 0x1000;
-        dActor_c::mScale.z = 0x1000;
+        mdCcAcPos_c.Init(this, v, FX32_CONST(85), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_EGG | DCC_FIRE);
+        dActor_c::mScale.x = FX32_ONE;
+        dActor_c::mScale.y = FX32_ONE;
+        dActor_c::mScale.z = FX32_ONE;
         mScale = 0x1000;
     } else {
         if (IsActorID(this, kBigMrI)) {
             Vector3 v;
             v.x = 0;
-            v.y = -0x96000;
+            v.y = -FX32_CONST(150);
             v.z = 0;
-            mdCcAcPos_c.Init(this, v, 0xaa000, 0x12c000, 0x200004, 0);
-            dActor_c::mScale.x = 0x2000;
-            dActor_c::mScale.y = 0x2000;
-            dActor_c::mScale.z = 0x2000;
+            mdCcAcPos_c.Init(this, v, FX32_CONST(170), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+            dActor_c::mScale.x = FX32_CONST(2);
+            dActor_c::mScale.y = FX32_CONST(2);
+            dActor_c::mScale.z = FX32_CONST(2);
             mScale = 0x2000;
             {
                 unsigned char starID = (param1 & 0xf);
@@ -712,14 +737,14 @@ s32 daEykn_c::InitResources()
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    SetState(0);
+    SetState(STATE_WAIT);
 
-    mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gEyknDeathAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
-    mTextureSequence.speed = 0x1000;
+    mTextureSequence.speed = FX32_ONE;
     mTarget = 0;
     mCircleTimer = kCircleFrames;
 
@@ -729,9 +754,9 @@ s32 daEykn_c::InitResources()
     ray.SetObjAndPos(mPos, this);
     int y;
     if (ray.DetectClsn()) {
-        y = (mPos.y - ray.clsnY) + 0x1e000;
+        y = (mPos.y - ray.clsnY) + FX32_CONST(30);
     } else {
-        y = 0x12c000;
+        y = FX32_CONST(300);
     }
     mShadowHeight = y;
     UpdateModelTransform();

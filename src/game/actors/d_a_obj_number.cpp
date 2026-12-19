@@ -72,7 +72,7 @@ extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
     daObjNumber_c_classInit,
     0x014a,     /* behavior priority */
     0x014c,     /* render priority */
-    0x04800000, /* actorFlags */
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK, /* actorFlags */
     0,
     0x0000a000,
     0,
@@ -88,7 +88,7 @@ s32 daObjNumber_c::InitResources() {
             return 0;
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gSilverNumberModelFile.filePtr,
                                  *(BTP_File *)gSNumberTextureSequenceFile.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)gSNumberTextureSequenceFile.filePtr, 0x40000000, 0,
+        mTextureSequence.SetFile(*(BTP_File *)gSNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0,
                                  0);
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
     } else {
@@ -98,7 +98,7 @@ s32 daObjNumber_c::InitResources() {
             return 0;
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gNumberModelFile.filePtr,
                                  *(BTP_File *)gNumberTextureSequenceFile.filePtr);
-        mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, 0x40000000, 0, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0, 0);
         mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
     }
 
@@ -106,9 +106,9 @@ s32 daObjNumber_c::InitResources() {
     mStartPos.x = mPos.x;
     mStartPos.y = mPos.y;
     mStartPos.z = mPos.z;
-    mSpeed.y = 0x14000;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x32000;
+    mSpeed.y = FX32_CONST(20);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(50);
     mDelay = 0;
     mOwnerUniqueID = 0;
     mFollowOffsetY = 0;
@@ -131,7 +131,7 @@ s32 daObjNumber_c::Behavior() {
     case 0:
         if (mPos.y < mStartPos.y) {
             mPos.y = mStartPos.y;
-            mSpeed.y = 0xf000;
+            mSpeed.y = FX32_CONST(15);
             mState++;
         }
         break;
@@ -162,7 +162,7 @@ s32 daObjNumber_c::Behavior() {
 s32 daObjNumber_c::Render() {
     /* While gNextActorUpdateMask bit 0x4000000 is set, a power star (0xb2) of
        kind 6 at camera step 0x64 removes the popup. */
-    if (gNextActorUpdateMask & 0x4000000) {
+    if (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) {
         daStar_c *a = 0;
         for (;;) {
             if ((a = (daStar_c *)FindWithActorID(ACTOR_STAR, a)) == 0)

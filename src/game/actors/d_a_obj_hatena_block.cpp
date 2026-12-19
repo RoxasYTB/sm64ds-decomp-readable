@@ -127,6 +127,9 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 struct CLPS_Block;
 struct KCL_File;
 struct BCA_File;
@@ -201,7 +204,7 @@ static inline int IsVsMode(void) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsActorID(dActor_c *actor, int id) {
@@ -307,7 +310,7 @@ int daObjHatenaBlock_c::InitResources()
     case 0:   /* HATENA_BLOCK */
         modelFile = dExtSimpleModel_c::LoadFile(gHatenaBoxModelFile);
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHatenaKaraboxModelFile), 1, 0x19);
-        mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), 0, 0x1000, 0);
+        mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gHatenaKaraboxAnimationFile), ANIM_LOOP, FX32_ONE, 0);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 1:   /* ITEM_BLOCK */
@@ -334,10 +337,10 @@ int daObjHatenaBlock_c::InitResources()
     mModel.SetFile((BMD_File *)modelFile, 1, -1);
     mShadowModel.InitCuboid();
     ChangeState(STATE_IDLE);
-    mTerminalVelocity = -0x3c000;   /* -60 units */
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mTerminalVelocity = -FX32_CONST(60);   /* -60 units */
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     UpdateModelMatrix();
     UpdateMeshCollider();
     mShadowMat = mModel.mat4x3;
@@ -418,8 +421,8 @@ int daObjHatenaBlock_c::Behavior()
         UpdateModelMatrix();
         UpdateDropShadow();
     }
-    mMeshCollider.SetClipRadius(0x8c000);
-    mMeshCollider.SetClipOffsetY(0x46000);
+    mMeshCollider.SetClipRadius(FX32_CONST(140));
+    mMeshCollider.SetClipOffsetY(FX32_CONST(70));
     if (mState != STATE_IDLE) {
         if (mMeshCollider.IsEnabled() != 0) {
             mMeshCollider.Disable();
@@ -435,10 +438,10 @@ int daObjHatenaBlock_c::Behavior()
             mMeshCollider.Enable(this);
         }
     } else if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE) { /* LEVEL_ID 0x1c */
-        if (IsClsnInRange(0x460000, 0x46000) != 0) {
+        if (IsClsnInRange(FX32_CONST(1120), FX32_CONST(70)) != 0) {
             UpdateMeshCollider();
         }
-    } else if (IsClsnInRange(0x118000, 0x46000) != 0) {
+    } else if (IsClsnInRange(FX32_CONST(280), FX32_CONST(70)) != 0) {
         UpdateMeshCollider();
     }
     return 1;
@@ -572,17 +575,17 @@ void daObjHatenaBlock_c::UpdateDropShadow() {
     if (height <= 0x1000) height = 0x1000;
     shadowScale = FX_MUL(height, 0x180);
     shadowScale = 0xb4000 - shadowScale;
-    paddedHeight = height + 0x214000;
+    paddedHeight = height + FX32_CONST(532);
     if (shadowScale < 0xa000) shadowScale = 0xa000;
-    if (paddedHeight < 0x200000) paddedHeight = 0x200000;
-    mClipOffsetY = -((int)((height + 0x14000) + ((unsigned)(height + 0x14000) >> 31)) >> 1);
+    if (paddedHeight < FX32_CONST(512)) paddedHeight = FX32_CONST(512);
+    mClipOffsetY = -((int)((height + FX32_CONST(20)) + ((unsigned)(height + FX32_CONST(20)) >> 31)) >> 1);
     mClipRadius = (int)(paddedHeight + ((unsigned)paddedHeight >> 31)) >> 4;
     shadowScale = FX_MUL(shadowScale, mScale.x);
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mPos.y - 0x20000) >> 3;
+    mShadowMat.t.y = (mPos.y - FX32_CONST(32)) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, shadowScale, height + 0x14000, shadowScale, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, shadowScale, height + FX32_CONST(20), shadowScale, 0xf);
 }
 
 /* Puts the mesh collider where the model is: the model matrix with the
@@ -614,10 +617,10 @@ void daObjHatenaBlock_c::ChangeState(int i) {
    acceleration -0x8000 (-8 units). */
 void daObjHatenaBlock_c::EnterIdle() {
     mBounceYOffs = 0;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mVertAccel = -0x8000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
+    mVertAccel = -FX32_CONST(8);
 }
 
 /* STATE_IDLE update routine. Returns without effect for a HATENA_BLOCK while
@@ -634,7 +637,7 @@ void daObjHatenaBlock_c::UpdateIdle() {
     player = ClosestPlayer();
     if (player->mIsMega == 0)
         return;
-    if (Vec3_HorzDist(&mPos, &player->mPos) >= 0xc8000)
+    if (Vec3_HorzDist(&mPos, &player->mPos) >= FX32_CONST(200))
         return;
     if (mPos.y <= player->mPos.y)
         return;
@@ -646,7 +649,7 @@ void daObjHatenaBlock_c::UpdateIdle() {
    0x4000 (a quarter turn) and mBounceTimer = 7 frames. */
 void daObjHatenaBlock_c::EnterBouncing() {
     Vector3 pos = mPos;
-    Earthquake(pos, 0x5dc000);
+    Earthquake(pos, FX32_CONST(1500));
     mBounceAng = 0x4000;
     mBounceTimer = 7;
 }
@@ -775,7 +778,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
    acceleration -0x8000 (-8 units). */
 void daObjHatenaBlock_c::EnterPopped() {
     mBounceTimer = 300;
-    mVertAccel = -0x8000;
+    mVertAccel = -FX32_CONST(8);
 }
 
 /* STATE_POPPED update routine. Counts mBounceTimer down; once it reads 0 and
@@ -845,8 +848,8 @@ void daObjHatenaBlock_c::OnHitByMegaChar(daPly_c &player) {
    OnGroundPounded's. */
 void daObjHatenaBlock_c::OnHitFromUnderneath(dActor_c &other) {
     if (mState != STATE_BOUNCING) {
-        mVertAccel = -0x8000;
-        mSpeed.y = 0x1e000;
+        mVertAccel = -FX32_CONST(8);
+        mSpeed.y = FX32_CONST(30);
         if (!IsHitBlocked()) {
             mHitterParam = other.param1;
             ChangeState(STATE_BOUNCING);
@@ -858,7 +861,7 @@ void daObjHatenaBlock_c::OnHitFromUnderneath(dActor_c &other) {
    the prizes spawn at. */
 void GetPrizeSpawnPos(Vector3 *dst, daObjHatenaBlock_c *src) {
     int z = src->mPos.z;
-    int liftedY = src->mPos.y + 0x32000;
+    int liftedY = src->mPos.y + FX32_CONST(50);
     dst->x = src->mPos.x;
     dst->y = liftedY;
     dst->z = z;
@@ -868,10 +871,10 @@ void GetPrizeSpawnPos(Vector3 *dst, daObjHatenaBlock_c *src) {
    units) above the block, with probe height 0x3e8000 (1000 units). Returns
    the hit height, or mPos.y when nothing is hit. */
 int daObjHatenaBlock_c::GetFloorY() {
-    Vector3 pos(mPos.x, mPos.y + 0x28000, mPos.z);
+    Vector3 pos(mPos.x, mPos.y + FX32_CONST(40), mPos.z);
     dBgCh_Gnd rg;
     rg.SetObjAndPos(pos, 0);
-    rg.mProbeHeight = 0x3e8000;
+    rg.mProbeHeight = FX32_CONST(1000);
     int r = mPos.y;
     if (rg.DetectClsn())
         r = rg.clsnY;
@@ -893,7 +896,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
     o = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, p2 | (p1 << 8), pos, 0, mAreaId, -1);
     if (o == 0) return;
     g = gCamera;
-    Vector3 vel(0, 0x11000, 0);
+    Vector3 vel(0, FX32_CONST(17), 0);
     rnd = RandomIntInternal(&gActorRng.value);
     {
         int vsum = rnd + (g->mAngleY + 0x8000);
@@ -1044,7 +1047,7 @@ void daObjHatenaBlock_c::SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed,
    dActor_c::GetWaterHeightWDW, the tree does not name 0x21. */
 int daObjHatenaBlock_c::IsHitBlocked() {
     if (gCurrentSublevel == SUBLEVEL_WATER_CITY) {
-        if ((mHomePosY - 0x32000) <= gWaterHeight)
+        if ((mHomePosY - FX32_CONST(50)) <= gWaterHeight)
             return 1;
     } else {
         if (gCurrentSublevel == SUBLEVEL_METAL_SWITCH)

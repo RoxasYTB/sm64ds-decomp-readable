@@ -98,13 +98,13 @@ int daObjWc_Obj02_c::Behavior() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_MMLIFT_START, &mCamSpacePos);
             mState++;
         }
-        mHorzSpeed = 0xa000;
+        mHorzSpeed = FX32_CONST(10);
         break;
     case 1:
     case 3:
         UpdatePos(0);
         mTravelDist += mHorzSpeed;
-        if (mTravelDist >= 0x177000) {
+        if (mTravelDist >= FX32_CONST(375)) {
             mTravelDist = 0;
             mState++;
             mStateTimer = 0;
@@ -128,7 +128,7 @@ int daObjWc_Obj02_c::Behavior() {
     }
 
     UpdateModelPosAndRotY();
-    if (IsClsnInRangeOnScreen(0x100000, 0) != 0) {
+    if (IsClsnInRangeOnScreen(FX32_CONST(256), 0) != 0) {
         UpdateClsnPosAndRot();
     }
     mTriggered = 0;

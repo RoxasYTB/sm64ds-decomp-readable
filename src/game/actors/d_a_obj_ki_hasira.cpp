@@ -63,6 +63,12 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_KI_HASIRA_DAI 59
+
 /* This class's model and collision files (ov016 .bss) and the CLPS block
  * dBgW_KcMbg::SetFile is handed (ov016 .data). */
 extern ModelFile RockPillar_ModelFile;
@@ -97,7 +103,7 @@ s32 daObjKi_Hasira_c::InitResources() {
     KCL_File *k = dBgW_Kc::LoadFile(RockPillar_ClsnFile);
     mMeshCollider.SetFile(k, mClsnMat, 0x199, mAngle.y, sObjKiHasiraClps);
 
-    Spawn(0x3b, 0, mPos, 0, mAreaId, -1);
+    Spawn(ACTOR_KI_HASIRA_DAI, 0, mPos, 0, mAreaId, -1);
     return 1;
 }
 
@@ -109,7 +115,7 @@ s32 daObjKi_Hasira_c::Behavior() {
 
     /* Nothing happens while the pillar is off screen (mFlags 0x08). Written
        as a flag first: tested inline, the branch comes out a different shape. */
-    int offScreen = (mFlags & 8) != 0;
+    int offScreen = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (offScreen)
         return 1;
 
@@ -123,7 +129,7 @@ s32 daObjKi_Hasira_c::Behavior() {
     case 0: /* wait for a player to come within 1300 units */
         mTarget = ClosestPlayer();
         if (mTarget != 0) {
-            if (Vec3_Dist(&mPos, &targetPos) < 0x514000) {
+            if (Vec3_Dist(&mPos, &targetPos) < FX32_CONST(1300)) {
                 mState++;
                 mTurnTimer = 10;
                 Sound::PlayBank3(NCS_SE_SCT_PILLAR_MOVE, mCamSpacePos);
@@ -150,7 +156,7 @@ s32 daObjKi_Hasira_c::Behavior() {
             crashPos = mPos;
             crashPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x384000);
             crashPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x384000);
-            crashPos.y += 0x96000;
+            crashPos.y += FX32_CONST(150);
             Particle::System::NewSimple(0x107, crashPos.x, crashPos.y, crashPos.z);
             dustPos = crashPos;
             LandingDustAt(dustPos, true);

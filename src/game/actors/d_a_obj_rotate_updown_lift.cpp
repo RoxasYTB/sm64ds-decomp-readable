@@ -62,6 +62,10 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_OFF_SCREEN 0x8
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjRotateUpdownLift_c_ActorId {
     ACTOR_UPDOWN_LIFT = 29,
@@ -182,7 +186,7 @@ daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Put a killed lift back on its spawn node. The watcher calls this. */
@@ -346,7 +350,7 @@ int daObjRotateUpdownLift_c::Behavior()
                 nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, 0);
                 if (nearby != 0) {
                     do {
-                        if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < 0xa0000) {
+                        if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < FX32_CONST(160)) {
                             if (mPlatform0 == 0)
                                 mPlatform0 = nearby;
                             else if (mPlatform1 == 0)
@@ -363,7 +367,7 @@ int daObjRotateUpdownLift_c::Behavior()
                     if (platform0->mIsDead != 0 && platform1->mIsDead != 0)
                         keepSound = 0;
                     if (IsOffScreen(this)) {
-                        if (DistToCPlayer() > 0x7d0000) {
+                        if (DistToCPlayer() > FX32_CONST(2000)) {
                             platform0 = mPlatform0;
                             if (platform0->mIsDead != 0)
                                 platform0->ResetToHome();
@@ -376,7 +380,7 @@ int daObjRotateUpdownLift_c::Behavior()
             }
         }
         if (keepSound != 0) {
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         }
         return 1;
     }
@@ -390,7 +394,7 @@ int daObjRotateUpdownLift_c::Behavior()
         py = mPos.y;
         pos.y = py;
         pos.z = mPos.z;
-        pos.y = py - 0x14000;
+        pos.y = py - FX32_CONST(20);
     }
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
@@ -443,9 +447,9 @@ int daObjRotateUpdownLift_c::Behavior()
         isHs = (isHs == 0x1e);
         if (isHs == 0) {
             UpdateShadowAndClip();
-            mMeshCollider.SetClipRadius(0x150000);
-            mMeshCollider.SetClipOffsetY(0x1000);
-            if (IsClsnInRange(0x150000, 0x1000) != 0)
+            mMeshCollider.SetClipRadius(FX32_CONST(336));
+            mMeshCollider.SetClipOffsetY(FX32_ONE);
+            if (IsClsnInRange(FX32_CONST(336), FX32_ONE) != 0)
                 UpdateClsnPosAndRot();
         } else {
             if (IsClsnInRange(0, 0) != 0)
@@ -467,8 +471,8 @@ int daObjRotateUpdownLift_c::InitResources()
     void *kcl;
 
     if (param1 == 0xffff) {
-        mFlags &= ~2;
-        SetRanges(0, 0x1000, 0, 0);
+        mFlags &= ~MFLAG_CLIP_RENDER;
+        SetRanges(0, FX32_ONE, 0, 0);
         return 1;
     }
 
@@ -490,7 +494,7 @@ int daObjRotateUpdownLift_c::InitResources()
     if (mWaypointIndex == 2) {
         Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);
         spawnAt.y += sUpdownPaths[mVariant].node[5].y;
-        Spawn(0x1d, 0xffff, spawnAt, 0, mAreaId, -1);
+        Spawn(ACTOR_UPDOWN_LIFT, 0xffff, spawnAt, 0, mAreaId, -1);
     }
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
@@ -519,7 +523,7 @@ int daObjRotateUpdownLift_c::InitResources()
         py = mPos.y;
         probe.y = py;
         probe.z = mPos.z;
-        probe.y = py - 0x14000;
+        probe.y = py - FX32_CONST(20);
     }
     dBgCh_Gnd ground;
     ground.SetObjAndPos(probe, 0);

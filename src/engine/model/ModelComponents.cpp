@@ -542,7 +542,7 @@ void ModelComponents::DrawBillboardDisplayList(int index, Matrix4x3 *mtx, const 
                     MTX_Concat43(&transforms[ix], mtx, (Matrix4x3 *)&mw);
                     mp = &mw;
                 }
-                if (mp->r[1].x * mp->r[1].x + mp->r[1].y * mp->r[1].y > 0x4000) {
+                if (mp->r[1].x * mp->r[1].x + mp->r[1].y * mp->r[1].y > FX32_CONST(4)) {
                     m.r[1].x = mp->r[1].x;
                     m.r[1].y = mp->r[1].y;
                     m.r[1].z = 0;

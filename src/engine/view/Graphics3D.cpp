@@ -36,7 +36,7 @@ extern "C" void Initialise3dGraphics(int arg) {
     G3X_EdgeMarking(false);
     G3X_SetClearColor(0, arg, 0x7fff, 0x3f, false);
     G3_ViewPort(0, 0, 255, 191);
-    G3i_PerspectiveW_(0x579, 0xf09, 0x1555, 0x1000, 0x3e8000, 0x1000, 1, 0);
+    G3i_PerspectiveW_(FX32_CONST(0.342), 0xf09, 0x1555, FX32_ONE, FX32_CONST(1000), FX32_ONE, 1, 0);
     G3_StoreMtx(0);
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_W);
 }

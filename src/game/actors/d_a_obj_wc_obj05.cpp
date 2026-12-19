@@ -27,6 +27,7 @@ enum d_a_obj_wc_obj05_AssetId { ASSET_WC_OBJ05_BMD = 0x06d3, ASSET_WC_OBJ05_KCL 
 #include "SharedFilePtr.h"
 #include "Sound.h"
 #include "SpawnInfo.h"
+#include "sound_data.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj05_ActorId {
@@ -87,7 +88,7 @@ s32 daObjWc_Obj05_c::InitResources() {
 
 /* -------------------------------------------------------------------------- */
 s32 daObjWc_Obj05_c::Behavior() {
-    mMeshCollider.SetClipRadius(0x250000);
+    mMeshCollider.SetClipRadius(FX32_CONST(592));
 
     switch (mState) {
     case 0:
@@ -99,10 +100,10 @@ s32 daObjWc_Obj05_c::Behavior() {
         mPrevPlayerOnTop = mPlayerOnTop;
         break;
     case 1: {
-        mPos.y -= 0x14000;
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+        mPos.y -= FX32_CONST(20);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         {
-            int v = mRestPosY - 0xa28000;
+            int v = mRestPosY - FX32_CONST(2600);
             if (mPos.y <= v) {
                 mPos.y = v;
                 mState++;
@@ -113,9 +114,9 @@ s32 daObjWc_Obj05_c::Behavior() {
     }
     case 2: {
         if (mDwellTimer >= 110) {
-            int snd = Sound::PlayLong(mSoundHandle, 3, 0x8d, mCamSpacePos, 0);
+            int snd = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
             mSoundHandle = snd;
-            mPos.y += 0xa000;
+            mPos.y += FX32_CONST(10);
             if (mPos.y >= mRestPosY) {
                 mPos.y = mRestPosY;
                 mState = 0;

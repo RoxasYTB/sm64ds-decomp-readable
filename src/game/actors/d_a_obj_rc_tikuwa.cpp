@@ -80,7 +80,7 @@ s32 daObjRc_Tikuwa_c::Behavior() {
         UpdatePos(0);
         dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
         if (mWithMeshClsn.IsOnGround() == 0) {
-            if (DistToCPlayer() <= 0x9c4000)
+            if (DistToCPlayer() <= FX32_CONST(2500))
                 break;
         }
         TriplePoofDust();
@@ -93,9 +93,9 @@ s32 daObjRc_Tikuwa_c::Behavior() {
         break;
     case 2: {
         s32 dist = DistToCPlayer();
-        if (dist <= 0x3e8000)
+        if (dist <= FX32_CONST(1000))
             break;
-        if (dist < 0x7d0000) {
+        if (dist < FX32_CONST(2000)) {
             mSpeed.y = 0;
             mClsnTimer = 0;
             mHadClsn = 0;
@@ -106,7 +106,7 @@ s32 daObjRc_Tikuwa_c::Behavior() {
     }
     UpdateModelPosAndRotY();
     if (mState != 2) {
-        if (IsClsnInRange(0x5dc000, 0) != 0)
+        if (IsClsnInRange(FX32_CONST(1500), 0) != 0)
             UpdateClsnPosAndRot();
     }
     return 1;
@@ -120,8 +120,8 @@ s32 daObjRc_Tikuwa_c::InitResources() {
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjRcTikuwaClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
-    mWithMeshClsn.Init(this, 0x32000, 0x64000, 0, 0);
-    mTerminalVelocity = -0x1e000;
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
+    mTerminalVelocity = -FX32_CONST(30);
     mVertAccel = ~0x198;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

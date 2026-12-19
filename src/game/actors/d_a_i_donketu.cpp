@@ -72,7 +72,7 @@ int daIDonketu_c::Behavior() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            v.y = v.y + 0x64000;
+            v.y = v.y + FX32_CONST(100);
             UntrackAndSpawnStar(mStarSlot, (mStarIdx | 0x40) & 0xff, v, 4);
             MarkForDestruction();
         }
@@ -93,7 +93,7 @@ void daIDonketu_c::UpdateDeathState() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x64000;
+    pos.y += FX32_CONST(100);
     UntrackAndSpawnStar(mStarSlot, (mStarIdx | 0x40) & 0xff, pos, 4);
 }
 
@@ -108,7 +108,7 @@ void daIDonketu_c::UpdateRunState() {
         if (mStateTimer == 9)
             mStateTimer = 0;
     } else {
-        mHorzSpeed = 0x14000;
+        mHorzSpeed = FX32_CONST(20);
         if (mStateTimer > 35)
             mStateTimer = 0;
     }

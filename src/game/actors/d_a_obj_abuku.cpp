@@ -51,7 +51,7 @@ extern "C" SpawnInfo<daObjAbuku_c> g_profile_OBJ_ABUKU = {
 
 /* -------------------------------------------------------------------------- */
 int daObjAbuku_c::InitResources() {
-    mdCcAc_c.Init(this, 0x96000, 0x96000, 0x100002, 0);
+    mdCcAc_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     mLifeTimer = 300;
     return 1;
 }
@@ -95,7 +95,7 @@ int daObjAbuku_c::IsNearWaterSurface() {
     int x = mPos.x;
     int y = mPos.y;
     int z = mPos.z;
-    int yk = y + 0x1f4000;
+    int yk = y + FX32_CONST(500);
     probe.x = x;
     probe.y = yk;
     probe.z = z;

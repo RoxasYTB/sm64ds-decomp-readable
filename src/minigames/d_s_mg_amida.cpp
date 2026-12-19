@@ -84,6 +84,16 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
+#include "owner_language_ids.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* Behavior's state (mState) and the number of rounds in a game */
+#define AMIDA_SETUP       0
+#define AMIDA_PLAYING     1
+#define AMIDA_RESULT_WAIT 2
+#define AMIDA_FINALE      3
+#define AMIDA_ROUND_COUNT 5
 
 extern "C" {
 /* --- shared ov004 and main helpers --- */
@@ -204,7 +214,7 @@ void dScMgAmida_c::InitSubScreenBg() {
     G2S_BG1Mosaic(0);
     G2S_SetBG1Priority(0);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     language = GetGameLanguage();
     chars = G2S_GetBG1CharPtr();
     LoadCompressedFileAt(sAmidaOptionNcgByLanguage[language], chars);
@@ -1011,8 +1021,8 @@ void dScMgAmida_c::StepWalkers() {
                             if (mRoundFailed == 0) {
                                 mRoundCount += 1;
                                 mScore += 1;
-                                if (mScore > 0x270f) {
-                                    mScore = 0x270f;
+                                if (mScore > MG_COUNTER_MAX) {
+                                    mScore = MG_COUNTER_MAX;
                                 }
                                 mRoundTimer = 120;
                                 return;
@@ -1031,8 +1041,8 @@ void dScMgAmida_c::StepWalkers() {
                             }
                             mRoundCount += 1;
                             mScore += 1;
-                            if (mScore > 0x270f) {
-                                mScore = 0x270f;
+                            if (mScore > MG_COUNTER_MAX) {
+                                mScore = MG_COUNTER_MAX;
                             }
                             speedMode = sAmidaPatterns[mPatternIndex].speedUp;
                             switch (speedMode) {
@@ -1050,13 +1060,13 @@ void dScMgAmida_c::StepWalkers() {
                             if (mScrollSpeed > 0x64) {
                                 mScrollSpeed = 0x64;
                             }
-                            if (mRoundCount >= 5) {
+                            if (mRoundCount >= AMIDA_ROUND_COUNT) {
                                 mResultWaitTimer = 60;
-                                mState = 2;
+                                mState = AMIDA_RESULT_WAIT;
                                 mFinished = 1;
                                 return;
                             }
-                            mState = 0;
+                            mState = AMIDA_SETUP;
                         }
                         return;
                     }
@@ -1078,7 +1088,7 @@ void dScMgAmida_c::StepWalkers() {
                     }
                     PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_NG, mWalkerCell[walker].x << 0xc);
                     mResultWaitTimer = 60;
-                    mState = 2;
+                    mState = AMIDA_RESULT_WAIT;
                     mRoundFailed = 1;
                     return;
                 }
@@ -1400,8 +1410,8 @@ void dScMgAmida_c::SetupRound() {
     mFinished = 0;
     mRoundFailed = 0;
 
-    if (mScore > 0x270f) {
-        mScore = 0x270f;
+    if (mScore > MG_COUNTER_MAX) {
+        mScore = MG_COUNTER_MAX;
     }
     shuffle = 0;
 
@@ -1622,13 +1632,13 @@ void dScMgAmida_c::SetupRound() {
     }
 
     Amida_SaveBgChars(this);
-    unk_5370 = 1;
+    mUnusedRoundFlag = 1;
     G2_BlendNone();
     G2S_SetBlendAlpha(4, 8, 6, 0x10);
-    Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
 
     mStartBannerTimer = 60;
-    mState = 1;
+    mState = AMIDA_PLAYING;
     {
         int i = 0;
         for (; i < 4; i++) {
@@ -1648,7 +1658,7 @@ void dScMgAmida_c::SetupRound() {
             int lane = 0;
             for (; lane < 4; lane++) {
                 mLanePos[lane].x = (lane * 0x40 + 0x20) << 12;
-                mLanePos[lane].y = 0xb0000;
+                mLanePos[lane].y = FX32_CONST(176);
                 mLaneVel[lane].x = 0;
                 mLaneVel[lane].y = 0;
             }
@@ -1748,9 +1758,9 @@ s32 dScMgAmida_c::Render() {
     }
     DrawScoreTally(0xe0, 0x14, 1);
 
-    if (mState == 3 && mEndDelayTimer == 0) {
+    if (mState == AMIDA_FINALE && mEndDelayTimer == 0) {
         gMainScreenLayers &= ~DISPLAY_LAYER_BG0;
-        gSubScreenLayers &= ~1;
+        gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
         if (IsVariant2() == 0 && mFinished == 1) {
             int i;
             for (i = 0; i < 4; i++) {
@@ -1780,7 +1790,7 @@ s32 dScMgAmida_c::Render() {
         return 1;
     } else {
         gMainScreenLayers |= DISPLAY_LAYER_BG0;
-        gSubScreenLayers |= 1;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0;
         if (IsVariant2() != 0) {
             RenderBoardAlt();
         } else {
@@ -1807,7 +1817,7 @@ s32 dScMgAmida_c::Behavior() {
     int cosB, sinA;
 
     switch (mState) {
-    case 0:
+    case AMIDA_SETUP:
         if (mFinished == 1) {
             SetupRound();
         } else if (mRoundFailed == 1) {
@@ -1815,9 +1825,9 @@ s32 dScMgAmida_c::Behavior() {
         } else {
             InitWalkers();
         }
-        mState = 1;
+        mState = AMIDA_PLAYING;
         // fall through
-    case 1:
+    case AMIDA_PLAYING:
         CheckEdgeBoost();
         CheckHurryButton();
         HandlePen();
@@ -1839,12 +1849,12 @@ s32 dScMgAmida_c::Behavior() {
                 if (mRoundTimer == 0) {
                     if (mRoundFailed == 1) {
                         mResultWaitTimer = 60;
-                        mState = 2;
-                    } else if (mRoundCount < 5) {
-                        mState = 0;
+                        mState = AMIDA_RESULT_WAIT;
+                    } else if (mRoundCount < AMIDA_ROUND_COUNT) {
+                        mState = AMIDA_SETUP;
                     } else {
                         mResultWaitTimer = 60;
-                        mState = 2;
+                        mState = AMIDA_RESULT_WAIT;
                         mFinished = 1;
                     }
                 }
@@ -1852,7 +1862,7 @@ s32 dScMgAmida_c::Behavior() {
             k = 0;
             if (steps > 0) {
                 do {
-                    if (mState != 1)
+                    if (mState != AMIDA_PLAYING)
                         break;
                     StepWalkers();
                     k++;
@@ -1862,7 +1872,7 @@ s32 dScMgAmida_c::Behavior() {
         if (mStartBannerTimer > 0) {
             mStartBannerTimer -= 1;
             if (mStartBannerTimer <= 0) {
-                FreeGfxSlotsById(0xd);
+                FreeGfxSlotsById(MG_BANNER_LEVEL);
                 if (mPromptBlinkCount == 0) {
                     mPromptEnabled = 1;
                     mPromptBlinkCount = 1;
@@ -1873,7 +1883,7 @@ s32 dScMgAmida_c::Behavior() {
         Mg_SubmitScore(mScore);
         mHudScore = mScore;
         break;
-    case 2:
+    case AMIDA_RESULT_WAIT:
         mEdgeBoost = 0;
         if (IsVariant2() != 0) {
             if (mResultWaitTimer > 0)
@@ -1886,16 +1896,16 @@ s32 dScMgAmida_c::Behavior() {
             break;
         mPromptEnabled = 0;
         if (mFinished == 1) {
-            mState = 3;
+            mState = AMIDA_FINALE;
             Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
         } else {
-            mState = 3;
+            mState = AMIDA_FINALE;
             Mg_SetSharedState(MG_STATE_GAME_OVER);
             mEndDelayTimer = 180;
             mFinaleTimer = 0;
         }
         break;
-    case 3:
+    case AMIDA_FINALE:
         if (mEndDelayTimer > 0)
             mEndDelayTimer -= 1;
         touched = 0;
@@ -1963,7 +1973,7 @@ s32 dScMgAmida_c::Behavior() {
                             mPieces[slot].vel.x = FX_MUL(cosB, FX_MUL(0x1000, (int)cosA));
                             mPieces[slot].vel.y = FX_MUL(cosB, FX_MUL(0x1000, sinA));
                         }
-                        mPieces[slot].vel.y -= 0x400;
+                        mPieces[slot].vel.y -= FX32_CONST(0.25);
                         mPieces[slot].active = 1;
                         mPieces[slot].timer = 0;
                         break;
@@ -1979,7 +1989,7 @@ s32 dScMgAmida_c::Behavior() {
 
 /* Slot 18: counts a win (arg 0) or resets the score, then sets up the next board. */
 void dScMgAmida_c::StartRound(int arg) {
-    if (arg == 0) {
+    if (arg == MG_STATE_ROUND_CLEAR) {
         if (mLevel < 0x7cf) {
             mLevel = mLevel + 1;
             if (mLevel > 0x270e)
@@ -2075,7 +2085,7 @@ s32 dScMgAmida_c::InitResources() {
         Deallocate(file);
         LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA_FACE_DOWN_NSC_BIN, G2S_GetBG3ScrPtr());
         gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3;
-        gSubScreenLayers |= 9;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3;
     } else {
         LoadCompressedFileAt(ASSET_D_2D_MG_BG_AMIDA2_NCG_BIN, G2S_GetBG3CharPtr());
         file = LoadFile(ASSET_D_2D_MG_BG_AMIDA2_NCL_BIN);
@@ -2086,20 +2096,20 @@ s32 dScMgAmida_c::InitResources() {
         G2_BlendNone();
         G2S_SetBlendAlpha(4, 8, 6, 0x10);
         gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3;
-        gSubScreenLayers |= 0xd;
+        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     }
 
     if (IsVariant2() != 0) {
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 4) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 2) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2S_GetOBJCharPtr());
         } else {

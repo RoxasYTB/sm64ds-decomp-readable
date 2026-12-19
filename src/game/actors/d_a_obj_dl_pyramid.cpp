@@ -84,7 +84,7 @@ void daObjDlPyramid_c::FinishDescent() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y += 0xfa000;
+    v.y += FX32_CONST(250);
     Particle::System::NewSimple(kPtclPyramidTopSunkA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclPyramidTopSunkB, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclPyramidTopSunkC, v.x, v.y, v.z);
@@ -108,7 +108,7 @@ void daObjDlPyramid_c::Descend() {
         mAngVelY += 0x100;
         if (mAngVelY > 0x1800) {
             mAngVelY = 0x1800;
-            mSpeed.y = 0x5000;
+            mSpeed.y = FX32_CONST(5);
         }
         mAngle.y += mAngVelY;
         mPos.y += mSpeed.y;
@@ -232,7 +232,7 @@ s32 daObjDlPyramidDummy_c::InitResources() {
     }
 
     mPyramidTopID = top->uniqueID;
-    mCylinder.Init(this, 0x7d000, 0x28000, 2, 0x400000);
+    mCylinder.Init(this, FX32_CONST(125), FX32_CONST(40), DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 

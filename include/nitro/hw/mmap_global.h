@@ -60,6 +60,10 @@ extern u32 SDK_AUTOLOAD_DTCM_START[];
 #define HW_WRAM      0x037f8000
 
 #define HW_REG_BASE  0x04000000
+#define HW_IOREG     HW_REG_BASE
+#define HW_ITCM_IMAGE 0x01000000 /* the ITCM's mirror range, protection region 5 */
+#define HW_MAIN_MEM_SUB 0x027c0000 /* the top 256 KB of main RAM: the ARM7's and the shared area */
+#define HW_BIOS      0xffff0000
 #define HW_CTRDG_ROM 0x08000000
 
 #define HW_DTCM      ((u32)SDK_AUTOLOAD_DTCM_START)

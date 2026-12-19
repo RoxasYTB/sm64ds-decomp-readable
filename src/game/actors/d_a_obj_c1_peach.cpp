@@ -62,12 +62,12 @@ int daObjC1Peach_c::InitResources()
 int daObjC1Peach_c::Behavior()
 {
     int distance = DistToCPlayer();
-    if (distance >= 0xe10000) {
+    if (distance >= FX32_CONST(3600)) {
         mOpacity = 255;
-    } else if (distance <= 0xbf4000) {
+    } else if (distance <= FX32_CONST(3060)) {
         mOpacity = 0;
     } else {
-        int fraction = FX_Div(distance - 0xbf4000, 0x21c000);
+        int fraction = FX_Div(distance - FX32_CONST(3060), FX32_CONST(540));
         int opacity = FX_MUL(fraction, 255);
         mOpacity = (u8)(opacity >> 3);
     }

@@ -74,10 +74,10 @@ ClsnFile gBkKillerDaiCollisionFile(ASSET_BK_KILLER_DAI_KCL);
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with one
  * entry, then the default entries. */
 CLPS_Block sBkKillerDaiClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01040fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 /* Launcher model, mesh, and CLPS block: three pointers. */
@@ -107,7 +107,7 @@ void daObjBkKillerdai_c::Kill() {
     Vector3 pos;
     Vector3 dustPos;
     fx32 x = mPos.x;
-    fx32 y = mPos.y + 0x96000;
+    fx32 y = mPos.y + FX32_CONST(150);
     fx32 z = mPos.z;
     pos.x = x;
     pos.y = y;
@@ -145,13 +145,13 @@ s32 daObjBkKillerdai_c::Render() {
 /* mPos.y is widened through a long long before the spawn-height add; a
  * plain add misses. */
 s32 daObjBkKillerdai_c::Behavior() {
-    if (UpdateKillByMegaChar(0x2000, 0, 0, 0xc8000))
+    if (UpdateKillByMegaChar(0x2000, 0, 0, FX32_CONST(200)))
         return 1;
     if (!dActor_c::FindWithID(mSpawnedUniqueID)) {
         daPly_c *player = ClosestPlayer();
         int dist = Vec3_HorzDist(&mPos, &player->mPos);
         s16 ang = Vec3_HorzAngle(&mPos, &player->mPos);
-        if (AngleDiff(ang, mAngle.y) < 0x2000 && dist > 0x320000 && dist < 0x5dc000) {
+        if (AngleDiff(ang, mAngle.y) < 0x2000 && dist > 0x320000 && dist < FX32_CONST(1500)) {
             long long yll = mPos.y;
             int z = mPos.z;
             int x = mPos.x;
@@ -191,7 +191,7 @@ s32 daObjBkKillerdai_c::InitResources() {
     }
     if (course == 7) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
-            if (mPos.y >= 0xdac000)
+            if (mPos.y >= FX32_CONST(3500))
                 return 0;
         }
     }

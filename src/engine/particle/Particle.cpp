@@ -53,7 +53,7 @@ dPa_c::dPa_c() {
     mBlueFlameSystemID = 0;
     mFlamethrowerRedASystemID = 0;
     mFlamethrowerRedBSystemID = 0;
-    mFitWaterRaisedCallback.waterOffset = 0x4b000;
+    mFitWaterRaisedCallback.waterOffset = FX32_CONST(75);
 }
 
 dPa_c::~dPa_c() {

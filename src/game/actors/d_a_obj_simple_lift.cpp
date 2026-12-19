@@ -196,7 +196,7 @@ int daObjSimpleLift_c::InitResources() {
         mPrevAngle.y = mAngle.y + mAngle.x;
 
     mMoveTimer = sSimpleLiftMoveTimers[mVariant];
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mBasePos.x = mPos.x;
     mBasePos.y = mPos.y;
     mBasePos.z = mPos.z;

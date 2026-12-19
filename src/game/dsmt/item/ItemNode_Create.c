@@ -36,7 +36,7 @@ Ov007ItemNode *ItemNode_Create(int index) {
     case 0:
         OamNode_AddChild(oamNode, OamNode_Create(1));
         OamList_Append(display->oamListSub, oamNode);
-        oamNode->head->x = 0xe8000;
+        oamNode->head->x = FX32_CONST(232);
         oamNode->priority = 1;
         break;
     case 1:

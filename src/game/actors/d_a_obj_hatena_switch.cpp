@@ -41,6 +41,10 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hatena_switch_ActorId {
@@ -63,7 +67,7 @@ static inline int IsCrateActor(dActor_c *actor) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Retail static init constructs these 8-byte handles and registers their
@@ -106,7 +110,7 @@ void daObjHatenaSwitch_c::HandleClsn(dActor_c &other) {
     if (!IsPlayerActor(&other) && !IsCrateActor(&other))
         return;
 
-    if (other.mPos.y > mPos.y + 0x64000)
+    if (other.mPos.y > mPos.y + FX32_CONST(100))
         mPressedThisFrame = 1;
 }
 
@@ -115,9 +119,9 @@ s32 daObjHatenaSwitch_c::InitResources() {
     mAnmModel.SetFile(model, 1, -1);
 
     BCA_File *anim = dExtFrameCtrl_c::LoadFile(gHatenaSwitchAnimationFile);
-    mAnmModel.SetAnim(anim, 0, 0x1000, 0);
+    mAnmModel.SetAnim(anim, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.SetFlags(0x40000000);
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     UpdateModelTransform();
 
     KCL_File *staticClsn = dBgW_Kc::LoadFile(gHatenaSwitchStartCollisionFile);
@@ -146,22 +150,22 @@ s32 daObjHatenaSwitch_c::InitResources() {
 s32 daObjHatenaSwitch_c::Behavior() {
     if (mSoundDelay != 0) {
         if (DecIfAbove0_Short(&mSoundDelay) == 0)
-            Sound::PlaySub(0x20, 0x7f, 0, 0x8777, false);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x8777, false);
     }
 
     if (mTalking != 0) {
         daPly_c *player = mTalkingPlayer;
         if (player != 0) {
             switch (player->GetTalkState()) {
-            case 0:
-                Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, false);
+            case PLAYER_TALK_STARTING:
+                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), false);
                 mSoundDelay = 75;
                 if (mAnmModel.Finished() != 0) {
                     Message::PrepareTalk();
                     player->ShowMessage(*this, 0x183, 0, 1, 2);
                 }
                 break;
-            case 1:
+            case PLAYER_TALK_ACTIVE:
                 break;
             default:
                 if (gMsgChoiceResult == 1) {
@@ -199,7 +203,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 mActiveMeshCollider = &mMovingMeshCollider;
                 gSaveBlock.file.flags1 |= 0x80000000;
                 {
-                    Vector3 position(mPos.x, mPos.y + 0x64000, mPos.z);
+                    Vector3 position(mPos.x, mPos.y + FX32_CONST(100), mPos.z);
                     Particle::System::NewSimple(kPtclHatenaSwitchPressA, position.x, position.y,
                                                 position.z);
                     Particle::System::NewSimple(kPtclHatenaSwitchPressB, position.x, position.y,

@@ -40,6 +40,10 @@ enum daObjCtMecha04_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
+#include "sound_data.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
 
 enum {
     ACTOR_CT_MECHA04L = 0x6f,
@@ -70,7 +74,7 @@ extern const int sCtMecha04BeltSpeeds[4] = {
 
 /* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsLargeBelt(dActor_c *actor) {
@@ -141,7 +145,7 @@ int daObjCtMecha04_c::InitResources() {
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)sCtMecha04ModelColumn[variant][0]->filePtr,
                              *animationFiles[variant]);
 
-    mTextureTransformer.SetFile(*animationFiles[mVariant], 0, 0x1000, 0);
+    mTextureTransformer.SetFile(*animationFiles[mVariant], ANIM_LOOP, FX32_ONE, 0);
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
@@ -160,7 +164,7 @@ int daObjCtMecha04_c::InitResources() {
     position.x = mPos.x;
     position.y = mPos.y;
     position.z = mPos.z;
-    position.y -= 0xa000;
+    position.y -= FX32_CONST(10);
 
     {
         dBgCh_Gnd ground;
@@ -205,7 +209,7 @@ int daObjCtMecha04_c::Behavior() {
             mTextureTransformer.speed = mBeltSpeed;
             mTextureTransformer.Advance();
             if (mBeltSpeed != 0) {
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x88, mCamSpacePos, 0);
+                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
             }
         }
 
@@ -234,7 +238,7 @@ int daObjCtMecha04_c::CleanupResources() {
 void daObjCtMecha04_c::UpdateShadow() {
     int heightDiff = mPos.y - mGroundY;
     int absHeightDiff = heightDiff < 0 ? -heightDiff : heightDiff;
-    if (absHeightDiff > 0x7d0000)
+    if (absHeightDiff > FX32_CONST(2000))
         return;
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
@@ -243,11 +247,11 @@ void daObjCtMecha04_c::UpdateShadow() {
     mShadowMat.t.z = mPos.z >> 3;
 
     if (IsLargeBelt(this)) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x1f4000, 0x32000, 0x3e8000, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), 0xf);
         return;
     }
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x1f4000, 0x32000, 0x320000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), 0xf);
 }
 
 /* No separate body lives here. The inline virtual destructor in the directly

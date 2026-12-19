@@ -31,6 +31,30 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* daWanwan_c::mReleaseStep in the fence-break cutscene (state 3). */
+#define ESCAPE_STEP_FACE_PLAYER 0
+#define ESCAPE_STEP_HOP_1 1
+#define ESCAPE_STEP_HOP_2 2
+#define ESCAPE_STEP_HOP_3 3
+#define ESCAPE_STEP_HOP_4 4
+#define ESCAPE_STEP_HOP_TO_ANCHOR 5
+#define ESCAPE_STEP_LUNGE_AT_FENCE 6
+#define ESCAPE_STEP_LAND 7
+#define ESCAPE_STEP_WAIT_EVENT_END 8
+#define ESCAPE_STEP_WAIT_DESPAWN 9
+
+/* daWanwan_c::mState, the index into sWanwanStates that SetState takes; the names are the table's own strings. */
+#define STATE_WAIT 0
+#define STATE_WALK 1
+#define STATE_ATTACK 2
+#define STATE_ESCAPE_DEMO 3
+#define STATE_BOMB_DAMAGE 4
+#define STATE_GIANT_DAMAGE 5
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+
 enum {
     kYoshiEggId = 9,
     kStumpActorId = 0x1b,
@@ -93,18 +117,18 @@ int daWanwan_c::InitResources() {
     for (int i = 0; i < 7; i++)
         mLinkShadows[i].InitCylinder();
 
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
 
     {
         Vector3 v;
         v.x = sWanwanContactOffset[0];
         v.y = sWanwanContactOffset[1];
         v.z = sWanwanContactOffset[2];
-        mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, 0x200004, 0x26ff0);
+        mdCcAcPos_c.Init(this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26ff0);
     }
 
-    SetState(1);
+    SetState(STATE_WALK);
 
     {
         /* dst is the actor address advanced by one Vector3 per link, so
@@ -135,9 +159,9 @@ int daWanwan_c::InitResources() {
     mPos.z += kRestLift;
 
     mChainExtension = kChainSlack;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     return 1;
 }
 
@@ -226,7 +250,7 @@ void daWanwan_c::UpdateModelTransform() {
     t = mPos.y - mSpawnPos.y;
     if (t <= 0x1000)
         t = 0x1000;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x15e000 - FX_MUL(t, 0x180), t + 0x28000,
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(350) - FX_MUL(t, 0x180), t + 0x28000,
                         0xf);
     identity = IDENTITY_MATRIX4X3;
     sm = mLinkShadows;
@@ -242,7 +266,7 @@ void daWanwan_c::UpdateModelTransform() {
         t = e->mLinkPos[0].y - mSpawnPos.y;
         if (t <= 0x1000)
             t = 0x1000;
-        DropShadowRadHeight(*sm, m->mat4x3, 0x78000 - FX_MUL(t, 0x180), t + 0x28000, 0xf);
+        DropShadowRadHeight(*sm, m->mat4x3, FX32_CONST(120) - FX_MUL(t, 0x180), t + 0x28000, 0xf);
         m++;
         e = (daWanwan_c *)((char *)e + sizeof(Vector3));
         o = (daWanwan_c *)((char *)o + sizeof(dExtSimpleModel_c));
@@ -348,7 +372,7 @@ void daWanwan_c::UpdateChainSegments() {
         dst->z = mul.z;
 
         if (*bound <= mSpawnPos.y)
-            *bound = mSpawnPos.y + 0x28000;
+            *bound = mSpawnPos.y + FX32_CONST(40);
 
         seg++;
         dst++;
@@ -391,7 +415,7 @@ void daWanwan_c::CapChainToPivot() {
         int py = mSpawnPos.y;
         prevpos.y = py;
         prevpos.z = mSpawnPos.z;
-        prevpos.y = py + 0x1e000;
+        prevpos.y = py + FX32_CONST(30);
     }
 
     z = mChainExtension;
@@ -470,27 +494,27 @@ void daWanwan_c::HandleCylinderHit() {
         return;
 
     if (IsActorID(other, kYoshiEggId)) {
-        if (mdCcAcPos_c.hitFlags & 0x2000) {
-            mScale.x = 0x2000;
+        if (mdCcAcPos_c.hitFlags & DCC_EGG) {
+            mScale.x = FX32_CONST(2);
             mScale.y = mScale.x;
             mScale.z = mScale.y;
-            SetState(0);
+            SetState(STATE_WAIT);
             return;
         }
     }
 
-    if (mdCcAcPos_c.hitFlags & 0x4000) {
-        mScale.x = 0x2000;
+    if (mdCcAcPos_c.hitFlags & DCC_EXPLOSION) {
+        mScale.x = FX32_CONST(2);
         mScale.y = mScale.x;
         mScale.z = mScale.y;
-        SetState(4);
+        SetState(STATE_BOMB_DAMAGE);
         return;
     }
 
     if (IsActorID(other, kPlayerActorId)) {
         ang = Vec3_HorzAngle(&mPos, &other->mPos);
-        if (mdCcAcPos_c.hitFlags & 0x10) {
-            SetState(5);
+        if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
+            SetState(STATE_GIANT_DAMAGE);
             mPrevAngle.y = other->mAngle.y;
         }
         if (AngleDiff(ang, mAngle.y) < 0x4000) {
@@ -498,15 +522,15 @@ void daWanwan_c::HandleCylinderHit() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            ((daPly_c *)other)->Hurt(v, 3, 0xc000, 1, 0, 1);
+            ((daPly_c *)other)->Hurt(v, 3, FX32_CONST(12), 1, 0, 1);
         }
     }
 
-    if (mState == 4)
+    if (mState == STATE_BOMB_DAMAGE)
         return;
     if (IsActorID(other, kBobOmbActorId)) {
         ((daBmb_c *)other)->Explode();
-        SetState(4);
+        SetState(STATE_BOMB_DAMAGE);
     }
 }
 
@@ -529,7 +553,7 @@ void daWanwan_c::RestrictToChain() {
     mPos.x = out.x;
     mPos.y = out.y;
     mPos.z = out.z;
-    if (mState != 2)
+    if (mState != STATE_ATTACK)
         return;
     if (mChainExtension == kChainMax) {
         mHorzSpeed = 0;
@@ -548,7 +572,7 @@ void daWanwan_c::PlayLandingEffects() {
 int daWanwan_c::TryStartReleaseCutscene() {
     daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
     if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(4, -1, 0) != 0) {
-        SetState(3);
+        SetState(STATE_ESCAPE_DEMO);
         mChainBroken = 1;
         return 1;
     }
@@ -611,13 +635,13 @@ void daWanwan_c::StateWaitMain() {
     mScale.y = mScale.z;
     if (DecIfAbove0_Short(&mActionTimer) != 0)
         return;
-    SetState(1);
+    SetState(STATE_WALK);
 }
 
 /* State 1 enter: gravity back on, idle BCA, 0x78-frame pause. */
 void daWanwan_c::StateWalkInit() {
     mSpeed.y = 0;
-    mVertAccel = -0x2000;
+    mVertAccel = -FX32_CONST(2);
     mActionTimer = 120;
     SetChompAnim(this, gWanwanWaitAnimationFile);
 }
@@ -636,11 +660,11 @@ void daWanwan_c::StateWalkMain() {
         int d = DistToCPlayer();
         mTargetAngY = HorzAngleToCPlayer();
         mPrevAngle.y = mAngle.y;
-        mHorzSpeed = 0xa000;
-        mSpeed.y = 0x14000;
-        unk_600 = 0;
+        mHorzSpeed = FX32_CONST(10);
+        mSpeed.y = FX32_CONST(20);
+        mUnusedAngle = 0;
         if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < 0x800 && mActionTimer == 0) {
-            SetState(2);
+            SetState(STATE_ATTACK);
         }
     }
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
@@ -666,7 +690,7 @@ void daWanwan_c::StateAttackInit() {
         int z = player->mPos.z;
         int x = player->mPos.x;
         tgt.x = x;
-        tgt.y = y + 0x50000;
+        tgt.y = y + FX32_CONST(80);
         tgt.z = z;
     }
 
@@ -688,7 +712,7 @@ void daWanwan_c::StateAttackMain() {
         return;
     if (!ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) &&
         !DecIfAbove0_Short(&mActionTimer))
-        SetState(1);
+        SetState(STATE_WALK);
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
@@ -697,11 +721,11 @@ void daWanwan_c::StateEscapeDemoInit() {
     SetChompAnim(this, gWanwanWaitAnimationFile);
     mSpeed.y = 0;
     mHorzSpeed = 0;
-    mVertAccel = -0x2000;
-    mReleaseStep = 0;
-    unk_600 = 0;
+    mVertAccel = -FX32_CONST(2);
+    mReleaseStep = ESCAPE_STEP_FACE_PLAYER;
+    mUnusedAngle = 0;
     mActionTimer = 60;
-    mFlags &= ~3;
+    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     mPos.y = mSpawnPos.y + kRestLift;
 }
 
@@ -727,48 +751,48 @@ void daWanwan_c::StateEscapeDemoMain() {
     angleToAnchor = Vec3_HorzAngle(&mPos, &mSpawnPos);
     /* Steps 0-6 make the chomp the camera's mFocusActor. */
     switch (mReleaseStep) {
-    case 0:
+    case ESCAPE_STEP_FACE_PLAYER:
         camera->mFocusActor = this;
         if (ApproachLinear(mAngle.y, angleToPlayer, 0x320) != 0 &&
             DecIfAbove0_Short(&mActionTimer) == 0)
             mReleaseStep++;
         mPrevAngle.y = mAngle.y;
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case ESCAPE_STEP_HOP_1:
+    case ESCAPE_STEP_HOP_2:
+    case ESCAPE_STEP_HOP_3:
+    case ESCAPE_STEP_HOP_4:
         camera->mFocusActor = this;
         ApproachLinear(mHorzSpeed, 0, 0x400);
         if (mIsOnGround != 0) {
             mPrevAngle.y = (s16)(angleToAnchor + 0x2000);
             mAngle.y = mPrevAngle.y;
-            mSpeed.y = 0x32000;
-            mHorzSpeed = 0x1e000;
+            mSpeed.y = FX32_CONST(50);
+            mHorzSpeed = FX32_CONST(30);
             mReleaseStep++;
         }
         break;
-    case 5:
+    case ESCAPE_STEP_HOP_TO_ANCHOR:
         camera->mFocusActor = this;
         ApproachLinear(mHorzSpeed, 0, 0x400);
         if (mIsOnGround != 0) {
             mPrevAngle.y = angleToAnchor;
             mAngle.y = mPrevAngle.y;
-            mSpeed.y = 0x32000;
-            mHorzSpeed = 0x1e000;
+            mSpeed.y = FX32_CONST(50);
+            mHorzSpeed = FX32_CONST(30);
             mReleaseStep++;
             if (fence->mDisabled != 0)
-                mReleaseStep = 7;
+                mReleaseStep = ESCAPE_STEP_LAND;
         }
         break;
-    case 6: {
+    case ESCAPE_STEP_LUNGE_AT_FENCE: {
         camera->mFocusActor = this;
         ApproachLinear(mReleaseSpeed, 0x1000, 0x400);
         if (mIsOnGround != 0) {
             SetChompAnim(this, gWanwanAttackAnimationFile);
             mAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
             mPrevAngle.y = mAngle.y;
-            mSpeed.y = 0x14000;
+            mSpeed.y = FX32_CONST(20);
             mReleaseSpeed = kChainMax;
         }
         {
@@ -778,31 +802,31 @@ void daWanwan_c::StateEscapeDemoMain() {
             if (Vec3_ApproachHorz(&mPos, &target, mReleaseSpeed) != 0) {
                 mReleaseStep++;
                 mPrevAngle.y = (s16)(Vec3_HorzAngle(&mPos, &partnerPos) + 0x8000);
-                mHorzSpeed = 0x28000;
-                mSpeed.y = 0xa000;
+                mHorzSpeed = FX32_CONST(40);
+                mSpeed.y = FX32_CONST(10);
                 fence->Break();
             }
         }
         break;
     }
-    case 7:
+    case ESCAPE_STEP_LAND:
         if (mIsOnGround != 0) {
             SetChompAnim(this, gWanwanWaitAnimationFile);
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
             mActionTimer = 60;
             mAngle.y = mPrevAngle.y;
             if (fence->mDisabled != 0) {
-                mHorzSpeed = 0x28000;
-                mSpeed.y = 0x5a000;
+                mHorzSpeed = FX32_CONST(40);
+                mSpeed.y = FX32_CONST(90);
             } else {
-                mHorzSpeed = 0x1e000;
+                mHorzSpeed = FX32_CONST(30);
                 mSpeed.y = kChainSlack;
             }
             camera->SetFlag_3();
             mReleaseStep++;
         }
         break;
-    case 8:
+    case ESCAPE_STEP_WAIT_EVENT_END:
         if (DecIfAbove0_Short(&mActionTimer) == 0) {
             camera->mFlags &= ~8u;
             if (ClosestPlayer()->EndWatchEvent(4) != 0) {
@@ -813,7 +837,7 @@ void daWanwan_c::StateEscapeDemoMain() {
             camera->SetLookAt(mPos);
         }
         break;
-    case 9:
+    case ESCAPE_STEP_WAIT_DESPAWN:
         if (DecIfAbove0_Short(&mActionTimer) == 0)
             MarkForDestruction();
         break;
@@ -824,7 +848,7 @@ void daWanwan_c::StateEscapeDemoMain() {
 /* State 4 enter: sound 0x3a and a hard upward speed. */
 void daWanwan_c::StateBombDamageInit() {
     PlayBank3SoundAt(NCS_SE_SCT_WANWAN_ATTACK, &mCamSpacePos);
-    mSpeed.y = 0x12c000;
+    mSpeed.y = FX32_CONST(300);
     mVertAccel = 0;
 }
 
@@ -837,7 +861,7 @@ void daWanwan_c::StateBombDamageMain() {
     ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
     if (ApproachAsymptoticMinStep(&mChainExtension, kChainMax, 0x800, 0x10000, 0x800) == 0) {
         if (DecIfAbove0_Short(&mActionTimer) == 0)
-            SetState(1);
+            SetState(STATE_WALK);
     }
 }
 
@@ -847,14 +871,14 @@ void daWanwan_c::StateGiantDamageInit() {
     mActionTimer = 60;
     mHorzSpeed = kChainMax;
     mSpeed.y = kRestLift;
-    mVertAccel = -0xa000;
+    mVertAccel = -FX32_CONST(10);
 }
 
 /* State 5 update: back to idle when the timer ends. On the ground the
  * vertical speed copies the horizontal one, which then brakes. */
 void daWanwan_c::StateGiantDamageMain() {
     if (DecIfAbove0_Short(&mActionTimer) == 0)
-        SetState(1);
+        SetState(STATE_WALK);
     if (mIsOnGround != 0)
         mSpeed.y = mHorzSpeed;
     ApproachLinear(mHorzSpeed, 0, 0x2000);

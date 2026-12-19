@@ -53,6 +53,15 @@ enum d_a_fish_AssetId {
 #include "LevelRng.h"
 #include "SaveBlock.h"
 
+/* daFish_c::mState, the index into sFishStates. */
+#define STATE_WAIT_FOR_PLAYER 0
+#define STATE_WAIT_PLAYER_AWAY 1
+#define STATE_WAIT_SCHOOL_GONE 2
+#define STATE_IDLE 3
+#define STATE_FLEE 4
+#define STATE_WANDER 5
+#define STATE_TURN_ABOUT 6
+
 struct daFishState {
     void (daFish_c::*func)();
 };
@@ -115,11 +124,11 @@ s32 daFish_c::InitResources() {
         mModelIndex = 0;
     }
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(*sFishModelFiles[mModelIndex]), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(*sFishSwimAnimationFiles[mModelIndex]), 0, 0x1000, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(*sFishSwimAnimationFiles[mModelIndex]), ANIM_LOOP, FX32_ONE, 0);
     mIsSpawner = 1;
     mSpawnerID = uniqueID;
-    mState = 0;
-    mSurfaceY = mPos.y + 0xc8000;
+    mState = STATE_WAIT_FOR_PLAYER;
+    mSurfaceY = mPos.y + FX32_CONST(200);
     mStateTimer = 0;
     return 1;
 }
@@ -182,11 +191,11 @@ void daFish_c::StateWaitForPlayer() {
         return;
 
     Vec3_Sub(&diff, &this->mPos, &player->mPos);
-    if (Vec3_HorzLen(&diff) >= 0x1388000)
+    if (Vec3_HorzLen(&diff) >= FX32_CONST(5000))
         return;
 
     if (gSaveBlock.file.flags2 & 0x80000) {
-        int lim = gWaterHeight - 0x64000;
+        int lim = gWaterHeight - FX32_CONST(100);
         if (this->mSurfaceY > lim) {
             this->mSurfaceY = lim;
         }
@@ -232,7 +241,7 @@ void daFish_c::StateWaitForPlayer() {
         }
     }
 
-    this->mState = 1;
+    this->mState = STATE_WAIT_PLAYER_AWAY;
 }
 
 /* Spawner state 1: wait for the player to go beyond 6000.0. */
@@ -242,14 +251,14 @@ int daFish_c::StateWaitPlayerAway() {
         if (d < 0x1770000)
             return d;
     }
-    this->mState = 2;
+    this->mState = STATE_WAIT_SCHOOL_GONE;
     return 2;
 }
 
 /* Spawner state 2: wait for the last fish to be gone. */
 void daFish_c::StateWaitSchoolGone() {
     if (this->mNumFish == 0)
-        this->mState = 0;
+        this->mState = STATE_WAIT_FOR_PLAYER;
 }
 
 /* Fish state 3: idle, turning to face the player; flee once it is close. */
@@ -261,9 +270,9 @@ void daFish_c::StateIdle() {
         this->mHorzSpeed = ((r >> 15) & 0x1fff) + 0x3000;
         r = RandomIntInternal(&gActorRng.value);
         this->mTriggerDist = ((r % 500) + 0x96) << 0xc;
-        this->mAnmModel.speed = 0x2000;
+        this->mAnmModel.speed = FX32_CONST(2);
     } else if (st == 0xa) {
-        this->mAnmModel.speed = 0x1000;
+        this->mAnmModel.speed = FX32_ONE;
     }
 
     daPly_c *p = this->ClosestPlayer();
@@ -271,19 +280,19 @@ void daFish_c::StateIdle() {
         s16 ang = Vec3_HorzAngle(&this->mPos, &p->mPos);
         if (ApproachLinear(this->mPrevAngle.y, ang, 0x400) != 0) {
             if (this->mModelIndex == 0) {
-                this->mAnmModel.SetAnim((LoadedBCA(&gFishWaitAnimationFile)), 0, 0x1000, 0);
+                this->mAnmModel.SetAnim((LoadedBCA(&gFishWaitAnimationFile)), ANIM_LOOP, FX32_ONE, 0);
             }
         }
         Vec3_Sub(&d, &this->mPos, &p->mPos);
         if (Vec3_HorzLen(&d) >= this->mTriggerDist)
             return;
         this->mStateTimer = -1;
-        this->mState = 4;
-        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), 0, 0x1000, 0);
+        this->mState = STATE_FLEE;
+        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), ANIM_LOOP, FX32_ONE, 0);
     } else {
         this->mStateTimer = -1;
-        this->mState = 4;
-        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), 0, 0x1000, 0);
+        this->mState = STATE_FLEE;
+        this->mAnmModel.SetAnim((LoadedBCA(sFishSwimAnimationFiles[this->mModelIndex])), ANIM_LOOP, FX32_ONE, 0);
     }
 }
 
@@ -296,9 +305,9 @@ void daFish_c::StateFlee() {
         this->mTriggerDist =
             (((unsigned int)RandomIntInternal(&gActorRng.value) % 0x12c) + 0x1f4) << 12;
         this->mTurnSpeed = (RandomIntInternal(&gActorRng.value) & 0x3ff) + 0x400;
-        this->mAnmModel.speed = 0x4000;
+        this->mAnmModel.speed = FX32_CONST(4);
     } else if (this->mStateTimer == 20) {
-        this->mAnmModel.speed = 0x1000;
+        this->mAnmModel.speed = FX32_ONE;
     }
     if (this->mHorzSpeed < this->mMaxSpeed) {
         this->mHorzSpeed += 0x800;
@@ -311,7 +320,7 @@ void daFish_c::StateFlee() {
     if (Vec3_HorzLen(&v) <= this->mTriggerDist)
         return;
     this->mStateTimer = -1;
-    this->mState = 3;
+    this->mState = STATE_IDLE;
     PlayBank3SoundAt(kFleeSound, &this->mCamSpacePos);
 }
 
@@ -321,13 +330,13 @@ void daFish_c::StateWander() {
     dActor_c *spawner = dActor_c::FindWithID(this->mSpawnerID);
     Vec3_Sub(&v, &this->mPos, &spawner->mPos);
     if (DecIfAbove0_Byte(&this->mWanderTimer) != 0) {
-        if (Vec3_HorzLen(&v) < 0xfa000)
+        if (Vec3_HorzLen(&v) < FX32_CONST(250))
             return;
     }
     this->mTurnSpeed = 0x800;
     this->mTargetAngle = this->mPrevAngle.y + 0x8000;
-    this->mAnmModel.speed = 0x2000;
-    this->mState = 6;
+    this->mAnmModel.speed = FX32_CONST(2);
+    this->mState = STATE_TURN_ABOUT;
 }
 
 /* Fish state 6: turn about, then wander again once back in range. */
@@ -339,24 +348,24 @@ void daFish_c::StateTurnAbout() {
         dActor_c *spawner = dActor_c::FindWithID(this->mSpawnerID);
         Vec3_Sub(&v, &this->mPos, &spawner->mPos);
     }
-    if (Vec3_HorzLen(&v) >= 0xfa000)
+    if (Vec3_HorzLen(&v) >= FX32_CONST(250))
         return;
     this->mHorzSpeed =
         (((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x1fff) + 0x2000;
-    this->mAnmModel.speed = 0x1000;
+    this->mAnmModel.speed = FX32_ONE;
     this->mWanderTimer = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x7f) + 60);
-    this->mState = 5;
+    this->mState = STATE_WANDER;
 }
 
 /* Is the spawner back in its idle wait? Its fish leave when it is. */
 int daFish_c::IsSpawnerIdle() {
-    return this->mState == 2;
+    return this->mState == STATE_WAIT_SCHOOL_GONE;
 }
 
 /* Set up a fish its spawner has just created. */
 void daFish_c::InitFromSpawner(u32 spawnerID) {
     this->mVertAccel = 0;
-    this->mTerminalVelocity = -0x1e000;
+    this->mTerminalVelocity = -FX32_CONST(30);
     unsigned int r = RandomIntInternal(&gActorRng.value);
     int fc = this->mAnmModel.GetFrameCount();
     this->mAnmModel.currFrame = (unsigned short)(r % fc) << 12;
@@ -376,9 +385,9 @@ void daFish_c::InitFromSpawner(u32 spawnerID) {
             (((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x1fff) + 0x2000;
         this->mWanderTimer =
             ((((unsigned)RandomIntInternal(&gActorRng.value) >> 15) & 0x7f) + 60);
-        this->mState = 5;
+        this->mState = STATE_WANDER;
     } else {
-        this->mState = 3;
+        this->mState = STATE_IDLE;
     }
 }
 

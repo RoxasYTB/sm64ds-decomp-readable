@@ -36,6 +36,7 @@
 #include "Particle__Manager.h"
 #include "Particle__System.h"
 #include "Ov007MenuMem.h"
+#include "file_cache_ids.h"
 
 extern "C" void SPLManager_Update(Particle::Manager *);
 void ParticleManager_DrawAll(Particle::Manager *, Matrix4x3 *);
@@ -109,7 +110,7 @@ void MenuEffect_Create(void) {
         gMenuEffectSystems[i] = empty;
         i++;
     } while (i < 2);
-    SPLManager_LoadResources(gMenuEffectManager, static_cast<char *>(FileCache_Get(0x17)));
+    SPLManager_LoadResources(gMenuEffectManager, static_cast<char *>(FileCache_Get(FILE_CACHE_MDST_KIRA1_SPA_BIN)));
 }
 
 /* Seeds the four VRAM bump counters, then uploads the manager's textures and palettes through them. */
@@ -124,7 +125,7 @@ extern "C" void MenuEffect_UploadVram(void) {
 
 /* Releases slot 0x17 and frees the effect block. */
 void MenuEffect_Destroy(void) {
-    FileCache_Release(0x17);
+    FileCache_Release(FILE_CACHE_MDST_KIRA1_SPA_BIN);
     if (gMenuEffectHeap == 0)
         return;
     MenuMem_Free(gMenuEffectHeap);

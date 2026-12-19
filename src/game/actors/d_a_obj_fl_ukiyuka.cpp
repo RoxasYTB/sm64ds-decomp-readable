@@ -69,11 +69,11 @@ int daObjFl_Ukiyuka_c::InitResources() {
     switch (actorID) {
     case ACTOR_FL_UKIYUKA:
         mVariant = 0;
-        mMeshCollider.SetClipRadius(0x650000);
+        mMeshCollider.SetClipRadius(FX32_CONST(1616));
         break;
     case ACTOR_FL_UKIYUKA_L:
         mVariant = 1;
-        mMeshCollider.SetClipRadius(0x1000000);
+        mMeshCollider.SetClipRadius(FX32_CONST(4096));
         break;
     }
     return InitResourcesFrom(&sFlUkiyukaResources[mVariant], kBobAmplitude);

@@ -68,7 +68,7 @@ daObjIceBlock_c *daObjIceBlock_c_classInit() {
 
 s32 daObjIceBlock_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, 0x17);
-    mCollider.Init(this, 0xc8000, 0x12c000, 0x800002, 0x44000);
+    mCollider.Init(this, FX32_CONST(200), FX32_CONST(300), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
@@ -118,12 +118,12 @@ s32 daObjIceBlock_c::Behavior() {
     }
 
     if (mCollider.otherOwner != 0) {
-        if (mCollider.hitFlags & 0x40000) { /* fire: start melting */
+        if (mCollider.hitFlags & DCC_FIRE) { /* fire: start melting */
             mMeltTimer = kMeltFrames;
             PlayBank3SoundAtPosition(NCS_SE_ICEBLOCK_MELT, &mCamSpacePos);
             ReleaseStar();
         }
-        if (mCollider.hitFlags & 0x4000) /* explosion: shatter */
+        if (mCollider.hitFlags & DCC_EXPLOSION) /* explosion: shatter */
             Kill();
     }
 
@@ -209,7 +209,7 @@ void daObjIceBlock_c::ReleaseStar() {
     u32 spawnParam = (u8)(param1 & 15) | 0x20;
     dActor_c::Spawn(kStarBaseActorID, spawnParam, pos, &rot, mAreaId, -1);
     mContainedActor = dActor_c::Spawn(kStarActorID, spawnParam, pos, &rot, mAreaId, -1);
-    mFlags |= 0x4000000;
+    mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
 }
 
 /* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header

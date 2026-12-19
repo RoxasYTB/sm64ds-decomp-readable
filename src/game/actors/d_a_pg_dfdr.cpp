@@ -15,7 +15,7 @@
  * RTTI names this class daPgDfdr_c; the debug table names PENGUIN_DEFENDER.
  *
  * What stays:
- * - Sound::Play(NCS_SEQARC_SCENE, 0xf3, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
+ * - Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_SPN_WALK, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
  *   The ROM calls PlayBank3SoundAt.
  * - Assigning mMeshCollider.beforeClsnCallback is -4 bytes in
  *   InitResources (0x1c8 -> 0x1c4). The ROM calls dBgW::SetBeforeClsnCallback.
@@ -106,12 +106,12 @@ s32 daPgDfdr_c::InitResources() {
     dExtAnmTexPat_c::LoadFile(gPgDfdrPenguinWait1TextureSequenceFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gPenguinModelFile.filePtr,
                              *(BTP_File *)gPgDfdrPenguinWait1TextureSequenceFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gPgDfdrPenguinWait1TextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gPgDfdrPenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
     mAngle.y = 0xdd30;
     mPrevAngle.y = mAngle.y;
-    mPos.x = 0x6c4000;
-    mPos.y = 0xcb2000;
+    mPos.x = FX32_CONST(1732);
+    mPos.y = FX32_CONST(3250);
     mPos.z = 0x182bb8;
     UpdateModelMatrix();
 
@@ -121,22 +121,22 @@ s32 daPgDfdr_c::InitResources() {
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mdCcAc_c.Init(this, 0x82000, 0xc8000, 0x800004, 0);
+    mdCcAc_c.Init(this, FX32_CONST(130), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState(kStateWalk);
 
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x14000;
+    pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
     if (ground.DetectClsn())
         mPos.y = ground.clsnY;
     else
         mPos.y = pos.y;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     return 1;
 }
 
@@ -196,8 +196,8 @@ void daPgDfdr_c::CallStateBehavior() {
 
 /* State 0 enter: pause-and-turn clip, 20 frames, mIsWalking = 0. */
 int daPgDfdr_c::InitStateTurn() {
-    mAnmModel.SetAnim((BCA_File *)gPgDfdrPenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
+    mAnmModel.SetAnim((BCA_File *)gPgDfdrPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
     mTimer = 20;
     mIsWalking = 0;
     return 1;
@@ -223,10 +223,10 @@ void daPgDfdr_c::InitStateWalk() {
     mPrevAngle.y = sPgDfdrPatrolSteps[mStepIndex].startHeading;
     if (sPgDfdrPatrolSteps[mStepIndex].startHeading !=
         sPgDfdrPatrolSteps[mStepIndex].endHeading) {
-        mAnmModel.SetAnim((BCA_File *)gPenguinBackAnimationFile.filePtr, 0, 0x1000, 0);
-        mAnmModel.speed = 0x1000;
+        mAnmModel.SetAnim((BCA_File *)gPenguinBackAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mAnmModel.speed = FX32_ONE;
     } else {
-        mAnmModel.SetAnim((BCA_File *)gPenguinWalk2AnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPenguinWalk2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mAnmModel.speed = FX_MUL(sPgDfdrPatrolSteps[mStepIndex].speed, 0x5000);
     }
     mIsWalking = 1;

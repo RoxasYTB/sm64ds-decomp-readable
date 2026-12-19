@@ -96,23 +96,23 @@ void dWipe_c::DisableWindows() {
 /* Opening half of a wipe. Type 1 is the plain colour fade and the base owns
    it. `extra` is forwarded and not read; callers pass 0. */
 int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
-    if (type == 1)
+    if (type == WIPE_TYPE_FADE)
         return dFdBrightness_c::SetBackwardTime(frames, extra);
 
-    if (state == 0 || state == 4) {
+    if (state == WIPE_STATE_IDLE || state == WIPE_STATE_CLOSED) {
         int t;
 
         if (frames == 0) {
-            wipeSpeed = 0x200000;
+            wipeSpeed = FX32_CONST(512);
             wipeAccel = 0;
         } else {
-            t = (type == 0) ? 45 : 60;
+            t = (type == WIPE_TYPE_STAR) ? WIPE_STAR_FRAMES : WIPE_FRAMES;
             wipeSpeed = 0x200000 / t;
             wipeAccel = (wipeSpeed << 1) / t;
             wipeSpeed = 0;
         }
 
-        if (type == 2) {
+        if (type == WIPE_TYPE_CIRCLE) {
             DC_FlushRange(sCircleWipeOpenColor, 2);
             GX_LoadBGPltt(sCircleWipeOpenColor, 0, 2);
             GXS_LoadBGPltt(sCircleWipeOpenColor, 0, 2);
@@ -129,7 +129,7 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         G2_SetWnd1Position(0x80, 0, 0x80, 0xc0);
         G2S_SetWnd1Position(0x80, 0, 0x80, 0xc0);
 
-        state = 1;
+        state = WIPE_STATE_OPENING;
         EnableWindows();
 
         {
@@ -145,9 +145,9 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         return 0;
     }
 
-    if (state == 2)
+    if (state == WIPE_STATE_OPEN)
         return 1;
-    state = 1;
+    state = WIPE_STATE_OPENING;
     return 0;
 }
 
@@ -157,24 +157,24 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
    then hands the per-scanline work to the HBlank IRQ with IME briefly masked
    around the install. */
 int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
-    if (state == 0 || state == 2) {
+    if (state == WIPE_STATE_IDLE || state == WIPE_STATE_OPEN) {
         int t;
         int enabled;
 
-        if (type == 1)
+        if (type == WIPE_TYPE_FADE)
             return dFdBrightness_c::SetForwardTime(frames, extra);
 
         if (frames == 0) {
-            wipeSpeed = -0x200000;
+            wipeSpeed = -FX32_CONST(512);
             wipeAccel = 0;
         } else {
-            t = (type == 0) ? 45 : 60;
+            t = (type == WIPE_TYPE_STAR) ? WIPE_STAR_FRAMES : WIPE_FRAMES;
             wipeSpeed = -0x200000 / t;
             wipeAccel = (-wipeSpeed << 1) / t;
             wipeSpeed = wipeSpeed << 1;
         }
 
-        if (type == 2) {
+        if (type == WIPE_TYPE_CIRCLE) {
             DC_FlushRange(sCircleWipeCloseColor, 2);
             GX_LoadBGPltt(sCircleWipeCloseColor, 0, 2);
             GXS_LoadBGPltt(sCircleWipeCloseColor, 0, 2);
@@ -190,7 +190,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
         G2_SetWnd1Position(0x80, 0, 0xff, 0xc0);
         G2S_SetWnd1Position(0x80, 0, 0xff, 0xc0);
 
-        state = 3;
+        state = WIPE_STATE_CLOSING;
         EnableWindows();
 
         enabled = OS_DisableIrq();
@@ -204,9 +204,9 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
         return 0;
     }
 
-    if (state == 4)
+    if (state == WIPE_STATE_CLOSED)
         return 1;
-    state = 3;
+    state = WIPE_STATE_CLOSING;
     return 0;
 }
 
@@ -216,7 +216,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
    both tables back to back so the first HBlank reads a finished one, and
    clear BLDCNT if a brightness effect (bit 7) is still selected. */
 void dWipe_c::EnableWindows() {
-    unk_00e = 1;
+    unusedFlag = 1;
 
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
                               GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ,
@@ -264,40 +264,40 @@ void dWipe_c::EnableWindows() {
    States 0/2/4 are resting and return early. */
 void dWipe_c::AdvanceFade()
 {
-    if (type == 1) {
+    if (type == WIPE_TYPE_FADE) {
         dFdColor_c::AdvanceFade();
         return;
     }
     switch (state) {
-    case 0:
+    case WIPE_STATE_IDLE:
         return;
-    case 1:
+    case WIPE_STATE_OPENING:
         wipeInterp += wipeSpeed;
         wipeSpeed += wipeAccel;
         if (wipeInterp >= 0x200000) {
             wipeInterp = 0x200000;
             needsCleanup = 0;
             DisableWindows();
-            state = 2;
+            state = WIPE_STATE_OPEN;
         }
         break;
-    case 2:
+    case WIPE_STATE_OPEN:
         return;
-    case 3:
+    case WIPE_STATE_CLOSING:
         wipeInterp += wipeSpeed;
         wipeSpeed += wipeAccel;
         if (wipeInterp <= 0) {
             int b;
             wipeInterp = 0;
             needsCleanup = 0;
-            b = (type == 0) ? 0x10 : -0x10;
+            b = (type == WIPE_TYPE_STAR) ? 0x10 : -0x10;
             G2_SetBlendBrightness(0x3f, b);
             G2S_SetBlendBrightness(0x3f, b);
             DisableWindows();
-            state = 4;
+            state = WIPE_STATE_CLOSED;
         }
         break;
-    case 4:
+    case WIPE_STATE_CLOSED:
     default:
         return;
     }
@@ -340,7 +340,7 @@ void Wipe_HBlankHandler(void) {
 }
 
 void dWipe_c::BuildTable() {
-    if (type == 2)
+    if (type == WIPE_TYPE_CIRCLE)
         BuildCircleTable();
     else
         BuildStarTable();
@@ -508,18 +508,18 @@ void dWipe_c::BuildCircleTable() {
    own ramp has not passed the halfway mark. */
 int dWipe_c::IsAtStart()
 {
-    if (type == 1)
+    if (type == WIPE_TYPE_FADE)
         return dFdBrightness_c::IsAtStart();
-    return state == 0 || wipeInterp >= 0x200000;
+    return state == WIPE_STATE_IDLE || wipeInterp >= 0x200000;
 }
 
 /* Vtable slot 6. Mirror of IsAtStart: an idle state machine counts as
    finished, and otherwise the wipe is done once its ramp has run to zero. */
 int dWipe_c::IsAtEnd()
 {
-    if (type == 1)
+    if (type == WIPE_TYPE_FADE)
         return dFdBrightness_c::IsAtEnd();
-    return state == 0 || wipeInterp <= 0;
+    return state == WIPE_STATE_IDLE || wipeInterp <= 0;
 }
 
 /* Vtable slot 7. `type == 1` defers straight back to the base through a
@@ -528,7 +528,7 @@ int dWipe_c::IsAtEnd()
    own slots 5 and 6, which stay virtual dispatches. */
 int dWipe_c::IsBetweenStartAndEnd()
 {
-    if (type == 1)
+    if (type == WIPE_TYPE_FADE)
         return dFdBrightness_c::IsBetweenStartAndEnd();
 
     if (!IsAtStart()) {
@@ -554,12 +554,12 @@ void Wipe_Reset(void) {
 
 void dWipe_c::Reset() {
     needsCleanup = 0;
-    unk_00e = 1;
-    state = 0;
+    unusedFlag = 1;
+    state = WIPE_STATE_IDLE;
     wipeInterp = 0;
     wipeSpeed = 0;
     wipeAccel = 0;
-    type = 0;
+    type = WIPE_TYPE_STAR;
     pendingType = type;
     typePending = 0;
 }

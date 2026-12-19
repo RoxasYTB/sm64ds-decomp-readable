@@ -77,8 +77,8 @@ daObjCasket_c *daObjCasket_c_classInit() {
 
 int daObjCasket_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gCasketModelFile), 1, -1);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
 
     /* Moves the actor 200 units along its facing from where it was placed.
        St_Wait_Main measures from, and lands its dust at, the point 200 units
@@ -87,7 +87,7 @@ int daObjCasket_c::InitResources() {
     Vector3 worldOffset;
     localOffset.x = 0;
     localOffset.y = 0;
-    localOffset.z = 0xc8000;
+    localOffset.z = FX32_CONST(200);
     worldOffset.x = 0;
     worldOffset.y = 0;
     worldOffset.z = 0;
@@ -174,11 +174,11 @@ void daObjCasket_c::St_Wait_Main() {
         quakePos.x = mPos.x;
         quakePos.y = mPos.y;
         quakePos.z = mPos.z;
-        Earthquake(quakePos, 0x5dc000);
+        Earthquake(quakePos, FX32_CONST(1500));
 
         landLocal.x = 0;
         landLocal.y = 0;
-        landLocal.z = -0xc8000;
+        landLocal.z = -FX32_CONST(200);
         landWorld.x = 0;
         landWorld.y = 0;
         landWorld.z = 0;
@@ -201,15 +201,15 @@ void daObjCasket_c::St_Wait_Main() {
         playerPos.y = playerPosPtr->y;
         playerPos.z = playerPosPtr->z;
         reachLocal.x = 0;
-        reachLocal.y = 0x64000;
-        reachLocal.z = -0xc8000;
+        reachLocal.y = FX32_CONST(100);
+        reachLocal.z = -FX32_CONST(200);
         reachWorld.x = 0;
         reachWorld.y = 0;
         reachWorld.z = 0;
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43(&reachLocal, &gScratchMtx, &reachWorld);
         VEC_Add(&reachWorld, &mPos, &reachWorld);
-        if (Vec3_HorzDist(&reachWorld, &playerPos) >= 0x12c000)
+        if (Vec3_HorzDist(&reachWorld, &playerPos) >= FX32_CONST(300))
             return;
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             return;

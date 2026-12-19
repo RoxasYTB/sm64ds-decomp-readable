@@ -76,10 +76,10 @@ StandardEntry sSuisouArea0Objects[2] = {
 };
 
 CLPS_Block sSuisouClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00040fc0, 0x000000ff}, {0x00040fe0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 ObjSubTable sSuisouObjSubTables[6] = {

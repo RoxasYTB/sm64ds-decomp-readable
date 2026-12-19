@@ -107,6 +107,13 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "nitro/pad/pad_keys.h"
+
+/* ChangeStepsAfterDelay delays: after a menu choice, after a sync. */
+#define ENTRY_MENU_DELAY_FRAMES 20
+#define ENTRY_SYNC_DELAY_FRAMES 5
+/* The VS "one moment, please" message the sync screens show. */
+#define VS_MSG_ONE_MOMENT 0x145
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -551,9 +558,9 @@ s32 dScEntry_c::InitEntryResources() {
 /* Leaves the settings for the settings sync (host) or the course select, after 20 frames. */
 void dScEntry_c::LeaveSettings() {
     if (gSessionState) {
-        ChangeStepsAfterDelay(&sEntrySettingsSyncSteps, 20);
+        ChangeStepsAfterDelay(&sEntrySettingsSyncSteps, ENTRY_MENU_DELAY_FRAMES);
     } else {
-        ChangeStepsAfterDelay(&EntryCourseSelectSteps, 20);
+        ChangeStepsAfterDelay(&EntryCourseSelectSteps, ENTRY_MENU_DELAY_FRAMES);
     }
 }
 
@@ -608,7 +615,7 @@ int dScEntry_c::CheckMenuConfirm(int player) {
     else
         pressed = gPadData[GetLocalPlayerId()].pressed;
     if (pressed != 0) {
-        if (pressed & 0xc)
+        if (pressed & (PAD_BUTTON_SELECT | PAD_BUTTON_START))
             return 1;
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
@@ -631,7 +638,7 @@ void dScEntry_c::UpdateSettingsSync() {
         ClearLocalPlayerReady();
         ClearGoSignal();
         G2_BlendNone();
-        ChangeStepsAfterDelay(&EntryCourseSelectSteps, 5);
+        ChangeStepsAfterDelay(&EntryCourseSelectSteps, ENTRY_SYNC_DELAY_FRAMES);
         return;
     }
     int a = Link_IsHost();
@@ -648,7 +655,7 @@ void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(6);
-    Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     SetLocalPlayerReady();
@@ -684,7 +691,7 @@ void dScEntry_c::UpdateSoundSettings() {
     u16 flags;
 
     if (mIcons[5].TouchArea_Update(-1) != 0 || mIcons[8].TouchArea_Update(-1) != 0 ||
-        ((flags = gPadData[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
+        ((flags = gPadData[w].pressed) & PAD_BUTTON_START) != 0 || (flags & PAD_BUTTON_SELECT) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
         mIcons[5].Select();
         mSelectedIcon = 2;
@@ -832,7 +839,7 @@ void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
     if (mIcons[3].TouchArea_Update(-1) != 0 || mIcons[4].TouchArea_Update(-1) != 0 ||
-        (gPadData[w].pressed & 8) != 0 || (gPadData[w].pressed & 4) != 0 ||
+        (gPadData[w].pressed & PAD_BUTTON_START) != 0 || (gPadData[w].pressed & PAD_BUTTON_SELECT) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 3)) {
         int i;
         for (i = 0; i <= 2; i++) {
@@ -851,8 +858,8 @@ void dScEntry_c::UpdateControlSettings() {
     if (mIcons[0].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 0)) {
         mSelectedIcon = 0;
         if (mIcons[0].mOn != 0) {
-            SetControllerMode(0);
-            PostControllerMode(w, 0);
+            SetControllerMode(CONTROLLER_MODE_STANDARD);
+            PostControllerMode(w, CONTROLLER_MODE_STANDARD);
             LeaveSettings();
             Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
@@ -869,8 +876,8 @@ void dScEntry_c::UpdateControlSettings() {
     if (mIcons[1].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 1)) {
         mSelectedIcon = 1;
         if (mIcons[1].mOn != 0) {
-            SetControllerMode(1);
-            PostControllerMode(w, 1);
+            SetControllerMode(CONTROLLER_MODE_TOUCH);
+            PostControllerMode(w, CONTROLLER_MODE_TOUCH);
             LeaveSettings();
             Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
@@ -887,8 +894,8 @@ void dScEntry_c::UpdateControlSettings() {
     if (mIcons[2].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
         mSelectedIcon = 2;
         if (mIcons[2].mOn != 0) {
-            SetControllerMode(2);
-            PostControllerMode(w, 2);
+            SetControllerMode(CONTROLLER_MODE_DUAL_HAND);
+            PostControllerMode(w, CONTROLLER_MODE_DUAL_HAND);
             LeaveSettings();
             Sound_PlayBank2_2D(NCS_SE_BTL_KEY_DECIDE);
         } else {
@@ -956,7 +963,7 @@ void dScEntry_c::EnterQuitMessage() {
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     gSubScreenLayers = gSubScreenLayers & (~DISPLAY_LAYER_BG0);
     sEntryGraphCallback.SetBg2ScreenBase(6);
-    Message::DisplayMessageVS(0x145, 0xb0, 0x17, -1);
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x17, -1);
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
     G2_SetBlendBrightness(0x1f, ~5);
@@ -996,10 +1003,10 @@ void dScEntry_c::UpdateQuitConfirm() {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
         if (Link_IsHost() != 0 && IsMode6(this)) {
-            ChangeStepsAfterDelay(&sEntryQuitSteps, 20);
+            ChangeStepsAfterDelay(&sEntryQuitSteps, ENTRY_MENU_DELAY_FRAMES);
         } else {
             Session_Leave();
-            ChangeStepsAfterDelay(&sEntryQuitMessageSteps, 20);
+            ChangeStepsAfterDelay(&sEntryQuitMessageSteps, ENTRY_MENU_DELAY_FRAMES);
         }
         Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
         return;
@@ -1013,10 +1020,10 @@ void dScEntry_c::UpdateQuitConfirm() {
     mIcons[0].mOn = 0;
     mIcons[1].Select();
     if (IsMode6(this)) {
-        ChangeStepsAfterDelay(&sEntryRecruitSteps, 20);
+        ChangeStepsAfterDelay(&sEntryRecruitSteps, ENTRY_MENU_DELAY_FRAMES);
         Session_Start(3);
     } else {
-        ChangeStepsAfterDelay(&sEntryRematchPromptSteps, 20);
+        ChangeStepsAfterDelay(&sEntryRematchPromptSteps, ENTRY_MENU_DELAY_FRAMES);
     }
     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
 }
@@ -1087,7 +1094,7 @@ void dScEntry_c::UpdateRematchSync() {
 void dScEntry_c::EnterRematchSync() {
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(6);
-    Message::DisplayMessageVS(0x145, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     if (gSessionDisconnectBits == 0) {
@@ -1168,7 +1175,7 @@ void dScEntry_c::UpdateRematchPrompt() {
     if (mIcons[0].TouchArea_Update(id) != 0 || (CheckMenuConfirm(id) != 0 && mSelectedIcon == 0)) {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
-        ChangeStepsAfterDelay(&sEntryRematchSyncSteps, 20);
+        ChangeStepsAfterDelay(&sEntryRematchSyncSteps, ENTRY_MENU_DELAY_FRAMES);
         Sound_PlayBank2_2D(NCS_SE_BTL_RESULT_CONTINUE);
         return;
     }
@@ -1180,7 +1187,7 @@ void dScEntry_c::UpdateRematchPrompt() {
     }
     mIcons[0].mOn = 0;
     mIcons[1].Select();
-    ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, 20);
+    ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, ENTRY_MENU_DELAY_FRAMES);
     Sound_PlayBank2_2D(NCS_SE_BTL_RTN);
 }
 
@@ -1269,7 +1276,7 @@ void dScEntry_c::UpdateResults() {
     if (IsGoSignalRaised() != 0) {
         ClearLocalPlayerReady();
         ClearGoSignal();
-        ChangeStepsAfterDelay(&sEntryRematchPromptSteps, 5);
+        ChangeStepsAfterDelay(&sEntryRematchPromptSteps, ENTRY_SYNC_DELAY_FRAMES);
         Sound_PlayBank2_2D(NCS_SE_BTL_RESULT_MENU_LAUNCH_USER);
     } else {
         if (Link_IsHost() != 0) {
@@ -1279,7 +1286,7 @@ void dScEntry_c::UpdateResults() {
                 acc = 0;
                 for (i = 0; i < 4; i++) {
                     if (gSessionSlotPresent[i] != 0) {
-                        acc |= gPadData[i].pressed & 0xc;
+                        acc |= gPadData[i].pressed & (PAD_BUTTON_SELECT | PAD_BUTTON_START);
                         acc |= gTouchInfo[i].held && gTouchInfo[i].edge;
                     }
                 }
@@ -1299,7 +1306,7 @@ void dScEntry_c::UpdateResults() {
                 mStepWork[3] = 1;
             }
         }
-        if ((gPadData[GetLocalPlayerId()].pressed & ~0xc) != 0)
+        if ((gPadData[GetLocalPlayerId()].pressed & ~(PAD_BUTTON_SELECT | PAD_BUTTON_START)) != 0)
             Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
 
@@ -1496,10 +1503,10 @@ void dScEntry_c::UpdateCourseSelect() {
                 SetCourseSelectAction(0);
                 RaiseGoSignal();
             } else {
-                if (gPadData[gActivePlayerSlot].pressed & 4) {
+                if (gPadData[gActivePlayerSlot].pressed & PAD_BUTTON_SELECT) {
                     SetCourseSelectAction(1);
                     RaiseGoSignal();
-                } else if (gPadData[gActivePlayerSlot].pressed & 8) {
+                } else if (gPadData[gActivePlayerSlot].pressed & PAD_BUTTON_START) {
                     SetCourseSelectAction(2);
                     RaiseGoSignal();
                 }
@@ -1508,7 +1515,7 @@ void dScEntry_c::UpdateCourseSelect() {
         }
     }
     G2_BlendNone();
-    if (gPadData[GetLocalPlayerId()].pressed & ~0xc) {
+    if (gPadData[GetLocalPlayerId()].pressed & ~(PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
     }
 }
@@ -1566,7 +1573,7 @@ void dScEntry_c::UpdatePlayerSelectIntro() {
     if (IsGoSignalRaised()) {
         ClearLocalPlayerReady();
         ClearGoSignal();
-        ChangeStepsAfterDelay(&EntryCourseSelectSteps, 5);
+        ChangeStepsAfterDelay(&EntryCourseSelectSteps, ENTRY_SYNC_DELAY_FRAMES);
         return;
     }
 
@@ -1792,7 +1799,7 @@ void dScEntry_c::UpdateSoloConfirm() {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
         SetNumPlayers(1);
-        ChangeStepsAfterDelay(&sEntrySoloStartSteps, 20);
+        ChangeStepsAfterDelay(&sEntrySoloStartSteps, ENTRY_MENU_DELAY_FRAMES);
         Sound_PlayBank2_2D(NCS_SE_BTL_BTN);
         return;
     }
@@ -1804,7 +1811,7 @@ void dScEntry_c::UpdateSoloConfirm() {
     }
     mIcons[0].mOn = 0;
     mIcons[1].Select();
-    ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, 20);
+    ChangeStepsAfterDelay(&sEntryQuitConfirmSteps, ENTRY_MENU_DELAY_FRAMES);
     mEntObj->StopSelectAnim();
     Sound_PlayBank2_2D(NCS_SE_BTL_RTN);
 }
@@ -1893,10 +1900,10 @@ void dScEntry_c::UpdateRecruit() {
     }
     mIcons[0].Press();
     if (playerCount <= 1) {
-        ChangeStepsAfterDelay(&sEntrySoloConfirmSteps, 20);
+        ChangeStepsAfterDelay(&sEntrySoloConfirmSteps, ENTRY_MENU_DELAY_FRAMES);
     } else {
         Link_ReleaseDownloadPlayWait_Veneer();
-        ChangeStepsAfterDelay(&sEntrySessionStartSteps, 20);
+        ChangeStepsAfterDelay(&sEntrySessionStartSteps, ENTRY_MENU_DELAY_FRAMES);
     }
     Sound_PlayBank2_2D(NCS_SE_BTL_TOP_START_BUT);
 }

@@ -146,6 +146,62 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "daLuigi_c.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "player_talk_ids.h"
+#include "enemy_death_ids.h"
+
+/* daTrs_c::mSubState in UpdateKeyBooIntro. */
+#define INTRO_STEP_WAIT_PLAYER_ENTER 0
+#define INTRO_STEP_WAIT 1
+#define INTRO_STEP_START_TALK 2
+#define INTRO_STEP_CAMERA_TO_PLAYER 3
+#define INTRO_STEP_REQUEST_MIRROR_FADE 4
+#define INTRO_STEP_WAIT_MIRROR_FADE 5
+#define INTRO_STEP_PAUSE 6
+#define INTRO_STEP_CAMERA_TO_BOO 7
+#define INTRO_STEP_FADE_IN 8
+#define INTRO_STEP_MESSAGE 9
+#define INTRO_STEP_WAIT_TALK_END 10
+
+/* daTrs_c::mSubState in UpdateKeyBooTalk. */
+#define TALK_STEP_START_TALK 0
+#define TALK_STEP_SKIP_FRAME 1
+#define TALK_STEP_MESSAGE 2
+#define TALK_STEP_WAIT_TALK_END 3
+
+/* daTrs_c::mState for the plain, leashed and caged Boos (UpdateBoo, UpdateLeashedBoo, UpdateCageBoo). */
+#define BOO_STATE_INACTIVE 0
+#define BOO_STATE_CHASE 1
+#define BOO_STATE_BOUNCED_ON 2
+#define BOO_STATE_DYING 3
+#define BOO_STATE_NONLETHAL_HIT 4
+#define BOO_STATE_DEFEATED 5
+#define BOO_STATE_EMERGE 6
+
+/* daTrs_c::mState for the key-carrying Big Boo (UpdateKeyBigBoo). */
+#define KEY_BOO_STATE_INIT 0
+#define KEY_BOO_STATE_CHASE 1
+#define KEY_BOO_STATE_BOUNCED_ON 2
+#define KEY_BOO_STATE_HIT 3
+#define KEY_BOO_STATE_ATTACK 4
+#define KEY_BOO_STATE_DEFEATED 5
+#define KEY_BOO_STATE_RELOCATE 6
+#define KEY_BOO_STATE_INTRO 7
+#define KEY_BOO_STATE_TALK 8
+
+/* daTrs_c::mState for the Big Boo (UpdateBigBoo). */
+#define BIG_BOO_STATE_INACTIVE 0
+#define BIG_BOO_STATE_CHASE 1
+#define BIG_BOO_STATE_BOUNCED_ON 2
+#define BIG_BOO_STATE_HIT 3
+#define BIG_BOO_STATE_DEFEATED 4
+#define BIG_BOO_STATE_APPROACH 5
+
+
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
 extern void Sound_SetRange6(void);
 
 /* Actor ids this file spawns, finds or compares (the names are the ones in
@@ -222,14 +278,14 @@ int daTrs_c::IsPlayerBeyondLimit() {
 
     if (this->mBooFlags.limitZ) {
         p = ClosestPlayer();
-        if (p != 0 && p->mPos.z >= 0x3e8000)
+        if (p != 0 && p->mPos.z >= FX32_CONST(1000))
             return 1;
-    } else if (this->mPos.y <= -0x898000) {
+    } else if (this->mPos.y <= -FX32_CONST(2200)) {
         p = ClosestPlayer();
-        vec.x = -0xbe000;
-        vec.y = -0x992000;
-        vec.z = 0xbe000;
-        if (Vec3_HorzDist(&vec, &p->mPos) >= 0x73a000)
+        vec.x = -FX32_CONST(190);
+        vec.y = -FX32_CONST(2450);
+        vec.z = FX32_CONST(190);
+        if (Vec3_HorzDist(&vec, &p->mPos) >= FX32_CONST(1850))
             return 1;
     }
     return 0;
@@ -248,9 +304,9 @@ void daTrs_c::SpawnStarMarker() {
 void daTrs_c::BeginDefeat() {
 
     if (this->mBooFlags.hitByParam3Player) {
-        this->mState = 4;
+        this->mState = BOO_STATE_NONLETHAL_HIT;
     } else {
-        this->mState = 3;
+        this->mState = BOO_STATE_DYING;
         Vector3 v;
         v = this->mCapPos;
         ReleaseCap(v);
@@ -319,13 +375,13 @@ void daTrs_c::UpdatePose() {
     if (this->mOpacity >= 0x10) {
         Matrix4x3_FromTranslation(&gScratchMtx, pos.x >> 3, pos.y >> 3, pos.z >> 3);
         this->mShadowMtx = gScratchMtx;
-        DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, 0x12c000, 0xc8000, 0xf);
+        DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(300), FX32_CONST(200), 0xf);
 
         if (this->mBooFlags.mirrored) {
             pos.x *= -1;
             Matrix4x3_FromTranslation(&gScratchMtx, pos.x >> 3, pos.y >> 3, pos.z >> 3);
             this->mShadowMtx2 = gScratchMtx;
-            DropShadowRadHeight(this->mShadowModel2, this->mShadowMtx2, 0x12c000, 0xc8000, 0xf);
+            DropShadowRadHeight(this->mShadowModel2, this->mShadowMtx2, FX32_CONST(300), FX32_CONST(200), 0xf);
         }
     }
 
@@ -388,9 +444,9 @@ void daTrs_c::UpdateModelAndShadow() {
     this->mShadowMtx = gScratchMtx;
     {
         if (IsActorID(this, TRS_ID_BOSS_TERESA))
-            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, 0x12c000, 0xc8000, 0xf);
+            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(300), FX32_CONST(200), 0xf);
         else
-            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, 0x64000, 0xc8000, 0xf);
+            DropShadowRadHeight(this->mShadowModel1, this->mShadowMtx, FX32_CONST(100), FX32_CONST(200), 0xf);
     }
     this->mCapPos.y = this->mClsnOff.y + FX_MUL(this->mScale.x, 0x60000);
     pos = this->mCapPos;
@@ -416,7 +472,7 @@ void daTBasket_c::UpdateBasketShadow() {
 
     Matrix4x3_FromTranslation(&this->mModel.mat4x3, this->mPos.x >> 3, this->mPos.y >> 3,
                               this->mPos.z >> 3);
-    DropShadowRadHeight(this->mShadowModel, this->mModel.mat4x3, 0x64000, 0x64000, 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mModel.mat4x3, FX32_CONST(100), FX32_CONST(100), 0xf);
 }
 
 
@@ -452,7 +508,7 @@ void daTrs_c::UpdateStarGatedPathBoo() {
             this->mState++;
         }
     } else if (a == 1) {
-        if (this->mDistToPlayer < 0x3e8000) {
+        if (this->mDistToPlayer < FX32_CONST(1000)) {
             this->mState++;
             PlayBank3SoundAt(NCS_SE_SCT_TEL_MESSAGE, &this->mCamSpacePos);
         }
@@ -462,8 +518,8 @@ void daTrs_c::UpdateStarGatedPathBoo() {
         ApproachLinear(this->mHorzSpeed, 0x30000, 0x1800);
         t = 0x3e8000;
         v.x = -t;
-        v.z = -0x2328000;
-        if (this->mPos.z < -0x1388000) {
+        v.z = -FX32_CONST(9000);
+        if (this->mPos.z < -FX32_CONST(5000)) {
             /* invert: laundered RMW as THEN, plain zero as ELSE
                -> movls/strbls + bls + unpredicated RMW */
             if (this->mOpacity > 0x14) {
@@ -492,13 +548,13 @@ void daTrs_c::UpdateChildSpawner() {
     unsigned char st;
 
     this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
-    this->mdCcAcPos_c.flags = this->mdCcAcPos_c.flags | 1;
+    this->mdCcAcPos_c.flags = this->mdCcAcPos_c.flags | DCC_DISABLED;
     FindTrap(TRS_ID_MERRYGOROUND);
 
     st = this->mState;
     switch (st) {
     case 0:
-        if (this->mDistToPlayer >= 0x3e8000)
+        if (this->mDistToPlayer >= FX32_CONST(1000))
             return;
         if (this->mChildDeaths < 5) {
             unsigned char cb = this->mSpawnCount;
@@ -529,19 +585,19 @@ void daTrs_c::UpdateChildSpawner() {
 void daTrs_c::UpdateCageBoo() {
 
     switch(this->mState){
-    case 0:
+    case BOO_STATE_INACTIVE:
         UpdateCageInactive();
         break;
-    case 1:
+    case BOO_STATE_CHASE:
         UpdateCageChase();
         break;
-    case 2:
+    case BOO_STATE_BOUNCED_ON:
         UpdateCageBouncedOn();
         break;
-    case 3:
+    case BOO_STATE_DYING:
         UpdateCageDying();
         break;
-    case 4:
+    case BOO_STATE_NONLETHAL_HIT:
         UpdateCageNonlethalHit();
         break;
     }
@@ -550,7 +606,7 @@ void daTrs_c::UpdateCageBoo() {
 
 void daTrs_c::UpdateCageNonlethalHit() {
     if (UpdateDuringNonlethalHit(0x28)) {
-        this->mState = 1;
+        this->mState = BOO_STATE_CHASE;
     }
 }
 
@@ -564,7 +620,7 @@ void daTrs_c::UpdateCageDying() {
 
 void daTrs_c::UpdateCageBouncedOn() {
     if (UpdateAfterBouncedOn(0x14)) {
-        this->mState = 1;
+        this->mState = BOO_STATE_CHASE;
     }
 }
 
@@ -577,26 +633,26 @@ void daTrs_c::UpdateCageChase() {
     {
         int r5 = GetAttackStatus();
         if (ShouldBeStopped() != 0) {
-            this->mState = 0;
+            this->mState = BOO_STATE_INACTIVE;
         }
         if (r5 == -1) {
-            this->mState = 2;
+            this->mState = BOO_STATE_BOUNCED_ON;
             return;
         }
         if (r5 != 1) return;
     }
     if (this->mBooFlags.hitByParam3Player) {
-        this->mState = 4;
+        this->mState = BOO_STATE_NONLETHAL_HIT;
         PlayBank3SoundAt(NCS_SE_SCT_TEL_AWAY, &this->mCamSpacePos);
         return;
     }
-    this->mState = 3;
+    this->mState = BOO_STATE_DYING;
     {
         dActor_c *r =
             dActor_c::Spawn(this->mCarriedID, 0, this->mCarriedPos, (0), this->mAreaIdx, -1);
         if (r != 0) {
             r->mSpeed.x = 0;
-            r->mSpeed.y = 0x32000;
+            r->mSpeed.y = FX32_CONST(50);
             r->mSpeed.z = 0;
         }
     }
@@ -608,13 +664,13 @@ int daTrs_c::UpdateCageInactive() {
     this->mBigBooID = 0;
     this->mTargetOpacity = 0xff;
     this->mClsnScale = 0x2000;
-    this->mScale.x = 0x2000;
-    this->mScale.y = 0x2000;
-    this->mScale.z = 0x2000;
+    this->mScale.x = FX32_CONST(2);
+    this->mScale.y = FX32_CONST(2);
+    this->mScale.z = FX32_CONST(2);
     this->mdCcAcPos_c.radius = this->mClsnRadius * this->mScale.x;
     this->mdCcAcPos_c.height = this->mClsnHeight * this->mScale.x;
     int r = ShouldBeActive();
-    if (r) { this->mState = 1; r = 1; }
+    if (r) { this->mState = BOO_STATE_CHASE; r = 1; }
     return r;
 }
 
@@ -638,7 +694,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         }
         break;
     case 1:
-        if (this->mDistToPlayer < 0x258000) {
+        if (this->mDistToPlayer < FX32_CONST(600)) {
             this->mState++;
             PlayBank3SoundAt(NCS_SE_SCT_TEL_MESSAGE, &this->mCamSpacePos);
         }
@@ -646,14 +702,14 @@ void daTrs_c::UpdateScriptedPathBoo() {
         break;
     case 2:
         ApproachLinear(this->mHorzSpeed, 0x3a000, 0x1800);
-        target = Vector3(-0x3e8000, 0, 0xfea84000);
-        if (this->mPos.z < -0x11f8000) {
+        target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
+        if (this->mPos.z < -FX32_CONST(4600)) {
             this->mState++;
         }
         break;
     case 3:
         ApproachLinear(this->mHorzSpeed, 0, 0x9000);
-        target = Vector3(-0x3e8000, 0, -0xfa0000);
+        target = Vector3(-FX32_CONST(1000), 0, -FX32_CONST(4000));
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &target);
         r4 = 0x1000;
         if (this->mAngle.y == this->mTargetAngleY && this->mHorzSpeed == 0) {
@@ -662,9 +718,9 @@ void daTrs_c::UpdateScriptedPathBoo() {
         break;
     case 4:
         if (this->mStateTimer == 6) {
-            this->mSpeed.y = 0xf000;
-            this->mVertAccel = -0x4000;
-            this->mTerminalVelocity = -0xf000;
+            this->mSpeed.y = FX32_CONST(15);
+            this->mVertAccel = -FX32_CONST(4);
+            this->mTerminalVelocity = -FX32_CONST(15);
         }
         if (this->mPos.y < this->mHomePos.y) {
             this->mPos.y = this->mHomePos.y;
@@ -675,9 +731,9 @@ void daTrs_c::UpdateScriptedPathBoo() {
         break;
     case 5:
         ApproachLinear(this->mHorzSpeed, 0x3a000, 0x1800);
-        target = Vector3(-0x3e8000, 0, 0xfea84000);
+        target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
         r4 = 0x1000;
-        if (this->mPos.z < -0x1388000) {
+        if (this->mPos.z < -FX32_CONST(5000)) {
             this->mState++;
         }
         break;
@@ -699,31 +755,31 @@ void daTrs_c::UpdateScriptedPathBoo() {
 /* Behavior handler for variant 0xf: the Big Boo that leaves the OBJ_KEY. */
 void daTrs_c::UpdateKeyBigBoo() {
     switch (this->mState) {
-    case 0:
+    case KEY_BOO_STATE_INIT:
         UpdateKeyBooInit();
         break;
-    case 1:
+    case KEY_BOO_STATE_CHASE:
         UpdateKeyBooChase();
         break;
-    case 2:
+    case KEY_BOO_STATE_BOUNCED_ON:
         UpdateBigBooBouncedOn();
         break;
-    case 3:
+    case KEY_BOO_STATE_HIT:
         UpdateKeyBooHit();
         break;
-    case 4:
+    case KEY_BOO_STATE_ATTACK:
         UpdateKeyBooAttack();
         break;
-    case 5:
+    case KEY_BOO_STATE_DEFEATED:
         UpdateKeyBooDefeated();
         break;
-    case 6:
+    case KEY_BOO_STATE_RELOCATE:
         UpdateKeyBooRelocate();
         break;
-    case 7:
+    case KEY_BOO_STATE_INTRO:
         UpdateKeyBooIntro();
         break;
-    case 8:
+    case KEY_BOO_STATE_TALK:
         UpdateKeyBooTalk();
         break;
     }
@@ -781,8 +837,8 @@ void daTrs_c::UpdateKeyBooRelocate() {
         this->mRelocateTimer = 28;
     if (this->mRelocateTimer != 0)
         return;
-    this->mState = 1;
-    this->mdCcAcPos_c.flags &= ~1u;
+    this->mState = KEY_BOO_STATE_CHASE;
+    this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
     this->mAttackTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16 & 0x3f) + 60;
     this->mNextRelocateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 150 + 300;
     this->mParticle1 = 0;
@@ -819,7 +875,7 @@ void daTrs_c::RelocateAwayFromPlayer() {
         npos.z =
             ((int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 0xa28) - 0x514)
             << 0xc;
-    } while (Vec3_HorzDist(&ppos, &npos) < 0x320000);
+    } while (Vec3_HorzDist(&ppos, &npos) < FX32_CONST(800));
 
     this->mPos.x = npos.x;
     this->mPos.y = npos.y;
@@ -876,12 +932,12 @@ void daTrs_c::UpdateKeyBooHit() {
                 look.z = mid.z;
                 look.x = mid.x - scaled;
 
-                if (look.x <= -0x76c000) {
+                if (look.x <= -FX32_CONST(1900)) {
                     ang = Vec3_HorzAngle(&v, &this->mPos);
                     sn = FX_CosIdx((unsigned short)ang >> 4);
-                    t = -0x76c000 - look.x;
+                    t = -FX32_CONST(1900) - look.x;
                     mid.z = mid.z + FX_MUL(t, sn);
-                    look.x = -0x76c000;
+                    look.x = -FX32_CONST(1900);
                 }
 
                 Camera_EaseOutToward(cam, &cam->pos, &look);
@@ -896,7 +952,7 @@ void daTrs_c::UpdateKeyBooHit() {
             return;
 
         this->mBooFlags.visible = 0;
-        this->mState = 8;
+        this->mState = KEY_BOO_STATE_TALK;
         Stop();
         this->mPrevAngle.x = 0;
         this->mPrevAngle.y = 0;
@@ -905,7 +961,7 @@ void daTrs_c::UpdateKeyBooHit() {
 
         {
             Vector3 pos = this->mPos;
-            pos.y += 0xc8000;
+            pos.y += FX32_CONST(200);
             if (this->mBooFlags.mirrored)
                 pos.x *= -1;
             Particle::System::NewSimple(kPtclBooDefeatA, pos.x, pos.y, pos.z);
@@ -918,8 +974,8 @@ void daTrs_c::UpdateKeyBooHit() {
         this->mClsnScale -= 0x255;
     if (UpdateDuringNonlethalHit(0x28) == 0)
         return;
-    this->mState = 6;
-    this->mdCcAcPos_c.flags |= 1;
+    this->mState = KEY_BOO_STATE_RELOCATE;
+    this->mdCcAcPos_c.flags |= DCC_DISABLED;
     this->mTargetOpacity = 0;
     Stop();
     this->mRelocateTimer = 120;
@@ -931,24 +987,24 @@ void daTrs_c::UpdateKeyBooTalk() {
     Vector3 v;
 
     switch (this->mSubState) {
-    case 0:
+    case TALK_STEP_START_TALK:
         this->mTalkPlayer = ClosestPlayer();
         if (!this->mTalkPlayer->StartTalk(*this, 1))
             return;
         this->mSubState++;
-        Sound::ChangeMusicVolume(0x14, 0x15666);
+        Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
         break;
-    case 1:
+    case TALK_STEP_SKIP_FRAME:
         this->mSubState++;
         break;
-    case 2:
-        if (this->mTalkPlayer->GetTalkState() != 0)
+    case TALK_STEP_MESSAGE:
+        if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         {
             int y = this->mPos.y;
             int x = this->mPos.x;
             int z = this->mPos.z;
-            int ny = y + 0xc8000;
+            int ny = y + FX32_CONST(200);
             int nx = -x;
             v.x = nx;
             v.y = ny;
@@ -963,10 +1019,10 @@ void daTrs_c::UpdateKeyBooTalk() {
             this->mSubState++;
         }
         break;
-    case 3:
-        if (this->mTalkPlayer->GetTalkState() != -1)
+    case TALK_STEP_WAIT_TALK_END:
+        if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
-        this->mState = 5;
+        this->mState = KEY_BOO_STATE_DEFEATED;
         Sound::StopLoadedMusic_Layer3();
         Sound::ChangeMusicVolume(0x7f, 0x7222);
         Sound_SetRange0();
@@ -987,27 +1043,27 @@ void daTrs_c::UpdateKeyBooIntro() {
 
     cam = gCamera;
     switch (this->mSubState) {
-    case 0:
+    case INTRO_STEP_WAIT_PLAYER_ENTER:
         this->mTalkPlayer = ClosestPlayer();
-        if (this->mTalkPlayer->mPos.x <= -0x2bc000) {
+        if (this->mTalkPlayer->mPos.x <= -FX32_CONST(700)) {
             return;
         }
         this->mSubState += 1;
         this->mStateTimer = 0;
         return;
-    case 1: {
+    case INTRO_STEP_WAIT: {
         if (this->mStateTimer < 150) {
             return;
         }
         this->mSubState++;
         return;
     }
-    case 2: {
+    case INTRO_STEP_START_TALK: {
         if (this->mTalkPlayer == 0) {
             return;
         }
         w = this->mTalkPlayer->mPos;
-        if (VEC_Mag(&w) >= 0x12c000) {
+        if (VEC_Mag(&w) >= FX32_CONST(300)) {
             return;
         }
         if (this->mTalkPlayer->StartTalk(*this, 1) == 0) {
@@ -1018,17 +1074,17 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mTalkCamPos.y = w.y;
         this->mTalkCamPos.z = w.z;
         this->mTalkCamPos.x -= 0x3c000 - (w.x / 8);
-        this->mTalkCamPos.y = 0x64000;
+        this->mTalkCamPos.y = FX32_CONST(100);
         this->mTalkCamPos.z -= 0x64000 - (w.x / 6);
         this->mTalkCamLook.x = w.x;
         this->mTalkCamLook.y = w.y;
         this->mTalkCamLook.z = w.z;
         this->mTalkCamLook.x = 0;
-        this->mTalkCamLook.y = 0x64000;
+        this->mTalkCamLook.y = FX32_CONST(100);
         this->mSubState++;
         return;
     }
-    case 3: {
+    case INTRO_STEP_CAMERA_TO_PLAYER: {
         s16 ang;
         int b;
         s16 *q;
@@ -1059,14 +1115,14 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         return;
     }
-    case 4:
+    case INTRO_STEP_REQUEST_MIRROR_FADE:
         if (this->mStateTimer < 30) {
             return;
         }
         daLuigi_c::RequestAppearFade();
         this->mSubState++;
         return;
-    case 5: {
+    case INTRO_STEP_WAIT_MIRROR_FADE: {
         int v0;
         if (gMirrorLuigiFade == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
             v0 = 1;
@@ -1080,21 +1136,21 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         w = this->mTalkPlayer->mPos;
         this->mTalkCamLook.z += 0x50000 - (w.x / 3);
-        this->mPos.x = w.x - 0xc8000;
-        this->mPos.z = (this->mTalkCamLook.z + 0x12c000) - ((w.x * 2) / 3);
-        this->mTalkCamPos.x = w.x - 0x82000;
-        this->mTalkCamPos.z = w.z - 0x32000;
+        this->mPos.x = w.x - FX32_CONST(200);
+        this->mPos.z = (this->mTalkCamLook.z + FX32_CONST(300)) - ((w.x * 2) / 3);
+        this->mTalkCamPos.x = w.x - FX32_CONST(130);
+        this->mTalkCamPos.z = w.z - FX32_CONST(50);
         this->mStateTimer = 0;
         this->mSubState++;
         return;
     }
-    case 6:
+    case INTRO_STEP_PAUSE:
         if (this->mStateTimer < 30) {
             return;
         }
         this->mSubState++;
         return;
-    case 7: {
+    case INTRO_STEP_CAMERA_TO_BOO: {
         int t0;
         t0 = Camera_EaseOutToward(cam, &cam->pos, &this->mTalkCamPos);
         if ((t0 & Camera_EaseOutToward(cam, &cam->lookAt, &this->mTalkCamLook)) == 0) {
@@ -1110,7 +1166,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         Sound_PlayBank3_2D(NCS_SE_SCT_KTL_APPEAR);
         return;
     }
-    case 8:
+    case INTRO_STEP_FADE_IN:
         /* invert so ELSE (=0xff) is predicated and THEN (RMW) is branched (codegen 6c) */
         if (this->mOpacity + 5 < 0xff) {
             this->mOpacity += 5;
@@ -1122,7 +1178,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         w.z = this->mPos.z;
         neg = -1;
         w.x = w.x * neg;
-        w.y = w.y + 0xc8000;
+        w.y = w.y + FX32_CONST(200);
         (this->mTalkPlayer)->SetTalkLookTarget(&w);
         if (this->mOpacity == 0xff) {
             this->mSubState += 1;
@@ -1130,7 +1186,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         this->mAngle.y = this->mPrevAngle.y;
         return;
-    case 9: {
+    case INTRO_STEP_MESSAGE: {
         int tk = this->mTalkPlayer->GetTalkState();
         s16 msg;
         if (tk != 0) {
@@ -1140,7 +1196,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         {
             int x = 0 - this->mPos.x;
             int z = this->mPos.z;
-            int y = this->mPos.y + 0xc8000;
+            int y = this->mPos.y + FX32_CONST(200);
             int fl = gSaveBlock.file.flags1 & 0x10;
             w.x = x;
             w.y = y;
@@ -1157,14 +1213,14 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mSubState++;
         return;
     }
-    case 10: {
+    case INTRO_STEP_WAIT_TALK_END: {
         int tk = this->mTalkPlayer->GetTalkState();
         u32 rr;
         if (tk != -1) {
             return;
         }
-        this->mState = 1;
-        this->mdCcAcPos_c.flags &= ~1;
+        this->mState = KEY_BOO_STATE_CHASE;
+        this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
         this->mAttackTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 0x3f) + 180;
         cam->mFlags &= ~8;
         rr = RandomIntInternal(&gActorRng.value);
@@ -1187,7 +1243,7 @@ void daTrs_c::UpdateKeyBooAttack() {
         if (VanishOrAppear()) {
             if (this->mAnmModel.file == (BCA_File *)gBossTeresaFireStAnimationFile.filePtr) {
                 PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_TAME, &this->mCamSpacePos);
-                this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireAnimationFile.filePtr, 0x40000000, 0x1000,
+                this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                         0);
             } else if (this->mAttackRepeats != 0) {
                 this->mAttackRepeats -= 1;
@@ -1195,19 +1251,19 @@ void daTrs_c::UpdateKeyBooAttack() {
                 PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_TAME, &this->mCamSpacePos);
             } else {
                 int rnd;
-                this->mState = 1;
-                this->mdCcAcPos_c.flags &= ~1;
+                this->mState = KEY_BOO_STATE_CHASE;
+                this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
                 rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x3f;
                 this->mAttackTimer = rnd + 180;
-                this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
+                this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             }
         } else {
             int rnd;
-            this->mState = 1;
-            this->mdCcAcPos_c.flags &= ~1;
+            this->mState = KEY_BOO_STATE_CHASE;
+            this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
             rnd = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x3f;
             this->mAttackTimer = rnd + 180;
-            this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
+            this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         }
     } else {
         if (this->mAnmModel.file == (BCA_File *)gBossTeresaFireAnimationFile.filePtr &&
@@ -1224,18 +1280,18 @@ void daTrs_c::UpdateKeyBooAttack() {
                 ((daFPknBall_c *)fb)->mMirrored = 1;
             else
                 ((daFPknBall_c *)fb)->mMirrored = 0;
-            ((daFPknBall_c *)fb)->mMaxDistance = 0x3e8000;
+            ((daFPknBall_c *)fb)->mMaxDistance = FX32_CONST(1000);
             PlayBank3SoundAtPosition(NCS_SE_SCT_LPK_FIRE, &this->mCamSpacePos);
         }
     }
 
     if (status == -1) {
-        this->mState = 2;
+        this->mState = KEY_BOO_STATE_BOUNCED_ON;
         return;
     }
     if (status != 1)
         return;
-    this->mState = 3;
+    this->mState = KEY_BOO_STATE_HIT;
     PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_DAMAGE, &this->mCamSpacePos);
 }
 
@@ -1262,11 +1318,11 @@ void daTrs_c::UpdateKeyBooChase() {
     ChaseMario(-100, a, b);
     r = GetAttackStatus();
     if (r == -1) {
-        this->mState = 2;
+        this->mState = KEY_BOO_STATE_BOUNCED_ON;
         return;
     }
     if (r == 1) {
-        this->mState = 3;
+        this->mState = KEY_BOO_STATE_HIT;
         if (this->mHitPoints == 1)
             PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_DOWN, &this->mCamSpacePos);
         else
@@ -1274,8 +1330,8 @@ void daTrs_c::UpdateKeyBooChase() {
         return;
     }
     if (this->mNextRelocateTimer == 0) {
-        this->mState = 6;
-        this->mdCcAcPos_c.flags |= 1;
+        this->mState = KEY_BOO_STATE_RELOCATE;
+        this->mdCcAcPos_c.flags |= DCC_DISABLED;
         this->mTargetOpacity = 0;
         this->mHorzSpeed = 0;
         Stop();
@@ -1285,11 +1341,11 @@ void daTrs_c::UpdateKeyBooChase() {
     }
     if (this->mAttackTimer != 0)
         return;
-    this->mState = 4;
+    this->mState = KEY_BOO_STATE_ATTACK;
     this->mSpeed.y = 0;
     this->mVertAccel = 0;
     PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_BODYATTACK, &this->mCamSpacePos);
-    this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     {
         unsigned int rnd = RandomIntInternal(&gActorRng.value);
         this->mAttackRepeats = (u8)((rnd >> 0x10) % 3);
@@ -1301,7 +1357,7 @@ void daTrs_c::UpdateKeyBooInit() {
 
     s32 scale;
 
-    this->mState = 7;
+    this->mState = KEY_BOO_STATE_INTRO;
     this->mOpacity = 0;
     this->mTargetOpacity = this->mOpacity;
     this->mClsnScale = 0x1000;
@@ -1314,13 +1370,13 @@ void daTrs_c::UpdateKeyBooInit() {
     this->mdCcAcPos_c.radius = this->mClsnRadius * this->mClsnScale;
     this->mdCcAcPos_c.height = this->mClsnHeight * this->mClsnScale;
     this->mBooFlags.visible = 1;
-    this->mdCcAcPos_c.flags |= 1;
+    this->mdCcAcPos_c.flags |= DCC_DISABLED;
     this->mBooFlags.mirrored = 1;
     this->mPos.x = -this->mHomePos.x;
     this->mAngle.y += 0x8000;
     this->mPrevAngle.y += 0x8000;
     this->mSubState = 0;
-    this->mFlags &= ~2;
+    this->mFlags &= ~MFLAG_CLIP_RENDER;
 }
 
 
@@ -1330,10 +1386,10 @@ void daTrs_c::UpdateBigBoo() {
     if (this->mSoundCount != 0) {
         if (this->mVariant == 0xd) {
             if (this->mSoundCount < 0x4b) {
-                Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, 1);
+                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), 1);
                 this->mSoundCount += 1;
             } else {
-                int r = Sound::PlaySub(0x20, this->mSavedMusicVolume >> 0xc, 0, 0x7f000, 1);
+                int r = Sound::PlaySub(NCS_BGM_NAZO, this->mSavedMusicVolume >> 0xc, 0, FX32_CONST(127), 1);
                 if (r != 0)
                     this->mSoundCount = 0;
             }
@@ -1345,22 +1401,22 @@ void daTrs_c::UpdateBigBoo() {
     }
 
     switch (this->mState) {
-    case 0:
+    case BIG_BOO_STATE_INACTIVE:
         UpdateBigBooInactive();
         break;
-    case 1:
+    case BIG_BOO_STATE_CHASE:
         UpdateBigBooChase();
         break;
-    case 2:
+    case BIG_BOO_STATE_BOUNCED_ON:
         UpdateBigBooBouncedOn();
         break;
-    case 3:
+    case BIG_BOO_STATE_HIT:
         UpdateBigBooHit();
         break;
-    case 4:
+    case BIG_BOO_STATE_DEFEATED:
         UpdateBigBooDefeated();
         break;
-    case 5:
+    case BIG_BOO_STATE_APPROACH:
         UpdateBigBooApproach();
         break;
     }
@@ -1369,19 +1425,19 @@ void daTrs_c::UpdateBigBoo() {
 }
 
 void daTrs_c::UpdateBigBooApproach() {
-    mHorzSpeed = 0x5000;
+    mHorzSpeed = FX32_CONST(5);
     int r = GetAttackStatus();
     if (r == -1) {
-        mState = 2;
+        mState = BIG_BOO_STATE_BOUNCED_ON;
         return;
     }
     if (r == 1) {
-        mState = 3;
+        mState = BIG_BOO_STATE_HIT;
         PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
         return;
     }
     if (mStateTimer > 100)
-        mState = 1;
+        mState = BIG_BOO_STATE_CHASE;
 }
 
 void daTrs_c::UpdateBigBooDefeated() {
@@ -1403,7 +1459,7 @@ void daTrs_c::UpdateBigBooDefeated() {
             this->mPos.z = this->mHomePos.z;
         }
     } else if (this->mDeathMode == 0) {
-        if (this->mStateTimer > 60 && this->mDistToPlayer < 0x258000) {
+        if (this->mStateTimer > 60 && this->mDistToPlayer < FX32_CONST(600)) {
             dActor_c *trap = 0;
             for (;;) {
                 trap = dActor_c::FindWithActorID(TRS_ID_KAIDAN, trap);
@@ -1433,9 +1489,9 @@ void daTrs_c::UpdateBigBooHit() {
     if (this->mHitPoints == 0) {
         if (UpdateDuringDeath() == 0)
             return;
-        this->mdCcAcPos_c.flags |= 1;
+        this->mdCcAcPos_c.flags |= DCC_DISABLED;
         this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
-        this->mState = 4;
+        this->mState = BIG_BOO_STATE_DEFEATED;
         this->mPrevAngle.x = 0;
         this->mPrevAngle.y = 0;
         this->mPrevAngle.z = 0;
@@ -1446,7 +1502,7 @@ void daTrs_c::UpdateBigBooHit() {
         this->mClsnScale -= 0x255;
     }
     if (UpdateDuringNonlethalHit(0x28) != 0) {
-        this->mState = 1;
+        this->mState = BIG_BOO_STATE_CHASE;
     }
 }
 
@@ -1457,7 +1513,7 @@ void daTrs_c::SpawnKey() {
     int y = this->mPos.y;
     v.y = y;
     v.z = this->mPos.z;
-    v.y = y + 0x64000;
+    v.y = y + FX32_CONST(100);
     int s = this->mPos.x;
     if (s < 0)
         s = -s;
@@ -1494,7 +1550,7 @@ void daTrs_c::AwardStar() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    this->mPos.y = this->mPos.y + 0x64000;
+    this->mPos.y = this->mPos.y + FX32_CONST(100);
     if (this->mSpawnedActorID == 0) {
         return;
     }
@@ -1515,7 +1571,7 @@ void daTrsIcon_c::SpawnTrackedStar(const Vector3 &pos) {
 void daTrs_c::UpdateBigBooBouncedOn() {
 
     if (UpdateAfterBouncedOn(0x14))
-        this->mState = 1;
+        this->mState = BIG_BOO_STATE_CHASE;
 }
 
 void daTrs_c::UpdateBigBooChase() {
@@ -1545,21 +1601,21 @@ void daTrs_c::UpdateBigBooChase() {
     r5v = GetAttackStatus();
     if (this->mVariant == 0xd) {
         if (IsTrapOccupied() == 0) {
-            this->mState = 0;
+            this->mState = BIG_BOO_STATE_INACTIVE;
         }
     } else {
         if (ShouldBeStopped() != 0) {
-            this->mState = 0;
+            this->mState = BIG_BOO_STATE_INACTIVE;
         }
     }
     if (r5v == -1) {
-        this->mState = 2;
+        this->mState = BIG_BOO_STATE_BOUNCED_ON;
         return;
     }
     if (r5v != 1) {
         return;
     }
-    this->mState = 3;
+    this->mState = BIG_BOO_STATE_HIT;
     PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &this->mCamSpacePos);
 }
 
@@ -1596,13 +1652,13 @@ void daTrs_c::UpdateBigBooInactive() {
             this->mSavedMusicVolume = gMusicVolume;
 
             if (!this->mBooFlags.soundStarted) {
-                Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, 1);
+                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, FX32_CONST(107), 1);
                 this->mSoundCount = 1;
                 this->mBooFlags.soundStarted = 1;
             }
 
             this->mHorzSpeed = 0x800;
-            this->mState = 5;
+            this->mState = BIG_BOO_STATE_APPROACH;
             r = (char *)dActor_c::FindWithActorID(TRS_ID_MERRYGOROUND, 0);
 
             if (r != 0)
@@ -1610,7 +1666,7 @@ void daTrs_c::UpdateBigBooInactive() {
         } else {
             if (this->mVariant == 0xe)
                 SpawnStarMarker();
-            this->mState = 1;
+            this->mState = BIG_BOO_STATE_CHASE;
         }
 
         this->mTargetOpacity = 0xff;
@@ -1618,10 +1674,10 @@ void daTrs_c::UpdateBigBooInactive() {
             this->mClsnRadius * this->mClsnScale;
         this->mdCcAcPos_c.height =
             this->mClsnHeight * this->mClsnScale;
-        this->mdCcAcPos_c.flags &= ~1;
+        this->mdCcAcPos_c.flags &= ~DCC_DISABLED;
     } else {
         this->mBooFlags.visible = 0;
-        this->mdCcAcPos_c.flags |= 1;
+        this->mdCcAcPos_c.flags |= DCC_DISABLED;
         Stop();
     }
 }
@@ -1631,19 +1687,19 @@ void daTrs_c::UpdateBigBooInactive() {
 void daTrs_c::UpdateLeashedBoo() {
 
     switch(this->mState){
-    case 0:
+    case BOO_STATE_INACTIVE:
         UpdateLeashedInactive();
         break;
-    case 1:
+    case BOO_STATE_CHASE:
         UpdateLeashedChase();
         break;
-    case 2:
+    case BOO_STATE_BOUNCED_ON:
         UpdateBouncedOn();
         break;
-    case 3:
+    case BOO_STATE_DYING:
         UpdateDying();
         break;
-    case 4:
+    case BOO_STATE_NONLETHAL_HIT:
         UpdateNonlethalHit();
         break;
     }
@@ -1655,25 +1711,25 @@ void daTrs_c::UpdateLeashedBoo() {
 void daTrs_c::UpdateBoo() {
 
     switch (this->mState) {
-    case 0:
+    case BOO_STATE_INACTIVE:
         UpdateInactive();
         break;
-    case 1:
+    case BOO_STATE_CHASE:
         UpdateChase();
         break;
-    case 2:
+    case BOO_STATE_BOUNCED_ON:
         UpdateBouncedOn();
         break;
-    case 3:
+    case BOO_STATE_DYING:
         UpdateDying();
         break;
-    case 4:
+    case BOO_STATE_NONLETHAL_HIT:
         UpdateNonlethalHit();
         break;
-    case 5:
+    case BOO_STATE_DEFEATED:
         UpdateDefeated();
         break;
-    case 6:
+    case BOO_STATE_EMERGE:
         UpdateEmerge();
         break;
     }
@@ -1848,10 +1904,10 @@ void daTrs_c::UpdateDying() {
         if (r == 0) return;
         r->mTrsFlags &= ~TRS_FLAG_CARRYING;
     } else {
-        this->mState = 5;
+        this->mState = BOO_STATE_DEFEATED;
         this->mSubState = 0;
         {
-            this->mdCcAcPos_c.flags |= 1;
+            this->mdCcAcPos_c.flags |= DCC_DISABLED;
         }
         this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
     }
@@ -1860,7 +1916,7 @@ void daTrs_c::UpdateDying() {
 void daTrs_c::UpdateBouncedOn() {
 
     if (UpdateAfterBouncedOn(0x14))
-        this->mState = 1;
+        this->mState = BOO_STATE_CHASE;
 }
 
 /* Variant 8's state 1: UpdateChase, moving by ChaseMarioOnLeash. */
@@ -1904,14 +1960,14 @@ void daTrs_c::UpdateChase() {
 void daTrs_c::UpdateNonlethalHit() {
 
     if (UpdateDuringNonlethalHit(0x28))
-        this->mState = 1;
+        this->mState = BOO_STATE_CHASE;
 }
 
 void daTrs_c::UpdateEmerge() {
 
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mStateTimer >= 30) {
-        this->mState = 1;
+        this->mState = BOO_STATE_CHASE;
     } else {
         this->mSpeed.y = 0;
         this->mHorzSpeed = 0x7ccc;
@@ -1928,19 +1984,19 @@ void daTrs_c::UpdateCarriedItemPos() {
     this->mCarriedPos = this->mPos;
 
     if (this->mCarriedID == TRS_ID_T_BASKET) {
-        this->mCarriedPos.y += 0x3c000;
+        this->mCarriedPos.y += FX32_CONST(60);
         return;
     }
-    this->mCarriedPos.y += 0xa000;
+    this->mCarriedPos.y += FX32_CONST(10);
 }
 
 void daTrs_c::HandleAttackStatus() {
 
     int r4 = GetAttackStatus();
     if (ShouldBeStopped() != 0)
-        this->mState = 0;
+        this->mState = BOO_STATE_INACTIVE;
     if (r4 == -1) {
-        this->mState = 2;
+        this->mState = BOO_STATE_BOUNCED_ON;
         return;
     }
     if (r4 != 1) return;
@@ -1951,19 +2007,19 @@ void daTrs_c::HandleAttackStatus() {
 void daTrs_c::UpdateLeashedInactive() {
 
     Stop();
-    this->mState = 1;
+    this->mState = BOO_STATE_CHASE;
     this->mClsnScale = 0x1000;
     this->mTargetOpacity = 0xff;
 }
 
 void daTrs_c::UpdateInactive() {
 
-    if (this->mDeathMode == 2) this->unk_5a8 = 0xa;
+    if (this->mDeathMode == 2) this->mUnusedDeathWord = 0xa;
     Stop();
     FindParentBigBoo();
     if (ShouldBeActive() != 0) {
-        if (this->mDeathMode != 2) this->mState = 6;
-        else this->mState = 1;
+        if (this->mDeathMode != 2) this->mState = BOO_STATE_EMERGE;
+        else this->mState = BOO_STATE_CHASE;
     }
     this->mClsnScale = 0x1000;
     this->mTargetOpacity = 0xff;
@@ -2023,7 +2079,7 @@ void daTrs_c::ChaseMarioOnLeash(int unused, s16 a2, int a3) {
 
         ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, a2);
         this->mSpeed.y = 0;
-        SetVelFromPlayerVel(0xa000 - this->mSpeedJitter, a3);
+        SetVelFromPlayerVel(FX32_CONST(10) - this->mSpeedJitter, a3);
 
         if (this->mHorzSpeed != 0) {
             Oscillate(0);
@@ -2080,13 +2136,13 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
                 int myY = this->mPos.y;
                 int otherY = p->mPos.y;
                 int dy = myY - otherY;
-                if ((a1 << 0xc) < dy && dy < 0x1f4000 && (this->mHomePos.y - myY) < 0xfa000) {
+                if ((a1 << 0xc) < dy && dy < FX32_CONST(500) && (this->mHomePos.y - myY) < 0xfa000) {
                     this->mSpeed.y = this->DeadbandStep(myY, otherY, 0xa000, 0x2000);
                 }
             }
         }
 
-        SetVelFromPlayerVel(0xa000 - this->mSpeedJitter, a3);
+        SetVelFromPlayerVel(FX32_CONST(10) - this->mSpeedJitter, a3);
         if (this->mHorzSpeed != 0) {
             Oscillate(0);
             return;
@@ -2140,7 +2196,7 @@ int daTrs_c::GetAttackStatus() {
         if (this->mdCcAcPos_c.hitFlags & 0x207e0) {
             void *found;
 
-            this->mdCcAcPos_c.flags |= 1;
+            this->mdCcAcPos_c.flags |= DCC_DISABLED;
             found = (void *)dActor_c::FindWithID(this->mdCcAcPos_c.otherOwner);
             if (found) {
                 this->mTalkPlayer = (daPly_c *)found;
@@ -2158,20 +2214,20 @@ int daTrs_c::GetAttackStatus() {
 
         actor = dActor_c::FindWithID(id);
         if (actor != 0) {
-            if (this->mdCcAcPos_c.hitFlags & 0x400000) {
+            if (this->mdCcAcPos_c.hitFlags & DCC_PLAYER) {
                 player = static_cast<daPly_c *>(actor);
                 if (player->mIsVanish != 0)
                     return 0;
 
                 if (player->mIsMetal != 0) {
-                    this->mdCcAcPos_c.flags |= 1;
+                    this->mdCcAcPos_c.flags |= DCC_DISABLED;
                     this->mTalkPlayer =
                         (daPly_c *)dActor_c::FindWithID(this->mdCcAcPos_c.otherOwner);
                     return 1;
                 }
 
                 if (this->JumpedOnByPlayer(this->mdCcAcPos_c, *player) != 0) {
-                    player->Bounce(0x28000);
+                    player->Bounce(FX32_CONST(40));
                     PlayBank3SoundAt(NCS_SE_SCT_TEL_CRASH, &this->mCamSpacePos);
                     return -1;
                 }
@@ -2179,24 +2235,24 @@ int daTrs_c::GetAttackStatus() {
                 {
                     if (IsActorID(this, TRS_ID_BOSS_TERESA)) {
                         if (player->mIsAirborne != 0) {
-                            player->Bounce(0x28000);
+                            player->Bounce(FX32_CONST(40));
                             PlayBank3SoundAt(NCS_SE_SCT_TEL_CRASH, &this->mCamSpacePos);
                             return -1;
                         }
 
                         v1 = this->mPos;
-                        player->Hurt(v1, this->mHurtDamage, 0xc000, 1, 0, 1);
+                        player->Hurt(v1, this->mHurtDamage, FX32_CONST(12), 1, 0, 1);
                         PlayBank3SoundAt(NCS_SE_SCT_TEL_CRASH, &this->mCamSpacePos);
                         return -1;
                     }
                 }
 
-                if ((this->mdCcAcPos_c.hitFlags & 0x10) != 0 &&
+                if ((this->mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) != 0 &&
                     (this->mVariant < 2 || this->mVariant >= 6 || this->mVariant <= 9)) {
                     daPly_c *found2;
                     Vector3_16 spin;
 
-                    this->mdCcAcPos_c.flags |= 1;
+                    this->mdCcAcPos_c.flags |= DCC_DISABLED;
                     found2 = (daPly_c *)dActor_c::FindWithID(this->mdCcAcPos_c.otherOwner);
                     if (found2) {
                         this->mTalkPlayer =
@@ -2212,7 +2268,7 @@ int daTrs_c::GetAttackStatus() {
                     }
                 } else {
                     v2 = this->mPos;
-                    player->Hurt(v2, this->mHurtDamage, 0xc000, 1, 0, 1);
+                    player->Hurt(v2, this->mHurtDamage, FX32_CONST(12), 1, 0, 1);
                     PlayBank3SoundAt(NCS_SE_SCT_TEL_CRASH, &this->mCamSpacePos);
                     return -1;
                 }
@@ -2227,7 +2283,7 @@ int daTrs_c::UpdateDuringDeath() {
     Vector3 v, w;
 
     if (this->mStateTimer == 0) {
-        this->mHorzSpeed = 0x28000;
+        this->mHorzSpeed = FX32_CONST(40);
         this->mPrevAngle.y = this->mClosestPlayer->mAngle.y;
         this->mChildDeaths = 1;
         this->mBooFlags.followHeading = 0;
@@ -2265,7 +2321,7 @@ int daTrs_c::UpdateDuringDeath() {
         }
     }
 
-    this->mSpeed.y = 0x5000;
+    this->mSpeed.y = FX32_CONST(5);
     this->mAngle.z += 0x800;
     this->mAngle.y += 0x800;
     return 0;
@@ -2283,9 +2339,9 @@ int daTrs_c::UpdateDuringNonlethalHit(int speed) {
     } else if (t < 0x30) {
         ShakeAfterHit();
     } else {
-        mdCcAcPos_c.flags &= ~1;
+        mdCcAcPos_c.flags &= ~DCC_DISABLED;
         ResetAfterHit();
-        mState = 1;
+        mState = BOO_STATE_CHASE;
         return 1;
     }
     return 0;
@@ -2301,9 +2357,9 @@ int daTrs_c::UpdateAfterBouncedOn(int arg) {
     if (t < 0x20) {
         MoveDuringHit(0, ((arg * sBooHitRotations.angles[t]) << 12) / 5000);
     } else {
-        mdCcAcPos_c.flags &= ~1;
+        mdCcAcPos_c.flags &= ~DCC_DISABLED;
         ResetAfterHit();
-        mState = 1;
+        mState = BOO_STATE_CHASE;
         return 1;
     }
     return 0;
@@ -2333,7 +2389,7 @@ void daTrs_c::MoveDuringHit(int cond, int val) {
 }
 
 void daTrs_c::SetMoveYawForDuringHit(int cond) {
-    mdCcAcPos_c.flags |= 1;
+    mdCcAcPos_c.flags |= DCC_DISABLED;
     mBooFlags.followHeading = 0;
     mPreKnockbackAngleY = mPrevAngle.y;
     if (cond != 0) {
@@ -2432,9 +2488,9 @@ void daTrs_c::SpawnCourtyardBooTriplet() {
     int i;
 
     static Vector3 sCourtyardBooTripletPositions[3] = {
-        Vector3(0, 0x32000, 0),
-        Vector3(0xd2000, 0x6e000, 0xd2000),
-        Vector3(-0xd2000, 0x46000, -0xd2000),
+        Vector3(0, FX32_CONST(50), 0),
+        Vector3(FX32_CONST(210), FX32_CONST(110), FX32_CONST(210)),
+        Vector3(-FX32_CONST(210), FX32_CONST(70), -FX32_CONST(210)),
     };
 
     if (NumStars() < 15) {
@@ -2455,7 +2511,7 @@ void daTrs_c::SpawnCourtyardBooTriplet() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daTrs_c::ShouldBeActive() {
@@ -2572,7 +2628,7 @@ int daTrs_c::Render()
             mAnmModel.HideMaterial(0, 2);
     }
 
-    if (mDeathState != 8 &&
+    if (mDeathState != ENEMY_DEATH_INVINCIBLE_CHAR &&
         (mState == 3 ||
          mState == 3 ||
          mState == 3 ||
@@ -2652,7 +2708,7 @@ int daTrs_c::Behavior()
             } else {
                 mState = 5;
                 mSubState = 0;
-                this->mdCcAcPos_c.flags = this->mdCcAcPos_c.flags | 1;
+                this->mdCcAcPos_c.flags = this->mdCcAcPos_c.flags | DCC_DISABLED;
                 this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
             }
         }
@@ -2694,7 +2750,7 @@ int daTrs_c::Behavior()
             if (GetCapEatenOffIt(ve) != 0)
                 return 1;
         }
-        mVertAccel = -0x2000;
+        mVertAccel = -FX32_CONST(2);
         UpdateCarriedItemPos();
         if (mEatenByYoshi != 0 && mSpitOutTimer == 0) {
             mEatenByYoshi = 0;
@@ -2714,7 +2770,7 @@ int daTrs_c::Behavior()
                     }
                     break;
                 case 1:
-                    if (pl->GetTalkState() == -1) {
+                    if (pl->GetTalkState() == PLAYER_TALK_NONE) {
                         pl->DropActor();
                         bp = &this->mTalkStep;
                         *bp = (*bp) + 1;
@@ -2741,7 +2797,7 @@ int daTrs_c::Behavior()
             mDistToPlayer = Vec3_HorzDist(&mPos, &pv);
         } else {
             this->mAngleToPlayer = mAngle.y;
-            mDistToPlayer = 0x2710000;
+            mDistToPlayer = FX32_CONST(10000);
         }
     }
     mPrevState = mState;
@@ -2794,19 +2850,19 @@ int daTrs_c::Behavior()
     if (mVariant != 3) {
         UpdatePos(&mdCcAcPos_c);
         UpdateCarriedItemPos();
-        if ((mBooFlags.limitZ != 0) && (mPos.z < -0x12c000))
-            mPos.z = -0x12c000;
+        if ((mBooFlags.limitZ != 0) && (mPos.z < -FX32_CONST(300)))
+            mPos.z = -FX32_CONST(300);
         dBgCh_Gnd rc1;
         y = mPos.y;
         z = mPos.z;
-        w = y + 0x32000;
+        w = y + FX32_CONST(50);
         x = mPos.x;
         v1.x = x;
         v1.y = w;
         v1.z = z;
         rc1.SetObjAndPos(v1, this);
         if (rc1.DetectClsn() != 0) {
-            s32 ground = rc1.clsnY + 0x2000;
+            s32 ground = rc1.clsnY + FX32_CONST(2);
             if (mPos.y < ground)
                 mPos.y = ground;
         }
@@ -2814,7 +2870,7 @@ int daTrs_c::Behavior()
             dBgCh_Gnd rc2;
             y = mPos.y;
             z = mPos.z;
-            w = y + 0x32000;
+            w = y + FX32_CONST(50);
             x = mPos.x;
             v2.x = x;
             v2.y = w;
@@ -2822,13 +2878,13 @@ int daTrs_c::Behavior()
             rc2.SetObjAndPos(v2, this);
             d1 = (actorID == TRS_ID_TERESA);
             if (d1 != 0 && mVariant < 8 && mBooFlags.groundSeen != 0) {
-                if ((rc2.DetectClsn() == 0) || ((mPos.y - rc2.clsnY) > 0x12c000)) {
+                if ((rc2.DetectClsn() == 0) || ((mPos.y - rc2.clsnY) > FX32_CONST(300))) {
                     mPos = mLastGroundPos;
                 } else {
                     mLastGroundPos = mPos;
                 }
             } else {
-                if ((rc2.DetectClsn() != 0) && ((mPos.y - rc2.clsnY) < 0x12c000)) {
+                if ((rc2.DetectClsn() != 0) && ((mPos.y - rc2.clsnY) < FX32_CONST(300))) {
                     mTrsFlags |= TRS_FLAG_GROUND_SEEN;
                     mLastGroundPos = mPos;
                 }
@@ -2867,7 +2923,7 @@ int daTBasket_c::Behavior()
             if (id != 0) {
                 dActor_c *touched = dActor_c::FindWithID(id);
                 if (touched != 0) {
-                    if ((mdCcAc_c.hitFlags & 0x400000) != 0)
+                    if ((mdCcAc_c.hitFlags & DCC_PLAYER) != 0)
                         ((daPly_c *)touched)->JumpIntoBooCage(mPos);
                 }
             }
@@ -2879,7 +2935,7 @@ int daTBasket_c::Behavior()
         int y = mPos.y;
         int x = mPos.x;
         unsigned int pid = mParticleID;
-        mParticleID = Particle::System::New(pid, kPtclBooCageFall, x, y + 0x64000, z, 0, 0);
+        mParticleID = Particle::System::New(pid, kPtclBooCageFall, x, y + FX32_CONST(100), z, 0, 0);
     }
 
     UpdatePos(0);
@@ -2924,7 +2980,7 @@ int daTrs_c::InitResources()
         }
         dExtFrameCtrl_c::LoadFile(gBossTeresaWaitAnimationFile);
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gBossTeresaModelFile), 1, 1);
-        mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mHitPoints = 3;
         mClsnRadius = 0xc8;
         mClsnHeight = 0x104;
@@ -2933,17 +2989,17 @@ int daTrs_c::InitResources()
         mClsnOff.x = 0;
         mClsnOff.y = 0;
         mClsnOff.z = zBias;
-        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, 0x200000, 0x207e0);
+        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, 0x207e0);
         if (mVariant != 0xf) {
-            mWithMeshClsn.Init(this, 0xdc000, 0xdc000, 0, 0);
+            mWithMeshClsn.Init(this, FX32_CONST(220), FX32_CONST(220), 0, 0);
         } else {
-            mWithMeshClsn.Init(this, 0xc8000, 0xb4000, 0, 0);
+            mWithMeshClsn.Init(this, FX32_CONST(200), FX32_CONST(180), 0, 0);
         }
     } else {
         mVariant = param1 & 0xf;
         dExtFrameCtrl_c::LoadFile(gTeresaWaitAnimationFile);
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, 0x16);
-        mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mHitPoints = 1;
         if (mVariant == 5) {
             mClsnZBias = -0x24000;
@@ -2962,11 +3018,11 @@ int daTrs_c::InitResources()
             mClsnRadius = 0x4a;
             mClsnHeight = 0x64;
         }
-        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, 0x200000, 0x207e0);
-        if (gCurrentSublevel == SUBLEVEL_TERESA_HOUSE && mPos.x == 0xbb8000 && mAreaId == 2) {
+        mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, 0x207e0);
+        if (gCurrentSublevel == SUBLEVEL_TERESA_HOUSE && mPos.x == FX32_CONST(3000) && mAreaId == 2) {
             mBooFlags.limitZ = 1;
         }
-        mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+        mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     }
 
     mCarriedID = TRS_ID_END_OF;
@@ -2975,7 +3031,7 @@ int daTrs_c::InitResources()
         mCarriedID = TRS_ID_T_BASKET;
         dExtSimpleModel_c::LoadFile(gTBasketModelFile);
     } else if (mVariant == 0 || mVariant == 1 || mVariant == 2 || mVariant == 6 || (unsigned)(unsigned char)(mVariant + 0xf8) <= 3) {
-        mdCcAcPos_c.vulnFlags |= 0x8000;
+        mdCcAcPos_c.vulnFlags |= DCC_YOSHI_TONGUE;
         mBooFlags.carrying = 1;
         if (mVariant == 6) {
             mCarriedID = TRS_ID_COIN;
@@ -2989,7 +3045,7 @@ int daTrs_c::InitResources()
 
     mCapId = 6;
     mCapPos.x = 0;
-    mCapPos.y = 0x60000;
+    mCapPos.y = FX32_CONST(96);
     mCapPos.z = 0;
     cond = 0;
     if (actorID == TRS_ID_TERESA) cond = 1;
@@ -3030,9 +3086,9 @@ int daTrs_c::InitResources()
     mHomeAngleY = mAngle.y;
     mHomeAngleZ = mAngle.z;
     mStateTimer = 0;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mOpacity = 0xff;
     mWithMeshClsn.StartIgnoringVanishSurfaces();
     mState = 0;
@@ -3047,19 +3103,19 @@ int daTrs_c::InitResources()
     mWobblePhase = 0;
     mDeathMode = sDeathModeByVariant[mVariant];
     mHurtDamage = sHurtDamageByVariant[mVariant];
-    unk_5a8 = 0;
+    mUnusedDeathWord = 0;
     mBooFlags.visible = 1;
     mBooDefeatCount = 0;
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
     mAreaIdx = mAreaId;
     mSoundCount = 0;
     mRelocateTimer = 0;
     mNextRelocateTimer = 0;
     mLeashDist = ((param1 >> 8) & 0xff) * 0x64000;
-    unk_5d3 = 0;
-    mCarriedScale.x = 0xc00;
-    mCarriedScale.y = 0xc00;
-    mCarriedScale.z = 0xc00;
+    mUnusedFlag = 0;
+    mCarriedScale.x = FX32_CONST(0.75);
+    mCarriedScale.y = FX32_CONST(0.75);
+    mCarriedScale.z = FX32_CONST(0.75);
 
     if (mVariant == 5) {
         if ((unsigned)NumStars() < 0xf) {
@@ -3090,18 +3146,18 @@ int daTrs_c::InitResources()
         if (mVariant == 0xb) {
             mAreaId = -1;
             pp = ClosestPlayer();
-            if (pp != 0 && pp->mPos.z > -0x514000) {
+            if (pp != 0 && pp->mPos.z > -FX32_CONST(1300)) {
                 mBooFlags.canAppear = 1;
             }
         }
     } else {
         if ((unsigned)mVariant < 0xc) {
-            mdCcAcPos_c.flags |= 1;
+            mdCcAcPos_c.flags |= DCC_DISABLED;
         }
         if (mVariant == 4) {
             mAreaId = -1;
             pp = ClosestPlayer();
-            if (pp != 0 && pp->mPos.z > -0x514000) {
+            if (pp != 0 && pp->mPos.z > -FX32_CONST(1300)) {
                 mBooFlags.canAppear = 1;
             }
         } else if (mVariant == 7) {
@@ -3136,10 +3192,10 @@ int daTBasket_c::InitResources()
         return 0;
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mVertAccel = -0x4000;
-    mTerminalVelocity = -0x46000;
-    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x200004, 0);
-    mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
+    mVertAccel = -FX32_CONST(4);
+    mTerminalVelocity = -FX32_CONST(70);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     mParticleID = 0;
     mSoundTimer = 0;

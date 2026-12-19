@@ -146,16 +146,16 @@ int daKpaFire_c::InitResources()
     if (this->mShadowModel.InitCylinder() == 0)
         return 0;
 
-    this->mdCcAc_c.Init(this, 0x28000, 0x50000, 0x200002,
+    this->mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY,
                         0); /* radius 40, height 80 units; flags 0x200002, vulnFlags 0 */
     this->mWithMeshClsn.Init(
-        this, 0x32000, 0x32000, 0,
+        this, FX32_CONST(50), FX32_CONST(50), 0,
         0); /* radius and height 50 units; the two Vector3_16 * args are null */
 
     /* fx32: gravity -4.0 units per frame per frame, fall speed floor -30.0
        units per frame. The variant's init (below) may overwrite both. */
-    this->mVertAccel = -0x4000;
-    this->mTerminalVelocity = -0x1e000;
+    this->mVertAccel = -FX32_CONST(4);
+    this->mTerminalVelocity = -FX32_CONST(30);
     this->mVariant = this->param1 & 7;
     this->mFrameCount = 0;
     if (this->mVariant == VARIANT_MOUTH)
@@ -166,7 +166,7 @@ int daKpaFire_c::InitResources()
     this->mSubVariant = (this->param1 >> 4) & 3;
     /* flags bit 0 set = this cylinder is disabled (dCc_c::flags). */
     if (this->mVariant == VARIANT_MOUTH)
-        this->mdCcAc_c.flags |= 1;
+        this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = 0x2000;      /* 2.0 */
     this->mParticleHandle2 = 0;
     this->mParticleHandle = this->mParticleHandle2;
@@ -181,7 +181,7 @@ int daKpaFire_c::InitResources()
         y = this->mPos.y;
         pos.y = y;
         pos.z = this->mPos.z;
-        pos.y = y + 0x32000;        /* search seed: 50 units above the fire */
+        pos.y = y + FX32_CONST(50);        /* search seed: 50 units above the fire */
     }
     gnd.SetObjAndPos(pos, 0);
     if (gnd.DetectClsn())
@@ -248,7 +248,7 @@ void daKpaFire_c::UpdateShadow() {
         return;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, mGroundY >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, 0x1e000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, FX32_CONST(30), 0xf);
 }
 
 /* Variant 0 Behavior: ride Bowser's mouth.
@@ -355,7 +355,7 @@ void daKpaFire_c::EndBurnOut() {
     {
         daPly_c *player = this->ClosestPlayer();
         daKpa_c* koopa;
-        if (player != 0 && player->param1 == 3 &&
+        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI &&
             (koopa = (daKpa_c*)dActor_c::FindWithActorID(ACTOR_KOOPA, 0)) != 0 &&
             koopa->mCapActorAlive == 0) {
             int chr;
@@ -404,10 +404,10 @@ void daKpaFire_c::InitFall() {
     this->mPrevAngle.y = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
     r = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
     if (r % 10 < 2)
-        this->mSpeed.y = 0x1e000;
+        this->mSpeed.y = FX32_CONST(30);
     else
-        this->mSpeed.y = 0xa000;
-    this->mHorzSpeed = 0x5000;
+        this->mSpeed.y = FX32_CONST(10);
+    this->mHorzSpeed = FX32_CONST(5);
     this->mVertAccel = -0x1000;
     this->mFireScale =
         (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + 0x1000;
@@ -420,7 +420,7 @@ void daKpaFire_c::InitFall() {
 void daKpaFire_c::InitTossUp() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
     this->mPrevAngle.y = r >> 0x10;
-    this->mSpeed.y = 0xa000;
+    this->mSpeed.y = FX32_CONST(10);
     this->mHorzSpeed = 0;
     this->mFireScale = 0x6000;
     this->mShadowRadiusMul = 0x10;
@@ -456,14 +456,14 @@ void daKpaFire_c::ApplySideWobble() {
  * 0x266 (about 0.15) per frame; at 0 or below it ends in EndBurnOut. */
 void daKpaFire_c::UpdateFallAndBurn() {
     this->UpdatePos(0);
-    if (this->mSpeed.y < -0x4000)
-        this->mSpeed.y = -0x4000;
+    if (this->mSpeed.y < -FX32_CONST(4))
+        this->mSpeed.y = -FX32_CONST(4);
 
     if (this->mLanded == 0) {
         this->mParticleHandle =
             Particle::System::NewCleanParticle(this->mParticleHandle, kPtclFlameSmall, this->mPos.x,
-                                               this->mPos.y + 0x37000, this->mPos.z, 0);
-        this->mdCcAc_c.flags |= 1;
+                                               this->mPos.y + FX32_CONST(55), this->mPos.z, 0);
+        this->mdCcAc_c.flags |= DCC_DISABLED;
         ApplySideWobble();
         if (this->mWithMeshClsn.IsOnGround()) {
             this->mLanded++;
@@ -481,7 +481,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
         }
     } else {
         KeepParticlePair(kPtclFlame, 1, this->mFireScale * 0xc);
-        this->mdCcAc_c.flags &= ~1;
+        this->mdCcAc_c.flags &= ~DCC_DISABLED;
         if (this->mFrameCount > this->mFireScale * 0xa / 0x1000 + 5) {
             this->mFireScale -= 0x266;
             if (this->mFireScale <= 0)
@@ -579,7 +579,7 @@ void daKpaFire_c::InitFlight() {
  * (otherwise) at its position and destroys itself; while still airborne it
  * destroys itself once its y is below 0. */
 void daKpaFire_c::UpdateFlight() {
-    KeepParticlePair(sFlightParticleBySubVariant[this->mSubVariant], 0, 0x46000);
+    KeepParticlePair(sFlightParticleBySubVariant[this->mSubVariant], 0, FX32_CONST(70));
     ApplySideWobble();
     if (this->FrameCountExceeds(0x1c2))
         this->MarkForDestruction();
@@ -601,8 +601,8 @@ void daKpaFire_c::UpdateFlight() {
  * (0x11800), gravity +1.0 (0x1000, upward -- unlike the InitResources
  * default), mFireScale 2.0, random phase, shadow multiplier 0x10. */
 void daKpaFire_c::InitGrow() {
-    this->mSpeed.y = 0x7000;
-    this->mHorzSpeed = 0x11800;
+    this->mSpeed.y = FX32_CONST(7);
+    this->mHorzSpeed = FX32_CONST(17.5);
     this->mFireScale = 0x2000;
     this->mVertAccel = 0x1000;
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
@@ -625,7 +625,7 @@ void daKpaFire_c::UpdateGrowAndSplit() {
         this->mFireScale += 0x200;
     }
     this->UpdatePos(0);
-    KeepParticlePair(PARTICLE_SCALED_9A, 1, 0x78000);
+    KeepParticlePair(PARTICLE_SCALED_9A, 1, FX32_CONST(120));
     if (this->mFrameCount <= 0x14)
         return;
     if (this->mSubVariant == 0) {
@@ -648,8 +648,8 @@ void daKpaFire_c::UpdateGrowAndSplit() {
 /* Variant 4 init. Vertical speed 30.0, horizontal speed 15.0, random
  * phase, SetLimMovFlag on the mesh collision, shadow multiplier 0x10. */
 void daKpaFire_c::InitBounce() {
-    this->mSpeed.y = 0x1e000;
-    this->mHorzSpeed = 0xf000;
+    this->mSpeed.y = FX32_CONST(30);
+    this->mHorzSpeed = FX32_CONST(15);
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 16;
     this->mWithMeshClsn.SetLimMovFlag();
     this->mShadowRadiusMul = 0x10;
@@ -675,16 +675,16 @@ void daKpaFire_c::UpdateBounce() {
         koopa = (daKpa_c *)dActor_c::FindWithID(this->mKpaUniqueID);
     }
     if (this->mWithMeshClsn.JustHitGround() != 0) {
-        this->mSpeed.y = 0x1e000;
+        this->mSpeed.y = FX32_CONST(30);
     }
     this->UpdatePos(0);
-    KeepParticlePair(PARTICLE_VARIANT_4, 0, 0x32000);
+    KeepParticlePair(PARTICLE_VARIANT_4, 0, FX32_CONST(50));
     if (this->FrameCountExceeds(0x96) != 0) {
         this->MarkForDestruction();
     }
     if (koopa == 0) return;
     if (koopa->mHoldState != 0) return;
-    if (Vec3_HorzDist(&this->mPos, &koopa->mPos) >= 0x96000)
+    if (Vec3_HorzDist(&this->mPos, &koopa->mPos) >= FX32_CONST(150))
         return;
     this->MarkForDestruction();
 }
@@ -726,7 +726,7 @@ void daKpaFire_c::UpdateScatter() {
 /* Init shared by variants 0 and 3: cylinder flags bit 0 set (cylinder
  * disabled), mFireScale 2.0 (0x2000), shadow multiplier 0x10. */
 void daKpaFire_c::InitNoCylinder() {
-    this->mdCcAc_c.flags |= 1;
+    this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = 0x2000;
     this->mShadowRadiusMul = 0x10;
 }

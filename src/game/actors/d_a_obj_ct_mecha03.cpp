@@ -85,8 +85,8 @@ int daObjCtMecha03_c::InitResources() {
     kcl = dBgW_Kc::LoadFile(gCtMechaObj03CollisionFile);
     mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x1000, mAngle.y, sObjCtMecha03Clps);
 
-    mMeshCollider.SetClipRadius(0x300000);
-    mMeshCollider.SetClipOffsetY(-0x200000);
+    mMeshCollider.SetClipRadius(FX32_CONST(768));
+    mMeshCollider.SetClipOffsetY(-FX32_CONST(512));
 
     if (gLevelEntryBand != 3) {
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
@@ -131,7 +131,7 @@ int daObjCtMecha03_c::Behavior() {
 
     UpdateModelMatrix();
     UpdateShadow();
-    if (IsClsnInRange(0x300000, -0x200000) != 0)
+    if (IsClsnInRange(FX32_CONST(768), -FX32_CONST(512)) != 0)
         UpdateClsnPosAndRot();
     return 1;
 }
@@ -168,7 +168,7 @@ void daObjCtMecha03_c::UpdateShadow() {
     Vector3 bobPos;
     Vector3 pos;
     armOffset.y = 0;
-    armOffset.y = -0x320000;
+    armOffset.y = -FX32_CONST(800);
     bobPos.x = 0;
     bobPos.y = 0;
     bobPos.z = 0;
@@ -193,7 +193,7 @@ void daObjCtMecha03_c::UpdateShadow() {
     mShadowMat.t.x = bobPos.x >> 3;
     mShadowMat.t.y = mGroundY >> 3;
     mShadowMat.t.z = bobPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x12c000, 0x12c000, 0x78000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(300), FX32_CONST(120), 0xf);
 }
 /* No separate body lives here. The inline virtual destructor in the directly
  * included class header makes mwccarm emit retail's D1 then D0 order without

@@ -24,6 +24,9 @@
 #include "daManta_c.h"
 #include "daWater_Hakidasi_c.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* The two state tables, ov064 .bss; the definitions at the end of this
    file fill them from .data rows holding these methods' addresses. Each
    table is one State (init + execute); the descriptors below are the
@@ -50,7 +53,7 @@ void daWater_Ring_c::CheckPlayerPass() {
     int isPlayer;
     u32 id;
 
-    mTextureTransformer.speed = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
     offset = sWaterRingColliderOffset;
     mdCcAcPos_c.SetPosRelativeToActor(offset);
     id = mdCcAcPos_c.otherOwner;
@@ -59,7 +62,7 @@ void daWater_Ring_c::CheckPlayerPass() {
     other = dActor_c::FindWithID(id);
     if (other == 0)
         return;
-    isPlayer = (other->actorID == 0xbf);
+    isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
     /* `otherPos = other->mPos` is 4 bytes short: the ROM materializes
@@ -76,7 +79,7 @@ void daWater_Ring_c::CheckPlayerPass() {
         mRingType != 1) {
         if (mRingType == 1)
             static_cast<daPly_c *>(other)->Heal(0x100);
-        mTextureTransformer.speed = 0x4000;
+        mTextureTransformer.speed = FX32_CONST(4);
         SetState(&sPassedState);
     } else {
         mPrevPlayerAngle = HorzAngleToCPlayer();
@@ -209,15 +212,15 @@ int daWater_Ring_c::InitResources() {
     }
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gWRingModelFile.filePtr, gWRingBta);
-    mTextureTransformer.SetFile(gWRingBta, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(gWRingBta, ANIM_LOOP, FX32_ONE, 0);
 
-    mTextureTransformer.speed = 0x1000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
 
     Vector3 v = sWaterRingColliderOffset;
-    mdCcAcPos_c.Init(this, v, 0x88000, 0xe8000, 0x800006, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(136), FX32_CONST(232), DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     mOpacity = 0x1f;
     SetState(&sActiveState);

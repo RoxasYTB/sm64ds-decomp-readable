@@ -93,6 +93,16 @@
 #include "math/MtxStack.h"
 #include "Sublevel.h"
 
+/* da1up_c::mState: shared by the per-type update functions (0 waits or starts, 1 moves, 2 has stopped and counts down, 3 is the pop-out arc of the hidden types). */
+#define STATE_START 0
+#define STATE_MOVE 1
+#define STATE_STOPPED 2
+#define STATE_POP_OUT 3
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
 /* Actor IDs, from the profile ids in symbols/actor_debug_names.tsv: 276 and
    277 are this class's two profiles, 331 is the 1UP logo it spawns. */
 enum {
@@ -165,7 +175,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -186,7 +196,7 @@ void da1up_c::UpdateTrailEffect() {
     }
 
     Vector3 pos = mPos;
-    pos.y += 0x1e000;
+    pos.y += FX32_CONST(30);
     mParticleID = Particle::System::New(mParticleID, effectID, pos.x, pos.y, pos.z, 0, 0);
 }
 
@@ -223,7 +233,7 @@ void da1up_c::UpdatePhysics() {
         }
         if (Vec3_HorzLen(&mSpeed) > mHorzSpeed) {
             mHorzSpeed = Vec3_HorzLen(&mSpeed);
-            if (mHorzSpeed >= 0xf000) mHorzSpeed = 0xf000;
+            if (mHorzSpeed >= FX32_CONST(15)) mHorzSpeed = FX32_CONST(15);
         }
     }
     UpdatePosWithOnlySpeed(&mdCcAc_c);
@@ -256,9 +266,9 @@ void da1up_c::SteerTowardPlayer() {
         ppos.z = s->z;
         diff.x = ppos.x - mPos.x;
         if (p->IsHangingFromLedge() != 0)
-            diff.y = ppos.y - mPos.y - 0x50000;
+            diff.y = ppos.y - mPos.y - FX32_CONST(80);
         else
-            diff.y = ppos.y - mPos.y + 0x78000;
+            diff.y = ppos.y - mPos.y + FX32_CONST(120);
         diff.z = ppos.z - mPos.z;
         int len = Vec3_HorzLen(&diff);
         short pitch = cstd::atan2(len, diff.y);
@@ -348,7 +358,7 @@ void da1up_c::OnTurnIntoEgg(daPly_c &player) {
         vec.x = mPos.x;
         vec.y = mPos.y;
         vec.z = mPos.z;
-        vec.y += 0xb4000;
+        vec.y += FX32_CONST(180);
         Spawn(ACTOR_OBJ_1UPLOGO, 8, vec, 0, mAreaId, -1);
         KillAndTrackInDeathTable();
     } else {
@@ -390,7 +400,7 @@ void da1up_c::CollectOnTouch() {
             vec.x = mPos.x;
             vec.y = mPos.y;
             vec.z = mPos.z;
-            vec.y += 0xb4000;
+            vec.y += FX32_CONST(180);
             dActor_c::Spawn(
                 ACTOR_OBJ_1UPLOGO, 8, vec, 0, mAreaId, -1);
         }
@@ -406,7 +416,7 @@ void da1up_c::CollectOnTouch() {
    2 units (0x2000); mHorzSpeed = -30 units times its sine. */
 void da1up_c::UpdateLaunchArc() {
     if (mStateTimer < 5) {
-        mSpeed.y = 0x28000;
+        mSpeed.y = FX32_CONST(40);
         return;
     }
 
@@ -452,14 +462,14 @@ void da1up_c::UpdateModelAndShadow() {
     if (mShown == 0) return;
 
     if ((unsigned)(mMushroomType - 0xb) <= 1) {
-        radius = 0x50000;
-        depth = 0x50000;
+        radius = FX32_CONST(80);
+        depth = FX32_CONST(80);
     } else if (!mWithMeshClsn.IsOnGround()) {
         int y = mPos.y;
         int z = mPos.z;
         int adjustedY;
         int x = mPos.x;
-        adjustedY = y + 0x28000;
+        adjustedY = y + FX32_CONST(40);
         v2.x = x;
         v2.y = adjustedY;
         v2.z = z;
@@ -471,12 +481,12 @@ void da1up_c::UpdateModelAndShadow() {
         }
         depth = mPos.y - depth;
         if (depth <= 0x1000) depth = 0x1000;
-        radius = (mdCcAc_c.radius - 0xa000) * 2 - FX_MUL(depth, 0x180);
-        if (radius < 0xa000) radius = 0xa000;
-        depth += 0x3c000;
+        radius = (mdCcAc_c.radius - FX32_CONST(10)) * 2 - FX_MUL(depth, 0x180);
+        if (radius < FX32_CONST(10)) radius = FX32_CONST(10);
+        depth += FX32_CONST(60);
     } else {
-        depth = 0x3c000;
-        radius = (mdCcAc_c.radius - 0xa000) * 2;
+        depth = FX32_CONST(60);
+        radius = (mdCcAc_c.radius - FX32_CONST(10)) * 2;
     }
 
     DropShadowRadHeight(mShadowModel, mModel.mat4x3, radius, depth, 0xf);
@@ -528,17 +538,17 @@ void da1up_c::UpdateFallThenWait() {
 
     UpdatePhysics();
     switch (mState) {
-    case 0:
+    case STATE_START:
         Sound::PlayBank3(SND3_UNK_69, mCamSpacePos);
         mState += 1;
         break;
-    case 1:
+    case STATE_MOVE:
         if (mWithMeshClsn.IsOnGround() != 0) {
             mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
             mState += 1;
         }
         break;
-    case 2:
+    case STATE_STOPPED:
         CollectOnTouch();
         break;
     }
@@ -555,14 +565,14 @@ void da1up_c::UpdateFallThenWait() {
    0. */
 void da1up_c::UpdateRiseThenPopOut() {
     mShown = 1;
-    if (mPos.y >= mSpawnPos.y + 0x64000)
+    if (mPos.y >= mSpawnPos.y + FX32_CONST(100))
         return;
-    mPos.y += 0x5000;
-    if (mPos.y < mSpawnPos.y + 0x64000)
+    mPos.y += FX32_CONST(5);
+    if (mPos.y < mSpawnPos.y + FX32_CONST(100))
         return;
-    mPos.y = mSpawnPos.y + 0x64000;
+    mPos.y = mSpawnPos.y + FX32_CONST(100);
     mMushroomType = 0;
-    mState = 0;
+    mState = STATE_START;
     mStateTimer = 0xffff;
     mStateFrames = 0xffff;
 }
@@ -579,16 +589,16 @@ void da1up_c::UpdateSpawner() {
     vec.x = mSpawnPos.x;
     vec.y = mSpawnPos.y;
     vec.z = mSpawnPos.z;
-    vec.y = mSpawnPos.y + 0x32000;
+    vec.y = mSpawnPos.y + FX32_CONST(50);
     dActor_c::Spawn(
         actorID, 0x25, vec, 0, mAreaId, -1);
 
     vec.y = mSpawnPos.y;
-    vec.x = mSpawnPos.x - 0x1f4000;
+    vec.x = mSpawnPos.x - FX32_CONST(500);
     dActor_c::Spawn(
         actorID, 0xb, vec, 0, mAreaId, -1);
 
-    vec.x = mSpawnPos.x + 0x1f4000;
+    vec.x = mSpawnPos.x + FX32_CONST(500);
     dActor_c::Spawn(
         actorID, 0xb, vec, 0, mAreaId, -1);
 
@@ -626,25 +636,25 @@ void da1up_c::UpdateTriggerFor7() {
 void da1up_c::UpdateHiddenChase() {
 
     switch (mState) {
-    case 0:
+    case STATE_START:
       mShown = 0;
       if (mUnlockCount != 0)
         return;
 
-      mSpeed.y = 0x28000;
-      mState = 3;
+      mSpeed.y = FX32_CONST(40);
+      mState = STATE_POP_OUT;
       mShown = 1;
       OpenToYoshiTongue();
       Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
       mFlags &= ~ACTOR_FLAG_CLIP_TEST;
       return;
 
-    case 1:
+    case STATE_MOVE:
         SteerTowardPlayer();
         UpdatePhysics();
         return;
 
-    case 3:
+    case STATE_POP_OUT:
         UpdatePhysics();
         if (mStateTimer > 17)
             UpdateTrailEffect();
@@ -653,9 +663,9 @@ void da1up_c::UpdateHiddenChase() {
             return;
 
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-        mState = 1;
+        mState = STATE_MOVE;
         mVertAccel = 0;
-        mHorzSpeed = 0xa000;
+        mHorzSpeed = FX32_CONST(10);
         return;
   }
 }
@@ -691,28 +701,28 @@ void da1up_c::UpdateTriggerFor5() {
 void da1up_c::UpdateHiddenFlee() {
 
     switch (mState) {
-    case 0:
+    case STATE_START:
         mShown = 0;
         if (mUnlockCount != 0)
             return;
-        mSpeed.y = 0x28000;
-        mState = 3;
+        mSpeed.y = FX32_CONST(40);
+        mState = STATE_POP_OUT;
         mShown = 1;
         OpenToYoshiTongue();
         Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         mFlags &= ~ACTOR_FLAG_CLIP_TEST;
         return;
-    case 1:
+    case STATE_MOVE:
         UpdatePhysics();
         WalkAwayFromPlayer();
         UpdateTrailEffect();
         return;
-    case 2:
+    case STATE_STOPPED:
         UpdatePhysics();
         CollectOnTouch();
         UpdateExpiryCountdown(0x1e);
         return;
-    case 3:
+    case STATE_POP_OUT:
         UpdatePhysics();
         if (mStateTimer > 17) {
             UpdateTrailEffect();
@@ -721,8 +731,8 @@ void da1up_c::UpdateHiddenFlee() {
         if (mStateTimer != 37)
             return;
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-        mState = 1;
-        mHorzSpeed = 0x8000;
+        mState = STATE_MOVE;
+        mHorzSpeed = FX32_CONST(8);
         return;
     }
 }
@@ -739,18 +749,18 @@ void da1up_c::UpdateHiddenFlee() {
 void da1up_c::UpdateWaitThenFaceAway() {
 
     switch (mState) {
-    case 0:
+    case STATE_START:
         if (IsPlayerInRange(0x3e8)) {
-            mSpeed.y = 0x28000;
-            mState = 1;
+            mSpeed.y = FX32_CONST(40);
+            mState = STATE_MOVE;
         }
         break;
-    case 1:
+    case STATE_MOVE:
         UpdatePhysics();
         WalkAwayFromPlayer();
         UpdateTrailEffect();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdatePhysics();
         CollectOnTouch();
         UpdateExpiryCountdown(0x1e);
@@ -776,17 +786,17 @@ void da1up_c::UpdateStationary() {
 void da1up_c::AccelerateOnGround() {
 
     if (mWithMeshClsn.IsOnGround() != 0) {
-        mHorzSpeed += 0x19000;
+        mHorzSpeed += FX32_CONST(25);
         mSpeed.y = 0;
     } else {
         int t = FX_MUL(mHorzSpeed, 0xfae);
-        mHorzSpeed = FX_Div(t, 0x1000);
+        mHorzSpeed = FX_Div(t, FX32_ONE);
     }
-    if (mHorzSpeed > 0x28000) {
-        mHorzSpeed = 0x28000;
+    if (mHorzSpeed > FX32_CONST(40)) {
+        mHorzSpeed = FX32_CONST(40);
     }
     if (IsPlayerInRange(0x1388) == 0) {
-        mState = 2;
+        mState = STATE_STOPPED;
     }
 }
 
@@ -798,7 +808,7 @@ void da1up_c::AccelerateOnGround() {
    (-0x4000) and goes to state 1. State 1: AccelerateOnGround. State 2: the
    expiry countdown (30 frames, then 40 blinking, then removed). Every frame ends with the touch check and the trail effect. */
 void da1up_c::UpdateWaitThenAccelerate() {
-    if (mState != 0) {
+    if (mState != STATE_START) {
         Vector3 speed;
         speed.x = mSpeed.x;
         speed.y = mSpeed.y;
@@ -809,17 +819,17 @@ void da1up_c::UpdateWaitThenAccelerate() {
     }
 
     switch (mState) {
-    case 0:
+    case STATE_START:
         UpdateShown(0xbb8);
         if (IsPlayerInRange(0x3e8)) {
-            mVertAccel = -0x4000;
-            mState = 1;
+            mVertAccel = -FX32_CONST(4);
+            mState = STATE_MOVE;
         }
         break;
-    case 1:
+    case STATE_MOVE:
         AccelerateOnGround();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdateExpiryCountdown(0x1e);
         break;
     }
@@ -840,9 +850,9 @@ void da1up_c::WalkAwayFromPlayer() {
     }
     CollectOnTouch();
     if (mWithMeshClsn.IsOnWall())
-        mState = 2;
+        mState = STATE_STOPPED;
     if (IsPlayerInRange(0xbb8) == 0)
-        mState = 2;
+        mState = STATE_STOPPED;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -856,21 +866,21 @@ void da1up_c::UpdatePopOutFlee() {
 
     UpdatePhysics();
     switch (mState) {
-    case 0:
+    case STATE_START:
         if (mStateTimer == 0) {
             Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         }
         UpdateLaunchArc();
         if (mStateTimer == 37) {
             mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-            mState = 1;
-            mHorzSpeed = 0x8000;
+            mState = STATE_MOVE;
+            mHorzSpeed = FX32_CONST(8);
         }
         break;
-    case 1:
+    case STATE_MOVE:
         WalkAwayFromPlayer();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdateExpiryCountdown(0x1e);
         CollectOnTouch();
         break;
@@ -890,22 +900,22 @@ void da1up_c::UpdatePopOutDrift() {
 
     UpdatePhysics();
     switch (mState) {
-    case 0:
+    case STATE_START:
         if (mStateTimer == 0)
             Sound::PlayBank3(SND3_LAUNCH, mCamSpacePos);
         UpdateLaunchArc();
         if (mStateTimer != 37)
             break;
         mdCcAc_c.flags &= ~CC_FLAGS_DISABLED;
-        mState = 1;
-        mHorzSpeed = 0x2000;
+        mState = STATE_MOVE;
+        mHorzSpeed = FX32_CONST(2);
         break;
-    case 1:
+    case STATE_MOVE:
         if (mStateTimer > 300)
-            mState = 2;
+            mState = STATE_STOPPED;
         CollectOnTouch();
         break;
-    case 2:
+    case STATE_STOPPED:
         UpdateExpiryCountdown(0x1e);
         CollectOnTouch();
         break;
@@ -939,7 +949,7 @@ int da1up_c::CleanupResources() {
             gScaleUpKinokoModelFile.Release();
     }
     if ((unsigned int)(mMushroomType - 0xb) <= 1)
-        Particle::System::NewSimple(PTCL_TYPE_11_12_CLEANUP, mPos.x, mPos.y + 0x28000, mPos.z);
+        Particle::System::NewSimple(PTCL_TYPE_11_12_CLEANUP, mPos.x, mPos.y + FX32_CONST(40), mPos.z);
     return 1;
 }
 
@@ -950,7 +960,7 @@ void da1up_c::OnPendingDestroy()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1055,20 +1065,20 @@ int da1up_c::InitResources() {
         return 0;
 
     if (mMushroomType == 6 || mMushroomType == 8 || (unsigned int)(mMushroomType - 0xb) <= 1) {
-        mdCcAc_c.Init(this, 0x64000, 0x40000, 0x100002, 0);
+        mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         if ((unsigned int)(mMushroomType - 0xb) <= 1) {
             mdCcAc_c.vulnFlags |= CC_VULN_YOSHI_TONGUE;
         }
     } else {
         isMega = (actorID == ACTOR_SCALEUP_KINOKO);
         if (isMega) {
-            mdCcAc_c.Init(this, 0x41000, 0x41000, 0x100002, 0);
+            mdCcAc_c.Init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         } else {
-            mdCcAc_c.Init(this, 0x32000, 0x32000, 0x100002, 0);
+            mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(50), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         }
     }
 
-    mState = 0;
+    mState = STATE_START;
     if (sCollisionEnabledByType[mMushroomType] == 0) {
         mdCcAc_c.flags |= CC_FLAGS_DISABLED;
     }
@@ -1085,13 +1095,13 @@ int da1up_c::InitResources() {
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x32000;
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(50);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     mParticleID = 0;
 
-    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && mPos.y == 0xdac000 && mPos.z == 0 &&
+    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && mPos.y == FX32_CONST(3500) && mPos.z == 0 &&
         (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0)) {
         MarkForDestruction();
         return 0;

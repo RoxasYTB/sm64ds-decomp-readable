@@ -42,7 +42,7 @@ void ItemNode_Update(Ov007ItemNode *self) {
     self->node->y = self->item->posY;
     self->node->visible = self->item->visible;
     if (self->node->visible != 0) {
-        if (self->node->y <= -0x64000)
+        if (self->node->y <= -FX32_CONST(100))
             self->node->visible = 0;
     }
 }

@@ -58,6 +58,8 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 int sHanaStartCredits = 10;
 int sHanaFieldWigglerCount = 3;
@@ -297,7 +299,7 @@ void StarPopup_Update(int *timeLeft) {
             {
                 dScMgBase_c *g = gMgScene;
                 if (g != 0) {
-                    if (g->mHudScore < 9999)
+                    if (g->mHudScore < MG_COUNTER_MAX)
                         g->mHudScore += 1;
                     if (g->mHudScore > g->mBestHudScore)
                         g->mBestHudScore = g->mHudScore;
@@ -460,8 +462,8 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
     Vector2 vout;
     Vector2 pts[5];
 
-    pts[4].x = 0xb4000;
-    pts[4].y = 0x80000;
+    pts[4].x = FX32_CONST(180);
+    pts[4].y = FX32_CONST(128);
     for (j = 3; j >= 1; j--) {
         pts[j].x = pts[j + 1].x;
         pts[j].y = pts[j + 1].y;
@@ -473,7 +475,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
 
     for (i = 0, A = 0, B = 0; i < 5; i++) {
         rot = -0x4000;
-        va.y = 0x1000;
+        va.y = FX32_ONE;
         va.x = 0;
         pos.x = pts[i].x;
         pos.y = pts[i].y;
@@ -498,8 +500,8 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
         if (i == 0) {
             if (bloom != 0) {
                 if (IsStarVisible() != 0) {
-                    vb.x = 0x2000;
-                    vb.y = -0x18000;
+                    vb.x = FX32_CONST(2);
+                    vb.y = -FX32_CONST(24);
                     vb.Rotate(rot);
                     vb.x = vb.x + pos.x;
                     vb.y = vb.y + pos.y;
@@ -550,7 +552,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
         s.pos.x = seg[i].x;
         s.pos.y = seg[i].y;
         s.va.x = t.va0x;
-        s.va.y = 0x1000;
+        s.va.y = FX32_ONE;
         sway = (short)(bob - t.A);
         s.va.Rotate(rot);
 
@@ -689,7 +691,7 @@ void dScMgHanachan_c::Wiggler::StateMoveA() {
         return;
     }
     va.x = 0;
-    va.y = -0x10000;
+    va.y = -FX32_CONST(16);
     tgt = aim - 0x1000;
     ApproachLinear(ang[0], tgt, 0x400);
     va.Rotate(ang[0]);
@@ -756,7 +758,7 @@ void dScMgHanachan_c::Wiggler::StateMoveB() {
         return;
     }
     va.x = 0;
-    va.y = -0x10000;
+    va.y = -FX32_CONST(16);
     tgt = aim - 0x1000;
     ApproachLinear(ang[0], tgt, 0x400);
     va.Rotate(ang[0]);
@@ -822,7 +824,7 @@ void dScMgHanachan_c::Wiggler::Move() {
 int dScMgHanachan_c::Wiggler::HitTest(const Vector2 *touchPoint) {
     int segmentIndex;
     for (segmentIndex = 0; segmentIndex < 5; segmentIndex++) {
-        if (seg[segmentIndex].Dist(touchPoint) < 0x14000)
+        if (seg[segmentIndex].Dist(touchPoint) < FX32_CONST(20))
             return 1;
     }
     return 0;
@@ -997,11 +999,11 @@ void Hana_ChooseStarWiggler(int count) {
 int Hana_PickMoveKind(void) {
     int v = 3;
     fx32 r = RAND_FX();
-    if (r < 0x400)
+    if (r < FX32_CONST(0.25))
         v = 0;
-    else if (r < 0x800)
+    else if (r < FX32_CONST(0.5))
         v = 1;
-    else if (r < 0xc00)
+    else if (r < FX32_CONST(0.75))
         v = 2;
     return v;
 }
@@ -1093,7 +1095,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsA() {
     {
         s16 dd = (s16)(aim - ang[1]);
         headOffset.x = 0;
-        headOffset.y = -0x10000;
+        headOffset.y = -FX32_CONST(16);
         UpdateAngle(ang[0], (s16)(ang[1] + dd), 8, 0x100);
     }
     headOffset.Rotate(ang[0]);
@@ -1144,7 +1146,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
         baseSpacing -= 0x2000;
     }
     headOffset.x = 0;
-    headOffset.y = -0x10000;
+    headOffset.y = -FX32_CONST(16);
     headOffset.Rotate(ang[0]);
     /* The (Vector2 *) spelling of the array decay is load-bearing: `&seg[1]`
        and `seg + 1` both fold the head address differently (-1 instruction,
@@ -1191,7 +1193,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
         segment++;
     }
     headOffset.x = 0;
-    headOffset.y = -0x10000;
+    headOffset.y = -FX32_CONST(16);
     ang[0] = (s16)(ang[1] + (((ang[1] - ang[2]) << 14) >> 16));
     headOffset.Rotate(ang[0]);
     headPosition.SetSum((Vector2 *)(seg) + 1, &headOffset);
@@ -1202,14 +1204,14 @@ void dScMgHanachan_c::Wiggler::StepSegmentsC() {
 void dScMgHanachan_c::Wiggler::CheckOffLeftA() {
     int i;
     s16 v = aim;
-    if (v < 0 && seg[0].x < -0x60000) {
+    if (v < 0 && seg[0].x < -FX32_CONST(96)) {
         for (i = 0; i < 5; i++)
-            seg[i].x += 0x170000;
+            seg[i].x += FX32_CONST(368);
         return;
     }
-    if (v > 0 && seg[0].x > 0x160000) {
+    if (v > 0 && seg[0].x > FX32_CONST(352)) {
         for (i = 0; i < 5; i++)
-            seg[i].x -= 0x170000;
+            seg[i].x -= FX32_CONST(368);
     }
 }
 
@@ -1227,8 +1229,8 @@ void dScMgHanachan_c::Wiggler::StartPathA(int n) {
 
     rA = FX_Div(a << 12, g1 << 12);
     rB = FX_Div((g1 - a) << 12, g1 << 12);
-    rC = FX_Div(b << 12, 0x2000);
-    rD = FX_Div((2 - b) << 12, 0x2000);
+    rC = FX_Div(b << 12, FX32_CONST(2));
+    rD = FX_Div((2 - b) << 12, FX32_CONST(2));
 
     if (a & 1) {
         aim = -0x4000;
@@ -1343,14 +1345,14 @@ void dScMgHanachan_c::Wiggler::StartBounce(int) {
 void dScMgHanachan_c::Wiggler::CheckOffLeftB() {
     int i;
     s16 v = aim;
-    if (v < 0 && seg[0].x < -0x60000) {
+    if (v < 0 && seg[0].x < -FX32_CONST(96)) {
         for (i = 0; i < 5; i++)
-            seg[i].x += 0x170000;
+            seg[i].x += FX32_CONST(368);
         return;
     }
-    if (v > 0 && seg[0].x > 0x160000) {
+    if (v > 0 && seg[0].x > FX32_CONST(352)) {
         for (i = 0; i < 5; i++)
-            seg[i].x -= 0x170000;
+            seg[i].x -= FX32_CONST(368);
     }
 }
 
@@ -1379,11 +1381,11 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
 
     if (RandomIntInternal(&gActorRng.value) & 0x8000000) {
         aim = -0x4000;
-        pos.x = 0x80000;
+        pos.x = FX32_CONST(128);
         pos.x += RAND_FX() << 7;
     } else {
         aim = 0x4000;
-        pos.x = 0x80000;
+        pos.x = FX32_CONST(128);
         pos.x -= RAND_FX() << 7;
     }
 
@@ -1435,9 +1437,9 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
         (int)(((long long)((spacingOffset + 0x98) << 12) * reverseWeight + 0x800) >> 12);
     initialHead.x = 0;
     if (wigglerIndex & 1)
-        initialHead.x = 0xa8000;
+        initialHead.x = FX32_CONST(168);
     else
-        initialHead.x = 0x38000;
+        initialHead.x = FX32_CONST(56);
 
     aim = -0x8000;
     seg[0] = initialHead;
@@ -1457,7 +1459,7 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
     StepSegmentsC();
 
     headOffset.x = 0;
-    headOffset.y = -0x10000;
+    headOffset.y = -FX32_CONST(16);
     ang[0] = aim - 0x2000;
     headOffset.Rotate(ang[0]);
     headPosition.SetSum(&seg[1], &headOffset);
@@ -1665,7 +1667,7 @@ void dScMgHanachan_c::Phase_Play() {
                 else
                     Sound::PlayBank2_2D(NCS_SE_MGS_HNIKORI);
                 if (sHanaRoundPattern == 0)
-                    vec.x -= 0x28000;
+                    vec.x -= FX32_CONST(40);
                 StarPopup_Start(vec.x, vec.y);
                 BeginResult();
                 return;
@@ -1722,7 +1724,7 @@ void dScMgHanachan_c::Phase_Play() {
                     popup.y = s3->y;
                 }
                 if (sHanaRoundPattern == 0)
-                    popup.x -= 0x28000;
+                    popup.x -= FX32_CONST(40);
                 HanaPopup_Spawn(popup.x, popup.y);
 
                 {
@@ -1758,7 +1760,7 @@ void dScMgHanachan_c::BeginPlay() {
 void dScMgHanachan_c::Phase_WaitIntro() {
     if (ApproachLinear(mDelay, 0, 1) == 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1806,7 +1808,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
         mTarget = mWiggler + k;
         mTarget->decoy = 0;
         mDelay = 60;
-        Mg_ShowBanner(0xd, 0x80, 0x50, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, MG_BANNER_STYLE_AUTO);
         mTimeTick = 0x3c;
         mHit = 0;
         mPhase = &dScMgHanachan_c::Phase_WaitIntro;
@@ -1822,11 +1824,11 @@ inline u32 dScMgBase_c::GetLevel() const {
 }
 
 void dScMgHanachan_c::StartRound(int state) {
-    if (state == 1) {
+    if (state == MG_STATE_NEXT_ROUND) {
         mLevel = GetLevel() + 1;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
-    } else if (state == 0x12) {
+    } else if (state == MG_STATE_GAME_OVER) {
         mLevel = 0;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
@@ -1902,7 +1904,7 @@ void Hana_LoadBackground(void) {
     DecompressLZ16(ncg, G2S_GetBG3CharPtr());
     GXS_LoadBG3Scr(nsc, 0, 0x800);
     GXS_LoadBGPltt(ncl, 0x60, 0x1a0);
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     Deallocate(ncg);
     Deallocate(nsc);
     Deallocate(ncl);

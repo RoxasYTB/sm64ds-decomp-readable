@@ -25,6 +25,17 @@ enum daBasabasa_c_AssetId {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
 
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
@@ -61,8 +72,8 @@ void daBasabasa_c::CheckTouch() {
     flags = mdCcAc_c.hitFlags;
     if (flags & 0x2400) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 2;
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -77,38 +88,38 @@ void daBasabasa_c::CheckTouch() {
         return;
     }
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 3;
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x40) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 2;
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
 
     /* Through an int: testing actorID in the `if` compiles differently. */
-    isPlayer = (p->actorID == 0xbf);
+    isPlayer = (p->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
 
@@ -120,13 +131,13 @@ void daBasabasa_c::CheckTouch() {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        SpawnCoins(pos, mExtraCoinCount + 1, 0xa000, 0);
+        SpawnCoins(pos, mExtraCoinCount + 1, FX32_CONST(10), 0);
         return;
     }
 
     if (JumpedOnByPlayer(mdCcAc_c, *p) != 0) {
-        p->Bounce(0x28000);
-        mDeathState = 1;
+        p->Bounce(FX32_CONST(40));
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -135,7 +146,7 @@ void daBasabasa_c::CheckTouch() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    p->Hurt(pos, 1, 0xc000, 1, 0, 1);
+    p->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
     if (mCurrentState != &sBasabasaChaseState)
         return;
     mPerchTimer = 0;
@@ -148,17 +159,17 @@ int daBasabasa_c::ExecuteReturn() {
     v.y = 0;
     v.z = 0;
     int dist = Vec3_Dist(&mPos, &mHomePos);
-    if (dist > 0x1f4000 || mWithMeshClsn.IsOnWall() != 0) {
+    if (dist > FX32_CONST(500) || mWithMeshClsn.IsOnWall() != 0) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         /* The states read mStateTimer unsigned (ldrh). */
         if (mStateTimer < 20)
             mStateTimer = 20;
     }
-    if (dist < 0x1f4000 && (mFlags & 8)) {
+    if (dist < FX32_CONST(500) && (mFlags & MFLAG_OFF_SCREEN)) {
         mPerchTimer++;
         if (mPerchTimer > 100) {
             mPerchTimer = 0;
-            mFlags |= 1;
+            mFlags |= MFLAG_CLIP_BEHAVIOR;
             mPrevAngle.x = -0x8000;
             mAngle.x = mPrevAngle.x;
             mPos.x = mHomePos.x;
@@ -174,7 +185,7 @@ int daBasabasa_c::ExecuteReturn() {
 
     ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 0xa, 0x200, 0x100);
-    v.z = 0xa000;
+    v.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
     if (mStateTimer == 0) {
@@ -190,8 +201,8 @@ int daBasabasa_c::EnterReturn() {
     r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x1f) + 50;
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
-    mAnmModel1.speed = 0x1000;
-    mFlags &= ~1;
+    mAnmModel1.speed = FX32_ONE;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     return 1;
 }
 
@@ -203,11 +214,11 @@ int daBasabasa_c::ExecuteChase() {
     mTargetAngleY = HorzAngleToCPlayer();
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
     ApproachLinear(mPrevAngle.x, 0x100, 0x500);
-    v.z = 0xa000;
+    v.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
-    if (Vec3_Dist(&mPos, &mHomePos) > 0x5dc000 || mStateTimer == 0) {
+    if (Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1500) || mStateTimer == 0) {
         mPerchTimer = 0;
         SetState(&sBasabasaReturnState);
     }
@@ -219,8 +230,8 @@ int daBasabasa_c::EnterChase() {
     mIsFlying = 1;
     mFlags = 0x10000003;
     mStateTimer = 100;
-    mAnmModel1.speed = 0x2000;
-    mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel1.speed = FX32_CONST(2);
+    mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTargetAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc;
     return 1;
 }
@@ -231,7 +242,7 @@ int daBasabasa_c::ExecuteDrop() {
     mPrevAngle.y += 0x1000;
     p = ClosestPlayer();
     posY = mPos.y;
-    floorY = posY - 0xc8000;
+    floorY = posY - FX32_CONST(200);
     if (p != 0) {
         floorY = p->mGroundY + 0x50000;
     }
@@ -243,13 +254,13 @@ int daBasabasa_c::ExecuteDrop() {
 
 int daBasabasa_c::EnterDrop() {
     mVertAccel = -0x1000;
-    mTerminalVelocity = -0xa000;
+    mTerminalVelocity = -FX32_CONST(10);
     mIsFlying = 0;
     mAnmModel2.speed = 0;
-    mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, 0, 0x1000, 0);
-    Vector3 vec(mPos.x, mPos.y + 0x64000, mPos.z);
+    mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    Vector3 vec(mPos.x, mPos.y + FX32_CONST(100), mPos.z);
     mStateTimer = 25;
-    if (mPos.y == 0x898000)
+    if (mPos.y == FX32_CONST(2200))
         mStateTimer = 50;
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
     return 1;
@@ -264,7 +275,7 @@ int daBasabasa_c::ExecutePerch() {
         v.x = q[0];
         v.y = q[1];
         v.z = q[2];
-        if (Vec3_Dist(&mPos, &v) < 0x3e8000) {
+        if (Vec3_Dist(&mPos, &v) < FX32_CONST(1000)) {
             mStateTimer = 20;
             SetState(&sDropState);
         }
@@ -273,10 +284,10 @@ int daBasabasa_c::ExecutePerch() {
 }
 
 int daBasabasa_c::EnterPerch() {
-    mFlags = 3;
+    mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     mIsFlying = 0;
-    mAnmModel2.speed = 0x1000;
-    mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel2.speed = FX32_ONE;
+    mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -298,9 +309,9 @@ void daBasabasa_c::UpdateModelTransform() {
     } else {
         mAnmModel2.mat4x3 = gScratchMtx;
     }
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x18000) >> 3, mPos.z >> 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(24)) >> 3, mPos.z >> 3);
     mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, 0x32000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(50), FX32_CONST(600), 0xf);
 }
 
 /* Releases the four files InitResources claimed. */
@@ -316,7 +327,7 @@ void daBasabasa_c::OnPendingDestroy() {}
 
 int daBasabasa_c::Render() {
     /* Through an int: testing mFlags in the `if` compiles differently. */
-    int flag = (mFlags & 0x40000) != 0;
+    int flag = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag != 0)
         return 1;
     if (mIsFlying == 1) {
@@ -341,7 +352,7 @@ int daBasabasa_c::Behavior() {
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel1, 3) != 0) {
         return 1;
     }
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
         return 1;
@@ -399,15 +410,15 @@ int daBasabasa_c::InitResources() {
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gBasabasaFlyAnimationFile);
     dExtFrameCtrl_c::LoadFile(gBasabasaWaitAnimationFile);
-    mTerminalVelocity = -0xa000;
-    mdCcAc_c.Init(this, 0x28000, 0x28000, 0x200000, 0x7eff0);
+    mTerminalVelocity = -FX32_CONST(10);
+    mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(40), DCC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mPrevAngle.x = -0x8000;
     mAngle.x = mPrevAngle.x;
     mIsFlying = 0;
-    mAnmModel1.speed = 0x1000;
-    mAnmModel2.speed = 0x1000;
-    mWithMeshClsn.Init(this, 0x28000, 0x1e000, 0, 0);
+    mAnmModel1.speed = FX32_ONE;
+    mAnmModel2.speed = FX32_ONE;
+    mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(30), 0, 0);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;

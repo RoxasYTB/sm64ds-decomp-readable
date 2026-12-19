@@ -55,7 +55,7 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
     /* Set once the player has been dragged under the whirlpool's centre and
        KillPlayer has run, so it runs once. */
     s32 mPlayerKilled; /* 0x18c */
-    s32 unk_190;       /* 0x190 -- only ever zeroed */
+    s32 mUnusedWord;       /* 0x190 -- only ever zeroed */
     /* The captured player orbits mCenter: mPullRadius out along mPullAngle,
        at height mPullHeight, and mPullPos chases that point. */
     s32 mPullHeight;  /* 0x194 */

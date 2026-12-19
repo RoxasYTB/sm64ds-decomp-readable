@@ -38,6 +38,7 @@
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* Actor IDs, from symbols/actor_debug_names.tsv. */
 enum {
@@ -101,7 +102,7 @@ void daFPknBall_c::TryDropItem() {
     {
         daPly_c *player = ClosestPlayer();
         daKpa_c *koopa;
-        if (player != 0 && player->param1 == 3 &&
+        if (player != 0 && player->param1 == PLAYER_CHAR_YOSHI &&
             (koopa = (daKpa_c *)dActor_c::FindWithActorID(ACTOR_KOOPA, 0)) != 0 &&
             koopa->mCapActorAlive == 0) {
             int c;
@@ -158,7 +159,7 @@ void daFPknBall_c::UpdateVisuals() {
     Vec3_Asr(&shadowPos, &pos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, shadowPos.x, shadowPos.y, shadowPos.z);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0x28000, 0x64000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(40), FX32_CONST(100), 0xf);
 }
 
 int daFPknBall_c::Render() {
@@ -206,7 +207,7 @@ int daFPknBall_c::Behavior() {
             dustPos1 = mPos;
             if (mMirrored != 0)
                 dustPos1.x *= -1;
-            dustPos1.y += 0x50000;
+            dustPos1.y += FX32_CONST(80);
             dustArg1 = dustPos1;
             DisappearPoofDustAt(dustArg1);
         } else {
@@ -224,22 +225,22 @@ int daFPknBall_c::Behavior() {
 
     hitByID = mdCcAc_c.otherOwner;
     if (hitByID != 0) {
-        if ((mdCcAc_c.hitFlags & 0x8000) == 0) {
+        if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
             hitActor = dActor_c::FindWithID(hitByID);
             if (hitActor != 0) {
                 if (mdCcAc_c.hitFlags & HIT_MEGA_CHARACTER) {
                     /* Knocked away from the hitter: a short hop into death state 8. */
                     mFlags &= ~0x10000001;
                     mPrevAngle.y = Vec3_HorzAngle(&((dActor_c *)hitActor)->mPos, &mPos);
-                    mHorzSpeed = 0xa000;
-                    mSpeed.y = 0x28000;
+                    mHorzSpeed = FX32_CONST(10);
+                    mSpeed.y = FX32_CONST(40);
                     mDeathTimer = 30;
                     mSpinRateX = 0;
                     mSpinRateY = 0;
                     mSpinRateZ = 0;
-                    mDeathState = 8;
-                    mVertAccel = -0x2000;
-                    mTerminalVelocity = -0x32000;
+                    mDeathState = ENEMY_DEATH_INVINCIBLE_CHAR;
+                    mVertAccel = -FX32_CONST(2);
+                    mTerminalVelocity = -FX32_CONST(50);
                     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
                     sparkPos = mPos;
                     sparkPos.y += OnAimedAtWithEgg();
@@ -260,7 +261,7 @@ int daFPknBall_c::Behavior() {
                             dustPos2 = mPos;
                             if (mMirrored != 0)
                                 dustPos2.x *= -1;
-                            dustPos2.y += 0x50000;
+                            dustPos2.y += FX32_CONST(80);
                             dustArg2 = dustPos2;
                             DisappearPoofDustAt(dustArg2);
                         }
@@ -271,7 +272,7 @@ int daFPknBall_c::Behavior() {
                 }
             }
         } else {
-            mdCcAc_c.flags |= 1;
+            mdCcAc_c.flags |= DCC_DISABLED;
         }
     }
 
@@ -307,7 +308,7 @@ int daFPknBall_c::Behavior() {
             dustPos3 = mPos;
             if (mMirrored != 0)
                 dustPos3.x *= -1;
-            dustPos3.y += 0x50000;
+            dustPos3.y += FX32_CONST(80);
             dustArg3 = dustPos3;
             DisappearPoofDustAt(dustArg3);
         }
@@ -324,20 +325,20 @@ int daFPknBall_c::Behavior() {
 int daFPknBall_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x28000, 0x50000, 0x200002, 0);
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mStateTimer = 0;
-    unk_36a = 0;
+    mUnusedAngle = 0;
     mDistanceFlown = 0;
-    mMaxDistance = 0x5dc000;
+    mMaxDistance = FX32_CONST(1500);
     mVariant = param1 & 7;
     mTrailEffect = 0;
     mSparkEffect = 0;
     {
         unsigned char v = mVariant;
         if (v != VARIANT_DROPS_ITEM && v != VARIANT_COIN_DROP) {
-            mdCcAc_c.vulnFlags |= 0x8000;
+            mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
         }
     }
     return 1;

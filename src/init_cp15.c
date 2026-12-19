@@ -25,6 +25,13 @@
 /* The DTCM base, the linker's SDK_AUTOLOAD_DTCM_START: init_cp15 is what puts
    the DTCM there. */
 #include "nitro/hw/mmap_global.h"
+#include "nitro/hw/armArch.h"
+
+/* c5: one access-permission nibble per protection region, region 0 in the low
+   nibble (1 = read/write for privileged code only, 5 = read-only for privileged
+   code only, 0 = no access). */
+#define CP15_INSTRUCTION_ACCESS_PERMISSIONS 0x05100011
+#define CP15_DATA_ACCESS_PERMISSIONS        0x15111011
 
 asm void init_cp15(void)
 {
@@ -36,23 +43,23 @@ asm void init_cp15(void)
     mcr p15, 0, r0, c7, c5, 0
     mcr p15, 0, r0, c7, c6, 0
     mcr p15, 0, r0, c7, c10, 4
-    ldr r0, =0x4000033
+    ldr r0, =HW_IOREG | HW_C6_PR_64MB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c0, 0
-    ldr r0, =0x200002b
+    ldr r0, =HW_MAIN_MEM | HW_C6_PR_4MB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c1, 0
-    ldr r0, =0x27c0023
+    ldr r0, =HW_MAIN_MEM_SUB | HW_C6_PR_256KB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c2, 0
-    ldr r0, =0x8000035
+    ldr r0, =HW_CTRDG_ROM | HW_C6_PR_128MB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c3, 0
     ldr r0, =SDK_AUTOLOAD_DTCM_START
-    orr r0, r0, #0x1a
-    orr r0, r0, #1
+    orr r0, r0, #HW_C6_PR_16KB
+    orr r0, r0, #HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c4, 0
-    ldr r0, =0x100002f
+    ldr r0, =HW_ITCM_IMAGE | HW_C6_PR_16MB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c5, 0
-    ldr r0, =0xffff001d
+    ldr r0, =HW_BIOS | HW_C6_PR_32KB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c6, 0
-    ldr r0, =0x27ff017
+    ldr r0, =HW_MAIN_MEM_SHARED | HW_C6_PR_4KB | HW_C6_PR_ENABLE
     mcr p15, 0, r0, c6, c7, 0
     mov r0, #0x20
     mcr p15, 0, r0, c9, c1, 1
@@ -65,9 +72,9 @@ asm void init_cp15(void)
     mcr p15, 0, r0, c2, c0, 0
     mov r0, #2
     mcr p15, 0, r0, c3, c0, 0
-    ldr r0, =0x5100011
+    ldr r0, =CP15_INSTRUCTION_ACCESS_PERMISSIONS
     mcr p15, 0, r0, c5, c0, 3
-    ldr r0, =0x15111011
+    ldr r0, =CP15_DATA_ACCESS_PERMISSIONS
     mcr p15, 0, r0, c5, c0, 2
     mrc p15, 0, r0, c1, c0, 0
     ldr r1, =0x5707d

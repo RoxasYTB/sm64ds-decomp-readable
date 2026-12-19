@@ -35,13 +35,14 @@
 #include "dExtFrameCtrl_c.h"
 #include "dExtAnmTexPat_c.h"
 #include "Ov007MenuMem.h"
+#include "file_cache_ids.h"
 
 typedef void *(*Ov007FileLoad)(u16 id);
 typedef void (*Ov007FileRelease)(void *file);
 
 Ov007FileLoad gFileCacheLoadHook;
 Ov007FileRelease gFileCacheReleaseHook;
-void *gFileCacheSlots[46];
+void *gFileCacheSlots[FILE_CACHE_SLOT_COUNT];
 /* the file id each slot loads */
 extern const u16 gFileCacheFileIds[];
 
@@ -52,7 +53,7 @@ extern "C" void FileCache_Release(int idx);
 /* Empties every slot and installs the caller's load and release hooks. */
 void FileCache_Init(int load, int release) {
     int i;
-    for (i = 0; i < 46; i++) {
+    for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++) {
         gFileCacheSlots[i] = 0;
     }
     gFileCacheLoadHook = (Ov007FileLoad)load;
@@ -62,7 +63,7 @@ void FileCache_Init(int load, int release) {
 /* Releases every slot and clears both hooks. */
 void FileCache_ReleaseAll(void) {
     int i;
-    for (i = 0; i < 46; i++)
+    for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++)
         FileCache_Release(i);
     gFileCacheLoadHook = 0;
     gFileCacheReleaseHook = 0;
@@ -70,7 +71,7 @@ void FileCache_ReleaseAll(void) {
 
 /* Returns file-cache slot idx, loading and preparing it on first use (slot 0 is none). */
 extern "C" void *FileCache_Get(int idx) {
-    if (idx == 0) {
+    if (idx == FILE_CACHE_NONE) {
         return 0;
     }
     if (gFileCacheSlots[idx] == 0) {
@@ -78,12 +79,12 @@ extern "C" void *FileCache_Get(int idx) {
         gFileCacheSlots[idx] = gFileCacheLoadHook(gFileCacheFileIds[idx]);
         obj = gFileCacheSlots[idx];
         switch (idx) {
-        case 0x26:
-        case 0x27:
-        case 0x28:
-        case 0x29:
-        case 0x2a:
-        case 0x2c: {
+        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN:
+        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN:
+        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN:
+        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN:
+        case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN:
+        case FILE_CACHE_D_2D_BTM_ICON_NCG_BIN: {
             /* LZ16 header: the decompressed size in the top 24 bits */
             u32 hv = (*((u32 *)obj)) >> 8;
             void *dst = MenuMem_Alloc(0, hv);
@@ -93,39 +94,39 @@ extern "C" void *FileCache_Get(int idx) {
             gFileCacheSlots[idx] = dst;
         } break;
 
-        case 1:
-        case 2:
-        case 3:
-        case 0x16:
-        case 0x20:
-        case 0x21:
-        case 0x22:
-        case 0x23:
-        case 0x24:
+        case FILE_CACHE_FACE_DEMO_MARIO_BMD:
+        case FILE_CACHE_FACE_DEMO_YOSHI_BMD:
+        case FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD:
+        case FILE_CACHE_TEXBANK_E_BMD:
+        case FILE_CACHE_TEXBANK_F_BMD:
+        case FILE_CACHE_TEXBANK_G_BMD:
+        case FILE_CACHE_TEXBANK_S_BMD:
+        case FILE_CACHE_TEXBANK_I_BMD:
+        case FILE_CACHE_WIPE_STAR_BMD:
             dExtSimpleModel_c::UpdateFileOffsets(*(BMD_File *)obj);
             break;
 
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xa:
-        case 0xb:
-        case 0xc:
-        case 0xd:
-        case 0xe:
-        case 0xf:
+        case FILE_CACHE_FACE_DEMO_MARIO_BCA:
+        case FILE_CACHE_FACE_DEMO_BLEND_MARIO_BCA:
+        case FILE_CACHE_FACE_DEMO_BLEND_MARIO_F_BCA:
+        case FILE_CACHE_FACE_DEMO_WAIT_MARIO_BCA:
+        case FILE_CACHE_FACE_DEMO_YOSHI_BCA:
+        case FILE_CACHE_FACE_DEMO_BLEND_YOSHI_BCA:
+        case FILE_CACHE_FACE_DEMO_WAIT_YOSHI_BCA:
+        case FILE_CACHE_FACE_DEMO_MARIOSTAR_BCA:
+        case FILE_CACHE_FACE_DEMO_SMALL_YOSHISTAR_BCA:
+        case FILE_CACHE_FACE_DEMO_BIG_YOSHISTAR_U_BCA:
+        case FILE_CACHE_OPENING_STAR_BCA:
+        case FILE_CACHE_OPENING_STAR_SHORT_BCA:
             dExtFrameCtrl_c::UpdateFileOffsets(*(BCA_File *)obj);
             break;
 
-        case 0x10:
-        case 0x11:
-        case 0x12:
-        case 0x13:
-        case 0x14:
-        case 0x15:
+        case FILE_CACHE_FACE_DEMO_MARIO_BTP:
+        case FILE_CACHE_FACE_DEMO_BLEND_MARIO_BTP:
+        case FILE_CACHE_FACE_DEMO_WAIT_MARIO_BTP:
+        case FILE_CACHE_FACE_DEMO_YOSHI_BTP:
+        case FILE_CACHE_FACE_DEMO_BLEND_YOSHI_BTP:
+        case FILE_CACHE_FACE_DEMO_WAIT_YOSHI_BTP:
             dExtAnmTexPat_c::UpdateFileOffsets(*(BTP_File *)obj);
             break;
 
@@ -145,7 +146,7 @@ void FileCache_Release(int idx) {
     gFileCacheSlots[idx] = 0;
 }
 
-extern const u16 gFileCacheFileIds[46] = {
+extern const u16 gFileCacheFileIds[FILE_CACHE_SLOT_COUNT] = {
     65535, 646, 656, 649, 645,  640,   642,   651,   655,   643,   653,   648,   650, 626, 659, 660,
     647,   641, 652, 657, 644,  654,   631,   658,   636,   627,   637,   628,   639, 630, 638, 629,
     632,   633, 635, 634, 2054, 38926, 40973, 41997, 43021, 45069, 44045, 38919, 553, 554,

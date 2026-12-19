@@ -23,6 +23,8 @@ enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 #include "SpawnInfo.h"
 #include "OamAttr.h"
 #include "sound_data.h"
+#include "mg_limits.h"
+#include "mg_banner_ids.h"
 
 int sBscBigSmallNcgByLanguage[5] = {178, 180, 175, 176, 177};
 
@@ -132,7 +134,7 @@ s32 dScMgBSC_c::InitResources() {
     gFrameStep = 1;
     mCredits = Mg_GetSavedRecord0();
     mCreditsShown = mCredits;
-    this->StartRound(3);
+    this->StartRound(MG_STATE_RETRY_PROMPT);
     return 1;
 }
 
@@ -172,7 +174,7 @@ s32 dScMgBSC_c::Render() {
    mode then restarts the state machine. The redundant `!= 4 && != 5`
    compares are in the ROM and must stay. */
 void dScMgBSC_c::StartRound(int mode) {
-    if (mode != 4 && mode != 5 && mode == 3) {
+    if (mode != MG_STATE_WIN && mode != MG_STATE_LOSE && mode == MG_STATE_RETRY_PROMPT) {
         mHudScore = Mg_GetSavedRecord1();
         Mg_SubmitScore(mHudScore);
     }
@@ -189,11 +191,11 @@ s32 dScMgBSC_c::CanEndState(int mode) {
     int state;
     if (mState == STATE_WAIT_RESULT) {
         if (mDealer.IsIdle() != 0) {
-            if (mode == 4) {
-                FreeGfxSlotsById(0x1d);
+            if (mode == MG_STATE_WIN) {
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 mState = STATE_WAIT_WIN;
-            } else if (mode == 5) {
-                FreeGfxSlotsById(0x1d);
+            } else if (mode == MG_STATE_LOSE) {
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 mState = STATE_WAIT_LOSE;
             }
         } else {
@@ -232,8 +234,8 @@ void dScMgBSC_c::StateDealCards() {
         valueUsed[valueIndex] = 0;
 
     for (cardIndex = 0; cardIndex < 2; cardIndex++) {
-        mCardPos[cardIndex].x = 0x80000;
-        mCardPos[cardIndex].y = -0x40000;
+        mCardPos[cardIndex].x = FX32_CONST(128);
+        mCardPos[cardIndex].y = -FX32_CONST(64);
         cardValue = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 5u;
         for (;;) {
             if (valueUsed[cardValue] == 0) {
@@ -389,7 +391,7 @@ void dScMgBSC_c::StateJudgeCards() {
         return;
 
     if (mCardValue[mChosenCard] > mCardValue[mOtherCard]) {
-        if (mHudScore < 0x270f) {
+        if (mHudScore < MG_COUNTER_MAX) {
             score = &mHudScore;
             *score = *score + 1;
         }

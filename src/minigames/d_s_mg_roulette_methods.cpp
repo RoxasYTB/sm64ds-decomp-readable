@@ -12,7 +12,7 @@
 //   declares, keeps its char* parameter. mMeter stays bytes in
 //   the header, reached through the local RouletteStrip view. Most func_
 //   and data_ helpers are unnamed in symbols.txt.
-// - unk_53e0..unk_53f4 are only written in this unit (StartRound and phase 3), so
+// - mUnusedScale..mUnusedPayout are only written in this unit (StartRound and phase 3), so
 //   they stay unnamed.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -45,6 +45,26 @@ enum dScMgRoulette_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "SpawnInfo.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+
+/* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_ROULETTE_BMD      0x021d
+#define ASSET_ROULETTE_BALL_BMD 0x021e
+
+
+/* RouletteRacer::state: a chip's motion, as RouletteRacer_Update runs it. */
+#define RACER_MOVE       0 /* slides to its target */
+#define RACER_FREE       1 /* off the board; a touch picks it up */
+#define RACER_DRAGGED    2 /* follows the stylus, dropped on release */
+#define RACER_PLACED     3 /* left on its tile when the bell rings */
+#define RACER_TO_PAYOUT  4
+#define RACER_PAYOUT_HOP 5
+#define RACER_HIDDEN     6 /* not drawn */
+#define RACER_RETURN     7 /* flies home, then pays one credit back */
+
+/* RouletteRacer::tile when the chip is on no tile: one past sRouletteTiles. */
+#define ROULETTE_NO_TILE 37
+
 
 /* The scene's profile. Its factory follows this unit's .text in the ROM and
    is kept in d_s_mg_roulette.cpp, but the profile itself sits in this unit's
@@ -305,7 +325,7 @@ s32 dScMgRoulette_c::Behavior() {
                        negate/add and the two stack stores; `0x80000 -
                        mDealIndex * 0x10000` is 0x6e4. */
                     dealY = (int)(0 - (mDealIndex << 16)) + 0x80000;
-                    dealPos.x = 0x20000;
+                    dealPos.x = FX32_CONST(32);
                     dealPos.y = dealY;
                     RouletteRacer_AimAt(&mRacers[mDealIndex], &dealPos);
                     mDealIndex += 1;
@@ -314,7 +334,7 @@ s32 dScMgRoulette_c::Behavior() {
                     Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
                 } else {
                     for (int i = 0; i < mRacerCount; i++)
-                        mRacers[i].state = 1;
+                        mRacers[i].state = RACER_FREE;
                     mPhaseTimer = 600;
                     mDealer.PlayIdle();
                     mPhase += 1;
@@ -354,14 +374,14 @@ s32 dScMgRoulette_c::Behavior() {
             {
                 int sounded = 0;
                 for (int j = 0; j < mRacerCount; j++) {
-                    if (mRacers[j].tile == 0x25) {
+                    if (mRacers[j].tile == ROULETTE_NO_TILE) {
                         RouletteRacer_Init(&mRacers[j]);
                         if (sounded == 0) {
                             Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DAPP);
                             sounded = 1;
                         }
                     } else {
-                        mRacers[j].state = 3;
+                        mRacers[j].state = RACER_PLACED;
                         mTargetScore += 1;
                     }
                 }
@@ -392,7 +412,7 @@ s32 dScMgRoulette_c::Behavior() {
                     mScore += payout;
                 }
                 Mg_SaveRecordPair(mScore + SCENE_BONUS, 0);
-                unk_53f4 = 0;
+                mUnusedPayout = 0;
                 mDealIndex = 0;
                 mPhaseTimer = 90;
                 mPhase += 1;
@@ -522,7 +542,7 @@ int dScMgRoulette_c::CanEndState(int /* mode */) {
 
     switch (mPhase) {
     case 5:
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (RouletteResults_Tick() != 0)
             (mPhase)++;
         break;
@@ -587,13 +607,13 @@ void dScMgRoulette_c::StartRound(int /* arg */) {
 
     sRouletteLandedRacer = 0;
     mCameraPreset = 0;
-    unk_53e0 = 0x100;
-    unk_53ea = 0;
-    unk_53ec = 0;
-    unk_53ed = 0;
-    unk_53ee = 0;
-    unk_53ef = 0;
-    unk_53f0 = 0;
+    mUnusedScale = 0x100;
+    mUnusedTimer = 0;
+    mUnusedByteA = 0;
+    mUnusedByteB = 0;
+    mUnusedByteC = 0;
+    mUnusedByteD = 0;
+    mUnusedByteE = 0;
     mPhase = 1;
 
     MgCoins_Reset();
@@ -629,7 +649,7 @@ void RouletteRacer_SetTarget(RouletteRacer *racer, Vector2 *target) {
     racer->step.x = delta.x;
     racer->step.y = delta.y;
     if (racer->step.Normalize()) {
-        racer->step.Scale(0x18000);
+        racer->step.Scale(FX32_CONST(24));
     }
     if (racer->step.x < 0)
         racer->step.x = -racer->step.x;
@@ -646,16 +666,16 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
     goal.y = racer->target.y;
     if ((unsigned short)(short)(tile - 0x23) <= 1) {
         Vector2 centre = sRouletteTiles[tile];
-        int lo = centre.x + 0x8000;
-        int hi = centre.x + 0x18000;
+        int lo = centre.x + FX32_CONST(8);
+        int hi = centre.x + FX32_CONST(24);
         if (goal.x >= lo) {
             if (goal.x <= hi)
                 hi = goal.x;
             lo = hi;
         }
         goal.x = lo;
-        lo = centre.y - 0x20000;
-        hi = centre.y + 0x20000;
+        lo = centre.y - FX32_CONST(32);
+        hi = centre.y + FX32_CONST(32);
         if (goal.y >= lo) {
             if (goal.y <= hi)
                 hi = goal.y;
@@ -668,16 +688,16 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
     if (!Roulette_IsSingleTile(racer->tile))
         return;
     Vector2 centre = sRouletteTiles[tile];
-    int lo = centre.x - 0x10000;
-    int hi = centre.x + 0x10000;
+    int lo = centre.x - FX32_CONST(16);
+    int hi = centre.x + FX32_CONST(16);
     if (goal.x >= lo) {
         if (goal.x <= hi)
             hi = goal.x;
         lo = hi;
     }
     goal.x = lo;
-    lo = centre.y - 0xc000;
-    hi = centre.y + 0xc000;
+    lo = centre.y - FX32_CONST(12);
+    hi = centre.y + FX32_CONST(12);
     if (goal.y >= lo) {
         if (goal.y <= hi)
             hi = goal.y;
@@ -689,27 +709,27 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
 
 /* First call builds the goal at (0xc000, 0xc000) and registers ~Vector2. */
 void RouletteRacer_Init(RouletteRacer *racer) {
-    static Vector2 sRouletteRacerGoal(0xc000, 0xc000);
+    static Vector2 sRouletteRacerGoal(0xc000, FX32_CONST(12));
     RouletteRacer_SetVelocityToward(racer, &sRouletteRacerGoal, 0x80);
-    racer->state = 7;
+    racer->state = RACER_RETURN;
 }
 
 void RouletteRacer_PlaceAtStart(RouletteRacer *racer) {
-    racer->pos.x = 0xc000;
-    racer->pos.y = 0xc000;
+    racer->pos.x = FX32_CONST(12);
+    racer->pos.y = FX32_CONST(12);
     racer->target.x = racer->pos.x;
     racer->target.y = racer->pos.y;
     racer->step.x = 0;
     racer->step.y = 0;
-    racer->state = 6;
-    racer->tile = 0x25;
+    racer->state = RACER_HIDDEN;
+    racer->tile = ROULETTE_NO_TILE;
     racer->payout = 0;
     racer->priority = 1;
 }
 
 void RouletteRacer_Release(RouletteRacer *racer) {
-    racer->tile = 0x25;
-    racer->state = 1;
+    racer->tile = ROULETTE_NO_TILE;
+    racer->state = RACER_FREE;
     RouletteRacer_SetVelocityToward(racer, &racer->home, 0x100);
 }
 
@@ -718,17 +738,17 @@ void RouletteRacer_Update(RouletteRacer *racer) {
     s16 type;
 
     state = racer->state;
-    if (state == 0 || state == 3) {
+    if (state == RACER_MOVE || state == RACER_PLACED) {
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
     }
 
     state = racer->state;
-    if (state == 1) {
+    if (state == RACER_FREE) {
         RouletteRacer_CheckLandingA(racer);
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
-    } else if (state == 7) {
+    } else if (state == RACER_RETURN) {
         Vector2 out;
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
@@ -737,9 +757,9 @@ void RouletteRacer_Update(RouletteRacer *racer) {
             return;
         if (out.y != 0)
             return;
-        racer->state = 6;
+        racer->state = RACER_HIDDEN;
         Mg_GainCredits(1);
-    } else if (state == 4) {
+    } else if (state == RACER_TO_PAYOUT) {
         Vector2 out;
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
@@ -748,9 +768,9 @@ void RouletteRacer_Update(RouletteRacer *racer) {
             return;
         if (out.y == 0) {
             racer->hop = 0x14;
-            racer->state = 5;
+            racer->state = RACER_PAYOUT_HOP;
         }
-    } else if (state == 5) {
+    } else if (state == RACER_PAYOUT_HOP) {
         s32 d;
         s32 q;
         d = sMgCoinRiseFrames;
@@ -758,8 +778,8 @@ void RouletteRacer_Update(RouletteRacer *racer) {
         racer->pos.y += (s32)((((s64)q << 14) + 0x800) >> 12);
         racer->hop -= 1;
         if (racer->hop == 0)
-            racer->state = 6;
-    } else if (state == 2) {
+            racer->state = RACER_HIDDEN;
+    } else if (state == RACER_DRAGGED) {
         Vector2 vec;
         u8 idx = gActivePlayerSlot;
         if (gTouchInfo[idx].held != 0) {
@@ -769,7 +789,7 @@ void RouletteRacer_Update(RouletteRacer *racer) {
         } else {
             type = Roulette_TileAt(racer->target.x >> 12, racer->target.y >> 12);
             racer->tile = type;
-            if (type != 0x25) {
+            if (type != ROULETTE_NO_TILE) {
                 type = racer->tile;
                 if (Roulette_IsPairTile(type) || Roulette_IsQuadTile(type))
                     RouletteRacer_SetVelocityToward(racer, &sRouletteTiles[type], 0x100);
@@ -781,7 +801,7 @@ void RouletteRacer_Update(RouletteRacer *racer) {
                 RouletteRacer_Release(racer);
             }
             sRouletteLandedRacer = 0;
-            racer->state = 1;
+            racer->state = RACER_FREE;
         }
         ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
         ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
@@ -812,7 +832,7 @@ int RouletteRacer_CheckLandingA(RouletteRacer *racer) {
     if ((((dx >= (-8)) && (dx < 8)) && (dy >= (-8))) && (dy < 8)) {
         Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DRAG);
         sRouletteLandedRacer = (void *)racer;
-        racer->state = 2;
+        racer->state = RACER_DRAGGED;
         racer->grabX = dx << 0xc;
         racer->grabY = dy << 0xc;
         return 1;
@@ -838,7 +858,7 @@ void RouletteRacer_CheckLandingB(RouletteRacer *racer) {
     }
     if (flag == 0)
         return;
-    if (racer->state != 1)
+    if (racer->state != RACER_FREE)
         return;
     idx = gActivePlayerSlot;
     px = racer->pos.x;
@@ -850,19 +870,19 @@ void RouletteRacer_CheckLandingB(RouletteRacer *racer) {
     py >>= 12;
     dx = px - touchX;
     dy = py - touchY;
-    if (tile != 0x25)
+    if (tile != ROULETTE_NO_TILE)
         return;
-    if (Roulette_TileAt(touchX, touchY) == 0x25)
+    if (Roulette_TileAt(touchX, touchY) == ROULETTE_NO_TILE)
         return;
     Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DRAG);
     sRouletteLandedRacer = (void *)racer;
-    racer->state = 2;
+    racer->state = RACER_DRAGGED;
     racer->grabX = dx << 12;
     racer->grabY = dy << 12;
 }
 
 void RouletteRacer_Draw(RouletteRacer *racer) {
-    if (racer->state == 6)
+    if (racer->state == RACER_HIDDEN)
         return;
     RenderOamBothScreens(sRouletteRacerSprites, racer->pos.x >> 0xc, racer->pos.y >> 0xc, -1,
                          racer->priority, 0);
@@ -896,7 +916,7 @@ int RouletteRacer_GetPayout(RouletteRacer *racer, int tile) {
 }
 
 short Roulette_TileAt(int x, int y) {
-    short tile = 0x25;
+    short tile = ROULETTE_NO_TILE;
 
     if (x > sRouletteTileBounds[0] && x <= sRouletteTileBounds[1]) {
         if (y > 0x10 && y <= 0x60) {
@@ -989,8 +1009,8 @@ short Roulette_TileAt(int x, int y) {
 }
 
 int RouletteBoard_LoadModels(RouletteBoard *board) {
-    board->mWheelFile = (BMD_File *)Ov004_LoadFile(0x21d);
-    board->mBallFile = (BMD_File *)Ov004_LoadFile(0x21e);
+    board->mWheelFile = (BMD_File *)Ov004_LoadFile(ASSET_ROULETTE_BMD);
+    board->mBallFile = (BMD_File *)Ov004_LoadFile(ASSET_ROULETTE_BALL_BMD);
     dExtSimpleModel_c::UpdateFileOffsets(*board->mWheelFile);
     dExtSimpleModel_c::UpdateFileOffsets(*board->mBallFile);
     if (board->mWheel.SetFile(board->mWheelFile, 1, -1) == 0)
@@ -1028,7 +1048,7 @@ void RouletteBoard_SetStateSpin(RouletteBoard *board) {
 
 void RouletteBoard::StateSpin() {
     int spin = mSpinSpeed;
-    int pull = FX_Div(FX_MUL(spin, spin), mBallRadius) - 0xc00;
+    int pull = FX_Div(FX_MUL(spin, spin), mBallRadius) - FX32_CONST(0.75);
 
     spin = mSpinSpeed;
     int scaled = FX_MUL(spin, 0x500);
@@ -1098,7 +1118,7 @@ void RouletteBoard::StateSlow() {
     spinAbs = mSpinSpeed - 0x140;
     if (spinAbs < 0)
         spinAbs = -spinAbs;
-    pull = FX_Div(FX_MUL(spinAbs, spinAbs), mBallRadius) - 0xc00;
+    pull = FX_Div(FX_MUL(spinAbs, spinAbs), mBallRadius) - FX32_CONST(0.75);
 
     mAngleStep = FX_Div(FX_MUL(mSpinSpeed, 0x500), mBallRadius);
 

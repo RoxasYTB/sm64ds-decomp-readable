@@ -50,6 +50,48 @@ enum d_a_nknk_AssetId {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* Indices into sNknkAnimFiles, named after their files. */
+#define ANIM_WALK_ST 0
+#define ANIM_WALK 1
+#define ANIM_WALK_ED 2
+#define ANIM_RUN 3
+#define ANIM_WAIT1 4
+#define ANIM_DIVE_ST 6
+#define ANIM_DIVE 7
+#define ANIM_DIVE_ED 8
+
+/* daNknk_c::mState for a Koopa with its shell (UpdateStateWithShell). */
+#define SHELL_STATE_WAIT_UNTIL_GROUNDED 0
+#define SHELL_STATE_WAIT 1
+#define SHELL_STATE_WALK 2
+#define SHELL_STATE_RUN 3
+#define SHELL_STATE_SHELL_SLIDE 4
+
+/* daNknk_c::mState for a shell-less Koopa (UpdateStateNoShell, mKoopaVariant 1). 2 and 3 both run UpdateDive. */
+#define NOSHELL_STATE_WAIT_UNTIL_GROUNDED 0
+#define NOSHELL_STATE_CHASE_SHELL 1
+#define NOSHELL_STATE_DIVE 2
+#define NOSHELL_STATE_SHELL_LOST 3
+#define NOSHELL_STATE_WAIT 4
+#define NOSHELL_STATE_WALK 5
+
+/* daNknk_c::mWalkState: UpdateWalkStart, UpdateWalk, UpdateWalkEnd. */
+#define WALK_STATE_START 0
+#define WALK_STATE_WALK 1
+#define WALK_STATE_END 2
+
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_NOKONOKO 203
+#define ACTOR_NOKONOKO_S 204
+#define ACTOR_SHELL 285
+#define ACTOR_BLUE_COIN 290
 
 /* 25000.0: the distance kept while there is nothing to chase. */
 #define NKNK_NO_TARGET_DIST 0x61a8000
@@ -126,11 +168,11 @@ int daNknk_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    isSpecial = actorID == 0xcc; /* NOKONOKO_S */
+    isSpecial = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S */
     if (isSpecial)
     {
         mKoopaVariant = 2;
-        mAnimSpeed = 0x2000;
+        mAnimSpeed = FX32_CONST(2);
         mScale.x = 0x599;
         mScale.y = 0x599;
         mScale.z = 0x599;
@@ -141,29 +183,29 @@ int daNknk_c::InitResources()
     {
         mKoopaVariant = 0;
         mAnimSpeed = 0x1000;
-        mScale.x = 0xa66;
-        mScale.y = 0xa66;
-        mScale.z = 0xa66;
+        mScale.x = FX32_CONST(0.65);
+        mScale.y = FX32_CONST(0.65);
+        mScale.z = FX32_CONST(0.65);
         r = 0x3c000;
         h = 0x64000;
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
-    mdCc_c.Init(this, r, h, 0x200000, 0xb6efe0);
+    mdCc_c.Init(this, r, h, DCC_ENEMY, 0xb6efe0);
 
     mStateTimer = 0;
-    mWalkState = 0;
+    mWalkState = WALK_STATE_START;
     mState = 1;
-    SetAnimByIndex(0);
+    SetAnimByIndex(ANIM_WALK_ST);
 
     mCliffState = 0;
     mInvincibleTimer = 0;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     mWithMeshClsn.StartDetectingWater();
 
@@ -197,9 +239,9 @@ int daNknk_c::Behavior()
         if (mEatenByYoshi != 0 && mSpitOutTimer == 0)
             mdCc_c.Update();
         if (mKoopaVariant == 1)
-            mState = 4;
+            mState = NOSHELL_STATE_WAIT;
         else
-            mState = 1;
+            mState = SHELL_STATE_WAIT;
         if (mWithMeshClsn.IsOnGround() != 0) {
             mSafePos.x = mPos.x;
             mSafePos.y = mPos.y;
@@ -208,8 +250,8 @@ int daNknk_c::Behavior()
         return 1;
     }
 
-    if (mDeathState == 0) {
-        if (IsTooFarAwayFromPlayer(0x5dc000) != 0)
+    if (mDeathState == ENEMY_DEATH_NONE) {
+        if (IsTooFarAwayFromPlayer(FX32_CONST(1500)) != 0)
             return 1;
 
         {
@@ -217,7 +259,7 @@ int daNknk_c::Behavior()
                 mLandingDustTimer -= 1;
             mFlags = mFlags | 0x10000000;
         }
-        UpdateClosestPlayer(0x3e8000);
+        UpdateClosestPlayer(FX32_CONST(1000));
 
         if (mState != 0)
             mAnmModel.Advance();
@@ -241,13 +283,13 @@ int daNknk_c::Behavior()
         }
         if (state != mState || kind != mKoopaVariant) {
             mStateTimer = 0;
-            mWalkState = 0;
+            mWalkState = WALK_STATE_START;
         }
         HandleCollision();
         UpdatePos(&mdCc_c);
 
-        if (mDeathState == 0 && mState != 0) {
-            if (IsGoingOffCliff(mWithMeshClsn, 0x32000, 0x3800, false, true, 0x32000) != 0) {
+        if (mDeathState == ENEMY_DEATH_NONE && mState != 0) {
+            if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), 0x3800, false, true, FX32_CONST(50)) != 0) {
                 mPos.x = mSafePos.x;
                 mPos.y = mSafePos.y;
                 mPos.z = mSafePos.z;
@@ -261,7 +303,7 @@ int daNknk_c::Behavior()
         UpdateWMClsn(mWithMeshClsn, 0);
         KillOnWaterFloor();
         mdCc_c.Clear();
-        if (mDeathState == 0) {
+        if (mDeathState == ENEMY_DEATH_NONE) {
             if (mInvincibleTimer == 0) {
                 mdCc_c.Update();
             } else {
@@ -278,7 +320,7 @@ int daNknk_c::Behavior()
 
 int daNknk_c::Render()
 {
-    int b = (mFlags & 0x40000) != 0;
+    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b)
         return 1;
     if (mKoopaVariant == 1) {
@@ -289,7 +331,7 @@ int daNknk_c::Render()
         mAnmModel.ShowMaterial(0, 2);
     }
     Vector3 saved = mScale;
-    if (mDeathState == 1 && mKoopaVariant == 2) {
+    if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == 2) {
         mScale.x = FX_MUL(mScale.x, 0x800);
         mScale.y = FX_MUL(mScale.y, 0x800);
         mScale.z = FX_MUL(mScale.z, 0x800);
@@ -307,7 +349,7 @@ void daNknk_c::OnPendingDestroy()
 
 int daNknk_c::CleanupResources()
 {
-  int b = actorID == 0xcc; /* NOKONOKO_S has no second model */
+  int b = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S has no second model */
   if (b == 0)
   {
     sNknkShellModelFiles[mModelIndex]->Release();
@@ -326,7 +368,7 @@ void daNknk_c::UpdateWait() {
     if (mAnimIndex == 2) {
         if (mAnmModel.Finished() == 0)
             return;
-        SetAnimByIndex(4);
+        SetAnimByIndex(ANIM_WAIT1);
         return;
     }
     if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) != 0) {
@@ -335,11 +377,11 @@ void daNknk_c::UpdateWait() {
         TryStartRun();
         return;
     }
-    SetAnimByIndex(0);
+    SetAnimByIndex(ANIM_WALK_ST);
     if (mKoopaVariant == 1)
-        mState = 5;
+        mState = NOSHELL_STATE_WALK;
     else
-        mState = 2;
+        mState = SHELL_STATE_WALK;
     if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000) {
         int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
         mTargetAngle = (s16)(mPrevAngle.y - r);
@@ -364,13 +406,13 @@ void daNknk_c::UpdateWalkWithShell() {
         SpawnFootstepDust(2, 8, 0x13, 0x19);
     }
     switch (mWalkState) {
-    case 0:
+    case WALK_STATE_START:
         UpdateWalkStart();
         break;
-    case 1:
+    case WALK_STATE_WALK:
         UpdateWalk();
         break;
-    case 2:
+    case WALK_STATE_END:
         UpdateWalkEnd();
         break;
     }
@@ -382,11 +424,11 @@ void daNknk_c::UpdateRun() {
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mModelIndex != 0) {
-        if (mStateTimer > 30 && DistToClosestPlayer() > 0x320000) {
+        if (mStateTimer > 30 && DistToClosestPlayer() > FX32_CONST(800)) {
             if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
                 return;
-            mState = 1;
-            SetAnimByIndex(2);
+            mState = SHELL_STATE_WAIT;
+            SetAnimByIndex(ANIM_WALK_ED);
             return;
         }
         ApproachLinear(mPrevAngle.y, mAimAngle, 0x400);
@@ -398,11 +440,11 @@ void daNknk_c::UpdateRun() {
         mAimAngle += 0x8000;
         mPlayerDist = 0;
     }
-    if (mStateTimer > 30 && mPlayerDist > 0x320000) {
+    if (mStateTimer > 30 && mPlayerDist > FX32_CONST(800)) {
         if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
             return;
-        mState = 1;
-        SetAnimByIndex(2);
+        mState = SHELL_STATE_WAIT;
+        SetAnimByIndex(ANIM_WALK_ED);
         return;
     }
     ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + 0x8000), 0x400);
@@ -425,7 +467,7 @@ void daNknk_c::UpdateShellSlide() {
             mTimer--;
             if (mTimer != 0)
                 return;
-            SetAnimByIndex(8);
+            SetAnimByIndex(ANIM_DIVE_ED);
             return;
         }
     }
@@ -434,8 +476,8 @@ void daNknk_c::UpdateShellSlide() {
         SpawnLandingDust();
     if (mAnmModel.Finished() == 0)
         return;
-    mState = 1;
-    SetAnimByIndex(2);
+    mState = SHELL_STATE_WAIT;
+    SetAnimByIndex(ANIM_WALK_ED);
 }
 
 void daNknk_c::WaitUntilGrounded() {
@@ -443,11 +485,11 @@ void daNknk_c::WaitUntilGrounded() {
     if (gr == 0) return;
     int v = mKoopaVariant;
     if (v == 1) {
-        mState = 5;
+        mState = NOSHELL_STATE_WALK;
     } else {
-        mState = 2;
+        mState = SHELL_STATE_WALK;
     }
-    SetAnimByIndex(0);
+    SetAnimByIndex(ANIM_WALK_ST);
     SpawnLandingDust();
 }
 
@@ -486,7 +528,7 @@ void daNknk_c::UpdateChaseShell() {
             }
         }
 
-        if (mPlayerDist > 0x320000 ||
+        if (mPlayerDist > FX32_CONST(800) ||
             (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + 0x8000)) < 0x2000)) {
             ApproachLinear(mPrevAngle.y, mTargetAngle, 0x600);
         } else {
@@ -499,23 +541,23 @@ void daNknk_c::UpdateChaseShell() {
 
     if (ApproachLinear(mHorzSpeed, 0x14000, 0x1000) == 0)
         return;
-    if (dist >= 0xc8000)
+    if (dist >= FX32_CONST(200))
         return;
     if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= 0xc00)
         return;
 
     mPrevAngle.y = mTargetAngle;
-    mState = 2;
+    mState = NOSHELL_STATE_DIVE;
     mHorzSpeed += mHorzSpeed / 5;
     mSpeed.y = dist / 30;
-    SetAnimByIndex(6);
+    SetAnimByIndex(ANIM_DIVE_ST);
     mTimer = 20;
 }
 
 void daNknk_c::UpdateDive() {
     dActor_c *found = 0;
     int match = 0;
-    if (mState == 2) {
+    if (mState == NOSHELL_STATE_DIVE) {
         if (mdCc_c.otherOwner != 0) {
             found = dActor_c::FindWithID(mdCc_c.otherOwner);
             if (found != 0) {
@@ -528,7 +570,7 @@ void daNknk_c::UpdateDive() {
     }
     if (match != 0) {
         mKoopaVariant = 0;
-        mState = 4;
+        mState = NOSHELL_STATE_WAIT;
         mHorzSpeed = mHorzSpeed / 2;
         found->MarkForDestruction();
         return;
@@ -543,7 +585,7 @@ void daNknk_c::UpdateDive() {
             mTimer--;
             if (mTimer != 0)
                 return;
-            SetAnimByIndex(8);
+            SetAnimByIndex(ANIM_DIVE_ED);
             return;
         }
     }
@@ -553,12 +595,12 @@ void daNknk_c::UpdateDive() {
     if (mAnmModel.Finished() == 0)
         return;
     if (mModelIndex != 0) {
-        mState = 5;
-        SetAnimByIndex(0);
+        mState = NOSHELL_STATE_WALK;
+        SetAnimByIndex(ANIM_WALK_ST);
         return;
     }
-    mState = 1;
-    SetAnimByIndex(3);
+    mState = NOSHELL_STATE_CHASE_SHELL;
+    SetAnimByIndex(ANIM_RUN);
 }
 
 void daNknk_c::UpdateWalkNoShell() {
@@ -566,7 +608,7 @@ void daNknk_c::UpdateWalkNoShell() {
     dActor_c *other;
 
     if (mAnmModel.Finished())
-        SetAnimByIndex(1);
+        SetAnimByIndex(ANIM_WALK);
 
     if (mTurning) {
         mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
@@ -576,7 +618,7 @@ void daNknk_c::UpdateWalkNoShell() {
         other = FindNearestShell();
         if (other) {
             dist = Vec3_Dist(&mPos, &other->mPos);
-            if (dist < 0xc8000)
+            if (dist < FX32_CONST(200))
                 mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
@@ -585,10 +627,10 @@ void daNknk_c::UpdateWalkNoShell() {
 
     if (dist < 0xc8000 && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
         mPrevAngle.y = mTargetAngle;
-        mState = 2;
-        mHorzSpeed = 0x18000;
+        mState = NOSHELL_STATE_DIVE;
+        mHorzSpeed = FX32_CONST(24);
         mSpeed.y = dist / 30;
-        SetAnimByIndex(6);
+        SetAnimByIndex(ANIM_DIVE_ST);
         mTimer = 20;
         return;
     }
@@ -608,10 +650,10 @@ void daNknk_c::UpdateModelMatrixAndShadow() {
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;
     /* No drop shadow while in Yoshi's mouth. */
-    int inMouth = (mFlags & 0x40000) != 0;
+    int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inMouth != 0)
         return;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x50000, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 0xf);
 }
 
 void daNknk_c::UpdateClosestPlayer(int lim) {
@@ -627,7 +669,7 @@ void daNknk_c::UpdateClosestPlayer(int lim) {
         v.y = src[1];
         v.z = src[2];
         if (Vec3_Dist(&mHomePos, &v) > lim) {
-            mPlayerDist = 0x4e20000;
+            mPlayerDist = FX32_CONST(20000);
             return;
         }
         mPlayerDist = Vec3_Dist(&mPos, &v);
@@ -645,7 +687,7 @@ void daNknk_c::UpdateWalkStart() {
         return;
     mWalkState++;
     mTimer = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 70 + 30);
-    SetAnimByIndex(1);
+    SetAnimByIndex(ANIM_WALK);
 }
 
 void daNknk_c::UpdateWalk() {
@@ -656,15 +698,15 @@ void daNknk_c::UpdateWalk() {
     if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) == 0)
         return;
     mWalkState++;
-    SetAnimByIndex(2);
+    SetAnimByIndex(ANIM_WALK_ED);
 }
 
 void daNknk_c::UpdateWalkEnd() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
     int done = mAnmModel.Finished();
     if (!done) return;
-    mState = 1;
-    SetAnimByIndex(4);
+    mState = SHELL_STATE_WAIT;
+    SetAnimByIndex(ANIM_WAIT1);
 }
 
 void daNknk_c::TryStartRun() {
@@ -678,10 +720,10 @@ void daNknk_c::TryStartRun() {
     if (s >= 0x3000)
         return;
     if (mKoopaVariant == 1)
-        mState = 1;
+        mState = SHELL_STATE_WAIT;
     else
-        mState = 3;
-    SetAnimByIndex(3);
+        mState = SHELL_STATE_RUN;
+    SetAnimByIndex(ANIM_RUN);
 }
 
 void daNknk_c::SlideToStop(int a1) {
@@ -715,7 +757,7 @@ void daNknk_c::HandleCollision() {
         v.x = -0x2000;
         v.y = turnAround;
         v.z = turnAround;
-        KillByInvincibleChar(v, *(daPly_c *)found, 0x46000);
+        KillByInvincibleChar(v, *(daPly_c *)found, FX32_CONST(70));
         return;
     }
     if (flags & 0x22400) {
@@ -723,12 +765,12 @@ void daNknk_c::HandleCollision() {
             DropShell();
             return;
         }
-        mDeathState = 5;
+        mDeathState = ENEMY_DEATH_DIVE;
         KillByAttack(found, (dBgCh_Actr *)turnAround);
         return;
     }
     if (flags & 0x4000) {
-        mDeathState = 6;
+        mDeathState = ENEMY_DEATH_EXPLOSION;
         turnAround = 1;
     } else if (flags & 0x447e0) {
         if (mKoopaVariant == 0) {
@@ -737,19 +779,19 @@ void daNknk_c::HandleCollision() {
                 mPrevAngle.y = found->mAngle.y;
         } else {
             if (flags & 0x40040)
-                mDeathState = 2;
+                mDeathState = ENEMY_DEATH_PUNCH;
             else if (flags & 0x20400)
-                mDeathState = 5;
+                mDeathState = ENEMY_DEATH_DIVE;
             else if (flags & 0x380)
-                mDeathState = 3;
+                mDeathState = ENEMY_DEATH_KICK;
             else if (flags & 0x4000)
-                mDeathState = 6;
+                mDeathState = ENEMY_DEATH_EXPLOSION;
             else {
-                mDeathState = 1;
+                mDeathState = ENEMY_DEATH_STOMP;
                 PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
-                mScale.x = 0x1000;
-                mScale.y = 0x1000;
-                mScale.z = 0x1000;
+                mScale.x = FX32_ONE;
+                mScale.y = FX32_ONE;
+                mScale.z = FX32_ONE;
             }
             KillByAttack(found, 0);
             return;
@@ -759,13 +801,13 @@ void daNknk_c::HandleCollision() {
         Vector3 plPos; /* copied below and never read; the copy is in the ROM */
         Vector3 hurtFrom;
         int isPlayer;
-        isPlayer = (player->actorID == 0xbf /* PLAYER */) ? 1 : turnAround;
+        isPlayer = (player->actorID == ACTOR_PLAYER /* PLAYER */) ? 1 : turnAround;
         if (isPlayer != 0) {
             if (player->mIsMetal != 0) {
                 if (mKoopaVariant == 0) {
                     DropShell();
                 } else {
-                    mDeathState = 6;
+                    mDeathState = ENEMY_DEATH_EXPLOSION;
                     KillByAttack(found, 0);
                     return;
                 }
@@ -775,22 +817,22 @@ void daNknk_c::HandleCollision() {
                     plPos = *s;
                 }
                 if (player->IsOnShell()) {
-                    mDeathState = 5;
+                    mDeathState = ENEMY_DEATH_DIVE;
                     turnAround = 1;
                 } else if (JumpedOnByPlayer(mdCc_c, *player)) {
                     if (mKoopaVariant == 0) {
                         DropShell();
                     } else {
-                        mDeathState = 1;
+                        mDeathState = ENEMY_DEATH_STOMP;
                         KillByAttack(found, 0);
-                        mScale.x = 0x1000;
-                        mScale.y = 0x1000;
-                        mScale.z = 0x1000;
+                        mScale.x = FX32_ONE;
+                        mScale.y = FX32_ONE;
+                        mScale.z = FX32_ONE;
                         PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
                     }
-                    ((daPly_c *)found)->Bounce(0x28000);
+                    ((daPly_c *)found)->Bounce(FX32_CONST(40));
                     return;
-                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & 0x400000) != 0 &&
+                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & DCC_PLAYER) != 0 &&
                            mState != 0) {
                     s32 pw;
                     hurtFrom = mPos;
@@ -817,17 +859,17 @@ void daNknk_c::HandleCollision() {
 void daNknk_c::DropShell() {
     PlayBank3SoundAt(NCS_SE_SCT_NOK_CRY, &mCamSpacePos);
     mKoopaVariant = 1;
-    mState = 3;
-    mHorzSpeed = 0x14000;
-    SetAnimByIndex(7);
+    mState = NOSHELL_STATE_SHELL_LOST;
+    mHorzSpeed = FX32_CONST(20);
+    SetAnimByIndex(ANIM_DIVE);
     {
         Vector3 v;
         int z = mPos.z;
-        int y = mPos.y + 0x3c000;
+        int y = mPos.y + FX32_CONST(60);
         v.x = mPos.x;
         v.y = y;
         v.z = z;
-        dActor_c::Spawn(0x11d /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_SHELL /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
     mInvincibleTimer = 10;
     PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
@@ -838,7 +880,7 @@ dActor_c *daNknk_c::FindNearestShell() {
     dActor_c *best = 0;
     fx32 bestDist = 0x7FFFFFFF;
     while (1) {
-        found = dActor_c::FindWithActorID(0x11d /* SHELL */, found);
+        found = dActor_c::FindWithActorID(ACTOR_SHELL /* SHELL */, found);
         if (!found) break;
         fx32 d = Vec3_Dist(&mPos, &found->mPos);
         if (d < bestDist) {
@@ -857,25 +899,25 @@ int daNknk_c::DistToClosestPlayer() {
 
 void daNknk_c::BounceOffHurtPlayer() {
     mState = 0;
-    mSpeed.y = 81920;
+    mSpeed.y = FX32_CONST(20);
     mHorzSpeed = 0;
 }
 
 void daNknk_c::UpdateStateWithShell() {
     switch (mState) {
-    case 0:
+    case SHELL_STATE_WAIT_UNTIL_GROUNDED:
         WaitUntilGrounded();
         break;
-    case 1:
+    case SHELL_STATE_WAIT:
         UpdateWait();
         break;
-    case 2:
+    case SHELL_STATE_WALK:
         UpdateWalkWithShell();
         break;
-    case 3:
+    case SHELL_STATE_RUN:
         UpdateRun();
         break;
-    case 4:
+    case SHELL_STATE_SHELL_SLIDE:
         UpdateShellSlide();
         break;
     }
@@ -883,22 +925,22 @@ void daNknk_c::UpdateStateWithShell() {
 
 void daNknk_c::UpdateStateNoShell() {
     switch (mState) {
-    case 0:
+    case NOSHELL_STATE_WAIT_UNTIL_GROUNDED:
         WaitUntilGrounded();
         break;
-    case 1:
+    case NOSHELL_STATE_CHASE_SHELL:
         UpdateChaseShell();
         break;
-    case 2:
+    case NOSHELL_STATE_DIVE:
         UpdateDive();
         break;
-    case 3:
+    case NOSHELL_STATE_SHELL_LOST:
         UpdateDive();
         break;
-    case 4:
+    case NOSHELL_STATE_WAIT:
         UpdateWait();
         break;
-    case 5:
+    case NOSHELL_STATE_WALK:
         UpdateWalkNoShell();
         break;
     }
@@ -907,12 +949,12 @@ void daNknk_c::UpdateStateNoShell() {
 void daNknk_c::SpawnBlueCoin() {
     int x = mPos.x;
     int z = mPos.z;
-    int y = mPos.y + 0x78000;
+    int y = mPos.y + FX32_CONST(120);
     Vector3 pos;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    dActor_c::Spawn(0x122, 2, pos, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_BLUE_COIN, 2, pos, 0, mAreaId, -1);
 }
 
 /* idx indexes sNknkAnimFiles, whose nine handles are, in order:
@@ -944,7 +986,7 @@ void daNknk_c::SpawnFootstepDust(
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        iscb = actorID == 0xcb;
+        iscb = actorID == ACTOR_NOKONOKO;
         k = iscb ? 0xf : 0xa;
         pos.y = pos.y + (k << 12);
         if (h <= a2) {
@@ -961,7 +1003,7 @@ void daNknk_c::SpawnFootstepDust(
         if (uid == 0) return;
         ps = Particle::System::FromUniqueID(uid);
         if (ps == 0) return;
-        iscb2 = actorID == 0xcb;
+        iscb2 = actorID == ACTOR_NOKONOKO;
         if (iscb2)
             ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x800);
         else
@@ -988,9 +1030,9 @@ void daNknk_c::SpawnLandingDust() {
     {
         int zArg = pos.z;
         if (t != 0) {
-            pos.y = pos.y + 0xf000;
+            pos.y = pos.y + FX32_CONST(15);
         } else {
-            pos.y = pos.y + 0xa000;
+            pos.y = pos.y + FX32_CONST(10);
         }
 
         spawned = Particle::System::New(0, kPtclLandingDust, pos.x, pos.y, zArg,

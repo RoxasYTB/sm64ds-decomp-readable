@@ -139,12 +139,12 @@ struct dScMgD3DBase_c : dScMgBase_c {
     dPa_c mParticle;                  /* 0x47e4 -- AfterInitResources initialises
                                           it, BeforeBehavior updates it, and all
                                           four children destroy it inline */
-    s32  unk_5000;                    /* 0x5000 -- real matched access, this
+    s32  mUnusedTailWord;                    /* 0x5000 -- real matched access, this
                                           class's own BeforeInitResources writes
                                           it as a 4-byte 0 */
 };
 
-/* 0x47e4 + 0x81c = 0x5000, plus unk_5000 = 0x5004. See the file banner for
+/* 0x47e4 + 0x81c = 0x5000, plus mUnusedTailWord = 0x5004. See the file banner for
    both bounds. If this is short, all four children's fields land on the
    wrong bytes and build_pin says so at once. */
 typedef char dScMgD3DBase_c_size_must_be_0x5004[sizeof(dScMgD3DBase_c) == 0x5004 ? 1 : -1];

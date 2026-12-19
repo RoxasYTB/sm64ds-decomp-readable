@@ -115,7 +115,7 @@ int dPa_c::level_c::splashCallback_c::OnUpdate(
 
         if (particle->velocityAsr3.y < 0 && (y << 3) < gWaterHeight) {
             particle->age = particle->lifetime;
-            Particle::System::NewRipple(x << 3, gWaterHeight + 0x3000, z << 3);
+            Particle::System::NewRipple(x << 3, gWaterHeight + FX32_CONST(3), z << 3);
         }
         particle = particle->next;
     }
@@ -135,7 +135,7 @@ int dPa_c::level_c::bubbleCallback_c::OnUpdate(
 
         if ((y << 3) > gWaterHeight) {
             particle->age = particle->lifetime;
-            Particle::System::NewRipple(x << 3, gWaterHeight + 0x3000, z << 3);
+            Particle::System::NewRipple(x << 3, gWaterHeight + FX32_CONST(3), z << 3);
         }
         particle = particle->next;
     }
@@ -181,7 +181,7 @@ void dPa_c::level_c::checkYoganCallback_c::SpawnParticles(
             particle->age = particle->lifetime;
         } else {
             particle->offsetAsr3.y =
-                ((rg.clsnY + 0x7000) >> 3) - particle->positionAsr3.y;
+                ((rg.clsnY + FX32_CONST(7)) >> 3) - particle->positionAsr3.y;
         }
     }
 }
@@ -274,7 +274,7 @@ int dPa_c::level_c::checkWaterRippleCallback_c::OnUpdate(
 
         if (particle->velocityAsr3.y < 0 && (y << 3) < gWaterHeight) {
             particle->age = particle->lifetime;
-            Particle::System::NewRipple(x << 3, gWaterHeight + 0x3000, z << 3);
+            Particle::System::NewRipple(x << 3, gWaterHeight + FX32_CONST(3), z << 3);
         }
         particle = particle->next;
     }
@@ -328,15 +328,15 @@ int dPa_c::level_c::clipCallback_c::OnUpdate(
         worldPos.y = particle->offsetAsr3.y + particle->positionAsr3.y;
         worldPos.z = particle->offsetAsr3.z + particle->positionAsr3.z;
 
-        result = gClipper.TransformAndClip(gViewMtx, worldPos, 0x8000, clipPos);
+        result = gClipper.TransformAndClip(gViewMtx, worldPos, FX32_CONST(8), clipPos);
         if (result > 0x100000) {
-            if (clipPos.y < -0x40000) {
+            if (clipPos.y < -FX32_CONST(64)) {
                 particle->age = particle->lifetime;
             } else {
-                if (clipPos.y > 0x40000) {
-                    clipPos.y -= 0x50000;
+                if (clipPos.y > FX32_CONST(64)) {
+                    clipPos.y -= FX32_CONST(80);
                 } else if (clipPos.z > 0) {
-                    clipPos.z -= 0x80000;
+                    clipPos.z -= FX32_CONST(128);
                 } else {
                     clipPos.x = clipPos.x < 0 ? 0x20000 : -0x20000;
                 }

@@ -160,7 +160,7 @@ struct dScMgBase_c : dScene_c {
     s32 mRunDuringFade;            /* 0x0a4 */
     s32 mCredits;            /* 0x0a8 */
     s32 mCreditsShown;            /* 0x0ac */
-    s32 unk_0b0;                  /* 0x0b0 -- BeforeInitResources zeroes it; no reader found */
+    s32 mUnusedHudWord;                  /* 0x0b0 -- BeforeInitResources zeroes it; no reader found */
     s32 mHudScore;          /* 0x0b4 -- zeroed by BeforeInitResources. Leaves
                                 count into it or copy their own tally here, and
                                 the value leaves submit through
@@ -170,7 +170,7 @@ struct dScMgBase_c : dScene_c {
     u32 mLevel;            /* 0x0bc */
     u16 mPromptBlinkTimer;  /* 0x0c0 -- free-runs 0..0x2f; the prompt shows
                                 during the first 0x18 frames of each cycle */
-    u8  unk_0c2;            /* 0x0c2 -- constructor seeds this to 1 */
+    u8  mUnusedPromptFlag;            /* 0x0c2 -- constructor seeds this to 1 */
     u8  mPromptEnabled;     /* 0x0c3 -- nothing is drawn while this is 0 */
     u8  mPromptBlinkCount;  /* 0x0c4 -- after 4 blink cycles the per-language
                                 prompt sprite stays up every frame */

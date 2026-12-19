@@ -32,6 +32,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_STAR 178
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockL_c_ActorId {
     ACTOR_HANSWITCH = 11,
@@ -230,12 +233,12 @@ void daObjBlockL_c::Kill() {
         starPos.x = mPos.x;
         starPos.y = mPos.y;
         starPos.z = mPos.z;
-        starPos.y += 0x96000;
+        starPos.y += FX32_CONST(150);
 
         if (((param1 >> 8) & 0xff) == 0xff) {
             UntrackAndSpawnStar(mTrackStarID, mStarID, starPos, 4);
         } else {
-            Spawn(0xb2, mStarID | 0x40, starPos, 0, mAreaId, -1);
+            Spawn(ACTOR_STAR, mStarID | 0x40, starPos, 0, mAreaId, -1);
         }
     } else {
         int isF = (actorID == ACTOR_BLOCK_L);
@@ -244,14 +247,14 @@ void daObjBlockL_c::Kill() {
                 coinPos.x = mPos.x;
                 coinPos.y = mPos.y;
                 coinPos.z = mPos.z;
-                SpawnCoins(coinPos, 3, 0xf000, 0);
+                SpawnCoins(coinPos, 3, FX32_CONST(15), 0);
             }
         }
     }
 
     {
         fx32 z = mPos.z;
-        fx32 y = mPos.y + 0x64000;
+        fx32 y = mPos.y + FX32_CONST(100);
         fx32 x = mPos.x;
         pos.x = x;
         pos.z = z;
@@ -260,7 +263,7 @@ void daObjBlockL_c::Kill() {
 
     u32 kind = 0xa;
     if (IsActorID(this, ACTOR_BLOCK_LL)) {
-        pos.y = mPos.y + 0x96000;
+        pos.y = mPos.y + FX32_CONST(150);
         kind = 0xf;
     }
     if (IsActorID(this, ACTOR_BK_FUTA)) {
@@ -338,22 +341,22 @@ int daObjBlockL_c::Behavior() {
             if (mMeshCollider.IsEnabled() != 0)
                 mMeshCollider.Disable();
         } else {
-            mMeshCollider.SetClipRadius(0x15e000);
-            mMeshCollider.SetClipOffsetY(0x64000);
-            IsClsnInRangeOnScreen(0x150000, 0);
+            mMeshCollider.SetClipRadius(FX32_CONST(350));
+            mMeshCollider.SetClipOffsetY(FX32_CONST(100));
+            IsClsnInRangeOnScreen(FX32_CONST(336), 0);
         }
 
         mPrevEventBit = Event::GetBit(mEventID);
     } else {
-        int clipRadius = 0x15e000;
-        int clipOffsetY = 0x64000;
+        int clipRadius = FX32_CONST(350);
+        int clipOffsetY = FX32_CONST(100);
         if (IsActorID(this, ACTOR_DP_BLOCK_L) || IsActorID(this, ACTOR_BLOCK_LL) || IsActorID(this, ACTOR_BK_FUTA)) {
-            clipRadius = 0x1c2000;
-            clipOffsetY = 0x96000;
+            clipRadius = FX32_CONST(450);
+            clipOffsetY = FX32_CONST(150);
         }
         mMeshCollider.SetClipRadius(clipRadius);
         mMeshCollider.SetClipOffsetY(clipOffsetY);
-        IsClsnInRangeOnScreen(0x600000, 0);
+        IsClsnInRangeOnScreen(FX32_CONST(1536), 0);
     }
     return 1;
 }
@@ -438,7 +441,7 @@ int daObjBlockL_c::InitResources() {
 
     if (IsActorID(this, ACTOR_BK_FUTA) && gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
-            if (mPos.y >= 0xdac000)
+            if (mPos.y >= FX32_CONST(3500))
                 return 0;
         }
     }

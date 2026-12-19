@@ -46,6 +46,7 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "dsn_state_ids.h"
 
 /* Actor IDs this TU compares. No header vocabulary exists (cleaned callers
  * pass raw hex), so they live here, cited to the ROM's own debug table. */
@@ -107,7 +108,7 @@ int daDsnBase_c::WakeNearYoshiEgg() {
 void daDsnBase_c::StateRecover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0) {
-        mState = 0;
+        mState = DSN_STATE_RISE;
         mTimer = 40;
     }
 }
@@ -117,7 +118,7 @@ void daDsnBase_c::StateRecover() {
 void daDsnBase_c::StateRest() {
     if (DecIfAbove0_Byte(&mTimer) != 0)
         return;
-    mState = 4;
+    mState = DSN_STATE_RECOVER;
     unsigned int roll = RandomIntInternal(&gActorRng.value);
     unsigned int rollHigh = roll >> 16;
     mTimer = (rollHigh % 10 + 20);
@@ -134,13 +135,13 @@ static inline int IsActorID(dActor_c *actor, int id) {
 void daDsnBase_c::StateSlam() {
     Vector3 dustPos;
     Vector3 quakePos;
-    mSpeed.y = mSpeed.y - 0x4000;
+    mSpeed.y = mSpeed.y - FX32_CONST(4);
     mPos.y = mPos.y + mSpeed.y;
     if (mPos.y > mGroundY)
         return;
     mPos.y = mGroundY;
     mSpeed.y = 0;
-    mState = 3;
+    mState = DSN_STATE_REST;
     mTimer = 10;
     if (IsActorID(this, kDosunActorID)) {
         HugeLandingDust(true);
@@ -148,13 +149,13 @@ void daDsnBase_c::StateSlam() {
         dustPos.x = mPos.x;
         dustPos.y = mPos.y;
         dustPos.z = mPos.z;
-        dustPos.y = dustPos.y + 0x3c000;
+        dustPos.y = dustPos.y + FX32_CONST(60);
         Particle::System::NewSimple(kPtclGrindelLanding, dustPos.x, dustPos.y, dustPos.z);
     }
     quakePos.x = mPos.x;
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;
-    Earthquake(quakePos, 0x7d0000);
+    Earthquake(quakePos, FX32_CONST(2000));
     PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
 
@@ -163,18 +164,18 @@ void daDsnBase_c::StateSlam() {
 void daDsnBase_c::StateHover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0)
-        mState = 2;
+        mState = DSN_STATE_SLAM;
 }
 
 /* State 0, the rise. Climbs 0xa000 a frame toward the stored top height
  * (0x390); on arrival snaps to it, moves to state 1 and rolls the hover
  * time (0xa..0x27 frames). */
 void daDsnBase_c::StateRise() {
-    mPos.y += 0xa000;
+    mPos.y += FX32_CONST(10);
     if (mPos.y < mRiseY)
         return;
     mPos.y = mRiseY;
-    mState = 1;
+    mState = DSN_STATE_HOVER;
     mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 30 + 10);
 }
 
@@ -186,8 +187,8 @@ void daDsnBase_c::StateRise() {
 void daDsnBase_c::UpdateDropShadow() {
     int shadowDrop = 0x20000;
     int heightAboveGround = mPos.y - mGroundY;
-    if (heightAboveGround <= 0x14000) {
-        heightAboveGround = 0x14000;
+    if (heightAboveGround <= FX32_CONST(20)) {
+        heightAboveGround = FX32_CONST(20);
         shadowDrop = 0;
     }
     int radius = FX_MUL(heightAboveGround, 0x60);
@@ -198,7 +199,7 @@ void daDsnBase_c::UpdateDropShadow() {
     int scaleZ = files->shadowExtentZ - radius;
     if (scaleZ < 0xa000)
         scaleZ = 0xa000;
-    mClipRadius = heightAboveGround + 0x8c000;
+    mClipRadius = heightAboveGround + FX32_CONST(140);
     {
         int clamped = mClipRadius;
         if (clamped < 0x200000)
@@ -210,7 +211,7 @@ void daDsnBase_c::UpdateDropShadow() {
     mShadowMtx.t.x = mPos.x >> 3;
     mShadowMtx.t.y = (mPos.y - shadowDrop) >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, scaleX, heightAboveGround + 0x28000, scaleZ, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMtx, scaleX, heightAboveGround + FX32_CONST(40), scaleZ, 0xf);
 }
 
 /* Vtable slot 3, inherited by both leaves -- and the key function, so this
@@ -275,7 +276,7 @@ s32 daDsnBase_c::Init() {
                                  *(BTP_File *)files->texAnim->filePtr);
         files = mFileTable;
         texAnim = files->texAnim;
-        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 
     if (!mShadowModel.InitCuboid())
@@ -284,7 +285,7 @@ s32 daDsnBase_c::Init() {
     probePos.x = mPos.x;
     probePos.y = mPos.y;
     probePos.z = mPos.z;
-    probePos.y = probePos.y + 0x32000;
+    probePos.y = probePos.y + FX32_CONST(50);
     {
         dBgCh_Gnd ground;
         ground.SetObjAndPos(probePos, 0);
@@ -292,12 +293,12 @@ s32 daDsnBase_c::Init() {
         if (ground.DetectClsn())
             mGroundY = ground.clsnY;
 
-        mRiseY = mPos.y + 0x190000;
+        mRiseY = mPos.y + FX32_CONST(400);
         mPos.y = mGroundY;
         mTimer = 40;
-        mVertAccel = -0x4000;
-        mTerminalVelocity = -0x3c000;
-        mHorzSpeed = 0xc000;
+        mVertAccel = -FX32_CONST(4);
+        mTerminalVelocity = -FX32_CONST(60);
+        mHorzSpeed = FX32_CONST(12);
         mLandCount = 0;
     }
     return 1;

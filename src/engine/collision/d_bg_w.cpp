@@ -50,7 +50,7 @@ void dBgW::Reset() {
     slotIdx = 24;
     beforeClsnCallback = 0;
     stoodOnCallback = 0;
-    clipRadius = -0x1000;
+    clipRadius = -FX32_ONE;
     clipOffsetY = 0;
 }
 

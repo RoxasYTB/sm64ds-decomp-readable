@@ -54,7 +54,7 @@ void dBgCh_Actr::Init(dActor_c *actor, fx32 radius, fx32 height, Vector3_16 *a, 
     mFlags = 0;
     mSphereClsn.mMotionAngPtr = a;
     mAngPtr = b;
-    mMaxNormalY = 0x1000;
+    mMaxNormalY = FX32_ONE;
 }
 
 /* Latch the sphere query's floor normal (the floor contact with the greatest

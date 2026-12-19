@@ -40,6 +40,7 @@ enum d_a_star_gate_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
@@ -230,7 +231,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
         entry = &sStarGateInfos[param1];
         isSpecial = entry->numStars == 0x50;
         notEnoughStars = NumStars() < entry->numStars;
-        isMario = gSaveBlock.file.mCharacter == 0;
+        isMario = gSaveBlock.file.mCharacter == PLAYER_CHAR_MARIO;
 
         /* A door already unlocked in the save just opens. So does the 80-star
            door from behind (mScale.z <= 0), or for Mario with enough stars.
@@ -239,7 +240,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
            call returns 0. */
         if (!(gSaveBlock.file.flags1 & (0x8000 << entry->saveFlag))) {
             if (!isSpecial || (mScale.z > 0 && (notEnoughStars || !isMario))) {
-                Vector3 messagePos(mPos.x, mPos.y + 0xb4000, mPos.z);
+                Vector3 messagePos(mPos.x, mPos.y + FX32_CONST(180), mPos.z);
 
                 if (!(isMario && !isSpecial && !notEnoughStars)) {
                     if (daDoor_c::IsKuppaMsgBgmOver() == 0)
@@ -275,7 +276,7 @@ bool daStarGate_c::St_TalkingToPlayer_Init(daPly_c *) {
 /* -------------------------------------------------------------------------- */
 bool daStarGate_c::St_TalkingToPlayer_Main(daPly_c *player) {
     daDoor_c::UpdateKuppaMsgBgm();
-    if (player->GetTalkState() == -1) {
+    if (player->GetTalkState() == PLAYER_TALK_NONE) {
         if (sStarGateInfos[param1].numStars == 0x50) {
             TryOpenDoor(player);
         } else if (!IsInFrontOfPlayer(player)) {
@@ -310,7 +311,7 @@ bool daStarGate_c::St_OpenClose_Init(daPly_c *) {
     ShowArea((s8)mAngle.x);
     ShowArea((s8)mAngle.z);
     gCamera->SetFlag_3();
-    mTerminalVelocity = -0x8a000;
+    mTerminalVelocity = -FX32_CONST(138);
     PlayBank3SoundAtPosition(NCS_SE_SCT_AUTODOOR_OPEN, &mCamSpacePos);
     return true;
 }

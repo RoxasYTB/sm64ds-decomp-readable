@@ -155,10 +155,10 @@ struct PathDef sHighMtPaths[5] = {
 };
 
 CLPS_Block sObjHmBsktClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sHighMtArea0Star3Objects[2] = {
@@ -167,10 +167,10 @@ StandardEntry sHighMtArea0Star3Objects[2] = {
 };
 
 CLPS_Block sObjHmMarutaClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00001fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 1, 5, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sHighMtArea0Star2Objects[3] = {
@@ -235,18 +235,18 @@ PathNode sHighMtPathNodes[20] = {
 };
 
 CLPS_Block224 sHighMtClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0019,
-    {{0x01050fc2, 0x000000ff}, {0x011d0fc2, 0x000000ff}, {0x01050fc5, 0x000000ff},
-     {0x00050fc4, 0x000000ff}, {0x00054fc4, 0x000000ff}, {0x0005afc5, 0x000000ff},
-     {0x00058fc4, 0x000000ff}, {0x01000000, 0x000000ff}, {0x04000fc0, 0x000000ff},
-     {0x00000fc0, 0x000000ff}, {0x00040fe0, 0x000000ff}, {0x00200000, 0x000000ff},
-     {0x00980fc0, 0x000000ff}, {0x00340002, 0x000000ff}, {0x00040004, 0x00000002},
-     {0x00040004, 0x00000003}, {0x00040004, 0x00000004}, {0x00040000, 0x000000ff},
-     {0x018c0fcc, 0x000000ff}, {0x01040005, 0x000000ff}, {0x01040004, 0x000000ff},
-     {0x00040004, 0x000000ff}, {0x00042004, 0x000000ff}, {0x00042000, 0x000000ff},
-     {0x00044004, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(3, 0, 2, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH}, {CLPS_W0(0, 4, 4, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 5, CLPS_NO_VIEW, 11, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 11, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, 0, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_ONLY), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, CLPS_WATER), CLPS_NO_PATH}, {CLPS_W0(4, 0, 0, 0, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(19, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(6, 0, 2, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 8, 0), 2},
+     {CLPS_W0(0, 0, 4, 0, 8, 0), 3}, {CLPS_W0(0, 0, 4, 0, 8, 0), 4}, {CLPS_W0(0, 0, 0, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 0, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 4, 4, 0, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 const fx32 sHighMtArea0TexAnimTranslations[92] = {

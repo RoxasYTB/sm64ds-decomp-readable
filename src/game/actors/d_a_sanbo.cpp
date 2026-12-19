@@ -58,6 +58,23 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* mState values, named after the function that enters each one. */
+#define STATE_STACKED 0
+#define STATE_LEADER 1
+#define STATE_KNOCKBACK 2
+#define STATE_IN_MOUTH 3
+#define STATE_STACKED_GROWING 4
+#define STATE_MEGA_KILL 5
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_BLUE_COIN 290
+#define ACTOR_ONIMASU 309
+
 enum { SANBO_HEAD = 0xf0, SANBO_BODY = 0xf1 };
 
 extern "C" {
@@ -114,12 +131,12 @@ int daSanbo_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, 0x200004, 0x6eff0);
-    mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x6eff0);
+    mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
 
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0x3000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(3);
 
     t = (actorID == SANBO_HEAD);
     if (t != false) {
@@ -141,7 +158,7 @@ int daSanbo_c::InitResources()
         }
     }
 
-    ChangeState(1);
+    ChangeState(STATE_LEADER);
     mMatrix = IDENTITY_MATRIX4X3;
     UpdateModelAndShadow();
     return 1;
@@ -151,7 +168,7 @@ int daSanbo_c::Behavior()
 {
     int s = mState;
     if (s != 2 && s != 5) {
-        if (IsTooFarAwayFromPlayer(0x5dc000))
+        if (IsTooFarAwayFromPlayer(FX32_CONST(1500)))
             return 1;
     }
     CallStateUpdate();
@@ -161,7 +178,7 @@ int daSanbo_c::Behavior()
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daSanbo_c::Render()
@@ -214,7 +231,7 @@ void daSanbo_c::CallStateUpdate() {
 }
 
 int daSanbo_c::EnterStacked() {
-    mState = 0;
+    mState = STATE_STACKED;
     return 1;
 }
 
@@ -229,7 +246,7 @@ int daSanbo_c::UpdateStackedBody() {
     daSanbo_c *next = mNextSegment;
 
     if (!next) {
-        ChangeState(1);
+        ChangeState(STATE_LEADER);
     } else {
         int vy;
         int clamped;
@@ -237,15 +254,15 @@ int daSanbo_c::UpdateStackedBody() {
         mPos.x = next->mPos.x;
         mPos.z = mNextSegment->mPos.z;
 
-        vy = mSpeed.y - 0x2000;
+        vy = mSpeed.y - FX32_CONST(2);
         clamped = mTerminalVelocity;
         if (vy >= clamped)
             clamped = vy;
         mSpeed.y = clamped;
         mPos.y += mSpeed.y;
 
-        if (mPos.y < mNextSegment->mPos.y + 0x6e000) {
-            mPos.y = mNextSegment->mPos.y + 0x6e000;
+        if (mPos.y < mNextSegment->mPos.y + FX32_CONST(110)) {
+            mPos.y = mNextSegment->mPos.y + FX32_CONST(110);
             mSpeed.y = 0;
         }
 
@@ -277,7 +294,7 @@ int daSanbo_c::EnterLeader() {
         mScale.y = FX32_ONE;
         mScale.z = FX32_ONE;
     }
-    mState = 1;
+    mState = STATE_LEADER;
     return 1;
 }
 
@@ -301,7 +318,7 @@ int daSanbo_c::UpdateLeader() {
             dActor_c *spawned = dActor_c::Spawn(SANBO_BODY, uniqueID, mPos, &mAngle, mAreaId, -1);
             if (spawned != 0) {
                 mNextSegment = (daSanbo_c *)spawned;
-                ChangeState(4);
+                ChangeState(STATE_STACKED_GROWING);
                 if (GetSegmentIndex() >= 3)
                     GetHead()->mInstantSprout = 0;
             }
@@ -321,16 +338,16 @@ int daSanbo_c::UpdateLeader() {
 int daSanbo_c::EnterKnockback() {
 
     if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(0x122, 2, mPos, (Vector3_16 *)0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, (Vector3_16 *)0, mAreaId, -1);
     }
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
-    mSpeed.y = 0x14000;
+    mSpeed.y = FX32_CONST(20);
     if (mHitActor->param1 == 2)
-        mHorzSpeed = 0x28000;
+        mHorzSpeed = FX32_CONST(40);
     else
-        mHorzSpeed = 0x14000;
-    mState = 2;
+        mHorzSpeed = FX32_CONST(20);
+    mState = STATE_KNOCKBACK;
     return 1;
 }
 
@@ -346,7 +363,7 @@ int daSanbo_c::UpdateKnockback() {
     if (mParticle0 != 0 && mParticle1 != 0) {
         x = mPos.x;
         z = mPos.z;
-        y = mPos.y + 0x3c000;
+        y = mPos.y + FX32_CONST(60);
         pos.x = x;
         pos.y = y;
         pos.z = z;
@@ -370,12 +387,12 @@ int daSanbo_c::EnterInMouth() {
 
     UnlinkSegment();
     mHorzSpeed = 0;
-    mState = 3;
+    mState = STATE_IN_MOUTH;
     return 1;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 int daSanbo_c::UpdateInMouth() {
@@ -385,7 +402,7 @@ int daSanbo_c::UpdateInMouth() {
 }
 
 int daSanbo_c::EnterStackedGrowing() {
-    mState = 4;
+    mState = STATE_STACKED_GROWING;
     return 1;
 }
 
@@ -394,9 +411,9 @@ int daSanbo_c::UpdateStackedOnGrowingBody() {
     daSanbo_c *next = mNextSegment;
 
     if (!next) {
-        ChangeState(1);
+        ChangeState(STATE_LEADER);
     } else {
-        int fullHeight = 0x6e000;
+        int fullHeight = FX32_CONST(110);
         int scale = next->mScale.x;
         int raised = FX_MUL(scale, fullHeight);
 
@@ -409,7 +426,7 @@ int daSanbo_c::UpdateStackedOnGrowingBody() {
         mOffset.y = 0;
         mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), 0xe000);
         if (raised == fullHeight)
-            ChangeState(0);
+            ChangeState(STATE_STACKED);
     }
     HandleAttacks();
     mdCcAc_c.Clear();
@@ -421,7 +438,7 @@ int daSanbo_c::EnterMegaKill() {
     int rnd;
 
     if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(0x122, 2, mPos, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, 0, mAreaId, -1);
     }
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     UnlinkSegment();
@@ -429,12 +446,12 @@ int daSanbo_c::EnterMegaKill() {
     rnd = RandomIntInternal(&gActorRng.value);
     mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - 0x4000));
     mAngle.y = (mPrevAngle.y + 0x8000);
-    mSpeed.y = 0x28000;
-    mHorzSpeed = 0xa000;
+    mSpeed.y = FX32_CONST(40);
+    mHorzSpeed = FX32_CONST(10);
     mTimer = 45;
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
-    mState = 5;
+    mState = STATE_MEGA_KILL;
     return 1;
 }
 
@@ -452,7 +469,7 @@ void daSanbo_c::UpdateModelAndShadow() {
     struct Vector3 cam;
     int head;
 
-    if (mState == 5) {
+    if (mState == STATE_MEGA_KILL) {
         head = (actorID == SANBO_HEAD);
         if (head) {
             int y;
@@ -472,18 +489,18 @@ void daSanbo_c::UpdateModelAndShadow() {
             mMatrix.t.y = mPos.y >> 3;
             mMatrix.t.z = mPos.z >> 3;
 
-            DropShadowRadHeight(mShadowModel, mMatrix, 0xa0000, 0x2bc000, 0xf);
+            DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(160), FX32_CONST(700), 0xf);
             return;
         }
     }
 
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
     mModel.mat4x3.t.x = (mPos.x + mOffset.x) >> 3;
-    mModel.mat4x3.t.y = (mPos.y + 0x3c000) >> 3;
+    mModel.mat4x3.t.y = (mPos.y + FX32_CONST(60)) >> 3;
     mModel.mat4x3.t.z = (mPos.z + mOffset.z) >> 3;
 
-    if (mNextSegment == 0 || mState == 2 || mState == 5) {
-        DropShadowRadHeight(mShadowModel, mModel.mat4x3, 0x82000, 0x2bc000, 0xf);
+    if (mNextSegment == 0 || mState == STATE_KNOCKBACK || mState == STATE_MEGA_KILL) {
+        DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(130), FX32_CONST(700), 0xf);
     }
 }
 
@@ -511,7 +528,7 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
 #include "decl_Player.h"
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 void daSanbo_c::HandleAttacks() {
@@ -544,7 +561,7 @@ void daSanbo_c::HandleAttacks() {
         UnlinkSegment();
         {
             if (IsActorID(this, SANBO_HEAD))
-                dActor_c::Spawn(0x122, 2, mPos, 0, mAreaId, -1);
+                dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, 0, mAreaId, -1);
         }
         PoofAndDestroy();
         return;
@@ -558,17 +575,17 @@ void daSanbo_c::HandleAttacks() {
     if (other == 0)
         return;
 
-    if (mState == 1) {
-        if (IsActorID(other, 0x135)) {
+    if (mState == STATE_LEADER) {
+        if (IsActorID(other, ACTOR_ONIMASU)) {
             radius = mdCcAc_c.radius;
-            if (Vec3_HorzDist(&mPos, &other->mPos) < radius + 0x1a9000) {
+            if (Vec3_HorzDist(&mPos, &other->mPos) < radius + FX32_CONST(425)) {
                 angle = Vec3_HorzAngle(&other->mPos, &mPos);
                 index = (unsigned short)angle >> 4;
                 sine = FX_SinIdx(index);
-                dist = mdCcAc_c.radius + 0x1a9000;
+                dist = mdCcAc_c.radius + FX32_CONST(425);
                 mPos.x = other->mPos.x + FX_MUL(dist, sine);
                 cosine = FX_CosIdx(index);
-                dist2 = mdCcAc_c.radius + 0x1a9000;
+                dist2 = mdCcAc_c.radius + FX32_CONST(425);
                 mPos.z = other->mPos.z + FX_MUL(dist2, cosine);
             }
         }
@@ -586,7 +603,7 @@ void daSanbo_c::HandleAttacks() {
         if (flags & 0x40000) {
             x = mPos.x;
             z = mPos.z;
-            y = mPos.y + 0x3c000;
+            y = mPos.y + FX32_CONST(60);
             pos.x = x;
             pos.y = y;
             pos.z = z;
@@ -595,16 +612,16 @@ void daSanbo_c::HandleAttacks() {
                 Particle::System::NewCleanParticle(mParticle1, kPtclDeathB, pos.x, pos.y, pos.z, 0);
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
-            ChangeState(2);
+            ChangeState(STATE_KNOCKBACK);
         } else if ((flags & 0x26fe0) || player->IsOnShell() != 0 ||
                    player->mIsMetal != 0) {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
-            ChangeState(2);
-        } else if (mdCcAc_c.hitFlags & 0x10) {
+            ChangeState(STATE_KNOCKBACK);
+        } else if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
             mHitActor = player;
             player->IncMegaKillCount();
-            ChangeState(5);
+            ChangeState(STATE_MEGA_KILL);
         } else {
             state = mState;
             if (state == 0) {
@@ -614,13 +631,13 @@ void daSanbo_c::HandleAttacks() {
                         vv1.x = mPos.x;
                         vv1.y = mPos.y;
                         vv1.z = mPos.z;
-                        player->Hurt(vv1, 2, 0xc000, 1, 0, 1);
+                        player->Hurt(vv1, 2, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (mSpeed.y == 0 && prev->mSpeed.y == 0) {
                     vv2.x = mPos.x;
                     vv2.y = mPos.y;
                     vv2.z = mPos.z;
-                    player->Hurt(vv2, 2, 0xc000, 1, 0, 1);
+                    player->Hurt(vv2, 2, FX32_CONST(12), 1, 0, 1);
                 }
             } else if (state == 1) {
                 if (mPrevSegment == 0) {
@@ -628,27 +645,27 @@ void daSanbo_c::HandleAttacks() {
                         vv3.x = mPos.x;
                         vv3.y = mPos.y;
                         vv3.z = mPos.z;
-                        player->Hurt(vv3, 2, 0xc000, 1, 0, 1);
+                        player->Hurt(vv3, 2, FX32_CONST(12), 1, 0, 1);
                     }
                 } else if (mWithMeshClsn.IsOnGround() != 0 && mPrevSegment->mSpeed.y == 0) {
                     vv4.x = mPos.x;
                     vv4.y = mPos.y;
                     vv4.z = mPos.z;
-                    player->Hurt(vv4, 2, 0xc000, 1, 0, 1);
+                    player->Hurt(vv4, 2, FX32_CONST(12), 1, 0, 1);
                 }
             } else {
                 vv5.x = mPos.x;
                 vv5.y = mPos.y;
                 vv5.z = mPos.z;
-                player->Hurt(vv5, 2, 0xc000, 1, 0, 1);
+                player->Hurt(vv5, 2, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
 
     {
-        int inMouth = (mFlags & 0x20000) != 0;
+        int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
         if (inMouth)
-            ChangeState(3);
+            ChangeState(STATE_IN_MOUTH);
     }
 }
 
@@ -661,7 +678,7 @@ void daSanbo_c::UpdateWanderYaw() {
 
     if (player) {
         dist = Vec3_HorzDist(&mRootPos, &player->mPos);
-        if (dist < 0x3e8000)
+        if (dist < FX32_CONST(1000))
             target = &player->mPos;
         else
             target = &mRootPos;
@@ -676,9 +693,9 @@ void daSanbo_c::UpdateWanderYaw() {
 }
 
 int daSanbo_c::CalcShyAwayAngle(int x) {
-    if (x > 0x190000)
+    if (x > FX32_CONST(400))
         return 0;
-    int rate = FX_Div(0x4000, 0xc8000);
+    int rate = FX_Div(FX32_CONST(4), FX32_CONST(200));
     int drop = FX_MUL(rate, x);
     s16 r = 0x8000 - drop;
     return r;

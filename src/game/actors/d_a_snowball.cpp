@@ -136,7 +136,7 @@ void daSnowball_c::HandleContact() {
                 pos.x = mPos.x;
                 pos.y = mPos.y;
                 pos.z = mPos.z;
-                player->Hurt(pos, 1, 0xc000, 1, 0, 1);
+                player->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                 PlayBank3SoundAtPosition(SND3_SNOWBALL_BURST, &mCamSpacePos);
                 Particle::System::NewSimple(PTCL_SNOWBALL_BURST, mPos.x, mPos.y, mPos.z);
                 MarkForDestruction();
@@ -160,7 +160,7 @@ void daSnowball_c::HandleContact() {
  * 3. If either x/z velocity word at 0x0a4/0x0ac is non-zero, run the contact handler.
  * Always returns 1. */
 int daSnowball_c::State0() {
-    if (this->mReachedSpawnY == 0 && this->mTerminalVelocity == -0x3c000) {
+    if (this->mReachedSpawnY == 0 && this->mTerminalVelocity == -FX32_CONST(60)) {
         if (this->mSpawnPos.y > this->mPos.y) {
             this->mSpeed.y = 0;
             this->mVertAccel = 0;
@@ -273,16 +273,16 @@ int daSnowball_c::InitResources() {
 
     mShadowModel.InitCylinder();
 
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mdCcAc_c.Init(this, 0x1e000, 0x1e000, SNOWBALL_CC_FLAGS, SNOWBALL_CC_VULN);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mdCcAc_c.Init(this, FX32_CONST(30), FX32_CONST(30), SNOWBALL_CC_FLAGS, SNOWBALL_CC_VULN);
 
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mPos.y += 0x32000;
+    mPos.y += FX32_CONST(50);
     mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, 0x14000, 0x14000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
 
     SetState(&sSnowballState);
     return 1;

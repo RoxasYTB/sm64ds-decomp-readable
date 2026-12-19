@@ -98,7 +98,7 @@ int daObjCtMecha08_c::InitResources() {
     u8 setting = gLevelEntryBand;
     mMoveTimer = sCtMecha08LiftMotions[setting][mMoveDir].moveTimer;
     mSpeed.y = sCtMecha08LiftMotions[setting][mMoveDir].vertSpeed;
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
     return 1;
 }
 

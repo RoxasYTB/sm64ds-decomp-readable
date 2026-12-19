@@ -31,6 +31,9 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 struct BMD_File;
 
 /* Was spelled with an address name no symbols.txt defines. ov002's relocs
@@ -66,7 +69,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
     if (otherActor == 0) {
         return;
     }
-    isPlayer = (otherActor->actorID == 0xbf);
+    isPlayer = (otherActor->actorID == ACTOR_PLAYER);
     if (isPlayer == 0) {
         return;
     }
@@ -81,12 +84,12 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
            zeroing them stops the horizontal motion; the vertical speed
            becomes 0x1e000 up with -0x4000 acceleration. */
         mDeflected = 1;
-        Sound::Play(NCS_SEQARC_PLAYER, 0xa5, mCamSpacePos);
+        Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, mCamSpacePos);
         mPrevAngle.y -= 0x8000;
         mSpeed.x = 0;
-        mSpeed.y = 0x1e000;
+        mSpeed.y = FX32_CONST(30);
         mSpeed.z = 0;
-        mVertAccel = -0x4000;
+        mVertAccel = -FX32_CONST(4);
         return;
     }
     flags = mdCcAc_c.hitFlags;
@@ -99,7 +102,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    player->Hurt(v, 1, 0xc000, 1, 0, 1);
+    player->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
 }
 
 /* The state's main handler. The (u16) read matches the ROM's ldrh; the plain
@@ -190,10 +193,10 @@ int daPropeller_Heyho_Fire_c::InitResources() {
     mFireVariant = param1 & 0xff;
     if (mFireVariant > 1)
         mFireVariant = 0;
-    mTerminalVelocity = -0x64000;
-    mdCcAc_c.Init(this, 0xa000, 0xa000, 0x200004, 0);
+    mTerminalVelocity = -FX32_CONST(100);
+    mdCcAc_c.Init(this, FX32_CONST(10), FX32_CONST(10), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, 0xa000, 0xa000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(10), FX32_CONST(10), 0, 0);
     SetState(&sPropellerHeyhoFireState);
     return 1;
 }

@@ -45,6 +45,22 @@
 
 #pragma defer_codegen off
 
+/* gTgzStates indices: the state SetState installs. */
+#define STATE_SPIN 0
+#define STATE_WALK 1
+#define STATE_KNOCKBACK 2
+#define STATE_YOSHI_MOUTH 3
+#define STATE_SPIT 4
+#define STATE_KNOCKED_AWAY 5
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* The BCA gTgzWalkAnimFile has loaded. */
 #define TGZ_BCA (gTgzWalkAnimFile.filePtr)
 
@@ -108,7 +124,7 @@ int daTgz_c::GetHeightAboveWater() {
         {
             int y = this->mPos.y;
             int z = this->mPos.z;
-            int y2 = y + 0xc8000;
+            int y2 = y + FX32_CONST(200);
             int x = this->mPos.x;
             pos.x = x;
             pos.y = y2;
@@ -168,7 +184,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
                 this->mSpeed.y =
                     -(FX_Div(FX_MUL(normal.x, this->mSpeed.x) + FX_MUL(normal.z, this->mSpeed.z),
                              normal.y) +
-                      0x8000);
+                      FX32_CONST(8));
             }
             this->mAngle.x = this->GetPitchAlongHeading(&normal, this->mAngle.y);
             this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - 0x4000));
@@ -191,7 +207,7 @@ void daTgz_c::HandlePlayerCollision() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        this->SpawnCoins(v, 1, 0x2000, 0);
+        this->SpawnCoins(v, 1, FX32_CONST(2), 0);
         this->PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &this->mCamSpacePos);
         this->MarkForDestruction();
@@ -207,34 +223,34 @@ void daTgz_c::HandlePlayerCollision() {
     if (player == 0)
         return;
 
-    b = (player->actorID == 0xbf);
+    b = (player->actorID == ACTOR_PLAYER);
     if (b == 0)
         return;
 
-    b = ((this->mFlags & 0x20000) != 0);
+    b = ((this->mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
-        this->SetState(3);
+        this->SetState(STATE_YOSHI_MOUTH);
         return;
     }
 
     /* 0x403c0 = punch | kick | breakdance | slide kick | fire. */
     if ((this->mdCcAc_c.hitFlags & 0x403c0) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
-        if (this->mState != 1)
+        if (this->mState != STATE_WALK)
             return;
         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);
         this->mChasePlayer = player;
-        this->SetState(2);
+        this->SetState(STATE_KNOCKBACK);
         return;
     }
 
-    if (this->mdCcAc_c.hitFlags & 0x10) {
+    if (this->mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         player->IncMegaKillCount();
-        this->SetState(5);
+        this->SetState(STATE_KNOCKED_AWAY);
         return;
     }
 
-    if (this->mState == 4)
+    if (this->mState == STATE_SPIT)
         return;
 
     {
@@ -242,16 +258,16 @@ void daTgz_c::HandlePlayerCollision() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        player->Hurt(v, 2, 0xc000, 1, 0, 1);
+        player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 /* Hit response during the spin. Mega sets the heading away from the player
@@ -268,7 +284,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     if (!IsPlayerActor(player))
         return;
     if (IsBeingEaten(this)) {
-        this->SetState(3);
+        this->SetState(STATE_YOSHI_MOUTH);
         return;
     }
     int flags = this->mdCcAc_c.hitFlags;
@@ -276,7 +292,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         this->mAngle.y = this->mPrevAngle.y + 0x8000;
         player->IncMegaKillCount();
-        this->SetState(5);
+        this->SetState(STATE_KNOCKED_AWAY);
         return;
     }
     if ((flags & 0x40000) != 0)
@@ -285,7 +301,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    player->Hurt(v, 2, 0xc000, 1, 0, 1);
+    player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Tumble matrix: translate to pos>>3, up by the egg-aim height, rotate, then
@@ -321,20 +337,20 @@ void daTgz_c::UpdateModelMatrix() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 void daTgz_c::UpdateMatrixAndShadow() {
     if (IsInYoshiMouth(this))
         return;
-    if (this->mState == 5)
+    if (this->mState == STATE_KNOCKED_AWAY)
         this->UpdateTumbleMatrix();
     else
         this->UpdateModelMatrix();
     this->mShadowMatrix.t.x = this->mPos.x >> 3;
     this->mShadowMatrix.t.y = this->mPos.y >> 3;
     this->mShadowMatrix.t.z = this->mPos.z >> 3;
-    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, 0x50000, 0x320000, 0xf);
+    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), 0xf);
 }
 
 /* State 5 update: tumble backward until the ground or the 45-frame timer. */
@@ -353,7 +369,7 @@ int daTgz_c::St_KnockedAway_Main() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        SpawnCoins(v, 1, 0x2000, 0);
+        SpawnCoins(v, 1, FX32_CONST(2), 0);
         PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
         MarkForDestruction();
@@ -364,18 +380,18 @@ int daTgz_c::St_KnockedAway_Main() {
 /* State 5 entry: launch upward at 40.0 and arm the 45-frame tumble. */
 int daTgz_c::St_KnockedAway_Init() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mHorzSpeed = 0xa000;
-    mSpeed.y = 0x28000;
+    mHorzSpeed = FX32_CONST(10);
+    mSpeed.y = FX32_CONST(40);
     mAngle.x = 0;
     mAngle.z = 0;
     mActionTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, 0, 0x1000, 0);
-    mAnmModel.speed = 0x4000;
+    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_CONST(4);
     int aimHeight = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + aimHeight, mPos.z);
     int aimHeightAgain = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + aimHeightAgain, mPos.z);
-    mState = 5;
+    mState = STATE_KNOCKED_AWAY;
     return 1;
 }
 
@@ -394,9 +410,9 @@ int daTgz_c::St_Spit_Main() {
 
     if (mWithMeshClsn.JustHitGround()) {
         mSpeed.y = mSpeed.y * -0x3c / 100;
-        if (mSpeed.y > 0x8000) {
+        if (mSpeed.y > FX32_CONST(8)) {
             x = mPos.x;
-            y = mPos.y + 0x28000;
+            y = mPos.y + FX32_CONST(40);
             z = mPos.z;
             vec.x = x;
             vec.y = y;
@@ -407,7 +423,7 @@ int daTgz_c::St_Spit_Main() {
             mSpeed.y = 0;
             mAngle.x = 0;
             mWithMeshClsn.ClearLimMovFlag();
-            this->SetState(1);
+            this->SetState(STATE_WALK);
         }
     }
 
@@ -435,7 +451,7 @@ int daTgz_c::St_Spit_Init() {
     int one;
 
     mFlags &= ~0x80000;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mSpeed.y = 0;
 
     carrier = mEatingPlayer;
@@ -455,7 +471,7 @@ int daTgz_c::St_Spit_Init() {
 
     sinv = FX_SinIdx((u16)mAngle.y >> 4);
     mPos.x = mPos.x + FX_MUL(sinv, 0x3c000);
-    mPos.y = mPos.y + 0x85000;
+    mPos.y = mPos.y + FX32_CONST(133);
     cosv = FX_CosIdx((u16)mAngle.y >> 4);
     mPos.z = mPos.z + FX_MUL(cosv, 0x3c000);
 
@@ -463,7 +479,7 @@ int daTgz_c::St_Spit_Init() {
     {
         int ty = carrier->mPos.y;
         int tz = carrier->mPos.z;
-        int ty2 = ty + 0x50000;
+        int ty2 = ty + FX32_CONST(80);
         int tx = carrier->mPos.x;
         v.x = tx;
         v.y = ty2;
@@ -475,7 +491,7 @@ int daTgz_c::St_Spit_Init() {
     mEatingPlayer = 0;
     mWithMeshClsn.SetLimMovFlag();
 
-    mState = 4;
+    mState = STATE_SPIT;
     return 1;
 }
 
@@ -495,10 +511,10 @@ int daTgz_c::St_YoshiMouth_Main() {
         mPos.z = src[2];
     }
     if (IsFlagSet(this, 0x80000))
-        this->SetState(4);
+        this->SetState(STATE_SPIT);
     else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
-        this->SetState(1);
+        this->SetState(STATE_WALK);
     }
     return 1;
 }
@@ -507,7 +523,7 @@ int daTgz_c::St_YoshiMouth_Main() {
 int daTgz_c::St_YoshiMouth_Init() {
     mHorzSpeed = 0;
     mdCcAc_c.Clear();
-    mState = 3;
+    mState = STATE_YOSHI_MOUTH;
     return 1;
 }
 
@@ -523,7 +539,7 @@ int daTgz_c::St_Knockback_Main() {
         mWithMeshClsn.ClearLimMovFlag();
         mChasePlayer = 0;
         mPrevAngle.y = mAngle.y;
-        this->SetState(1);
+        this->SetState(STATE_WALK);
     }
 
     if (mWaterY != 0)
@@ -549,12 +565,12 @@ int daTgz_c::St_Knockback_Main() {
  * the heading dActor_c::UpdatePos integrates mHorzSpeed along, and
  * Vec3_HorzAngle(hitter, self) points from the hitter to us. */
 int daTgz_c::St_Knockback_Init() {
-    mHorzSpeed = 0x5000;
-    mSpeed.y = 0xd000;
+    mHorzSpeed = FX32_CONST(5);
+    mSpeed.y = FX32_CONST(13);
     short ang = Vec3_HorzAngle(&mChasePlayer->mPos, &mPos);
     mPrevAngle.y = ang;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 2;
+    mState = STATE_KNOCKBACK;
     return 1;
 }
 
@@ -579,21 +595,21 @@ int daTgz_c::St_Walk_Main() {
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
     if (DecIfAbove0_Byte(&mActionTimer) == 0)
-        this->SetState(1);
+        this->SetState(STATE_WALK);
     return 1;
 }
 
 /* State 1 entry. */
 void daTgz_c::St_Walk_Init() {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mWithMeshClsn.SetHeight(0x28000);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mWithMeshClsn.SetHeight(FX32_CONST(40));
     mHorzSpeed = 0x1b33;
     mTurnTarget = RandomIntInternal(&gActorRng.value);
     mActionTimer = RandomIntInternal(&gActorRng.value);
-    mState = 1;
+    mState = STATE_WALK;
 }
 
 /* State 0 update: spin, splash, and settle into the walk. */
@@ -618,12 +634,12 @@ int daTgz_c::St_Spin_Main() {
                 Particle::System::New(mRippleId, kPtclRipple, mPos.x, gWaterHeight, mPos.z, 0, 0);
         }
         mVertAccel = -0x400;
-        mTerminalVelocity = -0x5000;
-        mHorzSpeed = 0x2000;
+        mTerminalVelocity = -FX32_CONST(5);
+        mHorzSpeed = FX32_CONST(2);
     } else {
-        mVertAccel = -0x2000;
-        mTerminalVelocity = -0x3c000;
-        mHorzSpeed = 0x4000;
+        mVertAccel = -FX32_CONST(2);
+        mTerminalVelocity = -FX32_CONST(60);
+        mHorzSpeed = FX32_CONST(4);
     }
     mInWater = underwater;
 
@@ -634,17 +650,17 @@ int daTgz_c::St_Spin_Main() {
             PoofDust();
             PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
             MarkForDestruction();
-        } else if (mSpeed.y < 0xa000) {
+        } else if (mSpeed.y < FX32_CONST(10)) {
             mSpeed.y = 0;
             mAngle.x = mPrevAngle.x;
             mAngle.y = mPrevAngle.y;
             mAngle.z = mPrevAngle.z;
             mWithMeshClsn.ClearLimMovFlag();
             mFlags |= 0x10000000u;
-            this->SetState(1);
+            this->SetState(STATE_WALK);
         } else {
             x = mPos.x;
-            y = mPos.y + 0x28000;
+            y = mPos.y + FX32_CONST(40);
             z = mPos.z;
             vec.x = x;
             vec.y = y;
@@ -661,12 +677,12 @@ int daTgz_c::St_Spin_Main() {
 
 /* State 0 entry. */
 int daTgz_c::St_Spin_Init() {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0x4000;
-    mSpeed.y = 0x19000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(4);
+    mSpeed.y = FX32_CONST(25);
     mWithMeshClsn.SetLimMovFlag();
-    mState = 0;
+    mState = STATE_SPIN;
     return 1;
 }
 
@@ -711,8 +727,8 @@ int daTgz_c::Render()
 
 int daTgz_c::Behavior()
 {
-    if ((mState != 1 || mWithMeshClsn.IsOnGround()) && mState != 4 && mState != 5 &&
-        IsTooFarAwayFromPlayer(0x5dc000)) {
+    if ((mState != STATE_WALK || mWithMeshClsn.IsOnGround()) && mState != STATE_SPIT && mState != STATE_KNOCKED_AWAY &&
+        IsTooFarAwayFromPlayer(FX32_CONST(1500))) {
         if (DecIfAbove0_Byte(&mDespawnTimer) == 0) {
             MarkForDestruction();
             return 1;
@@ -722,7 +738,7 @@ int daTgz_c::Behavior()
         this->CallStateUpdate();
         MakeVanishLuigiWork(mdCcAc_c);
         this->UpdateMatrixAndShadow();
-        if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE && mPos.y <= -0x1600000) {
+        if (gCurrentSublevel == SUBLEVEL_RAINBOW_CRUISE && mPos.y <= -FX32_CONST(5632)) {
             PoofDust();
             PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
             MarkForDestruction();
@@ -739,16 +755,16 @@ int daTgz_c::InitResources()
     bmd = dExtSimpleModel_c::LoadFile(gTogezoModelFile);
     mAnmModel.SetFile(bmd, 1, -1);
     dExtFrameCtrl_c::LoadFile(gTgzWalkAnimFile);
-    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     if (!mShadowModel.InitCylinder())
         return 0;
-    mdCcAc_c.Init(this, 0x2d000, 0x3c000, 0x200000, 0x4a3d0);
+    mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, 0x4a3d0);
     mWithMeshClsn.Init(this, 0x2d000, 0, &mPrevAngle, &mAngle);
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mDespawnTimer = 44;
-    this->SetState(0);
+    this->SetState(STATE_SPIN);
     mShadowMatrix = IDENTITY_MATRIX4X3;
     this->UpdateMatrixAndShadow();
     return 1;

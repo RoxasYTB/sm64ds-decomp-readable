@@ -56,6 +56,39 @@
 #include "Ov007Item.h"
 #include "sound_data.h"
 
+/* The commands the menu passes DSMT_MenuCallback. A sound item is the menu's
+   order (DSMT_UpdateBootArgs): item 0 is sound mode 2, item 1 mode 0, item 2
+   mode 1. */
+#define DSMT_CMD_SOUND_ITEM_0       1
+#define DSMT_CMD_SOUND_ITEM_1       2
+#define DSMT_CMD_SOUND_ITEM_2       3
+#define DSMT_CMD_BACKLIGHT_ON       4
+#define DSMT_CMD_BACKLIGHT_OFF      5
+#define DSMT_CMD_ERASE_FILE_0       8
+#define DSMT_CMD_ERASE_FILE_1       9
+#define DSMT_CMD_ERASE_FILE_2       10
+#define DSMT_CMD_COPY_FILE_0_TO_1   11
+#define DSMT_CMD_COPY_FILE_0_TO_2   12
+#define DSMT_CMD_COPY_FILE_1_TO_0   13
+#define DSMT_CMD_COPY_FILE_1_TO_2   14
+#define DSMT_CMD_COPY_FILE_2_TO_0   15
+#define DSMT_CMD_COPY_FILE_2_TO_1   16
+#define DSMT_CMD_TITLE_MUSIC        17
+#define DSMT_CMD_SELECT_MUSIC       18
+#define DSMT_CMD_STOP_MUSIC         19
+#define DSMT_CMD_READ_FILES         20
+#define DSMT_CMD_READ_MINIGAMES     21
+#define DSMT_CMD_ERASE_UNUSED_FILES 22 /* the files whose flags1 bit 0 is clear */
+#define DSMT_CMD_SAVE_MINIGAMES     23
+
+/* What Menu_Update returns: the scene to go to. */
+#define DSMT_RESULT_RESTART      2
+#define DSMT_RESULT_START_FILE_0 3
+#define DSMT_RESULT_START_FILE_1 4
+#define DSMT_RESULT_START_FILE_2 5
+#define DSMT_RESULT_VS           6
+#define DSMT_RESULT_MINIGAMES    7
+
 extern "C" {
 extern FileSaveData *gDsmtSaveFiles;
 extern u8 gDsmtBootArgsFileUsed[];
@@ -136,60 +169,60 @@ void DSMT_MenuReleaseFile(void *file) {
 u8 DSMT_MenuCallback(s32 command) {
     u8 failed = 0;
 
-    if (command == 1) {
+    if (command == DSMT_CMD_SOUND_ITEM_0) {
         SetSoundMode(2);
-    } else if (command == 2) {
+    } else if (command == DSMT_CMD_SOUND_ITEM_1) {
         SetSoundMode(0);
-    } else if (command == 3) {
+    } else if (command == DSMT_CMD_SOUND_ITEM_2) {
         SetSoundMode(1);
-    } else if (command == 4) {
+    } else if (command == DSMT_CMD_BACKLIGHT_ON) {
         TurnBacklightOn();
-    } else if (command == 5) {
+    } else if (command == DSMT_CMD_BACKLIGHT_OFF) {
         TurnBacklightOff();
-    } else if (command == 8) {
+    } else if (command == DSMT_CMD_ERASE_FILE_0) {
         SaveData::EraseSaveFile(0, (char *)DSMT_GetFileBuffer(0));
         CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
-    } else if (command == 9) {
+    } else if (command == DSMT_CMD_ERASE_FILE_1) {
         SaveData::EraseSaveFile(1, (char *)DSMT_GetFileBuffer(1));
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
-    } else if (command == 10) {
+    } else if (command == DSMT_CMD_ERASE_FILE_2) {
         SaveData::EraseSaveFile(2, (char *)DSMT_GetFileBuffer(2));
         CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
-    } else if (command == 11) {
+    } else if (command == DSMT_CMD_COPY_FILE_0_TO_1) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(0);
         if (CopyFileSaveData(0, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
             failed = 1;
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
-    } else if (command == 12) {
+    } else if (command == DSMT_CMD_COPY_FILE_0_TO_2) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(0);
         if (CopyFileSaveData(0, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
             failed = 1;
         CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
-    } else if (command == 13) {
+    } else if (command == DSMT_CMD_COPY_FILE_1_TO_0) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(1);
         if (CopyFileSaveData(1, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
             failed = 1;
         CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
-    } else if (command == 14) {
+    } else if (command == DSMT_CMD_COPY_FILE_1_TO_2) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(1);
         if (CopyFileSaveData(1, fileBuffer, 2, DSMT_GetFileBuffer(2)) == 0)
             failed = 1;
         CopyFileSaveData(2, DSMT_GetFileBuffer(2), -1, &gSaveBlock.file);
-    } else if (command == 15) {
+    } else if (command == DSMT_CMD_COPY_FILE_2_TO_0) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(2);
         if (CopyFileSaveData(2, fileBuffer, 0, DSMT_GetFileBuffer(0)) == 0)
             failed = 1;
         CopyFileSaveData(0, DSMT_GetFileBuffer(0), -1, &gSaveBlock.file);
-    } else if (command == 16) {
+    } else if (command == DSMT_CMD_COPY_FILE_2_TO_1) {
         FileSaveData *fileBuffer = DSMT_GetFileBuffer(2);
         if (CopyFileSaveData(2, fileBuffer, 1, DSMT_GetFileBuffer(1)) == 0)
             failed = 1;
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
-    } else if (command == 17) {
+    } else if (command == DSMT_CMD_TITLE_MUSIC) {
         DSMT_SetPendingMusic(NCS_BGM_TITLE, 8);
-    } else if (command == 18) {
+    } else if (command == DSMT_CMD_SELECT_MUSIC) {
         DSMT_SetPendingMusic(NCS_BGM_SELECT, 8);
-    } else if (command == 20) {
+    } else if (command == DSMT_CMD_READ_FILES) {
         FileSaveData *files = new FileSaveData[3];
         u32 saveSlot;
         DSMT_SetFileBuffers(files);
@@ -199,19 +232,19 @@ u8 DSMT_MenuCallback(s32 command) {
             CopyFileSaveData(saveSlot, files, -1, &gSaveBlock.file);
             DSMT_UpdateBootArgs(saveSlot);
         }
-    } else if (command == 21) {
+    } else if (command == DSMT_CMD_READ_MINIGAMES) {
         if (SaveData::ReadMinigameData(&gMinigameSave) == 0)
             failed = 1;
-    } else if (command == 22) {
+    } else if (command == DSMT_CMD_ERASE_UNUSED_FILES) {
         s32 saveSlot;
         for (saveSlot = 0; saveSlot < 3; saveSlot++) {
             FileSaveData *fileBuffer = DSMT_GetFileBuffer(saveSlot);
             if ((fileBuffer->flags1 & 1) == 0)
                 SaveData::EraseSaveFile(saveSlot, (char *)fileBuffer);
         }
-    } else if (command == 23) {
+    } else if (command == DSMT_CMD_SAVE_MINIGAMES) {
         SaveData::SaveMinigames(&gMinigameSave);
-    } else if (command == 19) {
+    } else if (command == DSMT_CMD_STOP_MUSIC) {
         Sound::StopLoadedMusic_Layer1(60);
     }
     DSMT_UpdateBootArgs(gSaveBlock.activeFile);
@@ -277,14 +310,14 @@ s32 dScDSMT_c::Behavior() {
 
     if ((unsigned int)(result - 3) <= 2) {
         int saveSlot = 0;
-        if (result == 4) {
+        if (result == DSMT_RESULT_START_FILE_1) {
             saveSlot = 1;
-        } else if (result == 5) {
+        } else if (result == DSMT_RESULT_START_FILE_2) {
             saveSlot = 2;
         }
         CopyFileSaveData(saveSlot, gDsmtSaveFiles + saveSlot, -1, &gSaveBlock.file);
         StartFile(SUBLEVEL_MAIN_CASTLE, 0);
-    } else if (result == 6) {
+    } else if (result == DSMT_RESULT_VS) {
         if (gOverlayGapHeap == 0) {
             Heap *archiveHeap = (Heap *)CreateOverlayGapHeap();
             Heap *previousHeap = archiveHeap->SetDefault();
@@ -296,9 +329,9 @@ s32 dScDSMT_c::Behavior() {
             LoadOverlay((int)&OVERLAY_102_ID);
         }
         dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_NEW, FADE_COLOR_WHITE);
-    } else if (result == 7) {
+    } else if (result == DSMT_RESULT_MINIGAMES) {
         StartMinigameMenu(0);
-    } else if (result == 2) {
+    } else if (result == DSMT_RESULT_RESTART) {
         dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_WHITE);
     }
 

@@ -47,6 +47,9 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Ring_c_ActorId {
     ACTOR_OBJ_VOLCANO_CANNON = 243,
@@ -73,7 +76,7 @@ extern "C" {
  * off screen. This int-returning predicate is what makes the ROM
  * materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Ring_c through RTTI,
@@ -160,7 +163,7 @@ s32 daObjFl_Ring_c::Behavior() {
             v[0] = mPos.x;
             v[1] = mPos.y;
             v[2] = mPos.z;
-            v[1] = mPos.y + 0x1f4000;
+            v[1] = mPos.y + FX32_CONST(500);
             s = (daObj_volcanoCannon_c *)dActor_c::Spawn(ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3 *)v, 0, mAreaId, -1);
             s->mSpawner = this;
             s->mKillPosY = mPos.y;
@@ -173,10 +176,10 @@ s32 daObjFl_Ring_c::Behavior() {
     mPrevAngle.y += mPrevAngle.z;
     mAngle.y = mPrevAngle.y;
 
-    mMeshCollider.SetClipRadius(0x780000);
-    mMeshCollider.SetClipOffsetY(0x1000);
+    mMeshCollider.SetClipRadius(FX32_CONST(1920));
+    mMeshCollider.SetClipOffsetY(FX32_ONE);
     UpdateModelPosAndRotY();
-    if (IsClsnInRange(0x780000, 0x1000) != 0)
+    if (IsClsnInRange(FX32_CONST(1920), FX32_ONE) != 0)
         UpdateClsnPosAndRot();
 
     mTriggered = 0;

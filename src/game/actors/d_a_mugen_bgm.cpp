@@ -35,6 +35,7 @@
 #include "daPly_c.h"
 #include "daDoor_c.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 extern signed char sEndlessStairsFogAreaId;
 extern signed char gCurrentAreaId;
@@ -104,9 +105,9 @@ int daMugenBGM_c::Behavior() {
         int az = (z < 0) ? -z : z;
         if (x < 0)
             x = -x;
-        if (x < 0x320000) {
+        if (x < FX32_CONST(800)) {
             int y = rotated.y;
-            if (y > -0x12c000 && y < 0x5dc000 && az > 0x32000 && az < 0xc8000)
+            if (y > -FX32_CONST(300) && y < FX32_CONST(1500) && az > FX32_CONST(50) && az < FX32_CONST(200))
                 gMusicTrackModeOverride = (z < 0) ? 2 : -1;
         }
         return 1;
@@ -117,14 +118,14 @@ int daMugenBGM_c::Behavior() {
     color = depth;
     flag = 0;
 
-    if (NumStars() < 80 || gSaveBlock.file.mCharacter != 0) {
+    if (NumStars() < 80 || gSaveBlock.file.mCharacter != PLAYER_CHAR_MARIO) {
         int x = rotated.x;
         color = 0xd00;
         if (x < 0)
             x = -x;
-        if (x < 0x200000) {
+        if (x < FX32_CONST(512)) {
             int y = rotated.y;
-            if (y > -0x32000 && y < 0x1000000 && rotated.z < 0) {
+            if (y > -FX32_CONST(50) && y < FX32_CONST(4096) && rotated.z < 0) {
                 int d;
                 vol = 0;
                 flag = 127;
@@ -152,7 +153,7 @@ int daMugenBGM_c::Behavior() {
         mHorzSpeed = 1;
     }
 
-    if (Sound::PlaySub(0x2e, vol, flag, 0x1451, 0) != 0) {
+    if (Sound::PlaySub(NCS_BGM_MUGEN, vol, flag, 0x1451, 0) != 0) {
         if (flag == 0)
             mHorzSpeed = 0;
     }

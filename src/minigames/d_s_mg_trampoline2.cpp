@@ -65,6 +65,7 @@ enum d_s_mg_trampoline2_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "owner_language_ids.h"
 extern const s16 FX_SinCosTable_[];
 
 
@@ -241,9 +242,9 @@ s32 dScMgTrampoline2_c::InitResources() {
     G3X_AlphaBlend(true);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, FX_SinCosTable_[128 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]);
     this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
@@ -251,7 +252,7 @@ s32 dScMgTrampoline2_c::InitResources() {
     this->mCameras[0].mFovAngle = 0x400;
     Camera_UpdateMatrices(&mCameras[0]);
     this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.y = FX32_CONST(130);
     this->mCameras[1].mLookAt.z = 0;
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
@@ -356,7 +357,7 @@ void dScMgTrampoline2_c::StateIntro() {
     }
 
     {
-        int t = FX_Div(counter << 12, 0x5a000);
+        int t = FX_Div(counter << 12, FX32_CONST(90));
         /* Kept volatile: the ROM spills the previous point to the stack
            across the random draw, as in dScMgTrampoline_c::StateIntro.
            Measured 2026-11-16 (#821 r22): plain s16 locals shrink it
@@ -432,7 +433,7 @@ void dScMgTrampoline2_c::StatePlay() {
         Vector3 vecA;
         for (i = 0; i < d->count; i++) {
             vecA.x = 0;
-            vecA.y = 0x1000;
+            vecA.y = FX32_ONE;
             vecA.z = 0;
             Vec3_RotateZ(&vecA, d->angles[i]);
             TrmpItem::Spawn(&d->positions[i], &vecA, d->itemTypes[i], d->motionTypes[i]);
@@ -449,7 +450,7 @@ void dScMgTrampoline2_c::StatePlay() {
             Vector3 vecB;
             for (i = 0; i < d->count; i++) {
                 vecB.x = 0;
-                vecB.y = 0x1000;
+                vecB.y = FX32_ONE;
                 vecB.z = 0;
                 Vec3_RotateZ(&vecB, d->angles[i]);
                 TrmpItem::Spawn(&d->positions[i], &vecB, d->itemTypes[i], d->motionTypes[i]);
@@ -601,26 +602,26 @@ int Trmp2_PickFaceA(int x) {
     fx32 r;
     if (x < 5) {
         r = RAND_FX();
-        return r < 0xc00 ? 4 : 5;
+        return r < FX32_CONST(0.75) ? 4 : 5;
     }
     r = RAND_FX();
-    return r < 0xc00 ? 6 : 7;
+    return r < FX32_CONST(0.75) ? 6 : 7;
 }
 
 int Trmp2_PickFaceB(int a) {
     fx32 r;
     if (a < 5) {
         r = RAND_FX();
-        if (r < 0xc00)
+        if (r < FX32_CONST(0.75))
             return 4;
-        if (r < 0xe00)
+        if (r < FX32_CONST(0.875))
             return 5;
         return 8;
     }
     r = RAND_FX();
-    if (r < 0xc00)
+    if (r < FX32_CONST(0.75))
         return 6;
-    if (r < 0xe00)
+    if (r < FX32_CONST(0.875))
         return 8;
     return 7;
 }
@@ -705,7 +706,7 @@ void dScMgTrampoline2_c::SpawnWave() {
         }
 
         up.x = 0;
-        up.y = 0x1000;
+        up.y = FX32_ONE;
         up.z = 0;
         if (kind >= 5 || ((kind & 1) != 0 && (faces[i] == 8 || faces[i] == 5))) {
             Vec3_RotateZ(&up, 0x4000);
@@ -727,7 +728,7 @@ s32 dScMgTrampoline2_c::Behavior() {
     Jump2Popup_UpdateAll();
     Trmp2Spinner_UpdateAll();
     mParticleID =
-        Particle::System::NewCleanParticle(mParticleID, 0xf0, 0x280000, 0x700000, -0x580000, 0);
+        Particle::System::NewCleanParticle(mParticleID, 0xf0, FX32_CONST(640), FX32_CONST(1792), -FX32_CONST(1408), 0);
     Particle::System *trail = Particle::System::FromUniqueID(mParticleID);
     if (trail != 0) {
         trail->emitInterval = mRamp >> 12;
@@ -751,7 +752,7 @@ s32 dScMgTrampoline2_c::Render() {
 
     m.x = 0;
     m.y = 0;
-    m.z = -0xff8;
+    m.z = -FX32_CONST(0.998);
     Vec3_RotateX(&m, -0x4000);
 
     G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
@@ -764,7 +765,7 @@ s32 dScMgTrampoline2_c::Render() {
     if (mDrawSubScreen == 1) {
         count = sTrmp2Lives;
         a1v = 0x6e;
-        if (GetOwnerLanguage() == 5 || GetOwnerLanguage() == 4)
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
             a1v -= 4;
         for (i = 0; i < 3; i++) {
             if (i >= count) {
@@ -1086,11 +1087,11 @@ void Trmp2Spinner_Init(void *r0, int value) {
     spinner->mScale.x = size;
     spinner->mScale.y = size;
     spinner->mScale.z = size;
-    spinner->mPos.x = 0x60000;
-    spinner->mPos.y = 0x100000;
-    spinner->mPos.z = 0x18000;
-    spinner->mVel.x = -0x1C00;
-    spinner->mVel.y = -0x1C00;
+    spinner->mPos.x = FX32_CONST(96);
+    spinner->mPos.y = FX32_CONST(256);
+    spinner->mPos.z = FX32_CONST(24);
+    spinner->mVel.x = -FX32_CONST(1.75);
+    spinner->mVel.y = -FX32_CONST(1.75);
     spinner->mVel.z = 0;
     spinner->mPos.x += (RAND_FX() - 0x800) * 0x40;
     spinner->mVel.x -= RAND_FX() >> 1;

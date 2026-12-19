@@ -77,7 +77,7 @@ daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
 int daObjWc_Obj03_c::InitResources()
 {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
-    mCylinder.Init(this, 0x32000, 0x64000, 0x800002, 0);
+    mCylinder.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mWaterID = 0;
     mWaterParam = param1 & 1;
     mActive = 0;

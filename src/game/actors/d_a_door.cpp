@@ -92,6 +92,7 @@ enum daDoor_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "player_talk_ids.h"
 
 /* The vector temps below are VecFx32: a stack Vector3 would run its destructor. */
 /* One entry of gDoorVariantTable, indexed by param1 (the variant). */
@@ -300,7 +301,7 @@ int daDoor_c::St_CharIntro_Main(int p) {
         if (param1 != DOOR_LAST_KEY_MODEL) {
             SaveData::SetCharacterIntro(mKeyModelIdx - 1);
         } else {
-            Sound::ChangeMusicVolume(0x7f, 0xcb33);
+            Sound::ChangeMusicVolume(0x7f, FX32_CONST(12.7));
         }
         SetState(&sStayClosedState, p);
     }
@@ -350,7 +351,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                     pl->mHasNoCap = 1;
                     Sound_PlayBank3_2D(NCS_SE_SCT_ENTER_CHARROOM);
                     mTimer = 64;
-                    Sound::ChangeMusicVolume(0, 0x19666); /* 25.4 as fx32 */
+                    Sound::ChangeMusicVolume(0, FX32_CONST(25.4)); /* 25.4 as fx32 */
                 } else {
                     Sound_PlayBank3_2D(NCS_SE_SCT_ENTER_CHARROOM_1);
                 }
@@ -360,7 +361,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_EMPTY_ROOM);
                 else
                     Sound_PlayBank2_2D(NCS_SE_SYS_EMPTY_ROOM_1);
-                Sound::ChangeMusicVolume(0, 0x19666);
+                Sound::ChangeMusicVolume(0, FX32_CONST(25.4));
             }
             PlayBank3SoundAtPosition(param1 == DOOR_ALT_SOUND ? SND_SWING_END_ALT : SND_SWING_END,
                           &mCamSpacePos);
@@ -375,7 +376,7 @@ int daDoor_c::St_CharChange_Main(daPly_c *pl) {
             }
         } else {
             if (gDoorCharacterIntroActive == 0 && mTimer == 10 && param1 == DOOR_LAST_KEY_MODEL) {
-                Sound::ChangeMusicVolume(0x7f, 0xcb33);
+                Sound::ChangeMusicVolume(0x7f, FX32_CONST(12.7));
             }
         }
     }
@@ -517,13 +518,13 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     p->OpenBigDoor();
 
     /* 75 units forward and 110 to the side, or 110 the other way. */
-    static Vector3 sFrontOff(0x4b000, 0, 0x6e000);
-    static Vector3 sBackOff(0x4b000, 0, -0x6e000);
+    static Vector3 sFrontOff(0x4b000, 0, FX32_CONST(110));
+    static Vector3 sBackOff(0x4b000, 0, -FX32_CONST(110));
 
     PlacePlayer(p, &sFrontOff, &sBackOff);
 
     /* Key sits 76 units back and 109 to the side of the player. */
-    static Vector3 sKeyOff(-0x4c000, 0, 0x6d000);
+    static Vector3 sKeyOff(-0x4c000, 0, FX32_CONST(109));
 
     e = &gDoorVariantTable[param1];
 
@@ -574,7 +575,7 @@ int daDoor_c::St_UnlockingWithStar_Init() {
    go to state sWaitState. Was a C source. */
 int daDoor_c::St_TalkingToPlayer_Main(daPly_c *r1) {
     daDoor_c::UpdateKuppaMsgBgm();
-    if (r1->GetTalkState() == -1) {
+    if (r1->GetTalkState() == PLAYER_TALK_NONE) {
         if (IsInFrontOfPlayer(r1) == 0) {
             SetState(&sWaitState, (int)r1);
         }
@@ -687,25 +688,25 @@ int daDoor_c::IsKuppaMsgBgmOver() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown (UpdateKuppaMsgBgm); when it is done, call
-   Sound::PlaySub(0x24, 0x7f, 0, 0x7222 = 7.13 as fx32, 0) and return its
+   Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x7f, 0, 0x7222 = 7.13 as fx32, 0) and return its
    result, else 0. */
 int daDoor_c::FadeOutKuppaMsgBgm() {
     int r = daDoor_c::UpdateKuppaMsgBgm();
     if (r == 0)
         return 0;
-    return Sound::PlaySub(0x24, 0x7f, 0, 0x7222, 0);
+    return Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x7f, 0, 0x7222, 0);
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown sKuppaMsgBgmCountdown (DecIfAbove0_Short); while
-   the ticked value is still nonzero, call Sound::PlaySub(0x24, 0x14, 0x7f,
+   the ticked value is still nonzero, call Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x14, 0x7f,
    0x15666 = 21.4 as fx32, 0). Returns 1 once the countdown is zero. Was a C
    source. */
 int daDoor_c::UpdateKuppaMsgBgm() {
     int r = DecIfAbove0_Short(sKuppaMsgBgmCountdown);
     if (r) {
-        Sound::PlaySub(0x24, 0x14, 0x7f, 0x15666, 0);
+        Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x14, 0x7f, FX32_CONST(21.4), 0);
     }
     return sKuppaMsgBgmCountdown[0] == 0;
 }
@@ -731,11 +732,11 @@ int daDoor_c::UpdateCharIntro(daPly_c *player) {
     if (param1 != DOOR_LAST_KEY_MODEL) {
         if (mTimer == 0) {
             if ((player)->TryStartCharacterIntro() != 0) {
-                Sound::PlaySub(0x2b, 0, 0x7f, 0x15666, 0);
+                Sound::PlaySub(NCS_BGM_DEBUT, 0, 0x7f, FX32_CONST(21.4), 0);
                 mTimer = 120;
             }
         } else if (DecIfAbove0_Byte(&mTimer) == 0) {
-            Sound::PlaySub(0x2b, 0x7f, 0, 0x7222, 0);
+            Sound::PlaySub(NCS_BGM_DEBUT, 0x7f, 0, 0x7222, 0);
             mTimer += 1;
             return 0;
         }
@@ -781,8 +782,8 @@ int daDoor_c::TryOpenDoor(void *r5, daPly_c *r4) {
         return 0;
     }
     /* 100 units to either side of the door. */
-    static Vector3 sEnterPos(0, 0, 0x64000);
-    static Vector3 sEnterNeg(0, 0, -0x64000);
+    static Vector3 sEnterPos(0, 0, FX32_CONST(100));
+    static Vector3 sEnterNeg(0, 0, -FX32_CONST(100));
     PlacePlayer(r4, &sEnterPos, &sEnterNeg);
     SetState(r5, (int)r4);
     SetTouchScreenDelay();
@@ -993,7 +994,7 @@ s32 daDoor_c::InitResources() {
     }
 
     an = dExtFrameCtrl_c::LoadFile(gDoorOpenAnimationFile);
-    mModel.SetAnim((BCA_File *)an, 0x40000000, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)an, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     /* The model matrix takes the position >> 3. */
     Vec3_Asr(&scaledPos, &mPos, 3);
@@ -1013,7 +1014,7 @@ s32 daDoor_c::InitResources() {
         y = mPos.y;
         z = mPos.z;
         x = mPos.x;
-        w = y + 0xb4000; /* 180 units up */
+        w = y + FX32_CONST(180); /* 180 units up */
         mSpeed.x = x;
         mSpeed.y = w;
         {

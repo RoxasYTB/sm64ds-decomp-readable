@@ -42,6 +42,7 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 #include "SaveBlock.h"
+#include "player_talk_ids.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_c1_hikari_ActorId {
@@ -81,7 +82,7 @@ int daObjC1Hikari_c::InitResources() {
     if (gSaveBlock.file.flags1 & 0x80000000)
         return 0;
     mModel.SetFile((BMD_File *)gC1HikariModelFile.filePtr, 1, 0x13);
-    mCylinder.Init(this, mPos, 0xf0000, 0x8c000, 0x4800002, 0);
+    mCylinder.Init(this, mPos, FX32_CONST(240), FX32_CONST(140), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, 0);
     UpdateModelTransform();
     return 1;
 }
@@ -103,9 +104,9 @@ int daObjC1Hikari_c::Behavior() {
             return 1;
         p = mTalkPlayer;
 
-        vIn.x = -0x3b0000;
-        vIn.y = 0x200000;
-        vIn.z = 0x120000;
+        vIn.x = -FX32_CONST(944);
+        vIn.y = FX32_CONST(512);
+        vIn.z = FX32_CONST(288);
         vMid.x = 0;
         vMid.y = 0;
         vMid.z = 0;
@@ -114,13 +115,13 @@ int daObjC1Hikari_c::Behavior() {
         Vec3_Add(&vRes, &mPos, &vMid);
 
         switch (p->GetTalkState()) {
-        case 0:
+        case PLAYER_TALK_STARTING:
             if (ApproachLinear(p->mAngle.y, mAngle.y + 0x8000, 0x800)) {
                 Message::PrepareTalk();
                 p->ShowMessage(*this, 0x192, &vRes, 0, 0);
             }
             break;
-        case 1:
+        case PLAYER_TALK_ACTIVE:
             break;
         default:
             Message::EndTalk();
@@ -128,7 +129,7 @@ int daObjC1Hikari_c::Behavior() {
             break;
         }
     } else {
-        if (mCylinder.hitFlags & 0x8000000) {
+        if (mCylinder.hitFlags & DCC_TOUCHED) {
             dActor_c *o = dActor_c::FindWithID(mCylinder.otherOwner);
             if (o) {
                 if (IsPlayerActor(o)) {
@@ -148,9 +149,9 @@ int daObjC1Hikari_c::Behavior() {
         }
     }
 
-    vIn2.x = -0x3b0000;
+    vIn2.x = -FX32_CONST(944);
     vIn2.y = 0;
-    vIn2.z = 0x320000;
+    vIn2.z = FX32_CONST(800);
     vMid2.x = 0;
     vMid2.y = 0;
     vMid2.z = 0;
@@ -160,7 +161,7 @@ int daObjC1Hikari_c::Behavior() {
     mCylinder.pos.x = vRes2.x;
     mCylinder.pos.y = vRes2.y;
     mCylinder.pos.z = vRes2.z;
-    mCylinder.radius = 0xf0000;
+    mCylinder.radius = FX32_CONST(240);
     mCylinder.Clear();
     mCylinder.Update();
     return 1;

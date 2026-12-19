@@ -160,17 +160,17 @@ LevelRec sTibiDekaDLevelInfo = {(struct CLPS_Block *)&sTibiDekaDClps,
                                 0x0000001f};
 
 CLPS_Block sObjTdFutaClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00040fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjTdWaterClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fe0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sTibiDekaDArea0Star3Objects[3] = {
@@ -257,20 +257,20 @@ PathNode sTibiDekaDPathNodes[27] = {
 };
 
 CLPS_Block256 sTibiDekaDClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x001d,
-    {{0x00240fc0, 0x000000ff}, {0x019c0000, 0x000000ff}, {0x01000fc0, 0x000000ff},
-     {0x00040023, 0x000000ff}, {0x00730004, 0x000000ff}, {0x01040004, 0x000000ff},
-     {0x00744004, 0x000000ff}, {0x00040004, 0x000000ff}, {0x00030004, 0x000000ff},
-     {0x000300c2, 0x000000ff}, {0x00030fc2, 0x000000ff}, {0x00040002, 0x000000ff},
-     {0x00040fc2, 0x000000ff}, {0x00030002, 0x000000ff}, {0x00740002, 0x000000ff},
-     {0x00730082, 0x000000ff}, {0x00732082, 0x000000ff}, {0x00744002, 0x000000ff},
-     {0x00730002, 0x000000ff}, {0x00732002, 0x000000ff}, {0x005c0002, 0x00000003},
-     {0x005c0fc2, 0x00000002}, {0x00040008, 0x000000ff}, {0x00030005, 0x000000ff},
-     {0x005c0005, 0x00000003}, {0x00040005, 0x000000ff}, {0x00030fc5, 0x000000ff},
-     {0x01040005, 0x000000ff}, {0x01043005, 0x000000ff}, {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(19, 0, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 3, 0, 8, CLPS_WATER), CLPS_NO_PATH}, {CLPS_W0(14, 0, 4, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(14, 4, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 2, 3, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(14, 0, 2, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(14, 0, 2, 2, 6, 0), CLPS_NO_PATH}, {CLPS_W0(14, 2, 2, 2, 6, 0), CLPS_NO_PATH}, {CLPS_W0(14, 4, 2, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(14, 0, 2, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(14, 2, 2, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(11, 0, 2, 0, 8, 0), 3},
+     {CLPS_W0(11, 0, 2, CLPS_NO_VIEW, 8, 0), 2}, {CLPS_W0(0, 0, 8, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(11, 0, 5, 0, 8, 0), 3}, {CLPS_W0(0, 0, 5, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 5, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 SimpleEntry sTibiDekaDArea0SimpleObjects[32] = {

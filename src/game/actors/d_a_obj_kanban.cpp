@@ -27,6 +27,7 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 #include "nitro/fx/fx_trig.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
+#include "player_talk_ids.h"
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjKanban_c_ActorId {
@@ -87,19 +88,19 @@ int daObjKanban_c::Behavior() {
         }
 
         switch (tgt->GetTalkState()) {
-        case 0:
+        case PLAYER_TALK_STARTING:
             switch (mState) {
             case 0:
-                if (Vec3_HorzDist(&tpos, &pos) < 0x32000) {
+                if (Vec3_HorzDist(&tpos, &pos) < FX32_CONST(50)) {
                     mState += 1;
                 } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), 0x800)) {
                     mState += 1;
-                    tgt->SetSignAnim(1, 0, 0x1000, 0);
+                    tgt->SetSignAnim(1, 0, FX32_ONE, 0);
                 }
                 break;
             case 1:
                 if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
-                    tgt->SetSignAnim(0, 0, 0x1000, 0);
+                    tgt->SetSignAnim(0, 0, FX32_ONE, 0);
                     mState += 1;
                 }
                 break;
@@ -116,7 +117,7 @@ int daObjKanban_c::Behavior() {
                 break;
             }
             break;
-        case 1:
+        case PLAYER_TALK_ACTIVE:
             break;
         default:
             mTalkingPlayer = 0;
@@ -127,7 +128,7 @@ int daObjKanban_c::Behavior() {
         Vector3 opos;
         int isPlayer;
 
-        if ((mdCcAcPos_c.hitFlags & 0x8000000) != 0) {
+        if ((mdCcAcPos_c.hitFlags & DCC_TOUCHED) != 0) {
             other = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
             if (other != 0) {
                 isPlayer = (other->actorID == ACTOR_PLAYER);
@@ -155,7 +156,7 @@ int daObjKanban_c::InitResources() {
     v.x = sKanbanColliderOffset.x;
     v.y = sKanbanColliderOffset.y;
     v.z = sKanbanColliderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x78000, 0x64000, 0x4800002, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(120), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, 0);
     return 1;
 }
 

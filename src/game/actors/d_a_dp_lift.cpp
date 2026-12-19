@@ -31,6 +31,9 @@ enum daDpLift_c_AssetId { ASSET_DP_LIFT_BMD = 0x05e1, ASSET_DP_LIFT_KCL = 0x05e2
 
 #pragma defer_codegen off
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* Lift model, collision file (ov025 .bss) and marker model (ov002 .bss).
  * This TU's two handles are defined at the end of this file so the
  * constructors do not enter .text. */
@@ -77,17 +80,17 @@ s32 daDpLift_c::Behavior() {
         mPos.y = mBasePos.y + wave;
         if (mShakeTimer == 8) {
             mState = STATE_SINK;
-            mSpeed.y = -0xa000;
+            mSpeed.y = -FX32_CONST(10);
         }
         mShakeTimer++;
         break;
     }
     case STATE_SINK: {
-        if (mPos.y <= mMarkerPositions[mNextMarker].y + 0x14000)
+        if (mPos.y <= mMarkerPositions[mNextMarker].y + FX32_CONST(20))
             mNextMarker++;
         mPos.y += mSpeed.y;
-        if (mPos.y < 0x80000) {
-            mPos.y = 0x80000;
+        if (mPos.y < FX32_CONST(128)) {
+            mPos.y = FX32_CONST(128);
             mState = STATE_SETTLE;
             mShakeTimer = 0;
         }
@@ -99,7 +102,7 @@ s32 daDpLift_c::Behavior() {
         mPos.y = wave + 0x80000;
         if (mShakeTimer >= 8) {
             mSpeed.y = 0;
-            mPos.y = 0x80000;
+            mPos.y = FX32_CONST(128);
         }
         mShakeTimer++;
         break;
@@ -149,7 +152,7 @@ ClsnFile gDpLiftCollisionFile(ASSET_DP_LIFT_KCL);
 /* Remembers that the player (actor 0xbf) stood on the lift, for Behavior's
    idle state. */
 void daDpLift_c::OnStoodOn(dActor_c *rider) {
-    int isPlayer = rider->actorID == 0xbf;
+    int isPlayer = rider->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = true;
 }

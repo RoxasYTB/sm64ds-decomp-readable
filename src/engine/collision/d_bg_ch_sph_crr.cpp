@@ -36,7 +36,7 @@ void dBgCh_SphCrr::ResetQuery() {
     mClsnResult2.Reset();
     mClsnResult3.Reset();
     mFloorNormal.x = 0;
-    mFloorNormal.y = -0x1000;
+    mFloorNormal.y = -FX32_ONE;
     mFloorNormal.z = 0;
 }
 

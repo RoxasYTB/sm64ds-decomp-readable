@@ -34,6 +34,26 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* mState values, named after the function that enters each one. */
+#define STATE_WAIT 0
+#define STATE_DROP 1
+#define STATE_WALK 2
+#define STATE_LEAP 3
+#define STATE_RECOIL 4
+#define STATE_RETURN 5
+#define STATE_EATEN 6
+#define STATE_SPIT 7
+#define STATE_KNOCKED_AWAY 8
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* ------------------------------------------------------------------------
  * Local value shapes carried from the legacy one-function files.
  * ------------------------------------------------------------------------ */
@@ -97,8 +117,8 @@ void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
         player.RegisterEggCoinCount(mCoinCount, 0, 0);
     if (param1 != 0) {
         mCoinCount = 0;
-        mFlags &= ~0x40000;
-        SetState(0);
+        mFlags &= ~MFLAG_YOSHI_MOUTH_B;
+        SetState(STATE_WAIT);
     } else {
         MarkForDestruction();
     }
@@ -110,8 +130,8 @@ int daSpd_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x46000, 0x64000, 0x200000, 0x6eff0);
-    mWithMeshClsn.Init(this, 0x50000, 0x50000, (Vector3_16 *)0, (Vector3_16 *)0);
+    mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(100), DCC_ENEMY, 0x6eff0);
+    mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(80), (Vector3_16 *)0, (Vector3_16 *)0);
     mWithMeshClsn.StartDetectingWater();
     mHome.x = mPos.x;
     mHome.y = mPos.y;
@@ -121,15 +141,15 @@ int daSpd_c::InitResources() {
     mAnchor.y = mPos.y;
     mAnchor.z = mPos.z;
     if (param1 != 0)
-        SetState(0);
+        SetState(STATE_WAIT);
     else
-        SetState(2);
+        SetState(STATE_WALK);
     mCoinCount = 3;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mEatingPlayer = 0;
     mTimer = 60;
     mShadowMtx = IDENTITY_MATRIX4X3;
@@ -150,7 +170,7 @@ int daSpd_c::Behavior() {
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 int daSpd_c::Render() {
@@ -209,26 +229,26 @@ int daSpd_c::St_Wait_Init() {
     mHorzSpeed = z;
     mTimer = 30;
     mdCcAc_c.Clear();
-    mState = 0;
+    mState = STATE_WAIT;
     return 1;
 }
 
 int daSpd_c::St_Wait_Main() {
     if (mTimer) return 1;
-    if (DistToCPlayer() < 0x5dc000) SetState(1);
+    if (DistToCPlayer() < FX32_CONST(1500)) SetState(STATE_DROP);
     return 1;
 }
 
 int daSpd_c::St_Drop_Init() {
-    mVertAccel = -0x4000;
-    mTerminalVelocity = -0x3e000;
-    mHorzSpeed = 0x16000;
-    mSpeed.y = 0x4d000;
-    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
+    mVertAccel = -FX32_CONST(4);
+    mTerminalVelocity = -FX32_CONST(62);
+    mHorzSpeed = FX32_CONST(22);
+    mSpeed.y = FX32_CONST(77);
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
     mWithMeshClsn.SetLimMovFlag();
     PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
-    mState = 1;
+    mState = STATE_DROP;
     return 1;
 }
 
@@ -238,7 +258,7 @@ int daSpd_c::St_Drop_Main() {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
     if (mWithMeshClsn.JustHitGround()) {
         Vector3 v = mPos;
-        v.y += 0x28000;
+        v.y += FX32_CONST(40);
         Particle::System::NewSimple(kPtclLandingDust, v.x, v.y, v.z);
         mSpeed.y = mSpeed.y * -0x28 / 100;
     } else if (mWithMeshClsn.IsOnGround()) {
@@ -248,7 +268,7 @@ int daSpd_c::St_Drop_Main() {
         mAnchor.y = mPos.y;
         mAnchor.z = mPos.z;
         mFlags |= 0x10000001;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     CheckInteractions();
     mdCcAc_c.Clear();
@@ -257,16 +277,16 @@ int daSpd_c::St_Drop_Main() {
 }
 
 int daSpd_c::St_Walk_Init() {
-    if (Vec3_Dist(&mPos, &mAnchor) > 0x5dc000) {
-        SetState(5);
+    if (Vec3_Dist(&mPos, &mAnchor) > FX32_CONST(1500)) {
+        SetState(STATE_RETURN);
         return 1;
     }
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0x4000;
-    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mState = 2;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(4);
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mState = STATE_WALK;
     return 1;
 }
 
@@ -288,27 +308,27 @@ int daSpd_c::St_Walk_Main() {
 }
 
 int daSpd_c::St_Leap_Init() {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0xf000;
-    mSpeed.y = 0x12000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(15);
+    mSpeed.y = FX32_CONST(18);
     mAngle.y = mLeapAngle;
     mPrevAngle.y = mAngle.y;
-    mLeapDist += 0x12c000;
-    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x2c00;
+    mLeapDist += FX32_CONST(300);
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_CONST(2.75);
     mAnmModel.currFrame = 0;
     PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
-    mState = 3;
+    mState = STATE_LEAP;
     return 1;
 }
 
 int daSpd_c::St_Leap_Main() {
     mAnmModel.Advance();
-    mLeapDist -= 0xf000;
+    mLeapDist -= FX32_CONST(15);
     if (mLeapDist <= 0) {
         mTimer = 60;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
     UpdateClsnStopAtLedge(&mWithMeshClsn);
@@ -325,14 +345,14 @@ int daSpd_c::St_Leap_Main() {
 }
 
 int daSpd_c::St_Recoil_Init() {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = -0x4000;
-    mSpeed.y = 0x12000;
-    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x2c00;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = -FX32_CONST(4);
+    mSpeed.y = FX32_CONST(18);
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_CONST(2.75);
     PlayBank3SoundAt(NCS_SE_SCT_KMO_JUMP, &mCamSpacePos);
-    mState = 4;
+    mState = STATE_RECOIL;
     return 1;
 }
 
@@ -340,7 +360,7 @@ int daSpd_c::St_Recoil_Main() {
     mAnmModel.Advance();
     if (mWithMeshClsn.IsOnGround()) {
         mTimer = 60;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
     UpdateClsnStopAtLedge(&mWithMeshClsn);
@@ -351,12 +371,12 @@ int daSpd_c::St_Recoil_Main() {
 }
 
 int daSpd_c::St_Return_Init() {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0x4000;
-    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mState = 5;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(4);
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mState = STATE_RETURN;
     return 1;
 }
 
@@ -365,8 +385,8 @@ int daSpd_c::St_Return_Main() {
     ApproachLinear(mAngle.y, ang, 0x2bc);
     mPrevAngle.y = mAngle.y;
     mAnmModel.Advance();
-    if (Vec3_Dist(&mPos, &mAnchor) < 0x12c000)
-        SetState(2);
+    if (Vec3_Dist(&mPos, &mAnchor) < FX32_CONST(300))
+        SetState(STATE_WALK);
     TryLeapAtPlayer();
     UpdatePos(&mdCcAc_c);
     UpdateClsnStopAtLedge(&mWithMeshClsn);
@@ -381,7 +401,7 @@ int daSpd_c::St_Return_Main() {
 
 int daSpd_c::St_Eaten_Init() {
     mHorzSpeed = 0;
-    mState = 6;
+    mState = STATE_EATEN;
     return 1;
 }
 
@@ -390,7 +410,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 int daSpd_c::St_Eaten_Main() {
@@ -401,10 +421,10 @@ int daSpd_c::St_Eaten_Main() {
         mPos.z = src[2];
     }
     if (IsFlagSet(this, 0x80000)) {
-        SetState(7);
+        SetState(STATE_SPIT);
     } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     mdCcAc_c.Clear();
     return 1;
@@ -412,19 +432,19 @@ int daSpd_c::St_Eaten_Main() {
 
 int daSpd_c::St_Spit_Init() {
     mFlags &= 0xfff7fffe;
-    mHorzSpeed = mEatingPlayer->mHorzSpeed + 0x7000;
+    mHorzSpeed = mEatingPlayer->mHorzSpeed + FX32_CONST(7);
     mSpeed.y = 0;
     mAngle.y = mEatingPlayer->mAngle.y;
     mPrevAngle.y = mAngle.y;
     mPos = mEatingPlayer->mPos;
     mPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x5a000);
-    mPos.y += 0x50000;
+    mPos.y += FX32_CONST(80);
     mPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x5a000);
-    Vector3 v(mEatingPlayer->mPos.x, mEatingPlayer->mPos.y + 0x50000, mEatingPlayer->mPos.z);
+    Vector3 v(mEatingPlayer->mPos.x, mEatingPlayer->mPos.y + FX32_CONST(80), mEatingPlayer->mPos.z);
     DetectRaycastClsn(v, mPos, 1);
     mEatingPlayer = 0;
     mWithMeshClsn.SetLimMovFlag();
-    mState = 7;
+    mState = STATE_SPIT;
     return 1;
 }
 
@@ -440,12 +460,12 @@ int daSpd_c::St_Spit_Main() {
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
         short heading = mPrevAngle.y;
         mAngle.x = 0;
         mAngle.y = heading;
         mAngle.z = 0;
-        SetState(2);
+        SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
     CheckInteractions();
@@ -456,17 +476,17 @@ int daSpd_c::St_Spit_Main() {
 
 int daSpd_c::St_KnockedAway_Init() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mFlags &= ~1;
-    mHorzSpeed = 0xa000;
-    mSpeed.y = 0x28000;
+    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
+    mHorzSpeed = FX32_CONST(10);
+    mSpeed.y = FX32_CONST(40);
     mTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x4000;
+    mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_CONST(4);
     int yOffset1 = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + yOffset1, mPos.z);
     int yOffset2 = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + yOffset2, mPos.z);
-    mState = 8;
+    mState = STATE_KNOCKED_AWAY;
     return 1;
 }
 
@@ -482,7 +502,7 @@ int daSpd_c::St_KnockedAway_Main() {
 
 void daSpd_c::UpdateModelAndShadow() {
     if (IsInYoshiMouth(this)) {
-        if (mState == 0)
+        if (mState == STATE_WAIT)
             return;
     }
 
@@ -505,8 +525,8 @@ void daSpd_c::UpdateModelAndShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
 
-    int dh = (mState == 8) ? 0x190000 : 0xc8000;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, 0xa0000, dh, 0xf);
+    int dh = (mState == STATE_KNOCKED_AWAY) ? 0x190000 : 0xc8000;
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(160), dh, 0xf);
 }
 
 void daSpd_c::KillWithCoins() {
@@ -514,12 +534,12 @@ void daSpd_c::KillWithCoins() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    SpawnCoins(v, mCoinCount, 0xf000, 0);
+    SpawnCoins(v, mCoinCount, FX32_CONST(15), 0);
     PoofDust();
     PlayBank3SoundAtPosition(NCS_SE_SCT_ENEMYDOWN, &mCamSpacePos);
     if (param1) {
         mCoinCount = 0;
-        SetState(0);
+        SetState(STATE_WAIT);
         return;
     }
     MarkForDestruction();
@@ -544,13 +564,13 @@ void daSpd_c::CheckInteractions() {
     if (hitPlayer == 0)
         return;
 
-    b = (hitPlayer->actorID == 0xbf);
+    b = (hitPlayer->actorID == ACTOR_PLAYER);
     if (b == 0)
         return;
 
-    b = ((mFlags & 0x20000) != 0);
+    b = ((mFlags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (b != 0) {
-        SetState(6);
+        SetState(STATE_EATEN);
         return;
     }
 
@@ -562,21 +582,21 @@ void daSpd_c::CheckInteractions() {
         return;
     }
 
-    if (mdCcAc_c.hitFlags & 0x10) {
+    if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         hitPlayer->IncMegaKillCount();
-        SetState(8);
+        SetState(STATE_KNOCKED_AWAY);
         return;
     }
 
     if (JumpedOnByPlayer(mdCcAc_c, *hitPlayer) != 0) {
-        hitPlayer->Bounce(0x28000);
+        hitPlayer->Bounce(FX32_CONST(40));
         KillWithCoins();
         return;
     }
 
-    if (mState == 7)
+    if (mState == STATE_SPIT)
         return;
 
     {
@@ -584,8 +604,8 @@ void daSpd_c::CheckInteractions() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        if (hitPlayer->Hurt(v, 1, 0xc000, 1, 0, 1) != 0)
-            SetState(4);
+        if (hitPlayer->Hurt(v, 1, FX32_CONST(12), 1, 0, 1) != 0)
+            SetState(STATE_RECOIL);
     }
 }
 
@@ -593,9 +613,9 @@ void daSpd_c::UpdateClsnStopAtLedge(dBgCh_Actr *w) {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(w);
     if (w->IsOnGround()) {
         dBgCh_Gnd rc;
-        Vector3 pos(mPos.x, mPos.y + 0x1e000, mPos.z);
+        Vector3 pos(mPos.x, mPos.y + FX32_CONST(30), mPos.z);
         rc.SetObjAndPos(pos, this);
-        if (!rc.DetectClsn() || rc.clsnY < mPos.y - 0x32000) {
+        if (!rc.DetectClsn() || rc.clsnY < mPos.y - FX32_CONST(50)) {
             mHorzSpeed = 0;
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
@@ -606,7 +626,7 @@ void daSpd_c::UpdateClsnStopAtLedge(dBgCh_Actr *w) {
             if (normal.y != 0) {
                 mSpeed.y =
                     -(FX_Div(FX_MUL(normal.x, mSpeed.x) + FX_MUL(normal.z, mSpeed.z), normal.y) +
-                      0x8000);
+                      FX32_CONST(8));
             }
         }
     }
@@ -624,13 +644,13 @@ void daSpd_c::TryLeapAtPlayer() {
     p = (dActor_c *)ClosestNonVanishPlayer();
     if (p == 0) return;
     d = Vec3_Dist(&mPos, &p->mPos);
-    if (d > 0x5dc000) return;
+    if (d > FX32_CONST(1500)) return;
     ang = Vec3_HorzAngle(&mPos, &p->mPos);
     if (AngleDiff(ang, mAngle.y) > 0x12c)
         return;
     mLeapDist = d;
     mLeapAngle = ang;
-    SetState(3);
+    SetState(STATE_LEAP);
 }
 
 /* Vtable slot 29. Ignores `this` and returns a constant. */

@@ -35,6 +35,8 @@ enum d_s_mg_memory_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "sound_data.h"
+#include "mg_limits.h"
+#include "mg_banner_ids.h"
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -193,7 +195,7 @@ void dScMgMemory_c::PlayerDrop(int player) {
     }
     mPlayers[player].x = 0xc000;
     mPlayers[player].y = 0xc000;
-    mPlayers[player].unk_11 = 1;
+    mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
     mPlayers[player].speed = 0xc00;
 }
@@ -596,7 +598,7 @@ void dScMgMemory_c::ResultWait() {
                 if (mMisses == 0)
                     Mg_SetPerfectBanner();
                 Mg_SetSharedState(MG_STATE_WIN);
-                if (mHudScore < 0x270f) {
+                if (mHudScore < MG_COUNTER_MAX) {
                     mHudScore++;
                 }
                 if (mHudScore > mBestHudScore)
@@ -793,7 +795,7 @@ void dScMgMemory_c::ResetGame() {
         mCards[i].angle = 0;
         mCards[i].animTimer = 0;
         mCards[i].value = 0;
-        mCards[i].unk_11 = 0;
+        mCards[i].unusedFlag = 0;
         mCards[i].visible = 0;
         mCards[i].active = 0;
         mCards[i].state = CARD_MOVING;
@@ -809,7 +811,7 @@ void dScMgMemory_c::ResetGame() {
         mPlayers[j].delay = 0;
         mPlayers[j].angle = 0;
         mPlayers[j].active = 0;
-        mPlayers[j].unk_11 = 0;
+        mPlayers[j].dropped = 0;
         mPlayers[j].state = PLAYER_DROP;
         j++;
     } while (j < 3);
@@ -823,7 +825,7 @@ void dScMgMemory_c::ResetGame() {
     mResultTimer = 0;
     mPairsFound = 0;
     mSelectedCount = 0;
-    unk_5339 = 0;
+    mUnusedCount = 0;
     mMisses = 0;
     i = 0;
     do {
@@ -864,7 +866,7 @@ void dScMgMemory_c::StatePlay() {
 void dScMgMemory_c::StateSetup() {
     SetupDifficulty();
     ShuffleCards();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     mDealer.PlayIdle();
     mState = STATE_PLAY;
 }
@@ -893,7 +895,7 @@ int dScMgMemory_c::CanEndState(int /* mode */) {
         if (mDealer.IsIdle() == 0)
             return 0;
         mSubstate = RESULT_REWARD;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
     }
     return mState == STATE_EXIT;
 }
@@ -951,7 +953,7 @@ s32 dScMgMemory_c::InitResources() {
     GXS_LoadOBJPltt(palette, 0, 0x100);
     Deallocate(tiles);
     Deallocate(palette);
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     ResetGame();
     Camera_InitDealerView(&mCamera);
     if (mDealer.Load() == 0)

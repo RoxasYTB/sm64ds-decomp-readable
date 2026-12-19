@@ -197,7 +197,7 @@ int daObjSimpleBg_c::InitResources() {
 
     if (IsBkTower(this) && gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
-            if (mPos.y >= 0xdac000)
+            if (mPos.y >= FX32_CONST(3500))
                 return 0;
         }
     }

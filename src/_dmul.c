@@ -15,6 +15,8 @@
 // exception code. Those `bl` sites and the five pool words are its only references
 // outside the body. The six eors after the pool are the fallthrough into _dsub.
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern double SoftFp_TrapDoubleUnary(double a, int op);
 extern double SoftFp_TrapDoubleDoubleResult(double a, double b, int op);
@@ -496,13 +498,13 @@ _L6c8:
 _pool7ff00000:
     dcd 0x7ff00000
 _pool10000093:
-    dcd 0x10000093
+    dcd SOFTFP_EXC_OVERFLOW | SOFTFP_OP_DMUL
 _pool20000093:
     dcd 0x20000093
 _pool04000093:
-    dcd 0x04000093
+    dcd SOFTFP_EXC_INVALID | SOFTFP_OP_DMUL
 _pool40000093:
-    dcd 0x40000093
+    dcd SOFTFP_EXC_INEXACT | SOFTFP_OP_DMUL
     eor r1, r1, r3
     eor r3, r1, r3
     eor r1, r1, r3

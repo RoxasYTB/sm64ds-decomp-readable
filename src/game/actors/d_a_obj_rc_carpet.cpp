@@ -75,13 +75,13 @@ int daObjRcCarpet_c::InitResources() {
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*sRcCarpetResources.model);
     mAnmModel.SetFile(modelFile, 1, -1);
     dExtFrameCtrl_c::LoadFile(gRcCarpetWaitAnimationFile);
-    mAnmModel.SetAnim((BCA_File *)gRcCarpetWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gRcCarpetWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(*sRcCarpetResources.collision);
     mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *sRcCarpetResources.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mPathSpeed = 0xa000;
+    mPathSpeed = FX32_CONST(10);
     mHorzSpeed = mPathSpeed;
     BaseInitResources();
     mPathDirection = 1;

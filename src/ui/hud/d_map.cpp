@@ -156,11 +156,11 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
     p0.x = 0xfee30000;
     p0.y = 0;
     p0.z = 0xff564000;
-    p1.x = -0x1440000;
+    p1.x = -FX32_CONST(5184);
     p1.y = 0;
     p1.z = 0xff741000;
 
-    if (SublevelToLevel(gCurrentSublevel) != 0x1d)
+    if (SublevelToLevel(gCurrentSublevel) != COURSE_CASTLE)
         return;
     if (gCurrentSublevel != SUBLEVEL_CASTLE_2F)
         return;
@@ -170,7 +170,7 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
     if (v->z <= p0.z) {
         int factor;
         Vec3_Sub(&out, v, &p0);
-        factor = 0xc00 - (FX_Div(out.z, 0xffffd1a0) >> 12);
+        factor = FX32_CONST(0.75) - (FX_Div(out.z, 0xffffd1a0) >> 12);
         v->x = p0.x + FX_MUL(out.x, factor);
         v->z = p0.z + FX_MUL(out.z, 0x200);
     } else {
@@ -193,7 +193,7 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
 void dMap_c::UpdateLevelSpecific() {
     int sublevel = gCurrentSublevel;
     switch (sublevel) {
-    case 7: {
+    case SUBLEVEL_BATTAN_KING_MAP: {
         u16 *p;
         u16 tile;
         int i;
@@ -213,7 +213,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 8: {
+    case SUBLEVEL_KAIZOKU_IRIE: {
         u16 tile;
         int i;
         u16 *p;
@@ -233,7 +233,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 0x12: {
+    case SUBLEVEL_WATER_LAND: {
         u16 tile;
         int i;
         u16 *p;
@@ -250,7 +250,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 1: {
+    case SUBLEVEL_MAIN_CASTLE: {
         u16 tile;
         int i;
         u16 *p;
@@ -274,7 +274,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 4: {
+    case SUBLEVEL_CASTLE_B1: {
         u16 tile;
         int i;
         u16 *p;
@@ -306,7 +306,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 0x10: {
+    case SUBLEVEL_DESERT_LAND: {
         u16 tile;
         int i;
         u16 *p;
@@ -322,7 +322,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 0x18: {
+    case SUBLEVEL_TIBI_DEKA_D: {
         u16 tile;
         int i;
         u16 *p;
@@ -338,7 +338,7 @@ void dMap_c::UpdateLevelSpecific() {
         }
         break;
     }
-    case 0x19: {
+    case SUBLEVEL_TIBI_DEKA_T: {
         u16 *p;
         if (!Event::GetBit(0xe))
             return;
@@ -568,7 +568,7 @@ s32 dMap_c::Behavior() {
             gMsgBoxOpen == 0 &&
             ((touching = gControllerInputs[gActivePlayerSlot].touching) != 0 ||
              this->mTouchCircleTimer != 0)) {
-            gSubScreenLayers |= 4;
+            gSubScreenLayers |= DISPLAY_LAYER_BG2;
             if (touching != 0) {
                 this->mTouchCircleTimer = 30;
                 SetSubBg2Offset(256 - gControllerInputs[gActivePlayerSlot].tx,
@@ -583,7 +583,7 @@ s32 dMap_c::Behavior() {
                                       GX_BG_SCRBASE_0xa800, GX_BG_CHARBASE_0x00000);
         } else {
             if (IsVsMode() || (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
-                gSubScreenLayers &= ~4;
+                gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
                 if (!(u8)flagsOr) {
                     GXS_SetVisiblePlane(gSubScreenLayers);
                     G2S_BlendNone();
@@ -593,14 +593,14 @@ s32 dMap_c::Behavior() {
         }
     } else {
         if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) || gTransitionFader != 0)
-            gSubScreenLayers &= ~4;
+            gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
     }
 
     if (cam != 0) {
-        if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+        if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
              gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
-            SublevelToLevel(gCurrentSublevel) == 4 ||
-            (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
+            SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE ||
+            (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
             (IsGameMode(0) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
              this->mInIntroCutscene == 0)) {
             this->mAngle = 0;
@@ -664,34 +664,34 @@ s32 dMap_c::Behavior() {
                         &miniPos);
         {
             s32 p = gLocalPlayerId;
-            this->mPlayerIconX[p] = (miniPos.x + 0x800) >> 12;
-            this->mPlayerIconY[p] = (miniPos.z + 0x800) >> 12;
+            this->mPlayerIconX[p] = (miniPos.x + FX32_CONST(0.5)) >> 12;
+            this->mPlayerIconY[p] = (miniPos.z + FX32_CONST(0.5)) >> 12;
 
             /* The small clamp box. Unlike the other three copies of this level test, the ROM
              * branches on `!= 1` here, so the 0x1d arm passes for every sublevel. */
-            if ((SublevelToLevel(gCurrentSublevel) == 0x1d &&
+            if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                  (gCurrentSublevel != SUBLEVEL_MAIN_CASTLE || (gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN))) ||
-                (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP)) {
+                (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP)) {
                 if (this->mPlayerIconX[p] < 0x60) {
-                    miniPos.x = 0x60000;
+                    miniPos.x = FX32_CONST(96);
                 } else if (this->mPlayerIconX[p] > 0xa0) {
-                    miniPos.x = 0xa0000;
+                    miniPos.x = FX32_CONST(160);
                 }
                 if (this->mPlayerIconY[p] < 0x40) {
-                    miniPos.z = 0x40000;
+                    miniPos.z = FX32_CONST(64);
                 } else if (this->mPlayerIconY[p] > 0x80) {
-                    miniPos.z = 0x80000;
+                    miniPos.z = FX32_CONST(128);
                 }
             } else {
                 if (this->mPlayerIconX[p] < 0x24) {
-                    miniPos.x = 0x24000;
+                    miniPos.x = FX32_CONST(36);
                 } else if (this->mPlayerIconX[p] > 0xdc) {
-                    miniPos.x = 0xdc000;
+                    miniPos.x = FX32_CONST(220);
                 }
                 if (this->mPlayerIconY[p] < 0x24) {
-                    miniPos.z = 0x24000;
+                    miniPos.z = FX32_CONST(36);
                 } else if (this->mPlayerIconY[p] > 0x9c) {
-                    miniPos.z = 0x9c000;
+                    miniPos.z = FX32_CONST(156);
                 }
             }
         }
@@ -715,8 +715,8 @@ s32 dMap_c::Behavior() {
                 FixTHIPaintingRoomPos(playerPos);
                 GetPosOnMinimap(&playerPos, &this->mMapCenterWorld, this->mCurrentScale,
                                 this->mAngle, &miniPos);
-                this->mPlayerIconX[i] = (miniPos.x + 0x800) >> 12;
-                this->mPlayerIconY[i] = (miniPos.z + 0x800) >> 12;
+                this->mPlayerIconX[i] = (miniPos.x + FX32_CONST(0.5)) >> 12;
+                this->mPlayerIconY[i] = (miniPos.z + FX32_CONST(0.5)) >> 12;
                 if (i != gLocalPlayerId)
                     this->mPlayerMapIDs[i] = GetMinimapID(o, -1);
                 else
@@ -731,8 +731,8 @@ s32 dMap_c::Behavior() {
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
                                 &miniPos);
-                this->mStarIconX[i] = (miniPos.x + 0x800) >> 12;
-                this->mStarIconY[i] = (miniPos.z + 0x800) >> 12;
+                this->mStarIconX[i] = (miniPos.x + FX32_CONST(0.5)) >> 12;
+                this->mStarIconY[i] = (miniPos.z + FX32_CONST(0.5)) >> 12;
                 if (gStarMarkerTypes[i] != 4)
                     this->mStarMapIDs[i] = GetMinimapID(o, -1);
                 else
@@ -747,8 +747,8 @@ s32 dMap_c::Behavior() {
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
                                 &miniPos);
-                this->mCapIconX[i] = (miniPos.x + 0x800) >> 12;
-                this->mCapIconY[i] = (miniPos.z + 0x800) >> 12;
+                this->mCapIconX[i] = (miniPos.x + FX32_CONST(0.5)) >> 12;
+                this->mCapIconY[i] = (miniPos.z + FX32_CONST(0.5)) >> 12;
                 this->mCapMapIDs[i] = GetMinimapID(o, -1);
             } else {
                 this->mCapMapIDs[i] = -1;
@@ -763,8 +763,8 @@ s32 dMap_c::Behavior() {
             } else {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
                                 &miniPos);
-                this->mStarKeyIconX = (miniPos.x + 0x800) >> 12;
-                this->mStarKeyIconY = (miniPos.z + 0x800) >> 12;
+                this->mStarKeyIconX = (miniPos.x + FX32_CONST(0.5)) >> 12;
+                this->mStarKeyIconY = (miniPos.z + FX32_CONST(0.5)) >> 12;
                 this->mStarKeyMapID = 1;
             }
         }
@@ -774,8 +774,8 @@ s32 dMap_c::Behavior() {
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
                                 &miniPos);
-                this->mSpikeBombIconX[i] = (miniPos.x + 0x800) >> 12;
-                this->mSpikeBombIconY[i] = (miniPos.z + 0x800) >> 12;
+                this->mSpikeBombIconX[i] = (miniPos.x + FX32_CONST(0.5)) >> 12;
+                this->mSpikeBombIconY[i] = (miniPos.z + FX32_CONST(0.5)) >> 12;
                 this->mSpikeBombMapIDs[i] = o->mAreaId;
             } else {
                 this->mSpikeBombMapIDs[i] = -1;
@@ -787,10 +787,10 @@ s32 dMap_c::Behavior() {
         s32 id = GetMinimapID(focus, gCurrentMinimapID);
         if (id != gCurrentMinimapID && id < 0x10) {
             if (id >= 0) {
-                if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+                if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
                      gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
-                    SublevelToLevel(gCurrentSublevel) == 4 ||
-                    (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
+                    SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE ||
+                    (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
                     SublevelToLevel(gCurrentSublevel) == -1)
                     REG_DB_BG3CNT = ((0x1f - id) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x4010);
                 else
@@ -883,24 +883,24 @@ int dMap_c::InitResources() {
     gCurrentMinimapID = GetMinimapID(gPlayers[gLocalPlayerId], -1);
 
     if (gCurrentMinimapID >= 0) {
-        if ((SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+        if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
              gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
-            SublevelToLevel(gCurrentSublevel) == 4 ||
-            (SublevelToLevel(gCurrentSublevel) == 0x13 && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
+            SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE ||
+            (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
             SublevelToLevel(gCurrentSublevel) == -1) {
             REG_DB_BG3CNT = (((0x1f - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x4010));
             mMapWidth = 256;
             mMapCenterOffset = 0x80;
 
-            if (SublevelToLevel(gCurrentSublevel) == 4) {
-                mMapOrigin.x = 0x258000;
+            if (SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE) {
+                mMapOrigin.x = FX32_CONST(600);
                 mMapOrigin.y = 0;
-                mMapOrigin.z = 0x64000;
-            } else if (SublevelToLevel(gCurrentSublevel) == 0x1d && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
+                mMapOrigin.z = FX32_CONST(100);
+            } else if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
                        gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) {
-                mMapOrigin.x = -0x2bc000;
+                mMapOrigin.x = -FX32_CONST(700);
                 mMapOrigin.y = 0;
-                mMapOrigin.z = -0x2bc000;
+                mMapOrigin.z = -FX32_CONST(700);
             } else {
                 SublevelToLevel(gCurrentSublevel);
                 mMapOrigin.x = 0;
@@ -943,12 +943,12 @@ int dMap_c::InitResources() {
     mArrowMatrixB = 0;
     mArrowMatrixC = 0;
     mArrowMatrixD = 0x1000;
-    mUnk1ec = 0;
+    mUnusedMapWord = 0;
     mArrowScale = 0x1000;
-    mUnk90 = 0;
-    mUnk94 = 0;
-    mUnk98 = 0;
-    mUnk9c = 0;
+    mUnusedWord0 = 0;
+    mUnusedWord1 = 0;
+    mUnusedWord2 = 0;
+    mUnusedWord3 = 0;
 
     mScale = GetLevelMinimapScale();
     mScale = ((mMapWidth) << 12) / (mScale) / 10;

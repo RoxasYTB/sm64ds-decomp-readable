@@ -57,10 +57,10 @@ struct BMD_File;
 struct KCL_File;
 
 CLPS_Block sFlAmiliftClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x01880fcc, 0x000000ff}, {0x01880fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(17, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 extern "C" {
@@ -93,7 +93,7 @@ int daObjFl_Amilift_c::MoveAlongPath() {
     Vector3 b;
     int r;
     UpdatePos(0);
-    r = (Vec3_HorzDist(&mPos, &mTo) < 0x69000) ? 0 : 0xa000;
+    r = (Vec3_HorzDist(&mPos, &mTo) < FX32_CONST(105)) ? 0 : 0xa000;
     if (ApproachLinear(mHorzSpeed, r, 0x800) != 0 && r == 0) {
         mFrom.x = mTo.x;
         mFrom.y = mTo.y;

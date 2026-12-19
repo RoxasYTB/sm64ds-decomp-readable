@@ -97,14 +97,14 @@ int daObjPushblock_c::InitResources() {
     kcl = dBgW_Kc::LoadFile(gObjPushblockCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, gPushblockClps);
 
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mWithMeshClsn.Init(this, 0x96000, 0x96000, 0, 0);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mWithMeshClsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
 
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y = v.y + 0x14000;
+    v.y = v.y + FX32_CONST(20);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(v, 0);
     mGroundY = v.y;
@@ -132,7 +132,7 @@ int daObjPushblock_c::Behavior() {
     Vector3 pos;
     dActor_c *q;
 
-    if (UpdateKillByMegaChar(0x1800, 0, 0, 0x96000) != 0) {
+    if (UpdateKillByMegaChar(0x1800, 0, 0, FX32_CONST(150)) != 0) {
         return 1;
     }
 
@@ -141,8 +141,8 @@ int daObjPushblock_c::Behavior() {
         dst.x = 0;
         dst.y = 0;
         dst.z = 0;
-        v.y = 0x96000;
-        v.z = 0x96000;
+        v.y = FX32_CONST(150);
+        v.z = FX32_CONST(150);
         Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
         MTX_MultVec43(&v, &gScratchMtx, &dst);
         VEC_Add(&dst, &mPos, &dst);
@@ -161,15 +161,15 @@ int daObjPushblock_c::Behavior() {
         UpdateClsnPosAndRot();
     }
 
-    mMeshCollider.SetClipRadius(0x12c000);
-    mMeshCollider.SetClipOffsetY(0x96000);
-    IsClsnInRangeOnScreen(0x3e8000, 0x96000);
+    mMeshCollider.SetClipRadius(FX32_CONST(300));
+    mMeshCollider.SetClipOffsetY(FX32_CONST(150));
+    IsClsnInRangeOnScreen(FX32_CONST(1000), FX32_CONST(150));
 
     if (mHorzSpeed != 0 && Vec3_Dist(&mPos, &mPrevPos) != 0) {
-        mSlideSound = Sound::PlayLong(mSlideSound, 3, 0x97, mCamSpacePos, 0);
+        mSlideSound = Sound::PlayLong(mSlideSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, mCamSpacePos, 0);
     }
 
-    if (Vec3_HorzDist(&mHomePos, &mPos) >= 0x12c000) {
+    if (Vec3_HorzDist(&mHomePos, &mPos) >= FX32_CONST(300)) {
         if (mLinkedActor != 0) {
             if (mLinkedActor->actorID == ACTOR_SECRET_COIN) {
                 const int homeX = mHomePos.x;
@@ -178,7 +178,7 @@ int daObjPushblock_c::Behavior() {
                 pos.y = homeY;
                 const int homeZ = mHomePos.z;
                 pos.z = homeZ;
-                pos.y = homeY + 0x96000;
+                pos.y = homeY + FX32_CONST(150);
                 q = mLinkedActor;
                 q->mPos.x = homeX;
                 q->mPos.y = pos.y;
@@ -245,9 +245,9 @@ void daObjPushblock_c::OnPushed(dActor_c &other) {
     if (pusher != 0) {
         mPrevAngle.y = pusher->mAngle.y;
         if (pusher->param1 == 2)
-            mHorzSpeed = 0x8000;
+            mHorzSpeed = FX32_CONST(8);
         else
-            mHorzSpeed = 0x4000;
+            mHorzSpeed = FX32_CONST(4);
     }
 }
 
@@ -282,7 +282,7 @@ void daObjPushblock_c::Kill() {
     vec.x = mPos.x;
     vec.y = mPos.y;
     vec.z = mPos.z;
-    vec.y += 0x96000;
+    vec.y += FX32_CONST(150);
     Particle::System::NewSimple(kPtclStoneBlockBreak, vec.x, vec.y, vec.z);
     vec2.x = vec.x;
     vec2.y = vec.y;

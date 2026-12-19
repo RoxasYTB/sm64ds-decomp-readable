@@ -31,11 +31,10 @@ struct dMeter_c : dBase_c {
        test is unsigned. */
     u16 mVsTimer;                     /* 0x060 */
     /* Written once by InitResources -- 0x062 cleared, 0x064 seeded with 0xb4 --
-       and never read back anywhere in this translation unit, so neither has
-       earned a name. They keep the placeholder spelling the shards used, at
-       their measured widths, because InitResources writes them by name. */
-    s16 mUnk62;                        /* 0x062 */
-    s16 mUnk64;                        /* 0x064 */
+       and never read back anywhere in this translation unit. Named mUnused*
+       at their measured widths, because InitResources writes them by name. */
+    s16 mUnusedVsCount;                        /* 0x062 */
+    s16 mUnusedVsTickTimer;                        /* 0x064 */
     /* Y for the VS timer's digits. Passed straight through as OAM::Render's y
        at every one of the seven call sites, while their x values are literals
        -- so the row is animated and the columns are fixed. */
@@ -57,9 +56,8 @@ struct dMeter_c : dBase_c {
        three render paths share it and the cursor is consumed by value. */
     s16 mStarCountX;                  /* 0x070 */
     /* Cleared beside mHealthMeterState on the eight-health branch of
-       InitResources and never read back here, so it keeps the placeholder
-       spelling too. */
-    u8  mUnk72;                        /* 0x072 */
+       InitResources and never read back here: unused. */
+    u8  mUnusedHealthFlag;                        /* 0x072 */
     u8  mHealthMeterState;            /* 0x073 */
     /* The three decimal digits CalculateDigits splits a count into, most
        significant first. SIGNED because -1 is the sentinel it writes for a

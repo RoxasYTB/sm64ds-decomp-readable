@@ -7,6 +7,13 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_BUBBLE 214
+
 /* The two .bss state tables. __sinit copies the .data member-pointer
  * constants into them. */
 extern daBbl_c::State sFountainState;
@@ -35,21 +42,21 @@ s32 daBbl_c::OnYoshiTryEat() {
 int daBbl_c::InitResources() {
     mJumps = (param1 & 1) ^ 1;
     if (mJumps == 0) {
-        mdCcAc_c.Init(this, 0, 0, 1, 0);
+        mdCcAc_c.Init(this, 0, 0, DCC_DISABLED, 0);
     } else {
-        mdCcAc_c.Init(this, 0x32000, 0x50000, 0x200002, 0x8000);
+        mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     }
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     if (mJumps == 0) {
-        mFlags |= 1;
+        mFlags |= MFLAG_CLIP_BEHAVIOR;
     } else {
-        mVertAccel = -0x4000;
-        mTerminalVelocity = -0x3c000;
+        mVertAccel = -FX32_CONST(4);
+        mTerminalVelocity = -FX32_CONST(60);
     }
     mStateTimer = 0;
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     if (mJumps != 0) {
         SetState(&sJumpState);
@@ -60,7 +67,7 @@ int daBbl_c::InitResources() {
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Two early outs come first, on the two dEnemyBase_c flags that mean the
@@ -89,7 +96,7 @@ int daBbl_c::Behavior() {
             return 1;
     }
 
-    if (IsTooFarAwayFromPlayer(0x5dc000)) {
+    if (IsTooFarAwayFromPlayer(FX32_CONST(1500))) {
         if (mJumps != 0)
             MarkForDestruction();
         return 1;
@@ -100,14 +107,14 @@ int daBbl_c::Behavior() {
     {
         u32 otherID = mdCcAc_c.otherOwner;
         if (otherID != 0) {
-            if ((mdCcAc_c.hitFlags & 0x8000) == 0) {
+            if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
                 daPly_c *other = static_cast<daPly_c *>(dActor_c::FindWithID(otherID));
                 if (other != 0) {
                     if (IsPlayerActor(other))
                         other->Burn();
                 }
             } else {
-                mdCcAc_c.flags |= 1;
+                mdCcAc_c.flags |= DCC_DISABLED;
             }
         }
     }
@@ -165,8 +172,8 @@ int daBbl_c::EnterFountain() {
 int daBbl_c::ExecuteFountain() {
     if (mStateTimer == 0) {
         mStateTimer = 180;
-        Vector3 spawnPos(mPos.x, mPos.y + 0x78000, mPos.z);
-        dActor_c::Spawn(0xd6, 0, spawnPos, &mPrevAngle, mAreaId, -1);
+        Vector3 spawnPos(mPos.x, mPos.y + FX32_CONST(120), mPos.z);
+        dActor_c::Spawn(ACTOR_BUBBLE, 0, spawnPos, &mPrevAngle, mAreaId, -1);
     }
     return 1;
 }
@@ -175,7 +182,7 @@ int daBbl_c::ExecuteFountain() {
  * and a 135-frame fuse. */
 int daBbl_c::EnterJump() {
     mHorzSpeed = 0;
-    mSpeed.y = 0x14000;
+    mSpeed.y = FX32_CONST(20);
     mStateTimer = 135;
     return 1;
 }
@@ -189,17 +196,17 @@ int daBbl_c::EnterJump() {
 int daBbl_c::ExecuteJump() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         if (mHorzSpeed == 0) {
-            mHorzSpeed = 0x16000;
-            mSpeed.y = 0x32000;
+            mHorzSpeed = FX32_CONST(22);
+            mSpeed.y = FX32_CONST(50);
         } else {
             ApproachLinear(mHorzSpeed, 0x8000, 0x3000);
             mSpeed.y = mSpeed.y * -7 / 10;
         }
     }
     mFireParticle = Particle::System::New(mFireParticle, kPtclLavaBubbleFlame, mPos.x,
-                                          mPos.y + 0x37000, mPos.z, 0, 0);
+                                          mPos.y + FX32_CONST(55), mPos.z, 0, 0);
     mSmokeParticle = Particle::System::New(mSmokeParticle, kPtclLavaBubbleSmoke, mPos.x,
-                                           mPos.y + 0x37000, mPos.z, 0, 0);
+                                           mPos.y + FX32_CONST(55), mPos.z, 0, 0);
     if (mStateTimer == 0)
         MarkForDestruction();
     return 1;

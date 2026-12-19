@@ -414,4 +414,22 @@ typedef char dActor_c_size_must_be_0xd4[sizeof(struct dActor_c) == 0xd4 ? 1 : -1
    joins the @NNN numbering. */
 #define ACTOR_UPDATE_MASK_STAGE_ENDING 0x40000000
 
+/* The other update-mask bits, by who sets them in gNextActorUpdateMask: a
+   conversation (the player's talk states, the VS message box; the talked-to actor
+   and the player carry it too), a cutscene script (KuppaScript::Start, unless the
+   castle-fall cutscene runs) and a message that freezes play (Message.cpp dims the
+   screen with it). An actor whose profile authors the bit keeps updating then. */
+#define ACTOR_UPDATE_MASK_TALK          0x00800000
+#define ACTOR_UPDATE_MASK_KUPPA_SCRIPT  0x20000000
+#define ACTOR_UPDATE_MASK_MESSAGE       0x80000000u
+
+/* The update-mask bit of a star's collection cutscene: set in the star's mFlags,
+   in the touching player's and in gNextActorUpdateMask while it runs, so only
+   they (and the objects a player holds, which copy it) keep updating. */
+#define ACTOR_UPDATE_MASK_STAR_CUTSCENE 0x04000000
+
+/* Profile flag (see mFlags above): spawn even if the death table says the actor
+   was already killed. */
+#define ACTOR_FLAG_SPAWN_IF_DEAD 0x08000000
+
 #endif

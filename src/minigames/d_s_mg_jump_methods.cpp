@@ -26,6 +26,16 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_JUMP_BACK01_BMD 0x0203
+#define ASSET_JUMP_BACK02_BMD 0x0204
+
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+#define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
+
 
 dScMgJump_c *dScMgJump_c_classInit();
 
@@ -139,10 +149,10 @@ void dScMgJump_c::StartRound(int arg)
 {
     u32 idx;
 
-    if (arg == 0) {
+    if (arg == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
         if (mLevel > 0x270e) mLevel = 0x270e;
-    } else if (arg == 0x12) {
+    } else if (arg == MG_STATE_GAME_OVER) {
         mLevel = 0;
         if (mLevel > 0x270e) mLevel = 0x270e;
         if (gMgScene != 0)
@@ -186,7 +196,7 @@ void dScMgJump_c::StartRound(int arg)
 /* Slot 19. mStateTimer is the same countdown the state functions below use. */
 int dScMgJump_c::CanEndState(int sel)
 {
-    if (sel == 0) {
+    if (sel == MG_STATE_ROUND_CLEAR) {
         if (mLevel % 5 == 4) {
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
                 if (sJump3DMariosLeft < 3) {
@@ -215,7 +225,7 @@ s32 dScMgJump_c::InitResources()
 
     idx = GetGameLanguage();
     buf1 = LoadFile(sJumpNcgByLanguage[idx]);
-    buf2 = LoadFile(0xd1);
+    buf2 = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
     DecompressLZ16(buf1, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(buf2, 0, 0x80);
     Deallocate(buf1);
@@ -225,10 +235,10 @@ s32 dScMgJump_c::InitResources()
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, FX_SinCosTable_[256 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]);
 
     this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
@@ -237,7 +247,7 @@ s32 dScMgJump_c::InitResources()
     Camera_UpdateMatrices(&mCameras[0]);
 
     this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.y = FX32_CONST(130);
     this->mCameras[1].mLookAt.z = 0;
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
@@ -289,7 +299,7 @@ void dScMgJump_c::State_Intro()
     mStateTimer--;
     left = mStateTimer;
     if (left == 0) {
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -298,7 +308,7 @@ void dScMgJump_c::State_Intro()
         Jump3D_StartRoundLayout();
         BeginPlay();
     } else if (left == 0x77) {
-        Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, MG_BANNER_STYLE_AUTO);
     }
     Heyho_SeparateAll();
 }
@@ -383,7 +393,7 @@ void dScMgJump_c::State_Final()
       return;
   dScMgBase_c *shared = gMgScene;
   if(shared != 0){
-    if(shared->mHudScore < 0x270f){
+    if(shared->mHudScore < MG_COUNTER_MAX){
       shared->mHudScore += 1;
     }
     if(shared->mHudScore > shared->mBestHudScore){
@@ -440,7 +450,7 @@ s32 dScMgJump_c::Render()
         Vector3 m;
         m.x = 0;
         m.y = 0;
-        m.z = -0xff8;
+        m.z = -FX32_CONST(0.998);
         Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -451,7 +461,7 @@ s32 dScMgJump_c::Render()
         Vector3 m;
         m.x = 0;
         m.y = 0;
-        m.z = -0xff8;
+        m.z = -FX32_CONST(0.998);
         Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_1, m.x, m.y, m.z);
     }
@@ -493,8 +503,8 @@ s32 dScMgJump_c::CleanupResources()
  * dScMgJump_c.h; defining it here would emit D0 before D1 and break the
  * ROM order. */
 
-ModelFile gJumpBack01ModelFile(0x203);
-ModelFile gJumpBack02ModelFile(0x204);
+ModelFile gJumpBack01ModelFile(ASSET_JUMP_BACK01_BMD);
+ModelFile gJumpBack02ModelFile(ASSET_JUMP_BACK02_BMD);
 
 /* Sixteen HanaPopup records, then sJumpBackFile. sJump2Popups heads the next gap. */
 unsigned char sHanaPopups[0x144];

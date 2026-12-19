@@ -109,7 +109,7 @@ int daObjBk_Lift_c::InitResources() {
     probePos.x = mPos.x;
     probePos.y = mPos.y;
     probePos.z = mPos.z;
-    probePos.y -= 0x14000;
+    probePos.y -= FX32_CONST(20);
 
     dBgCh_Gnd ground;
     ground.SetObjAndPos(probePos, 0);
@@ -131,16 +131,16 @@ int daObjBk_Lift_c::InitResources() {
 
     int kind = param1 & 0xff;
     if (kind != 2) {
-        mHorzSpeed = 0x3000;
+        mHorzSpeed = FX32_CONST(3);
     } else {
         mMinPosY = mPos.y;
-        mMaxPosY = mMinPosY + 0x1f4000;
-        mTerminalVelocity = -0x3c000;
-        mSpeed.y = 0xa000;
+        mMaxPosY = mMinPosY + FX32_CONST(500);
+        mTerminalVelocity = -FX32_CONST(60);
+        mSpeed.y = FX32_CONST(10);
     }
 
     if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) &&
-        mPos.y >= 0xdac000)
+        mPos.y >= FX32_CONST(3500))
         return 0;
 
     return 1;
@@ -156,7 +156,7 @@ int daObjBk_Lift_c::Behavior() {
         }
         UpdatePos(0);
         UpdateModelPosAndRotY();
-        if (IsClsnInRange(0x150000, 0x1000) != 0)
+        if (IsClsnInRange(FX32_CONST(336), FX32_ONE) != 0)
             UpdateClsnPosAndRot();
     } else if (kind == 2) {
         if (DecIfAbove0_Byte(&mMoveTimer) == 0) {
@@ -171,7 +171,7 @@ int daObjBk_Lift_c::Behavior() {
                 flag = (y >= bound);
                 if (flag == 0) {
                     mPos.y = (y < bound) ? bound : y;
-                    mSpeed.y = 0xa000;
+                    mSpeed.y = FX32_CONST(10);
                     if (mJustSteppedOn == 0)
                         mMove = 0;
                 } else {
@@ -179,25 +179,25 @@ int daObjBk_Lift_c::Behavior() {
                     flag = (y <= bound);
                     if (flag == 0) {
                         mPos.y = (y > bound) ? bound : y;
-                        mSpeed.y = -0xa000;
+                        mSpeed.y = -FX32_CONST(10);
                         mMoveTimer = 90;
                     }
                 }
             }
         }
         UpdateModelPosAndRotY();
-        if (IsClsnInRange(0x150000, 0x1000) != 0)
+        if (IsClsnInRange(FX32_CONST(336), FX32_ONE) != 0)
             UpdateClsnPosAndRot();
         if (Vec3_Dist(&mPos, &mPrevPos) != 0) {
-            mSoundID = Sound::PlayLong(mSoundID, 3, 0x82, mCamSpacePos, 0);
+            mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         }
         mJustSteppedOn = 0;
     } else {
-        IsClsnInRange(0x150000, 0x1000);
+        IsClsnInRange(FX32_CONST(336), FX32_ONE);
     }
 
-    mMeshCollider.SetClipRadius(0x150000);
-    mMeshCollider.SetClipOffsetY(0x1000);
+    mMeshCollider.SetClipRadius(FX32_CONST(336));
+    mMeshCollider.SetClipOffsetY(FX32_ONE);
     UpdateShadow();
     return 1;
 }
@@ -223,7 +223,7 @@ void daObjBk_Lift_c::UpdateShadow() {
     mShadowMat.t.x = (mPos.x - mShadowOffsetX) >> 3;
     mShadowMat.t.y = mFloorPosY >> 3;
     mShadowMat.t.z = (mPos.z - mShadowOffsetY) >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x190000, 0x28000, 0x258000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(400), FX32_CONST(40), FX32_CONST(600), 0xf);
 }
 
 /* Slot 27. daPly_c::IncMegaKillCount is a real method, and the trailing

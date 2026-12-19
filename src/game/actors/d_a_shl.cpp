@@ -40,6 +40,14 @@
 #include "Sound.h"
 #include "math/MtxStack.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* Two 8-byte pointers-to-member. The second word is the this-adjustment;
    retail stores 0 for every entry. */
 typedef int (daShl_c::*ShlStateFn)();
@@ -95,15 +103,15 @@ s32 daShl_c::InitResources()
         return 0;
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCc_c.Init(this, 0x3c000, 0x46000, 0x100004, 0xa083c0);
+    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0xa083c0);
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mVertAccel = -0x2000;          /* -2.0 */
-    mTerminalVelocity = -0x32000;  /* -50.0 */
+    mVertAccel = -FX32_CONST(2);          /* -2.0 */
+    mTerminalVelocity = -FX32_CONST(50);  /* -50.0 */
     mStateTimer = 20;
     mCarrier = 0;
-    mMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
+    mMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mMeshClsn.StartDetectingWater();
     SetState(&sShellIdleState);
     mParticleHandle_3d4 = 0;
@@ -197,7 +205,7 @@ s32 daShl_c::Behavior()
  * over its last 45 frames instead of vanishing. */
 s32 daShl_c::Render()
 {
-    int b = (mFlags & 0x40000) != 0;
+    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b != 0)
         return 1;
     {
@@ -240,7 +248,7 @@ int daShl_c::St_Idle_Init() {
 
     if (mVariant != 0) {
         mFlags |= 0x80;
-        mdCc_c.vulnFlags |= 0x1000;
+        mdCc_c.vulnFlags |= DCC_GRAB;
         mVertAccel = 0;
     }
 
@@ -257,9 +265,9 @@ int daShl_c::St_Idle_Main() {
 int daShl_c::St_Sliding_Init() {
     mPrevAngle.y = mSpawnAngleY;
     mAngle.y = mPrevAngle.y;
-    mHorzSpeed = 0x1e000;
-    mVertAccel = -0x2000;
-    mdCc_c2.Init(this, 0x28000, 0x3c000, 0x102002, 0);
+    mHorzSpeed = FX32_CONST(30);
+    mVertAccel = -FX32_CONST(2);
+    mdCc_c2.Init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
     return 1;
 }
 
@@ -273,8 +281,8 @@ int daShl_c::St_Sliding_Main() {
 
 /* Ridden: enter. The body cylinder is re-initialised with no extent. */
 int daShl_c::St_Ridden_Init() {
-    mdCc_c.Init(this, 0, 0, 0x100002, 0);
-    mFlags &= ~3;
+    mdCc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
     mDespawnTimer = 100;
     return 1;
 }
@@ -294,8 +302,8 @@ int daShl_c::St_Ridden_Main() {
 
 /* Held: enter. */
 int daShl_c::St_Held_Init() {
-    mdCc_c.flags |= 2;
-    mdCc_c.flags &= ~4;
+    mdCc_c.flags |= DCC_CHAR_MOVEMENT;
+    mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
     return 1;
 }
 
@@ -335,9 +343,9 @@ void daShl_c::UpdateModelAndShadow() {
     int carried = (mFlags & 0x4000) != 0;
     if (carried) {
         Vector3 offset;
-        offset.x = 0x1e000;
-        offset.y = -0x1e000;
-        offset.z = 0x32000;
+        offset.x = FX32_CONST(30);
+        offset.y = -FX32_CONST(30);
+        offset.z = FX32_CONST(50);
         mModel.mat4x3 = *UpdateCarry(*mCarrier, offset);
     } else {
         Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
@@ -345,14 +353,14 @@ void daShl_c::UpdateModelAndShadow() {
         mModel.mat4x3.t.y = mPos.y >> 3;
         mModel.mat4x3.t.z = mPos.z >> 3;
     }
-    int hidden = (mFlags & 0x40000) != 0;
+    int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (hidden)
         return;
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, 0x50000, 0x50000, 15);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 15);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* What touching the player does, read off the body cylinder's last hit.
@@ -415,7 +423,7 @@ void daShl_c::HandlePlayerTouch() {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
-        player->Hurt(v1, 1, 0xc000, 1, 0, 1);
+        player->Hurt(v1, 1, FX32_CONST(12), 1, 0, 1);
         return;
     }
 
@@ -423,7 +431,7 @@ void daShl_c::HandlePlayerTouch() {
         v2.x = mPos.x;
         v2.y = mPos.y;
         v2.z = mPos.z;
-        player->Hurt(v2, 1, 0xc000, 1, 0, 1);
+        player->Hurt(v2, 1, FX32_CONST(12), 1, 0, 1);
         return;
     }
 
@@ -447,12 +455,12 @@ void daShl_c::UpdateRideTrail() {
     if (mState == &sShellRiddenState && mCarrier != 0 && mCarrier->mIsAirborne == 0) {
         dBgCh_Gnd ground;
         ground.StartDetectingWater();
-        Vector3 probe(mPos.x, mPos.y + 0x32000, mPos.z);
+        Vector3 probe(mPos.x, mPos.y + FX32_CONST(50), mPos.z);
         ground.SetObjAndPos(probe, this);
         if (ground.DetectClsn())
         {
             if (SurfaceInfo_TestFlag0x20((int *)&ground.surface)) {
-                trail.y = ground.clsnY + 0x3c000;
+                trail.y = ground.clsnY + FX32_CONST(60);
                 mParticleHandle_3d4 = 0;
                 mParticleHandle_3c8 = mParticleHandle_3d4;
                 mParticleHandle_3cc = Particle::System::NewCheckWaterRipple(
@@ -467,7 +475,7 @@ void daShl_c::UpdateRideTrail() {
             }
             if (ground.surface.clps.GetSurfaceType() == 1) {
                 if (ground.surface.clps.GetSoundType() == 7) {
-                    trail.y = ground.clsnY + 0x3c000;
+                    trail.y = ground.clsnY + FX32_CONST(60);
                     mParticleHandle_3d4 = 0;
                     mParticleHandle_3c8 = mParticleHandle_3d4;
                     mParticleHandle_3cc = Particle::System::NewCheckWaterRipple(
@@ -479,7 +487,7 @@ void daShl_c::UpdateRideTrail() {
                     mSoundID = ground.surface.clps.GetSoundType() + 0xf2;
                     mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
                 } else {
-                    trail.y = ground.clsnY + 0xa000;
+                    trail.y = ground.clsnY + FX32_CONST(10);
                     mParticleHandle_3d0 = 0;
                     mParticleHandle_3cc = mParticleHandle_3d0;
                     mParticleHandle_3d4 = mParticleHandle_3cc;
@@ -507,7 +515,7 @@ void daShl_c::UpdateRideTrail() {
     mParticleHandle_3d0 = 0;
     mParticleHandle_3cc = mParticleHandle_3d0;
     mParticleHandle_3c8 = mParticleHandle_3cc;
-    trail.y += 0x1e000;
+    trail.y += FX32_CONST(30);
     mParticleHandle_3d4 = Particle::System::New(mParticleHandle_3d4, kPtclShellRideTrail, trail.x,
                                                 trail.y, trail.z, 0, 0);
 }

@@ -47,6 +47,25 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 #include "Ov007MenuMem.h"
+#include "menu_sound_ids.h"
+#include "file_cache_ids.h"
+
+/* RequestScreenFade's kinds (ScreenFade_Start sets each one up; the
+ * brightness runs from `from` to `to` on a forward run) and flags. */
+#define SCREEN_FADE_FROM_WHITE        1
+#define SCREEN_FADE_FROM_BLACK        2
+#define SCREEN_FADE_FROM_BLACK_NO_OBJ 3
+#define SCREEN_FADE_FROM_BLACK_SLOW   4
+#define SCREEN_FADE_CLEAR             5
+#define SCREEN_FADE_BLACK             6
+#define SCREEN_FADE_BLACK_NO_OBJ      7
+#define SCREEN_FADE_DIM               8
+#define SCREEN_FADE_CROSSFADE         9
+#define SCREEN_FADE_MODEL             0x01 /* shows the fade model */
+#define SCREEN_FADE_FORWARD           0x02 /* runs the transition forwards */
+#define SCREEN_FADE_MAIN_ONLY         0x04
+#define SCREEN_FADE_SUB_ONLY          0x08
+#define SCREEN_FADE_CLEAR_FIRST       0x10 /* clears the brightness before starting */
 
 /* The 0x14-byte screen-fade record sScreenFade points at. */
 typedef struct Ov007Fade {
@@ -84,7 +103,7 @@ void ScreenFade_Create(void) {
     sScreenFade = (Ov007Fade *)MenuMem_Alloc(0, sizeof(Ov007Fade));
     sScreenFade->transition = Transition_Create();
     InitialiseVramGlobals();
-    file = FileCache_Get(0x24);
+    file = FileCache_Get(FILE_CACHE_WIPE_STAR_BMD);
     sScreenFade->model = Model_Create(file, 0);
     sScreenFade->model->visible = 0;
     sScreenFade->request = 0;
@@ -93,7 +112,7 @@ void ScreenFade_Create(void) {
 }
 
 void ScreenFade_Destroy(void) {
-    FileCache_Release(0x24);
+    FileCache_Release(FILE_CACHE_WIPE_STAR_BMD);
 
     if (sScreenFade->transition != 0) {
         Transition_Destroy(sScreenFade->transition);
@@ -144,7 +163,7 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     fx32 scaled = FX_MUL(size, sinDist);
     int cosScaled = FX_CosIdx(fovyIdx) * 96;
     fx32 extent = FX_Div(scaled, cosScaled);
-    model->scale.z = FX_Div(extent, 0x5000);
+    model->scale.z = FX_Div(extent, FX32_CONST(5));
     model->scale.x = model->scale.z;
     Model_Update(model, &cam->viewMatrix);
     Model_Render(model);
@@ -168,87 +187,87 @@ void ScreenFade_Start(void) {
     Ov007Transition *tr = fade->transition;
     int flags = fade->flags;
     int kind = fade->request;
-    int screens = 2;
+    int screens = TRANSITION_SCREEN_SUB;
 
     switch (kind) {
     default:
         break;
-    case 1:
-        tr->effect = 4;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_FROM_WHITE:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x3F;
         tr->step = 0x3C;
         tr->fx.brightness.from = 16;
         tr->fx.brightness.to = 0;
         break;
-    case 2:
-        tr->effect = 4;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_FROM_BLACK:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x3F;
         tr->step = 0x3C;
         tr->fx.brightness.from = -16;
         tr->fx.brightness.to = 0;
         break;
-    case 3:
-        tr->effect = 4;
-        tr->endAction = 0;
-        tr->curve = 0;
+    case SCREEN_FADE_FROM_BLACK_NO_OBJ:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_STOP;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x2F;
         tr->step = 0x3C;
         tr->fx.brightness.from = -16;
         tr->fx.brightness.to = 0;
         break;
-    case 4:
-        tr->effect = 4;
-        tr->endAction = 0;
-        tr->curve = 0;
+    case SCREEN_FADE_FROM_BLACK_SLOW:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_STOP;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x3F;
         tr->step = 0x100;
         tr->fx.brightness.from = -16;
         tr->fx.brightness.to = 0;
         break;
-    case 5:
-        tr->effect = 4;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_CLEAR:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x3F;
         tr->step = 0x3C;
         tr->fx.brightness.from = 0;
         tr->fx.brightness.to = 0;
         break;
-    case 6:
-        tr->effect = 4;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_BLACK:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x3F;
         tr->step = 0x1000;
         tr->fx.brightness.from = -16;
         tr->fx.brightness.to = -16;
         break;
-    case 7:
-        tr->effect = 4;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_BLACK_NO_OBJ:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x2F;
         tr->step = 0x1000;
         tr->fx.brightness.from = -16;
         tr->fx.brightness.to = -16;
         break;
-    case 8:
-        tr->effect = 4;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_DIM:
+        tr->effect = TRANSITION_EFFECT_BRIGHTNESS;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->planes = 0x3D;
         tr->step = 0x100;
         tr->fx.brightness.from = 0;
         tr->fx.brightness.to = -9;
         break;
-    case 9:
-        tr->effect = 3;
-        tr->endAction = 1;
-        tr->curve = 0;
+    case SCREEN_FADE_CROSSFADE:
+        tr->effect = TRANSITION_EFFECT_CROSSFADE;
+        tr->endAction = TRANSITION_END_HOLD;
+        tr->curve = TRANSITION_CURVE_LINEAR;
         tr->step = 0x190;
         tr->planes = 1;
         tr->fx.alpha.planes2 = 0x14;
@@ -259,10 +278,10 @@ void ScreenFade_Start(void) {
         break;
     }
 
-    if (flags & 1) {
+    if (flags & SCREEN_FADE_MODEL) {
         int color;
         ModelComponents *parts = sScreenFade->model->model;
-        if (kind == 1) {
+        if (kind == SCREEN_FADE_FROM_WHITE) {
             color = 0x7FFF;
         } else {
             color = 0;
@@ -271,25 +290,25 @@ void ScreenFade_Start(void) {
         parts->materials->diffuseAmbient = color;
         parts->materials->specularEmission = color;
         sScreenFade->model->visible = 1;
-        if (flags & 2) {
-            MenuSound_Play(0x30);
+        if (flags & SCREEN_FADE_FORWARD) {
+            MenuSound_Play(MENU_SOUND_TITLE_WIPE_IN);
         } else {
-            MenuSound_Play(0x31);
+            MenuSound_Play(MENU_SOUND_TITLE_WIPE_OUT);
         }
     } else {
-        if (flags & 4) {
-            screens = 1;
-        } else if (!(flags & 8)) {
-            screens |= 1;
+        if (flags & SCREEN_FADE_MAIN_ONLY) {
+            screens = TRANSITION_SCREEN_MAIN;
+        } else if (!(flags & SCREEN_FADE_SUB_ONLY)) {
+            screens |= TRANSITION_SCREEN_MAIN;
         }
         sScreenFade->model->visible = 0;
     }
 
-    if (flags & 0x10) {
+    if (flags & SCREEN_FADE_CLEAR_FIRST) {
         G2_SetBlendBrightness(0x3F, 0);
     }
 
-    if (flags & 2) {
+    if (flags & SCREEN_FADE_FORWARD) {
         Transition_StartForward(tr, screens);
     } else {
         Transition_StartBackward(tr, screens);
@@ -313,22 +332,22 @@ void ScreenFade_Update(void) {
         started = 1;
     }
     Transition_Update(tr);
-    if ((flags & 1) == 0)
+    if ((flags & SCREEN_FADE_MODEL) == 0)
         return;
     int progress = tr->t;
-    if (started == 0 && (flags & 2) != 0) {
+    if (started == 0 && (flags & SCREEN_FADE_FORWARD) != 0) {
         G2_SetBlendBrightness(0x3f, 0);
     }
     if (tr->reversed != 0)
         progress = 0x1000 - progress;
     sScreenFade->model->scale.z = progress;
     sScreenFade->model->scale.x = sScreenFade->model->scale.z;
-    if (tr->state != 3)
+    if (tr->state != TRANSITION_HELD)
         return;
     sScreenFade->model->visible = 0;
     {
         const Ov007Fade *cur = sScreenFade;
-        sScreenFade->flags = cur->flags & ~1;
+        sScreenFade->flags = cur->flags & ~SCREEN_FADE_MODEL;
     }
     if (tr->reversed == 0)
         return;

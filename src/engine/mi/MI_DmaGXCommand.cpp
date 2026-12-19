@@ -20,6 +20,7 @@
 #include "nitro/os/system.h"
 #include "nitro/os/interrupt.h"
 #include "nitro/mi/dma.h"
+#include "nitro/gx/g3x.h"
 #include "nitro/hw/registers.h"
 
 #define MIi_GX_LENGTH_ONCE 0x1d8
@@ -62,7 +63,7 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaC
     }
 
     /* G3X_GetCommandFifoStatus() & GX_FIFOSTAT_UNDERHALF */
-    while (!((REG_GXSTAT & 0x7000000) >> 24 & 2)) {
+    while (!((REG_GXSTAT & REG_G3X_GXSTAT_FIFO_MASK) >> REG_G3X_GXSTAT_FIFO_SHIFT & GX_FIFOSTAT_UNDERHALF)) {
     }
 
     MIi_GXDmaParams.isBusy = 1;

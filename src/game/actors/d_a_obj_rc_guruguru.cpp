@@ -30,6 +30,9 @@ enum d_a_obj_rc_guruguru_AssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURU
 #include "dBgW.h"
 #include "CLPS.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
 /* The BMD's SharedFilePtr, the KCL's and the
    CLPS block dBgW_KcMbg::SetFile is handed. */
 struct RcGuruguruAssets {
@@ -44,7 +47,7 @@ extern RcGuruguruAssets sRcGuruguruAssets;
  * materialize 0/1 with movne/moveq before testing it; a direct `if` on the
  * bit folds the two. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 /* -------------------------------------------------------------------------- */

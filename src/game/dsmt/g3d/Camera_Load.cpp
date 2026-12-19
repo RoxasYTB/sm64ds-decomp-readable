@@ -27,7 +27,7 @@ void Camera_Load(int mode) {
     case 0:
         a = gMenuWork->cameras[0]->fovy >> 4;
         G3i_PerspectiveW_(FX_SinIdx(a), FX_CosIdx(a), (gMenuWork->cameras[0]->aspect >> 20),
-                          gMenuWork->cameras[0]->nearZ, gMenuWork->cameras[0]->farZ, 0x1000, 1,
+                          gMenuWork->cameras[0]->nearZ, gMenuWork->cameras[0]->farZ, FX32_ONE, 1,
                           (Matrix4x3 *)0);
         Camera_StepTweens(gMenuWork->cameras[0]);
         Camera_PlaceEyeOnOrbit(gMenuWork->cameras[0]);

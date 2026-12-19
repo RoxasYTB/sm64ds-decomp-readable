@@ -47,6 +47,11 @@
 #include "math/CalcLib.h"
 #include "dFdColor_c.h"
 #include "sound_data.h"
+#include "nitro/pad/pad_keys.h"
+
+/* The cursor's key repeat: the first step waits longer. */
+#define TITLE_REPEAT_FIRST_FRAMES 8
+#define TITLE_REPEAT_FRAMES       2
 
 /* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
 
@@ -282,7 +287,7 @@ s32 dScTitle_c::CleanupResources() {
  * cursor one entry (up adds 0x35) with the repeat delay at mRepeatDelay,
  * wrapping the index modulo 0x36. */
 s32 dScTitle_c::Behavior() {
-    if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & 9) | IsTouchStarted()) != 0) {
+    if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | IsTouchStarted()) != 0) {
         u32 i;
         s8 t;
         Sound_PlayBank2_2D(NCS_SE_SYS_ENTER);
@@ -304,17 +309,17 @@ s32 dScTitle_c::Behavior() {
         }
     } else {
         u16 v = gPadData[0].held;
-        if (v & 0x40) {
-            int h = gPadData[0].pressed & 0x40;
+        if (v & PAD_KEY_UP) {
+            int h = gPadData[0].pressed & PAD_KEY_UP;
             if (h != 0 || mRepeatDelay == 0) {
-                mRepeatDelay = h ? 8 : 2;
+                mRepeatDelay = h ? TITLE_REPEAT_FIRST_FRAMES : TITLE_REPEAT_FRAMES;
                 gTitleCursor += TITLE_LEVEL_COUNT - 1;
                 Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
             }
-        } else if (v & 0x80) {
-            int h = gPadData[0].pressed & 0x80;
+        } else if (v & PAD_KEY_DOWN) {
+            int h = gPadData[0].pressed & PAD_KEY_DOWN;
             if (h != 0 || mRepeatDelay == 0) {
-                mRepeatDelay = h ? 8 : 2;
+                mRepeatDelay = h ? TITLE_REPEAT_FIRST_FRAMES : TITLE_REPEAT_FRAMES;
                 gTitleCursor += 1;
                 Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
             }

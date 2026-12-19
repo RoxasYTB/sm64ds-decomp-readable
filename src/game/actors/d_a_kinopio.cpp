@@ -37,6 +37,16 @@
 #include "Sound.h"
 #include "math/CalcLib.h"
 #include "Sublevel.h"
+#include "sound_data.h"
+
+/* sKinopioStates indices: the state SetState installs. */
+#define STATE_WAIT 0
+#define STATE_TALK 1
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_STAR 178
+#define ACTOR_PLAYER 191
+#define ACTOR_OBJ_MARIO_CAP 269
 
 struct BCA_File;
 struct BMD_File;
@@ -88,7 +98,7 @@ u8 NumStars(void);
 /* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
  * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 #pragma defer_codegen off
@@ -162,11 +172,11 @@ void daKinopio_c::St_Talk_Main()
             if ((gSaveBlock.file.flags1 & 0x40000000) == 0)
                 gSaveBlock.file.flags1 |= 0x40000000;
         }
-        if (Sound::PlaySub(0x25, 20, 127, 0x15666, 1) == 0)
+        if (Sound::PlaySub(NCS_BGM_KINOPIO, 20, 127, FX32_CONST(21.4), 1) == 0)
             return;
         {
             int z = mPos.z;
-            int y = mPos.y + 0x46000;
+            int y = mPos.y + FX32_CONST(70);
             messagePos.x = mPos.x;
             messagePos.y = y;
             messagePos.z = z;
@@ -187,9 +197,9 @@ void daKinopio_c::St_Talk_Main()
                 starPos.x = mPos.x;
                 starPos.y = mPos.y;
                 starPos.z = mPos.z;
-                starPos.y += 0xc8000;
+                starPos.y += FX32_CONST(200);
                 dActor_c::Spawn(
-                    0xb2, mStarID | 0x20, starPos, 0, mAreaId, -1);
+                    ACTOR_STAR, mStarID | 0x20, starPos, 0, mAreaId, -1);
                 mMessageID++;
             }
         }
@@ -206,26 +216,26 @@ void daKinopio_c::St_Talk_Main()
                 {
                     u32 param = 0x13;
                     param |= player->mCharacter << 8;
-                    dActor_c::Spawn(0x10d, param, playerPos, 0, mAreaId, -1);
+                    dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, playerPos, 0, mAreaId, -1);
                 }
             }
         }
     }
 
-    if (Sound::PlaySub(0x25, 127, 0, 0x7222, 0) == 0)
+    if (Sound::PlaySub(NCS_BGM_KINOPIO, 127, 0, 0x7222, 0) == 0)
         return;
     Message::EndTalk();
-    SetState(0);
+    SetState(STATE_WAIT);
 }
 
 void daKinopio_c::St_Talk_Init()
 {
-    mAnmModel.SetAnim((BCA_File *)gKinopioTalkAnimFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gKinopioTalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 void daKinopio_c::St_Idle_Main()
 {
-    if ((mCollider.hitFlags & 0x08000000) == 0)
+    if ((mCollider.hitFlags & DCC_TOUCHED) == 0)
         return;
 
     void *actor = dActor_c::FindWithID(mCollider.otherOwner);
@@ -239,12 +249,12 @@ void daKinopio_c::St_Idle_Main()
         return;
 
     Message::PrepareTalk();
-    SetState(1);
+    SetState(STATE_TALK);
 }
 
 void daKinopio_c::St_Idle_Init()
 {
-    mAnmModel.SetAnim((BCA_File *)gKinopioIdleAnimFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gKinopioIdleAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 void daKinopio_c::SetState(s32 state)
@@ -270,7 +280,7 @@ void daKinopio_c::UpdateModelPose()
 
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = (mPos.y + 0x4000) >> 3;
+    mAnmModel.mat4x3.t.y = (mPos.y + FX32_CONST(4)) >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 
     gScratchMtx = mAnmModel.data.transforms[5];
@@ -289,7 +299,7 @@ void daKinopio_c::UpdateModelPose()
             MTX_Concat43(dst, &mAnmModel.mat4x3, &mCapTransform);
 
             gScratchMtx = mCapTransform;
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x4000, -0xa00);
+            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(4), -0xa00);
             Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x1000, 0, 0);
             mCapTransform = gScratchMtx;
 
@@ -308,9 +318,9 @@ void daKinopio_c::UpdateModelPose()
 
     mShadowTransform = IDENTITY_MATRIX4X3;
     mShadowTransform.t.x = mPos.x >> 3;
-    mShadowTransform.t.y = (mPos.y - 0x8000) >> 3;
+    mShadowTransform.t.y = (mPos.y - FX32_CONST(8)) >> 3;
     mShadowTransform.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowTransform, 0x50000, 0x64000, 15);
+    DropShadowRadHeight(mShadowModel, mShadowTransform, FX32_CONST(80), FX32_CONST(100), 15);
 }
 
 /* The three ov002 handles are released only by the variant that took them. */
@@ -383,12 +393,12 @@ int daKinopio_c::Behavior()
         lookTarget.y = playerPos.y;
         lookTarget.x = playerPos.x;
         lookTarget.z = playerPos.z;
-        lookTarget.y = playerPos.y + 0x1e000;
+        lookTarget.y = playerPos.y + FX32_CONST(30);
 
         s16 yawToPlayer = Vec3_HorzAngle(&mPos, &lookTarget);
         s16 pitchToPlayer = Vec3_VertAngle(&mPos, &lookTarget);
 
-        if (horzDist < 0x190000)
+        if (horzDist < FX32_CONST(400))
             mTargetOpacity = 255;
         else
             mTargetOpacity = 60;
@@ -428,7 +438,7 @@ int daKinopio_c::Behavior()
 
     UpdateModelPose();
 
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
 
     mAnmModel.ApplyOpacity((u8)(mOpacity >> 3), 1);
 
@@ -463,7 +473,7 @@ int daKinopio_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gKinopioTalkAnimFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, 0x16);
     mShadowModel.InitCylinder();
-    mCollider.Init(this, 0x78000, 0x8c000, 0x4200004, 0);
+    mCollider.Init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     mOpacity = 255;
     mTargetOpacity = 255;
     mMessageID = param1;
@@ -481,7 +491,7 @@ int daKinopio_c::InitResources()
             if (player != 0) {
                 u32 param = 0xd;
                 param |= player->mCharacter << 8;
-                dActor_c *spawned = dActor_c::Spawn(0x10d, param, mPos, 0, mAreaId, -1);
+                dActor_c *spawned = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, mPos, 0, mAreaId, -1);
                 if (spawned != 0)
                     mCapUniqueID = spawned->uniqueID;
             }
@@ -499,11 +509,11 @@ int daKinopio_c::InitResources()
             mMessageID++;
         }
     }
-    SetState(0);
+    SetState(STATE_WAIT);
     objPos.x = mPos.x;
     objPos.y = mPos.y;
     objPos.z = mPos.z;
-    objPos.y = objPos.y + 0x14000;
+    objPos.y = objPos.y + FX32_CONST(20);
     {
         dBgCh_Gnd ground;
         ground.SetObjAndPos(objPos, 0);

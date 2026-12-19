@@ -33,6 +33,29 @@ enum dScMgSound_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "Matrix2x2.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* mPops[].phase: the row of the pop's own table (sSoundPop00Table to
+   sSoundPop12Table) it runs; every table has the same three rows. */
+#define POP_START  0
+#define POP_FLY    1
+#define POP_FINISH 2
+
+/* mState, as Behavior dispatches it. */
+#define ROUND_START      0
+#define ROUND_PLAY       1
+#define ROUND_RESULT     2 /* waits for the result, then celebrates a win */
+#define ROUND_LOSS_DELAY 3
+
+
+/* Indices into sSoundNoteStateTable, named after the state each row runs. */
+#define NOTE_WAIT    0
+#define NOTE_OPENING 1
+#define NOTE_OPEN    2
+#define NOTE_CLOSING 3
+#define NOTE_SCROLL  4
+
 
 /* The state/phase dispatch tables hold pointers to members. The compiler
    gives each &dScMgSound_c::... its own {pmf, delta} constant in .data and
@@ -231,7 +254,7 @@ s32 dScMgSound_c::InitResources() {
     DecompressLZ16(objChars, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(objPltt, 0, 0x100);
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     file = LoadFile(ASSET_D_2D_MG_BG_SOUND2_NCG_BIN);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x14000);
@@ -262,10 +285,10 @@ s32 dScMgSound_c::InitResources() {
     ResetRound();
     DealNotes();
     mTries = 3;
-    mState = 1;
+    mState = ROUND_PLAY;
     mIntroTimer = 32;
     Mg_ResetRecordBannerPos();
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     mHudScore = 0;
     return 1;
 }
@@ -277,14 +300,14 @@ s32 dScMgSound_c::InitResources() {
 s32 dScMgSound_c::Behavior() {
 
     switch (mState) {
-    case 0:
-        mState = 1;
+    case ROUND_START:
+        mState = ROUND_PLAY;
         break;
-    case 1:
+    case ROUND_PLAY:
         if (mIntroTimer != 0) {
             mIntroTimer--;
             if (mIntroTimer == 0) {
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 if (mPromptBlinkCount == 0) {
                     mPromptEnabled = 1;
                     mPromptBlinkCount = 1;
@@ -297,7 +320,7 @@ s32 dScMgSound_c::Behavior() {
         UpdatePops();
         CheckRoundOver();
         break;
-    case 2:
+    case ROUND_RESULT:
         UpdateNotes();
         UpdatePops();
         if (mResultTimer != 0) {
@@ -312,7 +335,7 @@ s32 dScMgSound_c::Behavior() {
                     {
                         dScMgBase_c *active = gMgScene;
                         if (active != 0) {
-                            if (active->mHudScore < 9999)
+                            if (active->mHudScore < MG_COUNTER_MAX)
                                 (active->mHudScore)++;
                             if (active->mHudScore > active->mBestHudScore)
                                 active->mBestHudScore = active->mHudScore;
@@ -323,7 +346,7 @@ s32 dScMgSound_c::Behavior() {
                     StartWinSpriteB();
                     mPromptEnabled = 0;
                 } else {
-                    mState = 3;
+                    mState = ROUND_LOSS_DELAY;
                     mResultTimer = 32;
                     RevealUnmatched();
                 }
@@ -333,7 +356,7 @@ s32 dScMgSound_c::Behavior() {
             UpdateWinSpriteB();
         }
         break;
-    case 3:
+    case ROUND_LOSS_DELAY:
         UpdateNotes();
         UpdatePops();
         if (mResultTimer != 0) {
@@ -371,9 +394,9 @@ void dScMgSound_c::StartRound(int mode) {
     dScMgBase_c *active;
     int total;
 
-    mState = 0;
+    mState = ROUND_START;
 
-    if (mode == 0) {
+    if (mode == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
@@ -401,7 +424,7 @@ void dScMgSound_c::StartRound(int mode) {
     DealNotes();
 
     mIntroTimer = 32;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
 
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_OTOATE);
 }
@@ -420,7 +443,7 @@ void dScMgSound_c::ResetRound() {
         mNotes[noteSlot].x = 0;
         mNotes[noteSlot].y = 0;
         mNotes[noteSlot].timer = 0;
-        mNotes[noteSlot].state = 0;
+        mNotes[noteSlot].state = NOTE_WAIT;
         mNotes[noteSlot].alive = 0;
         mNotes[noteSlot].shown = 0;
         mNotes[noteSlot].frame = 0;
@@ -442,10 +465,10 @@ void dScMgSound_c::ResetRound() {
         mPops[popSlot].active = 0;
         mPops[popSlot].visible = 0;
         mPops[popSlot].sprite = 0;
-        mPops[popSlot].unk_1f = 0;
+        mPops[popSlot].unusedFlag = 0;
         mPops[popSlot].active = 0; /* stored twice, as in the ROM */
         mPops[popSlot].state = 0;
-        mPops[popSlot].phase = 0;
+        mPops[popSlot].phase = POP_START;
         mPops[popSlot].kind = 0;
         mPops[popSlot].dir = 0;
     }
@@ -548,7 +571,7 @@ void dScMgSound_c::DealNotes() {
         mNotes[noteIndex].x = sSoundNotePositions[layout][noteIndex * 2] << 12;
         mNotes[noteIndex].y = sSoundNotePositions[layout][noteIndex * 2 + 1] << 12;
         mNotes[noteIndex].timer = 0;
-        mNotes[noteIndex].state = 0;
+        mNotes[noteIndex].state = NOTE_WAIT;
         mNotes[noteIndex].alive = 1;
         mNotes[noteIndex].shown = 1;
         mNotes[noteIndex].frame = 0;
@@ -567,7 +590,7 @@ void dScMgSound_c::Note_StateWait(int slot) {
     int dx;
     int dy;
 
-    if (mState != 1) {
+    if (mState != ROUND_PLAY) {
         return;
     }
     if (mTouchCount >= 2) {
@@ -601,7 +624,7 @@ void dScMgSound_c::Note_StateWait(int slot) {
         return;
     }
 
-    mNotes[slot].state = 1;
+    mNotes[slot].state = NOTE_OPENING;
     mNotes[slot].timer = 0;
     mNotes[slot].frame = 0;
     mTouchCount++;
@@ -620,7 +643,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
     if (mNotes[idx].frame <= 6)
         return;
     mNotes[idx].frame = 6;
-    mNotes[idx].state = 2;
+    mNotes[idx].state = NOTE_OPEN;
 
     mQueue[mQueueLen] = mNotes[idx].note + 1;
     mQueue[mQueueLen] |= idx << 8;
@@ -672,7 +695,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
 
 void dScMgSound_c::Note_StateOpen(int slot) {
     if (mTouchCount == 0) {
-        mNotes[slot].state = 3;
+        mNotes[slot].state = NOTE_CLOSING;
     }
 }
 
@@ -685,7 +708,7 @@ void dScMgSound_c::Note_StateClosing(int slot) {
     mNotes[slot].timer = 0;
     mNotes[slot].frame = (unsigned char)(mNotes[slot].frame - 1);
     if (mNotes[slot].frame == 0)
-        mNotes[slot].state = 0;
+        mNotes[slot].state = NOTE_WAIT;
 }
 
 /* Scrolls one note slot left by 0x10 per call and clears it once it has
@@ -720,7 +743,7 @@ void dScMgSound_c::Note_StateScroll(int slot) {
             if (mNotes[previousSlot].alive != 0) {
                 if ((mNotes[slot].x - mNotes[previousSlot].x) >> 0xc <= 4) {
                     mNotes[slot].checked = 1;
-                    mNotes[previousSlot].state = 4;
+                    mNotes[previousSlot].state = NOTE_SCROLL;
                 }
             }
         }
@@ -754,7 +777,7 @@ void dScMgSound_c::RevealUnmatched() {
                 lastAliveSlot = slot;
         }
         if (lastAliveSlot != -1) {
-            mNotes[lastAliveSlot].state = 4;
+            mNotes[lastAliveSlot].state = NOTE_SCROLL;
         }
         rowOffset += rowSize;
     }
@@ -801,7 +824,7 @@ void dScMgSound_c::CheckPair() {
 
 void dScMgSound_c::CheckRoundOver() {
     if (mTries == 0) {
-        mState = 2;
+        mState = ROUND_RESULT;
         mResultTimer = 80;
         return;
     }
@@ -817,7 +840,7 @@ void dScMgSound_c::CheckRoundOver() {
         if (hasAliveNote != 0)
             return;
         mResultTimer = 80;
-        mState = 2;
+        mState = ROUND_RESULT;
     }
 }
 
@@ -847,7 +870,7 @@ void dScMgSound_c::SpawnPops(int noteSlot) {
                 mPops[popSlot].velX = 0;
                 mPops[popSlot].velY = 0;
                 mPops[popSlot].state = 0;
-                mPops[popSlot].phase = 0;
+                mPops[popSlot].phase = POP_START;
                 break;
             }
         }
@@ -874,7 +897,7 @@ void dScMgSound_c::Pop00_Start(int slot) {
     mPops[slot].velY = 0;
     mPops[slot].velX = sSoundPop00VX[mPops[slot].kind];
     mPops[slot].dir = sSoundPop00Dirs[mPops[slot].kind];
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop00_Fly(int slot) {
@@ -919,7 +942,7 @@ void dScMgSound_c::Pop01_Start(int slot) {
     mPops[slot].velY = -0x2800;
     mPops[slot].velX = sSoundPop01VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop01_Fly(int slot) {
@@ -928,7 +951,7 @@ void dScMgSound_c::Pop01_Fly(int slot) {
     mPops[slot].velY += 0x200;
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
-        mPops[slot].phase = 2;
+        mPops[slot].phase = POP_FINISH;
     }
 }
 
@@ -955,7 +978,7 @@ void dScMgSound_c::Pop02_Start(int slot) {
     mPops[slot].velY = -0x2000;
     mPops[slot].velX = sSoundPop02VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop02_Fly(int slot) {
@@ -964,7 +987,7 @@ void dScMgSound_c::Pop02_Fly(int slot) {
     mPops[slot].velY += 0x100;
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
-        mPops[slot].phase = 2;
+        mPops[slot].phase = POP_FINISH;
     }
 }
 
@@ -991,7 +1014,7 @@ void dScMgSound_c::Pop03_Start(int slot) {
     mPops[slot].velY = -0x4800;
     mPops[slot].velX = sSoundPop03VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop03_Fly(int slot) {
@@ -1000,7 +1023,7 @@ void dScMgSound_c::Pop03_Fly(int slot) {
     mPops[slot].velY += 0x400;
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
-        mPops[slot].phase = 2;
+        mPops[slot].phase = POP_FINISH;
     }
 }
 
@@ -1026,7 +1049,7 @@ void dScMgSound_c::Pop04_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].velY = -0x1000;
     mPops[slot].velX = sSoundPop04VX[mPops[slot].kind];
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop04_Fly(int slot) {
@@ -1060,7 +1083,7 @@ void dScMgSound_c::Pop05_Start(int slot) {
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop05XOffsets[kind];
     mPops[slot].velY = -0x4000;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop05_Fly(int slot) {
@@ -1068,7 +1091,7 @@ void dScMgSound_c::Pop05_Fly(int slot) {
     mPops[slot].velY += 0x400;
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
-        mPops[slot].phase = 2;
+        mPops[slot].phase = POP_FINISH;
     }
 }
 
@@ -1091,7 +1114,7 @@ void dScMgSound_c::Pop06_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].velY = 0;
     mPops[slot].velX = sSoundPop06VX[mPops[slot].kind];
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
     mPops[slot].timer = 0;
 }
 
@@ -1109,7 +1132,7 @@ void dScMgSound_c::Pop06_Fly(int slot) {
     mPops[slot].timer += 1;
     if (mPops[slot].timer >= 40) {
         mPops[slot].timer = 0;
-        mPops[slot].phase = 2;
+        mPops[slot].phase = POP_FINISH;
         mPops[slot].dir = 0;
         mPops[slot].velX = 0xc00;
     }
@@ -1156,7 +1179,7 @@ void dScMgSound_c::Pop07_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].x += sSoundPop07XOffsets[mPops[slot].kind];
     mPops[slot].velY = -0x4000;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop07_Fly(int slot) {
@@ -1188,7 +1211,7 @@ void dScMgSound_c::Pop08_Start(int slot) {
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop08XOffsets[kind];
     mPops[slot].velY = -0x4000;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop08_Fly(int slot) {
@@ -1196,7 +1219,7 @@ void dScMgSound_c::Pop08_Fly(int slot) {
     mPops[slot].velY += 0x400;
     if (mPops[slot].velY > 0) {
         mPops[slot].velY = 0;
-        mPops[slot].phase = 2;
+        mPops[slot].phase = POP_FINISH;
     }
 }
 
@@ -1222,7 +1245,7 @@ void dScMgSound_c::Pop09_Start(int slot) {
     mPops[slot].velY = -0x3800;
     mPops[slot].velX = sSoundPop09VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop09_Fly(int slot) {
@@ -1232,7 +1255,7 @@ void dScMgSound_c::Pop09_Fly(int slot) {
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
-    mPops[slot].phase = 2;
+    mPops[slot].phase = POP_FINISH;
     mPops[slot].timer = 0;
 }
 
@@ -1263,7 +1286,7 @@ void dScMgSound_c::Pop10_Start(int slot) {
     mPops[slot].velY = -0x3200;
     mPops[slot].velX = sSoundPop10VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop10_Fly(int slot) {
@@ -1273,7 +1296,7 @@ void dScMgSound_c::Pop10_Fly(int slot) {
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
-    mPops[slot].phase = 2;
+    mPops[slot].phase = POP_FINISH;
     mPops[slot].timer = 0;
 }
 
@@ -1302,7 +1325,7 @@ void dScMgSound_c::Pop11_Start(int slot) {
     mPops[slot].velY = -0x2800;
     mPops[slot].velX = sSoundPop11VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop11_Fly(int slot) {
@@ -1312,7 +1335,7 @@ void dScMgSound_c::Pop11_Fly(int slot) {
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
-    mPops[slot].phase = 2;
+    mPops[slot].phase = POP_FINISH;
     mPops[slot].timer = 0;
 }
 
@@ -1343,7 +1366,7 @@ void dScMgSound_c::Pop12_Start(int slot) {
     mPops[slot].velY = -0x2400;
     mPops[slot].velX = sSoundPop12VX[mPops[slot].kind];
     mPops[slot].timer = 0;
-    mPops[slot].phase = 1;
+    mPops[slot].phase = POP_FLY;
 }
 
 void dScMgSound_c::Pop12_Fly(int slot) {
@@ -1353,7 +1376,7 @@ void dScMgSound_c::Pop12_Fly(int slot) {
     if (mPops[slot].velY <= 0)
         return;
     mPops[slot].velY = 0;
-    mPops[slot].phase = 2;
+    mPops[slot].phase = POP_FINISH;
     mPops[slot].timer = 0;
 }
 
@@ -1441,7 +1464,7 @@ void dScMgSound_c::DrawNotes() {
             int screenX = mNotes[slot].x >> 12;
             int screenY = mNotes[slot].y >> 12;
             int priority = 0;
-            if (mState != 1)
+            if (mState != ROUND_PLAY)
                 priority = 1;
             Hud_RenderSprite(sSoundNotesSprites[mNotes[slot].frame], screenX, screenY, -1,
                              priority);

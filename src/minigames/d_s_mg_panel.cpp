@@ -19,7 +19,7 @@
  * carried shifted the per-TU @NNN uniquifier, which the manifest re-keys.
  *
  * ResetRound zeroes 0x4ec2 and 0x466c and nothing else reads or writes
- * them, so they keep the neutral names unk_4ec2 and unk_466c.
+ * them, so they keep the neutral names mUnusedDelay and mUnusedSlideWord.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -45,6 +45,53 @@ enum dScMgPanel_c_AssetId {
 #include "dScMgPanel_c.h"
 #include "LevelRng.h"
 #include "SpawnInfo.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* Indices into sPanelShakeStateTable, named after the state each row runs. */
+#define SHAKE_IDLE     0
+#define SHAKE_SHAKE    1
+#define SHAKE_LOSE_TRY 2
+
+
+/* Indices into sPanelBannerStateTable, named after the state each row runs. */
+#define BANNER_POP_UP 0
+#define BANNER_SETTLE 1
+#define BANNER_IDLE   2
+
+
+/* Indices into sPanelIntroCardStateTable, named after the state each row runs. */
+#define INTRO_CARD_START     0
+#define INTRO_CARD_SLIDE_IN  1
+#define INTRO_CARD_HOLD      2
+#define INTRO_CARD_SLIDE_OUT 3
+#define INTRO_CARD_DONE      4
+
+
+/* Indices into sPanelAnswerStateTable, named after the state each row runs. */
+#define ANSWER_WAIT_BUTTON   0
+#define ANSWER_RESET_BOARD   1
+#define ANSWER_FIND_SOLUTION 2
+#define ANSWER_FLIP_SOLUTION 3
+
+
+/* Indices into sPanelPanelStateTable, named after the state each row runs. */
+#define PANEL_KIND_IDLE  0
+#define PANEL_KIND_FLIP  1
+#define PANEL_KIND_BLINK 2
+#define PANEL_KIND_FALL  3
+
+
+/* Indices into sPanelSceneStateTable, named after the state each row runs. */
+#define SCENE_INIT        0
+#define SCENE_INTRO       1
+#define SCENE_PLAY        2
+#define SCENE_SHOW_MISSES 3
+#define SCENE_REWIND      4
+#define SCENE_SHOW_ANSWER 5
+#define SCENE_RESULT      6
+#define SCENE_GAME_OVER   7
+
 
 #include "Sound.h"
 #include "OamAttr.h"
@@ -55,6 +102,7 @@ enum dScMgPanel_c_AssetId {
 #include "math/CalcLib.h"
 #include "PlayerInput.h"
 #include "sound_data.h"
+#include "owner_language_ids.h"
 
 /* Callees of the member helpers. Declared here, not in the bodies: a
    declaration inside a member body gets C++ linkage and names a symbol the ROM
@@ -259,9 +307,9 @@ void dScMgPanel_c::Scroll_Stop() {
 
 void dScMgPanel_c::EnableOverlayLayer() {
     extern u8 gSubScreenLayers[];
-    if (mShake[0].state != 0)
+    if (mShake[0].state != SHAKE_IDLE)
         return;
-    mShake[0].state = 1;
+    mShake[0].state = SHAKE_SHAKE;
     mShake[0].timer = 0;
     gSubScreenLayers[0] |= 1;
 }
@@ -275,9 +323,9 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
     mShake[index].timer++;
     if (mShake[index].timer >= 32) {
         mShake[index].timer = 0;
-        mShake[index].state = 0;
+        mShake[index].state = SHAKE_IDLE;
         SetSubBg0Offset(0, 0);
-        gSubScreenLayers &= ~1;
+        gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
         Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
         mCredits--;
         return;
@@ -295,7 +343,7 @@ void dScMgPanel_c::Shake_StateShake(int index) {
     mShake[index].timer++;
     if (mShake[index].timer >= 32) {
         mShake[index].timer = 0;
-        mShake[index].state = 2;
+        mShake[index].state = SHAKE_LOSE_TRY;
         return;
     }
     mShake[index].offset = sPanelShakeOffsets[mShake[index].timer >> 3];
@@ -316,10 +364,10 @@ void dScMgPanel_c::Shake_Update() {
 
 void dScMgPanel_c::Shake_Start() {
     mShake[0].active = 1;
-    mShake[0].unk_00 = 0;
+    mShake[0].unusedWord = 0;
     mShake[0].offset = 0;
     mShake[0].timer = 0;
-    mShake[0].state = 0;
+    mShake[0].state = SHAKE_IDLE;
 }
 
 void dScMgPanel_c::Shake_Stop() {
@@ -341,7 +389,7 @@ void dScMgPanel_c::Banner_StateSettle() {
         return;
     mBanner.hold = 0;
     mBanner.y += 0x4000;
-    mBanner.state = 2;
+    mBanner.state = BANNER_IDLE;
 }
 
 void dScMgPanel_c::Banner_StatePopUp() {
@@ -350,7 +398,7 @@ void dScMgPanel_c::Banner_StatePopUp() {
         return;
     mBanner.hold = 0;
     mBanner.y -= 0x4000;
-    mBanner.state = 1;
+    mBanner.state = BANNER_SETTLE;
 }
 
 void dScMgPanel_c::Banner_Update() {
@@ -374,7 +422,7 @@ void dScMgPanel_c::Banner_Show(int i) {
     mBanner.y = mY[i] + 0x8000;
     mBanner.timer = 48;
     mBanner.hold = 0;
-    mBanner.state = 0;
+    mBanner.state = BANNER_POP_UP;
 }
 
 void dScMgPanel_c::DrawCursor() {
@@ -389,7 +437,7 @@ void dScMgPanel_c::DrawHud() {
     extern OamAttr *sPanelFlipCountdownSprites[];
     if (mSlideFlag == 0)
         return;
-    if (mSlideStep != 4) {
+    if (mSlideStep != INTRO_CARD_DONE) {
         int a = mSlide >> 12;
         int b = mSlideY >> 12;
         int index;
@@ -431,10 +479,10 @@ void dScMgPanel_c::IntroCard_StateSlideOut() {
     if ((mSlide >> 12) > -0x40)
         return;
     mIntro++;
-    mSlideStep = 4;
+    mSlideStep = INTRO_CARD_DONE;
     mSlide = 0x10000;
     mSlideY = 0x24000;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -454,7 +502,7 @@ void dScMgPanel_c::IntroCard_StateHold() {
             mHold = 0;
     } else {
         mSlideVel = -0x3000;
-        mSlideStep = 3;
+        mSlideStep = INTRO_CARD_SLIDE_OUT;
     }
 }
 
@@ -464,7 +512,7 @@ void dScMgPanel_c::IntroCard_StateSlideIn() {
     if (mSlide >> 12 > 0x58)
         return;
     mSlide = 0x58000;
-    mSlideStep = 2;
+    mSlideStep = INTRO_CARD_HOLD;
     mHold = 0x80;
 }
 
@@ -473,7 +521,7 @@ void dScMgPanel_c::IntroCard_StateStart() {
     mSlideY = 0x60000;
     mSlideVel = -0x3000;
     mSlideFlag = 1;
-    mSlideStep = 1;
+    mSlideStep = INTRO_CARD_SLIDE_IN;
 }
 
 void dScMgPanel_c::IntroCard_Update() {
@@ -485,14 +533,14 @@ void dScMgPanel_c::IntroCard_Update() {
 
 void dScMgPanel_c::IntroCard_Start() {
     mSlideOn = 1;
-    mSlideStep = 0;
+    mSlideStep = INTRO_CARD_START;
     mSlideLeft = 0;
 }
 
 void dScMgPanel_c::StartSolveCheck() {
     if (mBusy != 0)
         return;
-    if (mState == 6)
+    if (mState == SCENE_RESULT)
         return;
     if (mMovesUsed < mFlipCount)
         return;
@@ -501,12 +549,12 @@ void dScMgPanel_c::StartSolveCheck() {
     EnableOverlayLayer();
 
     if (mCredits > 1) {
-        mState = 3;
+        mState = SCENE_SHOW_MISSES;
         CountMatches();
     } else {
         mSolved = 0;
         CountMatches();
-        mState = 6;
+        mState = SCENE_RESULT;
         mResultTimer = 80;
     }
 }
@@ -530,7 +578,7 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
 
     if (mReplayStep >= mFlipCount) {
         mResultTimer = 80;
-        mState = 6;
+        mState = SCENE_RESULT;
         mSolved = 0;
         return;
     }
@@ -557,7 +605,7 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
         for (x = 0; x < wq; x++) {
             int cell = mWidth * (row + y) + (col + x);
 
-            mKind[cell] = 1;
+            mKind[cell] = PANEL_KIND_FLIP;
             mFace[cell] ^= 1;
             mFlipDelay[cell] = 8;
         }
@@ -595,7 +643,7 @@ void dScMgPanel_c::Answer_StateFindSolution() {
 
     found = 0;
     for (i = 0; i < mCount; i++) {
-        if (mKind[i] != 0) {
+        if (mKind[i] != PANEL_KIND_IDLE) {
             found++;
             break;
         }
@@ -644,14 +692,14 @@ void dScMgPanel_c::Answer_StateFindSolution() {
 
     for (j = 0; j < mCount; j++) {
         if (mFace[j] != arr[j]) {
-            mKind[j] = 1;
+            mKind[j] = PANEL_KIND_FLIP;
             mFace[j] ^= 1;
             mFastFlip[j] = 1;
         }
     }
 
     mDelay = 64;
-    mInputState = 3;
+    mInputState = ANSWER_FLIP_SOLUTION;
     mReplayStep = 0;
 }
 
@@ -665,11 +713,11 @@ void dScMgPanel_c::Answer_StateResetBoard() {
     } else {
         int k;
         for (k = 0; k < mCount; k++) {
-            mKind[k] = 1;
+            mKind[k] = PANEL_KIND_FLIP;
             mFace[k] ^= 1;
             mFastFlip[k] = 1;
         }
-        mInputState = 2;
+        mInputState = ANSWER_FIND_SOLUTION;
         mDelay = 32;
     }
 }
@@ -705,8 +753,8 @@ void dScMgPanel_c::Answer_StateWaitButton() {
     if (dy > 12) {
         return;
     }
-    mInputState = 1;
-    mState = 5;
+    mInputState = ANSWER_RESET_BOARD;
+    mState = SCENE_SHOW_ANSWER;
     mDelay = 32;
 }
 
@@ -731,7 +779,7 @@ void dScMgPanel_c::UpdateMoves() {
         int i;
         int n = mCount;
         for (i = 0; i < n; i++) {
-            if (mKind[i] != 0) {
+            if (mKind[i] != PANEL_KIND_IDLE) {
                 found++;
                 break;
             }
@@ -742,7 +790,7 @@ void dScMgPanel_c::UpdateMoves() {
 
     if (mTouchCount == 0xff) {
         mTouchCount = 0;
-        mState = 2;
+        mState = SCENE_PLAY;
         SetSlideFlag();
         ReloadSlideDelay();
         return;
@@ -752,7 +800,7 @@ void dScMgPanel_c::UpdateMoves() {
 
     if (mTouchCount == 0xff) {
         mTouchCount = 0;
-        mState = 2;
+        mState = SCENE_PLAY;
         mMovesUsed = 0;
         SetSlideFlag();
         ReloadSlideDelay();
@@ -781,7 +829,7 @@ void dScMgPanel_c::UpdateMoves() {
         for (y = 0; y < hq; y++) {
             for (x = 0; x < wq; x++) {
                 int cell = mWidth * (row + y) + (col + x);
-                mKind[cell] = 1;
+                mKind[cell] = PANEL_KIND_FLIP;
                 mFace[cell] ^= 1;
                 mFlipDelay[cell] = 8;
                 mFastFlip[cell] = 1;
@@ -806,7 +854,7 @@ void dScMgPanel_c::DrawPanels() {
         if (mVisible[panel] != 0) {
             spritePriority = 0;
 
-            if (mState == 6) {
+            if (mState == SCENE_RESULT) {
                 spritePriority = 1;
             }
 
@@ -823,7 +871,7 @@ void dScMgPanel_c::DrawPanels() {
 
             Mg_RenderSubSpritePalMtx(sPanelSprites[spriteIndex], x, y, -1, spritePriority, 0);
 
-            if (mState == 1) {
+            if (mState == SCENE_INTRO) {
                 int goalFace = mGoal[panel];
                 int goalFrame = mGoalFrame;
                 DrawOamSprite(sPanelSprites[goalFace * 3 + goalFrame], x, y, 0);
@@ -840,7 +888,7 @@ void dScMgPanel_c::CountMatches() {
 
     for (i = 0; i < mCount; i++) {
         if (mFace[i] != mGoal[i]) {
-            mKind[i] = 2;
+            mKind[i] = PANEL_KIND_BLINK;
             mAnimTimer[i] = 0;
         }
     }
@@ -862,7 +910,7 @@ void dScMgPanel_c::CountFlipping() {
     if (cnt != 0)
         return;
 
-    mState = 6;
+    mState = SCENE_RESULT;
     mSolved = 1;
     mResultTimer = 64;
 }
@@ -948,7 +996,7 @@ void dScMgPanel_c::UpdateTouch() {
                     int x;
                     for (x = 0; x < flipWidth; x++) {
                         int index = mWidth * (row + y) + (col + x);
-                        mKind[index] = 1;
+                        mKind[index] = PANEL_KIND_FLIP;
                         mFace[index] ^= 1;
                         mFlipDelay[index] = 8;
                     }
@@ -1188,15 +1236,15 @@ void dScMgPanel_c::ResetRound() {
         mAnimTimer[i] = 0;
         mFlipDelay[i] = 0;
         mFace[i] = 0;
-        mKind[i] = 0;
+        mKind[i] = PANEL_KIND_IDLE;
         mGoal[i] = 0;
         mVisible[i] = 0;
         mFastFlip[i] = 0;
     }
-    mState = 0;
+    mState = SCENE_INIT;
     mBusy = 0;
     mResultTimer = 0;
-    unk_4ec2 = 0;
+    mUnusedDelay = 0;
     mFlipCount = 0;
     mMovesUsed = 0;
     mCredits = 0;
@@ -1207,13 +1255,13 @@ void dScMgPanel_c::ResetRound() {
         mTouchLog[i] = 0;
     }
     mTouchCount = 0;
-    mInputState = 0;
+    mInputState = ANSWER_WAIT_BUTTON;
     mSlide = 0;
     mSlideY = 0;
     mSlideVel = 0;
-    unk_466c = 0;
+    mUnusedSlideWord = 0;
     mHold = 0;
-    mSlideStep = 0;
+    mSlideStep = INTRO_CARD_START;
     mSlideFlag = 0;
     mSlideOn = 0;
     mBanner.x = 0;
@@ -1221,7 +1269,7 @@ void dScMgPanel_c::ResetRound() {
     mBanner.timer = 0;
     mBanner.active = 0;
     mBanner.visible = 0;
-    mBanner.state = 0;
+    mBanner.state = BANNER_POP_UP;
     mSolved = 0;
     mScrollFrames = 0;
     Shake_Stop();
@@ -1232,7 +1280,7 @@ void dScMgPanel_c::ResetRound() {
 void dScMgPanel_c::Panel_StartAll() {
     int i;
     for (i = 0; i < mWidth; i++) {
-        mKind[i] = 3;
+        mKind[i] = PANEL_KIND_FALL;
     }
 }
 
@@ -1240,7 +1288,7 @@ void dScMgPanel_c::Panel_StateFall(int index) {
     int old = mY[index];
     mY[index] = old + 0x10000;
     if ((mY[index] >> 12) >= 0xd0) {
-        mKind[index] = 0;
+        mKind[index] = PANEL_KIND_IDLE;
         mVisible[index] = 0;
     }
 
@@ -1271,7 +1319,7 @@ void dScMgPanel_c::Panel_StateFall(int index) {
                 if (((mY[nxt] - mY[index]) >> 12) > 0)
                     return;
                 *flag = 1;
-                mKind[nxt] = 3;
+                mKind[nxt] = PANEL_KIND_FALL;
             }
         }
     }
@@ -1287,7 +1335,7 @@ void dScMgPanel_c::Panel_StateBlink(int idx) {
     if (mAnimTimer[idx] < 64)
         return;
     mAnimTimer[idx] = 0;
-    mKind[idx] = 0;
+    mKind[idx] = PANEL_KIND_IDLE;
     mVisible[idx] = 1;
 }
 
@@ -1315,7 +1363,7 @@ void dScMgPanel_c::Panel_StateFlip(int index) {
         mFlipFrame[index]++;
         if (mFlipFrame[index] >= 5) {
             mFlipFrame[index] = 0;
-            mKind[index] = 0;
+            mKind[index] = PANEL_KIND_IDLE;
         }
     }
 }
@@ -1351,7 +1399,7 @@ void dScMgPanel_c::Scene_StateResult() {
     found = 0;
     for (i = 0; i < mCount; i++) {
         (this->*sPanelPanelStateTable[mKind[i]])(i);
-        if (mKind[i] != 0)
+        if (mKind[i] != PANEL_KIND_IDLE)
             found++;
     }
     if (found != 0)
@@ -1383,7 +1431,7 @@ void dScMgPanel_c::Scene_StateResult() {
             mPromptEnabled = 0;
             g = gMgScene;
             if (g != 0) {
-                if (g->mHudScore < 9999)
+                if (g->mHudScore < MG_COUNTER_MAX)
                     g->mHudScore++;
                 if (g->mHudScore > g->mBestHudScore)
                     g->mBestHudScore = g->mHudScore;
@@ -1392,7 +1440,7 @@ void dScMgPanel_c::Scene_StateResult() {
             return;
         }
         mResultTimer = 16;
-        mState = 7;
+        mState = SCENE_GAME_OVER;
         Panel_StartAll();
         return;
     }
@@ -1436,7 +1484,7 @@ void dScMgPanel_c::Scene_StateShowMisses() {
             found++;
     }
     if (found == 0) {
-        mState = 4;
+        mState = SCENE_REWIND;
         mClear = 1;
         mDelay = 64;
     }
@@ -1469,12 +1517,12 @@ void dScMgPanel_c::Scene_StateIntro() {
         mGoalFrame -= 1;
     }
     if (mGoalFrame == 0)
-        mState = 2;
+        mState = SCENE_PLAY;
 }
 
 void dScMgPanel_c::Scene_StateInit() {
     IntroCard_Start();
-    mState = 1;
+    mState = SCENE_INTRO;
     mIntro = 0;
 }
 
@@ -1508,12 +1556,12 @@ extern void Mg_DrawScoreTally(void *a, int b, int c, int d);
 void dScMgPanel_c::StartRound(int flag) {
     extern u8 gSubScreenLayers;
 
-    if (flag == 0) {
+    if (flag == MG_STATE_ROUND_CLEAR) {
         mLevel++;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
     } else {
-        unk_4fea = 0;
+        mUnusedFlag = 0;
         mLevel = 0;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
@@ -1524,18 +1572,18 @@ void dScMgPanel_c::StartRound(int flag) {
         Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
     }
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
     ScramblePanels();
     DealPuzzle();
     Shake_Start();
 
     mCredits = 3;
-    mState = 0;
-    Mg_ShowBanner(0xd, 0x80, 0x40, 0, -1, 0xd);
+    mState = SCENE_INIT;
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
     SetSubBg0Offset(0, 0);
 
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
 }
 
 /* Vtable slot 9. */
@@ -1607,13 +1655,13 @@ s32 dScMgPanel_c::InitResources() {
     Deallocate(file);
 
     msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_NCG_BIN);
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_S_NCG_BIN);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_I_NCG_BIN);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_G_NCG_BIN);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
         msgFile = LoadFile(ASSET_D_2D_MG_PAZZLE_PANEL_F_NCG_BIN);
     }
 
@@ -1621,7 +1669,7 @@ s32 dScMgPanel_c::InitResources() {
     DecompressLZ16(msgFile, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(file, 0, 0x100);
 
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(1);
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
@@ -1642,7 +1690,7 @@ s32 dScMgPanel_c::InitResources() {
         GXS_LoadBG3Scr(subFile, 0, 0x800);
         Deallocate(subFile);
 
-        gSubScreenLayers |= 4;
+        gSubScreenLayers |= DISPLAY_LAYER_BG2;
         G2S_BG2Mosaic(false);
         G2S_SetBG2Offset(0, 0);
         G2S_SetBG2Priority(1);
@@ -1671,12 +1719,12 @@ s32 dScMgPanel_c::InitResources() {
     Deallocate(msgFile);
     Deallocate(file);
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
     ClearGrid();
 
     mDealt = 0;
-    unk_4fea = 0;
+    mUnusedFlag = 0;
     mFaceSet = 0xff;
 
     ScramblePanels();
@@ -1684,12 +1732,12 @@ s32 dScMgPanel_c::InitResources() {
     IntroCard_Start();
     Shake_Start();
 
-    mState = 1;
+    mState = SCENE_INTRO;
     mIntro = 0;
     mCredits = 3;
 
     Mg_SetTopScreenYOffset(0x20);
-    Mg_ShowBanner(0xd, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, MG_BANNER_STYLE_AUTO);
     mHudScore = 0;
     return 1;
 }

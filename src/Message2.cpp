@@ -21,6 +21,7 @@
 #include "types.h"
 #include "nitro/hw/registers.h"
 #include "Message.h"
+#include "GameMode.h"
 #include "MessageBank.h"
 #include "PlayerInput.h"
 #include "private/controller_input.h"
@@ -138,7 +139,7 @@ struct OamAttr;
  * credits script does not set it. This int-returning predicate is what
  * makes the ROM materialize 0/1 before testing it. */
 static inline int IsCastleFallCutsceneRunning(void) {
-    return gGameMode == 2;
+    return gGameMode == GAME_MODE_CASTLE_FALL;
 }
 
 void Message::EndTalk() {
@@ -194,9 +195,9 @@ void Message::AddChoice() {
 void Message::AddNumber(void) {
 
     struct MsgTextChar {
-        u8 unk0;
-        u8 unk1;
-        u8 unk2;
+        u8 escape;
+        u8 length;
+        u8 command;
         u8 indexHi; /* 3 */
         u8 indexLo; /* 4 */
         u8 mode;    /* 5 */
@@ -243,9 +244,9 @@ void Message::AddCharPair() {
        Index is gMsgTextCursor bytes [3] and [4], looked up in sStarGlyphPairs. */
 
     struct MsgTextChar {
-        u8 unk0;
-        u8 unk1;
-        u8 unk2;
+        u8 escape;
+        u8 length;
+        u8 command;
         u8 indexHi; /* offset 3 */
         u8 indexLo; /* offset 4 */
     };
@@ -534,10 +535,10 @@ void Message::MeasureLine(int mode) {
         i++;
         switch (v) {
         case 0xff:
-            gMsgState = 8;
+            gMsgState = MSG_STATE_WAIT_CLOSE;
             return;
         case 0xfd:
-            gMsgState = 2;
+            gMsgState = MSG_STATE_DRAW_LINE;
             return;
         case 0xfe:
             break;
@@ -575,9 +576,9 @@ void Message::LayoutLine() {
         case 0xff:
             if (added != 0) {
                 if (gMsgPageScrolls == 0) {
-                    gMsgState = 2;
+                    gMsgState = MSG_STATE_DRAW_LINE;
                 } else {
-                    gMsgState = 3;
+                    gMsgState = MSG_STATE_SCROLL;
                     gMsgScrollStep = 0;
                 }
                 gMsgLineIndex = gMsgLineIndex + 1;
@@ -588,35 +589,35 @@ void Message::LayoutLine() {
                     if (v < p[6]) {
                         gMsgLineIndex = v + 1;
                         gMsgScrollStep = 0;
-                        gMsgState = 3;
+                        gMsgState = MSG_STATE_SCROLL;
                     } else {
                         u8 m = gMsgChoiceMode;
                         if (m == 1) {
-                            gMsgState = 4;
+                            gMsgState = MSG_STATE_CHOICE_ROW;
                             gMsgChoiceIndex = 0;
                         } else if (m == 2) {
-                            gMsgState = 6;
+                            gMsgState = MSG_STATE_CHOICE_3;
                             gMsgChoiceIndex = 0;
                         } else if (m == 3) {
-                            gMsgState = 5;
+                            gMsgState = MSG_STATE_CHOICE_COLUMN;
                             gMsgChoiceIndex = 0;
                         } else {
-                            gMsgState = 8;
+                            gMsgState = MSG_STATE_WAIT_CLOSE;
                         }
                     }
                 } else {
                     u8 m = gMsgChoiceMode;
                     if (m == 1) {
-                        gMsgState = 4;
+                        gMsgState = MSG_STATE_CHOICE_ROW;
                         gMsgChoiceIndex = 0;
                     } else if (m == 2) {
-                        gMsgState = 6;
+                        gMsgState = MSG_STATE_CHOICE_3;
                         gMsgChoiceIndex = 0;
                     } else if (m == 3) {
-                        gMsgState = 5;
+                        gMsgState = MSG_STATE_CHOICE_COLUMN;
                         gMsgChoiceIndex = 0;
                     } else {
-                        gMsgState = 8;
+                        gMsgState = MSG_STATE_WAIT_CLOSE;
                     }
                 }
             }
@@ -636,14 +637,14 @@ void Message::LayoutLine() {
                 u8 v = gMsgLineIndex;
                 if (v != p[6]) {
                     gMsgLineIndex = v + 1;
-                    gMsgState = 3;
+                    gMsgState = MSG_STATE_SCROLL;
                     gMsgScrollStep = 0;
                     if (gMsgLineIndex != p[6]) {
                         gMsgTextCursor = cur + 1;
                     }
                     return;
                 }
-                gMsgState = 7;
+                gMsgState = MSG_STATE_WAIT_PAGE;
                 return;
             } else {
                 u8 *p = gCurrentMsgEntry;
@@ -653,10 +654,10 @@ void Message::LayoutLine() {
                     if (gMsgLineIndex != p[6]) {
                         gMsgTextCursor = cur + 1;
                     }
-                    gMsgState = 2;
+                    gMsgState = MSG_STATE_DRAW_LINE;
                     return;
                 }
-                gMsgState = 7;
+                gMsgState = MSG_STATE_WAIT_PAGE;
                 return;
             }
 
@@ -765,7 +766,7 @@ int Message::UpdateWindow() {
 
 void Message::Update() {
     switch (gMsgState) {
-    case 1: {
+    case MSG_STATE_LAYOUT: {
         if (!IsCastleFallCutsceneRunning()) {
             gMsgLineIndent = 0;
         } else {
@@ -775,24 +776,24 @@ void Message::Update() {
         LayoutLine();
         return;
     }
-    case 2: {
+    case MSG_STATE_DRAW_LINE: {
         DrawLine(gMsgLineTiles);
-        gMsgState = 1;
+        gMsgState = MSG_STATE_LAYOUT;
         return;
     }
-    case 3: {
+    case MSG_STATE_SCROLL: {
         gMsgLineIndent = 0;
         ScrollText();
         gMsgScrollStep += 1;
         if (gMsgScrollStep != 16) {
             return;
         }
-        gMsgState = 1;
+        gMsgState = MSG_STATE_LAYOUT;
         gMsgLineIndent = 0;
         LayoutLine();
         return;
     }
-    case 4: {
+    case MSG_STATE_CHOICE_ROW: {
         s16 t;
         if (IsButtonInputValid() != 0) {
             gMsgChoiceResult = gMsgChoiceIndex + 1;
@@ -826,7 +827,7 @@ void Message::Update() {
             return;
         }
     }
-    case 5: {
+    case MSG_STATE_CHOICE_COLUMN: {
         s16 t;
         if (IsButtonInputValid() != 0) {
             gMsgChoiceResult = gMsgChoiceIndex + 1;
@@ -860,7 +861,7 @@ void Message::Update() {
             return;
         }
     }
-    case 6: {
+    case MSG_STATE_CHOICE_3: {
         int touchBegan;
         int idx;
         u8 f0;
@@ -940,7 +941,7 @@ void Message::Update() {
             return;
         }
     }
-    case 7: {
+    case MSG_STATE_WAIT_PAGE: {
         if (((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning() &&
              IsButtonInputValid() != 0) ||
             gMsgScriptCloseRequest != 0) {
@@ -948,7 +949,7 @@ void Message::Update() {
             gMsgPageScrolls = 1;
             gMsgLineIndex = 0;
             gMsgScriptCloseRequest = 0;
-            gMsgState = 1;
+            gMsgState = MSG_STATE_LAYOUT;
             Sound_PlayBank2_2D(NCS_SE_SYS_MESSAGEPASS);
         }
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
@@ -968,13 +969,13 @@ void Message::Update() {
             return;
         }
     }
-    case 8: {
+    case MSG_STATE_WAIT_CLOSE: {
         if (((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning() &&
              IsButtonInputValid() != 0) ||
             gMsgScriptCloseRequest != 0) {
             gMsgClosing = 1;
             gMsgScriptCloseRequest = 0;
-            gMsgState = 9;
+            gMsgState = MSG_STATE_CLOSED;
             if (IsCastleFallCutsceneRunning()) {
                 return;
             }

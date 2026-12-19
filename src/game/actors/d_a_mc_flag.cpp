@@ -28,7 +28,7 @@ daMcFlag_c *daMcFlag_c_classInit() {
 /* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMcFlagModelFile), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gMcFlagWaitAnimationFile), 0, 0x1000, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gMcFlagWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 

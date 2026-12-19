@@ -37,6 +37,8 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 #pragma defer_codegen off
 
@@ -103,7 +105,7 @@ void dScMgFlower_c::UpdatePetals() {
             mPetals[i].fallSpeed = 0x4000;
         mPetals[i].pos.x += mPetals[i].driftX;
         mPetals[i].pos.y += mPetals[i].fallSpeed;
-        if (mPetals[i].pos.y >= 0x100000)
+        if (mPetals[i].pos.y >= FX32_CONST(256))
             mPetals[i].active = 0;
         else
             mPetalsSettled = 0;
@@ -152,10 +154,10 @@ void dScMgFlower_c::DealPetals() {
     for (petalIndex = 0; petalIndex < mPetalsLeft; petalIndex++) {
         mPetals[petalIndex].angle = baseAngle + petalIndex * 0x10000 / mPetalsLeft;
         mPetals[petalIndex].pos.x = 0;
-        mPetals[petalIndex].pos.y = 0x30000;
+        mPetals[petalIndex].pos.y = FX32_CONST(48);
         mPetals[petalIndex].pos.Rotate(mPetals[petalIndex].angle);
-        mPetals[petalIndex].pos.x += 0x80000;
-        mPetals[petalIndex].pos.y += 0x60000;
+        mPetals[petalIndex].pos.x += FX32_CONST(128);
+        mPetals[petalIndex].pos.y += FX32_CONST(96);
         mPetals[petalIndex].active = 1;
     }
     for (shuffleIndex = 0; shuffleIndex < mPetalsLeft; shuffleIndex++) {
@@ -284,7 +286,7 @@ s32 dScMgFlower_c::Behavior() {
                 }
                 mPetalsLeft = 0;
                 Sound::PlayBank2_2D(NCS_SE_MGH_CHIGIRU_ALL);
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
             }
         } else if (mHeldPetal < 0) {
             int touchPressed;
@@ -300,7 +302,7 @@ s32 dScMgFlower_c::Behavior() {
                         mPetals[attachedIndex].released != 1) {
                         int withinGrabRadius;
                         toCursor.SetDiff(&mPetals[attachedIndex].pos, &mCursor);
-                        withinGrabRadius = toCursor.Len() < 0x18000;
+                        withinGrabRadius = toCursor.Len() < FX32_CONST(24);
                         if (withinGrabRadius != 0) {
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_CHIGIRU);
                             mPetals[attachedIndex].held = 1;
@@ -309,7 +311,7 @@ s32 dScMgFlower_c::Behavior() {
                             mHeldPetal = attachedIndex;
                             mPetals[attachedIndex].touchStartX = mCursor.x;
                             mPetals[attachedIndex].touchStartY = mCursor.y;
-                            FreeGfxSlotsById(0x1d);
+                            FreeGfxSlotsById(MG_BANNER_NONE);
                             mFaceSprite = 2;
                             break;
                         }
@@ -321,7 +323,7 @@ s32 dScMgFlower_c::Behavior() {
                         if (mPetals[freeIndex].active != 0 && mPetals[freeIndex].held != 1) {
                             int withinGrabRadius2;
                             toCursor2.SetDiff(&mPetals[freeIndex].pos, &mCursor);
-                            withinGrabRadius2 = toCursor2.Len() < 0x18000;
+                            withinGrabRadius2 = toCursor2.Len() < FX32_CONST(24);
                             if (withinGrabRadius2 != 0) {
                                 mPetals[freeIndex].held = 1;
                                 mPetals[freeIndex].driftX = 0;
@@ -359,16 +361,16 @@ s32 dScMgFlower_c::Behavior() {
                 if (mPetalToggle == 1) {
                     mPetalToggle = 0;
                     if (mPetalsLeft >= 1) {
-                        FreeGfxSlotsById(0x1d);
-                        Mg_ShowBanner(0x13, 0x80, 0x18, 0, -1, 0xd);
+                        FreeGfxSlotsById(MG_BANNER_NONE);
+                        Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                         mFaceSprite = 3;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_KIRAI);
                     }
                 } else {
                     mPetalToggle = 1;
                     if (mPetalsLeft >= 1) {
-                        FreeGfxSlotsById(0x1d);
-                        Mg_ShowBanner(0x10, 0x80, 0x18, 0, -1, 0xd);
+                        FreeGfxSlotsById(MG_BANNER_NONE);
+                        Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                         mFaceSprite = 1;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_SUKI);
                     }
@@ -390,7 +392,7 @@ s32 dScMgFlower_c::Behavior() {
                         mFace.PlayHate();
                 }
             } else {
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 if (mHoldTimer > 20) {
                     if (mPetalsSettled == 1) {
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
@@ -403,27 +405,27 @@ s32 dScMgFlower_c::Behavior() {
                         mWinStreak += 1;
                         mLoseStreak = 0;
                         if (mWinStreak >= 3) {
-                            Mg_ShowBanner(0x12, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_LOVE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI);
                             mScore += 3;
-                            if (mScore > 0x270f)
-                                mScore = 0x270f;
+                            if (mScore > MG_COUNTER_MAX)
+                                mScore = MG_COUNTER_MAX;
                         } else {
-                            Mg_ShowBanner(0x10, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI2);
                             mScore += 1;
-                            if (mScore > 0x270f)
-                                mScore = 0x270f;
+                            if (mScore > MG_COUNTER_MAX)
+                                mScore = MG_COUNTER_MAX;
                         }
                     } else {
                         mFaceSprite = 4;
                         mLoseStreak += 1;
                         mWinStreak = 0;
                         if (mLoseStreak >= 3) {
-                            Mg_ShowBanner(0x11, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_HATE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI);
                         } else {
-                            Mg_ShowBanner(0x13, 0x80, 0x18, 0, -1, 0xd);
+                            Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
                         }
                     }
@@ -509,7 +511,7 @@ s32 dScMgFlower_c::InitResources() {
     G2S_SetBlendAlpha(4, 8, 6, 0xa);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= 0xc;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
 
     fileData = Ov004_LoadFileByPath(&sFlowerNcgPath);
     DecompressLZ16(fileData, G2_GetOBJCharPtr());

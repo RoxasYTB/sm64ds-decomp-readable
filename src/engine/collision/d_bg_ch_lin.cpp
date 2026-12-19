@@ -44,7 +44,7 @@ void dBgCh_Lin::SetObjAndLine(const Vector3 &start, const Vector3 &end,
     midpoint.x >>= 1;
     midpoint.y >>= 1;
     midpoint.z >>= 1;
-    mBoundSphere.Set(midpoint, (clsnDist >> 1) + 0x1000);
+    mBoundSphere.Set(midpoint, (clsnDist >> 1) + FX32_ONE);
 }
 
 void dBgCh_Lin::ResetResult() {

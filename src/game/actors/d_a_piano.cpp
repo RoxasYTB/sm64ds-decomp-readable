@@ -29,14 +29,17 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 extern ModelFile sPianoModelFile;
 extern ClsnFile sPianoCollisionFile;
 extern AnimFile sPianoAttackAnimationFile;
 CLPS_Block sPianoClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 daPiano_c *daPiano_c_classInit() {
@@ -56,18 +59,18 @@ int daPiano_c::InitResources() {
     mShadowModel2.InitCuboid();
     mShadowModel3.InitCylinder();
     f = dExtFrameCtrl_c::LoadFile(sPianoAttackAnimationFile);
-    mAnmModel.SetAnim((BCA_File *)f, 0, 0x1000, 0);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mAnmModel.SetAnim((BCA_File *)f, ANIM_LOOP, FX32_ONE, 0);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mWithMeshClsn.Init(this, 0x159000, 0x159000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(345), FX32_CONST(345), 0, 0);
     for (i = 0, cylinder = mCylinderClsn; i < 2; i++) {
         /* Sensor cylinders, 155.0 radius by 250.0 tall, tracking mPos.
          * 0x200004 is enemy | char-projectile: what can hit the piano.
          * Players are Hurt manually (StateAttack), not via dCc. */
-        cylinder->Init(this, mPos, 0x9b000, 0xfa000, 0x200004, 0);
+        cylinder->Init(this, mPos, FX32_CONST(155), FX32_CONST(250), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
         cylinder++;
     }
     f = dBgW_Kc::LoadFile(sPianoCollisionFile);
@@ -83,7 +86,7 @@ int daPiano_c::InitResources() {
 int daPiano_c::Behavior() {
     CallStateBehavior();
     UpdatePos(0);
-    if (Vec3_HorzDist(&mHomePos, &mPos) > 0x180000) {
+    if (Vec3_HorzDist(&mHomePos, &mPos) > FX32_CONST(384)) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;
@@ -91,13 +94,13 @@ int daPiano_c::Behavior() {
     if (mPos.y <= mMinPosY)
         mPos.y = mMinPosY;
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    mWithMeshClsn.SetRadius(0x159000);
-    mWithMeshClsn.SetHeight(0x159000);
+    mWithMeshClsn.SetRadius(FX32_CONST(345));
+    mWithMeshClsn.SetHeight(FX32_CONST(345));
     if (ClosestPlayer()->mIsVanish != 0) {
         if (mMeshCollider.IsEnabled())
             mMeshCollider.Disable();
     } else {
-        IsClsnInRange(0x1f4000, 0);
+        IsClsnInRange(FX32_CONST(500), 0);
     }
     UpdateModelMatrix();
     UpdateClsnMatrix();
@@ -157,7 +160,7 @@ void daPiano_c::SetState(int state) {
 /* True when the candidate target is moving (either speed above 20.0). The
  * piano itself is not read. */
 int daPiano_c::IsTargetMoving(dActor_c *cand) {
-    if (cand->mSpeed.y > 0x14000 || cand->mHorzSpeed > 0x14000)
+    if (cand->mSpeed.y > FX32_CONST(20) || cand->mHorzSpeed > FX32_CONST(20))
         return 1;
     return 0;
 }
@@ -189,7 +192,7 @@ void daPiano_c::StateSearch() {
             continue;
         Vec3_Sub(&v, &this->mPos, &cand->mPos);
         dist = VEC_Mag(&v);
-        if (IsTargetMoving(cand) != 0 && dist < 0x1f4000 && dist < bestDist) {
+        if (IsTargetMoving(cand) != 0 && dist < FX32_CONST(500) && dist < bestDist) {
             this->mTarget = cand;
             SetState(kStateAttack);
             return;
@@ -204,7 +207,7 @@ void daPiano_c::StateSearch() {
     this->mCylinderClsn[1].pos = tip;
 
     for (j = 0; j < 2; j++) {
-        this->mCylinderClsn[j].radius = 0x9b000;
+        this->mCylinderClsn[j].radius = FX32_CONST(155);
         this->mCylinderClsn[j].Clear();
     }
 }
@@ -212,12 +215,12 @@ void daPiano_c::StateSearch() {
 /* State-1 entry, reached via the PMF table: full-speed animation and a
  * 30-frame windup before the bite. */
 void daPiano_c::InitStateAttack() {
-    this->mAnmModel.speed = 0x1000;
+    this->mAnmModel.speed = FX32_ONE;
     this->mAttackTimer = 30;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* State-1 body, run every frame: lunge at the target and bite any player
@@ -236,7 +239,7 @@ void daPiano_c::StateAttack() {
     if (DecIfAbove0_Byte(&this->mAttackTimer) != 0)
         return;
 
-    this->mHorzSpeed = 0x5000;
+    this->mHorzSpeed = FX32_CONST(5);
     victim = 0;
     for (i = 0; i < 2; i++) {
         int id = this->mCylinderClsn[i].otherOwner;
@@ -246,7 +249,7 @@ void daPiano_c::StateAttack() {
                 /* The actor profile is PLAYER before the daPly_c-specific call. */
                 if (IsPlayerActor(victim)) {
                     hurtPos = this->mPos;
-                    victim->Hurt(hurtPos, 3, 0xc000, 1, 0, 1);
+                    victim->Hurt(hurtPos, 3, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -264,7 +267,7 @@ void daPiano_c::StateAttack() {
         ApproachLinear(this->mPrevAngle.y, Vec3_HorzAngle(&this->mPos, &this->mTarget->mPos),
                        0x200);
         this->mAngle.y = this->mPrevAngle.y;
-        if (dist > 0x3ab000) {
+        if (dist > FX32_CONST(939)) {
             if ((u16)(this->mAnmModel.currFrame >> 12) == 0) {
                 SetState(kStateSearch);
                 return;
@@ -287,7 +290,7 @@ void daPiano_c::StateAttack() {
     this->mCylinderClsn[1].pos = tip;
 
     for (k = 0; k < 2; k++) {
-        this->mCylinderClsn[k].radius = 0x9b000;
+        this->mCylinderClsn[k].radius = FX32_CONST(155);
         this->mCylinderClsn[k].Clear();
         if (this->ClosestPlayer()->mIsVanish == 0)
             this->mCylinderClsn[k].Update();
@@ -318,12 +321,12 @@ void daPiano_c::UpdateClsnMatrix() {
 void daPiano_c::UpdateShadows() {
     Vector3 in, out;
 
-    in.x = 0x40000;
+    in.x = FX32_CONST(64);
     in.y = 0;
     out.x = 0;
     out.y = 0;
     out.z = 0;
-    in.z = -0x10000;
+    in.z = -FX32_CONST(16);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&in, &gScratchMtx, &out);
     VEC_Add(&out, &mPos, &out);
@@ -337,7 +340,7 @@ void daPiano_c::UpdateShadows() {
     out.z = 0;
     in.y = 0;
     in.z = 0;
-    in.x = -0x60000;
+    in.x = -FX32_CONST(96);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&in, &gScratchMtx, &out);
     VEC_Add(&out, &mPos, &out);
@@ -351,7 +354,7 @@ void daPiano_c::UpdateShadows() {
     out.z = 0;
     in.x = 0;
     in.y = 0;
-    in.z = -0x10000;
+    in.z = -FX32_CONST(16);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&in, &gScratchMtx, &out);
     VEC_Add(&out, &mPos, &out);
@@ -360,9 +363,9 @@ void daPiano_c::UpdateShadows() {
     mShadowMats[1].t.y = mPos.y >> 3;
     mShadowMats[1].t.z = out.z >> 3;
 
-    DropShadowRadHeight(mShadowModel3, mShadowMats[2], 0xf0000, 0x50000, 0xf);
-    DropShadowScaleXYZ(mShadowModel1, mShadowMats[0], 0xa0000, 0x50000, 0x110000, 0xf);
-    DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], 0x80000, 0x50000, 0xf0000, 0xf);
+    DropShadowRadHeight(mShadowModel3, mShadowMats[2], FX32_CONST(240), FX32_CONST(80), 0xf);
+    DropShadowScaleXYZ(mShadowModel1, mShadowMats[0], FX32_CONST(160), FX32_CONST(80), FX32_CONST(272), 0xf);
+    DropShadowScaleXYZ(mShadowModel2, mShadowMats[1], FX32_CONST(128), FX32_CONST(80), FX32_CONST(240), 0xf);
 }
 
 /* _ZN9daPiano_cD1Ev and _ZN9daPiano_cD0Ev are NOT

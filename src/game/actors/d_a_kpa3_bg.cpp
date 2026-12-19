@@ -32,6 +32,14 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* sKpa3BgStates indices: the state mState holds. */
+#define STATE_START 0
+#define STATE_CHECK 1
+#define STATE_FALL 2
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_KOOPA 279
+
 struct BMD_File;
 struct KCL_File;
 struct CLPS_Block;
@@ -90,7 +98,7 @@ void daKpa3Bg_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *othe
    (actor ID 0x117); Behavior clears the flag every frame. The comparison
    is materialised into an int before the test, as the ROM does. */
 void daKpa3Bg_c::OnStoodOn(dActor_c *other) {
-    int isKoopa = other->actorID == 0x117;
+    int isKoopa = other->actorID == ACTOR_KOOPA;
     if (isKoopa != 0)
         mTouchedKoopa = 1;
 }
@@ -103,19 +111,19 @@ s32 daKpa3Bg_c::InitResources()
     CopyTexPalFromLevelModel(&mModel.data);
     gLoadTexturesOnRegister = 1;
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sKpa3BgCollisionFiles[mVariant]), mClsnMat, 0x1000,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sKpa3BgCollisionFiles[mVariant]), mClsnMat, FX32_ONE,
                           mAngle.y, *sKpa3BgClpsBlocks[mVariant]);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mMeshCollider.Enable(this);
     mKoopaUniqueId = 0;
     mTouchedKoopa = 0;
-    mState = 0;
+    mState = STATE_START;
     mActive = 0;
     mPhase = 0;
     mTimer = mPhase;
     mVertAccel = 0;
-    mTerminalVelocity = -0x1e000;
+    mTerminalVelocity = -FX32_CONST(30);
     return 1;
 }
 
@@ -145,10 +153,10 @@ s32 daKpa3Bg_c::CleanupResources()
 /* mState 0: finds the daKpa actor (id 0x117), remembers its uniqueID and
    moves to mState 1. Retries every frame until Bowser exists. */
 void daKpa3Bg_c::StateStart() {
-    dActor_c *koopa = dActor_c::FindWithActorID(0x117, 0);
+    dActor_c *koopa = dActor_c::FindWithActorID(ACTOR_KOOPA, 0);
     if (koopa) {
         mKoopaUniqueId = koopa->uniqueID;
-        mState = 1;
+        mState = STATE_CHECK;
     }
 }
 
@@ -166,7 +174,7 @@ void daKpa3Bg_c::StateCheck() {
     }
     if (mTouchedKoopa != 0 && koopa->mState == 0xd) {
         if ((koopa->mCondFlags & 0x10000) != 0)
-            mState = 2;
+            mState = STATE_FALL;
     }
     if (koopa->mHealth == 1) {
         if (koopa->mState == 3 || koopa->mHoldState != 0)
@@ -177,7 +185,7 @@ void daKpa3Bg_c::StateCheck() {
         return;
     }
     if (mVariant * 20 < mTimer)
-        mState = 2;
+        mState = STATE_FALL;
     mTimer++;
 }
 
@@ -202,7 +210,7 @@ void daKpa3Bg_c::StateFall() {
         int row = mVariant;
         u16 ang = sFallPieceRows[row].angle;
         pos.x = FX_SinIdx(ang >> 4) * 870 + (sFallPieceRows[row].x << 12);
-        pos.y = 0x12c000;
+        pos.y = FX32_CONST(300);
         pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
         Vec3_AsrInPlace(&pos, 3);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
@@ -211,10 +219,10 @@ void daKpa3Bg_c::StateFall() {
     }
 
     if (mPhase >= 22) {
-        mVertAccel = -0x4000;
+        mVertAccel = -FX32_CONST(4);
     } else {
-        Earthquake(Vector3(mPos), 0x7d0000);
-        mSpeed.y = 0x8000;
+        Earthquake(Vector3(mPos), FX32_CONST(2000));
+        mSpeed.y = FX32_CONST(8);
         mVertAccel = 0;
     }
 
@@ -228,12 +236,12 @@ void daKpa3Bg_c::StateFall() {
         Vector3 dustPos;
 
         dustPos.x = dist * FX_SinIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseX;
-        dustPos.y = 0x133000;
+        dustPos.y = FX32_CONST(307);
         dustPos.z = dist * FX_CosIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseZ;
         PoofDustAt(Vector3(dustPos));
 
         dustPos.x = dist * FX_SinIdx((u16)(s16)(ang - 0x14b0) >> 4) + baseX;
-        dustPos.y = 0x133000;
+        dustPos.y = FX32_CONST(307);
         dustPos.z = dist * FX_CosIdx((u16)(s16)(ang - 0x14b0) >> 4) + baseZ;
         PoofDustAt(Vector3(dustPos));
     }

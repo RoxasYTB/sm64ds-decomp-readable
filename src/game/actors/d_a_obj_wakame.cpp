@@ -76,7 +76,7 @@ s32 daObjWakame_c::InitResources() {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gObjWakameModelFile);
     mAnmModel.SetFile(m, 1, -1);
     BCA_File *a = dExtFrameCtrl_c::LoadFile(gObjWakameWaitAnimationFile);
-    mAnmModel.SetAnim(a, 0, 0x1000, 0);
+    mAnmModel.SetAnim(a, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelTransform();
     return 1;
 }

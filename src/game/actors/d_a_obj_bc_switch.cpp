@@ -207,7 +207,7 @@ int daObjBC_Switch_c::InitResources() {
 
     mPressed = 0;
 
-    mStopPosY = mPos.y - 0x64000;
+    mStopPosY = mPos.y - FX32_CONST(100);
     mCoinTimerSeed = (param1 >> 8) & 0xff;
     mHomeAreaId = mAreaId;
 
@@ -249,11 +249,11 @@ s32 daObjBC_Switch_c::Behavior() {
     if (mPressed == 1) {
         mAreaId = -1;
         if (IsAreaShowing(mHomeAreaId) == 0)
-            Sound::ChangeMusicVolume(127, 0x3f000);
+            Sound::ChangeMusicVolume(127, FX32_CONST(63));
     }
     if (mPressed == 1) {
         if (mPos.y > mStopPosY) {
-            mPos.y = mPos.y - 0x14000;
+            mPos.y = mPos.y - FX32_CONST(20);
             if (mPos.y <= mStopPosY) {
                 mPos.y = mStopPosY;
                 Event::SetBit(mEventBit);
@@ -282,7 +282,7 @@ s32 daObjBC_Switch_c::Behavior() {
         }
     }
     UpdateModelPosAndRotY();
-    if (IsClsnInRange(0x1f4000, 0) != 0)
+    if (IsClsnInRange(FX32_CONST(500), 0) != 0)
         UpdateClsnPosAndRot();
     return 1;
 }

@@ -93,7 +93,7 @@ static inline int IsVsMode(void) {
 int daObjMcWater_c::InitResources() {
     if (!IsVsMode()) {
         if (gSaveBlock.file.flags2 & 0x80000) {
-            mPos.y = -0x2bc000;
+            mPos.y = -FX32_CONST(700);
         }
     }
     {
@@ -101,7 +101,7 @@ int daObjMcWater_c::InitResources() {
         mModel.SetFile(bmd, 1, 0x14);
     }
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, sObjMcWaterTexAnim);
-    mTexTransformer.SetFile(sObjMcWaterTexAnim, 0, 0x1000, 0);
+    mTexTransformer.SetFile(sObjMcWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
@@ -110,7 +110,7 @@ int daObjMcWater_c::InitResources() {
     }
     mMeshCollider.Enable(this);
     {
-        int v = mPos.y - 0x64000;
+        int v = mPos.y - FX32_CONST(100);
         if (gWaterHeight > v)
             gWaterHeight = v;
     }
@@ -120,7 +120,7 @@ int daObjMcWater_c::InitResources() {
 
 /* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Behavior() {
-    mTexTransformer.speed = 0x1000;
+    mTexTransformer.speed = FX32_ONE;
     mTexTransformer.Advance();
     return 1;
 }

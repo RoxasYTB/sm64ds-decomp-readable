@@ -43,6 +43,11 @@ enum d_a_linelift2_AssetId {
 #include "cstd.h"
 #include "nitro/fx/fx_trig.h"
 
+/* daLinelift2_c::mState, the index into gLinelift2StateFuncs. */
+#define STATE_WAIT 0
+#define STATE_FORWARD 1
+#define STATE_RETURN 2
+
 struct Vec3;
 
 typedef void (daLinelift2_c::*StateFunc)();
@@ -175,7 +180,7 @@ void daLinelift2_c::StateWait() {
     if (mIsPressed != 0) {
         if (mStateTimer <= kWaitFrames)
             return;
-        mState = 1;
+        mState = STATE_FORWARD;
         mHorzSpeed = kRideSpeed;
         Vector3 target, base;
         target.x = mTargetPos.x;
@@ -193,7 +198,7 @@ void daLinelift2_c::StateWait() {
 /* State 1: run forward; at the path's end, turn round (state 2). */
 void daLinelift2_c::StateForward() {
     if (StepAlongPath() == -1) {
-        mState = 2;
+        mState = STATE_RETURN;
     }
     s16 old = mAngle.y;
     mAngle.y = mBaseAngleY;
@@ -219,10 +224,10 @@ void daLinelift2_c::StateReturn() {
     if (StepAlongPath() != -1)
         return;
     if (mVariant != 0) {
-        mState = 1;
+        mState = STATE_FORWARD;
         return;
     }
-    mState = 0;
+    mState = STATE_WAIT;
     mAngle.y = mBaseAngleY;
 }
 
@@ -241,7 +246,7 @@ int daLinelift2_c::StepAlongPath() {
         mPos.x = mBasePos.x;
         mPos.y = mBasePos.y;
         mPos.z = mBasePos.z;
-        if (mState == 1) {
+        if (mState == STATE_FORWARD) {
             mNodeIndex++;
             if (mNodeIndex >= mNodeCount) {
                 mNodeIndex = mNodeCount - 2;

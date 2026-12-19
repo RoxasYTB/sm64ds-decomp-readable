@@ -56,6 +56,19 @@ enum dScMgSlots_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+#include "mg_limits.h"
+
+/* Indices into sSlot3StateTable, named after the state each row runs. */
+#define SLOT3_INTRO       0
+#define SLOT3_SPIN        1
+#define SLOT3_JUDGE       2
+#define SLOT3_PAYOUT_WIN  3 /* StatePayout, the round paid out */
+#define SLOT3_PAYOUT_NONE 4 /* StatePayout, the round paid nothing */
+#define SLOT3_WAIT        5
+#define SLOT3_GAME_OVER   6
+#define SLOT3_DONE        7
+
 
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56, which is why its
@@ -63,6 +76,28 @@ enum dScMgSlots_AssetId {
  * positional brackets below bind to the functions they enclose -- and .text is
  * then emitted in SOURCE order, so this file is written in ASCENDING ROM order.
  */
+
+/* dScMgSlot1_c::mState, as dScMgSlot1_c::Behavior dispatches it. A round
+   that pays nothing with no credits left runs the game-over reels: each
+   reel rolls to the blank stop, then a short pause. */
+#define SLOT1_START        0
+#define SLOT1_READY        1
+#define SLOT1_SPIN_DELAY   2
+#define SLOT1_SPIN         3  /* reels spin; a touch stops one */
+#define SLOT1_JUDGE        4
+#define SLOT1_PAYOUT_DELAY 5
+#define SLOT1_PAYOUT       6
+#define SLOT1_NO_WIN       7
+#define SLOT1_GAME_OVER    8
+#define SLOT1_OVER_REEL0   9
+#define SLOT1_OVER_PAUSE0  10
+#define SLOT1_OVER_REEL1   11
+#define SLOT1_OVER_PAUSE1  12
+#define SLOT1_OVER_REEL2   13
+
+/* The reels, and the symbols on one dScMgSlot1_c strip. */
+#define SLOT_REEL_COUNT    3
+#define SLOT1_STRIP_LENGTH 21
 
 typedef void (dScMgSlot3_c::*SlotState)();
 
@@ -213,7 +248,7 @@ void dScMgSlot3_c::StateDone() {}
 
 void dScMgSlot3_c::StateGameOver() {
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        mState = 7;
+        mState = SLOT3_DONE;
         Mg_SetSharedState(MG_STATE_GAME_OVER);
         mReelDifficulty = 0;
     }
@@ -228,23 +263,23 @@ void dScMgSlot3_c::StateWait() {}
 
 void dScMgSlot3_c::StatePayout() {
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        if (mState == 3) {
-            if (mHudScore < 0x270f)
+        if (mState == SLOT3_PAYOUT_WIN) {
+            if (mHudScore < MG_COUNTER_MAX)
                 mHudScore += 1;
             if (mHudScore > mBestHudScore)
                 mBestHudScore = mHudScore;
-            StartRound(4);
+            StartRound(MG_STATE_WIN);
         } else {
             if (mCredits <= 0) {
                 mStateTimer = 120;
-                mState = 6;
+                mState = SLOT3_GAME_OVER;
             } else {
-                StartRound(5);
+                StartRound(MG_STATE_LOSE);
             }
         }
     }
 
-    if (mState == 3) {
+    if (mState == SLOT3_PAYOUT_WIN) {
         if (mStateTimer != 20)
             return;
         if (mPayoutRemaining <= 0)
@@ -256,7 +291,7 @@ void dScMgSlot3_c::StatePayout() {
         return;
     }
 
-    if (mState != 4)
+    if (mState != SLOT3_PAYOUT_NONE)
         return;
 
     {
@@ -324,12 +359,12 @@ void dScMgSlot3_c::StateJudge() {
     score = mHudScore;
     if (payout > 0) {
         mPayoutRemaining = payout;
-        mState = 3;
+        mState = SLOT3_PAYOUT_WIN;
         Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
         mStateTimer = 40;
         score += 1;
     } else {
-        mState = 4;
+        mState = SLOT3_PAYOUT_NONE;
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         mStateTimer = 80;
     }
@@ -395,7 +430,7 @@ void dScMgSlot3_c::StateSpin() {
     mSpinSoundHandle = Sound_PlayIfNotActive(mSpinSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_MSLOT_DRUM, 0);
     if (mStoppedReelCount >= 3u) {
         mStateTimer = 30;
-        mState = 2;
+        mState = SLOT3_JUDGE;
     }
 }
 
@@ -407,7 +442,7 @@ void FreeGfxSlotsById(int arg);
 void dScMgSlot3_c::StateIntro() {
     if (mReelDrawY == 0x50) {
         mMascot.LookAt(0);
-        Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     }
 
     if (mReelDrawY > 0) {
@@ -423,7 +458,7 @@ void dScMgSlot3_c::StateIntro() {
     if (mStateTimer != 0)
         return;
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
 
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
@@ -434,7 +469,7 @@ void dScMgSlot3_c::StateIntro() {
 }
 
 void dScMgSlot3_c::StartRound(int mode) {
-    if (mode == 3 || mode == 0x12) {
+    if (mode == MG_STATE_RETRY_PROMPT || mode == MG_STATE_GAME_OVER) {
         mCredits = 0xc;
         mCreditsShown = mCredits;
         mLevel = mReelDifficulty;
@@ -443,8 +478,8 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
         mHudScore = 0;
         Mg_SubmitScore(mHudScore);
-        Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
-    } else if (mode == 4) {
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
+    } else if (mode == MG_STATE_WIN) {
         if (mReelDifficulty < 5) {
             mReelDifficulty += 1;
         }
@@ -454,7 +489,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
     }
 
-    if (mode == 3 || mode == 0x12 || mode == 4) {
+    if (mode == MG_STATE_RETRY_PROMPT || mode == MG_STATE_GAME_OVER || mode == MG_STATE_WIN) {
         int v;
         int v2;
         int i;
@@ -491,7 +526,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
 
         mNextWinSymbol = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % mStripLength;
-        if (mode != 4) {
+        if (mode != MG_STATE_WIN) {
             mReelDrawY = 0;
             mWinSymbol = mNextWinSymbol;
         } else {
@@ -527,7 +562,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
         mStoppedReelCount = 0;
         mStateTimer = 60;
-        mState = 0;
+        mState = SLOT3_INTRO;
         mWinColumn = -1;
         mPayoutRemaining = 0;
     }
@@ -593,8 +628,8 @@ s32 dScMgSlot3_c::Render() {
         }
     }
 
-    if (mState != 7) {
-        if (mState == 6) {
+    if (mState != SLOT3_DONE) {
+        if (mState == SLOT3_GAME_OVER) {
             int i2, j2;
             char *p = c;
             for (i2 = 0; i2 < 3; i2++) {
@@ -676,7 +711,7 @@ s32 dScMgSlot3_c::Render() {
     DrawCredits(0xc, 0xc, 0);
     DrawScoreTally(0xe0, 0x14, 1);
 
-    if (mState == 3 && mWinColumn >= 0) {
+    if (mState == SLOT3_PAYOUT_WIN && mWinColumn >= 0) {
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], mWinColumn * 0x50 + 0x20,
                               0x28, 0);
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][13], mWinColumn * 0x50 + 0x30,
@@ -686,7 +721,7 @@ s32 dScMgSlot3_c::Render() {
         } else {
             Mg_DrawBigNumber(mWinColumn * 0x50 + 0x40, 0x28, 3, 0, 0, 0, 0x14);
         }
-    } else if (mState == 4 && mWinColumn < 0) {
+    } else if (mState == SLOT3_PAYOUT_NONE && mWinColumn < 0) {
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], 0x70, 0x28, 0);
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][14], 0x80, 0x28, 0);
         Mg_DrawBigNumber(0x90, 0x28, 3, 0, 0, 0, 0x28);
@@ -719,7 +754,7 @@ s32 dScMgSlot3_c::Behavior() {
     mMascot.Update();
 
     for (i = 0; i < 3; i++) {
-        if (mState == 1) {
+        if (mState == SLOT3_SPIN) {
             mLamp1Angle -= 0x200;
             mLamp2Angle -= 0x400;
             break;
@@ -791,7 +826,7 @@ s32 dScMgSlot3_c::InitResources() {
         Deallocate(h);
     }
 
-    gSubScreenLayers = 0x14;
+    gSubScreenLayers = DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     G2_SetBlendAlpha(0, 0xc, 0xc, 4);
 
     mMascot.Load();
@@ -799,7 +834,7 @@ s32 dScMgSlot3_c::InitResources() {
 
     mReelDifficulty = mLevel;
 
-    StartRound(3);
+    StartRound(MG_STATE_RETRY_PROMPT);
 
     mWinSymbol = mNextWinSymbol;
     mReelDrawY = 0;
@@ -842,7 +877,7 @@ BaseSpawnInfo<void> g_profile_MG_SLOT3 = {dScMgSlot3_c_classInit, 365, 365};
 void SlotLamp::Start() {
     mTimer = 72;
     mOn = 1;
-    gSubScreenLayers |= 2;
+    gSubScreenLayers |= DISPLAY_LAYER_BG1;
 }
 
 void SlotLamp::Tick() {
@@ -853,9 +888,9 @@ void SlotLamp::Tick() {
         return;
     mOn ^= 1;
     if (mOn != 0)
-        gSubScreenLayers |= 2;
+        gSubScreenLayers |= DISPLAY_LAYER_BG1;
     else
-        gSubScreenLayers &= ~2;
+        gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
 }
 
 /* mPayoutLamp (0x469c, a SlotLamp) blinks bit 1 of gSubScreenLayers the same
@@ -896,7 +931,7 @@ void SlotBlink::Clear() {
     mVisible = 0;
 }
 
-/* dThIcon_c.h keeps its words at 0x1c and 0x20 as unk_01c/unk_020 because
+/* dThIcon_c.h keeps its words at 0x1c and 0x20 as mParamA/mParamB because
  * each derived icon gives them its own role. This file-local view names
  * dScMgSlot1_c::betIcon_c's:
  * - mBetCount: OnTouch adds one per touch, up to 3; betIcon_c::Render
@@ -1028,7 +1063,7 @@ int dScMgSlot1_c::SlotReels_CheckStopped() {
 
 void dScMgSlot1_c::InitHud() {
     mPrevMatchedSymbol = -1;
-    unk_4707 = 1;
+    mUnusedFlag = 1;
     mSpeedTableOffset = 0;
     mCredits = Mg_GetSavedRecord0();
     mCreditsShown = mCredits;
@@ -1036,13 +1071,13 @@ void dScMgSlot1_c::InitHud() {
 
 /* Slot 18. */
 void dScMgSlot1_c::StartRound(int i) {
-    if (i == 4) {
+    if (i == MG_STATE_WIN) {
         mPrevMatchedSymbol = mMatchedSymbol;
-    } else if (i == 3) {
+    } else if (i == MG_STATE_RETRY_PROMPT) {
         InitHud();
     }
     mBetIcon.Reset();
-    mState = 0;
+    mState = SLOT1_START;
 }
 
 /* dScMgSlot1_c::Render -- the recovered symbol at this address
@@ -1066,7 +1101,7 @@ s32 dScMgSlot1_c::Render() {
     }
     mBetIcon.Render();
     Mg_DrawBigNumber(0x70, 0xb0, mCredits, 0, 1, 1, 0x14);
-    if (mState >= 5 && (mHasMatch != 0 || (mWildCount != 0 && mWildCount < 3))) {
+    if (mState >= SLOT1_PAYOUT_DELAY && (mHasMatch != 0 || (mWildCount != 0 && mWildCount < 3))) {
         wildCount = mWildCount;
         if (wildCount != 0 && wildCount < 3) {
             i = 0;
@@ -1113,14 +1148,14 @@ s32 dScMgSlot1_c::Behavior() {
     int i;
 
     switch (mState) {
-    case 0:
-        for (i = 0; i < 3; i++) {
+    case SLOT1_START:
+        for (i = 0; i < SLOT_REEL_COUNT; i++) {
             mReelSpinning[i] = 1;
         }
         mStoppedReelCount = 0;
         mHasMatch = 0;
         mWildCount = 0;
-        mState = 1;
+        mState = SLOT1_READY;
         mBetIcon.OnTouch();
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
@@ -1129,28 +1164,28 @@ s32 dScMgSlot1_c::Behavior() {
         }
         mStateTimer = 60;
         break;
-    case 1:
+    case SLOT1_READY:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             Sound::PlayBank2_2D(NCS_SE_MGM_SLOT_START);
             mStateTimer = 30;
-            mState = 2;
+            mState = SLOT1_SPIN_DELAY;
         }
         break;
-    case 2:
+    case SLOT1_SPIN_DELAY:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-            mState = 3;
+            mState = SLOT1_SPIN;
         }
         break;
-    case 3: {
+    case SLOT1_SPIN: {
         int moving = 0;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < SLOT_REEL_COUNT; i++) {
             if (mReelSpinning[i] == 1 || mReelScroll[i] != 0) {
                 moving++;
                 mReelScroll[i] -= sSlotReelScrollSpeeds[mSpeedTableOffset + i];
                 if ((int)mReelScroll[i] < 0) {
                     if (mReelSpinning[i] == 1) {
                         mSymbolIndex[i]++;
-                        mSymbolIndex[i] %= 21;
+                        mSymbolIndex[i] %= SLOT1_STRIP_LENGTH;
                         mReelScroll[i] += 0x40000;
                     } else {
                         mReelScroll[i] = 0;
@@ -1170,7 +1205,7 @@ s32 dScMgSlot1_c::Behavior() {
                 }
             }
             if (hit != 0) {
-                for (i = 0; i < 3; i++) {
+                for (i = 0; i < SLOT_REEL_COUNT; i++) {
                     if (mReelSpinning[i] == 1) {
                         int dx = gTouchInfo[idx].x - sSlot1ReelPos[i][0];
                         int dy = gTouchInfo[idx].y - sSlot1ReelPos[i][1];
@@ -1190,7 +1225,7 @@ s32 dScMgSlot1_c::Behavior() {
 
         } else {
             int stopped = 1;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < SLOT_REEL_COUNT; i++) {
                 if (mReelScroll[i] != 0) {
                     stopped = 0;
                 }
@@ -1206,13 +1241,13 @@ s32 dScMgSlot1_c::Behavior() {
                 }
                 Mg_SaveRecordPair(mCredits + mPayoutMultiplier * BET_ICON(&mBetIcon)->mBetCount,
                                   mHudScore);
-                mState = 4;
+                mState = SLOT1_JUDGE;
                 mStateTimer = 60;
             }
         }
         break;
     }
-    case 4:
+    case SLOT1_JUDGE:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             if (mHasMatch != 0) {
                 mMatchBlink.Start(sSlotMatchBlinkX[mMatchedSymbol][0],
@@ -1223,54 +1258,54 @@ s32 dScMgSlot1_c::Behavior() {
                                  sSlotWildBlinkPos[mWildCount - 1][1]);
             }
             if (mPayoutMultiplier != 0) {
-                mState = 5;
+                mState = SLOT1_PAYOUT_DELAY;
                 mStateTimer = 100;
                 mPayoutLamp.Start();
                 Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
             } else {
-                mState = 7;
+                mState = SLOT1_NO_WIN;
                 mStateTimer = 60;
                 Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
             }
             mPromptEnabled = 0;
         }
         break;
-    case 5:
+    case SLOT1_PAYOUT_DELAY:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             mBetIcon.ArmPayout(mPayoutMultiplier);
             mStateTimer = 60;
-            mState = 6;
+            mState = SLOT1_PAYOUT;
         }
         break;
-    case 6: {
+    case SLOT1_PAYOUT: {
         int done = BET_ICON(&mBetIcon)->mPayoutTicks == 0;
         if (done != 0) {
             Mg_SubmitScore(mCredits);
             if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-                StartRound(4);
+                StartRound(MG_STATE_WIN);
             }
         }
         break;
     }
-    case 7:
+    case SLOT1_NO_WIN:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             if (mCredits > 0) {
-                StartRound(5);
+                StartRound(MG_STATE_LOSE);
             } else {
                 int j;
-                for (j = 0; j < 3; j++) {
+                for (j = 0; j < SLOT_REEL_COUNT; j++) {
                     mReelScroll[j] += 0x40000;
                     mSymbolIndex[j]++;
-                    mSymbolIndex[j] %= 21;
+                    mSymbolIndex[j] %= SLOT1_STRIP_LENGTH;
                     mReelStrip[j][mSymbolIndex[j]] = 0xd;
                 }
-                mState = 9;
+                mState = SLOT1_OVER_REEL0;
             }
         }
         break;
-    case 9:
-    case 11: {
-        int idx = (mState - 9) >> 1;
+    case SLOT1_OVER_REEL0:
+    case SLOT1_OVER_REEL1: {
+        int idx = (mState - SLOT1_OVER_REEL0) >> 1;
         mReelScroll[idx] -= 0x2000;
         if ((int)mReelScroll[idx] < 0) {
             mReelScroll[idx] = 0;
@@ -1278,29 +1313,29 @@ s32 dScMgSlot1_c::Behavior() {
             mState++;
             PlayBank2AtScreenX(NCS_SE_MGM_SLOT_OVER, sSlot1ReelPos[idx][0] << 12);
             if (idx == 0) {
-                Mg_PlayJingle((void *)2);
+                Mg_PlayJingle((void *)NCS_BGM_OVERSLOT);
             }
         }
         break;
     }
-    case 13:
+    case SLOT1_OVER_REEL2:
         mReelScroll[2] -= 0x2000;
         if ((int)mReelScroll[2] < 0) {
             mReelScroll[2] = 0;
             mStateTimer = 60;
-            mState = 8;
+            mState = SLOT1_GAME_OVER;
             PlayBank2AtScreenX(NCS_SE_MGM_SLOT_OVER, sSlot1ReelPos[2][0] << 12);
         }
         break;
-    case 8:
+    case SLOT1_GAME_OVER:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             dScene_c::SetFaders(&gSceneWipe);
             gSceneWipe.SetType(2);
             dScene_c::StartSceneFade(5, 0, 0);
         }
         break;
-    case 10:
-    case 12:
+    case SLOT1_OVER_PAUSE0:
+    case SLOT1_OVER_PAUSE1:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             mState++;
         }
@@ -1388,7 +1423,8 @@ s32 dScMgSlot1_c::InitResources() {
         Deallocate(h);
     }
 
-    gSubScreenLayers = 0x1d;
+    gSubScreenLayers =
+        DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_BlendNone();
     G2S_SetBlendAlpha(1, 0x1c, 7, 9);
 
@@ -1428,7 +1464,7 @@ s32 dScMgSlot1_c::InitResources() {
     mStartCredits = 0xa;
     Mg_SubmitScore(mStartCredits);
     mBetIcon.Place();
-    StartRound(3);
+    StartRound(MG_STATE_RETRY_PROMPT);
     Mg_SetTopScreenYOffset(0x20);
     gFrameStep = 1;
     return 1;

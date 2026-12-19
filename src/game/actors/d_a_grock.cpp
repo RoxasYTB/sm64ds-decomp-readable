@@ -45,6 +45,11 @@ enum daGrock_c_AssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
 #include "nitro/fx/fx_trig.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
+
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+#define ACTOR_GORO_ROCK 221
 
 /* Kind in param1's low nibble. */
 enum {
@@ -94,7 +99,7 @@ void daGrock_c::UpdateModelTransform() {
     mShadowMtx = gScratchMtx;
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x1f4000, 0x1f4000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(500), FX32_CONST(500), 0xf);
 }
 
 /* Cylinder hit. Mega always breaks the rock. Punch/kick/breakdance/slide
@@ -122,7 +127,7 @@ void daGrock_c::HandleCylinderHit() {
         return;
     }
 
-    isPlayer = (other->actorID == 0xbf);
+    isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
     if (((daPly_c *)other)->mIsVanish != 0)
@@ -148,7 +153,7 @@ void daGrock_c::HandleCylinderHit() {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        ((daPly_c *)other)->Hurt(pos, 3, 0xc000, 1, 0, 1);
+        ((daPly_c *)other)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -171,22 +176,22 @@ void daGrock_c::HandleMeshCollision() {
         pos.z -= normal.z * 0x12c;
 
         if (mWithMeshClsn.JustHitGround() != 0) {
-            if (mSpeed.y < (mVertAccel << 1) && normal.y >= 0xc00)
+            if (mSpeed.y < (mVertAccel << 1) && normal.y >= FX32_CONST(0.75))
                 mSpeed.y = -mSpeed.y * 6 / 10;
-            pos.y += 0x3c000;
+            pos.y += FX32_CONST(60);
             Particle::System::NewSimple(kPtclBigSteelieBounce, pos.x, pos.y, pos.z);
             PlayBank3SoundAt(NCS_SE_SCT_ROCKBOUND, &mCamSpacePos);
         } else {
             mDustParticleID = Particle::System::New(mDustParticleID, kPtclBigSteelieRollDust, pos.x,
                                                     pos.y, pos.z, 0, 0);
-            mRollSoundID = Sound::PlayLong(mRollSoundID, 3, 0x8a, mCamSpacePos, 0);
+            mRollSoundID = Sound::PlayLong(mRollSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
         }
         mSpeed.x += normal.x * 5;
         mSpeed.z += normal.z * 5;
         mHorzSpeed = Vec3_HorzLen(&mSpeed);
         mPrevAngle.y = cstd::atan2(mSpeed.x, mSpeed.z);
-        if (mHorzSpeed >= 0x22000) {
-            mHorzSpeed = 0x22000;
+        if (mHorzSpeed >= FX32_CONST(34)) {
+            mHorzSpeed = FX32_CONST(34);
             mSpeed.x = FX_SinIdx((u16)mPrevAngle.y >> 4) * 0x22;
             mSpeed.z = FX_CosIdx((u16)mPrevAngle.y >> 4) * 0x22;
         }
@@ -232,7 +237,7 @@ int daGrock_c::Behavior() {
     if (mType >= kGrockRolling) {
         MakeVanishLuigiWorkByPtr(&mdCcAcPos_c);
         HandleCylinderHit();
-        if (mDeathState == 8)
+        if (mDeathState == ENEMY_DEATH_INVINCIBLE_CHAR)
             return 1;
 
         if (mType != kGrockStill) {
@@ -247,23 +252,23 @@ int daGrock_c::Behavior() {
         UpdateModelTransform();
         mdCcAcPos_c.Clear();
 
-        if (mPos.z >= -0x17d4000) {
+        if (mPos.z >= -FX32_CONST(6100)) {
             Vector3 offset;
             offset.x = 0;
-            offset.y = -0x145000;
+            offset.y = -FX32_CONST(325);
             offset.z = 0;
             mdCcAcPos_c.SetPosRelativeToActor(offset);
         } else {
             Vector3 offset;
             offset.x = 0;
-            offset.y = -0xe1000;
+            offset.y = -FX32_CONST(225);
             offset.z = 0;
             mdCcAcPos_c.SetPosRelativeToActor(offset);
         }
         mdCcAcPos_c.dCc_c::Update();
 
         if (mType != kGrockStill) {
-            if (mPos.y < -0x3e8000) {
+            if (mPos.y < -FX32_CONST(1000)) {
                 daGrock_c *spawner;
 
                 MarkForDestruction();
@@ -280,8 +285,8 @@ int daGrock_c::Behavior() {
         }
     } else {
         int dist = DistToCPlayer();
-        if (dist > 0x5dc000) {
-            u32 threshold = (dist < 0x1770000) ? 112 : 224;
+        if (dist > FX32_CONST(1500)) {
+            u32 threshold = (dist < FX32_CONST(6000)) ? 112 : 224;
             if (mStateTimer >= threshold) {
                 u32 rnd;
 
@@ -294,13 +299,13 @@ int daGrock_c::Behavior() {
                     daGrock_c *child;
 
                     mStarRockOut = 1;
-                    child = (daGrock_c *)dActor_c::Spawn(0xdd, (mStarID << 8) | kGrockStar, mPos,
+                    child = (daGrock_c *)dActor_c::Spawn(ACTOR_GORO_ROCK, (mStarID << 8) | kGrockStar, mPos,
                                                          &rot, mAreaId, -1);
                     mSpawnCount = 0;
                     if (child)
                         child->mSpawnerID = uniqueID;
                 } else {
-                    dActor_c::Spawn(0xdd, kGrockRolling, mPos, &rot, mAreaId, -1);
+                    dActor_c::Spawn(ACTOR_GORO_ROCK, kGrockRolling, mPos, &rot, mAreaId, -1);
                 }
             }
         }
@@ -324,7 +329,7 @@ int daGrock_c::InitResources() {
         if (mShadowModel.InitCylinder() == 0)
             return 0;
 
-        mWithMeshClsn.Init(this, 0x12c000, 0, 0, 0);
+        mWithMeshClsn.Init(this, FX32_CONST(300), 0, 0, 0);
         mWithMeshClsn.SetLimMovFlag();
         mRollSoundID = 0;
 
@@ -334,19 +339,19 @@ int daGrock_c::InitResources() {
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            mdCcAcPos_c.Init(this, offset, 0x10e000, 0x226000, 0x200004, 0x3c0);
+            mdCcAcPos_c.Init(this, offset, FX32_CONST(270), FX32_CONST(550), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         } else {
             Vector3 offset;
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            mdCcAcPos_c.Init(this, offset, 0xf3000, 0x226000, 0x200004, 0x3c0);
+            mdCcAcPos_c.Init(this, offset, FX32_CONST(243), FX32_CONST(550), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
 
             if (mType == kGrockStar)
                 mStarID = (u8)((param1 >> 8) & 0xf);
-            mVertAccel = -0x4000;
-            mTerminalVelocity = -0x28000;
-            mHorzSpeed = 0x1e000;
+            mVertAccel = -FX32_CONST(4);
+            mTerminalVelocity = -FX32_CONST(40);
+            mHorzSpeed = FX32_CONST(30);
             mSpeed.x = FX_SinIdx((u16)mPrevAngle.y >> 4) * 0x1e;
             mSpeed.z = FX_CosIdx((u16)mPrevAngle.y >> 4) * 0x1e;
         }
@@ -357,7 +362,7 @@ int daGrock_c::InitResources() {
     if (mType != kGrockStarSpawner && mStarID != 0xff)
         mTrackStarID = TrackStar(mStarID, 2);
     mDustParticleID = 0;
-    mDeathState = 0;
+    mDeathState = ENEMY_DEATH_NONE;
     mSpawnerID = 0;
     mStarRockOut = 0;
     return 1;

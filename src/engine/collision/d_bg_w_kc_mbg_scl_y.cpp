@@ -35,8 +35,8 @@ dBgW_KcMbgSclY::~dBgW_KcMbgSclY() {}
 void dBgW_KcMbgSclY::SetFile(KCL_File *file, const Matrix4x3 &mat, fx32 scale, s16 angY,
                              CLPS_Block &clps) {
     dBgW_KcMbg::SetFile(file, mat, scale, angY, clps);
-    scaleY = 0x1000;
-    invScaleY = 0x1000;
+    scaleY = FX32_ONE;
+    invScaleY = FX32_ONE;
 }
 
 void dBgW_KcMbgSclY::SetScaleY(fx32 newScaleY) {
@@ -55,7 +55,7 @@ s32 dBgW_KcMbgSclY::GetScaleY() {
 void dBgW_KcMbgSclY::ToColliderSpace(Vector3 *worldPos, Vector3 *localPos) {
     MTX_MultVec43(worldPos, &invScaledMat, localPos);
     fx32 inverseVerticalScale = invScaleY;
-    if (inverseVerticalScale == 0x1000)
+    if (inverseVerticalScale == FX32_ONE)
         return;
     localPos->y = FX_MUL(localPos->y, inverseVerticalScale);
 }
@@ -67,7 +67,7 @@ void dBgW_KcMbgSclY::ToWorldSpace(Vector3 *localPos, Vector3 *worldPos) {
     scaledPos.x = localPos->x;
     scaledPos.y = localPos->y;
     scaledPos.z = localPos->z;
-    if (scaleY != 0x1000) {
+    if (scaleY != FX32_ONE) {
         fx32 verticalScale = scaleY;
         scaledPos.y = FX_MUL(scaledPos.y, verticalScale);
     }

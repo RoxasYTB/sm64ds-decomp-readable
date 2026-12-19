@@ -188,20 +188,20 @@ StandardEntry sSnowSliderArea0Star6Objects[1] = {
 };
 
 CLPS_Block96 sSnowSliderClps = {
-    0x53504c43,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0008,
-    0x0008,
-    {{0x0005cfc7, 0x000000ff},
-     {0x00040fc0, 0x000000ff},
-     {0x01000fc0, 0x000000ff},
-     {0x00200fc0, 0x000000ff},
-     {0x01043fc4, 0x000000ff},
-     {0x00043fc4, 0x000000ff},
-     {0x00043fc5, 0x000000ff},
-     {0x0000dfc7, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 4, 7, CLPS_NO_VIEW, 11, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 5, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 5, 7, CLPS_NO_VIEW, 1, 0), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 ViewEntry sSnowSliderViews[1] = {

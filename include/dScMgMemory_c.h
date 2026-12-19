@@ -18,7 +18,7 @@ struct dMgMemoryCard_c {
     s16 angle;         /* 0x0c */
     u16 animTimer;     /* 0x0e */
     u8 value;          /* 0x10 */
-    u8 unk_11;         /* 0x11, write-only: ResetGame zeroes it */
+    u8 unusedFlag;         /* 0x11, write-only: ResetGame zeroes it */
     u8 visible;        /* 0x12 */
     u8 active;         /* 0x13 */
     u8 state;          /* 0x14 */
@@ -34,7 +34,7 @@ struct dMgMemoryPlayer_c {
     s16 angle; /* 0x0c */
     s16 delay; /* 0x0e */
     u8 active; /* 0x10 */
-    u8 unk_11; /* 0x11, write-only: PlayerDrop sets 1, ResetGame zeroes it */
+    u8 dropped; /* 0x11, write-only: PlayerDrop sets 1, ResetGame zeroes it */
     u8 state;  /* 0x12 */
     u8 pad_13; /* 0x13 */
 };
@@ -145,7 +145,7 @@ struct dScMgMemory_c : dScMgSingle3DBase_c {
     u8 mValueCounts[VALUE_NUM];     /* 0x5330 */
     u8 mPairsFound;                 /* 0x5337 */
     u8 mSelectedCount;              /* 0x5338 */
-    u8 unk_5339;                    /* 0x5339, write-only: ResetGame zeroes it */
+    u8 mUnusedCount;                    /* 0x5339, write-only: ResetGame zeroes it */
     u8 mMisses;                     /* 0x533a */
     u8 mMaxMisses;                  /* 0x533b */
     u8 mDifficulty;                 /* 0x533c */

@@ -27,6 +27,10 @@
 #include "daPly_c.h"
 #include "LevelRng.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObj_volcanoCannon_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -45,7 +49,7 @@ extern daObj_volcanoCannon_c::StateFunc sVolcanoCannonExecuteFlyPmf;
  * off screen. This int-returning predicate is what makes the ROM
  * materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 #pragma defer_codegen off
@@ -97,7 +101,7 @@ int daObj_volcanoCannon_c::EnterFly() {
     mPrevAngle.y = (short)((r & 0xf) << 0xc);
     mHorzSpeed = (r & 0x1f) + 0x14;
     mHorzSpeed <<= 0xc;
-    mVertAccel = -0x4000;
+    mVertAccel = -FX32_CONST(4);
     mSpeed.y = (r & 0x3f) + 0x28;
     mSpeed.y <<= 0xc;
     return 1;
@@ -136,8 +140,8 @@ int daObj_volcanoCannon_c::Behavior() {
 }
 
 int daObj_volcanoCannon_c::InitResources() {
-    mTerminalVelocity = -0xc8000;
-    mCylinderClsn.Init(this, 0x1e000, 0x1e000, 0x200002, 0);
+    mTerminalVelocity = -FX32_CONST(200);
+    mCylinderClsn.Init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     ChangeState(&sVolcanoCannonFlyState);
     return 1;
 }
@@ -157,7 +161,7 @@ extern "C" SpawnInfo<daObj_volcanoCannon_c> g_profile_OBJ_VOLCANO_CANNON = {
     0x00000002,
     0x00010000,
     0x00060000,
-    0x04000000,
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE,
     0x00000000};
 
 #pragma explicit_zero_data on

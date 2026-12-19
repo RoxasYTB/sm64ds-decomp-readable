@@ -210,7 +210,7 @@ struct daTrs_c : dCapEnemy_c {
        picks the end of the death spin (UpdateDying) and what a defeated Big Boo
        does with its star marker (UpdateBigBooDefeated); 2 is special in UpdateInactive. */
     s32 mDeathMode;            /* 0x5a4 */
-    s32 unk_5a8;               /* 0x5a8 -- written 0xa/0, no reader recovered */
+    s32 mUnusedDeathWord;               /* 0x5a8 -- written 0xa/0, no reader recovered */
     /* Hurt damage passed to daPly_c::Hurt (sHurtDamageByVariant[mVariant]). */
     u32 mHurtDamage;           /* 0x5ac */
     s16 mAngleToPlayer;        /* 0x5b0 -- Vec3_HorzAngle each Behavior */
@@ -285,7 +285,7 @@ struct daTrs_c : dCapEnemy_c {
     /* Variant 0xf: extra fireball volleys left; UpdateKeyBooChase draws 0..2 when the
        attack starts and UpdateKeyBooAttack counts it down. */
     u8  mAttackRepeats;        /* 0x5d2 */
-    u8  unk_5d3;               /* 0x5d3 -- zeroed, no reader recovered */
+    u8  mUnusedFlag;               /* 0x5d3 -- zeroed, no reader recovered */
     /* Typed (not a u8 placeholder) so member access compiles to the ROM's
        add+ldrh instead of a literal-pool address load. The code tests and
        sets single bits through mBooFlags, and clears the halfword or changes

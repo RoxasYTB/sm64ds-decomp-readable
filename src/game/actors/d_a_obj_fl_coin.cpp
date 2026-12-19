@@ -34,7 +34,7 @@
 // What stays, and why:
 // - StateInit reads the manager's position through a Vector3 pointer;
 //   spelling it as a plain member changes the bytes.
-// - unk_32c is only zeroed in this file.
+// - mUnusedWord is only zeroed in this file.
 // - The two callback helpers keep their address names and stay free
 //   extern "C" functions.
 // - The two daWater_Hakidasi_c slots past this span are not piece methods.
@@ -162,7 +162,7 @@ int daObjFl_Puzzle_c::InitResources() {
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mStepScript = sFlPuzzleStepScripts[mType];
     mStepIndex = 0;
-    unk_32c = 0;
+    mUnusedWord = 0;
     mStepTimer = 0;
     mHadClsn = 0;
     mStepActive = 1;
@@ -177,7 +177,7 @@ s32 daObjFl_Coin_c::Behavior() {
     switch (mPhase) {
     case 0:
         if (mPieceFlags == (FLCOIN_FLAG_PLAYER_TOUCHED | FLCOIN_FLAG_SCRIPT_WRAPPED)) {
-            if (DistToCPlayer() < 0x3e8000) { /* player within 1000 units */
+            if (DistToCPlayer() < FX32_CONST(1000)) { /* player within 1000 units */
                 mPhase++;
             }
         }
@@ -286,7 +286,7 @@ void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
 
     if (st < 20) {
         if (st & 1) {
-            mShakeOffsetY = -0x6000;
+            mShakeOffsetY = -FX32_CONST(6);
         } else {
             mShakeOffsetY = 0;
         }
@@ -344,22 +344,22 @@ void daObjFl_Puzzle_c::StateWait() {
 
 /* PIECE_STATE_MOVE_NEG_X: 120 units (0x78000) per tick toward -X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegX() {
-    ShakeThenSlide(-0x78000, 0, 4);
+    ShakeThenSlide(-FX32_CONST(120), 0, 4);
 }
 
 /* PIECE_STATE_MOVE_POS_X: 120 units per tick toward +X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosX() {
-    ShakeThenSlide(0x78000, 0, 4);
+    ShakeThenSlide(FX32_CONST(120), 0, 4);
 }
 
 /* PIECE_STATE_MOVE_NEG_Z: 120 units per tick toward -Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegZ() {
-    ShakeThenSlide(0, -0x78000, 4);
+    ShakeThenSlide(0, -FX32_CONST(120), 4);
 }
 
 /* PIECE_STATE_MOVE_POS_Z: 120 units per tick toward +Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosZ() {
-    ShakeThenSlide(0, 0x78000, 4);
+    ShakeThenSlide(0, FX32_CONST(120), 4);
 }
 
 /* Spawns a COIN (0x120, spawn param 2) at this piece's position with the
@@ -438,10 +438,10 @@ extern SharedFilePtr *const sFlCoinModelFiles[] = {
 };
 
 CLPS_Block sFlCoinClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 s8 sFlPuzzleUnusedPattern0[] = {1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,

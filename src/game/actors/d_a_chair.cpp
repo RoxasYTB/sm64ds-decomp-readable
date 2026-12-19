@@ -67,11 +67,11 @@ s32 daChair_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gChairModelFile);
     mModel.SetFile(file, 1, -1);
     mShadowModel.InitCylinder();
-    mWithMeshClsn.Init(this, 0x32000, 0x64000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mCylinder.Init(this, mClsnOffset, 0x32000, 0x64000, 0x200004, 0);
+    mCylinder.Init(this, mClsnOffset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     mState = 0;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -121,7 +121,7 @@ void daChair_c::UpdateModel() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mHomePos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0x32000, 0x1e000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(50), FX32_CONST(30), 0xf);
 }
 
 void daChair_c::Break() {
@@ -163,7 +163,7 @@ void daChair_c::State0() {
     mTargetID = 0;
     if (piano == 0)
         return;
-    if (Vec3_Dist(&mPos, &piano->mPos) < 0x12c000) {
+    if (Vec3_Dist(&mPos, &piano->mPos) < FX32_CONST(300)) {
         mTargetID = piano->uniqueID;
         mActionTimer = 0;
     }
@@ -184,7 +184,7 @@ void daChair_c::State1() {
         targetPos.x = av->x;
         targetPos.y = av->y;
         targetPos.z = av->z;
-        if (Vec3_Dist(&mPos, &targetPos) >= 0xfa000)
+        if (Vec3_Dist(&mPos, &targetPos) >= FX32_CONST(250))
             return;
         delta = (Vec3_HorzAngle(&mPos, &targetPos) - mAngle.y + 0x2000);
         if (delta & 0x4000) {
@@ -211,7 +211,7 @@ void daChair_c::State1() {
     if (mActionTimer != 0) {
         player = ClosestPlayer();
         if (player != 0) {
-            if (Vec3_Dist(&mPos, &player->mPos) < 0x1f4000)
+            if (Vec3_Dist(&mPos, &player->mPos) < FX32_CONST(500))
                 mActionTimer = 0;
         }
         mStateTimer = 0;
@@ -251,7 +251,7 @@ void daChair_c::State2() {
 
     if (mStateTimer <= 70) {
         if (mStateTimer < 50)
-            mSpeed.y = 0x6000;
+            mSpeed.y = FX32_CONST(6);
         else
             mSpeed.y = 0;
         ApproachStateValue(&mAngle.x, &mStateValue0, -0xfa0, 0xc8, 0x14, 2);
@@ -326,7 +326,7 @@ void daChair_c::State2() {
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
-            ((daPly_c *)actor)->Hurt(pos, 2, 0xc000, 1, 0, 1);
+            ((daPly_c *)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
         }
     }
 }
@@ -357,7 +357,7 @@ void daChair_c::State3() {
     if (wrapped >= 0x4000) {
         s16 past = (wrapped - 0x4000);
         s16 tip = FX_SinIdx((u16)past >> 4);
-        mPos.y = tip * 0x28 + (mHomePos.y + 0x28000);
+        mPos.y = tip * 0x28 + (mHomePos.y + FX32_CONST(40));
     } else {
         s16 tip = FX_SinIdx((u16)wrapped >> 4);
         mPos.y = tip * 0x28 + mHomePos.y;

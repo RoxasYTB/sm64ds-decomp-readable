@@ -83,7 +83,7 @@ void daObjWanwanShutter_c::Break() {
         int tz = mPos.z;
         int tx = mPos.x;
         v[0].x = tx;
-        v[0].y = ty + 0x12c000;
+        v[0].y = ty + FX32_CONST(300);
         v[0].z = tz;
     }
     Particle::System::NewSimple(kPtclChompGateBreak, v[0].x, v[0].y, v[0].z);

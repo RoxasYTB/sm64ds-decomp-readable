@@ -106,7 +106,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8  sprite;      /* 0x18 */
         u8  visible;     /* 0x19 */
         u8  state;       /* 0x1a */
-        u8  unk_1b;      /* 0x1b */
+        u8  unusedFlag;      /* 0x1b */
         u8  active;      /* 0x1c -- dispatch runs only while set */
         u8  frame;       /* 0x1d */
         u8 phase;        /* 0x1e -- Reveal_StateDipAndRise: 0 rising, 1 falling */

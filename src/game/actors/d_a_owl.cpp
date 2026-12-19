@@ -142,9 +142,9 @@ void daOwl_c::TryPickUpRider() {
     st.x = 0;
     st.y = 0;
     st.z = 0;
-    st.y = 0x1838000;
+    st.y = FX32_CONST(6200);
     if (gCurrentSublevel == SUBLEVEL_HIGH_MT)
-        st.y = 0x1194000;
+        st.y = FX32_CONST(4500);
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
@@ -163,7 +163,7 @@ int daOwl_c::UpdateReturn() {
         if (mOpacity != 0) {
             mOpacity--;
             mPrevAngle.x = 0;
-            mSpeed.y = 0x14000;
+            mSpeed.y = FX32_CONST(20);
         } else {
             mOwlScratch = 1;
             mSpeed.x = 0;
@@ -172,7 +172,7 @@ int daOwl_c::UpdateReturn() {
             mPos.x = mAnchor.x;
             mPos.y = mAnchor.y;
             mPos.z = mAnchor.z;
-            mPos.y += 0x64000;
+            mPos.y += FX32_CONST(100);
         }
     } else {
         ApproachLinear(mPos, mAnchor, 0x2000);
@@ -191,8 +191,8 @@ int daOwl_c::UpdateReturn() {
 int daOwl_c::EnterReturn() {
     mOwlScratch = 0;
     mStateTimer = 0;
-    mAnimSpeed = 0x2000;
-    mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnimSpeed = FX32_CONST(2);
+    mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -204,12 +204,12 @@ int daOwl_c::UpdateCarrying() {
     daPly_c *rider;
 
     if (OWL_TIMER(this) == 1) {
-        mAnmModel.SetAnim((BCA_File *)gOwlFly2AnimationFile.filePtr, 0, 0x1000, 0);
-        mAnimSpeed = 0x1000;
+        mAnmModel.SetAnim((BCA_File *)gOwlFly2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        mAnimSpeed = FX32_ONE;
     }
 
     if (OWL_TIMER(this) == 0) {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x18c, mCamSpacePos, 0);
+        mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_OWL_GLIDE_LV, mCamSpacePos, 0);
     }
 
     if (OWL_TIMER(this) != 0) {
@@ -225,7 +225,7 @@ int daOwl_c::UpdateCarrying() {
     rider = mRider;
     if (rider != 0 && (rider)->GetOwlGripState() == 1) {
         OWL_TIMER(this) = 0xa;
-        mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
@@ -257,8 +257,8 @@ int daOwl_c::UpdateCarrying() {
 int daOwl_c::EnterCarrying() {
     mStateTimer = 30;
     mOwlScratch = 0;
-    mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
-    mAnimSpeed = 0x2000;
+    mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnimSpeed = FX32_CONST(2);
     return 1;
 }
 
@@ -287,7 +287,7 @@ int daOwl_c::UpdateHover() {
         }
     }
 
-    if (Vec3_Dist(&mPos, &mAnchor) > 0x190000) {
+    if (Vec3_Dist(&mPos, &mAnchor) > FX32_CONST(400)) {
         mStateTimer = 50;
         mWanderAngleY = Vec3_HorzAngle(&mPos, &mAnchor);
     } else if (OWL_TIMER(this) == 0) {
@@ -301,7 +301,7 @@ int daOwl_c::UpdateHover() {
     /* The forward step rotated into the speed, and a zero vector nothing
        reads. Without it the function is 0x230 of 0x23c.
        Kept: as a `speed` local the transform writes, copied to mSpeed -> 0x254. */
-    Vector3 step(0, 0, 0x5000);
+    Vector3 step(0, 0, FX32_CONST(5));
     Vector3 unused(0, 0, 0);
 
     mOwlScratch += 0x200;
@@ -315,10 +315,10 @@ int daOwl_c::UpdateHover() {
 /* Enter of the hover state: animation gOwlFlyFreeAnimationFile[1] at normal speed, random heading and a
  * 50..113 frame wander timer. */
 int daOwl_c::EnterHover() {
-    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
-    mAnimSpeed = 0x1000;
+    mAnimSpeed = FX32_ONE;
     return 1;
 }
 
@@ -339,7 +339,7 @@ int daOwl_c::UpdateTalk() {
     w.z = v.z;
     ApproachAngle(&mPrevAngle.y, Vec3_HorzAngle(&mPos, &w), 0xa, 0x200, 0x100);
     Vector3 u;
-    v.y += 0xc8000;
+    v.y += FX32_CONST(200);
     u.x = v.x;
     u.y = v.y;
     u.z = v.z;
@@ -356,7 +356,7 @@ int daOwl_c::EnterTalk() {
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
-    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -377,13 +377,13 @@ int daOwl_c::UpdateDormant() {
         mPos.y = p->mGroundY + 0x190000;
         mTalkTarget = p;
         Vec3_Sub(&d, &mPos, &pp);
-        if (VEC_Mag(&d) < 0x28000) {
+        if (VEC_Mag(&d) < FX32_CONST(40)) {
             d.x = mPos.x;
             d.y = mPos.y;
             d.z = mPos.z;
             d.x = 0;
             d.y = 0;
-            d.z = 0x320000;
+            d.z = FX32_CONST(800);
             Matrix4x3_FromRotationY(&gScratchMtx, 0x4000);
             MTX_MultVec43(&d, &gScratchMtx, &mAnchor);
             {
@@ -401,7 +401,7 @@ int daOwl_c::UpdateDormant() {
 
 /* Enter of the dormant state: animation gOwlFlyFreeAnimationFile[1]. */
 int daOwl_c::EnterDormant() {
-    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -425,9 +425,9 @@ void daOwl_c::UpdateModelTransform() {
     mAnmModel.ApplyOpacity(mOpacity, 1);
     mAnmModel.mat4x3 = gScratchMtx;
     MTX_Concat43(&mAnmModel.data.transforms[1], &mAnmModel.mat4x3, &out);
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x38000) >> 3, mPos.z >> 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(56)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0x64000, 0x320000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(800), 0xf);
 }
 
 /* Carry state's placement: take the rider's matrix (pointer at rider + 0xc8),
@@ -440,8 +440,8 @@ void daOwl_c::FollowRiderMatrix() {
     Vector3 v(0, 0, 0);
     m = mRider;
     gScratchMtx = *m->mCarryMatrix;
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0x3000, 0, 0);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x6000, 0x1000, 0x4000);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(3), 0, 0);
+    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x6000, 0x1000, FX32_CONST(4));
     v.x = gScratchMtx.t.x;
     v.y = gScratchMtx.t.y;
     v.z = gScratchMtx.t.z;
@@ -544,14 +544,14 @@ int daOwl_c::InitResources()
     v0.x = sOwlRiderOffset[0];
     v0.y = sOwlRiderOffset[1];
     v0.z = sOwlRiderOffset[2];
-    mdCcAcPos_c.Init(this, v0, 0x64000, 0x64000, 0x800004, 0);
+    mdCcAcPos_c.Init(this, v0, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     mRider = 0;
-    mdCcAcPos_c.flags |= 2;
-    mTerminalVelocity = -0x1e000;
-    mAnimSpeed = 0x1000;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
+    mTerminalVelocity = -FX32_CONST(30);
+    mAnimSpeed = FX32_ONE;
     mOpacity = OPACITY_MAX;
-    mWithMeshClsn.Init(this, 0x50000, 0x64000, (Vector3_16 *)0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(100), (Vector3_16 *)0, 0);
     ChangeState(OWL_STATE_DORMANT);
 
     if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {

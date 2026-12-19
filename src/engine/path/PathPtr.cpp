@@ -11,10 +11,10 @@
  * ROM-descending; the roster above reads ROM-ascending.
  *
  * leftovers:
- * - GetUnk004/unk_004 keep the decompiler name: the sole consumer
- *   (UpdateParallelTrackingCamera) compares it to 0xff and shifts it << 12 as a cap, but
- *   what the PathDef byte means is unrecovered; renaming the method would
- *   rename the mangled symbol tree-wide.
+ * - GetUnk004 keeps the decompiler name (renaming the method would rename
+ *   the mangled symbol tree-wide). It returns PathDef::param, a per-path
+ *   byte: ApplyCurrentFlow indexes sCurrentFlowScales with it, and
+ *   UpdateParallelTrackingCamera reads 0xff as no cap, else a cap << 12.
  * - LoadBuildTimeString is unrelated to paths: it reads the ROM file
  *   sBuildTimePath names ("/BUILDTIME", here "2005-01-13 08:50:39
  *   Administrator") into gBuildTimeString, at most 0x1f chars plus a forced
@@ -41,7 +41,7 @@ void LoadBuildTimeString(void) {
     gBuildTimeString[31] = 0;
 }
 
-PathPtr::PathPtr() : def(0), unk_004(0) {}
+PathPtr::PathPtr() : def(0), unusedWord(0) {}
 
 void PathPtr::SetDef(PathDef *d)
 {
@@ -55,7 +55,7 @@ unsigned int PathPtr::NumNodes() const
 
 unsigned int PathPtr::GetUnk004() const
 {
-    return def->unk_004;
+    return def->param;
 }
 
 unsigned int PathPtr::GetPullFactor() const

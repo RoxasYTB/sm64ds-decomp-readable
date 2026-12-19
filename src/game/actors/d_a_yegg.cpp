@@ -47,6 +47,12 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_mtx43.h"
+#include "sound_data.h"
+
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
 
 struct dBgPi;
 
@@ -101,11 +107,11 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & 0x40000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -197,7 +203,7 @@ void daYegg_c::PayOut() {
     {
         int tx = mPos.x;
         int tz = mPos.z;
-        int ty = mPos.y + 0x28000;
+        int ty = mPos.y + FX32_CONST(40);
         vec.x = tx;
         vec.y = ty;
         vec.z = tz;
@@ -207,7 +213,7 @@ void daYegg_c::PayOut() {
         v2.x = vec.x;
         v2.y = vec.y;
         v2.z = vec.z;
-        SpawnCoins(v2, n, 0x2000, 0);
+        SpawnCoins(v2, n, FX32_CONST(2), 0);
     }
     if (HasBlueCoinPayout()) {
         struct Vector3 v3;
@@ -286,9 +292,9 @@ void daYegg_c::ExecuteDrop() {
  * speed, zeroes the horizontal speed and sets gravity to -0x2000 (-2 units
  * per frame squared). */
 void daYegg_c::EnterDrop() {
-    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHorzSpeed = 0;
-    mVertAccel = -0x2000;
+    mVertAccel = -FX32_CONST(2);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -335,7 +341,7 @@ void daYegg_c::ExecuteWobble() {
  * animation at normal speed. */
 void daYegg_c::EnterWobble() {
     mHorzSpeed = 0;
-    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -384,13 +390,13 @@ void daYegg_c::SeekStraight() {
         } else {
             b = ((fb0 & daYegg_FLAG_FLYING) != 0);
             if (b != 0) {
-                Vector3 pos(mPos.x, mPos.y + 0x28000, mPos.z);
+                Vector3 pos(mPos.x, mPos.y + FX32_CONST(40), mPos.z);
                 rot.x = FX_SinIdx((u16)mAngle.y >> 4);
                 rot.y = 0;
                 rot.z = FX_CosIdx((u16)mAngle.y >> 4);
                 mParticleHandle = Particle::System::New(mParticleHandle, kPtclYoshiEggTrail, pos.x,
                                                         pos.y, pos.z, &rot, 0);
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 3, 0x93, mCamSpacePos, 0);
+                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
                 flag = 1;
                 UpdateTilt();
                 if (HandleCylinderHit() != 0)
@@ -531,14 +537,14 @@ void daYegg_c::ExecuteSeek() {
 void daYegg_c::EnterSeek() {
     dActor_c *r5;
     mTargetId = 0;
-    mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, 0, 0x1000, 0);
-    mHorzSpeed = 0x64000;
+    mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mHorzSpeed = FX32_CONST(100);
     if (!IsEvenParamVariant()) {
         mVertAccel = 0;
         r5 = (dActor_c *)FindTarget(0, 0x7d0000);
-        mWithMeshClsn.SetRadius(0x2a000);
+        mWithMeshClsn.SetRadius(FX32_CONST(42));
     } else {
-        mVertAccel = -0xa000;
+        mVertAccel = -FX32_CONST(10);
         r5 = (dActor_c *)FindTarget(0, 0xfa0000);
     }
     if (r5) {
@@ -549,7 +555,7 @@ void daYegg_c::EnterSeek() {
                 this->BurstAndPayOut();
         }
     }
-    mdCcAc_c.Init(this, 0x64000, 0xc8000, 0x202000, 0);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(200), DCC_EGG | DCC_ENEMY, 0);
     mPrevAngle.y = mAngle.y;
 }
 
@@ -595,7 +601,7 @@ void daYegg_c::ExecuteFollowPlayer() {
     Vector3 sumA, sumB, sumC;
 
     com = mPlayer;
-    mHoldOffsetZ = -0x68000;
+    mHoldOffsetZ = -FX32_CONST(104);
     p = &com->mSpeed;
     mSpeed.x = p->x;
     mSpeed.y = p->y;
@@ -642,7 +648,7 @@ void daYegg_c::ExecuteFollowPlayer() {
                 v1 = a;
                 v2 = b;
             }
-            if (Vec3_HorzDist(&v1, &v2) >= 0x5000) {
+            if (Vec3_HorzDist(&v1, &v2) >= FX32_CONST(5)) {
                 mGoalAngleY = Vec3_HorzAngle(&v1, &v2);
             }
             Vec3_Add(&sumC, &com->mPos, &out);
@@ -655,10 +661,10 @@ void daYegg_c::ExecuteFollowPlayer() {
 
     {
         /* 0x1000 / 0x3000 as fx32: a third. */
-        int fd = FX_Div(0x1000, 0x3000);
-        ApproachAsymptoticMinStep(&mPos.x, mHoldTarget.x, fd, 0x3e8000, 4);
-        ApproachAsymptoticMinStep(&mPos.y, mHoldTarget.y, fd, 0x3e8000, 4);
-        ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, 0x3e8000, 4);
+        int fd = FX_Div(FX32_ONE, FX32_CONST(3));
+        ApproachAsymptoticMinStep(&mPos.x, mHoldTarget.x, fd, FX32_CONST(1000), 4);
+        ApproachAsymptoticMinStep(&mPos.y, mHoldTarget.y, fd, FX32_CONST(1000), 4);
+        ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, FX32_CONST(1000), 4);
     }
 
     ApproachAngle(&mEasedAngleX, mGoalAngleX, 8, 0x4000, 0x100);
@@ -678,9 +684,9 @@ void daYegg_c::ExecuteFollowPlayer() {
         int speed = idx << 8;
         if (mPlayer->mIsAirborne != 0) speed = 0;
         if (v98 != 0) {
-            mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, 0, speed, 0);
+            mAnmModel.SetAnim((BCA_File *)gYEggRunAnimationFile.filePtr, ANIM_LOOP, speed, 0);
         } else {
-            mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, 0, speed, 0);
+            mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, speed, 0);
         }
     }
 
@@ -698,7 +704,7 @@ void daYegg_c::ExecuteFollowPlayer() {
         }
         a4 = mSpeed.x;
         {
-            int fd1 = FX_Div(a4, 0x20000);
+            int fd1 = FX_Div(a4, FX32_CONST(32));
             int r1 = FX_MUL(fd1, 0xe39);
             short a4ang = (-r1);
             ac = mSpeed.z;
@@ -708,7 +714,7 @@ void daYegg_c::ExecuteFollowPlayer() {
             }
             ac = mSpeed.z;
             {
-                int fd2 = FX_Div(ac, 0x20000);
+                int fd2 = FX_Div(ac, FX32_CONST(32));
                 int r2 = FX_MUL(fd2, 0xe39);
                 mAngle.x = a4ang;
                 mAngle.z = r2;
@@ -722,7 +728,7 @@ void daYegg_c::ExecuteFollowPlayer() {
     {
         int dist = Vec3_Dist(&mPos, &com->mPos);
         if (mPlayer->mIsNoControl != 0) return;
-        if (dist >= 0x190000) return;
+        if (dist >= FX32_CONST(400)) return;
         dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
     }
 }
@@ -792,7 +798,7 @@ int daYegg_c::IsStalled() {
     mLastPos.x = mPos.x;
     mLastPos.y = mPos.y;
     mLastPos.z = mPos.z;
-    if (d < 0x32000) {
+    if (d < FX32_CONST(50)) {
         if (DecIfAbove0_Byte(&mStallTimer) == 0)
             return 1;
     } else {
@@ -856,7 +862,7 @@ void daYegg_c::UpdateShadow() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y += 0x28000;
+    v.y += FX32_CONST(40);
     dBgCh_Gnd rg;
     rg.SetObjAndPos(v, 0);
     r4 = v.y;
@@ -864,7 +870,7 @@ void daYegg_c::UpdateShadow() {
         r4 = rg.clsnY;
     r5 = mPos.y - r4;
     if (r5 <= 0x1000) r5 = 0x1000;
-    r4 = 0x50000 - FX_MUL(r5, 0x180);
+    r4 = FX32_CONST(80) - FX_MUL(r5, 0x180);
     if (r4 < 0xa000) r4 = 0xa000;
     Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
     mShadowMtx.t.x = mPos.x >> 3;
@@ -1080,7 +1086,7 @@ int daYegg_c::HandleCylinderHit() {
                         pos.x = mPos.x;
                         pos.y = mPos.y;
                         pos.z = mPos.z;
-                        actor->Hurt(pos, 1, 0xc000, 1, 0, 1);
+                        actor->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                     }
                 }
             }
@@ -1170,7 +1176,7 @@ int daYegg_c::Behavior()
                also changes the size, so the ROM's own source had it. */
             s16 *ang;
             vin.z = 0;
-            vin.z = -0x68000;
+            vin.z = -FX32_CONST(104);
             vin.x = 0;
             vin.y = 0;
             vmid.x = 0;
@@ -1243,31 +1249,31 @@ int daYegg_c::InitResources()
             return 0;
     }
 
-    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gYEggWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
     mAreaId = -1;
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     mState = param1 & 3;
 
     switch (mState) {
     case 0:
     case 1:
-        mScale.x = 0x1000;
-        mScale.y = 0x1000;
-        mScale.z = 0x1000;
-        mdCcAc_c.Init(this, 0x46000, 0x8c000, 0x200002, 0xa08000);
-        mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
+        mScale.x = FX32_ONE;
+        mScale.y = FX32_ONE;
+        mScale.z = FX32_ONE;
+        mdCcAc_c.Init(this, FX32_CONST(70), FX32_CONST(140), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
+        mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
         break;
     case 2:
-        mScale.x = 0x2000;
-        mScale.y = 0x2000;
-        mScale.z = 0x2000;
-        mdCcAc_c.Init(this, 0x78000, 0xa0000, 0x200002, 0xa08000);
-        mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
+        mScale.x = FX32_CONST(2);
+        mScale.y = FX32_CONST(2);
+        mScale.z = FX32_CONST(2);
+        mdCcAc_c.Init(this, FX32_CONST(120), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
+        mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
         break;
     default:
         break;

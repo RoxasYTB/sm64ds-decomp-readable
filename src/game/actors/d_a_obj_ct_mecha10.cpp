@@ -39,7 +39,7 @@
 // dBgW::SetBeforeClsnCallback are the out-of-line stores into the collider's
 // edgeToleranceShift and beforeClsnCallback; d_bg_w.cpp defines them.
 // Both sTTC2DRotatorSpeeds stores stay (one local
-// shrinks InitResources). unk_326 is written with no reader in this TU.
+// shrinks InitResources). mUnusedAngleYStep is written with no reader in this TU.
 // DecIfAbove0_Short, RandomIntInternal, the data_ov035_* files/tables/CLPS
 // block, gLevelEntryBand, gActorRng keep linker names. The three
 // g_profile_* descriptors live outside this TU. daObjCtMecha10_c_classInit_CT_MECHA12L is the
@@ -109,7 +109,7 @@ int daObjCtMecha10_c::InitResources() {
         mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj10ModelFile), 1, -1);
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, 0x1000,
+        mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, FX32_ONE,
                               mAngle.y, sObjCtMecha10Clps);
         mMeshCollider.SetEdgeToleranceShift(0);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
@@ -125,7 +125,7 @@ int daObjCtMecha10_c::InitResources() {
 
     mStepTimer = sCtMecha10StepTimers[mRotationState][gLevelEntryBand];
     mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
-    unk_326 = sTTC2DRotatorSpeeds[mRotationState];
+    mUnusedAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
     return 1;
 }
 

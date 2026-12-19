@@ -36,6 +36,9 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Actor ids, from symbols/actor_debug_names.tsv. */
+#define ACTOR_PLAYER 191
+
 /* local extern: no shared header declares these. */
 
 void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
@@ -75,7 +78,7 @@ extern SharkStateTable sSharkStates;
 daShark_c::~daShark_c() {}
 
 static inline int IsPlayerActor(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == ACTOR_PLAYER;
 }
 
 /* Step the hurt cylinder through its three offsets, then hurt the player
@@ -90,9 +93,9 @@ void daShark_c::CheckPlayerHit() {
     offset.y = 0;
     offset.z = 0;
     if (mSwingPhase == 1)
-        offset.z = 0x8c000;
+        offset.z = FX32_CONST(140);
     else if (mSwingPhase == 2)
-        offset.z = -0x8c000;
+        offset.z = -FX32_CONST(140);
     Matrix4x3_FromRotationY(&gScratchMtx, 0);
     MTX_MultVec43(&offset, &gScratchMtx, &mClsnOffset);
     mdCcAcPos_c.SetPosRelativeToActor(mClsnOffset);
@@ -109,7 +112,7 @@ void daShark_c::CheckPlayerHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    ((daPly_c *)hit)->Hurt(pos, 3, 0xc000, 1, 0, 1);
+    ((daPly_c *)hit)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Swim per-frame: the swim sound at the clip's first frame, the clip, then
@@ -117,7 +120,7 @@ void daShark_c::CheckPlayerHit() {
 int daShark_c::StateSwim(daShark_c *self) {
     if ((u16)(self->mAnmModel.currFrame >> 12) == 0)
         PlayBank3SoundAtPosition(NCS_SE_SCT_FISH, &self->mCamSpacePos);
-    self->mAnmModel.speed = 0x1000;
+    self->mAnmModel.speed = FX32_ONE;
     self->mAnmModel.Advance();
     self->CheckPlayerHit();
     return 1;
@@ -125,7 +128,7 @@ int daShark_c::StateSwim(daShark_c *self) {
 
 /* Swim enter: start the swim clip. */
 int daShark_c::InitStateSwim(daShark_c *self) {
-    self->mAnmModel.SetAnim((BCA_File *)gHojiroSwimAnimationFile.filePtr, 0, 0x1000, 0);
+    self->mAnmModel.SetAnim((BCA_File *)gHojiroSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -183,7 +186,7 @@ int daShark_c::Behavior() {
         path.GetNode(node, mPathNodeIdx);
         Vec3_Sub(&difference, &mPos, &node);
         distance = VEC_Mag(&difference);
-        if (distance == 0 || distance <= 0x258000) {
+        if (distance == 0 || distance <= FX32_CONST(600)) {
             mPathNodeIdx++;
             if (mPathNodeIdx >= mPathNodeCount)
                 mPathNodeIdx = 0;
@@ -194,7 +197,7 @@ int daShark_c::Behavior() {
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
         velocity.y = velocity.x = velocity.z = 0;
-        velocity.z = 0x14000;
+        velocity.z = FX32_CONST(20);
         Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
         Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
         MTX_MultVec43(&velocity, &gScratchMtx, &mSpeed);
@@ -234,11 +237,11 @@ int daShark_c::InitResources() {
         path.FromID(mPathID);
         mPathNodeCount = path.NumNodes();
     }
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mdCcAcPos_c.Init(this, mClsnOffset, 0x42000, 0x6e000, 0x200004, 0);
+    mdCcAcPos_c.Init(this, mClsnOffset, FX32_CONST(66), FX32_CONST(110), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     {
         PathPtr path;
         path.FromID(mPathID);

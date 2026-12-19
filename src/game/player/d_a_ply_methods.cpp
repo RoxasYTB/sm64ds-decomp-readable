@@ -90,6 +90,12 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 
+/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
+#define MFLAG_FAR_AWAY 0x10
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
+
+
 /* mwccarm rejects a block-scope extern "C" (declarator expected). These six
  * stay at file scope so the calls emit the plain ROM names. The macro is
  * what the compiler sees as extern "C"; writing that keyword here would
@@ -775,7 +781,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & 0x20000) != 0;
+    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
 /* 20.12 offset added before the camera update: (0, -205.0, 410.0). The SDK's
@@ -817,6 +823,56 @@ extern "C" void Link_SetPlayerInputYaw(int idx, unsigned short val);
 extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 #include "Sublevel.h"
+
+/* daPly_c::mStateStep in St_Squish (CrushFromAbove starts at SQUISH_STEP_CRUSHED). */
+#define SQUISH_STEP_PRESSING 0
+#define SQUISH_STEP_RECOVER 1
+#define SQUISH_STEP_FLAT 2
+#define SQUISH_STEP_HURT 3
+#define SQUISH_STEP_CRUSHED 4
+
+/* daPly_c::mStateStep in St_Cannon. */
+#define CANNON_STEP_ENTER 0
+#define CANNON_STEP_AIM 1
+#define CANNON_STEP_SHOT 2
+#define CANNON_STEP_TO_FLY 3
+
+/* daPly_c::mJumpComboStage, the jump of the single/double/triple chain. */
+#define JUMP_COMBO_SINGLE 0
+#define JUMP_COMBO_DOUBLE 1
+#define JUMP_COMBO_TRIPLE 2
+
+/* Die kinds, kept in daPly_c::mStateStep during St_DeadPit (see Die). */
+#define PLAYER_DEATH_FELL_OUT 1
+#define PLAYER_DEATH_KNOCKED_DOWN 2
+#define PLAYER_DEATH_QUICKSAND 3
+#define PLAYER_DEATH_ELECTROCUTED 4
+#define PLAYER_DEATH_TOXIC_GAS 5
+#define PLAYER_DEATH_EATEN 6
+#define PLAYER_DEATH_OUT_OF_AIR 7
+#define PLAYER_DEATH_DROWNED 8
+#define PLAYER_DEATH_WHIRLPOOL 9
+
+/* daPly_c::mPunchKickStep, the index into sPunchKickAnims. */
+#define PUNCH_KICK_STEP_PUNCH 0
+#define PUNCH_KICK_STEP_KICK 2
+
+/* daPly_c::mHeadRotMode, how UpdateBoneRotations applies mHeadRot. */
+#define HEAD_ROT_OFF 0
+#define HEAD_ROT_ADD 1
+#define HEAD_ROT_SET 2
+#define HEAD_ROT_SET_SWIZZLED 3
+#define HEAD_ROT_EASE_BACK 4
+
+/* daPly_c::mRootMotionMode: an odd value latches the bone translation, the even one after it applies it. */
+#define ROOT_MOTION_OFF 0
+#define ROOT_MOTION_HORZ_LATCH 1
+#define ROOT_MOTION_WITH_Y_LATCH 3
+
+/* daPly_c::mStatePhase values, named after the function each one runs. */
+#define PHASE_JUMBO_STAR_CUTSCENE_FALLING 0
+#define PHASE_JUMBO_STAR_CUTSCENE_FLYING 2
+
 extern "C" int GiveHealth(int, int);
 extern "C" void GiveLives(int);
 extern "C" {
@@ -1186,7 +1242,7 @@ int daPly_c::Despawn(unsigned char *params, int beginFrame, int endFrame) {
 /* Kuppa-script command 12 (RunCommand table): sets mHorzSpeed to
  * ScaleByCharFactor(0xa000), the per-frame step WalkToPos (command 1) advances by. */
 int daPly_c::SetWalkSpeed(unsigned char *params, int beginFrame, int endFrame) {
-    mHorzSpeed = ScaleByCharFactor(0xa000);
+    mHorzSpeed = ScaleByCharFactor(FX32_CONST(10));
     return 1;
 }
 
@@ -1199,7 +1255,7 @@ int daPly_c::TurnToAngle(unsigned char *params, int beginFrame, int endFrame) {
         this->mStateWork = (u8)dt;
         this->mAnimScriptId = 0;
         this->mAnimScriptStep = 0;
-        this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
 
     cur = this->mAngleYSpeed;
@@ -1448,7 +1504,7 @@ void daPly_c::UpdateAnimScript() {
     base = sAnimScripts[this->mAnimScriptId - 1];
     cur = base[this->mAnimScriptStep];
 
-    this->SetAnim(cur.w[0], cur.w[1], 0x1000, 0);
+    this->SetAnim(cur.w[0], cur.w[1], FX32_ONE, 0);
 
     if (cur.w[0] == PLAYER_ANIM_ED_CAP_OFF) {
         id = this->GetBodyModelID(this->param1 & 0xff, 0);
@@ -1465,7 +1521,7 @@ void daPly_c::UpdateAnimScript() {
             id = this->GetBodyModelID(this->param1 & 0xff, 0);
             anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
             if (anim->WillHitFrame(0x45)) {
-                Vector3 ptclPos(this->mPos.x, this->mPos.y + 0x50000, this->mPos.z);
+                Vector3 ptclPos(this->mPos.x, this->mPos.y + FX32_CONST(80), this->mPos.z);
                 Particle::System::NewSimple(0x37, ptclPos.x, ptclPos.y, ptclPos.z);
 
                 Sound::PlayCharVoice(this->mCharacter, NCS_SE_VO_KP_THROW_1, this->mCamSpacePos);
@@ -1485,7 +1541,7 @@ void daPly_c::UpdateAnimScript() {
         }
         if (cur.w[0] == PLAYER_ANIM_ED_PUTUP_WAIT) {
         particle:
-            Vector3 ptclPos(this->mPos.x, this->mPos.y + 0x4b000, this->mPos.z);
+            Vector3 ptclPos(this->mPos.x, this->mPos.y + FX32_CONST(75), this->mPos.z);
             this->mParticle1 = Particle::System::New(this->mParticle1, 0x36, ptclPos.x, ptclPos.y,
                                                      ptclPos.z, 0, 0);
         }
@@ -1531,7 +1587,7 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
         }
         break;
     case 15:
-        this->mRootMotionMode = 0;
+        this->mRootMotionMode = ROOT_MOTION_OFF;
         break;
     default:
         break;
@@ -1553,7 +1609,7 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
         }
         break;
     case 14:
-        this->mRootMotionMode = 1;
+        this->mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
         break;
     case 2:
         Sound::PlayBank0(NCS_SE_PT_OP_LETSGO_M, mCamSpacePos);
@@ -1596,20 +1652,20 @@ int daPly_c::KnockAway(unsigned char *params, int beginFrame, int endFrame) {
     this->mAngle.y = ReadUnalignedShort(params);
     off1.x = 0;
     off1.y = 0;
-    off1.z = 0x50000;
+    off1.z = FX32_CONST(80);
     Vec3_RotateYAndTranslate(&out1, &mPos, this->mAngle.y, &off1);
     this->mIsAirborne = 1;
     this->mLandSoundPlayed = 0;
     v.x = out1.x;
     v.y = out1.y;
     v.z = out1.z;
-    this->Hurt(v, 0, 0xc000, 1, 0, 1);
-    this->mSpeed.y = 0x20000;
-    this->mHorzSpeed = 0xc000;
+    this->Hurt(v, 0, FX32_CONST(12), 1, 0, 1);
+    this->mSpeed.y = FX32_CONST(32);
+    this->mHorzSpeed = FX32_CONST(12);
     if (param1 == PLAYER_CHAR_LUIGI) {
         off2.x = 0;
-        off2.y = 0x64000;
-        off2.z = 0x32000;
+        off2.y = FX32_CONST(100);
+        off2.z = FX32_CONST(50);
         Vec3_RotateYAndTranslate(&out2, &mPos, this->mAngle.y, &off2);
         Particle::System::NewSimple(kPtclKnockAwayA, out2.x, out2.y, out2.z);
         Particle::System::NewSimple(kPtclKnockAwayB, out2.x, out2.y, out2.z);
@@ -1626,7 +1682,7 @@ int daPly_c::GiveWingsCommand(unsigned char *params, int beginFrame, int endFram
         if (this->mPowerupTimer == 0)
             this->mPowerupTimer = 408;
     }
-    this->mSpeed.y = -0x20000;
+    this->mSpeed.y = -FX32_CONST(32);
     this->mPeakY = this->mPos.y;
     return 1;
 }
@@ -1893,7 +1949,7 @@ void daPly_c::IncMegaKillCount() {
     y = mPos.y;
     v.y = y;
     v.z = mPos.z;
-    v.y = y + 0x190000;
+    v.y = y + FX32_CONST(400);
     logo = (daObj1UpLogo_c *)Spawn(daPly_ACTOR_OBJ_1UPLOGO, mMegaKillCount, v, 0, mAreaId, -1);
     if (logo == 0) {
         return;
@@ -2068,7 +2124,7 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
                                   (char *)gPlayerAnimFiles[mCharFileBase + chr]->filePtr, 0);
     m1 = this->GetBodyModelID(chr, 0);
     mModels.mBodyModels[m1]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[chr + 0xc4]->filePtr, 0,
-                                           0x1000, 0);
+                                           FX32_ONE, 0);
 }
 
 void daPly_c::TurnOffToonShading(unsigned int j) {
@@ -2211,7 +2267,7 @@ void daPly_c::UpdateCharacterChange() {
             }
             mm = this->param1;
             mModels.mBodyModels[this->GetBodyModelID((u8)mm, 0)]->SetOtherAnim(
-                (BCA_File *)gPlayerAnimFilesPart2[mm]->filePtr, 0, 0x1000, 0);
+                (BCA_File *)gPlayerAnimFilesPart2[mm]->filePtr, 0, FX32_ONE, 0);
             gPlayerAnimFiles[mCharFileBase + mPrevCharacter]->Release();
             mLoadedResourceFlags &= ~0x40;
             ReleaseHeldAndMouthObjs(0);
@@ -2466,7 +2522,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
     if ((texIdx >> 2) == 1)
         texFlags = PLAYER_ANIM_FLAG_ONCE;
     mModels.mTexSeqBody[character].SetFile(*(BTP_File *)gPlayerTexSeqFiles[texIdx]->filePtr,
-                                           texFlags, 0x1000, 0);
+                                           texFlags, FX32_ONE, 0);
 
     mCharFileBase = fileBase;
 }
@@ -2506,7 +2562,7 @@ void daPly_c::UpdateYoshiTrail() {
         if (vel != 0)
             flags = (flags | 0x40) & 0xff;
         dst[0] = v.x;
-        dst[1] = v.y + 0xc000;
+        dst[1] = v.y + FX32_CONST(12);
         dst[2] = v.z;
         *mTrailFlags = (unsigned char)flags;
     }
@@ -2602,7 +2658,7 @@ int daPly_c::LoopEndlessStairs() {
             int py = this->mPos.y;
             int pz = this->mPos.z;
             pos.x = this->mPos.x;
-            pos.y = py + 0xa0000;
+            pos.y = py + FX32_CONST(160);
             pos.z = pz;
         }
         rg.SetObjAndPos(pos, this);
@@ -2676,12 +2732,12 @@ void daPly_c::SpawnMegaFootstep() {
 
     id = this->GetBodyModelID(param1 & 0xff, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x1c)) {
-        src.x = 0x40000;
+        src.x = FX32_CONST(64);
     } else {
-        src.x = -0x40000;
+        src.x = -FX32_CONST(64);
     }
-    src.y = 0x1b000;
-    src.z = 0x40000;
+    src.y = FX32_CONST(27);
+    src.z = FX32_CONST(64);
 
     Vec3_RotateYAndTranslate(&out, &mPos, this->mAngle.y, &src);
 
@@ -2767,10 +2823,10 @@ void daPly_c::SpawnMegaLandingPuff() {
     v.y = this->mPos.y;
     v.z = this->mPos.z;
     if (mIsInShallowWater != 0) {
-        v.y += 0x19000;
+        v.y += FX32_CONST(25);
         Particle::System::NewSimple(kPtclMegaGroundPuffWater, v.x, v.y, v.z);
     } else {
-        v.y += 0x23000;
+        v.y += FX32_CONST(35);
         Particle::System::NewSimple(kPtclMegaGroundPuff, v.x, v.y, v.z);
     }
 }
@@ -2783,7 +2839,7 @@ void daPly_c::SpawnMegaLandingPuff() {
  * flow particle (SpawnCurrentFlowParticle), keeps the surface loop sound alive, and
  * unless the player is metal, uncontrolled or in a blocked state, pushes the
  * player along the path: grounded states get a position nudge scaled by
- * sCurrentFlowScales[def->unk_004], airborne states get their horizontal
+ * sCurrentFlowScales[def->param], airborne states get their horizontal
  * velocity bent toward the path direction. Returns 1 when the push applied.
  * Called from UpdatePosWithSurfaceForces. */
 int daPly_c::ApplyCurrentFlow() {
@@ -2891,19 +2947,19 @@ int daPly_c::UpdateQuicksand() {
     switch (state) {
     case 6:
         mSinkDepth += inc;
-        if (mSinkDepth >= 0xa000) mSinkDepth = 0xa000;
+        if (mSinkDepth >= FX32_CONST(10)) mSinkDepth = FX32_CONST(10);
         break;
     case 7:
         mSinkDepth += inc;
-        if (mSinkDepth >= 0x3c000) mSinkDepth = 0x3c000;
+        if (mSinkDepth >= FX32_CONST(60)) mSinkDepth = FX32_CONST(60);
         break;
     case 8:
         mSinkDepth += inc;
-        if (mSinkDepth < 0xa0000)
+        if (mSinkDepth < FX32_CONST(160))
             break;
         /* fallthrough */
     case 9:
-        Die(3);
+        Die(PLAYER_DEATH_QUICKSAND);
         return 1;
     default:
         mSinkDepth = 0;
@@ -2978,7 +3034,7 @@ extern daPly_c::State St_Crawl;
 int daPly_c::GetFloorClass() {
 
     int r4 = this->mFloorClass;
-    if (this->IsState(St_Crawl) && this->mFloorNormal.y > 0x800) {
+    if (this->IsState(St_Crawl) && this->mFloorNormal.y > FX32_CONST(0.5)) {
         if (r4 == 0)
             r4 = 2;
     }
@@ -3004,7 +3060,7 @@ void daPly_c::BeginSliding(u32 arg) {
         this->ChangeState(St_ButtSlide);
     } else {
         this->ChangeState(St_StomachSlide);
-        this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
 }
 
@@ -3073,7 +3129,7 @@ int daPly_c::ApplySlopeAccel() {
         break;
     }
 
-    speed = this->mHorzSpeed - 0x13000;
+    speed = this->mHorzSpeed - FX32_CONST(19);
     if (speed < 0x1000)
         speed = 0x1000;
     if (speed >= 0x1800)
@@ -3188,7 +3244,7 @@ int daPly_c::UpdateSliding(int arg) {
         slide.z = FX_MUL(slide.z, len);
     }
 
-    if ((this->mClsnFlags & 2) != 0 && (u16)(this->mStateFlags & 1) == 0 && this->mHorzSpeed <= 0x10000) {
+    if ((this->mClsnFlags & 2) != 0 && (u16)(this->mStateFlags & 1) == 0 && this->mHorzSpeed <= FX32_CONST(16)) {
         int r6b = cstd::atan2(slide.x, slide.z);
         dBgCh_Lin ray;
         {
@@ -3206,7 +3262,7 @@ int daPly_c::UpdateSliding(int arg) {
             rayStart.z = t.z;
             tx = FX_SinCosTable_[j] * 0x46 + this->mPos.x;
             tz = FX_SinCosTable_[j + 1] * 0x46 + this->mPos.z;
-            ty = this->mPos.y + 0x32000;
+            ty = this->mPos.y + FX32_CONST(50);
             rayEnd.x = tx;
             rayEnd.y = ty;
             rayEnd.z = tz;
@@ -3228,8 +3284,8 @@ int daPly_c::UpdateSliding(int arg) {
         ang = cstd::atan2(fx, fz);
     }
     this->mHorzSpeed = Vec3_HorzLen(&vel);
-    if (this->mHorzSpeed > 0x64000)
-        this->mHorzSpeed = 0x64000;
+    if (this->mHorzSpeed > FX32_CONST(100))
+        this->mHorzSpeed = FX32_CONST(100);
     this->mPrevAngle.y = (s16)(ang + this->mAngleYSpeed);
     {
         s16 cur = this->mPrevAngle.y;
@@ -3261,7 +3317,7 @@ int daPly_c::FloorIsSlippery() {
     floorDist = mGroundY - this->mPos.y;
     if (floorDist < 0)
         floorDist = -floorDist;
-    if (floorDist >= 0x50000)
+    if (floorDist >= FX32_CONST(80))
         return 0;
     switch (GetFloorClass()) {
     case 4: t = 0xfc1; break;
@@ -3289,7 +3345,7 @@ int daPly_c::CheckWaterEntry(int y) {
     if (y == (int)0x80000000) return 0;
 
     if (this->mIsUnderwater != 0) flag = 1;
-    if (y >= this->mPos.y + 0xa000) {
+    if (y >= this->mPos.y + FX32_CONST(10)) {
         this->mIsInShallowWater = 1;
     }
 
@@ -3304,12 +3360,12 @@ int daPly_c::CheckWaterEntry(int y) {
         }
     }
 
-    if (((y - 0x64000) >> 12) < (this->mPos.y >> 12))
+    if (((y - FX32_CONST(100)) >> 12) < (this->mPos.y >> 12))
         return 0;
     if (this->mSpeed.y > 0)
         return 0;
 
-    if (this->mIsBalloon != 0 || (this->IsState(St_Cannon) && this->mStateStep < 2) || this->mIsUnderwater != 0 || this->IsState(St_MetalWaterGround) || this->IsState(St_MetalWaterWater) || this->IsState(St_Teleport)) {
+    if (this->mIsBalloon != 0 || (this->IsState(St_Cannon) && this->mStateStep < CANNON_STEP_SHOT) || this->mIsUnderwater != 0 || this->IsState(St_MetalWaterGround) || this->IsState(St_MetalWaterWater) || this->IsState(St_Teleport)) {
         return 0;
     }
 
@@ -3378,15 +3434,15 @@ int daPly_c::CheckGroundEvents() {
             }
         }
         {
-            Vector3 pos(mPos.x, mPos.y + 0x82000, mPos.z);
+            Vector3 pos(mPos.x, mPos.y + FX32_CONST(130), mPos.z);
             Spawn(daPly_ACTOR_STAR, 0x42, pos, 0, this->mAreaId, -1);
         }
         break;
     }
 
     if (gCurrentSublevel == SUBLEVEL_KOOPA2_BOSS) {
-        if ((this->mPos.y) < (-0x3e8000)) {
-            this->mPos.y = -0x3e8000;
+        if ((this->mPos.y) < (-FX32_CONST(1000))) {
+            this->mPos.y = -FX32_CONST(1000);
             if ((r = this->TryEnterBurnLavaState()) != 0) {
                 return r;
             }
@@ -3445,7 +3501,7 @@ void daPly_c::UpdateGroundSubSound() {
     }
     if (mGroundSubSoundActive == 0)
         return;
-    if (Sound::PlaySub(0x35, a1, a2, fx, 0) == 0)
+    if (Sound::PlaySub(NCS_BGM_MERRY, a1, a2, fx, 0) == 0)
         return;
     if (mGroundSoundType == 0xa) return;
     if (mGroundSoundType != 0xb)
@@ -3459,7 +3515,7 @@ void daPly_c::UpdateToxicDamage() {
     if (mIsMetal != 0) return;
     {
         int lim = mToxicSurfaceY;
-        if (lim != (int)0x80000000 && this->mPos.y < lim - 0x64000) {
+        if (lim != (int)0x80000000 && this->mPos.y < lim - FX32_CONST(100)) {
             if (!IsVulnerable())
                 return;
             if (mIsAirborne != 0)
@@ -3481,7 +3537,7 @@ void daPly_c::UpdateToxicDamage() {
             }
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_S, mCamSpacePos);
             if (TakeDamage(0x100, 0) != 0 && this->GetHealth() == 0)
-                Die(5);
+                Die(PLAYER_DEATH_TOXIC_GAS);
             mDamageTickTimer = 64;
             return;
         }
@@ -3504,7 +3560,7 @@ void daPly_c::ProbeSurfaces() {
     mGroundY = mProbedGroundY;
     mWaterSurfaceY = 0x80000000;
     {
-        int t = mPos.y + 0xa0000;
+        int t = mPos.y + FX32_CONST(160);
         if (t >= mToxicSurfaceY)
             mToxicSurfaceY = 0x80000000;
     }
@@ -3513,7 +3569,7 @@ void daPly_c::ProbeSurfaces() {
     mFloorClass = 0;
     {
         int z = mPos.z;
-        int y = mPos.y + 0xa0000;
+        int y = mPos.y + FX32_CONST(160);
         int x = mPos.x;
         pos.x = x;
         pos.y = y;
@@ -3530,7 +3586,7 @@ void daPly_c::ProbeSurfaces() {
         mProbedSurfaceType = mSurfaceType;
     }
 
-    pos.y = mPos.y + 0x12c000;
+    pos.y = mPos.y + FX32_CONST(300);
     rg.StartDetectingWater();
     rg.StartDetectingToxic();
     rg.StopDetectingOrdinary();
@@ -3586,7 +3642,7 @@ int daPly_c::GetSlopeAngle(int angle) {
     dBgCh_Gnd rg;
     {
         int z = mPos.z + oy;
-        int y = mPos.y + 0x64000;
+        int y = mPos.y + FX32_CONST(100);
         int x = mPos.x + ox;
         v1.x = x;
         v1.y = y;
@@ -3597,7 +3653,7 @@ int daPly_c::GetSlopeAngle(int angle) {
     {
         int z = mPos.z - oy;
         int x = mPos.x - ox;
-        int y = mPos.y + 0x64000;
+        int y = mPos.y + FX32_CONST(100);
         v2.x = x;
         v2.y = y;
         v2.z = z;
@@ -3632,7 +3688,7 @@ void daPly_c::TiltToFloor(int p1) {
     }
     if (p1 == 0) return;
     {
-        int r0v = ScaleByCharFactor(0x28000);
+        int r0v = ScaleByCharFactor(FX32_CONST(40));
         int divr = (mHorzSpeed << 12) / r0v;
         mAngle.x = (short)FX_MUL(mAngle.x, divr);
         mAngle.z = (short)FX_MUL(mAngle.z, divr);
@@ -3722,7 +3778,7 @@ int daPly_c::TryEnterWallSlide(int arg) {
     if (this->IsState(St_WaterJump) || mIsTakingDamage || this->mIsNoControl)
         return 0;
 
-    if (this->mHorzSpeed < 0x3000)
+    if (this->mHorzSpeed < FX32_CONST(3))
         return 0;
 
     if (this->mSpeed.y > 0)
@@ -3739,7 +3795,7 @@ int daPly_c::TryEnterWallSlide(int arg) {
             this->ChangeState(St_WallSlide);
     } else {
         if (this->IsWallAhead(0x64, 0x96)) {
-            this->mHorzSpeed = -0x12000;
+            this->mHorzSpeed = -FX32_CONST(18);
             this->ChangeState(St_Fall);
         } else {
             this->mHorzSpeed = 0;
@@ -3754,8 +3810,8 @@ extern "C" {
 int Player_ReflectOffWall(daPly_c *p, int x) {
     p->mPrevAngle.y = (short)((x << 1) - p->mPrevAngle.y + 0x8000);
     p->mHorzSpeed = FX_MUL(p->mHorzSpeed, 0xe00);
-    if (p->mHorzSpeed < 0x4000)
-        p->mHorzSpeed = 0x4000;
+    if (p->mHorzSpeed < FX32_CONST(4))
+        p->mHorzSpeed = FX32_CONST(4);
     return 1;
 }
 }
@@ -3778,14 +3834,14 @@ void daPly_c::StartWallBonk(int dmg) {
     }
     mAngle.y = (short)(dmg * 2 - mAngle.y);
     mPrevAngle.y = (short)(mAngle.y + 0x8000);
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mStateStep |= 0x20;
     mHurtDamage = 0;
     this->ChangeState(St_Hurt);
 
     offset.x = 0;
-    offset.y = 0x32000;
-    offset.z = 0x28000;
+    offset.y = FX32_CONST(50);
+    offset.z = FX32_CONST(40);
     Vec3_RotateYAndTranslate(&out, &mPos, (short)(dmg + 0x8000), &offset);
 
     {
@@ -3812,7 +3868,7 @@ int daPly_c::TryWallBonk(int arg) {
     if (this->IsState(St_Dive) || this->IsState(St_StomachSlide) ||
         this->IsState(St_ButtSlide) || this->IsState(St_LongJump) ||
         this->IsBeingShotOutOfCannon() || this->IsState(St_Fly)) {
-        if (this->mHorzSpeed <= 0x10000)
+        if (this->mHorzSpeed <= FX32_CONST(16))
             return 0;
 
         if (this->IsBeingShotOutOfCannon())
@@ -3984,7 +4040,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
     if (mIsMega)
         ((BgChEvt *)&mMeshClsn)->NotifyHitByMegaChar(this);
 
-    if (mSpeed.y > 0x1e000)
+    if (mSpeed.y > FX32_CONST(30))
         mMeshClsn.ClearGroundFlag();
 
     if (mMeshClsn.IsOnGround())
@@ -4026,7 +4082,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
         mIsAirborne = 1;
         mLandSoundPlayed = 0;
         if (dBgCh_Actr_IsOnCeiling(&mMeshClsn) && mSpeed.y > 0)
-            mSpeed.y = -0x1000;
+            mSpeed.y = -FX32_ONE;
         CheckCeilingHit();
     }
 
@@ -4063,7 +4119,7 @@ void daPly_c::ArmQuicksandRunTimer() {
     if (this->mIsMega != 0) return;
     unsigned char flags = mQuicksandRunFlags;
     if ((flags & 1) && !(flags & 0x80)) {
-        if (this->mHorzSpeed >= ScaleByCharFactor(0x28000)) {
+        if (this->mHorzSpeed >= ScaleByCharFactor(FX32_CONST(40))) {
             if (this->IsState(St_Walk)) {
                 mQuicksandRunTimer = 30;
             } else if (this->IsState(St_Fall) && this->mSpeed.y < 0 &&
@@ -4103,7 +4159,7 @@ void daPly_c::ArmWaterRunTimer() {
         if (!SurfaceInfo_TestFlag0x20((int *)&mMeshClsn.GetFloorResult()->surface.clps))
             return;
 
-        limit = ScaleByCharFactor(0x20000);
+        limit = ScaleByCharFactor(FX32_CONST(32));
         if (mHorzSpeed >= limit)
             mWaterRunTimer = 60;
         else
@@ -4129,7 +4185,7 @@ void daPly_c::ArmWaterRunTimer() {
             return;
         }
 
-        int limit2 = ScaleByCharFactor(0x28000);
+        int limit2 = ScaleByCharFactor(FX32_CONST(40));
 
         if (mHorzSpeed < limit2) {
             if (mWaterRunTimer >= 30)
@@ -4140,14 +4196,14 @@ void daPly_c::ArmWaterRunTimer() {
         {
             int t = mFloorNormal.z;
             mFloorNormal.x = t;
-            mFloorNormal.y = 0x1000;
+            mFloorNormal.y = FX32_ONE;
         }
 
         {
             int yy = mPos.y;
             int zz = mPos.z;
             int xx = mPos.x;
-            int yy2 = yy + 0x64000;
+            int yy2 = yy + FX32_CONST(100);
             v.x = xx;
             v.y = yy2;
             v.z = zz;
@@ -4409,20 +4465,20 @@ void daPly_c::JumboStarCutsceneFlying() {
 
     startOffset.x = 0;
     startOffset.y = 0;
-    startOffset.z = 0x60000;
+    startOffset.z = FX32_CONST(96);
     particleOffset.x = 0;
     particleOffset.y = 0;
-    particleOffset.z = 0x60000;
+    particleOffset.z = FX32_CONST(96);
     SpawnJumboStarFlyParticles(&particleOffset);
     splinePos.x = 0;
     splinePos.y = 0;
     splinePos.z = 0;
     switch (mStateWork) {
     case 0:
-        this->SetAnim(PLAYER_ANIM_ED_FLY, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-        mRootMotionMode = 0;
+        this->SetAnim(PLAYER_ANIM_ED_FLY, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+        mRootMotionMode = ROOT_MOTION_OFF;
         AnimSplineInit();
-        mModelOffsetY = -0x20000;
+        mModelOffsetY = -FX32_CONST(32);
         p = &this->mStateWork;
         *p = *p + 1;
         /* fallthrough */
@@ -4490,7 +4546,7 @@ int daPly_c::JumboStarCutsceneTakingOff() {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JUMP_B0, mCamSpacePos);
             break;
         }
-        mAttachOffsetY -= 0x21000;
+        mAttachOffsetY -= FX32_CONST(33);
         if (this->FinishedAnim()) {
             AdvanceCutsceneStep();
             return 1;
@@ -4512,22 +4568,22 @@ void daPly_c::JumboStarCutsceneFalling() {
     this->mPos.z = 0;
     this->mPos.x = this->mPos.z;
     this->mHorzSpeed = 0;
-    this->mVertAccel = -0x2000;
+    this->mVertAccel = -FX32_CONST(2);
     if (mIsAirborne == 0){
-        this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         this->mStateWork += 1;
     }
   } else {
     if (this->FinishedAnim()){
         KuppaScript::StartEndingCutscene();
         AdvanceCutsceneStep();
-        this->SetAnim(PLAYER_ANIM_ED_FLY_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-        mRootMotionMode = 3;
+        this->SetAnim(PLAYER_ANIM_ED_FLY_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+        mRootMotionMode = ROOT_MOTION_WITH_Y_LATCH;
         mSkipGroundUpdate = 1;
         mIsBodyClsnEnabled = 0;
         this->mSpeed.y = 0;
         this->mVertAccel = 0;
-        this->mPos.y = 0x15e000;
+        this->mPos.y = FX32_CONST(350);
     }
   }
   AdvanceAnims();
@@ -4554,13 +4610,13 @@ void daPly_c::AdvanceCutsceneStep() {
  */
 int daPly_c::St_EndingFly_Main() {
     switch (mStatePhase) {
-    case 0:
+    case PHASE_JUMBO_STAR_CUTSCENE_FALLING:
         JumboStarCutsceneFalling();
         break;
     case 1:
         if (JumboStarCutsceneTakingOff() == 0)
             break;
-    case 2:
+    case PHASE_JUMBO_STAR_CUTSCENE_FLYING:
         JumboStarCutsceneFlying();
         break;
     }
@@ -4570,9 +4626,9 @@ int daPly_c::St_EndingFly_Main() {
 int daPly_c::St_EndingFly_Init() {
     DisableInteraction();
     mIsControlDisabled = 1;
-    mStatePhase = 0;
+    mStatePhase = PHASE_JUMBO_STAR_CUTSCENE_FALLING;
     mStateWork = mStatePhase;
-    this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -4584,7 +4640,7 @@ int daPly_c::St_OpeningWakeUp_Main() {
     switch (mStateStep) {
     case 0:
         if (this->FinishedAnim()) {
-            this->SetAnim(PLAYER_ANIM_Y_OP_SIT_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_Y_OP_SIT_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep += 1;
         }
         break;
@@ -4592,7 +4648,7 @@ int daPly_c::St_OpeningWakeUp_Main() {
         break;
     case 2:
         if (this->FinishedAnim()) {
-            this->SetAnim(PLAYER_ANIM_Y_OP_STAND_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_Y_OP_STAND_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep += 1;
         }
         break;
@@ -4609,14 +4665,14 @@ void daPly_c::StartWalk() {
 
 /* The opening Lakitu (daC_Jugem_c) calls it at its frame 50: plays op_wait. */
 int daPly_c::StartOpeningWait() {
-    this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 2;
     return 2;
 }
 
 int daPly_c::St_OpeningWakeUp_Init() {
     mSleepStage = 0;
-    this->SetAnim(PLAYER_ANIM_OP_GO, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_OP_GO, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     return 1;
 }
@@ -4639,7 +4695,7 @@ int daPly_c::St_Respawn_Main() {
         u16 t = mStateTimer;
         if (t != 0) {
             if (t == 1) {
-                mVertAccel = -0x4000;
+                mVertAccel = -FX32_CONST(4);
                 if (mPlayerNo == gLocalPlayerId) {
                     OpenCircleWipe();
                     mStateWaitTimer = 38;
@@ -4647,7 +4703,7 @@ int daPly_c::St_Respawn_Main() {
             }
         } else {
             if (mIsAirborne == 0) {
-                this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep += 1;
             }
         }
@@ -4655,7 +4711,7 @@ int daPly_c::St_Respawn_Main() {
     }
     case 1:
         if (this->FinishedAnim() != 0) {
-            this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep += 1;
         }
         break;
@@ -4681,7 +4737,7 @@ int daPly_c::St_Respawn_Init() {
     extern dCamera_c *gCamera;
     DisableInteraction();
     mPos = mSpawnPos;
-    mPos.y += 0x3e8000;
+    mPos.y += FX32_CONST(1000);
     dBgCh_Actr_SetActorPos(&mMeshClsn, &mPos);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
@@ -4693,7 +4749,7 @@ int daPly_c::St_Respawn_Init() {
     if (mPlayerNo == gLocalPlayerId) {
         gCamera->ResetCamera();
     }
-    this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     mPeakY = mPos.y;
     mHorzSpeed = 0;
@@ -4732,7 +4788,7 @@ int daPly_c::UpdateEvent() {
         }
     case 1:
         mFlags |= 0x800000;
-        gNextActorUpdateMask |= 0x800000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mEventWait = 10;
         mEventStep++;
         break;
@@ -4753,7 +4809,7 @@ int daPly_c::UpdateEvent() {
         }
         mEventStep++;
         mFlags &= ~0x800000;
-        gNextActorUpdateMask &= ~0x800000;
+        gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         if (mEventId >= 7) {
             p->mFlags &= ~8;
         }
@@ -4772,7 +4828,7 @@ int daPly_c::UpdateEvent() {
         mEventId = 0;
         mEventStep = 0;
         mFlags &= ~0x800000;
-        gNextActorUpdateMask &= ~0x800000;
+        gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         break;
     }
 
@@ -4847,7 +4903,7 @@ int daPly_c::TryStartLevelEntryEvent() {
         if ((gSaveBlock.file.flags2 & 0x200) == 0) {
             gSaveBlock.file.flags2 |= 0x200;
             /* First entry constructs it: guard, three stores, ~Vector3() registration. */
-            static Vector3 sLevelIntroOff(0, 0x96000, 0x64000);
+            static Vector3 sLevelIntroOff(0, FX32_CONST(150), FX32_CONST(100));
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
             this->ShowMessage(*this, 0x177, &pos, 2, 2);
             daDoor_c::StartKuppaMsgBgm(0x1e);
@@ -4891,7 +4947,7 @@ int daPly_c::TryStartLevelEntryEvent() {
         return 0;
     }
 
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     StartEvent(r4val & 0xff);
     return 0;
 }
@@ -4915,7 +4971,7 @@ int daPly_c::St_Talk_Cleanup() {
         mTalkActor = 0;
     }
     mFlags &= ~0x800000;
-    gNextActorUpdateMask &= ~0x800000;
+    gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
     gCamera->mFlags &= ~8;
     if (mPlayMusicAfterTalk) {
         Sound::LoadAndSetMusic_Layer1(NCS_BGM_SHIRO);
@@ -4935,14 +4991,14 @@ int daPly_c::TurnTowardStateTarget() {
     y = this->mPos.y;
     vec.y = y;
     vec.z = this->mPos.z;
-    vec.y = y + 0x64000;
+    vec.y = y + FX32_CONST(100);
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     r = ApproachLinear2(mAngleYSpeed, (short)(-Vec3_VertAngle(&mStateTarget, &vec)), 0x200);
     mHeadRot[0] = mAngleYSpeed;
     a = ApproachAngle(&this->mAngle.y, (short)(Vec3_HorzAngle(&mStateTarget, &vec) + 0x8000), 4,
                       0x1000, 0x200);
-    mHeadRotMode = 3;
+    mHeadRotMode = HEAD_ROT_SET_SWIZZLED;
     if (r != 0 && a == 0)
         return 1;
     return 0;
@@ -4961,7 +5017,7 @@ int daPly_c::St_Talk_Main() {
         if (p != 0)
             p->mFlags |= 0x800000;
         mFlags |= 0x800000;
-        gNextActorUpdateMask |= 0x800000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mNoCtrlKind = 1;
     }
 
@@ -5023,7 +5079,7 @@ int daPly_c::St_Talk_Main() {
             dCamera_c *cam = gCamera;
             cam->SetDefaultState(mPlayerNo);
             cam->mFlags &= ~8;
-            mHeadRotMode = 4;
+            mHeadRotMode = HEAD_ROT_EASE_BACK;
         }
         break;
     case PLAYER_TALK_STEP_RELEASE_DELAYED:
@@ -5051,7 +5107,7 @@ int daPly_c::St_Talk_Main() {
 int daPly_c::St_Talk_Init() {
     mIsControlDisabled = 1;
     DisableInteraction();
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mAngleYSpeed = 0;
     mHorzSpeed = 0;
     mNoCtrlKind = 0;
@@ -5112,7 +5168,7 @@ int daPly_c::ShowMessage2(fBase_c &actor_, unsigned int msg, const Vector3 *pos,
     *(&mStateArg) |= (e & 3) << 2;
 
     /* First entry constructs it: guard, three stores, ~Vector3() registration. */
-    static Vector3 sTalkOff(0, 0x64000, 0x64000);
+    static Vector3 sTalkOff(0, FX32_CONST(100), FX32_CONST(100));
 
     Vec3_RotateYAndTranslate(&mStateTarget, &mPos, mAngle.y, &sTalkOff);
 
@@ -5203,7 +5259,7 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
 
     if (b_ == 0) {
         if (((gControllerInputs[gActivePlayerSlot].pressed) & 3) &&
-            ((IsState(St_Walk) && mHorzSpeed < 0x8000) ||
+            ((IsState(St_Walk) && mHorzSpeed < FX32_CONST(8)) ||
              IsState(St_OnWall) || IsState(daPly_c::ST_WAIT))) {
             mStateStep = PLAYER_TALK_STEP_TURN;
             ChangeState(St_Talk);
@@ -5265,7 +5321,7 @@ int daPly_c::St_StuckInGround_Main() {
     switch (mStateWork) {
     case 0:
         if (this->FinishedAnim()) {
-            this->SetAnim(sStuckInGroundWaitAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(sStuckInGroundWaitAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateWork++;
             return 1;
         }
@@ -5275,7 +5331,7 @@ int daPly_c::St_StuckInGround_Main() {
             if ((gControllerInputs[gActivePlayerSlot].pressed & 2) == 0)
                 break;
         }
-        this->SetAnim(sStuckInGroundEndAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(sStuckInGroundEndAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateWork++;
         break;
     case 2: {
@@ -5303,7 +5359,7 @@ void daPly_c::SpawnStuckInGroundParticles() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    v.y = this->mPos.y + 0x14000;
+    v.y = this->mPos.y + FX32_CONST(20);
     unsigned char b = mStateArg;
     if (b == 0) {
         Particle::System::NewSimple(0xdb, v.x, v.y, v.z);
@@ -5322,7 +5378,7 @@ int daPly_c::St_StuckInGround_Init() {
     DisableInteraction();
     ReleaseHeldActor();
     unsigned char idx = mStateStep;
-    this->SetAnim(sStuckInGroundStartAnims[idx], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(sStuckInGroundStartAnims[idx], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     Sound::PlayBank0(mGroundSoundType + NCS_SE_PT_SINK_NOCODE, mCamSpacePos);
     SpawnStuckInGroundParticles();
     mSpeed.y = 0;
@@ -5367,9 +5423,9 @@ int daPly_c::St_BowserEarthquake_Main() {
 
 int daPly_c::St_BowserEarthquake_Init() {
     if (mStateStep == 0) {
-        this->SetAnim(PLAYER_ANIM_SDOWN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SDOWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
-        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         mStateTimer = 48;
     }
     return 1;
@@ -5403,7 +5459,7 @@ int daPly_c::St_DeadPit_Main() {
     switch (mStateStep) {
     case 0:
         break;
-    case 1: {
+    case PLAYER_DEATH_FELL_OUT: {
         if (IsVsMode()) {
             if (mStateWaitTimer == 0) {
                 this->ChangeState(St_Respawn);
@@ -5412,8 +5468,8 @@ int daPly_c::St_DeadPit_Main() {
         }
         return 1;
     }
-    case 2:
-    case 5:
+    case PLAYER_DEATH_KNOCKED_DOWN:
+    case PLAYER_DEATH_TOXIC_GAS:
         if (mIsAirborne == 0) {
             mHorzSpeed = 0;
             mSpeed.y = 0;
@@ -5425,14 +5481,14 @@ int daPly_c::St_DeadPit_Main() {
             }
         }
         break;
-    case 3: {
+    case PLAYER_DEATH_QUICKSAND: {
         ApplyFloorPathPush(0);
         u32 snd = Sound::PlayLong(mLoopingSoundHandle, 0, NCS_SE_PL_SANDSINK, mCamSpacePos, 0);
         int *p = &mSinkDepth;
         mLoopingSoundHandle = snd;
         *p += 0x5000;
         if (mStateWork == 0) {
-            if (mSinkDepth >= 0xb4000) {
+            if (mSinkDepth >= FX32_CONST(180)) {
                 mStateWork = 1;
                 KillPlayer();
             } else {
@@ -5447,11 +5503,11 @@ int daPly_c::St_DeadPit_Main() {
         }
         break;
     }
-    case 6: {
+    case PLAYER_DEATH_EATEN: {
         Vector3 src;
         src.x = 0;
-        src.y = -0x1e000;
-        src.z = 0x64000;
+        src.y = -FX32_CONST(30);
+        src.z = FX32_CONST(100);
         dActor_c *q = mAttachedActor;
         s16 angle = q->mAngle.y;
         Vec3_RotateYAndTranslate(&mPos, &q->mPos, angle, &src);
@@ -5460,14 +5516,14 @@ int daPly_c::St_DeadPit_Main() {
         }
     }
     /* fallthrough */
-    case 4:
+    case PLAYER_DEATH_ELECTROCUTED:
         if (mStateTimer == 1) {
             KillPlayer();
             mOpacity = 0;
         }
         break;
-    case 7:
-    case 8:
+    case PLAYER_DEATH_OUT_OF_AIR:
+    case PLAYER_DEATH_DROWNED:
         FloatToWaterSurface();
         if (mStateWork == 0) {
             if (this->FinishedAnim() != 0) {
@@ -5477,7 +5533,7 @@ int daPly_c::St_DeadPit_Main() {
             }
         }
         break;
-    case 9:
+    case PLAYER_DEATH_WHIRLPOOL:
         break;
     }
 
@@ -5495,8 +5551,8 @@ int daPly_c::St_DeadPit_Init() {
         }
         mUseAltBodyModel = 0;
         mObjInMouth->mFlags |= 0x80000;
-        mObjInMouth->mFlags &= ~0x40000;
-        mObjInMouth->mFlags &= ~0x20000;
+        mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
+        mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
         mObjInMouth = 0;
     }
     DisableInteraction();
@@ -5507,7 +5563,7 @@ int daPly_c::St_DeadPit_Init() {
         switch (mStateStep) {
         case 0:
             break;
-        case 1:
+        case PLAYER_DEATH_FELL_OUT:
             if (gGameMode == 1)
                 t = 1;
             if (t == 0) {
@@ -5521,53 +5577,53 @@ int daPly_c::St_DeadPit_Init() {
             }
             mSkipGroundUpdate = 1;
             break;
-        case 2:
-            this->SetAnim(PLAYER_ANIM_FALL_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
-            mSpeed.y = 0xa000;
+        case PLAYER_DEATH_KNOCKED_DOWN:
+            this->SetAnim(PLAYER_ANIM_FALL_DIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
+            mSpeed.y = FX32_CONST(10);
             mHorzSpeed >>= 1;
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
-        case 3:
-            this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
+        case PLAYER_DEATH_QUICKSAND:
+            this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
             mSpeed.y = 0;
             mHorzSpeed = 0;
             mStateArg = 0;
             break;
-        case 4:
-            this->SetAnim(PLAYER_ANIM_E_DOWN, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
+        case PLAYER_DEATH_ELECTROCUTED:
+            this->SetAnim(PLAYER_ANIM_E_DOWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
             mStateTimer = 100;
             mSpeed.y = 0;
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
-        case 5:
-            this->SetAnim(PLAYER_ANIM_GAS_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
+        case PLAYER_DEATH_TOXIC_GAS:
+            this->SetAnim(PLAYER_ANIM_GAS_DIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
             mSpeed.y = 0;
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
-        case 6:
+        case PLAYER_DEATH_EATEN:
             mStateTimer = 60;
             mSpeed.y = t;
             mHorzSpeed = t;
             mVertAccel = t;
             break;
-        case 7:
-            this->SetAnim(PLAYER_ANIM_DROWN_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
+        case PLAYER_DEATH_OUT_OF_AIR:
+            this->SetAnim(PLAYER_ANIM_DROWN_DIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
             mVertAccel = 0;
             mTerminalVelocity = -0x1800;
             mSpeed.y = 0;
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DROWN, mCamSpacePos);
             break;
-        case 8:
-            this->SetAnim(PLAYER_ANIM_SWIM_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
+        case PLAYER_DEATH_DROWNED:
+            this->SetAnim(PLAYER_ANIM_SWIM_DIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, t);
             mVertAccel = 0;
             mTerminalVelocity = -0x1800;
             break;
-        case 9:
+        case PLAYER_DEATH_WHIRLPOOL:
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_UZUSHIO, mCamSpacePos);
             break;
         }
@@ -5577,12 +5633,12 @@ int daPly_c::St_DeadPit_Init() {
 
 /* Caught in a whirlpool: death kind 9. */
 void daPly_c::EnterWhirlpool() {
-    ((this))->Die(9);
+    ((this))->Die(PLAYER_DEATH_WHIRLPOOL);
 }
 
 /* Swallowed by Bubba: death kind 6, with Bubba kept as the attached actor. */
 int daPly_c::EatenByBubba(dActor_c *bubba) {
-    if (Die(6)) {
+    if (Die(PLAYER_DEATH_EATEN)) {
         mAttachedActor = bubba;
         return 1;
     }
@@ -5595,7 +5651,7 @@ int daPly_c::CheckDeathBarrier() {
         return 0;
     p = &this->mStateFlags;
     *p |= 0x400;
-    return Die(1);
+    return Die(PLAYER_DEATH_FELL_OUT);
 }
 
 extern "C" {
@@ -5607,15 +5663,15 @@ void daPly_c::CheckFellOutOfWorld() {
     void *c = this;
 
     if (this->IsState(St_DeadPit)) {
-        if (this->mStateStep == 1)
+        if (this->mStateStep == PLAYER_DEATH_FELL_OUT)
             return;
     }
-    if (this->mPos.y >= -0x7530000)
+    if (this->mPos.y >= -FX32_CONST(30000))
         return;
     if (this->IsState(St_InYoshiMouth))
         return;
     (this->mStateFlags) |= 0x400;
-    this->Die(1);
+    this->Die(PLAYER_DEATH_FELL_OUT);
 }
 
 extern "C" {
@@ -5637,7 +5693,7 @@ extern daPly_c::State St_DeadPit;
  * returns 0 and leaves the player alive. */
 int daPly_c::Die(int kind) {
 
-    if (kind != 1) {
+    if (kind != PLAYER_DEATH_FELL_OUT) {
         if (this->mIsNoControl != 0)
             return 0;
     }
@@ -5653,7 +5709,7 @@ int daPly_c::St_DeadHit_Main() {
         if (mStateArg == 0) {
             if (mPrevVertSpeed < 0) {
                 mSpeed.y = -mPrevVertSpeed / 3;
-                if (mSpeed.y <= 0x1000)
+                if (mSpeed.y <= FX32_ONE)
                     mSpeed.y = 0;
             }
             t = mStateStep & 0xf0;
@@ -5676,7 +5732,7 @@ int daPly_c::St_DeadHit_Main() {
         if (mIsAirborne != 0) break;
         if (mStateArg == 0) break;
         if (mHorzSpeed != 0) break;
-        this->SetAnim(sDeadHitDieAnims[mStateStep & 1], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(sDeadHitDieAnims[mStateStep & 1], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
         mStateWork = 2;
         break;
@@ -5701,7 +5757,7 @@ int daPly_c::St_DeadHit_Init() {
     DisableInteraction();
     mIsBodyClsnEnabled = 0;
     int idx = mStateStep & 1;
-    this->SetAnim(sDeadHitFallAnims[idx], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(sDeadHitFallAnims[idx], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateArg = 0;
     mStateWork = 0;
     gCamera->StartRollShake();
@@ -5780,11 +5836,11 @@ int daPly_c::TryEnterSquishState() {
             }
         }
     }
-    a = CastVerticalLine(this->mPos.y - 0x20000, this->mPos.y + 0xa0000, &outA);
+    a = CastVerticalLine(this->mPos.y - FX32_CONST(32), this->mPos.y + FX32_CONST(160), &outA);
     saved = mLineClsnActor;
     if (outA == 0x80000000)
         return 0;
-    b = CastVerticalLine(this->mPos.y + 0x1e000, this->mPos.y - 0x28000, &outB);
+    b = CastVerticalLine(this->mPos.y + FX32_CONST(30), this->mPos.y - FX32_CONST(40), &outB);
     if (outB == 0x80000000)
         return 0;
     if (saved == mLineClsnActor)
@@ -5822,13 +5878,13 @@ int daPly_c::GetCeilingHeight(int y) {
     int z1 = this->mPos.z;
     int x1 = this->mPos.x;
     v1.x = x1;
-    v1.y = y - 0x1e000;
+    v1.y = y - FX32_CONST(30);
     v1.z = z1;
     int x2 = this->mPos.x;
     int z2 = this->mPos.z;
     v2.x = x2;
     v2.z = z2;
-    v2.y = y + 0xaa000;
+    v2.y = y + FX32_CONST(170);
     int r5 = -64;
     line.SetObjAndLine(v1, v2, this);
     if (line.DetectClsn()) {
@@ -5852,7 +5908,7 @@ int daPly_c::TrySnapToGround() {
     y = this->mPos.y;
     v.y = y;
     v.z = this->mPos.z;
-    v.y = y + 0x32000;
+    v.y = y + FX32_CONST(50);
     rg.SetObjAndPos(v, this);
     if (rg.DetectClsn() == 0) {
         return 0;
@@ -5879,13 +5935,13 @@ int daPly_c::St_Squish_Cleanup() {
     mScale.y = val;
     mScale.z = val;
 
-    mdCcAcPos_c.flags &= ~4;
+    mdCcAcPos_c.flags &= ~DCC_CHAR_PROJECTILE;
     return 1;
 }
 
 int daPly_c::St_Squish_Main() {
     switch (mStateStep) {
-    case 0:
+    case SQUISH_STEP_PRESSING:
         if (CheckSquishGround() != 0)
             return 1;
         {
@@ -5898,7 +5954,7 @@ int daPly_c::St_Squish_Main() {
                     break;
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
                 mScale.y = 0x100;
-                mStateStep = 2;
+                mStateStep = SQUISH_STEP_FLAT;
                 mStateArg = 1;
                 if (mIsMetal == 0) {
                     if (TakeDamage(0x300, 1) != 0)
@@ -5919,17 +5975,17 @@ int daPly_c::St_Squish_Main() {
             }
         }
         break;
-    case 1:
+    case SQUISH_STEP_RECOVER:
         if (mStateTimer != 0) {
             mScale.y += 0x100;
-            if (mScale.y > 0x1000)
-                mScale.y = 0x1000;
+            if (mScale.y > FX32_ONE)
+                mScale.y = FX32_ONE;
         } else {
-            mScale.y = 0x1000;
+            mScale.y = FX32_ONE;
             this->ChangeState(St_Walk);
         }
         break;
-    case 2:
+    case SQUISH_STEP_FLAT:
         if (CheckSquishGround() != 0)
             return 1;
         if (GetCeilingHeight(mAttachOffsetY) < 0) {
@@ -5942,7 +5998,7 @@ int daPly_c::St_Squish_Main() {
             }
         }
         break;
-    case 3:
+    case SQUISH_STEP_HURT:
         if (mStateWork == 2 && TrySnapToGround() == 0) {
             this->ChangeState(St_Fall);
             return 1;
@@ -5958,11 +6014,11 @@ int daPly_c::St_Squish_Main() {
         KillPlayer();
         mStateArg++;
         break;
-    case 4:
+    case SQUISH_STEP_CRUSHED:
         if (mStateTimer != 0)
             break;
         if (mStateArg != 1) {
-            mStateStep = 3;
+            mStateStep = SQUISH_STEP_HURT;
             break;
         }
         StartScaleAnim(1);
@@ -5995,16 +6051,16 @@ int daPly_c::CheckSquishGround() {
 
 int daPly_c::St_Squish_Init() {
     ReleaseHeldActor();
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateWork = 0;
     mStatePhase = 0;
     mHorzSpeed = 0;
     mSpeed.y = 0;
     mVertAccel = 0;
-    mStateStep = 0;
+    mStateStep = SQUISH_STEP_PRESSING;
     mSkipGroundUpdate = 1;
     mAttachOffsetY = mPos.y;
-    mdCcAcPos_c.flags |= 4;
+    mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
     return 1;
 }
 
@@ -6029,7 +6085,7 @@ int daPly_c::CrushFromAbove(unsigned int arg_) {
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
     this->ChangeState(St_Squish);
     mScale.y = 0x100;
-    mStateStep = 4;
+    mStateStep = SQUISH_STEP_CRUSHED;
     mStateTimer = 30;
     mStateArg = flag;
     mScaleAnimStep = 0;
@@ -6093,7 +6149,7 @@ int daPly_c::St_Teleport_Main() {
     case 1:
         if (mStateWork != 0) {
             if (mStateWork >= 0x10) {
-                if (gWaterHeight > mPos.y + 0x64000)
+                if (gWaterHeight > mPos.y + FX32_CONST(100))
                     mIsUnderwater = 1;
             }
             (this->mStateWork)--;
@@ -6104,12 +6160,12 @@ int daPly_c::St_Teleport_Main() {
         if (mOpacity >= 0x1f) {
             int hit = 0;
             mOpacity = 0x1f;
-            if (gWaterHeight >= mPos.y + 0x64000) {
+            if (gWaterHeight >= mPos.y + FX32_CONST(100)) {
                 Vector3 v;
                 dBgCh_Gnd rc;
                 {
                     int vz = mPos.z;
-                    int vy = gWaterHeight + 0x64000;
+                    int vy = gWaterHeight + FX32_CONST(100);
                     int vx = mPos.x;
                     v.x = vx;
                     v.y = vy;
@@ -6139,7 +6195,7 @@ int daPly_c::St_Teleport_Init() {
     mStateWork = 0;
     mStateStep = 0;
     mHorzSpeed = 0;
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     Sound::PlayBank0(NCS_SE_PT_WARP, mCamSpacePos);
     return 1;
 }
@@ -6231,7 +6287,7 @@ void daPly_c::UpdateLevelEnterShowKey() {
         gLevelClearScreenActive = 1;
 
     if (this->FinishedAnim()) {
-        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         mStateWork = 2;
     }
 }
@@ -6246,30 +6302,30 @@ void daPly_c::LaunchLevelEnter() {
     }
     mStateWaitTimer = 0;
     mStateWork = 0;
-    this->mVertAccel = -0x4000;
+    this->mVertAccel = -FX32_CONST(4);
     switch (mStateStep) {
     case 12:
         this->mAngle.y = this->mAngle.y + 0x8000;
     case 11:
     case 18:
-        this->mHorzSpeed = 0x20000;
+        this->mHorzSpeed = FX32_CONST(32);
         mStateWaitTimer = 6;
         break;
     case 9:
         this->mAngle.y = this->mAngle.y + 0x8000;
     case 8:
     case 16:
-        this->mSpeed.y = 0x40000;
-        this->mHorzSpeed = 0x18000;
+        this->mSpeed.y = FX32_CONST(64);
+        this->mHorzSpeed = FX32_CONST(24);
         break;
     case 13:
-        this->mSpeed.y = 0x36000;
-        this->mHorzSpeed = 0xa000;
+        this->mSpeed.y = FX32_CONST(54);
+        this->mHorzSpeed = FX32_CONST(10);
         mStateArg = 0;
         break;
     case 17:
-        this->mSpeed.y = 0x3c000;
-        this->mHorzSpeed = 0xa000;
+        this->mSpeed.y = FX32_CONST(60);
+        this->mHorzSpeed = FX32_CONST(10);
         mStateArg = 0;
         break;
     }
@@ -6337,7 +6393,7 @@ void Player_LevelEnterFindWater(daPly_c *player) {
             gWaterHeight = player->mWaterSurfaceY;
         }
     }
-    rg.mProbeHeight = 0x1f4000;
+    rg.mProbeHeight = FX32_CONST(500);
     player->FinishLevelEnter();
 }
 }
@@ -6391,7 +6447,7 @@ void daPly_c::UpdateLevelEnterLanding() {
         u8 st = mStateStep;
         if (st == 0x10 || st == 0x12) {
             void *actor;
-            this->SetAnim(PLAYER_ANIM_KEY_GET, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_KEY_GET, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             actor = Spawn(daPly_ACTOR_OBJ_KEY, mKeyModelId, mPos, &mAngle, this->mAreaId, -1);
             if (param1 == PLAYER_CHAR_WARIO) {
                 ((daObjKey_c *)actor)->SetCollectAnim(4);
@@ -6409,7 +6465,7 @@ void daPly_c::UpdateLevelEnterLanding() {
 
     if (IsVsMode() ||
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning()))
-        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
 
     mStateWork = 2;
 }
@@ -6442,11 +6498,11 @@ void daPly_c::UpdateLevelEnterFall() {
         {
         case 3:
         case 10:
-            this->SetAnim(PLAYER_ANIM_2JMPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_2JMPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
         case 4:
             this->mHorzSpeed = 0;
-            this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
         case 6:
         case 7:
@@ -6455,7 +6511,7 @@ void daPly_c::UpdateLevelEnterFall() {
             this->mHorzSpeed >>= 2;
             this->mSpeed.y = -(this->mSpeed.y >> 2);
             mStateArg = 0;
-            this->SetAnim(PLAYER_ANIM_BKDWN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_BKDWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
         case 5:
         case 8:
@@ -6470,7 +6526,7 @@ void daPly_c::UpdateLevelEnterFall() {
         case 17:
         case 18:
             this->mHorzSpeed = 0;
-            this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
         }
         if (gPrevReturnState == 2) {
@@ -6497,7 +6553,7 @@ int daPly_c::St_LevelEnter_Init() {
     if (SaveData::HasPlayerLostCap() != 0) {
         if (anim == PLAYER_ANIM_RETURN_STAR) anim = PLAYER_ANIM_RETURN_NOCAP;
     }
-    this->SetAnim(anim, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(anim, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
 
     u8 st = mStateStep;
     if (st != 3 && st != 0xa && st != 0) {
@@ -6505,13 +6561,13 @@ int daPly_c::St_LevelEnter_Init() {
         if (mStateStep == 2) {
             dExtFrameCtrl_c *p =
                 &(dExtFrameCtrl_c &)*mModels.mBodyModels[this->GetBodyModelID((u8)param1, 0)];
-            p->currFrame = 0x14000;
+            p->currFrame = FX32_CONST(20);
         }
     }
 
     mKeyModelId = -1;
     DisableInteraction();
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mHorzSpeed = 0;
     mStateArg = 0;
     mPrevAngle.y = mAngle.y;
@@ -6525,7 +6581,7 @@ int daPly_c::St_LevelEnter_Init() {
         int y = mPos.y;
         int z = mPos.z;
         int x = mPos.x;
-        int w = y + 0xc8000;
+        int w = y + FX32_CONST(200);
         pos.x = x;
         pos.y = w;
         pos.z = z;
@@ -6557,7 +6613,7 @@ int daPly_c::St_LevelEnter_Init() {
         s16 cosv, sinv;
         if (TryLoadReturnedKeyModel() != 0)
             mStateStep = 0x12;
-        mPos.y += 0x64000;
+        mPos.y += FX32_CONST(100);
         idx = ((u16)(s16)(mAngle.y + 0x8000) >> 4) * 2;
         cosv = FX_SinCosTable_[idx];
         sinv = FX_SinCosTable_[idx + 1];
@@ -6596,7 +6652,7 @@ int daPly_c::St_LevelEnter_Init() {
     case 2:
         if (param1 != PLAYER_CHAR_MARIO) {
             mStateStep = 0xa;
-            this->SetAnim(sLevelEnterAnims[mStateStep], PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(sLevelEnterAnims[mStateStep], PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         } else {
             this->InitWingFeathers(0);
             mStateWork = 3;
@@ -6631,17 +6687,17 @@ int daPly_c::TryLoadReturnedKeyModel() {
     extern u8 gPrevReturnState;
     if (gPrevReturnState == 1) {
         switch (gLastCourseSublevel) {
-        case 0x24: mKeyModelId = 0; break;
-        case 0x26: mKeyModelId = 1; break;
-        case 0x2d: mKeyModelId = 2; break;
-        case 0x2f: mKeyModelId = 3; break;
-        case 0x31: mKeyModelId = 4; break;
+        case SUBLEVEL_KOOPA1_BOSS: mKeyModelId = 0; break;
+        case SUBLEVEL_KOOPA2_BOSS: mKeyModelId = 1; break;
+        case SUBLEVEL_EX_MARIO: mKeyModelId = 2; break;
+        case SUBLEVEL_EX_LUIGI: mKeyModelId = 3; break;
+        case SUBLEVEL_EX_WARIO: mKeyModelId = 4; break;
         }
 
         if (mKeyModelId >= 0) {
             LoadKeyModels(mKeyModelId);
             mLoadedResourceFlags |= 0x10;
-            this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             return 1;
         }
     }
@@ -6713,7 +6769,7 @@ int daPly_c::TryNoControlSplash() {
             SpawnWaterSplash();
             this->mVertAccel = 0;
             mIsUnderwater = 1;
-            this->SetAnim(PLAYER_ANIM_PUTON_CAP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_PUTON_CAP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_NOCTRL_STEP_CHANGE_CAP;
         }
     }
@@ -6736,10 +6792,10 @@ void daPly_c::StartNoControlCamera() {
         g->SetNoControlState(mPlayerNo);
     }
     if (mIsUnderwater != 0) {
-        this->SetAnim(PLAYER_ANIM_SWIM_STAR_GET, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SWIM_STAR_GET, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         this->mVertAccel = 0;
     } else {
-        this->SetAnim(PLAYER_ANIM_STAR_GET, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_STAR_GET, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
     {
         u8 t = mNoCtrlKind;
@@ -6853,7 +6909,7 @@ int daPly_c::St_NoControl_Main() {
         break;
     case PLAYER_NOCTRL_STEP_PUT_CAP_ON_LAND:
         if (mIsAirborne == 0) {
-            this->SetAnim(PLAYER_ANIM_PUTON_T_CAP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_PUTON_T_CAP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_NOCTRL_STEP_PUT_CAP_ON;
         }
         break;
@@ -6890,13 +6946,13 @@ unsigned char daPly_c::UpdateHeadTrackTarget() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    v.y += 0x64000;
+    v.y += FX32_CONST(100);
     ang = Vec3_VertAngle(&mStateTarget, &v);
     ApproachLinear2(this->mAngleYSpeed, -ang, 0x400);
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[0] = this->mAngleYSpeed;
-    mHeadRotMode = 3;
+    mHeadRotMode = HEAD_ROT_SET_SWIZZLED;
     return 0;
 }
 
@@ -6929,7 +6985,7 @@ int daPly_c::UpdateFirstChange() {
             if (o != 0) {
                 ((dActor_c *)o)->mFlags &= ~0x800000;
             }
-            gNextActorUpdateMask |= 0x800000;
+            gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
             Message::OpenMessage(sFirstChangeMessages[this->param1]);
             mStateArg = 1;
             return 1;
@@ -6937,7 +6993,7 @@ int daPly_c::UpdateFirstChange() {
     } else {
         char* o;
         if (gMsgBoxOpen != 0) return 1;
-        gNextActorUpdateMask &= ~0x800000;
+        gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         mFlags &= ~0x800000;
         o = (char *)mTalkActor;
         if (o != 0) {
@@ -6958,29 +7014,29 @@ int daPly_c::UpdateFirstChange() {
  */
 int daPly_c::UpdateDoorReward() {
     if (mStateArg == 0) {
-        Sound::ChangeMusicVolume(0x14, 0x15666);
+        Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
         if (mStateTimer == 0) {
             this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xf60);
             if (mIsAirborne == 0) {
                 this->mHorzSpeed = 0;
                 this->mSpeed.y = 0;
-                this->SetAnim(PLAYER_ANIM_2JMPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_2JMPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateArg = 1;
             }
         } else if (mStateTimer == 1) {
-            this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-            this->mHorzSpeed = 0x1a000;
-            this->mSpeed.y = 0x38000;
+            this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+            this->mHorzSpeed = FX32_CONST(26);
+            this->mSpeed.y = FX32_CONST(56);
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
         }
         Vector3 v = mPos;
-        v.y = mPos.y + 0x3c000;
+        v.y = mPos.y + FX32_CONST(60);
         mParticle1 = Particle::System::New(mParticle1, 0x27, v.x, v.y, v.z, 0, 0);
     } else if (this->FinishedAnim() != 0) {
         if (mNoCtrlKind == PLAYER_NOCTRL_CHARACTER_INTRO) {
             mStateStep = PLAYER_NOCTRL_STEP_FIRST_CHANGE;
-            this->SetAnim(PLAYER_ANIM_FIRST_CHANGE, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_FIRST_CHANGE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mTalkActor = 0;
             if (this->param1 <= PLAYER_CHAR_LUIGI) {
                 mTalkActor = Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (this->param1 << 8) | 0xf, mPos, 0, this->mAreaId, -1);
@@ -7026,8 +7082,8 @@ int daPly_c::UpdateUnlockKeyDoor() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_KEY_SET, &mCamSpacePos);
         } else if (this->FinishedAnim()) {
             FinishDoorSequence();
-            this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-            mRootMotionMode = 0;
+            this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+            mRootMotionMode = ROOT_MOTION_OFF;
         }
     }
     return 0;
@@ -7042,11 +7098,11 @@ int daPly_c::UpdateWalkIntoStarDoor() {
     this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, spd, 0);
     this->mPrevAngle.y = Vec3_HorzAngle(&mPos, &mStateTarget);
     this->mAngle.y = this->mPrevAngle.y;
-    if (VEC_Distance(&mPos, &mStateTarget) < 0xa000) {
+    if (VEC_Distance(&mPos, &mStateTarget) < FX32_CONST(10)) {
         if (mStateArg == 0) {
             mStateArg = 1;
             /* First entry constructs it: guard, three stores, ~Vector3() registration. */
-            static Vector3 sAnchorOff(0, 0, 0x12c000);
+            static Vector3 sAnchorOff(0, 0, FX32_CONST(300));
             Vec3_RotateYAndTranslate(&mStateTarget, &mStateAnchor, mAngleXSpeed, &sAnchorOff);
         } else {
             FinishDoorSequence();
@@ -7059,7 +7115,7 @@ int daPly_c::UpdateWalkIntoStarDoor() {
  * the walking speed 0xa000 and moves to step 0xf. */
 int daPly_c::UpdateWaitBeforeWalk() {
     if (mStateTimer == 0) {
-        this->mHorzSpeed = 0xa000;
+        this->mHorzSpeed = FX32_CONST(10);
         mStateStep = PLAYER_NOCTRL_STEP_WALK_INTO_STAR_DOOR;
     }
     return 0;
@@ -7071,7 +7127,7 @@ int daPly_c::UpdateWaitBeforeWalk() {
  * player. */
 int daPly_c::UpdateUnlockStarDoor() {
     Vector3 v;
-    Sound::ChangeMusicVolume(0x14, 0x15666);
+    Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
     {
         int id = GetBodyModelID(param1 & 0xff, false);
         dExtAnmModel_c *model = mModels.mBodyModels[id];
@@ -7081,7 +7137,7 @@ int daPly_c::UpdateUnlockStarDoor() {
     }
     if (FinishedAnim() != 0) {
         /* First entry constructs it: guard, three stores, ~Vector3() registration. */
-        static Vector3 sDoorMsgOff(0, 0x96000, 0x64000);
+        static Vector3 sDoorMsgOff(0, FX32_CONST(150), FX32_CONST(100));
         Vec3_RotateYAndTranslate(&v, &mPos, this->mAngle.y, &sDoorMsgOff);
         mRestoreMusicVolume = 1;
         {
@@ -7108,8 +7164,8 @@ int daPly_c::UpdateEnterDoor() {
         if (gNextSublevel >= 0)
             mIsOpeningBigDoor = 1;
         FinishDoorSequence();
-        mRootMotionMode = 0;
-        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        mRootMotionMode = ROOT_MOTION_OFF;
+        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     return 0;
 }
@@ -7203,9 +7259,9 @@ int daPly_c::UpdateBooCageShrink() {
         if (this->mStateArg == 0) {
             this->mStateArg = 1;
         } else {
-            this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             this->mStateStep = PLAYER_NOCTRL_STEP_BOO_CAGE_FALL;
-            this->mVertAccel = -0x4000;
+            this->mVertAccel = -FX32_CONST(4);
             mAngle.x = 0x4000;
             Sound::PlayBank0(NCS_SE_PT_KAGO, mCamSpacePos);
         }
@@ -7226,7 +7282,7 @@ int daPly_c::UpdateBooCageRise() {
     if (ApproachAsymptoticMinStep(&mPos.y, (this->mGroundY) + 0x190000, 0x200, 0x64000, 0x10000) ==
         0) {
         this->mStateStep = PLAYER_NOCTRL_STEP_BOO_CAGE_SHRINK;
-        this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         this->mStateArg = 0;
     }
     if (this->IsAnim(PLAYER_ANIM_ROLL) != 0) {
@@ -7253,7 +7309,7 @@ int daPly_c::UpdateNoControlHeadTurn() {
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[2] = mAngleYSpeed;
-    mHeadRotMode = 2;
+    mHeadRotMode = HEAD_ROT_SET;
     return 0;
 }
 
@@ -7263,7 +7319,7 @@ int daPly_c::WaitNoControlMessage() {
     extern int gNextActorUpdateMask;
     if (gMsgBoxOpen != 0) return 1;
     mFlags &= ~0x800000;
-    gNextActorUpdateMask &= ~0x800000;
+    gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
     if (this->FinishedAnim()) {
         if (mIsUnderwater != 0)
             this->ChangeState(St_Swim);
@@ -7323,7 +7379,7 @@ int daPly_c::UpdateCollectEnd() {
         mStateStep = PLAYER_NOCTRL_STEP_OPEN_MESSAGE;
         this->mSpeed.y = 0;
         mFlags |= 0x800000;
-        gNextActorUpdateMask |= 0x800000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         return 0;
     }
 
@@ -7363,7 +7419,7 @@ int daPly_c::UpdateStarExit() {
             sub = mNoCtrlKind;
             if (sub == 0) {
                 if (gCurrentSublevel == SUBLEVEL_METAL_SWITCH) {
-                    gReturnSublevel = 4;
+                    gReturnSublevel = SUBLEVEL_CASTLE_B1;
                     gReturnEntranceId = 7;
                 }
                 ExitLevel();
@@ -7371,23 +7427,23 @@ int daPly_c::UpdateStarExit() {
             } else if (sub == 3) {
                 switch (gCurrentSublevel) {
                 case SUBLEVEL_KOOPA1_BOSS:
-                    gReturnSublevel = 2;
+                    gReturnSublevel = SUBLEVEL_CASTLE_1F;
                     gReturnEntranceId = 0xa;
                     break;
                 case SUBLEVEL_KOOPA2_BOSS:
-                    gReturnSublevel = 4;
+                    gReturnSublevel = SUBLEVEL_CASTLE_B1;
                     gReturnEntranceId = 9;
                     break;
                 case SUBLEVEL_EX_MARIO:
-                    gReturnSublevel = 0x32;
+                    gReturnSublevel = SUBLEVEL_PLAYROOM;
                     gReturnEntranceId = 3;
                     break;
                 case SUBLEVEL_EX_LUIGI:
-                    gReturnSublevel = 3;
+                    gReturnSublevel = SUBLEVEL_MAIN_GARDEN;
                     gReturnEntranceId = 0;
                     break;
                 case SUBLEVEL_EX_WARIO:
-                    gReturnSublevel = 5;
+                    gReturnSublevel = SUBLEVEL_CASTLE_2F;
                     gReturnEntranceId = 0xb;
                     break;
                 }
@@ -7418,10 +7474,10 @@ int daPly_c::WaitForNoControlLanding() {
         if (st == 0 || st == 1 || st == 0x11 || (u8)(st + 0xfe) <= 1) {
             StartNoControlCamera();
         } else if (st == 8) {
-            this->SetAnim(PLAYER_ANIM_PUTON_CAP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_PUTON_CAP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_NOCTRL_STEP_CHANGE_CAP;
         } else {
-            this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep = PLAYER_NOCTRL_STEP_STAND_AFTER_LANDING;
         }
     }
@@ -7434,7 +7490,7 @@ void daPly_c::FloatToWaterSurface() {
     if (mIsUnderwater == 0)
         return;
     mSpeed.y = GetWaterIdleVertSpeed();
-    r2 = gWaterHeight - 0x50000;
+    r2 = gWaterHeight - FX32_CONST(80);
     if (mPos.y < r2)
         return;
     if (mSpeed.y >= 0)
@@ -7470,7 +7526,7 @@ void daPly_c::StartWaitForBigDoor() {
 void daPly_c::StartHeadTrackTarget() {
     mStateStep = PLAYER_NOCTRL_STEP_HEAD_TRACK;
     mAngleYSpeed = 0;
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
 }
@@ -7480,7 +7536,7 @@ void daPly_c::StartHeadTrackTarget() {
 void daPly_c::StartWhiteDoorReward() {
     mHasNoCap = 0;
     mStateStep = PLAYER_NOCTRL_STEP_DOOR_REWARD;
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateTimer = 2;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
@@ -7494,7 +7550,7 @@ void daPly_c::StartCharacterIntro() {
     extern dCamera_c *gCamera;
     mHasNoCap = 0;
     mStateStep = PLAYER_NOCTRL_STEP_DOOR_REWARD;
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateTimer = 2;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
@@ -7510,10 +7566,10 @@ void daPly_c::StartPutOnCap() {
     this->mHasNoCap = 1;
     if (this->mIsAirborne) {
         this->mStateStep = PLAYER_NOCTRL_STEP_PUT_CAP_ON_LAND;
-        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
         this->mStateStep = PLAYER_NOCTRL_STEP_PUT_CAP_ON;
-        this->SetAnim(PLAYER_ANIM_PUTON_T_CAP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_PUTON_T_CAP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
@@ -7525,7 +7581,7 @@ void daPly_c::StartPutOnCap() {
  * from there. */
 void daPly_c::StartUnlockStarDoor() {
     this->mStateStep = PLAYER_NOCTRL_STEP_UNLOCK_STAR_DOOR;
-    this->SetAnim(PLAYER_ANIM_STAR_OPEN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_STAR_OPEN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     dActor_c::Spawn(daPly_ACTOR_STAR, 0xffff, this->mPos, &this->mAngle, this->mAreaId, -1);
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
@@ -7537,7 +7593,7 @@ void daPly_c::StartMegaGrow() {
     Vector3 v;
 
     mStateStep = PLAYER_NOCTRL_STEP_MEGA_GROW;
-    this->SetAnim(PLAYER_ANIM_SCALE_UP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SCALE_UP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
@@ -7545,7 +7601,7 @@ void daPly_c::StartMegaGrow() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    v.y = this->mPos.y + 0x28000;
+    v.y = this->mPos.y + FX32_CONST(40);
     Particle::System::NewSimple(kPtclMegaGrowStartA, v.x, v.y, v.z);
 
     v.y = this->mPos.y + FX_MUL(this->mScale.y, 0x50000);
@@ -7555,21 +7611,21 @@ void daPly_c::StartMegaGrow() {
 /* NoControl kind 0xb init (TryTalkToKeyDoor, daDoor_c's St_UnlockingWithKey): root motion on,
  * ground update and body collision off, no gravity, step 0x10, anim 0x93. */
 void daPly_c::StartUnlockKeyDoor() {
-    mRootMotionMode = 1;
+    mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
     this->mVertAccel = 0;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     mStateStep = PLAYER_NOCTRL_STEP_UNLOCK_KEY_DOOR;
-    this->SetAnim(PLAYER_ANIM_KEY_OPEN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_KEY_OPEN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 }
 
 /* NoControl kind 0xc init and the tail of StartEnterStarDoor: step 0xe, anim 0x47, mStateTimer
  * 20, standing still; UpdateWaitBeforeWalk starts the walk when the timer runs out. */
 void daPly_c::StartWaitBeforeWalk() {
     mStateStep = PLAYER_NOCTRL_STEP_WAIT_BEFORE_WALK;
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateTimer = 20;
     this->mHorzSpeed=0;
     this->mSpeed.y = 0;
@@ -7590,10 +7646,10 @@ void daPly_c::StartBooCageJump() {
     this->mStateStep = PLAYER_NOCTRL_STEP_BOO_CAGE_RISE;
     this->mIsBodyClsnEnabled = 0;
     if (this->mIsAirborne) {
-        this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         Sound::PlayBank0(NCS_SE_PT_ROLL, this->mCamSpacePos);
     } else {
-        this->SetAnim(PLAYER_ANIM_2JMP1, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_2JMP1, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         this->PlayJumpSound(0);
     }
     this->mVertAccel = 0;
@@ -7604,7 +7660,7 @@ void daPly_c::StartBooCageJump() {
 /* Starts PLAYER_NOCTRL_CHANGE_CAP (daObjMarioCap_c): lands first when airborne. */
 void daPly_c::StartChangeCap() {
     if(mIsAirborne!=0){
-        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
     mStateStep = PLAYER_NOCTRL_STEP_LAND;
     this->mHorzSpeed=0;
@@ -7615,9 +7671,9 @@ void daPly_c::StartChangeCap() {
  * door anim sEnterDoorAnims[side] and moves to step 7 + side, UpdateEnterDoor, with root
  * motion on and ground update and body collision off. */
 void daPly_c::StartEnterDoor() {
-    this->SetAnim(sEnterDoorAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(sEnterDoorAnims[mStateStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     this->mStateStep += 7;
-    mRootMotionMode = 1;
+    mRootMotionMode = ROOT_MOTION_HORZ_LATCH;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
     this->mVertAccel = 0;
@@ -7632,8 +7688,8 @@ void daPly_c::StartWarp() {
     mStateStep = PLAYER_NOCTRL_STEP_STAND;
     mSkipGroundUpdate = 1;
     mIsBodyClsnEnabled = 0;
-    if (this->mSpeed.y >= 0x14000)
-        this->mSpeed.y = 0x14000;
+    if (this->mSpeed.y >= FX32_CONST(20))
+        this->mSpeed.y = FX32_CONST(20);
     if (gNextSublevel == SUBLEVEL_KOOPA2_BOSS || gNextSublevel == SUBLEVEL_WATER_LAND)
         mOpacity = 0;
 }
@@ -7643,7 +7699,7 @@ void daPly_c::StartWarp() {
 void daPly_c::StartWatchEvent() {
     mStateStep = PLAYER_NOCTRL_STEP_HEAD_TURN;
     mAngleYSpeed=0x4000;
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     this->mHorzSpeed=0;
     this->mSpeed.y = 0;
 }
@@ -7653,7 +7709,7 @@ void daPly_c::StartWatchEvent() {
  * starting anim 0x54 first if airborne or riding a shell. */
 void daPly_c::StartNoControlFacingCamera() {
     if (mIsAirborne != 0 || IsRidingShell(this)) {
-        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
     this->mAngle.y = GetAngleToCamera(mPlayerNo);
     this->mPrevAngle.y = this->mAngle.y;
@@ -7678,13 +7734,13 @@ void Player_StartCollect(daPly_c *player) {
 void daPly_c::ClearNoControl() {
     if (mIsNoControl != 1) return;
     mIsNoControl = 0;
-    this->mdCcAcPos_c.flags &= ~4;
+    this->mdCcAcPos_c.flags &= ~DCC_CHAR_PROJECTILE;
 }
 
 void daPly_c::DisableInteraction() {
 
     mIsNoControl = 1;
-    mdCcAcPos_c.flags |= 4u;
+    mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
 }
 
 /* Whether the player is in St_NoControl of kind `h` (a PlayerNoControlKind) and in one of that
@@ -7840,7 +7896,7 @@ int daPly_c::SetNoControlState(unsigned char a_, int b, unsigned char c_) {
 
 int daPly_c::IsFallingOutOfLevel() {
     if (IsState(St_DeadPit)) {
-        if (mStateStep == 1)
+        if (mStateStep == PLAYER_DEATH_FELL_OUT)
             return 1;
     }
     return 0;
@@ -7903,7 +7959,7 @@ int daPly_c::TryEnterStarDoor(Vector3 &pos_, short kind) {
             mAngleXSpeed = kind;
             mStateArg = 0;
             /* First entry constructs it: guard, three stores, ~Vector3() registration. */
-            static Vector3 sStarDoorOff(0, 0, 0x64000);
+            static Vector3 sStarDoorOff(0, 0, FX32_CONST(100));
             Vec3_RotateYAndTranslate(&mStateTarget, &mStateAnchor, mAngleXSpeed, &sStarDoorOff);
             mAngle.y = Vec3_HorzAngle(&pos_, &mPos) + 0x8000;
             return 1;
@@ -7977,15 +8033,15 @@ int daPly_c::St_DebugFly_Main() {
 
     if (gControllerInputs[gActivePlayerSlot].mag != 0) {
         mPrevAngle.y = mDesiredAngleY;
-        mHorzSpeed = ScaleByStickMag(0x50000, 0);
+        mHorzSpeed = ScaleByStickMag(FX32_CONST(80), 0);
     }
 
     idx = gActivePlayerSlot;
     flags = gControllerInputs[idx].held;
     if (flags & 2) {
-        mPos.y += 0x28000;
+        mPos.y += FX32_CONST(40);
     } else if (flags & 1) {
-        mPos.y -= 0x28000;
+        mPos.y -= FX32_CONST(40);
     }
 
     if (gPadData[idx].pressed & 0x400) {
@@ -8139,7 +8195,7 @@ int daPly_c::TryEnterEndingFromZoom() {
         ang = mHeadRot[2];
         angle = GetAngleToCamera(mPlayerNo);
         if (ang <= 0x1c00 && angle >= -0x1000 && angle <= 0x1000) {
-            LoadLevel(0x1f, 0, 1, 0, 0xe);
+            LoadLevel(SUBLEVEL_HABATAKE, 0, 1, 0, 0xe);
             dScene_c::SetAndStopColorFader();
             gSceneColorFader.color = 0x7fff;
             Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
@@ -8194,7 +8250,7 @@ void daPly_c::LookAtCamera() {
         r8 = 0x2aaa;
     mHeadRot[1] = (short)FX_MUL(r8, 0xc00);
     mHeadRot[2] = (short)FX_MUL(r4, 0xc00);
-    mHeadRotMode = 2;
+    mHeadRotMode = HEAD_ROT_SET;
 }
 
 int daPly_c::St_CameraZoom_Init() {
@@ -8205,15 +8261,15 @@ int daPly_c::St_CameraZoom_Init() {
     int pid = mPlayerNo;
     cam->ZoomIn(pid);
     cam->SetCameraZoomState(mPlayerNo);
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     gCameraZoomUnusedFlag = 0;
     return 1;
 }
 
 void daPly_c::ClearClimbCollider() {
     mClimbClsn = 0;
-    mdCcAcPos_c.flags &= ~4u;
-    mdCcAcPos_c.flags |= 8u;
+    mdCcAcPos_c.flags &= ~DCC_CHAR_PROJECTILE;
+    mdCcAcPos_c.flags |= DCC_CHAR_BODY;
     InitBodyClsn();
 }
 
@@ -8238,13 +8294,13 @@ int daPly_c::StartClimb(dCc_c *clsn) {
                 return 0;
         }
 
-        if (clsn->flags & 0x400000)
+        if (clsn->flags & DCC_PLAYER)
             return 0;
 
         {
             Vector3 &pos = clsn->GetPos();
-            if (mPos.y - pos.y < -0x64000)
-                mPos.y = pos.y - 0x64000;
+            if (mPos.y - pos.y < -FX32_CONST(100))
+                mPos.y = pos.y - FX32_CONST(100);
         }
 
         mClimbClsn = clsn;
@@ -8265,7 +8321,7 @@ int daPly_c::St_Headstand_Main() {
     switch (st) {
     case 2:
         if (this->FinishedAnim()) {
-            this->SetAnim(PLAYER_ANIM_HANDSTAND_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_HANDSTAND_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep = 3;
         }
         break;
@@ -8273,7 +8329,7 @@ int daPly_c::St_Headstand_Main() {
         s16 val = gControllerInputs[gActivePlayerSlot].ny;
         u16 mag = gControllerInputs[gActivePlayerSlot].held;
         if (val > 0x200) {
-            this->SetAnim(PLAYER_ANIM_HANDSTAND_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_HANDSTAND_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = 4;
         }
         UpdateClimbTurn(mag);
@@ -8298,7 +8354,7 @@ int daPly_c::St_Headstand_Main() {
 
 int daPly_c::St_Headstand_Init() {
     extern dCamera_c *gCamera;
-    this->SetAnim(PLAYER_ANIM_HANDSTAND_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_HANDSTAND_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 2;
     mVertAccel = 0;
     mHorzSpeed = 0;
@@ -8315,7 +8371,7 @@ int daPly_c::PlayClimbStepSound() {
     if ((int)((unsigned int)(anim.currFrame << 4) >> 0x10) < 8) {
         unsigned char f = mStateArg;
         if (f != 0) return f;
-        if (mClimbClsn->flags & 0x1000000) /* a tree */
+        if (mClimbClsn->flags & DCC_TREE) /* a tree */
             Sound::PlayBank0(NCS_SE_PT_TREE_UP, mCamSpacePos);
         else
             Sound::PlayBank0(NCS_SE_PT_POLE_UP, mCamSpacePos);
@@ -8331,7 +8387,7 @@ int daPly_c::PlayClimbSlideSound() {
     if (v >= 0x100)
         v = 0x100;
     int code = NCS_SE_PL_POLEDOWN;
-    if (mClimbClsn->flags & 0x1000000) /* a tree */
+    if (mClimbClsn->flags & DCC_TREE) /* a tree */
         code = NCS_SE_PL_TREE_DOWN;
     int r = Sound_KeepLoopingAtWithPitch(mLoopingSoundHandle, 0, code, 3, v, &mCamSpacePos, 0);
     mLoopingSoundHandle = r;
@@ -8340,11 +8396,11 @@ int daPly_c::PlayClimbSlideSound() {
 
 void daPly_c::SpawnClimbSlideParticle() {
     dCc_c *r1 = mClimbClsn;
-    if ((r1->flags & 0x1000000) == 0)
+    if ((r1->flags & DCC_TREE) == 0)
         return;
     if ((r1->height >> 2) > mAttachOffsetY)
         return;
-    Vector3 v(mPos.x, mPos.y + 0x32000, mPos.z);
+    Vector3 v(mPos.x, mPos.y + FX32_CONST(50), mPos.z);
     unsigned int id;
     switch (gCurrentSublevel) {
     case SUBLEVEL_SNOW_LAND:
@@ -8402,7 +8458,7 @@ int daPly_c::St_Climb_Main() {
     if (param1 == PLAYER_CHAR_WARIO) {
         off.y = 0;
         off.x = 0;
-        off.z = -0x10000;
+        off.z = -FX32_CONST(16);
         Vec3_RotateYAndTranslate(&pos, &mClimbClsn->GetPos(), mAngle.y, &off);
     }
     mPos.x = pos.x;
@@ -8410,7 +8466,7 @@ int daPly_c::St_Climb_Main() {
 
     {
         dCamera_c *cam = gCamera;
-        if (mClimbClsn->flags & 0x1000000) {
+        if (mClimbClsn->flags & DCC_TREE) {
             cam->SetClimbState(mPlayerNo);
         } else {
             s32 v = FX_MUL(mClimbClsn->height, 0xb33);
@@ -8426,7 +8482,7 @@ int daPly_c::St_Climb_Main() {
     case PLAYER_CLIMB_STEP_GRAB:
         ApproachAngle(&this->mAngleYSpeed, 0, 8, 0x2000, 0x200);
         if (FinishedAnim()) {
-            this->SetAnim(PLAYER_ANIM_TREE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_TREE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep = PLAYER_CLIMB_STEP_HOLD;
         }
         break;
@@ -8454,7 +8510,7 @@ int daPly_c::St_Climb_Main() {
                 mAngleYSpeed = 0;
                 ApproachLinear(this->mAngle.y, GetAngleToCamera(mPlayerNo), 0x200);
                 if (mClimbClsn->height <= mAttachOffsetY) {
-                    if ((mClimbClsn->flags & 0x2000000) && mSpeed.y == 0 &&
+                    if ((mClimbClsn->flags & DCC_HANDSTAND) && mSpeed.y == 0 &&
                         gControllerInputs[gActivePlayerSlot].ny < -0xc00 && mStateWork == 1) {
                         this->ChangeState(St_Headstand);
                     }
@@ -8472,7 +8528,7 @@ int daPly_c::St_Climb_Main() {
                         av = -av;
                     s32 fx = FX_MUL(mag, av);
                     AddClamped(&this->mSpeed.y, 0x800, fx);
-                    this->SetAnim(PLAYER_ANIM_TREE_CLIMB, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_TREE_CLIMB, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                     s32 fx2 = FX_MUL(fx, 0x500);
                     if (fx2 >= 0x4000)
                         fx2 = 0x4000;
@@ -8506,9 +8562,9 @@ int daPly_c::St_Climb_Main() {
                     mAngleYSpeed = av;
                 }
                 if (!IsAnim(PLAYER_ANIM_TREE_POSE)) {
-                    this->SetAnim(PLAYER_ANIM_TREE_POSE, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_TREE_POSE, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 }
-                if (mAttachOffsetY < -0x64000) {
+                if (mAttachOffsetY < -FX32_CONST(100)) {
                     this->ChangeState(St_Fall);
                     return 1;
                 }
@@ -8517,7 +8573,7 @@ int daPly_c::St_Climb_Main() {
                 mSpeed.y = 0;
                 UpdateClimbTurn(flagsC);
                 if (!IsAnim(PLAYER_ANIM_TREE_WAIT)) {
-                    this->SetAnim(PLAYER_ANIM_TREE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_TREE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 }
             }
         }
@@ -8540,11 +8596,11 @@ int daPly_c::St_Climb_Main() {
     {
         s32 y = mClimbClsn->GetPos().y;
         if ((mPos.y - y) < -0x64000) {
-            mPos.y = y - 0x64000;
+            mPos.y = y - FX32_CONST(100);
         }
     }
-    if (mAttachOffsetY < -0x64000) {
-        mAttachOffsetY = -0x64000;
+    if (mAttachOffsetY < -FX32_CONST(100)) {
+        mAttachOffsetY = -FX32_CONST(100);
     }
     {
         s32 t2 = mClimbClsn->height;
@@ -8579,19 +8635,19 @@ int daPly_c::St_Climb_Main() {
 int daPly_c::St_Climb_Init() {
     ReleaseHeldActor();
 
-    mdCcAcPos_c.flags |= 4;
-    mdCcAcPos_c.flags &= ~8;
+    mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
+    mdCcAcPos_c.flags &= ~DCC_CHAR_BODY;
 
-    if (mHorzSpeed <= 0xa000) {
+    if (mHorzSpeed <= FX32_CONST(10)) {
         mAngleYSpeed = 0;
-        this->SetAnim(PLAYER_ANIM_TREE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_TREE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         mStateStep = PLAYER_CLIMB_STEP_HOLD;
     } else {
         int val = mHorzSpeed / 16;
         mAngleYSpeed = (short)val;
         if (mAngleYSpeed >= 0x3000)
             mAngleYSpeed = 0x3000;
-        this->SetAnim(PLAYER_ANIM_TREE_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_TREE_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateStep = PLAYER_CLIMB_STEP_GRAB;
     }
 
@@ -8608,12 +8664,12 @@ int daPly_c::St_Climb_Init() {
 
     mStateWork = 0;
     mWalkTimer = 3;
-    this->mdCcAcPos_c.height = 0x5a000;
+    this->mdCcAcPos_c.height = FX32_CONST(90);
     mHideShadow = 1;
 
     {
         dCc_c *b = mClimbClsn;
-        if (b->flags & 0x1000000) {
+        if (b->flags & DCC_TREE) {
             if ((b->height >> 2) <= this->mAttachOffsetY) {
                 if (WasState(&St_Headstand) == 0) {
                     mJumpComboTimer = 15;
@@ -8636,7 +8692,7 @@ int daPly_c::PushApartClimbingPlayers() {
 
     if (mdCcAcPos_c.otherOwner == 0)
         return 0;
-    if ((mdCcAcPos_c.hitFlags & 0x400000) == 0)
+    if ((mdCcAcPos_c.hitFlags & DCC_PLAYER) == 0)
         return 0;
     o = (daPly_c *)dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
     if (o == 0 || o == this)
@@ -8752,7 +8808,7 @@ int daPly_c::St_Shell_Cleanup() {
     if (p != 0) {
         p->mCarrier = 0;
         mRidingShell = 0;
-        mPos.y += 0x46000;
+        mPos.y += FX32_CONST(70);
         mIsAirborne = 1;
         mLandSoundPlayed = 0;
         EndStateMusic(0x33);
@@ -8798,10 +8854,10 @@ int daPly_c::St_Shell_Main() {
         int accel;
         if (gControllerInputs[gActivePlayerSlot].mag != 0) {
             target = mDesiredAngleY;
-            accel = 0x40000;
+            accel = FX32_CONST(64);
         } else {
             target = mAngle.y;
-            accel = 0x18000;
+            accel = FX32_CONST(24);
         }
         s16 angleSave = mPrevAngle.y;
         ApproachAngle(&mPrevAngle.y, target, 8, 0x800, 0x100);
@@ -8846,24 +8902,24 @@ int daPly_c::St_Shell_Main() {
             mHeadRot[2] = 0;
             mSpineRot[2] = mHeadRot[2];
             UpdateAirMovement(0x1800, 0x800);
-            mVertAccel = -0x4000;
-            mTerminalVelocity = -0x4b000;
+            mVertAccel = -FX32_CONST(4);
+            mTerminalVelocity = -FX32_CONST(75);
             if (mSpeed.y >= 0) {
-                mVertAccel = -0x8000;
+                mVertAccel = -FX32_CONST(8);
                 if (gControllerInputs[gActivePlayerSlot].held & 2) {
-                    mVertAccel = -0x3400;
+                    mVertAccel = -FX32_CONST(3.25);
                 }
             } else {
                 if ((gControllerInputs[gActivePlayerSlot].held & 2) && mHasWings != 0) {
-                    mVertAccel = -0x2000;
-                    mTerminalVelocity = -0x25800;
+                    mVertAccel = -FX32_CONST(2);
+                    mTerminalVelocity = -FX32_CONST(37.5);
                 }
             }
         }
     }
 
     if (this->FinishedAnim() && this->IsAnim(PLAYER_ANIM_RIDE_START)) {
-        this->SetAnim(PLAYER_ANIM_RIDE, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_RIDE, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     AdvanceAnims();
     return 1;
@@ -8890,13 +8946,13 @@ void daPly_c::UpdateShellLean(int angle) {
     else if (w > 0x1000)
         w = 0x1000;
     ApproachAngle(&mSpineRot[2], w, 8, 0x200, 0x20);
-    mHeadRotMode = 1;
-    mModelOffsetY = 0x46000;
+    mHeadRotMode = HEAD_ROT_ADD;
+    mModelOffsetY = FX32_CONST(70);
 }
 
 int daPly_c::St_Shell_Init() {
     ReleaseHeldActor();
-    this->SetAnim(PLAYER_ANIM_RIDE_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_RIDE_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     StartStateMusic(NCS_BGM_MUTEKI);
     return 1;
@@ -8922,11 +8978,11 @@ int daPly_c::St_HurtWater_Main() {
             if (mHurtDamage)
                 mInvincibleTimer = 36;
         } else {
-            Die(8);
+            Die(PLAYER_DEATH_DROWNED);
             return 1;
         }
     }
-    int lim = gWaterHeight - 0x50000;
+    int lim = gWaterHeight - FX32_CONST(80);
     if (mPos.y >= lim && (mClsnFlags & 1) == 0) {
         if (mSpeed.y >= 0) {
             mPos.y = lim;
@@ -8941,12 +8997,12 @@ int daPly_c::St_HurtWater_Main() {
 int daPly_c::St_HurtWater_Init() {
     extern dCamera_c *gCamera;
     unsigned a = sHurtWaterAnims[mStateStep & 1];
-    this->SetAnim(a, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(a, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateWork = 0;
     mStateArg = 0;
     mVertAccel = 0;
-    mTerminalVelocity = -0xc000;
-    mSpeed.y = 0x10000;
+    mTerminalVelocity = -FX32_CONST(12);
+    mSpeed.y = FX32_CONST(16);
     mIsTakingDamage = 1;
     if (mHurtDamage) {
         int b = mStateStep & 0xf0;
@@ -8987,30 +9043,30 @@ int daPly_c::St_MetalWaterWater_Main() {
     if (mStateWork == 0) {
         v = 0;
         if (gControllerInputsMag[gActivePlayerSlot].a != 0) {
-            v = ScaleByStickMag(0x14000, 0x1000);
+            v = ScaleByStickMag(FX32_CONST(20), 0x1000);
             ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 0x20, 0x1000, 0x10);
         }
         mAngle.y = mPrevAngle.y;
         ApproachLinear(mHorzSpeed, v, 0x400);
         py = mPos.y;
-        lim = py + 0x46000;
+        lim = py + FX32_CONST(70);
         if (mIsMega != 0)
-            lim = py + 0xd2000;
+            lim = py + FX32_CONST(210);
         if (gWaterHeight > lim) {
             mVertAccel = -0x1800;
-            mTerminalVelocity = -0x14000;
+            mTerminalVelocity = -FX32_CONST(20);
         } else {
-            mVertAccel = -0x4000;
-            mTerminalVelocity = -0x4b000;
+            mVertAccel = -FX32_CONST(4);
+            mTerminalVelocity = -FX32_CONST(75);
         }
         if (mIsAirborne == 0) {
             Sound::PlayBank0(NCS_SE_PT_METAL_LAND_W, mCamSpacePos);
             Vector3 pos = mPos;
             if (mIsMega != 0) {
-                pos.y += 0x19000;
+                pos.y += FX32_CONST(25);
                 Particle::System::NewSimple(kPtclMegaGroundPuffWater, pos.x, pos.y, pos.z);
             } else {
-                pos.y += 0x32000;
+                pos.y += FX32_CONST(50);
                 Particle::System::NewSimple(0xd7, pos.x, pos.y, pos.z);
             }
             if (gControllerInputsMag[gActivePlayerSlot].a != 0) {
@@ -9018,9 +9074,9 @@ int daPly_c::St_MetalWaterWater_Main() {
             } else {
                 mHorzSpeed = 0;
                 if (mStateStep != 0)
-                    this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 else
-                    this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_LAEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateWork = 1;
             }
         }
@@ -9040,10 +9096,10 @@ int daPly_c::St_MetalWaterWater_Init() {
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     if (mStateStep == 0) {
-        SetVertSpeedByCharFactor(0x20000);
-        this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        SetVertSpeedByCharFactor(FX32_CONST(32));
+        this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
-        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
     Sound::PlayBank0(NCS_SE_PT_METAL_JUMP_W, mCamSpacePos);
     mStateWork = 0;
@@ -9055,7 +9111,7 @@ int daPly_c::St_MetalWaterGround_Main() {
     if (UpdateSwimHealth())
         return 1;
     int u703 = mIsMega;
-    if ((gWaterHeight - 0x50000) < (mPos.y - 0xa000)) {
+    if ((gWaterHeight - FX32_CONST(80)) < (mPos.y - FX32_CONST(10))) {
         mIsUnderwater = 0;
         this->ChangeState(St_Walk);
         return 1;
@@ -9078,15 +9134,15 @@ int daPly_c::St_MetalWaterGround_Main() {
     int approach = 0;
     if (gControllerInputs[gActivePlayerSlot].mag != 0) {
         ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 8, 0x1000, 0x80);
-        approach = ScaleByStickMag(0x14000, 0x1000);
+        approach = ScaleByStickMag(FX32_CONST(20), 0x1000);
     }
     ApproachLinear(mHorzSpeed, approach, 0x1000);
     mAngle.y = mPrevAngle.y;
     if(mIsMega != 0){
         if(mHorzSpeed == 0){
-            this->SetAnim(PLAYER_ANIM_SU_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SU_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }else if(this->IsAnim(PLAYER_ANIM_SU_WAIT) != 0){
-            this->SetAnim(PLAYER_ANIM_SU_WALK_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SU_WALK_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }else if(this->IsAnim(PLAYER_ANIM_SU_WALK_START) != 0){
             if(this->FinishedAnim() != 0){
                 this->SetAnim(PLAYER_ANIM_SU_WALK, PLAYER_ANIM_FLAG_LOOP, gControllerInputs[gActivePlayerSlot].mag * 2, 0);
@@ -9097,13 +9153,13 @@ int daPly_c::St_MetalWaterGround_Main() {
                 this->SetAnim(PLAYER_ANIM_SU_WALK, PLAYER_ANIM_FLAG_LOOP, v * 2, 0);
                 SpawnMegaFootstep();
             }else{
-                this->SetAnim(PLAYER_ANIM_SU_WALK_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SU_WALK_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             }
         }
     }else if(mHorzSpeed == 0){
-        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }else{
-        this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         int r5 = (int)((((long long)mHorzSpeed << 9) + 0x800) >> 12);
         if(r5 < 0x400) r5 = 0x400;
         dExtFrameCtrl_c &anim =
@@ -9131,8 +9187,8 @@ int daPly_c::St_MetalWaterGround_Init() {
     }
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
     mVertAccel = -0x1800;
-    mTerminalVelocity = -0x14000;
-    if (mHorzSpeed >= 0x14000) mHorzSpeed = 0x14000;
+    mTerminalVelocity = -FX32_CONST(20);
+    if (mHorzSpeed >= FX32_CONST(20)) mHorzSpeed = FX32_CONST(20);
     mIsUnderwater = 1;
     return 1;
 }
@@ -9142,7 +9198,7 @@ int daPly_c::St_MetalWaterGround_Init() {
 void daPly_c::UpdateMegaWaterSurfaceEffect() {
     if (this->mIsMega == 0)
         return;
-    if (this->mPos.y + 0x180000 <= gWaterHeight)
+    if (this->mPos.y + FX32_CONST(384) <= gWaterHeight)
         return;
     this->SpawnWaterSurfaceEffect(this->mHorzSpeed);
 }
@@ -9164,21 +9220,21 @@ void daPly_c::SplitSpeedByPitch(int v, int *out1, int *out2) {
 
 /* Starts holding an object underwater: the swim_carry anim. */
 int daPly_c::StartSwimCarry() {
-    this->SetAnim(PLAYER_ANIM_SWIM_CARRY, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SWIM_CARRY, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     this->mStateStep = PLAYER_SWIM_STEP_GRAB;
     return 7;
 }
 
 /* Back to treading water: the paddle_end anim. */
 void daPly_c::StartPaddleEnd() {
-    SetAnim(PLAYER_ANIM_PADDLE_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    SetAnim(PLAYER_ANIM_PADDLE_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = PLAYER_SWIM_STEP_IDLE;
     mStateTimer = 0;
 }
 
 /* The swim_attack anim, for 16 frames. */
 void daPly_c::StartSwimAttackAnim() {
-    SetAnim(PLAYER_ANIM_SWIM_ATTACK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    SetAnim(PLAYER_ANIM_SWIM_ATTACK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = PLAYER_SWIM_STEP_ATTACK;
     mStateTimer = 16;
     mStateWork &= 0xa;
@@ -9195,14 +9251,14 @@ void daPly_c::StartSwimAttack() {
 
 /* The second paddle stroke. */
 void daPly_c::StartPaddleStroke2() {
-    SetAnim(PLAYER_ANIM_PADDLE2, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    SetAnim(PLAYER_ANIM_PADDLE2, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = PLAYER_SWIM_STEP_STROKE2;
     mStateTimer = 7;
 }
 
 /* The first paddle stroke and its sound. */
 void daPly_c::StartPaddleStroke1() {
-    SetAnim(PLAYER_ANIM_PADDLE1, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    SetAnim(PLAYER_ANIM_PADDLE1, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = PLAYER_SWIM_STEP_STROKE1;
     mStateTimer = 15;
     mStateWork &= 0xfe;
@@ -9370,7 +9426,7 @@ int daPly_c::St_Swim_Main() {
         return 1;
     }
     if (this->GetHealth() == 0) {
-        Die(8);
+        Die(PLAYER_DEATH_DROWNED);
         return 1;
     }
     if (this->IsWaterBelowSurface() == 0) {
@@ -9389,16 +9445,16 @@ int daPly_c::St_Swim_Main() {
 
     if (mJumpComboTimer != 0) {
         pos = mPos;
-        pos.y += 0x32000;
+        pos.y += FX32_CONST(50);
         mParticle3 = Particle::System::NewCheckWater(mParticle3, 0xcd, pos.x, pos.y, pos.z, 0);
     }
 
     if (mPrevVertSpeed == 0 && mMeshClsn.IsOnGround() != 0) {
         fr = SurfaceInfo_GetNormal((int)&mMeshClsn.GetFloorResult()->surface);
         ang = fr[1];
-        if (ang < 0x720 && ang > 0x400 && mPos.y >= mWaterSurfaceY - 0xc8000) {
+        if (ang < 0x720 && ang > 0x400 && mPos.y >= mWaterSurfaceY - FX32_CONST(200)) {
             int at;
-            mPos.y = mPreClsnPos.y - 0x8000;
+            mPos.y = mPreClsnPos.y - FX32_CONST(8);
             at = cstd::atan2(fr[0], fr[2]);
             vec.x = 0;
             vec.y = 0;
@@ -9421,7 +9477,7 @@ int daPly_c::St_Swim_Main() {
         mAngleYSpeed = 0;
         ApproachLinear(mPrevVertSpeed, 0, 0x5000);
         if (this->IsAnim(PLAYER_ANIM_SWIM_WAIT) == 0 && this->FinishedAnim() != 0) {
-            this->SetAnim(PLAYER_ANIM_SWIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SWIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
         if (mPrevVertSpeed == 0) {
             mStateStep = PLAYER_SWIM_STEP_IDLE;
@@ -9436,31 +9492,31 @@ int daPly_c::St_Swim_Main() {
         ApproachLinear(mPrevVertSpeed, 0, speedStep);
         if (this->IsAnim(PLAYER_ANIM_SWIM_WAIT) == 0) {
             if (this->FinishedAnim() != 0) {
-                this->SetAnim(PLAYER_ANIM_SWIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SWIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
         } else if (mAngle.x >= 0x1000) {
             dExtFrameCtrl_c &anim =
                 *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
-            if (anim.speed != 0x3000) {
+            if (anim.speed != FX32_CONST(3)) {
                 dExtFrameCtrl_c &again =
                     *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
-                again.speed = 0x3000;
+                again.speed = FX32_CONST(3);
             }
         } else if (mAngleYSpeed != 0) {
             dExtFrameCtrl_c &anim =
                 *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
-            if (anim.speed != 0x2000) {
+            if (anim.speed != FX32_CONST(2)) {
                 dExtFrameCtrl_c &again =
                     *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
-                again.speed = 0x2000;
+                again.speed = FX32_CONST(2);
             }
         } else {
             dExtFrameCtrl_c &anim =
                 *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
-            if (anim.speed != 0x1000) {
+            if (anim.speed != FX32_ONE) {
                 dExtFrameCtrl_c &again =
                     *mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)];
-                again.speed = 0x1000;
+                again.speed = FX32_ONE;
             }
         }
         if (TryEnterWaterJumpState() != 0)
@@ -9479,7 +9535,7 @@ int daPly_c::St_Swim_Main() {
             strokeStep = 0x1800;
         else
             strokeStep = 0;
-        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(0x10000), strokeStep);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(16)), strokeStep);
         if (mStateTimer < 10 && t4 == 0) {
             mStateWork |= 1;
         }
@@ -9492,11 +9548,11 @@ int daPly_c::St_Swim_Main() {
         }
         break;
     case PLAYER_SWIM_STEP_KICK:
-        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(0xc000), 0x200);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(12)), 0x200);
         if (TryEnterWaterJumpState() != 0)
             return 1;
         if (t4 != 0) {
-            this->SetAnim(PLAYER_ANIM_SWIM, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SWIM, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             if (mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(
                     0) != 0) {
                 Sound::PlayBank0(NCS_SE_PT_SWIM_FOOT, mCamSpacePos);
@@ -9523,7 +9579,7 @@ int daPly_c::St_Swim_Main() {
         break;
     case PLAYER_SWIM_STEP_ATTACK:
         SetFirstPunchAttackClsn();
-        targetSpeed = ScaleSwimSpeed(0x10000);
+        targetSpeed = ScaleSwimSpeed(FX32_CONST(16));
         a4 = mStateTimer;
         if (a4 >= 5)
             speedStep = 0x1000;
@@ -9538,7 +9594,7 @@ int daPly_c::St_Swim_Main() {
                 mStateStep = PLAYER_SWIM_STEP_CARRY;
                 mStateTimer = 240;
                 mHeldObj->mFlags |= 0x4000;
-                this->SetAnim(PLAYER_ANIM_PADDLE_CARRY, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_PADDLE_CARRY, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             } else {
                 StartPaddleEnd();
             }
@@ -9557,16 +9613,16 @@ int daPly_c::St_Swim_Main() {
         if (this->FinishedAnim() != 0) {
             mStateStep = PLAYER_SWIM_STEP_CARRY;
             mStateTimer = 240;
-            this->SetAnim(PLAYER_ANIM_PADDLE_CARRY, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_PADDLE_CARRY, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mHeldObj->mFlags |= 0x4000;
             StartStateMusic(NCS_BGM_MUTEKI);
             mSwimMusicPushed = 1;
         }
         break;
     case PLAYER_SWIM_STEP_CARRY:
-        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(0x1e000), 0x400);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(30)), 0x400);
         if ((gControllerInputs[gActivePlayerSlot].pressed) & 1) {
-            this->SetAnim(PLAYER_ANIM_SWIM_THROW, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SWIM_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_SWIM_STEP_THROW;
             EndStateMusic(0x33);
         }
@@ -9621,8 +9677,8 @@ int daPly_c::TryEnterWaterJumpState() {
     a2.x = mPos.x;
     a2.y = mPos.y;
     a2.z = mPos.z;
-    a1.y += 0x50000;
-    a2.y += 0x96000;
+    a1.y += FX32_CONST(80);
+    a2.y += FX32_CONST(150);
     rl1.SetObjAndLine(a1, a2, this);
     if (rl1.DetectClsn()) {
         return 0;
@@ -9638,13 +9694,13 @@ int daPly_c::TryEnterWaterJumpState() {
         dBgCh_Lin rl2;
         ax = mPos.x;
         az = mPos.z;
-        ay = mPos.y + 0x32000;
+        ay = mPos.y + FX32_CONST(50);
         b1.x = ax;
         b1.y = ay;
         b1.z = az;
         bz = mPos.z + FX_SinCosTable_[(ang >> 4) * 2 + 1] * 0x64;
         bx = mPos.x + FX_SinCosTable_[(ang >> 4) * 2] * 0x64;
-        by = mPos.y + 0x32000;
+        by = mPos.y + FX32_CONST(50);
         b2.x = bx;
         b2.y = by;
         b2.z = bz;
@@ -9670,10 +9726,10 @@ int daPly_c::St_Swim_Init() {
     extern dCamera_c *gCamera;
     ReleaseHeldActor();
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
-    this->SetAnim(PLAYER_ANIM_SWIM_IN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SWIM_IN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = PLAYER_SWIM_STEP_ENTER;
     mVertAccel = 0;
-    mTerminalVelocity = -0xc000;
+    mTerminalVelocity = -FX32_CONST(12);
     mIsUnderwater = 1;
     gCamera->SetWaterSurfaceState(mPlayerNo);
     mPrevVertSpeed = mSpeed.y;
@@ -9700,7 +9756,7 @@ int daPly_c::UpdateSwimWaterSurface() {
     int y, threshold;
     Vector3 pos;
 
-    threshold = gWaterHeight - 0x50000;
+    threshold = gWaterHeight - FX32_CONST(80);
     y = mPos.y;
     if (y >= threshold) {
         if ((mClsnFlags & 1) == 0) {
@@ -9709,7 +9765,7 @@ int daPly_c::UpdateSwimWaterSurface() {
                 mSpeed.y = 0;
             }
         } else {
-            if (threshold < y - 0xa000) {
+            if (threshold < y - FX32_CONST(10)) {
                 mIsUnderwater = 0;
                 ChangeState(St_Walk);
                 return 1;
@@ -9742,7 +9798,7 @@ int daPly_c::UpdateSwimWaterSurface() {
     }
     Vec3_LslInPlace(&pos, 3);
 
-    if (pos.y < gWaterHeight - 0x1e000) {
+    if (pos.y < gWaterHeight - FX32_CONST(30)) {
         Particle::System::NewBubble(pos);
         if (mStateWaitTimer == 0) {
             Sound::PlayBank3(NCS_SE_SCT_BIGBUBBLE, mCamSpacePos);
@@ -9761,9 +9817,9 @@ void daPly_c::ClampSwimHeight() {
     if (!IsState(St_Swim))
         return;
 
-    if (mPos.y >= gWaterHeight - 0x50000) {
+    if (mPos.y >= gWaterHeight - FX32_CONST(80)) {
         if (!mMeshClsn.IsOnGround())
-            mPos.y = gWaterHeight - 0x50000;
+            mPos.y = gWaterHeight - FX32_CONST(80);
     }
 
     dBgCh_Lin rl;
@@ -9773,21 +9829,21 @@ void daPly_c::ClampSwimHeight() {
     v2.x = mPos.x;
     v2.y = mPos.y;
     v2.z = mPos.z;
-    v1.y += 0x50000;
-    v2.y += 0x96000;
+    v1.y += FX32_CONST(80);
+    v2.y += FX32_CONST(150);
     rl.SetObjAndLine(v1, v2, this);
     if (rl.DetectClsn()) {
         ::Vector3 cp = rl.GetClsnPos();
-        if (mPos.y >= cp.y - 0x82000) {
-            mPos.y -= 0x4000;
-            if (mPos.y < cp.y - 0x82000)
-                mPos.y = cp.y - 0x82000;
+        if (mPos.y >= cp.y - FX32_CONST(130)) {
+            mPos.y -= FX32_CONST(4);
+            if (mPos.y < cp.y - FX32_CONST(130))
+                mPos.y = cp.y - FX32_CONST(130);
         }
     }
 }
 
 void daPly_c::SpawnWaterSurfaceEffect(int moving) {
-    Vector3 pos(mPos.x, gWaterHeight + 0x3000, mPos.z);
+    Vector3 pos(mPos.x, gWaterHeight + FX32_CONST(3), mPos.z);
 
     if (mIsMega != 0) {
         if (moving != 0) {
@@ -9812,13 +9868,13 @@ void daPly_c::SpawnWaterSplash() {
     Vector3 v = mPos;
     int effectID;
 
-    v.y = gWaterHeight + 0x4b000;
+    v.y = gWaterHeight + FX32_CONST(75);
     effectID = 0xce;
     if (mIsMega)
         effectID = 0x54;
     Particle::System::NewFitWaterRaised(0, effectID, v.x, v.y, v.z, 0);
 
-    v.y = gWaterHeight + 0x3000;
+    v.y = gWaterHeight + FX32_CONST(3);
     effectID = 0xcf;
     if (mIsMega)
         effectID = 0x55;
@@ -9841,7 +9897,7 @@ void daPly_c::SpawnWaterSplash() {
  * St_HurtWater_Main, St_Swallow_Main and the no-control underwater idle. */
 int daPly_c::GetWaterIdleVertSpeed() {
     int v;
-    if (gWaterHeight - 0x50000 - mPos.y < 0x1f4000)
+    if (gWaterHeight - FX32_CONST(80) - mPos.y < 0x1f4000)
         return 0x1800;
     v = sCharacterWaterSinkSpeeds[param1];
     return -(int)((((long long)v << 13) + 0x800) >> 12);
@@ -9850,7 +9906,7 @@ int daPly_c::GetWaterIdleVertSpeed() {
 /* Deeper than 0x8c below the water surface: N64's update_mario_health
  * recovers health only above waterLevel - 140. */
 int daPly_c::IsHeadUnderwater() {
-    return gWaterHeight - 0x50000 >= mPos.y + 0x3c000;
+    return gWaterHeight - FX32_CONST(80) >= mPos.y + FX32_CONST(60);
 }
 
 /* Hysteresis for the swim camera, toggling mStateWork bit 2: SetWaterSurfaceState when
@@ -9860,12 +9916,12 @@ void daPly_c::UpdateWaterCamera() {
     dCamera_c *g = gCamera;
 
     if (mStateWork & 2) {
-        if (gWaterHeight - 0x50000 - mPos.y >= 0x64000)
+        if (gWaterHeight - FX32_CONST(80) - mPos.y >= 0x64000)
             return;
         g->SetWaterSurfaceState(mPlayerNo);
         mStateWork ^= 2;
     } else {
-        if (gWaterHeight - 0x50000 - mPos.y <= 0x12c000)
+        if (gWaterHeight - FX32_CONST(80) - mPos.y <= 0x12c000)
             return;
         g->SetUnderwaterState(mPlayerNo);
         mStateWork |= 2;
@@ -9916,7 +9972,7 @@ int daPly_c::UpdateSwimHealth() {
         mAirDrainCounter = 0;
         if (TakeDamage(0x100, 0) != 0) {
             DropHeldObj();
-            Die(7);
+            Die(PLAYER_DEATH_OUT_OF_AIR);
             return 1;
         }
     }
@@ -9936,7 +9992,7 @@ int daPly_c::IsWaterBelowSurface() {
     Vector3 v;
     int y = mPos.y;
     int g = gWaterHeight;
-    if (g < y - 0x64000)
+    if (g < y - FX32_CONST(100))
         return 0;
     {
         int d = g - y;
@@ -9948,7 +10004,7 @@ int daPly_c::IsWaterBelowSurface() {
     dBgCh_Gnd rg;
     {
         int z = mPos.z;
-        int yy = gWaterHeight + 0xc8000;
+        int yy = gWaterHeight + FX32_CONST(200);
         int x = mPos.x;
         v.x = x;
         v.y = yy;
@@ -9999,11 +10055,11 @@ int daPly_c::CheckCeilingHit() {
     v2.z = mPos.z;
     v1.y = y1 + 0x64000;
     v2.y = y2 + 0x96000;
-    lim = 0x8c000;
+    lim = FX32_CONST(140);
     if (IsHoldingObject(this)) {
         if (param1 == PLAYER_CHAR_WARIO) {
-            v2.y += 0x32000;
-            lim = 0xb4000;
+            v2.y += FX32_CONST(50);
+            lim = FX32_CONST(180);
         }
     }
     line.StopIgnoringVanishSurfaces();
@@ -10015,7 +10071,7 @@ int daPly_c::CheckCeilingHit() {
         if (line.surface.clps.GetSurfaceType() == 3) {
             if (!IsHoldingObject(this)) {
                 ChangeState(St_CeilingGrate);
-                mPos.y = cp.y - 0x78000;
+                mPos.y = cp.y - FX32_CONST(120);
                 return 1;
             }
         }
@@ -10023,7 +10079,7 @@ int daPly_c::CheckCeilingHit() {
             int d = cp.y - mPos.y;
             if (d < 0) d = -d;
             if (d < lim) {
-                mSpeed.y = -0x1000;
+                mSpeed.y = -FX32_ONE;
                 mClsnFlags |= 8;
                 dBgPi hit(line);
                 dActor_c *a = dActor_c::FindWithID(hit.GetClsnID());
@@ -10070,7 +10126,7 @@ void daPly_c::UpdateCeilingGrateMove() {
     extern ControllerInput gControllerInputs[];
     if (gControllerInputs[gActivePlayerSlot].mag == 0)
         return;
-    ApproachLinear(mHorzSpeed, ScaleByStickMag(0x8000, 0x2000), 0x1000);
+    ApproachLinear(mHorzSpeed, ScaleByStickMag(FX32_CONST(8), FX32_CONST(2)), 0x1000);
     ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 0x10, 0x1000, 0x200);
     mAngle.y = mPrevAngle.y;
 }
@@ -10089,7 +10145,7 @@ int daPly_c::St_CeilingGrate_Main() {
     r4 = GetCeilingGrateY();
     if (r4 == 0x80000000) {
         mPos = mPreClsnPos;
-        r4 = mPos.y + 0x90000;
+        r4 = mPos.y + FX32_CONST(144);
     }
 
     {
@@ -10113,7 +10169,7 @@ int daPly_c::St_CeilingGrate_Main() {
         StopMoving();
         if (this->FinishedAnim() != 0) {
             mStateStep = 1;
-            this->SetAnim(sCeilingGrateAnims[mStateWork & 1], PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(sCeilingGrateAnims[mStateWork & 1], PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
         {
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
@@ -10144,10 +10200,10 @@ int daPly_c::St_CeilingGrate_Main() {
             Sound::PlayBank0(NCS_SE_PT_UNTEI, mCamSpacePos);
             if (gControllerInputs[gActivePlayerSlot].mag != 0) {
                 mStateWork ^= 1;
-                this->SetAnim(sCeilingGrateAnims[(mStateWork & 1) + 2], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(sCeilingGrateAnims[(mStateWork & 1) + 2], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             } else {
                 mStateStep = 1;
-                this->SetAnim(sCeilingGrateAnims[mStateWork & 1], PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(sCeilingGrateAnims[mStateWork & 1], PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
         }
         break;
@@ -10162,7 +10218,7 @@ int daPly_c::St_CeilingGrate_Init() {
     StopMoving();
     mStateStep = 0;
     mStateWork = 0;
-    this->SetAnim(PLAYER_ANIM_MONKEY_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_MONKEY_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -10213,7 +10269,7 @@ int daPly_c::St_OnWall_Main() {
         }
         ApproachLinear(mAngle.y, (s16)a, 0x800);
         mPrevAngle.y = a;
-        mHorzSpeed = ScaleByStickMag(0xa000, 0x2000);
+        mHorzSpeed = ScaleByStickMag(FX32_CONST(10), FX32_CONST(2));
         ((BgChEvt *)&mMeshClsn)->NotifyWallPushed(this);
     } else {
         if (gControllerInputs[gActivePlayerSlot].mag != 0) {
@@ -10239,13 +10295,13 @@ int daPly_c::St_OnWall_Main() {
                 anim = PLAYER_ANIM_WALL_WALK_L;
             }
             fx32 spd = FX_MUL(mHorzSpeed, 0x600);
-            if (spd < 0x400)
-                spd = 0x400;
+            if (spd < FX32_CONST(0.25))
+                spd = FX32_CONST(0.25);
             this->SetAnim(anim, PLAYER_ANIM_FLAG_LOOP, spd, 0);
-            UpdateGroundSpeed(ScaleByStickMag(0x6000, 0x1000), 0x1000);
+            UpdateGroundSpeed(ScaleByStickMag(FX32_CONST(6), 0x1000), 0x1000);
         } else {
             mHorzSpeed = 0;
-            this->SetAnim(PLAYER_ANIM_WALL_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_WALL_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
     }
     AdvanceAnims();
@@ -10274,13 +10330,13 @@ int daPly_c::HasLedgeWall() {
         int t = FX_SinCosTable_[j + 1] * 32;
         int ax = mPos.x + s;
         int az = mPos.z + t;
-        int ay = mPos.y - 0x20000;
+        int ay = mPos.y - FX32_CONST(32);
         v1.x = ax;
         v1.y = ay;
         v1.z = az;
         int bx = mPos.x + s;
         int bz = mPos.z + t;
-        int by = mPos.y + 0x20000;
+        int by = mPos.y + FX32_CONST(32);
         v2.x = bx;
         v2.y = by;
         v2.z = bz;
@@ -10315,7 +10371,7 @@ int daPly_c::CheckLedgeHangFall() {
 
     {
         int az = mPos.z + (r5 << 5);
-        int ay = mPos.y - 0xa000;
+        int ay = mPos.y - FX32_CONST(10);
         int ax = mPos.x + (r6 << 5);
         pts[1].x = ax;
         pts[1].y = ay;
@@ -10324,7 +10380,7 @@ int daPly_c::CheckLedgeHangFall() {
     {
         int bx = mPos.x + r6 * 0x60;
         int bz = mPos.z + r5 * 0x60;
-        int by = mPos.y - 0xa000;
+        int by = mPos.y - FX32_CONST(10);
         pts[2].x = bx;
         pts[2].y = by;
         pts[2].z = bz;
@@ -10334,7 +10390,7 @@ int daPly_c::CheckLedgeHangFall() {
     line.SetObjAndLine(pts[1], pts[2], this);
     if (line.DetectClsn()) {
         mPos.x += r5 * 0x60;
-        mPos.y -= 0x80000;
+        mPos.y -= FX32_CONST(128);
         mPos.z += r5 * 0x60;
         ChangeState(St_Fall);
         return 1;
@@ -10432,7 +10488,7 @@ int daPly_c::IsLedgeUnstable() {
             int x = mPos.x;
             int pz = z + (dz << 5);
             int px = x + (dx << 5);
-            int py = y + 0x14000;
+            int py = y + FX32_CONST(20);
             pts[1].x = px;
             pts[1].y = py;
             pts[1].z = pz;
@@ -10440,13 +10496,13 @@ int daPly_c::IsLedgeUnstable() {
     }
     rg.SetObjAndPos(pts[1], this);
     if (rg.DetectClsn() != 0) {
-        if (rg.clsnY >= mPos.y - 0x50000) {
+        if (rg.clsnY >= mPos.y - FX32_CONST(80)) {
             return 1;
         }
     }
     {
         int y = mPos.y;
-        int yl = y - 0xa000;
+        int yl = y - FX32_CONST(10);
         int px = pts[1].x;
         int pz = pts[1].z;
         pts[2].x = px;
@@ -10533,7 +10589,7 @@ int daPly_c::FindLedge(int y, int flag) {
     }
     gy = rg.clsnY;
     if (flag != 0) {
-        if (gy > mPos.y + 0x64000 || gy < mPos.y) {
+        if (gy > mPos.y + FX32_CONST(100) || gy < mPos.y) {
             return 0;
         }
     } else {
@@ -10583,8 +10639,8 @@ int daPly_c::FindLedge(int y, int flag) {
         }
     }
     ::Vector3 clsnPos = rl.GetClsnPos();
-    lineStart.y += 0x64000;
-    pos1.y += 0x64000;
+    lineStart.y += FX32_CONST(100);
+    pos1.y += FX32_CONST(100);
     rl.SetObjAndLine(lineStart, pos1, this);
     if (rl.DetectClsn()) {
         return 0;
@@ -10594,7 +10650,7 @@ int daPly_c::FindLedge(int y, int flag) {
     line2.x = mPos.x;
     line2.y = mPos.y;
     line2.z = mPos.z;
-    line2.y = gy + 0xa000;
+    line2.y = gy + FX32_CONST(10);
     rl.SetObjAndLine(lineStart, line2, this);
     if (rl.DetectClsn()) {
         return 0;
@@ -10637,7 +10693,7 @@ int daPly_c::TryGrabLedgeBehind() {
         IsState(St_CeilingGrate) != 0 || mIsAirborne == 0)
         return 0;
 
-    if (mHorzSpeed > ScaleByCharFactor(0x14000))
+    if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(20)))
         return 0;
 
     thresh = 0xa0;
@@ -10671,10 +10727,10 @@ int daPly_c::St_LedgeGrab_Main() {
 int daPly_c::St_LedgeGrab_Init() {
 
     if (mStateStep) {
-        this->SetAnim(PLAYER_ANIM_HANG_JUMP_UP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_HANG_JUMP_UP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_CLIMB_S, mCamSpacePos);
     } else {
-        this->SetAnim(PLAYER_ANIM_HANG_UP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_HANG_UP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_CLIMB, mCamSpacePos);
     }
     return 1;
@@ -10705,7 +10761,7 @@ void daPly_c::DropFromLedge() {
         *p1 = *p1 - 0x64000;
         *p2 = *p2 + (FX_SinCosTable_[idx * 2 + 1] << 6);
     }
-    mHorzSpeed = -0x8000;
+    mHorzSpeed = -FX32_CONST(8);
     ChangeState(St_Fall);
 }
 
@@ -10720,7 +10776,7 @@ int daPly_c::St_LedgeHang_Main() {
         if (d < 0x28000) {
             mPos.y = v;
             mIsAirborne = 0;
-            if (mFloorNormal.y < 0xddb) {
+            if (mFloorNormal.y < FX32_CONST(0.866)) {
                 DropFromLedge();
                 return 1;
             }
@@ -10734,7 +10790,7 @@ int daPly_c::St_LedgeHang_Main() {
 
     if (mStateStep == 0) {
         if (this->FinishedAnim()) {
-            this->SetAnim(PLAYER_ANIM_HANG_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_HANG_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep++;
         }
     } else {
@@ -10777,9 +10833,9 @@ int daPly_c::St_LedgeHang_Init() {
 
     mStateWaitTimer = 0;
     if (mStateStep == 0) {
-        this->SetAnim(PLAYER_ANIM_HANG_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_HANG_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
-        this->SetAnim(PLAYER_ANIM_HANG_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_HANG_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     mStateWaitTimer = 2;
     mPrevAngle.y = mAngle.y;
@@ -10790,7 +10846,7 @@ int daPly_c::St_LedgeHang_Init() {
     {
         VecFx32 z3 = {0, 0, 0};
         Vector3 off;
-        z3.y = -0x64000;
+        z3.y = -FX32_CONST(100);
         off.x = z3.x;
         off.y = z3.y;
         off.z = z3.z;
@@ -10838,7 +10894,7 @@ int daPly_c::St_WallSlide_Main() {
 
 int daPly_c::St_WallSlide_Init() {
 
-    this->SetAnim(PLAYER_ANIM_WSLD, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WSLD, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mHorzSpeed = 0;
     if (mSpeed.y >= 0)
         mSpeed.y = 0;
@@ -10856,7 +10912,7 @@ int daPly_c::St_Crawl_Main() {
     case 3:
         if (this->FinishedAnim()) {
             mStateStep = 4;
-            this->SetAnim(PLAYER_ANIM_CRAWL, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_CRAWL, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
         break;
     case 4: {
@@ -10874,8 +10930,8 @@ int daPly_c::St_Crawl_Main() {
             anim3.speed = shifted;
             if (CheckGroundCancels(1))
                 return 1;
-            int r4v = ScaleByCharFactor(0x8000);
-            int r2v = ScaleByCharFactor(0x1000);
+            int r4v = ScaleByCharFactor(FX32_CONST(8));
+            int r2v = ScaleByCharFactor(FX32_ONE);
             a = ScaleByStickMag(r4v, r2v);
             b = 0x1000;
             ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 0x10, 0x2000, 0x100);
@@ -10884,7 +10940,7 @@ int daPly_c::St_Crawl_Main() {
         } else {
             mHorzSpeed = 0;
             mStateStep = 5;
-            this->SetAnim(PLAYER_ANIM_CRAWL_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_CRAWL_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
         break;
     }
@@ -10904,7 +10960,7 @@ int daPly_c::St_Crawl_Main() {
 int daPly_c::St_Crawl_Init() {
 
     mStateStep = 3;
-    this->SetAnim(PLAYER_ANIM_CRAWL_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_CRAWL_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -10920,7 +10976,7 @@ int daPly_c::HasLowCeiling() {
     y = mPos.y;
     to.y = y;
     to.z = mPos.z;
-    to.y = y + 0x96000;
+    to.y = y + FX32_CONST(150);
     ray.SetObjAndLine(from, to, this);
     if (ray.DetectClsn()) {
         return 1;
@@ -10935,7 +10991,7 @@ int daPly_c::CheckCrouchJump() {
         int speed = mHorzSpeed;
         if (speed == 0) {
             ChangeState(St_BackFlip);
-        } else if (mStateTimer != 0 && speed > 0xa000) {
+        } else if (mStateTimer != 0 && speed > FX32_CONST(10)) {
             ChangeState(St_LongJump);
             return 1;
         } else {
@@ -10951,10 +11007,10 @@ int daPly_c::TryCrouchAttack() {
 
     if ((gControllerInputs[gActivePlayerSlot].pressed & 1) != 0) {
         if (mIsMega != 0) {
-            mPunchKickStep = 2;
+            mPunchKickStep = PUNCH_KICK_STEP_KICK;
             ChangeState(St_PunchKick);
         } else {
-            if (mHorzSpeed >= ScaleByCharFactor(0xa000)) {
+            if (mHorzSpeed >= ScaleByCharFactor(FX32_CONST(10))) {
                 ChangeState(St_SlideKick);
             } else {
                 ChangeState(St_SweepKick);
@@ -10980,7 +11036,7 @@ int daPly_c::St_Crouch_Main() {
     switch (mStateStep) {
     case 0:
         if (this->IsAnim(PLAYER_ANIM_SQUAT_START) && this->FinishedAnim()) {
-            this->SetAnim(PLAYER_ANIM_SQUAT_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SQUAT_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mStateStep = 1;
         }
         if (TryCrouchAttack())
@@ -11007,7 +11063,7 @@ int daPly_c::St_Crouch_Main() {
                 return 1;
             }
         } else {
-            this->SetAnim(PLAYER_ANIM_SQUAT_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SQUAT_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = 2;
         }
         if (TryCrouchAttack())
@@ -11041,10 +11097,10 @@ int daPly_c::St_Crouch_Init() {
             return 1;
     }
     if (mStateStep == 0) {
-        this->SetAnim(PLAYER_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mPrevAngle.y = mAngle.y;
     } else if (mStateStep == 1) {
-        this->SetAnim(PLAYER_ANIM_SQUAT_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SQUAT_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     return 1;
 }
@@ -11126,7 +11182,7 @@ int daPly_c::St_HoldHeavy_Main() {
         if (mHorzSpeed == 0) {
             if (this->FinishedAnim() ||
                 !mModels.mBodyModels[this->GetBodyModelID((u8)param1, 0)]->GetFlags()) {
-                this->SetAnim(sHoldHeavyAnims[mStateWork + 2], PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(sHoldHeavyAnims[mStateWork + 2], PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
         } else {
             UpdateCarryWalkAnim(sHoldHeavyAnims[mStateWork + 4]);
@@ -11139,7 +11195,7 @@ int daPly_c::St_HoldHeavy_Main() {
 int daPly_c::St_HoldHeavy_Init() {
 
   mStateWork=0;
-  this->SetAnim(sHoldHeavyAnims[mStateWork], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+  this->SetAnim(sHoldHeavyAnims[mStateWork], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
   Sound::PlayCharVoice(mCharacter, NCS_SE_VO_GRASP, mCamSpacePos);
   return 1;
 }
@@ -11202,7 +11258,7 @@ int daPly_c::St_HoldLight_Main() {
             return 1;
         }
 
-        if (mSinkDepth > 0x19000) {
+        if (mSinkDepth > FX32_CONST(25)) {
             ReleaseHeldActor();
             this->ChangeState(St_Walk);
             return 1;
@@ -11279,7 +11335,7 @@ int daPly_c::St_HoldLight_Main() {
                         }
                     }
                 }
-                this->SetAnim(animId, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(animId, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
         } else {
             UpdateCarryWalkAnim(0x48);
@@ -11291,8 +11347,8 @@ int daPly_c::St_HoldLight_Main() {
 
 int daPly_c::St_HoldLight_Init() {
 
-    if (mHorzSpeed >= ScaleByCharFactor(0x1c000)) {
-        mHorzSpeed = ScaleByCharFactor(0x1c000);
+    if (mHorzSpeed >= ScaleByCharFactor(FX32_CONST(28))) {
+        mHorzSpeed = ScaleByCharFactor(FX32_CONST(28));
     }
     if (mStateStep == 0) {
         dActor_c *held = mHeldObj;
@@ -11306,7 +11362,7 @@ int daPly_c::St_HoldLight_Init() {
                 }
             }
         }
-        this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_GRASP, mCamSpacePos);
     }
     mStateWork = 0;
@@ -11343,7 +11399,7 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
         w = anim.currFrame;
         /* The whole frame of the 20.12 counter; the u16 parameter's narrowing
            folds with the shift into the ROM's lsl #4 / lsr #16. */
-        SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, 0x2800, w >> 12);
+        SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_CONST(2.5), w >> 12);
     } else {
         int v = mHorzSpeed;
         int shift = v >> 3;
@@ -11392,10 +11448,10 @@ int daPly_c::St_WaitQuicksand_Main() {
         return 1;
     }
     if (v >= 0x46000) {
-        this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
-    if (mSinkDepth >= 0xb4000) {
-        if (Die(3))
+    if (mSinkDepth >= FX32_CONST(180)) {
+        if (Die(PLAYER_DEATH_QUICKSAND))
             return 1;
     }
     CheckWaitCancels(0);
@@ -11405,7 +11461,7 @@ int daPly_c::St_WaitQuicksand_Main() {
 
 int daPly_c::St_WaitQuicksand_Init() {
 
-    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateWork = 0;
     return 1;
 }
@@ -11422,7 +11478,7 @@ int daPly_c::HasSleepBubble() {
 void daPly_c::FallAsleep() {
 
     ChangeState(daPly_c::ST_WAIT);
-    SetAnim(PLAYER_ANIM_LIE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    SetAnim(PLAYER_ANIM_LIE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateStep = 4;
     mSleepBubbleScale.x = 0;
     mSleepBubbleScale.y = 0;
@@ -11454,7 +11510,7 @@ int daPly_c::St_Wait_Cleanup() {
     if (!IsVsMode() &&
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || IsCastleFallCutsceneRunning())) {
         if (mAnimScriptId == 0xf)
-            mRootMotionMode = 0;
+            mRootMotionMode = ROOT_MOTION_OFF;
         mAnimScriptId = 0;
         mAnimScriptStep = 0;
     }
@@ -11476,7 +11532,7 @@ int daPly_c::St_Wait_Main() {
     if (TryEnterTeleportState()) {
         return 1;
     }
-    if (mSinkDepth >= 0x1e000) {
+    if (mSinkDepth >= FX32_CONST(30)) {
         this->ChangeState(St_WaitQuicksand);
         return 1;
     }
@@ -11520,7 +11576,7 @@ int daPly_c::St_Wait_Main() {
         case PLAYER_WAIT_STEP_IN_GAS: {
             if (mIsMetal != 0 || mIsVanish != 0) {
                 mStateStep = PLAYER_WAIT_STEP_STAND;
-                this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 mStateTimer = 900;
             }
             {
@@ -11542,7 +11598,7 @@ int daPly_c::St_Wait_Main() {
 
         case PLAYER_WAIT_STEP_FALL_ASLEEP: {
             if (this->FinishedAnim()) {
-                this->SetAnim(PLAYER_ANIM_SLEEP_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SLEEP_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_ASLEEP;
             }
             {
@@ -11617,7 +11673,7 @@ int daPly_c::St_Wait_Main() {
                 break;
             if (mStateTimer == 0) {
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
-                this->SetAnim(PLAYER_ANIM_SLEEP_TO_LIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SLEEP_TO_LIE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_LIE_DOWN;
                 mSleepStage = 1;
             }
@@ -11628,7 +11684,7 @@ int daPly_c::St_Wait_Main() {
                 return 1;
             }
             if (CheckWakeUpInput() == 1 || (unsigned short)(mStateFlags & 4) != 0) {
-                this->SetAnim(PLAYER_ANIM_SLEEP_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SLEEP_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_END;
             }
             break;
@@ -11636,7 +11692,7 @@ int daPly_c::St_Wait_Main() {
 
         case PLAYER_WAIT_STEP_LIE_DOWN: {
             if (this->FinishedAnim()) {
-                this->SetAnim(PLAYER_ANIM_LIE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_LIE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_LYING;
                 mSleepBubbleScale.x = 0;
                 mSleepBubbleScale.y = 0;
@@ -11654,7 +11710,7 @@ int daPly_c::St_Wait_Main() {
         case PLAYER_WAIT_STEP_SHIVER_START: {
             if (this->FinishedAnim()) {
                 mStateStep = PLAYER_WAIT_STEP_SHIVER;
-                this->SetAnim(PLAYER_ANIM_COLD_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_COLD_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
             CheckWaitCancels(0);
             break;
@@ -11673,11 +11729,11 @@ int daPly_c::St_Wait_Main() {
                 if (!IsVsMode() && ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 ||
                                     IsCastleFallCutsceneRunning()))
                     break;
-                if (CheckWakeUpInput() == 1 || mSleepBubbleScale.x >= 0x3000 ||
+                if (CheckWakeUpInput() == 1 || mSleepBubbleScale.x >= FX32_CONST(3) ||
                     mIsInShallowWater != 0 || (unsigned short)(mStateFlags & 4)) {
                     (this)->PlayYoshiWakeUpEffect();
                     mSleepStage = 0;
-                    this->SetAnim(PLAYER_ANIM_LIE_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_LIE_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                     mStateStep = PLAYER_WAIT_STEP_END;
                 }
             }
@@ -11686,7 +11742,7 @@ int daPly_c::St_Wait_Main() {
 
         case PLAYER_WAIT_STEP_SHIVER: {
             if (CheckWakeUpInput() == 1) {
-                this->SetAnim(PLAYER_ANIM_COLD_WAIT_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_COLD_WAIT_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_END;
             }
             break;
@@ -11694,7 +11750,7 @@ int daPly_c::St_Wait_Main() {
 
         case PLAYER_WAIT_STEP_TIRED_START: {
             if (this->FinishedAnim()) {
-                this->SetAnim(PLAYER_ANIM_DAMAGE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_DAMAGE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_TIRED;
             }
             if ((unsigned short)(mStateFlags & 0x800) == 0) {
@@ -11753,8 +11809,8 @@ void daPly_c::PlayYoshiWakeUpEffect() {
     Sound::PlayBank0(NCS_SE_PT_YOSSY_BUBBLE, this->mCamSpacePos);
     Sound::PlayCharVoice(this->mCharacter, NCS_SE_VO_SLEEP_STOP, this->mCamSpacePos);
     off.x = 0;
-    off.y = 0x1e000;
-    off.z = 0x64000;
+    off.y = FX32_CONST(30);
+    off.z = FX32_CONST(100);
     Vec3_RotateYAndTranslate(&v, &this->mPos, this->mAngle.y, &off);
     Particle::System::NewSimple(kPtclPiranhaWakeA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclPiranhaWakeB, v.x, v.y, v.z);
@@ -11838,32 +11894,32 @@ int daPly_c::UpdateWaitAnim() {
         if (gGameMode == 1)
             flag = 1;
         if (flag != 0) {
-            SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             return 0;
         }
     }
 
-    if (mSinkDepth > 0x32000) {
-        SetAnim(PLAYER_ANIM_SDROP_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    if (mSinkDepth > FX32_CONST(50)) {
+        SetAnim(PLAYER_ANIM_SDROP_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         return 0;
     }
 
     if (mStateStep == PLAYER_WAIT_STEP_STAND) {
-        SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         if (mStateTimer == 0) {
             char v = gCurrentSublevel;
             if (v == 0x13 || v == 0xa || (unsigned)(v - 0x30) <= 1) {
-                SetAnim(PLAYER_ANIM_COLD_WAIT_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                SetAnim(PLAYER_ANIM_COLD_WAIT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_SHIVER_START;
             } else {
                 mStateTimer = 1800;
-                SetAnim(PLAYER_ANIM_SLEEP_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                SetAnim(PLAYER_ANIM_SLEEP_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_FALL_ASLEEP;
             }
             gCamera->mFlags |= 0x2000;
         }
     } else {
-        SetAnim(PLAYER_ANIM_DAMAGE_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        SetAnim(PLAYER_ANIM_DAMAGE_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     return 0;
 }
@@ -11872,14 +11928,14 @@ int daPly_c::St_Wait_Init() {
     mStatePhase = 0;
     if (!IsVsMode() &&
         ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 || IsCastleFallCutsceneRunning())) {
-        this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         mStateStep = PLAYER_WAIT_STEP_STAND;
         return 1;
     }
 
     if (mIsMega != 0) {
         if (!IsVsMode() && !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE))
-            this->SetAnim(PLAYER_ANIM_SU_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SU_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         mStateTimer = 900;
         return 1;
     }
@@ -11887,18 +11943,18 @@ int daPly_c::St_Wait_Init() {
     if (mToxicSurfaceY != 0x80000000 && mPos.y < mToxicSurfaceY - 0x64000 && mIsMetal == 0 &&
         mIsVanish == 0) {
         mStateStep = PLAYER_WAIT_STEP_IN_GAS;
-        this->SetAnim(PLAYER_ANIM_GAS_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_GAS_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         return 1;
     }
 
     mStateStep = PLAYER_WAIT_STEP_STAND;
-    if (mSinkDepth > 0x32000) {
-        this->SetAnim(PLAYER_ANIM_SDROP_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    if (mSinkDepth > FX32_CONST(50)) {
+        this->SetAnim(PLAYER_ANIM_SDROP_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     } else if (this->GetHealth() <= 2) {
         mStateStep = PLAYER_WAIT_STEP_TIRED_START;
-        this->SetAnim(PLAYER_ANIM_DAMAGE_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_DAMAGE_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
-        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     mStateTimer = 900;
     return 1;
@@ -11927,7 +11983,7 @@ int daPly_c::St_TurnAround_Main() {
         sel = (mHorzSpeed < 0) ? 0x1800 : 0x8000;
         r5v = GetSlopeDecel(sel);
         ApproachAngle(&mPrevAngle.y, angle, 0x10, 0x1000, 0x200);
-        speed = ScaleByCharFactor(0x28000);
+        speed = ScaleByCharFactor(FX32_CONST(40));
         ApproachLinear(mHorzSpeed, -speed, r5v);
     } else {
         this->ChangeState(St_Walk);
@@ -11940,9 +11996,9 @@ int daPly_c::St_TurnAround_Main() {
         this->ChangeState(St_SideFlip);
     } else if (mIsAirborne != 0) {
         this->ChangeState(St_Fall);
-    } else if (mHorzSpeed <= 0x12000) {
+    } else if (mHorzSpeed <= FX32_CONST(18)) {
         if (!this->IsAnim(PLAYER_ANIM_TRNED))
-            this->SetAnim(PLAYER_ANIM_TRNED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_TRNED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         if (this->FinishedAnim()) {
             TurnAround();
             this->ChangeState(St_Walk);
@@ -11959,7 +12015,7 @@ int daPly_c::St_TurnAround_Main() {
 
 int daPly_c::St_TurnAround_Init() {
 
-    this->SetAnim(PLAYER_ANIM_TURN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_TURN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     return 1;
 }
@@ -12045,7 +12101,7 @@ int daPly_c::St_Walk_Main() {
         if (this->FinishedAnim()) {
             if (this->IsAnim(PLAYER_ANIM_BRAKE)) {
                 if (mHorzSpeed == 0) {
-                    this->SetAnim(PLAYER_ANIM_BREND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                    this->SetAnim(PLAYER_ANIM_BREND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 }
             } else {
                 if (this->IsAnim(PLAYER_ANIM_BREND)) {
@@ -12115,14 +12171,14 @@ int daPly_c::UpdateWalkingSpeed() {
     if ((stick != 0) && (((u16)(mStateFlags & 0xc)) == 0)) {
         mStickGraceTimer = 4;
         if ((*((u8 *)(gControllerInputsTouching + (gActivePlayerSlot * 0x18)))) == 0) {
-            targetSpeed = ScaleByCharFactor(0x14000);
+            targetSpeed = ScaleByCharFactor(FX32_CONST(20));
             acc = 0x1000;
             if (((gControllerInputs[gActivePlayerSlot].held) & 0x800) == 0) {
                 if (mStateTimer != 0) {
-                    targetSpeed = ScaleByCharFactor(0xa000);
+                    targetSpeed = ScaleByCharFactor(FX32_CONST(10));
                 }
             } else {
-                targetSpeed = ScaleByCharFactor(0x28000);
+                targetSpeed = ScaleByCharFactor(FX32_CONST(40));
             }
         } else {
             if (GetStick() <= StickLo()) {
@@ -12132,8 +12188,8 @@ int daPly_c::UpdateWalkingSpeed() {
                 targetSpeed = (t - StickLoSpd()) << 15;
                 targetSpeed = targetSpeed / (StickHiSpd() - StickLoSpd());
             } else {
-                int a = ScaleByCharFactor(0x28000);
-                int b = ScaleByCharFactor(0xa000);
+                int a = ScaleByCharFactor(FX32_CONST(40));
+                int b = ScaleByCharFactor(FX32_CONST(10));
                 targetSpeed = ScaleByStickMag(a, b);
             }
             acc = 0x1000;
@@ -12163,7 +12219,7 @@ int daPly_c::UpdateWalkingSpeed() {
         if ((param1) == PLAYER_CHAR_LUIGI) {
             u16 h = mWaterRunTimer;
             if (((h != 0) && (mWaterRunLatch != 0)) && (h < 30)) {
-                int a = ScaleByCharFactor(0x28000);
+                int a = ScaleByCharFactor(FX32_CONST(40));
                 int prod = h * a;
                 {
                     int cap = prod / 30;
@@ -12188,7 +12244,7 @@ int daPly_c::UpdateWalkingSpeed() {
         }
         if (yawDiff > 0x6000) {
             int cur = mHorzSpeed;
-            if ((cur >= ScaleByCharFactor(0x1c000)) && (mIsMega == 0)) {
+            if ((cur >= ScaleByCharFactor(FX32_CONST(28))) && (mIsMega == 0)) {
                 ChangeState(St_TurnAround);
                 AdvanceAnims();
                 return 1;
@@ -12238,16 +12294,16 @@ int daPly_c::UpdateWalkingSpeed() {
                 acc = 0x1000;
             else
                 acc = 0x4000;
-            if (mHorzSpeed < (-0xa000)) {
-                mHorzSpeed = -0xa000;
+            if (mHorzSpeed < (-FX32_CONST(10))) {
+                mHorzSpeed = -FX32_CONST(10);
             }
             if (mIsMega == 0) {
-                if (mHorzSpeed > ScaleByCharFactor(0x10000)) {
+                if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(16))) {
                     StartBraking();
                 }
             }
         }
-        if (mHorzSpeed < ScaleByCharFactor(0xa000)) {
+        if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(10))) {
             mStateTimer = 60;
         }
     }
@@ -12263,7 +12319,7 @@ void daPly_c::TiltBodyWalking(int startYaw) {
     short pitch;
     if (mIsMega)
         return;
-    threshold = ScaleByCharFactor(0x1c000);
+    threshold = ScaleByCharFactor(FX32_CONST(28));
     speed = mHorzSpeed;
     if (speed < threshold) {
         mSpineRot[1] = 0;
@@ -12294,20 +12350,20 @@ int daPly_c::St_Walk_Init() {
         return 1;
     }
 
-    if (mHorzSpeed > ScaleByCharFactor(0x28000)) {
-        mHorzSpeed = ScaleByCharFactor(0x28000);
+    if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(40))) {
+        mHorzSpeed = ScaleByCharFactor(FX32_CONST(40));
     }
-    if (mHorzSpeed < -0xe000) {
-        mHorzSpeed = -0xe000;
+    if (mHorzSpeed < -FX32_CONST(14)) {
+        mHorzSpeed = -FX32_CONST(14);
     }
 
     if (gControllerInputs[gActivePlayerSlot].mag == 0) {
         if (IsVsMode() ||
             ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning())) {
             if (mIsMega != 0) {
-                this->SetAnim(PLAYER_ANIM_SU_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SU_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             } else {
-                this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
         }
     } else {
@@ -12323,7 +12379,7 @@ int daPly_c::St_Walk_Init() {
     mPeakY = mPos.y;
     mStateWork = 0;
     mStateArg = 0;
-    if (mHorzSpeed > ScaleByCharFactor(0x24000)) {
+    if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(36))) {
         mStateArg = 1;
     }
     mStateFlags &= ~0x100;
@@ -12357,7 +12413,7 @@ int daPly_c::St_Walk_Init() {
         }
     }
 
-    if (mIsMega != 0 && mScale.x != 0x3000) {
+    if (mIsMega != 0 && mScale.x != FX32_CONST(3)) {
         this->SetNoControlState(PLAYER_NOCTRL_MEGA_GROW, -1, 0);
     }
     return 1;
@@ -12370,10 +12426,10 @@ void daPly_c::ClearBraking() {
 void daPly_c::StartBraking() {
     if (mIsAirborne != 0)
         return;
-    if (mHorzSpeed > ScaleByCharFactor(0x10000))
-        mHorzSpeed = ScaleByCharFactor(0x10000);
+    if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(16)))
+        mHorzSpeed = ScaleByCharFactor(FX32_CONST(16));
     mIsBraking = 1;
-    SetAnim(PLAYER_ANIM_BRAKE, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    SetAnim(PLAYER_ANIM_BRAKE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 }
 
 void daPly_c::UpdateRunDust() {
@@ -12385,7 +12441,7 @@ void daPly_c::UpdateRunDust() {
     if (gSubSoundID == 0x2e)
         return;
 
-    if (mHorzSpeed < ScaleByCharFactor(0x24000)) {
+    if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(36))) {
         if (gControllerInputs[gActivePlayerSlot].mag >= 0xe00) {
             if (gControllerInputs[gActivePlayerSlot].touching != 0 ||
                 (gControllerInputs[gActivePlayerSlot].held & 0x800)) {
@@ -12407,10 +12463,10 @@ void daPly_c::UpdateRunDust() {
             else
                 Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         }
-        if (mHorzSpeed < ScaleByCharFactor(0x1c000))
+        if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(28)))
             mStateArg = 0;
     } else {
-        if (mHorzSpeed > ScaleByCharFactor(0x26000)) {
+        if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(38))) {
             mStateWaitTimer = 16;
             mStateArg = 1;
         }
@@ -12455,11 +12511,11 @@ void daPly_c::UpdateWalkAnim() {
                 SetAnim(PLAYER_ANIM_SU_WALK, PLAYER_ANIM_FLAG_LOOP, spd, 0);
                 return;
             } else {
-                SetAnim(PLAYER_ANIM_SU_RUN, PLAYER_ANIM_FLAG_LOOP, 0x2000, 0);
+                SetAnim(PLAYER_ANIM_SU_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_CONST(2), 0);
                 return;
             }
         } else {
-            SetAnim(PLAYER_ANIM_SU_WALK_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            SetAnim(PLAYER_ANIM_SU_WALK_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             return;
         }
     } else {
@@ -12476,14 +12532,14 @@ void daPly_c::UpdateWalkAnim() {
             this->mStateStep = 0;
         }
 
-        if (this->mSinkDepth > 0x32000) {
+        if (this->mSinkDepth > FX32_CONST(50)) {
             SetAnim(PLAYER_ANIM_SDROP_WALK, PLAYER_ANIM_FLAG_LOOP, gControllerInputs[gActivePlayerSlot].mag, BodyAnimFrame(this));
         } else if (this->mStateStep >= 0x17) {
             this->mStateStep = 0x17;
-            SetAnim(PLAYER_ANIM_SOFT_STEP, PLAYER_ANIM_FLAG_LOOP, 0x1000, BodyAnimFrame(this));
+            SetAnim(PLAYER_ANIM_SOFT_STEP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, BodyAnimFrame(this));
         } else if (this->mFloorClass == 4 && gControllerInputs[gActivePlayerSlot].mag == 0) {
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
-            SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         } else if (this->mIsWalkPace != 0) {
             u16 s5 = BodyAnimFrame(this);
             int spd = this->mHorzSpeed >> 3;
@@ -12491,10 +12547,10 @@ void daPly_c::UpdateWalkAnim() {
                 spd = 0x400;
             SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, spd, s5);
         } else {
-            int t = 0x1000 - this->mFloorNormal.y;
+            int t = FX32_ONE - this->mFloorNormal.y;
             int f = (int)((((long long)t << 10) + 0x800) >> 12);
             int v;
-            int diff = ScaleByCharFactor(0x1c000) - this->mHorzSpeed;
+            int diff = ScaleByCharFactor(FX32_CONST(28)) - this->mHorzSpeed;
             v = FX_MUL(diff, f);
             if (v < 0)
                 v = 0;
@@ -12513,7 +12569,7 @@ void daPly_c::PlayLandingEffects() {
         mParticle1 = Particle::System::NewCheckWaterRipple(mParticle1, kPtclShallowWaterLand,
                                                            mPos.x, gWaterHeight, mPos.z, 0);
     }
-    if (mSinkDepth > 0x32000) {
+    if (mSinkDepth > FX32_CONST(50)) {
         Sound::PlayBank0(NCS_SE_PT_DEEPSANDWALK, mCamSpacePos);
     } else if (mStateStep >= 0x1e) {
         if (mIsMetal == 0) {
@@ -12560,15 +12616,15 @@ int daPly_c::St_Bonk_Main() {
     int rate;
 
     if (mStateTimer != 0) {
-        mHorzSpeed = 0x40000;
-        mSpeed.y = 0x8000;
+        mHorzSpeed = FX32_CONST(64);
+        mSpeed.y = FX32_CONST(8);
     } else {
         rate = 0x1000;
         if (mIsAirborne == 0) {
             int v = mPrevVertSpeed;
             if (v < 0) {
                 mSpeed.y = (-v) / 3;
-                if (mSpeed.y <= 0x1000) {
+                if (mSpeed.y <= FX32_ONE) {
                     mSpeed.y = 0;
                 }
             }
@@ -12612,10 +12668,10 @@ int daPly_c::St_Bonk_Main() {
 }
 
 int daPly_c::St_Bonk_Init() {
-    this->SetAnim(PLAYER_ANIM_BKDWN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_BKDWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateTimer = 16;
     mHorzSpeed = 0x40;
-    mSpeed.y = 0xa000;
+    mSpeed.y = FX32_CONST(10);
     mStateWork = 0;
     return 1;
 }
@@ -12654,7 +12710,7 @@ int daPly_c::St_BurnLava_Main() {
         s8 lv = gCurrentSublevel;
         if (lv != 0x13 && lv != 0x31 && mSpeed.y >= 0) {
             Vector3_16f dir;
-            Vector3 pos(mPos.x, mPos.y, mPos.z - 0x1e000);
+            Vector3 pos(mPos.x, mPos.y, mPos.z - FX32_CONST(30));
             /* The u16 cast is the semantics, not a missing type fix. mAngle.y
                really is signed -- AngleDiff takes it signed and mPrevAngle.y is
                assigned from it directly -- but indexing this table wants the
@@ -12677,7 +12733,7 @@ int daPly_c::St_BurnLava_Main() {
         if (mIsAirborne == 0) {
             mStateWork++;
             if (mStateWork >= 3) {
-                this->SetAnim(PLAYER_ANIM_FJPEND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_FJPEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mHorzSpeed = 0;
                 mStateStep++;
             } else {
@@ -12685,16 +12741,16 @@ int daPly_c::St_BurnLava_Main() {
                 mIsAirborne = 1;
                 mLandSoundPlayed = 0;
                 if (mStateWork == 1)
-                    mSpeed.y = 0x14000;
+                    mSpeed.y = FX32_CONST(20);
                 else
-                    mSpeed.y = 0xa000;
+                    mSpeed.y = FX32_CONST(10);
             }
         }
     } else {
         if (FinishedAnim() != 0) {
             mPrevAngle.y = mAngle.y;
             if (GetHealth() == 0)
-                Die(2);
+                Die(PLAYER_DEATH_KNOCKED_DOWN);
             else
                 this->ChangeState(St_Walk);
         }
@@ -12706,13 +12762,13 @@ int daPly_c::St_BurnLava_Main() {
 
 int daPly_c::St_BurnLava_Init() {
     mIsInAirState = 1;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     mIsTakingDamage = 1;
-    this->SetAnim(PLAYER_ANIM_FIREJMP, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_FIREJMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mHorzSpeed = 0;
-    mSpeed.y = 0x64000;
+    mSpeed.y = FX32_CONST(100);
     mStateWork = 0;
     mStateStep = 0;
     if (WasState(&St_BurnLava) == 0) {
@@ -12762,7 +12818,7 @@ int daPly_c::St_BurnFire_Main() {
         u16 lvl = mStateTimer;
         if (lvl == 80 || lvl == 50 || lvl == 20) {
             if (TakeDamage(0x100, 1) != 0) {
-                Die(2);
+                Die(PLAYER_DEATH_KNOCKED_DOWN);
                 return 1;
             }
         }
@@ -12772,7 +12828,7 @@ int daPly_c::St_BurnFire_Main() {
 
     {
         Vector3_16f dir;
-        Vector3 pos(mPos.x, mPos.y + 0x32000, mPos.z - 0x1e000);
+        Vector3 pos(mPos.x, mPos.y + FX32_CONST(50), mPos.z - FX32_CONST(30));
 
         dir.x = FX_SinCosTable_[((u16)mAngle.y >> 4) * 2];
         dir.y = 0;
@@ -12792,36 +12848,36 @@ int daPly_c::St_BurnFire_Main() {
         }
         if (mIsAirborne == 0) {
             mStateStep = 1;
-            this->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
-            anim.speed = 0x4000;
+            anim.speed = FX32_CONST(4);
         }
         break;
     case 1:
         {
         if ((gControllerInputs[gActivePlayerSlot].pressed & 2) != 0) {
             mStateStep = 0;
-            this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
-            mSpeed.y = 0x1e000;
+            mSpeed.y = FX32_CONST(30);
             break;
         }
         }
         if (mIsAirborne != 0) {
             mStateStep = 0;
-            this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
             break;
         }
-        this->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         {
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & 0xff, 0)];
-            anim.speed = 0x4000;
+            anim.speed = FX32_CONST(4);
         }
         {
-            speed = 0x28000;
+            speed = FX32_CONST(40);
             if (gControllerInputs[gActivePlayerSlot].mag != 0) {
                 ApproachAngle(&mAngle.y, mDesiredAngleY, 8, 0x4000, 0x10);
             }
@@ -12839,14 +12895,14 @@ int daPly_c::St_BurnFire_Init() {
     mIsTakingDamage = 1;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_FIREJMP, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_FIREJMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateStep = 0;
     mStateTimer = 81;
     /* mFloorClass == 1 is the class SetFloorSurfaceInfo latches on (see the
        CLPS block in daPly_c.h): on it the player is planted on the ground
        instead of being popped upward by the burn. */
     if (mFloorClass != 1) {
-        mSpeed.y = 0x1e000;
+        mSpeed.y = FX32_CONST(30);
     } else {
         mPos.y = mGroundY;
     }
@@ -12883,7 +12939,7 @@ int daPly_c::St_Electrocute_Main() {
     mLoopingSoundHandle = Sound::PlayLong(mLoopingSoundHandle, 0, NCS_SE_PL_SPARK, mCamSpacePos, 0);
 
     pos = mPos;
-    pos.y += 0x32000;
+    pos.y += FX32_CONST(50);
     mParticle1 = Particle::System::New(mParticle1, kPtclElectrocuteA, pos.x, pos.y, pos.z, 0, 0);
     mParticle2 = Particle::System::New(mParticle2, kPtclElectrocuteB, pos.x, pos.y, pos.z, 0, 0);
     mParticle3 = Particle::System::New(mParticle3, kPtclElectrocuteC, pos.x, pos.y, pos.z, 0, 0);
@@ -12900,10 +12956,10 @@ int daPly_c::St_Electrocute_Main() {
             }
         } else {
             if ((flags & 2) != 0) {
-                Die(8);
+                Die(PLAYER_DEATH_DROWNED);
             } else {
                 mInvincibleTimer = 36;
-                if (Die(4) == 0) {
+                if (Die(PLAYER_DEATH_ELECTROCUTED) == 0) {
                     this->ChangeState(St_Walk);
                 }
             }
@@ -12922,7 +12978,7 @@ int daPly_c::St_Electrocute_Init() {
     mHorzSpeed = 0;
     mSpeed.y = 0;
     mVertAccel = 0;
-    this->SetAnim(PLAYER_ANIM_E_SHOCK, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_E_SHOCK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
     return 1;
 }
@@ -12986,7 +13042,7 @@ int daPly_c::TurnIntoYoshiEgg() {
     ((daYegg_c *)spawned)->mPlayer = this;
     this->mOpacity = 0;
     this->mStateTimer = 210;
-    this->mdCcAcPos_c.flags &= ~2;
+    this->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
     this->mStateStep = PLAYER_MOUTH_STEP_IN_EGG;
     this->mPrevVertSpeed = 0;
     this->mEatingPlayer = 0;
@@ -13024,7 +13080,7 @@ int daPly_c::BeSpitOut() {
 
     if (player->IsState(St_InYoshiMouth) == 0)
         return 0;
-    player->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    player->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 
     d0 = player->mEatingPlayer;
     m = &d0->mAngle.x;
@@ -13032,8 +13088,8 @@ int daPly_c::BeSpitOut() {
     player->mPrevAngle.y = m[1];
     player->mPrevAngle.z = m[2];
     player->mAngle.y = player->mPrevAngle.y;
-    player->mHorzSpeed = 0x18000;
-    player->mSpeed.y = 0x18000;
+    player->mHorzSpeed = FX32_CONST(24);
+    player->mSpeed.y = FX32_CONST(24);
 
     p = &player->mEatingPlayer->mPos;
     v1.x = p->x;
@@ -13053,14 +13109,14 @@ int daPly_c::BeSpitOut() {
         player->mPos.x = v1.x;
         player->mPos.y = v1.y;
         player->mPos.z = v1.z;
-        player->mHorzSpeed = 0x8000;
+        player->mHorzSpeed = FX32_CONST(8);
     } else {
         player->mPos.x = v2.x;
         player->mPos.y = v2.y;
         player->mPos.z = v2.z;
     }
     player->mOpacity = 0x1f;
-    player->mdCcAcPos_c.flags &= ~2;
+    player->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
     player->mStateStep = PLAYER_MOUTH_STEP_SPAT_OUT;
     player->mStateTimer = 4;
     player->mIsTakingDamage = 1;
@@ -13090,7 +13146,7 @@ int daPly_c::EatenByYoshi(daPly_c *yoshi) {
     if (mEatingPlayer != 0)
         return 0;
     mEatingPlayer = yoshi;
-    SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, 0x3000, 0);
+    SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_CONST(3), 0);
     mStateStep = PLAYER_MOUTH_STEP_EATEN;
     ChangeState(St_InYoshiMouth);
     return 1;
@@ -13192,8 +13248,8 @@ int daPly_c::St_InYoshiMouth_Main() {
                 Vector3 addv;
                 Vector3 hv;
                 addv.x = 0;
-                addv.y = 0x64000;
-                addv.z = 0x64000;
+                addv.y = FX32_CONST(100);
+                addv.z = FX32_CONST(100);
                 Vec3_RotateYAndTranslate(&res, &eater->mPos, eater->mAngle.y, &addv);
                 hv.x = res.x;
                 hv.y = res.y;
@@ -13209,7 +13265,7 @@ int daPly_c::St_InYoshiMouth_Main() {
         }
     case PLAYER_MOUTH_STEP_SPAT_OUT:
         if (mStateTimer == 0)
-            mdCcAcPos_c.flags |= 0x2000;
+            mdCcAcPos_c.flags |= DCC_EGG;
         if (this->FinishedAnim()) {
             mStateStep = 3;
             mHurtDamage = 1;
@@ -13238,7 +13294,7 @@ int daPly_c::St_InYoshiMouth_Init() {
     r3 = 0;
     mStateWork = (unsigned char)r3;
     mStatePhase = (unsigned char)r3;
-    mdCcAcPos_c.flags |= 2u;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     mIsBodyClsnEnabled = (unsigned char)r3;
     return 1;
 }
@@ -13334,7 +13390,7 @@ int daPly_c::St_Swallow_Init() {
             return 1;
         }
     }
-    this->SetAnim(PLAYER_ANIM_Y_LAY_EGG, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_Y_LAY_EGG, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -13406,8 +13462,8 @@ int daPly_c::ReleaseMouthful() {
         return 1;
     case 7:
         if (mUseAltBodyModel == 0) {
-            mObjInMouth->mFlags |= 0x40000;
-            mObjInMouth->mFlags &= ~0x20000;
+            mObjInMouth->mFlags |= MFLAG_YOSHI_MOUTH_B;
+            mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
             mUseAltBodyModel = 1;
         }
         return 1;
@@ -13468,8 +13524,8 @@ int daPly_c::CheckTongueHit() {
                             pos16.z = FX_SinCosTable_[idx + 1];
 
                             rotSrc.x = 0;
-                            rotSrc.y = 0x32000;
-                            rotSrc.z = 0x32000;
+                            rotSrc.y = FX32_CONST(50);
+                            rotSrc.z = FX32_CONST(50);
 
                             Vec3_RotateYAndTranslate(&out, &other->mPos, angle, &rotSrc);
 
@@ -13488,7 +13544,7 @@ int daPly_c::CheckTongueHit() {
                         }
                     }
                 }
-                if ((this->mAttackClsn.hitFlags & 2) == 0) {
+                if ((this->mAttackClsn.hitFlags & DCC_CHAR_MOVEMENT) == 0) {
                     EndTongue(2);
                     Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_PACHIN, mCamSpacePos);
                     return 1;
@@ -13519,7 +13575,7 @@ int daPly_c::TrySwallowPlayer(daPly_c *other) {
         y = mPos.y;
         v.y = y;
         v.z = mPos.z;
-        v.y = y + 0x64000;
+        v.y = y + FX32_CONST(100);
         sp = dActor_c::Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (other->param1 << 8) | 5, v, &mAngle, mAreaId, -1);
         if (sp != 0) {
             TakeIntoMouth(sp);
@@ -13529,7 +13585,7 @@ int daPly_c::TrySwallowPlayer(daPly_c *other) {
         }
     } else if (other->EatenByYoshi(this) != 0) {
         mObjInMouth = other;
-        other->mFlags = other->mFlags | 0x20000;
+        other->mFlags = other->mFlags | MFLAG_YOSHI_MOUTH_A;
         EndTongue(1);
         DisableInteraction();
         return 1;
@@ -13604,7 +13660,7 @@ int daPly_c::TongueWallProbe() {
 int daPly_c::TakeIntoMouth(dActor_c *b) {
     if (IsFlagSet(b, 0x60000))
         return 0;
-    b->mFlags |= 0x20000;
+    b->mFlags |= MFLAG_YOSHI_MOUTH_A;
     b->mEatingPlayer = this;
     mObjInMouth = b;
     EndTongue(1);
@@ -13621,7 +13677,7 @@ dActor_c *daPly_c::FindEatTarget() {
         do {
             if (a != this) {
                 if (a->OnYoshiTryEat()) {
-                    if (Vec3_Dist(&mPos, &a->mPos) < 0x15e000) {
+                    if (Vec3_Dist(&mPos, &a->mPos) < FX32_CONST(350)) {
                         int diff = (short)(this->mAngle.y - Vec3_HorzAngle(&mPos, &a->mPos));
                         int ad = diff < 0 ? -diff : diff;
                         if (ad <= thresh) {
@@ -13642,7 +13698,7 @@ dActor_c *daPly_c::FindEatTarget() {
         this->mHeadRot[0] = 0;
         this->mHeadRot[1] = (short)bestAng;
         this->mHeadRot[2] = v;
-        this->mHeadRotMode = 1;
+        this->mHeadRotMode = HEAD_ROT_ADD;
     }
     return best;
 }
@@ -13666,7 +13722,7 @@ void daPly_c::ResetYoshiMouthAnim() {
     extern struct G gYHeadEatAnimationFile;
     this->mUseAltBodyModel = 0;
     ((dExtAnmModel_c *)mModels.mHeadModels[3])
-        ->SetAnim((BCA_File *)((void *)gYHeadEatAnimationFile.w[1]), PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        ->SetAnim((BCA_File *)((void *)gYHeadEatAnimationFile.w[1]), PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     ((dExtAnmModel_c *)mModels.mHeadModels[3])->currFrame = 0;
 }
 
@@ -13687,12 +13743,12 @@ void daPly_c::EndTongue(int animIdx) {
         shifted = ((u32)anim.currFrame << 4) >> 0x10;
         slot[0] = sTongueEndAnims;
         slot[1] = sTongueEndHeadAnims;
-        SetAnim((int)slot[0].w[animIdx], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        SetAnim((int)slot[0].w[animIdx], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 
         if (mUseAltBodyModel == 0) {
             SharedFilePtr *file = (SharedFilePtr *)slot[1].w[animIdx];
             ((dExtAnmModel_c *)mModels.mHeadModels[3])
-                ->SetAnim((BCA_File *)file->filePtr, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                ->SetAnim((BCA_File *)file->filePtr, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
 
         if (animIdx == 1) {
@@ -13707,9 +13763,9 @@ void daPly_c::EndTongue(int animIdx) {
         return;
     }
 
-    SetAnim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, -0x1000, 0);
+    SetAnim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, -FX32_ONE, 0);
     ((dExtAnmModel_c *)mModels.mHeadModels[3])
-        ->SetAnim((BCA_File *)gYHeadEatAnimationFile.w[1], PLAYER_ANIM_FLAG_ONCE, -0x1000, 0);
+        ->SetAnim((BCA_File *)gYHeadEatAnimationFile.w[1], PLAYER_ANIM_FLAG_ONCE, -FX32_ONE, 0);
     mStateStep = PLAYER_YOSHI_STEP_TONGUE_REWIND;
     mStateTimer = 10;
 }
@@ -13722,7 +13778,7 @@ int daPly_c::St_YoshiPower_Cleanup() {
             ClearMouthObject();
             return 1;
         }
-        eaten->mFlags &= ~0x20000;
+        eaten->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
     }
     if (mUseAltBodyModel == 0) {
         if (mObjInMouth != 0 && !IsPlayerActor(mObjInMouth)) {
@@ -13747,7 +13803,7 @@ void Player_TurnMouthfulIntoEgg(daPly_c &player) {
         pos.x = player.mPos.x;
         pos.y = player.mPos.y;
         pos.z = player.mPos.z;
-        player.Hurt(pos, 1, 0xc000, 1, 0, 0);
+        player.Hurt(pos, 1, FX32_CONST(12), 1, 0, 0);
         return;
     }
     player.ClearNoControl();
@@ -13802,13 +13858,13 @@ int daPly_c::St_YoshiPower_Main() {
     case PLAYER_YOSHI_STEP_TONGUE_BACK: {
         ApproachLinear2(mHeadRot[1], 0, 0x200);
         ApproachLinear2(mHeadRot[2], 0, 0x200);
-        int flag = 1;
+        int flag = HEAD_ROT_ADD;
         mHeadRotMode = flag;
         if (mObjInMouth != 0) {
             int b = mUseAltBodyModel;
             Matrix4x3 *t4 = &mModels.mHeadModels[(b << 2) + 3]->data.transforms[3];
             if (mObjInMouth != 0) {
-                if (!(mObjInMouth->mFlags & 0x20000))
+                if (!(mObjInMouth->mFlags & MFLAG_YOSHI_MOUTH_A))
                     flag = 0;
                 if (flag != 0) {
                     int id1 = this->GetBodyModelID(this->param1 & 0xff, 0);
@@ -13829,13 +13885,13 @@ int daPly_c::St_YoshiPower_Main() {
                 dp->mPos.z = src->z;
                 dActor_c *o = mObjInMouth;
                 if (IsPlayerActor(o)) {
-                    o->mFlags &= ~0x20000;
+                    o->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
                     if (((daPly_c *)mObjInMouth)->HideInYoshiMouth() == 0) {
                         ClearMouthObject();
                     }
                 } else {
-                    (o)->mFlags |= 0x40000;
-                    mObjInMouth->mFlags &= ~0x20000;
+                    (o)->mFlags |= MFLAG_YOSHI_MOUTH_B;
+                    mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
                     if (mObjInMouth->OnYoshiTryEat() == 4 || mObjInMouth->OnYoshiTryEat() == 2) {
                         mStateStep = PLAYER_YOSHI_STEP_SWALLOW;
                         int f2 = 1;
@@ -13845,7 +13901,7 @@ int daPly_c::St_YoshiPower_Main() {
                             f2 = 0;
                         if (f2 != 0)
                             mStateTimer = 12;
-                        unk_6ee = 1;
+                        mUnusedYoshiPowerFlag = 1;
                         break;
                     }
                 }
@@ -13889,7 +13945,7 @@ int daPly_c::St_YoshiPower_Main() {
     case PLAYER_YOSHI_STEP_TONGUE_REWIND: {
         ApproachLinear2(mHeadRot[1], 0, 0x200);
         ApproachLinear2(mHeadRot[2], 0, 0x200);
-        mHeadRotMode = 1;
+        mHeadRotMode = HEAD_ROT_ADD;
         if (mStateTimer != 0) {
             return 1;
         }
@@ -13931,7 +13987,7 @@ int daPly_c::St_YoshiPower_Main() {
                 /* The u16 startFrame takes the whole frame, currFrame >> 12;
                    its narrowing folds into the ROM's lsl #4 / lsr #16. */
                 ((dExtAnmModel_c *)mModels.mHeadModels[3])
-                    ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], PLAYER_ANIM_FLAG_ONCE, 0x1000,
+                    ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], PLAYER_ANIM_FLAG_ONCE, FX32_ONE,
                               anim6.currFrame >> 12);
             }
         }
@@ -13944,7 +14000,7 @@ int daPly_c::St_YoshiPower_Main() {
                     mStateFlags &= ~2;
                 } else {
                     (obj0)->mFlags |= 0x80000;
-                    mObjInMouth->mFlags &= ~0x40000;
+                    mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
                 }
             }
             mObjInMouth = 0;
@@ -13964,7 +14020,7 @@ int daPly_c::St_YoshiPower_Main() {
                 int i2 = ((u16)mAngle.y >> 4) * 2;
                 const short *tbl = FX_SinCosTable_;
                 int zv = mPos.z + (int)(((((long long)tbl[i2 + 1]) << 18) + 0x800) >> 12);
-                int yv = mPos.y + 0x37000;
+                int yv = mPos.y + FX32_CONST(55);
                 pos.x = mPos.x + (int)(((((long long)tbl[i2]) << 18) + 0x800) >> 12);
                 pos.z = zv;
                 pos.y = yv;
@@ -13983,7 +14039,7 @@ int daPly_c::St_YoshiPower_Main() {
                     dExtFrameCtrl_c &anim9 =
                         *mModels.mBodyModels[GetBodyModelID(this->param1 & 0xff, 0)];
                     ((dExtAnmModel_c *)mModels.mHeadModels[3])
-                        ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], PLAYER_ANIM_FLAG_ONCE, 0x1000,
+                        ->SetAnim((BCA_File *)gYHeadEatOutAnimationFile[1], PLAYER_ANIM_FLAG_ONCE, FX32_ONE,
                                   anim9.currFrame >> 12);
                 }
                 return 1;
@@ -14028,23 +14084,23 @@ int daPly_c::St_YoshiPower_Main() {
 
 int daPly_c::St_YoshiPower_Init() {
     mStateFlags |= 0x200;
-    unk_6ee = 0;
+    mUnusedYoshiPowerFlag = 0;
     mEggParams = 0;
     if (mFireTimer != 0) {
         mFireBreaths = 2;
     }
-    if (mHorzSpeed >= 0x1c000) {
-        mHorzSpeed = 0x1c000;
+    if (mHorzSpeed >= FX32_CONST(28)) {
+        mHorzSpeed = FX32_CONST(28);
     }
     if (mHeldObjQueue[0] == 0) {
         if (mFireBreaths != 0) {
-            this->SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_YOSHI_STEP_BREATHE_FIRE;
             mStateTimer = 30;
             mFireBreaths -= 1;
             Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_FIRE, mCamSpacePos);
         } else if (mObjInMouth == 0) {
-            this->SetAnim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             if (mUseAltBodyModel != 0) {
                 ResetYoshiMouthAnim();
             }
@@ -14054,12 +14110,12 @@ int daPly_c::St_YoshiPower_Init() {
             FindEatTarget();
             Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_PERON, mCamSpacePos);
         } else {
-            this->SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_YOSHI_STEP_SPIT;
         }
     } else {
         int i;
-        this->SetAnim(PLAYER_ANIM_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateStep = PLAYER_YOSHI_STEP_THROW_EGG;
         mHeldObj = mHeldObjQueue[0];
         mHeldObj->mFlags |= 0x100;
@@ -14186,7 +14242,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
     }
 
     if (IsOpenToAttackFrom(other) == 0) {
-        unsigned int m = mdCcAcPos_c.hitFlags & 0x3c0;
+        unsigned int m = mdCcAcPos_c.hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         if (m == 0) return m;
 
         {
@@ -14217,8 +14273,8 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
                 if (!hr) return hr;
             }
             tr.x = 0;
-            tr.y = 0x50000;
-            tr.z = 0x64000;
+            tr.y = FX32_CONST(80);
+            tr.z = FX32_CONST(100);
             Vec3_RotateYAndTranslate(&out, &mPos, mAngle.y, &tr);
             cp.x = out.x;
             cp.y = out.y;
@@ -14244,7 +14300,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
                     return half;
                 }
             }
-            mSpeed.y = 0x18000;
+            mSpeed.y = FX32_CONST(24);
             return 0x18000;
         }
     }
@@ -14313,7 +14369,7 @@ int daPly_c::UpdatePlayerContact() {
             if ((other)->BounceOffPlayer() != 0) {
                 StartScaleAnim(0);
                 x = mPos.x;
-                y = mPos.y + 0x82000;
+                y = mPos.y + FX32_CONST(130);
                 z = mPos.z;
                 p.x = x;
                 p.y = y;
@@ -14342,7 +14398,7 @@ void daPly_c::HandleAttackHit() {
         if (IsPlayerActor(other)) {
             if (other->mPlayerNo <= mPlayerNo)
                 return;
-            if ((mAttackClsn.hitFlags & 0x3c0) == 0)
+            if ((mAttackClsn.hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) == 0)
                 return;
             if (ClashAttacks(this, other) != 0) {
                 other->mAttackClashed = 1;
@@ -14356,8 +14412,8 @@ void daPly_c::HandleAttackHit() {
         Vector3 tr;
         Vector3 cp;
         tr.x = 0;
-        tr.y = 0x50000;
-        tr.z = 0x64000;
+        tr.y = FX32_CONST(80);
+        tr.z = FX32_CONST(100);
         Vec3_RotateYAndTranslate(&out, &mPos, mAngle.y, &tr);
         cp = out;
         SpawnAttackHitEffect(&cp);
@@ -14374,8 +14430,8 @@ int daPly_c::ClashAttacks(daPly_c *enemy, daPly_c *v1) {
         s16 ang = Vec3_HorzAngle(&(enemy)->mPos, &(v1)->mPos);
         if (AngleDiff(ang, (enemy)->mAngle.y) >= 0x4000)
             return 0;
-        (enemy)->mHorzSpeed = 0xa000;
-        (v1)->mHorzSpeed = 0xa000;
+        (enemy)->mHorzSpeed = FX32_CONST(10);
+        (v1)->mHorzSpeed = FX32_CONST(10);
         (enemy)->mPrevAngle.x = 0;
         (enemy)->mPrevAngle.y = ang + 0x8000;
         (enemy)->mPrevAngle.z = 0;
@@ -14387,7 +14443,7 @@ int daPly_c::ClashAttacks(daPly_c *enemy, daPly_c *v1) {
         p.x = asr.x;
         p.y = asr.y;
         p.z = asr.z;
-        p.y += 0x50000;
+        p.y += FX32_CONST(80);
         Particle::System::NewSimple(kPtclAttackClashA, p.x, p.y, p.z);
         Particle::System::NewSimple(kPtclAttackClashB, p.x, p.y, p.z);
         enemy->mAttackClashed = 1;
@@ -14429,7 +14485,7 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     }
 
     if (mAttackClsn.otherOwner != 0) {
-        mHorzSpeed = 0xa000;
+        mHorzSpeed = FX32_CONST(10);
         mPrevAngle.y = mAngle.y + 0x8000;
         HandleAttackHit();
     }
@@ -14474,7 +14530,7 @@ void daPly_c::UpdatePunchKickAttack(int which) {
         v1.x = mPos.x;
         v1.y = mPos.y;
         v1.z = mPos.z;
-        v1.y += 0x32000;
+        v1.y += FX32_CONST(50);
         v2.x = v1.x;
         v2.y = v1.y;
         v2.z = v1.z;
@@ -14484,7 +14540,7 @@ void daPly_c::UpdatePunchKickAttack(int which) {
         if (ray.DetectClsn()) {
             ray.surface.CopyNormalTo(normal);
             if (normal.y == 0) {
-                mHorzSpeed = 0xa000;
+                mHorzSpeed = FX32_CONST(10);
                 mPrevAngle.y = mAngle.y + 0x8000;
                 ::Vector3 clsnPos = ray.GetClsnPos();
                 SpawnAttackHitEffect(&clsnPos);
@@ -14552,10 +14608,10 @@ int daPly_c::Hurt(const Vector3 &a, u32 b, fx32 dmg, u8 scaleByChar, u8 arg5, u8
             this->mObjInMouth->mFlags |= 0x80000;
         }
         {
-            this->mObjInMouth->mFlags &= ~0x40000;
+            this->mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_B;
         }
         {
-            this->mObjInMouth->mFlags &= ~0x20000;
+            this->mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
         }
         this->mObjInMouth = 0;
     }
@@ -14605,7 +14661,7 @@ int daPly_c::Hurt(const Vector3 &a, u32 b, fx32 dmg, u8 scaleByChar, u8 arg5, u8
     if (this->mIsUnderwater == 0) {
         if (this->mHurtDamage != 0) {
             if (spawnParticles != 0) {
-                Vector3 v(this->mPos.x, this->mPos.y + 0x50000, this->mPos.z);
+                Vector3 v(this->mPos.x, this->mPos.y + FX32_CONST(80), this->mPos.z);
                 if (this->mHurtDamage == 1) {
                     Particle::System::NewSimple(kPtclPlayerHurtOneA, v.x, v.y, v.z);
                     Particle::System::NewSimple(kPtclPlayerHurtOneB, v.x, v.y, v.z);
@@ -14664,7 +14720,7 @@ int daPly_c::BounceOffPlayer() {
         return 0;
     Sound::PlayCharVoice(this->mCharacter, NCS_SE_VO_STEP, this->mCamSpacePos);
     if (this->IsState(St_BurnLava)) {
-        this->mSpeed.y = 0x40000;
+        this->mSpeed.y = FX32_CONST(64);
         return 1;
     }
     if (this->IsState(St_Jump)) {
@@ -14720,7 +14776,7 @@ int daPly_c::BlowOffCap() {
                     spawned->mPrevAngle.y = this->mPrevAngle.y;
                     spawned->mPrevAngle.z = this->mPrevAngle.z;
                 }
-                spawned->mHorzSpeed = 0xb000;
+                spawned->mHorzSpeed = FX32_CONST(11);
                 return 1;
             }
         }
@@ -14893,7 +14949,7 @@ void daPly_c::UpdateDizzyStars() {
         Vector3 s;
         MTX_MultVec43(&bone->t, &mModels.mBodyModels[id2]->mat4x3, &v);
         Vec3_MulScalar(&s, &v, 0x8000);
-        s.y += 0x50000;
+        s.y += FX32_CONST(80);
         mParticle1 = (s32)Particle::System::New(mParticle1, kPtclDizzyStars, s.x, s.y, s.z, 0, 0);
     }
     mFlags |= 0x80;
@@ -14905,7 +14961,7 @@ void daPly_c::StartHurtFallAnim() {
         return;
     idx = mStateStep;
     if (idx > 1) return;
-    SetAnim(sHurtFallAnims[idx & 7], PLAYER_ANIM_FLAG_ONCE, 0x1000, (u16)(sHurtFallStartFrames[idx] + 1));
+    SetAnim(sHurtFallAnims[idx & 7], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, (u16)(sHurtFallStartFrames[idx] + 1));
     mStateStep += 2;
     mStateWork |= 1;
 }
@@ -14928,14 +14984,14 @@ void daPly_c::UpdateHurtKnockback() {
             if (v <= 0x1000) {
                 mSpeed.y = 0;
             } else if (v >= 0xa000) {
-                mSpeed.y = 0xa000;
+                mSpeed.y = FX32_CONST(10);
             }
-            if (mHorzSpeed >= 0xa000)
-                mHorzSpeed = 0xa000;
+            if (mHorzSpeed >= FX32_CONST(10))
+                mHorzSpeed = FX32_CONST(10);
         }
     } else {
-        if (mHorzSpeed >= 0x12000)
-            mHorzSpeed = 0x12000;
+        if (mHorzSpeed >= FX32_CONST(18))
+            mHorzSpeed = FX32_CONST(18);
     }
 
     if ((mStateStep & 7) < 2) {
@@ -14950,7 +15006,7 @@ int daPly_c::St_Hurt_Init() {
     int mid;
     char *m;
     u8 old;
-    this->SetAnim(sHurtAnims[mStateStep & 7], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(sHurtAnims[mStateStep & 7], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mid = this->GetBodyModelID(param1 & 0xff, 0);
     m = (char *)mModels.mBodyModels[mid];
     /* r19: the ROM forms the dExtFrameCtrl_c base (+0x50) in a register and
@@ -15032,7 +15088,7 @@ void daPly_c::ThrowSwungObj() {
     {
         dActor_c *q = mHeldObj;
         q->mSpeed.x = 0;
-        q->mSpeed.y = 0x20000;
+        q->mSpeed.y = FX32_CONST(32);
         q->mSpeed.z = 0;
     }
 }
@@ -15127,7 +15183,7 @@ int daPly_c::St_SwingPlayer_Main() {
     switch (this->mStateStep) {
     case 0:
         if (this->FinishedAnim()) {
-            SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             this->mStateStep = 1;
         }
         this->mAngle.y += this->mAngleYSpeed;
@@ -15141,7 +15197,7 @@ int daPly_c::St_SwingPlayer_Main() {
                 if (!IsFlagSet(p, 0x200)) {
                     ThrowSwungObj();
                     DropHeldObject();
-                    SetAnim(PLAYER_ANIM_Y_EAT_FAIL, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                    SetAnim(PLAYER_ANIM_Y_EAT_FAIL, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                     this->mStateStep = 3;
                 } else {
                     DropHeldObj();
@@ -15174,7 +15230,7 @@ int daPly_c::St_SwingPlayer_Main() {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
                 v.z = this->mPos.z;
-                v.y = this->mPos.y + 0x3c000;
+                v.y = this->mPos.y + FX32_CONST(60);
                 if (this->mAngleYSpeed > 0)
                     id = 0x133;
                 mParticle1 = Particle::System::New(mParticle1, id, *&v.x, *&v.y, *&v.z, 0, 0);
@@ -15185,7 +15241,7 @@ int daPly_c::St_SwingPlayer_Main() {
                 this->mStateTimer = 10;
         }
         if (this->mStateTimer == 0) {
-            SetAnim(PLAYER_ANIM_Y_EAT_SUCCESS, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            SetAnim(PLAYER_ANIM_Y_EAT_SUCCESS, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             this->mStateStep = 2;
         }
         {
@@ -15196,9 +15252,9 @@ int daPly_c::St_SwingPlayer_Main() {
                 Sound::PlayBank0(NCS_SE_PT_WARIO_SWING, mCamSpacePos);
         }
         offset.x = 0;
-        offset.y = 0x32000;
-        offset.z = 0x64000;
-        SetAttackClsn(&offset, 0x32000, 0x32000, 0x80, 0);
+        offset.y = FX32_CONST(50);
+        offset.z = FX32_CONST(100);
+        SetAttackClsn(&offset, FX32_CONST(50), FX32_CONST(50), 0x80, 0);
         mAttackClsn.Clear();
         mAttackClsn.Update();
         break;
@@ -15219,7 +15275,7 @@ int daPly_c::St_SwingPlayer_Main() {
 
 int daPly_c::St_SwingPlayer_Init() {
     mHorzSpeed = 0;
-    this->SetAnim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_Y_EAT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     mAngleYSpeed = mAngle.y - mPreClsnAngleY;
     {
@@ -15245,7 +15301,7 @@ int daPly_c::St_GrabBowserTail_Main() {
     case PLAYER_KOOPA_STEP_GRAB:
         if (this->FinishedAnim()) {
             mStateStep = PLAYER_KOOPA_STEP_SWING;
-            this->SetAnim(PLAYER_ANIM_P_KOOPA_H_WAIT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_P_KOOPA_H_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
         break;
     case PLAYER_KOOPA_STEP_SWING:
@@ -15257,7 +15313,7 @@ int daPly_c::St_GrabBowserTail_Main() {
             else
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_KP_THROW_1, mCamSpacePos);
             mStateStep = PLAYER_KOOPA_STEP_THROW;
-            this->SetAnim(PLAYER_ANIM_P_KOOPA_THROW, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_P_KOOPA_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             ThrowHeldObj();
             return 1;
         }
@@ -15268,7 +15324,7 @@ int daPly_c::St_GrabBowserTail_Main() {
             (this->mStateWork)++;
             if (v > 0x78) {
                 mStateStep = PLAYER_KOOPA_STEP_THROW;
-                this->SetAnim(PLAYER_ANIM_P_KOOPA_THROW, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_P_KOOPA_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 ThrowHeldObj();
                 return 1;
             }
@@ -15322,7 +15378,7 @@ int daPly_c::St_GrabBowserTail_Main() {
 
 int daPly_c::St_GrabBowserTail_Init() {
     extern dCamera_c *gCamera;
-    this->SetAnim(PLAYER_ANIM_P_KOOPA_HOLD, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_P_KOOPA_HOLD, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = PLAYER_KOOPA_STEP_GRAB;
     mAngleYSpeed = 0;
     mStateWork = 0;
@@ -15451,7 +15507,7 @@ int daPly_c::TryGrab(dActor_c &actor_) {
     if (IsHoldingObject(this))
         return 0;
     if ((actor->mFlags & 0x80) == 0) return 0;
-    if ((IsState(St_PunchKick) && mPunchKickStep != 2) || IsState(St_Swim)) {
+    if ((IsState(St_PunchKick) && mPunchKickStep != PUNCH_KICK_STEP_KICK) || IsState(St_Swim)) {
         StartHolding(actor);
         return 1;
     }
@@ -15508,7 +15564,7 @@ int daPly_c::StartHolding(dActor_c *actor) {
             int model_idx = GetBodyModelID(player_var & 0xff, 0);
             dExtAnm2Model_c *model = mModels.mBodyModels[model_idx];
             BCA_File *j = (BCA_File *)gPlayerAnimFiles[offset + player_var]->filePtr;
-            model->SetOtherAnim(j, 0, 0x1000, 0);
+            model->SetOtherAnim(j, 0, FX32_ONE, 0);
         }
     }
     return 1;
@@ -15554,26 +15610,26 @@ int daPly_c::St_Throw_Init() {
     dActor_c *held = mHeldObj;
     if (!IsFlagSet(held, 0x200)) {
         if (IsActorID(held, daPly_ACTOR_BOMBKING) || IsActorID(held, daPly_ACTOR_HOLHEI)) {
-            this->SetAnim(PLAYER_ANIM_H_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_H_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         } else {
-            this->SetAnim(PLAYER_ANIM_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_CARRY_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_THROW, mCamSpacePos);
     } else {
-        this->SetAnim(PLAYER_ANIM_N_CARRY_PUT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_N_CARRY_PUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     }
     return 1;
 }
 
 /* Leaving the thrown state clears bit 0x2000 of the body collider flags. */
 int daPly_c::St_Thrown_Cleanup() {
-    mdCcAcPos_c.flags &= ~0x2000;
+    mdCcAcPos_c.flags &= ~DCC_EGG;
     return 1;
 }
 
 int daPly_c::St_Thrown_Main() {
     if (mStateTimer == 1) {
-        mdCcAcPos_c.flags |= 0x2000;
+        mdCcAcPos_c.flags |= DCC_EGG;
     }
     PlaySlideSoundAndDust();
 
@@ -15582,7 +15638,7 @@ int daPly_c::St_Thrown_Main() {
     case 0:
         if (mIsAirborne == 0) {
             mAngle.x = 0;
-            mdCcAcPos_c.flags &= ~0x2000;
+            mdCcAcPos_c.flags &= ~DCC_EGG;
             UpdateSliding(0x8000);
             if (mStateArg == 0) {
                 mStateArg = 1;
@@ -15595,7 +15651,7 @@ int daPly_c::St_Thrown_Main() {
             if (r5 != 0) {
                 return 1;
             }
-            if (mFloorNormal.y == 0x1000) {
+            if (mFloorNormal.y == FX32_ONE) {
                 if (mHorzSpeed == 0) {
                     mStateStep = 1;
                     break;
@@ -15640,7 +15696,7 @@ int daPly_c::St_Thrown_Init() {
     if (IsFlagSet(this, 0x400))
         mStateTimer = 4;
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_FALL, mCamSpacePos);
-    this->SetAnim(PLAYER_ANIM_JFDWN, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0x12);
+    this->SetAnim(PLAYER_ANIM_JFDWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0x12);
     mStateStep = 0;
     mStateWork = 0;
     mAngle.y = mPrevAngle.y;
@@ -15721,11 +15777,11 @@ int daPly_c::St_Grabbed_Main() {
 
 int daPly_c::St_Grabbed_Init() {
     DropHeldObj();
-    mdCcAcPos_c.flags |= 2;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     mIsBodyClsnEnabled = 0;
     mSkipGroundUpdate = 1;
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_S, mCamSpacePos);
-    this->SetAnim(PLAYER_ANIM_STRUGGLE, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_STRUGGLE, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mHideShadow = 1;
     mStateStep = 0;
     return 1;
@@ -15747,7 +15803,7 @@ void daPly_c::BeThrown(int a, int b, short c) {
             ty = src->y;
             v.y = ty;
             v.z = src->z;
-            v.y = ty + 0x64000;
+            v.y = ty + FX32_CONST(100);
             dBgCh_Actr_SetActorPos(&p->mMeshClsn, &v);
             p->mPrevPos.x = v.x;
             p->mPrevPos.y = v.y;
@@ -15820,14 +15876,14 @@ void daPly_c::UpdateScaleAnim() {
                 mScaleAnimStep = 0;
                 mScaleAnimTimer = 0;
                 if (mIsMega) {
-                    mScale.x = 0x3000;
-                    mScale.y = 0x3000;
-                    mScale.z = 0x3000;
+                    mScale.x = FX32_CONST(3);
+                    mScale.y = FX32_CONST(3);
+                    mScale.z = FX32_CONST(3);
                     return;
                 }
             }
         }
-        mScale.z = (0x1000 - mScale.y) / 2 + 0x1000;
+        mScale.z = (FX32_ONE - mScale.y) / 2 + 0x1000;
         mScale.x = mScale.z;
         return;
     case 2:
@@ -15870,11 +15926,11 @@ void daPly_c::SetTongueAttackClsn() {
     mPos = scaled;
     dir.x = 0;
     dir.z = 0;
-    dir.y = -0x32000;
+    dir.y = -FX32_CONST(50);
     if (IsVsMode()) {
-        SetAttackClsn(&dir, 0x46000, 0x96000, 0x8000, 0);
+        SetAttackClsn(&dir, FX32_CONST(70), FX32_CONST(150), 0x8000, 0);
     } else {
-        SetAttackClsn(&dir, 0x32000, 0x64000, 0x8000, 0);
+        SetAttackClsn(&dir, FX32_CONST(50), FX32_CONST(100), 0x8000, 0);
     }
     mPos = backup;
 }
@@ -15884,27 +15940,27 @@ void daPly_c::SetStomachSlideAttackClsn() {
     int r2, r3;
     unsigned int a5;
     if (IsVsMode()) {
-        v.z = 0xa0000;
+        v.z = FX32_CONST(160);
         v.x = 0;
         r2 = 0x78000;
         v.y = 0;
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         r3 = 0x50000;
     } else if (mIsMega == 0) {
         r2 = 0x78000;
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         r3 = 0x50000;
         v.x = 0;
         v.y = 0;
         r2 = r3;
         if (param1 == PLAYER_CHAR_WARIO) {
-            v.z = 0xa0000;
+            v.z = FX32_CONST(160);
             r2 = 0x78000;
         }
     } else {
         v.x = 0;
-        v.y = -0x40000;
-        v.z = 0x80000;
+        v.y = -FX32_CONST(64);
+        v.z = FX32_CONST(128);
         r3 = 0x100000;
         r2 = 0xc0000;
     }
@@ -15918,27 +15974,27 @@ void daPly_c::SetSlideKickAttackClsn() {
     Vector3 v;
     int r2, r3;
     if (IsVsMode()) {
-        v.z = 0xa0000;
+        v.z = FX32_CONST(160);
         v.x = 0;
         r2 = 0x78000;
         v.y = 0;
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         r3 = 0x50000;
     } else if (mIsMega == 0) {
         r2 = 0x78000;
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         r3 = 0x50000;
         v.x = 0;
         v.y = 0;
         r2 = r3;
         if (param1 == PLAYER_CHAR_WARIO) {
-            v.z = 0xa0000;
+            v.z = FX32_CONST(160);
             r2 = 0x78000;
         }
     } else {
         v.x = 0;
-        v.y = -0x40000;
-        v.z = 0x80000;
+        v.y = -FX32_CONST(64);
+        v.z = FX32_CONST(128);
         r3 = 0x100000;
         r2 = 0xc0000;
     }
@@ -15949,27 +16005,27 @@ void daPly_c::SetSweepKickAttackClsn() {
     Vector3 v;
     int r2, r3;
     if (IsVsMode()) {
-        v.z = 0xa0000;
+        v.z = FX32_CONST(160);
         v.x = 0;
         r2 = 0x78000;
         v.y = 0;
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         r3 = 0x50000;
     } else if (mIsMega == 0) {
         r2 = 0x78000;
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         r3 = 0x50000;
         v.x = 0;
         v.y = 0;
         r2 = r3;
         if (param1 == PLAYER_CHAR_WARIO) {
-            v.z = 0xa0000;
+            v.z = FX32_CONST(160);
             r2 = 0x78000;
         }
     } else {
         v.x = 0;
-        v.y = -0x40000;
-        v.z = 0x80000;
+        v.y = -FX32_CONST(64);
+        v.z = FX32_CONST(128);
         r3 = 0x100000;
         r2 = 0xc0000;
     }
@@ -15981,21 +16037,21 @@ void daPly_c::SetGroundPoundAttackClsn() {
     if (IsVsMode()) {
         int r2 = 0x82000;
         v.x = 0;
-        v.y = -0x32000;
+        v.y = -FX32_CONST(50);
         v.z = 0;
         if (param1 == PLAYER_CHAR_WARIO)
             r2 = 0xc8000;
-        SetAttackClsn(&v, r2, 0x5a000, 0x20, 0);
+        SetAttackClsn(&v, r2, FX32_CONST(90), 0x20, 0);
     } else if (mIsMega == 0) {
         v.x = 0;
-        v.y = -0x32000;
+        v.y = -FX32_CONST(50);
         v.z = 0;
-        SetAttackClsn(&v, 0x32000, 0x5a000, 0x20, 0);
+        SetAttackClsn(&v, FX32_CONST(50), FX32_CONST(90), 0x20, 0);
     } else {
         v.x = 0;
-        v.y = -0x40000;
+        v.y = -FX32_CONST(64);
         v.z = 0;
-        SetAttackClsn(&v, 0xc0000, 0x80000, 0x20, 0);
+        SetAttackClsn(&v, FX32_CONST(192), FX32_CONST(128), 0x20, 0);
     }
 }
 
@@ -16003,26 +16059,26 @@ void daPly_c::SetKickAttackClsn() {
     Vector3 v;
     int r2, r3;
     if (IsVsMode()) {
-        v.z = 0x8c000;
+        v.z = FX32_CONST(140);
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x64000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(100);
         r3 = 0xbe000;
         r2 = 0x78000;
     } else if (mIsMega == 0) {
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x64000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(100);
         r2 = 0x50000;
         r3 = 0xbe000;
         if (param1 == PLAYER_CHAR_WARIO) {
-            v.z = 0x8c000;
+            v.z = FX32_CONST(140);
             r2 = 0x78000;
         }
     } else {
         v.x = 0;
-        v.y = 0x40000;
-        v.z = 0xd0000;
+        v.y = FX32_CONST(64);
+        v.z = FX32_CONST(208);
         r3 = 0x200000;
         r2 = 0x90000;
     }
@@ -16033,26 +16089,26 @@ void daPly_c::SetSecondPunchAttackClsn() {
     Vector3 v;
     int r2, r3;
     if (IsVsMode()) {
-        v.z = 0x78000;
+        v.z = FX32_CONST(120);
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x5a000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(90);
         r3 = 0x82000;
         r2 = 0x64000;
     } else if (mIsMega == 0) {
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x5a000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(90);
         r2 = 0x46000;
         r3 = 0x82000;
         if (param1 == PLAYER_CHAR_WARIO) {
-            v.z = 0x78000;
+            v.z = FX32_CONST(120);
             r2 = 0x64000;
         }
     } else {
         v.x = 0;
-        v.y = 0x40000;
-        v.z = 0xe0000;
+        v.y = FX32_CONST(64);
+        v.z = FX32_CONST(224);
         r3 = 0x140000;
         r2 = 0xa0000;
     }
@@ -16064,24 +16120,24 @@ void daPly_c::SetFirstPunchAttackClsn() {
     int r2, r3;
     if (IsVsMode()) {
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x50000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(80);
         r3 = 0x6e000;
         r2 = 0x5a000;
     } else if (mIsMega == 0) {
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x50000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(80);
         r2 = 0x3c000;
         r3 = 0x46000;
         if (param1 == PLAYER_CHAR_WARIO) {
-            v.z = 0x6e000;
+            v.z = FX32_CONST(110);
             r2 = 0x5a000;
         }
     } else {
         v.x = 0;
-        v.y = 0x40000;
-        v.z = 0xc0000;
+        v.y = FX32_CONST(64);
+        v.z = FX32_CONST(192);
         r3 = 0x100000;
         r2 = 0x80000;
     }
@@ -16093,14 +16149,14 @@ void daPly_c::SetPunchAttackClsn() {
     int r2, r3;
     if (mIsMega == 0) {
         v.x = 0;
-        v.y = 0xa000;
-        v.z = 0x3c000;
+        v.y = FX32_CONST(10);
+        v.z = FX32_CONST(60);
         r3 = 0x46000;
         r2 = 0x28000;
     } else {
         v.x = 0;
-        v.y = 0x40000;
-        v.z = 0xc0000;
+        v.y = FX32_CONST(64);
+        v.z = FX32_CONST(192);
         r3 = 0x100000;
         r2 = 0x80000;
     }
@@ -16114,27 +16170,27 @@ void daPly_c::SetFireBreathAttackClsn() {
         if (this->mStateTimer & 1) {
             r3 = 0x28000;
             v.x = 0;
-            v.y = 0x28000;
-            v.z = 0x87000;
+            v.y = FX32_CONST(40);
+            v.z = FX32_CONST(135);
             r2 = 0x3c000;
         } else {
             r3 = 0x50000;
             v.x = 0;
-            v.y = 0x28000;
-            v.z = 0x10e000;
+            v.y = FX32_CONST(40);
+            v.z = FX32_CONST(270);
             r2 = 0x50000;
         }
     } else {
         r2 = 0x80000;
         if (this->mStateTimer & 1) {
             v.x = 0;
-            v.y = 0x80000;
-            v.z = 0xc0000;
+            v.y = FX32_CONST(128);
+            v.z = FX32_CONST(192);
             r3 = 0x80000;
         } else {
             v.x = 0;
-            v.y = 0x80000;
-            v.z = 0x1c0000;
+            v.y = FX32_CONST(128);
+            v.z = FX32_CONST(448);
             r3 = 0x100000;
         }
     }
@@ -16146,7 +16202,7 @@ void daPly_c::SetFireBreathAttackClsn() {
    parameter as RK7Vector3, a const Vector3 &. Eleven callers in this file each used to spell it void *. */
 void daPly_c::SetAttackClsn(const Vector3 *pos, fx32 reach, fx32 height, u32 flags, u32 a6) {
     int megaFlag = mIsMega ? 0x10 : 0;
-    mAttackClsn.Init(this, *pos, reach, height, flags | 2 | megaFlag, a6);
+    mAttackClsn.Init(this, *pos, reach, height, flags | DCC_CHAR_MOVEMENT | megaFlag, a6);
 }
 
 int daPly_c::St_SlideKick_Main() {
@@ -16161,7 +16217,7 @@ int daPly_c::St_SlideKick_Main() {
     if (mHorzSpeed == 0) {
         if (this->FinishedAnim() != 0) {
             if (this->IsAnim(PLAYER_ANIM_SLIDING_KICK) != 0) {
-                this->SetAnim(PLAYER_ANIM_SLIDING_KICK_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SLIDING_KICK_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             } else {
                 mPrevAngle.y = mAngle.y;
                 mStateStep = 1;
@@ -16219,11 +16275,11 @@ int daPly_c::St_SlideKick_Init() {
     Sound::PlayBank0(NCS_SE_PT_SIDE_JUMP_ROLL, mCamSpacePos);
     unsigned int r = RandomIntInternal(&sPlayerRng.value);
     Sound::PlayCharVoice(mCharacter, sSlideKickVoices[(r >> 4) & 1], mCamSpacePos);
-    this->SetAnim(PLAYER_ANIM_SLIDING_KICK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SLIDING_KICK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     int *yv = &mHorzSpeed;
-    mSpeed.y = 0x14000;
+    mSpeed.y = FX32_CONST(20);
     yv[0] += 0xf000;
-    if (mHorzSpeed > 0x28000) mHorzSpeed = 0x28000;
+    if (mHorzSpeed > FX32_CONST(40)) mHorzSpeed = FX32_CONST(40);
     mStateWork = 0;
     mIsSlidingOnGround = 0;
     mIsAirborne = 1;
@@ -16245,7 +16301,7 @@ int daPly_c::St_SweepKick_Main() {
 }
 
 int daPly_c::St_SweepKick_Init() {
-    this->SetAnim(PLAYER_ANIM_ROLL_KICK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_ROLL_KICK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mHorzSpeed = 0;
     mAttackClashed = 0;
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_KICK, mCamSpacePos);
@@ -16294,7 +16350,7 @@ void daPly_c::UpdateSlideSteering() {
     }
 
     if (_fls(_fflt(mHorzSpeed), -0x3e800000) != 0) {
-        *ADDR(&mHorzSpeed) += 0x2000;
+        *ADDR(&mHorzSpeed) += FX32_CONST(2);
     }
 }
 
@@ -16327,7 +16383,7 @@ int daPly_c::St_ButtSlide_Main() {
         }
         if (SnapToSlideGround() != 0) {
             if ((gControllerInputs[gActivePlayerSlot].pressed & 2) != 0 && mStateWaitTimer == 0) {
-                mJumpComboStage = 0;
+                mJumpComboStage = JUMP_COMBO_SINGLE;
                 this->ChangeState(St_Jump);
                 return 1;
             }
@@ -16338,7 +16394,7 @@ int daPly_c::St_ButtSlide_Main() {
             mStatePhase = 1;
             mStateWork = 0;
             if ((mStateArg | mSlideType) != 0)
-                mSpeed.y = 0x15000;
+                mSpeed.y = FX32_CONST(21);
             PlayJumpSound(0);
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
@@ -16376,7 +16432,7 @@ int daPly_c::St_ButtSlide_Main() {
         mAngle.z = 0;
         mAngle.x = mAngle.z;
         if (mStateWork == 0) {
-            this->SetAnim(PLAYER_ANIM_SLIPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SLIPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mPrevAngle.y = mAngle.y;
             mStateWork = 1;
         } else if (this->FinishedAnim() != 0) {
@@ -16393,7 +16449,7 @@ int daPly_c::St_ButtSlide_Main() {
 
 int daPly_c::St_ButtSlide_Init() {
     extern dCamera_c *gCamera;
-    this->SetAnim(PLAYER_ANIM_SLIP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SLIP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     if (mSlideType) {
         gCamera->SetSlideState(mPlayerNo);
@@ -16481,7 +16537,7 @@ int daPly_c::St_StomachSlide_Main() {
                 return 1;
             }
             if (this->IsAnim(PLAYER_ANIM_SLDCT) && this->FinishedAnim()) {
-                this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             }
             {
                 u16 flags = gControllerInputs[gActivePlayerSlot].pressed;
@@ -16498,11 +16554,11 @@ int daPly_c::St_StomachSlide_Main() {
                 mStateStep = 0;
                 if (*(int*)((char*)&gDebugSettings + 0x244) != 0) {
                     if ((mStateArg | mSlideType) != 0) {
-                        mSpeed.y = 0x15000;
+                        mSpeed.y = FX32_CONST(21);
                     }
                 }
                 PlayJumpSound(0);
-                this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             }
         }
         SetStomachSlideAttackClsn();
@@ -16518,7 +16574,7 @@ int daPly_c::St_StomachSlide_Main() {
             mStatePhase = 0;
             mSpeed.y = 0;
             mStateStep = 0;
-            this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             break;
         }
         UpdateSlideSteering();
@@ -16548,9 +16604,9 @@ int daPly_c::St_StomachSlide_Main() {
                         }
                     }
                 }
-                this->SetAnim(animId, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(animId, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             } else {
-                this->SetAnim(PLAYER_ANIM_LOST, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_LOST, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             }
             mPrevAngle.y = mAngle.y;
             {
@@ -16581,7 +16637,7 @@ int daPly_c::St_StomachSlide_Main() {
 
 int daPly_c::St_StomachSlide_Init() {
     extern dCamera_c *gCamera;
-    this->SetAnim(PLAYER_ANIM_SLDCT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SLDCT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     if (mSlideType) {
         gCamera->SetSlideState(mPlayerNo);
@@ -16599,12 +16655,12 @@ int daPly_c::St_Dive_Init() {
     Sound::PlayBank0(NCS_SE_PT_SIDE_JUMP_ROLL, mCamSpacePos);
     unsigned int r = RandomIntInternal(&sPlayerRng.value);
     Sound::PlayCharVoice(mCharacter, sDiveVoices[(r >> 4) & 1], mCamSpacePos);
-    this->SetAnim(PLAYER_ANIM_SLDCT, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SLDCT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateStep = 0;
     int *yv = &mHorzSpeed;
-    mSpeed.y = 0x1e000;
+    mSpeed.y = FX32_CONST(30);
     yv[0] += 0xf000;
-    if (mHorzSpeed > 0x28000) mHorzSpeed = 0x28000;
+    if (mHorzSpeed > FX32_CONST(40)) mHorzSpeed = FX32_CONST(40);
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     mStateWork = 0;
@@ -16644,8 +16700,8 @@ int daPly_c::DeflectSlideOffWall() {
 
     if (FloorIsSlippery() != 0) {
         mHorzSpeed = FX_MUL(mHorzSpeed, 0xe66);
-        if (mHorzSpeed < 0x4000)
-            mHorzSpeed = 0x4000;
+        if (mHorzSpeed < FX32_CONST(4))
+            mHorzSpeed = FX32_CONST(4);
         mPrevAngle.y = atan - (s16)(mPrevAngle.y - atan) + 0x8000;
     }
     return 0;
@@ -16664,7 +16720,7 @@ int daPly_c::St_PunchKick_Main() {
         if (mPunchKickCooldown == 0) {
             u8 idx = gActivePlayerSlot;
             u16 flags = gControllerInputs[idx].pressed;
-            if ((flags & 1) != 0 && mPunchKickStep < 2) {
+            if ((flags & 1) != 0 && mPunchKickStep < PUNCH_KICK_STEP_KICK) {
                 mPunchKickStep++;
                 this->St_PunchKick_Init();
                 return 1;
@@ -16674,7 +16730,7 @@ int daPly_c::St_PunchKick_Main() {
         UpdatePunchKickAttack(mPunchKickStep);
 
         if (mIsAirborne == 0) {
-            if (mPunchKickStep == 2 && mStatePhase == 0) {
+            if (mPunchKickStep == PUNCH_KICK_STEP_KICK && mStatePhase == 0) {
                 mStatePhase = 1;
                 if (CheckFallDamage() != 0)
                     return 1;
@@ -16688,11 +16744,11 @@ int daPly_c::St_PunchKick_Main() {
                 return 1;
             }
 
-            if (this->FinishedAnim() || mPunchKickStep == 2) {
+            if (this->FinishedAnim() || mPunchKickStep == PUNCH_KICK_STEP_KICK) {
                 this->ChangeState(St_Walk);
                 mPunchKickCooldown = 16;
 
-                if (mPunchKickStep != 2)
+                if (mPunchKickStep != PUNCH_KICK_STEP_KICK)
                     mHorzSpeed = 0;
 
                 if (mPrevAngle.y != mAngle.y) {
@@ -16703,14 +16759,14 @@ int daPly_c::St_PunchKick_Main() {
                 {
                     u8 idx2 = gActivePlayerSlot;
                     s16 val = gControllerInputs[idx2].mag;
-                    if (val == 0 && mPunchKickStep == 2) {
-                        this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                    if (val == 0 && mPunchKickStep == PUNCH_KICK_STEP_KICK) {
+                        this->SetAnim(PLAYER_ANIM_JMPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                         mPrevAngle.y = mAngle.y;
                         mHorzSpeed = 0;
                     }
                 }
 
-                if (mPunchKickStep == 2 && mIsInShallowWater == 0)
+                if (mPunchKickStep == PUNCH_KICK_STEP_KICK && mIsInShallowWater == 0)
                     SpawnMegaLandingPuff();
             }
         }
@@ -16731,28 +16787,28 @@ void daPly_c::StartPunchKickStep() {
     u32 r;
     int idx;
     if (gControllerInputs[gActivePlayerSlot].held & 2) {
-        mPunchKickStep = 2;
+        mPunchKickStep = PUNCH_KICK_STEP_KICK;
     }
-    SetAnim(sPunchKickAnims[mPunchKickStep], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    SetAnim(sPunchKickAnims[mPunchKickStep], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     model = GetBodyModelID(param1 & 0xff, 0);
     dExtFrameCtrl_c *ctrl = &(dExtFrameCtrl_c &)*mModels.mBodyModels[model];
     if ((this && this) && this) {
     }
     ctrl->currFrame = 0;
     mPunchKickCooldown = sPunchKickCooldowns[mPunchKickStep];
-    if ((mPunchKickStep) == 2) {
+    if ((mPunchKickStep) == PUNCH_KICK_STEP_KICK) {
         if (((gControllerInputs[gActivePlayerSlot].held & 2) != 0) || ((mIsAirborne) != 0)) {
-            mSpeed.y = 0x20000;
-            mVertAccel = -0x4000;
+            mSpeed.y = FX32_CONST(32);
+            mVertAccel = -FX32_CONST(4);
         } else {
-            mSpeed.y = 0xc000;
+            mSpeed.y = FX32_CONST(12);
             mVertAccel = -0x1800;
         }
         mIsAirborne = 1;
         mLandSoundPlayed = 0;
     }
     idx = mPunchKickStep;
-    if (idx != 2) {
+    if (idx != PUNCH_KICK_STEP_KICK) {
         r = RandomIntInternal(&sPlayerRng.value);
         idx = (idx + (r >> 4)) & 1;
     }
@@ -16761,7 +16817,7 @@ void daPly_c::StartPunchKickStep() {
         Sound::PlayBank0(NCS_SE_PT_BIG_PUNCHKICK, mCamSpacePos);
         return;
     }
-    if ((mPunchKickStep) != 2) {
+    if ((mPunchKickStep) != PUNCH_KICK_STEP_KICK) {
         Sound::PlayBank0(NCS_SE_PT_PUNCH_SWING, mCamSpacePos);
     } else {
         Sound::PlayBank0(NCS_SE_PT_KICK_SWING, mCamSpacePos);
@@ -16773,7 +16829,7 @@ int daPly_c::St_PunchKick_Init() {
     mAttackClashed = 0;
     mStateTimer = 2;
     mStatePhase = 0;
-    if (mPunchKickStep == 2 || this->IsCollectingCap())
+    if (mPunchKickStep == PUNCH_KICK_STEP_KICK || this->IsCollectingCap())
         return 1;
     if (mIsMega == 0) {
         SetPunchAttackClsn();
@@ -16833,7 +16889,7 @@ void daPly_c::KnockOffClimbingPlayers() {
         v.y = p[1];
         v.z = p[2];
         v.y = mPos.y;
-        if (Vec3_Dist(&mPos, &v) >= 0x12c000)
+        if (Vec3_Dist(&mPos, &v) >= FX32_CONST(300))
             continue;
         player->FallOffClimb();
     }
@@ -16841,7 +16897,7 @@ void daPly_c::KnockOffClimbingPlayers() {
 
 /* Leaving the ground pound clears bit 0x20 of the body collider flags. */
 int daPly_c::St_GroundPound_Cleanup() {
-    mdCcAcPos_c.flags &= ~0x20;
+    mdCcAcPos_c.flags &= ~DCC_GROUND_POUND;
     return 1;
 }
 
@@ -16859,18 +16915,18 @@ int daPly_c::St_GroundPound_Main() {
     if (timer > 0) {
         mSpeed.y = 0;
         if (mStateStep == 2)
-            mSpeed.y = 0xa000;
+            mSpeed.y = FX32_CONST(10);
         if (FinishedAnim() != 0) {
             mStateStep -= 1;
             if (mStateStep != 0) {
                 u32 anim = PLAYER_ANIM_HIPAT;
                 if (mIsMega != 0) anim = PLAYER_ANIM_SU_HIPAT;
-                this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             } else {
                 u32 anim = PLAYER_ANIM_HIPED;
                 if (mIsMega != 0) anim = PLAYER_ANIM_SU_HIPED;
-                this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-                mSpeed.y = -0x32000;
+                this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+                mSpeed.y = -FX32_CONST(50);
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_HIP_ATK, mCamSpacePos);
                 mPeakY = mPos.y;
             }
@@ -16882,7 +16938,7 @@ int daPly_c::St_GroundPound_Main() {
         if (st != 0) {
             if (st == 1) {
                 PlayLandingSoundOnce();
-                this->SetAnim(PLAYER_ANIM_SLIPED, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SLIPED, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = 0xff;
                 *&mdCcAcPos_c.flags &= ~0x20;
             }
@@ -16911,24 +16967,24 @@ int daPly_c::St_GroundPound_Main() {
                     int z = mPos.z;
                     v.z = z;
                     if (mIsMega != 0) {
-                        int yy = mPos.y + 0x14000;
+                        int yy = mPos.y + FX32_CONST(20);
                         v.y = yy;
                         Particle::System::NewSimple(kPtclMegaGroundPoundA, x, yy, z);
                         Particle::System::NewSimple(kPtclMegaGroundPoundB, v.x, v.y, v.z);
                         if (mIsInShallowWater == 0) {
                             Particle::System::NewSimple(kPtclMegaGroundPoundDryA, v.x, v.y, v.z);
-                            int y2 = mPos.y + 0x3c000;
+                            int y2 = mPos.y + FX32_CONST(60);
                             int xx = v.x;
                             int zz = v.z;
                             v.y = y2;
                             Particle::System::NewSimple(kPtclMegaGroundPoundDryB, xx, y2, zz);
                         }
                     } else if (param1 != PLAYER_CHAR_WARIO) {
-                        int yy = mPos.y + 0xa000;
+                        int yy = mPos.y + FX32_CONST(10);
                         v.y = yy;
                         Particle::System::NewSimple(kPtclGroundPound, x, yy, z);
                         if (mIsInShallowWater == 0) {
-                            int y2 = mPos.y + 0x3c000;
+                            int y2 = mPos.y + FX32_CONST(60);
                             int xx = v.x;
                             int zz = v.z;
                             v.y = y2;
@@ -16936,12 +16992,12 @@ int daPly_c::St_GroundPound_Main() {
                             Particle::System::NewSimple(kPtclGroundPoundDryB, v.x, v.y, v.z);
                         }
                     } else {
-                        int yy = mPos.y + 0xa000;
+                        int yy = mPos.y + FX32_CONST(10);
                         v.y = yy;
                         Particle::System::NewSimple(kPtclWarioGroundPoundA, x, yy, z);
                         Particle::System::NewSimple(kPtclWarioGroundPoundB, v.x, v.y, v.z);
                         if (mIsInShallowWater == 0) {
-                            int y2 = mPos.y + 0x32000;
+                            int y2 = mPos.y + FX32_CONST(50);
                             int xx = v.x;
                             int zz = v.z;
                             v.y = y2;
@@ -16972,17 +17028,17 @@ int daPly_c::St_GroundPound_Main() {
 int daPly_c::St_GroundPound_Init() {
   unsigned int anim;
   ReleaseHeldActor();
-  mJumpComboStage = 0;
+  mJumpComboStage = JUMP_COMBO_SINGLE;
   mSpeed.y = 0;
   mHorzSpeed = 0;
   mPrevAngle.y = mAngle.y;
   anim=PLAYER_ANIM_HIPSR;
   if (mIsMega)
       anim = PLAYER_ANIM_SU_HIPSR;
-  this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+  this->SetAnim(anim, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
   mStateStep = 2;
   Sound::PlayBank0(NCS_SE_PT_ROLL, mCamSpacePos);
-  mdCcAcPos_c.flags |= 0x20;
+  mdCcAcPos_c.flags |= DCC_GROUND_POUND;
   return 1;
 }
 
@@ -16997,17 +17053,17 @@ int daPly_c::BeginAttack() {
         return 1;
     }
     if (!(gControllerInputs[gActivePlayerSlot].held & 2) && mIsMega == 0 &&
-        (mHorzSpeed >= ScaleByCharFactor(0x20000) || IsState(St_SideFlip) ||
-         (IsState(St_Jump) && mJumpComboStage == 2))) {
-        if (mHorzSpeed < ScaleByCharFactor(0x24000))
-            mHorzSpeed = ScaleByCharFactor(0x24000);
+        (mHorzSpeed >= ScaleByCharFactor(FX32_CONST(32)) || IsState(St_SideFlip) ||
+         (IsState(St_Jump) && mJumpComboStage == JUMP_COMBO_TRIPLE))) {
+        if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(36)))
+            mHorzSpeed = ScaleByCharFactor(FX32_CONST(36));
         return ChangeState(St_Dive);
     }
 
     if (mIsAirborne != 0)
-        mPunchKickStep = 2;
+        mPunchKickStep = PUNCH_KICK_STEP_KICK;
     else
-        mPunchKickStep = 0;
+        mPunchKickStep = PUNCH_KICK_STEP_PUNCH;
     return ChangeState(St_PunchKick);
 }
 
@@ -17027,9 +17083,9 @@ int daPly_c::St_TornadoSpin_Main() {
     int sz = FX_MUL(dz, 0xf33);
     int spd = mSpeed.y;
     if (spd < 0) {
-        mSpeed.y = 0x1000;
-    } else if (spd < 0x3c000) {
-        mSpeed.y += 0x1000;
+        mSpeed.y = FX32_ONE;
+    } else if (spd < FX32_CONST(60)) {
+        mSpeed.y += FX32_ONE;
     }
     mAttachOffsetY += mSpeed.y;
     if (mAttachOffsetY < 0)
@@ -17039,8 +17095,8 @@ int daPly_c::St_TornadoSpin_Main() {
     if (mAttachOffsetY > ((daTor_c *)mAttachedActor)->mdCcAc_c.height || (mClsnFlags & 4) != 0) {
         mStatePhase = 0;
         this->ChangeState(St_Spin);
-        if (mSpeed.y < 0x14000)
-            mSpeed.y = 0x14000;
+        if (mSpeed.y < FX32_CONST(20))
+            mSpeed.y = FX32_CONST(20);
         return 1;
     }
     if (mAngleYSpeed < 0x3000)
@@ -17060,7 +17116,7 @@ int daPly_c::St_TornadoSpin_Main() {
     }
     dBgCh_Gnd rc;
     clsnPos = pos;
-    clsnPos.y += 0x64000;
+    clsnPos.y += FX32_CONST(100);
     rc.SetObjAndPos(clsnPos, this);
     if (rc.DetectClsn() != 0) {
         mPos.x = pos.x;
@@ -17079,7 +17135,7 @@ int daPly_c::St_TornadoSpin_Main() {
 int daPly_c::St_TornadoSpin_Init() {
     extern dCamera_c *gCamera;
     ReleaseHeldActor();
-    this->SetAnim(PLAYER_ANIM_SPIN_JUMP, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_SPIN_JUMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mSpeed.y = 0;
     mVertAccel = 0;
     mIsAirborne = 1;
@@ -17150,7 +17206,7 @@ s32 daPly_c::St_Balloon_Main() {
     }
     mPeakY = mPos.y;
     mVertAccel = 0;
-    mTerminalVelocity = -0xc000;
+    mTerminalVelocity = -FX32_CONST(12);
     ApproachLinear(mSpeed.y, -0x6000, 0x800);
 
     if (mBalloonTimer == 0) {
@@ -17168,17 +17224,17 @@ s32 daPly_c::St_Balloon_Main() {
 
     if ((flags & 2) && mStateWaitTimer == 0) {
         if (mStateTimer == 0) {
-            mSpeed.y += 0xc000;
-            if (mSpeed.y < 0xc000)
-                mSpeed.y = 0xc000;
-            if (mSpeed.y > 0x10000)
-                mSpeed.y = 0x10000;
+            mSpeed.y += FX32_CONST(12);
+            if (mSpeed.y < FX32_CONST(12))
+                mSpeed.y = FX32_CONST(12);
+            if (mSpeed.y > FX32_CONST(16))
+                mSpeed.y = FX32_CONST(16);
         } else {
-            mSpeed.y += 0x6000;
-            if (mSpeed.y < 0x6000)
-                mSpeed.y = 0x6000;
-            if (mSpeed.y > 0xc000)
-                mSpeed.y = 0xc000;
+            mSpeed.y += FX32_CONST(6);
+            if (mSpeed.y < FX32_CONST(6))
+                mSpeed.y = FX32_CONST(6);
+            if (mSpeed.y > FX32_CONST(12))
+                mSpeed.y = FX32_CONST(12);
         }
         Sound::PlayBank0(NCS_SE_PT_BALOON_JUMP, mCamSpacePos);
         mStateTimer = 8;
@@ -17191,10 +17247,10 @@ s32 daPly_c::St_Balloon_Main() {
             this->PlayBalloonBounceSound();
             mPrevAngle.y = (s16)((ang * 2 + 0x8000) - mPrevAngle.y);
             mHorzSpeed = FX_MUL(mHorzSpeed, 0x1400);
-            if (mHorzSpeed > 0x14000)
-                mHorzSpeed = 0x14000;
-            if (mHorzSpeed < 0x4000)
-                mHorzSpeed = 0x4000;
+            if (mHorzSpeed > FX32_CONST(20))
+                mHorzSpeed = FX32_CONST(20);
+            if (mHorzSpeed < FX32_CONST(4))
+                mHorzSpeed = FX32_CONST(4);
             s32 idx = ((u16)diff >> 4) * 2;
             s16 t0 = FX_SinCosTable_[idx + 1];
             s32 v1 = FX_MUL(mHorzSpeed, t0);
@@ -17221,8 +17277,8 @@ s32 daPly_c::St_Balloon_Main() {
         }
     }
 
-    if (mSpeed.y >= 0xa000)
-        mSpeed.y = 0xa000;
+    if (mSpeed.y >= FX32_CONST(10))
+        mSpeed.y = FX32_CONST(10);
 
     s32 r4 = 0;
     if (gControllerInputs[gActivePlayerSlot].mag != 0) {
@@ -17244,18 +17300,18 @@ int daPly_c::St_Balloon_Init() {
     ReleaseHeldActor();
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    if (mSpeed.y >= 0x10000)
-        mSpeed.y = 0x10000;
-    if (mSpeed.y <= -0x10000)
-        mSpeed.y = -0x10000;
+    if (mSpeed.y >= FX32_CONST(16))
+        mSpeed.y = FX32_CONST(16);
+    if (mSpeed.y <= -FX32_CONST(16))
+        mSpeed.y = -FX32_CONST(16);
     mHorzSpeed = 0;
-    mModelOffsetY = 0x64000;
+    mModelOffsetY = FX32_CONST(100);
     gCamera->SetFloatState(mPlayerNo);
     mAngleYSpeed = 0x100;
     mAngleXSpeed = 0x100;
     mPrevVertSpeed = mSpeed.y;
     mModels.mAnmModel1.SetAnim((BCA_File *)((void *)gBMarioStartAnimationFile[1]), PLAYER_ANIM_FLAG_ONCE,
-                               0x1000, 0);
+                               FX32_ONE, 0);
     mModels.mAnmModel1.currFrame = 0;
     return 1;
 }
@@ -17273,7 +17329,7 @@ void daPly_c::EndBalloon() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y = mPos.y + 0x50000;
+    v.y = mPos.y + FX32_CONST(80);
     Particle::System::NewSimple(kPtclBalloonPowerA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBalloonPowerB, v.x, v.y, v.z);
     Sound::PlayBank0(NCS_SE_PT_BALOON_RET, mCamSpacePos);
@@ -17294,7 +17350,7 @@ void daPly_c::InitBalloonMario() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y = mPos.y + 0x50000;
+    v.y = mPos.y + FX32_CONST(80);
     Particle::System::NewSimple(kPtclBalloonPowerA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBalloonPowerB, v.x, v.y, v.z);
 
@@ -17306,18 +17362,18 @@ int daPly_c::St_WindCarry_Main() {
     if (mIsAirborne == 0) {
         this->PlayLandingSoundOnce();
         this->ChangeState(St_Dive);
-        this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mSpeed.y = 0;
         return 1;
     }
 
     UpdateAirMovement(0x1800, 0x800);
     {
-        int val = mPos.y + 0x514000;
+        int val = mPos.y + FX32_CONST(1300);
         if (mSurfaceType == 0x13 && val > -0x2134000 && val < 0x898000) {
             int speed;
             if (val < 0)
-                speed = 0x32000;
+                speed = FX32_CONST(50);
             else
                 speed = 0x2710000 / ((val + 0xc8000) >> 12);
             if (mSpeed.y < speed) {
@@ -17330,7 +17386,7 @@ int daPly_c::St_WindCarry_Main() {
     }
 
     if (mStateStep == 0 && FinishedAnim() != 0) {
-        this->SetAnim(PLAYER_ANIM_SHOOT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SHOOT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         {
             u8* q = &this->mStateStep;
             *q = *q + 1;
@@ -17343,7 +17399,7 @@ int daPly_c::St_WindCarry_Main() {
 int daPly_c::St_WindCarry_Init() {
     extern dCamera_c *gCamera;
     DropHeldObj();
-    this->SetAnim(PLAYER_ANIM_JUMP_TO_FLY, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_JUMP_TO_FLY, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mSpeed.y = 0;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
@@ -17353,7 +17409,7 @@ int daPly_c::St_WindCarry_Init() {
 
 /* In a wind column: flow particle and sound, and St_WindCarry when airborne. */
 int daPly_c::TryEnterWindCarry() {
-    int t = mPos.y + 0x514000;
+    int t = mPos.y + FX32_CONST(1300);
     if (t < -0x2134000)
         return 0;
     {
@@ -17369,7 +17425,7 @@ int daPly_c::TryEnterWindCarry() {
         return 0;
     if (IsFlying() != 0 || mIsBalloon != 0) {
         if (t < 0x898000)
-            mPos.y += 0x8000;
+            mPos.y += FX32_CONST(8);
         return 0;
     }
     ChangeState(St_WindCarry);
@@ -17393,7 +17449,7 @@ int daPly_c::St_JumpQuicksand_Main() {
 
 int daPly_c::St_JumpQuicksand_Init() {
     mJumpedFromQuicksand = 1;
-    this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mStateWork = 0;
     mSpeed.y = 0;
     mIsAirborne = 1;
@@ -17403,7 +17459,7 @@ int daPly_c::St_JumpQuicksand_Init() {
 
 /* Leaving the cannon clears bit 0x20 of the body collider flags. */
 int daPly_c::St_Cannon_Cleanup() {
-    mdCcAcPos_c.flags &= ~0x20;
+    mdCcAcPos_c.flags &= ~DCC_GROUND_POUND;
     return 1;
 }
 
@@ -17412,9 +17468,9 @@ int daPly_c::St_Cannon_Main() {
     extern u16 gControllerInputsPressed[];
     extern dCamera_c *gCamera;
     switch (mStateStep) {
-    case 0:
+    case CANNON_STEP_ENTER:
         break;
-    case 1: {
+    case CANNON_STEP_AIM: {
         if ((gControllerInputs[gActivePlayerSlot].pressed & 3) == 0)
             break;
 
@@ -17427,10 +17483,10 @@ int daPly_c::St_Cannon_Main() {
         mHorzSpeed = FX_MUL(FX_SinCosTable_[j * 2 + 1], 0x64000);
         mSpeed.y = FX_MUL(FX_SinCosTable_[j * 2], 0x64000);
         mAngle.x = 0;
-        mStateStep = 2;
+        mStateStep = CANNON_STEP_SHOT;
         mOpacity = 0x1f;
         mIsBodyClsnEnabled = 1;
-        mdCcAcPos_c.flags |= 0x20;
+        mdCcAcPos_c.flags |= DCC_GROUND_POUND;
         p->SetFlyState(mPlayerNo);
         PlayBank3SoundAtPosition(NCS_SE_SCT_THO_LAUNCH, &mCamSpacePos);
         Sound::PlayBank0(NCS_SE_PT_GO_UP, mCamSpacePos);
@@ -17439,7 +17495,7 @@ int daPly_c::St_Cannon_Main() {
         mIsControlDisabled = 0;
         break;
     }
-    case 2:
+    case CANNON_STEP_SHOT:
         if ((mClsnFlags & 6) != 0) {
             StartWallBonk((short)(mAngle.y + 0x8000));
             return 1;
@@ -17452,24 +17508,24 @@ int daPly_c::St_Cannon_Main() {
             this->ChangeState(St_StomachSlide);
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
-            mSpeed.y = 0xa000;
+            mSpeed.y = FX32_CONST(10);
             return 1;
         }
         if (mHasWings != 0 && mSpeed.y < 0) {
-            this->SetAnim(PLAYER_ANIM_SHOOT_TO_FLY, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-            mStateStep = 3;
+            this->SetAnim(PLAYER_ANIM_SHOOT_TO_FLY, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+            mStateStep = CANNON_STEP_TO_FLY;
             return 1;
         }
         mHorzSpeed -= 0x80;
-        if (mHorzSpeed < 0xa000)
-            mHorzSpeed = 0xa000;
+        if (mHorzSpeed < FX32_CONST(10))
+            mHorzSpeed = FX32_CONST(10);
         if (mSpeed.y >= 0)
             Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         if (mStateWork == 0)
             mAngle.x = cstd::atan2(mHorzSpeed >> 8, mSpeed.y >> 8) - 0x4000;
         AdvanceAnims();
         // fall through
-    case 3:
+    case CANNON_STEP_TO_FLY:
         if (this->FinishedAnim()) {
             mStateStep = 1;
             this->ChangeState(St_Fly);
@@ -17488,8 +17544,8 @@ int daPly_c::St_Cannon_Init() {
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     ReleaseHeldActor();
-    mStateStep = 0;
-    this->SetAnim(PLAYER_ANIM_SHOOT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+    mStateStep = CANNON_STEP_ENTER;
+    this->SetAnim(PLAYER_ANIM_SHOOT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mVertAccel = -0x1200;
     mOpacity = 0;
     mIsBodyClsnEnabled = 0;
@@ -17506,7 +17562,7 @@ int daPly_c::IsInsideOfCannon() {
 
     if (!this->IsState(St_Cannon))
         return 0;
-    if (mStateStep != 2)
+    if (mStateStep != CANNON_STEP_SHOT)
         return 1;
     return 0;
 }
@@ -17519,7 +17575,7 @@ int daPly_c::IsBeingShotOutOfCannon() {
 
     if (!this->IsState(St_Cannon))
         return 0;
-    if (mStateStep == 2)
+    if (mStateStep == CANNON_STEP_SHOT)
         return 1;
     return 0;
 }
@@ -17529,7 +17585,7 @@ int Player_StartCannonAim(daPly_c *player) {
     extern dCamera_c *gCamera;
     if (player->mStateStep)
         return 0;
-    player->mStateStep = 1;
+    player->mStateStep = CANNON_STEP_AIM;
     gCamera->SetInsideCannonState(player->mPlayerNo);
     return 1;
 }
@@ -17541,7 +17597,7 @@ int daPly_c::TryEnterCannonState() {
     if (mIsNoControl != 0 || IsFlying() != 0 || IsState(St_LedgeHang) != 0) {
         return 0;
     }
-    mStateStep = 0;
+    mStateStep = CANNON_STEP_ENTER;
     ChangeState(St_Cannon);
     gCamera->SetEnterCannonState(mPlayerNo);
     return 1;
@@ -17572,7 +17628,7 @@ int daPly_c::St_Owl_Main() {
     case 0:
         if (mAttachOffsetY <= mPos.y) {
             (this->mStateStep)++;
-            mVertAccel = -0x2c00;
+            mVertAccel = -FX32_CONST(2.75);
         }
         if (mIsAirborne != 0) {
             if (mSpeed.y < 0) {
@@ -17581,7 +17637,7 @@ int daPly_c::St_Owl_Main() {
                 ApproachLinear(mSpeed.y, 0x3c000, 0x2000);
             }
         } else {
-            mSpeed.y = 0x8000;
+            mSpeed.y = FX32_CONST(8);
             mIsAirborne = 1;
             mLandSoundPlayed = 0;
         }
@@ -17593,12 +17649,12 @@ int daPly_c::St_Owl_Main() {
         int frame = (u16)((u32)((daOwl_c *)mHeldObj)->mAnmModel.currFrame >> 12);
         short ang = (frame + 0xb) * 0xccc;
         mSpeed.y = FX_CosIdx((u16)ang >> 4) * 10;
-        mHorzSpeed = 0x14000;
+        mHorzSpeed = FX32_CONST(20);
         if (gControllerInputs[gActivePlayerSlot].mag != 0) {
             ApproachAngle(&mAngle.y, mDesiredAngleY, 0x20, 0x100, 0);
         }
         if (mStateStep == 1) {
-            if (mAttachOffsetY - 0xed8000 > mPos.y) {
+            if (mAttachOffsetY - FX32_CONST(3800) > mPos.y) {
                 mOwlFarCamera = 1;
                 Message::OpenMessage(0xa3);
                 gCamera->SetLookTargetState(mPlayerNo, 0);
@@ -17635,7 +17691,7 @@ int daPly_c::St_Owl_Main() {
     }
 
     if (this->FinishedAnim()) {
-        this->SetAnim(PLAYER_ANIM_MONKEY_WAIT_R, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_MONKEY_WAIT_R, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     mPrevAngle.y = mAngle.y;
     AdvanceAnims();
@@ -17644,11 +17700,11 @@ int daPly_c::St_Owl_Main() {
 
 int daPly_c::St_Owl_Init() {
     extern dCamera_c *gCamera;
-    mTerminalVelocity = -0x4b000;
+    mTerminalVelocity = -FX32_CONST(75);
     mVertAccel = 0;
     mStateStep = 0;
     mHorzSpeed = 0;
-    this->SetAnim(PLAYER_ANIM_MONKEY_START, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_MONKEY_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     gCamera->SetCarriedState(mPlayerNo);
     StartStateMusic(NCS_BGM_OWLFLY);
     return 1;
@@ -17792,9 +17848,9 @@ void daPly_c::UpdateFlyMotion() {
     if (this->mPrevVertSpeed < 0)
         this->mPrevVertSpeed = 0;
 
-    if (this->mPrevVertSpeed > 0x10000) {
+    if (this->mPrevVertSpeed > FX32_CONST(16)) {
         this->mPrevAngle.x += ((this->mPrevVertSpeed - 0x20000) * 6) >> 12;
-    } else if (this->mPrevVertSpeed <= 0x4000) {
+    } else if (this->mPrevVertSpeed <= FX32_CONST(4)) {
         this->mPrevAngle.x -= 0x600;
     } else {
         this->mPrevAngle.x += ((this->mPrevVertSpeed - 0x20000) * 0xa) >> 12;
@@ -17847,30 +17903,30 @@ int daPly_c::St_Fly_Main() {
     if (mIsAirborne == 0) {
         this->PlayLandingSoundOnce();
         this->ChangeState(St_Dive);
-        this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mSpeed.y = 0;
         return 1;
     }
 
     if (this->IsAnim(PLAYER_ANIM_JUMP_TO_FLY) != 0) {
-        if (mSpeed.y > 0x20000) {
-            mVertAccel = -0x3400;
+        if (mSpeed.y > FX32_CONST(32)) {
+            mVertAccel = -FX32_CONST(3.25);
             if (mSpeed.y >= 0) {
                 if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0) {
-                    mVertAccel = -0x8000;
+                    mVertAccel = -FX32_CONST(8);
                 }
             } else {
-                mVertAccel = -0x2000;
+                mVertAccel = -FX32_CONST(2);
                 this->mHorzSpeed = this->mHorzSpeed + 0xe00;
             }
             if (this->FinishedAnim() != 0) {
                 mVertAccel = 0;
-                mTerminalVelocity = -0x4b000;
-                this->SetAnim(PLAYER_ANIM_FLY_POSE, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                mTerminalVelocity = -FX32_CONST(75);
+                this->SetAnim(PLAYER_ANIM_FLY_POSE, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
         } else {
             mVertAccel = 0;
-            mTerminalVelocity = -0x4b000;
+            mTerminalVelocity = -FX32_CONST(75);
             (this)->UpdateFlyMotion();
         }
     } else {
@@ -17889,11 +17945,11 @@ int daPly_c::St_Fly_Main() {
         dir.z = (s16)FX_MUL(r0, t2);
     }
 
-    if (mPrevVertSpeed >= 0x28000) {
+    if (mPrevVertSpeed >= FX32_CONST(40)) {
         mParticle1 = Particle::System::New(mParticle1, 0xd1, mPos.x, mPos.y, mPos.z, &dir, 0);
     }
 
-    if (mPrevVertSpeed >= 0x30000) {
+    if (mPrevVertSpeed >= FX32_CONST(48)) {
         if (mPrevAngle.x > 0x800) {
             if (mStateArg == 0) {
                 Sound::PlayBank0(NCS_SE_PT_GO_UP, mCamSpacePos);
@@ -17949,12 +18005,12 @@ int daPly_c::St_Fly_Init() {
     mPrevAngle.y = mAngle.y;
     ReleaseHeldActor();
     if (mStateStep == 0) {
-        mSpeed.y = 0x5d000;
-        this->SetAnim(PLAYER_ANIM_JUMP_TO_FLY, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-        mTerminalVelocity = -0x4000;
+        mSpeed.y = FX32_CONST(93);
+        this->SetAnim(PLAYER_ANIM_JUMP_TO_FLY, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+        mTerminalVelocity = -FX32_CONST(4);
     } else {
         mVertAccel = 0;
-        this->SetAnim(PLAYER_ANIM_FLY_POSE, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_FLY_POSE, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
     gCamera->SetFlyState(mPlayerNo);
     return 1;
@@ -18042,7 +18098,7 @@ int daPly_c::St_Land_Main() {
         mStateFlags &= ~0x100;
     }
 
-    ApproachLinear(mHorzSpeed, ScaleByStickMag(ScaleByCharFactor(0x20000), 0), 0x4000);
+    ApproachLinear(mHorzSpeed, ScaleByStickMag(ScaleByCharFactor(FX32_CONST(32)), 0), 0x4000);
 
     if (WasState(&St_BackFlip) != 0) {
         mHorzSpeed = 0;
@@ -18051,7 +18107,7 @@ int daPly_c::St_Land_Main() {
     if (mStateTimer == 0) {
         if ((gControllerInputs[gActivePlayerSlot].mag != 0) || (this->FinishedAnim() != 0)) {
             if (this->IsAnim(PLAYER_ANIM_BROAD_JUMP_END) != 0) {
-                this->SetAnim(PLAYER_ANIM_SQUAT_END, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_SQUAT_END, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             } else {
                 if (this->IsAnim(PLAYER_ANIM_TJMP2) != 0) {
                     mAngle.y = (s16)(mAngle.y + 0x8000);
@@ -18067,7 +18123,7 @@ int daPly_c::St_Land_Main() {
                 mPrevAngle.y = mAngle.y;
                 this->ChangeState(St_Walk);
                 if (this->IsState(St_Walk) != 0 && mStateStep != 0 &&
-                    mHorzSpeed >= ScaleByCharFactor(0x1c000)) {
+                    mHorzSpeed >= ScaleByCharFactor(FX32_CONST(28))) {
                     mSpineRot[2] = 0x4000;
                 }
                 return 1;
@@ -18093,7 +18149,7 @@ int daPly_c::St_Land_Init() {
         if (v >= 6 && v <= 9) {
             int s = mSinkDepth;
             if (s < 0x1e000) {
-                mSinkDepth = 0x1e000;
+                mSinkDepth = FX32_CONST(30);
             }
         }
     }
@@ -18119,7 +18175,7 @@ int daPly_c::St_Land_Init() {
         r1 = 0x52;
     }
 
-    this->SetAnim(r1, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(r1, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
 
     int idx = gActivePlayerSlot;
     short sval = gControllerInputs[idx].mag;
@@ -18127,7 +18183,7 @@ int daPly_c::St_Land_Init() {
         (this)->PlayLandVoice();
     }
     mStateStep = 0;
-    if (r4 == &St_Jump && mJumpComboStage == 2) {
+    if (r4 == &St_Jump && mJumpComboStage == JUMP_COMBO_TRIPLE) {
         mStateStep = 1;
     }
 
@@ -18160,11 +18216,11 @@ int daPly_c::St_SmallLaunchUp_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-    mSpeed.y = 0x2a000;
+    this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+    mSpeed.y = FX32_CONST(42);
     mHorzSpeed = 0;
     mAngle.x = mPrevAngle.x;
     mAngle.y = mPrevAngle.y;
@@ -18198,11 +18254,11 @@ int daPly_c::St_SlopeJump_Init() {
         return 1;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-    mSpeed.y = 0x2a000;
+    this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+    mSpeed.y = FX32_CONST(42);
     ApplyQuicksandToJump();
     if (mHorzSpeed > 0) {
         mHorzSpeed = FX_MUL(mHorzSpeed, 0xc00);
@@ -18221,8 +18277,8 @@ int daPly_c::TryEnterCrazedCrateState(dActor_c *held) {
 }
 
 int daPly_c::St_CrazedCrate_Cleanup() {
-    mdCcAcPos_c.flags &= ~0x20;
-    mJumpComboStage = 0;
+    mdCcAcPos_c.flags &= ~DCC_GROUND_POUND;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     return 1;
 }
 
@@ -18243,7 +18299,7 @@ int daPly_c::St_CrazedCrate_Main() {
     mAngle.y = mPrevAngle.y;
 
     if (mIsAirborne == 0) {
-        if (mJumpComboStage < 2) {
+        if (mJumpComboStage < JUMP_COMBO_TRIPLE) {
             mJumpComboStage++;
             BounceOnCrazedCrate(this->mJumpComboStage);
         } else {
@@ -18255,13 +18311,13 @@ int daPly_c::St_CrazedCrate_Main() {
                 pos.x = mPos.x;
                 pos.y = mPos.y;
                 pos.z = mPos.z;
-                this->SpawnCoins(pos, 5, 0xf000, 0);
+                this->SpawnCoins(pos, 5, FX32_CONST(15), 0);
                 ClearMouthObject();
             } else {
                 ReleaseHeldActor();
             }
             this->ChangeState(St_StomachSlide);
-            this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
     }
 
@@ -18288,13 +18344,13 @@ int daPly_c::St_CrazedCrate_Init() {
   mJumpedFromQuicksand = 0;
   mIsInAirState = 1;
   mIsFallScreaming = 0;
-  mJumpComboStage = 0;
+  mJumpComboStage = JUMP_COMBO_SINGLE;
   mIsAirborne = 1;
   mLandSoundPlayed = 0;
-  this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+  this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
   BounceOnCrazedCrate(mJumpComboStage);
   mPrevAngle.y = mAngle.y;
-  mdCcAcPos_c.flags |= 0x20;
+  mdCcAcPos_c.flags |= DCC_GROUND_POUND;
   return 1;
 }
 
@@ -18315,7 +18371,7 @@ int daPly_c::IsSpinning() {
 }
 
 int daPly_c::St_Spin_Cleanup() {
-    mdCcAcPos_c.flags &= ~0x20;
+    mdCcAcPos_c.flags &= ~DCC_GROUND_POUND;
     return 1;
 }
 
@@ -18332,10 +18388,10 @@ int daPly_c::St_Spin_Main() {
         this->ChangeState(St_Land);
     }
     if (gControllerInputs[gActivePlayerSlot].held & 2) {
-        mTerminalVelocity = -0x9000;
+        mTerminalVelocity = -FX32_CONST(9);
         mAngle.y += 0x2000;
     } else {
-        mTerminalVelocity = -0xc000;
+        mTerminalVelocity = -FX32_CONST(12);
         mAngle.y += 0x1800;
     }
     AdvanceAnims();
@@ -18347,13 +18403,13 @@ int daPly_c::St_Spin_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_SPIN_JUMP, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
-    mTerminalVelocity = -0x10000;
+    this->SetAnim(PLAYER_ANIM_SPIN_JUMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
+    mTerminalVelocity = -FX32_CONST(16);
     if (mStatePhase) {
-        mSpeed.y = 0x50000;
+        mSpeed.y = FX32_CONST(80);
         PlayJumpSound(2);
     }
     u32 *p = &mdCcAcPos_c.flags;
@@ -18393,16 +18449,16 @@ int daPly_c::St_LongJump_Init() {
     }
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_BROAD_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-    mSpeed.y = 0x1e000;
+    this->SetAnim(PLAYER_ANIM_BROAD_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+    mSpeed.y = FX32_CONST(30);
     ApplyQuicksandToJump();
-    mVertAccel = -0x2000;
+    mVertAccel = -FX32_CONST(2);
     mHorzSpeed = FX_MUL(mHorzSpeed, 0x1800);
-    if (mHorzSpeed >= 0x3c000) {
-        mHorzSpeed = 0x3c000;
+    if (mHorzSpeed >= FX32_CONST(60)) {
+        mHorzSpeed = FX32_CONST(60);
     }
     if (mIsMetal == 0) {
         Sound::PlayBank0((u32)mGroundSoundType + NCS_SE_PT_JUMP_NOCODE, mCamSpacePos);
@@ -18420,7 +18476,7 @@ int daPly_c::St_SideFlip_Main() {
 
     if (IsState(St_WaterJump)) {
         if (mSpeed.y < 0) {
-            mHorzSpeed = 0x12000;
+            mHorzSpeed = FX32_CONST(18);
         }
         UpdateAirMovement(0, 0x800);
     } else {
@@ -18442,17 +18498,17 @@ int daPly_c::St_SideFlip_Main() {
             }
         } else {
             if (this->FinishedAnim()) {
-                this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+                this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             }
         }
 
-        mVertAccel = -0x4000;
+        mVertAccel = -FX32_CONST(4);
 
         if (mSpeed.y >= 0) {
             u16 r1v = gControllerInputs[gActivePlayerSlot].held;
             if ((r1v & 2) != 0 || IsState(St_SideFlip) || IsState(St_SlideKickRecover) ||
                 IsState(St_BackFlip)) {
-                mVertAccel = -0x3400;
+                mVertAccel = -FX32_CONST(3.25);
             }
         } else {
             if (param1 == PLAYER_CHAR_LUIGI && IsState(St_BackFlip)) {
@@ -18479,12 +18535,12 @@ int daPly_c::St_WaterJump_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-    mSpeed.y = 0x2a000;
-    mHorzSpeed = 0x12000;
+    this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+    mSpeed.y = FX32_CONST(42);
+    mHorzSpeed = FX32_CONST(18);
     Sound::PlayBank0(NCS_SE_PT_JUMP_FROM_WATER, mCamSpacePos);
     PlayJumpSound(0);
     return 1;
@@ -18494,12 +18550,12 @@ int daPly_c::St_HeadstandJump_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_HANDSTAND_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-    mSpeed.y = 0x3e000;
-    mHorzSpeed = 0x18000;
+    this->SetAnim(PLAYER_ANIM_HANDSTAND_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+    mSpeed.y = FX32_CONST(62);
+    mHorzSpeed = FX32_CONST(24);
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JUMP_T0, mCamSpacePos);
     return 1;
 }
@@ -18551,16 +18607,16 @@ int daPly_c::St_WallJump_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_WJMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_WJMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     if (param1 == PLAYER_CHAR_WARIO) {
-        mSpeed.y = 0x2aa00;
+        mSpeed.y = FX32_CONST(42.625);
     } else {
-        SetVertSpeedByCharFactor(0x3e000);
+        SetVertSpeedByCharFactor(FX32_CONST(62));
     }
-    mHorzSpeed = 0x18000;
+    mHorzSpeed = FX32_CONST(24);
     mAngle.y = mAngle.y + 0x8000;
     mPrevAngle.y = mAngle.y;
     mStateWork = 1;
@@ -18579,15 +18635,15 @@ int daPly_c::St_BackFlip_Init() {
         return 1;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    this->SetAnim(PLAYER_ANIM_BACK_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-    mSpeed.y = 0x3e000;
+    this->SetAnim(PLAYER_ANIM_BACK_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+    mSpeed.y = FX32_CONST(62);
     if (param1 == PLAYER_CHAR_LUIGI)
-        mSpeed.y = 0x4c000;
+        mSpeed.y = FX32_CONST(76);
     ApplyQuicksandToJump();
-    mHorzSpeed = 0x10000;
+    mHorzSpeed = FX32_CONST(16);
     mPrevAngle.y = mAngle.y + 0x8000;
     PlayJumpSound(0);
     return 1;
@@ -18598,11 +18654,11 @@ int daPly_c::St_SlideKickRecover_Init() {
     mIsInAirState = 1;
     mIsFallScreaming = 0;
     ReleaseHeldActor();
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    mSpeed.y = 0x20000;
-    this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    mSpeed.y = FX32_CONST(32);
+    this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     PlayJumpSound(0);
     Sound::PlayBank0(NCS_SE_PT_ROLL_SWING, mCamSpacePos);
     return 1;
@@ -18618,13 +18674,13 @@ int daPly_c::St_SideFlip_Init() {
         return 1;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    mHorzSpeed = 0x8000;
-    mSpeed.y = 0x3e000;
+    mHorzSpeed = FX32_CONST(8);
+    mSpeed.y = FX32_CONST(62);
     ApplyQuicksandToJump();
-    this->SetAnim(PLAYER_ANIM_TJMP1, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    this->SetAnim(PLAYER_ANIM_TJMP1, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     mPrevAngle.y = mDesiredAngleY;
     mAngle.y = mDesiredAngleY + 0x8000;
     PlayJumpSound(0);
@@ -18639,8 +18695,8 @@ int daPly_c::St_Fall_Main() {
         return 1;
     }
     AdvanceAnims();
-    if (mHorzSpeed >= ScaleByCharFactor(0x28000))
-        mHorzSpeed = ScaleByCharFactor(0x28000);
+    if (mHorzSpeed >= ScaleByCharFactor(FX32_CONST(40)))
+        mHorzSpeed = ScaleByCharFactor(FX32_CONST(40));
     return 1;
 }
 
@@ -18648,14 +18704,14 @@ int daPly_c::St_Fall_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     if (this->IsAnim(PLAYER_ANIM_SLIP)) {
-        this->SetAnim(PLAYER_ANIM_SLPLA, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_SLPLA, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateStep = 1;
     } else {
-        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        this->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateStep = 0;
     }
     mPeakY = mPos.y;
@@ -18677,7 +18733,7 @@ void daPly_c::UpdateYoshiFlutter() {
     if ((mStateStep) != 0) {
         if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
             if ((mClsnFlags) & 4) {
-                mSpeed.y = -0x20000;
+                mSpeed.y = -FX32_CONST(32);
             }
             mLoopingSoundHandle =
                 PlayCharVoiceLong(mLoopingSoundHandle, mCharacter, 0x18, &mCamSpacePos, 0);
@@ -18689,26 +18745,26 @@ void daPly_c::UpdateYoshiFlutter() {
                 int *p = (&mSpeed.y);
                 *p = *p + 0x1000;
             }
-            if ((mSpeed.y) < 0x11000) {
+            if ((mSpeed.y) < FX32_CONST(17)) {
                 return;
             }
         }
         mStateStep = 0;
         mStateWork = 0;
-        SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+        SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         return;
     }
 
     mVertAccel = ScaleGravityByCharFactor(-0x4000);
     if ((mSpeed.y) >= 0) {
-        mVertAccel = -0x8000;
+        mVertAccel = -FX32_CONST(8);
         if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
             mVertAccel = ScaleGravityByCharFactor(-0x3000);
         }
         return;
     }
 
-    if ((mSpeed.y) >= -0x8000) {
+    if ((mSpeed.y) >= -FX32_CONST(8)) {
         return;
     }
 
@@ -18716,9 +18772,9 @@ void daPly_c::UpdateYoshiFlutter() {
         if ((mStateWork) == 1) {
             mStateStep = 1;
             mVertAccel = 0;
-            SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
-            anim.speed = 0x4000;
+            anim.speed = FX32_CONST(4);
         }
     }
 }
@@ -18728,32 +18784,32 @@ extern "C" {
 /* Luigi's air handler: holding B while falling plays the scuttle and cuts gravity. */
 void Player_UpdateLuigiScuttle(daPly_c *player) {
     extern unsigned char gControllerInputsHeld[];
-    player->mVertAccel = -0x4000;
-    player->mTerminalVelocity = -0x4b000;
+    player->mVertAccel = -FX32_CONST(4);
+    player->mTerminalVelocity = -FX32_CONST(75);
     if ((player->mSpeed.y) >= 0) {
-        player->mVertAccel = -0x8000;
+        player->mVertAccel = -FX32_CONST(8);
         if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
-            player->mVertAccel = -0x3400;
+            player->mVertAccel = -FX32_CONST(3.25);
         }
     }
     if ((player->mSpeed.y) >= 0) {
         return;
     }
     if ((gControllerInputs[gActivePlayerSlot].held) & 2) {
-        player->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        player->SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         dExtFrameCtrl_c &anim =
             *player->mModels.mBodyModels[player->GetBodyModelID(player->param1 & 0xff, 0)];
-        anim.speed = 0x4000;
+        anim.speed = FX32_CONST(4);
         player->mLoopingSoundHandle = PlayCharVoiceLong(player->mLoopingSoundHandle, player->mCharacter,
                                                     0x18, &player->mCamSpacePos, 0);
         if ((player->mHasWings) != 0) {
             player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000) >> 1;
-            player->mTerminalVelocity = -0x25800;
+            player->mTerminalVelocity = -FX32_CONST(37.5);
         } else {
             player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000);
         }
     } else if (player->IsAnim(PLAYER_ANIM_RUN) != 0) {
-        player->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        player->SetAnim(PLAYER_ANIM_LAND, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
 }
 }
@@ -18764,22 +18820,22 @@ extern "C" {
 void Player_UpdateJumpGravity(daPly_c *player) {
     extern unsigned char gControllerInputsHeld[];
     player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000);
-    player->mTerminalVelocity = -0x4b000;
+    player->mTerminalVelocity = -FX32_CONST(75);
     if (player->mSpeed.y >= 0) {
-        player->mVertAccel = -0x8000;
+        player->mVertAccel = -FX32_CONST(8);
         if (gControllerInputs[gActivePlayerSlot].held & 2)
-            player->mVertAccel = -0x3400;
+            player->mVertAccel = -FX32_CONST(3.25);
     }
     if (player->mSpeed.y >= 0)
         return;
-    if (player->mJumpComboStage == 1)
-        player->SetAnim(PLAYER_ANIM_2JMP2, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+    if (player->mJumpComboStage == JUMP_COMBO_DOUBLE)
+        player->SetAnim(PLAYER_ANIM_2JMP2, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0)
         return;
     if (player->mHasWings == 0)
         return;
-    player->mVertAccel = -0x2000;
-    player->mTerminalVelocity = -0x25800;
+    player->mVertAccel = -FX32_CONST(2);
+    player->mTerminalVelocity = -FX32_CONST(37.5);
 }
 }
 
@@ -18807,11 +18863,11 @@ int daPly_c::St_Jump_Main() {
         if (CheckAirCancels())
             return 1;
 
-        if (mJumpComboStage == 2) {
-            mVertAccel = -0x4000;
-            mTerminalVelocity = -0x4b000;
+        if (mJumpComboStage == JUMP_COMBO_TRIPLE) {
+            mVertAccel = -FX32_CONST(4);
+            mTerminalVelocity = -FX32_CONST(75);
             if (mSpeed.y >= 0) {
-                mVertAccel = -0x3400;
+                mVertAccel = -FX32_CONST(3.25);
             }
 
             {
@@ -18857,25 +18913,25 @@ int daPly_c::St_Jump_Init() {
     mIsInAirState = 1;
     mIsFallScreaming = 0;
     if (mJumpComboTimer == 0) {
-        mJumpComboStage = 0;
+        mJumpComboStage = JUMP_COMBO_SINGLE;
     } else {
         mJumpComboStage = (mJumpComboStage + 1) % 3;
     }
 
     if (mSinkDepth > 0x1000 || IsHoldingObject(this))
-        mJumpComboStage = 0;
+        mJumpComboStage = JUMP_COMBO_SINGLE;
 
     if (mIsMega != 0)
-        mJumpComboStage = 0;
+        mJumpComboStage = JUMP_COMBO_SINGLE;
 
-    if (mJumpComboStage == 2 && mHasWings == 0) {
-        if (mHorzSpeed <= ScaleByCharFactor(0x14000))
-            mJumpComboStage = 0;
+    if (mJumpComboStage == JUMP_COMBO_TRIPLE && mHasWings == 0) {
+        if (mHorzSpeed <= ScaleByCharFactor(FX32_CONST(20)))
+            mJumpComboStage = JUMP_COMBO_SINGLE;
     }
 
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    if (mHasWings == 1 && mJumpComboStage == 2) {
+    if (mHasWings == 1 && mJumpComboStage == JUMP_COMBO_TRIPLE) {
         mStateStep = 0;
         this->ChangeState(St_Fly);
     } else {
@@ -18887,24 +18943,24 @@ int daPly_c::St_Jump_Init() {
         }
         ApplyQuicksandToJump();
         if (mIsMega == 0) {
-            this->SetAnim(sJumpComboAnims[mJumpComboStage], PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(sJumpComboAnims[mJumpComboStage], PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         } else {
-            this->SetAnim(PLAYER_ANIM_SU_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
+            this->SetAnim(PLAYER_ANIM_SU_JUMP, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
-        if (mHorzSpeed > ScaleByCharFactor(0x64000)) {
-            mHorzSpeed = ScaleByCharFactor(0x64000);
+        if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(100))) {
+            mHorzSpeed = ScaleByCharFactor(FX32_CONST(100));
         }
     }
 
     mStateWork = 0;
     if (param1 == PLAYER_CHAR_YOSHI) {
-        if (mJumpComboStage != 2)
+        if (mJumpComboStage != JUMP_COMBO_TRIPLE)
             mStateWork = 1;
     }
 
     mStateStep = 0;
     mStateArg = 0;
-    unk_6cc = 0;
+    mUnusedJumpWord = 0;
     PlayJumpSound(mJumpComboStage);
 
     mHorzSpeed = FX_MUL(mHorzSpeed, 0xccc);
@@ -18973,7 +19029,7 @@ int daPly_c::CheckAirCancels() {
             return 1;
         }
 
-        if (IsState(St_Jump) && mJumpComboStage != 2) {
+        if (IsState(St_Jump) && mJumpComboStage != JUMP_COMBO_TRIPLE) {
             if (BeginAttack())
                 return 1;
         } else {
@@ -18994,7 +19050,7 @@ int daPly_c::CheckAirCancels() {
                     ChangeState(St_Dive);
                 }
             } else {
-                mPunchKickStep = 2;
+                mPunchKickStep = PUNCH_KICK_STEP_KICK;
                 ChangeState(St_PunchKick);
             }
 
@@ -19016,22 +19072,22 @@ void daPly_c::UpdateAirMovement(int accel, int decel) {
         if (mClsnFlags & 2) {
             int t = cstd::atan2(mWallNormal.x, mWallNormal.z);
             if (AngleDiff((s16)(t + 0x8000), mPrevAngle.y) < 0x2000) {
-                if (mHorzSpeed >= 0x3000)
-                    mHorzSpeed = 0x3000;
+                if (mHorzSpeed >= FX32_CONST(3))
+                    mHorzSpeed = FX32_CONST(3);
             }
         }
         if (IsState(St_LongJump)) {
-            targetSpeed = ScaleByCharFactor(0x3c000);
+            targetSpeed = ScaleByCharFactor(FX32_CONST(60));
             s16 yawDiff = AngleDiff(mDesiredAngleY, mAngle.y);
             yawDiff = yawDiff + 0x4000;
             s16 cosine = FX_SinCosTable_[((u16)yawDiff >> 4) * 2];
             targetSpeed = FX_MUL(targetSpeed, cosine);
             if (targetSpeed < 0)
                 targetSpeed = -targetSpeed;
-            if (targetSpeed < 0xa000)
-                targetSpeed = 0xa000;
+            if (targetSpeed < FX32_CONST(10))
+                targetSpeed = FX32_CONST(10);
         } else {
-            targetSpeed = ScaleByStickMag(ScaleByCharFactor(0x21000), ScaleByCharFactor(0xa000));
+            targetSpeed = ScaleByStickMag(ScaleByCharFactor(FX32_CONST(33)), ScaleByCharFactor(FX32_CONST(10)));
         }
 
         s16 targetYaw = mDesiredAngleY;
@@ -19054,8 +19110,8 @@ void daPly_c::UpdateAirMovement(int accel, int decel) {
     if (AngleDiff(mPrevAngle.y, mAngle.y) < 0x4000)
         return;
 
-    if (mHorzSpeed >= 0x10000)
-        mHorzSpeed -= 0x2000;
+    if (mHorzSpeed >= FX32_CONST(16))
+        mHorzSpeed -= FX32_CONST(2);
 }
 
 void daPly_c::ApplyQuicksandToJump() {
@@ -19066,13 +19122,13 @@ void daPly_c::ApplyQuicksandToJump() {
         mHorzSpeed >>= 1;
         mJumpedFromQuicksand = 1;
     } else {
-        if (mSinkDepth < 0xb000)
-            mSinkDepth = 0xb000;
+        if (mSinkDepth < FX32_CONST(11))
+            mSinkDepth = FX32_CONST(11);
     }
 }
 
 int daPly_c::TryQuicksandJump() {
-    if (mSinkDepth < 0xb000)
+    if (mSinkDepth < FX32_CONST(11))
         return 0;
     ChangeState(St_JumpQuicksand);
     return 1;
@@ -19126,7 +19182,7 @@ int daPly_c::CheckFallDamage() {
     if (TryEnterBigFallLanding() != 0)
         return 2;
 
-    if (fallHeight > 0xbb8000) {
+    if (fallHeight > FX32_CONST(3000)) {
         mStateStep = 2;
         mHurtDamage = 0;
         ChangeState(St_Hurt);
@@ -19143,7 +19199,7 @@ int daPly_c::CheckFallDamage() {
         gCamera->ShakeFromPoint(&mPos, 0x7d0000);
         mIsFallScreaming = 0;
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
-    } else if (fallHeight > 0x47e000) {
+    } else if (fallHeight > FX32_CONST(1150)) {
         if (FloorIsSlippery() == 0) {
             if (TakeDamage(0x200, 1) != 0) {
                 if (IsState(St_Hurt) != 0) {
@@ -19153,7 +19209,7 @@ int daPly_c::CheckFallDamage() {
                     }
                     ChangeState(St_DeadHit);
                 } else {
-                    Die(2);
+                    Die(PLAYER_DEATH_KNOCKED_DOWN);
                 }
                 return 1;
             }
@@ -19191,7 +19247,7 @@ int daPly_c::TryEnterBigFallLanding() {
         }
 
         int diff = mPeakY - mPos.y;
-        if (diff > 0x3e8000 && mFloorNormal.y >= 0xddb) {
+        if (diff > 0x3e8000 && mFloorNormal.y >= FX32_CONST(0.866)) {
             mStateStep = 0;
             if (IsState(St_Dive)) {
                 mStateStep = 1;
@@ -19554,7 +19610,7 @@ int daPly_c::Render() {
     }
     if (mOpacity == 0)
         return 1;
-    if (!(mFlags & 0x10)) {
+    if (!(mFlags & MFLAG_FAR_AWAY)) {
         dExtAnm2Model_c *bodyMdl;
         int i;
         bodyMdl = mModels.mBodyModels[this->GetBodyModelID(mBodyModelId, 1)];
@@ -19727,16 +19783,16 @@ int daPly_c::UpdateGrabbedPose() {
         if (!IsFlagSet(this, 0x4000))
             return 0;
         if ((unsigned int)(((int)p->mCharFileBase >> 2) - 0x6c) <= 1) {
-            tgt.x = -0x3000;
-            tgt.y = -0x1000;
-            tgt.z = -0x4000;
+            tgt.x = -FX32_CONST(3);
+            tgt.y = -FX32_ONE;
+            tgt.z = -FX32_CONST(4);
             angs.x = -0x2000;
             angs.y = -0x1000;
             angs.z = -0x1000;
         } else {
             tgt.x = 0;
-            tgt.y = -0x3000;
-            tgt.z = -0x4000;
+            tgt.y = -FX32_CONST(3);
+            tgt.z = -FX32_CONST(4);
             angs.x = 0x1000;
             angs.y = 0x7000;
             angs.z = 0;
@@ -19754,10 +19810,10 @@ int daPly_c::UpdateGrabbedPose() {
         Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);
     } else {
         if (IsActorID(p, daPly_ACTOR_BOMBKING)) {
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0x5800, -0x6800, -0x2000);
+            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(5.5), -FX32_CONST(6.5), -FX32_CONST(2));
             Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0x3c71, 0x38e, -0x4e38);
         } else {
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0x5800, 0x5000, 0xb000);
+            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(5.5), FX32_CONST(5), FX32_CONST(11));
             Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x600, -0x2600, 0);
         }
     }
@@ -19810,7 +19866,7 @@ void daPly_c::UpdatePlayerMatrices() {
     if (UpdateGrabbedPose() == 0) {
         int y = mModelOffsetY + (mPos.y - mSinkDepth) + 0xf000;
         if (mIsBalloon != 0)
-            y -= 0x70000;
+            y -= FX32_CONST(112);
         Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, y >> 3, mPos.z >> 3);
         mShadowMatrix = gScratchMtx;
 
@@ -19849,7 +19905,7 @@ void daPly_c::UpdatePlayerMatrices() {
 
         if (HasSleepBubble() != 0) {
             int z = FX_MUL(mSleepBubbleScale.z, 0x2400) + 0xc000;
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x7000, z);
+            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(7), z);
             mModels.mSleepBubbleModel->mat4x3 = gScratchMtx;
         }
     }
@@ -19865,7 +19921,7 @@ void daPly_c::UpdatePlayerMatrices() {
             void *a = dActor_c::FindWithID(fr->GetClsnID());
             if (a != 0) {
                 if (IsActorID((dActor_c *)a, daPly_ACTOR_DOSUN)) {
-                    depth += 0x3c000;
+                    depth += FX32_CONST(60);
                 }
             }
         }
@@ -20072,9 +20128,9 @@ int daPly_c::Behavior() {
     mdCcAcPos_c.height = mul * scale;
 
     if (mIsMega != 0)
-        mdCcAcPos_c.flags |= 0x10;
+        mdCcAcPos_c.flags |= DCC_MEGA_CHARACTER;
     else
-        mdCcAcPos_c.flags &= ~0x10;
+        mdCcAcPos_c.flags &= ~DCC_MEGA_CHARACTER;
 
     if (gSessionState == 0 && !IsKuppaScriptRunning())
         gActivePlayerSlot = 0;
@@ -20203,7 +20259,7 @@ int daPly_c::Behavior() {
                     v0.y = -t;
                 }
             } else if (IsState(St_Headstand) != 0) {
-                v0.y = 0x64000;
+                v0.y = FX32_CONST(100);
             }
         }
     }
@@ -20332,13 +20388,13 @@ s32 daPly_c::InitResources() {
     mTrailFlags = (u8 *)::operator new[](0x32);
     mHeldObjQueue = (dActor_c **)::operator new[](5 * sizeof(dActor_c *));
     __builtin__clear((void *)mHeldObjQueue, 5 * sizeof(dActor_c *));
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     InitBodyClsn();
     mMeshClsn.Init(this, 0x32000, 0x32000, &mPrevAngle, &mAngle);
     dBgCh_Actr_SetWallRejectionHalfExtent((int *)&mMeshClsn, 0x28000);
-    mTerminalVelocity = -0x4b000;
+    mTerminalVelocity = -FX32_CONST(75);
     mSpawnPos = mPos;
     mSpawnAngleY = mAngle.y;
     mGroundY = 0x80000000;
@@ -20377,7 +20433,7 @@ s32 daPly_c::InitResources() {
     rc.SetObjAndPos(pos, this);
     rc.StartDetectingWater();
     if (gCurrentSublevel == SUBLEVEL_PEACH_SLIDER) {
-        gReturnSublevel = 2;
+        gReturnSublevel = SUBLEVEL_CASTLE_1F;
         gReturnEntranceId = 0xe;
     }
     if (StartWithFarCamera() != 0) mUseFarCamera = 1;
@@ -20529,7 +20585,7 @@ void daPly_c::LoadModelsAndAnims() {
         mModels.mBodyModels[i] = new dExtAnm2Model_c;
         mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*sBodyModelFiles[i]), 1, 1);
         mModels.mBodyModels[i]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[i + 0xC4]->filePtr, 0,
-                                              0x1000, 0);
+                                              FX32_ONE, 0);
         mModels.mBodyTexParams[i] = Player_SaveTexImageParams(mModels.mBodyModels[i]);
         i++;
     } while (i < 4);
@@ -20543,7 +20599,7 @@ void daPly_c::LoadModelsAndAnims() {
             mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*sHeadCapModelFiles[i]), 1,
                                             1);
             ((dExtAnmModel_c *)mModels.mHeadModels[i])
-                ->SetAnim((BCA_File *)gYHeadEatAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+                ->SetAnim((BCA_File *)gYHeadEatAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         } else {
             mModels.mHeadModels[i] = new dExtSimpleModel_c;
             mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*sHeadCapModelFiles[i]), 1,
@@ -20576,15 +20632,15 @@ void daPly_c::LoadModelsAndAnims() {
             mModels.mBodyModels[4]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelFile), 1,
                                             -1);
             mModels.mBodyModels[4]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[0xC6]->filePtr, 0,
-                                                  0x1000, 0);
+                                                  FX32_ONE, 0);
             mModels.mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gBMarioAllModelFile), 1, 1);
-            mModels.mAnmModel1.SetAnim((BCA_File *)gBMarioStartAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            mModels.mAnmModel1.SetAnim((BCA_File *)gBMarioStartAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gWingModelFile), 1, 1);
-            mModels.mAnmModel2.SetAnim((BCA_File *)gWingFlutterAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+            mModels.mAnmModel2.SetAnim((BCA_File *)gWingFlutterAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
     } else {
         mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gWingModelFile), 1, 1);
-        mModels.mAnmModel2.SetAnim((BCA_File *)gWingFlutterAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
+        mModels.mAnmModel2.SetAnim((BCA_File *)gWingFlutterAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     }
 
     mShadowModel.InitCylinder();
@@ -20608,7 +20664,7 @@ void daPly_c::LoadModelsAndAnims() {
                 dExtAnmTexPat_c::Prepare(*(BMD_File *)sHeadCapModelFiles[k]->filePtr,
                                          *(BTP_File *)entry->filePtr);
                 if (n == 0x18) {
-                    texseq->SetFile(*(BTP_File *)entry->filePtr, 0, 0x1000, 0);
+                    texseq->SetFile(*(BTP_File *)entry->filePtr, ANIM_LOOP, FX32_ONE, 0);
                 }
                 k++;
                 texseq++;
@@ -20620,10 +20676,10 @@ void daPly_c::LoadModelsAndAnims() {
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelFile.filePtr,
                              *(BTP_File *)gLTxBodytransTexSeqFile.filePtr);
-    mModels.mTexSeqPlayer[0].SetFile(*(BTP_File *)gLTxBodytransTexSeqFile.filePtr, 0, 0x1000, 0);
+    mModels.mTexSeqPlayer[0].SetFile(*(BTP_File *)gLTxBodytransTexSeqFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
                              *(BTP_File *)gLTxHeadtransTexSeqFile.filePtr);
-    mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)gLTxHeadtransTexSeqFile.filePtr, 0, 0x1000, 0);
+    mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)gLTxHeadtransTexSeqFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 void daPly_c::PlayCharacterSound() {
@@ -20641,7 +20697,7 @@ void daPly_c::InitBodyClsn() {
     v.x = sBodyClsnOffset[0];
     v.y = sBodyClsnOffset[1];
     v.z = sBodyClsnOffset[2];
-    mdCcAcPos_c.Init(this, v, 0x28000, 0x96000, 0x400008, 0x4f3ffe0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(40), FX32_CONST(150), DCC_CHAR_BODY | DCC_PLAYER, DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_PLAYER | DCC_ENEMY | DCC_COLLECTABLE | DCC_YOSHI_TONGUE | DCC_EXPLOSION | DCC_EGG | DCC_GRAB | DCC_DIVE | DCC_SLIDE_KICK | DCC_BREAKDANCE | DCC_KICK | DCC_PUNCH | DCC_GROUND_POUND | 0x00030800);
 }
 
 /* Writes the head (bone 15) and spine (bone 8) rotations, reads bone 1's
@@ -20667,23 +20723,23 @@ void daPly_c::UpdateBoneRotations() {
 
     {
         int b = mHeadRotMode;
-        if (b == 0) {
-        } else if (b == 1) {
+        if (b == HEAD_ROT_OFF) {
+        } else if (b == HEAD_ROT_ADD) {
             md[15].rotX += (u16)mHeadRot[0];
             md[15].rotY += (u16)mHeadRot[1];
             md[15].rotZ += (u16)mHeadRot[2];
-        } else if (b == 2) {
+        } else if (b == HEAD_ROT_SET) {
             md[15].rotX = *mHeadRot;
             md[15].rotY = mHeadRot[1];
             md[15].rotZ = mHeadRot[2];
-        } else if (b == 3) {
+        } else if (b == HEAD_ROT_SET_SWIZZLED) {
             md[15].rotZ = (s16)(*mHeadRot + 0x4000);
             md[15].rotY = mHeadRot[1];
             md[15].rotX = mHeadRot[2];
             md[8].rotZ = *mSpineRot;
             md[8].rotX = mSpineRot[1];
             md[8].rotY = mSpineRot[2];
-        } else if (b == 4) {
+        } else if (b == HEAD_ROT_EASE_BACK) {
             ApproachLinear2(mHeadRot[0], (s16)(md[15].rotZ - 0x4000), 0x400);
             ApproachLinear2(mHeadRot[1], md[15].rotY, 0x400);
             ApproachLinear2(mHeadRot[2], md[15].rotX, 0x400);
@@ -20703,10 +20759,10 @@ void daPly_c::UpdateBoneRotations() {
 
     {
         int b = mRootMotionMode;
-        if (b != 0) {
+        if (b != ROOT_MOTION_OFF) {
             if ((b & 1) == 1) {
                 mStateTarget.x = md[1].transX;
-                if (mRootMotionMode < 3)
+                if (mRootMotionMode < ROOT_MOTION_WITH_Y_LATCH)
                     mStateTarget.y = 0;
                 else
                     mStateTarget.y = md[1].transY;
@@ -20715,19 +20771,19 @@ void daPly_c::UpdateBoneRotations() {
                 mRootMotionMode++;
             } else {
                 d.x = (md[1].transX - mStateTarget.x) << 3;
-                if (mRootMotionMode < 3)
+                if (mRootMotionMode < ROOT_MOTION_WITH_Y_LATCH)
                     d.y = 0;
                 else
                     d.y = (md[1].transY - mStateTarget.y) << 3;
                 d.z = (md[1].transZ - mStateTarget.z) << 3;
                 Vec3_RotateYAndTranslate(&mPos, &mPos, mAngle.y, &d);
                 mStateTarget.x = md[1].transX;
-                if (mRootMotionMode >= 3)
+                if (mRootMotionMode >= ROOT_MOTION_WITH_Y_LATCH)
                     mStateTarget.y = md[1].transY;
                 mStateTarget.z = md[1].transZ;
             }
             md[1].transX = 0;
-            if (mRootMotionMode >= 3)
+            if (mRootMotionMode >= ROOT_MOTION_WITH_Y_LATCH)
                 md[1].transY = 0;
             md[1].transZ = 0;
         }
@@ -20757,7 +20813,7 @@ void daPly_c::ResetHeadAndSpineRot() {
     mHeadRot[0] = 0;
     mHeadRot[1] = 0;
     mHeadRot[2] = 0;
-    mHeadRotMode = 0;
+    mHeadRotMode = HEAD_ROT_OFF;
 }
 
 /* Out-of-line ~daPly_c is the key function. The variants come out D2, D0,

@@ -24,6 +24,15 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* daObj_Mip_Key_c::mTalkState, the save conversation while the key is carried. */
+#define TALK_STEP_START_JINGLE 0
+#define TALK_STEP_WAIT_CHOICE 1
+#define TALK_STEP_WAIT_SAVED 2
+#define TALK_STEP_WAIT_SAVED_THEN_MINIGAME 3
+#define TALK_STEP_MESSAGE 4
+#define TALK_STEP_JINGLE_AND_CHOICE 6
+#define TALK_STEP_WAIT_TALK_END 10
+
 void CollectMinigameKey(int t, int x);
 void StartMinigameMenu(u8 a);
 
@@ -51,7 +60,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 // End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
-    Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
+    Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
     Message::EndTalk();
     gCamera->mFlags &= ~8;
     mPlayer->mStateFlags &= ~0x800;
@@ -71,7 +80,7 @@ int daObj_Mip_Key_c::StateCarried() {
     playerPos = (&other->mPos);
     Vector3 v;
     v = *playerPos;
-    v.y += 0xc8000;
+    v.y += FX32_CONST(200);
     ApproachLinear(mPos.y, v.y, 0xa000);
 
     mPos.x = v.x;
@@ -79,62 +88,62 @@ int daObj_Mip_Key_c::StateCarried() {
     mode = gMsgChoiceResult;
 
     switch (mTalkState) {
-    case 0:
-        if (!Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0))
+    case TALK_STEP_START_JINGLE:
+        if (!Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0))
             break;
-        mTalkState = 1;
-    case 1:
+        mTalkState = TALK_STEP_WAIT_CHOICE;
+    case TALK_STEP_WAIT_CHOICE:
         if (gMsgBoxOpen == 0) {
             if (mode == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
-                mTalkState = 2;
+                mTalkState = TALK_STEP_WAIT_SAVED;
             } else if (mode == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
-                mTalkState = 3;
+                mTalkState = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
             } else if (mode == 3) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 if (mWaitForTalk) {
-                    mTalkState = 0xa;
+                    mTalkState = TALK_STEP_WAIT_TALK_END;
                 } else {
                     FinishConversation();
                 }
             }
         }
         break;
-    case 2:
+    case TALK_STEP_WAIT_SAVED:
         if (gMsgBoxOpen == 0) {
             if (mWaitForTalk) {
-                mTalkState = 0xa;
+                mTalkState = TALK_STEP_WAIT_TALK_END;
             } else {
                 FinishConversation();
             }
         }
         break;
-    case 3:
+    case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
         if (gMsgBoxOpen == 0) {
-            Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
             MarkForDestruction();
         }
         break;
-    case 4: {
+    case TALK_STEP_MESSAGE: {
         int shown;
         shown = mPlayer->ShowMessage(*this, 0x18b, 0, 1, 0);
         if (shown == 1) {
             mWaitForTalk = 1;
-            mTalkState = 0;
+            mTalkState = TALK_STEP_START_JINGLE;
         }
     } break;
-    case 6:
-        if (Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0)) {
+    case TALK_STEP_JINGLE_AND_CHOICE:
+        if (Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                     Message::DisplaySaving(0x295);
-                    mTalkState = 2;
+                    mTalkState = TALK_STEP_WAIT_SAVED;
                 } else if (mode == 2) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                     FinishConversation();
@@ -142,7 +151,7 @@ int daObj_Mip_Key_c::StateCarried() {
             }
         }
         break;
-    case 10:
+    case TALK_STEP_WAIT_TALK_END:
         if (mPlayer->HasFinishedTalking() == 1) {
             FinishConversation();
         }
@@ -164,16 +173,16 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
         if (kind != 7) {
             CollectMinigameKey(kind, mPlayer->param1);
             mPlayer->SetNoControlState(2, 0x189, 1);
-            mTalkState = 0;
+            mTalkState = TALK_STEP_START_JINGLE;
         } else {
             gSaveBlock.file.flags1 |= 0x40;
             mPlayer->SetNoControlState(2, 0x18c, 1);
-            mTalkState = 6;
+            mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
         }
     } else {
         gSaveBlock.file.flags1 |= 0x80;
         mPlayer->SetNoControlState(2, 0x149, 1);
-        mTalkState = 6;
+        mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
     }
     return 1;
 }
@@ -208,14 +217,14 @@ int daObj_Mip_Key_c::StateLoose() {
     pp.z = ppos->z;
     mPrevAngle.y = Vec3_HorzAngle(&mPos, &pp);
     mPrevAngle.x = Vec3_VertAngle(&mPos, &pp);
-    v.z = 0x14000;
+    v.z = FX32_CONST(20);
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&v, &gScratchMtx, &out);
     ApproachLinear(mSpeed.x, out.x, 0x1000);
     ApproachLinear(mSpeed.y, out.y, 0x1000);
     ApproachLinear(mSpeed.z, out.z, 0x1000);
-    if (pp.y + 0x64000 > mPos.y) {
+    if (pp.y + FX32_CONST(100) > mPos.y) {
         mPlayer = player;
         ChangeState(&sMipKeyCarriedState);
     }
@@ -226,7 +235,7 @@ int daObj_Mip_Key_c::StateLoose() {
 
 int daObj_Mip_Key_c::StateLooseEnter() {
     mStateTimer = 10;
-    mSpeed.y = 81920;
+    mSpeed.y = FX32_CONST(20);
     return 1;
 }
 
@@ -247,8 +256,8 @@ void daObj_Mip_Key_c::UpdateModelAndShadow() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x32000) >> 3, mPos.z >> 3);
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, 0x23000, 0x12c000, 15);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(50)) >> 3, mPos.z >> 3);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), 15);
 }
 
 
@@ -294,7 +303,7 @@ int daObj_Mip_Key_c::InitResources() {
         return 0;
     mShadowModel.InitCylinder();
     mKeyKind = param1 & 0xff;
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
     mMipUniqueId = 0;
     ChangeState(&sMipKeyLooseState);
     return 1;
