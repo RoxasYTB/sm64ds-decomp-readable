@@ -20,6 +20,16 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daPgBby_c::mSubState in StateKeepDistance. */
+#define KEEP_STEP_FLEE 0
+#define KEEP_STEP_APPROACH 1
+#define KEEP_STEP_STAND 2
+
+/* daPgBby_c::mSubState in StateDive. */
+#define DIVE_STEP_DIVE 0
+#define DIVE_STEP_SLIDE 1
+#define DIVE_STEP_STAND_UP 2
+
 /* gPenguinBabyStates indices: the state ChangeState installs. */
 #define STATE_KEEP_DISTANCE 0
 #define STATE_DIVE 1
@@ -151,7 +161,7 @@ void daPgBby_c::CallStateUpdate() {
 
 /* State 0, enter. */
 int daPgBby_c::StateKeepDistanceEnter() {
-    mSubState = 0;
+    mSubState = KEEP_STEP_FLEE;
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWaitAnimationFile.filePtr, 0, 0x1000, 0);
     mStateId = 0;
     return 1;
@@ -168,33 +178,33 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     player = ClosestPlayer();
     dist = Vec3_Dist(&mPos, &player->mPos);
     switch (mSubState) {
-    case 0:
+    case KEEP_STEP_FLEE:
         angle = (Vec3_HorzAngle(&mPos, &player->mPos) + 0x8000);
         ApproachLinear(mAngle.y, angle, 0x514);
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = 0x5000;
         if (dist >= 0x1c2000) {
-            mSubState = 2;
+            mSubState = KEEP_STEP_STAND;
         }
         break;
-    case 1:
+    case KEEP_STEP_APPROACH:
         angle = Vec3_HorzAngle(&mPos, &player->mPos);
         ApproachLinear(mAngle.y, angle, 0x514);
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = 0x5000;
         if (dist > 0x384000) {
-            mSubState = 2;
+            mSubState = KEEP_STEP_STAND;
         } else if (dist < 0x1c2000) {
-            mSubState = 2;
+            mSubState = KEEP_STEP_STAND;
         }
         break;
-    case 2:
+    case KEEP_STEP_STAND:
         mHorzSpeed = 0;
         if (dist < 0x15e000) {
-            mSubState = 0;
+            mSubState = KEEP_STEP_FLEE;
         } else if (dist >= 0x226000) {
             if (dist < 0x384000) {
-                mSubState = 1;
+                mSubState = KEEP_STEP_APPROACH;
             }
         }
         break;
@@ -228,7 +238,7 @@ int daPgBby_c::StateDiveEnter() {
     mHorzSpeed = 0x19000;
     mSpeed.y = 0xc000;
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mSubState = 0;
+    mSubState = DIVE_STEP_DIVE;
     mStateId = 1;
     return 1;
 }
@@ -236,14 +246,14 @@ int daPgBby_c::StateDiveEnter() {
 /* State 1, update. */
 int daPgBby_c::StateDiveUpdate() {
     switch (mSubState) {
-    case 0:
+    case DIVE_STEP_DIVE:
         if (mAnmModel.Finished()) {
             mAnmModel.SetAnim((BCA_File *)gPenguinBabySlideAnimationFile.filePtr, 0, 0x1000, 0);
             mAnmModel.speed = 0x1000;
             mSubState++;
         }
         break;
-    case 1:
+    case DIVE_STEP_SLIDE:
         mHorzSpeed -= 0x3000;
         if (mHorzSpeed < 0) {
             mAnmModel.SetAnim((BCA_File *)gPenguinBabyStandUpAnimationFile.filePtr, ANIM_PLAY_ONCE,
@@ -252,7 +262,7 @@ int daPgBby_c::StateDiveUpdate() {
             mSubState++;
         }
         break;
-    case 2:
+    case DIVE_STEP_STAND_UP:
         if (mAnmModel.Finished()) {
             ChangeState(STATE_KEEP_DISTANCE);
         }

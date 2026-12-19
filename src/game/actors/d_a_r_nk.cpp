@@ -42,6 +42,28 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daRNk_c::mStep in StateShowInitText. */
+#define INIT_TEXT_STEP_TURN 0
+#define INIT_TEXT_STEP_START_TALK 1
+#define INIT_TEXT_STEP_TALK 2
+
+/* daRNk_c::mStep in StateRace (BeginJump sets JUMP). */
+#define RACE_STEP_RELEASE_PLAYER 0
+#define RACE_STEP_WAIT_TALK_END 1
+#define RACE_STEP_RUN 2
+#define RACE_STEP_JUMP 3
+
+/* daRNk_c::mStep in StateAfterRace: the result talk, then IDLE and the chat loop. */
+#define AFTER_RACE_STEP_WAIT 0
+#define AFTER_RACE_STEP_TURN 1
+#define AFTER_RACE_STEP_RESULT_MESSAGE 2
+#define AFTER_RACE_STEP_WAIT_RESULT_END 3
+#define AFTER_RACE_STEP_IDLE 4
+#define AFTER_RACE_STEP_WAIT_TALK_START 5
+#define AFTER_RACE_STEP_TURN_TO_PLAYER 6
+#define AFTER_RACE_STEP_CHAT_MESSAGE 7
+#define AFTER_RACE_STEP_WAIT_CHAT_END 8
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -340,7 +362,7 @@ void daRNk_c::StateWaitBeforeRace() {
  *           to 0, mHorzSpeed to 0, and the course timer is reset. */
 void daRNk_c::StateShowInitText() {
     switch (this->mStep) {
-    case 0:
+    case INIT_TEXT_STEP_TURN:
         if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0) {
             SET_ANIM(this, ANIM_TALK, kAnimLoop);
             this->mStep += 1;
@@ -352,7 +374,7 @@ void daRNk_c::StateShowInitText() {
         }
         this->mAngle.y = this->mPrevAngle.y;
         return;
-    case 1:
+    case INIT_TEXT_STEP_START_TALK:
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         {
@@ -378,7 +400,7 @@ void daRNk_c::StateShowInitText() {
                 this->mStep += 1;
         }
         return;
-    case 2:
+    case INIT_TEXT_STEP_TALK:
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_HELD)
             return;
         if (this->mIsTalkingToMario != 0) {
@@ -401,7 +423,7 @@ void daRNk_c::StateShowInitText() {
             this->mPlayer->HasFinishedTalking();
             SET_ANIM(this, ANIM_IDLE, kAnimLoop);
         }
-        this->mStep = 0;
+        this->mStep = INIT_TEXT_STEP_TURN;
         this->mHorzSpeed = 0;
         gRaceTimer.ResetTimer();
         return;
@@ -433,11 +455,11 @@ void daRNk_c::StateRace() {
     int speedScale;
 
     switch (this->mStep) {
-    case 0:
+    case RACE_STEP_RELEASE_PLAYER:
         if (this->mPlayer->ReleaseFromTalk(0x5a) != 0)
             this->mStep++;
         return;
-    case 1:
+    case RACE_STEP_WAIT_TALK_END:
         Sound::PlaySub(0x1f, 0x14, 0x7f, 0x6b000, 0);
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
@@ -451,7 +473,7 @@ void daRNk_c::StateRace() {
         gRaceTimer.StartTimer();
         PlayBank3SoundAt(kSfx4D, &this->mCamSpacePos);
         return;
-    case 2:
+    case RACE_STEP_RUN:
         progress = FollowPath();
         if (this->mAnmModel.file == (BCA_File *)ANIM_RUN)
             PlayFootsteps();
@@ -463,7 +485,7 @@ void daRNk_c::StateRace() {
             if (flag == 0)
                 return;
             this->mState = daRNk_c::STATE_PULL_UP;
-            this->mStep = 0;
+            this->mStep = RACE_STEP_RELEASE_PLAYER;
             gRaceTimer.StopTimer();
             this->mPlayerWon = flag->mHasTouchedFlag != 0;
             flag->mHasTouchedFlag = 1;
@@ -531,13 +553,13 @@ void daRNk_c::StateRace() {
         SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
         this->mSpeed.y = 0xa000;
         this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xd00);
-        this->mStep = 3;
+        this->mStep = RACE_STEP_JUMP;
         return;
-    case 3:
+    case RACE_STEP_JUMP:
         if (FollowPath() == PATH_DONE) {
             daRFlag_c *flag;
             this->mState = daRNk_c::STATE_PULL_UP;
-            this->mStep = 0;
+            this->mStep = RACE_STEP_RELEASE_PLAYER;
             gRaceTimer.StopTimer();
             flag = (daRFlag_c *)dActor_c::FindWithID(this->mFlagID);
             this->mPlayerWon = flag->mHasTouchedFlag != 0;
@@ -548,7 +570,7 @@ void daRNk_c::StateRace() {
         ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep);
         if (this->mWithMeshClsn.IsOnGround() == 0)
             return;
-        this->mStep = 2;
+        this->mStep = RACE_STEP_RUN;
         this->mVertAccel = -0x2000;     /* InitResources' gravity again */
         SET_ANIM(this, ANIM_LAND, kAnimPlayOnce);
         this->mAnmModel.currFrame = 0;
@@ -624,7 +646,7 @@ void daRNk_c::StateAfterRace() {
     }
 
     switch (this->mStep) {
-    case 0:
+    case AFTER_RACE_STEP_WAIT:
         if (this->mStateTimer != 0)
             return;
         {
@@ -648,12 +670,12 @@ void daRNk_c::StateAfterRace() {
         }
         this->mRestartTalk = 0;
         return;
-    case 1:
+    case AFTER_RACE_STEP_TURN:
         if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0)
             this->mStep++;
         this->mAngle.y = this->mPrevAngle.y;
         return;
-    case 2:
+    case AFTER_RACE_STEP_RESULT_MESSAGE:
         if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
             if (this->mPlayerWon == 0) {
                 msg = MSG_RESULT_KOOPA_FIRST;
@@ -682,7 +704,7 @@ void daRNk_c::StateAfterRace() {
         if (this->mPlayer->ShowMessage(*this, msg, &msgPos, 0, 0) != 0)
             this->mStep++;
         return;
-    case 3:
+    case AFTER_RACE_STEP_WAIT_RESULT_END:
         if (this->mPlayer->GetTalkState() != 0xFFFFFFFF)
             return;
         this->mStep++;
@@ -698,10 +720,10 @@ void daRNk_c::StateAfterRace() {
         }
         if (this->mRestartTalk == 1) {
             this->mRestartTalk = 0;
-            this->mStep = 0;
+            this->mStep = AFTER_RACE_STEP_WAIT;
         }
         return;
-    case 4: {
+    case AFTER_RACE_STEP_IDLE: {
         Vector3 *pp = &this->mPlayer->mPos;
         playerPos.x = pp->x;
         playerPos.y = pp->y;
@@ -712,19 +734,19 @@ void daRNk_c::StateAfterRace() {
         if (this->mPlayer->StartTalk(*this, 0) != 0)
             this->mStep++;
         return;
-    case 5:
+    case AFTER_RACE_STEP_WAIT_TALK_START:
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &this->mPlayer->mPos);
         SET_ANIM(this, ANIM_TALK, kAnimLoop);
         this->mStep++;
         return;
-    case 6:
+    case AFTER_RACE_STEP_TURN_TO_PLAYER:
         if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0)
             this->mStep++;
         this->mAngle.y = this->mPrevAngle.y;
         return;
-    case 7: {
+    case AFTER_RACE_STEP_CHAT_MESSAGE: {
         daPly_c *p = this->mPlayer;
         if (p->param1 == PLAYER_CHAR_MARIO)
             msg = MSG_CHAT_MARIO;
@@ -743,10 +765,10 @@ void daRNk_c::StateAfterRace() {
         if (this->mPlayer->ShowMessage(*this, msg, &msgPos, 0, 0) != 0)
             this->mStep++;
         return;
-    case 8:
+    case AFTER_RACE_STEP_WAIT_CHAT_END:
         if (this->mPlayer->GetTalkState() != 0xFFFFFFFF)
             return;
-        this->mStep = 4;
+        this->mStep = AFTER_RACE_STEP_IDLE;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
         return;
     }
@@ -856,7 +878,7 @@ void daRNk_c::BeginJump() {
     SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
     this->mSpeed.y = 0x2d000;
     this->mVertAccel = -0x4000;
-    this->mStep = 3;
+    this->mStep = RACE_STEP_JUMP;
 }
 
 /* Footsteps. The run animation's whole-frame number (currFrame >> 12) says
