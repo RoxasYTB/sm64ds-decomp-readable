@@ -29,6 +29,12 @@
 #include "sound_data.h"
 #include "CaptureEffect.h"
 
+#define SOUND_SCREEN_PAN_MIN  0x1a  /* ScreenXToPan: pan at the left edge of the screen */
+#define SOUND_SCREEN_PAN_MAX  0x66  /* ...and at the right edge (the full range is 0 to 127) */
+#define SOUND_SCREEN_PAN_SPAN 0x4c  /* MAX - MIN */
+#define SOUND_PLAYER_LAST     0x1f  /* the last of the 32 sequence players */
+#define SOUND_SUB_VOLUME_MASK 0xff
+
 #define SOUND_HEAP_SIZE        0x100000
 #define SOUND_VOLUME_MAX_Q12   0x7f000
 #define SOUND_VOLUME_RAMP_DUCK 0xc999
@@ -301,8 +307,8 @@ void Sound_InitArchive(void) {
     NNS_SndHandleInit(&sSoundEffectHandle);
     gSoundRegistry.InitHandles();
     Sound2_Init(&sSndArc);
-    CaptureThread_Start(2);
-    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, CAPTURE_EFFECT_NONE);
+    CaptureThread_Start(2); // CaptureThread_Start argument 2: the thread's priority
+    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, CAPTURE_EFFECT_NONE); // 0x1000: the size of gCaptureEffectBuffer, bytes
     gSoundInitialized = 1;
 }
 
@@ -459,7 +465,7 @@ void StopMinigameMusicAndSounds(void *c) {
     NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_BGM_SUB, (int)c);
     NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_SE_MINIGAME, (int)c);
     NNS_SndPlayerStopSeqByPlayerNo(NCS_PLAYER_SE_MG_PRIORITY, (int)c);
-    NNS_SndPlayerStopSeqByPlayerNo(0x1f, (int)c);
+    NNS_SndPlayerStopSeqByPlayerNo(SOUND_PLAYER_LAST, (int)c);
 }
 
 void StopMinigameSounds(int a) {
@@ -497,7 +503,7 @@ bool PlaySub(unsigned int a, unsigned int b, unsigned int c, int d, int e) {
                 gSubSoundID = a;
                 if (a != NCS_BGM_MERRY && a != NCS_BGM_PUKKUN) {
                     if (a != NCS_BGM_MUGEN)
-                        gSubVolume = c & 0xff;
+                        gSubVolume = c & SOUND_SUB_VOLUME_MASK;
                 }
                 Sound_StartSeq(&sSubHandle, a);
             }
@@ -662,9 +668,9 @@ extern "C" void PlayBank2AtScreenX(int a, int b) {
 }
 
 int ScreenXToPan(int a) {
-    int r = a * 0x4c / 0x100000 + 0x1a;
-    if (r < 0x1a) return 0x1a;
-    if (r > 0x66) return 0x66;
+    int r = a * SOUND_SCREEN_PAN_SPAN / FX32_CONST(256) + SOUND_SCREEN_PAN_MIN;
+    if (r < SOUND_SCREEN_PAN_MIN) return SOUND_SCREEN_PAN_MIN;
+    if (r > SOUND_SCREEN_PAN_MAX) return SOUND_SCREEN_PAN_MAX;
     return r;
 }
 
@@ -695,7 +701,7 @@ void PlayBank0(u32 id, const Vector3 &pos)
 void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
 {
     char *s = (char *)NNS_SndArcGetSeqArcParam(j1, j2);
-    int t = (unsigned char)s[5];
+    int t = (unsigned char)s[5]; // byte 5 of the sequence archive parameter: the player number
     if (t == NCS_PLAYER_SE_SCENE_TRG || t == NCS_PLAYER_SE_PLAYER_TRG) {
         SoundSlot *slot = Sound_PickVoiceSlot(&v, j1, j2);
         if (slot == 0)
@@ -859,7 +865,7 @@ void LoadGroupAndSetBank(int a, int b)
 
 void LoadInitialGroup(int group)
 {
-    LoadGroupAndSetBank(group, 0x20);
+    LoadGroupAndSetBank(group, 0x20); // bank 0x20
 }
 
 void UnsetPlayerVoiceGroup(void)

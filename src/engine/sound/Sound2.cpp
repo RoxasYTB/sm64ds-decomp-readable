@@ -39,6 +39,10 @@
 #include "nitro/cp/sqrt.h"
 #include "private/sound_positional.h"
 
+#define SOUND_RANGE_CLASS_5   5   /* SetSoundRange argument */
+#define SOUND_RANGE_CLASS_7   7
+#define SOUND_TRACK_PITCH_SLOPE_FROM 40 /* b above this raises the pitch of track 3 by twice the excess */
+
 /* A playing sound is an NNSSndHandle. Its NNSSndSeqPlayer carries the
    (seqNo, seqArcIndex) pair Sound.cpp passes to Sound_IsInRange as (kind, id),
    and the voice priority (prio). The voice slots are SoundSlots
@@ -131,7 +135,7 @@ extern "C" void SetSoundRange4(void) {
 namespace Sound {
 
 void SetSoundRange5() {
-    SetSoundRange(5);
+    SetSoundRange(SOUND_RANGE_CLASS_5);
 }
 
 }
@@ -143,7 +147,7 @@ extern "C" void SetSoundRange6(void) {
 namespace Sound {
 
 void SetSoundRange7() {
-    SetSoundRange(7);
+    SetSoundRange(SOUND_RANGE_CLASS_7);
 }
 
 void SetSoundRange0() {
@@ -211,7 +215,7 @@ extern "C" void Sound_SetVolumePanFromPosScaled(NNSSndHandle *handle, const Vect
             if (lo > n) {
                 t = SOUND_VOLUME_MAX;
             } else {
-                t = (int)((hi - n) * 127) / (int)(hi - lo);
+                t = (int)((hi - n) * SOUND_VOLUME_MAX) / (int)(hi - lo);
             }
         } else {
             NNS_SndPlayerStopSeq(handle, 0);
@@ -221,7 +225,7 @@ extern "C" void Sound_SetVolumePanFromPosScaled(NNSSndHandle *handle, const Vect
         a = 64;
     }
     if (b < 0) {
-        t = 24;
+        t = 24; // volume 24 for b < 0
     } else if (b <= 40) {
         t = t * (b * 103 / 40 + 24) / 127;
     }
@@ -251,15 +255,15 @@ extern "C" void Sound_SetVolumePanPitchFromPos(NNSSndHandle *handle, const Vecto
         if (lo > n) {
             t = SOUND_VOLUME_MAX;
         } else {
-            t = (int)((hi - n) * 127) / (int)(hi - lo);
+            t = (int)((hi - n) * SOUND_VOLUME_MAX) / (int)(hi - lo);
         }
         if (b < 0) {
-            t = 63;
-        } else if (b <= 40) {
-            t = t * (b * 64 / 40 + 63) / 127;
+            t = SOUND_VOLUME_MAX / 2;
+        } else if (b <= 40) { // b runs from 0 to 40 over the first part of its range
+            t = t * (b * 64 / 40 + 63) / SOUND_VOLUME_MAX; // volume scales from 63 up to 127 over b = 0..40, as a fraction of 127
         }
         NNS_SndPlayerSetVolume(handle, t);
-        NNS_SndPlayerSetTrackPitch(handle, 3, (b - 40) * 2);
+        NNS_SndPlayerSetTrackPitch(handle, 3, (b - SOUND_TRACK_PITCH_SLOPE_FROM) * 2); // track 3: the third track of the sequence
         a = a / 2;
         if (a > SOUND_PAN_MAX) {
             a = SOUND_PAN_MAX;
