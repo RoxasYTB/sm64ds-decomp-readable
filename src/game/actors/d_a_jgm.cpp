@@ -237,11 +237,11 @@ s32 daJgm_c::UpdateHoverState()
 s32 daJgm_c::EnterThrowState()
 {
     mAnmModel.SetAnim((BCA_File *)gJugemThrowAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mAnmModel.SetFlags(0x40000000);
+    mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mAnmModel.speed = FX32_ONE;
     mAnmModel.currFrame = 0;
     mTextureSequence.SetFile(*(BTP_File *)gJugemThrowTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mTextureSequence.SetFlags(0x40000000);
+    mTextureSequence.SetFlags(ANIM_PLAY_ONCE);
     mTextureSequence.speed = FX32_ONE;
     mTextureSequence.currFrame = 0;
     mState = STATE_THROW;
@@ -310,7 +310,7 @@ s32 daJgm_c::UpdateYoshiMouthState()
 
 s32 daJgm_c::EnterSpitState()
 {
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
 
     mHorzSpeed = mEatingPlayer->mHorzSpeed + FX32_CONST(10);
     mPrevAngle.y = mEatingPlayer->mAngle.y;
@@ -551,7 +551,7 @@ void daJgm_c::UpdateFlight() {
         mPrevAngle.y = (short)(mAngle.y - TurnOffsetFromDist(hd));
     else
         mPrevAngle.y = (short)(mAngle.y + TurnOffsetFromDist(hd));
-    ApproachLinear(mPos.y, target->y + FX32_CONST(300), 0x2000);
+    ApproachLinear(mPos.y, target->y + FX32_CONST(300), FX32_CONST(2));
     UpdatePos(&mdCcAcPos_c);
     UpdateWallAndWater(mWithMeshClsn);
 }
@@ -621,5 +621,5 @@ extern SharedFilePtr *const sJgmAnimFiles[2] = {
 
 int daJgm_c::OnYoshiTryEat()
 {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }

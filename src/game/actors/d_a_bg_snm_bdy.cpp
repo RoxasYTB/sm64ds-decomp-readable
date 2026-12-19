@@ -89,6 +89,16 @@ enum BgSnmBdyAssetId { ASSET_BIG_SNOWMAN_BODY_BMD = 0x02ad };
 /* This TU's statics, in the order the retail initializer builds them. */
 ModelFile gBgSnmBdyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);
 
+/* daBgSnmBdy_c::mStateValue, the index into gBgSnmBdyStates: the body talks,
+ * rolls down its path, jumps onto the head when the player led it there, else
+ * rolls off the mountain and comes back home. */
+#define SNM_BDY_STATE_WAIT 0
+#define SNM_BDY_STATE_TALK 1
+#define SNM_BDY_STATE_ROLL 2
+#define SNM_BDY_STATE_JUMP_TO_HEAD 3
+#define SNM_BDY_STATE_ROLL_OFF 4
+#define SNM_BDY_STATE_RESPAWN 5
+
 daBgSnmBdy_c::StateEntry gBgSnmBdyStates[6] = {
     {&daBgSnmBdy_c::InitState0, &daBgSnmBdy_c::State0},
     {&daBgSnmBdy_c::InitState1, &daBgSnmBdy_c::State1},
@@ -187,7 +197,7 @@ int daBgSnmBdy_c::InitResources()
     mHomeAngleY = mAngle.y;
     mHomeAngleZ = mAngle.z;
     mUnusedTimer = 0x5a;
-    SetState(0);
+    SetState(SNM_BDY_STATE_WAIT);
     mTalkPlayer = 0;
     mShadowMat = IDENTITY_MATRIX4X3;
     UpdateModel();
@@ -259,7 +269,7 @@ int daBgSnmBdy_c::InitState0()
     mWithMeshClsn.SetHeight(mRadius);
     SetRanges(mRadius, mRadius, FX32_CONST(4096), FX32_CONST(4096));
     mFlags |= MFLAG_CLIP_BEHAVIOR;
-    mStateValue = 0;
+    mStateValue = SNM_BDY_STATE_WAIT;
     return 1;
 }
 
@@ -269,7 +279,7 @@ int daBgSnmBdy_c::State0()
     if (Vec3_HorzDist(&mPos, &player->mPos) < FX32_CONST(270)) {
         if (player->StartTalk(*this, 1)) {
             mTalkPlayer = player;
-            SetState(1);
+            SetState(SNM_BDY_STATE_TALK);
         }
     }
     return 1;
@@ -279,7 +289,7 @@ int daBgSnmBdy_c::InitState1()
 {
     mSubstate = 0;
     mStateTimer = 21;
-    mStateValue = 1;
+    mStateValue = SNM_BDY_STATE_TALK;
     return 1;
 }
 
@@ -303,7 +313,7 @@ int daBgSnmBdy_c::State1()
         break;
     case 2:
         if (DecIfAbove0_Short(&mStateTimer) == 0)
-            SetState(2);
+            SetState(SNM_BDY_STATE_ROLL);
         break;
     }
     return 1;
@@ -316,7 +326,7 @@ int daBgSnmBdy_c::InitState2()
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mPathNode = 0;
     mHorzSpeed = 0;
-    mStateValue = 2;
+    mStateValue = SNM_BDY_STATE_ROLL;
     return 1;
 }
 
@@ -324,10 +334,10 @@ int daBgSnmBdy_c::State2()
 {
     int growScale;
     int newScale;
-    ApproachLinear(mHorzSpeed, 0x28000, 0x400);
+    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
     if (DecIfAbove0_Short(&mStateTimer) == 0) {
         growScale = mScale.x;
-        ApproachLinear(growScale, 0x1800, 0x11);
+        ApproachLinear(growScale, FX32_CONST(1.5), 0x11);
         newScale = growScale;
         mScale.x = newScale;
         mScale.y = newScale;
@@ -341,9 +351,9 @@ int daBgSnmBdy_c::State2()
     }
     if (AdvancePath() != 0) {
         if (mPlayerReachedPath != 0 && IsPlayerNearCenter() != 0)
-            SetState(3);
+            SetState(SNM_BDY_STATE_JUMP_TO_HEAD);
         else
-            SetState(4);
+            SetState(SNM_BDY_STATE_ROLL_OFF);
     }
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
     mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
@@ -361,7 +371,7 @@ int daBgSnmBdy_c::State2()
 int daBgSnmBdy_c::InitState3()
 {
     mSubstate = 0;
-    mStateValue = 3;
+    mStateValue = SNM_BDY_STATE_JUMP_TO_HEAD;
     return 1;
 }
 
@@ -414,13 +424,13 @@ int daBgSnmBdy_c::State3() {
 int daBgSnmBdy_c::InitState4()
 {
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mStateValue = 4;
+    mStateValue = SNM_BDY_STATE_ROLL_OFF;
     return 1;
 }
 
 int daBgSnmBdy_c::State4()
 {
-    ApproachLinear(mHorzSpeed, 0x28000, 0x400);
+    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
     mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
     UpdateRollAngle();
@@ -428,14 +438,14 @@ int daBgSnmBdy_c::State4()
     UpdateGroundCollision(&mWithMeshClsn);
     HurtPlayer();
     if (mPos.y < -0x1c9c380)
-        SetState(5);
+        SetState(SNM_BDY_STATE_RESPAWN);
     return 1;
 }
 
 int daBgSnmBdy_c::InitState5()
 {
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mStateValue = 5;
+    mStateValue = SNM_BDY_STATE_RESPAWN;
     return 1;
 }
 
@@ -458,7 +468,7 @@ int daBgSnmBdy_c::State5()
     mPrevAngle.y = mAngle.y;
     mPrevAngle.z = mAngle.z;
     mTalkPlayer = 0;
-    SetState(0);
+    SetState(SNM_BDY_STATE_WAIT);
     return 1;
 }
 

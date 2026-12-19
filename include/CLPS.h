@@ -91,6 +91,24 @@ struct CLPS {
 #define CLPS_SOUND_TYPE_MASK      0x1f
 #define CLPS_VIEW_SHIFT           6
 #define CLPS_VIEW_MASK            0x3f
+
+/* CLPS::GetSurfaceType's values, named by what their readers do with them. */
+#define SURFACE_TYPE_NORMAL            0
+#define SURFACE_TYPE_LAVA              1
+#define SURFACE_TYPE_HANG_CEILING      3    /* the player grabs it: St_CeilingGrate */
+#define SURFACE_TYPE_DEATH_PIT         4
+#define SURFACE_TYPE_SAFE_PIT          5    /* falling in reloads the level, no death */
+#define SURFACE_TYPE_QUICKSAND_SHALLOW 6    /* 6..9 sink deeper and deeper */
+#define SURFACE_TYPE_QUICKSAND_MEDIUM  7
+#define SURFACE_TYPE_QUICKSAND_DEEP    8
+#define SURFACE_TYPE_QUICKSAND_SINK    9
+#define SURFACE_TYPE_CURRENT           0xb  /* pushes along the floor's path */
+#define SURFACE_TYPE_LIGHT_BEAM        0xd  /* the castle light beam: look up to fly to SUBLEVEL_HABATAKE */
+#define SURFACE_TYPE_RACE_START        0xf
+#define SURFACE_TYPE_RACE_GOAL         0x10
+#define SURFACE_TYPE_VANISH_WALL       0x11 /* passed through with the vanish cap */
+#define SURFACE_TYPE_ENDLESS_STAIRS    0x12
+#define SURFACE_TYPE_WIND              0x13 /* St_WindCarry; also a death pit */
 #define CLPS_FLOOR_CLASS_SHIFT    12
 #define CLPS_FLOOR_CLASS_MASK     0x7
 #define CLPS_CAMERA_BEHAVIOR_SHIFT 15

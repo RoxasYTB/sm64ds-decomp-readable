@@ -53,6 +53,12 @@ extern daObjSwitch_c::Resources gSwitchResources[];
 extern daObjSwitch_c::StateEntry sSwitchStates[];
 
 /* mState: the row of sSwitchStates. */
+/* mSwitchType (param1 & 3 for a box switch): PERMANENT stays pressed, HOLD
+ * pops back up when the player steps off, STAR is the timed star switch. */
+#define SWITCH_TYPE_PERMANENT 0
+#define SWITCH_TYPE_HOLD 1
+#define SWITCH_TYPE_STAR 2
+
 enum daObjSwitch_c_State {
     SWITCH_STATE_IDLE = 0,
     SWITCH_STATE_PRESSED = 1,
@@ -146,9 +152,9 @@ int daObjSwitch_c::InitResources()
 
     if (IsStarSwitch(this)) {
         mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
-        mSwitchType = 2;
+        mSwitchType = SWITCH_TYPE_STAR;
         mStarID = param1;
-        if (mStarID == 0xff)
+        if (mStarID == STAR_ID_NONE)
             mStarID = 0;
         mTimeLimit = (param1 >> 8) & 0xff;
         LoadSilverStarAndNumber();
@@ -240,7 +246,7 @@ int daObjSwitch_c::Behavior()
         UpdateClsnMatrix();
     }
 
-    if (mSwitchType == 2) {
+    if (mSwitchType == SWITCH_TYPE_STAR) {
         if (mMusicFadeDone == 0) {
             v = mMusicVolume;
             if (v != 64) {
@@ -358,8 +364,8 @@ void daObjSwitch_c::StateTickingInit() {
 
 void daObjSwitch_c::StateTickingMain() {
     int diff;
-    if (mSwitchType == 0) return;
-    if (mSwitchType == 1) {
+    if (mSwitchType == SWITCH_TYPE_PERMANENT) return;
+    if (mSwitchType == SWITCH_TYPE_HOLD) {
         if (mPlayerNearby == 0) {
             SetState(SWITCH_STATE_UNPRESSED);
             return;
@@ -380,7 +386,7 @@ void daObjSwitch_c::StateTickingMain() {
         return;
     }
     if (mTargetActor == 0) return;
-    if (static_cast<daStar_c *>(mTargetActor)->mState != 5) return;
+    if (static_cast<daStar_c *>(mTargetActor)->mState != daStar_c::STATE_COLLECT_BEGIN) return;
     SetState(SWITCH_STATE_EXPIRED);
 }
 

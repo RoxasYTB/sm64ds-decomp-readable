@@ -54,6 +54,12 @@ extern ModelFile gOneUpMushroomModelFile;
 extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gShellGreenModelFile;
 
+/* mActionIndex, the index into sBlockItemTagActions. */
+#define ITEM_TAG_ACTION_ONE_UP 0
+#define ITEM_TAG_ACTION_MEGA_MUSHROOM 1
+#define ITEM_TAG_ACTION_KOOPA_SHELL 2
+#define ITEM_TAG_ACTION_SILVER_STAR 3
+
 /* Spawn heights above the tag, indexed by mActionIndex. */
 extern const s32 sBlockItemTagSpawnHeights[4] = {0x64000, 0x64000, 0xa000, 0x64000};
 
@@ -182,19 +188,19 @@ int daObjBlockItemTag_c::InitResources() {
 
     switch (actorID) {
     case ACTOR_BLK_OKINOKO_TAG:
-        mActionIndex = 0;
+        mActionIndex = ITEM_TAG_ACTION_ONE_UP;
         dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
         break;
     case ACTOR_BLK_SKINOKO_TAG:
-        mActionIndex = 1;
+        mActionIndex = ITEM_TAG_ACTION_MEGA_MUSHROOM;
         dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
         break;
     case ACTOR_BLK_GNSHELL_TAG:
-        mActionIndex = 2;
+        mActionIndex = ITEM_TAG_ACTION_KOOPA_SHELL;
         dExtSimpleModel_c::LoadFile(gShellGreenModelFile);
         break;
     case ACTOR_BLK_SLVSTAR_TAG:
-        mActionIndex = 3;
+        mActionIndex = ITEM_TAG_ACTION_SILVER_STAR;
         /* TrackStar's star index is unsigned even though this stored byte is
          * signed at the other ROM load sites. The cast preserves the ldrb. */
         mTrackStarID = TrackStar((u8)mStarID, 1);

@@ -52,6 +52,16 @@ enum daUdlift_c_AssetId {
 #define STATE_STOP 3
 #define STATE_STOP_AT_BOTTOM 4
 
+/* daUdlift_c::mMode. */
+#define UDLIFT_MODE_FOLLOW 0       /* UDLIFT_TERESA, UDLIFT */
+#define UDLIFT_MODE_PARK_BOTTOM 1  /* RC_RIFT02 */
+#define UDLIFT_MODE_UNUSED 2       /* never stored */
+
+/* daUdlift_c::mVariant, the model/collision/CLPS table index. */
+#define UDLIFT_VARIANT_TERESA 0
+#define UDLIFT_VARIANT_UDLIFT 1
+#define UDLIFT_VARIANT_RC_RIFT02 2
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -127,14 +137,14 @@ void daUdlift_c::LatchRider(daPly_c *player) {
 
 int daUdlift_c::InitResources()
 {
-    mMode = 0;
+    mMode = UDLIFT_MODE_FOLLOW;
     if (IsActorID(this, UDLIFT_TERESA)) {
-        mVariant = 0;
+        mVariant = UDLIFT_VARIANT_TERESA;
     } else if (IsActorID(this, UDLIFT)) {
-        mVariant = 1;
+        mVariant = UDLIFT_VARIANT_UDLIFT;
     } else if (IsActorID(this, RC_RIFT02)) {
-        mVariant = 2;
-        mMode = 1;
+        mVariant = UDLIFT_VARIANT_RC_RIFT02;
+        mMode = UDLIFT_MODE_PARK_BOTTOM;
     } else {
         return 0;
     }
@@ -151,7 +161,7 @@ int daUdlift_c::InitResources()
     /* The top of the shaft is where the lift was placed and the spawn word
        says how far down it travels. The mMode == 2 arm is unreachable here:
        only 0 and 1 are ever stored. */
-    if (mMode == 2)
+    if (mMode == UDLIFT_MODE_UNUSED)
         mTopY = mPos.y + ((u16)mPrevAngle.z << 12);
     else
         mTopY = mPos.y;
@@ -273,7 +283,7 @@ void daUdlift_c::StateMoveUp()
     mPos.y = mTopY;
     mIsAtBottom = 0;
 
-    if (mMode != 0) {
+    if (mMode != UDLIFT_MODE_FOLLOW) {
         mState = STATE_STOP;
         return;
     }
@@ -302,11 +312,11 @@ void daUdlift_c::StateMoveDown()
     mPos.y = mBottomY;
     mIsAtBottom = 1;
 
-    if (mMode == 1) {
+    if (mMode == UDLIFT_MODE_PARK_BOTTOM) {
         mState = STATE_STOP_AT_BOTTOM;
         return;
     }
-    if (mMode == 2) {
+    if (mMode == UDLIFT_MODE_UNUSED) {
         mState = STATE_STOP;
         return;
     }

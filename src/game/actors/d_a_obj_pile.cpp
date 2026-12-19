@@ -137,7 +137,7 @@ void daObjPile_c::OnGroundPounded(dActor_c &other) {
         return;
     Sound::PlayBank3(NCS_SE_SCT_PILE_HIT, mCamSpacePos);
     int f = 0;
-    if (other.param1 == 2 || ((daPly_c &)other).mIsMega != 0)
+    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c &)other).mIsMega != 0)
         f = 1;
     Sink(f);
 }

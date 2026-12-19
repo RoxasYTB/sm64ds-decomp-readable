@@ -203,7 +203,7 @@ void MenuSound_UpdateSpeedLoop(int dx, int dy) {
 
     if (speed <= 0x1388) {
         t = 0;
-    } else if (speed >= 0x5000) {
+    } else if (speed >= FX32_CONST(5)) {
         t = 0x1000;
     } else {
         t = FX_Div(speed - 0x1388, 0x3c78);

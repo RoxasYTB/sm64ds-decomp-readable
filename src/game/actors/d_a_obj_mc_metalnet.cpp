@@ -17,6 +17,7 @@
 enum d_a_obj_mc_metalnet_AssetId { ASSET_MC_METALNET_BMD = 0x0691, ASSET_MC_METALNET_KCL = 0x0692 };
 
 #include "CLPS.h"
+#include "GameMode.h"
 #include "daObjMc_Metalnet_c.h"
 #include "SharedFilePtr.h"
 #include "SaveBlock.h"
@@ -37,7 +38,7 @@ unsigned char NumStars(void);
 /* gGameMode (CURRENT_GAMEMODE) is 1 in VS mode: PrepareVsMode stores it.
    Both gates below skip in VS. Same predicate as CapIconMgr and d_meter. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 /* Reconstructed source-style name. Historical alias: MetalNet_Spawn.
@@ -70,7 +71,7 @@ s32 daObjMc_Metalnet_c::InitResources() {
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, sObjMcMetalnetClps);
 
     if ((param1 & 0xff) == 0xff) {
-        if (!IsVsMode() && (gSaveBlock.file.flags2 & 0x80000) != 0)
+        if (!IsVsMode() && (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) != 0)
             return 0;
     } else {
         if (!IsVsMode() && NumStars() >= 150)

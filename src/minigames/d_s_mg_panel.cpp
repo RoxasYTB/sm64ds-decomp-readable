@@ -201,7 +201,7 @@ void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
                 mParticles[i].drift =
                     ((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) << 1) >> 15;
             }
-            if (x >= 0x80000)
+            if (x >= FX32_CONST(128))
                 mParticles[i].vx = -0x100;
             else
                 mParticles[i].vx = 0x100;
@@ -228,9 +228,9 @@ void dScMgPanel_c::Scroll_Update() {
     if (mScroll.phase == 0) {
         mScroll.timer += 1;
         if (((mScroll.timer >> 1) & 1) != 0)
-            mScroll.x = 0x2000;
+            mScroll.x = FX32_CONST(2);
         else
-            mScroll.x = -0x2000;
+            mScroll.x = -FX32_CONST(2);
 
         if (mScroll.spawnDelay != 0) {
             mScroll.spawnDelay -= 1;
@@ -256,11 +256,11 @@ void dScMgPanel_c::Scroll_Update() {
             mScroll.x = 0;
             mScroll.vel = 0x1000;
         }
-    } else if (mScroll.y < 0x200000) {
+    } else if (mScroll.y < FX32_CONST(512)) {
         mScroll.y += mScroll.vel;
         mScroll.vel += 0x200;
-        if (mScroll.y >= 0x200000)
-            mScroll.y = 0x200000;
+        if (mScroll.y >= FX32_CONST(512))
+            mScroll.y = FX32_CONST(512);
 
         if (mScroll.spawnDelay != 0) {
             mScroll.spawnDelay -= 1;
@@ -388,7 +388,7 @@ void dScMgPanel_c::Banner_StateSettle() {
     if (mBanner.hold < 8)
         return;
     mBanner.hold = 0;
-    mBanner.y += 0x4000;
+    mBanner.y += FX32_CONST(4);
     mBanner.state = BANNER_IDLE;
 }
 
@@ -397,7 +397,7 @@ void dScMgPanel_c::Banner_StatePopUp() {
     if (mBanner.hold < 4)
         return;
     mBanner.hold = 0;
-    mBanner.y -= 0x4000;
+    mBanner.y -= FX32_CONST(4);
     mBanner.state = BANNER_SETTLE;
 }
 
@@ -501,7 +501,7 @@ void dScMgPanel_c::IntroCard_StateHold() {
         if ((s16)mHold < 0)
             mHold = 0;
     } else {
-        mSlideVel = -0x3000;
+        mSlideVel = -FX32_CONST(3);
         mSlideStep = INTRO_CARD_SLIDE_OUT;
     }
 }
@@ -519,7 +519,7 @@ void dScMgPanel_c::IntroCard_StateSlideIn() {
 void dScMgPanel_c::IntroCard_StateStart() {
     mSlide = 0x110000;
     mSlideY = 0x60000;
-    mSlideVel = -0x3000;
+    mSlideVel = -FX32_CONST(3);
     mSlideFlag = 1;
     mSlideStep = INTRO_CARD_SLIDE_IN;
 }

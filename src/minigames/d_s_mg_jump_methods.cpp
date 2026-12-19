@@ -455,7 +455,7 @@ s32 dScMgJump_c::Render()
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
-        Matrix4x3_FromTranslation(&gScratchMtx, 0, -0xef000, 0);
+        Matrix4x3_FromTranslation(&gScratchMtx, 0, -FX32_CONST(239), 0);
     }
     {
         Vector3 m;

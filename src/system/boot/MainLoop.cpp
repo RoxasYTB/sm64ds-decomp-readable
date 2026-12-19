@@ -111,7 +111,7 @@ void RestoreBacklights(void) {
 }
 
 static inline int IsSkipRequested(void) {
-    return (Link_GetMode() != 0 || gSoftResetDisabled != 0) ? 1 : 0;
+    return (Link_GetMode() != LINK_MODE_LOCAL || gSoftResetDisabled != 0) ? 1 : 0;
 }
 
 void UpdateLidState(void) {

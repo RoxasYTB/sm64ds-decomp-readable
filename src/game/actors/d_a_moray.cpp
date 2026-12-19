@@ -323,7 +323,7 @@ int daMoray_c::StateLungeMain() {
         worldTarget.x += this->mHomePos.x;
         worldTarget.y += this->mHomePos.y;
         worldTarget.z += this->mHomePos.z;
-        ApproachLinear(this->mPos, worldTarget, 0x14000);
+        ApproachLinear(this->mPos, worldTarget, FX32_CONST(20));
     }
     if (this->mBlendAnmModel.Finished()) {
         this->mHorzSpeed = 0;
@@ -355,7 +355,7 @@ int daMoray_c::StateSwimOutMain() {
     worldTarget.x += this->mHomePos.x;
     worldTarget.y += this->mHomePos.y;
     worldTarget.z += this->mHomePos.z;
-    ApproachLinear(this->mPos, worldTarget, 0x14000);
+    ApproachLinear(this->mPos, worldTarget, FX32_CONST(20));
     if (Vec3_Dist(&this->mPos, &worldTarget) < FX32_CONST(20)) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
         SetState(&sPathSwimState);
@@ -395,7 +395,7 @@ int daMoray_c::StateDenWaitMain() {
     int dy;
 
     if (Vec3_Dist(&this->mPos, &this->mHomePos) > FX32_CONST(10)) {
-        ApproachLinear(this->mPos, this->mHomePos, 0x5000);
+        ApproachLinear(this->mPos, this->mHomePos, FX32_CONST(5));
         return 1;
     }
 

@@ -56,6 +56,11 @@ enum daObjEwbIce_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* mVariant, the model and collision column index. */
+#define EWB_ICE_VARIANT_A 0
+#define EWB_ICE_VARIANT_B 1
+#define EWB_ICE_VARIANT_C 2
+
 struct CLPS_Block;
 
 /* Column of the 0xc-stride file table. sEwbIceModelColumn / sEwbIceCollisionColumn / sEwbIceClpsColumn are
@@ -183,7 +188,7 @@ int daObjEwbIce_c::StateArena_Update() {
     mAngle.x = 0;
     mVertAccel = -kFallAccel;
     UpdatePos(0);
-    if (mVariant == 0) {
+    if (mVariant == EWB_ICE_VARIANT_A) {
         int surface = gLevelMinY + kSurfaceAboveVoid;
         if (surface > mPos.y) {
             mPos.y = surface;
@@ -321,19 +326,19 @@ int daObjEwbIce_c::InitResources() {
     switch (actorID) {
     case ACTOR_EWB_ICE_A:
         mTimer = kReportFrames;
-        mVariant = 0;
+        mVariant = EWB_ICE_VARIANT_A;
         break;
     case ACTOR_EWB_ICE_B:
         mTimer = kReportFrames;
         mSpawnIndex = sEwbIceBSpawnCount[0];
         sEwbIceBSpawnCount[0]++;
-        mVariant = 1;
+        mVariant = EWB_ICE_VARIANT_B;
         break;
     case ACTOR_EWB_ICE_C:
         mTimer = kReportFrames;
         mSpawnIndex = sEwbIceCSpawnCount[0];
         sEwbIceCSpawnCount[0]++;
-        mVariant = 2;
+        mVariant = EWB_ICE_VARIANT_C;
         break;
     }
 
@@ -377,7 +382,7 @@ void daObjEwbIce_c::OnStoodOn(dActor_c *other) {
     boss->mWaypointCursor = mSpawnIndex;
     if (mSpawnIndex != boss->mLandedWaypoint)
         return;
-    if (mVariant != 0)
+    if (mVariant != EWB_ICE_VARIANT_A)
         SetState(&sEwbIceSinkState);
     else
         SetState(&sEwbIceArenaState);

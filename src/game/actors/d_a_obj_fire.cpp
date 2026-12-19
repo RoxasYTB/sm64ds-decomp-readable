@@ -83,7 +83,7 @@ extern "C" SpawnInfo<daObjFire_c> g_profile_OBJ_BLUE_FIRE = {
 };
 
 s32 daObjFire_c::OnYoshiTryEat() {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 void daObjFire_c::OnTurnIntoEgg(daPly_c &player) {}

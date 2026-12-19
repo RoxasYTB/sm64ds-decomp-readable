@@ -55,6 +55,7 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "Link.h"
 
 /* The edge of the world on each axis, 32000.0 (ClampPosToWorldBounds). */
 #define ACTOR_WORLD_LIMIT 0x7d00000
@@ -227,7 +228,7 @@ int dActor_c::BeforeBehavior()
         mCamSpacePos.x = 0x7fffffff;
         mCamSpacePos.y = 0x7fffffff;
         mCamSpacePos.z = 0x7fffffff;
-        if (gSessionState == 0 || (mFlags & 0x10000))
+        if (gSessionState == SESSION_NONE || (mFlags & 0x10000))
             return 0;
     } else {
         if (mClipRadius != 0) {
@@ -258,7 +259,7 @@ int dActor_c::BeforeBehavior()
 
     if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0 ||
         (((mFlags & 9) == 9 || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
-         gSessionState == 0))
+         gSessionState == SESSION_NONE))
         return 0;
 
     mPrevPos.x = mPos.x;
@@ -1222,7 +1223,7 @@ void dActor_c::MakeVanishLuigiWorkByPtr(dCc_c *clsn) {
 /* True only while the actor is off screen (mFlags 0x08), nothing forces it to
    think, and the closest player is at least threshold away. */
 int dActor_c::IsTooFarAwayFromPlayer(fx32 threshold) {
-    if (gSessionState == 0) {
+    if (gSessionState == SESSION_NONE) {
         int offScreen = (mFlags & 8) != 0;
         if (offScreen != 0) {
             if (DistToCPlayer() >= threshold)

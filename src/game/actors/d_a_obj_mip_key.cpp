@@ -62,8 +62,8 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 void daObj_Mip_Key_c::FinishConversation() {
     Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
     Message::EndTalk();
-    gCamera->mFlags &= ~8;
-    mPlayer->mStateFlags &= ~0x800;
+    gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+    mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
     MarkForDestruction();
 }
 
@@ -81,7 +81,7 @@ int daObj_Mip_Key_c::StateCarried() {
     Vector3 v;
     v = *playerPos;
     v.y += FX32_CONST(200);
-    ApproachLinear(mPos.y, v.y, 0xa000);
+    ApproachLinear(mPos.y, v.y, FX32_CONST(10));
 
     mPos.x = v.x;
     mPos.z = v.z;
@@ -172,16 +172,16 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
     if (kind != 0x4d) {
         if (kind != 7) {
             CollectMinigameKey(kind, mPlayer->param1);
-            mPlayer->SetNoControlState(2, 0x189, 1);
+            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x189, 1);
             mTalkState = TALK_STEP_START_JINGLE;
         } else {
-            gSaveBlock.file.flags1 |= 0x40;
-            mPlayer->SetNoControlState(2, 0x18c, 1);
+            gSaveBlock.file.flags1 |= FILE_FLAGS1_RABBIT_7_KEY_TAKEN;
+            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x18c, 1);
             mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
         }
     } else {
         gSaveBlock.file.flags1 |= 0x80;
-        mPlayer->SetNoControlState(2, 0x149, 1);
+        mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x149, 1);
         mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
     }
     return 1;
@@ -221,9 +221,9 @@ int daObj_Mip_Key_c::StateLoose() {
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&v, &gScratchMtx, &out);
-    ApproachLinear(mSpeed.x, out.x, 0x1000);
-    ApproachLinear(mSpeed.y, out.y, 0x1000);
-    ApproachLinear(mSpeed.z, out.z, 0x1000);
+    ApproachLinear(mSpeed.x, out.x, FX32_ONE);
+    ApproachLinear(mSpeed.y, out.y, FX32_ONE);
+    ApproachLinear(mSpeed.z, out.z, FX32_ONE);
     if (pp.y + FX32_CONST(100) > mPos.y) {
         mPlayer = player;
         ChangeState(&sMipKeyCarriedState);

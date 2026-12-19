@@ -1077,7 +1077,7 @@ int daYegg_c::HandleCylinderHit() {
             {
                 if (IsPlayerActor(actor)) {
                     flags = mdCcAc_c.hitFlags;
-                    if (flags & 0x8000) {
+                    if (flags & DCC_YOSHI_TONGUE) {
                         this->ChangeYeggState(daYegg_STATE_DROP);
                         return 1;
                     }

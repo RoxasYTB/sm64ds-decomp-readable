@@ -135,8 +135,8 @@ void dScMgMemory_c::UpdateCursor() {
 void dScMgMemory_c::ShowCursor() {
     mCursor.visible = 1;
     mCursor.enabled = 1;
-    mCursor.x = 0x80000;
-    mCursor.y = 0xa8000;
+    mCursor.x = FX32_CONST(128);
+    mCursor.y = FX32_CONST(168);
     mCursor.blinkTimer = 0;
     mCursor.frame = 0;
 }
@@ -181,7 +181,7 @@ void dScMgMemory_c::PlayerMove(int player) {
         return;
 
     mPlayers[player].x = targetX << 12;
-    mPlayers[player].y = -0x2c000;
+    mPlayers[player].y = -FX32_CONST(44);
     mPlayers[player].state = PLAYER_WAIT;
 }
 
@@ -193,8 +193,8 @@ void dScMgMemory_c::PlayerDrop(int player) {
             *delay = 0;
         return;
     }
-    mPlayers[player].x = 0xc000;
-    mPlayers[player].y = 0xc000;
+    mPlayers[player].x = FX32_CONST(12);
+    mPlayers[player].y = FX32_CONST(12);
     mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
     mPlayers[player].speed = 0xc00;
@@ -339,7 +339,7 @@ void dScMgMemory_c::UpdateCards() {
 /* Each branch declares its own row length and counter; declared once at
  * function scope they take other registers. */
 void dScMgMemory_c::CardFlyAway(int cardIndex) {
-    mCards[cardIndex].x -= 0x10000;
+    mCards[cardIndex].x -= FX32_CONST(16);
     if (mCards[cardIndex].flyAwayStarted == 0) {
         if (mDifficulty == 1) {
             if (cardIndex == 6 || cardIndex == 0xb) {
@@ -737,9 +737,9 @@ void dScMgMemory_c::ShuffleCards() {
             }
         }
         for (int cardIndex = 4; cardIndex < CARD_NUM; cardIndex++) {
-            mCards[cardIndex].x = 0x80000;
-            mCards[cardIndex].y = -0x80000;
-            mCards[cardIndex].speed = 0x8000;
+            mCards[cardIndex].x = FX32_CONST(128);
+            mCards[cardIndex].y = -FX32_CONST(128);
+            mCards[cardIndex].speed = FX32_CONST(8);
             mCards[cardIndex].visible = 1;
             mCards[cardIndex].state = CARD_MOVING;
         }
@@ -756,9 +756,9 @@ void dScMgMemory_c::ShuffleCards() {
             }
         }
         for (int cardIndex = 2; cardIndex < CARD_NUM; cardIndex++) {
-            mCards[cardIndex].x = 0x80000;
-            mCards[cardIndex].y = -0x80000;
-            mCards[cardIndex].speed = 0x8000;
+            mCards[cardIndex].x = FX32_CONST(128);
+            mCards[cardIndex].y = -FX32_CONST(128);
+            mCards[cardIndex].speed = FX32_CONST(8);
             mCards[cardIndex].visible = 1;
             mCards[cardIndex].state = CARD_MOVING;
         }
@@ -775,9 +775,9 @@ void dScMgMemory_c::ShuffleCards() {
             }
         }
         for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
-            mCards[cardIndex].x = 0x80000;
-            mCards[cardIndex].y = -0x80000;
-            mCards[cardIndex].speed = 0x8000;
+            mCards[cardIndex].x = FX32_CONST(128);
+            mCards[cardIndex].y = -FX32_CONST(128);
+            mCards[cardIndex].speed = FX32_CONST(8);
             mCards[cardIndex].visible = 1;
             mCards[cardIndex].state = CARD_MOVING;
         }

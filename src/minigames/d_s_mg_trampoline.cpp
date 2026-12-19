@@ -980,11 +980,11 @@ void TrmpScorePopup::TrmpFx_Link() {
     next = sTrmpFxList;
     sTrmpFxList = this;
     node = next;
-    int targetY = y - 0x10000;
+    int targetY = y - FX32_CONST(16);
     while (node) {
         node->targetY = targetY;
         node = node->next;
-        targetY -= 0x10000;
+        targetY -= FX32_CONST(16);
     }
 }
 
@@ -1007,11 +1007,11 @@ void TrmpScorePopup::TrmpFx_Unlink() {
 
 /* Fills a slot with fixed parameters and tail-calls TrmpFx_Link. */
 void TrmpScorePopup::Spawn(int y, int number) {
-    x = 0x110000;
+    x = FX32_CONST(272);
     this->y = y;
     speed.x = -FX32_CONST(4);
     speed.y = 0;
-    targetX = 0xc0000;
+    targetX = FX32_CONST(192);
     targetY = y;
     life = 0x80;
     active = 1;

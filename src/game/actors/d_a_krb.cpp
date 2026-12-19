@@ -411,8 +411,8 @@ void daKrb_c::CheckGroundSurface() {
     dBgPi floor(*mWithMeshClsn.GetFloorResult());
     int surfaceType = floor.surface.clps.GetSurfaceType();
     if ((floor.surface.clps.GetSoundType() == 8 &&
-         (surfaceType == 6 || surfaceType == 7 || surfaceType == 8 || surfaceType == 9)) ||
-        surfaceType == 0x13 || surfaceType == 1 || surfaceType == 4 || surfaceType == 5) {
+         (surfaceType == SURFACE_TYPE_QUICKSAND_SHALLOW || surfaceType == SURFACE_TYPE_QUICKSAND_MEDIUM || surfaceType == SURFACE_TYPE_QUICKSAND_DEEP || surfaceType == SURFACE_TYPE_QUICKSAND_SINK)) ||
+        surfaceType == SURFACE_TYPE_WIND || surfaceType == SURFACE_TYPE_LAVA || surfaceType == SURFACE_TYPE_DEATH_PIT || surfaceType == SURFACE_TYPE_SAFE_PIT) {
         SpawnCoin();
         RemoveSelf();
         if ((mCapId & 0xf) < 6 || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
@@ -571,7 +571,7 @@ int daKrb_c::UpdateDeathState() {
 int daKrb_c::UpdateYoshiEatAndHit() {
     int eatState = UpdateYoshiEat(mWithMeshClsn);
     if (eatState != 0) {
-        if (eatState == 1) {
+        if (eatState == YOSHI_EAT_STATE_SWALLOWED) {
             Vector3 v;
             dActor_c *actor = mEatingPlayer;
             v.x = 0;
@@ -588,7 +588,7 @@ int daKrb_c::UpdateYoshiEatAndHit() {
                 (&mdCcAc_c)->Clear();
                 return 0;
             }
-        } else if (eatState == 3) {
+        } else if (eatState == YOSHI_EAT_STATE_SPAT_OUT) {
             if (mWithMeshClsn.IsOnGround())
                 mHorzSpeed >>= 1;
         }
@@ -1414,7 +1414,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
         RespawnIfHasCap();
     }
 
-    if (OnYoshiTryEat() == 6) {
+    if (OnYoshiTryEat() == YOSHI_EAT_HOLD) {
         if (player->IsCollectingCap()) {
             if (mCoinType == COIN_PLAIN)
                 GivePlayerCoins(*player, 1, 0);
@@ -1438,7 +1438,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
             }
             player->RegisterEggCoinCount(b5, b4, 0);
         }
-    } else if (OnYoshiTryEat() == 4) {
+    } else if (OnYoshiTryEat() == YOSHI_EAT_SWALLOW) {
         if (mCoinType == COIN_PLAIN)
             GivePlayerCoins(*player, 1, 0);
     }
@@ -1729,10 +1729,10 @@ int daKrb_c::InitResources() {
             mGoombaType = GOOMBA_SMALL;
         } else {
             if (IsActorID(this, ACTOR_KURIBO)) {
-                if (param1 == 0xeeee || param1 == 0xeeef) {
+                if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN || param1 == KURIBO_PARAM_KING_MINION) {
                     mGoombaType = GOOMBA_KING_MINION;
                     mFlags &= ~MFLAG_CLIP_RENDER;
-                    if (param1 == 0xeeee)
+                    if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN)
                         mCoinType = COIN_NONE;
                 } else {
                     mGoombaType = GOOMBA_NORMAL;
@@ -1792,10 +1792,10 @@ int daKrb_c::InitResources() {
 int daKrb_c::OnYoshiTryEat()
 {
     if (IsActorID(this, ACTOR_KURIBO))
-        return 0x6;
+        return YOSHI_EAT_HOLD;
     if (IsActorID(this, ACTOR_KURIBO_S))
-        return 0x4;
-    return 0;
+        return YOSHI_EAT_SWALLOW;
+    return YOSHI_EAT_NONE;
 }
 
 daKrb_c *daKrb_c_classInit_KURIBO_L() {

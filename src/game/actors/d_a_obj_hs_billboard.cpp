@@ -38,6 +38,12 @@ enum d_a_obj_hs_billboard_ActorId {
     ACTOR_HS_B_STAR = 305,
 };
 
+/* mVariant, the sHsBillboardModelFiles index. */
+#define HS_BILLBOARD_MOON 0
+#define HS_BILLBOARD_STAR 1
+#define HS_BILLBOARD_Y_STAR 2
+#define HS_BILLBOARD_B_STAR 3
+
 /* The four model handles by mVariant; defined after the handles below. */
 extern SharedFilePtr *const sHsBillboardModelFiles[4];
 
@@ -62,16 +68,16 @@ daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_B_STAR() {
 int daObjHsBillboard_c::InitResources() {
     switch (actorID) {
     case ACTOR_HS_MOON:
-        mVariant = 0;
+        mVariant = HS_BILLBOARD_MOON;
         break; /* HS_MOON */
     case ACTOR_HS_STAR:
-        mVariant = 1;
+        mVariant = HS_BILLBOARD_STAR;
         break; /* HS_STAR */
     case ACTOR_HS_Y_STAR:
-        mVariant = 2;
+        mVariant = HS_BILLBOARD_Y_STAR;
         break; /* HS_Y_STAR */
     case ACTOR_HS_B_STAR:
-        mVariant = 3;
+        mVariant = HS_BILLBOARD_B_STAR;
         break; /* HS_B_STAR */
     }
 

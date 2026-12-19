@@ -755,8 +755,8 @@ void dScMgTeresa_c::BigBoo_ShowResult() {
     } else {
         mBigBoo[0].frame = 4;
     }
-    mBigBoo[0].x = 0x80000;
-    mBigBoo[0].y = 0x100000;
+    mBigBoo[0].x = FX32_CONST(128);
+    mBigBoo[0].y = FX32_CONST(256);
     mBigBoo[0].yVel = -0x1800;
     mBigBoo[0].frameTimer = 0;
     mBigBoo[0].moveRight = 0;
@@ -814,7 +814,7 @@ void dScMgTeresa_c::BigBoo_StateResult(int idx) {
         mBigBoo[idx].yVel -= 0x200;
         if ((mBigBoo[idx].y >> 12) > 0xc0)
             return;
-        mBigBoo[idx].y = 0xc0000;
+        mBigBoo[idx].y = FX32_CONST(192);
         mBigBoo[idx].yVel = 0;
         mBigBoo[idx].frameTimer = 0;
         if (mRoundCleared != 0)
@@ -882,14 +882,14 @@ void dScMgTeresa_c::BigBoo_StateOffscreen(int idx) {
     mBigBoo[idx].shown = 1;
     if ((mBigBoo[idx].x >> 0xc) < 0) {
         mBigBoo[idx].moveRight = 1;
-        mBigBoo[idx].x = -0x80000;
-        mBigBoo[idx].xVel = 0x4800;
+        mBigBoo[idx].x = -FX32_CONST(128);
+        mBigBoo[idx].xVel = FX32_CONST(4.5);
         mBigBoo[idx].state = BIG_BOO_FLY_RIGHT;
         return;
     }
     mBigBoo[idx].moveRight = 0;
-    mBigBoo[idx].x = 0x180000;
-    mBigBoo[idx].xVel = -0x4800;
+    mBigBoo[idx].x = FX32_CONST(384);
+    mBigBoo[idx].xVel = -FX32_CONST(4.5);
     mBigBoo[idx].state = BIG_BOO_FLY_LEFT;
 }
 
@@ -908,12 +908,12 @@ void dScMgTeresa_c::BigBoo_StateFlyRight(int i) {
         if (mBigBoo[i].xVel >= 0x800)
             mBigBoo[i].xVel -= 0x80;
     } else {
-        if (mBigBoo[i].xVel <= 0x7000)
+        if (mBigBoo[i].xVel <= FX32_CONST(7))
             mBigBoo[i].xVel += 0x400;
     }
     if (v >= 0x120) {
         mBigBoo[i].xVel = 0;
-        mBigBoo[i].x = 0x120000;
+        mBigBoo[i].x = FX32_CONST(288);
         mBigBoo[i].state = BIG_BOO_OFFSCREEN;
         mBigBoo[i].wait = 8;
         mBigBoo[i].shown = 0;
@@ -941,14 +941,14 @@ void dScMgTeresa_c::BigBoo_StateFlyLeft(int i) {
             mBigBoo[i].xVel = mBigBoo[i].xVel + 0x80;
         }
     } else {
-        if (mBigBoo[i].xVel >= -0x7000) {
+        if (mBigBoo[i].xVel >= -FX32_CONST(7)) {
             mBigBoo[i].xVel = mBigBoo[i].xVel - 0x400;
         }
     }
     if (t > -0x20) {
         return;
     }
-    mBigBoo[i].x = -0x20000;
+    mBigBoo[i].x = -FX32_CONST(32);
     mBigBoo[i].xVel = 0;
     mBigBoo[i].state = BIG_BOO_OFFSCREEN;
     mBigBoo[i].wait = 8;
@@ -984,12 +984,12 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
     mBigBoo[i].frame = 0;
     if (mBigBoo[i].state == BIG_BOO_FLY_LEFT) {
         mBigBoo[i].moveRight = 0;
-        mBigBoo[i].xVel = -0x4800;
-        mBigBoo[i].x = 0x180000;
+        mBigBoo[i].xVel = -FX32_CONST(4.5);
+        mBigBoo[i].x = FX32_CONST(384);
     } else {
         mBigBoo[i].moveRight = 1;
-        mBigBoo[i].xVel = 0x4800;
-        mBigBoo[i].x = -0x80000;
+        mBigBoo[i].xVel = FX32_CONST(4.5);
+        mBigBoo[i].x = -FX32_CONST(128);
     }
     if (mBigBoo[i].done != 0) {
         mBigBoo[i].state = BIG_BOO_EXIT;
@@ -1002,7 +1002,7 @@ void dScMgTeresa_c::BigBoo_StateDropIn(int i) {
     mBigBoo[i].yVel -= 0x100;
     if (mBigBoo[i].y >> 0xc > 0xc0)
         return;
-    mBigBoo[i].y = 0xc0000;
+    mBigBoo[i].y = FX32_CONST(192);
     mBigBoo[i].yVel = 0;
     mBigBoo[i].state = BIG_BOO_HOVER;
     mBigBoo[i].wait = 0x30;
@@ -1019,8 +1019,8 @@ void dScMgTeresa_c::BigBoo_Update()
 void dScMgTeresa_c::BigBoo_Start()
 {
     mBigBoo[0].active = 1;
-    mBigBoo[0].x = 0x80000;
-    mBigBoo[0].y = 0x100000;
+    mBigBoo[0].x = FX32_CONST(128);
+    mBigBoo[0].y = FX32_CONST(256);
     mBigBoo[0].xVel = 0;
     mBigBoo[0].yVel = -0x1800;
     mBigBoo[0].frameTimer = 0;
@@ -1071,8 +1071,8 @@ void dScMgTeresa_c::Marker_Update()
 
 void dScMgTeresa_c::Marker_Show()
 {
-    mMarker.x = 0x50000;
-    mMarker.y = 0x40000;
+    mMarker.x = FX32_CONST(80);
+    mMarker.y = FX32_CONST(64);
     mMarker.active = 1;
     mMarker.visible = 1;
 }
@@ -1169,7 +1169,7 @@ void dScMgTeresa_c::Reveal_StateSlideIn(int i) {
         mReveal[i].sprite = sTeresaRevealSlideFrames[mReveal[i].frame];
     }
     if (mReveal[i].x >> 12 <= 0x80) {
-        mReveal[i].x = 0x80000;
+        mReveal[i].x = FX32_CONST(128);
     } else {
         mReveal[i].x += mReveal[i].vx;
         if (mReveal[i].vx <= -0x600)
@@ -1201,8 +1201,8 @@ void dScMgTeresa_c::Reveal_Update()
 
 void dScMgTeresa_c::Reveal_Start()
 {
-    mReveal[0].x = 0xa0000;
-    mReveal[0].y = 0x60000;
+    mReveal[0].x = FX32_CONST(160);
+    mReveal[0].y = FX32_CONST(96);
     mReveal[0].active = 1;
     mReveal[0].visible = 1;
     mReveal[0].state = REVEAL_START;
@@ -1300,7 +1300,7 @@ void dScMgTeresa_c::FoundNumber_Spawn(int i) {
             mFoundNumbers[n].active = 1;
             mFoundNumbers[n].visible = 0;
             mFoundNumbers[n].x = mBoos[i].mX;
-            mFoundNumbers[n].y = mBoos[i].mY - 0x10000;
+            mFoundNumbers[n].y = mBoos[i].mY - FX32_CONST(16);
             mFoundNumbers[n].timer = (mBoos[i].mFoundOrder * 60) + 16;
             mFoundNumbers[n].state = 0;
             mFoundNumbers[n].sprite = mBoos[i].mFoundOrder;
@@ -1452,7 +1452,7 @@ void dScMgTeresa_c::Exclaim_Spawn(int idx)
             mExclaims[i].active = 1;
             mExclaims[i].visible = 1;
             mExclaims[i].x = mBoos[idx].mX;
-            mExclaims[i].y = mBoos[idx].mY - 0x18000;
+            mExclaims[i].y = mBoos[idx].mY - FX32_CONST(24);
             mExclaims[i].timer = 96;
             return;
         }
@@ -1817,17 +1817,17 @@ void dScMgTeresa_c::BounceBooOffWalls(int i)
     int yt = mBoos[i].mY >> 12;
     if (xt + 8 > 0xfe) {
         mBoos[i].mHeading = 0x8000 - mBoos[i].mHeading;
-        mBoos[i].mX = 0xf6000;
+        mBoos[i].mX = FX32_CONST(246);
     } else if (xt - 8 < 2) {
         mBoos[i].mHeading = 0x8000 - mBoos[i].mHeading;
-        mBoos[i].mX = 0xa000;
+        mBoos[i].mX = FX32_CONST(10);
     }
     if (yt + 8 > 0xbe) {
         mBoos[i].mHeading = -mBoos[i].mHeading;
-        mBoos[i].mY = 0xb6000;
+        mBoos[i].mY = FX32_CONST(182);
     } else if (yt - 8 < 2) {
         mBoos[i].mHeading = -mBoos[i].mHeading;
-        mBoos[i].mY = 0xa000;
+        mBoos[i].mY = FX32_CONST(10);
     }
 }
 

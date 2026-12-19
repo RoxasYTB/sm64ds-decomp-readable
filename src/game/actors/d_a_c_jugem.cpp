@@ -177,7 +177,7 @@ int daC_Jugem_c::StateIntroMain() {
     mTimer++;
     if (mTimer > 100) {
         if (Sound::PlaySub(NCS_BGM_WAKEUP, 0x7f, 0, 0x7222, false) != 0) {
-            cam->mFlags &= ~8;
+            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             mHorzSpeed = 0;
             mTimer = 0;
             mAuxCounter = 0;
@@ -223,7 +223,7 @@ int daC_Jugem_c::StateApproachMain()
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
     ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
-    ApproachLinear(mHorzSpeed, 0x28000, 0x2000);
+    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(2));
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget),
                    (s16)mAuxCounter);
     mAngle.y = mPrevAngle.y;
@@ -295,7 +295,7 @@ int daC_Jugem_c::StateBobMain()
         int a1 = 0x4000;
         if (mTimer >= 75)
             a1 = 0x8000;
-        ApproachLinear(mHorzSpeed, a1, 0x1000);
+        ApproachLinear(mHorzSpeed, a1, FX32_ONE);
     }
 
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
@@ -507,7 +507,7 @@ int daC_Jugem_c::StateLeaveMain() {
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     if (AngleDiff(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget)) < 0x2000) {
         Vec3_ApproachHorz(&mPos, &mTarget, 0x1e000);
-        ApproachLinear(mPos.y, mTarget.y, 0x1e000);
+        ApproachLinear(mPos.y, mTarget.y, FX32_CONST(30));
     }
     if (mStateTimer == 0) {
         if (Sound::PlaySub(NCS_BGM_JUGEMU, 0x7f, 0, 0x7222, 0) != 0) {
@@ -535,23 +535,23 @@ int daC_Jugem_c::StateTalkMain()
     ApproachLinear(mAngle.y, HorzAngleToCPlayer(), 0x800);
     switch (mTalkStep) {
     case 0:
-        mTalkPlayer->mStateFlags |= 0x400;
+        mTalkPlayer->mStateFlags |= PLAYER_SF_RELEASE_NO_CONTROL;
         if (mTalkPlayer->ShowMessage(*this, 0x182, &mPos, 1, 0) == 1) {
             mTalkStep += 1;
         }
         break;
     case 1:
-        if (gMsgState == 7) { mTalkStep += 1; }
+        if (gMsgState == MSG_STATE_WAIT_PAGE) { mTalkStep += 1; }
         break;
     case 2:
-        if (gMsgState == 7)
+        if (gMsgState == MSG_STATE_WAIT_PAGE)
             break;
         Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;
     case 3:
-        if (gMsgState == 9) { mTalkStep += 1; }
+        if (gMsgState == MSG_STATE_CLOSED) { mTalkStep += 1; }
         break;
     case 4:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD)
@@ -564,7 +564,7 @@ int daC_Jugem_c::StateTalkMain()
 int daC_Jugem_c::StateTalkInit()
 {
     SaveBlock *save = &gSaveBlock;
-    save->file.flags2 |= 0x20000;
+    save->file.flags2 |= FILE_FLAGS2_LAKITU_TALK_DONE;
     mTalkStep = 0;
     return 1;
 }
@@ -603,7 +603,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
     out.y += p->mPos.y + FX32_CONST(112);
     out.z += p->mPos.z;
 
-    ApproachLinear(mPos, out, 0x14000);
+    ApproachLinear(mPos, out, FX32_CONST(20));
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &out), 0x800);
     mAngle.y = mPrevAngle.y;
 
@@ -631,8 +631,8 @@ int daC_Jugem_c::StateHiddenMain()
     if (p != 0) {
         /* Measured: copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
         VecFx32 v = *(VecFx32 *)&p->mPos;
-        if ((gSaveBlock.file.flags2 & 0x10000) != 0 && v.z > -FX32_CONST(40) &&
-            p->SetNoControlState(0x12, -1, 0) != 0) {
+        if ((gSaveBlock.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40) &&
+            p->SetNoControlState(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
             p->mStateTarget = mPos;
             *(VecFx32 *)&mPos = v;
             mPos.x -= FX32_CONST(1000);

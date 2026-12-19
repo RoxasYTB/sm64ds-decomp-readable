@@ -101,8 +101,8 @@ void dScMgFlower_c::UpdatePetals() {
         if (i == mHeldPetal)
             continue;
         mPetals[i].fallSpeed += 0x100;
-        if (mPetals[i].fallSpeed >= 0x4000)
-            mPetals[i].fallSpeed = 0x4000;
+        if (mPetals[i].fallSpeed >= FX32_CONST(4))
+            mPetals[i].fallSpeed = FX32_CONST(4);
         mPetals[i].pos.x += mPetals[i].driftX;
         mPetals[i].pos.y += mPetals[i].fallSpeed;
         if (mPetals[i].pos.y >= FX32_CONST(256))

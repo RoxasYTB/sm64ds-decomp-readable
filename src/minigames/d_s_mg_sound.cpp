@@ -475,13 +475,13 @@ void dScMgSound_c::ResetRound() {
 
     mSpriteB.active = 0;
     mSpriteB.visible = 1;
-    mSpriteB.x = 0xbd000;
-    mSpriteB.y = 0x97000;
+    mSpriteB.x = FX32_CONST(189);
+    mSpriteB.y = FX32_CONST(151);
     mSpriteB.frame = 0;
     mSpriteA.active = 0;
     mSpriteA.visible = 1;
-    mSpriteA.x = 0xa0000;
-    mSpriteA.y = 0x9d000;
+    mSpriteA.x = FX32_CONST(160);
+    mSpriteA.y = FX32_CONST(157);
     mSpriteA.frame = 0;
 
     mQueue[1] = 0;
@@ -719,7 +719,7 @@ void dScMgSound_c::Note_StateScroll(int slot) {
     int previousOffset;
     int rowSize;
 
-    mNotes[slot].x -= 0x10000;
+    mNotes[slot].x -= FX32_CONST(16);
 
     if (IsAltVariant() != 0) {
         rowSize = sSoundScrollRowLengthAlt[mPattern];
@@ -854,7 +854,7 @@ void dScMgSound_c::SpawnPops(int noteSlot) {
             if (mPops[popSlot].active == 0) {
                 mPops[popSlot].active = 1;
                 mPops[popSlot].x = mNotes[noteSlot].x;
-                mPops[popSlot].y = mNotes[noteSlot].y - 0x8000;
+                mPops[popSlot].y = mNotes[noteSlot].y - FX32_CONST(8);
                 mPops[popSlot].startY = mPops[popSlot].y;
                 mPops[popSlot].sprite = *spriteEntry;
                 mPops[popSlot].kind = *spriteEntry;
@@ -939,7 +939,7 @@ void dScMgSound_c::Pop01_Update(int slot) {
 void dScMgSound_c::Pop01_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].x += sSoundPop01XOffsets[mPops[slot].kind];
-    mPops[slot].velY = -0x2800;
+    mPops[slot].velY = -FX32_CONST(2.5);
     mPops[slot].velX = sSoundPop01VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;
@@ -975,7 +975,7 @@ void dScMgSound_c::Pop02_Update(int slot) {
 void dScMgSound_c::Pop02_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].x += sSoundPop02XOffsets[mPops[slot].kind];
-    mPops[slot].velY = -0x2000;
+    mPops[slot].velY = -FX32_CONST(2);
     mPops[slot].velX = sSoundPop02VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;
@@ -1011,7 +1011,7 @@ void dScMgSound_c::Pop03_Update(int slot) {
 void dScMgSound_c::Pop03_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].x += sSoundPop03XOffsets[mPops[slot].kind];
-    mPops[slot].velY = -0x4800;
+    mPops[slot].velY = -FX32_CONST(4.5);
     mPops[slot].velX = sSoundPop03VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;
@@ -1082,7 +1082,7 @@ void dScMgSound_c::Pop05_Start(int slot) {
     mPops[slot].visible = 1;
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop05XOffsets[kind];
-    mPops[slot].velY = -0x4000;
+    mPops[slot].velY = -FX32_CONST(4);
     mPops[slot].phase = POP_FLY;
 }
 
@@ -1178,7 +1178,7 @@ void dScMgSound_c::Pop07_Start(int slot) {
     }
     mPops[slot].visible = 1;
     mPops[slot].x += sSoundPop07XOffsets[mPops[slot].kind];
-    mPops[slot].velY = -0x4000;
+    mPops[slot].velY = -FX32_CONST(4);
     mPops[slot].phase = POP_FLY;
 }
 
@@ -1210,7 +1210,7 @@ void dScMgSound_c::Pop08_Start(int slot) {
     mPops[slot].visible = 1;
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop08XOffsets[kind];
-    mPops[slot].velY = -0x4000;
+    mPops[slot].velY = -FX32_CONST(4);
     mPops[slot].phase = POP_FLY;
 }
 
@@ -1242,7 +1242,7 @@ void dScMgSound_c::Pop09_Start(int slot) {
     mPops[slot].visible = 1;
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop09XOffsets[kind];
-    mPops[slot].velY = -0x3800;
+    mPops[slot].velY = -FX32_CONST(3.5);
     mPops[slot].velX = sSoundPop09VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;
@@ -1322,7 +1322,7 @@ void dScMgSound_c::Pop11_Update(int slot) {
 void dScMgSound_c::Pop11_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].x += sSoundPop11XOffsets[mPops[slot].kind];
-    mPops[slot].velY = -0x2800;
+    mPops[slot].velY = -FX32_CONST(2.5);
     mPops[slot].velX = sSoundPop11VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;
@@ -1363,7 +1363,7 @@ void dScMgSound_c::Pop12_Start(int slot) {
     mPops[slot].visible = 1;
     kind = mPops[slot].kind;
     mPops[slot].x += sSoundPop12XOffsets[kind];
-    mPops[slot].velY = -0x2400;
+    mPops[slot].velY = -FX32_CONST(2.25);
     mPops[slot].velX = sSoundPop12VX[mPops[slot].kind];
     mPops[slot].timer = 0;
     mPops[slot].phase = POP_FLY;

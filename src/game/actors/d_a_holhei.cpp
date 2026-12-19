@@ -155,7 +155,7 @@ int daHolhei_c::InitResources()
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 4;
     mPrevPosX = mPos.x;
     mPrevPosY = mPos.y;
@@ -328,7 +328,7 @@ int daHolhei_c::St_TurnHome_Init() {
 
 /* Brake, then turn onto mTargetAngY and go back to the walk state. */
 int daHolhei_c::St_TurnHome_Main() {
-    ApproachLinear(mHorzSpeed, 0, 0x2000);
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
     if (mTurnWait == 0) {
         ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
         if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
@@ -648,7 +648,7 @@ void daHolhei_c::HandleCylinderHit() {
         return;
     }
 
-    mFlags &= ~0x80;
+    mFlags &= ~ACTOR_FLAG_GRABBABLE;
 
     id = mdCc_c.otherOwner;
     if (id == 0)
@@ -664,7 +664,7 @@ void daHolhei_c::HandleCylinderHit() {
     if (angle > 0x2000) {
         if ((mdCc_c.hitFlags & DCC_GRAB) == 0)
             return;
-        mFlags |= 0x80;
+        mFlags |= ACTOR_FLAG_GRABBABLE;
         if (player->TryGrab(*this) == 0)
             return;
         mHeld = player;

@@ -96,7 +96,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
     SmallPoofDust();
     PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
     MarkForDestruction();
-    if ((flags & 0x10) != 0) {
+    if ((flags & DCC_MEGA_CHARACTER) != 0) {
         return;
     }
     v.x = mPos.x;

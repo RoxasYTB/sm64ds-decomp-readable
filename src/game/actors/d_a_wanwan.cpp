@@ -97,7 +97,7 @@ s16 atan2(s32, s32);
 }
 
 #define SetChompAnim(self, bca) \
-    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, 0, 0x1000, 0)
+    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, ANIM_LOOP, FX32_ONE, 0)
 
 daWanwan_c *daWanwan_c_classInit() {
     return new daWanwan_c();
@@ -571,7 +571,7 @@ void daWanwan_c::PlayLandingEffects() {
  * accepts the no-control lock. */
 int daWanwan_c::TryStartReleaseCutscene() {
     daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
-    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(4, -1, 0) != 0) {
+    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(PLAYER_NOCTRL_FACE_CAMERA, -1, 0) != 0) {
         SetState(STATE_ESCAPE_DEMO);
         mChainBroken = 1;
         return 1;
@@ -630,7 +630,7 @@ void daWanwan_c::StateWaitInit() {
 /* State 0 update: scale back to 1.0, then idle. */
 void daWanwan_c::StateWaitMain() {
     mSpeed.y = 0;
-    ApproachLinear(mScale.x, 0x1000, 0x500);
+    ApproachLinear(mScale.x, FX32_ONE, 0x500);
     mScale.z = mScale.x;
     mScale.y = mScale.z;
     if (DecIfAbove0_Short(&mActionTimer) != 0)
@@ -655,7 +655,7 @@ void daWanwan_c::StateWalkMain() {
     DecIfAbove0_Short(&mActionTimer);
     ApproachLinear(mChainExtension, kChainSlack, 0x1000);
     ApproachLinear(mAngle.y, mTargetAngY, 0x190);
-    ApproachLinear(mHorzSpeed, 0, 0x400);
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.25));
     if (mIsOnGround) {
         int d = DistToCPlayer();
         mTargetAngY = HorzAngleToCPlayer();
@@ -763,7 +763,7 @@ void daWanwan_c::StateEscapeDemoMain() {
     case ESCAPE_STEP_HOP_3:
     case ESCAPE_STEP_HOP_4:
         camera->mFocusActor = this;
-        ApproachLinear(mHorzSpeed, 0, 0x400);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.25));
         if (mIsOnGround != 0) {
             mPrevAngle.y = (s16)(angleToAnchor + 0x2000);
             mAngle.y = mPrevAngle.y;
@@ -774,7 +774,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         break;
     case ESCAPE_STEP_HOP_TO_ANCHOR:
         camera->mFocusActor = this;
-        ApproachLinear(mHorzSpeed, 0, 0x400);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.25));
         if (mIsOnGround != 0) {
             mPrevAngle.y = angleToAnchor;
             mAngle.y = mPrevAngle.y;
@@ -787,7 +787,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         break;
     case ESCAPE_STEP_LUNGE_AT_FENCE: {
         camera->mFocusActor = this;
-        ApproachLinear(mReleaseSpeed, 0x1000, 0x400);
+        ApproachLinear(mReleaseSpeed, FX32_ONE, FX32_CONST(0.25));
         if (mIsOnGround != 0) {
             SetChompAnim(this, gWanwanAttackAnimationFile);
             mAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
@@ -855,7 +855,7 @@ void daWanwan_c::StateBombDamageInit() {
 /* State 4 update. The early exits fall out of the bottom: the ROM leaves r0
  * alone on those paths, and a valueless return is not available to the host. */
 void daWanwan_c::StateBombDamageMain() {
-    ApproachLinear(mScale.x, 0x1000, 0x500);
+    ApproachLinear(mScale.x, FX32_ONE, 0x500);
     mScale.z = mScale.x;
     mScale.y = mScale.z;
     ApproachAngle(&mAngle.x, -0x4000, 4, 0x1000, 0x400);
@@ -881,7 +881,7 @@ void daWanwan_c::StateGiantDamageMain() {
         SetState(STATE_WALK);
     if (mIsOnGround != 0)
         mSpeed.y = mHorzSpeed;
-    ApproachLinear(mHorzSpeed, 0, 0x2000);
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
 }
 
 /* Both variants come from the inline destructor in daWanwan_c.h.

@@ -254,9 +254,9 @@ void dScMgSlot3_c::StateGameOver() {
     }
     if (mStateTimer >= 60)
         return;
-    mReelWinPos[0] += 0x10000;
-    mReelWinPos[1] -= 0x10000;
-    mReelWinPos[2] += 0x10000;
+    mReelWinPos[0] += FX32_CONST(16);
+    mReelWinPos[1] -= FX32_CONST(16);
+    mReelWinPos[2] += FX32_CONST(16);
 }
 
 void dScMgSlot3_c::StateWait() {}

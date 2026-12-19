@@ -589,7 +589,7 @@ void daRNk_c::StateRace() {
    step); when the current animation is about to hit its last frame, fix the
    speed at 3 units, play ANIM_BRAKE once and go to STATE_STOP. */
 void daRNk_c::StateDecelerate() {
-    ApproachLinear(this->mHorzSpeed, 0x3000, 0x1000);
+    ApproachLinear(this->mHorzSpeed, FX32_CONST(3), FX32_ONE);
     if (this->mAnmModel.WillHitFrame((unsigned short)(this->mAnmModel.GetFrameCount() - 1)) == 0)
         return;
     this->mState = daRNk_c::STATE_STOP;
@@ -602,7 +602,7 @@ void daRNk_c::StateDecelerate() {
    animation finishes, go back to the idle animation and on to
    STATE_POST_RACE_TALK. */
 void daRNk_c::StateStop() {
-    ApproachLinear(this->mHorzSpeed, 0, 0x4000);
+    ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(4));
     if (!this->mAnmModel.Finished())
         return;
     SET_ANIM(this, ANIM_IDLE, kAnimLoop);

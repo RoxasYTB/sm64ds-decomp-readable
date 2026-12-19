@@ -379,7 +379,7 @@ s32 dScMgJump2_c::Render() {
     Mg_DrawTopRightCounter(sJumpComboCount, 4);
     Jump2Popup_DrawAll();
     Jump2_SetLights();
-    Matrix4x3_FromTranslation(&gScratchMtx, 0, 0xffead000, -0xa0000);
+    Matrix4x3_FromTranslation(&gScratchMtx, 0, 0xffead000, -FX32_CONST(160));
     mModel.mat4x3 = gScratchMtx;
 
     /* The ROM copy-initializes the scale with one ldm/stm block move, which
@@ -488,9 +488,9 @@ void Jump2Popup ::Spawn(int startX, int startY, int value) {
     speed.x = 0;
     speed.y = FX32_CONST(4);
     targetX = startX;
-    targetY = startY - 0x40000;
-    if (targetY < 0x8000 && targetY > -(Mg_GetTopScreenYOffset() << 12))
-        targetY = 0x8000;
+    targetY = startY - FX32_CONST(64);
+    if (targetY < FX32_CONST(8) && targetY > -(Mg_GetTopScreenYOffset() << 12))
+        targetY = FX32_CONST(8);
     else if (targetY < -0xb8000 - (Mg_GetTopScreenYOffset() << 12))
         targetY = -0xb8000 - (Mg_GetTopScreenYOffset() << 12);
     life = 0x80;

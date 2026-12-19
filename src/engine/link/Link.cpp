@@ -1585,7 +1585,7 @@ void WFS_EnableSync(u32 val) {
    channel in gLinkChannel (and in gLinkParentParamTemplate's channel) and step its tgid. */
 void Link_AllocateBuffers(unsigned short arg) {
     gLinkBufferMode = arg;
-    gWirelessStatus = 0;
+    gWirelessStatus = WIRELESS_IDLE;
     gWirelessAid = 0;
     gWirelessEntryOpen = 1;
     gWmSystemBuffer = Memory::Allocate(0x1300, 0x20);
@@ -1613,20 +1613,20 @@ void Link_AllocateBuffers(unsigned short arg) {
    from idle when gLinkMode is 1. */
 void Wireless_StartAsParent(void) {
     switch (gWirelessStatus) {
-    case 0:
-        gWirelessStatus = 2;
-        gWirelessTargetMode = 3;
+    case WIRELESS_IDLE:
+        gWirelessStatus = WIRELESS_STARTING;
+        gWirelessTargetMode = WIRELESS_PARENT;
         Wireless_Enable();
         break;
-    case 2:
-        gWirelessTargetMode = 3;
+    case WIRELESS_STARTING:
+        gWirelessTargetMode = WIRELESS_PARENT;
         break;
-    case 4:
-        gWirelessTargetMode = 3;
+    case WIRELESS_CHILD:
+        gWirelessTargetMode = WIRELESS_PARENT;
         Wireless_Reset();
         break;
-    case 1:
-    case 3:
+    case WIRELESS_ERROR:
+    case WIRELESS_PARENT:
         break;
     }
 }
@@ -1638,20 +1638,20 @@ void Wireless_StartAsParent(void) {
    from idle when gLinkMode is 2. */
 void Wireless_StartAsChild(void) {
     switch (gWirelessStatus) {
-    case 0:
-        gWirelessStatus = 2;
-        gWirelessTargetMode = 4;
+    case WIRELESS_IDLE:
+        gWirelessStatus = WIRELESS_STARTING;
+        gWirelessTargetMode = WIRELESS_CHILD;
         Wireless_Enable();
         break;
-    case 2:
-        gWirelessTargetMode = 4;
+    case WIRELESS_STARTING:
+        gWirelessTargetMode = WIRELESS_CHILD;
         break;
-    case 3:
-        gWirelessTargetMode = 4;
+    case WIRELESS_PARENT:
+        gWirelessTargetMode = WIRELESS_CHILD;
         Wireless_Reset();
         break;
-    case 1:
-    case 4:
+    case WIRELESS_ERROR:
+    case WIRELESS_CHILD:
         break;
     }
 }
@@ -1664,16 +1664,16 @@ void Wireless_StartAsChild(void) {
    thread CardPulledOutThread until the status reads 0 or 1. */
 void Wireless_Shutdown(void) {
     switch (gWirelessStatus) {
-    case 0:
+    case WIRELESS_IDLE:
         break;
-    case 1:
+    case WIRELESS_ERROR:
         break;
-    case 2:
-        gWirelessTargetMode = 0;
+    case WIRELESS_STARTING:
+        gWirelessTargetMode = WIRELESS_IDLE;
         break;
-    case 3:
-    case 4:
-        gWirelessTargetMode = 0;
+    case WIRELESS_PARENT:
+    case WIRELESS_CHILD:
+        gWirelessTargetMode = WIRELESS_IDLE;
         Wireless_Reset();
         break;
     }
@@ -1729,17 +1729,17 @@ void Wireless_OnEnable(void *arg) {
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
         switch (gWirelessTargetMode) {
-        case 0:
+        case WIRELESS_IDLE:
             Wireless_Disable();
             return;
-        case 3:
-        case 4:
+        case WIRELESS_PARENT:
+        case WIRELESS_CHILD:
             Wireless_PowerOn();
             return;
         }
         return;
     }
-    gWirelessStatus = 1;
+    gWirelessStatus = WIRELESS_ERROR;
 }
 
 /* The callback Wireless_Disable hands WM_Disable. On success the link status gWirelessStatus drops to 0 (idle),
@@ -1751,20 +1751,20 @@ void Wireless_OnDisable(void *arg) {
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
         switch (gWirelessTargetMode) {
-        case 0:
-            gWirelessStatus = 0;
+        case WIRELESS_IDLE:
+            gWirelessStatus = WIRELESS_IDLE;
             break;
-        case 3:
-            gWirelessStatus = 0;
+        case WIRELESS_PARENT:
+            gWirelessStatus = WIRELESS_IDLE;
             Wireless_StartAsParent();
             break;
-        case 4:
-            gWirelessStatus = 0;
+        case WIRELESS_CHILD:
+            gWirelessStatus = WIRELESS_IDLE;
             Wireless_StartAsChild();
             break;
         }
     } else {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
     }
 }
 
@@ -1779,29 +1779,29 @@ void Wireless_OnPowerOn(void *arg) {
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
         switch (gWirelessTargetMode) {
-        case 0:
+        case WIRELESS_IDLE:
             Wireless_PowerOff();
             return;
-        case 3:
+        case WIRELESS_PARENT:
             if (Wireless_SetIndicationCallback() == 0)
                 return;
             Wireless_ReloadParentParam();
             if (Wireless_SetParentParameter() != 0)
                 return;
-            gWirelessTargetMode = 0;
+            gWirelessTargetMode = WIRELESS_IDLE;
             Wireless_Reset();
             return;
-        case 4:
+        case WIRELESS_CHILD:
             if (Wireless_SetIndicationCallback() != 1)
                 return;
             if (Wireless_StartConnect() != 0)
                 return;
-            gWirelessTargetMode = 0;
+            gWirelessTargetMode = WIRELESS_IDLE;
             Wireless_Reset();
             return;
         }
     } else {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
     }
 }
 
@@ -1815,17 +1815,17 @@ void Wireless_OnPowerOff(void *arg) {
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
         s = gWirelessTargetMode;
         switch (s) {
-        case 0:
+        case WIRELESS_IDLE:
             Wireless_Disable();
             break;
-        case 3:
-        case 4:
+        case WIRELESS_PARENT:
+        case WIRELESS_CHILD:
             Wireless_PowerOn();
             break;
         }
         return;
     }
-    gWirelessStatus = 1;
+    gWirelessStatus = WIRELESS_ERROR;
 }
 
 /* Empty: the WM indication callback Wireless_SetIndicationCallback installs. */
@@ -1851,25 +1851,25 @@ void Wireless_OnReset(void *arg) {
         x = gWirelessTargetMode;
         gWirelessAid = 0;
         switch (x) {
-        case 0:
+        case WIRELESS_IDLE:
             Wireless_PowerOff();
             return;
-        case 3:
+        case WIRELESS_PARENT:
             Wireless_ReloadParentParam();
             if (Wireless_SetParentParameter() != 0)
                 return;
-            gWirelessTargetMode = 0;
+            gWirelessTargetMode = WIRELESS_IDLE;
             Wireless_Reset();
             return;
-        case 4:
+        case WIRELESS_CHILD:
             if (Wireless_StartConnect() != 0)
                 return;
-            gWirelessTargetMode = 0;
+            gWirelessTargetMode = WIRELESS_IDLE;
             Wireless_Reset();
             return;
         }
     } else {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
     }
 }
 
@@ -1882,23 +1882,23 @@ void Wireless_OnSetParentParameter(void *arg) {
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
         switch (gWirelessTargetMode) {
-        case 0:
+        case WIRELESS_IDLE:
             Wireless_Reset();
             break;
-        case 3:
+        case WIRELESS_PARENT:
             if (Wireless_StartParent() != 0) {
                 return;
             }
-            gWirelessTargetMode = 0;
+            gWirelessTargetMode = WIRELESS_IDLE;
             Wireless_Reset();
             break;
-        case 4:
-            gWirelessTargetMode = 4;
+        case WIRELESS_CHILD:
+            gWirelessTargetMode = WIRELESS_CHILD;
             Wireless_Reset();
             break;
         }
     } else {
-        gWirelessTargetMode = 0;
+        gWirelessTargetMode = WIRELESS_IDLE;
         Wireless_Reset();
     }
 }
@@ -1925,11 +1925,11 @@ void Wireless_OnStartParent(void *arg) {
             case 3:
                 if (Wireless_StartMP() != 0)
                     return;
-                gWirelessTargetMode = 0;
+                gWirelessTargetMode = WIRELESS_IDLE;
                 Wireless_Reset();
                 break;
             case 4:
-                gWirelessTargetMode = 4;
+                gWirelessTargetMode = WIRELESS_CHILD;
                 Wireless_Reset();
                 break;
             }
@@ -1975,7 +1975,7 @@ void Wireless_OnStartParent(void *arg) {
             break;
         }
     } else {
-        gWirelessTargetMode = 0;
+        gWirelessTargetMode = WIRELESS_IDLE;
         Wireless_Reset();
     }
 }
@@ -2004,16 +2004,16 @@ void Wireless_OnStartConnect(void *arg) {
             switch (p->state) {
             case WM_STATECODE_CONNECTED:
                 gWirelessAid = p->aid;
-                if (gWirelessStatus == 4)
+                if (gWirelessStatus == WIRELESS_CHILD)
                     return;
                 if (Wireless_StartMP() != 0)
                     return;
-                gWirelessTargetMode = 0;
+                gWirelessTargetMode = WIRELESS_IDLE;
                 Wireless_Reset();
                 return;
             case WM_STATECODE_DISCONNECTED:
-                gWirelessTargetMode = 0;
-                if (gWirelessStatus == 2)
+                gWirelessTargetMode = WIRELESS_IDLE;
+                if (gWirelessStatus == WIRELESS_STARTING)
                     return;
                 Wireless_Reset();
                 return;
@@ -2021,7 +2021,7 @@ void Wireless_OnStartConnect(void *arg) {
             case WM_STATECODE_BEACON_LOST:
                 break;
             default:
-                gWirelessTargetMode = 0;
+                gWirelessTargetMode = WIRELESS_IDLE;
                 Wireless_Reset();
                 return;
             }
@@ -2030,7 +2030,7 @@ void Wireless_OnStartConnect(void *arg) {
             return;
         }
     } else {
-        gWirelessTargetMode = 0;
+        gWirelessTargetMode = WIRELESS_IDLE;
         Wireless_Reset();
     }
 }
@@ -2048,13 +2048,13 @@ void Wireless_OnStartMP(void *arg) {
         switch (cb->state) {
         case WM_STATECODE_MP_START:
             switch (gWirelessTargetMode) {
-            case 0:
+            case WIRELESS_IDLE:
                 Wireless_Reset();
                 return;
-            case 3:
-            case 4:
+            case WIRELESS_PARENT:
+            case WIRELESS_CHILD:
                 if (Wireless_StartDataSharing() == 0) {
-                    gWirelessTargetMode = 0;
+                    gWirelessTargetMode = WIRELESS_IDLE;
                     Wireless_Reset();
                 } else {
                     gWirelessStatus = gWirelessTargetMode;
@@ -2077,7 +2077,7 @@ void Wireless_OnStartMP(void *arg) {
         case WM_ERRCODE_SEND_FAILED:
             return;
         default:
-            gWirelessTargetMode = 0;
+            gWirelessTargetMode = WIRELESS_IDLE;
             Wireless_Reset();
             return;
         }
@@ -2091,7 +2091,7 @@ void Wireless_OnStartMP(void *arg) {
    the SDK's WM_SetEntry does. As Wireless_PowerOff otherwise. */
 int Wireless_SetEntry(void) {
     if (WMi_SetMPParentFlag(Wireless_OnSetEntry, gWirelessEntryOpen) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2102,7 +2102,7 @@ int Wireless_SetEntry(void) {
    callback. As Wireless_PowerOff otherwise. */
 int Wireless_Enable(void) {
     if (WM_Enable(Wireless_OnEnable) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2113,7 +2113,7 @@ int Wireless_Enable(void) {
    callback. As Wireless_PowerOff otherwise. */
 int Wireless_Disable(void) {
     if (WM_Disable(Wireless_OnDisable) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2124,7 +2124,7 @@ int Wireless_Disable(void) {
    callback. As Wireless_PowerOff otherwise. */
 int Wireless_PowerOn(void) {
     if (WM_PowerOn(Wireless_OnPowerOn) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2140,7 +2140,7 @@ int Wireless_PowerOn(void) {
    result. */
 int Wireless_PowerOff(void) {
     if (WM_PowerOff(Wireless_OnPowerOff) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2150,7 +2150,7 @@ int Wireless_PowerOff(void) {
    (error). */
 int Wireless_SetIndicationCallback(void) {
     if (WM_SetIndCallback(Wireless_OnIndication) != WM_ERRCODE_SUCCESS) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2160,7 +2160,7 @@ int Wireless_Reset(void) {
     int r = WM_Reset(Wireless_OnReset);
     WFS_End();
     if (r != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = 1;
+        gWirelessStatus = WIRELESS_ERROR;
         return 0;
     }
     return 1;
@@ -2494,23 +2494,23 @@ void Link_StepWireless(void) {
         }
         gLinkStatusFlags &= 0xBFFF;
         switch (Wireless_GetStatus()) {
-        case 0:
-            if (gLinkMode == 1) {
+        case WIRELESS_IDLE:
+            if (gLinkMode == LINK_MODE_PARENT) {
                 Wireless_StartAsParent();
                 WFS_Init(1, 1, &Link_OnWfsStateChanged, &Link_AllocateOrFree, 0);
-            } else if (gLinkMode == 2) {
+            } else if (gLinkMode == LINK_MODE_CHILD) {
                 Wireless_StartAsChild();
                 WFS_Init(0, 1, &Link_OnWfsStateChanged, &Link_AllocateOrFree, 0);
             }
             synced = 0;
             break;
-        case 1:
+        case WIRELESS_ERROR:
             synced = 0;
             break;
-        case 2:
+        case WIRELESS_STARTING:
             synced = 0;
             break;
-        case 3:
+        case WIRELESS_PARENT:
             synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
             if (synced != 0) {
                 gLinkStatusFlags |= 0xC000;
@@ -2519,7 +2519,7 @@ void Link_StepWireless(void) {
                 synced = 1;
             }
             break;
-        case 4:
+        case WIRELESS_CHILD:
             if ((gLocalInputRecord.flags & 0x4000) && (gPlayerInputRecords[0].flags & 0x2000)) {
                 synced = 1;
             } else {
@@ -2741,7 +2741,7 @@ void Link_StepWireless(void) {
         gLinkHandshakePassed = 1;
         return;
     }
-    gLinkMode = 0;
+    gLinkMode = LINK_MODE_LOCAL;
     gLinkStatusFlags |= 1;
 }
 
@@ -2985,7 +2985,7 @@ void Link_StepDownloadPlayParent(void) {
 
     default:
         gDownloadPlayParentStep = 0;
-        gLinkMode = 0;
+        gLinkMode = LINK_MODE_LOCAL;
         Memory::Deallocate(gMbWorkBuffer);
         Memory::Deallocate(gMbSegmentBuffer);
         if (gDownloadPlayStopRequest != 0) {
@@ -3092,7 +3092,7 @@ void Link_Step(void) {
         Link_StepDownloadPlayParent();
         break;
     default:
-        gLinkMode = 0;
+        gLinkMode = LINK_MODE_LOCAL;
     case 0:
         Link_StepLocal();
         break;
@@ -3100,7 +3100,7 @@ void Link_Step(void) {
 
     gLocalInputRecord.frame += 1;
 
-    if (gLinkMode == 0) {
+    if (gLinkMode == LINK_MODE_LOCAL) {
         switch (gPrevLinkMode) {
         default:
         case 0:
@@ -3158,11 +3158,11 @@ void Link_Init(void *parentParam, const void *gameRegistry) {
     gLinkChannel = 0;
     gLinkPresentPlayerCount = 1;
     gLinkLocalPlayerId = 0;
-    gLinkMode = 0;
+    gLinkMode = LINK_MODE_LOCAL;
     if (MB_IsMultiBootChild()) {
         int count;
 
-        gLinkMode = 2;
+        gLinkMode = LINK_MODE_CHILD;
         count = 1200;
         while (!(WFS_GetStatus() == 2 && gLinkPresentPlayerCount == gLinkPostedPlayerCount && gLinkPostedPlayerCount != 0) &&
                count != 0) {
@@ -3405,7 +3405,7 @@ void Link_RequestDownloadPlayStop(void) {
 /* daPly_c idx's 0x16-byte profile: from gDownloadPlayProfiles in link mode 3,
    else from gPlayerProfiles (four entries each; see Link_Init). */
 MBUserInfo *Link_GetPlayerProfile(int idx) {
-    if (gLinkMode == 3)
+    if (gLinkMode == LINK_MODE_DOWNLOAD_PLAY_PARENT)
         return &gDownloadPlayProfiles[idx];
     return &gPlayerProfiles[idx];
 }

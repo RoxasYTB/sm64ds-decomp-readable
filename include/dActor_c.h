@@ -432,4 +432,30 @@ typedef char dActor_c_size_must_be_0xd4[sizeof(struct dActor_c) == 0xd4 ? 1 : -1
    was already killed. */
 #define ACTOR_FLAG_SPAWN_IF_DEAD 0x08000000
 
+/* mFlags bits of a carriable actor. GRABBABLE is authored by the profile; the
+   player writes the others (StartHolding, the hold states, DropHeldObj,
+   ThrowHeldObj, DropHeldObject, St_SwingPlayer, Yoshi's mouth). */
+#define ACTOR_FLAG_GRABBABLE  0x80
+#define ACTOR_FLAG_NOT_THROWABLE 0x200 /* profile: St_Throw puts it down */
+#define ACTOR_FLAG_CARRY_HIGH 0x8000    /* profile: held higher, with the N_CARRY anims */
+#define ACTOR_FLAG_HELD       0x100     /* StartHolding .. release */
+#define ACTOR_FLAG_THROWN     0x400
+#define ACTOR_FLAG_SWUNG      0x800     /* St_SwingPlayer */
+#define ACTOR_FLAG_LET_GO     0x1000    /* DropHeldObject: knocked out of the hands */
+#define ACTOR_FLAG_DROPPED    0x2000    /* DropHeldObj: put down */
+#define ACTOR_FLAG_CARRIED    0x4000    /* lifted: follows the carrier's hands */
+#define ACTOR_FLAG_SPAT_OUT   0x80000   /* let out of Yoshi's mouth */
+
+/* OnYoshiTryEat's answer: what Yoshi's tongue does with the actor. */
+#define YOSHI_EAT_NONE     0   /* not eatable */
+#define YOSHI_EAT_PLAYER   1   /* another player (or daBttBk_c): St_Swallow, then St_YoshiPower */
+#define YOSHI_EAT_HURTS    2   /* swallowed, but the egg hurts Yoshi (the killer book) */
+#define YOSHI_EAT_SWALLOW  4   /* swallowed at once (OnTurnIntoEgg): a coin, a cap, a key, a star */
+#define YOSHI_EAT_FIRE     5   /* a flame: Yoshi breathes fire */
+#define YOSHI_EAT_HOLD     6   /* an enemy, held in the mouth: St_Swallow makes it an egg */
+#define YOSHI_EAT_CARRY    7   /* an animal carried in the mouth: daMip_c, daMky_c, daPgBby_c */
+
+/* A star id (usually param1 & 0xff of a star-giving actor) that names no star. */
+#define STAR_ID_NONE 0xff
+
 #endif

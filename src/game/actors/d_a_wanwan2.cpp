@@ -1,5 +1,6 @@
 //cpp
 #include "Vector3s.h"
+#include "GameMode.h"
 #include "math/Approach.h"
 /* daWanwan2_c -- the unchained Chain Chomp (registry profile WANWAN2).
  *
@@ -260,7 +261,7 @@ void daWanwan2_c::CheckChompContact() {
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -285,7 +286,7 @@ void daWanwan2_c::UpdateChainEndActor() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->mState == 5) {
+                if (((daStar_c *)a)->mState == daStar_c::STATE_COLLECT_BEGIN) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;
@@ -309,7 +310,7 @@ void daWanwan2_c::UpdateChainEndActor() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->mState == 5) {
+                if (((daStar_c *)a)->mState == daStar_c::STATE_COLLECT_BEGIN) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;
@@ -545,7 +546,7 @@ int daWanwan2_c::Behavior()
     DecIfAbove0_Short(&mCoinTimer);
     DecIfAbove0_Short(&mMuteSoundTimer);
     if (DecIfAbove0_Short(&mHaltTimer) != 0) {
-        ApproachLinear(mScale.x, 0x1000, 0x500);
+        ApproachLinear(mScale.x, FX32_ONE, 0x500);
         mScale.z = mScale.x;
         mScale.y = mScale.z;
         UpdateBodyAndLinkMatrices();

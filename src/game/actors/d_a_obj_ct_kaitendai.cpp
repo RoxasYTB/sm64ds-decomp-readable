@@ -51,6 +51,12 @@ enum daObjCtKaitendai_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
+#define CLOCK_SETTING_SLOW 0
+#define CLOCK_SETTING_FAST 1
+#define CLOCK_SETTING_RANDOM 2
+#define CLOCK_SETTING_STOPPED 3
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjCtKaitendai_c_ActorId {
     ACTOR_CT_MECHA06 = 114,
@@ -125,12 +131,12 @@ int daObjCtKaitendai_c::InitResources() {
 
 int daObjCtKaitendai_c::Behavior() {
     switch (gLevelEntryBand) {
-    case 0: /* slow hand */
-    case 1: /* fast hand */
+    case CLOCK_SETTING_SLOW:
+    case CLOCK_SETTING_FAST:
         mPrevAngle.z = sTTCCogNormalSpeeds[gLevelEntryBand];
         break;
 
-    case 2: /* random hand */
+    case CLOCK_SETTING_RANDOM:
         if (ApproachLinear(mPrevAngle.z, mPrevAngle.x, 0x32) != 0) {
             u16 roll = ((u32)RandomIntInternal(&gActorRng.value) >> 16);
 
@@ -141,7 +147,7 @@ int daObjCtKaitendai_c::Behavior() {
         }
         break;
 
-    case 3: /* stopped hand */
+    case CLOCK_SETTING_STOPPED:
         mPrevAngle.z = 0;
         break;
     }

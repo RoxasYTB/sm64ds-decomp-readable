@@ -108,6 +108,7 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 #include "nitro/pad/pad_keys.h"
+#include "Link.h"
 
 /* ChangeStepsAfterDelay delays: after a menu choice, after a sync. */
 #define ENTRY_MENU_DELAY_FRAMES 20
@@ -538,7 +539,7 @@ s32 dScEntry_c::InitEntryResources() {
     mIconCount = 0;
 
     if (param1 == ENTRY_START_NEW) {
-        if (Link_GetMode() == 0) {
+        if (Link_GetMode() == LINK_MODE_LOCAL) {
             Session_Start(0);
             SetSteps(&sEntryRecruitSteps);
         } else {
@@ -679,9 +680,9 @@ void dScEntry_c::RenderSoundSettings() {
     /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
     int arrowY = (mStepWork[1] & 8) ? 172 : 174;
-    OAM::Render(false, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-    OAM::Render(false, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
-    OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* Per frame of the sound settings: leave, or change the sound mode and the backlight. */
@@ -819,7 +820,7 @@ void dScEntry_c::EnterSoundSettings() {
 void dScEntry_c::RenderControlSettings() {
     int *tbl = sControllerModeTextsByLanguage[GetLanguageIndex()];
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
-    OAM::Render(false, attr, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, attr, 128, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 
     int cursorX, cursorY;
     unsigned char idx = mSelectedIcon;
@@ -1135,7 +1136,7 @@ void dScEntry_c::RenderWinCounts() {
                     *q = (val & ~0x3ff) | ((tens + ((u32)(val << 22) >> 22)) & 0x3ff);
                 }
             }
-            p = (int *)OAM::Render(false, sDigitSprite, 216, yBase + yOff, 8, -1, 0x1000, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, 216, yBase + yOff, 8, -1, FX32_ONE, 0);
             if (p != 0) {
                 int *q = (p + 1);
                 int val = *q;
@@ -1210,8 +1211,8 @@ void dScEntry_c::EnterRematchPrompt() {
     mIconCount = 2;
     G2_SetBlendAlpha(4, 0x11, 0xc, 4);
     mDisconnectHideMask = 0xe;
-    if (gSessionState != 0)
-        gSessionState = 5;
+    if (gSessionState != SESSION_NONE)
+        gSessionState = SESSION_SYNC_HOST_MASK;
     ClearLocalPlayerReadyForRematch();
     mStepWork[0] = 0;
     mStepWork[1] = 0;
@@ -1222,7 +1223,7 @@ void dScEntry_c::EnterRematchPrompt() {
 /* Draws the results: the title, every score and the win or lose text. */
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
-    OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     RenderPlayerScores();
 
     u8 *p = gVsRoundWinners + id;
@@ -1388,7 +1389,7 @@ void dScEntry_c::UpdateMatchLoading() {
             mSawLoadSignal = 1;
     }
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
-        if (gSessionState != 0) {
+        if (gSessionState != SESSION_NONE) {
             if (EntryCourseLoadStarted == 0) {
                 AsyncJob_Start(&dScEntry_c::LoadCourseResources, gVsCourseIndex, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
@@ -1441,14 +1442,14 @@ void dScEntry_c::EnterMatchLoading() {
     mStepDelay = 240;
     mStepPhase = MATCH_LOAD_RESOURCES;
     mSawLoadSignal = 0;
-    if (gSessionState != 0)
+    if (gSessionState != SESSION_NONE)
         gMatchPlayerCount = 4;
     Link_RaiseLoadRequest();
 }
 
 /* Draws the course select title. */
 void dScEntry_c::RenderCourseSelectTitle() {
-    OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* Per frame of the course select: follows the host's pick and its go signal. */
@@ -1712,7 +1713,7 @@ void dScEntry_c::RenderWaitingText() {
             } else {
                 y = 96;
             }
-            OAM::Render(true, glyph, 128, y, -1, -1, 0x1000, 0);
+            OAM::Render(true, glyph, 128, y, -1, -1, FX32_ONE, 0);
             if (glyph->attr3 == 0xffff)
                 break;
             ++glyph;
@@ -1745,7 +1746,7 @@ void dScEntry_c::UpdateSessionStart() {
         mEntObj->WalkPlayersToSlots();
         mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
     }
-    if (Link_GetMode() != 0)
+    if (Link_GetMode() != LINK_MODE_LOCAL)
         return;
     LoadTextNarcs();
     LoadArchive(0);
@@ -1860,7 +1861,7 @@ void dScEntry_c::RenderRecruitText() {
                 y = 28;
             }
 
-            OAM::Render(true, attr, 128, y, -1, -1, 0x1000, 0);
+            OAM::Render(true, attr, 128, y, -1, -1, FX32_ONE, 0);
 
             if (attr->attr3 == 0xffff)
                 break;
@@ -2097,7 +2098,7 @@ s32 dScEntry_c::Behavior() {
     if (gSceneFader->IsAtStart() == 0 || mIsFading != 0)
         return 1;
 
-    if (gSessionState != 0) {
+    if (gSessionState != SESSION_NONE) {
         if (HasConnectionError())
             HandlePlayerDisconnect(&sEntryQuitMessageSteps);
     }
@@ -2176,7 +2177,7 @@ s32 dScEntry_c::InitResources() {
         if (IsEntryScene(this)) {
             InitEntryResources();
             if (param1 == ENTRY_START_NEW) {
-                if (Link_GetMode() == 0) {
+                if (Link_GetMode() == LINK_MODE_LOCAL) {
                     gSessionWaitingScreen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
                     UnloadArchive(0);
                     Session_Start(3);

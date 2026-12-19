@@ -420,7 +420,7 @@ void daIbl_c::PathBehavior() {
             if (mHorzSpeed >= FX32_CONST(35)) {
                 mHorzSpeed = FX32_CONST(35);
             } else if (mVariant == daIbl_KIND_PATH_RAMP) {
-                ApproachLinear(mHorzSpeed, 0x23000, 0x400);
+                ApproachLinear(mHorzSpeed, FX32_CONST(35), FX32_CONST(0.25));
             } else {
                 mSpeed.x += mFloorNormal.x;
                 mSpeed.z += mFloorNormal.z;
@@ -789,7 +789,7 @@ int daIbl_c::InitResources()
     }
 
     mStateTimer = 0;
-    mCoinType = 0; /* a dEnemyBase_c byte; nothing in this file reads it */
+    mCoinType = ENEMY_COIN_NONE; /* a dEnemyBase_c byte; nothing in this file reads it */
     mRollSoundHandle = 0;
     mDispenser = 0;
     mLiveBalls = 0;

@@ -606,7 +606,7 @@ int daKing_Donketu_c::UpdateDefeat() {
             found->MarkForDestruction();
         }
         if (spawned != 0) {
-            cam->mFlags &= ~8;
+            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
             MarkForDestruction();
         }
     }
@@ -1212,7 +1212,7 @@ int daKing_Donketu_c::UpdateHitReaction() {
             ChiefChilly_ChangeState((C *)(this), (PMF *)&sEdgeWobbleState);
         return 1;
     }
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     if (mBlendAnmModel.Finished()) {
         int b = mHorzSpeed;
         if (b < 0)
@@ -1317,7 +1317,7 @@ int daKing_Donketu_c::UpdateChase() {
                 break;
             }
         } else {
-            ApproachLinear(mHorzSpeed, 0x1e000, 0x3000);
+            ApproachLinear(mHorzSpeed, FX32_CONST(30), FX32_CONST(3));
             if (mStateScratch == 0) {
                 if (DistToCPlayer() < FX32_CONST(500)) {
                     mStateScratch = 1;
@@ -1373,7 +1373,7 @@ int daKing_Donketu_c::UpdateChase() {
         if (mPhase == CHASE_PHASE_BRAKE_AFTER_HIT) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
-                if (p->GetHurtState() == 4 || p->GetHurtState() == 5 || IsNoControl(p) == 1)
+                if (p->GetHurtState() == HURT_KIND_AIR || p->GetHurtState() == HURT_KIND_AIR_FROM_BEHIND || IsNoControl(p) == 1)
                     mTargetAngle = Vec3_HorzAngle(&mPos, &mSpawnPos);
                 else
                     mTargetAngle = HorzAngleToCPlayer();
@@ -1443,7 +1443,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     cam->SetPos(ps);
 
     if (player->GetTalkState() == PLAYER_TALK_NONE) {
-        cam->mFlags &= ~8;
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
         Sound_SetRange7();
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);

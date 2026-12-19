@@ -210,7 +210,7 @@ void daObjBlockS_c::EnterBroken() {
 void daObjBlockS_c::UpdateInMouth() {
     unsigned int flags = mFlags;
     int t1;
-    t1 = flags & 0x80000;
+    t1 = flags & ACTOR_FLAG_SPAT_OUT;
     t1 = t1 != 0;
 
     if (t1 != 0) {
@@ -304,7 +304,7 @@ void daObjBlockS_c::UpdateBouncing() {
 void daObjBlockS_c::EnterBouncing() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mBounceCount = 3;
     mSpeed.y = mBounceCount * 0xa000;
     mHorzSpeed = mBounceCount * 0x5000;
@@ -373,7 +373,7 @@ void daObjBlockS_c::EnterSpitOut() {
     zw = FX_CosIdx((unsigned short)mAngle.y >> 4);
     mPos.z += FX_MUL(zw, 0x50000);
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
 
     mHorzSpeed = FX32_CONST(30);
     mSpeed.y = FX32_CONST(15);
@@ -470,15 +470,15 @@ void daObjBlockS_c::UpdateCarried() {
     }
 
     flags = mFlags;
-    t = flags & 0x400;
+    t = flags & ACTOR_FLAG_THROWN;
     if (t != false) {
         SetState(STATE_THROWN);
     } else {
-        t = flags & 0x2000;
+        t = flags & ACTOR_FLAG_DROPPED;
         if (t != false) {
             SetState(STATE_BOUNCING);
         } else {
-            t = flags & 0x100;
+            t = flags & ACTOR_FLAG_HELD;
             if (t == false) {
                 SetState(STATE_IDLE);
             }
@@ -858,16 +858,16 @@ int daObjBlockS_c::UpdateFloorContact() {
 
     fr = mWithMeshClsn.GetFloorResult();
     switch (fr->surface.clps.GetSurfaceType()) {
-    case 6:
+    case SURFACE_TYPE_QUICKSAND_SHALLOW:
         mClsnYOffsetTarget = FX32_CONST(30);
         break;
-    case 7:
+    case SURFACE_TYPE_QUICKSAND_MEDIUM:
         mClsnYOffsetTarget = FX32_CONST(45);
         break;
-    case 8:
+    case SURFACE_TYPE_QUICKSAND_DEEP:
         mClsnYOffsetTarget = FX32_CONST(60);
         break;
-    case 9:
+    case SURFACE_TYPE_QUICKSAND_SINK:
         mClsnYOffsetTarget = FX32_CONST(100);
         if (mClsnYOffsetTarget == mClsnYOffset) {
             SetState(STATE_BROKEN);
@@ -876,7 +876,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         break;
     }
 
-    ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, 0x800);
+    ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, FX32_CONST(0.5));
 
     if ((mFloorNormal.y | mHorzSpeed) == 0) {
         mdCcAcPos_c1.flags &= ~DCC_EGG;
@@ -938,7 +938,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, 0, 0x800) == 0 && mClsnYOffsetTarget != 0xa0 &&
+    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 &&
         mHorzSpeed > FX32_CONST(10)) {
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
@@ -1022,7 +1022,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
     int b;
 
     if (obj != 0) {
-        b = ((mFlags & 0x4000) != 0);
+        b = ((mFlags & ACTOR_FLAG_CARRIED) != 0);
         if (b != 0 && obj->mCarryMatrix != 0) {
             dExtAnmModel_c *body = (dExtAnmModel_c *)obj->GetBodyModel();
             int r5 = 0;
@@ -1117,7 +1117,7 @@ int daObjBlockS_c::Behavior()
     int b1, b2;
     int x, y, z;
 
-    b1 = ((mFlags & 0x4000000) != 0);
+    b1 = ((mFlags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
     if (b1 != 0 && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer) {
         mHoldingPlayer->DropActor();
     }
@@ -1224,8 +1224,8 @@ int daObjBlockS_c::OnYoshiTryEat()
 {
     unsigned char v = mBreakTimer;
     if (v != 0)
-        return 0;
-    return 6;
+        return YOSHI_EAT_NONE;
+    return YOSHI_EAT_HOLD;
 }
 
 /* Slot 19. Pays out three coins the first time only, tracked by mCoinsPaid:

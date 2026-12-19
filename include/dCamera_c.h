@@ -366,4 +366,12 @@ struct dCamera_c : dView_c {
 
 typedef char Camera_size_must_be_0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -1];
 
+/* dCamera_c::mFlags bits the actors set or test (d_camera.cpp names them in its
+   CAM_FLAG_ enum; these are the same bits). */
+#define CAMERA_FLAG_SCRIPT_HOLD   0x8
+#define CAMERA_FLAG_MEGA          0x80     /* InitMega sets it, EndMega clears it */
+#define CAMERA_FLAG_USER_TURN     0x1000
+#define CAMERA_FLAG_FOV_BLEND     0x2000
+#define CAMERA_FLAG_TALK_RESTORE  0x8000
+
 #endif

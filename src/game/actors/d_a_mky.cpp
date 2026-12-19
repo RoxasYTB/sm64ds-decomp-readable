@@ -168,7 +168,7 @@ daMky_c::~daMky_c()
 /* Vtable slot 18.  Two instructions: mov r0,#7; bx lr. */
 s32 daMky_c::OnYoshiTryEat()
 {
-    return 7;
+    return YOSHI_EAT_CARRY;
 }
 
 void daMky_c::ReturnToPerch() {
@@ -542,7 +542,7 @@ int daMky_c::St_PushCage_Main() {
         sp.y += FX32_CONST(80);
         if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait3AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-            this->mAnmModel.SetFlags(0);
+            this->mAnmModel.SetFlags(ANIM_LOOP);
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
             this->mSubState++;
         }
@@ -674,7 +674,7 @@ int daMky_c::EnterState7()
     u16 ang;
     s16 s;
     int mul = 0x4b000;
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->mHorzSpeed = FX32_CONST(10);
     this->mSpeed.y = 0;
@@ -778,7 +778,7 @@ int daMky_c::St_StarEaten_Main() {
 }
 int daMky_c::EnterState6()
 {
-    this->mFlags &= ~0x80000;
+    this->mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     if (Vec3_Dist(&this->mPerchPos, &this->mPos) < FX32_CONST(1300) && mPos.y > mPerchPos.y - FX32_CONST(300)) {
         mSubState = STAR_EATEN_STEP_WAIT_IN_MOUTH;
         this->SpawnSoundObj(1);
@@ -855,7 +855,7 @@ int daMky_c::St_ThiefEaten_Main() {
     return 1;
 }
 int daMky_c::EnterState5() {
-    this->mFlags &= ~0x80000;
+    this->mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mSubState = THIEF_EATEN_STEP_WAIT_IN_MOUTH;
     this->mHorzSpeed = 0;
     this->mdCcAc_c.Clear();
@@ -1421,7 +1421,7 @@ s32 daMky_c::InitResources()
     if (IsUkikiThief(this)) {
         if (SaveData::HasPlayerLostCap() != 0) {
             daPly_c *player = ClosestPlayer();
-            if (player->param1 < 3) {
+            if (player->param1 < PLAYER_CHAR_YOSHI) {
                 dActor_c *spawned;
                 mCapPlayerNo = player->param1;
                 spawned = Spawn(ACTOR_OBJ_MARIO_CAP, (mCapPlayerNo << 8) | 2, mPos, 0, mAreaId, -1);

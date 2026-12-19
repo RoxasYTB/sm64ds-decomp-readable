@@ -122,6 +122,7 @@ enum daDemo_c_AssetId {
 #include "LevelRng.h"
 #include "cstd.h"
 #include "math/Approach.h"
+#include "GameMode.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "nitro/mi/memory.h"
@@ -221,6 +222,28 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
+
+/* param1: the KuppaScript command byte that spawned the actor (see the top). */
+#define DEMO_LAKITU 0x12
+#define DEMO_PEACH 0x13
+#define DEMO_PIPE_FIRST 0x14
+#define DEMO_PIPE_LAST 0x16
+#define DEMO_LETTER 0x17
+#define DEMO_POWER_STAR 0x18
+#define DEMO_CLOUDS 0x19
+#define DEMO_BIRD_FIRST 0x1a
+#define DEMO_BIRD_LAST 0x2d
+#define DEMO_STAFF_ROLL 0x2e
+#define DEMO_SCROLL 0x2f
+
+/* ScrollState::state, the seven states of UpdateScroll. */
+#define SCROLL_STATE_SLIDE_IN 0
+#define SCROLL_STATE_WAIT_ZOOM 1
+#define SCROLL_STATE_SCROLL_UP 2
+#define SCROLL_STATE_FADE 3
+#define SCROLL_STATE_WAIT_CUE 4
+#define SCROLL_STATE_SCROLL_OUT 5
+#define SCROLL_STATE_DONE 6
 
 extern "C" {
 
@@ -356,7 +379,7 @@ void daDemo_c::StepFade() {
         G2S_SetBlendAlpha(4, 0x28, v, 0x10 - v);
         return;
     }
-    gSubScreenLayers &= ~4;
+    gSubScreenLayers &= ~GX_PLANEMASK_BG2;
     GXS_SetVisiblePlane(gSubScreenLayers);
     G2S_SetBlendAlpha(0, 0x28, 0xc, 4);
     mScroll->state++;
@@ -403,7 +426,7 @@ void daDemo_c::RespawnSprites() {
     state = mScroll->state;
     /* The redundant `state >= 3` is compiled into the ROM: `state > 5` alone
        builds 8 bytes short. */
-    if (state >= 3 && state > 5) return;
+    if (state >= SCROLL_STATE_FADE && state > SCROLL_STATE_SCROLL_OUT) return;
     i = 0;
     base = 0;
     for (; i < 3; i++) {
@@ -472,7 +495,7 @@ int daDemo_c::FreeScroll() {
 
 int daDemo_c::UpdateScroll() {
     switch (mScroll->state) {
-    case 0:
+    case SCROLL_STATE_SLIDE_IN:
         if (gSceneFader->IsAtStart() != 0) {
             mScroll->centerSpriteY[0]++;
             mScroll->centerSpriteY[1]--;
@@ -481,13 +504,13 @@ int daDemo_c::UpdateScroll() {
             }
         }
         break;
-    case 1:
+    case SCROLL_STATE_WAIT_ZOOM:
         if (this->mCue == 3) {
             gMapIntroZooming = 1;
             mScroll->state++;
         }
         break;
-    case 2:
+    case SCROLL_STATE_SCROLL_UP:
         if ((gGlobalTimer & 1) == 0) {
             mScroll->bg1Y++;
             mScroll->bg0Y--;
@@ -506,29 +529,29 @@ int daDemo_c::UpdateScroll() {
         ScrollBackgrounds();
         StepFade();
         break;
-    case 3:
+    case SCROLL_STATE_FADE:
         StepFade();
         ScrollBackgrounds();
         break;
-    case 4:
+    case SCROLL_STATE_WAIT_CUE:
         if (this->mCue == 4) {
             mScroll->state++;
         }
         ScrollBackgrounds();
         break;
-    case 5:
+    case SCROLL_STATE_SCROLL_OUT:
         if ((gGlobalTimer & 1) == 0) {
             mScroll->bg1Y++;
             mScroll->bg0Y--;
             if (mScroll->bg1Y >= 0xe0) {
                 mScroll->state++;
-                gSubScreenLayers = gSubScreenLayers & ~3;
+                gSubScreenLayers = gSubScreenLayers & ~(GX_PLANEMASK_BG0 | GX_PLANEMASK_BG1);
                 GXS_SetVisiblePlane(gSubScreenLayers);
             }
         }
         ScrollBackgrounds();
         break;
-    case 6:
+    case SCROLL_STATE_DONE:
         break;
     }
 
@@ -658,7 +681,7 @@ void StaffRoll::DrawTheEnd() {
     else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH || GetOwnerLanguage() == OS_LANGUAGE_SPANISH) idx = 2;
     else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) idx = 3;
 
-    OAM::Render(0, sTheEndSpritesByLanguage[idx], x, y, -1, 1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, sTheEndSpritesByLanguage[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 void StaffRoll::ShowTheEnd() {
@@ -690,7 +713,7 @@ void StaffRoll::WaitCreditBeforeFinish(int i) {
 void StaffRoll::FadeInCredit(int idx) {
 
     if (credit[idx].timer == 0) {
-        gSubScreenLayers |= 1;
+        gSubScreenLayers |= GX_PLANEMASK_BG0;
     }
     credit[idx].timer++;
     credit[idx].blendTimer++;
@@ -730,7 +753,7 @@ void StaffRoll::FadeOutCredit(int idx) {
     credit[idx].message++;
     credit[idx].blend = 0;
     credit[idx].blendTimer = 0;
-    gSubScreenLayers &= ~1;
+    gSubScreenLayers &= ~GX_PLANEMASK_BG0;
     Message::DisplayCreditText(credit[idx].message);
 }
 
@@ -771,7 +794,7 @@ void StaffRoll::StartCredit(int n) {
     credit[0].message = (unsigned char)n;
     Message::ResetSubBg0ScreenMap();
     Message::DisplayCreditText(n & 0xff);
-    gSubScreenLayers |= 1;
+    gSubScreenLayers |= GX_PLANEMASK_BG0;
 }
 
 void StaffRoll::StopCredit() {
@@ -989,7 +1012,7 @@ void StaffRoll::BeginOpenWindow(int i) {
     this->window[i].bgY = -0x38000;
     SetSubBg1Offset(this->window[i].bgX >> 12, this->window[i].bgY >> 12);
     SetSubBg2Offset(this->window[i].bgX >> 12, this->window[i].bgY >> 12);
-    gSubScreenLayers |= 6;
+    gSubScreenLayers |= (GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
     this->window[i].step = this->window[i].step + 1;
 }
 
@@ -1037,7 +1060,7 @@ void StaffRoll::SetupWindow() {
     window[0].bgY = -0x38000;
     SetSubBg1Offset(window[0].bgX >> 12, window[0].bgY >> 12);
     SetSubBg2Offset(window[0].bgX >> 12, window[0].bgY >> 12);
-    gSubScreenLayers |= 6;
+    gSubScreenLayers |= (GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
 }
 
 void StaffRoll::StartOpenWindow() {
@@ -2081,8 +2104,8 @@ void StaffRoll::Reset() {
 }
 
 void StaffRoll::EndStaffRoll() {
-    gSubScreenLayers &= ~6;
-    gSubScreenLayers |= 8;
+    gSubScreenLayers &= ~(GX_PLANEMASK_BG1 | GX_PLANEMASK_BG2);
+    gSubScreenLayers |= GX_PLANEMASK_BG3;
     AdvanceDollFrames();
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     this->window[0].active = 0;
@@ -2288,7 +2311,7 @@ void StaffRoll::Init() {
     SetSubBg3Offset(0, 0);
     GXS_SetGraphicsMode(GX_BGMODE_0);
 
-    gSubScreenLayers &= ~0x1f;
+    gSubScreenLayers &= ~GX_PLANEMASK_ALL;
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_END_EUR_NCG_BIN);
     DecompressLZ16(f, G2_GetOBJCharPtr());
@@ -2361,7 +2384,7 @@ void StaffRoll::Init() {
     GXS_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 
-    gSubScreenLayers |= 0x10;
+    gSubScreenLayers |= GX_PLANEMASK_OBJ;
 
     {
         void *f6 = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
@@ -2792,7 +2815,7 @@ int daDemo_c::UpdateFadeIn(int a, int arg) {
         if (arg == gKuppaScriptFrame) {
             this->mMagnitude = 0x10000;
         }
-        ApproachLinear(this->mMagnitude, 0x1f000, 0x3e3);
+        ApproachLinear(this->mMagnitude, FX32_CONST(31), FX32_CONST(0.243));
         this->mOpacity = this->mMagnitude >> 12;
     }
     {
@@ -2833,12 +2856,12 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     if (*flag != 0) {
         if (val == gKuppaScriptFrame)
             Sound_PlayBank2_2D(NCS_SE_SYS_POWER_UP);
-        ApproachLinear(this->mPos.y, 0xfa000, 0xa000);
+        ApproachLinear(this->mPos.y, FX32_CONST(250), FX32_CONST(10));
         this->mOpacity = 0x1f;
     } else {
         if (val == gKuppaScriptFrame)
             Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
-        if (ApproachLinear(this->mPos.y, 0x32000, 0x5000) != 0)
+        if (ApproachLinear(this->mPos.y, FX32_CONST(50), FX32_CONST(5)) != 0)
             this->mOpacity = 0;
     }
     return 1;
@@ -3154,9 +3177,9 @@ void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
 int daDemo_c::CleanupResources()
 {
     int r1 = param1;
-    if (r1 == 0x2e)
+    if (r1 == DEMO_STAFF_ROLL)
         return FreeStaffRoll();
-    if (r1 == 0x2f)
+    if (r1 == DEMO_SCROLL)
         return FreeScroll();
     /* The guards are compiled in: bare deletes build 0x70, not the ROM's 0x80. */
     if (mModel)
@@ -3173,7 +3196,7 @@ void daDemo_c::OnPendingDestroy()
 }
 
 int daDemo_c::Render() {
-    if (param1 == 0x19) {
+    if (param1 == DEMO_CLOUDS) {
         struct {
             Matrix4x3 *p;
             Matrix4x3 *cur;
@@ -3217,13 +3240,13 @@ int daDemo_c::Behavior()
        block-scoped Vector3(x, y + 0x96000, z), or with the sum in yy -> DIFF. */
     u32 t;
     t = this->param1;
-    if (t == 0x2e) {
+    if (t == DEMO_STAFF_ROLL) {
         return UpdateStaffRoll();
     }
-    if (t == 0x2f) {
+    if (t == DEMO_SCROLL) {
         return UpdateScroll();
     }
-    if ((t >= 0x1a) && (t <= 0x2d)) {
+    if ((t >= DEMO_BIRD_FIRST) && (t <= DEMO_BIRD_LAST)) {
         UpdatePosWithOnlySpeed(0);
     } else {
         UpdatePos(0);
@@ -3254,7 +3277,7 @@ int daDemo_c::Behavior()
     Vec3_Asr(&asr, &this->mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     t = this->param1;
-    if ((t >= 0x1a) && (t <= 0x2d)) {
+    if ((t >= DEMO_BIRD_FIRST) && (t <= DEMO_BIRD_LAST)) {
         Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,
                                                this->mAngle.z);
     } else {
@@ -3281,7 +3304,7 @@ int daDemo_c::InitResources()
 {
     int t;
 
-    if (param1 == 0x12) {
+    if (param1 == DEMO_LAKITU) {
         this->mAnmModel = new anmModel_c;
         if (this->mAnmModel == 0)
             return 0;
@@ -3289,11 +3312,11 @@ int daDemo_c::InitResources()
                 ->LoadFiles(&gCJugemModelFile, 1, sDemoLakituAnimList, 1, 1, sDemoLakituTexSeqList,
                             -1) == 0)
             return 0;
-    } else if (param1 == 0x13) {
+    } else if (param1 == DEMO_PEACH) {
         this->mAnmModel = new anmModel_c;
         if (this->mAnmModel == 0)
             return 0;
-        t = (gGameMode == 2);
+        t = (gGameMode == GAME_MODE_CASTLE_FALL);
         if (t == 0) {
             if (((anmModel_c *)this->mAnmModel)
                     ->LoadFiles(&gDemoPeachHighModelFile, 1, sDemoPeachOpeningAnimList, 1, 1,
@@ -3305,27 +3328,27 @@ int daDemo_c::InitResources()
                                 sDemoPeachEndingTexSeqList, 0x16) == 0)
                 return 0;
         }
-    } else if (param1 >= 0x14 && param1 <= 0x16) {
+    } else if (param1 >= DEMO_PIPE_FIRST && param1 <= DEMO_PIPE_LAST) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
         if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPipeModelFile, -1) == 0)
             return 0;
-    } else if (param1 == 0x17) {
+    } else if (param1 == DEMO_LETTER) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
         if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPeachLetterModelFile, 0x19) == 0)
             return 0;
-    } else if (param1 == 0x18) {
+    } else if (param1 == DEMO_POWER_STAR) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
         if (((simpleModel_c *)this->mModel)->LoadModel(&gPowerStarModelFile, -1) == 0)
             return 0;
-    } else if (param1 == 0x19) {
+    } else if (param1 == DEMO_CLOUDS) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
         if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoCloudModelFile, 0x13) == 0)
             return 0;
-    } else if (param1 >= 0x1A && param1 <= 0x2D) {
+    } else if (param1 >= DEMO_BIRD_FIRST && param1 <= DEMO_BIRD_LAST) {
         this->mAnmModel = new anmModel_c;
         if (this->mAnmModel == 0)
             return 0;

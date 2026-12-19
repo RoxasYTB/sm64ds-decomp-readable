@@ -205,7 +205,7 @@ void daOnms_c::StateKnocked()
        hoisted-address probe differed by 13 words. */
     dBgPi *floor = mWithMeshClsn.GetFloorResult();
 
-    if (floor->surface.clps.GetSurfaceType() == 9) {
+    if (floor->surface.clps.GetSurfaceType() == SURFACE_TYPE_QUICKSAND_SINK) {
         mMoveDir = kDirSink;
         mHorzSpeed = 0;
         mSpeed.y = 0;
@@ -402,7 +402,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     u8 f = mOrientBits;
     int t = (f & 0xf) + ((f >> 4) & 3);
     if ((t & 3) != 0) return;
-    if ((player->param1 & 3) != 2) return;
+    if ((player->param1 & 3) != PLAYER_CHAR_WARIO) return;
     if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= FX32_CONST(210)) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_JUMP, CamPos(this));
     mMoveDir = kDirKnocked;
@@ -439,9 +439,9 @@ void daOnms_c::CheckPlayerHit()
         return;
     int f = mdCcAcPos_c.hitFlags;
     daPly_c *player = (daPly_c *)o;
-    if (f & 0x40) {
+    if (f & DCC_PUNCH) {
         Launch(o, 0);
-    } else if (f & (0x80 | 0x100 | 0x200)) {
+    } else if (f & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) {
         Launch(o, 1);
     } else if (BumpedUnderneathByPlayer(*player) != 0) {
         if (o->mPos.y > mPos.y - FX32_CONST(100))

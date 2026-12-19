@@ -243,7 +243,7 @@ int daBakubaku_c::ExecuteWander() {
     Vector3 out;
     short ang;
 
-    ApproachLinear(mHorzSpeed, 0x5000, 0x333);
+    ApproachLinear(mHorzSpeed, FX32_CONST(5), FX32_CONST(0.2));
     if (ShouldReturnHome() == 1) {
         mStateTimer = 40;
         mChaseCooldown = 40;

@@ -168,7 +168,7 @@ void daHanachan_c::StateDamageWaitInit() {
 void daHanachan_c::StateDamageStopMain() {
     int i;
 
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
@@ -272,7 +272,7 @@ void daHanachan_c::StateDeadInit() {
 
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
 void daHanachan_c::StateDamageTalkMain() {
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     if (mPlayer->GetTalkState() != PLAYER_TALK_HELD)
         return;
     if (mHealth > 1) {
@@ -294,7 +294,7 @@ void daHanachan_c::StateDamageMain() {
     Vector3 st;
     daPly_c *talk;
 
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     mTargetAngleY = HorzAngleToCPlayer();
 
     talk = mPlayer;
@@ -394,7 +394,7 @@ void daHanachan_c::StateMoveMain() {
         unsigned int idx = ((4 - mHealth) & 0xff);
         if (idx >= 4)
             idx = 0;
-        ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[idx], 0x1000);
+        ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[idx], FX32_ONE);
     }
 
     if (mDefeated != 0)
@@ -448,7 +448,7 @@ void daHanachan_c::StateMoveStartMain() {
                         mVertAccel = -FX32_CONST(4);
                     }
                 }
-                gCamera->mFlags &= ~8;
+                gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
                 mDriveCamera = 0;
                 SetState(STATE_MOVE);
             }
@@ -475,7 +475,7 @@ void daHanachan_c::StateMoveStopMain() {
     int i;
     daPly_c *player;
 
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
 
     if (mStateTimer == 0) {
         mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -574,7 +574,7 @@ void daHanachan_c::StateDemoWaitMain() {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         mStateTimer = sDemoWaitTimeByHealth[mHealth];
     }
-    ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[0], 0x1000);
+    ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[0], FX32_ONE);
 }
 
 /* DEMOWAIT entry: lay the body out in a line behind the head. */
@@ -844,7 +844,7 @@ int daHanachan_c::Behavior() {
                 mSegmentScale[i].y =
                     (FX_MUL(FX_CosIdx((u16)mSegmentBouncePhase[i] >> 4), 0x3000) + 0xc000) / 10;
             } else {
-                ApproachLinear(mSegmentScale[i].y, 0x1000, 0x199);
+                ApproachLinear(mSegmentScale[i].y, FX32_ONE, 0x199);
             }
         }
     }
@@ -968,7 +968,7 @@ int daHanachan_c::InitResources() {
     s32 j;
 
     mStarID = param1;
-    if (mStarID == 0xFF) {
+    if (mStarID == STAR_ID_NONE) {
         mStarID = 0;
     }
     mStarTrackID = TrackStar(mStarID, 2);
@@ -977,7 +977,7 @@ int daHanachan_c::InitResources() {
     cyl1 = &mdCc_cs1[0];
     cyl2 = &mdCc_cs2[0];
     cyl1Height = FX32_CONST(120);
-    cyl1Flags = 0x200000;
+    cyl1Flags = DCC_ENEMY;
     cyl2Height = FX32_CONST(50);
     one = 1;
     /* These three start at this and step by one element. Measured:

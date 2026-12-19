@@ -233,7 +233,7 @@ int daPgRcer_c::InitStateWaitForMario() {
     mAnmModel.speed = FX32_ONE;
     mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
                              0);
-    mAction = 0;
+    mAction = STATE_WAIT_FOR_MARIO;
     return 1;
 }
 
@@ -257,7 +257,7 @@ int daPgRcer_c::StateWaitForMario() {
 int daPgRcer_c::InitStateShowInitText() {
     mActionStep = INIT_TEXT_STEP_TURN_TO_PLAYER;
     PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
-    mAction = 1;
+    mAction = STATE_SHOW_INIT_TEXT;
     return 1;
 }
 
@@ -315,7 +315,7 @@ int daPgRcer_c::InitStatePrepareForRace() {
     mActionStep = PREPARE_STEP_RELEASE_TALK;
     Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, FX32_CONST(21.4), 0);
     PlayBank3SoundAt(NCS_SE_SCT_SPN_JUMP, &mCamSpacePos);
-    mAction = 2;
+    mAction = STATE_PREPARE_FOR_RACE;
     return 1;
 }
 
@@ -360,7 +360,7 @@ int daPgRcer_c::InitStateRace() {
     mHorzSpeed = FX32_CONST(48);
     mActionStep = RACE_STEP_START_SLIDE;
     mPlayerFinished = 0;
-    mAction = 3;
+    mAction = STATE_RACE;
     return 1;
 }
 
@@ -441,7 +441,7 @@ int daPgRcer_c::StateRace() {
             if (mPlayerCheated != 0 || mPlayerFinished != 0) {
                 val = 0x65000;
             }
-            ApproachLinear(mHorzSpeed, val, 0x800);
+            ApproachLinear(mHorzSpeed, val, FX32_CONST(0.5));
         }
         if (mPenguinFinished == 0 && Vec3_Dist(&sRaceGoalPos, &mPos) < FX32_CONST(400)) {
             if (mPlayerFinished != 0) {
@@ -481,7 +481,7 @@ int daPgRcer_c::InitStateFinishRace() {
                              0);
     mActionStep = FINISH_STEP_WALK_TO_END;
     mHorzSpeed = FX32_CONST(5);
-    mAction = 4;
+    mAction = STATE_FINISH_RACE;
     return 1;
 }
 
@@ -531,7 +531,7 @@ int daPgRcer_c::InitStateShowFinalText() {
     mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mActionStep = FINAL_TEXT_STEP_WAIT_PLAYER_NEAR;
-    mAction = 5;
+    mAction = STATE_SHOW_FINAL_TEXT;
     return 1;
 }
 

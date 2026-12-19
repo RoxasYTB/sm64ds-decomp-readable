@@ -61,6 +61,9 @@ enum dScMgHanachan_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
+/* One bit of the actor RNG decides whether a field Wiggler enters heading left or right. */
+#define WIGGLER_RANDOM_HEADING_BIT 0x08000000
+
 int sHanaStartCredits = 10;
 int sHanaFieldWigglerCount = 3;
 
@@ -269,8 +272,8 @@ void StarPopup_Update(int *timeLeft) {
         u8 ph;
         if (f->active != 1)
             continue;
-        if (f->y < 0x8000)
-            f->y = 0x8000;
+        if (f->y < FX32_CONST(8))
+            f->y = FX32_CONST(8);
         ph = f->phase;
         if (ph == 0) {
             f->y += f->vy;
@@ -329,10 +332,10 @@ void StarPopup_Start(int x, int y) {
     if (g->active != 0)
         return;
     g->active = 1;
-    if (x < 0x10000)
-        x = 0x10000;
-    else if (x > 0xf4000)
-        x = 0xf4000;
+    if (x < FX32_CONST(16))
+        x = FX32_CONST(16);
+    else if (x > FX32_CONST(244))
+        x = FX32_CONST(244);
     g->x = x;
     g->y = y;
     g->timer = 24;
@@ -377,8 +380,8 @@ void HanaPopup_UpdateAll(void) {
     for (i = 0; i < 16; i++) {
         HanaPopup *e = &sHanaPopups[i];
         if (e->active) {
-            if (e->y > 0xb8000)
-                e->y = 0xb8000;
+            if (e->y > FX32_CONST(184))
+                e->y = FX32_CONST(184);
             if (e->phase == 0) {
                 if (e->timer != 0) {
                     ((HanaPopup *)(int)e)->timer -= 1;
@@ -496,7 +499,7 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
         px = pos.y >> 12;
         py = pos.x >> 12;
         a2i = GetFlag(i);
-        OAM::Render(0, sWigglerSprites[a2i], py, px, res, -1, 0x1000, (u16)rot);
+        OAM::Render(0, sWigglerSprites[a2i], py, px, res, -1, FX32_ONE, (u16)rot);
         if (i == 0) {
             if (bloom != 0) {
                 if (IsStarVisible() != 0) {
@@ -540,11 +543,11 @@ void dScMgHanachan_c::Wiggler::DrawField() {
     short rot, sway;
 
     i = 0;
-    vb0.y = -0x18000;
-    s3.vc0.y = -0x14000;
+    vb0.y = -FX32_CONST(24);
+    s3.vc0.y = -FX32_CONST(20);
     t.A = 0;
     t.B = 0;
-    vb0.x = 0x2000;
+    vb0.x = FX32_CONST(2);
     s3.vc0.x = 0;
     t.va0x = 0;
     for (; i < 5; i++) {
@@ -1288,9 +1291,9 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
         targetY = y;
         /* Keep the matched OR expressions: any boundary hit targets the centre. */
         if (boundaryMask | 3)
-            targetX = 0x80000;
+            targetX = FX32_CONST(128);
         if (boundaryMask | 0xc)
-            targetY = 0x60000;
+            targetY = FX32_CONST(96);
         targetAngle = cstd::atan2(targetX - x, -(targetY - y));
         angleDifference = (s16)(targetAngle - ang[0]);
         if (angleDifference > 0x2000)
@@ -1379,7 +1382,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
     pos.x = 0;
     pos.y = valY;
 
-    if (RandomIntInternal(&gActorRng.value) & 0x8000000) {
+    if (RandomIntInternal(&gActorRng.value) & WIGGLER_RANDOM_HEADING_BIT) {
         aim = -0x4000;
         pos.x = FX32_CONST(128);
         pos.x += RAND_FX() << 7;

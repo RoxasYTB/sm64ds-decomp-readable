@@ -754,7 +754,7 @@ void dMeter_c::RenderHealthMeter() {
     if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         OAM::Render(0, OAM::HEALTH_METERS_ES[gMeterShownHealth], 0x80, mHealthMeterY, -1, 1, 0x1000,
                     0x1000, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG_ES, 0x80, mHealthMeterY, -1, 1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::HEALTH_METER_BG_ES, 0x80, mHealthMeterY, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
         OAM::Render(0, OAM::HEALTH_METERS_FR_IT[gMeterShownHealth], 0x80, mHealthMeterY, -1, 1,
                     0x1000, 0x1000, 0, -1);
@@ -763,7 +763,7 @@ void dMeter_c::RenderHealthMeter() {
     } else {
         OAM::Render(0, OAM::HEALTH_METERS[gMeterShownHealth], 0x80, mHealthMeterY, -1, 1, 0x1000,
                     0x1000, 0, -1);
-        OAM::Render(0, &OAM::HEALTH_METER_BG, 0x80, mHealthMeterY, -1, 1, 0x1000, 0x1000, 0, -1);
+        OAM::Render(0, &OAM::HEALTH_METER_BG, 0x80, mHealthMeterY, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
     }
 
     GX_LoadOBJPltt(&gHealthMeterPalettes[gHealthMeterPaletteOffsets[gMeterShownHealth]], 0x60, 0x20);
@@ -832,15 +832,15 @@ void dMeter_c::RenderVsTimer() {
 
     if ((unsigned char)(gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) == 0) {
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-            OAM::Render(0, &OAM::VS_TIME_ES, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_ES, 0x84, 9, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-            OAM::Render(0, &OAM::VS_TIME_IT, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_IT, 0x84, 9, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-            OAM::Render(0, &OAM::VS_TIME_DE, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_DE, 0x84, 9, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::VS_TIME_FR, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_FR, 0x84, 9, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
-            OAM::Render(0, &OAM::VS_TIME, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME, 0x84, 9, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 
@@ -853,22 +853,22 @@ void dMeter_c::RenderVsTimer() {
         } else {
             int ones = t % 10;
             if (ones > 3) {
-                OAM::Render(0, OAM::VS_YELLOW_NUMBERS[ones], 0x7c, mVsTimerY, -1, -1, 0x1000, 0);
+                OAM::Render(0, OAM::VS_YELLOW_NUMBERS[ones], 0x7c, mVsTimerY, -1, -1, FX32_ONE, 0);
             } else {
                 OAM::Render(false, OAM::VS_RED_NUMBERS[3 - ones], 0x84, mVsTimerY, -1, -1, 0);
             }
         }
     } else {
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
-            OAM::Render(0, &OAM::VS_TIME_UP_ES, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_UP_ES, 0x80, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
-            OAM::Render(0, &OAM::VS_TIME_UP_IT, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_UP_IT, 0x80, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
-            OAM::Render(0, &OAM::VS_TIME_UP_DE, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_UP_DE, 0x80, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::VS_TIME_UP_FR, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_UP_FR, 0x80, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
-            OAM::Render(0, &OAM::VS_TIME_UP, 0x80, mVsTimerY, -1, -1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::VS_TIME_UP, 0x80, mVsTimerY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 }
@@ -1185,16 +1185,16 @@ void dMeter_c::RenderTimeTimer() {
 
     if (min / 10 != 0) {
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xa4, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
-            OAM::Render(0, &OAM::TIME, 0xa4, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::TIME, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         }
         OAM::Render(false, OAM::NUMBERS[min / 10], 0xb8, 0x16, -1, 1, 0);
     } else {
         if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH || GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN || GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
-            OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xac, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::TIME_FR_IT_ES, 0xac, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
-            OAM::Render(0, &OAM::TIME, 0xac, 0x1e, -1, 1, 0x1000, 0x1000, 0, -1);
+            OAM::Render(0, &OAM::TIME, 0xac, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 

@@ -1267,17 +1267,17 @@ void Heyho::MotionBounceNear() {
     if (posY < goalY && mVel.y < 0) {
         mVel.y = -mVel.y;
         mPhase = 0;
-    } else if (posY > goalY + 0x60000 && mVel.y > 0) {
+    } else if (posY > goalY + FX32_CONST(96) && mVel.y > 0) {
         mVel.y = -mVel.y;
         mPhase = 0;
     }
 
     int goalX = mPath.goal.x;
     int posX = mPos.x;
-    if (posX < goalX - 0x60000 && mVel.x < 0) {
+    if (posX < goalX - FX32_CONST(96) && mVel.x < 0) {
         mVel.x = -mVel.x;
         mPhase = 0;
-    } else if (posX > goalX + 0x60000 && mVel.x > 0) {
+    } else if (posX > goalX + FX32_CONST(96) && mVel.x > 0) {
         mVel.x = -mVel.x;
         mPhase = 0;
     }

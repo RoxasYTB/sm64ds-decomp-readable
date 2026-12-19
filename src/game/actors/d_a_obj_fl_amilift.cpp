@@ -94,7 +94,7 @@ int daObjFl_Amilift_c::MoveAlongPath() {
     int r;
     UpdatePos(0);
     r = (Vec3_HorzDist(&mPos, &mTo) < FX32_CONST(105)) ? 0 : 0xa000;
-    if (ApproachLinear(mHorzSpeed, r, 0x800) != 0 && r == 0) {
+    if (ApproachLinear(mHorzSpeed, r, FX32_CONST(0.5)) != 0 && r == 0) {
         mFrom.x = mTo.x;
         mFrom.y = mTo.y;
         mFrom.z = mTo.z;
@@ -210,7 +210,7 @@ s32 daObjFl_Amilift_c::Behavior() {
         mStateFrames = 0;
     }
     int target = mRiderOn ? -0x28000 : 0;
-    if (ApproachLinear(mSinkOffset, target, 0x5000)) {
+    if (ApproachLinear(mSinkOffset, target, FX32_CONST(5))) {
         mBobPhase += 0xa00;
         mBobOffset = FX_SinIdx((u16)mBobPhase >> 4) * 10;
     }

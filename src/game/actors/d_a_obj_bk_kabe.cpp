@@ -148,7 +148,7 @@ int daObjBk_Kabe_c::InitResources() {
     if (isBreakable) {
         mVariant = 0;
         mStarId = param1;
-        if (mStarId == 0xff)
+        if (mStarId == STAR_ID_NONE)
             mStarId = 0;
     } else {
         mVariant = 1;

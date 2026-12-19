@@ -258,7 +258,7 @@ void daKpFr_c::UndoLedgeStep()
 
 int daKpFr_c::OnYoshiTryEat()
 {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 

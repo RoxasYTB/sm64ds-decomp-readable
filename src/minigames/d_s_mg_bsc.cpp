@@ -274,13 +274,13 @@ void dScMgBSC_c::StateWaitDeal() {
 
     cardsArrived = 0;
     for (cardIndex = 0; cardIndex < mCardsDealt; cardIndex++) {
-        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], 0x800, 0x10000,
+        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], 0x800, FX32_CONST(16),
                                    0x200) == 0)
             xReached = 1;
         else
             xReached = 0;
 
-        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].y, 0x60000, 0x800, 0x10000, 0x200) == 0) {
+        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].y, 0x60000, 0x800, FX32_CONST(16), 0x200) == 0) {
             if (xReached != 0)
                 cardsArrived++;
         }
@@ -326,8 +326,8 @@ void dScMgBSC_c::StateChooseCard() {
 /* State 3: moves the chosen card down and the other up, then primes the
  * 30-frame timer. */
 void dScMgBSC_c::StateMoveCards() {
-    int chosenArrived = ApproachLinear(mCardPos[mChosenCard].y, 0x90000, 0x4000) & 1;
-    int otherArrived = ApproachLinear(mCardPos[mOtherCard].y, 0x30000, 0x4000) & 1;
+    int chosenArrived = ApproachLinear(mCardPos[mChosenCard].y, FX32_CONST(144), FX32_CONST(4)) & 1;
+    int otherArrived = ApproachLinear(mCardPos[mOtherCard].y, FX32_CONST(48), FX32_CONST(4)) & 1;
 
     if (chosenArrived == 0)
         return;
@@ -455,7 +455,7 @@ void dScMgBSC_c::StateReturnCards() {
         if (mCardsDealt > 0) {
             cardPos = &mCardPos[0];
             do {
-                if (ApproachAsymptoticMinStep((int *)cardPos, -0x40000, 0x800, 0xc000, 0x200) == 0) {
+                if (ApproachAsymptoticMinStep((int *)cardPos, -0x40000, 0x800, FX32_CONST(12), 0x200) == 0) {
                     cardsReturned++;
                 }
                 cardIndex++;

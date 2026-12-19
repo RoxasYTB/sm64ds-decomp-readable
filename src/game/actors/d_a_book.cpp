@@ -199,7 +199,7 @@ int daBook_c::CheckAttacks() {
             v.z = mPos.z;
             mTouchedPlayer->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
         }
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         Die();
         return 1;
     }
@@ -291,7 +291,7 @@ void daBook_c::UpdateSwitchBook() {
 
     switch (mState) {
     case STATE_SWITCH_WAIT:
-        if ((partner->mBookFlags & 8) == 0)
+        if ((partner->mBookFlags & BOOKSHELF_FLAG_PLAYER_NEAR) == 0)
             return;
         mState = STATE_SWITCH_RETRACT;
         mStateTimer = 0;
@@ -329,7 +329,7 @@ void daBook_c::UpdateSwitchBook() {
             return;
         {
             int idx = param1;
-            if ((partner->mBookFlags & 7) != sBookPushOrder[idx])
+            if ((partner->mBookFlags & BOOKSHELF_BOOKS_MASK) != sBookPushOrder[idx])
                 SpawnShootBook();
         }
         mTouchedPlayer = 0;
@@ -347,14 +347,14 @@ void daBook_c::UpdateSwitchBook() {
             mStateTimer = 10;
             return;
         }
-        if (partner->mState == 2) {
+        if (partner->mState == BOOKSHELF_STATE_SLIDE) {
             mPos.x += FX32_CONST(5);
             if (mPos.x < -FX32_CONST(1500))
                 return;
             MarkForDestruction();
             return;
         }
-        if (partner->mState != 3)
+        if (partner->mState != BOOKSHELF_STATE_WAIT_CHIME_END)
             return;
         MarkForDestruction();
         return;
@@ -377,8 +377,8 @@ void daBook_c::StateYoshiSkid() {
         else
             mdCcAcPos_c.flags &= ~HIT_ATTACKED;
     }
-    ApproachLinear(mSpeed.y, 0, 0x800);
-    ApproachLinear(mHorzSpeed, 0, 0x800);
+    ApproachLinear(mSpeed.y, 0, FX32_CONST(0.5));
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
     if (mSpeed.y == 0 && mHorzSpeed == 0) {
         mWithMeshClsn.SetRadius(FX32_CONST(50));
         mState = mSavedState;
@@ -391,7 +391,7 @@ void daBook_c::StateYoshiSkid() {
 /* STATE_SPAWNED: a SHOOT_BOOK's first three frames. It never drops a coin;
  * on the third frame it becomes STATE_FLY at full speed with the collider on. */
 void daBook_c::StateSpawned() {
-    mCoinType = 0;
+    mCoinType = ENEMY_COIN_NONE;
     mStateTimer++;
     if (mStateTimer >= 3) {
         mState = STATE_FLY;
@@ -399,7 +399,7 @@ void daBook_c::StateSpawned() {
         mdCcAcPos_c.flags &= ~HIT_ATTACKED;
         PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
     }
-    ApproachLinear(mHorzSpeed, kFlightSpeed, 0x1000);
+    ApproachLinear(mHorzSpeed, kFlightSpeed, FX32_ONE);
     UpdatePos(0);
 }
 
@@ -415,7 +415,7 @@ void daBook_c::StateFly() {
         return;
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.IsOnGround() != 0) {
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         Die();
         PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
         return;
@@ -430,7 +430,7 @@ void daBook_c::StateFly() {
         if (GetSubtraction(mPrevAngle.y, angle) <= 0x4000)
             return;
     }
-    mCoinType = 0;
+    mCoinType = ENEMY_COIN_NONE;
     Die();
     PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
 }
@@ -447,7 +447,7 @@ void daBook_c::StateWindUp() {
     mAnmModel.Advance();
 
     {
-        if (ApproachLinear(mHorzSpeed, 0xa000, 0xa00) == 0)
+        if (ApproachLinear(mHorzSpeed, FX32_CONST(10), FX32_CONST(0.625)) == 0)
             return;
     }
 
@@ -489,7 +489,7 @@ void daBook_c::StateWindUp() {
         return;
 
     /* collider radius is 50 units and height 100 units at scale 1.0 */
-    ApproachLinear(mUniformScale, 0x1800, 0x19a);
+    ApproachLinear(mUniformScale, FX32_CONST(1.5), FX32_CONST(0.1));
     mdCcAcPos_c.radius = mUniformScale * 0x32;
     mdCcAcPos_c.height = mUniformScale * 0x64;
     mClsnOffset.y = mUniformScale * -0x32;
@@ -741,17 +741,17 @@ int daBook_c::InitResources() {
     if (IsActorID(this, kShootBookActorId)) {
         mKind = KIND_FLYING_BOOK;
         mState = STATE_SPAWNED;
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         mdCcAcPos_c.vulnFlags |= 0x26fe0;
     } else if (IsActorID(this, kKillerBookActorId)) {
         mKind = KIND_FLYING_BOOK;
         mState = STATE_WAIT;
-        mCoinType = 3;
+        mCoinType = ENEMY_COIN_BLUE;
         mdCcAcPos_c.vulnFlags |= 0x2efe0;
     } else if (IsActorID(this, kBookSwitchActorId)) {
         mKind = KIND_SWITCH_BOOK;
         mState = STATE_SWITCH_WAIT;
-        mCoinType = 0;
+        mCoinType = ENEMY_COIN_NONE;
         mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
         mdCcAcPos_c.vulnFlags |= DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK;
         mScale.x = FX32_ONE;
@@ -780,7 +780,7 @@ s32 daBook_c::OnAimedAtWithEgg() {
 
 /* KILLER_BOOK answers 2, the others 0. */
 s32 daBook_c::OnYoshiTryEat() {
-    return IsActorID(this, kKillerBookActorId) ? 2 : 0;
+    return IsActorID(this, kKillerBookActorId) ? YOSHI_EAT_HURTS : YOSHI_EAT_NONE;
 }
 
 daBook_c *daBook_c_classInit_BOOK_SWITCH() {

@@ -435,10 +435,10 @@ void dMgTrmpln2Mario_c::StateWallBounce() {
             mVel.x = t;
 
             pos = mPos.x;
-            if (pos < -0x68000)
-                pos = -0x68000;
-            else if (pos > 0x68000)
-                pos = 0x68000;
+            if (pos < -FX32_CONST(104))
+                pos = -FX32_CONST(104);
+            else if (pos > FX32_CONST(104))
+                pos = FX32_CONST(104);
             mPos.x = pos;
 
             hi = sTrmp2RiseSpeedMax;
@@ -505,10 +505,10 @@ void dMgTrmpln2Mario_c::BounceOffLineB() {
     VEC_Add(&mVel, &bounce, &mVel);
 
     vx = mVel.x;
-    if (vx < -0x2800)
-        vx = -0x2800;
-    else if (vx > 0x2800)
-        vx = 0x2800;
+    if (vx < -FX32_CONST(2.5))
+        vx = -FX32_CONST(2.5);
+    else if (vx > FX32_CONST(2.5))
+        vx = FX32_CONST(2.5);
     mVel.x = vx;
 
     {
@@ -604,9 +604,9 @@ void dMgTrmpln2Mario_c::StateMissed() {
         int v = mVel.x;
         mVel.x = FX_MUL(v, 0xc00);
         int x = mPos.x;
-        if (x < -0x6c000)
+        if (x < -FX32_CONST(108))
             mPos.x = -FX32_CONST(108);
-        else if (x > 0x6c000)
+        else if (x > FX32_CONST(108))
             mPos.x = FX32_CONST(108);
     }
 }
@@ -666,10 +666,10 @@ void dMgTrmpln2Mario_c::StateFall() {
                 mVel.x = t;
 
                 pos = mPos.x;
-                if (pos < -0x68000)
-                    pos = -0x68000;
-                else if (pos > 0x68000)
-                    pos = 0x68000;
+                if (pos < -FX32_CONST(104))
+                    pos = -FX32_CONST(104);
+                else if (pos > FX32_CONST(104))
+                    pos = FX32_CONST(104);
                 mPos.x = pos;
             }
         }
@@ -818,7 +818,7 @@ void Trmp2Mario_EnterAll(void) {
     int i, n, off;
     n = sTrmp2MarioCount;
     sTrmp2GravityStep = 0x100;
-    sTrmp2FallSpeed = -0x4800;
+    sTrmp2FallSpeed = -FX32_CONST(4.5);
     sTrmpItemHitsOff = 1;
 
     i = 0;
@@ -1065,10 +1065,10 @@ void dMgTrmpln3DMario_c::StateGoal() {
     }
 
     if (mPos.x > 0) {
-        ApproachLinear(mVel.x, 0x4000, 0x800);
+        ApproachLinear(mVel.x, FX32_CONST(4), FX32_CONST(0.5));
         ApproachLinear2(mRotY, 0x4000, 0x1000);
     } else {
-        ApproachLinear(mVel.x, -0x4000, 0x800);
+        ApproachLinear(mVel.x, -FX32_CONST(4), FX32_CONST(0.5));
         ApproachLinear2(mRotY, -0x4000, 0x1000);
     }
 
@@ -1120,7 +1120,7 @@ void dMgTrmpln3DMario_c::EnterGoal() {
 }
 
 void dMgTrmpln3DMario_c::StateLand() {
-    ApproachLinear(mPos.y, sTrmpRowHeights[mHeightRow], 0x4000);
+    ApproachLinear(mPos.y, sTrmpRowHeights[mHeightRow], FX32_CONST(4));
     if (mPos.x > 0)
         ApproachLinear(mRotY, 0x4000, 0x1000);
     else
@@ -1897,7 +1897,7 @@ void Trmp3DMario_StartAll(void) {
     int off;
     i = 0;
     sTrmp3DGravityStep = 0x100;
-    sTrmp3DFallSpeed = -0x4800;
+    sTrmp3DFallSpeed = -FX32_CONST(4.5);
     if (sTrmp3DMarioCount <= 0)
         return;
     off = 0;

@@ -91,7 +91,7 @@ int daWater_Ring_c::StatePassed() {
     mOpacity -= 2;
     if (mOpacity < 2)
         mOpacity = 2;
-    ApproachLinear(mScale.x, 0x3000, 0x199);
+    ApproachLinear(mScale.x, FX32_CONST(3), 0x199);
     mScale.z = mScale.x;
     mScale.y = mScale.z;
     if (mStateTimer == 0 || mScale.x >= 0x2ffd)
@@ -133,7 +133,7 @@ int daWater_Ring_c::StateActive() {
         s16 phase = mWobblePhase;
         int wobble = FX_MUL(FX_SinIdx((u16)phase >> 4), 0x400);
         int target = wobble + mScaleBase;
-        ApproachLinear(mScaleBase, 0x2000, spd);
+        ApproachLinear(mScaleBase, FX32_CONST(2), spd);
         ApproachLinear(mScale.x, target, spd);
     }
     mSpinPhase += 0x800;

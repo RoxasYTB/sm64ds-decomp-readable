@@ -1067,7 +1067,7 @@ void RouletteBoard::StateSpin() {
         radius = 0x4200;
         mBallRadius = radius;
         mBallRadiusVel = 0;
-    } else if (radius < 0x2c00) {
+    } else if (radius < FX32_CONST(2.75)) {
         ApproachLinear(mSpinSpeed, 0xfffff667, 0x28);
         RouletteBoard_StartSlowdown(this);
     } else {
@@ -1128,8 +1128,8 @@ void RouletteBoard::StateSlow() {
     mBallRadiusVel += pull;
     mBallRadius += mBallRadiusVel;
 
-    if (mBallRadius > 0x2c00) {
-        mBallRadius = 0x2c00;
+    if (mBallRadius > FX32_CONST(2.75)) {
+        mBallRadius = FX32_CONST(2.75);
         mBallRadiusVel = 0;
     } else if (mBallRadius < 0x1600) {
         mBallRadius = 0x1600;
@@ -1151,7 +1151,7 @@ void RouletteBoard::StateSlow() {
     mStopTile = sRouletteStopTiles[idx];
 
     extra = 0;
-    if (mBallRadius < 0x2000) {
+    if (mBallRadius < FX32_CONST(2)) {
         if (diff < -0x400 && (diff - mAngleStep) >= -0x400) {
             mOrbitAngle = (stops.v[idx] - 0x400) - mSlowBias;
             mSpinSpeed = -FX_MUL(mSpinSpeed, 0xf00);
@@ -1171,7 +1171,7 @@ void RouletteBoard::StateSlow() {
             if (diff < 0)
                 diff = -diff;
             if (diff > 0x400) {
-                mBallRadius = 0x2000;
+                mBallRadius = FX32_CONST(2);
                 mBallRadiusVel = 0;
             }
         }

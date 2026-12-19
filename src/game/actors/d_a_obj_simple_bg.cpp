@@ -161,22 +161,22 @@ int daObjSimpleBg_c::InitResources() {
     u8 idx;
 
     switch (id) {
-    case 0x31:
+    case ACTOR_BK_TOWER:
         mVariant = 2;
         break;
-    case 0x3b:
+    case ACTOR_KI_HASIRA_DAI:
         mVariant = 1;
         break;
-    case 0x3d:
+    case ACTOR_KI_IWA:
         mVariant = 0;
         break;
-    case 0x12a:
+    case ACTOR_DOKAN:
         mVariant = 3;
         break;
-    case 0x154:
+    case ACTOR_MC_DODAI:
         mVariant = 4;
         break;
-    case 0x155:
+    case ACTOR_MC_HAZAD:
         mVariant = 5;
         break;
     }

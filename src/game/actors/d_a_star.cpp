@@ -32,6 +32,7 @@
  */
 
 #include "Particle__System.h"
+#include "GameMode.h"
 #include "ParticleIds.h"
 
 /* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
@@ -86,6 +87,30 @@ enum daStar_c_AssetId {
 #define SAVE_STEP_WAIT_COUNT_CLOSED 5
 #define SAVE_STEP_FINISH 6
 
+/* mCamSeq, StepCameraCutscene's step: the named ones act, every other step
+   counts up (APPEAR_WAIT and LAND_WAIT reach RESTORE after 62 and 30 frames). */
+#define STAR_CAM_SEQ_FLY_START 0
+#define STAR_CAM_SEQ_FLY 1
+#define STAR_CAM_SEQ_APPEAR_START 0x64
+#define STAR_CAM_SEQ_APPEAR 0x65
+#define STAR_CAM_SEQ_APPEAR_WAIT 0x1b6
+#define STAR_CAM_SEQ_LAND_WAIT 0x1d6
+#define STAR_CAM_SEQ_RESTORE 0x1f4
+#define STAR_CAM_SEQ_END 0x1f5
+#define STAR_CAM_SEQ_NONE 0xffff
+
+/* mMarkerType, SetStarMarker's type. */
+#define STAR_MARKER_AUTO 0       /* decided by mStarFlags */
+#define STAR_MARKER_SILVER 1
+#define STAR_MARKER_POWER 2
+#define STAR_MARKER_COLLECTED 3
+
+/* The star id in param1's low nibble. */
+#define STAR_PARAM_ID_MASK 0xf
+
+/* mSoundObj6State before SpawnSoundObj6 has spawned sound object 6. */
+#define SOUND_OBJ6_IDLE 0xff
+
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -133,7 +158,7 @@ extern unsigned char gGameMode;
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. These int-returning
    predicates are what make the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsSilverStar(dActor_c *actor) {
@@ -298,7 +323,7 @@ s32 daStar_c::InitResources()
     ret = 1;
     mStarFlags = 0;
     mSoundObjMode = 0;
-    mCamSeq = 0xffff;
+    mCamSeq = STAR_CAM_SEQ_NONE;
     mSavedAreaId = mAreaId;
     mMarkerSlot = -1;
     mScale.x = FX32_ONE;
@@ -312,7 +337,7 @@ s32 daStar_c::InitResources()
     mParticle[0] = mParticle[1];
     mAppearTimer = 0;
     mSeqTimer = 0;
-    mSoundObj6State = 0xff;
+    mSoundObj6State = SOUND_OBJ6_IDLE;
     mInitPos = mPos;
     mMusicTimer = 0;
     dExtFrameCtrl_c::LoadFile(gPowerStarGetAnimationFile);
@@ -346,16 +371,16 @@ s32 daStar_c::InitResources()
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
-        if (gCurrentStarId == (param1 & 0xf) || SublevelToLevel(gCurrentSublevel) > 0xe)
-            mMarkerType = 2;
+        if (gCurrentStarId == (param1 & STAR_PARAM_ID_MASK) || SublevelToLevel(gCurrentSublevel) > COURSE_RAINBOW_CRUISE)
+            mMarkerType = STAR_MARKER_POWER;
         else
-            mMarkerType = 0;
+            mMarkerType = STAR_MARKER_AUTO;
         if (mKind == KIND_6) {
             LoadSilverStarAndNumber();
             mFlags |= CUTSCENE_FLAG;
         }
     } else {
-        mMarkerType = 1;
+        mMarkerType = STAR_MARKER_SILVER;
     }
 
     mAnmModel1.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -369,9 +394,9 @@ s32 daStar_c::InitResources()
     mdCc_c.Init(this, v2, FX32_CONST(100), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, FX32_CONST(80), 0, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
-    mStarID = (u8)(param1 & 0xf);
+    mStarID = (u8)(param1 & STAR_PARAM_ID_MASK);
     if (mKind != KIND_7 && mKind != KIND_3)
-        mStarFlags |= 2;
+        mStarFlags |= FLAG_VISIBLE;
 
     kind = mKind;
     if (kind == KIND_0 || (u32)(kind - KIND_5) <= 2) {
@@ -417,10 +442,10 @@ s32 daStar_c::InitResources()
         mdCc_c.flags |= DCC_DISABLED;
     } else {
         mState = STATE_WAIT_MARKER;
-        mStarFlags |= 8;
+        mStarFlags |= FLAG_NO_PICKUP;
         mdCc_c.flags |= DCC_DISABLED;
-        if (mMarkerType != 1)
-            mMarkerType = 2;
+        if (mMarkerType != STAR_MARKER_SILVER)
+            mMarkerType = STAR_MARKER_POWER;
     }
 
     mHomeState = mState;
@@ -433,11 +458,11 @@ s32 daStar_c::InitResources()
 
     if (mStarID < 8 && mKind != KIND_5 && mKind != KIND_3 && !IsVsMode() &&
         IsStarCollectedInCurLevel(mStarID) != 0) {
-        if (SublevelToLevel(gCurrentSublevel) == 0x1d) {
+        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
             MarkForDestruction();
             return 0;
         }
-        mStarFlags |= 4;
+        mStarFlags |= FLAG_COLLECTED_MODEL;
     }
 
     if (mKind == KIND_0 || mKind == KIND_5 || mKind == KIND_7 || mKind == KIND_1)
@@ -462,7 +487,7 @@ s32 daStar_c::InitResources()
     if (sp != 0)
         ((daStarBase_c *)(sp))->LinkSilverStarAndStarMarker(this);
     if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && mStarID == 7) {
-        if (IsStarCollected(SublevelToLevel(8), 1) == 0 || gCurrentStarId == 1) {
+        if (IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0 || gCurrentStarId == 1) {
             MarkForDestruction();
             return ret;
         }
@@ -523,7 +548,7 @@ int daStarBase_c::InitResources()
         mGroundY = ground.clsnY;
 
     r3 = 0;
-    mStarID = (u8)(param1 & 0xf);
+    mStarID = (u8)(param1 & STAR_PARAM_ID_MASK);
     mState = 0;
 
     if (kind == 6) {
@@ -586,9 +611,9 @@ int daStarBase_c::InitResources()
     mLinkedStarDeathTableID = -1;
     mHitActor = 0;
 
-    if (gGameMode == 1)
+    if (gGameMode == GAME_MODE_VS)
         r3 = 1;
-    if (r3 == 0 && SublevelToLevel(gCurrentSublevel) == 0x1d &&
+    if (r3 == 0 && SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
         IsStarCollectedInCurLevel(mStarID) != 0) {
         MarkForDestruction();
         return 0;
@@ -952,7 +977,7 @@ void daStar_c::StateLand() {
     } else {
         if (mVertAccel == 0) {
             mState = STATE_IDLE;
-            mCamSeq = 0x1d6;
+            mCamSeq = STAR_CAM_SEQ_LAND_WAIT;
         } else {
             SpawnSoundObj6();
         }
@@ -1003,13 +1028,13 @@ void daStar_c::StateIdle() {
             if (mAppearTimer < (unsigned int)lim) {
                 mAppearTimer += 1;
                 if (mAppearTimer == lim) {
-                    if (mCamSeq == 0xffff)
-                        mCamSeq = 0x64;
+                    if (mCamSeq == STAR_CAM_SEQ_NONE)
+                        mCamSeq = STAR_CAM_SEQ_APPEAR_START;
                 }
             } else if (mScale.x != FX32_ONE) {
                 spd = mScale.x;
                 if (mAppearTimer >= lim + 0xa) {
-                    if (ApproachLinear(spd, 0x1000, step) != 0) {
+                    if (ApproachLinear(spd, FX32_ONE, step) != 0) {
                         AddStarMarker();
                         mdCc_c.flags &= ~DCC_DISABLED;
                     }
@@ -1062,7 +1087,7 @@ void daStar_c::StateIdle() {
                 if ((gNextActorUpdateMask & CUTSCENE_FLAG) == 0) {
                     mFlags |= CUTSCENE_FLAG;
                     gNextActorUpdateMask |= CUTSCENE_FLAG;
-                    mCamSeq = 0x64;
+                    mCamSeq = STAR_CAM_SEQ_APPEAR_START;
                 }
             }
         }
@@ -1268,7 +1293,7 @@ void daStar_c::StateCollectTalk() {
     } else {
         EmptyCollectTalkStep();
     }
-    r2v = gGameMode == 1;
+    r2v = gGameMode == GAME_MODE_VS;
     if (r2v != false || (b2 = (actorID == ACTOR_SILVER_STAR)) != 0) {
         u32 isSilver;
         u16 mode;
@@ -1368,7 +1393,7 @@ void daStar_c::StateSaveMessage() {
             if (t == 1) {
                 Message::DisplaySaving(0x295);
                 mTalkStep++;
-                mPlayer->mStateFlags |= 0x800;
+                mPlayer->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
             } else if (t == 2) {
                 mTalkStep += 2;
                 Message::EndTalk();
@@ -1394,7 +1419,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case SAVE_STEP_FINISH:
-        mPlayer->mStateFlags &= ~0x800;
+        mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
         mBits.visible = 0;
         FinishCollection();
         break;
@@ -1544,8 +1569,8 @@ void daStar_c::StateSpinAndEnd() {
  * talk. */
 int daStar_c::IsCollectTalkLevel() {
     int lv = SublevelToLevel(gCurrentSublevel);
-    if (lv == 0xf || lv == 0x10 || lv == 0x11 || lv == 0x12 ||
-        lv == 0x13 || lv == 0x14 || lv == 0x1d)
+    if (lv == COURSE_KOOPA1 || lv == COURSE_KOOPA2 || lv == COURSE_KOOPA3 || lv == COURSE_EX_MARIO ||
+        lv == COURSE_EX_LUIGI || lv == COURSE_EX_WARIO || lv == COURSE_CASTLE)
         return 1;
     return 0;
 }
@@ -1654,7 +1679,7 @@ void daStar_c::CheckPickup() {
     b = (daPly_c *)o;
 
     flags = mdCc_c.hitFlags;
-    if (flags & 0x400000) {
+    if (flags & DCC_PLAYER) {
         if (b->mIsNoControl != 0) return;
         if (Event::GetBit(0x1e) != 0)
             return;
@@ -1666,7 +1691,7 @@ void daStar_c::CheckPickup() {
             return;
         ((daStarBase_c *)o)->Collect();
     } else {
-        if (flags & 0x8000) {
+        if (flags & DCC_YOSHI_TONGUE) {
             if (b->mIsNoControl != 0) return;
             if (Event::GetBit(0x1e) != 0)
                 return;
@@ -1724,7 +1749,7 @@ int daStar_c::Collect(daPly_c *player) {
     {
         int t1;
         int t2;
-        if (r4 != 0 && !(t1 = (gGameMode == 1)) && !(t2 = (actorID == ACTOR_SILVER_STAR)) &&
+        if (r4 != 0 && !(t1 = (gGameMode == GAME_MODE_VS)) && !(t2 = (actorID == ACTOR_SILVER_STAR)) &&
             mHomeState != STATE_WAIT_MARKER) {
             if (mStarID == 0) {
                 sb = player->SetNoControlState(r4, 0x186, 0);
@@ -1810,7 +1835,7 @@ int daStar_c::Collect(daPly_c *player) {
 }
 
 s32 daStar_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 void daStar_c::OnTurnIntoEgg(daPly_c &player) {
@@ -1854,7 +1879,7 @@ void daStar_c::MaybeAddStarMarker() {
             return;
         }
     }
-    if (mMarkerType == 0) {
+    if (mMarkerType == STAR_MARKER_AUTO) {
         t = mKind;
         if ((t != 2) && (t != 4)) {
             return;
@@ -1876,18 +1901,18 @@ void daStar_c::AddStarMarker()
         if (STAR_MARKERS[i] != 0)
             continue;
 
-        if (mMarkerType == 0) {
+        if (mMarkerType == STAR_MARKER_AUTO) {
             if (mBits.collectedModel) {
                 SetStarMarker(i, this, 3);
             } else {
                 SetStarMarker(i, this, 2);
             }
         } else {
-            if (mMarkerType == 2) {
+            if (mMarkerType == STAR_MARKER_POWER) {
                 int f43c;
                 if (mBits.collectedModel ||
                     (((f43c = mKind) == 5 || f43c == 7) && IsStarCollectedInCurLevel(mStarID) != 0))
-                    mMarkerType = 3;
+                    mMarkerType = STAR_MARKER_COLLECTED;
             }
             SetStarMarker(i, this, mMarkerType);
         }
@@ -2010,12 +2035,12 @@ void daStar_c::OnBounceLand() {
         mSpeed.y = FX32_CONST(23);
     }
     r = mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType();
-    if (r == 1 || r == 9) {
+    if (r == SURFACE_TYPE_LAVA || r == SURFACE_TYPE_QUICKSAND_SINK) {
         w = mSafePos;
         AimArcTo(&w, 0xc8000);
         return;
     }
-    if (r == 4 || r == 5) {
+    if (r == SURFACE_TYPE_DEATH_PIT || r == SURFACE_TYPE_SAFE_PIT) {
         ReturnToHome();
         return;
     }
@@ -2361,7 +2386,7 @@ void daStar_c::StopCollectSoundObj() {
 /* -------------------------------------------------------------------------- */
 /* Spawns sound object 6 once; mSoundObj6State records that it exists. */
 void daStar_c::SpawnSoundObj6() {
-    if (mSoundObj6State != 0xff)
+    if (mSoundObj6State != SOUND_OBJ6_IDLE)
         return;
     if (SpawnSoundObj(6))
         mSoundObj6State = 0x78;
@@ -2371,7 +2396,7 @@ void daStar_c::SpawnSoundObj6() {
 /* -------------------------------------------------------------------------- */
 /* Re-arms SpawnSoundObj6 by setting mSoundObj6State back to 0xff. */
 int daStar_c::RearmSoundObj6() {
-    mSoundObj6State = 0xff;
+    mSoundObj6State = SOUND_OBJ6_IDLE;
     return 1;
 }
 
@@ -2420,7 +2445,7 @@ int daStar_c::PlaceCameraAtStarCamera(dCamera_c *cam) {
     for (;;) {
         a = dActor_c::FindWithActorID(ACTOR_CAMERA_MARKER, a);
         if (a == 0) break;
-        if (mStarID == (a->param1 & 0xf)) {
+        if (mStarID == (a->param1 & STAR_PARAM_ID_MASK)) {
             cam->SetLookAt(mPos);
             cam->SetPos(a->mPos);
             return 1;
@@ -2525,7 +2550,7 @@ void daStar_c::StepCameraCutscene() {
     if ((gNextActorUpdateMask & CUTSCENE_FLAG) == 0)
         return;
 
-    if (mCamSeq == 0xffff)
+    if (mCamSeq == STAR_CAM_SEQ_NONE)
         return;
 
     v.x = mPos.x;
@@ -2534,7 +2559,7 @@ void daStar_c::StepCameraCutscene() {
     v.z = mPos.z;
 
     switch (mCamSeq) {
-    case 0:
+    case STAR_CAM_SEQ_FLY_START:
     {
         Vector3 *s1 = &cam->lookAt;
         Vector3 *s2 = &cam->pos;
@@ -2551,12 +2576,12 @@ void daStar_c::StepCameraCutscene() {
             PlaceCameraOnRing(cam);
         mCamSeq += 1;
         break;
-    case 1:
+    case STAR_CAM_SEQ_FLY:
         if (mState != STATE_FLY_TO_MARKER)
             return;
         cam->SetLookAt(v);
         break;
-    case 0x64:
+    case STAR_CAM_SEQ_APPEAR_START:
     {
         Vector3 *s1 = &cam->lookAt;
         Vector3 *s2 = &cam->pos;
@@ -2572,21 +2597,21 @@ void daStar_c::StepCameraCutscene() {
             PlaceCameraOnRing(cam);
         mCamSeq += 1;
         break;
-    case 0x65:
+    case STAR_CAM_SEQ_APPEAR:
         cam->SetLookAt(v);
         if (mScale.x == FX32_ONE || mScale.x == 0)
-            mCamSeq = 0x1b6;
+            mCamSeq = STAR_CAM_SEQ_APPEAR_WAIT;
         break;
-    case 0x1f4:
+    case STAR_CAM_SEQ_RESTORE:
         cam->SetLookAt(mCamLookAt);
         cam->SetPos(mCamPos);
         mCamSeq += 1;
         break;
-    case 0x1f5:
-        cam->mFlags &= ~8;
+    case STAR_CAM_SEQ_END:
+        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         mFlags &= ~CUTSCENE_FLAG;
         gNextActorUpdateMask &= ~CUTSCENE_FLAG;
-        mCamSeq = 0xffff;
+        mCamSeq = STAR_CAM_SEQ_NONE;
         mAreaId = mSavedAreaId;
         break;
     default:
@@ -2667,7 +2692,7 @@ u8 daStar_c::PickTalkState() {
     if (r2 == 8)
         return 3;
 
-    a = gGameMode == 1;
+    a = gGameMode == GAME_MODE_VS;
     if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = mHomeState) == 9)
         return 2;
 
@@ -2773,7 +2798,7 @@ void daStar_c::SetSwitchState(int r1) {
             return;
         mFlags |= CUTSCENE_FLAG;
         gNextActorUpdateMask |= CUTSCENE_FLAG;
-        mCamSeq = 0x64;
+        mCamSeq = STAR_CAM_SEQ_APPEAR_START;
         return;
     }
     mBits.switchOn = 1;

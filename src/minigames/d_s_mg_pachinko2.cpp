@@ -600,7 +600,7 @@ void dScMgPachinko2_c::Cup_ShowAll() {
         mCups[i].animStep = 0;
         mCups[i].dir = 0;
         mCups[i].x = sPachinko2CupX[i] << 12;
-        mCups[i].y = 0x68000;
+        mCups[i].y = FX32_CONST(104);
     }
 }
 
@@ -664,9 +664,9 @@ void dScMgPachinko2_c::Popup_Spawn(int ballX, int ballY, int value) {
             mScorePops[i].active = 1;
             mScorePops[i].visible = 1;
             if (ballX >= 0x80000)
-                mScorePops[i].x = 0xa4000;
+                mScorePops[i].x = FX32_CONST(164);
             else
-                mScorePops[i].x = 0x5c000;
+                mScorePops[i].x = FX32_CONST(92);
             mScorePops[i].y = ballY + 0x48000;
             mScorePops[i].unusedWord = 0;
             mScorePops[i].vy = 0;
@@ -820,7 +820,7 @@ void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
     for (int i = 0; i < 48; i++) {
         if (mBalls[i].active != 0) {
             if (mBalls[i].state >= BALL_FLYING) {
-                if (mBalls[i].vy > 0x2000) {
+                if (mBalls[i].vy > FX32_CONST(2)) {
                     int dx = (mPaddles[idx].x - mBalls[i].x) >> 12;
                     int dy = (mPaddles[idx].y - mBalls[i].y) >> 12;
                     if (dx >= -0x30 && dx <= 0x30 && dy >= 0 && dy <= 8) {
@@ -837,14 +837,14 @@ void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
                                 mBalls[i].vx = mPaddles[idx].vx - 0x1800;
                             else
                                 mBalls[i].vx = mPaddles[idx].vx + 0x1800;
-                            mBalls[i].vy = -0x2000;
+                            mBalls[i].vy = -FX32_CONST(2);
                             Sound::PlayBank2_2D(NCS_SE_MGM_BALL_FLICK);
                         } else {
                             if (dx < 0)
                                 mBalls[i].vx = 0x1800;
                             else
                                 mBalls[i].vx = -0x1800;
-                            mBalls[i].vy = -0x2800;
+                            mBalls[i].vy = -FX32_CONST(2.5);
                             Sound::PlayBank2_2D(NCS_SE_MGM_BALL_FLICK);
                         }
                     }
@@ -953,7 +953,7 @@ void dScMgPachinko2_c::Paddle_StateGather(int i) {
                 return;
         }
 
-        mPaddles[i].x = 0x80000;
+        mPaddles[i].x = FX32_CONST(128);
         mPaddles[i].y = targetY << 12;
         mPaddles[i].state = PADDLE_DROP_BALLS;
         CupSlot_ResetAll();
@@ -1019,11 +1019,11 @@ void dScMgPachinko2_c::Paddle_StateFallToGround(int i) {
     int screenY;
     mPaddles[i].y += mPaddles[i].vy;
     screenY = mPaddles[i].y >> 12;
-    if (mPaddles[i].vy <= 0x4000)
+    if (mPaddles[i].vy <= FX32_CONST(4))
         mPaddles[i].vy += 0x200;
     if (screenY < 0xa0)
         return;
-    mPaddles[i].y = 0xa0000;
+    mPaddles[i].y = FX32_CONST(160);
     mPaddles[i].state = PADDLE_SWING;
     mPaddles[i].vy = 0;
     mPaddles[i].timer = 64;
@@ -1043,7 +1043,7 @@ void dScMgPachinko2_c::Paddle_StateKnockedDown(int i) {
     if (distanceBelowHome >= 0x40) {
         if (mPaddles[i].vy >= 0x1000)
             mPaddles[i].vy -= 0x100;
-    } else if (mPaddles[i].vy <= 0x4000) {
+    } else if (mPaddles[i].vy <= FX32_CONST(4)) {
         mPaddles[i].vy += 0x200;
     }
     if (distanceBelowHome < 0x60)
@@ -1069,7 +1069,7 @@ void dScMgPachinko2_c::Paddle_Hit(int i) {
     mPaddles[i].savedVy = mPaddles[i].vy;
     mPaddles[i].vx = 0;
     mPaddles[i].vx = 0; /* stored twice in the ROM too */
-    mPaddles[i].vy = 0x2000;
+    mPaddles[i].vy = FX32_CONST(2);
 
     if (mPaddles[i].flip != 0)
         mPaddles[i].state = PADDLE_FALL_TO_GROUND;
@@ -1222,7 +1222,7 @@ void dScMgPachinko2_c::Paddle_StateWeave(int i) {
             }
         }
         if (screenX >= 0xe0) {
-            mPaddles[i].x = 0xe0000;
+            mPaddles[i].x = FX32_CONST(224);
             mPaddles[i].vx = 0;
             mPaddles[i].vy = 0;
             mPaddles[i].dir ^= 1;
@@ -1245,7 +1245,7 @@ void dScMgPachinko2_c::Paddle_StateWeave(int i) {
             }
         }
         if (screenX <= 0x20) {
-            mPaddles[i].x = 0x20000;
+            mPaddles[i].x = FX32_CONST(32);
             mPaddles[i].vx = 0;
             mPaddles[i].vy = 0;
             mPaddles[i].dir ^= 1;
@@ -1292,7 +1292,7 @@ void dScMgPachinko2_c::Paddle_StateBoxLoop(int i) {
                 mPaddles[i].vy += 0x80;
         }
         if (pos >= -0x40) {
-            mPaddles[i].y = -0x40000;
+            mPaddles[i].y = -FX32_CONST(64);
             mPaddles[i].vy = 0;
             mPaddles[i].vx = 0;
             mPaddles[i].timer = 0;
@@ -1310,7 +1310,7 @@ void dScMgPachinko2_c::Paddle_StateBoxLoop(int i) {
                 mPaddles[i].vx += 0x80;
         }
         if (pos >= 0xe0) {
-            mPaddles[i].x = 0xe0000;
+            mPaddles[i].x = FX32_CONST(224);
             mPaddles[i].vy = 0;
             mPaddles[i].vx = 0;
             mPaddles[i].timer = 0;
@@ -1328,7 +1328,7 @@ void dScMgPachinko2_c::Paddle_StateBoxLoop(int i) {
                 mPaddles[i].vy -= 0x80;
         }
         if (pos <= -0xc0) {
-            mPaddles[i].y = -0xc0000;
+            mPaddles[i].y = -FX32_CONST(192);
             mPaddles[i].vx = 0;
             mPaddles[i].vy = 0;
             mPaddles[i].timer = 0;
@@ -1345,7 +1345,7 @@ void dScMgPachinko2_c::Paddle_StateBoxLoop(int i) {
                 mPaddles[i].vx -= 0x80;
         }
         if (pos <= 0x20) {
-            mPaddles[i].x = 0x20000;
+            mPaddles[i].x = FX32_CONST(32);
             mPaddles[i].vx = 0;
             mPaddles[i].vy = 0;
             mPaddles[i].timer = 0;
@@ -1374,7 +1374,7 @@ void dScMgPachinko2_c::Paddle_StateSweep(int i) {
                 mPaddles[i].vx += 0x80;
         }
         if (screenX >= 0xe0) {
-            mPaddles[i].x = 0xe0000;
+            mPaddles[i].x = FX32_CONST(224);
             mPaddles[i].vx = 0;
             mPaddles[i].dir ^= 1;
             mPaddles[i].timer = PACHINKO_RAND(8) * 3 + 64;
@@ -1390,7 +1390,7 @@ void dScMgPachinko2_c::Paddle_StateSweep(int i) {
                 mPaddles[i].vx -= 0x80;
         }
         if (screenX <= 0x20) {
-            mPaddles[i].x = 0x20000;
+            mPaddles[i].x = FX32_CONST(32);
             mPaddles[i].vx = 0;
             mPaddles[i].dir ^= 1;
             mPaddles[i].timer = PACHINKO_RAND(8) * 3 + 64;
@@ -1485,7 +1485,7 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
 
     if (bit != 0) {
         mPaddles[idx].visible = 1;
-        mPaddles[idx].x = -0x10000;
+        mPaddles[idx].x = -FX32_CONST(16);
         mPaddles[idx].vx = 0x200;
 
         if (mLaneConfig == 1) {
@@ -1499,7 +1499,7 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
         }
     } else {
         mPaddles[idx].visible = 1;
-        mPaddles[idx].x = 0x110000;
+        mPaddles[idx].x = FX32_CONST(272);
         mPaddles[idx].vx = -0x200;
 
         if (mLaneConfig == 1) {
@@ -1513,9 +1513,9 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
         }
     }
 
-    mPaddles[idx].y = -0xf8000;
+    mPaddles[idx].y = -FX32_CONST(248);
     mPaddles[idx].ballsHeld = 0;
-    mPaddles[idx].vy = 0x2000;
+    mPaddles[idx].vy = FX32_CONST(2);
 
     mPaddles[idx].sound =
         Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4, 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
@@ -1818,7 +1818,7 @@ void dScMgPachinko2_c::Ball_Bounce(int i) {
     mBalls[i].vx = 0;
     mBalls[i].timer = 0;
     mBalls[i].animStep = 0;
-    mBalls[i].y = 0xa8000;
+    mBalls[i].y = FX32_CONST(168);
     PlayBank2AtScreenX(NCS_SE_MGM_BALL_GRND, mBalls[i].x);
 }
 
@@ -1924,16 +1924,16 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
         sx = this->mBalls[i].x >> 12;
         sy = this->mBalls[i].y >> 12;
         if (sx >= 0xf8) {
-            this->mBalls[i].x = 0xf8000;
+            this->mBalls[i].x = FX32_CONST(248);
         }
         if (sx <= 8) {
-            this->mBalls[i].x = 0x8000;
+            this->mBalls[i].x = FX32_CONST(8);
         }
         if (sy >= 0xb8) {
-            this->mBalls[i].y = 0xb8000;
+            this->mBalls[i].y = FX32_CONST(184);
         }
         if (sy <= 8) {
-            this->mBalls[i].y = 0x8000;
+            this->mBalls[i].y = FX32_CONST(8);
         }
         {
             int nx =
@@ -1972,8 +1972,8 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
             this->mBalls[i].speed = cstd::sqrt(dist) << 8;
             this->mBalls[i].speed += this->mBalls[i].speed >> 3;
             this->mBalls[i].speed += 0x1800;
-            if (this->mBalls[i].speed >= 0x9400) {
-                this->mBalls[i].speed = 0x9400;
+            if (this->mBalls[i].speed >= FX32_CONST(9.25)) {
+                this->mBalls[i].speed = FX32_CONST(9.25);
             }
             this->mNextBallDelay = this->mBalls[i].speed >> 11;
             this->mNextBallDelay += this->mNextBallDelay >> 1;
@@ -1996,8 +1996,8 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
                 Sound::PlayBank2_2D(NCS_SE_MGM_PCH_BALL1);
             }
         } else {
-            this->mBalls[i].x = 0x80000;
-            this->mBalls[i].y = 0x28000;
+            this->mBalls[i].x = FX32_CONST(128);
+            this->mBalls[i].y = FX32_CONST(40);
             this->mBalls[i].state = 0;
         }
     }
@@ -2084,8 +2084,8 @@ void dScMgPachinko2_c::Ball_StateTumble(int i) {
     mBalls[i].gravity += 0x20;
     mBalls[i].vy += mBalls[i].gravity;
     mBalls[i].rotation += (u16)mBalls[i].spin;
-    if (mBalls[i].vy >= 0x8000)
-        mBalls[i].vy = 0x8000;
+    if (mBalls[i].vy >= FX32_CONST(8))
+        mBalls[i].vy = FX32_CONST(8);
     screenX = mBalls[i].x >> 12;
     screenY = mBalls[i].y >> 12;
     if (screenY <= -0x140)
@@ -2131,7 +2131,7 @@ void dScMgPachinko2_c::Ball_StateHop(int i) {
 
     screenY = mBalls[i].y >> 12;
     if (screenY >= 0xa8) {
-        mBalls[i].y = 0xa8000;
+        mBalls[i].y = FX32_CONST(168);
         mBalls[i].state = BALL_WALK_OFF;
     }
 }
@@ -2167,8 +2167,8 @@ void dScMgPachinko2_c::Ball_StateScored(int i) {
     mBalls[i].gravity += 0x10;
     mBalls[i].vy += mBalls[i].gravity;
 
-    if (mBalls[i].vy >= 0x8000)
-        mBalls[i].vy = 0x8000;
+    if (mBalls[i].vy >= FX32_CONST(8))
+        mBalls[i].vy = FX32_CONST(8);
 
     if (mBalls[i].timer != 0) {
         mBalls[i].timer--;
@@ -2198,8 +2198,8 @@ void dScMgPachinko2_c::UpdateNextBall() {
             mBalls[i].visible = 1;
             mBalls[i].state = BALL_WAIT_GRAB;
             mBalls[i].gravity = 0;
-            mBalls[i].x = 0x80000;
-            mBalls[i].y = 0x28000;
+            mBalls[i].x = FX32_CONST(128);
+            mBalls[i].y = FX32_CONST(40);
             mBalls[i].px = 0;
             mBalls[i].py = 0;
             mBalls[i].spawnClear = 0;

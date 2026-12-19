@@ -68,6 +68,25 @@ An address in a comment is counted the same way on both sides: 8 hex digits in
 main RAM or ITCM, with or without `0x`, not part of a name, and never
 `0x02000000` itself or a value after `&`, which are masks.
 
+A magic number is a numeric literal in a function body that the reader has to
+decode. Not counted, on both sides alike: 0, 1 and -1; a shift count
+(`x >> 12`); a power-of-two factor, divisor or modulus (`n * 4`, `i / 2`); a
+vector or matrix component index 0 to 3 (`v[2]`); and the number inside
+`FX32_CONST(...)`, the NitroSDK macro that writes a fixed-point tuning value in
+its unit (`FX32_CONST(2.5)` is 2.5 units, where upstream wrote the encoded
+`0x2800`). They are counted apart in `stats.json`
+(`trivial_literals_in_function_bodies`), so the definition can be checked.
+What is left is what still needs a name: states, flags, ids, sizes, durations,
+screen layout, and the long tail of one-off values.
+
+An address literal is a 7-8 digit hex number in the code that points into RAM,
+TCM, the shared area, I/O or VRAM. A named definition outside main RAM is not
+counted: a register or VRAM `#define` (`REG_GXSTAT`), and the flag bits and
+fixed-point distances that only look like I/O addresses (`DCC_TOUCH`,
+`0x04000000`) once they have a name. A named RAM address would still count,
+because RAM moves and only a link symbol follows it; there is none left. A
+negative literal is never an address.
+
 ![Names](docs/stats/names.png)
 
 ![Constants](docs/stats/constants.png)

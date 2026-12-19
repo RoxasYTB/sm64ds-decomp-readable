@@ -452,7 +452,7 @@ int daSpd_c::St_Spit_Main() {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
     mAngle.x = mAngle.x + 0x1000;
     if (mWithMeshClsn.JustHitGround()) {
-        if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == 4) {
+        if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == SURFACE_TYPE_DEATH_PIT) {
             KillWithCoins();
         } else {
             mSpeed.y = (mSpeed.y * -0x3c) / 0x64;
@@ -663,5 +663,5 @@ int daSpd_c::OnAimedAtWithEgg() {
  * the vtable is emitted with it and externalized (see the banner). */
 
 int daSpd_c::OnYoshiTryEat() {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }

@@ -114,7 +114,7 @@ daPropeller_Heyho_c *daPropeller_Heyho_c_classInit(void) {
 /* -------------------------------------------------------------------------- */
 /* Returns 5 to Yoshi's swallow attempt; what the value means is not recovered. */
 s32 daPropeller_Heyho_c::OnYoshiTryEat() {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -195,7 +195,7 @@ int daPropeller_Heyho_c::InitResources()
     mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, 0x7eff0);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
-    mCoinType = 1;
+    mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 1;
     mHomePosX = mPos.x;
     mHomePosY = mPos.y;
@@ -416,9 +416,9 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
     MTX_MultVec43(&in, &gScratchMtx, &out);
 
-    ApproachLinear(this->mSpeed.x, out.x, 0x1000);
-    ApproachLinear(this->mSpeed.y, out.y, 0x800);
-    ApproachLinear(this->mSpeed.z, out.z, 0x1000);
+    ApproachLinear(this->mSpeed.x, out.x, FX32_ONE);
+    ApproachLinear(this->mSpeed.y, out.y, FX32_CONST(0.5));
+    ApproachLinear(this->mSpeed.z, out.z, FX32_ONE);
 
     if (this->mStateTimer == 0) {
         FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);

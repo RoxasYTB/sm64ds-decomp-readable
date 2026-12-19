@@ -216,7 +216,7 @@ int daBombking_c::TickDefeated() {
         return 1;
     }
 
-    cam->mFlags &= ~8;
+    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     v.x = 0;
     v.y = 0;
     v.z = 0;
@@ -456,7 +456,7 @@ int daBombking_c::TickKnockback() {
                 mHorzSpeed = 0;
                 ShakeScreen(0x7d0000);
             }
-            if ((unsigned short)(mTalkingPlayer->mStateFlags & 0x800) != 0)
+            if ((unsigned short)(mTalkingPlayer->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE) != 0)
                 return 1;
 
             ApproachAngle(&mPrevAngle.y, HorzAngleToCPlayer(), 5, 0x1000, 0x200);
@@ -631,7 +631,7 @@ int daBombking_c::TickHomeTalk() {
         this->mPrevAngle.y = this->mAngle.y;
         return 1;
     }
-    cam->mFlags &= ~8;
+    cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     if ((&this->mBlendAnmModel)->Finished()) {
         KingBobOmb_SetState(&sBombkingChaseState);
     }
@@ -729,7 +729,7 @@ int daBombking_c::TickReturnHome() {
             Vector3 E = this->mPos;
             unsigned short m;
             E.y += FX32_CONST(200);
-            m = pl2->mStateFlags & 0x800;
+            m = pl2->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE;
             if (m == 0) {
                 if (pl2->ShowMessage(*this, 0x94, &E, 0, 0) != 0) {
                     gCamera->SetFlag_3();
@@ -819,7 +819,7 @@ int daBombking_c::TickThrown() {
                 KingBobOmb_SetState(&sDamagedState);
             } else {
                 daPly_c *other = this->mTalkingPlayer;
-                if (other != 0 && (unsigned short)(other->mStateFlags & 0x800) == 0 &&
+                if (other != 0 && (unsigned short)(other->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE) == 0 &&
                     other->StartTalk(*this, 1) != 0) {
                     short msg = 0;
                     Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
@@ -1040,7 +1040,7 @@ int daBombking_c::TickChase() {
         {
             s16 ang = this->mPrevAngle.y;
             this->mAngle.y = ang;
-            this->mFlags &= ~0x80;
+            this->mFlags &= ~ACTOR_FLAG_GRABBABLE;
         }
 
         id = this->mdCcAcPos_c2.otherOwner;
@@ -1052,7 +1052,7 @@ int daBombking_c::TickChase() {
                     daPly_c *player = static_cast<daPly_c *>(a);
                     if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > 0x2800) {
                         if ((this->mdCcAcPos_c2.hitFlags & DCC_GRAB) != 0) {
-                            this->mFlags |= 0x80;
+                            this->mFlags |= ACTOR_FLAG_GRABBABLE;
                             if (player->TryGrab(*this) != 0) {
                                 this->mHeldActor = player;
                                 this->mHorzSpeed = 0;
@@ -1283,7 +1283,7 @@ void daBombking_c::UpdateShadow() {
         if (rg.DetectClsn() != 0)
             h = rg.clsnY;
     }
-    int b = (this->mFlags & 0x4000) != 0;
+    int b = (this->mFlags & ACTOR_FLAG_CARRIED) != 0;
     if (b) {
         daPly_c *p = this->mHeldActor;
         if (p != 0)

@@ -493,7 +493,7 @@ int daObjPowerUpItem_c::InitResources()
 
 s32 daObjPowerUpItem_c::OnYoshiTryEat()
 {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjPowerUpItem_c through

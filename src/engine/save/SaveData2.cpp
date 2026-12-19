@@ -17,6 +17,7 @@
 #include "nitro/card/card_common.h"
 #include "nitro/os/spinLock.h"
 #include "nitro/mi/memory.h"
+#include "Link.h"
 
 extern "C" {
 int Link_GetMode(void);
@@ -47,7 +48,7 @@ u8 gSaveMagic[8];
 void InitSaveCard(int type, unsigned char *magic) {
     int i;
     unsigned char *d;
-    if (Link_GetMode() == 2)
+    if (Link_GetMode() == LINK_MODE_CHILD)
         return;
     CARD_Init();
     CARD_IdentifyBackup(type);
@@ -80,7 +81,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     u32 hdrOff2, dataOff2;
     int retry2;
 
-    if (Link_GetMode() == 2)
+    if (Link_GetMode() == LINK_MODE_CHILD)
         return 1;
 
     freeVal = CARD_GetBackupTotalSize() >> 1;
@@ -184,7 +185,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     const u8* pm;
 
     crc = 0;
-    if (Link_GetMode() == 2)
+    if (Link_GetMode() == LINK_MODE_CHILD)
         return 1;
     half = CARD_GetBackupTotalSize() >> 1;
     off = slot << 7;

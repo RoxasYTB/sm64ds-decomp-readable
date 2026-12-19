@@ -23,6 +23,7 @@
  */
 
 #include "common.h"
+#include "GameMode.h"
 #include "SpawnInfo.h"
 #include "daFeather_c.h"
 #include "daPly_c.h"
@@ -97,7 +98,7 @@ int daFeather_c::InitResources() {
 
     mAngle.x = 0x4000;
     mAngle.z = -0x4000;
-    b = (gGameMode == 1);
+    b = (gGameMode == GAME_MODE_VS);
     if (!b) {
         /* dCamera_c::mAngleY, the same halfword Behavior re-reads every frame. */
         mAngle.y = gCamera->mAngleY + 0x4000;
@@ -116,7 +117,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 int daFeather_c::Behavior() {
@@ -148,7 +149,7 @@ int daFeather_c::Behavior() {
         mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
     }
 
-    ApproachLinear(mDriftSpeed, 0x10000, 0x332);
+    ApproachLinear(mDriftSpeed, FX32_CONST(16), 0x332);
 
     mAngle.x = FX_SinIdx((u16)mSwayAngle >> 4) + 0x4000;
     mAngle.z = FX_CosIdx((u16)mSwayAngle >> 4) * 2 - 0x6000;
@@ -218,7 +219,7 @@ void daFeather_c::UpdateModelAndShadow() {
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
     mModel.mat4x3 = gScratchMtx;
 
-    b = (gGameMode == 1);
+    b = (gGameMode == GAME_MODE_VS);
     if (b) {
         Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
         mShadowMtx.t.x = mPos.x >> 3;
