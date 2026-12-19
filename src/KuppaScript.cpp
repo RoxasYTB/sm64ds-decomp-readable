@@ -88,6 +88,7 @@ void SetSoundMode(int mode);
 }
 int RunCameraCommand(dCamera_c *camera, u8 *command, int first, int last);
 #include "Message.h"
+#include "GameMode.h"
 void RestoreSoundPlayerLimits();
 void CollectStarInLevel(s8 levelID, s32 starID);
 void DisableSoundPlayersForCredits();
@@ -4466,7 +4467,7 @@ dFdColor_c gKuppaScriptFader;
  * sCutsceneEndingMarioFall, and End clears it once no
  * script is left to resume. */
 static inline int IsCastleFallCutsceneRunning() {
-    return gGameMode == 2;
+    return gGameMode == GAME_MODE_CASTLE_FALL;
 }
 
 /* Stylus down this frame with its edge bit set: the touch just began. */
@@ -4618,7 +4619,7 @@ void KuppaScript::End() {
     gRunningKuppaScript = 0;
     gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
     if (IsCastleFallCutsceneRunning() && gSavedKuppaScript == 0)
-        gGameMode = 0;
+        gGameMode = GAME_MODE_ADVENTURE;
 }
 
 void KuppaScript::Process() {
@@ -4776,7 +4777,7 @@ int KuppaScript::ContinueIfNecessary() {
     if (saved == 0)
         return 0;
     if (saved == sCutsceneEndingMarioFall) {
-        gGameMode = 2;
+        gGameMode = GAME_MODE_CASTLE_FALL;
         Sound::LoadInitialGroup(0x26);
         gSaveBlock.file.flags1 &= ~0x204;
         CollectStarInLevel(7, 1);

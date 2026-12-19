@@ -132,6 +132,17 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define LC_STEP_SAVE_INIT   4 /* "saving..." */
 #define LC_STEP_SAVING      5
 #define LC_STEP_CLOSE       6 /* back to play, or the fade to the main menu */
+/* LC_Update's waits: after the last coin, then before the buttons. */
+#define LC_COINS_DONE_WAIT_FRAMES 30
+#define LC_MENU_WAIT_FRAMES       60
+
+/* sVsExitScreenStep: the VS exit screen VE_Update runs. */
+#define VS_EXIT_STEP_MENU 0 /* retry / quit */
+#define VS_EXIT_STEP_FADE 1 /* starts the fade to the entry or the main menu */
+#define VS_EXIT_STEP_DONE 2
+
+/* PS_Init and the pause's close ignore the pause buttons this long. */
+#define PAUSE_INPUT_LOCKOUT_FRAMES 0xf
 
 /* gCameraPressState[player]: what the player's touch is holding. */
 #define CAMERA_TOUCH_NONE   0
@@ -807,7 +818,7 @@ void dScStage_c::VE_Update() {
     }
     s = sVsExitScreenStep;
     switch (s) {
-    case 0: {
+    case VS_EXIT_STEP_MENU: {
         int ok = 0;
         u8 idx2;
         u8 a;
@@ -829,7 +840,7 @@ void dScStage_c::VE_Update() {
             sSelectedMenuButton = 0;
             sMenuWaitTimer = gFrameStep << 3;
             dScStage_c::UpdateMenuButtons(0);
-            sVsExitScreenStep = 1;
+            sVsExitScreenStep = VS_EXIT_STEP_FADE;
             gVsExitingCourse = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
             if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
@@ -847,7 +858,7 @@ void dScStage_c::VE_Update() {
             sSelectedMenuButton = 1;
             dScStage_c::UpdateMenuButtons(0);
             sMenuWaitTimer = gFrameStep << 3;
-            sVsExitScreenStep = 1;
+            sVsExitScreenStep = VS_EXIT_STEP_FADE;
             gVsExitingCourse = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_QUIT);
             if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
@@ -855,13 +866,13 @@ void dScStage_c::VE_Update() {
             return;
         }
     }
-    case 1: {
+    case VS_EXIT_STEP_FADE: {
         if (sSelectedMenuButton == 0) {
             dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
         } else {
             dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         }
-        sVsExitScreenStep = 2;
+        sVsExitScreenStep = VS_EXIT_STEP_DONE;
         gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
         gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
         G2_BlendNone();
@@ -895,7 +906,7 @@ void dScStage_c::VE_Init() {
     gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
     gActorUpdateMask = gNextActorUpdateMask;
     gVsExitScreenActive = 1;
-    sVsExitScreenStep = 0;
+    sVsExitScreenStep = VS_EXIT_STEP_MENU;
     G2_SetBlendBrightness(a | 0x20, -7);
     G2S_SetBlendBrightness(b | 0x20, -7);
 }
@@ -1014,7 +1025,7 @@ void dScStage_c::LC_Update() {
             Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 1;
         }
-        sMenuWaitTimer = 30;
+        sMenuWaitTimer = LC_COINS_DONE_WAIT_FRAMES;
         return;
     case LC_STEP_COUNT_COINS: {
         int level = SublevelToLevel(gLastCourseSublevel);
@@ -1029,7 +1040,7 @@ void dScStage_c::LC_Update() {
                     Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
                     sStopMusicDuringFade = 1;
                 }
-                sMenuWaitTimer = 30;
+                sMenuWaitTimer = LC_COINS_DONE_WAIT_FRAMES;
                 if (level < COURSE_KOOPA1) {
                     u8 coins = sLevelClearCoinCount;
                     if (SaveData::GetCoinRecord(level) >= coins)
@@ -1055,7 +1066,7 @@ void dScStage_c::LC_Update() {
             Sound::PlaySub(NCS_BGM_HISCORE, 0x14, 0x7f, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 1;
         }
-        sMenuWaitTimer = 60;
+        sMenuWaitTimer = LC_MENU_WAIT_FRAMES;
         gNumCoins[0] = 0;
         gLevelClearStep = LC_STEP_MENU_INIT;
         return;
@@ -1653,7 +1664,7 @@ void dScStage_c::PS_Cleanup() {
         Sound::UnpauseMusic();
     else
         Sound::StopLoadedMusic_Layer1(60);
-    sPauseInputLockout = 0xf;
+    sPauseInputLockout = PAUSE_INPUT_LOCKOUT_FRAMES;
     G2_BlendNone();
     G2S_BlendNone();
     sStopMusicDuringFade = 0;
@@ -2899,7 +2910,7 @@ void dScStage_c::PS_Init() {
     sOkBackRowPressed = 0;
     sPressedPauseArrow = 0;
     sBacklightFlashTimer = 0;
-    sPauseInputLockout = 0xf;
+    sPauseInputLockout = PAUSE_INPUT_LOCKOUT_FRAMES;
     sOptionsRepaintTimer = 0;
     sMenuHighlightDelay = 0;
     sBackButtonSelected = 0;
@@ -4201,7 +4212,7 @@ int dScStage_c::Render() {
             if (gVsMsgBoxOpen == 0 && gGamePaused == GAME_PAUSE_NONE) {
                 RenderVsModeCountdown();
                 RenderVsModeNewStar();
-                if (gVsExitScreenActive != 0 && sVsExitScreenStep != 2)
+                if (gVsExitScreenActive != 0 && sVsExitScreenStep != VS_EXIT_STEP_DONE)
                     RenderBouncingArrows();
             }
             Session_DrawLinkIcon();
@@ -4282,7 +4293,7 @@ int dScStage_c::Behavior() {
             u8 c9c = gVsMsgBoxOpen;
             if (c9c != 0) {
                 Message::UpdateOpenMessageVS();
-                if (gVsMsgState >= 7u)
+                if (gVsMsgState >= (unsigned)MSG_STATE_WAIT_PAGE)
                     RunLinkErrorLoop();
                 return 1;
             }
@@ -4331,7 +4342,7 @@ int dScStage_c::Behavior() {
             if (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0) {
                 if (gSessionState == 0) {
                     if (gNextSublevel < 0 && gTransitionFader == 0) {
-                        if (gVsExitScreenActive == 0 && sVsExitScreenStep == 0)
+                        if (gVsExitScreenActive == 0 && sVsExitScreenStep == VS_EXIT_STEP_MENU)
                             VE_Init();
                         else
                             VE_Update();
@@ -5018,7 +5029,7 @@ int dScStage_c::InitResources() {
 
         u8 f2fc = gPrevReturnState;
         gVsExitScreenActive = 0;
-        sVsExitScreenStep = 0;
+        sVsExitScreenStep = VS_EXIT_STEP_MENU;
         gShowTouchScreenArrows = 0;
         sPauseInputLockout = 0;
         if (f2fc != 1) {
