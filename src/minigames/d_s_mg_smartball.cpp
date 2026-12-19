@@ -63,11 +63,7 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #define SMARTBALL_RESULT  1
 #define SMARTBALL_DONE    2
 
-/* Table sizes of the board objects (dScMgSmartball_c::mp*), and the arrays
- * the manager keeps beside them. */
-#define SMARTBALL_NUM_BALLS 13
 #define SMARTBALL_SWITCH_RELEASE_FRAMES 10 /* a pressed push switch stays down at least this long */
-#define SMARTBALL_NUM_SPARKS 64
 
 /* The scoring board is a 3x3 grid of cells 24 px apart; its eight lines are
  * the three columns, the three rows and the two diagonals, in this order. */
@@ -76,7 +72,39 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #define SMARTBALL_CELL_CENTER 4
 #define SMARTBALL_CELL_PITCH 24 /* px between two cells' centres */
 #define SMARTBALL_NUM_LINES 8
-#define SMARTBALL_NUM_KINOKOS 25
+#define SMARTBALL_MAP_TILES 768 /* the 32 x 24 tile maps mBg1Map and mBg2Map */
+#define SMARTBALL_MAP_WIDTH 32
+#define SMARTBALL_MAP_TOP 0xf0 /* px between y = 0 and the top row of mBg1Map, which lies above it */
+#define SMARTBALL_TILE_NUMBER_MASK 0x3ff
+#define SMARTBALL_TILE_VFLIP 0x800
+/* Tile numbers that mark where SpawnObjects puts an object. */
+#define SMARTBALL_MARK_KINOKO 0x2e8
+#define SMARTBALL_MARK_KINOKO_SHELL 0x328
+#define SMARTBALL_MARK_ANA 0x2cb
+#define SMARTBALL_MARK_DOKAN 0x3d2
+#define SMARTBALL_MARK_PAKKUN 0x292
+#define SMARTBALL_MARK_PROPELLER 0x84
+#define SMARTBALL_MARK_SLOT 0x57
+#define SMARTBALL_MARK_BOARD 0x4a /* nine marks, one per cell; the board sits on the middle one */
+#define SMARTBALL_MARK_PUSHSWITCH 0x50
+#define SMARTBALL_MARK_WING 0xab
+#define SMARTBALL_NUM_START_BALLS 9 /* in the variant, balls from this index on start out of play */
+#define SMARTBALL_ZONE_SETTLE_FRAMES 30 /* mZoneDwell: past this the ball counts as at rest (state3b) */
+#define SMARTBALL_ZONE_DWELL_MAX 300    /* and past this it expires */
+#define SMARTBALL_SPARKS_PER_BURST 24
+#define SMARTBALL_SPARK_LIFE 16         /* frames of one burst, four per sprite */
+#define SMARTBALL_SPARK_FRAMES_PER_SPRITE 4
+#define SMARTBALL_SPARK_SPEED 0x10      /* initial speed, fx32 per frame */
+#define SMARTBALL_SPARK_BASE_MAIN 8     /* first spark sprite of the main set; the alternate burst is 4 on */
+#define SMARTBALL_SPARK_BASE_ALT 4      /* same, in the alternate set */
+#define SMARTBALL_DUST_LIFE 15
+#define SMARTBALL_DUST_PER_SPAWN 4
+#define SMARTBALL_POPUP_FRAMES 60       /* a score popup shows this long */
+#define SMARTBALL_GATE_LAMP_FRAMES 20
+#define SMARTBALL_BANNER_X 128          /* centre of the screen, px */
+#define SMARTBALL_PERFECT_BANNER_Y -96
+#define SMARTBALL_RESULT_BANNER_Y -48
+#define SMARTBALL_TOP_SCREEN_Y_OFFSET 0x30 /* px the top screen is shifted for this minigame */
 #define SMARTBALL_NUM_PROBES 32 /* UpdatePhysics tests a ring of 32 points, DEG(360) / 32 apart */
 #define SMARTBALL_STUCK_FRAMES 120 /* IsFinished: a ball this long without moving is done */
 #define SMARTBALL_SWALLOW_FRAMES 128 /* ArmExpire when a hole swallows the ball */
@@ -3114,15 +3142,15 @@ void cMgSmartball_ball_c::Update() {
         return;
     r2 = 1;
     if (state3a == 1)
-        r2 = 3;
+        r2 = SMARTBALL_LAYER_BACK;
     if ((mpManager->param1 & SMARTBALL_VARIANT_MASK) == 0) {
         int x = mCurrent.x;
         int y = mCurrent.y;
-        Mg_RenderSpriteBoth(sSmartballBallSprites[0], (x + 0x800) >> 12, (y + 0x800) >> 12, -1, r2);
+        Mg_RenderSpriteBoth(sSmartballBallSprites[0], (x + FX32_CONST(0.5)) >> 12, (y + FX32_CONST(0.5)) >> 12, -1, r2);
     } else {
         int x = mCurrent.x;
         int y = mCurrent.y;
-        Mg_RenderSpriteBoth(sSmartballBallSpritesAlt[0], (x + 0x800) >> 12, (y + 0x800) >> 12, -1,
+        Mg_RenderSpriteBoth(sSmartballBallSpritesAlt[0], (x + FX32_CONST(0.5)) >> 12, (y + FX32_CONST(0.5)) >> 12, -1,
                             r2);
     }
 }
@@ -3173,9 +3201,9 @@ void cMgSmartball_ball_c::SaveSnapshot() {
     }
     if (mCurrent.x >= FX32_CONST(8) && mCurrent.x < FX32_CONST(216) && mCurrent.y >= FX32_CONST(116) &&
         mCurrent.y < FX32_CONST(124)) {
-        if (mZoneDwell < 0x1e) {
+        if (mZoneDwell < SMARTBALL_ZONE_SETTLE_FRAMES) {
             mZoneDwell += 1;
-        } else if (mZoneDwell < 0x12c) {
+        } else if (mZoneDwell < SMARTBALL_ZONE_DWELL_MAX) {
             state3b = 1;
             mZoneDwell += 1;
         } else {
@@ -3289,7 +3317,7 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         return;
     if (mag < dist)
         return;
-    if (mag < 0x800)
+    if (mag < FX32_CONST(0.5))
         return;
     if (mVel.Normalize() == 0)
         return;
@@ -3305,13 +3333,13 @@ void cMgSmartball_ball_c::RestoreInitial() {
     mLastPos.y = mCurrent.y;
     mVel.x = 0;
     mVel.y = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < SMARTBALL_NUM_PROBES; i++) {
         hit[i] = 0;
         hitA[i] = 0;
         hitC[i] = 0;
         hitB[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < SMARTBALL_NUM_KINOKOS; i++) {
         nearby[i] = 0;
     }
     anyHit = 0;
@@ -3331,7 +3359,7 @@ void cMgSmartball_ball_c::RestoreInitial() {
     mStuckFrames = 0;
     mPipeUsed = 0;
     mInPlay = 1;
-    if ((mpManager->param1 & SMARTBALL_VARIANT_MASK) && mIndex >= 9)
+    if ((mpManager->param1 & SMARTBALL_VARIANT_MASK) && mIndex >= SMARTBALL_NUM_START_BALLS)
         mInPlay = 0;
     else
         mInPlay = 1;
@@ -3437,7 +3465,7 @@ int dScMgSmartball_c::OnGraphCallback3() {
 
 int dScMgSmartball_c::SparksActive() {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         if (mSparks[i].mActive == 1)
             return 1;
     }
@@ -3445,51 +3473,51 @@ int dScMgSmartball_c::SparksActive() {
 }
 
 /* Seeds 0x18 sparks around a point, reusing free slots before random ones. */
-#define SPARK_RAND (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff)
+#define SPARK_RAND (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & RAND_15_MASK)
 void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
     int count = 0;
     int i;
     u32 r;
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         if (mSparks[i].mActive == 1)
             continue;
         mSparks[i].mOrigin[0] = pair->x;
         mSparks[i].mOrigin[1] = pair->y;
         r = RandomIntInternal(&gMinigameRng.value);
         mSparks[i].mPos[0] = 0;
-        mSparks[i].mPos[1] = (((r >> 16) & 0x7fff) * 0x10000) >> 15;
+        mSparks[i].mPos[1] = (((r >> 16) & RAND_15_MASK) * FX32_CONST(16)) >> 15;
         ((Vector2 *)mSparks[i].mPos)->Rotate((u16)(SPARK_RAND * 2));
         mSparks[i].mPos[1] *= 2;
         mSparks[i].mPos[0] += mSparks[i].mOrigin[0];
         mSparks[i].mPos[1] += mSparks[i].mOrigin[1];
         mSparks[i].mVel[0] = 0;
-        mSparks[i].mVel[1] = 0x10;
+        mSparks[i].mVel[1] = SMARTBALL_SPARK_SPEED;
         mSparks[i].mActive = 1;
-        mSparks[i].mFrame = (SPARK_RAND * 0x10) >> 15;
-        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5;
+        mSparks[i].mFrame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
+        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5; // 5 to 7 bursts
         count++;
         mSparks[i].mAlt = a3;
-        if (count >= 0x18)
+        if (count >= SMARTBALL_SPARKS_PER_BURST)
             return;
     }
 
-    while (count < 24) {
-        i = SPARK_RAND * 0x40 >> 15;
+    while (count < SMARTBALL_SPARKS_PER_BURST) {
+        i = SPARK_RAND * SMARTBALL_NUM_SPARKS >> 15;
         mSparks[i].mOrigin[0] = pair->x;
         mSparks[i].mOrigin[1] = pair->y;
         r = RandomIntInternal(&gMinigameRng.value);
         mSparks[i].mPos[0] = 0;
-        mSparks[i].mPos[1] = (((r >> 16) & 0x7fff) * 0xc000) >> 15;
+        mSparks[i].mPos[1] = (((r >> 16) & RAND_15_MASK) * FX32_CONST(12)) >> 15;
         ((Vector2 *)mSparks[i].mPos)->Rotate((u16)(SPARK_RAND * 2));
         mSparks[i].mPos[1] *= 2;
         mSparks[i].mPos[0] += mSparks[i].mOrigin[0];
         mSparks[i].mPos[1] += mSparks[i].mOrigin[1];
         mSparks[i].mVel[0] = 0;
-        mSparks[i].mVel[1] = 0x10;
+        mSparks[i].mVel[1] = SMARTBALL_SPARK_SPEED;
         mSparks[i].mActive = 1;
-        mSparks[i].mFrame = (SPARK_RAND * 0x10) >> 15;
-        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5;
+        mSparks[i].mFrame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
+        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5; // 5 to 7 bursts
         count++;
         mSparks[i].mAlt = a3;
     }
@@ -3497,18 +3525,18 @@ void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
 
 void dScMgSmartball_c::RenderSparks() {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         if (mSparks[i].mActive != 0) {
-            if ((param1 & 0xff) == 0) {
-                int idx = mSparks[i].mFrame / 4 + 8;
+            if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+                int idx = mSparks[i].mFrame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_MAIN;
                 if (mSparks[i].mAlt != 0)
-                    idx += 4;
+                    idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE; // the alternate burst: the next four sprites
                 Mg_RenderSpriteBoth(sSmartballSparkSprites[idx], mSparks[i].mPos[0] >> 12,
                                     mSparks[i].mPos[1] >> 12, -1, 0);
             } else {
-                int idx = mSparks[i].mFrame / 4 + 4;
+                int idx = mSparks[i].mFrame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_ALT;
                 if (mSparks[i].mAlt != 0)
-                    idx += 4;
+                    idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE; // the alternate burst: the next four sprites
                 Mg_RenderSpriteBoth(sSmartballSparkSpritesAlt[idx], mSparks[i].mPos[0] >> 12,
                                     mSparks[i].mPos[1] >> 12, -1, 0);
             }
@@ -3521,16 +3549,16 @@ void dScMgSmartball_c::UpdateSparks() {
     u32 r;
     int len;
 
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         if (mSparks[i].mActive) {
             mSparks[i].mPos[0] += mSparks[i].mVel[0];
             mSparks[i].mPos[1] += mSparks[i].mVel[1];
             len = ((const Vector2 *)mSparks[i].mVel)->Len();
-            len = len * 7 / 8;
+            len = len * 7 / 8; // 7/8 of the speed each frame
             if (((Vector2 *)mSparks[i].mVel)->Normalize())
                 ((Vector2 *)mSparks[i].mVel)->Scale(len);
             mSparks[i].mFrame++;
-            if (mSparks[i].mFrame >= 0x10) {
+            if (mSparks[i].mFrame >= SMARTBALL_SPARK_LIFE) {
                 mSparks[i].mFrame = 0;
                 mSparks[i].mBursts--;
                 if (mSparks[i].mBursts <= 0) {
@@ -3538,13 +3566,13 @@ void dScMgSmartball_c::UpdateSparks() {
                 } else {
                     r = RandomIntInternal(&gMinigameRng.value);
                     mSparks[i].mPos[0] = 0;
-                    mSparks[i].mPos[1] = (((r >> 16) & 0x7fff) * 0x10000) >> 15;
+                    mSparks[i].mPos[1] = (((r >> 16) & RAND_15_MASK) * FX32_CONST(16)) >> 15;
                     ((Vector2 *)mSparks[i].mPos)->Rotate((u16)(SPARK_RAND * 2));
                     mSparks[i].mPos[1] *= 2;
                     mSparks[i].mPos[0] += mSparks[i].mOrigin[0];
                     mSparks[i].mPos[1] += mSparks[i].mOrigin[1];
                     mSparks[i].mVel[0] = 0;
-                    mSparks[i].mVel[1] = 0x10;
+                    mSparks[i].mVel[1] = SMARTBALL_SPARK_SPEED;
                 }
             }
         }
@@ -3553,7 +3581,7 @@ void dScMgSmartball_c::UpdateSparks() {
 
 void dScMgSmartball_c::ResetSparks() {
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         mSparks[i].mActive = 0;
         mSparks[i].mBursts = 0;
         mSparks[i].mFrame = 0;
@@ -3565,7 +3593,7 @@ void dScMgSmartball_c::EndRound() {
     mDrainTimer = 0;
     mDraining = 1;
     mRoundEnded = 1;
-    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, MG_BANNER_STYLE_AUTO);
+    Mg_ShowBanner(MG_BANNER_PERFECT, SMARTBALL_BANNER_X, SMARTBALL_PERFECT_BANNER_Y, -1, -1, MG_BANNER_STYLE_AUTO);
     Mg_PlayJingle((void *)NCS_BGM_PERFECT);
     for (i = 0; i < mBallCount; i++) {
         if (((i >= SMARTBALL_NUM_BALLS) ? 0 : mpBalls[i])->mIsActive)
@@ -3574,7 +3602,7 @@ void dScMgSmartball_c::EndRound() {
 }
 
 static inline cMgSmartball_ball_c *get(dScMgSmartball_c *self, int i) {
-    return i >= 13 ? 0 : self->mpBalls[i];
+    return i >= SMARTBALL_NUM_BALLS ? 0 : self->mpBalls[i];
 }
 void dScMgSmartball_c::ServeNextBall() {
     int t[3];
@@ -3629,19 +3657,19 @@ void dScMgSmartball_c::CountCell() {
 
 unsigned short dScMgSmartball_c::GetTile(int *pos) {
     int a = pos[1];
-    if (a >= 0 && a < 0xc0000) {
+    if (a >= 0 && a < FX32_CONST(192)) {
         int b = pos[0];
-        int ai = (a >> 12) / 8;
-        int bi = (b >> 12) / 8;
-        unsigned short h = mBg2Map[ai * 32 + bi];
-        return (unsigned short)(h & 0x3ff);
+        int ai = (a >> 12) / SMARTBALL_TILE_PX;
+        int bi = (b >> 12) / SMARTBALL_TILE_PX;
+        unsigned short h = mBg2Map[ai * SMARTBALL_MAP_WIDTH + bi];
+        return (unsigned short)(h & SMARTBALL_TILE_NUMBER_MASK);
     }
-    if (a < -0x30000 && a >= -0xf0000) {
+    if (a < -FX32_CONST(48) && a >= -FX32_CONST(SMARTBALL_MAP_TOP)) {
         int b = pos[0];
-        int ai = ((a >> 12) + 0xf0) / 8;
-        int bi = (b >> 12) / 8;
-        unsigned short h = mBg1Map[ai * 32 + bi];
-        return (unsigned short)(h & 0x3ff);
+        int ai = ((a >> 12) + SMARTBALL_MAP_TOP) / SMARTBALL_TILE_PX;
+        int bi = (b >> 12) / SMARTBALL_TILE_PX;
+        unsigned short h = mBg1Map[ai * SMARTBALL_MAP_WIDTH + bi];
+        return (unsigned short)(h & SMARTBALL_TILE_NUMBER_MASK);
     }
     return 0;
 }
@@ -3650,18 +3678,18 @@ unsigned short dScMgSmartball_c::GetTile(int *pos) {
  * retires it once mDustAge reaches 0xf. */
 void dScMgSmartball_c::UpdateDust() {
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < SMARTBALL_NUM_DUST; i++) {
         if (mDustActive[i] != 0) {
             mDustPos[i].x += mDustVel[i].x;
             mDustPos[i].y += mDustVel[i].y;
             Vector2 &vel = mDustVel[i];
             int speed = vel.Len();
-            speed = speed * 6 / 8;
+            speed = speed * 6 / 8; // 3/4 of the speed each frame
             if (vel.Normalize()) {
                 vel.Scale(speed);
             }
             mDustAge[i]++;
-            if (mDustAge[i] >= 0xf) {
+            if (mDustAge[i] >= SMARTBALL_DUST_LIFE) {
                 mDustActive[i] = 0;
                 mDustAge[i] = 0;
             }
@@ -3676,31 +3704,31 @@ void dScMgSmartball_c::SpawnDust(int *origin) {
     int i;
     int j;
 
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 16; j++) {
+    for (i = 0; i < SMARTBALL_DUST_PER_SPAWN; i++) {
+        for (j = 0; j < SMARTBALL_NUM_DUST; j++) {
             if (mDustActive[j] == 1) {
                 continue;
             }
             {
                 u32 rnd1 = RandomIntInternal(&gMinigameRng.value);
                 u32 rnd2 = RandomIntInternal(&gMinigameRng.value);
-                int angB = (((rnd2 >> 16) & 0x7fff) * 0x8000) >> 16;
-                int angA = (((rnd1 >> 16) & 0x7fff) * 0x20000) >> 16;
+                int angB = (((rnd2 >> 16) & RAND_15_MASK) * DEG(180)) >> 16; // 0 to 90 degrees
+                int angA = (((rnd1 >> 16) & RAND_15_MASK) * DEG(720)) >> 16; // 0 to 360 degrees
                 s16 sinB = FX_SinCosTable_[(angB >> 4) * 2 + 1];
                 s16 sinA = FX_SinCosTable_[(angA >> 4) * 2 + 1];
                 s16 cosA;
                 s64 sa;
                 Vector2 v;
                 sa = (s64)sinA;
-                v.x = FX_MUL(sinB, FX_MUL(sinA, 0x8000));
+                v.x = FX_MUL(sinB, FX_MUL(sinA, FX32_CONST(8)));
                 mDustPos[j].x = v.x;
                 cosA = FX_SinCosTable_[(angA >> 4) * 2];
-                v.y = FX_MUL(sinB, FX_MUL(cosA, 0x8000));
+                v.y = FX_MUL(sinB, FX_MUL(cosA, FX32_CONST(8)));
                 mDustPos[j].y = v.y;
                 mDustPos[j].x += origin[0];
                 mDustPos[j].y += origin[1];
-                mDustVel[j].x = FX_MUL(sinB, FX_MUL(sa, 0x4000));
-                mDustVel[j].y = FX_MUL(sinB, FX_MUL(cosA, 0x4000));
+                mDustVel[j].x = FX_MUL(sinB, FX_MUL(sa, FX32_CONST(4)));
+                mDustVel[j].y = FX_MUL(sinB, FX_MUL(cosA, FX32_CONST(4)));
                 mDustAge[j] = 0;
                 mDustActive[j] = 1;
             }
@@ -3725,7 +3753,7 @@ void dScMgSmartball_c::UpdateScores() {
        0x128 with it, 0x12c without. */
     char *o = (char *)this;
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < SMARTBALL_NUM_POPUPS; i++) {
         int *score = ((dScMgSmartball_c *)(o + i * 4))->mPopupScore;
         int *delay = ((dScMgSmartball_c *)(o + i * 4))->mPopupDelay;
         dScMgSmartball_c *popup = (dScMgSmartball_c *)(o + i * 8);
@@ -3745,11 +3773,11 @@ void dScMgSmartball_c::UpdateScores() {
                 }
             }
             *age += 1;
-            if ((param1 & 0xff) == 0)
-                *posY -= 0x1000;
+            if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
+                *posY -= FX32_ONE;
             else
-                *posY -= 0x800;
-            if (*age > 0x3c) {
+                *posY -= FX32_CONST(0.5);
+            if (*age > SMARTBALL_POPUP_FRAMES) {
                 *score = 0;
                 *age = 0;
             }
@@ -3761,15 +3789,15 @@ void dScMgSmartball_c::UpdateScores() {
 
 void dScMgSmartball_c::EmitScore(Vector2 *src, int v2, int v3, int v5) {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < SMARTBALL_NUM_POPUPS; i++) {
         if (mPopupScore[i] > 0)
             continue;
         if (v3 > 0) {
             mPopupDelay[i] = v3;
         } else {
             Mg_SubmitScore(v2 + Mg_GetSubmittedScore());
-            if ((unsigned int)Mg_GetSubmittedScore() > 0xf423f) {
-                Mg_SubmitScore(0xf423f);
+            if ((unsigned int)Mg_GetSubmittedScore() > SMARTBALL_SCORE_MAX) {
+                Mg_SubmitScore(SMARTBALL_SCORE_MAX);
             }
         }
         mPopupScore[i] = v2;
@@ -3780,8 +3808,8 @@ void dScMgSmartball_c::EmitScore(Vector2 *src, int v2, int v3, int v5) {
         return;
     }
     Mg_SubmitScore(v2 * v5 + Mg_GetSubmittedScore());
-    if ((unsigned int)Mg_GetSubmittedScore() > 0xf423f) {
-        Mg_SubmitScore(0xf423f);
+    if ((unsigned int)Mg_GetSubmittedScore() > SMARTBALL_SCORE_MAX) {
+        Mg_SubmitScore(SMARTBALL_SCORE_MAX);
     }
 }
 
@@ -3801,7 +3829,7 @@ void dScMgSmartball_c::KickGate(int idx) {
             } while (i < mPropellerCount);
         }
     }
-    mGateLampTimer[idx] = 20;
+    mGateLampTimer[idx] = SMARTBALL_GATE_LAMP_FRAMES;
 }
 
 int dScMgSmartball_c::IsTableAtRest() {
@@ -3876,12 +3904,12 @@ void dScMgSmartball_c::ResolveBallPair(int firstIndex, int secondIndex, u8 *firs
     }
     if (((cMgSmartball_ball_c *)firstObject)->mCollisionCooldown > 0 ||
         ((cMgSmartball_ball_c *)secondObject)->mCollisionCooldown > 0) {
-        ((cMgSmartball_ball_c *)firstObject)->mCollisionCooldown = 3;
-        ((cMgSmartball_ball_c *)secondObject)->mCollisionCooldown = 3;
+        ((cMgSmartball_ball_c *)firstObject)->mCollisionCooldown = SMARTBALL_PAIR_COOLDOWN;
+        ((cMgSmartball_ball_c *)secondObject)->mCollisionCooldown = SMARTBALL_PAIR_COOLDOWN;
         return;
     }
-    ((cMgSmartball_ball_c *)firstObject)->mCollisionCooldown = 3;
-    ((cMgSmartball_ball_c *)secondObject)->mCollisionCooldown = 3;
+    ((cMgSmartball_ball_c *)firstObject)->mCollisionCooldown = SMARTBALL_PAIR_COOLDOWN;
+    ((cMgSmartball_ball_c *)secondObject)->mCollisionCooldown = SMARTBALL_PAIR_COOLDOWN;
     CopyObjectPos(&firstPos.x, firstObject);
     CopyObjectPos(&secondPos.x, secondObject);
     positionDelta.SetDiff(&firstPos, &secondPos);
@@ -3923,8 +3951,8 @@ void dScMgSmartball_c::CollideBalls() {
     int firstIndex, secondIndex;
     for (firstIndex = 0; firstIndex < ballCount; firstIndex++) {
         for (secondIndex = 0; secondIndex < ballCount; secondIndex++) {
-            cMgSmartball_ball_c *firstBall = (firstIndex >= 13) ? 0 : mpBalls[firstIndex];
-            cMgSmartball_ball_c *secondBall = (secondIndex >= 13) ? 0 : mpBalls[secondIndex];
+            cMgSmartball_ball_c *firstBall = (firstIndex >= SMARTBALL_NUM_BALLS) ? 0 : mpBalls[firstIndex];
+            cMgSmartball_ball_c *secondBall = (secondIndex >= SMARTBALL_NUM_BALLS) ? 0 : mpBalls[secondIndex];
             ResolveBallPair(firstIndex, secondIndex, (u8 *)firstBall, (u8 *)secondBall);
             ballCount = mBallCount;
         }
@@ -3936,43 +3964,43 @@ void dScMgSmartball_c::CollideBalls() {
 void dScMgSmartball_c::SpawnObjects() {
     Mg_SubmitScore(0);
 
-    for (int i = 0; i < 13; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_BALLS; i++) {
         if (mpBalls[i] != 0) {
             delete mpBalls[i];
             mpBalls[i] = 0;
         }
     }
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_ANAS; i++) {
         if (mpAnas[i] != 0) {
             delete mpAnas[i];
             mpAnas[i] = 0;
         }
     }
-    for (int i = 0; i < 25; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_KINOKOS; i++) {
         if (mpKinokos[i] != 0) {
             delete mpKinokos[i];
             mpKinokos[i] = 0;
         }
     }
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_PROPELLERS; i++) {
         if (mpPropellers[i] != 0) {
             delete mpPropellers[i];
             mpPropellers[i] = 0;
         }
     }
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_DOKANS; i++) {
         if (mpDokans[i] != 0) {
             delete mpDokans[i];
             mpDokans[i] = 0;
         }
     }
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_PAKKUNS; i++) {
         if (mpPakkuns[i] != 0) {
             delete mpPakkuns[i];
             mpPakkuns[i] = 0;
         }
     }
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_PUSHSWITCHES; i++) {
         if (mpPushSwitches[i] != 0) {
             delete mpPushSwitches[i];
             mpPushSwitches[i] = 0;
@@ -3992,7 +4020,7 @@ void dScMgSmartball_c::SpawnObjects() {
         mpWing = 0;
     }
 
-    Mg_SetTopScreenYOffset(0x30);
+    Mg_SetTopScreenYOffset(SMARTBALL_TOP_SCREEN_Y_OFFSET);
 
     if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtSpanish, mLevel & 1);
@@ -4002,7 +4030,7 @@ void dScMgSmartball_c::SpawnObjects() {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtGerman, mLevel & 1);
     } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtFrench, mLevel & 1);
-    } else if ((param1 & 0xff) == 0) {
+    } else if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtE, mLevel & 1);
     } else {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmt, mLevel & 1);
@@ -4025,7 +4053,7 @@ void dScMgSmartball_c::SpawnObjects() {
         DecompressLZ16(d, mBg2Map);
         Ov004_Deallocate(d);
     }
-    if ((param1 & 0xff) == 0) {
+    if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
         void *d = Ov004_LoadFileByPath(sSmartballLay0Bg1FrameNscPath);
         DecompressLZ16(d, G2_GetBG2ScrPtr());
         Ov004_Deallocate(d);
@@ -4061,27 +4089,27 @@ void dScMgSmartball_c::SpawnObjects() {
     mPropellerCount = 0;
     mPushSwitchCount = 0;
 
-    Vector2 pos[25];
+    Vector2 pos[SMARTBALL_NUM_KINOKOS];
 
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mKinokoCount;
-        if (k >= 25)
+        if (k >= SMARTBALL_NUM_KINOKOS)
             break;
-        if ((mBg1Map[i] & 0x3ff) == 0x2e8) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg1Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_KINOKO) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = (i / 0x20) * 8 - 0xf0;
             Vector2 &pp = pos[k];
             pp.x = x;
-            pp.y = y << 0xc;
+            pp.y = y << 12;
             mKinokoCount++;
         }
     }
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mKinokoCount;
-        if (k >= 25)
+        if (k >= SMARTBALL_NUM_KINOKOS)
             break;
-        if ((mBg2Map[i] & 0x3ff) == 0x2e8) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg2Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_KINOKO) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = i / 0x20;
             Vector2 &pp = pos[k];
             pp.x = x;
@@ -4097,25 +4125,25 @@ void dScMgSmartball_c::SpawnObjects() {
             if (mpKinokos[j] != 0)
                 mpKinokos[j]->mVariant = 0;
         }
-        for (int i = 0; i < 768; i++) {
+        for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
             int k = mKinokoCount;
-            if (k >= 25)
+            if (k >= SMARTBALL_NUM_KINOKOS)
                 break;
-            if ((mBg1Map[i] & 0x3ff) == 0x328) {
-                int x = (i % 0x20) << 0xf;
+            if ((mBg1Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_KINOKO_SHELL) {
+                int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
                 int y = (i / 0x20) * 8 - 0xf0;
                 Vector2 &pp = pos[k];
                 pp.x = x;
-                pp.y = y << 0xc;
+                pp.y = y << 12;
                 mKinokoCount++;
             }
         }
-        for (int i = 0; i < 768; i++) {
+        for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
             int k = mKinokoCount;
-            if (k >= 25)
+            if (k >= SMARTBALL_NUM_KINOKOS)
                 break;
-            if ((mBg2Map[i] & 0x3ff) == 0x328) {
-                int x = (i % 0x20) << 0xf;
+            if ((mBg2Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_KINOKO_SHELL) {
+                int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
                 int y = i / 0x20;
                 Vector2 &pp = pos[k];
                 pp.x = x;
@@ -4130,25 +4158,25 @@ void dScMgSmartball_c::SpawnObjects() {
         }
     }
 
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mAnaCount;
-        if (k >= 8)
+        if (k >= SMARTBALL_NUM_ANAS)
             break;
-        if ((mBg1Map[i] & 0x3ff) == 0x2cb) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg1Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_ANA) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = (i / 0x20) * 8 - 0xf0;
             Vector2 &pp = pos[k];
             pp.x = x;
-            pp.y = y << 0xc;
+            pp.y = y << 12;
             mAnaCount++;
         }
     }
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mAnaCount;
-        if (k >= 8)
+        if (k >= SMARTBALL_NUM_ANAS)
             break;
-        if ((mBg2Map[i] & 0x3ff) == 0x2cb) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg2Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_ANA) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = i / 0x20;
             Vector2 &pp = pos[k];
             pp.x = x;
@@ -4165,41 +4193,41 @@ void dScMgSmartball_c::SpawnObjects() {
         }
     }
 
-    if ((param1 & 0xff) == 0) {
-        mBallCount = 0xc;
+    if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
+        mBallCount = SMARTBALL_NUM_BALLS - 1;
     } else {
-        mBallCount = 0xd;
+        mBallCount = SMARTBALL_NUM_BALLS;
     }
     {
         int j;
         for (j = 0; j < mBallCount; j++) {
-            pos[j].x = ((1 - j) << 0x10) + 0xc0000;
-            pos[j].y = FX_Div(FX_MUL(pos[j].x, 0xa000), FX32_CONST(216)) + FX32_CONST(144);
+            pos[j].x = (1 - j) * FX32_CONST(16) + FX32_CONST(192);
+            pos[j].y = FX_Div(FX_MUL(pos[j].x, FX32_CONST(10)), FX32_CONST(216)) + FX32_CONST(144);
             mpBalls[j] = new cMgSmartball_ball_c(this, j, pos[j]);
         }
     }
 
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         u16 raw;
         int k = mDokanCount;
-        if (k >= 6)
+        if (k >= SMARTBALL_NUM_DOKANS)
             break;
         raw = mBg1Map[i];
-        if ((raw & 0x3ff) == 0x3d2 && (raw & 0x800) == 0) {
-            int x = (i % 0x20) << 0xf;
+        if ((raw & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_DOKAN && (raw & 0x800) == 0) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             pos[k].x = x;
             pos[k].y = 0;
             mDokanCount++;
         }
     }
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         u16 raw;
         int k = mDokanCount;
-        if (k >= 6)
+        if (k >= SMARTBALL_NUM_DOKANS)
             break;
         raw = mBg2Map[i];
-        if ((raw & 0x3ff) == 0x3d2 && (raw & 0x800) == 0) {
-            int x = (i % 0x20) << 0xf;
+        if ((raw & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_DOKAN && (raw & 0x800) == 0) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             pos[k].x = x;
             pos[k].y = 0;
             mDokanCount++;
@@ -4214,25 +4242,25 @@ void dScMgSmartball_c::SpawnObjects() {
         }
     }
 
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mPakkunCount;
-        if (k >= 3)
+        if (k >= SMARTBALL_NUM_PAKKUNS)
             break;
-        if ((mBg1Map[i] & 0x3ff) == 0x292) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg1Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_PAKKUN) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = (i / 0x20) * 8 - 0xf0;
             Vector2 &pp = pos[k];
             pp.x = x;
-            pp.y = y << 0xc;
+            pp.y = y << 12;
             mPakkunCount++;
         }
     }
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mPakkunCount;
-        if (k >= 3)
+        if (k >= SMARTBALL_NUM_PAKKUNS)
             break;
-        if ((mBg2Map[i] & 0x3ff) == 0x292) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg2Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_PAKKUN) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = i / 0x20;
             Vector2 &pp = pos[k];
             pp.x = x;
@@ -4249,25 +4277,25 @@ void dScMgSmartball_c::SpawnObjects() {
         }
     }
 
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mPropellerCount;
-        if (k >= 3)
+        if (k >= SMARTBALL_NUM_PROPELLERS)
             break;
-        if ((mBg1Map[i] & 0x3ff) == 0x84) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg1Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_PROPELLER) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = (i / 0x20) * 8 - 0xf0;
             Vector2 &pp = pos[k];
             pp.x = x;
-            pp.y = y << 0xc;
+            pp.y = y << 12;
             mPropellerCount++;
         }
     }
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mPropellerCount;
-        if (k >= 3)
+        if (k >= SMARTBALL_NUM_PROPELLERS)
             break;
-        if ((mBg2Map[i] & 0x3ff) == 0x84) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg2Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_PROPELLER) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = i / 0x20;
             Vector2 &pp = pos[k];
             pp.x = x;
@@ -4287,23 +4315,23 @@ void dScMgSmartball_c::SpawnObjects() {
     {
         int k = 0;
         int j;
-        for (j = 0; j < 768; j++) {
+        for (j = 0; j < SMARTBALL_MAP_TILES; j++) {
             if (k >= 1)
                 break;
-            if ((mBg1Map[j] & 0x3ff) == 0x57) {
-                int x = (j % 0x20) << 0xf;
-                int y = ((j / 0x20) * 8 - 0xf0) << 0xc;
+            if ((mBg1Map[j] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_SLOT) {
+                int x = (j % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
+                int y = ((j / SMARTBALL_MAP_WIDTH) * SMARTBALL_TILE_PX - SMARTBALL_MAP_TOP) << 12;
                 pos[k].x = x;
                 pos[k].y = y;
                 k++;
             }
         }
-        for (j = 0; j < 768; j++) {
+        for (j = 0; j < SMARTBALL_MAP_TILES; j++) {
             if (k >= 1)
                 break;
-            if ((mBg2Map[j] & 0x3ff) == 0x57) {
-                int x = (j % 0x20) << 0xf;
-                int y = (j / 0x20) << 0xf;
+            if ((mBg2Map[j] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_SLOT) {
+                int x = (j % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
+                int y = (j / SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
                 pos[k].x = x;
                 pos[k].y = y;
                 k++;
@@ -4317,52 +4345,52 @@ void dScMgSmartball_c::SpawnObjects() {
     {
         int k = 0;
         int j;
-        for (j = 0; j < 768; j++) {
-            if (k >= 9)
+        for (j = 0; j < SMARTBALL_MAP_TILES; j++) {
+            if (k >= SMARTBALL_NUM_CELLS)
                 break;
-            if ((mBg1Map[j] & 0x3ff) == 0x4a) {
-                int x = (j % 0x20) << 0xf;
-                int y = ((j / 0x20) * 8 - 0xf0) << 0xc;
+            if ((mBg1Map[j] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_BOARD) {
+                int x = (j % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
+                int y = ((j / SMARTBALL_MAP_WIDTH) * SMARTBALL_TILE_PX - SMARTBALL_MAP_TOP) << 12;
                 pos[k].x = x;
                 pos[k].y = y;
                 k++;
             }
         }
-        for (j = 0; j < 768; j++) {
-            if (k >= 9)
+        for (j = 0; j < SMARTBALL_MAP_TILES; j++) {
+            if (k >= SMARTBALL_NUM_CELLS)
                 break;
-            if ((mBg2Map[j] & 0x3ff) == 0x4a) {
-                int x = (j % 0x20) << 0xf;
-                int y = (j / 0x20) << 0xf;
+            if ((mBg2Map[j] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_BOARD) {
+                int x = (j % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
+                int y = (j / SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
                 pos[k].x = x;
                 pos[k].y = y;
                 k++;
             }
         }
-        if (k >= 9) {
-            mpBoard = new cMgSmartball_board_c(this, 0, pos[4]);
+        if (k >= SMARTBALL_NUM_CELLS) {
+            mpBoard = new cMgSmartball_board_c(this, 0, pos[SMARTBALL_CELL_CENTER]);
         }
     }
 
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mPushSwitchCount;
-        if (k >= 2)
+        if (k >= SMARTBALL_NUM_PUSHSWITCHES)
             break;
-        if ((mBg1Map[i] & 0x3ff) == 0x50) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg1Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_PUSHSWITCH) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = (i / 0x20) * 8 - 0xf0;
             Vector2 &pp = pos[k];
             pp.x = x;
-            pp.y = y << 0xc;
+            pp.y = y << 12;
             mPushSwitchCount++;
         }
     }
-    for (int i = 0; i < 768; i++) {
+    for (int i = 0; i < SMARTBALL_MAP_TILES; i++) {
         int k = mPushSwitchCount;
-        if (k >= 2)
+        if (k >= SMARTBALL_NUM_PUSHSWITCHES)
             break;
-        if ((mBg2Map[i] & 0x3ff) == 0x50) {
-            int x = (i % 0x20) << 0xf;
+        if ((mBg2Map[i] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_PUSHSWITCH) {
+            int x = (i % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
             int y = i / 0x20;
             Vector2 &pp = pos[k];
             pp.x = x;
@@ -4382,23 +4410,23 @@ void dScMgSmartball_c::SpawnObjects() {
     {
         int k = 0;
         int j;
-        for (j = 0; j < 768; j++) {
+        for (j = 0; j < SMARTBALL_MAP_TILES; j++) {
             if (k >= 1)
                 break;
-            if ((mBg1Map[j] & 0x3ff) == 0xab) {
-                int x = (j % 0x20) << 0xf;
-                int y = ((j / 0x20) * 8 - 0xf0) << 0xc;
+            if ((mBg1Map[j] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_WING) {
+                int x = (j % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
+                int y = ((j / SMARTBALL_MAP_WIDTH) * SMARTBALL_TILE_PX - SMARTBALL_MAP_TOP) << 12;
                 pos[k].x = x;
                 pos[k].y = y;
                 k++;
             }
         }
-        for (j = 0; j < 768; j++) {
+        for (j = 0; j < SMARTBALL_MAP_TILES; j++) {
             if (k >= 1)
                 break;
-            if ((mBg2Map[j] & 0x3ff) == 0xab) {
-                int x = (j % 0x20) << 0xf;
-                int y = (j / 0x20) << 0xf;
+            if ((mBg2Map[j] & SMARTBALL_TILE_NUMBER_MASK) == SMARTBALL_MARK_WING) {
+                int x = (j % SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
+                int y = (j / SMARTBALL_MAP_WIDTH) * FX32_CONST(SMARTBALL_TILE_PX);
                 pos[k].x = x;
                 pos[k].y = y;
                 k++;
@@ -4666,7 +4694,7 @@ s32 dScMgSmartball_c::Render() {
 
         /* Timer row. */
         if (mResultTimer >= col * 20) {
-            if ((param1 & 0xff) == 0)
+            if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
                 Mg_RenderSpriteBoth(sSmartballTimerSprite[0], 64, xpos, -1, -1);
             else
                 Mg_RenderSpriteBoth(sSmartballTimerSpriteAlt[0], 64, xpos, -1, -1);
@@ -4688,7 +4716,7 @@ s32 dScMgSmartball_c::Render() {
     }
 
     /* Sparks, except while draining on the main screen. */
-    if ((param1 & 0xff) != 0 || mDraining == 0)
+    if ((param1 & SMARTBALL_VARIANT_MASK) != 0 || mDraining == 0)
         RenderSparks();
 
     /* Score counters at the top of both screens. */
@@ -4764,7 +4792,7 @@ s32 dScMgSmartball_c::Render() {
             if (mGateLampTimer[0] > 0)
                 flag = 1;
         }
-        if ((param1 & 0xff) == 0)
+        if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
             Mg_RenderSpriteBoth(sSmartballSideSprites[flag], 24, -144, -1, 0);
         else
             Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], 24, -144, -1, 0);
@@ -4781,7 +4809,7 @@ s32 dScMgSmartball_c::Render() {
             if (mGateLampTimer[1] > 0)
                 flag = 1;
         }
-        if ((param1 & 0xff) == 0)
+        if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
             Mg_RenderSpriteBoth(sSmartballSideSprites[flag], 232, -144, -1, -1);
         else
             Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], 232, -144, -1, -1);
@@ -4836,7 +4864,7 @@ s32 dScMgSmartball_c::Render() {
             mpBalls[k]->DrawMarker();
     }
 
-    if ((param1 & 0xff) == 0 && mDraining != 0)
+    if ((param1 & SMARTBALL_VARIANT_MASK) == 0 && mDraining != 0)
         RenderSparks();
 
     return 1;
@@ -4991,7 +5019,7 @@ s32 dScMgSmartball_c::Behavior() {
                     flag = 1;
                 }
                 if (flag != 0) {
-                    if ((param1 & 0xff) == 0) {
+                    if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
                         sMgResultsBannerX = 0x80;
                         sMgResultsBannerY = -0x30;
                     }
@@ -5067,7 +5095,7 @@ inline void G2_SetOBJMode(OamAttr *oam_, int mode, int cParam) {
 s32 dScMgSmartball_c::InitResources() {
     void *f;
     s32 i;
-    if (param1 & 0xff) {
+    if (param1 & SMARTBALL_VARIANT_MASK) {
         mLevel = (u8)(param1 & 0xFF);
         if ((mLevel) > 0x270e) {
             mLevel = 0x270e;
@@ -5247,7 +5275,7 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     if (vfSuccess != 2)
         return;
 
-    for (int i = 0; i < 13; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_BALLS; i++) {
         if (mpBalls[i] != 0) {
             delete mpBalls[i];
             mpBalls[i] = 0;
@@ -5255,7 +5283,7 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     }
     mBallCount = 0;
 
-    for (int i = 0; i < 25; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_KINOKOS; i++) {
         if (mpKinokos[i] != 0) {
             delete mpKinokos[i];
             mpKinokos[i] = 0;
@@ -5263,7 +5291,7 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     }
     mKinokoCount = 0;
 
-    for (int i = 0; i < 8; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_ANAS; i++) {
         if (mpAnas[i] != 0) {
             delete mpAnas[i];
             mpAnas[i] = 0;
@@ -5276,14 +5304,14 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
         mpSpring = 0;
     }
 
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_PROPELLERS; i++) {
         if (mpPropellers[i] != 0) {
             delete mpPropellers[i];
             mpPropellers[i] = 0;
         }
     }
 
-    for (int i = 0; i < 6; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_DOKANS; i++) {
         if (mpDokans[i] != 0) {
             delete mpDokans[i];
             mpDokans[i] = 0;
@@ -5291,7 +5319,7 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     }
     mDokanCount = 0;
 
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_PAKKUNS; i++) {
         if (mpPakkuns[i] != 0) {
             delete mpPakkuns[i];
             mpPakkuns[i] = 0;
@@ -5299,7 +5327,7 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     }
     mPakkunCount = 0;
 
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_PUSHSWITCHES; i++) {
         if (mpPushSwitches[i] != 0) {
             delete mpPushSwitches[i];
             mpPushSwitches[i] = 0;

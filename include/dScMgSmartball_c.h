@@ -32,6 +32,19 @@
 
 void SmartballObj_ElemDtor(void);
 
+/* Sizes of the tables the manager keeps its objects in, and of its popup and
+   dust queues. */
+#define SMARTBALL_NUM_BALLS 13
+#define SMARTBALL_NUM_KINOKOS 25
+#define SMARTBALL_NUM_ANAS 8
+#define SMARTBALL_NUM_PROPELLERS 3
+#define SMARTBALL_NUM_DOKANS 6
+#define SMARTBALL_NUM_PAKKUNS 3
+#define SMARTBALL_NUM_PUSHSWITCHES 2
+#define SMARTBALL_NUM_POPUPS 5
+#define SMARTBALL_NUM_DUST 16
+#define SMARTBALL_NUM_SPARKS 64
+
 struct cMgSmartball_spring_c;
 struct cMgSmartball_ball_c;
 struct cMgSmartball_kinoko_c;
@@ -143,13 +156,13 @@ struct dScMgSmartball_c : dScMgBase_c {
     s32 mPushSwitchCount; /* 0x4680 -- capped at 2, tile 0x50 */
     /* InitResources builds the spring (0x48 bytes). */
     cMgSmartball_spring_c *mpSpring;              /* 0x4684 */
-    cMgSmartball_ball_c *mpBalls[13];             /* 0x4688 */
-    cMgSmartball_kinoko_c *mpKinokos[25];         /* 0x46bc */
-    cMgSmartball_ana_c *mpAnas[8];                /* 0x4720 */
-    cMgSmartball_propeller_c *mpPropellers[3];    /* 0x4740 */
-    cMgSmartball_dokan_c *mpDokans[6];            /* 0x474c */
-    cMgSmartball_pakkun_c *mpPakkuns[3];          /* 0x4764 */
-    cMgSmartball_pushswitch_c *mpPushSwitches[2]; /* 0x4770 */
+    cMgSmartball_ball_c *mpBalls[SMARTBALL_NUM_BALLS];             /* 0x4688 */
+    cMgSmartball_kinoko_c *mpKinokos[SMARTBALL_NUM_KINOKOS];         /* 0x46bc */
+    cMgSmartball_ana_c *mpAnas[SMARTBALL_NUM_ANAS];                /* 0x4720 */
+    cMgSmartball_propeller_c *mpPropellers[SMARTBALL_NUM_PROPELLERS];    /* 0x4740 */
+    cMgSmartball_dokan_c *mpDokans[SMARTBALL_NUM_DOKANS];            /* 0x474c */
+    cMgSmartball_pakkun_c *mpPakkuns[SMARTBALL_NUM_PAKKUNS];          /* 0x4764 */
+    cMgSmartball_pushswitch_c *mpPushSwitches[SMARTBALL_NUM_PUSHSWITCHES]; /* 0x4770 */
     cMgSmartball_slot_c *mpSlot;                  /* 0x4778 -- tile 0x57 */
     cMgSmartball_board_c *mpBoard;                /* 0x477c -- nine tiles 0x4a */
     cMgSmartball_wing_c *mpWing;                  /* 0x4780 -- tile 0xab */
@@ -161,18 +174,18 @@ struct dScMgSmartball_c : dScMgBase_c {
        reader. mPopupPos holds the popup positions (5 * 8, UpdateScores raises
        them each frame); mPopupDelay is EmitScore's delay, and UpdateScores
        submits the score once it drains. */
-    s32 mPopupScore[5];      /* 0x478c -- the score value; > 0 marks a live slot */
-    s32 mPopupMultiplier[5]; /* 0x47a0 -- EmitScore's last argument */
-    s32 mPopupAge[5];        /* 0x47b4 -- frames shown; cleared past 0x3c */
-    Vector2 mPopupPos[5];    /* 0x47c8 */
-    s32 mPopupDelay[5];      /* 0x47f0 */
+    s32 mPopupScore[SMARTBALL_NUM_POPUPS];      /* 0x478c -- the score value; > 0 marks a live slot */
+    s32 mPopupMultiplier[SMARTBALL_NUM_POPUPS]; /* 0x47a0 -- EmitScore's last argument */
+    s32 mPopupAge[SMARTBALL_NUM_POPUPS];        /* 0x47b4 -- frames shown; cleared past 0x3c */
+    Vector2 mPopupPos[SMARTBALL_NUM_POPUPS];    /* 0x47c8 */
+    s32 mPopupDelay[SMARTBALL_NUM_POPUPS];      /* 0x47f0 */
     /* The dust puffs: SpawnDust sets mDustActive and UpdateDust clears it,
        retiring a puff once mDustAge reaches 0xf. mDustPos/mDustVel are the
        0x10 * 8 positions and velocities. */
-    u8 mDustActive[0x10]; /* 0x4804 */
-    s32 mDustAge[0x10];   /* 0x4814 */
-    Vector2 mDustPos[16]; /* 0x4854 */
-    Vector2 mDustVel[16]; /* 0x48d4 */
+    u8 mDustActive[SMARTBALL_NUM_DUST]; /* 0x4804 */
+    s32 mDustAge[SMARTBALL_NUM_DUST];   /* 0x4814 */
+    Vector2 mDustPos[SMARTBALL_NUM_DUST]; /* 0x4854 */
+    Vector2 mDustVel[SMARTBALL_NUM_DUST]; /* 0x48d4 */
     /* sSmartballBg1NscFmt / sSmartballBg2NscFmt decompressed: scanned for the
        object tiles, and GetTile's upper and lower halves. */
     u16 mBg1Map[0x400]; /* 0x4954 */
@@ -202,7 +215,7 @@ struct dScMgSmartball_c : dScMgBase_c {
     s32 mOutTally;      /* 0x5994 -- CountOut, x 0x7d0 */
     /* Sub BG0 x offset: InitResources sets 0x100, mPhase 1 slides it to 0 by 4. */
     s32 mResultSlideX;            /* 0x5998 */
-    SmartballSpark mSparks[0x40]; /* 0x599c -- elem dtor SmartballObj_ElemDtor */
+    SmartballSpark mSparks[SMARTBALL_NUM_SPARKS]; /* 0x599c -- elem dtor SmartballObj_ElemDtor */
 };
 
 typedef char SmartballSpark_size_must_be_0x24[sizeof(SmartballSpark) == 0x24 ? 1 : -1];
