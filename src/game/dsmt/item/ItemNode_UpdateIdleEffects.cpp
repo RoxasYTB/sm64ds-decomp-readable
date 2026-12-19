@@ -3,6 +3,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
+#include "Ov007Fixed.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
@@ -12,7 +13,6 @@
 #define WIGGLE_FRAMES 60            /* length of the wiggle */
 #define BOBBER_PERIOD_FRAMES 50     /* one sine period of the bobbing node */
 #define BOBBER_PIXELS 3             /* its amplitude, px */
-#define FULL_TURN_16 0xffff         /* a whole turn of a 16-bit angle, as the progress multiplier is written */
 
 extern "C" {
 
@@ -56,7 +56,7 @@ void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
         short sine, base;
         Ov007Item *work;
         phase = ProgressRatio(phase, BOBBER_PERIOD_FRAMES);
-        angle = (-phase) * FULL_TURN_16;
+        angle = (-phase) * ANGLE_TURN_MAX;
         angle = ((unsigned)(angle << 4)) >> 0x10;
         sine = FX_SinIdx(angle >> 4);
         work = self->item;

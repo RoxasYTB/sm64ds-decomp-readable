@@ -20,7 +20,7 @@ void Title_DrawModels(void) {
     figures[1]->PoseFigure(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     {
         int growth = gMenuWork->modelGrowth;
-        long long scaled = ((long long)(0x1000 - growth) << 8) + ((long long)growth << 12);
+        long long scaled = ((long long)(FX32_CONST(1.0) - growth) << 8) + ((long long)growth << 12);
         int scale = (scaled >> 12);
         model->scale.z = scale;
         model->scale.y = model->scale.z;

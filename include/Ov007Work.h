@@ -286,7 +286,8 @@ enum MenuButton {
 /* The menu model's bone animations (Title_StartModelAnim). */
 #define MENU_MODEL_ANIM_IDLE   0
 #define MENU_MODEL_ANIM_TAP    1 /* Title_UpdateIdle: the title was left by a stylus tap */
-#define MENU_MODEL_ANIM_DIALOG 2 /* the save-error dialog and the settings panel */
+#define MENU_MODEL_ANIM_DIALOG 2
+#define MENU_MODEL_ANIM_FADE_FRAMES 8 /* Title_StartModelAnim's cross-fade length for the dialog, settings and tap animations */ /* the save-error dialog and the settings panel */
 
 /* What the menu hands back to its scene (Ov007Work::pendingChoice, returned
  * by Menu_Update once choiceReady is set). dScDSMT_c::Behavior starts the

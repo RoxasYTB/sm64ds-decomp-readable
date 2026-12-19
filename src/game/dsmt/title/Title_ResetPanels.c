@@ -8,8 +8,8 @@ extern void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
  * their sources at a y offset of -0xc0 pixels (BgLayer_Scroll). */
 void Title_ResetPanels(void) {
     Ov007Work *work = gMenuWork;
-    Ov007BgLayer *mainPanel = work->layerSlots[6]->layer;
-    Ov007BgLayer *subPanel = work->layerSlots[1]->layer;
+    Ov007BgLayer *mainPanel = work->layerSlots[LAYER_SLOT_MAIN_TEXT]->layer;
+    Ov007BgLayer *subPanel = work->layerSlots[LAYER_SLOT_MAIN_FOLLOW]->layer;
     mainPanel->scrollX = 0;
     mainPanel->scrollY = 0;
     mainPanel->fineScrollY = 0;

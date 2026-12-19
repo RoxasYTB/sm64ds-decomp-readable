@@ -2,6 +2,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Touch.h"
 #include "Ov007Work.h"
+#include "menu_sound_ids.h"
 #include "Ov007Settings.h"
 #include "Ov007LayerSlot.h"
 #include "Ov007Pad.h"
@@ -23,9 +24,9 @@ extern void Menu_Choose(int choice);
  * the window has closed, the pending choice is replayed. */
 void Title_UpdateDialog(void) {
     if (gMenuWork->states[STATES_STEP]->stateTicks == 0) {
-        BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+        BgLayer_Scroll(gMenuWork->layerSlots[LAYER_SLOT_MAIN_TEXT]->layer, 0, 0, 0);
         MessageWindow_Open(gMenuWork->settings->dialogKind);
-        Title_StartModelAnim(2, 0, 8);
+        Title_StartModelAnim(MENU_MODEL_ANIM_DIALOG, 0, MENU_MODEL_ANIM_FADE_FRAMES);
         InputLock_Set(0);
     }
 
@@ -49,7 +50,7 @@ void Title_UpdateDialog(void) {
             Ov007Settings *settings = gMenuWork->settings;
             int filesFailed = (settings->filesFailed == 1);
             int minigamesFailed = (settings->minigamesFailed == 1);
-            MenuSound_Play(0xc);
+            MenuSound_Play(MENU_SOUND_COPY_CANCEL);
             if (filesFailed) {
                 if (gMenuWork->pendingChoice == MENU_CHOICE_FILE_SELECT) {
                     int failed = gMenuWork->callback(MENU_CMD_ERASE_UNUSED_FILES);

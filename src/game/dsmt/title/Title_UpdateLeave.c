@@ -1,5 +1,6 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
+#include "Ov007Transition.h"
 
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void InputLock_Set(int i);
@@ -14,12 +15,12 @@ void Title_UpdateLeave(void) {
     {
         int choice = work->pendingChoice;
         if (choice == MENU_CHOICE_REPLAY_OPENING) {
-            RequestScreenFade(1, 0, Title_OnLeaveFaded);
+            RequestScreenFade(SCREEN_FADE_FROM_WHITE, 0, Title_OnLeaveFaded);
         } else {
-            if (choice == 0xa || choice == 0xb) {
-                RequestScreenFade(2, 0, Title_OnLeaveFaded);
+            if (choice == MENU_CHOICE_UNUSED_A || choice == MENU_CHOICE_UNUSED_B) {
+                RequestScreenFade(SCREEN_FADE_FROM_BLACK, 0, Title_OnLeaveFaded);
             } else {
-                RequestScreenFade(1, 0, Title_OnLeaveFaded);
+                RequestScreenFade(SCREEN_FADE_FROM_WHITE, 0, Title_OnLeaveFaded);
             }
             gMenuWork->callback(MENU_CMD_STOP_MUSIC);
         }

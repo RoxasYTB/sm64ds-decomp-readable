@@ -8,6 +8,10 @@
  * the normals' 12-bit fraction format cannot hold. */
 #define NORMAL_COMPONENT_MAX 0xfff
 
+/* The largest 16-bit angle: the menu scales a Q12 progress by it to get a turn's worth
+ * of angle (a whole turn is 0x10000). */
+#define ANGLE_TURN_MAX 0xffff
+
 /* Half of 1.0: added before a `>> 12` to round to nearest. */
 #define FX_ROUND_HALF 0x800
 

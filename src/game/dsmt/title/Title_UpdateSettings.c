@@ -13,8 +13,8 @@ void Title_UpdateSettings(void) {
     int ticks = work->states[STATES_STEP]->stateTicks;
     if (ticks == 0) {
         work->states[STATES_BUTTONS]->requestedState = BUTTONS_SETTINGS;
-        Title_StartModelAnim(2, 0, 8);
-        gMenuWork->chosenItemId = 9;
+        Title_StartModelAnim(MENU_MODEL_ANIM_DIALOG, 0, MENU_MODEL_ANIM_FADE_FRAMES);
+        gMenuWork->chosenItemId = BUTTON_SOUND_MODE;
         Title_ResetPanels();
     }
     if (ticks == 1) {

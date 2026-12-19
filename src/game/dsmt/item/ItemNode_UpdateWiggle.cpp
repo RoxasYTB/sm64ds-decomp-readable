@@ -3,6 +3,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "Ov007MenuState.h"
 #include "Ov007Item.h"
+#include "Ov007Work.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
