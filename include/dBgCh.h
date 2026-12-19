@@ -1,6 +1,14 @@
 #ifndef DBGCH_H
 #define DBGCH_H
 
+/* mDetectFlags */
+#define BGCH_DETECT_ENABLED      0x01
+#define BGCH_DETECT_WATER        0x02
+#define BGCH_DETECT_CAMERA_MODE  0x04
+#define BGCH_DETECT_TOXIC        0x08
+#define BGCH_IGNORE_VANISH       0x20
+#define BGCH_IGNORE_TYPE14_WALLS 0x40
+
 #include "types.h"
 
 /* The collision-query root, vtable _ZTV5dBgCh.
