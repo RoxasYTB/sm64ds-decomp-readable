@@ -44,6 +44,12 @@ enum daObjCasket_c_AssetId { ASSET_CASKET_BMD = 0x05b4, ASSET_CASKET_KCL = 0x05b
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CASKET_CLSN_SCALE 0x199
+#define OBJ_CASKET_KIND_PARAM_MASK 0xff /* param1 low byte: the setting */
+#define OBJ_CASKET_FIXED_SETTING 1 /* low byte of param1 of a casket that never moves */
+#define OBJ_CASKET_ANG_ACCEL 0xc8 /* ApproachLinear step of mAngleStep per frame, angle units */
+#define OBJ_CASKET_FALL_ANG_SPEED 0x7d0 /* mAngleStep target (negated) while it falls back down */
+#define OBJ_CASKET_RISE_ANG_SPEED 0x3e8 /* mAngleStep target while it stands up */
+#define OBJ_CASKET_SHAKE 0xc8 /* mAngle.z swings between minus and plus this while it rattles */
 
 typedef void (daObjCasket_c::*StateFunc)();
 
@@ -117,7 +123,7 @@ int daObjCasket_c::InitResources() {
 
 int daObjCasket_c::Behavior() {
     /* Setting 1 is a casket that never moves. */
-    if ((param1 & 0xff) == 1) {
+    if ((param1 & OBJ_CASKET_KIND_PARAM_MASK) == OBJ_CASKET_FIXED_SETTING) {
         UpdateModelTransform();
         if (IsClsnInRange(0, 0))
             UpdateClsnPosAndRot();
@@ -176,7 +182,7 @@ void daObjCasket_c::St_Wait_Main() {
     Vector3 dustPos;
 
     if (mAngle.x != 0) {
-        ApproachLinear(mAngleStep, -0x7d0, 0xc8);
+        ApproachLinear(mAngleStep, -OBJ_CASKET_FALL_ANG_SPEED, OBJ_CASKET_ANG_ACCEL);
         if (ApproachLinear(mAngle.x, 0, -mAngleStep) == 0)
             return;
         quakePos.x = mPos.x;
@@ -238,7 +244,7 @@ void daObjCasket_c::St_StandUp_Init() {
  * every fourth frame. At zero, go back to WAIT and level mAngle.z. */
 void daObjCasket_c::St_StandUp_Main() {
     if (mAngle.x != DEG(90)) {
-        ApproachLinear(mAngleStep, 0x3e8, 0xc8);
+        ApproachLinear(mAngleStep, OBJ_CASKET_RISE_ANG_SPEED, OBJ_CASKET_ANG_ACCEL);
         ApproachLinear(mAngle.x, DEG(90), mAngleStep);
         return;
     }
@@ -252,7 +258,7 @@ void daObjCasket_c::St_StandUp_Main() {
         return;
     if (mBehaviorTimer % 4 == 0)
         Sound::PlayBank3(NCS_SE_SCT_COFFIN_DOWN, mCamSpacePos);
-    mAngle.z = (mBehaviorTimer & 1) * 0x190 - 0xc8;
+    mAngle.z = (mBehaviorTimer & 1) * (OBJ_CASKET_SHAKE * 2) - OBJ_CASKET_SHAKE;
 }
 
 /* Puts the model where the actor is. */

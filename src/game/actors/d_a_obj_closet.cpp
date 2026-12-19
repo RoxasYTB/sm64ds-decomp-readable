@@ -48,6 +48,7 @@
 enum {
     kPlayerActor = 0xbf,
     kCylinderCount = 5,
+    kCylinderMiddle = 2, /* index of the cylinder centred on the closet */
     kCylinderSpacing = 100,
     kCylinderRadius = 110 << 12, /* 110.0 */
     kCylinderHeight = 140 << 12, /* 140.0 */
@@ -185,7 +186,7 @@ s32 daObjCloset_c::Behavior() {
         for (j = 0; j < kCylinderCount; j++) {
             colliderPos = mPos;
             {
-                int dist = ((2 - j) * kCylinderSpacing) << 12;
+                int dist = ((kCylinderMiddle - j) * kCylinderSpacing) << 12;
                 s16 side = mAngle.y + kQuarterTurn;
                 colliderPos.x += FX_MUL(FX_SinIdx((u16)side >> 4), dist);
                 colliderPos.z += FX_MUL(FX_CosIdx((u16)side >> 4), dist);
