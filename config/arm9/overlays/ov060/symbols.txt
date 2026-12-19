@@ -155,8 +155,8 @@ sHealthByVariant kind:data(any) addr:0x02119264
 sStateKeepsOnStage kind:data(any) addr:0x02119268
 sKoopaTextureSequenceFiles kind:data(any) addr:0x0211927c
 sBowsertiltPlatformData kind:data(any) addr:0x02119294
-data_ov060_02119296 kind:data(any) addr:0x02119296
-data_ov060_02119298 kind:data(any) addr:0x02119298
+sBowsertiltPlatformDataRow0Scale kind:data(any) addr:0x02119296
+sBowsertiltPlatformDataRow0EndFrameToRow11EndFrame kind:data(any) addr:0x02119298
 sKoopaAnimationFiles kind:data(any) addr:0x021192dc
 sTerminalVelocityBySubVariant kind:data(any) addr:0x0211934c
 sFlightParticleBySubVariant kind:data(any) addr:0x02119358
@@ -164,8 +164,8 @@ sMouthPoseRows kind:data(any) addr:0x02119364
 sKpa3BgModelFiles kind:data(any) addr:0x02119514
 sKpa3BgCollisionFiles kind:data(any) addr:0x0211953c
 sFallPieceRows kind:data(any) addr:0x02119564
-data_ov060_02119568 kind:data(any) addr:0x02119568
-data_ov060_0211956c kind:data(any) addr:0x0211956c
+sFallPieceRowsRow0Z kind:data(any) addr:0x02119568
+sFallPieceRowsRow0AngleToRow9Angle kind:data(any) addr:0x0211956c
 __sinit_d_a_kpa.cpp kind:function(arm,size=0x814) addr:0x021195dc
 __sinit_d_a_kpa_fire.cpp kind:function(arm,size=0x1a4) addr:0x02119df0
 __sinit_d_a_kpa2_bg.cpp kind:function(arm,size=0x6c) addr:0x02119f94

@@ -137,7 +137,7 @@ _ZTV8daEyBm_c kind:data(any) addr:0x02122de8
 sCasketWaitName kind:data(any) addr:0x02122e64
 sCasketStandUpName kind:data(any) addr:0x02122e6c
 sWaitInitPmf kind:data(any) addr:0x02122e74
-data_ov071_02122e78 kind:data(any) addr:0x02122e78 ambiguous
+sWaitInitPmfAdjust kind:data(any) addr:0x02122e78 ambiguous
 sStandUpMainPmf kind:data(any) addr:0x02122e7c
 sStandUpInitPmf kind:data(any) addr:0x02122e84
 sWaitMainPmf kind:data(any) addr:0x02122e8c
@@ -145,7 +145,7 @@ _ZTI13daObjCasket_c kind:data(any) addr:0x02122e94
 _ZTS13daObjCasket_c kind:data(any) addr:0x02122ea0
 g_profile_CASKET kind:data(any) addr:0x02122eb0 ambiguous
 sCasketStates kind:data(any) addr:0x02122ecc
-data_ov071_02122ef4 kind:data(any) addr:0x02122ef4
+daObjCasket_c_vtblHeader kind:data(any) addr:0x02122ef4
 _ZTV13daObjCasket_c kind:data(any) addr:0x02122efc
 gSpiderModelFile kind:bss addr:0x02122f80
 gSpiderWalkAnimationFile kind:bss addr:0x02122f88
@@ -167,4 +167,4 @@ gCasketModelFile kind:bss addr:0x021230d0
 gCasketCollisionFile kind:bss addr:0x021230d8
 @645 kind:bss addr:0x021230e0
 @646 kind:bss addr:0x021230ec
-data_ov071_021230f8 kind:bss addr:0x021230f8
+sCasketBssTail kind:bss addr:0x021230f8

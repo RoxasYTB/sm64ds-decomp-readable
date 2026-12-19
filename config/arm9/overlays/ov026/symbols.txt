@@ -114,24 +114,24 @@ sWlPoleliftColliderOffset kind:data(any) addr:0x02113a9c
 _ZTS17daObjWlPolelift_c kind:data(any) addr:0x02113aa8
 g_profile_WL_POLELIFT kind:data(any) addr:0x02113abc ambiguous
 _ZTV17daObjWlPolelift_c kind:data(any) addr:0x02113ae0
-data_ov026_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov026_02113b2c kind:data(any) addr:0x02113b2c ambiguous
-data_ov026_02113b50 kind:data(any) addr:0x02113b50 ambiguous
+daObjWlPolelift_c_vtblSlot12 kind:data(any) addr:0x02113b10 ambiguous
+daObjWlPolelift_c_vtblSlot19 kind:data(any) addr:0x02113b2c ambiguous
+daObjWlPolelift_c_vtblSlot28 kind:data(any) addr:0x02113b50 ambiguous
 _ZTI21daObjWlKoopaShutter_c kind:data(any) addr:0x02113b5c
 _ZTS21daObjWlKoopaShutter_c kind:data(any) addr:0x02113b68
-data_ov026_02113b7c kind:data(any) addr:0x02113b7c ambiguous
+daObjWlKoopaShutter_c_typeNameTail0x14 kind:data(any) addr:0x02113b7c ambiguous
 g_profile_WL_KOOPA_SHUTTER kind:data(any) addr:0x02113b80 ambiguous
 _ZTV21daObjWlKoopaShutter_c kind:data(any) addr:0x02113ba4
-data_ov026_02113c08 kind:data(any) addr:0x02113c08 ambiguous
-data_ov026_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov026_02113c20 kind:data(any) addr:0x02113c20 ambiguous
+daObjWlKoopaShutter_c_vtblSlot25 kind:data(any) addr:0x02113c08 ambiguous
+daObjWlKoopaShutter_c_vtblSlot28 kind:data(any) addr:0x02113c14 ambiguous
+daObjWlKoopaShutter_c_vtblSlot31 kind:data(any) addr:0x02113c20 ambiguous
 _ZTI18daObjWlSubmarine_c kind:data(any) addr:0x02113c24
-data_ov026_02113c28 kind:data(any) addr:0x02113c28 ambiguous
+daObjWlSubmarine_c_typeinfoNameAndBase kind:data(any) addr:0x02113c28 ambiguous
 _ZTS18daObjWlSubmarine_c kind:data(any) addr:0x02113c30
 g_profile_WL_SUBMARINE kind:data(any) addr:0x02113c48 ambiguous
 _ZTV18daObjWlSubmarine_c kind:data(any) addr:0x02113c6c
-data_ov026_02113ccc kind:data(any) addr:0x02113ccc ambiguous
-data_ov026_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
+daObjWlSubmarine_c_vtblSlot24 kind:data(any) addr:0x02113ccc ambiguous
+daObjWlSubmarine_c_vtblSlot26 kind:data(any) addr:0x02113cd4 ambiguous
 @747 kind:data(any) addr:0x02113cec
 @749 kind:data(any) addr:0x02113cf4
 @751 kind:data(any) addr:0x02113cfc
@@ -140,18 +140,18 @@ _ZTI18daWater_Tatumaki_c kind:data(any) addr:0x02113d0c
 _ZTS18daWater_Tatumaki_c kind:data(any) addr:0x02113d18
 g_profile_WATER_TATUMAKI kind:data(any) addr:0x02113d30 ambiguous
 _ZTV18daWater_Tatumaki_c kind:data(any) addr:0x02113d54
-data_ov026_02113d90 kind:data(any) addr:0x02113d90 ambiguous
-data_ov026_02113da8 kind:data(any) addr:0x02113da8 ambiguous
-data_ov026_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
+daWater_Tatumaki_c_vtblSlot15 kind:data(any) addr:0x02113d90 ambiguous
+daWater_Tatumaki_c_vtblSlot21 kind:data(any) addr:0x02113da8 ambiguous
+daWater_Tatumaki_c_vtblSlot28 kind:data(any) addr:0x02113dc4 ambiguous
 sSuikomiState0Pmf kind:data(any) addr:0x02113dd0
 sSuikomiInitState0Pmf kind:data(any) addr:0x02113dd8
 _ZTI17daWater_Suikomi_c kind:data(any) addr:0x02113de0
 _ZTS17daWater_Suikomi_c kind:data(any) addr:0x02113dec
 g_profile_WATER_SUIKOMI kind:data(any) addr:0x02113e00 ambiguous
 _ZTV17daWater_Suikomi_c kind:data(any) addr:0x02113e24
-data_ov026_02113e50 kind:data(any) addr:0x02113e50 ambiguous
-data_ov026_02113e6c kind:data(any) addr:0x02113e6c ambiguous
-data_ov026_02113e88 kind:data(any) addr:0x02113e88 ambiguous
+daWater_Suikomi_c_vtblSlot11 kind:data(any) addr:0x02113e50 ambiguous
+daWater_Suikomi_c_vtblSlot18 kind:data(any) addr:0x02113e6c ambiguous
+daWater_Suikomi_c_vtblSlot25 kind:data(any) addr:0x02113e88 ambiguous
 gWlPoleLiftModelFile kind:bss addr:0x02113ea0
 @127 kind:bss addr:0x02113ea8
 BowserShutter_ClsnFile kind:bss addr:0x02113eb4

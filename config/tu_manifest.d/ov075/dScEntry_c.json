@@ -1356,7 +1356,7 @@
       "source": "0x0211c32c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d5fc",
+      "symbol": "sIconHalfExtentsEntry0DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d5fc"
@@ -1376,7 +1376,7 @@
       "source": "0x0211c334",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6bc",
+      "symbol": "sIconHalfExtentsEntry1DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6bc"
@@ -1396,7 +1396,7 @@
       "source": "0x0211c33c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6c8",
+      "symbol": "sIconHalfExtentsEntry2DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6c8"
@@ -1416,7 +1416,7 @@
       "source": "0x0211c344",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6e0",
+      "symbol": "sIconHalfExtentsEntry3DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6e0"
@@ -1436,7 +1436,7 @@
       "source": "0x0211c34c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6a4",
+      "symbol": "sIconHalfExtentsEntry4DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6a4"
@@ -1456,7 +1456,7 @@
       "source": "0x0211c354",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6ec",
+      "symbol": "sIconHalfExtentsEntry5DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6ec"
@@ -1476,7 +1476,7 @@
       "source": "0x0211c35c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6f8",
+      "symbol": "sIconHalfExtentsEntry6DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6f8"
@@ -1496,7 +1496,7 @@
       "source": "0x0211c364",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d710",
+      "symbol": "sIconHalfExtentsEntry7DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d710"
@@ -1516,7 +1516,7 @@
       "source": "0x0211c36c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d698",
+      "symbol": "sIconHalfExtentsEntry8DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d698"
@@ -1536,7 +1536,7 @@
       "source": "0x0211c374",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d5c0",
+      "symbol": "sIconHalfExtentsEntry9DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d5c0"
@@ -1556,7 +1556,7 @@
       "source": "0x0211c37c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d5cc",
+      "symbol": "sIconHalfExtentsEntry10DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d5cc"
@@ -1576,7 +1576,7 @@
       "source": "0x0211c384",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d5d8",
+      "symbol": "sIconHalfExtentsEntry11DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d5d8"
@@ -1596,7 +1596,7 @@
       "source": "0x0211c38c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6b0",
+      "symbol": "sIconHalfExtentsEntry12DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6b0"
@@ -1616,7 +1616,7 @@
       "source": "0x0211c394",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d5e4",
+      "symbol": "sIconHalfExtentsEntry13DtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d5e4"
@@ -1636,7 +1636,7 @@
       "source": "0x0211c39c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d5f0",
+      "symbol": "sSoundCaptionHalfExtentsEnDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d5f0"
@@ -1656,7 +1656,7 @@
       "source": "0x0211c3a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d68c",
+      "symbol": "sSoundCaptionHalfExtentsFrDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d68c"
@@ -1676,7 +1676,7 @@
       "source": "0x0211c3ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d608",
+      "symbol": "sSoundCaptionHalfExtentsDeDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d608"
@@ -1696,7 +1696,7 @@
       "source": "0x0211c3b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d614",
+      "symbol": "sSoundCaptionHalfExtentsItDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d614"
@@ -1716,7 +1716,7 @@
       "source": "0x0211c3bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d620",
+      "symbol": "sSoundCaptionHalfExtentsEsDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d620"
@@ -1736,7 +1736,7 @@
       "source": "0x0211c3c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d62c",
+      "symbol": "sBacklightCaptionHalfExtentsEnDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d62c"
@@ -1756,7 +1756,7 @@
       "source": "0x0211c3cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d638",
+      "symbol": "sBacklightCaptionHalfExtentsFrDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d638"
@@ -1776,7 +1776,7 @@
       "source": "0x0211c3d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d644",
+      "symbol": "sBacklightCaptionHalfExtentsDeDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d644"
@@ -1796,7 +1796,7 @@
       "source": "0x0211c3dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d704",
+      "symbol": "sBacklightCaptionHalfExtentsItDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d704"
@@ -1816,7 +1816,7 @@
       "source": "0x0211c3e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d650",
+      "symbol": "sBacklightCaptionHalfExtentsEsDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d650"
@@ -1836,7 +1836,7 @@
       "source": "0x0211c3ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d65c",
+      "symbol": "sCenterButtonHalfExtentsEnDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d65c"
@@ -1856,7 +1856,7 @@
       "source": "0x0211c3f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d6d4",
+      "symbol": "sCenterButtonHalfExtentsFrDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d6d4"
@@ -1876,7 +1876,7 @@
       "source": "0x0211c3fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d668",
+      "symbol": "sCenterButtonHalfExtentsDeDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d668"
@@ -1896,7 +1896,7 @@
       "source": "0x0211c404",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d674",
+      "symbol": "sCenterButtonHalfExtentsItDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d674"
@@ -1916,7 +1916,7 @@
       "source": "0x0211c40c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d680",
+      "symbol": "sCenterButtonHalfExtentsEsDtorNode",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d680"
@@ -3543,203 +3543,203 @@
   },
   "bss": [
     {
-      "symbol": "data_ov075_0211d5c0",
+      "symbol": "sIconHalfExtentsEntry9DtorNode",
       "address": "0x0211d5c0",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d5cc",
+      "symbol": "sIconHalfExtentsEntry10DtorNode",
       "address": "0x0211d5cc",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d5d8",
+      "symbol": "sIconHalfExtentsEntry11DtorNode",
       "address": "0x0211d5d8",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d5e4",
+      "symbol": "sIconHalfExtentsEntry13DtorNode",
       "address": "0x0211d5e4",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d5f0",
+      "symbol": "sSoundCaptionHalfExtentsEnDtorNode",
       "address": "0x0211d5f0",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d5fc",
+      "symbol": "sIconHalfExtentsEntry0DtorNode",
       "address": "0x0211d5fc",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d608",
+      "symbol": "sSoundCaptionHalfExtentsDeDtorNode",
       "address": "0x0211d608",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d614",
+      "symbol": "sSoundCaptionHalfExtentsItDtorNode",
       "address": "0x0211d614",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d620",
+      "symbol": "sSoundCaptionHalfExtentsEsDtorNode",
       "address": "0x0211d620",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d62c",
+      "symbol": "sBacklightCaptionHalfExtentsEnDtorNode",
       "address": "0x0211d62c",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d638",
+      "symbol": "sBacklightCaptionHalfExtentsFrDtorNode",
       "address": "0x0211d638",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d644",
+      "symbol": "sBacklightCaptionHalfExtentsDeDtorNode",
       "address": "0x0211d644",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d650",
+      "symbol": "sBacklightCaptionHalfExtentsEsDtorNode",
       "address": "0x0211d650",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d65c",
+      "symbol": "sCenterButtonHalfExtentsEnDtorNode",
       "address": "0x0211d65c",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d668",
+      "symbol": "sCenterButtonHalfExtentsDeDtorNode",
       "address": "0x0211d668",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d674",
+      "symbol": "sCenterButtonHalfExtentsItDtorNode",
       "address": "0x0211d674",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d680",
+      "symbol": "sCenterButtonHalfExtentsEsDtorNode",
       "address": "0x0211d680",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d68c",
+      "symbol": "sSoundCaptionHalfExtentsFrDtorNode",
       "address": "0x0211d68c",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d698",
+      "symbol": "sIconHalfExtentsEntry8DtorNode",
       "address": "0x0211d698",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6a4",
+      "symbol": "sIconHalfExtentsEntry4DtorNode",
       "address": "0x0211d6a4",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6b0",
+      "symbol": "sIconHalfExtentsEntry12DtorNode",
       "address": "0x0211d6b0",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6bc",
+      "symbol": "sIconHalfExtentsEntry1DtorNode",
       "address": "0x0211d6bc",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6c8",
+      "symbol": "sIconHalfExtentsEntry2DtorNode",
       "address": "0x0211d6c8",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6d4",
+      "symbol": "sCenterButtonHalfExtentsFrDtorNode",
       "address": "0x0211d6d4",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6e0",
+      "symbol": "sIconHalfExtentsEntry3DtorNode",
       "address": "0x0211d6e0",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6ec",
+      "symbol": "sIconHalfExtentsEntry5DtorNode",
       "address": "0x0211d6ec",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d6f8",
+      "symbol": "sIconHalfExtentsEntry6DtorNode",
       "address": "0x0211d6f8",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d704",
+      "symbol": "sBacklightCaptionHalfExtentsItDtorNode",
       "address": "0x0211d704",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
       "evidence": "destructor-registration node the static initializer passes to __register_global_object for one EntryPair"
     },
     {
-      "symbol": "data_ov075_0211d710",
+      "symbol": "sIconHalfExtentsEntry7DtorNode",
       "address": "0x0211d710",
       "size": "0x0000000c",
       "binding": "STB_GLOBAL",
@@ -3951,147 +3951,147 @@
   "defined_symbol_renames": [
     {
       "from": "@589",
-      "to": "data_ov075_0211d5c0",
+      "to": "sIconHalfExtentsEntry9DtorNode",
       "evidence": "compiler temp @627 is the destructor-registration node at 0x0211d5c0; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @630 to @627 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @627 to @630 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @627 to @625 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @628 to @631 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @631 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @630 to @631 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @631 to @629 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @621 to @619 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @619 to @613 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @613 to @578 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @583 to @589 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@592",
-      "to": "data_ov075_0211d5cc",
+      "to": "sIconHalfExtentsEntry10DtorNode",
       "evidence": "compiler temp @630 is the destructor-registration node at 0x0211d5cc; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @633 to @630 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @630 to @633 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @630 to @628 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @631 to @634 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @634 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @633 to @634 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @634 to @632 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @624 to @622 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @622 to @616 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @616 to @581 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @586 to @592 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@595",
-      "to": "data_ov075_0211d5d8",
+      "to": "sIconHalfExtentsEntry11DtorNode",
       "evidence": "compiler temp @633 is the destructor-registration node at 0x0211d5d8; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @636 to @633 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @633 to @636 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @633 to @631 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @634 to @637 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @637 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @636 to @637 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @637 to @635 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @627 to @625 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @625 to @619 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @619 to @584 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @589 to @595 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@601",
-      "to": "data_ov075_0211d5e4",
+      "to": "sIconHalfExtentsEntry13DtorNode",
       "evidence": "compiler temp @639 is the destructor-registration node at 0x0211d5e4; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @642 to @639 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @639 to @642 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @639 to @637 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @640 to @643 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @643 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @642 to @643 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @643 to @641 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @633 to @631 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @631 to @625 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @625 to @590 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @595 to @601 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@603",
-      "to": "data_ov075_0211d5f0",
+      "to": "sSoundCaptionHalfExtentsEnDtorNode",
       "evidence": "compiler temp @641 is the destructor-registration node at 0x0211d5f0; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @644 to @641 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @641 to @644 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @641 to @639 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @642 to @645 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @645 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @644 to @645 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @645 to @643 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @635 to @633 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @633 to @627 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @627 to @592 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @597 to @603 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@562",
-      "to": "data_ov075_0211d5fc",
+      "to": "sIconHalfExtentsEntry0DtorNode",
       "evidence": "compiler temp @600 is the destructor-registration node at 0x0211d5fc; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @603 to @600 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @600 to @603 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @600 to @598 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @601 to @604 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @604 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @603 to @604 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @604 to @602 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @594 to @592 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @592 to @586 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @586 to @551 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @556 to @562 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@609",
-      "to": "data_ov075_0211d608",
+      "to": "sSoundCaptionHalfExtentsDeDtorNode",
       "evidence": "compiler temp @647 is the destructor-registration node at 0x0211d608; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @650 to @647 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @647 to @650 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @647 to @645 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @648 to @651 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @651 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @650 to @651 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @651 to @649 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @641 to @639 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @639 to @633 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @633 to @598 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @603 to @609 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@612",
-      "to": "data_ov075_0211d614",
+      "to": "sSoundCaptionHalfExtentsItDtorNode",
       "evidence": "compiler temp @650 is the destructor-registration node at 0x0211d614; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @653 to @650 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @650 to @653 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @650 to @648 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @651 to @654 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @654 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @653 to @654 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @654 to @652 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @644 to @642 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @642 to @636 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @636 to @601 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @606 to @612 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@615",
-      "to": "data_ov075_0211d620",
+      "to": "sSoundCaptionHalfExtentsEsDtorNode",
       "evidence": "compiler temp @653 is the destructor-registration node at 0x0211d620; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @656 to @653 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @653 to @656 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @653 to @651 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @654 to @657 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @657 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @656 to @657 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @657 to @655 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @647 to @645 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @645 to @639 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @639 to @604 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @609 to @615 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@617",
-      "to": "data_ov075_0211d62c",
+      "to": "sBacklightCaptionHalfExtentsEnDtorNode",
       "evidence": "compiler temp @655 is the destructor-registration node at 0x0211d62c; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @658 to @655 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @655 to @658 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @655 to @653 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @656 to @659 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @659 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @658 to @659 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @659 to @657 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @649 to @647 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @647 to @641 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @641 to @606 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @611 to @617 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@620",
-      "to": "data_ov075_0211d638",
+      "to": "sBacklightCaptionHalfExtentsFrDtorNode",
       "evidence": "compiler temp @658 is the destructor-registration node at 0x0211d638; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @661 to @658 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @658 to @661 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @658 to @656 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @659 to @662 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @662 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @661 to @662 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @662 to @660 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @652 to @650 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @650 to @644 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @644 to @609 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @614 to @620 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@623",
-      "to": "data_ov075_0211d644",
+      "to": "sBacklightCaptionHalfExtentsDeDtorNode",
       "evidence": "compiler temp @661 is the destructor-registration node at 0x0211d644; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @664 to @661 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @661 to @664 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @661 to @659 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @662 to @665 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @665 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @664 to @665 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @665 to @663 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @655 to @653 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @653 to @647 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @647 to @612 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @617 to @623 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@629",
-      "to": "data_ov075_0211d650",
+      "to": "sBacklightCaptionHalfExtentsEsDtorNode",
       "evidence": "compiler temp @667 is the destructor-registration node at 0x0211d650; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @670 to @667 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @667 to @670 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @667 to @665 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @668 to @671 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @671 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @670 to @671 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @671 to @669 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @661 to @659 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @659 to @653 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @653 to @618 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @623 to @629 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@631",
-      "to": "data_ov075_0211d65c",
+      "to": "sCenterButtonHalfExtentsEnDtorNode",
       "evidence": "compiler temp @669 is the destructor-registration node at 0x0211d65c; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @672 to @669 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @669 to @672 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @669 to @667 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @670 to @673 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @673 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @672 to @673 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @673 to @671 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @663 to @661 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @661 to @655 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @655 to @620 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @625 to @631 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@637",
-      "to": "data_ov075_0211d668",
+      "to": "sCenterButtonHalfExtentsDeDtorNode",
       "evidence": "compiler temp @675 is the destructor-registration node at 0x0211d668; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @678 to @675 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @675 to @678 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @675 to @673 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @676 to @679 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @679 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @678 to @679 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @679 to @677 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @669 to @667 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @667 to @661 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @661 to @626 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @631 to @637 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@640",
-      "to": "data_ov075_0211d674",
+      "to": "sCenterButtonHalfExtentsItDtorNode",
       "evidence": "compiler temp @678 is the destructor-registration node at 0x0211d674; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @681 to @678 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @678 to @681 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @678 to @676 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @679 to @682 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @682 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @681 to @682 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @682 to @680 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @672 to @670 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @670 to @664 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @664 to @629 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @634 to @640 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@643",
-      "to": "data_ov075_0211d680",
+      "to": "sCenterButtonHalfExtentsEsDtorNode",
       "evidence": "compiler temp @681 is the destructor-registration node at 0x0211d680; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @684 to @681 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @681 to @684 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @681 to @679 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @682 to @685 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @685 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @684 to @685 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @685 to @683 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @675 to @673 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @673 to @667 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @667 to @632 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @637 to @643 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@606",
-      "to": "data_ov075_0211d68c",
+      "to": "sSoundCaptionHalfExtentsFrDtorNode",
       "evidence": "compiler temp @644 is the destructor-registration node at 0x0211d68c; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @647 to @644 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @644 to @647 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @644 to @642 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @645 to @648 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @648 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @647 to @648 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @648 to @646 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @638 to @636 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @636 to @630 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @630 to @595 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @600 to @606 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@586",
-      "to": "data_ov075_0211d698",
+      "to": "sIconHalfExtentsEntry8DtorNode",
       "evidence": "compiler temp @624 is the destructor-registration node at 0x0211d698; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @627 to @624 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @624 to @627 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @624 to @622 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @625 to @628 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @628 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @627 to @628 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @628 to @626 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @618 to @616 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @616 to @610 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @610 to @575 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @580 to @586 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@574",
-      "to": "data_ov075_0211d6a4",
+      "to": "sIconHalfExtentsEntry4DtorNode",
       "evidence": "compiler temp @612 is the destructor-registration node at 0x0211d6a4; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @615 to @612 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @612 to @615 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @612 to @610 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @613 to @616 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @616 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @615 to @616 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @616 to @614 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @606 to @604 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @604 to @598 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @598 to @563 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @568 to @574 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@598",
-      "to": "data_ov075_0211d6b0",
+      "to": "sIconHalfExtentsEntry12DtorNode",
       "evidence": "compiler temp @636 is the destructor-registration node at 0x0211d6b0; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @639 to @636 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @636 to @639 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @636 to @634 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @637 to @640 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @640 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @639 to @640 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @640 to @638 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @630 to @628 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @628 to @622 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @622 to @587 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @592 to @598 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@565",
-      "to": "data_ov075_0211d6bc",
+      "to": "sIconHalfExtentsEntry1DtorNode",
       "evidence": "compiler temp @603 is the destructor-registration node at 0x0211d6bc; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @606 to @603 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @603 to @606 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @603 to @601 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @604 to @607 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @607 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @606 to @607 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @607 to @605 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @597 to @595 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @595 to @589 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @589 to @554 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @559 to @565 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@568",
-      "to": "data_ov075_0211d6c8",
+      "to": "sIconHalfExtentsEntry2DtorNode",
       "evidence": "compiler temp @606 is the destructor-registration node at 0x0211d6c8; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @609 to @606 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @606 to @609 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @606 to @604 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @607 to @610 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @610 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @609 to @610 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @610 to @608 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @600 to @598 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @598 to @592 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @592 to @557 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @562 to @568 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@634",
-      "to": "data_ov075_0211d6d4",
+      "to": "sCenterButtonHalfExtentsFrDtorNode",
       "evidence": "compiler temp @672 is the destructor-registration node at 0x0211d6d4; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @675 to @672 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @672 to @675 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @672 to @670 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @673 to @676 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @676 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @675 to @676 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @676 to @674 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @666 to @664 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @664 to @658 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @658 to @623 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @628 to @634 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@571",
-      "to": "data_ov075_0211d6e0",
+      "to": "sIconHalfExtentsEntry3DtorNode",
       "evidence": "compiler temp @609 is the destructor-registration node at 0x0211d6e0; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @612 to @609 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @609 to @612 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @609 to @607 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @610 to @613 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @613 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @612 to @613 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @613 to @611 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @603 to @601 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @601 to @595 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @595 to @560 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @565 to @571 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@577",
-      "to": "data_ov075_0211d6ec",
+      "to": "sIconHalfExtentsEntry5DtorNode",
       "evidence": "compiler temp @615 is the destructor-registration node at 0x0211d6ec; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @618 to @615 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @615 to @618 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @615 to @613 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @616 to @619 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @619 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @618 to @619 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @619 to @617 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @609 to @607 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @607 to @601 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @601 to @566 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @571 to @577 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@580",
-      "to": "data_ov075_0211d6f8",
+      "to": "sIconHalfExtentsEntry6DtorNode",
       "evidence": "compiler temp @618 is the destructor-registration node at 0x0211d6f8; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @621 to @618 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @618 to @621 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @618 to @616 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @619 to @622 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @622 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @621 to @622 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @622 to @620 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @612 to @610 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @610 to @604 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @604 to @569 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @574 to @580 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@626",
-      "to": "data_ov075_0211d704",
+      "to": "sBacklightCaptionHalfExtentsItDtorNode",
       "evidence": "compiler temp @664 is the destructor-registration node at 0x0211d704; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @667 to @664 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @664 to @667 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @664 to @662 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @665 to @668 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @668 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @667 to @668 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @668 to @666 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @658 to @656 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @656 to @650 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @650 to @615 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @620 to @626 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@583",
-      "to": "data_ov075_0211d710",
+      "to": "sIconHalfExtentsEntry7DtorNode",
       "evidence": "compiler temp @621 is the destructor-registration node at 0x0211d710; renamed to the configured symbol. The emitted reference lands on the retail node. Re-keyed from @624 to @621 (uniform -3 across all 29 nodes, measured with tubuild verify EXTRA/MISSING): batch 43 made the d_s_entry.cpp helpers dScEntry_c members, which removed named declarations ahead of __sinit (the named-parameter extern of func_ov075_021160dc and the old helpers' cast locals), so its temps number three lower. Re-keyed from @621 to @624 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @621 to @619 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @622 to @625 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). | Re-keyed from @625 when GraphCallback2 named REG_DB_BG2CNT instead of a local register pointer (one named local fewer ahead of __sinit; measured with tubuild verify). Re-keyed from @624 to @625 when the goto cleanup shifted this compiler-local number (measured from the compiled object; same section, offset, size, type and binding). Re-keyed from @625 to @623 when a redundant pun was removed (same section, offset, size, type and binding). Re-keyed from @615 to @613 when the Fix12-to-fx32 branch merged origin/main (#5404's pun removal) (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @613 to @607 when the batch merged #5433 (dThIcon_c::Place) over #5434/#5437 (measured by pairing compiled objects: same stripped name, section, size and type, in order). Re-keyed from @607 to @572 after RenderPlayerScores' constant locals were removed (measured from the compiled object). Re-keyed from @577 to @583 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -4109,175 +4109,175 @@
       "evidence": "mwcc emits the ctor-table object local; the configured .ctor symbol is global"
     },
     {
-      "symbol": "data_ov075_0211d5c0",
+      "symbol": "sIconHalfExtentsEntry9DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d5c0"
     },
     {
-      "symbol": "data_ov075_0211d5cc",
+      "symbol": "sIconHalfExtentsEntry10DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d5cc"
     },
     {
-      "symbol": "data_ov075_0211d5d8",
+      "symbol": "sIconHalfExtentsEntry11DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d5d8"
     },
     {
-      "symbol": "data_ov075_0211d5e4",
+      "symbol": "sIconHalfExtentsEntry13DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d5e4"
     },
     {
-      "symbol": "data_ov075_0211d5f0",
+      "symbol": "sSoundCaptionHalfExtentsEnDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d5f0"
     },
     {
-      "symbol": "data_ov075_0211d5fc",
+      "symbol": "sIconHalfExtentsEntry0DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d5fc"
     },
     {
-      "symbol": "data_ov075_0211d608",
+      "symbol": "sSoundCaptionHalfExtentsDeDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d608"
     },
     {
-      "symbol": "data_ov075_0211d614",
+      "symbol": "sSoundCaptionHalfExtentsItDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d614"
     },
     {
-      "symbol": "data_ov075_0211d620",
+      "symbol": "sSoundCaptionHalfExtentsEsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d620"
     },
     {
-      "symbol": "data_ov075_0211d62c",
+      "symbol": "sBacklightCaptionHalfExtentsEnDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d62c"
     },
     {
-      "symbol": "data_ov075_0211d638",
+      "symbol": "sBacklightCaptionHalfExtentsFrDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d638"
     },
     {
-      "symbol": "data_ov075_0211d644",
+      "symbol": "sBacklightCaptionHalfExtentsDeDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d644"
     },
     {
-      "symbol": "data_ov075_0211d650",
+      "symbol": "sBacklightCaptionHalfExtentsEsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d650"
     },
     {
-      "symbol": "data_ov075_0211d65c",
+      "symbol": "sCenterButtonHalfExtentsEnDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d65c"
     },
     {
-      "symbol": "data_ov075_0211d668",
+      "symbol": "sCenterButtonHalfExtentsDeDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d668"
     },
     {
-      "symbol": "data_ov075_0211d674",
+      "symbol": "sCenterButtonHalfExtentsItDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d674"
     },
     {
-      "symbol": "data_ov075_0211d680",
+      "symbol": "sCenterButtonHalfExtentsEsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d680"
     },
     {
-      "symbol": "data_ov075_0211d68c",
+      "symbol": "sSoundCaptionHalfExtentsFrDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d68c"
     },
     {
-      "symbol": "data_ov075_0211d698",
+      "symbol": "sIconHalfExtentsEntry8DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d698"
     },
     {
-      "symbol": "data_ov075_0211d6a4",
+      "symbol": "sIconHalfExtentsEntry4DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6a4"
     },
     {
-      "symbol": "data_ov075_0211d6b0",
+      "symbol": "sIconHalfExtentsEntry12DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6b0"
     },
     {
-      "symbol": "data_ov075_0211d6bc",
+      "symbol": "sIconHalfExtentsEntry1DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6bc"
     },
     {
-      "symbol": "data_ov075_0211d6c8",
+      "symbol": "sIconHalfExtentsEntry2DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6c8"
     },
     {
-      "symbol": "data_ov075_0211d6d4",
+      "symbol": "sCenterButtonHalfExtentsFrDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6d4"
     },
     {
-      "symbol": "data_ov075_0211d6e0",
+      "symbol": "sIconHalfExtentsEntry3DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6e0"
     },
     {
-      "symbol": "data_ov075_0211d6ec",
+      "symbol": "sIconHalfExtentsEntry5DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6ec"
     },
     {
-      "symbol": "data_ov075_0211d6f8",
+      "symbol": "sIconHalfExtentsEntry6DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d6f8"
     },
     {
-      "symbol": "data_ov075_0211d704",
+      "symbol": "sBacklightCaptionHalfExtentsItDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d704"
     },
     {
-      "symbol": "data_ov075_0211d710",
+      "symbol": "sIconHalfExtentsEntry7DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; configured global at 0x0211d710"

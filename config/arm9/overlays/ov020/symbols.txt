@@ -129,21 +129,21 @@ _ZTI11daBookGen_c kind:data(any) addr:0x02114838
 _ZTI8daBook_c kind:data(any) addr:0x02114844
 _ZTS11daBookGen_c kind:data(any) addr:0x02114850
 g_profile_KILLER_BOOK kind:data(any) addr:0x02114860 ambiguous
-data_ov020_02114874 kind:data(any) addr:0x02114874 ambiguous
+g_profile_KILLER_BOOK_clipDistanceToFarDistance kind:data(any) addr:0x02114874 ambiguous
 g_profile_BOOK_GENERATOR kind:data(any) addr:0x0211487c ambiguous
 g_profile_BOOK_SWITCH kind:data(any) addr:0x02114898 ambiguous
 g_profile_SHOOT_BOOK kind:data(any) addr:0x021148b4 ambiguous
 _ZTV15BookShotSpawner kind:data(any) addr:0x021148d8
 _ZTV11daBookGen_c kind:data(any) addr:0x021148d8
-data_ov020_021148e0 kind:data(any) addr:0x021148e0 ambiguous
-data_ov020_021148f0 kind:data(any) addr:0x021148f0 ambiguous
+daBookGen_c_vtblSlot2 kind:data(any) addr:0x021148e0 ambiguous
+daBookGen_c_vtblSlot6 kind:data(any) addr:0x021148f0 ambiguous
 _ZTV8BookShot kind:data(any) addr:0x0211495c
 _ZTV8daBook_c kind:data(any) addr:0x0211495c
 _ZTS9daChair_c kind:data(any) addr:0x021149d8
 _ZTI9daChair_c kind:data(any) addr:0x021149e4
 g_profile_CHAIR kind:data(any) addr:0x021149f0 ambiguous
 _ZTV9daChair_c kind:data(any) addr:0x02114a14
-data_ov020_02114a18 kind:data(any) addr:0x02114a18 ambiguous
+daChair_c_vtblSlot1 kind:data(any) addr:0x02114a18 ambiguous
 sChairZeroData kind:data(any) addr:0x02114a90
 gBookModelFile kind:bss addr:0x02114aa0
 gBookAttackAnimationFile kind:bss addr:0x02114aa8

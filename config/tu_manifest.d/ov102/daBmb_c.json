@@ -861,7 +861,7 @@
       "source": "0x0214df98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e9f4",
+      "symbol": "sBmbCarryOffsetsRow1DtorNode",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e9f4"
@@ -881,7 +881,7 @@
       "source": "0x0214dfa0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214ea00",
+      "symbol": "sBmbCarryOffsetsRow2DtorNode",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214ea00"
@@ -901,7 +901,7 @@
       "source": "0x0214dfa8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e9e8",
+      "symbol": "sBmbCarryOffsetsRow3DtorNode",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e9e8"
@@ -947,21 +947,21 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov102_0214e9e8",
+      "symbol": "sBmbCarryOffsetsRow3DtorNode",
       "address": "0x0214e9e8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov102_0214e9f4",
+      "symbol": "sBmbCarryOffsetsRow1DtorNode",
       "address": "0x0214e9f4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov102_0214ea00",
+      "symbol": "sBmbCarryOffsetsRow2DtorNode",
       "address": "0x0214ea00",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -1033,7 +1033,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov102_0214e9c0' differs between the legacy file that used to hold func_ov102_0214ab1c and the one that held _ZN7daBmb_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header states: ONE file-scope extern \"C\" region carrying only what the C++-named members need, and every other member keeping its own independently-recovered spellings at BLOCK scope inside its own body, so two members are allowed to disagree about one symbol. No TUBUILD CONFLICT marker survives in the source. 35/35 byte-match.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov102_0214e9c8' differs between the legacy file that used to hold BeginCarried and the one that held _ZN7daBmb_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header states: ONE file-scope extern \"C\" region carrying only what the C++-named members need, and every other member keeping its own independently-recovered spellings at BLOCK scope inside its own body, so two members are allowed to disagree about one symbol. No TUBUILD CONFLICT marker survives in the source. 35/35 byte-match.",
     "FOLDED 2026-10-02: g_profile_BOMBHEI moved into this TU as BmbSpawnInfo (0x1c at ov102:0x0214e534). The profile fold forced the .data claim to span ZTS + ZTI + the two launch-speed tables + profile + ZTV (0x0214e4fc..0x0214e5d4, 0xd8), which pulled the class's own _ZTS/_ZTV from compiler-only deadstrip into licensed data and flipped production_mode to intact-object. 5 relocations rows added. tubuild verify 35/35 TEXT-VERIFIED. Copied from daObjKm2_Ami_Bou_c.",
-    "Static initializer folded: the walk and carry animation handles (ids 0x2b8/0x2b7) and the four-element Vector3 carry-offset table are real definitions in d_a_bmb.cpp, replacing the handwritten src/unnamed/ov102/__sinit_ov102_0214de70.cpp. mwcc emits __sinit_d_a_bmb.cpp (0x13c), its .ctor word and the six registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov102 .init, .ctor and .bss run in .text TU order; this initializer ends where d_a_shl's .init begins (0x0214dfac), its .bss 0x0214e9c0..0x0214ea48 sits between the previous TU's (ending 0x0214e9c0) and d_a_shl's (0x0214ea48), and the carry update in this TU is the only .text that reads the table. The initializer's element 1-3 pool words (0x0214df94, 0x0214df9c, 0x0214dfa4) are recorded as gBmbCarryOffsets + 0xc/0x18/0x24, as mwcc emits them; dsd names them by the interior labels data_ov102_0214ea24/30/3c, which stay in symbols.txt.",
+    "Static initializer folded: the walk and carry animation handles (ids 0x2b8/0x2b7) and the four-element Vector3 carry-offset table are real definitions in d_a_bmb.cpp, replacing the handwritten src/unnamed/ov102/__sinit_ov102_0214de70.cpp. mwcc emits __sinit_d_a_bmb.cpp (0x13c), its .ctor word and the six registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov102 .init, .ctor and .bss run in .text TU order; this initializer ends where d_a_shl's .init begins (0x0214dfac), its .bss 0x0214e9c0..0x0214ea48 sits between the previous TU's (ending 0x0214e9c0) and d_a_shl's (0x0214ea48), and the carry update in this TU is the only .text that reads the table. The initializer's element 1-3 pool words (0x0214df94, 0x0214df9c, 0x0214dfa4) are recorded as gBmbCarryOffsets + 0xc/0x18/0x24, as mwcc emits them; dsd names them by the interior labels gBmbCarryOffsetsRow1/30/3c, which stay in symbols.txt.",
     "Collision property member calls replace local helper declarations. Reconciled 6 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (61 sections, 300 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -1387,17 +1387,17 @@
     },
     {
       "from": "@624",
-      "to": "data_ov102_0214e9f4",
+      "to": "sBmbCarryOffsetsRow1DtorNode",
       "evidence": "compiler temp mapped to 0x0214e9f4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @644 to @652 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @652 to @593 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @593 to @630 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @630 to @642 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @642 to @647 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @650 to @652 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @652 to @656 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @656 to @655 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @655 to @661 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @661 to @624 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@627",
-      "to": "data_ov102_0214ea00",
+      "to": "sBmbCarryOffsetsRow2DtorNode",
       "evidence": "compiler temp mapped to 0x0214ea00 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @647 to @655 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @655 to @596 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @596 to @633 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @633 to @645 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @650 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @653 to @655 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @655 to @659 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @659 to @658 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @658 to @664 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @664 to @627 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@630",
-      "to": "data_ov102_0214e9e8",
+      "to": "sBmbCarryOffsetsRow3DtorNode",
       "evidence": "compiler temp mapped to 0x0214e9e8 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570) Re-keyed from @650 to @658 when UpdateAttachedPose's position launders became Vector3 locals and its sin-table reads FX_SinIdx/FX_CosIdx (#821). Re-keyed from @658 to @599 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @599 to @636 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @648 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @648 to @653 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @656 to @658 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @658 to @662 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @662 to @661 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @661 to @667 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @667 to @630 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -1427,19 +1427,19 @@
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov102_0214e9e8",
+      "symbol": "sBmbCarryOffsetsRow3DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov102_0214e9f4",
+      "symbol": "sBmbCarryOffsetsRow1DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov102_0214ea00",
+      "symbol": "sBmbCarryOffsetsRow2DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"

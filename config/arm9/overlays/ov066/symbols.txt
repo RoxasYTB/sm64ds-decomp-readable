@@ -177,4 +177,4 @@ sHandPattern5State kind:bss addr:0x0211b0bc
 sBodyDecisionState kind:bss addr:0x0211b0cc
 sBodyPattern4State kind:bss addr:0x0211b0dc
 sHandPattern6State kind:bss addr:0x0211b0ec
-data_ov066_0211b0fc kind:bss addr:0x0211b0fc
+sHandPattern6BssTail kind:bss addr:0x0211b0fc

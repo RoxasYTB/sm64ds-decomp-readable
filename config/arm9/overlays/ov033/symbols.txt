@@ -60,22 +60,22 @@ sTibiDekaTArea0Objects kind:data(any) addr:0x02111f9c
 _ZTI13daObjTtFuta_c kind:data(any) addr:0x0211233c
 _ZTS13daObjTtFuta_c kind:data(any) addr:0x02112348
 g_profile_TT_FUTA kind:data(any) addr:0x02112358 ambiguous
-data_ov033_02112368 kind:data(any) addr:0x02112368 ambiguous
+g_profile_TT_FUTA_clipRadiusToFarDistanceAndVtblHeader kind:data(any) addr:0x02112368 ambiguous
 _ZTV13daObjTtFuta_c kind:data(any) addr:0x0211237c
-data_ov033_021123e4 kind:data(any) addr:0x021123e4 ambiguous
-data_ov033_021123f4 kind:data(any) addr:0x021123f4 ambiguous
+daObjTtFuta_c_vtblSlot26 kind:data(any) addr:0x021123e4 ambiguous
+daObjTtFuta_c_vtblSlot30 kind:data(any) addr:0x021123f4 ambiguous
 _ZTI14daObjTtWater_c kind:data(any) addr:0x021123fc
-data_ov033_02112404 kind:data(any) addr:0x02112404 ambiguous
+daObjTtWater_c_typeinfoBase kind:data(any) addr:0x02112404 ambiguous
 _ZTS14daObjTtWater_c kind:data(any) addr:0x02112408
 g_profile_TT_WATER kind:data(any) addr:0x0211241c ambiguous
-data_ov033_02112428 kind:data(any) addr:0x02112428 ambiguous
-data_ov033_02112434 kind:data(any) addr:0x02112434 ambiguous
-data_ov033_02112438 kind:data(any) addr:0x02112438 ambiguous
+g_profile_TT_WATER_clipOffsetYToClipDistance kind:data(any) addr:0x02112428 ambiguous
+g_profile_TT_WATER_farDistance kind:data(any) addr:0x02112434 ambiguous
+g_profile_TT_WATER_vtblHeader kind:data(any) addr:0x02112438 ambiguous
 _ZTV14daObjTtWater_c kind:data(any) addr:0x02112440
-data_ov033_0211244c kind:data(any) addr:0x0211244c ambiguous
-data_ov033_02112464 kind:data(any) addr:0x02112464 ambiguous
-data_ov033_02112494 kind:data(any) addr:0x02112494 ambiguous
-data_ov033_021124ac kind:data(any) addr:0x021124ac ambiguous
+daObjTtWater_c_vtblSlot3 kind:data(any) addr:0x0211244c ambiguous
+daObjTtWater_c_vtblSlot9 kind:data(any) addr:0x02112464 ambiguous
+daObjTtWater_c_vtblSlot21 kind:data(any) addr:0x02112494 ambiguous
+daObjTtWater_c_vtblSlot27 kind:data(any) addr:0x021124ac ambiguous
 gTtObjFutaCollisionFile kind:bss addr:0x021124c0
 gTtObjFutaModelFile kind:bss addr:0x021124c8
 @424 kind:bss addr:0x021124d0
@@ -84,4 +84,4 @@ gTtObjWaterCollisionFile kind:bss addr:0x021124e8
 gTtObjWaterModelFile kind:bss addr:0x021124f0
 @334 kind:bss addr:0x021124f8
 @333 kind:bss addr:0x02112504
-data_ov033_02112510 kind:bss addr:0x02112510
+sTtWaterBssTail kind:bss addr:0x02112510

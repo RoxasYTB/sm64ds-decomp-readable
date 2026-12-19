@@ -65,23 +65,23 @@ sClockTowerArea0Objects kind:data(any) addr:0x021124e4
 _ZTI16daObjCtMecha10_c kind:data(any) addr:0x02112a84
 _ZTS16daObjCtMecha10_c kind:data(any) addr:0x02112a90
 g_profile_CT_MECHA10 kind:data(any) addr:0x02112aa4 ambiguous
-data_ov035_02112aa8 kind:data(any) addr:0x02112aa8 ambiguous
+g_profile_CT_MECHA10_behaviorPriorityToFarDistance kind:data(any) addr:0x02112aa8 ambiguous
 g_profile_CT_MECHA12L kind:data(any) addr:0x02112ac0 ambiguous
 g_profile_CT_MECHA12S kind:data(any) addr:0x02112adc ambiguous
 _ZTV16daObjCtMecha10_c kind:data(any) addr:0x02112b00
-data_ov035_02112b08 kind:data(any) addr:0x02112b08 ambiguous
+daObjCtMecha10_c_vtblSlot2 kind:data(any) addr:0x02112b08 ambiguous
 sTTCSpinnerSpeeds kind:data(any) addr:0x02112b80
 _ZTI16daObjCtMecha11_c kind:data(any) addr:0x02112b88
 _ZTS16daObjCtMecha11_c kind:data(any) addr:0x02112b94
 g_profile_CT_MECHA11 kind:data(any) addr:0x02112ba8 ambiguous
 _ZTV16daObjCtMecha11_c kind:data(any) addr:0x02112bcc
-data_ov035_02112bdc kind:data(any) addr:0x02112bdc ambiguous
-data_ov035_02112bec kind:data(any) addr:0x02112bec ambiguous
-data_ov035_02112c08 kind:data(any) addr:0x02112c08 ambiguous
-data_ov035_02112c18 kind:data(any) addr:0x02112c18 ambiguous
-data_ov035_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov035_02112c4c kind:data(any) addr:0x02112c4c ambiguous
-data_ov035_02112c58 kind:data(any) addr:0x02112c58 ambiguous
+daObjCtMecha11_c_vtblSlot4 kind:data(any) addr:0x02112bdc ambiguous
+daObjCtMecha11_c_vtblSlot8 kind:data(any) addr:0x02112bec ambiguous
+daObjCtMecha11_c_vtblSlot15 kind:data(any) addr:0x02112c08 ambiguous
+daObjCtMecha11_c_vtblSlot19 kind:data(any) addr:0x02112c18 ambiguous
+daObjCtMecha11_c_vtblSlot30 kind:data(any) addr:0x02112c44 ambiguous
+daObjCtMecha11_c_vtblZeroPadding0x80 kind:data(any) addr:0x02112c4c ambiguous
+daObjCtMecha11_c_vtblZeroPadding0x8c kind:data(any) addr:0x02112c58 ambiguous
 gCtMechaObj12sModelFile kind:bss addr:0x02112c60
 gCtMechaObj10CollisionFile kind:bss addr:0x02112c68
 gCtMechaObj12lModelFile kind:bss addr:0x02112c70
@@ -94,4 +94,4 @@ RotatingClockHand_ModelFile kind:bss addr:0x02112cb0
 RotatingClockHand_ClsnFile kind:bss addr:0x02112cb8
 @533 kind:bss addr:0x02112cc0
 @535 kind:bss addr:0x02112ccc
-data_ov035_02112cd8 kind:bss addr:0x02112cd8
+sCtMecha11BssTail kind:bss addr:0x02112cd8

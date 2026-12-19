@@ -124,7 +124,7 @@ sEwbIceModelColumn kind:data(any) addr:0x021231bc
 sEwbIceCollisionColumn kind:data(any) addr:0x021231c0
 sEwbIceClpsColumn kind:data(any) addr:0x021231c4
 _ZTV13daObjEwbIce_c kind:data(any) addr:0x021231e8
-data_ov073_02123254 kind:data(any) addr:0x02123254 ambiguous
+daObjEwbIce_c_vtblSlot27 kind:data(any) addr:0x02123254 ambiguous
 gKingIceDonketuDeadAnimationFile kind:bss addr:0x02123280
 gKingIceDonketuWalkAnimationFile kind:bss addr:0x02123288
 gKingIceDonketuJumpEdAnimationFile kind:bss addr:0x02123290

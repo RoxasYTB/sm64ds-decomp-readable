@@ -171,7 +171,7 @@ _ZTS7daPkn_c kind:data(any) addr:0x02130bec
 _ZTI7daPkn_c kind:data(any) addr:0x02130bf8
 g_profile_PAKUN kind:data(any) addr:0x02130c04
 _ZTV7daPkn_c kind:data(any) addr:0x02130c28
-data_ov084_02130ca4 kind:data(any) addr:0x02130ca4
+daPkn_c_vtblZeroPadding0x7c kind:data(any) addr:0x02130ca4
 gKuriboUnbalanceAnimationFile kind:bss addr:0x02130cc0
 gKuriboWaitAnimationFile kind:bss addr:0x02130cc8
 gKuriboStretchAnimationFile kind:bss addr:0x02130cd0

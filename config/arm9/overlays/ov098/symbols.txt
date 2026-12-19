@@ -90,8 +90,8 @@ _ZN7daWbm_c8BehaviorEv kind:function(arm,size=0xf4) addr:0x0213bc20
 _ZN7daWbm_c13InitResourcesEv kind:function(arm,size=0x1fc) addr:0x0213bd14
 _Z17daWbm_c_classInitv kind:function(arm,size=0x50) addr:0x0213bf10
 sWbmCarryOffsets kind:data(any) addr:0x0213bf60
-data_ov098_0213bf64 kind:data(any) addr:0x0213bf64
-data_ov098_0213bf68 kind:data(any) addr:0x0213bf68
+sWbmCarryOffsetsRow0Y kind:data(any) addr:0x0213bf64
+sWbmCarryOffsetsRow0ZToRow3Z kind:data(any) addr:0x0213bf68
 sBurstFragmentAngles kind:data(any) addr:0x0213bf90
 __sinit_d_a_obj_yajirusi.cpp kind:function(arm,size=0xbc) addr:0x0213bf9c
 __sinit_d_a_obj_block_s.cpp kind:function(arm,size=0x1bc) addr:0x0213c058
@@ -104,8 +104,8 @@ __sinit_d_a_wbm.cpp kind:function(arm,size=0x88) addr:0x0213c2b4
 _ZTI15daObjYajirusi_c kind:data(any) addr:0x0213c360
 _ZTS15daObjYajirusi_c kind:data(any) addr:0x0213c36c
 sYajirusiAssets kind:data(any) addr:0x0213c380
-data_ov098_0213c384 kind:data(any) addr:0x0213c384
-data_ov098_0213c388 kind:data(any) addr:0x0213c388
+sYajirusiAssetsVariant0Collision kind:data(any) addr:0x0213c384
+sYajirusiAssetsVariant0ClpsToVariant1Clps kind:data(any) addr:0x0213c388
 g_profile_YAJIRUSI_L kind:data(any) addr:0x0213c398 ambiguous
 g_profile_YAJIRUSI_R kind:data(any) addr:0x0213c3b4 ambiguous
 _ZTV15daObjYajirusi_c kind:data(any) addr:0x0213c3d8
@@ -148,7 +148,7 @@ _ZTS7daWbm_c kind:data(any) addr:0x0213c734
 _ZTI7daWbm_c kind:data(any) addr:0x0213c740
 g_profile_WATERBOMB kind:data(any) addr:0x0213c74c ambiguous
 _ZTV7daWbm_c kind:data(any) addr:0x0213c770
-data_ov098_0213c78c kind:data(any) addr:0x0213c78c ambiguous
+daWbm_c_vtblSlot7 kind:data(any) addr:0x0213c78c ambiguous
 gYajirusiLCollisionFile kind:bss addr:0x0213c800
 gYajirusiRModelFile kind:bss addr:0x0213c808
 gYajirusiLModelFile kind:bss addr:0x0213c810

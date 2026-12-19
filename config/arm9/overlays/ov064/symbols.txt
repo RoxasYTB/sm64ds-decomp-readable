@@ -291,7 +291,7 @@ _ZTI12daObjShell_c kind:data(any) addr:0x0211c588
 _ZTS12daObjShell_c kind:data(any) addr:0x0211c594
 g_profile_OBJ_SHELL kind:data(any) addr:0x0211c5a4 ambiguous
 _ZTV12daObjShell_c kind:data(any) addr:0x0211c5c8
-data_ov064_0211c610 kind:data(any) addr:0x0211c610 ambiguous
+daObjShell_c_vtblSlot18 kind:data(any) addr:0x0211c610 ambiguous
 gDonketuHitAnimationFile kind:bss addr:0x0211c660
 gDonketuModelFile kind:bss addr:0x0211c668
 gDonketuDeadAnimationFile kind:bss addr:0x0211c670
@@ -372,4 +372,4 @@ gObjShellOpenAnimationFile kind:bss addr:0x0211c9cc
 @89 kind:bss addr:0x0211c9d4
 @90 kind:bss addr:0x0211c9e0
 @88 kind:bss addr:0x0211c9ec
-data_ov064_0211c9f8 kind:bss addr:0x0211c9f8
+sShellBssTail kind:bss addr:0x0211c9f8

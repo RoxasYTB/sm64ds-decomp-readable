@@ -112,8 +112,8 @@ _ZTS14daChoro_Rock_c kind:data(any) addr:0x02127fd8
 g_profile_CHOROPU kind:data(any) addr:0x02127fec ambiguous
 g_profile_CHORO_ROCK kind:data(any) addr:0x02128008 ambiguous
 _ZTV14daChoro_Rock_c kind:data(any) addr:0x0212802c
-data_ov080_02128070 kind:data(any) addr:0x02128070 ambiguous
-data_ov080_0212808c kind:data(any) addr:0x0212808c ambiguous
+daChoro_Rock_c_vtblSlot17 kind:data(any) addr:0x02128070 ambiguous
+daChoro_Rock_c_vtblSlot24 kind:data(any) addr:0x0212808c ambiguous
 _ZTV11daChoropu_c kind:data(any) addr:0x021280b0
 @858 kind:data(any) addr:0x0212812c
 @860 kind:data(any) addr:0x02128134
