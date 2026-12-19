@@ -166,7 +166,7 @@
       "address": "0x020a4c64",
       "size": "0xcc",
       "binding": "STB_GLOBAL",
-      "evidence": "the capture effect kind, user callback, callback argument, and 0xc0-byte work union; data_020a4c70 is an interior alias of work."
+      "evidence": "the capture effect kind, user callback, callback argument, and 0xc0-byte work union; gCaptureEffectWork is an interior alias of work."
     }
   ],
   "compiler_only_output": [],

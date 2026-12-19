@@ -398,7 +398,7 @@
       "evidence": "optional sprite table Puff_ClearAll stores and Puff_Draw prefers over the per-language sPuffSprites"
     },
     {
-      "symbol": "data_ov006_021404cc",
+      "symbol": "sPuffsDtorNode",
       "address": "0x021404cc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -409,7 +409,7 @@
       "address": "0x021404d8",
       "size": "0x60",
       "binding": "STB_GLOBAL",
-      "evidence": "the three 0x20-byte Puff records (3 x 0x20 = 0x60); the static initializer builds them with __cxa_vec_ctor(C1, D1). Interior labels data_ov006_021404dc..021404f6 and sPuffPoolLast (&sPuffs[2], Puff_DrawAll's start) fall inside it"
+      "evidence": "the three 0x20-byte Puff records (3 x 0x20 = 0x60); the static initializer builds them with __cxa_vec_ctor(C1, D1). Interior labels sPuffs0Y..021404f6 and sPuffPoolLast (&sPuffs[2], Puff_DrawAll's start) fall inside it"
     },
     {
       "symbol": "sTrmpGoalRow",
@@ -721,7 +721,7 @@
   "defined_symbol_renames": [
     {
       "from": "@15",
-      "to": "data_ov006_021404cc",
+      "to": "sPuffsDtorNode",
       "evidence": "compiler temp: mwcc numbers this destructor-registration node @7, and ov064 already defines @7; it is renamed to the configured name at 0x021404cc. Paired by relocation: the emitted reference lands where the retail reference does. No bytes or relocations change. Re-keyed from @7 to @15 when Puff_Draw's sine-table read became FX_SinIdx from nitro/fx/fx_trig.h (the header's inlines raise the per-TU uniquifier by 8; measured from the compiled object)."
     },
     {
@@ -758,7 +758,7 @@
       "evidence": "compiler-local array destructor thunk for sPuffs; it is a configured initializer relocation destination at 0x020c8da8"
     },
     {
-      "symbol": "data_ov006_021404cc",
+      "symbol": "sPuffsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; DSD requires a configured global symbol at 0x021404cc, and changing the ELF binding preserves storage, relocations and bytes"
@@ -830,7 +830,7 @@
       "source": "0x0212f6b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021404cc",
+      "symbol": "sPuffsDtorNode",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021404cc"

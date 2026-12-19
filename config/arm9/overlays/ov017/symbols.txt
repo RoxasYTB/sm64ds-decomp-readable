@@ -31,12 +31,12 @@ sKaizokuShipArea0SimpleObjects kind:data(any) addr:0x02111b6c
 _ZTI14daObjKsWater_c kind:data(any) addr:0x02111bb4
 _ZTS14daObjKsWater_c kind:data(any) addr:0x02111bc0
 g_profile_KS_MIZU kind:data(any) addr:0x02111bd4 ambiguous
-data_ov017_02111be0 kind:data(any) addr:0x02111be0 ambiguous
+ProfileTail_KS_MIZU_Words3To8 kind:data(any) addr:0x02111be0 ambiguous
 _ZTV14daObjKsWater_c kind:data(any) addr:0x02111bf8
-data_ov017_02111c20 kind:data(any) addr:0x02111c20 ambiguous
-data_ov017_02111c54 kind:data(any) addr:0x02111c54 ambiguous
+VTable_daObjKsWater_c_Words10To22 kind:data(any) addr:0x02111c20 ambiguous
+VTable_daObjKsWater_c_Words23To33 kind:data(any) addr:0x02111c54 ambiguous
 gKsMizuCollisionFile kind:bss addr:0x02111c80
 gKsMizuModelFile kind:bss addr:0x02111c88
 @149 kind:bss addr:0x02111c90
 @480 kind:bss addr:0x02111c9c
-data_ov017_02111ca8 kind:bss addr:0x02111ca8
+sBssTailAfterKsWater kind:bss addr:0x02111ca8

@@ -554,7 +554,7 @@
       "evidence": "compiler PMF literal for &Heyho::MotionHitSpin (0x020c4e8c), emitted by Heyho::React; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
-      "symbol": "data_ov006_0213afc8",
+      "symbol": "pmf_Heyho_MotionHitSpin_2Tail",
       "address": "0x0213afc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -798,7 +798,7 @@
     "Seven shards (0x020c5370, 0x020c57d4, 0x020c5aa4, 0x020c5ec8, 0x020c64e4, 0x020c68f4, 0x020c6ca4) spell a struct copy differently from their .c originals: C++ copies a plain int-member struct member-wise where C99 emitted the cartridge's paired-load copy, so those copies go through a struct holding an int array.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "The .bss claim is the whole Heyho window 0x02140300..0x02140400, which ends where dMgJump3DMario's window starts. The six side offsets are function-local static Vector3(-0x100000, 0, 0) and Vector3(0x100000, 0, 0). The counters, sHeyhos, sHeyhoTakenRows and sJumpAdapters in that window are plain definitions with no initializer, so the file-handle sinit is unchanged.",
-    "PMF LITERAL CLAIM (2026-11-17): the 23 pmf_Heyho_* / data_ov006_0213afc8 externs are now &Heyho::X expressions. mwcc emits one 8-byte {fn, 0} .data constant per use (StateIdle x5, MotionChase/MotionLeave/MotionHitSpin x2), and each is renamed to its configured row, paired by consumer relocation and handler. .data 0x0213af18..0x0213afd0 is claimed. The compiler-numbered statics and temps after the first literal are re-keyed by consumer relocation (14 pins)."
+    "PMF LITERAL CLAIM (2026-11-17): the 23 pmf_Heyho_* / pmf_Heyho_MotionHitSpin_2Tail externs are now &Heyho::X expressions. mwcc emits one 8-byte {fn, 0} .data constant per use (StateIdle x5, MotionChase/MotionLeave/MotionHitSpin x2), and each is renamed to its configured row, paired by consumer relocation and handler. .data 0x0213af18..0x0213afd0 is claimed. The compiler-numbered statics and temps after the first literal are re-keyed by consumer relocation (14 pins)."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -1602,7 +1602,7 @@
       "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
     },
     {
-      "symbol": "data_ov006_0213afc8",
+      "symbol": "pmf_Heyho_MotionHitSpin_2Tail",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local PMF literal is a configured relocation destination (symbols.txt row is global)"
@@ -2163,7 +2163,7 @@
     },
     {
       "from": "@1182",
-      "to": "data_ov006_0213afc8",
+      "to": "pmf_Heyho_MotionHitSpin_2Tail",
       "evidence": "Compiler PMF literal: _Z15Heyho_SettleAllv assigns &Heyho::StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (_Z15Heyho_SettleAllv+0x104 loads 0x0213afc8 in the ROM) and by its own relocation target (Heyho::StateIdle at 0x020c4d1c). Re-keyed from @1215 to @1219 Re-keyed when the fly-in and regroup goal.x tests read through the GoalX accessor instead of a volatile cast (#821 r79) (measured from the compiled object: same section, value, size and de-numbered name). (measured from the compiled object). Re-keyed to @1221 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @1221 to @1225 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @1225 to @1213 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @1213 to @1211 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1211 to @1219 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @1219 to @1182 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]

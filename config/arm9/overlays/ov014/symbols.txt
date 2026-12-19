@@ -80,15 +80,15 @@ sBombheiMapArea0Star4Objects kind:data(any) addr:0x02113bd8
 sBombheiMapArea0SimpleObjects kind:data(any) addr:0x02113d08
 sBombheiMapArea0Objects kind:data(any) addr:0x02113fc8
 sWanwanShutterClpsBlock kind:data(any) addr:0x02114558
-data_ov014_02114568 kind:data(any) addr:0x02114568 ambiguous
-data_ov014_02114578 kind:data(any) addr:0x02114578
+sWanwanShutterClpsBlockTail kind:data(any) addr:0x02114568 ambiguous
+sSwitchDoorClpsBlock kind:data(any) addr:0x02114578
 sBSiSoClpsBlock kind:data(any) addr:0x02114598 ambiguous
 _ZTI14daObjBSwdoor_c kind:data(any) addr:0x021145b8
 sSwitchDoorResources kind:data(any) addr:0x021145c4
 _ZTS14daObjBSwdoor_c kind:data(any) addr:0x021145d0
 g_profile_SWITCHDOOR kind:data(any) addr:0x021145e4 ambiguous
 _ZTV14daObjBSwdoor_c kind:data(any) addr:0x02114608
-data_ov014_0211462c kind:data(any) addr:0x0211462c ambiguous
+VTable_daObjBSwdoor_c_Words9To31 kind:data(any) addr:0x0211462c ambiguous
 sWalkStateName kind:data(any) addr:0x02114688
 sWaitStateName kind:data(any) addr:0x02114690
 sAttackStateName kind:data(any) addr:0x02114698
@@ -111,22 +111,22 @@ sBombDamageStateName kind:data(any) addr:0x02114724
 sGiantDamageStateName kind:data(any) addr:0x02114730
 _ZTS10daWanwan_c kind:data(any) addr:0x02114740
 g_profile_WANWAN kind:data(any) addr:0x02114750 ambiguous
-data_ov014_02114768 kind:data(any) addr:0x02114768 ambiguous
+ProfileTail_WANWAN_Words6To6 kind:data(any) addr:0x02114768 ambiguous
 sWanwanStates kind:data(any) addr:0x0211476c
-data_ov014_021147e4 kind:data(any) addr:0x021147e4 ambiguous
+sWanwanStatesTail kind:data(any) addr:0x021147e4 ambiguous
 _ZTV10daWanwan_c kind:data(any) addr:0x021147ec
-data_ov014_02114824 kind:data(any) addr:0x02114824 ambiguous
-data_ov014_02114860 kind:data(any) addr:0x02114860 ambiguous
+VTable_daWanwan_c_Words14To28 kind:data(any) addr:0x02114824 ambiguous
+VTable_daWanwan_c_Words29To30 kind:data(any) addr:0x02114860 ambiguous
 _ZTI20daObjWanwanShutter_c kind:data(any) addr:0x02114868
 _ZTS20daObjWanwanShutter_c kind:data(any) addr:0x02114874
-data_ov014_0211487c kind:data(any) addr:0x0211487c ambiguous
+TypeNameTail_daObjWanwanShutter_c kind:data(any) addr:0x0211487c ambiguous
 g_profile_WANWAN_SHUTTER kind:data(any) addr:0x0211488c ambiguous
-data_ov014_02114898 kind:data(any) addr:0x02114898 ambiguous
+ProfileTail_WANWAN_SHUTTER_Words3To8 kind:data(any) addr:0x02114898 ambiguous
 _ZTV20daObjWanwanShutter_c kind:data(any) addr:0x021148b0
-data_ov014_021148b4 kind:data(any) addr:0x021148b4 ambiguous
-data_ov014_021148b8 kind:data(any) addr:0x021148b8 ambiguous
-data_ov014_021148e0 kind:data(any) addr:0x021148e0 ambiguous
-data_ov014_021148f0 kind:data(any) addr:0x021148f0 ambiguous
+VTable_daObjWanwanShutter_c_Words1To1 kind:data(any) addr:0x021148b4 ambiguous
+VTable_daObjWanwanShutter_c_Words2To11 kind:data(any) addr:0x021148b8 ambiguous
+VTable_daObjWanwanShutter_c_Words12To15 kind:data(any) addr:0x021148e0 ambiguous
+VTable_daObjWanwanShutter_c_Words16To35 kind:data(any) addr:0x021148f0 ambiguous
 gBAnaShutterCollisionFile kind:bss addr:0x02114940
 gBAnaShutterModelFile kind:bss addr:0x02114948
 @636 kind:bss addr:0x02114950

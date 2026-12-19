@@ -87,29 +87,29 @@ _ZTS9daSBird_c kind:data(any) addr:0x0211391c
 _ZTI9daSBird_c kind:data(any) addr:0x02113928
 g_profile_SBIRD kind:data(any) addr:0x02113934 ambiguous
 _ZTV9daSBird_c kind:data(any) addr:0x02113958
-data_ov009_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov009_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov009_021139b0 kind:data(any) addr:0x021139b0 ambiguous
+VTable_daSBird_c_Words10To15 kind:data(any) addr:0x02113980 ambiguous
+VTable_daSBird_c_Words16To21 kind:data(any) addr:0x02113998 ambiguous
+VTable_daSBird_c_Words22To30 kind:data(any) addr:0x021139b0 ambiguous
 _ZTI14daObjMcWater_c kind:data(any) addr:0x021139d4
 _ZTS14daObjMcWater_c kind:data(any) addr:0x021139e0
 g_profile_MC_WATER kind:data(any) addr:0x021139f4 ambiguous
 _ZTV14daObjMcWater_c kind:data(any) addr:0x02113a18
-data_ov009_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov009_02113a74 kind:data(any) addr:0x02113a74 ambiguous
+VTable_daObjMcWater_c_Words14To22 kind:data(any) addr:0x02113a50 ambiguous
+VTable_daObjMcWater_c_Words23To31 kind:data(any) addr:0x02113a74 ambiguous
 _ZTI18daObjMc_Metalnet_c kind:data(any) addr:0x02113a98
-data_ov009_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
+TypeInfo_daObjMc_Metalnet_c_Words2To2 kind:data(any) addr:0x02113aa0 ambiguous
 _ZTS18daObjMc_Metalnet_c kind:data(any) addr:0x02113aa4
 g_profile_MC_METALNET kind:data(any) addr:0x02113abc ambiguous
 _ZTV18daObjMc_Metalnet_c kind:data(any) addr:0x02113ae0
-data_ov009_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov009_02113b2c kind:data(any) addr:0x02113b2c ambiguous
-data_ov009_02113b50 kind:data(any) addr:0x02113b50 ambiguous
+VTable_daObjMc_Metalnet_c_Words12To18 kind:data(any) addr:0x02113b10 ambiguous
+VTable_daObjMc_Metalnet_c_Words19To27 kind:data(any) addr:0x02113b2c ambiguous
+VTable_daObjMc_Metalnet_c_Words28To31 kind:data(any) addr:0x02113b50 ambiguous
 _ZTI10daMcFlag_c kind:data(any) addr:0x02113b60
 _ZTS10daMcFlag_c kind:data(any) addr:0x02113b6c
 g_profile_MC_FLAG kind:data(any) addr:0x02113b7c ambiguous
 _ZTV10daMcFlag_c kind:data(any) addr:0x02113ba0
-data_ov009_02113c08 kind:data(any) addr:0x02113c08 ambiguous
-data_ov009_02113c14 kind:data(any) addr:0x02113c14 ambiguous
+VTable_daMcFlag_c_Words26To28 kind:data(any) addr:0x02113c08 ambiguous
+VTable_daMcFlag_c_Words29To30 kind:data(any) addr:0x02113c14 ambiguous
 sMcFlagZeroData kind:data(any) addr:0x02113c1c
 gBirdModelFile kind:bss addr:0x02113c20
 gBirdFlyAnimationFile kind:bss addr:0x02113c28
@@ -118,50 +118,50 @@ gBirdFlyAnimationFile kind:bss addr:0x02113c28
 sSBirdStates kind:bss addr:0x02113c48
 gMcWaterModelFile kind:bss addr:0x02113c68
 gMcWaterCollisionFile kind:bss addr:0x02113c70
-data_ov009_02113c78 kind:bss addr:0x02113c78
-data_ov009_02113c84 kind:bss addr:0x02113c84
-data_ov009_02113c90 kind:bss addr:0x02113c90
-data_ov009_02113c9c kind:bss addr:0x02113c9c
-data_ov009_02113ca8 kind:bss addr:0x02113ca8
-data_ov009_02113cb4 kind:bss addr:0x02113cb4
-data_ov009_02113cc0 kind:bss addr:0x02113cc0
-data_ov009_02113ccc kind:bss addr:0x02113ccc
-data_ov009_02113cd8 kind:bss addr:0x02113cd8
-data_ov009_02113ce4 kind:bss addr:0x02113ce4
-data_ov009_02113cf0 kind:bss addr:0x02113cf0
-data_ov009_02113cfc kind:bss addr:0x02113cfc
-data_ov009_02113d08 kind:bss addr:0x02113d08
-data_ov009_02113d14 kind:bss addr:0x02113d14
-data_ov009_02113d20 kind:bss addr:0x02113d20
-data_ov009_02113d2c kind:bss addr:0x02113d2c
-data_ov009_02113d38 kind:bss addr:0x02113d38
-data_ov009_02113d44 kind:bss addr:0x02113d44
-data_ov009_02113d50 kind:bss addr:0x02113d50
-data_ov009_02113d5c kind:bss addr:0x02113d5c
-data_ov009_02113d68 kind:bss addr:0x02113d68
-data_ov009_02113d74 kind:bss addr:0x02113d74
-data_ov009_02113d80 kind:bss addr:0x02113d80
+gMcWaterModelFileDtorNode kind:bss addr:0x02113c78
+sMcWaterLoweredWaterfallPositions3DtorNode kind:bss addr:0x02113c84
+sMcWaterLoweredWaterfallPositions2DtorNode kind:bss addr:0x02113c90
+sMcWaterVsWaterfallPositions6DtorNode kind:bss addr:0x02113c9c
+sMcWaterVsWaterfallPositions4DtorNode kind:bss addr:0x02113ca8
+sMcWaterLoweredWaterfallPositions6DtorNode kind:bss addr:0x02113cb4
+gMcWaterCollisionFileDtorNode kind:bss addr:0x02113cc0
+sMcWaterVsWaterfallPositionsDtorNode kind:bss addr:0x02113ccc
+sMcWaterVsWaterfallPositions1DtorNode kind:bss addr:0x02113cd8
+sMcWaterVsWaterfallPositions2DtorNode kind:bss addr:0x02113ce4
+sMcWaterLoweredWaterfallPositions5DtorNode kind:bss addr:0x02113cf0
+sMcWaterLoweredWaterfallPositions4DtorNode kind:bss addr:0x02113cfc
+sMcWaterWaterfallPositions2DtorNode kind:bss addr:0x02113d08
+sMcWaterWaterfallPositions3DtorNode kind:bss addr:0x02113d14
+sMcWaterLoweredWaterfallPositions1DtorNode kind:bss addr:0x02113d20
+sMcWaterLoweredWaterfallPositionsDtorNode kind:bss addr:0x02113d2c
+sMcWaterVsWaterfallPositions5DtorNode kind:bss addr:0x02113d38
+sMcWaterWaterfallPositions6DtorNode kind:bss addr:0x02113d44
+sMcWaterWaterfallPositions5DtorNode kind:bss addr:0x02113d50
+sMcWaterWaterfallPositions4DtorNode kind:bss addr:0x02113d5c
+sMcWaterVsWaterfallPositions3DtorNode kind:bss addr:0x02113d68
+sMcWaterWaterfallPositionsDtorNode kind:bss addr:0x02113d74
+sMcWaterWaterfallPositions1DtorNode kind:bss addr:0x02113d80
 sMcWaterWaterfallPositions kind:bss addr:0x02113d8c
-data_ov009_02113d98 kind:bss addr:0x02113d98
-data_ov009_02113da4 kind:bss addr:0x02113da4
-data_ov009_02113db0 kind:bss addr:0x02113db0
-data_ov009_02113dbc kind:bss addr:0x02113dbc
-data_ov009_02113dc8 kind:bss addr:0x02113dc8
-data_ov009_02113dd4 kind:bss addr:0x02113dd4
+sMcWaterWaterfallPositions1 kind:bss addr:0x02113d98
+sMcWaterWaterfallPositions2 kind:bss addr:0x02113da4
+sMcWaterWaterfallPositions3 kind:bss addr:0x02113db0
+sMcWaterWaterfallPositions4 kind:bss addr:0x02113dbc
+sMcWaterWaterfallPositions5 kind:bss addr:0x02113dc8
+sMcWaterWaterfallPositions6 kind:bss addr:0x02113dd4
 sMcWaterVsWaterfallPositions kind:bss addr:0x02113de0
-data_ov009_02113dec kind:bss addr:0x02113dec
-data_ov009_02113df8 kind:bss addr:0x02113df8
-data_ov009_02113e04 kind:bss addr:0x02113e04
-data_ov009_02113e10 kind:bss addr:0x02113e10
-data_ov009_02113e1c kind:bss addr:0x02113e1c
-data_ov009_02113e28 kind:bss addr:0x02113e28
+sMcWaterVsWaterfallPositions1 kind:bss addr:0x02113dec
+sMcWaterVsWaterfallPositions2 kind:bss addr:0x02113df8
+sMcWaterVsWaterfallPositions3 kind:bss addr:0x02113e04
+sMcWaterVsWaterfallPositions4 kind:bss addr:0x02113e10
+sMcWaterVsWaterfallPositions5 kind:bss addr:0x02113e1c
+sMcWaterVsWaterfallPositions6 kind:bss addr:0x02113e28
 sMcWaterLoweredWaterfallPositions kind:bss addr:0x02113e34
-data_ov009_02113e40 kind:bss addr:0x02113e40
-data_ov009_02113e4c kind:bss addr:0x02113e4c
-data_ov009_02113e58 kind:bss addr:0x02113e58
-data_ov009_02113e64 kind:bss addr:0x02113e64
-data_ov009_02113e70 kind:bss addr:0x02113e70
-data_ov009_02113e7c kind:bss addr:0x02113e7c
+sMcWaterLoweredWaterfallPositions1 kind:bss addr:0x02113e40
+sMcWaterLoweredWaterfallPositions2 kind:bss addr:0x02113e4c
+sMcWaterLoweredWaterfallPositions3 kind:bss addr:0x02113e58
+sMcWaterLoweredWaterfallPositions4 kind:bss addr:0x02113e64
+sMcWaterLoweredWaterfallPositions5 kind:bss addr:0x02113e70
+sMcWaterLoweredWaterfallPositions6 kind:bss addr:0x02113e7c
 gMcMetalnetCollisionFile kind:bss addr:0x02113e88
 gMcMetalnetModelFile kind:bss addr:0x02113e90
 @401 kind:bss addr:0x02113e98

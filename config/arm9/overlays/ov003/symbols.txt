@@ -97,7 +97,7 @@ sTitleLevelNameBattanKingMap kind:data(any) addr:0x020b1600 local
 sTitleLevelNameMainCastleMap kind:data(any) addr:0x020b1610 local
 sTitleLevelNameOnimasuTestMap kind:data(any) addr:0x020b1620 local
 sTitleLevelNamePeachSliderMap kind:data(any) addr:0x020b1634 local
-data_ov003_020b1650 kind:data(any) addr:0x020b1650
+VTable_dScTitle_c kind:data(any) addr:0x020b1650
 _ZTV10dScTitle_c kind:data(any) addr:0x020b1650
 sStarSelectSubBackdropColor kind:data(any) addr:0x020b1698
 sStarSelectCharacterOrder kind:data(any) addr:0x020b169c
@@ -110,7 +110,7 @@ _ZTI12dScStarSel_c kind:data(any) addr:0x020b16bc
 sStarSelectCharYStep kind:data(any) addr:0x020b16c8
 _ZTS12dScStarSel_c kind:data(any) addr:0x020b16d4
 sStarSelectCharXStep kind:data(any) addr:0x020b16e4
-data_ov003_020b1704 kind:data(any) addr:0x020b1704
+VTable_dScStarSel_c kind:data(any) addr:0x020b1704
 _ZTV12dScStarSel_c kind:data(any) addr:0x020b1704
 sGameOverPromptTileOffsets kind:data(any) addr:0x020b174c
 g_profile_GAME_OVER kind:data(any) addr:0x020b1750 ambiguous
@@ -129,4 +129,4 @@ sGameOverGlyph2 kind:data(any) addr:0x020b1814
 sGameOverGlyph1 kind:data(any) addr:0x020b181c
 sGameOverGlyphTemplates kind:data(any) addr:0x020b1824
 sGameOverCompositeTemplate kind:data(any) addr:0x020b1848
-data_ov003_020b1888 kind:data(any) addr:0x020b1888
+sGameOverCompositeTemplateTail kind:data(any) addr:0x020b1888

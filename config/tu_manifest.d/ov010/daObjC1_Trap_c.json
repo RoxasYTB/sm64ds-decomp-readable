@@ -1253,7 +1253,7 @@
   "rodata": null,
   "initialized_prefix_aliases": [
     {
-      "symbol": "data_ov010_02112adc",
+      "symbol": "ProfileTail_C1_TRAP_Words7To8",
       "vtable": "_ZTV14daObjC1_Trap_c"
     }
   ]

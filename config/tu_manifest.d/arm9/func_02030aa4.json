@@ -41,7 +41,7 @@
       "address": "0x0209fc5c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "per-slot present flags (u8[4]); Session_Start zero-fills it, Session_RankPresentPlayers re-ranks against it; data_0209fc5d is an interior label"
+      "evidence": "per-slot present flags (u8[4]); Session_Start zero-fills it, Session_RankPresentPlayers re-ranks against it; gSessionSlotPresentFromSlot1 is an interior label"
     },
     {
       "symbol": "sSessionUnusedWord",

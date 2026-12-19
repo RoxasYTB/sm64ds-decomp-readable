@@ -51,7 +51,7 @@ sSnowMtArea0TexAnimScales kind:data(any) addr:0x02112a78
 sSnowMtArea0TexAnimMaterials kind:data(any) addr:0x02112a7c
 sSnowMtArea0TexAnimTranslations kind:data(any) addr:0x02112a98
 sPgMthrTexPatFiles kind:data(any) addr:0x02112c04
-data_ov018_02112c08 kind:data(any) addr:0x02112c08 ambiguous
+sPgMthrTexPatFiles1 kind:data(any) addr:0x02112c08 ambiguous
 sPgMthrAnimFiles kind:data(any) addr:0x02112c0c
 __sinit_d_a_obj_sm_lift.cpp kind:function(arm,size=0x6c) addr:0x02112c14
 __sinit_d_a_pg_mthr.cpp kind:function(arm,size=0x180) addr:0x02112c80
@@ -93,13 +93,13 @@ sSnowMtArea0Objects kind:data(any) addr:0x02113588
 _ZTI14daObjSm_Lift_c kind:data(any) addr:0x02113888
 _ZTS14daObjSm_Lift_c kind:data(any) addr:0x02113894
 g_profile_SM_LIFT kind:data(any) addr:0x021138a8 ambiguous
-data_ov018_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov018_021138c4 kind:data(any) addr:0x021138c4 ambiguous
+ProfileTail_SM_LIFT_Words5To6 kind:data(any) addr:0x021138bc ambiguous
+ProfileTail_SM_LIFT_Words7To8 kind:data(any) addr:0x021138c4 ambiguous
 _ZTV14daObjSm_Lift_c kind:data(any) addr:0x021138cc
-data_ov018_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov018_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov018_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov018_02113934 kind:data(any) addr:0x02113934 ambiguous
+VTable_daObjSm_Lift_c_Words3To8 kind:data(any) addr:0x021138d8 ambiguous
+VTable_daObjSm_Lift_c_Words9To11 kind:data(any) addr:0x021138f0 ambiguous
+VTable_daObjSm_Lift_c_Words12To25 kind:data(any) addr:0x021138fc ambiguous
+VTable_daObjSm_Lift_c_Words26To31 kind:data(any) addr:0x02113934 ambiguous
 @832 kind:data(any) addr:0x0211394c
 @729 kind:data(any) addr:0x02113954
 @731 kind:data(any) addr:0x0211395c
@@ -107,28 +107,28 @@ data_ov018_02113934 kind:data(any) addr:0x02113934 ambiguous
 @732 kind:data(any) addr:0x0211396c
 @728 kind:data(any) addr:0x02113974
 _ZTI10daPgMthr_c kind:data(any) addr:0x0211397c
-data_ov018_02113980 kind:data(any) addr:0x02113980 ambiguous
+TypeInfo_daPgMthr_c_Words1To2 kind:data(any) addr:0x02113980 ambiguous
 _ZTS10daPgMthr_c kind:data(any) addr:0x02113988
 g_profile_PENGUIN_MOTHER kind:data(any) addr:0x02113998 ambiguous
-data_ov018_021139b0 kind:data(any) addr:0x021139b0 ambiguous
+ProfileTail_PENGUIN_MOTHER_Words6To8 kind:data(any) addr:0x021139b0 ambiguous
 _ZTV10daPgMthr_c kind:data(any) addr:0x021139bc
-data_ov018_021139f4 kind:data(any) addr:0x021139f4 ambiguous
+VTable_daPgMthr_c_Words14To16 kind:data(any) addr:0x021139f4 ambiguous
 BridgePenguin_SpawnInfo kind:data(any) addr:0x02113a00 ambiguous
 _ZTS8daSCre_c kind:data(any) addr:0x02113a38
 _ZTI8daSCre_c kind:data(any) addr:0x02113a44
 g_profile_STAR_CREATE kind:data(any) addr:0x02113a50 ambiguous
 _ZTV8daSCre_c kind:data(any) addr:0x02113a74
-data_ov018_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
-data_ov018_02113abc kind:data(any) addr:0x02113abc ambiguous
+VTable_daSCre_c_Words11To17 kind:data(any) addr:0x02113aa0 ambiguous
+VTable_daSCre_c_Words18To30 kind:data(any) addr:0x02113abc ambiguous
 _ZTI15daObjIceBoard_c kind:data(any) addr:0x02113af0
 _ZTS15daObjIceBoard_c kind:data(any) addr:0x02113afc
 g_profile_ICE_BOARD kind:data(any) addr:0x02113b10 ambiguous
-data_ov018_02113b2c kind:data(any) addr:0x02113b2c ambiguous
+ProfileTail_ICE_BOARD_Words7To8 kind:data(any) addr:0x02113b2c ambiguous
 _ZTV15daObjIceBoard_c kind:data(any) addr:0x02113b34
-data_ov018_02113b50 kind:data(any) addr:0x02113b50 ambiguous
-data_ov018_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov018_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov018_02113b90 kind:data(any) addr:0x02113b90 ambiguous
+VTable_daObjIceBoard_c_Words7To17 kind:data(any) addr:0x02113b50 ambiguous
+VTable_daObjIceBoard_c_Words18To18 kind:data(any) addr:0x02113b7c ambiguous
+VTable_daObjIceBoard_c_Words19To22 kind:data(any) addr:0x02113b80 ambiguous
+VTable_daObjIceBoard_c_Words23To34 kind:data(any) addr:0x02113b90 ambiguous
 gSmLiftCollisionFile kind:bss addr:0x02113bc0
 gSmLiftModelFile kind:bss addr:0x02113bc8
 @773 kind:bss addr:0x02113bd0
@@ -148,4 +148,4 @@ daObjIceBoard_c_ClsnFile kind:bss addr:0x02113c7c
 daObjIceBoard_c_ModelFile kind:bss addr:0x02113c84
 @165 kind:bss addr:0x02113c8c
 @622 kind:bss addr:0x02113c98
-data_ov018_02113ca4 kind:bss addr:0x02113ca4
+sBssTailAfterIceBoard kind:bss addr:0x02113ca4

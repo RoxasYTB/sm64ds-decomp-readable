@@ -1,0 +1,487 @@
+module	addr	old	new	evidence
+main	0x020736f4	data_020736f4	gExceptionActionTable0	exception action table #0 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x020736fc	data_020736fc	gExceptionActionTable1	exception action table #1 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073704	data_02073704	gExceptionActionTable2	exception action table #2 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x0207370c	data_0207370c	gExceptionActionTable3	exception action table #3 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073714	data_02073714	gExceptionActionTable4	exception action table #4 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073724	data_02073724	gExceptionActionTable5	exception action table #5 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x0207372c	data_0207372c	gExceptionActionTable6	exception action table #6 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073740	data_02073740	gExceptionActionTable7	exception action table #7 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073768	data_02073768	gExceptionActionTable8	exception action table #8 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x0207377c	data_0207377c	gExceptionActionTable9	exception action table #9 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02073794	data_02073794	gExceptionActionTable10	exception action table #10 in .exception, read through gExceptionIndexTable entries (not referenced by code)
+main	0x02075650	data_02075650	sButtonMapControlMode0	entry 0 of gButtonMapsByControlMode, indexed by control->mode in d_s_stage_methods.cpp
+main	0x02075670	data_02075670	sButtonMapControlMode1	entry 1 of gButtonMapsByControlMode, indexed by control->mode in d_s_stage_methods.cpp
+main	0x02075690	data_02075690	sButtonMapControlMode2	entry 2 of gButtonMapsByControlMode, indexed by control->mode in d_s_stage_methods.cpp
+main	0x02078000	data_02078000	gEmbeddedParticleResourceBody	not referenced: bytes inside gEmbeddedParticleResource (0x02075f14..0x02082128), after its first 0x20ec bytes
+main	0x02081967	data_02081967	gEmbeddedParticleResourceTail	inside gEmbeddedParticleResource; the SVC_SoftReset ref is a stray literal-pool load, no code reads it as data
+main	0x02082314	data_02082314	FX_SinCosTableAngleIdx64	FX_SinCosTable_ sin/cos pair 64 (byte offset 0x100); callers address the pair directly instead of indexing
+main	0x02082414	data_02082414	FX_SinCosTableAngleIdx128	FX_SinCosTable_ sin/cos pair 128 (byte offset 0x200); callers address the pair directly instead of indexing
+main	0x02082614	data_02082614	FX_SinCosTableAngleIdx256	FX_SinCosTable_ sin/cos pair 256 (byte offset 0x400); callers address the pair directly instead of indexing
+main	0x02082714	data_02082714	FX_SinCosTableAngleIdx320	FX_SinCosTable_ sin/cos pair 320 (byte offset 0x500); callers address the pair directly instead of indexing
+main	0x0208e498	data_0208e498	sSoundDataSdatPath	ASCII "/data/sound_data.sdat", read by Sound_InitArchive
+main	0x02092718	data_02092718	gVTableHeaderDView	offset-to-top 0 + typeinfo pointer (_ZTI7dView_c) right before _ZTV7dView_c
+main	0x02099360	data_02099360	gVTableHeaderDBgPi	vtable header (offset 0 + typeinfo pointer) right before _ZTV5dBgPi
+main	0x0209a73c	data_0209a73c	gVTableHeaderTypeInfo	offset 0 + pointer to _ZTISt9type_info, right before _ZTVSt9type_info
+main	0x0209a74c	data_0209a74c	gVTableHeaderVmiClassTypeInfo	offset 0 + pointer to _ZTIN3abi21__vmi_class_type_infoE, right before its vtable
+main	0x0209a75c	data_0209a75c	gVTableHeaderSiClassTypeInfo	offset 0 + pointer to the __si_class_type_info typeinfo, right before its vtable
+main	0x0209a76c	data_0209a76c	gVTableHeaderClassTypeInfo	offset 0 + pointer to _ZTIN3abi17__class_type_infoE, right before its vtable
+main	0x02092780	data_02092780	gLinkIconOamSignalLevel0	entry 0 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x02092788	data_02092788	gLinkIconOamSignalLevel1	entry 1 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x02092790	data_02092790	gLinkIconOamSignalLevel2	entry 2 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x02092798	data_02092798	gLinkIconOamSignalLevel3	entry 3 of gLinkIconOamTable, indexed by Link_GetSignalLevel() in Session.cpp (an OAM record)
+main	0x020945f0	data_020945f0	sConnectionErrorCharsEn	entry 0 (En, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096394	data_02096394	sConnectionErrorScreenEn	entry 0 (En, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x02097fd4	data_02097fd4	sConnectionLostScreenEn	entry 0 (En, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x02094be4	data_02094be4	sConnectionErrorCharsFr	entry 1 (Fr, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x020965e0	data_020965e0	sConnectionErrorScreenFr	entry 1 (Fr, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x02098214	data_02098214	sConnectionLostScreenFr	entry 1 (Fr, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x020951c4	data_020951c4	sConnectionErrorCharsDe	entry 2 (De, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096808	data_02096808	sConnectionErrorScreenDe	entry 2 (De, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x0209843c	data_0209843c	sConnectionLostScreenDe	entry 2 (De, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x020957f8	data_020957f8	sConnectionErrorCharsIt	entry 3 (It, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096a7c	data_02096a7c	sConnectionErrorScreenIt	entry 3 (It, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x020986e0	data_020986e0	sConnectionLostScreenIt	entry 3 (It, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x02095dfc	data_02095dfc	sConnectionErrorCharsEs	entry 4 (Es, VS language index) of sConnectionErrorChars, indexed by GetLanguageIndexVS
+main	0x02096cb4	data_02096cb4	sConnectionErrorScreenEs	entry 4 (Es, VS language index) of sConnectionErrorScreens, indexed by GetLanguageIndexVS
+main	0x02098918	data_02098918	sConnectionLostScreenEs	entry 4 (Es, VS language index) of sConnectionLostScreens, indexed by GetLanguageIndexVS
+main	0x0209a414	data_0209a414	sLocaleEmptyString	zero string, last pointer of the locale time table (data_0209a470 order)
+main	0x0209a418	data_0209a418	sLocaleTimeFormat	ASCII "%T"
+main	0x0209a41c	data_0209a41c	sLocaleAmPm	ASCII "AM|PM"
+main	0x0209a424	data_0209a424	sLocaleNoconvFunctions	pointers to __mbtowc_noconv and __wctomb_noconv, read by _current_locale
+main	0x0209a42c	data_0209a42c	sLocaleDateFormat	ASCII "%m/%d/%y"
+main	0x0209a444	data_0209a444	sLocaleTime12HourFormat	ASCII "%I:%M:%S %p"
+main	0x0209a450	data_0209a450	sLocaleDateTimeFormat	ASCII "%a %b %e %T %Y"
+main	0x0209a460	data_0209a460	sLocaleCharPairAndTablePtr	bytes "A" ":" and a pointer to the halfword table at the next entry; read by _current_locale
+main	0x0209a470	data_0209a470	sLocaleTimeStrings	eight pointers (AM/PM, date-time, 12-hour, date, time, day names, month names, empty) read by _current_locale
+main	0x0209a490	data_0209a490	sLocaleDayNames	ASCII "Sun|Sunday|Mon|Monday|..." table
+main	0x0209a4e8	data_0209a4e8	sLocaleHalfwordOffsetTable	halfwords 2,4,6,... referenced by the locale char-pair record data_0209a460
+main	0x0209a55c	data_0209a55c	sLocaleMonthNames	ASCII "Jan|January|Feb|February|..." table
+main	0x0209b2ed	data_0209b2ed	gVsRoundWinsFromPlayer1	gVsRoundWins[1..3]; ov075 dScEntry_c::TallyRoundWinners reads them (like gPlayerMacAddressesFromAid1)
+main	0x0209d4bc	data_0209d4bc	gMinigameRngDtorNode	12-byte destructor registration node __sinit_Timer.cpp writes after constructing gMinigameRng
+main	0x0209d528	data_0209d528	gWatchdogDtorNode	12-byte destructor registration node __sinit_Watchdog_SetSuspended.cpp writes (see the comment in that file)
+main	0x0209e67c	data_0209e67c	gOamBufferMainEntries1To3	OAM::Reset copies entry 0 over 0x18 bytes of bufferMain+8 (entries 1-3)
+main	0x0209e694	data_0209e694	gOamBufferMainEntries4To127	OAM::Reset copies entry 0 over 0x3e0 bytes of bufferMain+0x20 (entries 4-127)
+main	0x0209f388	data_0209f388	gStarMarkerTypesDtorNode	12-byte destructor registration node of the object before it, written by __sinit_d_s_stage_methods.cpp
+main	0x0209fc5d	data_0209fc5d	gSessionSlotPresentFromSlot1	gSessionSlotPresent[1..3], read by Session_CheckPeersPresent and ov075 TallyRoundWinners
+main	0x020a0ce0	data_020a0ce0	gActiveMeshCollidersDtorNode	12-byte destructor registration node written by __sinit_d_bg_w_kc.cpp after gActiveMeshColliders
+main	0x020a0d1c	data_020a0d1c	gKcMbgScratchLineBgPiAndLine	gKcMbgScratchLine from +0x10 (dBgPi base and dM3dGLin) to +0x54; DetectClsn(dBgCh_Lin) passes it
+main	0x020a0d60	data_020a0d60	gKcMbgScratchLineClsnPos	gKcMbgScratchLine from +0x54 (the clsn position/end Vector3 DetectClsn reads and writes) to the end
+main	0x020a0de9	data_020a0de9	gTouchInfoEdge	gTouchInfo[0].edge, indexed by slot * 4 by every reader
+main	0x020a0dea	data_020a0dea	gTouchInfoX	gTouchInfo[0].x, indexed by slot * 4
+main	0x020a0deb	data_020a0deb	gTouchInfoY	gTouchInfo[0].y, indexed by slot * 4 (covers slots 1-3 too)
+main	0x020a1022	data_020a1022	gLinkSendPacketFrame	gLinkSendPacket field, LINK_PKT_FRAME/PROFILE_INDEX at +2; read by Link_StepWireless
+main	0x020a1023	data_020a1023	gLinkSendPacketProfile	gLinkSendPacket field, LINK_PKT_PROFILE at +3; read by Link_StepWireless
+main	0x020a1026	data_020a1026	gLinkSendPacketKeys	gLinkSendPacket field, LINK_PKT_KEYS at +6; read by Link_StepWireless
+main	0x020a1028	data_020a1028	gLinkSendPacketTouchX	gLinkSendPacket field, LINK_PKT_TOUCH_X at +8; read by Link_StepWireless
+main	0x020a1029	data_020a1029	gLinkSendPacketTouchY	gLinkSendPacket field, LINK_PKT_TOUCH_Y at +9; read by Link_StepWireless
+main	0x020a102a	data_020a102a	gLinkSendPacketTouchDown	gLinkSendPacket field, LINK_PKT_TOUCH_DOWN at +0xa; read by Link_StepWireless
+main	0x020a102b	data_020a102b	gLinkSendPacketInputYaw	gLinkSendPacket field, LINK_PKT_INPUT_YAW at +0xb; read by Link_StepWireless
+main	0x020a102d	data_020a102d	gLinkSendPacketPlayerCount	gLinkSendPacket field, LINK_PKT_PLAYER_COUNT at +0xd; read by Link_StepWireless
+main	0x020a102e	data_020a102e	gLinkSendPacketLanguage	gLinkSendPacket field, LINK_PKT_LANGUAGE at +0xe; read by Link_StepWireless
+main	0x020a102f	data_020a102f	gLinkSendPacketSettings	gLinkSendPacket field, LINK_PKT_SETTINGS at +0xf; read by Link_StepWireless
+main	0x020a1044	data_020a1044	gLocalInputRecordTouchX	gLocalInputRecord touch.x at +4; read by Link_StepWireless
+main	0x020a1046	data_020a1046	gLocalInputRecordTouchY	gLocalInputRecord touch.y at +6; read by Link_StepWireless
+main	0x020a1048	data_020a1048	gLocalInputRecordTouchState	gLocalInputRecord touch.touch and validity at +8; read by Link_StepWireless
+main	0x020a104c	data_020a104c	gLocalInputRecordFlags	gLocalInputRecord flags at +0xc; read by Link_StepWireless
+main	0x020a104e	data_020a104e	gLocalInputRecordKeys	gLocalInputRecord keys at +0xe; read by Link_StepWireless
+main	0x020a1050	data_020a1050	gLocalInputRecordInputYaw	gLocalInputRecord inputYaw at +0x10; read by Link_StepWireless
+main	0x020a1052	data_020a1052	gLocalInputRecordSettings	gLocalInputRecord settings[] at +0x12; read by Link_StepWireless
+main	0x020a10a6	data_020a10a6	gPlayerProfile0Name	gPlayerProfiles[0].name (+2), read by Link_Init
+main	0x020a10ba	data_020a10ba	gPlayerProfile1	gPlayerProfiles[1], one 0x16-byte MBUserInfo, read by Link_StepWireless
+main	0x020a10d0	data_020a10d0	gPlayerProfile2	gPlayerProfiles[2], one 0x16-byte MBUserInfo, read by Link_StepWireless
+main	0x020a10e6	data_020a10e6	gPlayerProfile3	gPlayerProfiles[3], one 0x16-byte MBUserInfo, read by Link_StepWireless
+main	0x020a10fe	data_020a10fe	gDownloadPlayProfile0Name	gDownloadPlayProfiles[0].name (+2), read by Link_Init
+main	0x020a1112	data_020a1112	gDownloadPlayProfilesFrom1	gDownloadPlayProfiles[1..3], filled in by Link_StepDownloadPlayParent
+main	0x020a1160	data_020a1160	gPlayerInputRecord0Flags	gPlayerInputRecords[0].flags (+0xc)
+main	0x020a1162	data_020a1162	gPlayerInputRecord0Keys	gPlayerInputRecords[0].keys (+0xe), read by Link_GetPlayerKeys
+main	0x020a1164	data_020a1164	gPlayerInputRecord0InputYaw	gPlayerInputRecords[0].inputYaw (+0x10), read by Link_SetPlayerInputYaw
+main	0x020a1166	data_020a1166	gPlayerInputRecord0Settings	gPlayerInputRecords[0].settings (+0x12), read by GetLinkByte
+main	0x020a1178	data_020a1178	gPlayerInputRecord1Frame	gPlayerInputRecords[1].frame (+0x24)
+main	0x020a117c	data_020a117c	gPlayerInputRecord1TouchOnward	gPlayerInputRecords[1] from .touch to the record end (+0x28); Link_StepLocal and Link_StepDownloadPlayParent copy it
+main	0x020a11a0	data_020a11a0	gPlayerInputRecord2TouchOnward	gPlayerInputRecords[2] from .touch to the record end (+0x4c); Link_StepLocal and Link_StepDownloadPlayParent copy it
+main	0x020a11c4	data_020a11c4	gPlayerInputRecord3TouchOnward	gPlayerInputRecords[3] from .touch to the record end (+0x70); Link_StepLocal and Link_StepDownloadPlayParent copy it
+main	0x020a1780	data_020a1780	gWmStatusTail	gWmStatus from +0x100 to the end of the WM status block; read by Link_StepDownloadPlayParent
+main	0x020a3fc0	data_020a3fc0	gWfsWorkParentContextTail	gWfsWork+0x2000 to its end, holding the parent context sync_bitmap and all_bitmap WFS_EnableSync/WFS_GetCurrentBitmap use
+main	0x020a4c70	data_020a4c70	gCaptureEffectWork	gCaptureEffect.work (+0xc, 0xc0 bytes), filled by CaptureEffect_Start and _SetKind
+main	0x020a4d84	data_020a4d84	sPlayerPlayableSeqCount	sPlayer[i].mPlayableSeqCount base (+0x18) written by Sound::Player::SetPlayableSeqCount
+main	0x020a608a	data_020a608a	gGXStateBg	gGXState.bg, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a608c	data_020a608c	gGXStateObj	gGXState.obj, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a608e	data_020a608e	gGXStateArm7	gGXState.arm7, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6090	data_020a6090	gGXStateTex	gGXState.tex, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6092	data_020a6092	gGXStateTexPltt	gGXState.texPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6094	data_020a6094	gGXStateClrImg	gGXState.clrImg, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6096	data_020a6096	gGXStateBgExtPltt	gGXState.bgExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a6098	data_020a6098	gGXStateObjExtPltt	gGXState.objExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a609a	data_020a609a	gGXStateSubBg	gGXState.sub_bg, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a609c	data_020a609c	gGXStateSubObj	gGXState.sub_obj, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a609e	data_020a609e	gGXStateSubBgExtPltt	gGXState.sub_bgExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a60a0	data_020a60a0	gGXStateSubObjExtPltt	gGXState.sub_objExtPltt, read by the GX_DisableBankFor*/GX_ResetBankFor* functions
+main	0x020a60c8	data_020a60c8	OSi_IrqCallbackInfo_Dma0Enable	OSi_IrqCallbackInfo[0].enable (+4), read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60cc	data_020a60cc	OSi_IrqCallbackInfo_Dma0ArgToDma3	OSi_IrqCallbackInfo[0].arg through entry 3 (DMA channels), +8, read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60f4	data_020a60f4	OSi_IrqCallbackInfo_Timer0Func	OSi_IrqCallbackInfo[4].func (+0x30, timer 0), read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60f8	data_020a60f8	OSi_IrqCallbackInfo_Timer0Enable	OSi_IrqCallbackInfo[4].enable (+0x34), read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a60fc	data_020a60fc	OSi_IrqCallbackInfo_Timer0ArgToTimer3	OSi_IrqCallbackInfo[4].arg through entry 7 (timers), +0x38, read by OSi_EnterDmaCallback/OSi_EnterTimerCallback
+main	0x020a7760	data_020a7760	sCommandArrayTail	sCommandArray+0x1000 to the end of the array, linked by SND_CommandInit
+main	0x0209f388	gStarMarkerTypesDtorNode	gClipperDtorNode	registration node __sinit_d_s_stage_methods.cpp passes to the registration call for gClipper (object 0x0209f43c, its destructor and this node are the three literals)
+main	0x020a0ce0	gActiveMeshCollidersDtorNode	gKcScratchPcDtorNode	registration node __sinit_d_bg_w_kc.cpp passes for gKcScratchPc (object, destructor and this node are the three literals)
+ov002	0x020ff0d8	data_ov002_020ff0d8	sTatefudaHeldPoseOffset0Y	sTatefudaHeldPoseOffsets[0].y (+4), read by daObjTatefuda_c::AttachToHolder
+ov002	0x020ff0dc	data_ov002_020ff0dc	sTatefudaHeldPoseOffset0ZAndOffset1	sTatefudaHeldPoseOffsets from [0].z (+8) to the end: the z of pose 0 and the whole pose 1, read by AttachToHolder
+ov002	0x02108ab4	data_ov002_02108ab4	gBigBrickBlockAssets0ClsnFile	gBigBrickBlockAssets[0].clsnFile (+4), read by daObjBlockL_c::InitResources and CleanupResources
+ov002	0x02108ab8	data_ov002_02108ab8	gBigBrickBlockAssetsFrom0Clps	gBigBrickBlockAssets from [0].clps (+8) to the next symbol, read by daObjBlockL_c::InitResources
+ov002	0x021098ec	data_ov002_021098ec	gSwitchResources0Collision	gSwitchResources[0].collision (+4), read by daObjSwitch_c::InitResources and CleanupResources
+ov002	0x021098f0	data_ov002_021098f0	gSwitchResourcesFrom0Clps	gSwitchResources from [0].clps (+8) to the end, read by daObjSwitch_c::InitResources
+ov002	0x0210b9a8	data_ov002_0210b9a8	sStaffRollDollSprite4	OAM sprite record gStaffRollDollSprites[4] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210b9fc	data_ov002_0210b9fc	sStaffRollDollSprite5	OAM sprite record gStaffRollDollSprites[5] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210ba14	data_ov002_0210ba14	sStaffRollDollSprite6	OAM sprite record gStaffRollDollSprites[6] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210ba2c	data_ov002_0210ba2c	sStaffRollDollSprite7	OAM sprite record gStaffRollDollSprites[7] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210bb1c	data_ov002_0210bb1c	sStaffRollDollSprite2	OAM sprite record gStaffRollDollSprites[2] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210bb3c	data_ov002_0210bb3c	sStaffRollDollSprite3	OAM sprite record gStaffRollDollSprites[3] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210bbc8	data_ov002_0210bbc8	sStaffRollDollSprite0	OAM sprite record gStaffRollDollSprites[0] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210bbf8	data_ov002_0210bbf8	sStaffRollDollSprite1	OAM sprite record gStaffRollDollSprites[1] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210bc28	data_ov002_0210bc28	sStaffRollDollSprite8	OAM sprite record gStaffRollDollSprites[8] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210bc58	data_ov002_0210bc58	sStaffRollDollSprite9	OAM sprite record gStaffRollDollSprites[9] points at, drawn by daDemo_c with OAM::RenderSub per doll frame
+ov002	0x0210be2c	data_ov002_0210be2c	sScrollSprite0	OAM sprite record gScrollSprites[0] points at, drawn by daDemo_c with OAM::RenderSub
+ov002	0x0210be4c	data_ov002_0210be4c	sScrollSprite3	OAM sprite record gScrollSprites[3] points at, drawn by daDemo_c with OAM::RenderSub
+ov002	0x0210be9c	data_ov002_0210be9c	sScrollSprite1	OAM sprite record gScrollSprites[1] points at, drawn by daDemo_c with OAM::RenderSub
+ov002	0x0210bef4	data_ov002_0210bef4	sScrollSprite2	OAM sprite record gScrollSprites[2] points at, drawn by daDemo_c with OAM::RenderSub
+ov002	0x0210c084	data_ov002_0210c084	gSoundObjRow0Volume	gSoundObjRows[0].volume (+4), read by daSoundObj_c::InitResources
+ov002	0x0210c088	data_ov002_0210c088	gSoundObjRow0CounterLimit	gSoundObjRows[0].counterLimit (+8), read by daSoundObj_c::InitResources
+ov002	0x0210c08a	data_ov002_0210c08a	gSoundObjRow0LoopAndLaterRows	gSoundObjRows from [0].loop (+0xa) to the end of the table, read by daSoundObj_c::InitResources
+ov002	0x0210dda0	data_ov002_0210dda0	sKurumajikuCartMountOffsets3DtorNode	registration node __sinit_d_a_obj_kurumajiku.cpp passes for sKurumajikuCartMountOffsets3
+ov002	0x0210ddac	data_ov002_0210ddac	sKurumajikuCartMountOffsetsDtorNode	registration node __sinit_d_a_obj_kurumajiku.cpp passes for sKurumajikuCartMountOffsets
+ov002	0x0210ddb8	data_ov002_0210ddb8	sKurumajikuCartMountOffsets1DtorNode	registration node __sinit_d_a_obj_kurumajiku.cpp passes for sKurumajikuCartMountOffsets1
+ov002	0x0210ddc4	data_ov002_0210ddc4	sKurumajikuCartMountOffsets2DtorNode	registration node __sinit_d_a_obj_kurumajiku.cpp passes for sKurumajikuCartMountOffsets2
+ov002	0x0210dddc	data_ov002_0210dddc	sKurumajikuCartMountOffsets1	sKurumajikuCartMountOffsets[1], built by __sinit_d_a_obj_kurumajiku.cpp
+ov002	0x0210dde8	data_ov002_0210dde8	sKurumajikuCartMountOffsets2	sKurumajikuCartMountOffsets[2]
+ov002	0x0210ddf4	data_ov002_0210ddf4	sKurumajikuCartMountOffsets3	sKurumajikuCartMountOffsets[3]
+ov002	0x02110b00	data_ov002_02110b00	sDemoViewEndStatic	function-local static sViewEnd of daDemo_c::RunCommand: right after its guard _ZGVsViewEnd$3750
+ov002	0x0211104c	data_ov002_0211104c	sWindowCuesTail	the 0xc0 bytes after sWindowCues[22] (0xb0), read by daDemo_c::RunCommand
+ov003	0x020b1888	data_ov003_020b1888	sGameOverCompositeTemplateTail	not referenced: zero bytes after sGameOverCompositeTemplate
+ov004	0x020bfa28	data_ov004_020bfa28	sMgCoinsDtorNode	registration node __sinit_d_mg_coins.cpp passes for sMgCoins (0x020bfa34), the object literal right before it
+ov004	0x020bfda8	data_ov004_020bfda8	sPsOptStylePos3DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos3 (object, destructor, node are three literals in a row)
+ov004	0x020bfdb4	data_ov004_020bfdb4	sPsOptStylePos1DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos1 (object, destructor, node are three literals in a row)
+ov004	0x020bfdc0	data_ov004_020bfdc0	sPsOptStylePos5DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos5 (object, destructor, node are three literals in a row)
+ov004	0x020bfdcc	data_ov004_020bfdcc	sPsOptIconPosA2DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosA2 (object, destructor, node are three literals in a row)
+ov004	0x020bfdd8	data_ov004_020bfdd8	sPsOptIconPosA1DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosA1 (object, destructor, node are three literals in a row)
+ov004	0x020bfde4	data_ov004_020bfde4	sPsOptIconPosA3DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosA3 (object, destructor, node are three literals in a row)
+ov004	0x020bfdf0	data_ov004_020bfdf0	sPsOptStylePos2DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos2 (object, destructor, node are three literals in a row)
+ov004	0x020bfdfc	data_ov004_020bfdfc	sPsOptStylePos6DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos6 (object, destructor, node are three literals in a row)
+ov004	0x020bfe08	data_ov004_020bfe08	sPsOptStylePosDtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos (object, destructor, node are three literals in a row)
+ov004	0x020bfe14	data_ov004_020bfe14	sPsOptIconPosB4DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosB4 (object, destructor, node are three literals in a row)
+ov004	0x020bfe20	data_ov004_020bfe20	sPsOptIconPosADtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosA (object, destructor, node are three literals in a row)
+ov004	0x020bfe2c	data_ov004_020bfe2c	sPsOptIconPosB3DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosB3 (object, destructor, node are three literals in a row)
+ov004	0x020bfe38	data_ov004_020bfe38	sPsOptIconPosB2DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosB2 (object, destructor, node are three literals in a row)
+ov004	0x020bfe44	data_ov004_020bfe44	sPsOptIconPosB1DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosB1 (object, destructor, node are three literals in a row)
+ov004	0x020bfe50	data_ov004_020bfe50	sPsOptIconPosBDtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosB (object, destructor, node are three literals in a row)
+ov004	0x020bfe5c	data_ov004_020bfe5c	sPsOptStylePos4DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptStylePos4 (object, destructor, node are three literals in a row)
+ov004	0x020bfe68	data_ov004_020bfe68	sPsOptIconPosA4DtorNode	12-byte destructor registration node __sinit_d_mg_ps_opt.cpp passes for sPsOptIconPosA4 (object, destructor, node are three literals in a row)
+ov004	0x020bfe78	data_ov004_020bfe78	sPsOptIconPosA1	sPsOptIconPosA[1] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe7c	data_ov004_020bfe7c	sPsOptIconPosA2	sPsOptIconPosA[2] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe80	data_ov004_020bfe80	sPsOptIconPosA3	sPsOptIconPosA[3] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe84	data_ov004_020bfe84	sPsOptIconPosA4	sPsOptIconPosA[4] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe8c	data_ov004_020bfe8c	sPsOptIconPosB1	sPsOptIconPosB[1] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe90	data_ov004_020bfe90	sPsOptIconPosB2	sPsOptIconPosB[2] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe94	data_ov004_020bfe94	sPsOptIconPosB3	sPsOptIconPosB[3] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfe98	data_ov004_020bfe98	sPsOptIconPosB4	sPsOptIconPosB[4] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfea0	data_ov004_020bfea0	sPsOptStylePos1	sPsOptStylePos[1] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfea4	data_ov004_020bfea4	sPsOptStylePos2	sPsOptStylePos[2] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfea8	data_ov004_020bfea8	sPsOptStylePos3	sPsOptStylePos[3] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfeac	data_ov004_020bfeac	sPsOptStylePos4	sPsOptStylePos[4] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfeb0	data_ov004_020bfeb0	sPsOptStylePos5	sPsOptStylePos[5] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfeb4	data_ov004_020bfeb4	sPsOptStylePos6	sPsOptStylePos[6] (a PsOptHalfSize, 4 bytes), built by __sinit_d_mg_ps_opt.cpp
+ov004	0x020bfeb8	data_ov004_020bfeb8	sPsOptStylePosEnd	not referenced: bss after sPsOptStylePos[6], end of the ov004 bss run
+ov006	0x0212ed8a	data_ov006_0212ed8a	sRouletteQuadNumbers0Col1	sRouletteQuadNumbers[0][1] (+2), read by RouletteRacer_GetPayout
+ov006	0x0212ed8c	data_ov006_0212ed8c	sRouletteQuadNumbers0Col2	sRouletteQuadNumbers[0][2] (+4), read by RouletteRacer_GetPayout
+ov006	0x0212ed8e	data_ov006_0212ed8e	sRouletteQuadNumbers0Col3AndLaterRows	sRouletteQuadNumbers from [0][3] (+6) to the end, read by RouletteRacer_GetPayout
+ov006	0x0212edba	data_ov006_0212edba	sRoulettePairNumbers0Col1AndLaterRows	sRoulettePairNumbers from [0][1] (+2) to the end, read by RouletteRacer_GetPayout
+ov006	0x02134200	data_ov006_02134200	sTeresaVanishPuffSprite4	OAM sprite record pointed to by entry 4 of sTeresaVanishPuffSprites
+ov006	0x02134218	data_ov006_02134218	sTeresaVanishPuffSpritesFrom2	not referenced: pointer table sTeresaVanishPuffSprites continued from entry 2
+ov006	0x02134224	data_ov006_02134224	sTeresaVanishPuffSprite3	OAM sprite record pointed to by entry 3 of sTeresaVanishPuffSprites
+ov006	0x02134274	data_ov006_02134274	sTeresaVanishPuffSprite2	OAM sprite record pointed to by entry 2 of sTeresaVanishPuffSprites
+ov006	0x021346c0	data_ov006_021346c0	sMgButtonFrameSprite0	OAM sprite record pointed to by entry 0 of sMgButtonFrameSprites
+ov006	0x02134fec	data_ov006_02134fec	sCardPayoutHighlightRow5Sprite1Tail	not referenced: bytes after sCardPayoutHighlightRow5Sprite1+4, same OAM record, ending with the 0xffff terminator
+ov006	0x02136a34	data_ov006_02136a34	sPachinkoPipeSprite13Tail	not referenced: the 0xffff terminator word after sPachinkoPipeSprite13+4
+ov006	0x02136e44	data_ov006_02136e44	sMgTextEnglishSprite21	OAM sprite record pointed to by entry 21 of sMgTextSpritesEnglish
+ov006	0x02136e5c	data_ov006_02136e5c	sMgTextEnglishSprite20	OAM sprite record pointed to by entry 20 of sMgTextSpritesEnglish
+ov006	0x02136e74	data_ov006_02136e74	sMgTextItalianSprite19	OAM sprite record pointed to by entry 19 of sMgTextSpritesItalian
+ov006	0x02136e8c	data_ov006_02136e8c	sMgTextEnglishSprite19	OAM sprite record pointed to by entry 19 of sMgTextSpritesEnglish
+ov006	0x02136e94	data_ov006_02136e94	sMgTextEnglishSprite16	OAM sprite record pointed to by entry 16 of sMgTextSpritesEnglish
+ov006	0x02136ea4	data_ov006_02136ea4	sMgTextEnglishSprite15	OAM sprite record pointed to by entry 15 of sMgTextSpritesEnglish
+ov006	0x02136eac	data_ov006_02136eac	sMgTextEnglishSprite14	OAM sprite record pointed to by entry 14 of sMgTextSpritesEnglish
+ov006	0x02136eb4	data_ov006_02136eb4	sMgTextItalianSprite7	OAM sprite record pointed to by entry 7 of sMgTextSpritesItalian
+ov006	0x02136ebc	data_ov006_02136ebc	sMgTextItalianSprite15	OAM sprite record pointed to by entry 15 of sMgTextSpritesItalian
+ov006	0x02136ed4	data_ov006_02136ed4	sMgTextItalianSprite13	OAM sprite record pointed to by entry 13 of sMgTextSpritesItalian
+ov006	0x02136f14	data_ov006_02136f14	sMgTextItalianSprite16	OAM sprite record pointed to by entry 16 of sMgTextSpritesItalian
+ov006	0x02136f24	data_ov006_02136f24	sMgTextItalianSprite8	OAM sprite record pointed to by entry 8 of sMgTextSpritesItalian
+ov006	0x02136f4c	data_ov006_02136f4c	sMgTextItalianSprite6	OAM sprite record pointed to by entry 6 of sMgTextSpritesItalian
+ov006	0x02136f54	data_ov006_02136f54	sMgTextItalianSprite21	OAM sprite record pointed to by entry 21 of sMgTextSpritesItalian
+ov006	0x02136fac	data_ov006_02136fac	sMgTextItalianSprite12	OAM sprite record pointed to by entry 12 of sMgTextSpritesItalian
+ov006	0x02136fb4	data_ov006_02136fb4	sMgTextItalianSprite11	OAM sprite record pointed to by entry 11 of sMgTextSpritesItalian
+ov006	0x02136fdc	data_ov006_02136fdc	sMgTextItalianSprite20	OAM sprite record pointed to by entry 20 of sMgTextSpritesItalian
+ov006	0x0213700c	data_ov006_0213700c	sMgTextItalianSprite9	OAM sprite record pointed to by entry 9 of sMgTextSpritesItalian
+ov006	0x0213706c	data_ov006_0213706c	sMgTextSpanishSprite21	OAM sprite record pointed to by entry 21 of sMgTextSpritesSpanish
+ov006	0x02137074	data_ov006_02137074	sMgTextSpanishSprite20	OAM sprite record pointed to by entry 20 of sMgTextSpritesSpanish
+ov006	0x0213707c	data_ov006_0213707c	sMgTextSpanishSprite19	OAM sprite record pointed to by entry 19 of sMgTextSpritesSpanish
+ov006	0x0213708c	data_ov006_0213708c	sMgTextItalianSprite14	OAM sprite record pointed to by entry 14 of sMgTextSpritesItalian
+ov006	0x02137094	data_ov006_02137094	sMgTextSpanishSprite16	OAM sprite record pointed to by entry 16 of sMgTextSpritesSpanish
+ov006	0x0213709c	data_ov006_0213709c	sMgTextSpanishSprite15	OAM sprite record pointed to by entry 15 of sMgTextSpritesSpanish
+ov006	0x021370a4	data_ov006_021370a4	sMgTextSpanishSprite14	OAM sprite record pointed to by entry 14 of sMgTextSpritesSpanish
+ov006	0x021370ac	data_ov006_021370ac	sMgTextSpanishSprite13	OAM sprite record pointed to by entry 13 of sMgTextSpritesSpanish
+ov006	0x021370b4	data_ov006_021370b4	sMgTextSpanishSprite12	OAM sprite record pointed to by entry 12 of sMgTextSpritesSpanish
+ov006	0x021370bc	data_ov006_021370bc	sMgTextSpanishSprite11	OAM sprite record pointed to by entry 11 of sMgTextSpritesSpanish
+ov006	0x021370cc	data_ov006_021370cc	sMgTextSpanishSprite9	OAM sprite record pointed to by entry 9 of sMgTextSpritesSpanish
+ov006	0x021370d4	data_ov006_021370d4	sMgTextSpanishSprite8	OAM sprite record pointed to by entry 8 of sMgTextSpritesSpanish
+ov006	0x021370dc	data_ov006_021370dc	sMgTextSpanishSprite7	OAM sprite record pointed to by entry 7 of sMgTextSpritesSpanish
+ov006	0x021370e4	data_ov006_021370e4	sMgTextSpanishSprite6	OAM sprite record pointed to by entry 6 of sMgTextSpritesSpanish
+ov006	0x02137124	data_ov006_02137124	sMgTextEnglishSprite17	OAM sprite record pointed to by entry 17 of sMgTextSpritesEnglish
+ov006	0x02137134	data_ov006_02137134	sMgTextItalianSprite17	OAM sprite record pointed to by entry 17 of sMgTextSpritesItalian
+ov006	0x02137174	data_ov006_02137174	sMgTextSpanishSprite17	OAM sprite record pointed to by entry 17 of sMgTextSpritesSpanish
+ov006	0x02137184	data_ov006_02137184	sMgTextItalianSprite5	OAM sprite record pointed to by entry 5 of sMgTextSpritesItalian
+ov006	0x021371f4	data_ov006_021371f4	sMgTextEnglishSprite18	OAM sprite record pointed to by entry 18 of sMgTextSpritesEnglish
+ov006	0x0213720c	data_ov006_0213720c	sMgTextItalianSprite18	OAM sprite record pointed to by entry 18 of sMgTextSpritesItalian
+ov006	0x0213723c	data_ov006_0213723c	sMgTextSpanishSprite18	OAM sprite record pointed to by entry 18 of sMgTextSpritesSpanish
+ov006	0x02137294	data_ov006_02137294	sMgTextItalianSprite10	OAM sprite record pointed to by entry 10 of sMgTextSpritesItalian
+ov006	0x021372b4	data_ov006_021372b4	sMgTextSpanishSprite10	OAM sprite record pointed to by entry 10 of sMgTextSpritesSpanish
+ov006	0x021373dc	data_ov006_021373dc	sMgTextSpritesEnglishFrom14	not referenced: pointer table sMgTextSpritesEnglish continued from entry 14
+ov006	0x021373f8	data_ov006_021373f8	sMgTextSpritesEnglishFrom21	not referenced: pointer table sMgTextSpritesEnglish continued from entry 21
+ov006	0x02137414	data_ov006_02137414	sMgTextSpritesSpanishFrom6	not referenced: pointer table sMgTextSpritesSpanish continued from entry 6
+ov006	0x02137430	data_ov006_02137430	sMgTextSpritesSpanishFrom13	not referenced: pointer table sMgTextSpritesSpanish continued from entry 13
+ov006	0x0213744c	data_ov006_0213744c	sMgTextSpritesSpanishFrom20	not referenced: pointer table sMgTextSpritesSpanish continued from entry 20
+ov006	0x02137468	data_ov006_02137468	sMgTextSpritesItalianFrom5	not referenced: pointer table sMgTextSpritesItalian continued from entry 5
+ov006	0x02137484	data_ov006_02137484	sMgTextSpritesItalianFrom12	not referenced: pointer table sMgTextSpritesItalian continued from entry 12
+ov006	0x021374d0	data_ov006_021374d0	sWigglerSprite3Entry2Oam	OAM sprite record pointed to by entry 2 of sWigglerSprite3
+ov006	0x021374d8	data_ov006_021374d8	sWigglerSprite3Entry1Oam	OAM sprite record pointed to by entry 1 of sWigglerSprite3
+ov006	0x021374e0	data_ov006_021374e0	sWigglerSprite3Entry0Oam	OAM sprite record pointed to by entry 0 of sWigglerSprite3
+ov006	0x021375e8	data_ov006_021375e8	sPachinkoFlyerSprite1Tail	not referenced: the 0xffff terminator word after sPachinkoFlyerSprite1+4
+ov006	0x02137998	data_ov006_02137998	sSmartballWingBodySpritesFrom1	not referenced: pointer table sSmartballWingBodySprites continued from entry 1
+ov006	0x0213799c	data_ov006_0213799c	sSmartballWingBodySprite1	OAM sprite record pointed to by entry 1 of sSmartballWingBodySprites
+ov006	0x021379b4	data_ov006_021379b4	sSmartballWingBodySprite0Tail	not referenced: bytes after sSmartballWingBodySprite0+8, same OAM record layout
+ov006	0x02139eec	data_ov006_02139eec	sCupAnim2Frame1	OAM frame record of sCupAnim2 (stride 0x30 after the first 0x28 bytes), pointed to by sCupAnim5 entries
+ov006	0x02139f1c	data_ov006_02139f1c	sCupAnim2Frame2	OAM frame record of sCupAnim2 (stride 0x30 after the first 0x28 bytes), pointed to by sCupAnim5 entries
+ov006	0x02139f4c	data_ov006_02139f4c	sCupAnim2Frame3	OAM frame record of sCupAnim2 (stride 0x30 after the first 0x28 bytes), pointed to by sCupAnim5 entries
+ov006	0x02139f7c	data_ov006_02139f7c	sCupAnim2Frame4	OAM frame record of sCupAnim2 (stride 0x30 after the first 0x28 bytes), pointed to by sCupAnim5 entries
+ov006	0x02139fac	data_ov006_02139fac	sCupAnim2Frame5	OAM frame record of sCupAnim2 (stride 0x30 after the first 0x28 bytes), pointed to by sCupAnim5 entries
+ov006	0x0213a284	data_ov006_0213a284	sCupAnim5From2	not referenced: sCupAnim5 (8-byte pointer+count entries) continued from entry 2
+ov006	0x0213a2cc	data_ov006_0213a2cc	sCupAnim5From11	not referenced: sCupAnim5 (8-byte pointer+count entries) continued from entry 11
+ov006	0x0213a314	data_ov006_0213a314	sCupAnim5From20	not referenced: sCupAnim5 (8-byte pointer+count entries) continued from entry 20
+ov006	0x0213a36c	data_ov006_0213a36c	sAmidaSideOamTail	not referenced: bytes after sAmidaSideOam+12, same OAM record layout
+ov006	0x0213abd8	data_ov006_0213abd8	sFlowerPetalSpriteEntry0Oam	OAM sprite record pointed to by entry 0 of sFlowerPetalSprite
+ov006	0x0213abec	data_ov006_0213abec	sFlowerPetalSpriteEntry1Oam	OAM sprite record pointed to by entry 1 of sFlowerPetalSprite
+ov006	0x0213ac04	data_ov006_0213ac04	sFlowerPetalSpriteEntry2Oam	OAM sprite record pointed to by entry 2 of sFlowerPetalSprite
+ov006	0x0213add8	data_ov006_0213add8	sPresenterEyeRMaterialName	ASCII "m_eye_r", the material name the Presenter tex-anim record tables point at
+ov006	0x0213ade8	data_ov006_0213ade8	sPresenterEyeLMaterialName	ASCII "m_eye_l", the material name the Presenter tex-anim record tables point at
+ov006	0x0213afc8	data_ov006_0213afc8	pmf_Heyho_MotionHitSpin_2Tail	bytes after pmf_Heyho_MotionHitSpin_2+8, read by Heyho_SettleAll
+ov006	0x0213c398	data_ov006_0213c398	sCurlingBg1NcgFileName	ASCII "d_2d_mg_bg_curling1_ncg.bin" after sCurlingMgDirPath
+ov006	0x0213c5bc	data_ov006_0213c5bc	sCurling2BgJokyuNcgPathTail	ASCII "_ncg.bin" ending the string at sCurling2BgJokyuNcgPath
+ov006	0x0213c67c	data_ov006_0213c67c	VTable_dScMgD3DBase_c_Words20To35	not referenced: words 20..35 of _ZTV14dScMgD3DBase_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov006	0x021404cc	data_ov006_021404cc	sPuffsDtorNode	registration node __sinit_d_mg_puff.cpp passes for sPuffs (0x021404d8)
+ov006	0x021404dc	data_ov006_021404dc	sPuffs0Y	sPuffs[0].y (+4), written by Puff_Spawn
+ov006	0x021404e0	data_ov006_021404e0	sPuffs0VelX	sPuffs[0].mVelX (+8), written by Puff_Spawn
+ov006	0x021404e4	data_ov006_021404e4	sPuffs0VelY	sPuffs[0].mVelY (+0xc), written by Puff_Spawn
+ov006	0x021404e8	data_ov006_021404e8	sPuffs0Spread	sPuffs[0].mSpread (+0x10), written by Puff_Spawn
+ov006	0x021404ec	data_ov006_021404ec	sPuffs0Scale	sPuffs[0].mScale (+0x14), written by Puff_Spawn
+ov006	0x021404f0	data_ov006_021404f0	sPuffs0Active	sPuffs[0].mActive (+0x18), written by Puff_Spawn
+ov006	0x021404f2	data_ov006_021404f2	sPuffs0Index	sPuffs[0].mIndex (+0x1a), written by Puff_Spawn
+ov006	0x021404f4	data_ov006_021404f4	sPuffs0Angle	sPuffs[0].mAngle (+0x1c), written by Puff_Spawn
+ov006	0x021404f6	data_ov006_021404f6	sPuffs0TimerAndLaterPuffs	sPuffs from [0].mTimer (+0x1e) to the end of the pool, written by Puff_Spawn
+ov006	0x02140cae	data_ov006_02140cae	sTrmpLines0SlotIndexAndWobble	sTrmpLines[0] from mSlotIndex (+0x31e) through mWobbleSpeed, written by TrmpLine::Create
+ov006	0x02140cb4	data_ov006_02140cb4	sTrmpLines0BouncesLeft	sTrmpLines[0].mBouncesLeft (+0x324), written by TrmpLine::Create
+ov006	0x02140cb6	data_ov006_02140cb6	sTrmpLines0BounceCountAndLaterBytes	sTrmpLines from [0].mBounceCount (+0x326) to +0x3f0, written by TrmpLine::Create
+ov006	0x02140d80	data_ov006_02140d80	sTrmpLinesTail	sTrmpLines+0x3f0 to the end of the pool, cleared as a block by CreateOverlayGapHeap
+ov006	0x02142048	data_ov006_02142048	sHanaPopups0Y	sHanaPopups[0].y (+4), written by HanaPopup_Spawn
+ov006	0x0214204c	data_ov006_0214204c	sHanaPopups0VelY	sHanaPopups[0].velY (+8), written by HanaPopup_Spawn
+ov006	0x02142050	data_ov006_02142050	sHanaPopups0Timer	sHanaPopups[0].timer (+0xc), written by HanaPopup_Spawn
+ov006	0x02142052	data_ov006_02142052	sHanaPopups0Active	sHanaPopups[0].active (+0xe), written by HanaPopup_Spawn
+ov006	0x02142053	data_ov006_02142053	sHanaPopups0Visible	sHanaPopups[0].visible (+0xf), written by HanaPopup_Spawn
+ov006	0x02142054	data_ov006_02142054	sHanaPopups0PhaseAndLaterPopups	sHanaPopups from [0].phase (+0x10) to the end, written by HanaPopup_Spawn
+ov006	0x02142abc	data_ov006_02142abc	sRouletteTiles1	sRouletteTiles[1] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142ac4	data_ov006_02142ac4	sRouletteTiles2	sRouletteTiles[2] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142acc	data_ov006_02142acc	sRouletteTiles3	sRouletteTiles[3] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142ad4	data_ov006_02142ad4	sRouletteTiles4	sRouletteTiles[4] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142adc	data_ov006_02142adc	sRouletteTiles5	sRouletteTiles[5] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142ae4	data_ov006_02142ae4	sRouletteTiles6	sRouletteTiles[6] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142aec	data_ov006_02142aec	sRouletteTiles7	sRouletteTiles[7] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142af4	data_ov006_02142af4	sRouletteTiles8	sRouletteTiles[8] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142afc	data_ov006_02142afc	sRouletteTiles9	sRouletteTiles[9] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b04	data_ov006_02142b04	sRouletteTiles10	sRouletteTiles[10] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b0c	data_ov006_02142b0c	sRouletteTiles11	sRouletteTiles[11] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b14	data_ov006_02142b14	sRouletteTiles12	sRouletteTiles[12] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b1c	data_ov006_02142b1c	sRouletteTiles13	sRouletteTiles[13] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b24	data_ov006_02142b24	sRouletteTiles14	sRouletteTiles[14] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b2c	data_ov006_02142b2c	sRouletteTiles15	sRouletteTiles[15] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b34	data_ov006_02142b34	sRouletteTiles16	sRouletteTiles[16] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b3c	data_ov006_02142b3c	sRouletteTiles17	sRouletteTiles[17] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b44	data_ov006_02142b44	sRouletteTiles18	sRouletteTiles[18] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b4c	data_ov006_02142b4c	sRouletteTiles19	sRouletteTiles[19] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b54	data_ov006_02142b54	sRouletteTiles20	sRouletteTiles[20] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b5c	data_ov006_02142b5c	sRouletteTiles21	sRouletteTiles[21] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b64	data_ov006_02142b64	sRouletteTiles22	sRouletteTiles[22] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b6c	data_ov006_02142b6c	sRouletteTiles23	sRouletteTiles[23] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b74	data_ov006_02142b74	sRouletteTiles24	sRouletteTiles[24] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b7c	data_ov006_02142b7c	sRouletteTiles25	sRouletteTiles[25] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b84	data_ov006_02142b84	sRouletteTiles26	sRouletteTiles[26] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b8c	data_ov006_02142b8c	sRouletteTiles27	sRouletteTiles[27] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b94	data_ov006_02142b94	sRouletteTiles28	sRouletteTiles[28] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142b9c	data_ov006_02142b9c	sRouletteTiles29	sRouletteTiles[29] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142ba4	data_ov006_02142ba4	sRouletteTiles30	sRouletteTiles[30] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142bac	data_ov006_02142bac	sRouletteTiles31	sRouletteTiles[31] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142bb4	data_ov006_02142bb4	sRouletteTiles32	sRouletteTiles[32] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142bbc	data_ov006_02142bbc	sRouletteTiles33	sRouletteTiles[33] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142bc4	data_ov006_02142bc4	sRouletteTiles34	sRouletteTiles[34] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142bcc	data_ov006_02142bcc	sRouletteTiles35	sRouletteTiles[35] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov006	0x02142bd4	data_ov006_02142bd4	sRouletteTiles36	sRouletteTiles[36] (Vector2, 8 bytes), built by __sinit_d_s_mg_roulette_methods.cpp
+ov007	0x020ccb58	data_ov007_020ccb58	sItemNodeAnimIndices1	sItemNodeAnimIndices[1] (u32 index), read through sItemNodeSpritesAnimCount
+ov007	0x020ccb5c	data_ov007_020ccb5c	sItemNodeAnimIndices2	sItemNodeAnimIndices[2] (u32 index), read through sItemNodeSpritesAnimCount
+ov007	0x020ccb60	data_ov007_020ccb60	sItemNodeAnimIndices3	sItemNodeAnimIndices[3] (u32 index), read through sItemNodeSpritesAnimCount
+ov007	0x020ccb64	data_ov007_020ccb64	sItemNodeAnimIndices4	sItemNodeAnimIndices[4] (u32 index), read through sItemNodeSpritesAnimCount
+ov007	0x020ccb68	data_ov007_020ccb68	sItemNodeAnimIndices5	sItemNodeAnimIndices[5] (u32 index), read through sItemNodeSpritesAnimCount
+ov007	0x020ccb6c	data_ov007_020ccb6c	sItemNodeAnimIndices6	sItemNodeAnimIndices[6] (u32 index), read through sItemNodeSpritesAnimCount
+ov007	0x020ccb70	data_ov007_020ccb70	sItemNodeAnimIndices7To9	sItemNodeAnimIndices words 7..9 (bytes 0,1,2,3,0,1,2,3,4,5), read through sItemNodeSpritesAnimCount
+ov007	0x020ee55c	data_ov007_020ee55c	gTitleDemoMainCharFilePart1	not referenced: bytes inside the title demo char file (starts 0x3e70 into gTitleDemoMainCharFile)
+ov007	0x020eff18	data_ov007_020eff18	gTitleDemoMainCharFilePart2	not referenced: bytes inside the title demo char file (starts 0x582c into gTitleDemoMainCharFile)
+ov007	0x020ff028	data_ov007_020ff028	gCastle00CharFilePart1	not referenced: zero bytes inside the castle 00 char file (starts 0xc6cc into gCastle00CharFile)
+ov007	0x02104bc8	data_ov007_02104bc8	gFigureStarAnimFilesFrom1	gFigureStarAnimFiles from [1] (+4), read by Figure_Create
+ov009	0x02113980	data_ov009_02113980	VTable_daSBird_c_Words10To15	not referenced: words 10..15 of _ZTV9daSBird_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113998	data_ov009_02113998	VTable_daSBird_c_Words16To21	not referenced: words 16..21 of _ZTV9daSBird_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x021139b0	data_ov009_021139b0	VTable_daSBird_c_Words22To30	not referenced: words 22..30 of _ZTV9daSBird_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113a50	data_ov009_02113a50	VTable_daObjMcWater_c_Words14To22	not referenced: words 14..22 of _ZTV14daObjMcWater_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113a74	data_ov009_02113a74	VTable_daObjMcWater_c_Words23To31	not referenced: words 23..31 of _ZTV14daObjMcWater_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113aa0	data_ov009_02113aa0	TypeInfo_daObjMc_Metalnet_c_Words2To2	not referenced: words 2..2 of _ZTI18daObjMc_Metalnet_c (RTTI record: name and base typeinfo pointers)
+ov009	0x02113b10	data_ov009_02113b10	VTable_daObjMc_Metalnet_c_Words12To18	not referenced: words 12..18 of _ZTV18daObjMc_Metalnet_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113b2c	data_ov009_02113b2c	VTable_daObjMc_Metalnet_c_Words19To27	not referenced: words 19..27 of _ZTV18daObjMc_Metalnet_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113b50	data_ov009_02113b50	VTable_daObjMc_Metalnet_c_Words28To31	not referenced: words 28..31 of _ZTV18daObjMc_Metalnet_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113c08	data_ov009_02113c08	VTable_daMcFlag_c_Words26To28	not referenced: words 26..28 of _ZTV10daMcFlag_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113c14	data_ov009_02113c14	VTable_daMcFlag_c_Words29To30	not referenced: words 29..30 of _ZTV10daMcFlag_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov009	0x02113c78	data_ov009_02113c78	gMcWaterModelFileDtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for gMcWaterModelFile
+ov009	0x02113c84	data_ov009_02113c84	sMcWaterLoweredWaterfallPositions3DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions3
+ov009	0x02113c90	data_ov009_02113c90	sMcWaterLoweredWaterfallPositions2DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions2
+ov009	0x02113c9c	data_ov009_02113c9c	sMcWaterVsWaterfallPositions6DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions6
+ov009	0x02113ca8	data_ov009_02113ca8	sMcWaterVsWaterfallPositions4DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions4
+ov009	0x02113cb4	data_ov009_02113cb4	sMcWaterLoweredWaterfallPositions6DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions6
+ov009	0x02113cc0	data_ov009_02113cc0	gMcWaterCollisionFileDtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for gMcWaterCollisionFile
+ov009	0x02113ccc	data_ov009_02113ccc	sMcWaterVsWaterfallPositionsDtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions
+ov009	0x02113cd8	data_ov009_02113cd8	sMcWaterVsWaterfallPositions1DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions1
+ov009	0x02113ce4	data_ov009_02113ce4	sMcWaterVsWaterfallPositions2DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions2
+ov009	0x02113cf0	data_ov009_02113cf0	sMcWaterLoweredWaterfallPositions5DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions5
+ov009	0x02113cfc	data_ov009_02113cfc	sMcWaterLoweredWaterfallPositions4DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions4
+ov009	0x02113d08	data_ov009_02113d08	sMcWaterWaterfallPositions2DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions2
+ov009	0x02113d14	data_ov009_02113d14	sMcWaterWaterfallPositions3DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions3
+ov009	0x02113d20	data_ov009_02113d20	sMcWaterLoweredWaterfallPositions1DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions1
+ov009	0x02113d2c	data_ov009_02113d2c	sMcWaterLoweredWaterfallPositionsDtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterLoweredWaterfallPositions
+ov009	0x02113d38	data_ov009_02113d38	sMcWaterVsWaterfallPositions5DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions5
+ov009	0x02113d44	data_ov009_02113d44	sMcWaterWaterfallPositions6DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions6
+ov009	0x02113d50	data_ov009_02113d50	sMcWaterWaterfallPositions5DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions5
+ov009	0x02113d5c	data_ov009_02113d5c	sMcWaterWaterfallPositions4DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions4
+ov009	0x02113d68	data_ov009_02113d68	sMcWaterVsWaterfallPositions3DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterVsWaterfallPositions3
+ov009	0x02113d74	data_ov009_02113d74	sMcWaterWaterfallPositionsDtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions
+ov009	0x02113d80	data_ov009_02113d80	sMcWaterWaterfallPositions1DtorNode	registration node __sinit_d_a_obj_mc_water.cpp passes for sMcWaterWaterfallPositions1
+ov009	0x02113d98	data_ov009_02113d98	sMcWaterWaterfallPositions1	sMcWaterWaterfallPositions[1] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113da4	data_ov009_02113da4	sMcWaterWaterfallPositions2	sMcWaterWaterfallPositions[2] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113db0	data_ov009_02113db0	sMcWaterWaterfallPositions3	sMcWaterWaterfallPositions[3] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113dbc	data_ov009_02113dbc	sMcWaterWaterfallPositions4	sMcWaterWaterfallPositions[4] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113dc8	data_ov009_02113dc8	sMcWaterWaterfallPositions5	sMcWaterWaterfallPositions[5] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113dd4	data_ov009_02113dd4	sMcWaterWaterfallPositions6	sMcWaterWaterfallPositions[6] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113dec	data_ov009_02113dec	sMcWaterVsWaterfallPositions1	sMcWaterVsWaterfallPositions[1] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113df8	data_ov009_02113df8	sMcWaterVsWaterfallPositions2	sMcWaterVsWaterfallPositions[2] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e04	data_ov009_02113e04	sMcWaterVsWaterfallPositions3	sMcWaterVsWaterfallPositions[3] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e10	data_ov009_02113e10	sMcWaterVsWaterfallPositions4	sMcWaterVsWaterfallPositions[4] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e1c	data_ov009_02113e1c	sMcWaterVsWaterfallPositions5	sMcWaterVsWaterfallPositions[5] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e28	data_ov009_02113e28	sMcWaterVsWaterfallPositions6	sMcWaterVsWaterfallPositions[6] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e40	data_ov009_02113e40	sMcWaterLoweredWaterfallPositions1	sMcWaterLoweredWaterfallPositions[1] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e4c	data_ov009_02113e4c	sMcWaterLoweredWaterfallPositions2	sMcWaterLoweredWaterfallPositions[2] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e58	data_ov009_02113e58	sMcWaterLoweredWaterfallPositions3	sMcWaterLoweredWaterfallPositions[3] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e64	data_ov009_02113e64	sMcWaterLoweredWaterfallPositions4	sMcWaterLoweredWaterfallPositions[4] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e70	data_ov009_02113e70	sMcWaterLoweredWaterfallPositions5	sMcWaterLoweredWaterfallPositions[5] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov009	0x02113e7c	data_ov009_02113e7c	sMcWaterLoweredWaterfallPositions6	sMcWaterLoweredWaterfallPositions[6] (Vector3), built by __sinit_d_a_obj_mc_water.cpp
+ov010	0x02112aa4	data_ov010_02112aa4	TypeInfo_daObjC1_Trap_c_Words1To1	not referenced: words 1..1 of _ZTI14daObjC1_Trap_c (RTTI record: name and base typeinfo pointers)
+ov010	0x02112aa8	data_ov010_02112aa8	TypeInfo_daObjC1_Trap_c_Words2To2	not referenced: words 2..2 of _ZTI14daObjC1_Trap_c (RTTI record: name and base typeinfo pointers)
+ov010	0x02112adc	data_ov010_02112adc	ProfileTail_C1_TRAP_Words7To8	not referenced: words 7..8 of g_profile_C1_TRAP (profile record tail, same layout as the other actors)
+ov010	0x02112bdc	data_ov010_02112bdc	VTable_daObjC1Hikari_c_Words13To16	not referenced: words 13..16 of _ZTV15daObjC1Hikari_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112bec	data_ov010_02112bec	VTable_daObjC1Hikari_c_Words17To23	not referenced: words 17..23 of _ZTV15daObjC1Hikari_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112c08	data_ov010_02112c08	VTable_daObjC1Hikari_c_Words24To27	not referenced: words 24..27 of _ZTV15daObjC1Hikari_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112c18	data_ov010_02112c18	VTable_daObjC1Hikari_c_Words28To30	not referenced: words 28..30 of _ZTV15daObjC1Hikari_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112c88	data_ov010_02112c88	VTable_daObjC1Peach_c_Words8To15	not referenced: words 8..15 of _ZTV14daObjC1Peach_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112ca8	data_ov010_02112ca8	VTable_daObjC1Peach_c_Words16To23	not referenced: words 16..23 of _ZTV14daObjC1Peach_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112cc8	data_ov010_02112cc8	VTable_daObjC1Peach_c_Words24To25	not referenced: words 24..25 of _ZTV14daObjC1Peach_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov010	0x02112cd0	data_ov010_02112cd0	VTable_daObjC1Peach_c_Words26To30	not referenced: words 26..30 of _ZTV14daObjC1Peach_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112358	data_ov012_02112358	VTable_daObjC0_Switch_c_Words5To8	not referenced: words 5..8 of _ZTV16daObjC0_Switch_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112368	data_ov012_02112368	VTable_daObjC0_Switch_c_Words9To31	not referenced: words 9..31 of _ZTV16daObjC0_Switch_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x021123f4	data_ov012_021123f4	ProfileTail_C0_WATER_Words4To7	not referenced: words 4..7 of g_profile_C0_WATER (profile record tail, same layout as the other actors)
+ov012	0x02112404	data_ov012_02112404	ProfileTail_C0_WATER_Words8To8	not referenced: words 8..8 of g_profile_C0_WATER (profile record tail, same layout as the other actors)
+ov012	0x0211241c	data_ov012_0211241c	VTable_daObjC0Water_c_Words5To7	not referenced: words 5..7 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112428	data_ov012_02112428	VTable_daObjC0Water_c_Words8To10	not referenced: words 8..10 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112434	data_ov012_02112434	VTable_daObjC0Water_c_Words11To11	not referenced: words 11..11 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112438	data_ov012_02112438	VTable_daObjC0Water_c_Words12To16	not referenced: words 12..16 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x0211244c	data_ov012_0211244c	VTable_daObjC0Water_c_Words17To22	not referenced: words 17..22 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112464	data_ov012_02112464	VTable_daObjC0Water_c_Words23To34	not referenced: words 23..34 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov012	0x02112494	data_ov012_02112494	VTable_daObjC0Water_c_Words35To37	not referenced: words 35..37 of _ZTV14daObjC0Water_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov013	0x021120f8	data_ov013_021120f8	TypeNameTail_daObjClockHuriko_c	ASCII tail of the RTTI type name string _ZTS18daObjClockHuriko_c: "Huriko_c"
+ov013	0x02112138	data_ov013_02112138	VTable_daObjClockHuriko_c_Words4To11	not referenced: words 4..11 of _ZTV18daObjClockHuriko_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov013	0x02112158	data_ov013_02112158	VTable_daObjClockHuriko_c_Words12To19	not referenced: words 12..19 of _ZTV18daObjClockHuriko_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov013	0x02112178	data_ov013_02112178	VTable_daObjClockHuriko_c_Words20To27	not referenced: words 20..27 of _ZTV18daObjClockHuriko_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov013	0x02112198	data_ov013_02112198	VTable_daObjClockHuriko_c_Words28To30	not referenced: words 28..30 of _ZTV18daObjClockHuriko_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov013	0x0211227c	data_ov013_0211227c	VTable_daObjClock_c_Words31To31	not referenced: words 31..31 of _ZTV12daObjClock_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x02114568	data_ov014_02114568	sWanwanShutterClpsBlockTail	not referenced: 0xff bytes after sWanwanShutterClpsBlock+0x10, same CLPS block
+ov014	0x02114578	data_ov014_02114578	sSwitchDoorClpsBlock	CLPS block ("CLPS" header) used as sSwitchDoorResources slot 2
+ov014	0x0211462c	data_ov014_0211462c	VTable_daObjBSwdoor_c_Words9To31	not referenced: words 9..31 of _ZTV14daObjBSwdoor_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x02114768	data_ov014_02114768	ProfileTail_WANWAN_Words6To6	not referenced: words 6..6 of g_profile_WANWAN (profile record tail, same layout as the other actors)
+ov014	0x021147e4	data_ov014_021147e4	sWanwanStatesTail	not referenced: bytes after sWanwanStates+0x78 (null method pair then a pointer)
+ov014	0x02114824	data_ov014_02114824	VTable_daWanwan_c_Words14To28	not referenced: words 14..28 of _ZTV10daWanwan_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x02114860	data_ov014_02114860	VTable_daWanwan_c_Words29To30	not referenced: words 29..30 of _ZTV10daWanwan_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x0211487c	data_ov014_0211487c	TypeNameTail_daObjWanwanShutter_c	ASCII tail of the RTTI type name string _ZTS20daObjWanwanShutter_c: "anwanShutter_c"
+ov014	0x02114898	data_ov014_02114898	ProfileTail_WANWAN_SHUTTER_Words3To8	not referenced: words 3..8 of g_profile_WANWAN_SHUTTER (profile record tail, same layout as the other actors)
+ov014	0x021148b4	data_ov014_021148b4	VTable_daObjWanwanShutter_c_Words1To1	not referenced: words 1..1 of _ZTV20daObjWanwanShutter_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x021148b8	data_ov014_021148b8	VTable_daObjWanwanShutter_c_Words2To11	not referenced: words 2..11 of _ZTV20daObjWanwanShutter_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x021148e0	data_ov014_021148e0	VTable_daObjWanwanShutter_c_Words12To15	not referenced: words 12..15 of _ZTV20daObjWanwanShutter_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov014	0x021148f0	data_ov014_021148f0	VTable_daObjWanwanShutter_c_Words16To35	not referenced: words 16..35 of _ZTV20daObjWanwanShutter_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114350	data_ov015_02114350	ProfileTail_BK_BILLBOARD_Words5To8	not referenced: words 5..8 of g_profile_BK_BILLBOARD (profile record tail, same layout as the other actors)
+ov015	0x02114380	data_ov015_02114380	VTable_daObjBkBillboard_c_Words8To30	not referenced: words 8..30 of _ZTV18daObjBkBillboard_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114458	data_ov015_02114458	VTable_daObjBk_Botaosi_c_Words14To29	not referenced: words 14..29 of _ZTV17daObjBk_Botaosi_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114498	data_ov015_02114498	VTable_daObjBk_Botaosi_c_Words30To31	not referenced: words 30..31 of _ZTV17daObjBk_Botaosi_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114538	data_ov015_02114538	sBkDossunbarFiles1	sBkDossunbarFiles[1], read by daObjBk_Dossunbar_c::InitResources/CleanupResources
+ov015	0x0211453c	data_ov015_0211453c	sBkDossunbarFilesFrom2	sBkDossunbarFiles from [2] (+8) to the end, read by InitResources
+ov015	0x02114598	data_ov015_02114598	VTable_daObjBk_Dossunbar_c_Words3To21	not referenced: words 3..21 of _ZTV19daObjBk_Dossunbar_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x021145e4	data_ov015_021145e4	VTable_daObjBk_Dossunbar_c_Words22To31	not referenced: words 22..31 of _ZTV19daObjBk_Dossunbar_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114750	data_ov015_02114750	VTable_daObjBk_Rotebar_c_Words15To20	not referenced: words 15..20 of _ZTV17daObjBk_Rotebar_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114768	data_ov015_02114768	VTable_daObjBk_Rotebar_c_Words21To31	not referenced: words 21..31 of _ZTV17daObjBk_Rotebar_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114824	data_ov015_02114824	VTable_daObjBk_Ukisima_c_Words15To29	not referenced: words 15..29 of _ZTV17daObjBk_Ukisima_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x02114860	data_ov015_02114860	VTable_daObjBk_Ukisima_c_Words30To31	not referenced: words 30..31 of _ZTV17daObjBk_Ukisima_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x0211487c	data_ov015_0211487c	TypeInfo_daObjFallBlock_c_Words2To2	not referenced: words 2..2 of _ZTI16daObjFallBlock_c (RTTI record: name and base typeinfo pointers)
+ov015	0x02114898	data_ov015_02114898	TypeNameTail_daObjFallBlock_c	ASCII tail of the RTTI type name string _ZTS16daObjFallBlock_c: "lock_c"
+ov015	0x021148b4	data_ov015_021148b4	TypeNameTail_daObjBk_Fall_Block_c	ASCII tail of the RTTI type name string _ZTS20daObjBk_Fall_Block_c: "_c"
+ov015	0x021148e0	data_ov015_021148e0	VTable_daObjBk_Fall_Block_c_Words1To4	not referenced: words 1..4 of _ZTV20daObjBk_Fall_Block_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov015	0x021148f0	data_ov015_021148f0	VTable_daObjBk_Fall_Block_c_Words5To32	not referenced: words 5..32 of _ZTV20daObjBk_Fall_Block_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov016	0x021149f0	data_ov016_021149f0	TypeNameTail_daObjKi_Fune_c	ASCII tail of the RTTI type name string _ZTS14daObjKi_Fune_c: "i_Fune_c"
+ov017	0x02111be0	data_ov017_02111be0	ProfileTail_KS_MIZU_Words3To8	not referenced: words 3..8 of g_profile_KS_MIZU (profile record tail, same layout as the other actors)
+ov017	0x02111c20	data_ov017_02111c20	VTable_daObjKsWater_c_Words10To22	not referenced: words 10..22 of _ZTV14daObjKsWater_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov017	0x02111c54	data_ov017_02111c54	VTable_daObjKsWater_c_Words23To33	not referenced: words 23..33 of _ZTV14daObjKsWater_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov017	0x02111ca8	data_ov017_02111ca8	sBssTailAfterKsWater	not referenced: zero bss after the last compiler temporary @480 of ov017
+ov018	0x02112c08	data_ov018_02112c08	sPgMthrTexPatFiles1	not referenced: sPgMthrTexPatFiles[1] (pointer)
+ov018	0x021138bc	data_ov018_021138bc	ProfileTail_SM_LIFT_Words5To6	not referenced: words 5..6 of g_profile_SM_LIFT (profile record tail, same layout as the other actors)
+ov018	0x021138c4	data_ov018_021138c4	ProfileTail_SM_LIFT_Words7To8	not referenced: words 7..8 of g_profile_SM_LIFT (profile record tail, same layout as the other actors)
+ov018	0x021138d8	data_ov018_021138d8	VTable_daObjSm_Lift_c_Words3To8	not referenced: words 3..8 of _ZTV14daObjSm_Lift_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x021138f0	data_ov018_021138f0	VTable_daObjSm_Lift_c_Words9To11	not referenced: words 9..11 of _ZTV14daObjSm_Lift_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x021138fc	data_ov018_021138fc	VTable_daObjSm_Lift_c_Words12To25	not referenced: words 12..25 of _ZTV14daObjSm_Lift_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113934	data_ov018_02113934	VTable_daObjSm_Lift_c_Words26To31	not referenced: words 26..31 of _ZTV14daObjSm_Lift_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113980	data_ov018_02113980	TypeInfo_daPgMthr_c_Words1To2	not referenced: words 1..2 of _ZTI10daPgMthr_c (RTTI record: name and base typeinfo pointers)
+ov018	0x021139b0	data_ov018_021139b0	ProfileTail_PENGUIN_MOTHER_Words6To8	not referenced: words 6..8 of g_profile_PENGUIN_MOTHER (profile record tail, same layout as the other actors)
+ov018	0x021139f4	data_ov018_021139f4	VTable_daPgMthr_c_Words14To16	not referenced: words 14..16 of _ZTV10daPgMthr_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113aa0	data_ov018_02113aa0	VTable_daSCre_c_Words11To17	not referenced: words 11..17 of _ZTV8daSCre_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113abc	data_ov018_02113abc	VTable_daSCre_c_Words18To30	not referenced: words 18..30 of _ZTV8daSCre_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113b2c	data_ov018_02113b2c	ProfileTail_ICE_BOARD_Words7To8	not referenced: words 7..8 of g_profile_ICE_BOARD (profile record tail, same layout as the other actors)
+ov018	0x02113b50	data_ov018_02113b50	VTable_daObjIceBoard_c_Words7To17	not referenced: words 7..17 of _ZTV15daObjIceBoard_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113b7c	data_ov018_02113b7c	VTable_daObjIceBoard_c_Words18To18	not referenced: words 18..18 of _ZTV15daObjIceBoard_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113b80	data_ov018_02113b80	VTable_daObjIceBoard_c_Words19To22	not referenced: words 19..22 of _ZTV15daObjIceBoard_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113b90	data_ov018_02113b90	VTable_daObjIceBoard_c_Words23To34	not referenced: words 23..34 of _ZTV15daObjIceBoard_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov018	0x02113ca4	data_ov018_02113ca4	sBssTailAfterIceBoard	not referenced: zero bss after the last compiler temporary @622 of ov018
+ov019	0x02113344	data_ov019_02113344	VTable_daPgRcer_c_Words13To30	not referenced: words 13..30 of _ZTV10daPgRcer_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov019	0x02113434	data_ov019_02113434	VTable_daSldMng_c_Words26To36	not referenced: words 26..36 of _ZTV10daSldMng_c (vtable slots: pointers to dActor_c base thunks and class methods)
+ov019	0x021135e4	data_ov019_021135e4	sSldMngPosTail	not referenced: bss after sSldMngPos+0xc
+ov019	0x021135f4	data_ov019_021135f4	sSldMngPosEnd	not referenced: bss after sSldMngPos+0x1c up to the end of ov019
+ov001	0x020ad470	data_ov001_020ad470	VTable_dCapIcon_c	second symbol at the address of _ZTV10dCapIcon_c: the vtable the constructor and destructors store
+ov003	0x020b1650	data_ov003_020b1650	VTable_dScTitle_c	second symbol at the address of _ZTV10dScTitle_c: the vtable the constructor and destructors store
+ov003	0x020b1704	data_ov003_020b1704	VTable_dScStarSel_c	second symbol at the address of _ZTV12dScStarSel_c: the vtable the constructor and destructors store
+ov006	0x0213b918	data_ov006_0213b918	VTable_dScMgAmida_c	second symbol at the address of _ZTV12dScMgAmida_c: the vtable the constructor and destructors store
+ov007	0x021032e8	data_ov007_021032e8	VTable_dScDSMT_c	second symbol at the address of _ZTV9dScDSMT_c: the vtable the constructor and destructors store
+ov007	0x021032b0	data_ov007_021032b0	VTable_dScDSMT_c_graphCallback_c	second symbol at the address of _ZTVN9dScDSMT_c15graphCallback_cE: that vtable (dtor slots, read by dScDSMT_c_classInit)

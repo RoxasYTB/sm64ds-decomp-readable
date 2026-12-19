@@ -29,7 +29,7 @@ u8 Watchdog_SetSuspended(WatchdogAlarm *self, int suspended) {
    constructor calls Watchdog_Construct, then registers the destructor.
    ~WatchdogAlarm is not defined here. It is aliased onto Watchdog_Destruct,
    which stays in Watchdog_Destruct.cpp. The registration node is the 12 bytes
-   at data_0209d528. The main loop's 32-entry ring gHeldKeysHistory sits
+   at gWatchdogDtorNode. The main loop's 32-entry ring gHeldKeysHistory sits
    between that node and the alarm, so this TU's one .bss run owns it
    too. The alarm is 0x44 bytes; gAsyncJobThread is the next symbol. */
 inline WatchdogAlarm::WatchdogAlarm() {
@@ -42,6 +42,6 @@ unsigned short gHeldKeysHistory[32];
 WatchdogAlarm gWatchdog;
 
 /* The OSThread AsyncJob_IsDone runs the card/IRQ work on, laid out after this
-   file's own .bss (data_0209d528..gAsyncJobThread). One object so the thread
+   file's own .bss (gWatchdogDtorNode..gAsyncJobThread). One object so the thread
    structure's configured interior labels keep their addresses. */
 u8 gAsyncJobThread[0x94];
