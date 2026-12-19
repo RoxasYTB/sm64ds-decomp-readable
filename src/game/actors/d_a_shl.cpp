@@ -143,7 +143,7 @@ s32 daShl_c::Behavior()
         if (mEatenByYoshi != 0) {
             mSpawnAngleY = mPrevAngle.y;
             SetState(&sShellSlidingState.rec);
-            mFlags &= ~0x80000u;
+            mFlags &= ~ACTOR_FLAG_SPAT_OUT;
             mEatenByYoshi = 0;
         }
         UpdateModelAndShadow();

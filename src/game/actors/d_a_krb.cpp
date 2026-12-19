@@ -81,6 +81,8 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+#define KRB_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define KRB_NUM_KURIBO_ANIMATION_FILES 7
 
@@ -1565,7 +1567,7 @@ int daKrb_c::Behavior() {
     if (r == 0)
         return 1;
     if (r == 1) {
-        mFlags |= 0x10000000;
+        mFlags |= KRB_FLAGS_BASE;
         PoofDust();
     }
     if (mGoombaType != GOOMBA_KING_MINION && mState != STATE_TUMBLE && mEatenByYoshi == 0 &&

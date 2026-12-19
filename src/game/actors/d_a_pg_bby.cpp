@@ -310,7 +310,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 int daPgBby_c::StateHeldUpdate() {
     mAngle.y = mCarrier->mAngle.y;
     mPrevAngle.y = mAngle.y;
-    if (!IsFlagSet(this, 0x100) || IsFlagSet(this, 0x2000)) {
+    if (!IsFlagSet(this, ACTOR_FLAG_HELD) || IsFlagSet(this, ACTOR_FLAG_DROPPED)) {
         daPly_c *carrier = mCarrier;
         Vector3 from;
         int y = carrier->mPos.y;
@@ -533,7 +533,7 @@ void daPgBby_c::UpdateModelAndShadow() {
     int shadowHeight;
     int shadowRadius;
 
-    if (mCarrier && IsFlagSet(this, 0x4000) && mCarrier->mCarryMatrix) {
+    if (mCarrier && IsFlagSet(this, ACTOR_FLAG_CARRIED) && mCarrier->mCarryMatrix) {
         idx = 0;
         if (mCarrier->IsFrontSliding() || mCarrier->LostGrabbedObject()) {
             idx = 1;
@@ -556,7 +556,7 @@ void daPgBby_c::UpdateModelAndShadow() {
 
     shadowHeight = FX32_CONST(180);
     shadowRadius = FX32_CONST(90);
-    if (mCarrier && IsFlagSet(this, 0x4000)) {
+    if (mCarrier && IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
@@ -580,7 +580,7 @@ void daPgBby_c::UpdateModelAndShadow() {
 void daPgBby_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    if (IsFlagSet(this, 0x4000))
+    if (IsFlagSet(this, ACTOR_FLAG_CARRIED))
         return;
     dBgCh_Actr_UpdateContinuous_Veneer(clsn);
     if (clsn->IsOnGround()) {

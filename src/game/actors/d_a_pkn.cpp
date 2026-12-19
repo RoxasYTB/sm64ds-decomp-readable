@@ -25,6 +25,8 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+#define PKN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
 #define PKN_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
@@ -234,7 +236,7 @@ int daPkn_c::Behavior()
     cur = mState;
     if (old != cur) {
         if (cur == 5) {
-            mFlags &= ~0x10000000;
+            mFlags &= ~PKN_FLAGS_BASE;
         }
         mStateTimer = 0;
         mLoopSoundHandle = 0;
@@ -296,7 +298,7 @@ void daPkn_c::StateWait()
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
     mClsnEnabled = 1;
-    mFlags |= 0x10000000;
+    mFlags |= PKN_FLAGS_BASE;
     mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (mPlayerDist < FX32_CONST(1200))
         mState = STATE_SLEEP;

@@ -434,7 +434,7 @@ int daSpd_c::St_Eaten_Main() {
         mPos.y = src[1];
         mPos.z = src[2];
     }
-    if (IsFlagSet(this, 0x80000)) {
+    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT)) {
         SetState(STATE_SPIT);
     } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;

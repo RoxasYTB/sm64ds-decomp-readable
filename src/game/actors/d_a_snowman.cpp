@@ -48,6 +48,8 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define SNOWMAN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
 #define SNOWMAN_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
 #define SNOWMAN_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
 
@@ -991,7 +993,7 @@ int daSnowman_c::InitResources()
         pp.GetNode(mPos, mPathNodeIndex);
         mPathNodeIndex = 1;
         mVertAccel = -FX32_CONST(2);
-        mFlags = 0x10000000;
+        mFlags = SNOWMAN_FLAGS_BASE;
         SetState(&sSnowmanWalkState);
     } else {
         mPos.y -= FX32_CONST(280);

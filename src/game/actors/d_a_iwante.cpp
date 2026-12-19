@@ -83,6 +83,8 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define IWANTE_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define IWANTE_UPDATE_TEXTURE_PATTERN_TEX_TIMER_FRAMES 8
 #define IWANTE_HAND_PATTERN6_EXECUTE_TIMER1_FRAMES 0x24
@@ -590,7 +592,7 @@ void daIwante_c::BeginVulnerable() {
     if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) != 0)
         return;
     mdCcAcPos_c.vulnFlags |= HIT_HAND_VULNERABLE | HIT_MEGA;
-    mFlags = 0x10000000;
+    mFlags = IWANTE_FLAGS_BASE;
     mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     if (mPartIdx == PART_HAND_2) {
         mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);

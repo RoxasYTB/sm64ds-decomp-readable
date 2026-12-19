@@ -386,7 +386,7 @@ int daMky_c::RevertOffLedge() {
     return 0;
 }
 void daMky_c::UpdateFloorAndWalls(dBgCh_Actr *w) {
-    if (IsFlagSet(this, 0x4000))
+    if (IsFlagSet(this, ACTOR_FLAG_CARRIED))
         return;
     if (IsUkikiThief(this) && this->mState != STATE_WAIT)
         dBgCh_Actr_UpdateContinuousNoLava_Veneer(&this->mWithMeshClsn);
@@ -413,7 +413,7 @@ void daMky_c::UpdateModelAndCap() {
     Vector3s rot;
     Vector3 trans;
 
-    if (IsFlagSet(this, 0x100) && this->mPlayer && this->mPlayer->mCarryMatrix) {
+    if (IsFlagSet(this, ACTOR_FLAG_HELD) && this->mPlayer && this->mPlayer->mCarryMatrix) {
         idx = 0;
         if (this->mPlayer->IsFrontSliding() || this->mPlayer->LostGrabbedObject()) {
             idx = 1;
@@ -751,7 +751,7 @@ int daMky_c::St_StarEaten_Main() {
     if (IsInYoshiMouth(this))
         mPos = mPlayer->mPos;
 
-    if (IsFlagSet(this, 0x80000)) {
+    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT)) {
         this->mPrevState = STATE_KEEP_AWAY;
         ChangeState(STATE_LEAVE_MOUTH);
         return 1;
@@ -850,7 +850,7 @@ int daMky_c::St_ThiefEaten_Main() {
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
             this->mSubState++;
         }
-        if (IsFlagSet(this, 0x80000))
+        if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT))
             ChangeState(STATE_LEAVE_MOUTH);
         break;
     }
@@ -861,7 +861,7 @@ int daMky_c::St_ThiefEaten_Main() {
         }
         break;
     case THIEF_EATEN_STEP_WAIT_SPAT: {
-        if (IsFlagSet(this, 0x80000)) {
+        if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT)) {
             if (this->mHasSpawnedCap != 0) {
                 Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | 5, this->mPlayer->mPos, 0, this->mAreaId,
                       -1);
@@ -900,7 +900,7 @@ int daMky_c::St_StarGrabbed_Main() {
     this->mAngle.y = this->mPlayer->mAngle.y;
     this->mPrevAngle.y = this->mAngle.y;
 
-    if (!IsFlagSet(this, 0x100) || IsFlagSet(this, 0x2000)) {
+    if (!IsFlagSet(this, ACTOR_FLAG_HELD) || IsFlagSet(this, ACTOR_FLAG_DROPPED)) {
         daPly_c *other = this->mPlayer;
         Vector3 v;
         int oy = other->mPos.y;
@@ -1079,9 +1079,9 @@ int daMky_c::St_ThiefGrabbed_Main() {
     case THIEF_GRAB_STEP_WAIT_TALK_END:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             if (this->mHasSpawnedCap != 0) {
-                this->mFlags &= ~0x200u;
+                this->mFlags &= ~ACTOR_FLAG_NOT_THROWABLE;
                 this->mPlayer->DropActor();
-                this->mFlags |= 0x200u;
+                this->mFlags |= ACTOR_FLAG_NOT_THROWABLE;
             } else {
                 this->mPlayer->DropActor();
             }
@@ -1089,7 +1089,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
         }
         break;
     case THIEF_GRAB_STEP_RELEASED: {
-        if (!IsFlagSet(this, 0x100)) {
+        if (!IsFlagSet(this, ACTOR_FLAG_HELD)) {
             if (this->mHasSpawnedCap != 0) {
                 if (this->mPlayerWasOwnCharacter == 0) {
                     daPly_c *p = this->mPlayer;
@@ -1125,7 +1125,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
         /* fall through */
     }
     case THIEF_GRAB_STEP_WAIT_LET_GO:
-        if (!IsFlagSet(this, 0x100) || IsFlagSet(this, 0x2000)) {
+        if (!IsFlagSet(this, ACTOR_FLAG_HELD) || IsFlagSet(this, ACTOR_FLAG_DROPPED)) {
             ChangeState(STATE_FLEE);
             this->mPlayer = 0;
         }

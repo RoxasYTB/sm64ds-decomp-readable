@@ -52,6 +52,8 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define NKNK_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define NKNK_NUM_ANIM_FILES 9
 
@@ -255,7 +257,7 @@ int daNknk_c::Behavior()
     MakeVanishLuigiWork(mdCc_c);
 
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
-        mFlags = mFlags & ~0x10000000;
+        mFlags = mFlags & ~NKNK_FLAGS_BASE;
         if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0) {
             PoofDust();
             SpawnBlueCoin();
@@ -286,7 +288,7 @@ int daNknk_c::Behavior()
         {
             if (mLandingDustTimer != 0)
                 mLandingDustTimer -= 1;
-            mFlags = mFlags | 0x10000000;
+            mFlags = mFlags | NKNK_FLAGS_BASE;
         }
         UpdateClosestPlayer(FX32_CONST(1000));
 

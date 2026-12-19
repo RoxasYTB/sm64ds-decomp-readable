@@ -323,7 +323,7 @@ s32 daJgm_c::UpdateYoshiMouthState()
         mPos.y = carrierPos[1];
         mPos.z = carrierPos[2];
     }
-    if (IsFlagSet(this, 0x80000))
+    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT))
         SetState(STATE_SPIT);
     else if (!IsBeingEaten(this) && !IsInYoshiMouth(this))
         SetState(STATE_HOVER);
