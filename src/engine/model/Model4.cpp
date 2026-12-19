@@ -55,7 +55,7 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
     if (file.bones) file.bones = (BMD_Bone *)REBASE(file.bones);
     for (i = 0; i < file.numBones; i++) {
         BMD_Bone *b = file.bones + i;
-        if (b->unk_04) b->unk_04 = REBASE(b->unk_04);
+        if (b->name) b->name = REBASE(b->name);
         if (b->materialIds) b->materialIds = (u8 *)REBASE(b->materialIds);
         if (b->displayListIds)
             b->displayListIds = (u8 *)REBASE(b->displayListIds);
@@ -68,7 +68,7 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
         if (g->lists) g->lists = (BMD_DisplayList *)((int)g->lists + base);
         for (k = 0; k < (int)g->numLists; k++) {
             BMD_DisplayList *d = g->lists + k;
-            if (d->unk_04) d->unk_04 = (void *)((int)d->unk_04 + base);
+            if (d->transformIds) d->transformIds = (void *)((int)d->transformIds + base);
             if (d->data) d->data = (void *)((int)d->data + base);
         }
     }

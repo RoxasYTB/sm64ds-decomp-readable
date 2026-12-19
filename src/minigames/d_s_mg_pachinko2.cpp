@@ -624,7 +624,7 @@ void dScMgPachinko2_c::Popup_Spawn(int ballX, int ballY, int value) {
             else
                 mScorePops[i].x = 0x5c000;
             mScorePops[i].y = ballY + 0x48000;
-            mScorePops[i].unk_0c = 0;
+            mScorePops[i].unusedWord = 0;
             mScorePops[i].vy = 0;
             mScorePops[i].score = value;
             mScorePops[i].settled = 0;
@@ -2202,7 +2202,7 @@ void dScMgPachinko2_c::ResetRound() {
         mHitFx[j].visible = 0;
     }
     mEndTimer = 0;
-    unk_5672 = 0;
+    mUnusedTimer = 0;
     mResult = 0;
     mCountdownArmed = 0;
     mCountdownTick = 0;

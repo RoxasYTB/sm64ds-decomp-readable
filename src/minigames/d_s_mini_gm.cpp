@@ -434,9 +434,9 @@ s32 dScMiniGm_c::InitResources()
     mExitTimer = 0;
     mIconBlinkPhase = 0;
     mStartLevel = 0;
-    unk_060 = 0;
-    unk_0a4 = 0;
-    unk_0a8 = 0;
+    mUnusedWordA = 0;
+    mUnusedWordB = 0;
+    mUnusedWordC = 0;
     mScrollDelay = 0;
     mGroupBase = gMgGroupBase;
     mExiting = 0;

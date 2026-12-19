@@ -2783,7 +2783,7 @@ void daPly_c::SpawnMegaLandingPuff() {
  * flow particle (SpawnCurrentFlowParticle), keeps the surface loop sound alive, and
  * unless the player is metal, uncontrolled or in a blocked state, pushes the
  * player along the path: grounded states get a position nudge scaled by
- * sCurrentFlowScales[def->unk_004], airborne states get their horizontal
+ * sCurrentFlowScales[def->param], airborne states get their horizontal
  * velocity bent toward the path direction. Returns 1 when the push applied.
  * Called from UpdatePosWithSurfaceForces. */
 int daPly_c::ApplyCurrentFlow() {
@@ -13845,7 +13845,7 @@ int daPly_c::St_YoshiPower_Main() {
                             f2 = 0;
                         if (f2 != 0)
                             mStateTimer = 12;
-                        unk_6ee = 1;
+                        mUnusedYoshiPowerFlag = 1;
                         break;
                     }
                 }
@@ -14028,7 +14028,7 @@ int daPly_c::St_YoshiPower_Main() {
 
 int daPly_c::St_YoshiPower_Init() {
     mStateFlags |= 0x200;
-    unk_6ee = 0;
+    mUnusedYoshiPowerFlag = 0;
     mEggParams = 0;
     if (mFireTimer != 0) {
         mFireBreaths = 2;
@@ -18904,7 +18904,7 @@ int daPly_c::St_Jump_Init() {
 
     mStateStep = 0;
     mStateArg = 0;
-    unk_6cc = 0;
+    mUnusedJumpWord = 0;
     PlayJumpSound(mJumpComboStage);
 
     mHorzSpeed = FX_MUL(mHorzSpeed, 0xccc);

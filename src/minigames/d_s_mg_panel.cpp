@@ -19,7 +19,7 @@
  * carried shifted the per-TU @NNN uniquifier, which the manifest re-keys.
  *
  * ResetRound zeroes 0x4ec2 and 0x466c and nothing else reads or writes
- * them, so they keep the neutral names unk_4ec2 and unk_466c.
+ * them, so they keep the neutral names mUnusedDelay and mUnusedSlideWord.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -316,7 +316,7 @@ void dScMgPanel_c::Shake_Update() {
 
 void dScMgPanel_c::Shake_Start() {
     mShake[0].active = 1;
-    mShake[0].unk_00 = 0;
+    mShake[0].unusedWord = 0;
     mShake[0].offset = 0;
     mShake[0].timer = 0;
     mShake[0].state = 0;
@@ -1196,7 +1196,7 @@ void dScMgPanel_c::ResetRound() {
     mState = 0;
     mBusy = 0;
     mResultTimer = 0;
-    unk_4ec2 = 0;
+    mUnusedDelay = 0;
     mFlipCount = 0;
     mMovesUsed = 0;
     mCredits = 0;
@@ -1211,7 +1211,7 @@ void dScMgPanel_c::ResetRound() {
     mSlide = 0;
     mSlideY = 0;
     mSlideVel = 0;
-    unk_466c = 0;
+    mUnusedSlideWord = 0;
     mHold = 0;
     mSlideStep = 0;
     mSlideFlag = 0;
@@ -1513,7 +1513,7 @@ void dScMgPanel_c::StartRound(int flag) {
         if (mLevel > 0x270e)
             mLevel = 0x270e;
     } else {
-        unk_4fea = 0;
+        mUnusedFlag = 0;
         mLevel = 0;
         if (mLevel > 0x270e)
             mLevel = 0x270e;
@@ -1676,7 +1676,7 @@ s32 dScMgPanel_c::InitResources() {
     ClearGrid();
 
     mDealt = 0;
-    unk_4fea = 0;
+    mUnusedFlag = 0;
     mFaceSet = 0xff;
 
     ScramblePanels();

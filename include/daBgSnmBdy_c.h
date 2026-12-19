@@ -73,7 +73,7 @@ struct daBgSnmBdy_c : dActor_c {
     u16 mStateTimer;                    /* 0x3a0 */
     u8 mSubstate;                       /* 0x3a2 */
     u8 mPlayerReachedPath;              /* 0x3a3 */
-    u8 unk_3a4;                         /* 0x3a4 */
+    u8 mUnusedTimer;                         /* 0x3a4 */
     u8 mPad3a5[0x3];                    /* 0x3a5 */
 
     /* --- overrides, in dActor_c's own vtable order. --- */

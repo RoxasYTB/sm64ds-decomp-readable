@@ -1636,8 +1636,8 @@ void dScMgBomroom_c::ClearBombs() {
         mBombs[i].grabX = 0;
         mBombs[i].grabY = 0;
         mBombs[i].speed = 0;
-        mBombs[i].unk_14 = 0;
-        mBombs[i].unk_18 = 0;
+        mBombs[i].unusedX = 0;
+        mBombs[i].unusedY = 0;
         mBombs[i].prevX = 0;
         mBombs[i].prevY = 0;
         mBombs[i].sound = 0;
@@ -1883,10 +1883,10 @@ void dScMgBomroom_c::Round_StateSetup() {
 void dScMgBomroom_c::ResetRound() {
     ClearBombs();
     mSpawnDelay = 0;
-    unk_62e4 = 0;
-    unk_62e6 = 0;
+    mUnusedTimerA = 0;
+    mUnusedTimerB = 0;
     mHeldColor = 0xff;
-    unk_62f7 = 0;
+    mUnusedFlag = 0;
     mTallyTick = 0;
     mBlastPen = 0;
     mSpawnCount = 0;

@@ -642,8 +642,8 @@ void dScMgCurling_c::Aim_WaitTouch() {
         PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mAimX);
         mSwingTimer = 6;
     }
-    unk_4ecc = 0;
-    unk_4ed0 = 0;
+    mUnusedDragX = 0;
+    mUnusedDragY = 0;
     mAimHomeX = mAimX + mGrabX;
     mAimHomeY = mAimY + mGrabY;
     mLastSwingDeltaY = 0xff;
@@ -1324,7 +1324,7 @@ void dScMgCurling_c::ClearStones() {
     mNextStone = 0;
     mRoundOver = 0;
     mStateDelay = 0;
-    unk_4edc = 0;
+    mUnusedThrowWord = 0;
     mSwingTimer = 0;
     Mg_SubmitScore(0);
 }

@@ -241,8 +241,8 @@ struct daDemo_c : dActor_c {
         u8 burstTimer;     /* 0x1ec - wraps at 0x1e */
         u8 burstActive;    /* 0x1ed */
         u8 pad_1ee[2];     /* 0x1ee */
-        s32 unk1f0;        /* 0x1f0 - Reset clears both words; nothing reads them */
-        s32 unk1f4;        /* 0x1f4 */
+        s32 unusedWordA;        /* 0x1f0 - Reset clears both words; nothing reads them */
+        s32 unusedWordB;        /* 0x1f4 */
         s32 kiraStar;      /* 0x1f8 - the star whose sparkle UpdateStars spawns this frame, 0..3 */
         u32 kiraParticle;  /* 0x1fc - Particle::System::New handle */
         dPa_c::level_c::edStarKiraCallback_c kira; /* 0x200 - the sparkle callback */

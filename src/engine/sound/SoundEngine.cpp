@@ -247,12 +247,12 @@ struct Q {
 };
 struct C {
     /* 0x00 */ char pad0[8];
-    /* 0x08 */ int unk8;    /* passed through to callback */
+    /* 0x08 */ int cbArg0;    /* passed through to callback */
     /* 0x0c */ int fc;      /* bit 0: on sSoundStreamList, bit 1: timer started */
     /* 0x10 */ int bufSize; /* split into blockCount blocks */
     /* 0x14 */ int blockCount;
     /* 0x18 */ FP callback; /* called by AdvanceBlock once per block */
-    /* 0x1c */ int unk1c;   /* passed through to callback */
+    /* 0x1c */ int cbArg1;   /* passed through to callback */
     /* 0x20 */ int f20;     /* current block, wraps at blockCount */
     /* 0x24 */ int volume;  /* SoundStream_SetVolume: plus each channel's sStreamChannelInfo entry */
     /* 0x28 */ int f28;     /* alarm number from NNS_SndAllocAlarm */
@@ -267,8 +267,8 @@ struct C {
 };
 struct E
 {
-  int field0;
-  int field4;
+  int bufferAddr;
+  int volumeOffset;
 };
 /* The 16 sequence players at sSeqPlayer: nnsys/snd/player.h's
    NNSSndSeqPlayer (fader at 0x1c, status at 0x2c, playerNo at 0x3c). The
@@ -1798,7 +1798,7 @@ extern "C" void SoundStream_SetVolume(struct C *c, int volume) {
     if (c->chanCount > 0) {
         do {
             idx = c->chans[i];
-            int r = SND_CalcChannelVolume(c->volume + sStreamChannelInfo[idx].field4);
+            int r = SND_CalcChannelVolume(c->volume + sStreamChannelInfo[idx].volumeOffset);
             SND_SetChannelVolume(1 << idx, r & 0xff, r >> 8);
             i++;
         } while (i < c->chanCount);
@@ -1831,11 +1831,11 @@ void C::AdvanceBlock(void *arg) {
     int q = (u32)this->bufSize / (u32)this->blockCount;
     int scaled = q * this->f20;
     for (i = 0; i < this->chanCount; i++) {
-        int bufferAddr = sStreamChannelInfo[this->chans[i]].field0;
+        int bufferAddr = sStreamChannelInfo[this->chans[i]].bufferAddr;
         sStreamBlockAddresses[i] = bufferAddr + scaled;
     }
 
-    this->callback(arg, this->chanCount, sStreamBlockAddresses, q, this->unk8, this->unk1c);
+    this->callback(arg, this->chanCount, sStreamBlockAddresses, q, this->cbArg0, this->cbArg1);
     this->f20++;
     if (this->f20 >= this->blockCount) {
         this->f20 = 0;

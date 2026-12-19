@@ -737,8 +737,8 @@ void dScMgCurling2_c::DragBegin() {
         sndCooldown = 6;
     }
 
-    unk_55a0 = 0;
-    unk_55a4 = 0;
+    mUnusedDragX = 0;
+    mUnusedDragY = 0;
     mGrabX = mDragX + mGrabOffsetX;
     mSwingReferenceY = mDragY + mGrabOffsetY;
     mLastSwingDeltaY = 0xff;
@@ -1147,8 +1147,8 @@ void dScMgCurling2_c::StoneWait(int idx) {
     spawning = 1;
     mSpawnTimer = 0;
     combo = 0;
-    unk_55c0 = 0;
-    unk_55c1 = 0;
+    mUnusedStoneFlagA = 0;
+    mUnusedStoneFlagB = 0;
     SeparateStones(idx);
 
     int vol = 0x7f;
@@ -1184,7 +1184,7 @@ void dScMgCurling2_c::NextStone() {
         mStone[n].fast = 0;
         mStone[n].state = 0;
         mStone[n].target = 0;
-        mStone[n].unk2c = 0;
+        mStone[n].unusedFlag = 0;
         if (thrown == 0) {
             SeedStones();
         } else {
@@ -1218,7 +1218,7 @@ void dScMgCurling2_c::SeedStones() {
 void dScMgCurling2_c::ClearStoneFlags() {
     int i;
     for (i = 0; i < STONE_NUM; i++) {
-        mStone[i].unk2c = 0;
+        mStone[i].unusedFlag = 0;
     }
 }
 
@@ -1413,7 +1413,7 @@ void dScMgCurling2_c::ResetGame() {
     spawning = 0;
     gameOver = 0;
     mStateTimer = 0;
-    unk_55b0 = 0;
+    mUnusedThrowWord = 0;
     sndCooldown = 0;
     Mg_SubmitScore(0);
     ClearValues();

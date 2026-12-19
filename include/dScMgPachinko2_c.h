@@ -105,7 +105,7 @@ struct dScMgPachinko2_ScorePop {
     s32 x;  /* +0x00 */
     s32 y;  /* +0x04 */
     s32 vy; /* +0x08 */
-    s32 unk_0c; /* Popup_Spawn zeroes it; nothing reads it */
+    s32 unusedWord; /* Popup_Spawn zeroes it; nothing reads it */
     u16 life; /* +0x10 */
     u8 pad_12[0x2];
     u8 active;  /* +0x14 */
@@ -257,7 +257,7 @@ struct dScMgPachinko2_c : dScMgBase_c {
     u16 mNextBallDelay; /* 0x566c -- frames until UpdateNextBall pens a new ball */
     u16 mEndTimer;      /* 0x566e -- 0x40 frames from time up to the results */
     u16 mBallDealt;     /* 0x5670 -- [medium] first ball dealt; later ones sound 0x19d */
-    u16 unk_5672;       /* 0x5672 -- ResetRound zeroes it; nothing reads it */
+    u16 mUnusedTimer;       /* 0x5672 -- ResetRound zeroes it; nothing reads it */
     u16 mCountdown;     /* 0x5674 -- seconds; UpdateCountdown */
     u8 mHeldBall;       /* 0x5676 -- 1 + the ball in the pen, 0 for none */
     u8 mResult;         /* 0x5677 */

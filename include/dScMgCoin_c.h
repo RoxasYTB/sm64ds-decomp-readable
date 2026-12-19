@@ -211,7 +211,7 @@ struct dScMgCoin_c : dScMgBase_c {
     u8 pad_51d8[0x2];                  /* 0x51d8 */
     u8 mWins;                          /* 0x51da win count */
     u8 mWonLast;                       /* 0x51db last round won */
-    u8 unk_51dc;                       /* 0x51dc */
+    u8 mUnusedMode;                       /* 0x51dc */
     u8 pad_51dd;                       /* 0x51dd */
     u8 mCaptionLatch;                  /* 0x51de */
     /* Set by Phase_StatePlay when the round ends because every coin worth

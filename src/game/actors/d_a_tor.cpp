@@ -14,7 +14,7 @@
  *   UpdateContinuous itself: the reloc points at the veneer symbol.
  * - State1 copies the player position through an s32 pointer to mPos.x:
  *   three named mPos.x/.y/.z loads come out one instruction shorter.
- * - unk_352 stays unnamed: zeroed by state 0 and read nowhere.
+ * - mUnusedTimer: zeroed by state 0 and read nowhere.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -181,7 +181,7 @@ void daTor_c::State0()
         mScale.x = 0;
         mScale.y = 0;
         mScale.z = 0;
-        unk_352 = 0;
+        mUnusedTimer = 0;
         if (DistToCPlayer() < 0x5dc000)
             ++mTriggerCount;
         mStateTimer = 0;

@@ -28,7 +28,7 @@ typedef struct MessageBankHeader {
     char magic[8];          /* 0x00 - "GSEM1gmb", confirmed in the image */
     u32 fileSize;           /* 0x08 - (?) */
     u32 sectionCount;       /* 0x0c - (?) */
-    u32 unk_10;             /* 0x10 - (?) */
+    u32 encoding;             /* 0x10 - (?) BMG text encoding */
     u8 reserved_14[0x0c];   /* 0x14 - (?) pads the header to the pinned 0x20 */
 } MessageBankHeader;
 
@@ -36,8 +36,8 @@ typedef struct MessageInfoSection {
     char magic[4];          /* 0x00 - "1FNI", confirmed in the image */
     u32 sectionSize;        /* 0x04 - pinned: the parser adds it to reach data */
     u16 messageCount;       /* 0x08 - OpenMessage refuses an index at or past it */
-    u16 unk_0a;             /* 0x0a - (?) */
-    u32 unk_0c;             /* 0x0c - (?) pads to the pinned 0x10 */
+    u16 entrySize;             /* 0x0a - (?) bytes per entry; the window's stride is 8 */
+    u32 groupInfo;             /* 0x0c - (?) BMG group id and default colour; pads to 0x10 */
 } MessageInfoSection;
 
 /* One message's entry. The message window reads it at entries + idx * 8:

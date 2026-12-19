@@ -896,7 +896,7 @@ void SlotBlink::Clear() {
     mVisible = 0;
 }
 
-/* dThIcon_c.h keeps its words at 0x1c and 0x20 as unk_01c/unk_020 because
+/* dThIcon_c.h keeps its words at 0x1c and 0x20 as mParamA/mParamB because
  * each derived icon gives them its own role. This file-local view names
  * dScMgSlot1_c::betIcon_c's:
  * - mBetCount: OnTouch adds one per touch, up to 3; betIcon_c::Render
@@ -1028,7 +1028,7 @@ int dScMgSlot1_c::SlotReels_CheckStopped() {
 
 void dScMgSlot1_c::InitHud() {
     mPrevMatchedSymbol = -1;
-    unk_4707 = 1;
+    mUnusedFlag = 1;
     mSpeedTableOffset = 0;
     mCredits = Mg_GetSavedRecord0();
     mCreditsShown = mCredits;

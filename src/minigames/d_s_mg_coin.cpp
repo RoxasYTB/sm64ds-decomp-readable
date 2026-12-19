@@ -1438,7 +1438,7 @@ int dScMgCoin_c::InitResources() {
     this->Caption_Show();
     this->Bag_Show();
     mWins = 0;
-    unk_51dc = 2;
+    mUnusedMode = 2;
     Mg_SetTopScreenYOffset(0x20);
     mPlayerScore = Mg_GetTopRecord();
     mRunDuringFade = 1;

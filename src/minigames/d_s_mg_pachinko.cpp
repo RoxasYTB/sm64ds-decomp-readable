@@ -201,7 +201,7 @@ void dScMgPachinko_c::Deco_ShowAll() {
             mRow[i].visible = 1;
             mRow[i].x = (sPachinkoDecoRowX[i] << 12) - mBg[0].x;
             mRow[i].y = -mBg[0].y;
-            mRow[i].unk12 = 0;
+            mRow[i].unusedAngleStep = 0;
             mRow[i].angle = 0;
             mRow[i].dir = 0;
         }

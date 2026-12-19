@@ -23,7 +23,7 @@
  */
 
 // leftovers:
-// - Reveal_Start clears mReveal[0].unk_1b (byte 0x1b): nothing in
+// - Reveal_Start clears mReveal[0].unusedFlag (byte 0x1b): nothing in
 //   this TU reads it, so it has no name.
 // - Boo_StateFadeAway and CountRubbedTiles flip a Boo's heading as
 //   `mHeading = mHeading + 0x8000`; `+=` is a word longer in FadeAway
@@ -1157,7 +1157,7 @@ void dScMgTeresa_c::Reveal_Start()
     mReveal[0].frameTimer = 0;
     mReveal[0].timer = 0;
     /* written only here, read nowhere in this TU */
-    mReveal[0].unk_1b = 0;
+    mReveal[0].unusedFlag = 0;
     mReveal[0].frame = 0;
     mReveal[0].phase = 0;
 }

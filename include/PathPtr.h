@@ -11,8 +11,8 @@ struct Vector3_16;
 struct PathDef {
     u16 firstNode;          /* 0x000 */
     u8  numNodes;           /* 0x002 */
-    u8  unk_003;            /* 0x003 */
-    u8  unk_004;            /* 0x004 */
+    u8  pad_003;            /* 0x003 */
+    u8  param;            /* 0x004 - per-path parameter, see GetUnk004 */
     u8  flags;              /* 0x005 - 0x80 marks a closed path */
 };
 
@@ -20,7 +20,7 @@ struct PathDef {
    everything else reads through def. */
 struct PathPtr {
     struct PathDef *def;    /* 0x000 */
-    s32 unk_004;            /* 0x004 */
+    s32 unusedWord;            /* 0x004 - the constructor zeroes it; nothing reads it */
 #ifdef __cplusplus
     /* methods */
     /* DECLARED, NEVER DEFINED HERE, and that is the point: an implicit or

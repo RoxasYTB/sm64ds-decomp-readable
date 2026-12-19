@@ -19,8 +19,8 @@ struct dScMgBomroom_Bomb {
     s32 speed;      /* +0x10 -- fx32 per-frame step; scaled by sin/cos of
                        angle while roaming, added directly when
                        walking to its slot */
-    s32 unk_14;     /* +0x14 */
-    s32 unk_18;     /* +0x18 */
+    s32 unusedX;     /* +0x14 */
+    s32 unusedY;     /* +0x18 */
     s32 prevX;      /* +0x1c -- position before this frame's move */
     s32 prevY;      /* +0x20 */
     s32 sound;
@@ -50,7 +50,7 @@ struct dScMgBomroom_Slot {
     s32 x;            /* +0x00 -- fx32 */
     s32 y;            /* +0x04 -- fx32 */
     u16 timer;        /* +0x08 -- frame counter, see Marker_UpdateAll/PenGate_StateOpening */
-    u8  unk_0a[0x2];
+    u8  pad_0a[0x2];
     u8  state;        /* +0x0c -- PMF-table index (markers: animating flag) */
     u8  gate;         /* +0x0d -- dispatch gate (markers: drawn/active) */
     u8  idx;          /* +0x0e -- sprite/sub index */
@@ -162,8 +162,8 @@ struct dScMgBomroom_c : dScMgBase_c {
     s32 mBg2Y;          /* 0x62dc -- BG2 scroll offset, fx32 */
     u16 mTallyDelay;    /* 0x62e0 -- 0x10 frames between mStateTimer and the tally */
     u16 mSpawnDelay;    /* 0x62e2 -- frames until the next spawn step */
-    u16 unk_62e4;       /* 0x62e4 */
-    u16 unk_62e6;       /* 0x62e6 */
+    u16 mUnusedTimerA;       /* 0x62e4 */
+    u16 mUnusedTimerB;       /* 0x62e6 */
     u16 mStateTimer;    /* 0x62e8 -- per-state countdown; 0x60 after the first blast */
     u16 mTallyTick;     /* 0x62ea -- counts 0..3; one sorted bomb is tallied every 4th frame */
     u8 pad_62ec[0x2];   /* 0x62ec */
@@ -173,7 +173,7 @@ struct dScMgBomroom_c : dScMgBase_c {
     u8 mBg2State;       /* 0x62f4 -- BG2: 0 idle, 1 raising, 2 holding/lowering */
     u8 mWinColor;       /* 0x62f5 -- color that filled its pen */
     u8 mHeldColor;      /* 0x62f6 -- held bomb's color, 0xff = nothing held */
-    u8 unk_62f7;        /* 0x62f7 */
+    u8 mUnusedFlag;        /* 0x62f7 */
     u8 mBlastPen;       /* 0x62f8 -- first blast's pen + 1; 0 = none yet */
     u8 mShowTally;      /* 0x62f9 -- DrawRemaining draws mTallyCount while set */
     u8 mRoundOver;      /* 0x62fa -- gates the round-over sprite */

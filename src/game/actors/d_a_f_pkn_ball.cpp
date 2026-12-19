@@ -328,7 +328,7 @@ int daFPknBall_c::InitResources() {
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mStateTimer = 0;
-    unk_36a = 0;
+    mUnusedAngle = 0;
     mDistanceFlown = 0;
     mMaxDistance = 0x5dc000;
     mVariant = param1 & 7;

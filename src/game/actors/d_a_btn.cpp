@@ -1005,8 +1005,8 @@ void daBtn_c::UpdateGettingUp() {
     if (st < 0xa) {
         mHorzSpeed = 0;
         mPitchSpeed = 0;
-        unk_3cc = 0;
-        unk_3d0 = 0;
+        mUnusedPitchWordA = 0;
+        mUnusedPitchWordB = 0;
         if (mIsKing != 0)
             KingOnGround();
         else

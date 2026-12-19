@@ -178,8 +178,8 @@ struct dScMgLuigi_c : dScMgBase_c {
     u16 mIconX;          /* 0x5166 */
     u16 mIconY;          /* 0x5168 */
     u16 mCatchWait;      /* 0x516a -- frames to hold the catch; the stop test reads it signed */
-    s16 unk_516c;        /* 0x516c -- set to 10 as play starts; no read here */
-    s16 unk_516e;        /* 0x516e -- cleared as play starts; no read here */
+    s16 mUnusedTimer;        /* 0x516c -- set to 10 as play starts; no read here */
+    s16 mUnusedCount;        /* 0x516e -- cleared as play starts; no read here */
     u8 pad_5170[2];
     u16 mTime;       /* 0x5172 -- seconds left; misses take 10, a
                                 reward spark gives 1 back, capped at 50;

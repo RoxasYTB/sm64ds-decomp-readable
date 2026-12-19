@@ -216,7 +216,7 @@ void dScMgCard_c::StartRound(int mode)
     sCardSwapRequested = 0;
     sCardSelectLocked[0] = 0;
     sCardUnusedFlag = 0;
-    unk_539a = 0;
+    mUnusedFlag = 0;
     sCardDrawsLeft = 1;
     mState = 1;
 }

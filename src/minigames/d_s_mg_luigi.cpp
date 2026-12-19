@@ -1535,8 +1535,8 @@ void dScMgLuigi_c::StatePlace() {
         return;
     mState = STATE_PLAY;
     mBoardPending = 0;
-    unk_516c = 0xa;
-    unk_516e = 0;
+    mUnusedTimer = 0xa;
+    mUnusedCount = 0;
 }
 
 void dScMgLuigi_c::StateSetup() {

@@ -196,12 +196,13 @@ extern u8 NumStars(void);
 extern int NumRabbitsCaught(void);
 void Message_DrawLineBG2VS(void);
 
-/* The text cursor's current control record (gVsMsgTextCursor). Bytes 3 and 4 are
+/* The text cursor's current control record (gVsMsgTextCursor). Bytes 0..2
+ * (escape, length, command) follow the text format and are not read here. Bytes 3 and 4 are
  * a big-endian argument; 5 and 6 are the number-format mode and base. */
 struct MsgTextChar {
-    u8 unk0;
-    u8 unk1;
-    u8 unk2;
+    u8 escape;
+    u8 length;
+    u8 command;
     u8 indexHi; /* 3 */
     u8 indexLo; /* 4 */
     u8 mode;    /* 5 */

@@ -193,7 +193,7 @@ void dScMgMemory_c::PlayerDrop(int player) {
     }
     mPlayers[player].x = 0xc000;
     mPlayers[player].y = 0xc000;
-    mPlayers[player].unk_11 = 1;
+    mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
     mPlayers[player].speed = 0xc00;
 }
@@ -793,7 +793,7 @@ void dScMgMemory_c::ResetGame() {
         mCards[i].angle = 0;
         mCards[i].animTimer = 0;
         mCards[i].value = 0;
-        mCards[i].unk_11 = 0;
+        mCards[i].unusedFlag = 0;
         mCards[i].visible = 0;
         mCards[i].active = 0;
         mCards[i].state = CARD_MOVING;
@@ -809,7 +809,7 @@ void dScMgMemory_c::ResetGame() {
         mPlayers[j].delay = 0;
         mPlayers[j].angle = 0;
         mPlayers[j].active = 0;
-        mPlayers[j].unk_11 = 0;
+        mPlayers[j].dropped = 0;
         mPlayers[j].state = PLAYER_DROP;
         j++;
     } while (j < 3);
@@ -823,7 +823,7 @@ void dScMgMemory_c::ResetGame() {
     mResultTimer = 0;
     mPairsFound = 0;
     mSelectedCount = 0;
-    unk_5339 = 0;
+    mUnusedCount = 0;
     mMisses = 0;
     i = 0;
     do {

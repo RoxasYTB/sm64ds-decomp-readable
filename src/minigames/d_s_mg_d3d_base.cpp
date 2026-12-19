@@ -256,7 +256,7 @@ void D3D_ReleaseSubBg1(void *) {
 bool dScMgD3DBase_c::BeforeInitResources()
 {
     if (dScMgBase_c::BeforeInitResources() == 0) return 0;
-    unk_5000 = 0;
+    mUnusedTailWord = 0;
     return 1;
 }
 

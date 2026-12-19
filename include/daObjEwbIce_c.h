@@ -46,7 +46,7 @@ struct daObjEwbIce_c : dBgActor_c {
     u16 mTimer;       /* 0x330 -- DecIfAbove0_Short */
     u16 mWobblePhase; /* 0x332 -- advanced by 0x800 while the arena ice wobbles */
     s32 mBossID;      /* 0x334 -- arena ice copies daKing_Donketu_c::uniqueID */
-    s32 unk_338;      /* 0x338 -- InitResources clears it; no reader in this TU */
+    s32 mUnusedWord;      /* 0x338 -- InitResources clears it; no reader in this TU */
 
     /* --- vtable --- */
     virtual ~daObjEwbIce_c();

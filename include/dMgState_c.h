@@ -47,7 +47,7 @@ struct dMgState_c {
     Callback mRender;
     s32 mState;
     s32 mTimer;
-    s32 unk_020;
+    s32 mUnusedValue;
     s32 mSuspended; /* state 6 sets it, Mg_ResumeSharedState clears it; the base
                        steps and draws the machine only while it is 0 */
 

@@ -19,7 +19,7 @@ typedef struct PlayerInputRecord {
     /* 0x12 -- the link settings bytes (LinkSettings.h: GetLinkByte,
      * SetLinkByte); the last is the desync check (LINK_BYTE_SYNC_*) */
     u8 settings[0x11];
-    u8 unk23; /* 0x23 -- never read or written */
+    u8 pad23; /* 0x23 -- never read or written */
 } PlayerInputRecord;
 
 typedef char PlayerInputRecord_size_must_be_0x24[sizeof(PlayerInputRecord) == 0x24 ? 1 : -1];

@@ -22,7 +22,7 @@
  *   unused second PathPtr::FromID, shrinks InitResources. mwcc still
  *   emits those tests.
  * - The held actor borrows mStarMtx through dActor_c::mCarryMatrix.
- *   unk_400 is zeroed by the two idle inits and read nowhere in this
+ *   mUnusedIdleWord is zeroed by the two idle inits and read nowhere in this
  *   file. Sound 0xfa has no name here.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -364,7 +364,7 @@ int daMoray_c::StateSwimOutMain() {
 
 /* Swim-out init: idle animation and the same sound. */
 int daMoray_c::StateSwimOutInit() {
-    this->unk_400 = 0;
+    this->mUnusedIdleWord = 0;
     PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
@@ -452,7 +452,7 @@ int daMoray_c::StateDenWaitMain() {
 
 /* Den-wait init: the idle animation. */
 int daMoray_c::StateDenWaitInit() {
-    this->unk_400 = 0;
+    this->mUnusedIdleWord = 0;
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }

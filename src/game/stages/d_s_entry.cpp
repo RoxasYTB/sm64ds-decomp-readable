@@ -120,13 +120,13 @@ void dScEntry_c::icon_c::Render() {
     xy[0] = mX;
     xy[1] = mY;
 
-    switch (unk_01c) {
+    switch (mParamA) {
     case ENTRY_ICON_COURSE_CHOICE: {
         int spriteIndex;
         void *spriteData;
         int scale;
 
-        spriteIndex = unk_020;
+        spriteIndex = mParamB;
         if (mOn == 0) {
             if (mReady != 0)
                 spriteIndex += 4;
@@ -190,9 +190,9 @@ void dScEntry_c::icon_c::Render() {
         break;
 
     case ENTRY_ICON_COURSE_MARKER:
-        if (Link_IsNotHost() != 0 && unk_020 >= 4)
+        if (Link_IsNotHost() != 0 && mParamB >= 4)
             return;
-        sprite = sCharacterIconSprites[unk_020];
+        sprite = sCharacterIconSprites[mParamB];
         break;
 
     case ENTRY_ICON_SOUND_CAPTION:
@@ -208,12 +208,12 @@ void dScEntry_c::icon_c::Render() {
 /* A course icon (type 13) slides up while its course is picked and down otherwise,
  * taking the new pick once out of sight. */
 void dScEntry_c::icon_c::Behavior() {
-    if (unk_01c == ENTRY_ICON_COURSE_MARKER) {
-        if (unk_020 == gVsCourseIndex) {
+    if (mParamA == ENTRY_ICON_COURSE_MARKER) {
+        if (mParamB == gVsCourseIndex) {
             ApproachLinear2(mY, 20, 8);
         } else {
             if (ApproachLinear2(mY, -36, 8) != 0)
-                unk_020 = gVsCourseIndex;
+                mParamB = gVsCourseIndex;
         }
     }
     dThIcon_c::Behavior();
@@ -227,10 +227,10 @@ void dScEntry_c::icon_c::Behavior() {
 void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     int touchKind;
     int widthLanguage, heightLanguage;
-    unk_01c = type;
-    unk_020 = index;
-    touchKind = (unk_01c < ENTRY_ICON_COURSE_CHOICE)   ? 2
-                : (unk_01c < ENTRY_ICON_COURSE_MARKER) ? 1
+    mParamA = type;
+    mParamB = index;
+    touchKind = (mParamA < ENTRY_ICON_COURSE_CHOICE)   ? 2
+                : (mParamA < ENTRY_ICON_COURSE_MARKER) ? 1
                                                        : 0;
     if (type == ENTRY_ICON_SOUND_CAPTION) {
         widthLanguage = GetLanguageIndex();

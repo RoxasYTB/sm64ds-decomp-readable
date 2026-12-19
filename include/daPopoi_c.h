@@ -98,7 +98,7 @@ struct daPopoi_c : dEnemyBase_c {
        ground; the Wander/Chase handlers and the ahead probe restore it when
        the actor is against a wall (or the probe fires). */
     Vector3 mSavedPos;                                  /* 0x410 */
-    s32                          unk_41c;               /* 0x41c -- only ever zeroed (Wander and Chase enter) */
+    s32                          mUnusedWord;               /* 0x41c -- only ever zeroed (Wander and Chase enter) */
     /* The heading mPrevAngle.y is stepped toward (ApproachLinear); Behavior then
        copies mPrevAngle.y into mAngle.y. Wander enter picks a random multiple of
        0x1000, Chase update sets the heading to the daPly_c, TurnAway enter sets
