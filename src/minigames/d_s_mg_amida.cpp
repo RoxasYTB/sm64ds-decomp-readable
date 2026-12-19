@@ -84,6 +84,8 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
+#include "owner_language_ids.h"
+#include "mg_banner_ids.h"
 
 extern "C" {
 /* --- shared ov004 and main helpers --- */
@@ -1625,7 +1627,7 @@ void dScMgAmida_c::SetupRound() {
     mUnusedRoundFlag = 1;
     G2_BlendNone();
     G2S_SetBlendAlpha(4, 8, 6, 0x10);
-    Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
 
     mStartBannerTimer = 60;
     mState = 1;
@@ -1979,7 +1981,7 @@ s32 dScMgAmida_c::Behavior() {
 
 /* Slot 18: counts a win (arg 0) or resets the score, then sets up the next board. */
 void dScMgAmida_c::StartRound(int arg) {
-    if (arg == 0) {
+    if (arg == MG_STATE_ROUND_CLEAR) {
         if (mLevel < 0x7cf) {
             mLevel = mLevel + 1;
             if (mLevel > 0x270e)
@@ -2090,16 +2092,16 @@ s32 dScMgAmida_c::InitResources() {
     }
 
     if (IsVariant2() != 0) {
-        if (GetOwnerLanguage() == 5) {
+        if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_S_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 4) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_I_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 3) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN, G2S_GetOBJCharPtr());
-        } else if (GetOwnerLanguage() == 2) {
+        } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2_GetOBJCharPtr());
             LoadCompressedFileAt(ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN, G2S_GetOBJCharPtr());
         } else {

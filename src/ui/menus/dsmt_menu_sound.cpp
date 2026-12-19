@@ -42,6 +42,8 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
+#include "menu_sound_ids.h"
+#include "sound_data.h"
 
 extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle *);
 extern "C" void NNS_SndHandleInit(NNSSndHandle *);
@@ -62,7 +64,7 @@ NNSSndHandle *gMenuSoundHandles;
 /* Starts sound idx on its own handle. */
 int MenuSound_StartSeq(int idx) {
     NNS_SndHandleInit(&gMenuSoundHandles[idx]);
-    return NNS_SndArcPlayerStartSeqArc(&gMenuSoundHandles[idx], 2, gMenuSoundSeqIds[idx]);
+    return NNS_SndArcPlayerStartSeqArc(&gMenuSoundHandles[idx], NCS_SEQARC_SYSTEM, gMenuSoundSeqIds[idx]);
 }
 
 void MenuSound_Create(void) {
@@ -72,16 +74,16 @@ void MenuSound_Create(void) {
     gMenuSoundHandles = (NNSSndHandle *)MenuMem_Alloc(gMenuSoundHeapName, 0xe4);
     gMenuSoundLoopRequests = (int *)MenuMem_Alloc(gMenuSoundRequestHeapName, 0x10);
 
-    for (i = 0; i < 57; i++)
+    for (i = 0; i < MENU_SOUND_COUNT; i++)
         NNS_SndHandleInit(&gMenuSoundHandles[i]);
 
-    for (j = 0; j < 4; j++)
+    for (j = 0; j < MENU_SOUND_LOOP_COUNT; j++)
         gMenuSoundLoopRequests[j] = 0;
 }
 
 void MenuSound_Destroy(void) {
     int i;
-    for (i = 0; i < 57; i++) {
+    for (i = 0; i < MENU_SOUND_COUNT; i++) {
         if (gMenuSoundHandles[i].player != 0) {
             NNS_SndPlayerStopSeq(&gMenuSoundHandles[i], 5);
         }
@@ -101,8 +103,8 @@ int *MenuSound_UpdateLoops(void) {
     int *arr;
     int i;
     int sound;
-    for (i = 0; i < 4; i++) {
-        sound = i + 0x35;
+    for (i = 0; i < MENU_SOUND_LOOP_COUNT; i++) {
+        sound = i + MENU_SOUND_FIRST_LOOP;
         if (gMenuSoundLoopRequests[i] == 0) {
             if (gMenuSoundHandles[sound].player != 0) {
                 NNS_SndPlayerStopSeq(&gMenuSoundHandles[sound], 1);
@@ -110,7 +112,7 @@ int *MenuSound_UpdateLoops(void) {
                  * MenuSound_UpdateSpeedLoop's smoothed input looks meant for
                  * sound 0x35. The ROM keeps the test; without it MenuSound_UpdateLoops
                  * does not match. */
-                if (i == 0x35) {
+                if (i == MENU_SOUND_TITLE_DRAWLINE) {
                     gSpeedLoopInputX = 0;
                     gSpeedLoopInputY = 0;
                     gSpeedLoopUpdateCount = 0;
@@ -140,7 +142,7 @@ void MenuSound_KeepLoop(int idx) {
     if (gMenuSoundHandles[idx].player == 0) {
         MenuSound_StartSeq(idx);
     }
-    gMenuSoundLoopRequests[idx - 0x35] = 1;
+    gMenuSoundLoopRequests[idx - MENU_SOUND_FIRST_LOOP] = 1;
 }
 
 /* Q12 lerp: from at t = 0, to at t = 0x1000. */
@@ -174,7 +176,7 @@ void MenuSound_UpdateSpeedLoop(int dx, int dy) {
         loudness = FX_Div(speed - 0x1388, 0x7d0);
     }
 
-    if (gMenuSoundHandles[0x35].player == 0) {
+    if (gMenuSoundHandles[MENU_SOUND_TITLE_DRAWLINE].player == 0) {
         gSpeedLoopQuietFrames = 0;
         gSpeedLoopLoudFrames = 0;
     }
@@ -207,8 +209,8 @@ void MenuSound_UpdateSpeedLoop(int dx, int dy) {
         t = FX_Div(speed - 0x1388, 0x3c78);
     }
 
-    handle = &gMenuSoundHandles[0x35];
-    MenuSound_KeepLoop(0x35);
+    handle = &gMenuSoundHandles[MENU_SOUND_TITLE_DRAWLINE];
+    MenuSound_KeepLoop(MENU_SOUND_TITLE_DRAWLINE);
     NNS_SndPlayerSetVolume(handle, volume);
     NNS_SndPlayerSetTrackPitch(handle, 0xf, -(((0x1000 - t) * 0x300) >> 12));
 
@@ -223,7 +225,7 @@ static inline int scale_div(int v, int range, int scale) {
 
 /* Loop 0x36: modulation depth and speed ramp up over `frames`, or down when fading out. */
 void MenuSound_UpdateModulationLoop(int frames, int fadingOut) {
-    NNSSndHandle *handle = &gMenuSoundHandles[0x36];
+    NNSSndHandle *handle = &gMenuSoundHandles[MENU_SOUND_FACE_SUCK_LV];
     int depth, speed;
 
     if (fadingOut == 0) {
@@ -237,15 +239,15 @@ void MenuSound_UpdateModulationLoop(int frames, int fadingOut) {
             NNS_SndPlayerMoveVolume(handle, 0, 30);
         }
     }
-    MenuSound_KeepLoop(0x36);
+    MenuSound_KeepLoop(MENU_SOUND_FACE_SUCK_LV);
     NNS_SndPlayerSetTrackModDepth(handle, 0xf, depth);
     NNS_SndPlayerSetTrackModSpeed(handle, 0xf, speed);
 }
 
 /* Loop 0x37: tempo ratio and pitch shift with v. */
 void MenuSound_UpdateTempoLoop(int v) {
-    NNSSndHandle *handle = &gMenuSoundHandles[0x37];
-    MenuSound_KeepLoop(0x37);
+    NNSSndHandle *handle = &gMenuSoundHandles[MENU_SOUND_FACE_REV_LV];
+    MenuSound_KeepLoop(MENU_SOUND_FACE_REV_LV);
     int shift = (v << 8) >> 12;
     NNS_SndPlayerSetTempoRatio(handle, shift + 0x100);
     NNS_SndPlayerSetTrackPitch(handle, 0xf, shift);
@@ -254,14 +256,14 @@ void MenuSound_UpdateTempoLoop(int v) {
 /* Stops every playing sound with the given fade. */
 extern "C" void MenuSound_StopAll(int arg) {
     int i;
-    for (i = 0; i < 57; i++) {
+    for (i = 0; i < MENU_SOUND_COUNT; i++) {
         if (gMenuSoundHandles[i].player != 0) {
             NNS_SndPlayerStopSeq(&gMenuSoundHandles[i], arg);
         }
     }
 }
 
-int gMenuSoundSeqIds[57] = {
+int gMenuSoundSeqIds[MENU_SOUND_COUNT] = {
     105, 104, 106, 107, 108, 277, 35,  118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 14,
     117, 98,  99,  100, 101, 102, 103, 30,  147, 145, 146, 135, 144, 136, 137, 138, 139, 142, 143,
     111, 112, 113, 148, 149, 129, 130, 131, 132, 133, 109, 110, 114, 115, 116, 97,  134, 140, 141,

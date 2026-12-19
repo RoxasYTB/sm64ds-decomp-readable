@@ -27,6 +27,25 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+#define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
+
+
+/* dMgCardObj_c::mState and dMgDilarCardObj_c::mState, as their Update
+   dispatches them (see dMgCardObj_c::Update). */
+#define CARD_IDLE     0
+#define CARD_FLY_IN   1  /* fly in from off-screen and settle */
+#define CARD_IN_HAND  2  /* settled in the row; touching it selects it */
+#define CARD_SELECTED 3  /* raised for the exchange; touching it puts it back */
+#define CARD_DISCARD  4  /* leaves for the deck */
+#define CARD_DEAL     5  /* a fresh card turns over into the row */
+#define CARD_AT_DECK  6  /* waits at the deck position */
+#define CARD_FLY_HOME 7  /* flies to its mHome.x slot */
+#define CARD_HOME     8
+#define CARD_SETTLE   9  /* settles into the dealt row */
+#define CARD_FLY_OFF  0xa
 
 /* By-value five-card ordering table. */
 typedef struct 
@@ -123,7 +142,7 @@ s32 dScMgCard_c::InitResources()
     mainTiles = LoadFile(0xbd);
     mainPalette = LoadFile(0xbe);
     subTiles = LoadFile(sCardNcgByLanguage[GetGameLanguage()]);
-    subPalette = LoadFile(0xbb);
+    subPalette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(mainTiles, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(mainPalette, 0, 0x20);
     DecompressLZ16(subTiles, G2S_GetOBJCharPtr());
@@ -362,9 +381,9 @@ void dScMgCard_c::UpdateState()
             if (cnt > 0) {
                 idx = cnt - 1;
                 if (cnt != 0) {
-                    if (mArray1[idx].mState == 0) {
-                        mArray1[idx].mState = 1;
-                        mArray2[idx].mState = 1;
+                    if (mArray1[idx].mState == CARD_IDLE) {
+                        mArray1[idx].mState = CARD_FLY_IN;
+                        mArray2[idx].mState = CARD_FLY_IN;
                     }
                 }
             }
@@ -382,7 +401,7 @@ void dScMgCard_c::UpdateState()
         if (ok != 0 && dScMgCard_c::AllLifted(mArray1) != 0 && sCardSelectLocked[0] == 0) {
             v5 = gTouchInfo[gActivePlayerSlot].x;
             v4 = gTouchInfo[gActivePlayerSlot].y;
-            if (dScMgCard_c::AllInState(mArray1, 2) != 0) {
+            if (dScMgCard_c::AllInState(mArray1, CARD_IN_HAND) != 0) {
                 r = v5 - 0x80;
                 if (r < 0)
                     r = -r;
@@ -438,20 +457,20 @@ void dScMgCard_c::UpdateState()
         }
         break;
     case 5:
-        if (sCardSelectLocked[0] != 0 && dScMgCard_c::AllInState(mArray1, 2) != 0 &&
+        if (sCardSelectLocked[0] != 0 && dScMgCard_c::AllInState(mArray1, CARD_IN_HAND) != 0 &&
             mDealer.IsIdle() != 0) {
             mState++;
         } else if (mDealer.IsIdle() != 0) {
-            r = dScMgCard_c::CountInState(mArray1, 6);
+            r = dScMgCard_c::CountInState(mArray1, CARD_AT_DECK);
             if (r != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
                 mDealer.StartDeal((s16)r, &mDealCount);
             }
         } else {
-            r = dScMgCard_c::FindInState(mArray1, 6);
+            r = dScMgCard_c::FindInState(mArray1, CARD_AT_DECK);
             if (r > -1 && mDealCount != 0) {
-                mArray1[r].mState = 5;
+                mArray1[r].mState = CARD_DEAL;
                 mDealCount--;
             }
         }
@@ -461,7 +480,7 @@ void dScMgCard_c::UpdateState()
         mState++;
         break;
     case 7:
-        if (dScMgCard_c::AllInState(mArray2, 1) != 0 && mDealer.IsIdle() != 0) {
+        if (dScMgCard_c::AllInState(mArray2, CARD_FLY_IN) != 0 && mDealer.IsIdle() != 0) {
             sCardDrawsLeft--;
             if (sCardDrawsLeft == 0) {
                 mState++;
@@ -472,16 +491,16 @@ void dScMgCard_c::UpdateState()
                 sCardUnusedFlag = 0;
             }
         } else if (mDealer.IsIdle() != 0) {
-            r = dScMgCard_c::CountInState(mArray2, 6);
+            r = dScMgCard_c::CountInState(mArray2, CARD_AT_DECK);
             if (r != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
                 mDealer.StartDeal((s16)r, &mDealCount);
             }
         } else {
-            r = dScMgCard_c::FindInState(mArray2, 6);
+            r = dScMgCard_c::FindInState(mArray2, CARD_AT_DECK);
             if (r > -1 && mDealCount != 0) {
-                mArray2[r].mState = 5;
+                mArray2[r].mState = CARD_DEAL;
                 mDealCount--;
             }
         }
@@ -490,7 +509,7 @@ void dScMgCard_c::UpdateState()
         j = 0;
         mPromptEnabled = j;
         do {
-            mArray2[j].mState = 2;
+            mArray2[j].mState = CARD_IN_HAND;
             j++;
         } while (j < 5);
         mState++;
@@ -503,7 +522,7 @@ void dScMgCard_c::UpdateState()
         mState++;
         break;
     case 10:
-        if (dScMgCard_c::AllInState(mArray1, 8) != 0 && dScMgCard_c::AllInState(mArray2, 8) != 0) {
+        if (dScMgCard_c::AllInState(mArray1, CARD_HOME) != 0 && dScMgCard_c::AllInState(mArray2, CARD_HOME) != 0) {
             mStateTimer = 20;
             mState++;
         }
@@ -531,8 +550,8 @@ void dScMgCard_c::UpdateState()
             t5 = dScMgCard_c::EvaluateHand(mArray1, &mPlayerHandFace);
             if (sCardSelectLocked[0] != 0 && sCardSelectLocked[0] != 0) {
                 /* the hand-value fanfares sit at sound bank 22 up */
-                Mg_ShowBanner(t4 + 22, 0x80, 0x48, 0, -1, 1);
-                Mg_ShowBanner(t5 + 22, 0x80, 0x78, 0, -1, 2);
+                Mg_ShowBanner(t4 + MG_BANNER_NO_PAIR, 0x80, 0x48, 0, -1, 1);
+                Mg_ShowBanner(t5 + MG_BANNER_NO_PAIR, 0x80, 0x78, 0, -1, 2);
                 if (t4 != t5) {
                     mDealerHandFace = 6;
                     mDealerHandFace2 = 6;
@@ -987,7 +1006,7 @@ void dScMgCard_c::MarkSingles(dMgCardObj_c *hand){
     }
     for (i = 0; i < 5; i++) {
         if (counts[hand->mValue] == 1)
-            hand->mState = 4;
+            hand->mState = CARD_DISCARD;
         hand++;
     }
 }
@@ -1132,7 +1151,7 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
 void dScMgCard_c::SettleHand(dMgCardObj_c *hand) {
     int i;
     for (i = 0; i < 5; i++) {
-        hand->mState = 9;
+        hand->mState = CARD_SETTLE;
         hand++;
     }
 }
@@ -1185,7 +1204,7 @@ void dMgCardObj_c::Redeal()
     mStep = step;
     if (mStep.x < 0)
         mStep.x = -mStep.x;
-    mState = 0;
+    mState = CARD_IDLE;
     mLift = 0;
     mLiftFlag = 0;
     mFlyDelay = 0;
@@ -1209,10 +1228,10 @@ void dMgCardObj_c::Update()
 {
     int yReached;
 
-    if (mState == 0)
+    if (mState == CARD_IDLE)
         return;
 
-    if (mState == 1) {
+    if (mState == CARD_FLY_IN) {
         if (mFlyDelay != 0) {
             ApproachLinear2(mFlyDelay, 0, 1);
             return;
@@ -1220,7 +1239,7 @@ void dMgCardObj_c::Update()
         yReached = ApproachLinear(mPos.y, mTarget.y, mStep.y);
         if (ApproachLinear(mPos.x, mTarget.x, mStep.x) != 0 && yReached != 0) {
             Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ONLY);
-            mState = 2;
+            mState = CARD_IN_HAND;
             mLiftFlag = 1;
         }
     }
@@ -1232,38 +1251,38 @@ void dMgCardObj_c::Update()
 
     {
         int state = mState;
-        if (state == 3) {
+        if (state == CARD_SELECTED) {
             ApproachLinear(mPos.y, mTarget.y - FX32_CONST(16), 0x2000);
-        } else if (state == 5) {
+        } else if (state == CARD_DEAL) {
             yReached = ApproachLinear(mPos.y, mTarget.y, mStep.y);
             if (ApproachLinear(mPos.x, mTarget.x, mStep.x) != 0 && yReached != 0) {
                 Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ONLY);
-                mState = 2;
+                mState = CARD_IN_HAND;
                 mLiftFlag = 1;
             }
-        } else if (state == 2) {
+        } else if (state == CARD_IN_HAND) {
             ApproachLinear(mPos.y, mTarget.y, 0x4000);
-        } else if (state == 4 && mLift == 0) {
+        } else if (state == CARD_DISCARD && mLift == 0) {
             int result = GetOffscreenY();
             if (ApproachLinear(mPos.y, result, 0x8000) != 0) {
                 mPos.x = FX32_CONST(128);
-                mState = 6;
+                mState = CARD_AT_DECK;
                 mValue = dScMgCard_c::DrawCardValue();
             }
-        } else if (state == 7) {
+        } else if (state == CARD_FLY_HOME) {
             if (ApproachLinear(mPos.x, mHome.x, 0x6000) != 0)
-                mState = 8;
-        } else if (state == 9) {
+                mState = CARD_HOME;
+        } else if (state == CARD_SETTLE) {
             ApproachLinear(mPos.y, 0x80000, 0x6000);
-        } else if (state == 0xa) {
+        } else if (state == CARD_FLY_OFF) {
             if (ApproachLinear2(mFlyDelay, 0, 1) != 0)
                 ApproachLinear(mPos.x, mHome.x, mStep.x);
         }
     }
 
     if (sCardSwapRequested != 0) {
-        if (mState == 3) {
-            mState = 4;
+        if (mState == CARD_SELECTED) {
+            mState = CARD_DISCARD;
             mLiftFlag = 0;
         }
         return;
@@ -1297,12 +1316,12 @@ void dMgCardObj_c::Update()
                     return;
                 if (touchDeltaY >= 0x31)
                     return;
-                if (state == 2) {
+                if (state == CARD_IN_HAND) {
                     Sound_PlayBank2_2D(NCS_SE_MGM_C_UP);
-                    mState = 3;
+                    mState = CARD_SELECTED;
                 } else {
                     Sound_PlayBank2_2D(NCS_SE_MGM_C_DOWN);
-                    mState = 2;
+                    mState = CARD_IN_HAND;
                 }
             }
         }
@@ -1318,7 +1337,7 @@ void dMgCardObj_c::Render()
 {
     int idx;
     unsigned short e;
-    if (mState == 0) return;
+    if (mState == CARD_IDLE) return;
     idx = (mValue + 1) * 5 + (mLift >> 12);
     e = sCardFaceSprites[idx];
     Hud_RenderSprite(sCardObjSprites[e], (mPos.x >> 12) + 24, (mPos.y >> 12) + 24, -1, -1);
@@ -1365,7 +1384,7 @@ void dScMgCard_c::RenderHud()
         return;
     if (dScMgCard_c::AllLifted(mArray1) == 0)
         return;
-    if (dScMgCard_c::AllInState(mArray1, 2) == 0)
+    if (dScMgCard_c::AllInState(mArray1, CARD_IN_HAND) == 0)
         Hud_RenderSprite(sCardHudSprites[0], 0x80, 0x58, -1, -1);
     else
         Hud_RenderSprite(sCardHudSprites[1], 0x80, 0x58, -1, -1);
@@ -1377,7 +1396,7 @@ void dScMgCard_c::RenderHud()
 void dMgCardObj_c::SetHome(s32 n) {
     mHome.x = (n * 0x28 + 0x2c) << 0xc;
     mHome.y = FX32_CONST(128);
-    mState = 7;
+    mState = CARD_FLY_HOME;
 }
 
 /* dMgCardObj_c::FlyOff -- the end-of-round fly-away: home becomes the
@@ -1393,7 +1412,7 @@ void dMgCardObj_c::FlyOff() {
     mFlyDelay = ip / 0x10000;
     mStep.x = FX32_CONST(16);
     mStep.y = 0;
-    mState = 0xa;
+    mState = CARD_FLY_OFF;
 }
 
 /* dMgDilarCardObj_c::GetOffscreenY -- vtable slot 2, the same answer the base
@@ -1413,7 +1432,7 @@ s32 dMgDilarCardObj_c::GetOffscreenY()
  * chain kept in exactly this order for the register allocation. */
 void dMgDilarCardObj_c::Update()
 {
-    if (mState == 0)
+    if (mState == CARD_IDLE)
         return;
 
     if (mLiftFlag != 0)
@@ -1423,40 +1442,40 @@ void dMgDilarCardObj_c::Update()
 
     u8 state = mState;
 
-    if (state == 5) {
+    if (state == CARD_DEAL) {
         int r5 = ApproachLinear(mPos.y, mTarget.y, mStep.y);
         int r0 = ApproachLinear(mPos.x, mTarget.x, mStep.x);
         if (r5 == 0)
             return;
         if (r0 != 0)
-            mState = 1;
+            mState = CARD_FLY_IN;
         return;
     }
 
-    if (state == 4 && mLift == 0) {
+    if (state == CARD_DISCARD && mLift == 0) {
         int v = GetOffscreenY();
         int r0 = ApproachLinear(mPos.y, v, 0x8000);
         if (r0 == 0)
             return;
         mPos.x = FX32_CONST(128);
-        mState = 6;
+        mState = CARD_AT_DECK;
         mValue = dScMgCard_c::DrawCardValue();
         return;
     }
 
-    if (state == 7) {
+    if (state == CARD_FLY_HOME) {
         int r0 = ApproachLinear(mPos.x, mHome.x, 0x6000);
         if (r0 != 0)
-            mState = 8;
+            mState = CARD_HOME;
         return;
     }
 
-    if (state == 9) {
+    if (state == CARD_SETTLE) {
         ApproachLinear(mPos.y, 0x10000, 0x6000);
         return;
     }
 
-    if (state == 1) {
+    if (state == CARD_FLY_IN) {
         if (mFlyDelay != 0) {
             ApproachLinear2(mFlyDelay, 0, 1);
             return;
@@ -1466,7 +1485,7 @@ void dMgDilarCardObj_c::Update()
         return;
     }
 
-    if (state != 0xa)
+    if (state != CARD_FLY_OFF)
         return;
 
     if (ApproachLinear2(mFlyDelay, 0, 1) == 0)
@@ -1486,7 +1505,7 @@ void dMgDilarCardObj_c::Update()
 void dMgDilarCardObj_c::Render()
 {
   int k;
-  if(mState==0) return;
+  if(mState==CARD_IDLE) return;
   k = sCardFaceSprites[(mValue + 1) * 5 + (mLift >> 12)];
   Hud_RenderSprite(sCardObjSprites[k], (mPos.x >> 12) + 24, (mPos.y >> 12) + 24, -1, -1);
 }

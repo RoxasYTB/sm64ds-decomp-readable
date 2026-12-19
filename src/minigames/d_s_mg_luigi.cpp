@@ -52,6 +52,7 @@ enum dScMgLuigi_c_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx.h"
 #include "nitro/gx/gx_load.h"
+#include "mg_banner_ids.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
 #define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
@@ -1580,7 +1581,7 @@ void dScMgLuigi_c::StartRound(int mode) {
             mLevel = 0x270e;
     }
 
-    if (mode == 0x12) {
+    if (mode == MG_STATE_GAME_OVER) {
         mTime = 0xa;
         mLevel = 0;
         if (mLevel > 0x270e)
@@ -1600,7 +1601,7 @@ void dScMgLuigi_c::StartRound(int mode) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
 
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
 }
 
 s32 dScMgLuigi_c::Render() {
@@ -1719,7 +1720,7 @@ s32 dScMgLuigi_c::InitResources() {
     Ov004_Deallocate(arc);
     Mg_SetTopScreenYOffset(0x30);
     mTime = 0xa;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     sMgResultsBannerX = 0x80;
     sMgResultsBannerY = ~0x1b;
     mHudScore = 0;

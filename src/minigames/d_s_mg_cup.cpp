@@ -28,6 +28,18 @@ enum dScMgCup_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
 #include "nitro/fx/fx_cp.h"
+#include "mg_banner_ids.h"
+
+/* Indices into sCupStateTable, named after the state each row runs. */
+#define CUP_SETUP           0
+#define CUP_PREPARE_SHUFFLE 1
+#define CUP_SHUFFLE         2
+#define CUP_WAIT_FOR_INPUT  3
+#define CUP_SELECT          4
+#define CUP_RESULT          5
+#define CUP_FINISH          6
+#define CUP_IDLE            7
+
 
 /* sCupRoundTable: swap count, then two speed-row nibbles.
    StateSetup reads .swaps; SetupSwap reads .lo / .hi. */
@@ -324,13 +336,13 @@ void dScMgCup_c::StateFinish() {
         if (mHudScore > mBestHudScore)
             mBestHudScore = mHudScore;
         Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
-        mState = 7;
+        mState = CUP_IDLE;
     } else {
         if (mCredits > 0) {
             StartRound(-1);
         } else {
             Mg_SetSharedState(MG_STATE_GAME_OVER);
-            mState = 7;
+            mState = CUP_IDLE;
         }
     }
 }
@@ -365,7 +377,7 @@ void dScMgCup_c::StateResult() {
         Sound_PlayBank2_2D(NCS_SE_MGM_HERU_HEART);
     }
     Mg_SubmitScore(score);
-    mState = 6;
+    mState = CUP_FINISH;
     mPromptEnabled = 0;
 }
 
@@ -402,7 +414,7 @@ void dScMgCup_c::StateSelect() {
             mCorrect = 0;
         }
 
-        mState = 5;
+        mState = CUP_RESULT;
         mTimer = 60;
         FreeGfxSlotsById(0x1d);
 
@@ -427,8 +439,8 @@ void dScMgCup_c::StateWaitForInput() {
     mTimer -= 1;
     if (mTimer > 0)
         return;
-    Mg_ShowBanner(0xf, 0x80, 0x38, 0, -1, 0xd);
-    mState = 4;
+    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, 0xd);
+    mState = CUP_SELECT;
 }
 
 void dScMgCup_c::StateShuffle() {
@@ -504,11 +516,11 @@ void dScMgCup_c::StateShuffle() {
             mSwapsRemaining -= 1;
             if (mSwapsRemaining == 0) {
                 mTimer = 30;
-                mState = 3;
+                mState = CUP_WAIT_FOR_INPUT;
             } else {
                 u32 delayRoll = RandomIntInternal(&gActorRng.value);
                 mTimer = (delayRoll >> 8) % 24 + 1;
-                mState = 1;
+                mState = CUP_PREPARE_SHUFFLE;
             }
         } else if (mFakeOut != 0) {
             s16 speed = mShuffleSpeed;
@@ -583,7 +595,7 @@ void dScMgCup_c::StatePrepareShuffle() {
     SetupSwap();
     if (mSparkleShuffles != 0)
         mSparkleShuffles--;
-    mState = 2;
+    mState = CUP_SHUFFLE;
 }
 
 void dScMgCup_c::StateSetup() {
@@ -629,7 +641,7 @@ void dScMgCup_c::StateSetup() {
 
     mSparkleShuffles = 0;
     mCorrect = 0;
-    mState = 1;
+    mState = CUP_PREPARE_SHUFFLE;
     mTimer = 30;
     mRevealCup = 0xff;
     mShuffleSound = 0;
@@ -654,8 +666,8 @@ void dScMgCup_c::OnNewRecord() {
 void dScMgCup_c::StartRound(int msg) {
     int i;
 
-    if (msg == 3 || msg == 0x12) {
-        if (msg == 3) {
+    if (msg == MG_STATE_RETRY_PROMPT || msg == MG_STATE_GAME_OVER) {
+        if (msg == MG_STATE_RETRY_PROMPT) {
             mHudScore = 0;
         } else {
             mHudScore = 0;
@@ -671,7 +683,7 @@ void dScMgCup_c::StartRound(int msg) {
             mCupContents[2] = 0;
         }
         mTargetContent = 1;
-    } else if (msg == 0) {
+    } else if (msg == MG_STATE_ROUND_CLEAR) {
         mCredits = 2;
         mCreditsShown = mCredits;
         if (mHudScore == 3) {
@@ -692,7 +704,7 @@ void dScMgCup_c::StartRound(int msg) {
     }
 
     mTimer = 60;
-    mState = 0;
+    mState = CUP_SETUP;
     mModel.mTouchLocked = 0;
     mModel.ResetPose();
 
@@ -700,7 +712,7 @@ void dScMgCup_c::StartRound(int msg) {
     if (mLevel > 0x270e) {
         mLevel = 0x270e;
     }
-    Mg_ShowBanner(0xd, 0x80, 0xa0, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, 0xd);
 }
 
 /* Slot 9: submits cups in descending screen-y order. The animation frame
@@ -737,7 +749,7 @@ s32 dScMgCup_c::Render() {
                     mCupScale[cup], mCupContents[cup]);
     }
 
-    if (mState == 4 || mState == 5) {
+    if (mState == CUP_SELECT || mState == CUP_RESULT) {
         Hud_RenderSprite(sCupSelectHudSprite, 0x92, 0x20, (mTargetContent == 2) ? 4 : -1, -1);
     }
 
@@ -770,7 +782,7 @@ s32 dScMgCup_c::Behavior() {
 }
 
 /* Slot 0: sets up the sub-screen backgrounds, loads the board graphics,
-   places the three cups and starts a game through StartRound(3). */
+   places the three cups and starts a game through StartRound(MG_STATE_RETRY_PROMPT). */
 s32 dScMgCup_c::InitResources() {
     void *file;
 
@@ -825,7 +837,7 @@ s32 dScMgCup_c::InitResources() {
         }
     }
 
-    StartRound(3);
+    StartRound(MG_STATE_RETRY_PROMPT);
     CupFx_ClearAll(mFx);
     return 1;
 }

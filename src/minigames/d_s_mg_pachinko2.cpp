@@ -52,6 +52,43 @@ enum dScMgPachinko2_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
 
+/* Indices into sPachinko2CupStateTable, named after the state each row runs. */
+#define CUP_INIT      0
+#define CUP_WAIT      1
+#define CUP_HOP_LEFT  2
+#define CUP_HOP_RIGHT 3
+#define CUP_DECIDE    4
+
+
+/* Indices into sPachinko2PaddleStateTable, named after the state each row runs. */
+#define PADDLE_SPAWN          0
+#define PADDLE_DESCEND        1
+#define PADDLE_SWEEP          2
+#define PADDLE_BOX_LOOP       3
+#define PADDLE_ORBIT          4
+#define PADDLE_WEAVE          5
+#define PADDLE_CROSS          6
+#define PADDLE_PAUSE          7
+#define PADDLE_KNOCKED_DOWN   8
+#define PADDLE_FALL_TO_GROUND 9
+#define PADDLE_SWING          10
+#define PADDLE_RISE_HOME      11
+#define PADDLE_GATHER         12
+#define PADDLE_DROP_BALLS     13
+#define PADDLE_FLY_AWAY       14
+
+
+/* Indices into sPachinko2BallStateTable, named after the state each row runs. */
+#define BALL_WAIT_GRAB 0
+#define BALL_AIM       1
+#define BALL_FLYING    2
+#define BALL_TUMBLE    3
+#define BALL_HOP       4
+#define BALL_WALK_OFF  5
+#define BALL_REMOVE    6
+#define BALL_SCORED    7
+
+
 namespace Sound {
 void PlayBank2_2D(unsigned int id);
 }
@@ -275,7 +312,7 @@ void dScMgPachinko2_c::Cup_PickTarget(int k) {
         int dx, dy;
         if (mBalls[i].active == 0)
             continue;
-        if (mBalls[i].state < 3)
+        if (mBalls[i].state < BALL_TUMBLE)
             continue;
         dx = (mBalls[i].x - mCups[k].x) >> 12;
         dy = (mBalls[i].y - mCups[k].y) >> 12;
@@ -293,7 +330,7 @@ void dScMgPachinko2_c::Cup_PickTarget(int k) {
     if (found == 0)
         return;
     if (PACHINKO_RAND(2)) {
-        mCups[k].state = 3;
+        mCups[k].state = CUP_HOP_RIGHT;
         mCups[k].phase = 0;
         mCups[k].vx = 0x1800;
         mCups[k].frame = 0x10;
@@ -301,7 +338,7 @@ void dScMgPachinko2_c::Cup_PickTarget(int k) {
         mCups[k].timer = 0;
         mCups[k].dir = 1;
     } else {
-        mCups[k].state = 2;
+        mCups[k].state = CUP_HOP_LEFT;
         mCups[k].phase = 0;
         mCups[k].vx = -0x1800;
         mCups[k].frame = 0x10;
@@ -317,15 +354,15 @@ void dScMgPachinko2_c::Cup_StateDecide(int n) {
     if (PACHINKO_RAND(2)) {
         moveSideways = 1;
         if (PACHINKO_RAND(4)) {
-            mCups[n].state = 3;
+            mCups[n].state = CUP_HOP_RIGHT;
             mCups[n].vx = 0x1800;
         } else {
-            mCups[n].state = 2;
+            mCups[n].state = CUP_HOP_LEFT;
             mCups[n].vx = -0x1800;
         }
         mCups[n].hops = PACHINKO_RAND(6) + 1;
     } else {
-        mCups[n].state = 1;
+        mCups[n].state = CUP_WAIT;
         mCups[n].hops = PACHINKO_RAND(2);
     }
 
@@ -336,15 +373,15 @@ void dScMgPachinko2_c::Cup_StateDecide(int n) {
                 mCups[n].repeats += 1;
                 if (mCups[n].repeats >= 2) {
                     if (moveSideways != 0) {
-                        mCups[n].state = 1;
+                        mCups[n].state = CUP_WAIT;
                         mCups[n].hops = PACHINKO_RAND(2);
                         moveSideways = 0;
                     } else {
                         if (PACHINKO_RAND(2)) {
-                            mCups[n].state = 3;
+                            mCups[n].state = CUP_HOP_RIGHT;
                             mCups[n].vx = 0x1800;
                         } else {
-                            mCups[n].state = 2;
+                            mCups[n].state = CUP_HOP_LEFT;
                             mCups[n].vx = -0x1800;
                         }
                         mCups[n].hops = PACHINKO_RAND(6) + 1;
@@ -376,7 +413,7 @@ void dScMgPachinko2_c::Cup_StateHopRight(int i) {
         mCups[i].animStep++;
         if (mCups[i].animStep >= 3) {
             mCups[i].animStep = 0;
-            mCups[i].state = 2;
+            mCups[i].state = CUP_HOP_LEFT;
             if (mCups[i].armed != 0) {
                 if (mCups[i].hops != 0) {
                     mCups[i].phase = 0;
@@ -408,7 +445,7 @@ void dScMgPachinko2_c::Cup_StateHopRight(int i) {
             mCups[i].x = sPachinko2CupRightStops[i + 4] << 0xc;
             mCups[i].vx = 0;
             mCups[i].phase = 0;
-            mCups[i].state = 0;
+            mCups[i].state = CUP_INIT;
             return;
         }
     }
@@ -443,7 +480,7 @@ void dScMgPachinko2_c::Cup_StateHopLeft(int i) {
         mCups[i].animStep++;
         if (mCups[i].animStep >= 3) {
             mCups[i].animStep = 0;
-            mCups[i].state = 3;
+            mCups[i].state = CUP_HOP_RIGHT;
             if (mCups[i].armed != 0) {
                 if (mCups[i].hops != 0) {
                     mCups[i].phase = 0;
@@ -475,7 +512,7 @@ void dScMgPachinko2_c::Cup_StateHopLeft(int i) {
             mCups[i].x = sPachinko2CupLeftStops[i + 4] << 0xc;
             mCups[i].vx = 0;
             mCups[i].phase = 0;
-            mCups[i].state = 0;
+            mCups[i].state = CUP_INIT;
             return;
         }
     }
@@ -508,7 +545,7 @@ void dScMgPachinko2_c::Cup_StateWait(int k) {
             if (mCups[k].animStep >= 8) {
                 mCups[k].animStep = 0;
                 if (mCups[k].hops == 0) {
-                    mCups[k].state = 4;
+                    mCups[k].state = CUP_DECIDE;
                     mCups[k].frame = 0x10;
                     return;
                 }
@@ -535,7 +572,7 @@ void dScMgPachinko2_c::Cup_StateInit(int i) {
     mCups[i].animStep = 0;
     mCups[i].timer = 0;
     mCups[i].visible = 1;
-    mCups[i].state = 1;
+    mCups[i].state = CUP_WAIT;
 }
 
 void dScMgPachinko2_c::Cup_DrawAll() {
@@ -550,7 +587,7 @@ void dScMgPachinko2_c::Cup_ShowAll() {
     for (i = 0; i < 2; i++) {
         mCups[i].active = 1;
         mCups[i].visible = 0;
-        mCups[i].state = 0;
+        mCups[i].state = CUP_INIT;
         mCups[i].phase = 0;
         mCups[i].frame = 0;
         mCups[i].animStep = 0;
@@ -715,11 +752,11 @@ void dScMgPachinko2_c::CheckRoundOver() {
         return;
     if (mPaddles[2].ballsHeld && mPaddles[2].active)
         return;
-    if (mPaddles[0].state != 0xd && mPaddles[0].active)
+    if (mPaddles[0].state != PADDLE_DROP_BALLS && mPaddles[0].active)
         return;
-    if (mPaddles[1].state != 0xd && mPaddles[1].active)
+    if (mPaddles[1].state != PADDLE_DROP_BALLS && mPaddles[1].active)
         return;
-    if (mPaddles[2].state != 0xd && mPaddles[2].active)
+    if (mPaddles[2].state != PADDLE_DROP_BALLS && mPaddles[2].active)
         return;
 
     count = 0;
@@ -752,7 +789,7 @@ void dScMgPachinko2_c::Paddle_DrawAll() {
 void dScMgPachinko2_c::Paddle_HideAll() {
     for (int i = 0; i < 3; i++) {
         if (mPaddles[i].active != 0) {
-            mPaddles[i].state = 0xe;
+            mPaddles[i].state = PADDLE_FLY_AWAY;
             mPaddles[i].timer = 136;
         }
     }
@@ -764,18 +801,18 @@ void dScMgPachinko2_c::Paddle_Stop(int idx) {
     mPaddles[idx].angle = 0;
     mPaddles[idx].speed = 0;
     mPaddles[idx].timer = 64;
-    mPaddles[idx].state = 0xc;
+    mPaddles[idx].state = PADDLE_GATHER;
 }
 
 void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
-    if (mPaddles[idx].state == 0)
+    if (mPaddles[idx].state == PADDLE_SPAWN)
         return;
-    if (mPaddles[idx].state >= 0xc)
+    if (mPaddles[idx].state >= PADDLE_GATHER)
         return;
 
     for (int i = 0; i < 48; i++) {
         if (mBalls[i].active != 0) {
-            if (mBalls[i].state >= 2) {
+            if (mBalls[i].state >= BALL_FLYING) {
                 if (mBalls[i].vy > 0x2000) {
                     int dx = (mPaddles[idx].x - mBalls[i].x) >> 12;
                     int dy = (mPaddles[idx].y - mBalls[i].y) >> 12;
@@ -911,7 +948,7 @@ void dScMgPachinko2_c::Paddle_StateGather(int i) {
 
         mPaddles[i].x = 0x80000;
         mPaddles[i].y = targetY << 12;
-        mPaddles[i].state = 0xd;
+        mPaddles[i].state = PADDLE_DROP_BALLS;
         CupSlot_ResetAll();
         mPaddles[i].timer = 64;
         if (i & 1) {
@@ -966,7 +1003,7 @@ void dScMgPachinko2_c::Paddle_StateSwing(int idx) {
 
     mPaddles[idx].timer = 16;
     mPaddles[idx].vy = 0;
-    mPaddles[idx].state = 0xb;
+    mPaddles[idx].state = PADDLE_RISE_HOME;
     mPaddles[idx].x = mPaddles[idx].homeX;
     mPaddles[idx].vx = 0;
 }
@@ -980,7 +1017,7 @@ void dScMgPachinko2_c::Paddle_StateFallToGround(int i) {
     if (screenY < 0xa0)
         return;
     mPaddles[i].y = 0xa0000;
-    mPaddles[i].state = 0xa;
+    mPaddles[i].state = PADDLE_SWING;
     mPaddles[i].vy = 0;
     mPaddles[i].timer = 64;
     if (PACHINKO_RAND(2)) {
@@ -1006,11 +1043,11 @@ void dScMgPachinko2_c::Paddle_StateKnockedDown(int i) {
         return;
     mPaddles[i].timer = 16;
     mPaddles[i].vy = 0;
-    mPaddles[i].state = 0xb;
+    mPaddles[i].state = PADDLE_RISE_HOME;
 }
 
 void dScMgPachinko2_c::Paddle_Hit(int i) {
-    if ((int)mPaddles[i].state >= 8)
+    if ((int)mPaddles[i].state >= PADDLE_KNOCKED_DOWN)
         return;
 
     mPaddles[i].hits += 1;
@@ -1028,9 +1065,9 @@ void dScMgPachinko2_c::Paddle_Hit(int i) {
     mPaddles[i].vy = 0x2000;
 
     if (mPaddles[i].flip != 0)
-        mPaddles[i].state = 9;
+        mPaddles[i].state = PADDLE_FALL_TO_GROUND;
     else
-        mPaddles[i].state = 8;
+        mPaddles[i].state = PADDLE_KNOCKED_DOWN;
 
     mPaddles[i].hits = 0;
 
@@ -1048,9 +1085,9 @@ void dScMgPachinko2_c::Paddle_StatePause(int i) {
     }
 
     if (mLaneConfig == 3)
-        mPaddles[i].state = 3;
+        mPaddles[i].state = PADDLE_BOX_LOOP;
     else
-        mPaddles[i].state = 2;
+        mPaddles[i].state = PADDLE_SWEEP;
 }
 
 void dScMgPachinko2_c::Paddle_StateCross(int i) {
@@ -1334,7 +1371,7 @@ void dScMgPachinko2_c::Paddle_StateSweep(int i) {
             mPaddles[i].vx = 0;
             mPaddles[i].dir ^= 1;
             mPaddles[i].timer = PACHINKO_RAND(8) * 3 + 64;
-            mPaddles[i].state = 7;
+            mPaddles[i].state = PADDLE_PAUSE;
         }
     } else {
         if (screenX <= 0x80) {
@@ -1350,7 +1387,7 @@ void dScMgPachinko2_c::Paddle_StateSweep(int i) {
             mPaddles[i].vx = 0;
             mPaddles[i].dir ^= 1;
             mPaddles[i].timer = PACHINKO_RAND(8) * 3 + 64;
-            mPaddles[i].state = 7;
+            mPaddles[i].state = PADDLE_PAUSE;
         }
     }
 
@@ -1375,7 +1412,7 @@ void dScMgPachinko2_c::Paddle_StateDescend(int i) {
         }
 
         if (mLaneConfig == 1) {
-            mPaddles[i].state = 4;
+            mPaddles[i].state = PADDLE_ORBIT;
             if (mPaddles[i].vx > 0)
                 mPaddles[i].angle = 0x8000;
             else
@@ -1383,7 +1420,7 @@ void dScMgPachinko2_c::Paddle_StateDescend(int i) {
         }
 
         if (mLaneConfig == 3) {
-            mPaddles[i].state = 3;
+            mPaddles[i].state = PADDLE_BOX_LOOP;
             mPaddles[i].vx = 0;
             if (mPaddles[i].dir != 0) {
                 mPaddles[i].vy = 0xc00;
@@ -1396,7 +1433,7 @@ void dScMgPachinko2_c::Paddle_StateDescend(int i) {
         }
 
         if (mLaneConfig == 4) {
-            mPaddles[i].state = 5;
+            mPaddles[i].state = PADDLE_WEAVE;
             if (i == 0)
                 mPaddles[i].step = 0;
             else
@@ -1404,7 +1441,7 @@ void dScMgPachinko2_c::Paddle_StateDescend(int i) {
         }
 
         if (mLaneConfig == 5) {
-            mPaddles[i].state = 6;
+            mPaddles[i].state = PADDLE_CROSS;
             if (mPaddles[i].dir != 0)
                 mPaddles[i].step = 0;
             else
@@ -1430,7 +1467,7 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
         return;
     }
 
-    mPaddles[idx].state = 1;
+    mPaddles[idx].state = PADDLE_DESCEND;
 
     bit = PACHINKO_RAND(2);
 
@@ -1490,7 +1527,7 @@ void dScMgPachinko2_c::Paddle_SpawnForLanes() {
     int n = sPachinko2PaddleCountPerLanes[mLaneConfig];
     for (int i = 0; i < n; i++) {
         mPaddles[i].active = 1;
-        mPaddles[i].state = 0;
+        mPaddles[i].state = PADDLE_SPAWN;
         mPaddles[i].step = 0;
         mPaddles[i].timer = 32;
         mPaddles[i].sound = 0;
@@ -1572,7 +1609,7 @@ void dScMgPachinko2_c::ClearAimLine() {
         return;
     if (dy > 6)
         return;
-    if (mBalls[n - 1].state != 2)
+    if (mBalls[n - 1].state != BALL_FLYING)
         return;
 
     mHeldBall = 0;
@@ -1747,7 +1784,7 @@ void dScMgPachinko2_c::Ball_HitAt(int x, int z, int d) {
     for (i = 0; i < 48; i++) {
         if (mBalls[i].active == 0) {
             mBalls[i].active = 1;
-            mBalls[i].state = 7;
+            mBalls[i].state = BALL_SCORED;
             mBalls[i].timer = 64;
             mBalls[i].visible = 1;
             mBalls[i].sprite = 0;
@@ -1769,7 +1806,7 @@ void dScMgPachinko2_c::Ball_HitAt(int x, int z, int d) {
 /* Bounce the ball at y=168: reverse and quarter vertical velocity, stop
  * horizontal motion, reset animation and play the sound at the ball's x. */
 void dScMgPachinko2_c::Ball_Bounce(int i) {
-    mBalls[i].state = 4;
+    mBalls[i].state = BALL_HOP;
     mBalls[i].vy = -mBalls[i].vy >> 2;
     mBalls[i].vx = 0;
     mBalls[i].timer = 0;
@@ -1835,7 +1872,7 @@ void dScMgPachinko2_c::Ball_StateWaitGrab(int i) {
     if (touched != 0) {
         dx = (mBalls[i].x >> 12) - gTouchInfo[slot].x;
         dy = (mBalls[i].y >> 12) - gTouchInfo[slot].y;
-        mBalls[i].state = 1;
+        mBalls[i].state = BALL_AIM;
         mBalls[i].px = dx << 12;
         mBalls[i].py = dy << 12;
         mBalls[i].spawnClear = 0;
@@ -1982,7 +2019,7 @@ void dScMgPachinko2_c::Ball_StateFlying(int i) {
         }
 
         if (mBalls[i].speed < 0) {
-            mBalls[i].state = 3;
+            mBalls[i].state = BALL_TUMBLE;
             mBalls[i].speed = 0;
             mBalls[i].gravity = 0;
             mBalls[i].vy = 0;
@@ -2006,7 +2043,7 @@ void dScMgPachinko2_c::Ball_StateFlying(int i) {
                 if (nv >= 0)
                     nv = 0;
             } else {
-                mBalls[i].state = 3;
+                mBalls[i].state = BALL_TUMBLE;
                 mBalls[i].speed = 0;
                 mBalls[i].gravity = 0;
                 mBalls[i].vx = 0;
@@ -2021,10 +2058,10 @@ void dScMgPachinko2_c::Ball_StateFlying(int i) {
     mBalls[i].rotation += (u16)mBalls[i].spin;
 
     if (screenY <= -0x140 || screenY >= 0xd0) {
-        mBalls[i].state = 6;
+        mBalls[i].state = BALL_REMOVE;
     }
     if (screenX >= 0x140 || screenX <= -0x40) {
-        mBalls[i].state = 6;
+        mBalls[i].state = BALL_REMOVE;
     }
 
     ClearAimLine();
@@ -2045,9 +2082,9 @@ void dScMgPachinko2_c::Ball_StateTumble(int i) {
     screenX = mBalls[i].x >> 12;
     screenY = mBalls[i].y >> 12;
     if (screenY <= -0x140)
-        mBalls[i].state = 6;
+        mBalls[i].state = BALL_REMOVE;
     if (screenX >= 0x140 || screenX <= -0x40)
-        mBalls[i].state = 6;
+        mBalls[i].state = BALL_REMOVE;
     if (screenY >= 0xa8)
         Ball_Bounce(i);
 }
@@ -2088,7 +2125,7 @@ void dScMgPachinko2_c::Ball_StateHop(int i) {
     screenY = mBalls[i].y >> 12;
     if (screenY >= 0xa8) {
         mBalls[i].y = 0xa8000;
-        mBalls[i].state = 5;
+        mBalls[i].state = BALL_WALK_OFF;
     }
 }
 
@@ -2109,7 +2146,7 @@ void dScMgPachinko2_c::Ball_StateWalkOff(int i) {
 
     int x = mBalls[i].x >> 12;
     if (x >= 0x110 || x <= -16)
-        mBalls[i].state = 6;
+        mBalls[i].state = BALL_REMOVE;
 }
 
 void dScMgPachinko2_c::Ball_StateRemove(int idx) {
@@ -2152,7 +2189,7 @@ void dScMgPachinko2_c::UpdateNextBall() {
         if (mBalls[i].active == 0) {
             mBalls[i].active = 1;
             mBalls[i].visible = 1;
-            mBalls[i].state = 0;
+            mBalls[i].state = BALL_WAIT_GRAB;
             mBalls[i].gravity = 0;
             mBalls[i].x = 0x80000;
             mBalls[i].y = 0x28000;
@@ -2194,7 +2231,7 @@ void dScMgPachinko2_c::ResetRound() {
         mBalls[i].angle = 0;
         mBalls[i].timer = 0;
         mBalls[i].active = 0;
-        mBalls[i].state = 0;
+        mBalls[i].state = BALL_WAIT_GRAB;
         mBalls[i].visible = 0;
     }
     for (j = 0; j < 16; j++) {
@@ -2223,7 +2260,7 @@ void dScMgPachinko2_c::StartRound(int n) {
     const dScMgPachinko2_c *ro = this;
 
     mPhase = 0;
-    if (n == 0x10) {
+    if (n == MG_STATE_RESULTS) {
         mLevel = ro->mLevel + 1;
         if (mLevel > 0x270e)
             mLevel = 0x270e;

@@ -132,7 +132,7 @@ s32 dScMgBSC_c::InitResources() {
     gFrameStep = 1;
     mCredits = Mg_GetSavedRecord0();
     mCreditsShown = mCredits;
-    this->StartRound(3);
+    this->StartRound(MG_STATE_RETRY_PROMPT);
     return 1;
 }
 
@@ -172,7 +172,7 @@ s32 dScMgBSC_c::Render() {
    mode then restarts the state machine. The redundant `!= 4 && != 5`
    compares are in the ROM and must stay. */
 void dScMgBSC_c::StartRound(int mode) {
-    if (mode != 4 && mode != 5 && mode == 3) {
+    if (mode != MG_STATE_WIN && mode != MG_STATE_LOSE && mode == MG_STATE_RETRY_PROMPT) {
         mHudScore = Mg_GetSavedRecord1();
         Mg_SubmitScore(mHudScore);
     }
@@ -189,10 +189,10 @@ s32 dScMgBSC_c::CanEndState(int mode) {
     int state;
     if (mState == STATE_WAIT_RESULT) {
         if (mDealer.IsIdle() != 0) {
-            if (mode == 4) {
+            if (mode == MG_STATE_WIN) {
                 FreeGfxSlotsById(0x1d);
                 mState = STATE_WAIT_WIN;
-            } else if (mode == 5) {
+            } else if (mode == MG_STATE_LOSE) {
                 FreeGfxSlotsById(0x1d);
                 mState = STATE_WAIT_LOSE;
             }

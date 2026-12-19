@@ -26,6 +26,11 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
+#include "mg_banner_ids.h"
+
+/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
+#define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
+
 
 dScMgJump_c *dScMgJump_c_classInit();
 
@@ -139,10 +144,10 @@ void dScMgJump_c::StartRound(int arg)
 {
     u32 idx;
 
-    if (arg == 0) {
+    if (arg == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
         if (mLevel > 0x270e) mLevel = 0x270e;
-    } else if (arg == 0x12) {
+    } else if (arg == MG_STATE_GAME_OVER) {
         mLevel = 0;
         if (mLevel > 0x270e) mLevel = 0x270e;
         if (gMgScene != 0)
@@ -186,7 +191,7 @@ void dScMgJump_c::StartRound(int arg)
 /* Slot 19. mStateTimer is the same countdown the state functions below use. */
 int dScMgJump_c::CanEndState(int sel)
 {
-    if (sel == 0) {
+    if (sel == MG_STATE_ROUND_CLEAR) {
         if (mLevel % 5 == 4) {
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
                 if (sJump3DMariosLeft < 3) {
@@ -215,7 +220,7 @@ s32 dScMgJump_c::InitResources()
 
     idx = GetGameLanguage();
     buf1 = LoadFile(sJumpNcgByLanguage[idx]);
-    buf2 = LoadFile(0xd1);
+    buf2 = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
     DecompressLZ16(buf1, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(buf2, 0, 0x80);
     Deallocate(buf1);
@@ -298,7 +303,7 @@ void dScMgJump_c::State_Intro()
         Jump3D_StartRoundLayout();
         BeginPlay();
     } else if (left == 0x77) {
-        Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
     }
     Heyho_SeparateAll();
 }

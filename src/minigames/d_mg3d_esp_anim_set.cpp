@@ -43,6 +43,15 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+#include "dExtFrameCtrl_c.h"
+
+/* Indices into s3DEspPhaseTable, named after the state each row runs. */
+#define ESP_PHASE_DEAL    0
+#define ESP_PHASE_FADE    1
+#define ESP_PHASE_AWAIT   2
+#define ESP_PHASE_RESOLVE 3
+
 extern "C" void Mg_ShowBanner(int, int, int, int, int, short);
 extern "C" void Mg_SetSharedState(s32);
 extern "C" void FreeGfxSlotsById(int);
@@ -202,8 +211,8 @@ void dMg3DEspAnimSet_c::InitResources()
     dExtAnmMaterial_c::Prepare(*bmd, sEsp3DMaterialAnim);
     for (i = 0; i < 3; i++) {
         mModels[i].SetFile(bmd, 1, -1);
-        mModels[i].SetAnim(bca, 0x40000000, mSpeed, 0);
-        mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, 0x40000000, mSpeed, 0);
+        mModels[i].SetAnim(bca, ANIM_PLAY_ONCE, mSpeed, 0);
+        mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, ANIM_PLAY_ONCE, mSpeed, 0);
         mModels[i].SetPolygonID((i + 1) & 0xff);
         mActive[i] = 0;
     }
@@ -262,7 +271,7 @@ void dMg3DEspModel_c::Behavior()
 void dMg3DEspModel_c::Hit()
 {
     if (mAnmModel.Finished() != 0 && mAnmModel.file == (BCA_File *)gEspCardOpenAnimFile.filePtr) {
-        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, 0, FX32_CONST(0.5), 0);
+        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
     if (mAnmModel.WillHitFrame(0x10) == 0 && mAnmModel.WillHitFrame(0x50) == 0)
@@ -274,7 +283,7 @@ void dMg3DEspModel_c::Hit()
 
 void dMg3DEspModel_c::StartHit()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     if (mMuted == 0)
         Sound::PlayBank2_2D(NCS_SE_MGM_ESP_ROLL);
     mState = &dMg3DEspModel_c::Hit;
@@ -298,7 +307,7 @@ void dMg3DEspModel_c::Intro()
 
 void dMg3DEspModel_c::StartIntro()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.SetPeriod(0xf);
     mAnimSet.SetSpeed(0x1000);
     mAnimSet.SetRepeats(3);
@@ -320,7 +329,7 @@ void dMg3DEspModel_c::Wait()
 
 void dMg3DEspModel_c::StartWait()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, 0, FX32_CONST(0.5), 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
     mState = &dMg3DEspModel_c::Wait;
 }
 
@@ -346,8 +355,8 @@ int dMg3DEspModel_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gEspCardOpenWaitAnimFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gEspCardModelFile.filePtr,
                              *(BTP_File *)gEspCardTexSeqFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, 0, FX32_ONE, 0);
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
+    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mAnimSet.InitResources();
     ResetTransform();
     Reset();
@@ -820,7 +829,7 @@ void dScMg3DEsp_c::CardSeek(int i) {
     }
 
     mRoundState = 2;
-    mPhase = 0;
+    mPhase = ESP_PHASE_DEAL;
     mTimer = 144;
     if (mCorrect == 0) {
         mTimer += 64;
@@ -984,7 +993,7 @@ void dScMg3DEsp_c::Await() {
     UpdateCards();
     if (mTouched == 0)
         return;
-    mPhase = 3;
+    mPhase = ESP_PHASE_RESOLVE;
     for (i = 0; i < 5; i++) {
         if (mCards[i].mActive != 0) {
             if (mCards[i].mState != 2) {
@@ -1008,7 +1017,7 @@ void dScMg3DEsp_c::Fade()
         return;
     mFade = 0;
     mFadeTick = 0;
-    mPhase = 2;
+    mPhase = ESP_PHASE_AWAIT;
     mTimer = 0;
 }
 
@@ -1022,7 +1031,7 @@ void dScMg3DEsp_c::Deal() {
     SetDifficulty();
     mEspModel.StartIntro();
     DealCards();
-    mPhase = 1;
+    mPhase = ESP_PHASE_FADE;
     FreeGfxSlotsById(0x1d);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
@@ -1081,9 +1090,9 @@ void dScMg3DEsp_c::Results() {
             }
             if (rem == 0 && quot != 0) {
                 if (quot <= 2)
-                    Mg_SetNextBanner(0x14);
+                    Mg_SetNextBanner(MG_BANNER_ESPER);
                 else
-                    Mg_SetNextBanner(0x15);
+                    Mg_SetNextBanner(MG_BANNER_SUPER_ESPER);
                 Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
             } else {
                 mLevel++;
@@ -1094,7 +1103,7 @@ void dScMg3DEsp_c::Results() {
         } else {
             mIdleTimer = 0;
             mDone = 0;
-            Mg_ShowBanner(8, 0x80, 0xa0, 1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, 0xd);
             Mg_SetSharedState(MG_STATE_GAME_OVER);
             mEspModel.mMuted = 1;
         }
@@ -1155,17 +1164,17 @@ void dScMg3DEsp_c::StartRound(int a)
 {
     ResetRound();
     mRoundState = 0;
-    if (a == 0) {
+    if (a == MG_STATE_ROUND_CLEAR) {
         mLevel++;
         if (mLevel > 9998) mLevel = 9998;
-    } else if (a == 0x12) {
+    } else if (a == MG_STATE_GAME_OVER) {
         if (gMgScene != 0) gMgScene->mHudScore = 0;
         mLevel = 0;
         if (mLevel > 9998) mLevel = 9998; /* the ROM keeps this clamp; 16 bytes */
     }
     mEspModel.mMuted = 0;
     mEspModel.Reset();
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
 }
 
 /* Vtable slot 3. Releases the files of the two models; InitResources loads
@@ -1245,7 +1254,7 @@ s32 dScMg3DEsp_c::InitResources()
         return 0;
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gEspIrieModelFile.filePtr, sEsp3DTextureAnim);
-    mTextureTransformer.SetFile(sEsp3DTextureAnim, 0, FX32_ONE, 0);
+    mTextureTransformer.SetFile(sEsp3DTextureAnim, ANIM_LOOP, FX32_ONE, 0);
 
     if (mEspModel.InitResources() == 0)
         return 0;
@@ -1298,7 +1307,7 @@ s32 dScMg3DEsp_c::InitResources()
 
     mRunDuringFade = 1;
 
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
 
     sMgClearBannerX = 0x80;
     sMgClearBannerY = ~0x3f;

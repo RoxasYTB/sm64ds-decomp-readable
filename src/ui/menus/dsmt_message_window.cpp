@@ -60,6 +60,7 @@
 #include "Ov007Sprite.h"
 #include "Ov007Settings.h"
 #include "nitro/mi/memory.h"
+#include "menu_sound_ids.h"
 
 /* The window's state machine, as MessageWindow_Update steps it. */
 enum Ov007MessageWindowState {
@@ -761,9 +762,9 @@ void MessageWindow_Update(void) {
                                     0);
                 gMessageWindow.textDrawn = 1;
                 if (gMessageWindow.kind == 5) {
-                    MenuSound_Play(0x10);
+                    MenuSound_Play(MENU_SOUND_COPY_COMP);
                 } else if (gMessageWindow.kind == 0xB) {
-                    MenuSound_Play(0x11);
+                    MenuSound_Play(MENU_SOUND_DEL_COMP);
                 }
             }
         }

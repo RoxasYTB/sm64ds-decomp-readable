@@ -62,6 +62,21 @@ enum dScMgSnowball_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
+
+/* mBits[].driftState: indices into sSnowballBitAStateTable and sSnowballBitBStateTable,
+   which have the same four rows. */
+#define BIT_DRIFT_PAUSE 0
+#define BIT_DRIFT_RIGHT 1
+#define BIT_DRIFT_LEFT  2
+#define BIT_DRIFT_STOP  3
+
+
+/* Indices into sSnowballBitStateTable, named after the state each row runs. */
+#define BIT_FALL_START     0
+#define BIT_FALL_SPEED_UP  1
+#define BIT_FALL_SLOW_DOWN 2
+
 
 /* Declarations the recovered sources need that no project header supplies.
  * Each one was checked against include/*.h first; these are the residue. */
@@ -1432,7 +1447,7 @@ s32 dScMgSnowball_c::Behavior() {
         v = mCountdownTimer;
         if (v == 0x3c) {
             mState = 1;
-            Mg_ShowBanner(0xc, 0x80, 0x60, 0, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_START, 0x80, 0x60, 0, -1, 0xd);
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
@@ -1562,7 +1577,7 @@ s32 dScMgSnowball_c::Behavior() {
     case 2:
         mCrashTimer += 1;
         if (mCrashTimer >= 60) {
-            Mg_SetNextBanner(4);
+            Mg_SetNextBanner(MG_BANNER_GOAL);
             Mg_SetSharedState(MG_STATE_FINISHED);
             mEndDelayTimer = 180;
             mState = 3;
@@ -1662,7 +1677,7 @@ s32 dScMgSnowball_c::Behavior() {
         } else {
             mCrashTimer += 1;
             if (mCrashTimer >= 90) {
-                Mg_SetNextBanner(0xe);
+                Mg_SetNextBanner(MG_BANNER_TIME_OVER);
                 Mg_SetSharedState(MG_STATE_RETRY_PROMPT);
                 mState = 5;
             }
@@ -1736,7 +1751,7 @@ s32 dScMgSnowball_c::CleanupResources() {
 void dScMgSnowball_c::StartRound(int i) {
     Mg_SubmitScore(0);
     ResetScene();
-    if (i != 0x13)
+    if (i != MG_STATE_FINISHED)
         return;
     BuildCourse();
     RedrawCourse();
@@ -1854,7 +1869,7 @@ void dScMgSnowball_c::Bit_StateFallSlowDown(int idx) {
             mBits[idx].vy = 0x100;
         return;
     }
-    mBits[idx].fallState = 0;
+    mBits[idx].fallState = BIT_FALL_START;
 }
 
 void dScMgSnowball_c::Bit_StateFallSpeedUp(int idx) {
@@ -1869,14 +1884,14 @@ void dScMgSnowball_c::Bit_StateFallSpeedUp(int idx) {
             mBits[idx].fallTimer = 0;
         return;
     }
-    mBits[idx].fallState = 2;
+    mBits[idx].fallState = BIT_FALL_SLOW_DOWN;
     mBits[idx].fallTimer = (u8)(MgRandom(32) + 32);
 }
 
 void dScMgSnowball_c::Bit_StateFallStart(int i) {
     mBits[i].vy = 0;
     mBits[i].fallSpeed = (MgRandom(16) << 4) + 0x300;
-    mBits[i].fallState = 1;
+    mBits[i].fallState = BIT_FALL_SPEED_UP;
     mBits[i].fallTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -1901,7 +1916,7 @@ void dScMgSnowball_c::BitA_StateDriftStop(int idx) {
             mBits[idx].vx = 0;
         return;
     }
-    mBits[idx].driftState = 0;
+    mBits[idx].driftState = BIT_DRIFT_PAUSE;
 }
 
 void dScMgSnowball_c::BitA_StateDriftLeft(int i) {
@@ -1924,7 +1939,7 @@ void dScMgSnowball_c::BitA_StateDriftLeft(int i) {
             mBits[i].driftTimer = 0;
         return;
     }
-    mBits[i].driftState = 3;
+    mBits[i].driftState = BIT_DRIFT_STOP;
     mBits[i].driftTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -1948,7 +1963,7 @@ void dScMgSnowball_c::BitA_StateDriftRight(int index) {
             mBits[index].driftTimer = 0;
         return;
     }
-    mBits[index].driftState = 3;
+    mBits[index].driftState = BIT_DRIFT_STOP;
     mBits[index].driftTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -1989,7 +2004,7 @@ void dScMgSnowball_c::BitB_StateDriftStop(int i) {
         if (mBits[i].vx > 0)
             mBits[i].vx = 0;
     } else {
-        mBits[i].driftState = 0;
+        mBits[i].driftState = BIT_DRIFT_PAUSE;
     }
 }
 
@@ -2013,7 +2028,7 @@ void dScMgSnowball_c::BitB_StateDriftLeft(int idx) {
             mBits[idx].driftTimer = 0;
         return;
     }
-    mBits[idx].driftState = 3;
+    mBits[idx].driftState = BIT_DRIFT_STOP;
 }
 
 void dScMgSnowball_c::BitB_StateDriftRight(int index) {
@@ -2036,7 +2051,7 @@ void dScMgSnowball_c::BitB_StateDriftRight(int index) {
             mBits[index].driftTimer = 0;
         return;
     }
-    mBits[index].driftState = 3;
+    mBits[index].driftState = BIT_DRIFT_STOP;
 }
 
 void dScMgSnowball_c::BitB_StatePause(int idx) {
@@ -2066,7 +2081,7 @@ void dScMgSnowball_c::Bit_PickKind(int idx) {
     if (v == 5)
         b = 1;
     mBits[idx].kind = sSnowballBitKinds[b];
-    mBits[idx].driftState = 0;
+    mBits[idx].driftState = BIT_DRIFT_PAUSE;
 }
 
 typedef void (dScMgSnowball_c::*SnowballBitKindPmf)(int);
@@ -2081,9 +2096,9 @@ void dScMgSnowball_c::Bit_UpdateAll() {
             if ((mBits[i].y - mScroll.y) >> 12 >= 0xc8) {
                 mBits[i].x = MgRandom(32) << 15;
                 mBits[i].y = mScroll.y - FX32_CONST(8);
-                mBits[i].driftState = 0;
+                mBits[i].driftState = BIT_DRIFT_PAUSE;
                 mBits[i].kind = 0;
-                mBits[i].fallState = 0;
+                mBits[i].fallState = BIT_FALL_START;
             }
         }
     }
@@ -2108,8 +2123,8 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[i].fallTimer = 0;
         mBits[i].active = 0;
         mBits[i].kind = 0;
-        mBits[i].driftState = 0;
-        mBits[i].fallState = 0;
+        mBits[i].driftState = BIT_DRIFT_PAUSE;
+        mBits[i].fallState = BIT_FALL_START;
         mBits[i].visible = 0;
         mBits[i].spriteA = 0;
         mBits[i].spriteB = 1;
@@ -2123,7 +2138,7 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[j].active = 1;
         mBits[j].visible = 1;
         mBits[j].kind = 0;
-        mBits[j].driftState = 0;
+        mBits[j].driftState = BIT_DRIFT_PAUSE;
         mBits[j].spriteA = MgRandom(5);
         r = RandomIntInternal(&gMinigameRng.value);
         v = mBits[j].spriteA + ((((r >> 16) & 0x7fff) * 4) >> 15) + 1;

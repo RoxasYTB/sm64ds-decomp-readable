@@ -54,6 +54,8 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "nitro/gx/gxcommon.h"
 #include "Vector2.h"
 #include "nitro/gx/gx_bgcnt.h"
+#include "owner_language_ids.h"
+#include "mg_banner_ids.h"
 
 /* Value types the board objects pass around; no shared header declares them. */
 /* Nine-word copy of sSmartballCellStartOrder. Kept (#821 r72): a local
@@ -515,19 +517,19 @@ void cMgSmartball_board_c::Update() {
             case 0:
             case 1:
             case 2:
-                if (GetOwnerLanguage() == 5)
+                if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesSpanish[0],
                                         (i - 1) * 0x18 + (mCurrent.x >> 12), mCurrent.y >> 12, -1,
                                         1);
-                else if (GetOwnerLanguage() == 4)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesItalian[0],
                                         (i - 1) * 0x18 + (mCurrent.x >> 12), mCurrent.y >> 12, -1,
                                         1);
-                else if (GetOwnerLanguage() == 3)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesGerman[0],
                                         (i - 1) * 0x18 + (mCurrent.x >> 12), mCurrent.y >> 12, -1,
                                         1);
-                else if (GetOwnerLanguage() == 2)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesFrench[0],
                                         (i - 1) * 0x18 + (mCurrent.x >> 12), mCurrent.y >> 12, -1,
                                         1);
@@ -542,16 +544,16 @@ void cMgSmartball_board_c::Update() {
             case 3:
             case 4:
             case 5:
-                if (GetOwnerLanguage() == 5)
+                if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesSpanish[1], mCurrent.x >> 12,
                                         (i - 4) * 0x18 + (mCurrent.y >> 12), -1, 1);
-                else if (GetOwnerLanguage() == 4)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesItalian[1], mCurrent.x >> 12,
                                         (i - 4) * 0x18 + (mCurrent.y >> 12), -1, 1);
-                else if (GetOwnerLanguage() == 3)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesGerman[1], mCurrent.x >> 12,
                                         (i - 4) * 0x18 + (mCurrent.y >> 12), -1, 1);
-                else if (GetOwnerLanguage() == 2)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesFrench[1], mCurrent.x >> 12,
                                         (i - 4) * 0x18 + (mCurrent.y >> 12), -1, 1);
                 else
@@ -562,16 +564,16 @@ void cMgSmartball_board_c::Update() {
                 mCellHighlight[(i - 3) * 3 + 2] = 1;
                 break;
             case 6:
-                if (GetOwnerLanguage() == 5)
+                if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesSpanish[2], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
-                else if (GetOwnerLanguage() == 4)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesItalian[2], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
-                else if (GetOwnerLanguage() == 3)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesGerman[2], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
-                else if (GetOwnerLanguage() == 2)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesFrench[2], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
                 else
@@ -582,16 +584,16 @@ void cMgSmartball_board_c::Update() {
                 mCellHighlight[8] = 1;
                 break;
             case 7:
-                if (GetOwnerLanguage() == 5)
+                if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesSpanish[3], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
-                else if (GetOwnerLanguage() == 4)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesItalian[3], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
-                else if (GetOwnerLanguage() == 3)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesGerman[3], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
-                else if (GetOwnerLanguage() == 2)
+                else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH)
                     Mg_RenderSpriteBoth(sSmartballLineSpritesFrench[3], mCurrent.x >> 12,
                                         mCurrent.y >> 12, -1, 1);
                 else
@@ -1966,7 +1968,7 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
     if (spd < 0x1000)
         return;
     switch (a1) {
-    case 0x16f: {
+    case NCS_SE_MGM_AB_STAR1: {
         int vol = (spd << 4) >> 12;
         if (vol > 0x7f)
             vol = 0x7f;
@@ -1979,21 +1981,21 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
         }
         break;
     }
-    case 0x171: {
+    case NCS_SE_MGM_AB_KUGI: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
         PlayBank2WithTrackParams(a1, 5, vol, 0, ScreenXToPan(mCurrent.x));
         break;
     }
-    case 0x172: {
+    case NCS_SE_MGM_AB_FUSHA: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
         PlayBank2WithTrackParams(a1, 5, vol, 0, ScreenXToPan(mCurrent.x));
         break;
     }
-    case 0x1a3: {
+    case NCS_SE_MGM_SLB_H_COL: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
@@ -2845,19 +2847,19 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     if (hitSlope == 1) {
         event0.x = savedVel.x;
         event0.y = savedVel.y;
-        PlayHitSound(0x171, &event0);
+        PlayHitSound(NCS_SE_MGM_AB_KUGI, &event0);
     } else if (hitPropeller == 1) {
         event1.x = savedVel.x;
         event1.y = savedVel.y;
-        PlayHitSound(0x172, &event1);
+        PlayHitSound(NCS_SE_MGM_AB_FUSHA, &event1);
     } else if (hitExit == 1) {
         event2.x = savedVel.x;
         event2.y = savedVel.y;
-        PlayHitSound(0x16f, &event2);
+        PlayHitSound(NCS_SE_MGM_AB_STAR1, &event2);
     } else if (hitWing == 1) {
         event3.x = savedVel.x;
         event3.y = savedVel.y;
-        PlayHitSound(0x1a3, &event3);
+        PlayHitSound(NCS_SE_MGM_SLB_H_COL, &event3);
     }
 
     dot = mRadius + 0x10000;
@@ -3414,8 +3416,8 @@ void dScMgSmartball_c::EndRound() {
     mDrainTimer = 0;
     mDraining = 1;
     mRoundEnded = 1;
-    Mg_ShowBanner(6, 0x80, -0x60, -1, -1, 0xd);
-    Mg_PlayJingle(0);
+    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, 0xd);
+    Mg_PlayJingle((void *)NCS_BGM_PERFECT);
     for (i = 0; i < mBallCount; i++) {
         if (((i >= 0xd) ? 0 : mpBalls[i])->mIsActive)
             ((i >= 0xd) ? 0 : mpBalls[i])->Freeze();
@@ -3843,13 +3845,13 @@ void dScMgSmartball_c::SpawnObjects() {
 
     Mg_SetTopScreenYOffset(0x30);
 
-    if (GetOwnerLanguage() == 5) {
+    if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtSpanish, mLevel & 1);
-    } else if (GetOwnerLanguage() == 4) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_ITALIAN) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtItalian, mLevel & 1);
-    } else if (GetOwnerLanguage() == 3) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_GERMAN) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtGerman, mLevel & 1);
-    } else if (GetOwnerLanguage() == 2) {
+    } else if (GetOwnerLanguage() == OWNER_LANGUAGE_FRENCH) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtFrench, mLevel & 1);
     } else if ((param1 & 0xff) == 0) {
         OS_SPrintf(sSmartballPathBuf, sSmartballLayoutNcgFmtE, mLevel & 1);

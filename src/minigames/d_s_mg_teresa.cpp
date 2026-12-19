@@ -49,6 +49,46 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "cstd.h"
 #include "nitro/gx/gx_load.h"
+#include "mg_banner_ids.h"
+
+/* Indices into sTeresaBigBooStateTable, named after the state each row runs. */
+#define BIG_BOO_DROP_IN   0
+#define BIG_BOO_HOVER     1
+#define BIG_BOO_FLY_LEFT  2
+#define BIG_BOO_FLY_RIGHT 3
+#define BIG_BOO_OFFSCREEN 4
+#define BIG_BOO_EXIT      5
+#define BIG_BOO_REMOVE    6
+#define BIG_BOO_GONE      7
+#define BIG_BOO_RESULT    8
+
+
+/* Indices into sTeresaRevealStateTable, named after the state each row runs. */
+#define REVEAL_START        0
+#define REVEAL_SLIDE_IN     1
+#define REVEAL_ANIMATE      2
+#define REVEAL_DIP_AND_RISE 3
+#define REVEAL_FINISH       4
+
+
+/* Indices into sTeresaBooStateTable, named after the state each row runs. */
+#define BOO_APPEAR       0
+#define BOO_FLY          1
+#define BOO_FADE_OUT     2
+#define BOO_HIDDEN       3
+#define BOO_HIDDEN_TIMED 4
+#define BOO_FOUND        5
+#define BOO_FADE_IN      6
+#define BOO_FADE_AWAY    7
+
+
+/* Indices into sTeresaSceneStateTable, named after the state each row runs. */
+#define SCENE_INIT      0
+#define SCENE_REVEAL    1
+#define SCENE_PLAY      2
+#define SCENE_ROUND_END 3
+#define SCENE_RESULT    4
+
 
 /* Everything this file calls or reads that decl_common.h does not declare. */
 extern "C" {
@@ -706,7 +746,7 @@ void dScMgTeresa_c::BigBoo_ShowResult() {
     mBigBoo[0].yVel = -0x1800;
     mBigBoo[0].frameTimer = 0;
     mBigBoo[0].moveRight = 0;
-    mBigBoo[0].state = 8;
+    mBigBoo[0].state = BIG_BOO_RESULT;
     mBigBoo[0].shown = 1;
     mCountdownShown = 0;
 }
@@ -728,7 +768,7 @@ void dScMgTeresa_c::BigBoo_Draw() {
     q = mBigBoo[0].y >> 12;
     if (mBigBoo[0].moveRight != 0)
         idx += 4;
-    if (mBigBoo[0].state == 8)
+    if (mBigBoo[0].state == BIG_BOO_RESULT)
         v = sTeresaBigBooHoverSprites[idx];
     else
         v = sTeresaBigBooSprites[idx];
@@ -779,7 +819,7 @@ void dScMgTeresa_c::BigBoo_StateRemove(int index) {
     mBigBoo[index].shown = 0;
     data = LoadFile(0x103);
     DecompressLZ16(data, G2_GetOBJCharPtr());
-    mBigBoo[index].state = 7;
+    mBigBoo[index].state = BIG_BOO_GONE;
     Deallocate(data);
 }
 
@@ -803,13 +843,13 @@ void dScMgTeresa_c::BigBoo_StateExit(int i) {
     v = *sum >> 12;
     if (mBigBoo[i].moveRight != 0) {
         if (v >= 0x120) {
-            mBigBoo[i].state = 6;
+            mBigBoo[i].state = BIG_BOO_REMOVE;
             return;
         }
         if (*add <= 0x3000) *add = *add + 0x200;
     } else {
         if (v <= -0x20) {
-            mBigBoo[i].state = 6;
+            mBigBoo[i].state = BIG_BOO_REMOVE;
             return;
         }
         if (*add >= -0x3000) *add = *add - 0x200;
@@ -818,7 +858,7 @@ void dScMgTeresa_c::BigBoo_StateExit(int i) {
 
 void dScMgTeresa_c::BigBoo_StateOffscreen(int idx) {
     if (mBigBoo[idx].done != 0) {
-        mBigBoo[idx].state = 6;
+        mBigBoo[idx].state = BIG_BOO_REMOVE;
         return;
     }
     if (mBigBoo[idx].wait != 0) {
@@ -830,13 +870,13 @@ void dScMgTeresa_c::BigBoo_StateOffscreen(int idx) {
         mBigBoo[idx].moveRight = 1;
         mBigBoo[idx].x = -0x80000;
         mBigBoo[idx].xVel = 0x4800;
-        mBigBoo[idx].state = 3;
+        mBigBoo[idx].state = BIG_BOO_FLY_RIGHT;
         return;
     }
     mBigBoo[idx].moveRight = 0;
     mBigBoo[idx].x = 0x180000;
     mBigBoo[idx].xVel = -0x4800;
-    mBigBoo[idx].state = 2;
+    mBigBoo[idx].state = BIG_BOO_FLY_LEFT;
 }
 
 void dScMgTeresa_c::BigBoo_StateFlyRight(int i) {
@@ -860,11 +900,11 @@ void dScMgTeresa_c::BigBoo_StateFlyRight(int i) {
     if (v >= 0x120) {
         mBigBoo[i].xVel = 0;
         mBigBoo[i].x = 0x120000;
-        mBigBoo[i].state = 4;
+        mBigBoo[i].state = BIG_BOO_OFFSCREEN;
         mBigBoo[i].wait = 8;
         mBigBoo[i].shown = 0;
         if (mBigBoo[i].done != 0)
-            mBigBoo[i].state = 6;
+            mBigBoo[i].state = BIG_BOO_REMOVE;
     }
 }
 
@@ -896,11 +936,11 @@ void dScMgTeresa_c::BigBoo_StateFlyLeft(int i) {
     }
     mBigBoo[i].x = -0x20000;
     mBigBoo[i].xVel = 0;
-    mBigBoo[i].state = 4;
+    mBigBoo[i].state = BIG_BOO_OFFSCREEN;
     mBigBoo[i].wait = 8;
     mBigBoo[i].shown = 0;
     if (mBigBoo[i].done != 0) {
-        mBigBoo[i].state = 6;
+        mBigBoo[i].state = BIG_BOO_REMOVE;
     }
 }
 
@@ -928,7 +968,7 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
     }
     mBigBoo[i].frameTimer = 0;
     mBigBoo[i].frame = 0;
-    if (mBigBoo[i].state == 2) {
+    if (mBigBoo[i].state == BIG_BOO_FLY_LEFT) {
         mBigBoo[i].moveRight = 0;
         mBigBoo[i].xVel = -0x4800;
         mBigBoo[i].x = 0x180000;
@@ -938,7 +978,7 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
         mBigBoo[i].x = -0x80000;
     }
     if (mBigBoo[i].done != 0) {
-        mBigBoo[i].state = 5;
+        mBigBoo[i].state = BIG_BOO_EXIT;
     }
 }
 
@@ -950,9 +990,9 @@ void dScMgTeresa_c::BigBoo_StateDropIn(int i) {
         return;
     mBigBoo[i].y = 0xc0000;
     mBigBoo[i].yVel = 0;
-    mBigBoo[i].state = 1;
+    mBigBoo[i].state = BIG_BOO_HOVER;
     mBigBoo[i].wait = 0x30;
-    Mg_ShowBanner(0xc, 0x80, 0x40, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_START, 0x80, 0x40, 1, -1, 0xd);
 }
 
 void dScMgTeresa_c::BigBoo_Update()
@@ -971,7 +1011,7 @@ void dScMgTeresa_c::BigBoo_Start()
     mBigBoo[0].yVel = -0x1800;
     mBigBoo[0].frameTimer = 0;
     mBigBoo[0].wait = 0;
-    mBigBoo[0].state = 0;
+    mBigBoo[0].state = BIG_BOO_DROP_IN;
     mBigBoo[0].frame = 8;
     mBigBoo[0].moveRight = 0;
     mBigBoo[0].done = 0;
@@ -1048,7 +1088,7 @@ void dScMgTeresa_c::Reveal_StateFinish(int idx) {
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= 1;
     Sound::PlayBank2_2D(NCS_SE_MGS_TOFF);
-    mSceneState = 2;
+    mSceneState = SCENE_PLAY;
     StartBoosHiding();
     BigBoo_Start();
     Sound::PlayBank2_2D(NCS_SE_MGS_TKIERU);
@@ -1082,7 +1122,7 @@ void dScMgTeresa_c::Reveal_StateDipAndRise(int i) {
         if (mReveal[i].timer >= 32) {
             mReveal[i].timer = 32;
             mReveal[i].phase = 0;
-            mReveal[i].state = 4;
+            mReveal[i].state = REVEAL_FINISH;
         }
     }
 }
@@ -1096,7 +1136,7 @@ void dScMgTeresa_c::Reveal_StateAnimate(int i) {
     if (mReveal[i].frame >= 8) {
         mReveal[i].frame = 0;
         mReveal[i].sprite = 0;
-        mReveal[i].state = 3;
+        mReveal[i].state = REVEAL_DIP_AND_RISE;
         mReveal[i].timer = 0;
         mReveal[i].vy = 0x1000;
         Sound::PlayBank2_2D(NCS_SE_MGS_TURNOFF);
@@ -1126,7 +1166,7 @@ void dScMgTeresa_c::Reveal_StateSlideIn(int i) {
         return;
     }
     Sound::PlayBank2_2D(NCS_SE_MGS_TTRICK);
-    mReveal[i].state = 2;
+    mReveal[i].state = REVEAL_ANIMATE;
     mReveal[i].frame = 0;
     mReveal[i].sprite = 0;
     mReveal[i].frameTimer = 0;
@@ -1134,7 +1174,7 @@ void dScMgTeresa_c::Reveal_StateSlideIn(int i) {
 }
 
 void dScMgTeresa_c::Reveal_StateStart(int i) {
-    mReveal[i].state = 1;
+    mReveal[i].state = REVEAL_SLIDE_IN;
     mReveal[i].timer = 64;
     mReveal[i].vx = -0xb00;
 }
@@ -1151,7 +1191,7 @@ void dScMgTeresa_c::Reveal_Start()
     mReveal[0].y = 0x60000;
     mReveal[0].active = 1;
     mReveal[0].visible = 1;
-    mReveal[0].state = 0;
+    mReveal[0].state = REVEAL_START;
     mReveal[0].sprite = 0;
     mReveal[0].angle = 0;
     mReveal[0].frameTimer = 0;
@@ -1258,7 +1298,7 @@ void dScMgTeresa_c::FoundNumber_Spawn(int i) {
 void dScMgTeresa_c::FoundNumber_SpawnForFound() {
     int i;
     for (i = 0; i < BOO_NUM; i++) {
-        if (mBoos[i].mInPlay != 0 && mBoos[i].mState == 5)
+        if (mBoos[i].mInPlay != 0 && mBoos[i].mState == BOO_FOUND)
             FoundNumber_Spawn(i);
     }
 }
@@ -1413,7 +1453,7 @@ void dScMgTeresa_c::CheckRevealDone()
         return;
     found = 0;
     for (i = 0; i < BOO_NUM; i++) {
-        if (mBoos[i].mInPlay != 0 && mBoos[i].mState <= 2) {
+        if (mBoos[i].mInPlay != 0 && mBoos[i].mState <= BOO_FADE_OUT) {
             found++;
             break;
         }
@@ -1428,7 +1468,7 @@ void dScMgTeresa_c::CheckRoundEnd()
 {
     if (mTimeLeft == 0 && mRevealDone != 0) {
         mRoundCleared = 0;
-        mSceneState = 3;
+        mSceneState = SCENE_ROUND_END;
         mSceneTimer = 96;
         BigBoo_SetDone();
         mRubLocked = 1;
@@ -1445,7 +1485,7 @@ void dScMgTeresa_c::CheckRoundEnd()
         }
         if (count != 0)
             return;
-        mSceneState = 3;
+        mSceneState = SCENE_ROUND_END;
         mSceneTimer = 96;
         BigBoo_SetDone();
         mRoundCleared = 1;
@@ -1492,7 +1532,7 @@ void dScMgTeresa_c::AreBoosSettled()
         if (mBoos[i].mInPlay != 0) {
             unsigned int t = (mBoos[i].mState + 0xfd) & 0xff;
             if (t <= 1) {
-                mBoos[i].mState = 6;
+                mBoos[i].mState = BOO_FADE_IN;
                 mBoos[i].mTimer = 0;
                 mBoos[i].mFade = 0;
                 mBoos[i].mSettled = 1;
@@ -1548,7 +1588,7 @@ void dScMgTeresa_c::TouchTestBoo(int idx)
 
     mBoos[idx].mFound = 1;
     mBoos[idx].mPriority = 0;
-    mBoos[idx].mState = 5;
+    mBoos[idx].mState = BOO_FOUND;
     mBoos[idx].mFoundOrder = mFoundCount;
     mBoos[idx].mTimer = 64;
     mFoundCount++;
@@ -1690,11 +1730,11 @@ void dScMgTeresa_c::Boo_StateFadeIn(int i) {
     mBoos[i].mTurnTimer = 128;
     mBoos[i].mTimer = 0;
     mBoos[i].mFade = 0;
-    mBoos[i].mState = 7;
+    mBoos[i].mState = BOO_FADE_AWAY;
 }
 
 void dScMgTeresa_c::Boo_StateFound(int idx) {
-    if (mSceneState != 4)
+    if (mSceneState != SCENE_RESULT)
         return;
     if (mBoos[idx].mTimer != 0) {
         mBoos[idx].mTimer--;
@@ -1713,7 +1753,7 @@ void dScMgTeresa_c::Boo_StateHiddenTimed(int idx) {
         mBoos[idx].mTimer--;
         if ((s16)mBoos[idx].mTimer <= 0) {
             mBoos[idx].mTimer = 0;
-            mBoos[idx].mState = 3;
+            mBoos[idx].mState = BOO_HIDDEN;
             return;
         }
     }
@@ -1753,7 +1793,7 @@ void dScMgTeresa_c::Boo_StateFadeOut(int i) {
     if (mBoos[i].mFade < 0x10)
         return;
     mBoos[i].mFade = 0;
-    mBoos[i].mState = 3;
+    mBoos[i].mState = BOO_HIDDEN;
     mBoos[i].mPriority = 1;
 }
 
@@ -1789,8 +1829,8 @@ void dScMgTeresa_c::StartBoosHiding()
 {
     int i;
     for (i = 0; i < BOO_NUM; i++) {
-        if (mBoos[i].mInPlay != 0 && mBoos[i].mState == 1)
-            mBoos[i].mState = 2;
+        if (mBoos[i].mInPlay != 0 && mBoos[i].mState == BOO_FLY)
+            mBoos[i].mState = BOO_FADE_OUT;
     }
 }
 
@@ -1809,7 +1849,7 @@ void dScMgTeresa_c::Boo_StateAppear(int idx) {
     mBoos[idx].mVisible = 1;
     mBoos[idx].mTimer = 96;
     mBoos[idx].mSettled = 0;
-    mBoos[idx].mState = 1;
+    mBoos[idx].mState = BOO_FLY;
     mBoos[idx].mSpeed = 0xc00;
     t = mBoos[idx].mKind;
     if (t == 0)
@@ -1822,7 +1862,7 @@ void dScMgTeresa_c::Boo_StateAppear(int idx) {
 
 void dScMgTeresa_c::AnimateBoo(int i)
 {
-    if (mBoos[i].mState >= 6) return;
+    if (mBoos[i].mState >= BOO_FADE_IN) return;
     mBoos[i].mAnimTimer++;
     if (mBoos[i].mAnimTimer < 15)
         return;
@@ -1896,7 +1936,7 @@ void dScMgTeresa_c::SpawnBoos() {
         mBoos[i].mTurnTimer = 0;
         mBoos[i].mDelay = 0;
         mBoos[i].mInPlay = 1;
-        mBoos[i].mState = 0;
+        mBoos[i].mState = BOO_APPEAR;
         mBoos[i].mSettled = 0;
         mBoos[i].mPriority = 0;
         mBoos[i].mFound = 0;
@@ -1975,7 +2015,7 @@ void dScMgTeresa_c::ResetRound() {
         mBoos[i].mAnimTimer = 0;
         mBoos[i].mTurnTimer = 0;
         mBoos[i].mInPlay = 0;
-        mBoos[i].mState = 0;
+        mBoos[i].mState = BOO_APPEAR;
         mBoos[i].mSettled = 0;
         mBoos[i].mVisible = 0;
         mBoos[i].mPriority = 0;
@@ -2049,7 +2089,7 @@ void dScMgTeresa_c::Scene_StateResult() {
         if (Mg_IsNewRecord() != 0) {
             mCountdownShown = 0;
         }
-        Mg_ShowBanner(8, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0x60, 1, -1, 0xd);
         Mg_SetSharedState(MG_STATE_GAME_OVER);
     }
     mPromptEnabled = 0;
@@ -2084,7 +2124,7 @@ void dScMgTeresa_c::Scene_StateRoundEnd() {
         return;
     }
     FoundNumber_ClearAll();
-    mSceneState = 4;
+    mSceneState = SCENE_RESULT;
     mSceneTimer = 96;
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     gSubScreenLayers = gSubScreenLayers & ~1;
@@ -2123,7 +2163,7 @@ void dScMgTeresa_c::Scene_StateReveal() {
 }
 
 void dScMgTeresa_c::Scene_StateInit() {
-    mSceneState = 1;
+    mSceneState = SCENE_REVEAL;
 }
 
 #pragma push
@@ -2205,7 +2245,7 @@ void dScMgTeresa_c::StartRound(int reset) {
        it (strh/ldrh [sp]) before MIi_CpuClear16. Plain locals, by-value and
        by-reference wrappers all fold the constant; no other spelling found. */
     volatile unsigned short val;
-    if (reset == 0) {
+    if (reset == MG_STATE_ROUND_CLEAR) {
         /* `const` on the read is load-bearing: without it mwcc CSEs the +0xbc
            field address into its own register (add r2,r4,#0xbc / ldr [r2] /
            str [r2]) and the function grows a word; the cartridge re-issues
@@ -2227,10 +2267,10 @@ void dScMgTeresa_c::StartRound(int reset) {
     char *dst = (char *)G2S_GetBG0CharPtr();
     val = 0x1111;
     MI_CpuFill16(dst, val, 0x6000);
-    mSceneState = 0;
+    mSceneState = SCENE_INIT;
     FreeGfxSlotsById(0x1d);
     mBannerTimer = 32;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     void *h = LoadFile(0x101);
     DecompressLZ16(h, G2_GetOBJCharPtr());
     Deallocate(h);
@@ -2344,9 +2384,9 @@ s32 dScMgTeresa_c::InitResources()
     Marker_Show();
     Reveal_Start();
     SpawnBoos();
-    mSceneState = 1;
+    mSceneState = SCENE_REVEAL;
     mBannerTimer = 32;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     sMgClearBannerX = 0x80;
     sMgClearBannerY = -128;
     mHudScore = 0;

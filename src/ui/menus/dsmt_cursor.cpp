@@ -48,6 +48,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
+#include "menu_sound_ids.h"
 
 /* sCursor: the 0x1c-byte cursor Cursor_Create allocates. */
 typedef struct Ov007Cursor {
@@ -538,7 +539,7 @@ void Cursor_UpdateState(void) {
                 if (a == 0 && b != 0) {
                     p->requestedState = 0x17;
                     if (sCursor->state->currentState == 0xff)
-                        MenuSound_Play(3);
+                        MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
                     sCursor->returnState = sCursor->state->currentState;
                     sCursor->nudgeX = 1;
                     sCursor->nudgeY = 0;
@@ -594,7 +595,7 @@ void Cursor_UpdateParked(void) {
             if (accept == 0)
                 return;
             sCursor->state->requestedState = 0;
-            MenuSound_Play(3);
+            MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
             return;
         }
         case 8:
@@ -625,7 +626,7 @@ void Cursor_UpdateParked(void) {
         if (st == 0xb)
             return;
         sCursor->state->requestedState = 0xe;
-        MenuSound_Play(3);
+        MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
         return;
     }
     }
