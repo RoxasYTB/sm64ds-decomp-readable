@@ -4827,7 +4827,7 @@ s32 dScMgSmartball_c::Render() {
             if (mDustActive[slot] == 1) {
                 int idx = mDustAge[slot] / SMARTBALL_DUST_FRAMES_PER_SPRITE;
                 if (idx > 3) /* past sprite 3 the index falls back to 2 */
-                    idx = 2;
+                    idx = 2; /* the dust animation falls back to sprite 2 after sprite 3 */
                 Mg_RenderSpriteBoth(sSmartballDustSprites[idx], mDustPos[slot].x >> 12,
                                     mDustPos[slot].y >> 12, -1, 0);
             }

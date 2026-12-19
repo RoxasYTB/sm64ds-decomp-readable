@@ -32,6 +32,7 @@
 //   comment has the measurements.
 
 #define TERESA_RAND_MASK 0x7fff
+#define TERESA_KIND_SLOW 8 /* Boo::mKind of the slow Boos: they start 0.125 slower, every other kind faster by (kind - 1) / 8 */
 #define TERESA_BIGBOO_FRAME_CLEARED  3 /* Big Boo frames of the result: cheering after a cleared round, */
 #define TERESA_BIGBOO_FRAME_FAILED   4 /* ... and the one it ends on otherwise */
 #define TERESA_BIGBOO_FRAME_FAILED_END 6
@@ -1991,7 +1992,7 @@ void dScMgTeresa_c::Boo_StateAppear(int idx) {
     t = mBoos[idx].mKind;
     if (t == 0)
         return;
-    if (t == 8)
+    if (t == TERESA_KIND_SLOW)
         mBoos[idx].mSpeed -= FX32_CONST(0.125);
     else
         mBoos[idx].mSpeed += (t - 1) << 9;
@@ -2490,7 +2491,7 @@ s32 dScMgTeresa_c::InitResources()
         fb = 0;
         MI_CpuFill16(p, fb, TERESA_SCREEN_BYTES);
     }
-    InitBrush(0, 0, 0);
+    InitBrush(0, MG_BRUSH_BG0, 0);
     {
         void *p = G2S_GetBG0CharPtr();
         fc = TERESA_SUB_FILL;

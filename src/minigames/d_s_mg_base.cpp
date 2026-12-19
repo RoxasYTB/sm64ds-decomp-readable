@@ -138,10 +138,6 @@
 #define MG_BG_TILES_PER_ROW     32
 #define MG_NIBBLE_MASK          0xf
 #define MG_PAINT_WORD_BYTES     4
-#define MG_BRUSH_BG0            0
-#define MG_BRUSH_BG1            1
-#define MG_BRUSH_BG2            2
-#define MG_BRUSH_BG3            3
 #define MG_BRUSH_ENTRIES        768     /* a 32 x 24 screen */
 #define MG_BRUSH_ENTRY_BYTES    2
 #define MG_BRUSH_CHAR_BYTES     0x6000
