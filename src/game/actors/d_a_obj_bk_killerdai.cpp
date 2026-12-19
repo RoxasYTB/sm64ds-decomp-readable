@@ -38,6 +38,7 @@
  */
 
 #include "CLPS.h"
+#include "Sublevel.h"
 #include "decl_common.h"
 #include "daObjBkKillerdai_c.h"
 #include "daKlr_c.h"
@@ -52,6 +53,8 @@
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BK_KILLERDAI_CLSN_SCALE 0x199
+#define OBJ_BK_KILLERDAI_SPAWN_HEIGHT FX32_CONST(150) /* how far above itself the bullet is spawned */
+#define OBJ_BK_KILLERDAI_DORMANT_FLAGS 0x204 /* SaveBlock flags1 bits (unnamed) that leave the launcher dormant in Dire, Dire Docks */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBkKillerdai_c_ActorId {
@@ -148,7 +151,7 @@ s32 daObjBkKillerdai_c::Render() {
 /* mPos.y is widened through a long long before the spawn-height add; a
  * plain add misses. */
 s32 daObjBkKillerdai_c::Behavior() {
-    if (UpdateKillByMegaChar(0x2000, 0, 0, FX32_CONST(200)))
+    if (UpdateKillByMegaChar(DEG(45), 0, 0, FX32_CONST(200)))
         return 1;
     if (!dActor_c::FindWithID(mSpawnedUniqueID)) {
         daPly_c *player = ClosestPlayer();
@@ -158,7 +161,7 @@ s32 daObjBkKillerdai_c::Behavior() {
             long long yll = mPos.y;
             int z = mPos.z;
             int x = mPos.x;
-            int y = (int)yll + 0x96000;
+            int y = (int)yll + OBJ_BK_KILLERDAI_SPAWN_HEIGHT;
             Vector3 pos;
             pos.x = x;
             pos.z = z;
@@ -188,11 +191,11 @@ s32 daObjBkKillerdai_c::InitResources() {
     mSpawnedUniqueID = 0;
 
     course = gCurrentSublevel;
-    if (course == 0x12) {
-        if (gSaveBlock.file.flags1 & 0x204)
+    if (course == SUBLEVEL_WATER_LAND) {
+        if (gSaveBlock.file.flags1 & OBJ_BK_KILLERDAI_DORMANT_FLAGS)
             return 0;
     }
-    if (course == 7) {
+    if (course == SUBLEVEL_BATTAN_KING_MAP) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
             if (mPos.y >= FX32_CONST(3500))
                 return 0;

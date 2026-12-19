@@ -41,6 +41,8 @@
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_BK_DOSSUNBAR_ENTER_WAIT_OUT_STATE_TIMER_FRAMES 20
+#define OBJ_BK_DOSSUNBAR_FILES_STRIDE 0xc /* bytes between one variant's entries in sBkDossunbarFiles */
+#define OBJ_BK_DOSSUNBAR_EASE_DIV 0x800 /* ApproachAsymptotic divisor of the ease toward the middle */
 #define OBJ_BK_DOSSUNBAR_ENTER_EASE_TO_MID_STATE_TIMER_FRAMES 10
 #define OBJ_BK_DOSSUNBAR_ENTER_WAIT_MID_STATE_TIMER_FRAMES 5
 #define OBJ_BK_DOSSUNBAR_ENTER_EASE_HOME_STATE_TIMER_FRAMES 24
@@ -109,14 +111,14 @@ s32 daObjBk_Dossunbar_c::InitResources() {
     else
         mVariant = 0;
 
-    int j0 = mVariant * 0xc;
+    int j0 = mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE;
     void *modelFile =
         dExtSimpleModel_c::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles + j0));
     mModel.SetFile((BMD_File *)modelFile, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    int j = mVariant * 0xc;
+    int j = mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE;
     KCL_File *kclFile =
         dBgW_Kc::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + j));
     (&mMeshCollider)
@@ -155,8 +157,8 @@ s32 daObjBk_Dossunbar_c::Render() {
 s32 daObjBk_Dossunbar_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles + mVariant * 0xc))->Release();
-    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + mVariant * 0xc))->Release();
+    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles + mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
+    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
     return 1;
 }
 
@@ -187,7 +189,7 @@ void daObjBk_Dossunbar_c::EnterEaseToMid() {
 
 /* State 1 body: ease X towards home minus 0x168000, then wait-mid. */
 void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
-    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), 0x800, FX32_CONST(70));
+    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), OBJ_BK_DOSSUNBAR_EASE_DIV, FX32_CONST(70));
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
@@ -265,7 +267,7 @@ void daObjBk_Dossunbar_c::EnterTravelOut() {
 /* State 6 body: travel until X is 0x1ea000 below home, then wait-out. */
 void daObjBk_Dossunbar_c::ExecuteTravelOut() {
     UpdatePosWithOnlySpeed(0);
-    int v = mHomePos.x + 0xffe16000;
+    int v = mHomePos.x - FX32_CONST(490);
     if (mPos.x > v)
         return;
     mPos.x = v;
