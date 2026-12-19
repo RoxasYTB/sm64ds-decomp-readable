@@ -272,7 +272,9 @@ def enumerators(body):
 # ---------------------------------------------------------------- placeholders
 
 P_FUNC = re.compile(r"func_|FUN_|^sub_[0-9a-fA-F]{6,8}$")  # sub_bg, sub_entry_address: names, not addresses
-P_DATA = re.compile(r"(?:^|_)data_[0-9a-fA-F]|(?:^|_)data_ov\d|DAT_|^bss_[0-9a-f]")
+# An address name holds the address itself: data_0209a3c4, data_ov002_020c1e44. A
+# word that merely starts with hex letters (NitroSDK's data_buf, data_bmp) is a name.
+P_DATA = re.compile(r"(?:^|_)data_[0-9a-fA-F]{6,8}(?![0-9a-zA-Z])|(?:^|_)data_ov\d|DAT_|^bss_[0-9a-f]{6,8}(?![0-9a-zA-Z])")
 P_MEMBER = re.compile(r"^(?:m_?)?[uU]nk_?[0-9a-fA-F]*$|^field_?[0-9a-fA-Fx]+$|^_0x[0-9a-fA-F]+$|^m?[uU]nk[0-9A-F_]+\w*$")
 P_LOCAL = re.compile(r"^(?:param_?\d+|arg_?\d+|var_?\w*\d+|local_\w+|temp_\w+|sp[0-9A-Fa-f]{1,3}|[ipubcsf]Var\d+|r\d{1,2})$")
 P_ADDR = re.compile(r"(?:^|_|[a-z])(?:0x)?[0-9a-fA-F]{7,8}(?:$|_|[A-Z]|v$|[EPRKNI]\d)")
