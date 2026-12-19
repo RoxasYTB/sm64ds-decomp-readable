@@ -72,6 +72,15 @@
 #define ENEMY_STOMP_DEATH_FRAMES          15
 #define ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES 8
 #define ENEMY_INVINCIBLE_DEATH_FRAMES     30
+#define ENEMY_SPIT_OUT_FRAMES             5
+#define ENEMY_NUM_COIN_TYPES              4 /* mCoinType 1..3: sEnemyCoinActorIds */
+/* UpdateWMClsn's sel (0: continuous) */
+#define ENEMY_CLSN_CONTINUOUS_NO_LAVA 1
+#define ENEMY_CLSN_DISCRETE_NO_LAVA   2
+#define ENEMY_CLSN_DISCRETE_NO_LAVA_2 3
+/* UpdateKillByInvincibleChar's flags */
+#define ENEMY_KILL_SPAWN_COIN  0x1
+#define ENEMY_KILL_TRACK_DEATH 0x2
 
 /* Written as the real constructor, which is the form the legacy shard recovered
    and byte-matched. Two steps, and neither is spelled below: the dActor_c
@@ -112,13 +121,13 @@ dEnemyBase_c::~dEnemyBase_c()
    so the motion stays in the floor plane. */
 void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
     switch (sel) {
-    case 1:
+    case ENEMY_CLSN_CONTINUOUS_NO_LAVA:
         dBgCh_Actr_UpdateContinuousNoLava_Veneer(&clsn);
         break;
-    case 2:
+    case ENEMY_CLSN_DISCRETE_NO_LAVA:
         dBgCh_Actr_UpdateDiscreteNoLava_veneer(&clsn);
         break;
-    case 3:
+    case ENEMY_CLSN_DISCRETE_NO_LAVA_2:
         clsn.UpdateDiscreteNoLava2Veneer();
         break;
     default:
@@ -165,7 +174,7 @@ void dEnemyBase_c::SpawnCoin()
         v.x = tx;
         v.y = ty;
         v.z = tz;
-        if (mCoinType >= 4)
+        if (mCoinType >= ENEMY_NUM_COIN_TYPES)
             mCoinType = 1;
         for (i = 0; i < mExtraCoinCount + 1; i++) {
             dActor_c *coin =
@@ -524,7 +533,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
             mSpitOutTimer -= 1;
         if (HasFlag(mFlags, YOSHI_SPAT_OUT)) {
             mEatenByYoshi = 1;
-            mSpitOutTimer = 5;
+            mSpitOutTimer = ENEMY_SPIT_OUT_FRAMES;
             mFlags &= ~YOSHI_SPAT_OUT;
             if (mEatingPlayer != 0) {
                 Vector3 *o2 = &mEatingPlayer->mPos;
@@ -724,9 +733,9 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
         mDeathTimer -= 1;
 
     if (mDeathTimer == 0 || (&clsn != 0 && clsn.IsOnGround() != 0 && mSpeed.y < 0)) {
-        if (flags & 1)
+        if (flags & ENEMY_KILL_SPAWN_COIN)
             SpawnCoin();
-        if (flags & 2)
+        if (flags & ENEMY_KILL_TRACK_DEATH)
             KillAndTrackInDeathTable();
         mDeathState = ENEMY_DEATH_NONE;
         return 2;
