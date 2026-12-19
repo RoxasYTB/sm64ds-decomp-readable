@@ -63,6 +63,7 @@ enum daSanbo_c_AssetId {
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SANBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+#define SANBO_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
 
 /* Opacity (0..31) of the drop shadow. */
 #define SANBO_SHADOW_ALPHA 15
@@ -622,7 +623,7 @@ void daSanbo_c::HandleAttacks() {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
             ChangeState(STATE_KNOCKBACK);
-        } else if ((flags & 0x26fe0) || player->IsOnShell() != 0 ||
+        } else if ((flags & SANBO_HIT_MASK) || player->IsOnShell() != 0 ||
                    player->mIsMetal != 0) {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;

@@ -57,6 +57,9 @@ enum d_a_nknk_AssetId {
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define NKNK_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
+#define NKNK_HIT_MASK (DCC_DIVE | DCC_EGG | 0x20000)
+#define NKNK_HIT_MASK_2 (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EXPLOSION | DCC_FIRE)
+#define NKNK_HIT_MASK_3 (DCC_DIVE | 0x20000)
 
 /* Opacity (0..31) of the drop shadow. */
 #define NKNK_SHADOW_ALPHA 15
@@ -775,7 +778,7 @@ void daNknk_c::HandleCollision() {
         KillByInvincibleChar(v, *(daPly_c *)found, FX32_CONST(70));
         return;
     }
-    if (flags & 0x22400) {
+    if (flags & NKNK_HIT_MASK) {
         if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
             DropShell();
             return;
@@ -787,7 +790,7 @@ void daNknk_c::HandleCollision() {
     if (flags & DCC_EXPLOSION) {
         mDeathState = ENEMY_DEATH_EXPLOSION;
         turnAround = 1;
-    } else if (flags & 0x447e0) {
+    } else if (flags & NKNK_HIT_MASK_2) {
         if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
             DropShell();
             if (flags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
@@ -795,7 +798,7 @@ void daNknk_c::HandleCollision() {
         } else {
             if (flags & (DCC_PUNCH | DCC_FIRE))
                 mDeathState = ENEMY_DEATH_PUNCH;
-            else if (flags & 0x20400)
+            else if (flags & NKNK_HIT_MASK_3)
                 mDeathState = ENEMY_DEATH_DIVE;
             else if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
                 mDeathState = ENEMY_DEATH_KICK;

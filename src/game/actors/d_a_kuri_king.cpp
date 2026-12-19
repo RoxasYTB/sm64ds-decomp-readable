@@ -88,6 +88,7 @@ enum daKuriKing_c_AssetId {
 
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define KURI_KING_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
+#define KURI_KING_HIT_MASK (DCC_EGG | 0x20000)
 
 /* Opacity (0..31) of the drop shadow. */
 #define KURI_KING_SHADOW_ALPHA 15
@@ -1147,7 +1148,7 @@ void daKuriKing_c::HandleCylinderHits() {
         if (IsPlayerActor(player)) {
             daPly_c *pl = (daPly_c *)player;
             if (this->mHurtTimer == 0) {
-                if (!(flags & 0x26fe0) && pl->mIsTakingDamage == 0) {
+                if (!(flags & KURI_KING_VULN_FLAGS) && pl->mIsTakingDamage == 0) {
                     if (cur == &this->mdCc_cs[2]) {
                         if (this->mWalkSpeed != 0) {
                             pl->CrushFromAbove(2);
@@ -1224,7 +1225,7 @@ void daKuriKing_c::HandleCylinderHits() {
             }
         } else {
             if (IsActorID(player, ACTOR_KURIBO)) {
-                if (flags & 0x22000)
+                if (flags & KURI_KING_HIT_MASK)
                     hit = 1;
             }
         }
