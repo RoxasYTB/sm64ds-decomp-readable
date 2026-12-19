@@ -16,8 +16,15 @@ them by what the value points at:
   hw       palette, VRAM, OAM, cartridge (0x05..0x0a): fixed hardware, HW_* names
   other    everything else (flags, fx32 constants, colours...): not an address
 
-The definitions themselves (include/nitro/hw/*.h: `#define REG_X (*(vu16 *)0x04...)`)
-are where those names are made and are counted apart, as `defs`.
+The definitions themselves are where those names are made and are counted apart, as
+`defs`: a `#define NAME value` in include/nitro/hw/ (`#define REG_X (*(vu16 *)0x04...)`),
+and, anywhere, a named definition (a `#define NAME` or an enumerator `NAME = value`) of a
+value outside main RAM. Such a value is fixed hardware (a register, a VRAM bank) or no
+address at all (a flag bit like 0x04000000, a fixed-point distance like 0x07d00000):
+written once under a name, it does not stay put by accident when the code moves. A
+named definition in main RAM (`module`) still counts: RAM moves, only a symbol follows it.
+A negative literal (`-0x2048000`, a fixed-point coordinate) is never an address and is
+not counted.
 
 Address-like numbers in comments are counted too (`comments`): a reader sees them,
 the build does not. One is 8 hex digits in main RAM or ITCM, with or without 0x, outside
@@ -72,6 +79,24 @@ def classify(v):
     return "other"
 
 
+NAMED_DEF = re.compile(r"^\s*(?:#\s*define\s+[A-Za-z_]\w*\b|[A-Za-z_]\w*\s*=(?!=))")
+NEGATIVE = re.compile(r"(?:^|[=(,?:+*/&|<>!~\[{]|return|case)\s*-\s*$")
+
+
+def site_class(rel, line, m):
+    """The class of the hex literal m on this (comment-blanked) code line, or "other"."""
+    cls = classify(int(m[1], 16))
+    if cls == "other":
+        return cls
+    if NEGATIVE.search(line[:m.start()]):
+        return "other"
+    if line.lstrip().startswith("#define") and rel.startswith(DEF_DIRS):
+        return "defs"
+    if cls != "module" and NAMED_DEF.match(line):
+        return "defs"
+    return cls
+
+
 def split_code_comments(text):
     """(code, comments): the text with comments blanked, and the comments alone.
     Strings and char literals are kept in the code (a hex digit in a string is not a
@@ -117,11 +142,9 @@ def scan(repo=REPO):
             for ln, line in enumerate(lines, 1):
                 for m in HEX.finditer(line):
                     v = int(m[1], 16)
-                    cls = classify(v)
+                    cls = site_class(rel, line, m)
                     if cls == "other":
                         continue
-                    if rel.startswith(DEF_DIRS) and line.lstrip().startswith("#define"):
-                        cls = "defs"
                     sites.append((cls, owner, rel, ln, v, line.strip()))
     return sites, comments
 

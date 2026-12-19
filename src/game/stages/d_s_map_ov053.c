@@ -408,16 +408,16 @@ const fx32 sKurikingDownTexSrtAnimKeyTranslations[17] = {
 };
 
 CLPS_Block64 sExMarioClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0006,
-    {{0x00030fc5, 0x000000ff},
-     {0x01030fc0, 0x000000ff},
-     {0x00038005, 0x000000ff},
-     {0x0003b005, 0x000000ff},
-     {0x00230fc0, 0x000000ff},
-     {0x02030fc0, 0x000000ff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, 0, 7, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 5, 0, 7, 0), CLPS_NO_PATH},
+     {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, CLPS_TOXIC), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY},
 };
 
 const fx32 sKurikingDownStartTexSrtAnimKeyTranslations[61] = {

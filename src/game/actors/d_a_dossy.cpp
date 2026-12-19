@@ -624,45 +624,45 @@ extern "C" StateFunc sDossyStates[3] = {
    select the 0x00000fc0 blocks. */
 CLPS_Block sDorriePlatformClpsBlocks[7] = {
     {
-        0x53504c43,
-        0x0008,
+        CLPS_TAG,
+        CLPS_ENTRY_STRIDE,
         0x0001,
-        {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+        {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
     },
     {
-        0x53504c43,
-        0x0008,
+        CLPS_TAG,
+        CLPS_ENTRY_STRIDE,
         0x0001,
-        {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+        {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
     },
     {
-        0x53504c43,
-        0x0008,
+        CLPS_TAG,
+        CLPS_ENTRY_STRIDE,
         0x0001,
-        {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+        {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
     },
     {
-        0x53504c43,
-        0x0008,
+        CLPS_TAG,
+        CLPS_ENTRY_STRIDE,
         0x0001,
-        {{0x00041fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+        {{CLPS_W0(0, 1, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
     },
     {
-        0x53504c43,
-        0x0008,
+        CLPS_TAG,
+        CLPS_ENTRY_STRIDE,
         0x0001,
-        {{0x00041fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+        {{CLPS_W0(0, 1, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
     },
     {
-        0x53504c43,
-        0x0008,
+        CLPS_TAG,
+        CLPS_ENTRY_STRIDE,
         0x0001,
-        {{0x00041fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+        {{CLPS_W0(0, 1, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
     },
-    {0x53504c43,
-     0x0008,
+    {CLPS_TAG,
+     CLPS_ENTRY_STRIDE,
      0x0001,
-     {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}}}};
+     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY}}};
 
 CLPS_Block *sDorriePlatformClps[7] = {
     &sDorriePlatformClpsBlocks[5], &sDorriePlatformClpsBlocks[4], &sDorriePlatformClpsBlocks[3],

@@ -51,16 +51,16 @@ StandardEntry sHabatakeEntrances[4] = {
 };
 
 CLPS_Block64 sHabatakeClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0004,
-    {{0x00040fc4, 0x000000ff},
-     {0x01040fc4, 0x000000ff},
-     {0x012c0fc0, 0x000000ff},
-     {0x01003fc0, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(5, 0, 0, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 Area sHabatakeAreas[1] = {

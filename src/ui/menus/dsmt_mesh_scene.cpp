@@ -344,10 +344,10 @@ void MeshScene_Update(void) {
  * of the template point gMeshDrawOrigin. */
 void MeshScene_Draw(void) {
     VecFx32 v = gMeshDrawOrigin;
-    v.z += 0x200;
+    v.z += FX32_CONST(0.125);
     Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[0], &v, 0x3e8, 1);
     Mesh_UpdateNormals(sMeshScene->mesh);
-    v.z += 0x200;
+    v.z += FX32_CONST(0.125);
     Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[1], &v, 0x3e8, 1);
 }
 

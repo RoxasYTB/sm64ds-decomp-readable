@@ -44,20 +44,20 @@ extern SimpleEntry sFireMtArea0SimpleObjects[28];
 extern StandardEntry sFireMtArea0Objects[25];
 
 CLPS_Block96 sFireMtClps = {
-    0x53504c43,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0008,
-    0x0008,
-    {{0x00030000, 0x000000ff},
-     {0x000b0000, 0x000000ff},
-     {0x00033000, 0x000000ff},
-     {0x00032000, 0x000000ff},
-     {0x00032004, 0x000000ff},
-     {0x00230000, 0x000000ff},
-     {0x01032000, 0x000000ff},
-     {0x01030000, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(1, 0, 0, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 0, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 0, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(4, 0, 0, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 0, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 const fx32 sFireMtArea0TexAnimScales[1] = {0x00001000};

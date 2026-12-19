@@ -74,10 +74,10 @@ ClsnFile gBkKillerDaiCollisionFile(ASSET_BK_KILLER_DAI_KCL);
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with one
  * entry, then the default entries. */
 CLPS_Block sBkKillerDaiClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01040fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 /* Launcher model, mesh, and CLPS block: three pointers. */

@@ -913,8 +913,8 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
         {
             int v1 = mBlocks[i].y;
             int v0 = mBlocks[i].x;
-            pb.x = 0x6c000;
-            pb.y = -0x80000;
+            pb.x = FX32_CONST(108);
+            pb.y = -FX32_CONST(128);
             pa.x = v0;
             pa.y = v1;
         }

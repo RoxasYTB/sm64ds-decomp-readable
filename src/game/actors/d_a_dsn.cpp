@@ -56,10 +56,10 @@ extern TexSeqFile gDosuneTextureSequenceFile;
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with two
  * entries, then the default entries. */
 CLPS_Block sDosuneClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x01001fc4, 0x000000ff}, {0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 DsnBaseFileTable sDosuneFileTable = {
     &gDosuneModelFile,

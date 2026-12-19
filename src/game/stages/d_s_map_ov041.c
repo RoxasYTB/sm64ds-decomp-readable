@@ -133,20 +133,20 @@ StandardEntry sMetalSwitchEntrances[4] = {
     {0x0000, (s16)0xf060, 0x01a4, 0x0064, 0x0000, 0x4000, 0x0000, 0x0278}};
 
 CLPS_Block96 sMetalSwitchClps = {
-    0x53504c43,
-    8,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     9,
-    {{0x00030fc4, 0x000000ff},
-     {0x00032fc4, 0x000000ff},
-     {0x04030000, 0x000000ff},
-     {0x04030fc0, 0x000000ff},
-     {0x00000023, 0x000000ff},
-     {0x00033000, 0x000000ff},
-     {0x00030000, 0x00000002},
-     {0x00030000, 0x00000001},
-     {0x00030fc0, 0x00000000},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, 0, 6, CLPS_CAMERA_ONLY), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, CLPS_CAMERA_ONLY), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 3, 0, 0, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 0, 0, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, 0, 6, 0), 2},
+     {CLPS_W0(0, 0, 0, 0, 6, 0), 1},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, 0), 0},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sMetalSwitchArea0Objects[19] = {

@@ -81,10 +81,10 @@ LevelRec sExLuigiLevelInfo = {(struct CLPS_Block *)&sExLuigiClps,
                                 0x0000000f};
 
 CLPS_Block sExLuigiClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0003,
-    {{0x00030fc4, 0x000000ff}, {0x00038044, 0x000000ff}, {0x00000fc0, 0x000000ff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 1, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}},
 };
 
 StandardEntry sExLuigiArea0Objects[3] = {

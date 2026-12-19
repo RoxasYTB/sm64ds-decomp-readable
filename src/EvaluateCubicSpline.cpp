@@ -105,8 +105,8 @@ void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 
     uSq = FX_MUL(u16, u);
     uCube = FX_MUL(uSq, u);
     halfT3 = (tCube + 1) >> 1;
-    w0 = FX_Div(uCube, 0x6000);
-    w3 = FX_Div(tCube, 0x6000);
+    w0 = FX_Div(uCube, FX32_CONST(6));
+    w3 = FX_Div(tCube, FX32_CONST(6));
     rest = ((tSq + 1) >> 1) - halfT3;
     w2 = (rest + ((t16 + 1) >> 1)) + 0x2aab;
     w1 = (halfT3 - tSq) + 0xaaab;

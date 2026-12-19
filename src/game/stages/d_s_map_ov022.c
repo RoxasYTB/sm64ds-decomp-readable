@@ -169,16 +169,16 @@ SimpleEntry sFireLandArea0Star7SimpleObjects[7] = {
     {0xee3c, (s16)0xe82c, 0x01c2, 0x1d4c}};
 
 CLPS_Block64 sFireLandClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0007,
-    {{0x00048fc0, 0x000000ff},
-     {0x0004afc0, 0x000000ff},
-     {0x00048fc4, 0x000000ff},
-     {0x00048fc5, 0x000000ff},
-     {0x000c8fc0, 0x000000ff},
-     {0x01048fc0, 0x000000ff},
-     {0x018c8fcc, 0x000000ff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 9, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 0, CLPS_NO_VIEW, 9, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 9, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 9, 0), CLPS_NO_PATH},
+     {CLPS_W0(1, 0, 0, CLPS_NO_VIEW, 9, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 9, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 9, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
 StandardEntry sFireLandEntrances[4] = {

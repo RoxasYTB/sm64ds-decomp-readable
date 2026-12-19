@@ -274,22 +274,22 @@ void cMgSmartball_wing_c::RebuildVerts() {
     ((Vector2 *)&mVertices[6])->Rotate(mAngle);
     ((Vector2 *)&mVertices[7])->Rotate(mAngle);
 
-    mVertices[0].x += mCurrent.x - 0x10000;
-    mVertices[0].y += mCurrent.y + 0x28000;
-    mVertices[1].x += mCurrent.x - 0x10000;
-    mVertices[1].y += mCurrent.y + 0x28000;
-    mVertices[2].x += mCurrent.x - 0x10000;
-    mVertices[2].y += mCurrent.y + 0x28000;
-    mVertices[3].x += mCurrent.x - 0x10000;
-    mVertices[3].y += mCurrent.y + 0x28000;
-    mVertices[4].x += mCurrent.x + 0x10000;
-    mVertices[4].y += mCurrent.y + 0x28000;
-    mVertices[5].x += mCurrent.x + 0x10000;
-    mVertices[5].y += mCurrent.y + 0x28000;
-    mVertices[6].x += mCurrent.x + 0x10000;
-    mVertices[6].y += mCurrent.y + 0x28000;
-    mVertices[7].x += mCurrent.x + 0x10000;
-    mVertices[7].y += mCurrent.y + 0x28000;
+    mVertices[0].x += mCurrent.x - FX32_CONST(16);
+    mVertices[0].y += mCurrent.y + FX32_CONST(40);
+    mVertices[1].x += mCurrent.x - FX32_CONST(16);
+    mVertices[1].y += mCurrent.y + FX32_CONST(40);
+    mVertices[2].x += mCurrent.x - FX32_CONST(16);
+    mVertices[2].y += mCurrent.y + FX32_CONST(40);
+    mVertices[3].x += mCurrent.x - FX32_CONST(16);
+    mVertices[3].y += mCurrent.y + FX32_CONST(40);
+    mVertices[4].x += mCurrent.x + FX32_CONST(16);
+    mVertices[4].y += mCurrent.y + FX32_CONST(40);
+    mVertices[5].x += mCurrent.x + FX32_CONST(16);
+    mVertices[5].y += mCurrent.y + FX32_CONST(40);
+    mVertices[6].x += mCurrent.x + FX32_CONST(16);
+    mVertices[6].y += mCurrent.y + FX32_CONST(40);
+    mVertices[7].x += mCurrent.x + FX32_CONST(16);
+    mVertices[7].y += mCurrent.y + FX32_CONST(40);
 }
 
 int cMgSmartball_wing_c::HitTest(Vector2 *point) {
@@ -299,12 +299,12 @@ int cMgSmartball_wing_c::HitTest(Vector2 *point) {
     Vector2 triangle2Point, triangle2A, triangle2B, triangle2C;
     Vector2 triangle3Point, triangle3A, triangle3B, triangle3C;
 
-    if (mTriggerCount <= 1 && point->y < mCurrent.y + 0x8000) {
+    if (mTriggerCount <= 1 && point->y < mCurrent.y + FX32_CONST(8)) {
         bodyOffset.x = point->x;
         bodyOffset.y = point->y;
         bodyOffset.x -= mCurrent.x;
         bodyOffset.y -= mCurrent.y;
-        bodyOffset.y -= 0x8000;
+        bodyOffset.y -= FX32_CONST(8);
         if (bodyOffset.LenSq() < 0x100000)
             return 1;
     }
@@ -419,7 +419,7 @@ int cMgSmartball_pushswitch_c::BallsClear() {
             delta = pos;
             delta.x -= mCurrent.x;
             delta.y -= mCurrent.y;
-            if (delta.Len() < 0x12000)
+            if (delta.Len() < FX32_CONST(18))
                 return 0;
         }
     }
@@ -433,19 +433,19 @@ int cMgSmartball_pushswitch_c::CheckBall(int *p) {
     d.x -= mCurrent.x;
     d.y -= mCurrent.y;
     if (mTriggered) {
-        if (p[1] >= mCurrent.y + 0x8000)
+        if (p[1] >= mCurrent.y + FX32_CONST(8))
             return 0;
-        d.y -= 0x8000;
+        d.y -= FX32_CONST(8);
         return d.LenSq() < 0x40000;
     }
     if (p[1] > mCurrent.y) {
-        if (p[0] >= mCurrent.x - 0x8000 && p[0] < mCurrent.x + 0x8000 && p[1] < mCurrent.y + 0xa000)
+        if (p[0] >= mCurrent.x - FX32_CONST(8) && p[0] < mCurrent.x + FX32_CONST(8) && p[1] < mCurrent.y + FX32_CONST(10))
             return 1;
         return 0;
     }
     if (d.LenSq() >= 0x40000)
         return 0;
-    if (p[0] >= mCurrent.x - 0x4000 && p[0] < mCurrent.x + 0x4000) {
+    if (p[0] >= mCurrent.x - FX32_CONST(4) && p[0] < mCurrent.x + FX32_CONST(4)) {
         mpManager->mpSlot->StartSpin();
         mTriggered = 1;
         mReleaseDelay = 10;
@@ -626,9 +626,9 @@ void cMgSmartball_board_c::Update() {
             Matrix2x2 mtx;
 
             if (ang < 0x4000)
-                mtx.m00 = -FX_Div(0x1000, FX_SinCosTable_[((u16)(ang + 0x8000) >> 4) * 2 + 1]);
+                mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)(ang + 0x8000) >> 4) * 2 + 1]);
             else
-                mtx.m00 = -FX_Div(0x1000, FX_SinCosTable_[((u16)ang >> 4) * 2 + 1]);
+                mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)ang >> 4) * 2 + 1]);
             mtx.m01 = 0;
             mtx.m10 = 0;
             mtx.m11 = 0x1000;
@@ -752,7 +752,7 @@ void cMgSmartball_board_c::ClaimCell(int i) {
     mCells[slot] = 1;
     v = i * 0x18000 + 0x10000;
     a.x = v;
-    a.y = 0x78000;
+    a.y = FX32_CONST(120);
     mpManager->EmitScore(&a, 0x64, 0, 1);
     mpManager->CountCell();
     b[0] = v;
@@ -959,9 +959,9 @@ void cMgSmartball_board_c::SaveSnapshot() {
             continue;
         CopyObjectPos(&t, GetObjBoard(mpManager, n));
         v = t;
-        if (v.y < 0x74000)
+        if (v.y < FX32_CONST(116))
             continue;
-        if (v.y >= 0x7c000)
+        if (v.y >= FX32_CONST(124))
             continue;
         for (j = 0, lo = 0xc000, hi = 0x14000; j < 9; j++) {
             int slot = sSmartballCellOrder[j];
@@ -1080,8 +1080,8 @@ void cMgSmartball_slot_c::UpdateSpin() {
             for (ia = 0; ia < 3; ia++) {
                 int r = RandomIntInternal(&gMinigameRng.value);
                 mReelVel[ia].y += ((((u32)r >> 16) & 0x7fff) * 0x20 >> 15) * 0x10;
-                if (mReelVel[ia].y >= 0x3000)
-                    mReelVel[ia].y = 0x3000;
+                if (mReelVel[ia].y >= FX32_CONST(3))
+                    mReelVel[ia].y = FX32_CONST(3);
                 else
                     flag = 0;
             }
@@ -1094,14 +1094,14 @@ void cMgSmartball_slot_c::UpdateSpin() {
                 if (v > 0) {
                     if (v <= 2) {
                         mReelVel[ib].y -= 0x10;
-                        if (mReelVel[ib].y < 0x200)
-                            mReelVel[ib].y = 0x200;
+                        if (mReelVel[ib].y < FX32_CONST(0.125))
+                            mReelVel[ib].y = FX32_CONST(0.125);
                     } else {
                         int r = RandomIntInternal(&gMinigameRng.value);
                         mReelVel[ib].y -= ((((u32)r >> 16) & 0x7fff) * 0x40 >> 15) + 0x32;
-                        if (mReelVel[ib].y <= 0x800) {
+                        if (mReelVel[ib].y <= FX32_CONST(0.5)) {
                             mReelStopping[ib] = 1;
-                            mReelVel[ib].y = 0x800;
+                            mReelVel[ib].y = FX32_CONST(0.5);
                         }
                     }
                 }
@@ -1123,8 +1123,8 @@ void cMgSmartball_slot_c::UpdateSpin() {
                 }
             }
         }
-        if (mReelOffset[ic].y >= 0x30000)
-            mReelOffset[ic].y -= 0x30000;
+        if (mReelOffset[ic].y >= FX32_CONST(48))
+            mReelOffset[ic].y -= FX32_CONST(48);
     }
     if (ReelsStopped() == 0) {
         mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_SLB_SLOT, 0);
@@ -1298,20 +1298,20 @@ int cMgSmartball_pakkun_c::CheckBall(int *pos) {
                 return 0;
             return d.LenSq() >= 0xc4000;
         }
-        if (v->x >= mCurrent.x - 0x14000 && v->x < mCurrent.x + 0x14000 && v->y >= t - 0xc000) {
-            if (v->x >= mCurrent.x - 0x14000 && v->x < mCurrent.x - 0xa000) {
+        if (v->x >= mCurrent.x - FX32_CONST(20) && v->x < mCurrent.x + FX32_CONST(20) && v->y >= t - 0xc000) {
+            if (v->x >= mCurrent.x - FX32_CONST(20) && v->x < mCurrent.x - FX32_CONST(10)) {
                 p.x = v->x;
                 p.y = v->y;
-                yv = mCurrent.y - 0xc000;
-                xv = mCurrent.x - 0x14000;
+                yv = mCurrent.y - FX32_CONST(12);
+                xv = mCurrent.x - FX32_CONST(20);
                 t1.x = xv;
                 t1.y = yv;
-                yv = mCurrent.y - 0xc000;
-                xv = mCurrent.x - 0xa000;
+                yv = mCurrent.y - FX32_CONST(12);
+                xv = mCurrent.x - FX32_CONST(10);
                 t2.x = xv;
                 t2.y = yv;
-                yv = mCurrent.y - 0x1000;
-                xv = mCurrent.x - 0xa000;
+                yv = mCurrent.y - FX32_ONE;
+                xv = mCurrent.x - FX32_CONST(10);
                 t3.x = xv;
                 t3.y = yv;
                 r = PointInTriangle(&p, &t1, &t2, &t3);
@@ -1319,19 +1319,19 @@ int cMgSmartball_pakkun_c::CheckBall(int *pos) {
                     return 0;
                 return 1;
             }
-            if (v->x >= mCurrent.x + 0xa000 && v->x < mCurrent.x + 0x16000) {
+            if (v->x >= mCurrent.x + FX32_CONST(10) && v->x < mCurrent.x + FX32_CONST(22)) {
                 p2.x = v->x;
                 p2.y = v->y;
-                yv2 = mCurrent.y - 0xc000;
-                xv2 = mCurrent.x + 0x14000;
+                yv2 = mCurrent.y - FX32_CONST(12);
+                xv2 = mCurrent.x + FX32_CONST(20);
                 t4.x = xv2;
                 t4.y = yv2;
-                yv2 = mCurrent.y - 0xc000;
-                xv2 = mCurrent.x + 0xa000;
+                yv2 = mCurrent.y - FX32_CONST(12);
+                xv2 = mCurrent.x + FX32_CONST(10);
                 t5.x = xv2;
                 t5.y = yv2;
-                yv2 = mCurrent.y - 0x1000;
-                xv2 = mCurrent.x + 0xa000;
+                yv2 = mCurrent.y - FX32_ONE;
+                xv2 = mCurrent.x + FX32_CONST(10);
                 t6.x = xv2;
                 t6.y = yv2;
                 r = PointInTriangle(&p2, &t4, &t5, &t6);
@@ -1360,7 +1360,7 @@ void cMgSmartball_pakkun_c::Update() {
             int b, a;
             Matrix2x2 mtx;
             if (f38 < 0x20) {
-                scale = FX_Div(0x20000, f38 << 12);
+                scale = FX_Div(FX32_CONST(32), f38 << 12);
             } else {
                 scale = 0x1000;
                 if ((f38 - 0x20) % 16 < 4)
@@ -1417,7 +1417,7 @@ void cMgSmartball_pakkun_c::SaveSnapshot() {
     for (i = 0; i < mpManager->mBallCount; i++) {
         CopyObjectPos(&ballPos, GetObjPakkun(mpManager, i));
         toBall.SetDiff(&mCurrent, &ballPos);
-        b = toBall.Len() < 0x4000;
+        b = toBall.Len() < FX32_CONST(4);
         if (b) {
             mActionTimer = 97;
             mTriggered = 0;
@@ -1501,16 +1501,16 @@ void cMgSmartball_dokan_c::SaveSnapshot() {
         delta = ballPos;
         delta.x = delta.x - mCurrent.x;
         delta.y = delta.y - mCurrent.y;
-        if (delta.x < -0x8000)
+        if (delta.x < -FX32_CONST(8))
             continue;
-        if (delta.x >= 0x8000)
+        if (delta.x >= FX32_CONST(8))
             continue;
-        if (delta.y < -0x40000)
+        if (delta.y < -FX32_CONST(64))
             continue;
-        if (delta.y >= -0x38000)
+        if (delta.y >= -FX32_CONST(56))
             continue;
         scorePos.x = mCurrent.x;
-        scorePos.y = -0x40000;
+        scorePos.y = -FX32_CONST(64);
         mpManager->EmitScore(&scorePos, 0xbb8, 0, 1);
         mpManager->CountDokan();
         GetObjDokan(mpManager, i)->mPipeUsed = 1;
@@ -1729,9 +1729,9 @@ void cMgSmartball_spring_c::SaveSnapshot() {
         mGrabXSaved = mGrabX;
         mDriveNow = gTouchInfo[gActivePlayerSlot].y << 12;
         mDriveBase = mDriveNow;
-        if (mCurrent.y <= 0xa0000)
+        if (mCurrent.y <= FX32_CONST(160))
             return;
-        mDriveBase -= (mCurrent.y - 0xa0000);
+        mDriveBase -= (mCurrent.y - FX32_CONST(160));
         return;
     }
 
@@ -1763,10 +1763,10 @@ void cMgSmartball_spring_c::SaveSnapshot() {
         }
     }
 
-    mVel.y -= (mCurrent.y - 0xa0000) / 16;
+    mVel.y -= (mCurrent.y - FX32_CONST(160)) / 16;
     mCurrent.y += mVel.y;
-    if (mCurrent.y < 0xa0000) {
-        mCurrent.y = 0xa0000;
+    if (mCurrent.y < FX32_CONST(160)) {
+        mCurrent.y = FX32_CONST(160);
         mVel.y = 0;
     }
 }
@@ -1860,7 +1860,7 @@ void cMgSmartball_kinoko_c::Update() {
         Matrix2x2 mtx;
         if (mRadius < 0x1000)
             return;
-        d = FX_Div(0x7000, mRadius);
+        d = FX_Div(FX32_CONST(7), mRadius);
         b = FX_MUL(FX_SinCosTable_[1], d);
         a = FX_MUL(FX_SinCosTable_[0], d);
         mtx.m00 = b;
@@ -1912,7 +1912,7 @@ void cMgSmartball_kinoko_c::SaveSnapshot() {
                         int hit;
                         CopyObjectPos(&bufA, m);
                         bufB.SetDiff(&mCurrent, &bufA);
-                        hit = bufB.Len() < 0x11000;
+                        hit = bufB.Len() < FX32_CONST(17);
                         if (hit != 0) {
                             mHitTimer = 4;
                             break;
@@ -2024,7 +2024,7 @@ int cMgSmartball_ball_c::IsOut() {
     if (v < -0xa0000)
         return 1;
     if (v < 0) {
-        if (mCurrent.x < 0xd0000)
+        if (mCurrent.x < FX32_CONST(208))
             return 1;
     }
     return 0;
@@ -2040,8 +2040,8 @@ int cMgSmartball_ball_c::ArmExpire(int val) {
 }
 
 int cMgSmartball_ball_c::IsFinished() {
-    if ((mpManager->param1 & 0xff) != 0 && mCurrent.x < 0xe0000 && mCurrent.y >= 0x50000 &&
-        mCurrent.y < 0x88000) {
+    if ((mpManager->param1 & 0xff) != 0 && mCurrent.x < FX32_CONST(224) && mCurrent.y >= FX32_CONST(80) &&
+        mCurrent.y < FX32_CONST(136)) {
         if (mStuckFrames >= 120)
             return 1;
     }
@@ -2128,7 +2128,7 @@ int cMgSmartball_ball_c::HitDokans(Vector2 *arg) {
 int cMgSmartball_ball_c::HitPropellers(Vector2 *r7) {
     Vector2 loc;
     int i;
-    if (r7->y >= 0x90000)
+    if (r7->y >= FX32_CONST(144))
         return 0;
     i = 0;
     if (mpManager->mPropellerCount > 0) {
@@ -2157,7 +2157,7 @@ int cMgSmartball_ball_c::HitKinokos(Vector2 *pos) {
     int r7;
     Vector2 delta;
     int out[2];
-    if (pos->y >= 0x90000)
+    if (pos->y >= FX32_CONST(144))
         return 0;
     base = mpManager;
     n = base->mKinokoCount;
@@ -2192,33 +2192,33 @@ int cMgSmartball_ball_c::CheckExits(Vector2 *arg) {
     Vector2 d, e, f, g;
     if (arg->y >= 0)
         return 0;
-    if (arg->x >= 0x8000 && arg->x < 0x28000) {
-        if (arg->y >= -0x90000 && arg->y < -0x88000) {
+    if (arg->x >= FX32_CONST(8) && arg->x < FX32_CONST(40)) {
+        if (arg->y >= -FX32_CONST(144) && arg->y < -FX32_CONST(136)) {
             mpManager->KickGate(0);
             return 1;
         }
         p.x = arg->x;
         p.y = arg->y;
-        q0.x = 0x8000;
-        q0.y = -0x92000;
-        q1.x = 0x8000;
-        q1.y = -0x90000;
-        q2.x = 0x28000;
-        q2.y = -0x90000;
+        q0.x = FX32_CONST(8);
+        q0.y = -FX32_CONST(146);
+        q1.x = FX32_CONST(8);
+        q1.y = -FX32_CONST(144);
+        q2.x = FX32_CONST(40);
+        q2.y = -FX32_CONST(144);
         if (PointInTriangle(&p, &q0, &q1, &q2)) {
             mpManager->KickGate(0);
             return 1;
         }
     }
-    if (mExitGateOpen == 1 && mVel.y >= 0 && arg->x >= 0xd0000 && arg->x < 0xf8000) {
+    if (mExitGateOpen == 1 && mVel.y >= 0 && arg->x >= FX32_CONST(208) && arg->x < FX32_CONST(248)) {
         d.x = arg->x;
         d.y = arg->y;
-        e.x = 0xd8000;
-        e.y = -0x80000;
-        f.x = 0xf8000;
-        f.y = -0x80000;
-        g.x = 0xf8000;
-        g.y = -0x88000;
+        e.x = FX32_CONST(216);
+        e.y = -FX32_CONST(128);
+        f.x = FX32_CONST(248);
+        f.y = -FX32_CONST(128);
+        g.x = FX32_CONST(248);
+        g.y = -FX32_CONST(136);
         if (PointInTriangle(&d, &e, &f, &g)) {
             mpManager->KickGate(1);
             return 1;
@@ -2232,7 +2232,7 @@ int cMgSmartball_ball_c::AtSpring(Vector2 *b) {
     dScMgSmartball_c *base = mpManager;
     if (mIndex != base->mServeIndex)
         return 0;
-    if (b->x >= 0xdc000) {
+    if (b->x >= FX32_CONST(220)) {
         CopyObjectPos(local, base->mpSpring);
         if (b->y >= local[1] - 0x20000)
             return 1;
@@ -2319,16 +2319,16 @@ int cMgSmartball_ball_c::NeedsRespawn(Vector2 *arg) {
             Vector2 p, q0, q1, q2;
             p.x = x;
             p.y = arg->y;
-            q0.x = 0x8000;
-            q0.y = 0x98000;
-            q1.x = 0x8000;
-            q1.y = 0xa2000;
-            q2.x = 0xe0000;
-            q2.y = 0xa2000;
+            q0.x = FX32_CONST(8);
+            q0.y = FX32_CONST(152);
+            q1.x = FX32_CONST(8);
+            q1.y = FX32_CONST(162);
+            q2.x = FX32_CONST(224);
+            q2.y = FX32_CONST(162);
             if (PointInTriangle(&p, &q0, &q1, &q2))
                 return 1;
         }
-        if (arg->x >= 0x8000 && arg->x < 0xe0000 && arg->y >= 0xa2000)
+        if (arg->x >= FX32_CONST(8) && arg->x < FX32_CONST(224) && arg->y >= FX32_CONST(162))
             return 1;
     } else if (z2 < -0x70000) {
         int u = x - 0x80000;
@@ -2376,7 +2376,7 @@ void cMgSmartball_ball_c::QueueBehind() {
         mVel.x = 0;
         mVel.y = 0;
 
-        mCurrent.y = FX_Div(FX_MUL(mCurrent.x, 0xa000), 0xd8000) + 0x90000;
+        mCurrent.y = FX_Div(FX_MUL(mCurrent.x, 0xa000), FX32_CONST(216)) + FX32_CONST(144);
 
         if (mIndex > mpManager->mServeIndex) {
             mQueueGap = (mIndex - mpManager->mServeIndex) * 0xf;
@@ -2390,7 +2390,7 @@ void cMgSmartball_ball_c::QueueBehind() {
     mVel.x = 0;
     mVel.y = 0;
 
-    mCurrent.y = FX_Div(FX_MUL(mCurrent.x, 0xa000), 0xd8000) + 0x90000;
+    mCurrent.y = FX_Div(FX_MUL(mCurrent.x, 0xa000), FX32_CONST(216)) + FX32_CONST(144);
 
     if (mIndex > mpManager->mServeIndex) {
         mQueueGap = (mIndex - mpManager->mServeIndex) * 0xf;
@@ -2479,7 +2479,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     specialHit = 0;
     nearKinoko = 0;
 
-    if (mCurrent.y >= 0x77000) {
+    if (mCurrent.y >= FX32_CONST(119)) {
         int clearIndex = 0;
         do {
             nearby[clearIndex] = 0;
@@ -2666,7 +2666,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                                     other = GetObjBoard(mgr, entityLoopIndex);
                                     CopyObjectPos(&entityPos2, other);
                                     otherPos = entityPos2;
-                                    if (mCurrent.y < 0x90000 || mCurrent.x <= otherPos.x) {
+                                    if (mCurrent.y < FX32_CONST(144) || mCurrent.x <= otherPos.x) {
                                         i = 0;
                                         do {
                                             work.y = mRadius;
@@ -2703,7 +2703,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         do {
             if (hit[i] == 1) {
                 unit.x = 0;
-                unit.y = 0x800;
+                unit.y = FX32_CONST(0.5);
                 unit.Rotate(angle);
                 normal.x += unit.x;
                 normal.y += unit.y;
@@ -2712,7 +2712,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             i++;
         } while (i < 32);
         normal.Normalize();
-        normal.Scale(0x800);
+        normal.Scale(FX32_CONST(0.5));
         {
             mCurrent.x -= normal.x;
             mCurrent.y -= normal.y;
@@ -2730,7 +2730,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         do {
             if (hitB[i] == 1) {
                 radial.x = 0;
-                radial.y = 0x1000;
+                radial.y = FX32_ONE;
                 radial.Rotate(i * 0x10000 / 32);
                 response.x -= radial.x;
                 response.y -= radial.y;
@@ -2741,7 +2741,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         do {
             if (hitA[i] == 1 && hitC[i] == 0) {
                 radial.x = 0;
-                radial.y = 0x1000;
+                radial.y = FX32_ONE;
                 radial.Rotate(i * 0x10000 / 32);
                 response.x -= radial.x;
                 response.y -= radial.y;
@@ -2784,9 +2784,9 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                 ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 0x10) >> 15)
                  << 12);
             responseScale += FIX_MUL_SU(responseScale, randomScale >> 6);
-            if (mCurrent.x < 0x18000 && response.y > 0) {
+            if (mCurrent.x < FX32_CONST(24) && response.y > 0) {
                 response.x = 0;
-                response.y = 0x1000;
+                response.y = FX32_ONE;
             }
         } else {
             responseScale = FX_MUL(dot, 0x1200);
@@ -2796,18 +2796,18 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     }
 
     if (onSpring == 1) {
-        if (mCurrent.x < 0xd0000)
+        if (mCurrent.x < FX32_CONST(208))
             return;
-        if (mCurrent.x < 0xd8000) {
-            mCurrent.x = 0xd8000;
+        if (mCurrent.x < FX32_CONST(216)) {
+            mCurrent.x = FX32_CONST(216);
             return;
         }
-        if (mCurrent.x < 0xe8000)
-            mCurrent.x = 0xe8000;
+        if (mCurrent.x < FX32_CONST(232))
+            mCurrent.x = FX32_CONST(232);
         CopyObjectPos(&specialPos, mpManager->mpSpring);
         mCurrent.y = specialPos.y - 0x20001 - mRadius;
         GetObjectDelta(&specialDelta0, mpManager->mpSpring);
-        if (specialDelta0.y >= -0x1000)
+        if (specialDelta0.y >= -FX32_ONE)
             return;
         GetObjectDelta(&specialDelta1, mpManager->mpSpring);
         if (mVel.y < specialDelta1.y)
@@ -2815,11 +2815,11 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         mVel.x = 0;
         GetObjectDelta(&specialDelta2, mpManager->mpSpring);
         mVel.y = specialDelta2.y;
-        if (mVel.y < -0x6000)
-            mVel.y = (mVel.y + 0x6000) / 4 - 0x6000;
+        if (mVel.y < -FX32_CONST(6))
+            mVel.y = (mVel.y + FX32_CONST(6)) / 4 - 0x6000;
 
         if (soundTimer == 0) {
-            if (mVel.y < -0x6000) {
+            if (mVel.y < -FX32_CONST(6)) {
                 PlayBank2AtScreenX(NCS_SE_MGM_AB_FLICK, mCurrent.x);
                 PlayBank2AtScreenX(NCS_SE_MGM_AB_ROLL, mCurrent.x);
             } else {
@@ -2836,7 +2836,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         }
         if (soundPlayed != 0)
             return;
-        if (mVel.y < -0x6000)
+        if (mVel.y < -FX32_CONST(6))
             PlayBank2AtScreenX(NCS_SE_MGM_AB_ROLL, mCurrent.x);
         soundPlayed = 1;
         return;
@@ -2935,7 +2935,7 @@ void cMgSmartball_ball_c::DrawMarker() {
                     ->HasBall() == 0) {
                 s[0].x = mCurrent.x;
                 s[0].y = mCurrent.y;
-                s[0].y += 0x5000;
+                s[0].y += FX32_CONST(5);
                 CopyObjectPos(&s[2], (i >= mpManager->mAnaCount) ? 0 : mpManager->mpAnas[i]);
                 s[0].x = s[0].x - s[2].x;
                 s[0].y = s[0].y - s[2].y;
@@ -2947,11 +2947,11 @@ void cMgSmartball_ball_c::DrawMarker() {
     }
 
     if ((mpManager->param1 & 0xff) == 0)
-        RenderOamBothScreens(sSmartballBallSprites[1], (mCurrent.x + 0x800) >> 12,
-                             ((mCurrent.y + 0x800) >> 12) + 5, -1, 2, 0);
+        RenderOamBothScreens(sSmartballBallSprites[1], (mCurrent.x + FX32_CONST(0.5)) >> 12,
+                             ((mCurrent.y + FX32_CONST(0.5)) >> 12) + 5, -1, 2, 0);
     else
-        RenderOamBothScreens(sSmartballBallSpritesAlt[1], (mCurrent.x + 0x800) >> 12,
-                             ((mCurrent.y + 0x800) >> 12) + 5, -1, 2, 0);
+        RenderOamBothScreens(sSmartballBallSpritesAlt[1], (mCurrent.x + FX32_CONST(0.5)) >> 12,
+                             ((mCurrent.y + FX32_CONST(0.5)) >> 12) + 5, -1, 2, 0);
 }
 
 /* Slot 1: draws the ball sprite for the current level mode. */
@@ -2980,7 +2980,7 @@ void cMgSmartball_ball_c::Update() {
  * 0x8000 since the last check. */
 static inline int HasBarelyMoved(Vector2 *delta, Vector2 *pos, Vector2 *last) {
     delta->SetDiff(pos, last);
-    return delta->Len() < 0x8000;
+    return delta->Len() < FX32_CONST(8);
 }
 
 /* Slot 0: the ball's frame -- expiry, freeze, goal zone, bounce and physics. */
@@ -3020,8 +3020,8 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         mVel.y = 0;
         return;
     }
-    if (mCurrent.x >= 0x8000 && mCurrent.x < 0xd8000 && mCurrent.y >= 0x74000 &&
-        mCurrent.y < 0x7c000) {
+    if (mCurrent.x >= FX32_CONST(8) && mCurrent.x < FX32_CONST(216) && mCurrent.y >= FX32_CONST(116) &&
+        mCurrent.y < FX32_CONST(124)) {
         if (mZoneDwell < 0x1e) {
             mZoneDwell += 1;
         } else if (mZoneDwell < 0x12c) {
@@ -3043,8 +3043,8 @@ void cMgSmartball_ball_c::SaveSnapshot() {
     }
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
-    if (mCurrent.x < 0 || mCurrent.x >= 0x100000 || mCurrent.y < -0xf0000 ||
-        mCurrent.y >= 0xc0000) {
+    if (mCurrent.x < 0 || mCurrent.x >= FX32_CONST(256) || mCurrent.y < -FX32_CONST(240) ||
+        mCurrent.y >= FX32_CONST(192)) {
         mStuckFrames += 1;
     } else {
         if ((mpManager->param1 & 0xff) != 0 && HasBarelyMoved(&d1, &mCurrent, &mLastPos)) {
@@ -3061,8 +3061,8 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         mZoneCooldown -= 1;
     if (state3a != 1) {
         if (mUpperWallSolid == 0) {
-            if (mCurrent.x >= 0xe8000 && mCurrent.x < 0xf0000 && mCurrent.y >= 0x78000 &&
-                mCurrent.y < 0xa8000) {
+            if (mCurrent.x >= FX32_CONST(232) && mCurrent.x < FX32_CONST(240) && mCurrent.y >= FX32_CONST(120) &&
+                mCurrent.y < FX32_CONST(168)) {
                 if (mZoneCooldown <= 0) {
                     mUpperWallSolid = 1;
                     unk_039 = 0;
@@ -3074,12 +3074,12 @@ void cMgSmartball_ball_c::SaveSnapshot() {
     if (state3a == 0) {
         pa.x = mCurrent.x;
         pa.y = mCurrent.y;
-        pb.x = 0x8000;
-        pb.y = 0x8c000;
-        pc.x = 0x8000;
-        pc.y = 0x92000;
-        pd.x = 0xe0000;
-        pd.y = 0x96000;
+        pb.x = FX32_CONST(8);
+        pb.y = FX32_CONST(140);
+        pc.x = FX32_CONST(8);
+        pc.y = FX32_CONST(146);
+        pd.x = FX32_CONST(224);
+        pd.y = FX32_CONST(150);
         /* Kept (#821 r94): the two ramp triangles share one bounce. A file-local
          * InTriangle(obj, x, y, ...) inline joined with `||` is 0x554 against
          * 0x53c, or the same size with one more saved register and a 0x70
@@ -3088,17 +3088,17 @@ void cMgSmartball_ball_c::SaveSnapshot() {
             goto bounce;
         pe.x = mCurrent.x;
         pe.y = mCurrent.y;
-        pf.x = 0x8000;
-        pf.y = 0x92000;
-        pg.x = 0xe0000;
-        pg.y = 0x96000;
-        ph.x = 0xe0000;
-        ph.y = 0x9e000;
+        pf.x = FX32_CONST(8);
+        pf.y = FX32_CONST(146);
+        pg.x = FX32_CONST(224);
+        pg.y = FX32_CONST(150);
+        ph.x = FX32_CONST(224);
+        ph.y = FX32_CONST(158);
         if (PointInTriangle(&pe, &pf, &pg, &ph) != 0) {
         bounce:
             mVel.x += 0x80;
-            if (mVel.x >= 0x2000)
-                mVel.x = 0x2000;
+            if (mVel.x >= FX32_CONST(2))
+                mVel.x = FX32_CONST(2);
             mVel.y += 0x80;
         } else {
             mVel.y += 0x100;
@@ -3118,12 +3118,12 @@ void cMgSmartball_ball_c::SaveSnapshot() {
     } else {
         UpdatePhysics();
         if (mExitGateOpen == 0) {
-            vc.x = 0x20000;
-            vc.y = -0x8000;
+            vc.x = FX32_CONST(32);
+            vc.y = -FX32_CONST(8);
             v5c.SetNormalized(&vc);
             {
-                int dz = mCurrent.y + 0x80000;
-                int dx = mCurrent.x - 0xd8000;
+                int dz = mCurrent.y + FX32_CONST(128);
+                int dx = mCurrent.x - FX32_CONST(216);
                 vd.x = dx;
                 vd.y = dz;
             }
@@ -4023,7 +4023,7 @@ void dScMgSmartball_c::SpawnObjects() {
         int j;
         for (j = 0; j < mBallCount; j++) {
             pos[j].x = ((1 - j) << 0x10) + 0xc0000;
-            pos[j].y = FX_Div(FX_MUL(pos[j].x, 0xa000), 0xd8000) + 0x90000;
+            pos[j].y = FX_Div(FX_MUL(pos[j].x, 0xa000), FX32_CONST(216)) + FX32_CONST(144);
             mpBalls[j] = new cMgSmartball_ball_c(this, j, pos[j]);
         }
     }
@@ -5055,7 +5055,7 @@ s32 dScMgSmartball_c::InitResources() {
         i++;
     } while (i < 2);
     {
-        Vector2 pos(0xec000, 0xa0000);
+        Vector2 pos(0xec000, FX32_CONST(160));
         mpSpring = new cMgSmartball_spring_c(this, 0, pos);
     }
     mpSlot = 0;

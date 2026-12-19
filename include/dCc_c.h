@@ -48,6 +48,39 @@
  * names are a reading, not pinned by the ROM the way the offsets are.
  */
 
+/* The bit table of dCc_c::flags (what this collider is), vulnFlags (what it can be
+ * hit by) and hitFlags (what hit it this frame): one table, read in the comment inside
+ * dCc_c below. Process copies each collider's flags into the other's hitFlags, so a
+ * bit means the same thing in all three words. */
+enum dCcBit {
+    DCC_DISABLED         = 0x00000001,
+    DCC_CHAR_MOVEMENT    = 0x00000002,
+    DCC_CHAR_PROJECTILE  = 0x00000004,
+    DCC_CHAR_BODY        = 0x00000008,
+    DCC_MEGA_CHARACTER   = 0x00000010,
+    DCC_GROUND_POUND     = 0x00000020,
+    DCC_PUNCH            = 0x00000040,
+    DCC_KICK             = 0x00000080,
+    DCC_BREAKDANCE       = 0x00000100,
+    DCC_SLIDE_KICK       = 0x00000200,
+    DCC_DIVE             = 0x00000400,
+    DCC_GRAB             = 0x00001000,
+    DCC_EGG              = 0x00002000,
+    DCC_EXPLOSION        = 0x00004000,
+    DCC_YOSHI_TONGUE     = 0x00008000,
+    DCC_FIRE             = 0x00040000,
+    DCC_COLLECTABLE      = 0x00100000,
+    DCC_ENEMY            = 0x00200000,
+    DCC_PLAYER           = 0x00400000,
+    DCC_PLAYER_INTERACT  = 0x00800000,
+    DCC_TREE             = 0x01000000,
+    DCC_HANDSTAND        = 0x02000000,
+    /* In both colliders' flags: Process marks each one DCC_TOUCHED as soon as they
+       overlap, and pushes them apart only past a 5-unit margin. */
+    DCC_TOUCH            = 0x04000000,
+    DCC_TOUCHED          = 0x08000000
+};
+
 struct dCc_c {
     /* Bit meanings below are a best-effort reading, not pinned by the ROM the
      * way the offsets are -- same caveat as the field NAMES note atop this

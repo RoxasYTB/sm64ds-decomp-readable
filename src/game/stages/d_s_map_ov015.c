@@ -173,52 +173,52 @@ const BTAMaterialRecord sBattanKingMapArea0TexAnimMaterials[1] = {
 };
 
 CLPS_Block sBtnClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjBkBotaosiClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc5, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjBkDossunbarClps0 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sBkFutaClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjBkUkisimaClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00030fc2, 0x000000ff}, {0x00030fc1, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjBkDossunbarClps1 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjBkRotebarClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sBattanKingMapArea0Star1Objects[2] = {
@@ -232,45 +232,45 @@ StandardEntry sBattanKingMapArea0Star2Objects[2] = {
 };
 
 CLPS_Block sObjBkFallBlockClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sBkKabe00ClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sBkTowerClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sBkKabe01ClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sBkTransbarClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjBkLiftClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sBattanKingMapArea0Star5Objects[3] = {
@@ -351,22 +351,22 @@ ObjSubTable sBattanKingMapArea0ObjSubTables[16] = {
 };
 
 CLPS_Block320 sBattanKingMapClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0024,
-    {{0x00200fc0, 0x000000ff}, {0x00038004, 0x000000ff}, {0x00030fe3, 0x000000ff},
-     {0x01030000, 0x000000ff}, {0x01000fc5, 0x000000ff}, {0x00033fc4, 0x000000ff},
-     {0x00033004, 0x000000ff}, {0x00033005, 0x000000ff}, {0x01033fc4, 0x000000ff},
-     {0x00003fc4, 0x000000ff}, {0x00050fc4, 0x000000ff}, {0x00030084, 0x000000ff},
-     {0x00050fc5, 0x000000ff}, {0x01050fc5, 0x000000ff}, {0x00050080, 0x000000ff},
-     {0x01030fc0, 0x000000ff}, {0x00030fc2, 0x000000ff}, {0x00030182, 0x000000ff},
-     {0x00000fc2, 0x000000ff}, {0x00030189, 0x000000ff}, {0x01030fc5, 0x000000ff},
-     {0x00030004, 0x000000ff}, {0x00030fc4, 0x000000ff}, {0x00030184, 0x000000ff},
-     {0x00032184, 0x000000ff}, {0x00000182, 0x000000ff}, {0x00030fc9, 0x000000ff},
-     {0x01030004, 0x000000ff}, {0x01030005, 0x000000ff}, {0x01030fcc, 0x000000ff},
-     {0x0103300c, 0x000000ff}, {0x0103000c, 0x000000ff}, {0x01030fc4, 0x000000ff},
-     {0x01000fc4, 0x000000ff}, {0x01033fcc, 0x000000ff}, {0x01033005, 0x000000ff},
-     {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 3, CLPS_NO_VIEW, 6, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 4, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 5, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 2, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, 2, 10, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, 6, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 9, 6, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, 0, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 6, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, 6, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 2, 6, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 9, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 12, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 12, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 12, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 12, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 5, 0, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 SimpleEntry sBattanKingMapArea0SimpleObjects[86] = {

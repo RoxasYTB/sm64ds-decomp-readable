@@ -72,6 +72,44 @@ struct CLPS {
 #endif
 };
 
+/* Building an entry, the same layout as the accessors above read it. The level and
+ * actor collision tables are written with these, so a reader sees the fields instead
+ * of two packed words:
+ *
+ *     {CLPS_W0(surfaceType, floorClass, soundType, viewID, cameraBehavior, flags), pathID}
+ *
+ * flags is 0 or an OR of the bits below; viewID is CLPS_NO_VIEW for none, pathID
+ * CLPS_NO_PATH for none. An unused entry in a block is CLPS_UNUSED_ENTRY. */
+#define CLPS_TAG          0x53504c43 /* "CLPS", little-endian */
+#define CLPS_ENTRY_STRIDE 8          /* sizeof(struct CLPS), checked by CLPS_GetEntry */
+
+#define CLPS_WATER               0x00000020
+#define CLPS_CAMERA_PASS_THROUGH 0x01000000
+#define CLPS_TOXIC               0x02000000
+#define CLPS_CAMERA_ONLY         0x04000000
+
+#define CLPS_SOUND_TYPE_MASK      0x1f
+#define CLPS_VIEW_SHIFT           6
+#define CLPS_VIEW_MASK            0x3f
+#define CLPS_FLOOR_CLASS_SHIFT    12
+#define CLPS_FLOOR_CLASS_MASK     0x7
+#define CLPS_CAMERA_BEHAVIOR_SHIFT 15
+#define CLPS_CAMERA_BEHAVIOR_MASK 0xf
+#define CLPS_SURFACE_TYPE_SHIFT   19
+#define CLPS_SURFACE_TYPE_MASK    0x1f
+#define CLPS_PATH_MASK            0xff
+
+#define CLPS_NO_VIEW 0x3f
+#define CLPS_NO_PATH 0xff
+
+#define CLPS_W0(surfaceType, floorClass, soundType, viewID, cameraBehavior, flags)               \
+    ((u32)(soundType) | ((u32)(viewID) << 6) | ((u32)(floorClass) << 12) |                      \
+     ((u32)(cameraBehavior) << 15) | ((u32)(surfaceType) << 19) | (u32)(flags))
+#define CLPS_UNUSED_ENTRY {0xffffffff, 0xffffffff}
+/* The entry a dBgPc starts with and CLPS::SetDefault stores: no view, no path. */
+#define CLPS_DEFAULT_W0 0xfc0 /* CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0) */
+#define CLPS_DEFAULT_W1 CLPS_NO_PATH
+
 typedef char CLPS_size_must_be_0x8[sizeof(struct CLPS) == 0x8 ? 1 : -1];
 
 /* The block a level or actor hands to dBgW_Kc::SetFile: an 8-byte header

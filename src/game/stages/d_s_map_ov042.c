@@ -88,16 +88,16 @@ StandardEntry sRainbowMarioEntrances[4] = {
 };
 
 CLPS_Block64 sRainbowMarioClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0006,
-    {{0x01040fc0, 0x000000ff},
-     {0x001c0fc0, 0x000000ff},
-     {0x01043fc0, 0x000000ff},
-     {0x00042fc0, 0x000000ff},
-     {0x00740fc4, 0x000000ff},
-     {0x01740fc4, 0x000000ff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(3, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 0, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(14, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(14, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY},
 };
 
 SimpleEntry sRainbowMarioArea0SimpleObjects[36] = {

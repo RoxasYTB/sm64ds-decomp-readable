@@ -11,7 +11,7 @@ extern "C" void MTX_Identity44_(void *matrix);
 extern "C" void Camera_Reset(Ov007Camera *cam) {
     cam->eye.y = 0;
     cam->eye.x = cam->eye.y;
-    cam->eye.z = 0x1000;
+    cam->eye.z = FX32_ONE;
     cam->target.z = 0;
     cam->target.y = cam->target.z;
     cam->target.x = cam->target.y;
@@ -21,11 +21,11 @@ extern "C" void Camera_Reset(Ov007Camera *cam) {
     cam->elevation = cam->azimuth;
     cam->up.z = 0;
     cam->up.x = cam->up.z;
-    cam->up.y = 0x1000;
+    cam->up.y = FX32_ONE;
     cam->nearZ = 0x1000;
     cam->farZ = 0x190000;
     cam->fovy = (short)FX_DivS32(0x1e0000, 360);
-    long long l = FX_DivFx64c(0x4000, 0x3000);
+    long long l = FX_DivFx64c(FX32_CONST(4), FX32_CONST(3));
     cam->aspect = l;
     cam->viewportMinX = 0;
     cam->viewportMaxX = 0xff;

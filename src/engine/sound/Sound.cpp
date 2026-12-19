@@ -353,7 +353,7 @@ int ComputeMusicTrackMode(void) {
             sTeresaHouseAmbience = Sound_PlayIfNotActive(sTeresaHouseAmbience, NCS_SEQARC_SCENE, NCS_SE_SCL_TELESA, 0);
         result = (gCurrentAreaId == 0) ? 4 : 3;
     } else if (state == 0xd) {
-        result = (player->mPos.y < -0x1c2000) ? 5 : 6;
+        result = (player->mPos.y < -FX32_CONST(450)) ? 5 : 6;
     } else if (state == 0x15) {
         result = (player->mPos.y < 0) ? 5 : 6;
     }

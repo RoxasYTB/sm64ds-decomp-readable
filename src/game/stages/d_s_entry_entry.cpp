@@ -72,7 +72,7 @@ void EntryMesh::SendMaterial() {
 /* Build mMtx from mPos (recentred on the 0xfa000 grid middle, in 1/8
  * units) and mAngleY, and keep its inverse in mInvMtx. */
 void EntryMesh::CalcMatrix() {
-    Matrix4x3_FromTranslation(&gScratchMtx, (mPos.x - 0xfa000) >> 3, (mPos.y - 0xfa000) >> 3,
+    Matrix4x3_FromTranslation(&gScratchMtx, (mPos.x - FX32_CONST(250)) >> 3, (mPos.y - FX32_CONST(250)) >> 3,
                               mPos.z >> 3);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
     mMtx = gScratchMtx;
@@ -125,12 +125,12 @@ void EntryMesh::TouchAt(Vector3 *touch) {
     Vector3 r;
     Vector3 out;
     origin.x = 0;
-    origin.y = 0x15e000;
-    origin.z = -0x320000;
+    origin.y = FX32_CONST(350);
+    origin.z = -FX32_CONST(800);
     Vec3_Sub(&out, &origin, touch);
     Vec3_Asr(&r, &out, 3);
-    r.x = r.x + 0xfa000;
-    r.y = r.y + 0xfa000;
+    r.x = r.x + FX32_CONST(250);
+    r.y = r.y + FX32_CONST(250);
     StartRipple(r.x, r.y);
 }
 
@@ -192,7 +192,7 @@ void EntryMesh::PinBorder() {
     int i;
     for (i = 0; i < mNumVertices; i++) {
         EntryMeshVertex *v = &mVertices[i];
-        if (v->pos.x == 0 || v->pos.x == 0x1f4000 || v->pos.y == 0 || v->pos.y == 0x1f4000)
+        if (v->pos.x == 0 || v->pos.x == FX32_CONST(500) || v->pos.y == 0 || v->pos.y == FX32_CONST(500))
             v->pos.z = 0;
     }
 }
@@ -210,7 +210,7 @@ int EntryMesh::RippleHeight(int dist) {
         return 0;
     phase = RipplePhase(dist);
     amp = RippleAmplitude(100 - mRippleTimer);
-    slope = FX_Div(amp, 0x384000);
+    slope = FX_Div(amp, FX32_CONST(900));
     decay = FX_MUL((-slope), dist);
     envelope = amp + decay;
     if (envelope < 0)
@@ -227,7 +227,7 @@ int EntryMesh::RippleAmplitude(int age) {
 
 /* The sine phase at distance dist, behind the advancing mRipplePhase. */
 short EntryMesh::RipplePhase(int dist) {
-    int t = FX_Div(0xffff, 0x16c000);
+    int t = FX_Div(0xffff, FX32_CONST(364));
     int v = FX_MUL(dist, t);
     return (v - mRipplePhase);
 }
@@ -278,7 +278,7 @@ void EntryMesh::DrawGrid() {
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     SendMaterial();
 
-    G3_Scale(0x10000, 0x10000, 0x10000);
+    G3_Scale(FX32_CONST(16), FX32_CONST(16), FX32_CONST(16));
 
     for (i = 0; i < mGridDim[0] - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);

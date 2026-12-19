@@ -136,7 +136,7 @@ dActor_c::dActor_c() : mActorListNode(this) {
             int clipDistance;
             int farDistance = info->farDistance;
             if (IsGameMode(2))
-                clipDistance = info->clipDistance + 0x7d0000;
+                clipDistance = info->clipDistance + FX32_CONST(2000);
             else
                 clipDistance = info->clipDistance;
             SetRanges(info->clipOffsetY, info->clipRadius, clipDistance, farDistance);
@@ -590,8 +590,8 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
     prev = 0xff;
 
     if (count > 1) {
-        if (spread < 0x4000)
-            spread = 0x4000;
+        if (spread < FX32_CONST(4))
+            spread = FX32_CONST(4);
     }
 
     for (i = 0; i < count; i++) {
@@ -648,7 +648,7 @@ void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
     spawnPos.x = src->x;
     spawnPos.y = src->y;
     spawnPos.z = src->z;
-    spawnPos.y = spawnPos.y + 0x96000;
+    spawnPos.y = spawnPos.y + FX32_CONST(150);
 
     /* A coin of the same kind (actor 0x120, 0x121 or 0x122, all daCoin_c),
        spawned above the player; it then tracks mFollowTarget every frame. */
@@ -674,7 +674,7 @@ int dActor_c::JumpedOnByPlayer(dCc_c &clsn, daPly_c &player) {
     s32 vel = player.mSpeed.y;
 
     if (clsn.flags & 6) {
-        if (vel < 0 && player.mIsAirborne != 0 && mPos.y < player.mPos.y - 0xa000)
+        if (vel < 0 && player.mIsAirborne != 0 && mPos.y < player.mPos.y - FX32_CONST(10))
             return 1;
         return 0;
     } else {
@@ -1045,12 +1045,12 @@ int dActor_c::SpawnGroundPuffHere(int doRaycast) {
 int dActor_c::SpawnGroundPuff(Vector3 *pos, int doRaycast) {
     if (doRaycast) {
         dBgCh_Gnd rc;
-        pos->y += 0x32000;
+        pos->y += FX32_CONST(50);
         rc.SetObjAndPos(*pos, 0);
         if (rc.DetectClsn())
             pos->y = rc.clsnY;
     }
-    pos->y += 0x19000;
+    pos->y += FX32_CONST(25);
     return (int)Particle::System::NewSimple(kPtclGroundPuff, pos->x, pos->y, pos->z);
 }
 
@@ -1070,12 +1070,12 @@ void dActor_c::LandingDust(bool doRaycast)
 void dActor_c::HugeLandingDustAt(Vector3 &pos, bool doRaycast) {
     if (doRaycast) {
         dBgCh_Gnd rc;
-        pos.y += 0x32000;
+        pos.y += FX32_CONST(50);
         rc.SetObjAndPos(pos, 0);
         if (rc.DetectClsn())
             pos.y = rc.clsnY;
     }
-    pos.y += 0x28000;
+    pos.y += FX32_CONST(40);
     Particle::System::NewSimple(kPtclLandingDust, pos.x, pos.y, pos.z);
 }
 
@@ -1092,12 +1092,12 @@ void dActor_c::HugeLandingDust(bool doRaycast)
 void dActor_c::LandingDustAt(Vector3 &pos, bool doRaycast) {
     if (doRaycast) {
         dBgCh_Gnd rc;
-        pos.y += 0x32000;
+        pos.y += FX32_CONST(50);
         rc.SetObjAndPos(pos, 0);
         if (rc.DetectClsn())
             pos.y = rc.clsnY;
     }
-    pos.y += 0x5a000;
+    pos.y += FX32_CONST(90);
     Particle::System::NewSimple(kPtclHugeLandingDust, pos.x, pos.y, pos.z);
 }
 
@@ -1114,12 +1114,12 @@ void dActor_c::SpawnBossLandingDustHere(int doRaycast) {
 void *dActor_c::SpawnBossLandingDust(Vector3 *pos, int doRaycast) {
     if (doRaycast) {
         dBgCh_Gnd rc;
-        pos->y += 0x32000;
+        pos->y += FX32_CONST(50);
         rc.SetObjAndPos(*pos, 0);
         if (rc.DetectClsn())
             pos->y = rc.clsnY;
     }
-    pos->y += 0x78000;
+    pos->y += FX32_CONST(120);
     return Particle::System::NewSimple(kPtclBossLandingDust, pos->x, pos->y, pos->z);
 }
 
@@ -1160,7 +1160,7 @@ namespace Sound {
 
 int PlaySecretSound(dActor_c *actor, u16 *counter) {
     if (*counter < 75) {
-        Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, 0);
+        Sound::PlaySub(0x20, 0x14, 0x7f, FX32_CONST(107), 0);
         *counter += 1;
     } else if (Sound::PlaySub(0x20, 0x7f, 0, kPoolDist, 0)) {
         return 1;
@@ -1173,7 +1173,7 @@ namespace Sound {
 
 int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
     if (*counter < 25) {
-        Sound::PlaySub(0x29, 0x14, 0x7f, 0x6b000, 0);
+        Sound::PlaySub(0x29, 0x14, 0x7f, FX32_CONST(107), 0);
         *counter += 1;
     } else if (Sound::PlaySub(0x29, 0x7f, 0, kPoolDist, 0)) {
         return 1;
@@ -1184,7 +1184,7 @@ int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
 
 int PlayStarSound(dActor_c *actor, u16 *counter) {
     if (*counter < 105) {
-        Sound::PlaySub(0x21, 0x14, 0x7f, 0x6b000, 0);
+        Sound::PlaySub(0x21, 0x14, 0x7f, FX32_CONST(107), 0);
         *counter += 1;
     } else if (Sound::PlaySub(0x21, 0x7f, 0, kPoolDist, 0)) {
         return 1;

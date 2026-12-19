@@ -43,9 +43,9 @@ extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
         0x8c1 | (mat->polygonMode << 4) | (mat->polygonId << 24) | (mat->alpha << 16);
     G3_PushMtx();
     G3_Translate(pos->x, pos->y, pos->z);
-    G3_Scale(0x1000, 0x1000, scaleZ);
+    G3_Scale(FX32_ONE, FX32_ONE, scaleZ);
     G3_PushMtx();
-    G3_Scale(0x40000, 0x40000, 0x40000);
+    G3_Scale(FX32_CONST(64), FX32_CONST(64), FX32_CONST(64));
     if (smooth != 0) {
         int du = FX_DivS32(tw * mat->tilesS, cellCols);
         int dv = FX_DivS32(th * mat->tilesT, cellRows);

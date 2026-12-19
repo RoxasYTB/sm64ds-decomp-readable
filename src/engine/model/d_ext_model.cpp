@@ -478,7 +478,7 @@ int dExtBlendAnmModel_c::InitBlendBuffer(char *file) {
 void dExtBlendAnmModel_c::UpdateVerts() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
-    if (blendWeight < 0x1000) {
+    if (blendWeight < FX32_ONE) {
         data.BlendBones(blendWeight);
     } else {
         data.UpdateVertsUsingBones();
@@ -488,7 +488,7 @@ void dExtBlendAnmModel_c::UpdateVerts() {
 void dExtBlendAnmModel_c::Virtual10(Matrix4x3 &mat) {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
-    if (blendWeight < 0x1000) {
+    if (blendWeight < FX32_ONE) {
         data.BlendBones(blendWeight);
     } else {
         dExtSimpleModel_c::Virtual10(mat);
@@ -507,7 +507,7 @@ void dExtBlendAnmModel_c::Virtual18(u32 mat, const Vector3 *scale) {
 
 void dExtBlendAnmModel_c::Advance() {
     dExtFrameCtrl_c::Advance();
-    if (blendWeight < 0x1000) {
+    if (blendWeight < FX32_ONE) {
         blendWeight += blendStep;
     }
 }
@@ -522,10 +522,10 @@ void dExtBlendAnmModel_c::SetAnim(BCA_File &animFile, int numBlendFrames, int fl
         static_cast<dExtFrameCtrl_c &>(*this).SetAnimation(animFile.numFrames, flags, speed,
                                                            startFrame);
         if (numBlendFrames <= 0) {
-            blendWeight = 0x1000;
+            blendWeight = FX32_ONE;
         } else {
             blendWeight = 0;
-            blendStep = FX_Div(0x1000, (numBlendFrames + 1) << 12);
+            blendStep = FX_Div(FX32_ONE, (numBlendFrames + 1) << 12);
         }
     }
 }
@@ -736,7 +736,7 @@ void dExtShadowModel_c::RenderAll() {
             ModelComponents *model = node->data;
             MTX_Scale43_Veneer(&gScratchMtx, node->scale.x, node->scale.y, node->scale.z);
             MTX_Concat43(&gScratchMtx, node->mat, &gScratchMtx);
-            gScratchMtx.t.y += 0x2000;
+            gScratchMtx.t.y += FX32_CONST(2);
             MTX_Concat43(&gScratchMtx, &gViewMtx, &gScratchMtx);
             model->SetShadowMask(node->opacity);
             model->Render(&gScratchMtx, 0);
@@ -761,7 +761,7 @@ void dExtShadowModel_c::RenderAll() {
  * base step. */
 dExtFrameCtrl_c::dExtFrameCtrl_c() {
     currFrame = 0;
-    speed = 0x1000;
+    speed = FX32_ONE;
 }
 
 /* The destructor, first among the class's virtuals and so its key function.

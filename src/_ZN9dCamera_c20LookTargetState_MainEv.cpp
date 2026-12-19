@@ -27,7 +27,7 @@ int dCamera_c::LookTargetState_Main() {
         eye.x = p->x;
         eye.y = p->y;
         eye.z = p->z;
-        eye.y += 0x64000;
+        eye.y += FX32_CONST(100);
     }
     eyeDist = 0x48000;
     target = this->mLookTarget;
@@ -54,7 +54,7 @@ int dCamera_c::LookTargetState_Main() {
         dist = Vec3_Dist(&eye, &aim);
         if (dist > 0x30000) {
             Vec3_Sub(&diff, &aim, &eye);
-            scale = FX_Div(0x30000, dist);
+            scale = FX_Div(FX32_CONST(48), dist);
             Vec3_MulScalarInPlace(&diff, scale);
             Vec3_Add(&newAim, &eye, &diff);
             aim.x = newAim.x;

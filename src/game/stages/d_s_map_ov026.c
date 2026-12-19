@@ -199,28 +199,28 @@ StandardEntry sWaterLandArea0Star3Objects[1] = {
 };
 
 CLPS_Block160 sWaterLandClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0010,
-    {{0x00040fc0, 0x000000ff},
-     {0x00000fe0, 0x000000ff},
-     {0x00050fe0, 0x000000ff},
-     {0x00050fcc, 0x000000ff},
-     {0x00030fc5, 0x000000ff},
-     {0x00050fc5, 0x000000ff},
-     {0x00050fc0, 0x000000ff},
-     {0x018b0fcc, 0x000000ff},
-     {0x018d0fcc, 0x000000ff},
-     {0x018c0fcc, 0x000000ff},
-     {0x00040fcc, 0x000000ff},
-     {0x00040fc4, 0x000000ff},
-     {0x00040fc4, 0x0000000d},
-     {0x00040fc4, 0x0000000a},
-     {0x00040fc4, 0x0000000b},
-     {0x00040fc4, 0x0000000c},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 10, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 12, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH},
+     {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 12, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), 13},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), 10},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), 11},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), 12},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 ObjTable sWaterLandArea1ObjTable = {0x0003, {0x00, 0x00}, &sWaterLandArea1ObjSubTables[0]};
@@ -349,23 +349,23 @@ SimpleEntry sWaterLandArea0SimpleObjects[56] = {
 };
 
 CLPS_Block sObjWlKoopaShutterClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block64 sObjWlSubmarineClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0004,
-    {{0x00000fc5, 0x000000ff},
-     {0x00004fc4, 0x000000ff},
-     {0x01000fc4, 0x000000ff},
-     {0x01000fc5, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 4, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 ObjSubTable sWaterLandArea1ObjSubTables[3] = {

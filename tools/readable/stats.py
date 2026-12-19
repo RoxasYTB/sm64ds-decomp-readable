@@ -381,11 +381,9 @@ def tree_stats(rev):
             addr_comments += len(srcaddr.comment_addresses(com))
             for line in code.split("\n"):
                 for m in srcaddr.HEX.finditer(line):
-                    cls = srcaddr.classify(int(m[1], 16))
+                    cls = srcaddr.site_class(path, line, m)
                     if cls == "other":
                         continue
-                    if path.startswith(srcaddr.DEF_DIRS) and line.lstrip().startswith("#define"):
-                        cls = "defs"
                     addr[cls] += 1
     return {
         "lines": dict(lines),

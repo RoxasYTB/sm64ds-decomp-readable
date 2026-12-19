@@ -23,4 +23,16 @@
 #define HW_PSR_IRQ_DISABLE 0x80
 #define HW_PSR_IRQ_FIQ_DISABLE 0xc0
 
+/* CP15 c6, a protection region: base | size | enable. The size field is
+   (log2(size) - 1) << 1, as NitroSDK's HW_C6_PR_* spell it. */
+#define HW_C6_PR_ENABLE 0x1
+#define HW_C6_PR_4KB    0x16
+#define HW_C6_PR_16KB   0x1a
+#define HW_C6_PR_32KB   0x1c
+#define HW_C6_PR_256KB  0x22
+#define HW_C6_PR_4MB    0x2a
+#define HW_C6_PR_16MB   0x2e
+#define HW_C6_PR_64MB   0x32
+#define HW_C6_PR_128MB  0x34
+
 #endif /* NITRO_HW_ARMARCH_H */

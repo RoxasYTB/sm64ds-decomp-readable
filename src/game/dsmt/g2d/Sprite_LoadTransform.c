@@ -17,5 +17,5 @@ void Sprite_LoadTransform(Ov007Sprite *sprite) {
     MTX_Identity33_(&mtx);
     Math_RotateXYZ33(&mtx, sprite->rotX, sprite->rotY, sprite->rotZ);
     G3_MultTransMtx33((int *)&mtx, vec);
-    G3_Scale(sprite->scaleX, sprite->scaleY, 0x1000);
+    G3_Scale(sprite->scaleX, sprite->scaleY, FX32_ONE);
 }

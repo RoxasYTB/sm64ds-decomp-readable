@@ -155,10 +155,10 @@ extern AnimFile *const sBattanKingAnimationFiles[6] = {
 
 /* CLPS for the moving mesh, then the two collision handles. */
 CLPS_Block sBattanClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 ClsnFile *sBtnCollisionFiles[2] = {
     &gBattanCollisionFile,

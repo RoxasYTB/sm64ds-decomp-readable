@@ -467,7 +467,7 @@ void dScMgCup_c::StateShuffle() {
     }
     {
         int slot = mCupAtSlot[mSwapSlotA];
-        mCupScale[slot] = ((mCup[slot].y - mMid.y) >> 7) + 0x1000;
+        mCupScale[slot] = ((mCup[slot].y - mMid.y) >> 7) + FX32_ONE;
     }
     {
         int slot = mCupAtSlot[mSwapSlotA];
@@ -487,7 +487,7 @@ void dScMgCup_c::StateShuffle() {
     }
     {
         int slot = mCupAtSlot[mSwapSlotB];
-        mCupScale[slot] = ((mCup[slot].y - mMid.y) >> 7) + 0x1000;
+        mCupScale[slot] = ((mCup[slot].y - mMid.y) >> 7) + FX32_ONE;
     }
     {
         int slot = mCupAtSlot[mSwapSlotB];
@@ -564,11 +564,11 @@ void dScMgCup_c::StateShuffle() {
         if ((mTimer & 3) == 0) {
             {
                 int slot = mCupAtSlot[mSwapSlotA];
-                CupFx_Spawn(mFx, 0, mCup[slot].x - 0xe000, mCup[slot].y + 0x1c000, slot);
+                CupFx_Spawn(mFx, 0, mCup[slot].x - FX32_CONST(14), mCup[slot].y + FX32_CONST(28), slot);
             }
             {
                 int slot = mCupAtSlot[mSwapSlotB];
-                CupFx_Spawn(mFx, 0, mCup[slot].x - 0xe000, mCup[slot].y + 0x1c000, slot);
+                CupFx_Spawn(mFx, 0, mCup[slot].x - FX32_CONST(14), mCup[slot].y + FX32_CONST(28), slot);
             }
         }
     }

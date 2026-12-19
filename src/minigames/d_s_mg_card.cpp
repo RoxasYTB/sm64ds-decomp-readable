@@ -1157,7 +1157,7 @@ void dMgCardObj_c::DealIn(const s32 *src)
         mTarget = *b;
     }
     mPos.y = GetOffscreenY();
-    mPos.x = 0x80000;
+    mPos.x = FX32_CONST(128);
     delta.SetDiff(&mTarget, &mPos);
     step.SetScaled(&delta, 0x100);
     mStep = step;
@@ -1179,7 +1179,7 @@ void dMgCardObj_c::Redeal()
     Vector2 step;
     mPos = mTarget;
     mPos.y = GetOffscreenY();
-    mPos.x = 0x80000;
+    mPos.x = FX32_CONST(128);
     delta.SetDiff(&mTarget, &mPos);
     step.SetScaled(&delta, 0x100);
     mStep = step;
@@ -1233,7 +1233,7 @@ void dMgCardObj_c::Update()
     {
         int state = mState;
         if (state == 3) {
-            ApproachLinear(mPos.y, mTarget.y - 0x10000, 0x2000);
+            ApproachLinear(mPos.y, mTarget.y - FX32_CONST(16), 0x2000);
         } else if (state == 5) {
             yReached = ApproachLinear(mPos.y, mTarget.y, mStep.y);
             if (ApproachLinear(mPos.x, mTarget.x, mStep.x) != 0 && yReached != 0) {
@@ -1246,7 +1246,7 @@ void dMgCardObj_c::Update()
         } else if (state == 4 && mLift == 0) {
             int result = GetOffscreenY();
             if (ApproachLinear(mPos.y, result, 0x8000) != 0) {
-                mPos.x = 0x80000;
+                mPos.x = FX32_CONST(128);
                 mState = 6;
                 mValue = dScMgCard_c::DrawCardValue();
             }
@@ -1376,7 +1376,7 @@ void dScMgCard_c::RenderHud()
  * step. Coined name; the ROM's symbol is address-only. */
 void dMgCardObj_c::SetHome(s32 n) {
     mHome.x = (n * 0x28 + 0x2c) << 0xc;
-    mHome.y = 0x80000;
+    mHome.y = FX32_CONST(128);
     mState = 7;
 }
 
@@ -1386,12 +1386,12 @@ void dMgCardObj_c::SetHome(s32 n) {
  * counted down from how high the card sits. State 0xa is the fly-away
  * step. Coined name; the ROM's symbol is address-only. */
 void dMgCardObj_c::FlyOff() {
-    mHome.x = -0x28000;
+    mHome.x = -FX32_CONST(40);
     mHome.y = mPos.y;
     int t = mPos.x;
     s32 ip = 0x80000 - t;
     mFlyDelay = ip / 0x10000;
-    mStep.x = 0x10000;
+    mStep.x = FX32_CONST(16);
     mStep.y = 0;
     mState = 0xa;
 }
@@ -1438,7 +1438,7 @@ void dMgDilarCardObj_c::Update()
         int r0 = ApproachLinear(mPos.y, v, 0x8000);
         if (r0 == 0)
             return;
-        mPos.x = 0x80000;
+        mPos.x = FX32_CONST(128);
         mState = 6;
         mValue = dScMgCard_c::DrawCardValue();
         return;

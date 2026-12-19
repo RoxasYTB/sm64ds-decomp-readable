@@ -72,9 +72,9 @@ void dFdBrightness_c::AdvanceFade()
    `extra` is not read. Callers still pass it (always 0). */
 int dFdBrightness_c::SetBackwardTime(u32 frames, u32 extra) {
     if (frames == 0) {
-        speed = -0x1000;
+        speed = -FX32_ONE;
     } else {
-        speed = FX_Div(-0x1000, (frames << 12));
+        speed = FX_Div(-FX32_ONE, (frames << 12));
     }
     return IsAtStart();
 }
@@ -82,9 +82,9 @@ int dFdBrightness_c::SetBackwardTime(u32 frames, u32 extra) {
 /* Fade in over `frames` frames: speed = 1.0 / frames. 0 means "instant". */
 int dFdBrightness_c::SetForwardTime(u32 frames, u32 extra) {
     if (frames == 0) {
-        speed = 0x1000;
+        speed = FX32_ONE;
     } else {
-        speed = FX_Div(0x1000, (frames << 12));
+        speed = FX_Div(FX32_ONE, (frames << 12));
     }
     return IsAtEnd();
 }
@@ -96,7 +96,7 @@ int dFdBrightness_c::IsAtStart()
 
 int dFdBrightness_c::IsAtEnd()
 {
-    return currInterp == 0x1000;
+    return currInterp == FX32_ONE;
 }
 
 /* True while the fade is in motion: neither snapped to 0.0 nor to 1.0. Both
@@ -112,7 +112,7 @@ int dFdBrightness_c::IsBetweenStartAndEnd()
 /* Snaps the fade to its end: 1.0 in 20.12 fixed point. */
 void dFdBrightness_c::SetToEnd()
 {
-    currInterp = 0x1000;
+    currInterp = FX32_ONE;
 }
 
 /* Snaps the fade to its start: 0.0 in 20.12 fixed point. */
@@ -178,11 +178,11 @@ void dFdWipe_c::AdvanceFade()
     AdvanceInterp();
     cur = currInterp;
     if (cur == 0 && cur == old) return;
-    if (cur == 0x1000) {
+    if (cur == FX32_ONE) {
         G2_SetBlendBrightness(0x3f, -16);
     } else {
         if (speed != 0) {
-            if (old != 0x1000)
+            if (old != FX32_ONE)
                 G2_BlendNone();
         }
         if (currInterp != 0) {
@@ -233,7 +233,7 @@ void dFdDummy_c::AdvanceFade()
 /* dFdDummy_c::SetBackwardTime -- writes speed = -0x1000, then a genuine
    virtual call through slot 5 (same inherited bodies as below). */
 int dFdDummy_c::SetBackwardTime(u32, u32) {
-    speed = -0x1000;
+    speed = -FX32_ONE;
     return IsAtStart();
 }
 
@@ -241,6 +241,6 @@ int dFdDummy_c::SetBackwardTime(u32, u32) {
    virtual call through slot 6 (dFdDummy_c overrides none of slots 5-9, so
    this lands on dFdColor_c/dFdBrightness_c's own inherited body). */
 int dFdDummy_c::SetForwardTime(u32, u32) {
-    speed = 0x1000;
+    speed = FX32_ONE;
     return IsAtEnd();
 }

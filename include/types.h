@@ -38,6 +38,16 @@ typedef signed long long fx64c;
 typedef signed short fx16;
 #endif
 
+/* NitroSDK's fixed-point constants: FX32_CONST(1.5) is 1.5 in 20.12 (0x1800), folded
+   by the compiler. A tuning value (a speed, a radius, a height) is written in its unit
+   with these, as in the SDK's own samples, instead of as the encoded word. Not for
+   case labels or enumerators: the float arithmetic makes it a constant, not an
+   integer constant expression. */
+#ifndef FX32_CONST
+#define FX32_CONST(x) ((fx32)(((x) > 0) ? ((x) * 4096.0f + 0.5f) : ((x) * 4096.0f - 0.5f)))
+#define FX16_CONST(x) ((fx16)(((x) > 0) ? ((x) * 4096.0f + 0.5f) : ((x) * 4096.0f - 0.5f)))
+#endif
+
 /* In C++ the game's Vector3 is the SDK's VecFx32 plus the constructors and
    destructor the ROM proves. The words are the SDK's own, so a Vector3 * is
    what the SDK's VecFx32 * parameters take, and a VecFx32 field no longer

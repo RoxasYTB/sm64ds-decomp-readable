@@ -257,13 +257,13 @@ void dMg3DEspModel_c::Behavior()
     if (mShowSparks == 0) return;
 
     mParticleSys =
-        Particle::System::New(mParticleSys, kPtclMg3DEspSparks, 0x48c000, 0x140000, 0x200000, 0, 0);
+        Particle::System::New(mParticleSys, kPtclMg3DEspSparks, FX32_CONST(1164), FX32_CONST(320), FX32_CONST(512), 0, 0);
 }
 
 void dMg3DEspModel_c::Hit()
 {
     if (mAnmModel.Finished() != 0 && mAnmModel.file == (BCA_File *)gEspCardOpenAnimFile.filePtr) {
-        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, 0, 0x800, 0);
+        mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, 0, FX32_CONST(0.5), 0);
         return;
     }
     if (mAnmModel.WillHitFrame(0x10) == 0 && mAnmModel.WillHitFrame(0x50) == 0)
@@ -275,7 +275,7 @@ void dMg3DEspModel_c::Hit()
 
 void dMg3DEspModel_c::StartHit()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardOpenAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
     if (mMuted == 0)
         Sound::PlayBank2_2D(NCS_SE_MGM_ESP_ROLL);
     mState = &dMg3DEspModel_c::Hit;
@@ -299,7 +299,7 @@ void dMg3DEspModel_c::Intro()
 
 void dMg3DEspModel_c::StartIntro()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, 0x800, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
     mAnimSet.SetPeriod(0xf);
     mAnimSet.SetSpeed(0x1000);
     mAnimSet.SetRepeats(3);
@@ -321,7 +321,7 @@ void dMg3DEspModel_c::Wait()
 
 void dMg3DEspModel_c::StartWait()
 {
-    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, 0, 0x800, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardWaitAnimFile.filePtr, 0, FX32_CONST(0.5), 0);
     mState = &dMg3DEspModel_c::Wait;
 }
 
@@ -347,8 +347,8 @@ int dMg3DEspModel_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gEspCardOpenWaitAnimFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gEspCardModelFile.filePtr,
                              *(BTP_File *)gEspCardTexSeqFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, 0x800, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gEspCardTexSeqFile.filePtr, 0, FX32_ONE, 0);
+    mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, 0x40000000, FX32_CONST(0.5), 0);
     mAnimSet.InitResources();
     ResetTransform();
     Reset();
@@ -1187,11 +1187,11 @@ s32 dScMg3DEsp_c::Render()
     RenderRows();
     RenderSlots();
     mCamera.mLookAt.x = 0;
-    mCamera.mLookAt.y = 0xd0000;
-    mCamera.mLookAt.z = 0x40000;
+    mCamera.mLookAt.y = FX32_CONST(208);
+    mCamera.mLookAt.z = FX32_CONST(64);
     mCamera.mPos.x = 0xffed3000;
-    mCamera.mPos.y = 0xe0000;
-    mCamera.mPos.z = 0x40000;
+    mCamera.mPos.y = FX32_CONST(224);
+    mCamera.mPos.z = FX32_CONST(64);
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
     /* dExtSimpleModel_c::data, at +8. Naming the member makes mwcc add the 8 in a separate instruction. */
@@ -1234,11 +1234,11 @@ s32 dScMg3DEsp_c::InitResources()
     Mg_SetTopScreenYOffset(0x10);
 
     mCamera.mLookAt.x = 0;
-    mCamera.mLookAt.y = 0xd0000;
-    mCamera.mLookAt.z = 0x40000;
+    mCamera.mLookAt.y = FX32_CONST(208);
+    mCamera.mLookAt.z = FX32_CONST(64);
     mCamera.mPos.x = 0xffed3000;
-    mCamera.mPos.y = 0xe0000;
-    mCamera.mPos.z = 0x40000;
+    mCamera.mPos.y = FX32_CONST(224);
+    mCamera.mPos.z = FX32_CONST(64);
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
 
@@ -1246,7 +1246,7 @@ s32 dScMg3DEsp_c::InitResources()
         return 0;
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gEspIrieModelFile.filePtr, sEsp3DTextureAnim);
-    mTextureTransformer.SetFile(sEsp3DTextureAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sEsp3DTextureAnim, 0, FX32_ONE, 0);
 
     if (mEspModel.InitResources() == 0)
         return 0;

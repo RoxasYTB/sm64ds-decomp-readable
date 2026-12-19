@@ -666,8 +666,8 @@ void dCamera_c::ShakeFromPoint(const Vector3 *point, int strength) {
     if (offset <= mShakeY)
         return;
 
-    if (offset > 0xc000)
-        offset = 0xc000;
+    if (offset > FX32_CONST(12))
+        offset = FX32_CONST(12);
 
     mShakeY = offset;
 }
@@ -1336,7 +1336,7 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
             mFocusDist = FX_MUL(mFocusDist, CAM_FAR_SCALE);
         }
         if (level == 0x2f && mFocusDist > 0xc0000) {
-            Vec3_MulScalarInPlace(&toFocus, FX_Div(0xc0000, mFocusDist << 1));
+            Vec3_MulScalarInPlace(&toFocus, FX_Div(FX32_CONST(192), mFocusDist << 1));
             Vec3_Add(&focus, pos, &toFocus);
             mLookTargetPos = focus;
             mFocusDist = 0xc0000;
@@ -1392,8 +1392,8 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
     offset.y = sLookAtOffset.y;
     Vec3_RotateYAndTranslate(&goal, target, mTargetPlayer->mAngle.y, &offset);
     dBgCh_Lin line;
-    SetVec(to, goal.x, goal.y + 0x32000, goal.z);
-    SetVec(from, target->x, target->y + 0x32000, target->z);
+    SetVec(to, goal.x, goal.y + FX32_CONST(50), goal.z);
+    SetVec(from, target->x, target->y + FX32_CONST(50), target->z);
     PrepareBgCh(line);
     line.SetObjAndLine(from, to, 0);
     if (line.DetectClsn() != 0) {
@@ -1849,7 +1849,7 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
         if (hitY < floorY)
             rotated.y = floorY;
     }
-    rotated.y = rotated.y + 0x7d000;
+    rotated.y = rotated.y + FX32_CONST(125);
     dist = Vec3_HorzDist(&this->pos, &mTargetPos);
     rem = 0x100000 - dist;
     if (rem > 0)
@@ -1949,7 +1949,7 @@ void dCamera_c::UpdateParallelTrackingCamera(CamViewObj *obj, int floorY) {
     if (idx + 1 < (int)path.NumNodes()) {
         path.GetNode(node2, idx + 1);
         Vec3_Sub(&nextStep, &node2, &node1);
-        Vec3_MulScalarInPlace(&nextStep, FX_Div(0x190000, VEC_Mag(&nextStep)));
+        Vec3_MulScalarInPlace(&nextStep, FX_Div(FX32_CONST(400), VEC_Mag(&nextStep)));
         Vec3_Add(&farPoint, &node1, &nextStep);
         Vec3_Sub(&diffFar, &farPoint, &lookAt);
         nextStep = diffFar;
@@ -1975,7 +1975,7 @@ void dCamera_c::UpdateParallelTrackingCamera(CamViewObj *obj, int floorY) {
 
         path.GetNode(prevNode, mPathNode - 1);
         Vec3_Sub(&diffPrev, &prevNode, &node0);
-        Vec3_MulScalarInPlace(&diffPrev, FX_Div(0x190000, VEC_Mag(&diffPrev)));
+        Vec3_MulScalarInPlace(&diffPrev, FX_Div(FX32_CONST(400), VEC_Mag(&diffPrev)));
         Vec3_Add(&farPrev, &node0, &diffPrev);
         Vec3_Sub(&diffFarPrev, &farPrev, &lookAt);
         diffPrev = diffFarPrev;
@@ -2104,7 +2104,7 @@ static inline int CheckMode(void) {
 
 static inline s32 CollisionCeiling(dBgCh_Lin &line, s32 floorHeight) {
     Vector3 pos = line.GetClsnPos();
-    s32 height = pos.y - 0x80000;
+    s32 height = pos.y - FX32_CONST(128);
     if (height < floorHeight)
         height = floorHeight;
     return height;
@@ -2123,14 +2123,14 @@ static inline void MoveCameraPosition(dCamera_c *cam, const Vector3 &offset) {
 static inline s32 LimitCameraCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 ceiling) {
     Vector3 pos = line.GetClsnPos();
     endpoint.y = pos.y;
-    if (ceiling > pos.y - 0x80000)
-        ceiling = pos.y - 0x80000;
+    if (ceiling > pos.y - FX32_CONST(128))
+        ceiling = pos.y - FX32_CONST(128);
     return ceiling;
 }
 
 static inline s32 LimitMidpointCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 ceiling) {
     Vector3 pos = line.GetClsnPos();
-    endpoint.y = pos.y - 0x80000;
+    endpoint.y = pos.y - FX32_CONST(128);
     if (ceiling > endpoint.y)
         ceiling = endpoint.y;
     return ceiling;
@@ -2268,7 +2268,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                 dist = VEC_Mag(&offset);
                 {
                     minY = 0x80000000;
-                    Vector3 probe(mTargetPos.x, mTargetPos.y + 0x3e8000, mTargetPos.z);
+                    Vector3 probe(mTargetPos.x, mTargetPos.y + FX32_CONST(1000), mTargetPos.z);
                     Vector3 wallFrom;
                     Vector3 wallNormal;
                     ceil = 0x7fffffff;
@@ -2444,7 +2444,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                         }
                         s32 y = mTargetPos.y;
                         dBgCh_Gnd ground;
-                        ground.mProbeHeight = 0x5dc000;
+                        ground.mProbeHeight = FX32_CONST(1500);
                         PrepareBgCh(ground);
                         ground.SetObjAndPos(probe, 0);
                         if (mode > sCameraModes)
@@ -3007,7 +3007,7 @@ int dCamera_c::KeepPosOutOfWalls() {
         Vec3_Sub(&dir1, &pos, &v0);
         len = VEC_Mag(&dir1);
         if (len != 0) {
-            Vec3_MulScalarInPlace(&dir1, FX_Div(0x100000, len));
+            Vec3_MulScalarInPlace(&dir1, FX_Div(FX32_CONST(256), len));
             Vec3_Add(&end1, &pos, &dir1);
             dBgCh_Lin rc1;
             PrepareBgCh(rc1);
@@ -3056,7 +3056,7 @@ int dCamera_c::KeepPosOutOfWalls() {
         mFlags &= ~CAM_FLAG_WALL_REVERSE;
         return 0;
     }
-    Vec3_MulScalarInPlace(&dir2, FX_Div(0x60000, len));
+    Vec3_MulScalarInPlace(&dir2, FX_Div(FX32_CONST(96), len));
     Vec3_Add(&end2, &pos, &dir2);
     dBgCh_Lin rc2;
     PrepareBgCh(rc2);
@@ -3309,7 +3309,7 @@ int dCamera_c::ClampLookAtAboveScriptPlayer(u8 *data, int first) {
     daPly_c *a;
     int diff, val, target;
     if (first == gKuppaScriptFrame)
-        this->savedLookAt.y = 0x190000;
+        this->savedLookAt.y = FX32_CONST(400);
     a = (daPly_c *)KuppaScript::FindScriptPlayer(0);
     diff = a->mPos.y - a->mGroundY;
     val = FX_MUL(diff, 0x1199);
@@ -3335,7 +3335,7 @@ int dCamera_c::SetLookAtBehindScriptPlayer() {
     val = FX_MUL(absdiff, -0x199);
     v.z = val;
     if (val > -0x64000)
-        v.z = -0x64000;
+        v.z = -FX32_CONST(100);
     if (diff > -0x300000)
         Vec3_RotateYAndTranslate(&this->lookAt, &a->mPos, a->mAngle.y, &v);
     return 1;
@@ -3661,7 +3661,7 @@ int CutsceneGrandStarStart(dCamera_c *cam) {
 
     Vec3_RotateYAndTranslate(&cam->savedLookAt, &cam->mTargetPlayer->mPos, angle, &offset);
 
-    cam->savedLookAt.y = 0x1c9000;
+    cam->savedLookAt.y = FX32_CONST(457);
     return 1;
 }
 
@@ -3683,7 +3683,7 @@ int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
 int CutsceneGrandStarFocusMario(dCamera_c *cam) {
     Vector3 *base = &cam->mTargetPlayer->mPos;
     Vector3 src;
-    SetVec(src, base->x, 0x197000 + ((base->y - 0x133000) >> 1), base->z);
+    SetVec(src, base->x, 0x197000 + ((base->y - FX32_CONST(307)) >> 1), base->z);
     ApproachVec3fAsymptotic(&cam->lookAt, &src, 0x800, 0xccc, 0x800);
     return 1;
 }
@@ -3703,7 +3703,7 @@ int CutsceneGrandStarMarioJump(dCamera_c *cam) {
    by the DS camera's yaw + 0x8000). */
 int CutsceneGrandStarAccelCvar2(dCamera_c *cam) {
     ApproachLinear(cam->savedLookAt.z, -0x28000, 0x2000);
-    cam->savedLookAt.x = -0x5000;
+    cam->savedLookAt.x = -FX32_CONST(5);
     return 1;
 }
 

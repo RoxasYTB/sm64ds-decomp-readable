@@ -446,12 +446,12 @@ void dMgMCarloCardObj_c::DealIn(int slot) {
 
     if (mSlot >= 0x14) {
         mPos.x = (0x70 - ((sMCarloDeckSize >> 2) << 1)) << 12;
-        mPos.y = -0x30000;
+        mPos.y = -FX32_CONST(48);
         sMCarloCardsTail = this;
         mState = CARD_ENTERING;
     } else if (mState == CARD_WAITING) {
         mPos.x = (0x70 - ((sMCarloDeckSize >> 2) << 1)) << 12;
-        mPos.y = -0x30000;
+        mPos.y = -FX32_CONST(48);
         mState = CARD_MOVING;
         sMCarloCardsMoving++;
     } else {

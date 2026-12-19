@@ -138,10 +138,10 @@ LevelRec sCastle1fLevelInfo = {(struct CLPS_Block *)&sCastle1fClps,
                                 0x0000000f};
 
 CLPS_Block sObjC1TrapClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x04000fc1, 0x000000ff}, {0x00000fc1, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 0, CLPS_CAMERA_ONLY), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 SimpleEntry sCastle1fArea0SimpleObjects[4] = {{0xfe25, (s16)0xfa88, 0x0177, (s16)0xfed4},
@@ -247,17 +247,17 @@ DoorEntry sCastle1fDoors[15] = {
     {(s16)0xfcae, 0x01f4, (s16)0xfbe6, (s16)0x8000, 0x0000, 0x0007}};
 
 CLPS_Block192 sCastle1fClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0015,
-    {{0x04000fc0, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0x00040fc0, 0x000000ff},
-     {0x00040000, 0x000000ff}, {0x00040fc1, 0x000000ff}, {0x00040fc4, 0x000000ff},
-     {0x00042fc1, 0x000000ff}, {0x01042fc1, 0x000000ff}, {0x01040fc4, 0x000000ff},
-     {0x01040fc5, 0x000000ff}, {0x01043fc5, 0x000000ff}, {0x00042fc4, 0x000000ff},
-     {0x01040005, 0x000000ff}, {0x006c0004, 0x000000ff}, {0x00040001, 0x000000ff},
-     {0x00040004, 0x000000ff}, {0x00042001, 0x000000ff}, {0x00043004, 0x000000ff},
-     {0x01043005, 0x000000ff}, {0x00040284, 0x000000ff}, {0x00040281, 0x000000ff},
-     {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_ONLY), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 1, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 1, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(13, 0, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 1, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 5, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 10, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 1, 10, 8, 0), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 ExitEntry sCastle1fExits[15] = {

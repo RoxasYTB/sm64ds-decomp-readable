@@ -410,7 +410,7 @@ s32 dScStarSel_c::Render() {
     }
 
     if (SublevelToLevel(gNextSublevel) <= 0xe) {
-        G3i_PerspectiveW_(FX_SinIdx(0xb), FX_CosIdx(0xb), 0x1555, 0x1000, 0x1388000, 0x1000, 1, 0);
+        G3i_PerspectiveW_(FX_SinIdx(0xb), FX_CosIdx(0xb), 0x1555, FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, 0);
         G3i_LookAt_(&sStarSelectCameraPos, &sStarSelectCameraUp, &sStarSelectCameraTarget, true,
                     (MtxFx43 *)&mtx);
         CopyToViewMat(&mtx);

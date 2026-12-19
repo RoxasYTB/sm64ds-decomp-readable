@@ -282,7 +282,7 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
                     hurtFrom.y = from->y;
                     hurtFrom.z = from->z;
                 }
-                ((daPly_c *)player)->Hurt(hurtFrom, 3, 0xc000, 1, 0, 1);
+                ((daPly_c *)player)->Hurt(hurtFrom, 3, FX32_CONST(12), 1, 0, 1);
                 return 1;
             }
         }
@@ -300,7 +300,7 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
                     hurtFrom2.y = from->y;
                     hurtFrom2.z = from->z;
                 }
-                if (((daPly_c *)player)->Hurt(hurtFrom2, 1, 0xc000, 1, 0, 1) != 0)
+                if (((daPly_c *)player)->Hurt(hurtFrom2, 1, FX32_CONST(12), 1, 0, 1) != 0)
                     Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, owner->mCamSpacePos);
                 return 1;
             }
@@ -412,7 +412,7 @@ int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, f
 
     probe.x = 0;
     probe.y = 0;
-    probe.z = 0xc8000;
+    probe.z = FX32_CONST(200);
     rayEnd.x = 0;
     rayEnd.y = 0;
     rayEnd.z = 0;
@@ -459,7 +459,7 @@ void dBgActor_c::Kill()
     Vector3 pos;
     Vector3 dustPos;
     fx32 x = mPos.x;
-    fx32 y = mPos.y + 0x64000;
+    fx32 y = mPos.y + FX32_CONST(100);
     fx32 z = mPos.z;
     pos.x = x;
     pos.y = y;
@@ -481,12 +481,12 @@ void dBgActor_c::KillByMegaChar(daPly_c &player) {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    Earthquake(v, 0x5dc000);
+    Earthquake(v, FX32_CONST(1500));
     mMegaKnockback = 1;
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mHorzSpeed = 0x14000;
-    mSpeed.y = 0x1e000;
+    mSpeed.y = FX32_CONST(30);
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
     mMegaKnockbackTimer = 30;
     if (mMeshCollider.IsEnabled())

@@ -927,7 +927,7 @@ void dScStage_c::LC_Update() {
         if (gNumCoins[0] != 0)
             return;
         if (gNewStarCollected != 0) {
-            Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
+            Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 1;
         }
         sMenuWaitTimer = 30;
@@ -942,7 +942,7 @@ void dScStage_c::LC_Update() {
             }
             if (gNumCoins[0] == sLevelClearCoinCount) {
                 if (gNewStarCollected != 0) {
-                    Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
+                    Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
                     sStopMusicDuringFade = 1;
                 }
                 sMenuWaitTimer = 30;
@@ -960,7 +960,7 @@ void dScStage_c::LC_Update() {
                 if (level >= COURSE_PEACH_SLIDER)
                     return;
                 Sound_PlayBank2_2D(NCS_SE_SYS_HIGH_SCORE);
-                Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
+                Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
                 sStopMusicDuringFade = 1;
                 return;
             }
@@ -968,7 +968,7 @@ void dScStage_c::LC_Update() {
             return;
         }
         if (sLevelClearCoinCount == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
-            Sound::PlaySub(0x23, 0x14, 0x7f, 0x15666, 0);
+            Sound::PlaySub(0x23, 0x14, 0x7f, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 1;
         }
         sMenuWaitTimer = 60;
@@ -1083,7 +1083,7 @@ void dScStage_c::LC_Update() {
         return;
     case 6:
         if (sStopMusicDuringFade != 0) {
-            Sound::PlaySub(0x23, 0x7f, 0, 0x15666, 0);
+            Sound::PlaySub(0x23, 0x7f, 0, FX32_CONST(21.4), 0);
             sStopMusicDuringFade = 0;
         }
         gMainScreenLayers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
@@ -3973,7 +3973,7 @@ void dScStage_c::LoadTextureTransformers() {
         if (entry->bta) {
             dExtAnmTexSRT_c::Prepare(*modelFile, *entry->bta);
             area->mTransformer = new dExtAnmTexSRT_c;
-            area->mTransformer->SetFile(*entry->bta, 0, 0x1000, 0);
+            area->mTransformer->SetFile(*entry->bta, 0, FX32_ONE, 0);
         }
         entry++;
         area++;
@@ -4491,13 +4491,13 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     u8 *p;
 
     this->mEnabled = 1;
-    dist = 0x28000 - (nearv << 4);
+    dist = FX32_CONST(40) - (nearv << 4);
     this->mColor = color;
     this->mShift = 6;
     this->mOffset = 0;
     if (dist >= 0x80000)
         dist = 0x7ffff;
-    step = (0x100000 - (farv << 4) - dist) >> 5;
+    step = (FX32_CONST(256) - (farv << 4) - dist) >> 5;
     p = this->mDensity;
     for (i = 0; i < 32; i++) {
         if (dist <= 0) {

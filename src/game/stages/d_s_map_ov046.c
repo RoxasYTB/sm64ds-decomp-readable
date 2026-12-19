@@ -99,10 +99,10 @@ const BTAMaterialRecord sKoopa2BossArea0TexAnimMaterials[1] = {{0xffff,
                                                    {0x00c8, 0x0001}}};
 
 CLPS_Block sKoopa2BossClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0003,
-    {{0x000b8fc0, 0x000000ff}, {0x01038fc0, 0x000000ff}, {0x0103bfc4, 0x000000ff}},
+    {{CLPS_W0(1, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
 ObjSubTable sKoopa2BossObjSubTables[4] = {
@@ -113,10 +113,10 @@ ObjSubTable sKoopa2BossObjSubTables[4] = {
 };
 
 CLPS_Block sKpa2BgClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sKoopa2BossEntrances[4] = {

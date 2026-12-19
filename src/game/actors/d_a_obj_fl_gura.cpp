@@ -56,10 +56,10 @@ ModelFile gFlGuraModelFile(ASSET_FL_GURA_BMD);    /* model */
 ClsnFile gFlGuraCollisionFile(ASSET_FL_GURA_KCL); /* collision */
 
 CLPS_Block sFlGuraClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00002fc0, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 2, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 extern const ResourceDescriptor sFlGuraResources = {&gFlGuraModelFile, &gFlGuraCollisionFile,

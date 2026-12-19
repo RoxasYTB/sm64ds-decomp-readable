@@ -29,12 +29,12 @@ void Title_GetZoomTarget(Vector3 *out, Vector3 *distance) {
     case 0:
         offset.y = FX_MUL((-head->r.m[1][1]), 0x8543);
         weight = 0xbb8;
-        distance->x = distance->x - 0x5000;
+        distance->x = distance->x - FX32_CONST(5);
         break;
     case 1:
         offset.y = FX_MUL(head->r.m[0][1], 0x987b);
         weight = 0x960;
-        distance->x = distance->x - 0xa000;
+        distance->x = distance->x - FX32_CONST(10);
         break;
     }
     VEC_Add(base, &offset, &below);

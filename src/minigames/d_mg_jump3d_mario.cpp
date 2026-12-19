@@ -659,7 +659,7 @@ void dMgJump3DMario_c::EnterMove()
 
 void dMgJump3DMario_c::StateFallOut()
 {
-    if (mPos.y >= -0x120000)
+    if (mPos.y >= -FX32_CONST(288))
         return;
     mVel.y = 0;
     HideAndIdle();
@@ -673,7 +673,7 @@ void dMgJump3DMario_c::StartFallOut()
         HideAndIdle();
     } else {
         mVel.x = 0;
-        mVel.y = 0x2000;
+        mVel.y = FX32_CONST(2);
         Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
         mAnmModel.SetAnim(sJump3DAnimStruggle, 0, kAnimSpeed, 0);
         mAnmModel.dExtFrameCtrl_c::currFrame = 0;
@@ -688,7 +688,7 @@ void dMgJump3DMario_c::StateRiseOut()
             mAnmModel.dExtFrameCtrl_c::WillHitFrame(0x18))
             D3D_PlaySeAtX(0x1b5, mPos.x);
     }
-    if (mPos.y <= 0x180000)
+    if (mPos.y <= FX32_CONST(384))
         return;
     mVel.y = 0;
     sJump3DRisenOutCount++;
@@ -820,9 +820,9 @@ void dMgJump3DMario_c::StateRespawn()
 
     mTimer -= 1;
     if (mTimer == 0) {
-        mPos.y = 0x100000;
+        mPos.y = FX32_CONST(256);
         rnd = RAND_FX();
-        mPos.x = (rnd - 0x800) * 0xc0;
+        mPos.x = (rnd - FX32_CONST(0.5)) * 0xc0;
         mVel.y = 0;
         speed = sJump3DMoveSpeed;
         rnd = RAND_FX();
@@ -831,7 +831,7 @@ void dMgJump3DMario_c::StateRespawn()
         EnterMove();
         return;
     }
-    mPos.y = 0x100000;
+    mPos.y = FX32_CONST(256);
     mVel.y = 0;
 }
 
@@ -839,7 +839,7 @@ void dMgJump3DMario_c::StateRespawn()
 void dMgJump3DMario_c::EnterRespawn()
 {
     mTimer = 60;
-    mPos.y = 0x100000;
+    mPos.y = FX32_CONST(256);
     mVel.y = 0;
     mAnmModel.SetAnim(sJump3DAnimWallJump, 0x40000000, kAnimSpeed, 0);
     mState = &dMgJump3DMario_c::StateRespawn;

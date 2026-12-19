@@ -159,52 +159,52 @@ LevelRec sDesertPyLevelInfo = {(struct CLPS_Block *)&sDesertPyClps,
                                 0x0000000f};
 
 CLPS_Block sIwanteClps4 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sDpLiftClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sObjDpBrockClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sDkkClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sIwanteClps3 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sIwanteClps2 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sDgrClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 ObjSubTable sDesertPyArea0ObjSubTables[4] = {
@@ -219,17 +219,17 @@ StandardEntry sDesertPyArea1Objects[2] = {
     {0x0108, 0x0214, (s16)0xfbce, (s16)0xf14e, 0x0000, 0x0000, 0x0000, 0xffff}};
 
 CLPS_Block sIwanteClps1 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sIwanteClps0 = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 SimpleEntry sDesertPyArea0Star6SimpleObjects[6] = {
@@ -392,40 +392,40 @@ StandardEntry sDesertPyArea0Objects[43] = {
     {0x001c, 0x023a, 0x0000, 0x0ae6, 0x0000, 0x0000, 0x0000, 0xffff}};
 
 CLPS_Block800 sDesertPyClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0061,
-    {{0x00240fc4, 0x000000ff}, {0x00040fc4, 0x000000ff}, {0x00050fc4, 0x000000ff},
-     {0x01050fc4, 0x000000ff}, {0x00059fc4, 0x000000ff}, {0x01059fc4, 0x000000ff},
-     {0x00050104, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0x00013fc0, 0x000000ff},
-     {0x00010fc4, 0x000000ff}, {0x00030fc4, 0x000000ff}, {0x01013004, 0x000000ff},
-     {0x00010fc0, 0x000000ff}, {0x004c0008, 0x00000009}, {0x004c0008, 0x0000000e},
-     {0x004c0008, 0x0000000c}, {0x004c0008, 0x0000000d}, {0x004c0008, 0x0000000b},
-     {0x004c0008, 0x0000000a}, {0x004c0008, 0x00000003}, {0x004c0008, 0x00000004},
-     {0x004c0008, 0x00000006}, {0x004c0008, 0x00000005}, {0x004c0008, 0x00000007},
-     {0x004c0008, 0x00000008}, {0x004c0008, 0x0000000f}, {0x004c0008, 0x00000014},
-     {0x004c0008, 0x00000012}, {0x004c0008, 0x00000013}, {0x004c0008, 0x00000011},
-     {0x004c0008, 0x00000010}, {0x00440008, 0x000000ff}, {0x00440008, 0x00000009},
-     {0x00440008, 0x0000000e}, {0x00440008, 0x0000000c}, {0x00440008, 0x0000000d},
-     {0x00440008, 0x0000000b}, {0x00440008, 0x0000000a}, {0x00440008, 0x00000003},
-     {0x00440008, 0x00000004}, {0x00440008, 0x00000006}, {0x00440008, 0x00000005},
-     {0x00440008, 0x00000007}, {0x00440008, 0x00000008}, {0x00440008, 0x0000000f},
-     {0x00440008, 0x00000014}, {0x00440008, 0x00000012}, {0x00440008, 0x00000013},
-     {0x00440008, 0x00000011}, {0x00440008, 0x00000010}, {0x003c0008, 0x00000002},
-     {0x003c0008, 0x00000001}, {0x003c0008, 0x00000000}, {0x003c0008, 0x00000009},
-     {0x003c0008, 0x0000000e}, {0x003c0008, 0x0000000c}, {0x003c0008, 0x0000000d},
-     {0x003c0008, 0x0000000b}, {0x003c0008, 0x0000000a}, {0x003c0008, 0x00000003},
-     {0x003c0008, 0x00000004}, {0x003c0008, 0x00000006}, {0x003c0008, 0x00000005},
-     {0x003c0008, 0x00000007}, {0x003c0008, 0x00000008}, {0x003c0008, 0x0000000f},
-     {0x003c0008, 0x00000014}, {0x003c0008, 0x00000012}, {0x003c0008, 0x00000013},
-     {0x003c0008, 0x00000011}, {0x003c0008, 0x00000010}, {0x00340008, 0x00000009},
-     {0x00340008, 0x0000000e}, {0x00340008, 0x0000000c}, {0x00340008, 0x0000000d},
-     {0x00340008, 0x0000000b}, {0x00340008, 0x0000000a}, {0x00340008, 0x00000003},
-     {0x00340008, 0x00000004}, {0x00340008, 0x00000006}, {0x00340008, 0x00000005},
-     {0x00340008, 0x00000007}, {0x00340008, 0x00000008}, {0x00340008, 0x0000000f},
-     {0x00340008, 0x00000014}, {0x00340008, 0x00000012}, {0x00340008, 0x00000013},
-     {0x00340008, 0x00000011}, {0x00340008, 0x00000010}, {0x00040004, 0x000000ff},
-     {0x00042004, 0x000000ff}, {0x00045004, 0x000000ff}, {0x01045000, 0x000000ff},
-     {0x01043000, 0x000000ff}, {0x01043004, 0x000000ff}, {0x01040004, 0x000000ff},
-     {0x011c3000, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(4, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 11, 0), CLPS_NO_PATH}, {CLPS_W0(0, 1, 4, CLPS_NO_VIEW, 11, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, 4, 10, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 0, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, 0, 2, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 2, 0), CLPS_NO_PATH}, {CLPS_W0(9, 0, 8, 0, 8, 0), 9}, {CLPS_W0(9, 0, 8, 0, 8, 0), 14},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 12}, {CLPS_W0(9, 0, 8, 0, 8, 0), 13}, {CLPS_W0(9, 0, 8, 0, 8, 0), 11},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 10}, {CLPS_W0(9, 0, 8, 0, 8, 0), 3}, {CLPS_W0(9, 0, 8, 0, 8, 0), 4},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 6}, {CLPS_W0(9, 0, 8, 0, 8, 0), 5}, {CLPS_W0(9, 0, 8, 0, 8, 0), 7},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 8}, {CLPS_W0(9, 0, 8, 0, 8, 0), 15}, {CLPS_W0(9, 0, 8, 0, 8, 0), 20},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 18}, {CLPS_W0(9, 0, 8, 0, 8, 0), 19}, {CLPS_W0(9, 0, 8, 0, 8, 0), 17},
+     {CLPS_W0(9, 0, 8, 0, 8, 0), 16}, {CLPS_W0(8, 0, 8, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(8, 0, 8, 0, 8, 0), 9},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 14}, {CLPS_W0(8, 0, 8, 0, 8, 0), 12}, {CLPS_W0(8, 0, 8, 0, 8, 0), 13},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 11}, {CLPS_W0(8, 0, 8, 0, 8, 0), 10}, {CLPS_W0(8, 0, 8, 0, 8, 0), 3},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 4}, {CLPS_W0(8, 0, 8, 0, 8, 0), 6}, {CLPS_W0(8, 0, 8, 0, 8, 0), 5},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 7}, {CLPS_W0(8, 0, 8, 0, 8, 0), 8}, {CLPS_W0(8, 0, 8, 0, 8, 0), 15},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 20}, {CLPS_W0(8, 0, 8, 0, 8, 0), 18}, {CLPS_W0(8, 0, 8, 0, 8, 0), 19},
+     {CLPS_W0(8, 0, 8, 0, 8, 0), 17}, {CLPS_W0(8, 0, 8, 0, 8, 0), 16}, {CLPS_W0(7, 0, 8, 0, 8, 0), 2},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 1}, {CLPS_W0(7, 0, 8, 0, 8, 0), 0}, {CLPS_W0(7, 0, 8, 0, 8, 0), 9},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 14}, {CLPS_W0(7, 0, 8, 0, 8, 0), 12}, {CLPS_W0(7, 0, 8, 0, 8, 0), 13},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 11}, {CLPS_W0(7, 0, 8, 0, 8, 0), 10}, {CLPS_W0(7, 0, 8, 0, 8, 0), 3},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 4}, {CLPS_W0(7, 0, 8, 0, 8, 0), 6}, {CLPS_W0(7, 0, 8, 0, 8, 0), 5},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 7}, {CLPS_W0(7, 0, 8, 0, 8, 0), 8}, {CLPS_W0(7, 0, 8, 0, 8, 0), 15},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 20}, {CLPS_W0(7, 0, 8, 0, 8, 0), 18}, {CLPS_W0(7, 0, 8, 0, 8, 0), 19},
+     {CLPS_W0(7, 0, 8, 0, 8, 0), 17}, {CLPS_W0(7, 0, 8, 0, 8, 0), 16}, {CLPS_W0(6, 0, 8, 0, 8, 0), 9},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 14}, {CLPS_W0(6, 0, 8, 0, 8, 0), 12}, {CLPS_W0(6, 0, 8, 0, 8, 0), 13},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 11}, {CLPS_W0(6, 0, 8, 0, 8, 0), 10}, {CLPS_W0(6, 0, 8, 0, 8, 0), 3},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 4}, {CLPS_W0(6, 0, 8, 0, 8, 0), 6}, {CLPS_W0(6, 0, 8, 0, 8, 0), 5},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 7}, {CLPS_W0(6, 0, 8, 0, 8, 0), 8}, {CLPS_W0(6, 0, 8, 0, 8, 0), 15},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 20}, {CLPS_W0(6, 0, 8, 0, 8, 0), 18}, {CLPS_W0(6, 0, 8, 0, 8, 0), 19},
+     {CLPS_W0(6, 0, 8, 0, 8, 0), 17}, {CLPS_W0(6, 0, 8, 0, 8, 0), 16}, {CLPS_W0(0, 0, 4, 0, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 5, 4, 0, 8, 0), CLPS_NO_PATH}, {CLPS_W0(0, 5, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 3, 4, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(3, 3, 0, 0, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };

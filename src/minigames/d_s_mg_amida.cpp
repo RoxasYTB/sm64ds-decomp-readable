@@ -1648,7 +1648,7 @@ void dScMgAmida_c::SetupRound() {
             int lane = 0;
             for (; lane < 4; lane++) {
                 mLanePos[lane].x = (lane * 0x40 + 0x20) << 12;
-                mLanePos[lane].y = 0xb0000;
+                mLanePos[lane].y = FX32_CONST(176);
                 mLaneVel[lane].x = 0;
                 mLaneVel[lane].y = 0;
             }
@@ -1963,7 +1963,7 @@ s32 dScMgAmida_c::Behavior() {
                             mPieces[slot].vel.x = FX_MUL(cosB, FX_MUL(0x1000, (int)cosA));
                             mPieces[slot].vel.y = FX_MUL(cosB, FX_MUL(0x1000, sinA));
                         }
-                        mPieces[slot].vel.y -= 0x400;
+                        mPieces[slot].vel.y -= FX32_CONST(0.25);
                         mPieces[slot].active = 1;
                         mPieces[slot].timer = 0;
                         break;
