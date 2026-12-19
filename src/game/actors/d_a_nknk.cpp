@@ -664,7 +664,7 @@ void daNknk_c::UpdateWalkNoShell() {
         ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
 
-    if (dist < FX32_CONST(200.0) && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
+    if (dist < FX32_CONST(200.0) && GetSubtraction(mTargetAngle, mPrevAngle.y) < DEG(16.875)) {
         mPrevAngle.y = mTargetAngle;
         mState = NOSHELL_STATE_DIVE;
         mHorzSpeed = FX32_CONST(24);
@@ -756,7 +756,7 @@ void daNknk_c::TryStartRun() {
     if (d >= FX32_CONST(300))
         return;
     int s = GetSubtraction(mAimAngle, mPrevAngle.y);
-    if (s >= 0x3000)
+    if (s >= FX32_CONST(3))
         return;
     if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
         mState = SHELL_STATE_WAIT;
@@ -876,8 +876,8 @@ void daNknk_c::HandleCollision() {
                     s32 pw;
                     hurtFrom = mPos;
                     pw = mHorzSpeed;
-                    if (pw < 0xf000)
-                        pw = 0xf000;
+                    if (pw < FX32_CONST(15))
+                        pw = FX32_CONST(15);
                     player->Hurt(hurtFrom, 0, pw, 1, 0, 1);
                     BounceOffHurtPlayer();
                     if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
