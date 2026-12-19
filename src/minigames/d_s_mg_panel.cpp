@@ -38,6 +38,15 @@ enum dScMgPanel_c_AssetId {
     ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN = 0x01e6
 };
 
+#define PANEL_ANSWER_BUTTON_X      0xe8 /* the on-screen reset button's centre, and its half size */
+#define PANEL_ANSWER_BUTTON_Y      0x10
+#define PANEL_ANSWER_BUTTON_HALF_W 15
+#define PANEL_ANSWER_BUTTON_HALF_H 12
+#define PANEL_CELL_HIT_HALF        0x10 /* a touch this close to a cell's centre flips it */
+#define PANEL_FLIP_DELAY_FRAMES    8
+#define PANEL_RESULT_LONG_FRAMES   80
+#define PANEL_RESULT_SHORT_FRAMES  64
+
 #pragma defer_codegen off /* .text in source order */
 
 #include "types.h"
@@ -173,7 +182,7 @@ dScMgPanel_c::~dScMgPanel_c() {}
 void dScMgPanel_c::Particle_DrawAll() {
     extern OamAttr *sPanelParticleSprites[];
     int i;
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
         if (mParticles[i].visible != 0) {
             Mg_RenderSpriteBoth(sPanelParticleSprites[mParticles[i].kind], mParticles[i].x >> 12,
                                 mParticles[i].y >> 12, -1, -1);
@@ -584,7 +593,7 @@ void dScMgPanel_c::StartSolveCheck() {
         mSolved = 0;
         CountMatches();
         mState = SCENE_RESULT;
-        mResultTimer = 80;
+        mResultTimer = PANEL_RESULT_LONG_FRAMES;
     }
 }
 
@@ -606,7 +615,7 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
     }
 
     if (mReplayStep >= mFlipCount) {
-        mResultTimer = 80;
+        mResultTimer = PANEL_RESULT_LONG_FRAMES;
         mState = SCENE_RESULT;
         mSolved = 0;
         return;
@@ -636,7 +645,7 @@ void dScMgPanel_c::Answer_StateFlipSolution() {
 
             mKind[cell] = PANEL_KIND_FLIP;
             mFace[cell] ^= 1;
-            mFlipDelay[cell] = 8;
+            mFlipDelay[cell] = PANEL_FLIP_DELAY_FRAMES;
         }
     }
 
@@ -768,18 +777,18 @@ void dScMgPanel_c::Answer_StateWaitButton() {
     if (b == 0) {
         return;
     }
-    dx = gTouchInfo[idx].x - 0xe8;
-    dy = gTouchInfo[idx].y - 0x10;
-    if (dx < -15) {
+    dx = gTouchInfo[idx].x - PANEL_ANSWER_BUTTON_X;
+    dy = gTouchInfo[idx].y - PANEL_ANSWER_BUTTON_Y;
+    if (dx < -PANEL_ANSWER_BUTTON_HALF_W) {
         return;
     }
-    if (dx > 15) {
+    if (dx > PANEL_ANSWER_BUTTON_HALF_W) {
         return;
     }
-    if (dy < -12) {
+    if (dy < -PANEL_ANSWER_BUTTON_HALF_H) {
         return;
     }
-    if (dy > 12) {
+    if (dy > PANEL_ANSWER_BUTTON_HALF_H) {
         return;
     }
     mInputState = ANSWER_RESET_BOARD;
@@ -860,7 +869,7 @@ void dScMgPanel_c::UpdateMoves() {
                 int cell = mWidth * (row + y) + (col + x);
                 mKind[cell] = PANEL_KIND_FLIP;
                 mFace[cell] ^= 1;
-                mFlipDelay[cell] = 8;
+                mFlipDelay[cell] = PANEL_FLIP_DELAY_FRAMES;
                 mFastFlip[cell] = 1;
             }
         }
@@ -941,7 +950,7 @@ void dScMgPanel_c::CountFlipping() {
 
     mState = SCENE_RESULT;
     mSolved = 1;
-    mResultTimer = 64;
+    mResultTimer = PANEL_RESULT_SHORT_FRAMES;
 }
 
 void dScMgPanel_c::CheckSolved() {
@@ -998,7 +1007,8 @@ void dScMgPanel_c::UpdateTouch() {
     do {
         int dx = touchX - (mX[i] >> 12);
         int dy = touchY - (mY[i] >> 12);
-        if (dx >= -0x10 && dx <= 0x10 && dy >= -0x10 && dy <= 0x10) {
+        if (dx >= -PANEL_CELL_HIT_HALF && dx <= PANEL_CELL_HIT_HALF && dy >= -PANEL_CELL_HIT_HALF &&
+            dy <= PANEL_CELL_HIT_HALF) {
             int flipWidth = PANEL_FLIP_LARGE;
             int flipHeight = PANEL_FLIP_LARGE;
             int gridWidth, col, row;
@@ -1027,7 +1037,7 @@ void dScMgPanel_c::UpdateTouch() {
                         int index = mWidth * (row + y) + (col + x);
                         mKind[index] = PANEL_KIND_FLIP;
                         mFace[index] ^= 1;
-                        mFlipDelay[index] = 8;
+                        mFlipDelay[index] = PANEL_FLIP_DELAY_FRAMES;
                     }
                 }
             }
