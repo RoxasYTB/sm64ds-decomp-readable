@@ -72,6 +72,18 @@ enum daSanbo_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define SANBO_SHADOW_ALPHA 15
+#define SANBO_COIN_KIND_BLUE 2 /* GivePlayerCoins' last argument: the blue coin (actor 0x122) */
+#define SANBO_COIN_SPAWN_BEHAVIOR 2 /* param1 of the blue coin it drops: coin behavior 2 */
+#define SANBO_SEGMENT_PHASE 0x13000 /* a segment's mSegAngY is the next one's plus this */
+#define SANBO_SEGMENT_RADIUS 0xe000 /* radius of the sway circle of a stacked segment, 20.12: 14 units */
+#define SANBO_SPROUT_DELAY_FRAMES 90 /* head's mTimer unless mInstantSprout: frames before the next segment sprouts */
+#define SANBO_GROW_STEP 0x12c /* ApproachLinear step of the growing segment's scale, ~0.07 per frame */
+#define SANBO_SWAY_STEP 0x500 /* mSegAngY advance per frame */
+#define SANBO_SPROUT_BELOW_INDEX 4 /* a segment sprouts the next one only while its index is below this */
+#define SANBO_LAST_INSTANT_INDEX 3 /* from this index on, the head's mInstantSprout is cleared */
+#define SANBO_PARTICLE_SCALE_FULL 0x7fff /* particle callbackScale: full size (Q15) */
+#define SANBO_WANDER_RANDOM_MASK 0x7fff /* random yaw change: this mask minus DEG(90), so +-90 degrees */
+#define SANBO_TURN_RATE 0x320 /* ApproachLinear step of the yaw toward its target */
 
 
 /* mState values, named after the function that enters each one. */
@@ -120,7 +132,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 /* Only the head pays out a coin. Every piece then destroys itself. */
 void daSanbo_c::OnTurnIntoEgg(daPly_c &player) {
     if (IsActorID(this, SANBO_HEAD))
-        GivePlayerCoins(player, 1, 2);
+        GivePlayerCoins(player, 1, SANBO_COIN_KIND_BLUE);
     MarkForDestruction();
 }
 
@@ -183,7 +195,7 @@ int daSanbo_c::InitResources()
 int daSanbo_c::Behavior()
 {
     int s = mState;
-    if (s != 2 && s != 5) {
+    if (s != STATE_KNOCKBACK && s != STATE_MEGA_KILL) {
         if (IsTooFarAwayFromPlayer(FX32_CONST(1500)))
             return 1;
     }
@@ -283,10 +295,10 @@ int daSanbo_c::UpdateStackedBody() {
         }
 
         mAngle.y = mNextSegment->mAngle.y;
-        mSegAngY = mNextSegment->mSegAngY + 0x13000;
-        mOffset.x = FX_MUL(FX_SinIdx((u16)mSegAngY >> 4), 0xe000);
+        mSegAngY = mNextSegment->mSegAngY + SANBO_SEGMENT_PHASE;
+        mOffset.x = FX_MUL(FX_SinIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
         mOffset.y = 0;
-        mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), 0xe000);
+        mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
     }
     HandleAttacks();
     mdCcAc_c.Clear();
@@ -302,7 +314,7 @@ int daSanbo_c::EnterLeader() {
     if (timer != 0)
         timer = 0;
     else
-        timer = 90;
+        timer = SANBO_SPROUT_DELAY_FRAMES;
     mTimer = timer;
     timer = mTimer;
     if (timer == 0) {
@@ -319,23 +331,23 @@ int daSanbo_c::UpdateLeader() {
     int scale = mScale.x;
     int copied;
 
-    ApproachLinear(scale, FX32_ONE, 0x12c);
+    ApproachLinear(scale, FX32_ONE, SANBO_GROW_STEP);
     copied = scale;
     mScale.x = copied;
     mScale.y = copied;
     mScale.z = copied;
-    mSegAngY = (mSegAngY + 0x500);
+    mSegAngY = (mSegAngY + SANBO_SWAY_STEP);
     mOffset.x = 0;
     mOffset.y = 0;
     mOffset.z = 0;
     UpdateWanderYaw();
-    if (GetSegmentIndex() < 4) {
+    if (GetSegmentIndex() < SANBO_SPROUT_BELOW_INDEX) {
         if (DecIfAbove0_Byte(&mTimer) == 0) {
             dActor_c *spawned = dActor_c::Spawn(SANBO_BODY, uniqueID, mPos, &mAngle, mAreaId, -1);
             if (spawned != 0) {
                 mNextSegment = (daSanbo_c *)spawned;
                 ChangeState(STATE_STACKED_GROWING);
-                if (GetSegmentIndex() >= 3)
+                if (GetSegmentIndex() >= SANBO_LAST_INSTANT_INDEX)
                     GetHead()->mInstantSprout = 0;
             }
         }
@@ -354,7 +366,7 @@ int daSanbo_c::UpdateLeader() {
 int daSanbo_c::EnterKnockback() {
 
     if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, (Vector3_16 *)0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, (Vector3_16 *)0, mAreaId, -1);
     }
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
@@ -389,9 +401,9 @@ int daSanbo_c::UpdateKnockback() {
         p0 = Particle::System::FromUniqueID(mParticle0);
         p1 = Particle::System::FromUniqueID(mParticle1);
         if (p0)
-            p0->callbackScale = 0x7fff;
+            p0->callbackScale = SANBO_PARTICLE_SCALE_FULL;
         if (p1)
-            p1->callbackScale = 0x7fff;
+            p1->callbackScale = SANBO_PARTICLE_SCALE_FULL;
     }
     mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     if (mWithMeshClsn.JustHitGround() != 0)
@@ -437,10 +449,10 @@ int daSanbo_c::UpdateStackedOnGrowingBody() {
         mPos.y = raised + mNextSegment->mPos.y;
         mPos.z = mNextSegment->mPos.z;
         mAngle.y = mNextSegment->mAngle.y;
-        mSegAngY = mNextSegment->mSegAngY + 0x13000;
-        mOffset.x = FX_MUL(FX_SinIdx((u16)mSegAngY >> 4), 0xe000);
+        mSegAngY = mNextSegment->mSegAngY + SANBO_SEGMENT_PHASE;
+        mOffset.x = FX_MUL(FX_SinIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
         mOffset.y = 0;
-        mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), 0xe000);
+        mOffset.z = FX_MUL(FX_CosIdx((u16)mSegAngY >> 4), SANBO_SEGMENT_RADIUS);
         if (raised == fullHeight)
             ChangeState(STATE_STACKED);
     }
@@ -454,13 +466,13 @@ int daSanbo_c::EnterMegaKill() {
     int rnd;
 
     if (IsActorID(this, SANBO_HEAD)) {
-        dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, 0, mAreaId, -1);
     }
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
     rnd = RandomIntInternal(&gActorRng.value);
-    mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - DEG(90)));
+    mPrevAngle.y = (mPrevAngle.y + ((rnd & SANBO_WANDER_RANDOM_MASK) - DEG(90)));
     mAngle.y = (mPrevAngle.y + DEG(180));
     mSpeed.y = FX32_CONST(40);
     mHorzSpeed = FX32_CONST(10);
@@ -576,7 +588,7 @@ void daSanbo_c::HandleAttacks() {
         UnlinkSegment();
         {
             if (IsActorID(this, SANBO_HEAD))
-                dActor_c::Spawn(ACTOR_BLUE_COIN, 2, mPos, 0, mAreaId, -1);
+                dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, 0, mAreaId, -1);
         }
         PoofAndDestroy();
         return;
@@ -702,7 +714,7 @@ void daSanbo_c::UpdateWanderYaw() {
     }
     dist = Vec3_HorzDist(&mPos, target);
     ang = Vec3_HorzAngle(&mPos, target);
-    ApproachLinear(mAngle.y, ang, 0x320);
+    ApproachLinear(mAngle.y, ang, SANBO_TURN_RATE);
     turn = CalcShyAwayAngle(dist);
     mPrevAngle.y = (mAngle.y + turn);
 }
@@ -712,7 +724,7 @@ int daSanbo_c::CalcShyAwayAngle(int x) {
         return 0;
     int rate = FX_Div(FX32_CONST(4), FX32_CONST(200));
     int drop = FX_MUL(rate, x);
-    s16 r = 0x8000 - drop;
+    s16 r = DEG(180) - drop;
     return r;
 }
 
