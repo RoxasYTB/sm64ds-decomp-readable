@@ -35,6 +35,12 @@ enum d_s_mg_single3_d_base_AssetId {
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
+#define SINGLE3D_OBJ_CHAR_OFFSET 0x4000 /* the common OBJ tiles are loaded after the first 16 KB */
+#define SINGLE3D_OBJ_PLTT_BYTES  0x100u /* the common palette goes at byte 0x100 and is 0x100 bytes long */
+#define SINGLE3D_VF_SUCCESS      2      /* the vfSuccess value for which the light and model cleanup runs */
+#define SINGLE3D_BG_PLTT_OFFSET  0xa0
+#define SINGLE3D_BG_PLTT_BYTES   0x160
+#define SINGLE3D_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
 
 
 /* SDK calls this file makes. */
@@ -87,17 +93,17 @@ void dScMgSingle3DBase_c::InitEngines()
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
     fileData = Ov004_LoadFile(sSingle3DCommonNcgByLanguage[GetGameLanguage()]);
-    DecompressLZ16(fileData, (u8 *)G2_GetOBJCharPtr() + 0x4000);
-    DecompressLZ16(fileData, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
+    DecompressLZ16(fileData, (u8 *)G2_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
+    DecompressLZ16(fileData, (u8 *)G2S_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
     Ov004_Deallocate(fileData);
     fileData = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
-    DC_FlushRange(fileData, 0x100u);
-    GX_LoadOBJPltt(fileData, 0x100u, 0x100u);
-    GXS_LoadOBJPltt(fileData, 0x100u, 0x100u);
+    DC_FlushRange(fileData, SINGLE3D_OBJ_PLTT_BYTES);
+    GX_LoadOBJPltt(fileData, SINGLE3D_OBJ_PLTT_BYTES, SINGLE3D_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(fileData, SINGLE3D_OBJ_PLTT_BYTES, SINGLE3D_OBJ_PLTT_BYTES);
     Ov004_Deallocate(fileData);
     Mg_ResetOverlays();
     gFrameStep = 1;
-    G3X_SetFog(false, 0, 2, 0x1000);
+    G3X_SetFog(false, 0, 2 /* fog shift */, 0x1000 /* fog offset */);
     InitialiseVramGlobals();
     FreeGfxSlotsById(MG_BANNER_NONE);
     sMgGraphCallback.mScene = this;
@@ -137,7 +143,7 @@ int dScMgSingle3DBase_c::BeforeRender()
  * base. */
 void dScMgSingle3DBase_c::AfterCleanupResources(u32 vfSuccess)
 {
-    if (vfSuccess == 2) {
+    if (vfSuccess == SINGLE3D_VF_SUCCESS) {
         G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         CleanCommonModelDataArr();
@@ -161,10 +167,10 @@ void LoadCard2SubBg3(void *) {
     DecompressLZ16(fileData, G2S_GetBG3CharPtr());
     Ov004_Deallocate(fileData);
     fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NCL_BIN);
-    GXS_LoadBGPltt(fileData, 0xa0, 0x160);
+    GXS_LoadBGPltt(fileData, SINGLE3D_BG_PLTT_OFFSET, SINGLE3D_BG_PLTT_BYTES);
     Deallocate(fileData);
     fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NSC_BIN);
-    GXS_LoadBG3Scr(fileData, 0, 0x800);
+    GXS_LoadBG3Scr(fileData, 0, SINGLE3D_SCREEN_BYTES);
     Deallocate(fileData);
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
