@@ -321,7 +321,7 @@ s32 dScMgMCarlo_c::Behavior() {
                 mDealer.IsIdle() != 0) {
                 mRoundProgress = 0;
                 mDealer.mReserved = 0;
-                mDealer.StartReveal(2, &mRoundProgress);
+                mDealer.StartReveal(2, &mRoundProgress); /* first argument 2: same as the deck size tested below */
                 if (sMCarloDeckSize == 2)
                     mDealer.mHand = 0;
             } else {
@@ -708,15 +708,15 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
     stars = (active != 0) ? active->mHudScore : 0;
 
     if (stars < MCARLO_MEDIUM_STARS) {
-        sMCarloCols = 6;
+        sMCarloCols = 6; /* board of 6 x 6, payout 5 */
         sMCarloRows = 6;
         sMCarloPayout = 5;
     } else if (stars < MCARLO_HARD_STARS) {
-        sMCarloCols = 8;
+        sMCarloCols = 8; /* board of 8 x 7, payout 8 */
         sMCarloRows = 7;
         sMCarloPayout = 8;
     } else {
-        sMCarloCols = 10;
+        sMCarloCols = 10; /* board of 10 x 8, payout 10 */
         sMCarloRows = 8;
         sMCarloPayout = 10;
     }
