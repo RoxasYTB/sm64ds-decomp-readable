@@ -1211,8 +1211,8 @@ void dScEntry_c::EnterRematchPrompt() {
     mIconCount = 2;
     G2_SetBlendAlpha(4, 0x11, 0xc, 4);
     mDisconnectHideMask = 0xe;
-    if (gSessionState != 0)
-        gSessionState = 5;
+    if (gSessionState != SESSION_NONE)
+        gSessionState = SESSION_SYNC_HOST_MASK;
     ClearLocalPlayerReadyForRematch();
     mStepWork[0] = 0;
     mStepWork[1] = 0;
@@ -1389,7 +1389,7 @@ void dScEntry_c::UpdateMatchLoading() {
             mSawLoadSignal = 1;
     }
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
-        if (gSessionState != 0) {
+        if (gSessionState != SESSION_NONE) {
             if (EntryCourseLoadStarted == 0) {
                 AsyncJob_Start(&dScEntry_c::LoadCourseResources, gVsCourseIndex, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
@@ -1442,7 +1442,7 @@ void dScEntry_c::EnterMatchLoading() {
     mStepDelay = 240;
     mStepPhase = MATCH_LOAD_RESOURCES;
     mSawLoadSignal = 0;
-    if (gSessionState != 0)
+    if (gSessionState != SESSION_NONE)
         gMatchPlayerCount = 4;
     Link_RaiseLoadRequest();
 }
@@ -2098,7 +2098,7 @@ s32 dScEntry_c::Behavior() {
     if (gSceneFader->IsAtStart() == 0 || mIsFading != 0)
         return 1;
 
-    if (gSessionState != 0) {
+    if (gSessionState != SESSION_NONE) {
         if (HasConnectionError())
             HandlePlayerDisconnect(&sEntryQuitMessageSteps);
     }

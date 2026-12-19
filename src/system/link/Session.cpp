@@ -16,11 +16,9 @@
 
 extern "C" {
 
-/* The link session's state block: present slots (fc5c, fc5d
-   interior), re-ranked slots (fc64), player count (fc50), disconnect bits
-   (fc58), a second state word (fc60) and the session state machine
-   (fc68) the per-frame dispatcher Session_Update calls through
-   gSessionStateHandlers. */
+/* The link session's state block: present slots, re-ranked slots, player count,
+   disconnect bits, a second state word and the session state machine the
+   per-frame dispatcher Session_Update calls through gSessionStateHandlers. */
 u8 gSessionPlayerCount;
 u8 gSessionAbortRequested;
 u8 gSessionDisconnectBits;
@@ -75,7 +73,7 @@ extern void Session_DrawStub(void);
    gSessionStateHandlers runs. Always 1. */
 int Session_Update(void) {
     void (*fn)(void);
-    if (gSessionState != 0 && gSessionState < 5 && GetLinkStatus(0x9d)) {
+    if (gSessionState != SESSION_NONE && gSessionState < 5 && GetLinkStatus(0x9d)) {
         if (GetLinkStatus(4)) {
             gSessionDisconnectBits |= 0x10;
         } else if (GetLinkStatus(0x80)) {
@@ -157,8 +155,8 @@ void Session_GatherPresentPlayers(void) {
     gSessionPlayerCount = cnt;
     if (gSessionPlayerCount != Link_GetPostedPlayerCount())
         return;
-    if (gSessionState != 0)
-        gSessionState = 4;
+    if (gSessionState != SESSION_NONE)
+        gSessionState = SESSION_WATCH_PEERS;
     SetSessionPlayerMask(mask);
 }
 
@@ -228,10 +226,10 @@ void Session_Start(int arg) {
     }
     gSessionPlayerCount = 0;
     gSessionDisconnectBits = 0;
-    if (arg == 3)
-        gSessionState = 1;
+    if (arg == LINK_MODE_DOWNLOAD_PLAY_PARENT)
+        gSessionState = SESSION_SEAT_POSTED_PLAYERS;
     else
-        gSessionState = 3;
+        gSessionState = SESSION_RANK_PLAYERS;
     sSessionUnusedWord = 0;
     gSessionAbortRequested = 0;
     gSoftResetDisabled = 1;
@@ -241,7 +239,7 @@ void Session_Start(int arg) {
    0. dScEntry_c and dScStage_c call it once a disconnect is handled. */
 void Session_Leave(void) {
     Link_SetMode(LINK_MODE_LOCAL);
-    gSessionState = 0;
+    gSessionState = SESSION_NONE;
 }
 
 /* Link_ReleaseDownloadPlayWait_Veneer -- tail-call veneer to Link_ReleaseDownloadPlayWait:
@@ -256,7 +254,7 @@ void Link_ReleaseDownloadPlayWait_Veneer(void) {
    clear the session state gSessionState and the skip flag gSoftResetDisabled. */
 void Session_Stop(void) {
     Link_RequestDownloadPlayStop();
-    gSessionState = 0;
+    gSessionState = SESSION_NONE;
     gSoftResetDisabled = 0;
 }
 
@@ -270,7 +268,7 @@ void Session_RankPresentPlayers(void) {
     int i;
     unsigned char *src;
     signed char *dst;
-    if (gSessionState == 0)
+    if (gSessionState == SESSION_NONE)
         return;
     acc = 0;
     src = gSessionSlotPresent;
@@ -290,7 +288,7 @@ void Session_RankPresentPlayers(void) {
     } while (i < 4);
     gSessionPlayerCount = acc;
     gSessionDisconnectBits = 0;
-    gSessionState = 4;
+    gSessionState = SESSION_WATCH_PEERS;
 }
 
 /* The slot whose rank (gSessionSlotRank) is val, or -1. dScEntry_c uses it to
@@ -342,7 +340,7 @@ int Session_IsHandshakeDone(void) {
    Link_GetSignalLevel(), then calls OAM::Render(false, oam, 8, 0xb8, ...).
    Always calls empty stub Session_DrawStub at end. */
 void Session_DrawLinkIcon(void) {
-    if (gSessionState != 0) {
+    if (gSessionState != SESSION_NONE) {
         struct OamAttr *oam = gLinkIconOamTable[Link_GetSignalLevel()];
         OAM::Render(false, oam, 8, 184, -1, -1, 0x1000, 0x1000, 0, -1);
     }

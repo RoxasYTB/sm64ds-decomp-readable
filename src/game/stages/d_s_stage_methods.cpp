@@ -1336,7 +1336,7 @@ void dScStage_c::PS_Render() {
         dScStage_c::RenderBouncingArrows();
     }
 
-    if (IsVsMode() && gSessionState == 0) {
+    if (IsVsMode() && gSessionState == SESSION_NONE) {
         OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, 0x1000, 0x1000, 0, -1);
     } else if (sPauseState == PAUSE_STATE_CASTLE || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                                     (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS))) {
@@ -2849,7 +2849,7 @@ void dScStage_c::PS_Update() {
         return;
     }
     case PAUSE_STATE_EXIT_COURSE: {
-        if (IsVsMode() && gSessionState == 0) {
+        if (IsVsMode() && gSessionState == SESSION_NONE) {
             dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
             sStopMusicDuringFade = 1;
             dScStage_c::PS_Cleanup();
@@ -2925,7 +2925,7 @@ void dScStage_c::PS_Init() {
     } else {
         if (gGameMode == GAME_MODE_VS)
             isVsMode = 1;
-        if (isVsMode != 0 && gSessionState == 0) {
+        if (isVsMode != 0 && gSessionState == SESSION_NONE) {
             sNextPauseState = PAUSE_STATE_VS_INIT;
         } else {
             if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
@@ -4161,7 +4161,7 @@ void dScStage_c::LoadFog() {
 int dScStage_c::CanPause() {
     if (!IsVsMode())
         return 1;
-    if (gSessionState != 0)
+    if (gSessionState != SESSION_NONE)
         return 0;
     if (gVsCountdownNumber != 0 || (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0))
         return 0;
@@ -4298,7 +4298,7 @@ int dScStage_c::Behavior() {
                     RunLinkErrorLoop();
                 return 1;
             }
-            if (gSessionState != 0) {
+            if (gSessionState != SESSION_NONE) {
                 if (HasConnectionError()) {
                     if (c9c == 0) {
                         TurnScreensBackOn();
@@ -4341,7 +4341,7 @@ int dScStage_c::Behavior() {
                 }
             }
             if (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0) {
-                if (gSessionState == 0) {
+                if (gSessionState == SESSION_NONE) {
                     if (gNextSublevel < 0 && gTransitionFader == 0) {
                         if (gVsExitScreenActive == 0 && sVsExitScreenStep == VS_EXIT_STEP_MENU)
                             VE_Init();
@@ -4386,7 +4386,7 @@ int dScStage_c::Behavior() {
             (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
             MaskOff(gNextActorUpdateMask, 0) == 0) {
             int isVsMode = IsVsMode();
-            if ((isVsMode && gSessionState == 0) ||
+            if ((isVsMode && gSessionState == SESSION_NONE) ||
                 (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
                 if (!IsCastleFallCutsceneRunning()) {
                     if (!IsKuppaScriptRunning()) {
@@ -5047,7 +5047,7 @@ int dScStage_c::InitResources() {
         dExtShadowModel_c::CleanAll();
         gNextSublevel = -1;
 
-        if (gSessionState != 0) {
+        if (gSessionState != SESSION_NONE) {
             mWaitingForLoad = 1;
         }
     }
@@ -5222,7 +5222,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, subBg2Screen + 0x1000);
 
     if (vsMode != 0) {
-        if (gSessionState != 0) {
+        if (gSessionState != SESSION_NONE) {
             return;
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {

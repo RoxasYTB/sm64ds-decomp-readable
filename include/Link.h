@@ -25,6 +25,16 @@
 #define LINK_MODE_CHILD                2 /* Link_StepWireless, as a child */
 #define LINK_MODE_DOWNLOAD_PLAY_PARENT 3 /* Link_StepDownloadPlayParent */
 
+/* The link session's state (gSessionState, src/system/link/Session.cpp): the
+ * index of the per-frame handler Session_Update runs. Session_Start begins at
+ * SESSION_SEAT_POSTED_PLAYERS for a download-play parent and at
+ * SESSION_RANK_PLAYERS otherwise; 0 is no session. */
+#define SESSION_NONE                0
+#define SESSION_SEAT_POSTED_PLAYERS 1 /* seat the players the parent posts */
+#define SESSION_RANK_PLAYERS        3 /* rank the present slots until all have joined */
+#define SESSION_WATCH_PEERS         4 /* in play: a peer that drops ends the session */
+#define SESSION_SYNC_HOST_MASK      5 /* the host posts who is present, the others follow */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
