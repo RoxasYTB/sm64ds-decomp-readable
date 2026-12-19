@@ -461,6 +461,7 @@ typedef char dActor_c_size_must_be_0xd4[sizeof(struct dActor_c) == 0xd4 ? 1 : -1
 #define YOSHI_EAT_NONE     0   /* not eatable */
 #define YOSHI_EAT_PLAYER   1   /* another player (or daBttBk_c): St_Swallow, then St_YoshiPower */
 #define YOSHI_EAT_HURTS    2   /* swallowed, but the egg hurts Yoshi (the killer book) */
+#define YOSHI_EAT_POWER    3   /* St_YoshiPower right away; no actor in this tree answers it */
 #define YOSHI_EAT_SWALLOW  4   /* swallowed at once (OnTurnIntoEgg): a coin, a cap, a key, a star */
 #define YOSHI_EAT_FIRE     5   /* a flame: Yoshi breathes fire */
 #define YOSHI_EAT_HOLD     6   /* an enemy, held in the mouth: St_Swallow makes it an egg */

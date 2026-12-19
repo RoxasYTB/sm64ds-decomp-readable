@@ -1233,6 +1233,30 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
 #define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
 #define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+#define TONGUE_END_PLAIN 0                     /* EndTongue: index into sTongueEndAnims, the tongue returns empty */
+#define TONGUE_END_CATCH 1                     /* EndTongue: the tongue returns with a catch */
+#define TONGUE_END_REWIND 2                    /* EndTongue: no anim, the tongue rewinds */
+#define FIND_EAT_TARGET_ANGLE DEG(50)           /* FindEatTarget: half-width of the cone in front of Yoshi */
+#define YOSHI_TONGUE_REWIND_FRAMES 10           /* mStateTimer of the tongue rewind step */
+#define YOSHI_SWALLOW_FRAMES 8                  /* mStateTimer of the swallow step */
+#define YOSHI_SWALLOW_CAP_FRAMES 12             /* mStateTimer of the swallow step when the mouthful is a Mario cap */
+#define FIRE_BREATH_FIRST_FRAME 4               /* the fire breath anim spawns the flame from this frame on */
+#define YOSHI_FIRE_BREATHS 2                    /* mFireBreaths given while mFireTimer runs */
+#define FIRE_BREATH_FRAMES 30                   /* mStateTimer of one fire breath */
+#define PUNCH_KICK_ATTACK_FIRST_PUNCH 0         /* UpdatePunchKickAttack: which attack */
+#define PUNCH_KICK_ATTACK_SECOND_PUNCH 1
+#define PUNCH_KICK_ATTACK_KICK 2
+#define PUNCH_KICK_ATTACK_SWEEP_KICK 3
+#define PLAYER_ATTACK_HIT_MASK 0x27fe0          /* hitFlags bits another player can strike with: DCC_GROUND_POUND to DCC_YOSHI_TONGUE and bit 0x20000 */
+#define BOUNCE_JUMP_COMBO_FRAMES 10             /* BounceOffPlayer: mJumpComboTimer when already jumping */
+#define DROP_STAR_SOUND_OBJ_TYPE 3              /* SpawnSoundObj argument of DropStar */
+#define STAR_DROP_SPAWN_PARAM 0x10              /* spawn parameter of the star (or silver star) DropStar throws out */
+#define HURT_PHASE_LAND 0                       /* St_Hurt_Main mStatePhase: lands the hit */
+#define HURT_PHASE_SLOW_DOWN 1                  /* waits for the horizontal speed to bleed off */
+#define HURT_PHASE_TIMER 2                      /* runs out the dizzy timer, then hands back */
+#define HURT_WORK_ANIM_MASK 0xf                 /* St_Hurt mStateWork low nibble: nonzero holds the animation */
+#define HURT_WORK_VARIANT_MASK 0xf0             /* high nibble: the hurt variant (2: dizzy stars) */
+#define HURT_DIZZY_FRAMES 90                    /* mStateTimer of the dizzy-stars variant */
 #define SLEEP_BUBBLE_SHRINK_FIRST_FRAME 6      /* Yoshi sleep anim: frames in which the bubble scale shrinks */
 #define SLEEP_BUBBLE_SHRINK_LAST_FRAME 0x1c
 #define SLEEP_BUBBLE_GROW_FIRST_FRAME 0x24      /* Yoshi sleep anim: frames in which the bubble scale grows */
@@ -13738,7 +13762,7 @@ int daPly_c::St_InYoshiMouth_Main() {
                 if ((s16)t < 0)
                     t = 0;
             }
-            if (t <= 1 && mStatePhase >= 0x1e) {
+            if (t <= 1 && mStatePhase >= 0x1e) { // mStatePhase counts the frames spent in the mouth: 30 must pass first
                 Vector3 res;
                 Vector3 addv;
                 Vector3 hv;
@@ -13749,7 +13773,7 @@ int daPly_c::St_InYoshiMouth_Main() {
                 hv.x = res.x;
                 hv.y = res.y;
                 hv.z = res.z;
-                r4->Hurt(hv, 1, 0, 0, (eater->param1 + 1) & 0xff, 1);
+                r4->Hurt(hv, 1, 0, 0, (eater->param1 + 1) & 0xff, 1); // the eater's character plus 1, as a byte
                 this->ChangeState(St_Jump);
                 eater->mObjInMouth = 0;
                 mEatingPlayer = 0;
@@ -13762,7 +13786,7 @@ int daPly_c::St_InYoshiMouth_Main() {
         if (mStateTimer == 0)
             mdCcAcPos_c.flags |= DCC_EGG;
         if (this->FinishedAnim()) {
-            mStateStep = 3;
+            mStateStep = 3; // hurt kind 3, one above HURT_KIND_BIG
             mHurtDamage = 1;
             this->ChangeState(St_Hurt);
         }
@@ -13849,7 +13873,7 @@ int daPly_c::St_Swallow_Main() {
                     (unsigned short)(mStateFlags & PLAYER_SF_FIRE_IN_MOUTH) == 0) {
                     unsigned char flag = 0;
                     if (IsActorID(mObjInMouth, daPly_ACTOR_BLOCK_S) ||
-                        *(int *)((char *)gDebugSettings + 0x238) != 0) {
+                        *(int *)((char *)gDebugSettings + DEBUG_SETTING_EGG_FLAG) != 0) {
                         flag |= 1;
                     }
                     mEggParams |= (flag + 1);
@@ -13948,7 +13972,7 @@ int daPly_c::ReleaseMouthful() {
         mFireBreaths = 1;
         break;
     }
-    case 3:
+    case YOSHI_EAT_POWER:
         ChangeState(St_YoshiPower);
         return 1;
     case YOSHI_EAT_PLAYER:
@@ -13988,7 +14012,7 @@ int daPly_c::CheckTongueHit() {
         *p = diff;
     }
     if (TongueWallProbe() != 0) {
-        EndTongue(2);
+        EndTongue(TONGUE_END_REWIND);
         this->mAngle.y = saved;
         return 1;
     }
@@ -14040,7 +14064,7 @@ int daPly_c::CheckTongueHit() {
                     }
                 }
                 if ((this->mAttackClsn.hitFlags & DCC_CHAR_MOVEMENT) == 0) {
-                    EndTongue(2);
+                    EndTongue(TONGUE_END_REWIND);
                     Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_PACHIN, mCamSpacePos);
                     return 1;
                 }
@@ -14081,7 +14105,7 @@ int daPly_c::TrySwallowPlayer(daPly_c *other) {
     } else if (other->EatenByYoshi(this) != 0) {
         mObjInMouth = other;
         other->mFlags = other->mFlags | MFLAG_YOSHI_MOUTH_A;
-        EndTongue(1);
+        EndTongue(TONGUE_END_CATCH);
         DisableInteraction();
         return 1;
     }
@@ -14103,7 +14127,7 @@ int daPly_c::TongueWallProbe() {
     {
         u8 b = mUseAltBodyModel;
         int model;
-        Matrix4x3 *m1 = mModels.mHeadModels[(b << 2) + 3]->data.transforms;
+        Matrix4x3 *m1 = mModels.mHeadModels[(b << 2) + PLAYER_CHAR_YOSHI]->data.transforms;
         model = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         MTX_MultVec43(&m1->t, &mModels.mBodyModels[model]->mat4x3, &p1);
         Vec3_MulScalarInPlace(&p1, FX32_CONST(8));
@@ -14111,7 +14135,7 @@ int daPly_c::TongueWallProbe() {
 
     {
         u8 b2 = mUseAltBodyModel;
-        Matrix4x3 *m2i = &mModels.mHeadModels[(b2 << 2) + 3]->data.transforms[3];
+        Matrix4x3 *m2i = &mModels.mHeadModels[(b2 << 2) + PLAYER_CHAR_YOSHI]->data.transforms[3]; // bone 3 of the head model
         int model2 = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         void *a0, *a1, *a2;
         a1 = mModels.mBodyModels[model2];
@@ -14158,14 +14182,14 @@ int daPly_c::TakeIntoMouth(dActor_c *b) {
     b->mFlags |= MFLAG_YOSHI_MOUTH_A;
     b->mEatingPlayer = this;
     mObjInMouth = b;
-    EndTongue(1);
+    EndTongue(TONGUE_END_CATCH);
     return 1;
 }
 
 dActor_c *daPly_c::FindEatTarget() {
     dActor_c *a;
     dActor_c *best = 0;
-    int bestAng = 0x238e;
+    int bestAng = FIND_EAT_TARGET_ANGLE;
     a = Next(best);
     if (a) {
         int thresh = bestAng;
@@ -14233,7 +14257,7 @@ void daPly_c::EndTongue(int animIdx) {
     u32 shifted;
     u32 val;
 
-    if (animIdx != 2) {
+    if (animIdx != TONGUE_END_REWIND) {
         dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         shifted = ((u32)anim.currFrame << 4) >> 0x10;
         slot[0] = sTongueEndAnims;
@@ -14246,7 +14270,7 @@ void daPly_c::EndTongue(int animIdx) {
                 ->SetAnim((BCA_File *)file->filePtr, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         }
 
-        if (animIdx == 1) {
+        if (animIdx == TONGUE_END_CATCH) {
             val = sEatSuccessStartFrames[shifted];
             dExtFrameCtrl_c &body = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             val = (val << 0x10) >> 4;
@@ -14262,7 +14286,7 @@ void daPly_c::EndTongue(int animIdx) {
     ((dExtAnmModel_c *)mModels.mHeadModels[3])
         ->SetAnim((BCA_File *)gYHeadEatAnimationFile.w[1], PLAYER_ANIM_FLAG_ONCE, -FX32_ONE, 0);
     mStateStep = PLAYER_YOSHI_STEP_TONGUE_REWIND;
-    mStateTimer = 10;
+    mStateTimer = YOSHI_TONGUE_REWIND_FRAMES;
 }
 
 int daPly_c::St_YoshiPower_Cleanup() {
@@ -14345,7 +14369,7 @@ int daPly_c::St_YoshiPower_Main() {
             return 1;
         }
         if (this->FinishedAnim() != 0) {
-            EndTongue(0);
+            EndTongue(TONGUE_END_PLAIN);
         }
         break;
     }
@@ -14357,7 +14381,7 @@ int daPly_c::St_YoshiPower_Main() {
         mHeadRotMode = flag;
         if (mObjInMouth != 0) {
             int b = mUseAltBodyModel;
-            Matrix4x3 *t4 = &mModels.mHeadModels[(b << 2) + 3]->data.transforms[3];
+            Matrix4x3 *t4 = &mModels.mHeadModels[(b << 2) + PLAYER_CHAR_YOSHI]->data.transforms[3]; // bone 3 of the head model
             if (mObjInMouth != 0) {
                 if (!(mObjInMouth->mFlags & MFLAG_YOSHI_MOUTH_A))
                     flag = 0;
@@ -14391,11 +14415,11 @@ int daPly_c::St_YoshiPower_Main() {
                         mStateStep = PLAYER_YOSHI_STEP_SWALLOW;
                         int f2 = 1;
                         mUseAltBodyModel = f2;
-                        mStateTimer = 8;
+                        mStateTimer = YOSHI_SWALLOW_FRAMES;
                         if (mObjInMouth->actorID != daPly_ACTOR_OBJ_MARIO_CAP)
                             f2 = 0;
                         if (f2 != 0)
-                            mStateTimer = 12;
+                            mStateTimer = YOSHI_SWALLOW_CAP_FRAMES;
                         mUnusedYoshiPowerFlag = 1;
                         break;
                     }
@@ -14418,7 +14442,7 @@ int daPly_c::St_YoshiPower_Main() {
         if (this->FinishedAnim() != 0) {
             obj0 = mObjInMouth;
             if (obj0 != 0) {
-                if (obj0->OnYoshiTryEat() == 3) {
+                if (obj0->OnYoshiTryEat() == YOSHI_EAT_POWER) {
                     this->ChangeState(St_YoshiPower);
                     return 1;
                 }
@@ -14511,12 +14535,12 @@ int daPly_c::St_YoshiPower_Main() {
     case PLAYER_YOSHI_STEP_BREATHE_FIRE: {
         if (mStateTimer != 0) {
             dExtFrameCtrl_c &anim8 = *mModels.mBodyModels[GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
-            if (((unsigned int)(anim8.currFrame << 4) >> 0x10) >= 4) {
+            if (((unsigned int)(anim8.currFrame << 4) >> 0x10) >= FIRE_BREATH_FIRST_FRAME) {
                 int i2 = ((u16)mAngle.y >> 4) * 2;
                 const short *tbl = FX_SinCosTable_;
-                int zv = mPos.z + (int)(((((long long)tbl[i2 + 1]) << 18) + 0x800) >> 12);
+                int zv = mPos.z + (int)(((((long long)tbl[i2 + 1]) << 18) + 0x800) >> 12); // 64 units ahead of Yoshi, rounded
                 int yv = mPos.y + FX32_CONST(55);
-                pos.x = mPos.x + (int)(((((long long)tbl[i2]) << 18) + 0x800) >> 12);
+                pos.x = mPos.x + (int)(((((long long)tbl[i2]) << 18) + 0x800) >> 12); // 64 units ahead of Yoshi, rounded
                 pos.z = zv;
                 pos.y = yv;
                 dir.x = FX_SinCosTable_[((u16)mAngle.y >> 4) * 2];
@@ -14582,7 +14606,7 @@ int daPly_c::St_YoshiPower_Init() {
     mUnusedYoshiPowerFlag = 0;
     mEggParams = 0;
     if (mFireTimer != 0) {
-        mFireBreaths = 2;
+        mFireBreaths = YOSHI_FIRE_BREATHS;
     }
     if (mHorzSpeed >= FX32_CONST(28)) {
         mHorzSpeed = FX32_CONST(28);
@@ -14591,7 +14615,7 @@ int daPly_c::St_YoshiPower_Init() {
         if (mFireBreaths != 0) {
             this->SetAnim(PLAYER_ANIM_Y_EAT_OUT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_YOSHI_STEP_BREATHE_FIRE;
-            mStateTimer = 30;
+            mStateTimer = FIRE_BREATH_FRAMES;
             mFireBreaths -= 1;
             Sound::PlayCharVoice(0, NCS_SE_PT_YOSSY_FIRE, mCamSpacePos);
         } else if (mObjInMouth == 0) {
@@ -14616,7 +14640,7 @@ int daPly_c::St_YoshiPower_Init() {
         mHeldObj->mFlags |= ACTOR_FLAG_HELD;
         ((daYegg_c *)mHeldObj)->ChangeYeggState(1);
         mHeldObjQueue[0] = 0;
-        for (i = 1; i < 5; i++) {
+        for (i = 1; i < HELD_OBJ_QUEUE_SIZE; i++) {
             dActor_c **p = mHeldObjQueue;
             dActor_c *v = p[i];
             if (v != 0) {
@@ -14685,7 +14709,7 @@ void daPly_c::InitFireYoshi() {
 
 int daPly_c::St_DizzyStars_Cleanup() {
 
-    mFlags &= ~0x80u;
+    mFlags &= ~ACTOR_FLAG_GRABBABLE;
     return 1;
 }
 
@@ -14764,7 +14788,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
             v.y = p[1];
             v.z = p[2];
             {
-                int hr = Hurt(v, 1, 0, 0, (other->param1 + 1) & 0xff, 1);
+                int hr = Hurt(v, 1, 0, 0, (other->param1 + 1) & 0xff, 1); // the attacker's character plus 1, as a byte
                 if (!hr) return hr;
             }
             tr.x = 0;
@@ -14781,7 +14805,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
             unsigned char b6f9 = mIsMetal;
             unsigned short idx = (unsigned short)(param1 + (other->param1 << 2));
             int t98;
-            if (b6f9 != 0) idx = 0x11;
+            if (b6f9 != 0) idx = 0x11; // a metal player always uses row 0x11 of the knockback table
             t98 = sPlayerVsPlayerKnockback[idx] << 3;
             mHorzSpeed = t98;
             mIsAirborne = 1;
@@ -14804,7 +14828,7 @@ int daPly_c::TakePlayerAttack(daPly_c *other, unsigned int flags) {
 /* Returns 0 only while this player's punch or kick guards the side facing the attacker. */
 int daPly_c::IsOpenToAttackFrom(dActor_c *o) {
     if (IsState(St_PunchKick)) {
-        int j = (mPunchKickStep << 1) & 0xff;
+        int j = (mPunchKickStep << 1) & 0xff; // two table entries per step, as a byte
         dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         int v = anim.currFrame;
         int k = (unsigned short)(v >> 12);
@@ -14848,11 +14872,11 @@ int daPly_c::UpdatePlayerContact() {
     if (!IsPlayerActor(other))
         return 0;
 
-    flags = mdCcAcPos_c.hitFlags & 0x27fe0;
+    flags = mdCcAcPos_c.hitFlags & PLAYER_ATTACK_HIT_MASK;
     if (flags != 0) {
         if ((this)->TryGrabbedByWario(other, flags) == 1)
             return 0;
-        f2 = flags & ~0x1000u;
+        f2 = flags & ~DCC_GRAB;
         if (f2 != 0)
             TakePlayerAttack(other, f2);
     } else {
@@ -14971,10 +14995,10 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     case 1:
         SetSecondPunchAttackClsn();
         break;
-    case 2:
+    case PUNCH_KICK_ATTACK_KICK:
         SetKickAttackClsn();
         break;
-    case 3:
+    case PUNCH_KICK_ATTACK_SWEEP_KICK:
         SetSweepKickAttackClsn();
         break;
     }
@@ -14998,8 +15022,8 @@ void daPly_c::UpdatePunchKickAttack(int which) {
     case 1:
         ((BgChEvt *)&mMeshClsn)->NotifyFrontAttacked2(this);
         break;
-    case 2:
-    case 3:
+    case PUNCH_KICK_ATTACK_KICK:
+    case PUNCH_KICK_ATTACK_SWEEP_KICK:
         ((BgChEvt *)&mMeshClsn)->NotifyFrontKicked(this);
         break;
     }
@@ -15029,8 +15053,8 @@ void daPly_c::UpdatePunchKickAttack(int which) {
         v2.x = v1.x;
         v2.y = v1.y;
         v2.z = v1.z;
-        v2.x += FX_SinCosTable_[idx * 2] * 0x64;
-        v2.z += FX_SinCosTable_[idx * 2 + 1] * 0x64;
+        v2.x += FX_SinCosTable_[idx * 2] * 0x64; // 100 units
+        v2.z += FX_SinCosTable_[idx * 2 + 1] * 0x64; // 100 units
         ray.SetObjAndLine(v1, v2, this);
         if (ray.DetectClsn()) {
             ray.surface.CopyNormalTo(normal);
@@ -15075,8 +15099,8 @@ int daPly_c::Hurt(const Vector3 &a, u32 b, fx32 dmg, u8 scaleByChar, u8 arg5, u8
     }
 
     if (arg5 != 0) {
-        if ((int)b < 2) {
-            b += 2;
+        if ((int)b < HURT_KIND_BIG) {
+            b += HURT_KIND_BIG;
         }
     }
 
@@ -15140,7 +15164,7 @@ int daPly_c::Hurt(const Vector3 &a, u32 b, fx32 dmg, u8 scaleByChar, u8 arg5, u8
 
     if (scaleByChar == 1) {
         u16 tv = sCharacterDamagePercents[this->param1];
-        dmg = (dmg * tv) / 100;
+        dmg = (dmg * tv) / 100; // the damage percent of the character
     }
     this->mHorzSpeed = dmg;
 
@@ -15200,7 +15224,7 @@ int daPly_c::TakeDamage(int damage, int doPre) {
             return 0;
     }
 
-    if (*(int*)(gDebugSettings + 0x248) == 0) {
+    if (*(int*)(gDebugSettings + DEBUG_SETTING_NO_DAMAGE) == 0) {
         Heal(-damage);
     }
     if (GetHealth() != 0)
@@ -15219,7 +15243,7 @@ int daPly_c::BounceOffPlayer() {
         return 1;
     }
     if (this->IsState(St_Jump)) {
-        this->mJumpComboTimer = 10;
+        this->mJumpComboTimer = BOUNCE_JUMP_COMBO_FRAMES;
     }
     this->ChangeState(St_Jump);
     return 1;
@@ -15289,10 +15313,10 @@ int daPly_c::DropStar() {
     int xv, yv, sum, zv;
 
     if ((&gNumStageStars)[this->mPlayerNo] > 0) {
-        sndobj = SpawnSoundObj(3);
+        sndobj = SpawnSoundObj(DROP_STAR_SOUND_OBJ_TYPE);
         if (IsVsMode()) {
             if (sndobj != 0)
-                ((daSoundObj_c *)sndobj)->mSoundID = 0x50;
+                ((daSoundObj_c *)sndobj)->mSoundID = NCS_BGM_VSDROPSTAR;
         }
 
         GiveVsStars(this->mPlayerNo, -1);
@@ -15306,9 +15330,9 @@ int daPly_c::DropStar() {
         pos.z = zv;
 
         if (IsVsMode())
-            spawned = Spawn(daPly_ACTOR_STAR, 0x10, pos, 0, this->mAreaId, -1);
+            spawned = Spawn(daPly_ACTOR_STAR, STAR_DROP_SPAWN_PARAM, pos, 0, this->mAreaId, -1);
         else
-            spawned = Spawn(daPly_ACTOR_SILVER_STAR, 0x10, pos, 0, this->mAreaId, -1);
+            spawned = Spawn(daPly_ACTOR_SILVER_STAR, STAR_DROP_SPAWN_PARAM, pos, 0, this->mAreaId, -1);
 
         if (spawned != 0) {
             ((daStar_c *)spawned)->SeekNewMarker(this, 0);
@@ -15354,7 +15378,7 @@ int daPly_c::St_Hurt_Main() {
     }
 
     switch (mStatePhase) {
-    case 0:
+    case HURT_PHASE_LAND:
         CheckHurtLandFrame();
         StartHurtFallAnim();
         if (mIsAirborne != 0) break;
@@ -15374,28 +15398,28 @@ int daPly_c::St_Hurt_Main() {
         if (mIsInShallowWater == 0) {
             SpawnMegaLandingPuff();
         }
-        mStatePhase = 1;
+        mStatePhase = HURT_PHASE_SLOW_DOWN;
         break;
 
-    case 1:
+    case HURT_PHASE_SLOW_DOWN:
         CheckHurtLandFrame();
         StartHurtFallAnim();
         if (mIsAirborne != 0) break;
         UpdateHurtKnockback();
         if (mHorzSpeed != 0) break;
-        mStatePhase = 2;
+        mStatePhase = HURT_PHASE_TIMER;
         if ((mStateWork >> 4) == 2) {
-            mStateTimer = 90;
+            mStateTimer = HURT_DIZZY_FRAMES;
         }
         break;
 
-    case 2:
+    case HURT_PHASE_TIMER:
         if (mStateTimer != 0) {
             UpdateDizzyStars();
             return 1;
         }
         mFlags &= ~ACTOR_FLAG_GRABBABLE;
-        mStateWork &= 0xf0;
+        mStateWork &= HURT_WORK_VARIANT_MASK;
         if (FinishedAnim()) {
             if ((mStateStep & 1) == 0) {
                 mPrevAngle.y = mPrevAngle.y + DEG(180);
@@ -15417,7 +15441,7 @@ int daPly_c::St_Hurt_Main() {
         break;
     }
 
-    if ((mStateWork & 0xf) == 0) {
+    if ((mStateWork & HURT_WORK_ANIM_MASK) == 0) {
         AdvanceAnims();
     }
     mPrevVertSpeed = mSpeed.y;
