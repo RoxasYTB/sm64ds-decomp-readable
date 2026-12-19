@@ -824,6 +824,19 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 #include "Sublevel.h"
 
+/* daPly_c::mStateStep in St_Squish (CrushFromAbove starts at SQUISH_STEP_CRUSHED). */
+#define SQUISH_STEP_PRESSING 0
+#define SQUISH_STEP_RECOVER 1
+#define SQUISH_STEP_FLAT 2
+#define SQUISH_STEP_HURT 3
+#define SQUISH_STEP_CRUSHED 4
+
+/* daPly_c::mStateStep in St_Cannon. */
+#define CANNON_STEP_ENTER 0
+#define CANNON_STEP_AIM 1
+#define CANNON_STEP_SHOT 2
+#define CANNON_STEP_TO_FLY 3
+
 /* daPly_c::mJumpComboStage, the jump of the single/double/triple chain. */
 #define JUMP_COMBO_SINGLE 0
 #define JUMP_COMBO_DOUBLE 1
@@ -3352,7 +3365,7 @@ int daPly_c::CheckWaterEntry(int y) {
     if (this->mSpeed.y > 0)
         return 0;
 
-    if (this->mIsBalloon != 0 || (this->IsState(St_Cannon) && this->mStateStep < 2) || this->mIsUnderwater != 0 || this->IsState(St_MetalWaterGround) || this->IsState(St_MetalWaterWater) || this->IsState(St_Teleport)) {
+    if (this->mIsBalloon != 0 || (this->IsState(St_Cannon) && this->mStateStep < CANNON_STEP_SHOT) || this->mIsUnderwater != 0 || this->IsState(St_MetalWaterGround) || this->IsState(St_MetalWaterWater) || this->IsState(St_Teleport)) {
         return 0;
     }
 
@@ -5928,7 +5941,7 @@ int daPly_c::St_Squish_Cleanup() {
 
 int daPly_c::St_Squish_Main() {
     switch (mStateStep) {
-    case 0:
+    case SQUISH_STEP_PRESSING:
         if (CheckSquishGround() != 0)
             return 1;
         {
@@ -5941,7 +5954,7 @@ int daPly_c::St_Squish_Main() {
                     break;
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
                 mScale.y = 0x100;
-                mStateStep = 2;
+                mStateStep = SQUISH_STEP_FLAT;
                 mStateArg = 1;
                 if (mIsMetal == 0) {
                     if (TakeDamage(0x300, 1) != 0)
@@ -5962,7 +5975,7 @@ int daPly_c::St_Squish_Main() {
             }
         }
         break;
-    case 1:
+    case SQUISH_STEP_RECOVER:
         if (mStateTimer != 0) {
             mScale.y += 0x100;
             if (mScale.y > 0x1000)
@@ -5972,7 +5985,7 @@ int daPly_c::St_Squish_Main() {
             this->ChangeState(St_Walk);
         }
         break;
-    case 2:
+    case SQUISH_STEP_FLAT:
         if (CheckSquishGround() != 0)
             return 1;
         if (GetCeilingHeight(mAttachOffsetY) < 0) {
@@ -5985,7 +5998,7 @@ int daPly_c::St_Squish_Main() {
             }
         }
         break;
-    case 3:
+    case SQUISH_STEP_HURT:
         if (mStateWork == 2 && TrySnapToGround() == 0) {
             this->ChangeState(St_Fall);
             return 1;
@@ -6001,11 +6014,11 @@ int daPly_c::St_Squish_Main() {
         KillPlayer();
         mStateArg++;
         break;
-    case 4:
+    case SQUISH_STEP_CRUSHED:
         if (mStateTimer != 0)
             break;
         if (mStateArg != 1) {
-            mStateStep = 3;
+            mStateStep = SQUISH_STEP_HURT;
             break;
         }
         StartScaleAnim(1);
@@ -6044,7 +6057,7 @@ int daPly_c::St_Squish_Init() {
     mHorzSpeed = 0;
     mSpeed.y = 0;
     mVertAccel = 0;
-    mStateStep = 0;
+    mStateStep = SQUISH_STEP_PRESSING;
     mSkipGroundUpdate = 1;
     mAttachOffsetY = mPos.y;
     mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
@@ -6072,7 +6085,7 @@ int daPly_c::CrushFromAbove(unsigned int arg_) {
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
     this->ChangeState(St_Squish);
     mScale.y = 0x100;
-    mStateStep = 4;
+    mStateStep = SQUISH_STEP_CRUSHED;
     mStateTimer = 30;
     mStateArg = flag;
     mScaleAnimStep = 0;
@@ -17455,9 +17468,9 @@ int daPly_c::St_Cannon_Main() {
     extern u16 gControllerInputsPressed[];
     extern dCamera_c *gCamera;
     switch (mStateStep) {
-    case 0:
+    case CANNON_STEP_ENTER:
         break;
-    case 1: {
+    case CANNON_STEP_AIM: {
         if ((gControllerInputs[gActivePlayerSlot].pressed & 3) == 0)
             break;
 
@@ -17470,7 +17483,7 @@ int daPly_c::St_Cannon_Main() {
         mHorzSpeed = FX_MUL(FX_SinCosTable_[j * 2 + 1], 0x64000);
         mSpeed.y = FX_MUL(FX_SinCosTable_[j * 2], 0x64000);
         mAngle.x = 0;
-        mStateStep = 2;
+        mStateStep = CANNON_STEP_SHOT;
         mOpacity = 0x1f;
         mIsBodyClsnEnabled = 1;
         mdCcAcPos_c.flags |= DCC_GROUND_POUND;
@@ -17482,7 +17495,7 @@ int daPly_c::St_Cannon_Main() {
         mIsControlDisabled = 0;
         break;
     }
-    case 2:
+    case CANNON_STEP_SHOT:
         if ((mClsnFlags & 6) != 0) {
             StartWallBonk((short)(mAngle.y + 0x8000));
             return 1;
@@ -17500,7 +17513,7 @@ int daPly_c::St_Cannon_Main() {
         }
         if (mHasWings != 0 && mSpeed.y < 0) {
             this->SetAnim(PLAYER_ANIM_SHOOT_TO_FLY, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
-            mStateStep = 3;
+            mStateStep = CANNON_STEP_TO_FLY;
             return 1;
         }
         mHorzSpeed -= 0x80;
@@ -17512,7 +17525,7 @@ int daPly_c::St_Cannon_Main() {
             mAngle.x = cstd::atan2(mHorzSpeed >> 8, mSpeed.y >> 8) - 0x4000;
         AdvanceAnims();
         // fall through
-    case 3:
+    case CANNON_STEP_TO_FLY:
         if (this->FinishedAnim()) {
             mStateStep = 1;
             this->ChangeState(St_Fly);
@@ -17531,7 +17544,7 @@ int daPly_c::St_Cannon_Init() {
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     ReleaseHeldActor();
-    mStateStep = 0;
+    mStateStep = CANNON_STEP_ENTER;
     this->SetAnim(PLAYER_ANIM_SHOOT, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
     mVertAccel = -0x1200;
     mOpacity = 0;
@@ -17549,7 +17562,7 @@ int daPly_c::IsInsideOfCannon() {
 
     if (!this->IsState(St_Cannon))
         return 0;
-    if (mStateStep != 2)
+    if (mStateStep != CANNON_STEP_SHOT)
         return 1;
     return 0;
 }
@@ -17562,7 +17575,7 @@ int daPly_c::IsBeingShotOutOfCannon() {
 
     if (!this->IsState(St_Cannon))
         return 0;
-    if (mStateStep == 2)
+    if (mStateStep == CANNON_STEP_SHOT)
         return 1;
     return 0;
 }
@@ -17572,7 +17585,7 @@ int Player_StartCannonAim(daPly_c *player) {
     extern dCamera_c *gCamera;
     if (player->mStateStep)
         return 0;
-    player->mStateStep = 1;
+    player->mStateStep = CANNON_STEP_AIM;
     gCamera->SetInsideCannonState(player->mPlayerNo);
     return 1;
 }
@@ -17584,7 +17597,7 @@ int daPly_c::TryEnterCannonState() {
     if (mIsNoControl != 0 || IsFlying() != 0 || IsState(St_LedgeHang) != 0) {
         return 0;
     }
-    mStateStep = 0;
+    mStateStep = CANNON_STEP_ENTER;
     ChangeState(St_Cannon);
     gCamera->SetEnterCannonState(mPlayerNo);
     return 1;
