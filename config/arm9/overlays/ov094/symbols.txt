@@ -35,7 +35,7 @@ __sinit_hoot.cpp kind:function(arm,size=0x1d0) addr:0x021367e8
 _ZTS7daOwl_c kind:data(any) addr:0x02136a10
 s_owl_rider_offset kind:data(any) addr:0x02136a1c
 _ZTI7daOwl_c kind:data(any) addr:0x02136a28
-g_profile_OWL kind:data(any) addr:0x02136a34 ambiguous
+g_profile_owl kind:data(any) addr:0x02136a34 ambiguous
 _ZTV7daOwl_c kind:data(any) addr:0x02136a58
 g_owl_model_file kind:bss addr:0x02136ae0
 g_owl_fly2_animation_file kind:bss addr:0x02136ae8

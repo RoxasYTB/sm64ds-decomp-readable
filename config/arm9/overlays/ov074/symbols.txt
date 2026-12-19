@@ -87,11 +87,11 @@ s_scale_by_size kind:data(byte[16]) addr:0x02122e4c
 s_kuriking_tex_srt_animations kind:data(byte[28]) addr:0x02122e5c
 g_profile_kuriking kind:data(any) addr:0x02122e78 ambiguous
 g_profile_kuriking_vanish kind:data(any) addr:0x02122e94 ambiguous
-g_profile_KURIKING_VANISH_vtblHeader kind:data(any) addr:0x02122eb0 ambiguous
+g_profile_kuriking_vanish_vtbl_header kind:data(any) addr:0x02122eb0 ambiguous
 _ZTV12daKuriKing_c kind:data(any) addr:0x02122eb8
 s_kuri_king_anims kind:data(byte[168]) addr:0x02122f34
-sKuriKingAnimsClip0BtaFile kind:data(byte[0]) addr:0x02122f38
-sKuriKingAnimsClip0AnimArgToClip13AnimArgAndTail kind:data(byte[0]) addr:0x02122f3c
+s_kuri_king_anims_clip0_bta_file kind:data(byte[0]) addr:0x02122f38
+s_kuri_king_anims_clip0_anim_arg_to_clip13_anim_arg_and_tail kind:data(byte[0]) addr:0x02122f3c
 g_kuriking_walk_end_animation_file kind:bss addr:0x02122fe0
 g_kuriking_walk_start_animation_file kind:bss addr:0x02122fe8
 g_kuriking_down_start_animation_file kind:bss addr:0x02122ff0

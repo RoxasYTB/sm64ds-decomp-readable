@@ -35,69 +35,69 @@ _ZN13dScGameOver_c17cleanup_resourcesEv kind:function(arm,size=0x8) addr:0x020b0
 _ZN13dScGameOver_c14init_resourcesEv kind:function(arm,size=0x5dc) addr:0x020b0b3c
 _Z27d_sc_game_over_c_class_initv kind:function(arm,size=0x64) addr:0x020b1118
 s_title_level_entries kind:data(any) addr:0x020b117c
-sTitleLevelEntriesLevelId kind:data(any) addr:0x020b1180
-sTitleLevelEntriesEntranceId kind:data(any) addr:0x020b1181
+s_title_level_entries_level_id kind:data(any) addr:0x020b1180
+s_title_level_entries_entrance_id kind:data(any) addr:0x020b1181
 s_star_select_camera_pos kind:data(any) addr:0x020b132c
 s_star_select_camera_up kind:data(any) addr:0x020b1338
 s_star_select_camera_target kind:data(any) addr:0x020b1344
-sTitleLevelNameCave kind:data(any) addr:0x020b1360 local
-sTitleLevelNameSuisou kind:data(any) addr:0x020b1368 local
-sTitleLevelNameSnowMt kind:data(any) addr:0x020b1370 local
-sTitleLevelNameVsMain kind:data(any) addr:0x020b1378 local
+s_title_level_name_cave kind:data(any) addr:0x020b1360 local
+s_title_level_name_suisou kind:data(any) addr:0x020b1368 local
+s_title_level_name_snow_mt kind:data(any) addr:0x020b1370 local
+s_title_level_name_vs_main kind:data(any) addr:0x020b1378 local
 g_profile_title kind:data(any) addr:0x020b1380 ambiguous
-sTitleLevelNameFireMt kind:data(any) addr:0x020b1388 local
-sTitleLevelNameVsCross kind:data(any) addr:0x020b1390 local
-sTitleLevelNameHightMt kind:data(any) addr:0x020b139c local
-sTitleLevelNameTestMap kind:data(any) addr:0x020b13a8 local
-sTitleLevelNameHabatake kind:data(any) addr:0x020b13b4 local
-sTitleLevelNameVSEntry kind:data(any) addr:0x020b13c0 local
-sTitleLevelNameHorisoko kind:data(any) addr:0x020b13cc local
-sTitleLevelNameCastleB1 kind:data(any) addr:0x020b13d8 local
-sTitleLevelNameDesertPy kind:data(any) addr:0x020b13e4 local
-sTitleLevelNameFireLand kind:data(any) addr:0x020b13f0 local
-sTitleLevelNameSnowLand kind:data(any) addr:0x020b13fc local
-sTitleLevelNameCastle2F kind:data(any) addr:0x020b1408 local
-sTitleLevelNameCastle1F kind:data(any) addr:0x020b1414 local
-sTitleLevelNameMiniGame kind:data(any) addr:0x020b1420 local
-sTitleLevelNameSnowKama kind:data(any) addr:0x020b142c local
-sTitleLevelNamePlayRoom kind:data(any) addr:0x020b1438 local
-sTitleLevelNameVsIsland kind:data(any) addr:0x020b1444 local
-sTitleLevelNameKoopa1Map kind:data(any) addr:0x020b1450 local
-sTitleLevelNameKoopa3Map kind:data(any) addr:0x020b145c local
-sTitleLevelNameWaterLand kind:data(any) addr:0x020b1468 local
-sTitleLevelNameWaterCity kind:data(any) addr:0x020b1474 local
-sTitleLevelNameKoopa2Map kind:data(any) addr:0x020b1480 local
-sTitleLevelNameKoopa1Boss kind:data(any) addr:0x020b148c local
+s_title_level_name_fire_mt kind:data(any) addr:0x020b1388 local
+s_title_level_name_vs_cross kind:data(any) addr:0x020b1390 local
+s_title_level_name_hight_mt kind:data(any) addr:0x020b139c local
+s_title_level_name_test_map kind:data(any) addr:0x020b13a8 local
+s_title_level_name_habatake kind:data(any) addr:0x020b13b4 local
+s_title_level_name_vs_entry kind:data(any) addr:0x020b13c0 local
+s_title_level_name_horisoko kind:data(any) addr:0x020b13cc local
+s_title_level_name_castle_b1 kind:data(any) addr:0x020b13d8 local
+s_title_level_name_desert_py kind:data(any) addr:0x020b13e4 local
+s_title_level_name_fire_land kind:data(any) addr:0x020b13f0 local
+s_title_level_name_snow_land kind:data(any) addr:0x020b13fc local
+s_title_level_name_castle2_f kind:data(any) addr:0x020b1408 local
+s_title_level_name_castle1_f kind:data(any) addr:0x020b1414 local
+s_title_level_name_mini_game kind:data(any) addr:0x020b1420 local
+s_title_level_name_snow_kama kind:data(any) addr:0x020b142c local
+s_title_level_name_play_room kind:data(any) addr:0x020b1438 local
+s_title_level_name_vs_island kind:data(any) addr:0x020b1444 local
+s_title_level_name_koopa1_map kind:data(any) addr:0x020b1450 local
+s_title_level_name_koopa3_map kind:data(any) addr:0x020b145c local
+s_title_level_name_water_land kind:data(any) addr:0x020b1468 local
+s_title_level_name_water_city kind:data(any) addr:0x020b1474 local
+s_title_level_name_koopa2_map kind:data(any) addr:0x020b1480 local
+s_title_level_name_koopa1_boss kind:data(any) addr:0x020b148c local
 _ZTI10dScTitle_c kind:data(any) addr:0x020b1498
-sTitleLevelNameKoopa2Boss kind:data(any) addr:0x020b14a4 local
-sTitleLevelNameKoopa3Boss kind:data(any) addr:0x020b14b0 local
-sTitleLevelNameDesertLand kind:data(any) addr:0x020b14bc local
-sTitleLevelNameHighSlider kind:data(any) addr:0x020b14c8 local
-sTitleLevelNameTibiDekaD kind:data(any) addr:0x020b14d4 local
-sTitleLevelNameTibiDekaT kind:data(any) addr:0x020b14e0 local
-sTitleLevelNameBombHeiMap kind:data(any) addr:0x020b14ec local
-sTitleLevelNameClockTower kind:data(any) addr:0x020b14f8 local
-sTitleLevelNameSnowSlider kind:data(any) addr:0x020b1504 local
-sTitleLevelNameKaizokuIrie kind:data(any) addr:0x020b1510 local
-sTitleLevelNameKaizokuShip kind:data(any) addr:0x020b1520 local
-sTitleLevelNameTeresaHouse kind:data(any) addr:0x020b1530 local
-sTitleLevelNameExMarioMap kind:data(any) addr:0x020b1540 local
-sTitleLevelNameTibiDekaIn kind:data(any) addr:0x020b1550 local
-sTitleLevelNameExLuigiMap kind:data(any) addr:0x020b1560 local
-sTitleLevelNameExWarioMap kind:data(any) addr:0x020b1570 local
-sTitleLevelNameMetalSwitch kind:data(any) addr:0x020b1580 local
+s_title_level_name_koopa2_boss kind:data(any) addr:0x020b14a4 local
+s_title_level_name_koopa3_boss kind:data(any) addr:0x020b14b0 local
+s_title_level_name_desert_land kind:data(any) addr:0x020b14bc local
+s_title_level_name_high_slider kind:data(any) addr:0x020b14c8 local
+s_title_level_name_tibi_deka_d kind:data(any) addr:0x020b14d4 local
+s_title_level_name_tibi_deka_t kind:data(any) addr:0x020b14e0 local
+s_title_level_name_bomb_hei_map kind:data(any) addr:0x020b14ec local
+s_title_level_name_clock_tower kind:data(any) addr:0x020b14f8 local
+s_title_level_name_snow_slider kind:data(any) addr:0x020b1504 local
+s_title_level_name_kaizoku_irie kind:data(any) addr:0x020b1510 local
+s_title_level_name_kaizoku_ship kind:data(any) addr:0x020b1520 local
+s_title_level_name_teresa_house kind:data(any) addr:0x020b1530 local
+s_title_level_name_ex_mario_map kind:data(any) addr:0x020b1540 local
+s_title_level_name_tibi_deka_in kind:data(any) addr:0x020b1550 local
+s_title_level_name_ex_luigi_map kind:data(any) addr:0x020b1560 local
+s_title_level_name_ex_wario_map kind:data(any) addr:0x020b1570 local
+s_title_level_name_metal_switch kind:data(any) addr:0x020b1580 local
 _ZTS10dScTitle_c kind:data(any) addr:0x020b1590
-sTitleLevelNameRainbowMario kind:data(any) addr:0x020b15a0 local
-sTitleLevelNameExMarioBoss kind:data(any) addr:0x020b15b0 local
-sTitleLevelNameExLuigiBoss kind:data(any) addr:0x020b15c0 local
-sTitleLevelNameExWarioBoss kind:data(any) addr:0x020b15d0 local
-sTitleLevelNameRainbowCruise kind:data(any) addr:0x020b15e0 local
-sTitleLevelNameMainGardenMap kind:data(any) addr:0x020b15f0 local
-sTitleLevelNameBattanKingMap kind:data(any) addr:0x020b1600 local
-sTitleLevelNameMainCastleMap kind:data(any) addr:0x020b1610 local
-sTitleLevelNameOnimasuTestMap kind:data(any) addr:0x020b1620 local
-sTitleLevelNamePeachSliderMap kind:data(any) addr:0x020b1634 local
-VTable_dScTitle_c kind:data(any) addr:0x020b1650
+s_title_level_name_rainbow_mario kind:data(any) addr:0x020b15a0 local
+s_title_level_name_ex_mario_boss kind:data(any) addr:0x020b15b0 local
+s_title_level_name_ex_luigi_boss kind:data(any) addr:0x020b15c0 local
+s_title_level_name_ex_wario_boss kind:data(any) addr:0x020b15d0 local
+s_title_level_name_rainbow_cruise kind:data(any) addr:0x020b15e0 local
+s_title_level_name_main_garden_map kind:data(any) addr:0x020b15f0 local
+s_title_level_name_battan_king_map kind:data(any) addr:0x020b1600 local
+s_title_level_name_main_castle_map kind:data(any) addr:0x020b1610 local
+s_title_level_name_onimasu_test_map kind:data(any) addr:0x020b1620 local
+s_title_level_name_peach_slider_map kind:data(any) addr:0x020b1634 local
+v_table_d_sc_title_c kind:data(any) addr:0x020b1650
 _ZTV10dScTitle_c kind:data(any) addr:0x020b1650
 s_star_select_sub_backdrop_color kind:data(any) addr:0x020b1698
 s_star_select_character_order kind:data(any) addr:0x020b169c
@@ -110,7 +110,7 @@ _ZTI12dScStarSel_c kind:data(any) addr:0x020b16bc
 s_star_select_char_y_step kind:data(any) addr:0x020b16c8
 _ZTS12dScStarSel_c kind:data(any) addr:0x020b16d4
 s_star_select_char_x_step kind:data(any) addr:0x020b16e4
-VTable_dScStarSel_c kind:data(any) addr:0x020b1704
+v_table_d_sc_star_sel_c kind:data(any) addr:0x020b1704
 _ZTV12dScStarSel_c kind:data(any) addr:0x020b1704
 s_game_over_prompt_tile_offsets kind:data(any) addr:0x020b174c
 g_profile_game_over kind:data(any) addr:0x020b1750 ambiguous
@@ -129,4 +129,4 @@ s_game_over_glyph2 kind:data(any) addr:0x020b1814
 s_game_over_glyph1 kind:data(any) addr:0x020b181c
 s_game_over_glyph_templates kind:data(any) addr:0x020b1824
 s_game_over_composite_template kind:data(any) addr:0x020b1848
-sGameOverCompositeTemplateTail kind:data(any) addr:0x020b1888
+s_game_over_composite_template_tail kind:data(any) addr:0x020b1888

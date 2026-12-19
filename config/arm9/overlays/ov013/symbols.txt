@@ -57,19 +57,19 @@ s_castle2_f_area3_objects kind:data(any) addr:0x02111e18
 s_castle2_f_path_nodes kind:data(any) addr:0x02111f18
 _ZTI18daObjClockHuriko_c kind:data(any) addr:0x021120e0
 _ZTS18daObjClockHuriko_c kind:data(any) addr:0x021120ec
-TypeNameTail_daObjClockHuriko_c kind:data(any) addr:0x021120f8 ambiguous
+type_name_tail_da_obj_clock_huriko_c kind:data(any) addr:0x021120f8 ambiguous
 g_profile_clock_huriko kind:data(any) addr:0x02112104 ambiguous
 _ZTV18daObjClockHuriko_c kind:data(any) addr:0x02112128
-VTable_daObjClockHuriko_c_Words4To11 kind:data(any) addr:0x02112138 ambiguous
-VTable_daObjClockHuriko_c_Words12To19 kind:data(any) addr:0x02112158 ambiguous
-VTable_daObjClockHuriko_c_Words20To27 kind:data(any) addr:0x02112178 ambiguous
-VTable_daObjClockHuriko_c_Words28To30 kind:data(any) addr:0x02112198 ambiguous
+v_table_da_obj_clock_huriko_c_words4_to11 kind:data(any) addr:0x02112138 ambiguous
+v_table_da_obj_clock_huriko_c_words12_to19 kind:data(any) addr:0x02112158 ambiguous
+v_table_da_obj_clock_huriko_c_words20_to27 kind:data(any) addr:0x02112178 ambiguous
+v_table_da_obj_clock_huriko_c_words28_to30 kind:data(any) addr:0x02112198 ambiguous
 _ZTI12daObjClock_c kind:data(any) addr:0x021121a4
 _ZTS12daObjClock_c kind:data(any) addr:0x021121b0
 g_profile_clock_long kind:data(any) addr:0x021121c0 ambiguous
 g_profile_clock_short kind:data(any) addr:0x021121dc ambiguous
 _ZTV12daObjClock_c kind:data(any) addr:0x02112200
-VTable_daObjClock_c_Words31To31 kind:data(any) addr:0x0211227c ambiguous
+v_table_da_obj_clock_c_words31_to31 kind:data(any) addr:0x0211227c ambiguous
 g_c2_huriko_model_file kind:bss addr:0x02112280
 @282 kind:bss addr:0x02112288
 g_c2_hari_short_model_file kind:bss addr:0x02112294

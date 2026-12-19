@@ -35,9 +35,9 @@ s_ex_w_map_area0_objects kind:data(any) addr:0x02113054
 s_ewm_ice_block_files kind:data(any) addr:0x02113314
 _ZTI18daObjEwmIceBlock_c kind:data(any) addr:0x02113320
 _ZTS18daObjEwmIceBlock_c kind:data(any) addr:0x0211332c
-g_profile_EWM_ICE_BLOCK kind:data(any) addr:0x02113344 ambiguous
+g_profile_ewm_ice_block kind:data(any) addr:0x02113344 ambiguous
 _ZTV18daObjEwmIceBlock_c kind:data(any) addr:0x02113368
-daObjEwmIceBlock_c_vtblSlot16 kind:data(any) addr:0x021133a8 ambiguous
+da_obj_ewm_ice_block_c_vtbl_slot16 kind:data(any) addr:0x021133a8 ambiguous
 g_ewm_ice_brock_model_file kind:bss addr:0x02113400
 g_ewm_ice_brock_collision_file kind:bss addr:0x02113408
 @490 kind:bss addr:0x02113410

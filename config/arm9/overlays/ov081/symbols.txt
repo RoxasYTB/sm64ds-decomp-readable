@@ -119,7 +119,7 @@ __sinit_ice_block.cpp kind:function(arm,size=0x6c) addr:0x021287b8
 .p__sinit_ice_block.cpp kind:data(word) addr:0x02128834
 _ZTS8daHuwa_c kind:data(any) addr:0x02128840
 _ZTI8daHuwa_c kind:data(any) addr:0x0212884c
-g_profile_HUWAHUWA kind:data(any) addr:0x02128858 ambiguous
+g_profile_huwahuwa kind:data(any) addr:0x02128858 ambiguous
 _ZTV8daHuwa_c kind:data(any) addr:0x0212887c
 @38 kind:data(any) addr:0x021288f8
 @1387 kind:data(any) addr:0x02128900
@@ -143,17 +143,17 @@ _ZTV8daHuwa_c kind:data(any) addr:0x0212887c
 @202 kind:data(any) addr:0x02128990
 s_cylinder_offset kind:data(any) addr:0x02128998
 s_turn_params kind:data(any) addr:0x021289a4
-sTurnParamsRow0Band kind:data(any) addr:0x021289a6
-sTurnParamsRow0MaxStepToRow1MaxStep kind:data(any) addr:0x021289a8
+s_turn_params_row0_band kind:data(any) addr:0x021289a6
+s_turn_params_row0_max_step_to_row1_max_step kind:data(any) addr:0x021289a8
 _ZTI11daSnowman_c kind:data(any) addr:0x021289b0
 _ZTS11daSnowman_c kind:data(any) addr:0x021289bc
-g_profile_SNOWMAN kind:data(any) addr:0x021289cc
+g_profile_snowman kind:data(any) addr:0x021289cc
 _ZTV11daSnowman_c kind:data(any) addr:0x021289f0
 @701 kind:data(any) addr:0x02128a6c
 @703 kind:data(any) addr:0x02128a74
 _ZTI12daSnowball_c kind:data(any) addr:0x02128a7c
 _ZTS12daSnowball_c kind:data(any) addr:0x02128a88
-g_profile_SNOWBALL kind:data(any) addr:0x02128a98
+g_profile_snowball kind:data(any) addr:0x02128a98
 _ZTV12daSnowball_c kind:data(any) addr:0x02128abc
 @1083 kind:data(any) addr:0x02128b38
 @1079 kind:data(any) addr:0x02128b40
@@ -179,7 +179,7 @@ g_profile_gamaguchi kind:data(any) addr:0x02128be0
 _ZTV8daGmch_c kind:data(any) addr:0x02128c04
 _ZTI15daObjIceBlock_c kind:data(any) addr:0x02128c80
 _ZTS15daObjIceBlock_c kind:data(any) addr:0x02128c8c
-g_profile_ICE_BLOCK_LL kind:data(any) addr:0x02128ca0
+g_profile_ice_block_ll kind:data(any) addr:0x02128ca0
 _ZTV15daObjIceBlock_c kind:data(any) addr:0x02128cc4
 g_huwahuwa_model_model_file kind:bss addr:0x02128d60
 g_huwahuwa_move_animation_file kind:bss addr:0x02128d68

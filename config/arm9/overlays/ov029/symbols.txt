@@ -122,50 +122,50 @@ s_wc_obj01_resources kind:data(any) addr:0x02113be8
 _ZTS14daObjWcObj01_c kind:data(any) addr:0x02113bf4
 g_profile_wc_obj01 kind:data(any) addr:0x02113c08 ambiguous
 _ZTV14daObjWcObj01_c kind:data(any) addr:0x02113c2c
-daObjWcObj01_c_vtblSlot7 kind:data(any) addr:0x02113c48 ambiguous
+da_obj_wc_obj01_c_vtbl_slot7 kind:data(any) addr:0x02113c48 ambiguous
 _ZTI15daObjWc_Obj02_c kind:data(any) addr:0x02113cac
 _ZTS15daObjWc_Obj02_c kind:data(any) addr:0x02113cb8
 g_profile_wc_obj02 kind:data(any) addr:0x02113ccc ambiguous
 _ZTV15daObjWc_Obj02_c kind:data(any) addr:0x02113cf0
-daObjWc_Obj02_c_vtblSlot1 kind:data(any) addr:0x02113cf4 ambiguous
-daObjWc_Obj02_c_vtblSlot16 kind:data(any) addr:0x02113d30 ambiguous
+da_obj_wc_obj02_c_vtbl_slot1 kind:data(any) addr:0x02113cf4 ambiguous
+da_obj_wc_obj02_c_vtbl_slot16 kind:data(any) addr:0x02113d30 ambiguous
 _ZTI15daObjWc_Obj03_c kind:data(any) addr:0x02113d70
 _ZTS15daObjWc_Obj03_c kind:data(any) addr:0x02113d7c
 g_profile_wc_obj03 kind:data(any) addr:0x02113d90 ambiguous
 _ZTV15daObjWc_Obj03_c kind:data(any) addr:0x02113db4
-daObjWc_Obj03_c_vtblSlot4 kind:data(any) addr:0x02113dc4 ambiguous
-daObjWc_Obj03_c_vtblSlot19 kind:data(any) addr:0x02113e00 ambiguous
+da_obj_wc_obj03_c_vtbl_slot4 kind:data(any) addr:0x02113dc4 ambiguous
+da_obj_wc_obj03_c_vtbl_slot19 kind:data(any) addr:0x02113e00 ambiguous
 _ZTI15daObjWc_Obj05_c kind:data(any) addr:0x02113e30
 _ZTS15daObjWc_Obj05_c kind:data(any) addr:0x02113e3c
 g_profile_wc_obj05 kind:data(any) addr:0x02113e50 ambiguous
-g_profile_WC_OBJ05_vtblHeader kind:data(any) addr:0x02113e6c ambiguous
+g_profile_wc_obj05_vtbl_header kind:data(any) addr:0x02113e6c ambiguous
 _ZTV15daObjWc_Obj05_c kind:data(any) addr:0x02113e74
 _ZTI14daObjWcObj06_c kind:data(any) addr:0x02113ef4
 s_wc_obj06_resources kind:data(any) addr:0x02113f00
 _ZTS14daObjWcObj06_c kind:data(any) addr:0x02113f0c
-g_profile_WC_OBJ06 kind:data(any) addr:0x02113f20 ambiguous
+g_profile_wc_obj06 kind:data(any) addr:0x02113f20 ambiguous
 _ZTV14daObjWcObj06_c kind:data(any) addr:0x02113f44
-daObjWcObj06_c_vtblSlot2 kind:data(any) addr:0x02113f4c ambiguous
-daObjWcObj06_c_vtblSlot13 kind:data(any) addr:0x02113f78 ambiguous
+da_obj_wc_obj06_c_vtbl_slot2 kind:data(any) addr:0x02113f4c ambiguous
+da_obj_wc_obj06_c_vtbl_slot13 kind:data(any) addr:0x02113f78 ambiguous
 s_wc_obj07_spin_step kind:data(any) addr:0x02113fc4
 _ZTI15daObjWc_Obj07_c kind:data(any) addr:0x02113fc8
 s_wc_obj07_resources kind:data(any) addr:0x02113fd4
 _ZTS15daObjWc_Obj07_c kind:data(any) addr:0x02113fe0
 g_profile_wc_ukisima kind:data(any) addr:0x02113ff4 ambiguous
-g_profile_WC_UKISIMA_vtblHeader kind:data(any) addr:0x02114010 ambiguous
+g_profile_wc_ukisima_vtbl_header kind:data(any) addr:0x02114010 ambiguous
 _ZTV15daObjWc_Obj07_c kind:data(any) addr:0x02114018
 _ZTI14daObjWc_Mizu_c kind:data(any) addr:0x02114098
 _ZTS14daObjWc_Mizu_c kind:data(any) addr:0x021140a4
-g_profile_WC_MIZU kind:data(any) addr:0x021140b8 ambiguous
+g_profile_wc_mizu kind:data(any) addr:0x021140b8 ambiguous
 _ZTV14daObjWc_Mizu_c kind:data(any) addr:0x021140dc
-daObjWc_Mizu_c_vtblSlot4 kind:data(any) addr:0x021140ec ambiguous
-daObjWc_Mizu_c_vtblSlot7 kind:data(any) addr:0x021140f8 ambiguous
-daObjWc_Mizu_c_vtblSlot11 kind:data(any) addr:0x02114108 ambiguous
+da_obj_wc_mizu_c_vtbl_slot4 kind:data(any) addr:0x021140ec ambiguous
+da_obj_wc_mizu_c_vtbl_slot7 kind:data(any) addr:0x021140f8 ambiguous
+da_obj_wc_mizu_c_vtbl_slot11 kind:data(any) addr:0x02114108 ambiguous
 _ZTI15daObjWc_Obj04_c kind:data(any) addr:0x0211415c
 _ZTS15daObjWc_Obj04_c kind:data(any) addr:0x02114168
-g_profile_WC_OBJ04 kind:data(any) addr:0x0211417c ambiguous
+g_profile_wc_obj04 kind:data(any) addr:0x0211417c ambiguous
 _ZTV15daObjWc_Obj04_c kind:data(any) addr:0x021141a0
-daObjWc_Obj04_c_vtblSlot11 kind:data(any) addr:0x021141cc ambiguous
+da_obj_wc_obj04_c_vtbl_slot11 kind:data(any) addr:0x021141cc ambiguous
 g_wc_obj01_model_file kind:bss addr:0x02114220
 g_wc_obj01_collision_file kind:bss addr:0x02114228
 @80 kind:bss addr:0x02114230

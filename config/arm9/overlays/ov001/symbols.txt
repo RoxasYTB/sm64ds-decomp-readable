@@ -21,18 +21,18 @@ _ZN9dThIcon_c17touch_area_updateEi kind:function(arm,size=0xfc) addr:0x020ab450
 _ZN9dThIcon_c6RenderEv kind:function(arm,size=0x4) addr:0x020ab54c
 _ZN9dThIcon_c8BehaviorEv kind:function(arm,size=0x60) addr:0x020ab550
 _ZN9dThIcon_c5PlaceEissss kind:function(arm,size=0x48) addr:0x020ab5b0
-gShadowCubeDisplayListIds kind:data(any) addr:0x020ab5f8
-gShadowCubeMaterialIds kind:data(any) addr:0x020ab5fc
-gShadowCylinderTransformIds kind:data(any) addr:0x020ab600
-gShadowCubeTransformIds kind:data(any) addr:0x020ab604
-gShadowCylinderMaterialIds kind:data(any) addr:0x020ab608
-gShadowCylinderDisplayListIds kind:data(any) addr:0x020ab60c
-gShadowCylinderDisplayListGroup kind:data(any) addr:0x020ab610
-gShadowCubeDisplayListGroup kind:data(any) addr:0x020ab618
-gShadowCubeDisplayList kind:data(any) addr:0x020ab620
-gShadowCylinderDisplayList kind:data(any) addr:0x020ab630
-gShadowCubeGxCommands kind:data(any) addr:0x020ab640
-gShadowCylinderGxCommands kind:data(any) addr:0x020ab6b0
+g_shadow_cube_display_list_ids kind:data(any) addr:0x020ab5f8
+g_shadow_cube_material_ids kind:data(any) addr:0x020ab5fc
+g_shadow_cylinder_transform_ids kind:data(any) addr:0x020ab600
+g_shadow_cube_transform_ids kind:data(any) addr:0x020ab604
+g_shadow_cylinder_material_ids kind:data(any) addr:0x020ab608
+g_shadow_cylinder_display_list_ids kind:data(any) addr:0x020ab60c
+g_shadow_cylinder_display_list_group kind:data(any) addr:0x020ab610
+g_shadow_cube_display_list_group kind:data(any) addr:0x020ab618
+g_shadow_cube_display_list kind:data(any) addr:0x020ab620
+g_shadow_cylinder_display_list kind:data(any) addr:0x020ab630
+g_shadow_cube_gx_commands kind:data(any) addr:0x020ab640
+g_shadow_cylinder_gx_commands kind:data(any) addr:0x020ab6b0
 _ZN5g_oam15g_mm_mario_iconE kind:data(any) addr:0x020ab800 ambiguous
 _ZN5g_oam21g_mm_mario_w_cap_iconE kind:data(any) addr:0x020ab808 ambiguous
 _ZN5g_oam21g_mm_mario_l_cap_iconE kind:data(any) addr:0x020ab820 ambiguous
@@ -133,24 +133,24 @@ _ZN5g_oam21g_dual_hand_mode_textE kind:data(any) addr:0x020ad2d0
 _ZTI10dCapIcon_c kind:data(any) addr:0x020ad450
 _ZTS10dCapIcon_c kind:data(any) addr:0x020ad458
 _ZTV10dCapIcon_c kind:data(any) addr:0x020ad470
-VTable_dCapIcon_c kind:data(any) addr:0x020ad470
+v_table_d_cap_icon_c kind:data(any) addr:0x020ad470
 _ZTI9dThIcon_c kind:data(any) addr:0x020ad478
 _ZTS9dThIcon_c kind:data(any) addr:0x020ad480
 _ZTV9dThIcon_c kind:data(any) addr:0x020ad494
-gShadowMaterialName kind:data(any) addr:0x020ad49c
-gShadowCubeBoneName kind:data(any) addr:0x020ad4a8
-gShadowCylinderBoneName kind:data(any) addr:0x020ad4b4
-gShadowCylinderMaterial kind:data(any) addr:0x020ad4c4
-gShadowCubeMaterial kind:data(any) addr:0x020ad4f4
-gShadowCubeModel kind:data(any) addr:0x020ad524 ambiguous
-gShadowCylinderModel kind:data(any) addr:0x020ad560 ambiguous
-gShadowCubeBone kind:data(any) addr:0x020ad59c
-gShadowCylinderBone kind:data(any) addr:0x020ad5dc
+g_shadow_material_name kind:data(any) addr:0x020ad49c
+g_shadow_cube_bone_name kind:data(any) addr:0x020ad4a8
+g_shadow_cylinder_bone_name kind:data(any) addr:0x020ad4b4
+g_shadow_cylinder_material kind:data(any) addr:0x020ad4c4
+g_shadow_cube_material kind:data(any) addr:0x020ad4f4
+g_shadow_cube_model kind:data(any) addr:0x020ad524 ambiguous
+g_shadow_cylinder_model kind:data(any) addr:0x020ad560 ambiguous
+g_shadow_cube_bone kind:data(any) addr:0x020ad59c
+g_shadow_cylinder_bone kind:data(any) addr:0x020ad5dc
 g_cap_icon_flash_timer kind:bss addr:0x020ad620
 g_cap_icon_dispatch_locked kind:bss addr:0x020ad624
 g_cap_icon_request_flags kind:bss addr:0x020ad628
 g_cap_icon_dispatch_flags kind:bss addr:0x020ad62c
 g_cap_icon_counts kind:bss addr:0x020ad630
 g_cap_icon_list_heads kind:bss addr:0x020ad634
-gShadowCylinderTransformBoneMap kind:bss addr:0x020ad640
-gShadowCubeTransformBoneMap kind:bss addr:0x020ad644
+g_shadow_cylinder_transform_bone_map kind:bss addr:0x020ad640
+g_shadow_cube_transform_bone_map kind:bss addr:0x020ad644

@@ -39,7 +39,7 @@ s_onimasu_clps_block kind:data(any) addr:0x02132220
 _ZTS8daOnms_c kind:data(any) addr:0x02132288
 s_move_sequences kind:data(any) addr:0x02132294
 _ZTI8daOnms_c kind:data(any) addr:0x021322a0
-g_profile_ONIMASU kind:data(any) addr:0x021322ac
+g_profile_onimasu kind:data(any) addr:0x021322ac
 _ZTV8daOnms_c kind:data(any) addr:0x021322d0
 s_move_sequence1 kind:data(any) addr:0x02132350
 s_move_sequence2 kind:data(any) addr:0x021323dc
@@ -49,4 +49,4 @@ g_onimasu_collision_file kind:bss addr:0x02132548
 @964 kind:bss addr:0x02132550
 @214 kind:bss addr:0x0213255c
 s_onms_states kind:bss addr:0x02132568
-sOnmsStatesBssTail kind:bss addr:0x021325b0
+s_onms_states_bss_tail kind:bss addr:0x021325b0

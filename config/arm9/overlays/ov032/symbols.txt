@@ -94,18 +94,18 @@ _ZTS12daBakubaku_c kind:data(any) addr:0x021137f0
 g_profile_bakubaku kind:data(any) addr:0x02113800 ambiguous
 _ZTV12daBakubaku_c kind:data(any) addr:0x02113824
 _ZTI13daObjTdFuta_c kind:data(any) addr:0x021138a0
-daObjTdFuta_c_typeinfoBase kind:data(any) addr:0x021138a8 ambiguous
+da_obj_td_futa_c_typeinfo_base kind:data(any) addr:0x021138a8 ambiguous
 _ZTS13daObjTdFuta_c kind:data(any) addr:0x021138ac
 g_profile_td_futa kind:data(any) addr:0x021138bc ambiguous
-g_profile_TD_FUTA_vtblHeader kind:data(any) addr:0x021138d8 ambiguous
+g_profile_td_futa_vtbl_header kind:data(any) addr:0x021138d8 ambiguous
 _ZTV13daObjTdFuta_c kind:data(any) addr:0x021138e0
 _ZTI14daObjTdWater_c kind:data(any) addr:0x02113960
 _ZTS14daObjTdWater_c kind:data(any) addr:0x0211396c
 g_profile_td_water kind:data(any) addr:0x02113980 ambiguous
 _ZTV14daObjTdWater_c kind:data(any) addr:0x021139a4
-daObjTdWater_c_vtblSlot3 kind:data(any) addr:0x021139b0 ambiguous
-daObjTdWater_c_vtblSlot20 kind:data(any) addr:0x021139f4 ambiguous
-daObjTdWater_c_vtblSlot23 kind:data(any) addr:0x02113a00 ambiguous
+da_obj_td_water_c_vtbl_slot3 kind:data(any) addr:0x021139b0 ambiguous
+da_obj_td_water_c_vtbl_slot20 kind:data(any) addr:0x021139f4 ambiguous
+da_obj_td_water_c_vtbl_slot23 kind:data(any) addr:0x02113a00 ambiguous
 s_td_water_zero_data kind:data(any) addr:0x02113a24
 g_bakubaku_model_file kind:bss addr:0x02113a40
 g_bakubaku_attack_animation_file kind:bss addr:0x02113a48

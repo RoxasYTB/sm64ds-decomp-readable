@@ -73,17 +73,17 @@ _ZTS17daObjKm3_Kuruma_c kind:data(any) addr:0x02112414
 g_profile_km3_kuruma kind:data(any) addr:0x02112428 ambiguous
 _ZTV17daObjKm3_Kuruma_c kind:data(any) addr:0x0211244c
 _ZTI17daObjKm3_Dorifu_c kind:data(any) addr:0x021124cc
-daObjKm3_Dorifu_c_typeinfoBase kind:data(any) addr:0x021124d4 ambiguous
+da_obj_km3_dorifu_c_typeinfo_base kind:data(any) addr:0x021124d4 ambiguous
 _ZTS17daObjKm3_Dorifu_c kind:data(any) addr:0x021124d8
-g_profile_KM3_DORIFU kind:data(any) addr:0x021124ec ambiguous
-g_profile_KM3_DORIFU_clipOffsetY kind:data(any) addr:0x021124f8 ambiguous
-g_profile_KM3_DORIFU_clipRadiusToFarDistance kind:data(any) addr:0x021124fc ambiguous
+g_profile_km3_dorifu kind:data(any) addr:0x021124ec ambiguous
+g_profile_km3_dorifu_clip_offset_y kind:data(any) addr:0x021124f8 ambiguous
+g_profile_km3_dorifu_clip_radius_to_far_distance kind:data(any) addr:0x021124fc ambiguous
 s_km3_dorifu_resources kind:data(any) addr:0x02112508
-sKm3DorifuResourcesTailAndVtblHeader kind:data(any) addr:0x02112530 ambiguous
+s_km3_dorifu_resources_tail_and_vtbl_header kind:data(any) addr:0x02112530 ambiguous
 _ZTV17daObjKm3_Dorifu_c kind:data(any) addr:0x0211254c
-daObjKm3_Dorifu_c_vtblSlot9 kind:data(any) addr:0x02112570 ambiguous
-daObjKm3_Dorifu_c_vtblSlot17 kind:data(any) addr:0x02112590 ambiguous
-daObjKm3_Dorifu_c_vtblZeroPadding0x80 kind:data(any) addr:0x021125cc ambiguous
+da_obj_km3_dorifu_c_vtbl_slot9 kind:data(any) addr:0x02112570 ambiguous
+da_obj_km3_dorifu_c_vtbl_slot17 kind:data(any) addr:0x02112590 ambiguous
+da_obj_km3_dorifu_c_vtbl_zero_padding0_x80 kind:data(any) addr:0x021125cc ambiguous
 g_km3_kurumajiku_collision_file kind:bss addr:0x021125e0
 g_km3_kurumajiku_model_file kind:bss addr:0x021125e8
 @977 kind:bss addr:0x021125f0

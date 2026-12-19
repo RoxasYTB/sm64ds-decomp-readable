@@ -330,6 +330,8 @@ def apply(obj, fit):
             mod, rom = rom_symbol_for(rr[2], rr[1])
             if rom is None:
                 raise FitError(f"{sec.name}+{r.offset:#x}: no ROM symbol at {rr[1]:#x}")
+            if sym.section is None and sym.name and not is_compiler_local(sym.name) and sym.bind != elf.STB_LOCAL:
+                fit.unknown_names.add(sym.name)
             r.symbol = import_symbol(rom.name)
             if r.type == R_ARM_ABS32:
                 r.addend = rr[1] - rom.addr
@@ -409,6 +411,7 @@ def fit_object(raw, unit, relaxed=False):
     if relaxed:
         raise FitError("mod --opt object differs from the stock one")
     fit = Fit(obj, unit).run()
+    fit.unknown_names = set()
     published = apply(obj, fit)
     return obj.write(), fit, published
 

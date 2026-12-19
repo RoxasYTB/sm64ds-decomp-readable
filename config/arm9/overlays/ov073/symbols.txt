@@ -105,26 +105,26 @@ __sinit_chilly_arena_ice.cpp kind:function(arm,size=0x1ec) addr:0x02122d48
 s_king_donketu_cylinder_offset kind:data(any) addr:0x02123040
 _ZTI16daKing_Donketu_c kind:data(any) addr:0x0212304c
 _ZTS16daKing_Donketu_c kind:data(any) addr:0x02123058
-g_profile_KING_DONKETU kind:data(any) addr:0x0212306c ambiguous
+g_profile_king_donketu kind:data(any) addr:0x0212306c ambiguous
 _ZTV16daKing_Donketu_c kind:data(any) addr:0x02123090
-sEwbIceStateSinkUpdatePmf kind:data(any) addr:0x0212310c
-sEwbIceStateArenaEnterPmf kind:data(any) addr:0x02123114
-sEwbIceStateSinkEnterPmf kind:data(any) addr:0x0212311c
-sEwbIceStateArenaUpdatePmf kind:data(any) addr:0x02123124
-sEwbIceStateReportUpdatePmf kind:data(any) addr:0x0212312c
-sEwbIceStateReportEnterPmf kind:data(any) addr:0x02123134
-sEwbIceStateSettledUpdatePmf kind:data(any) addr:0x0212313c
-sEwbIceStateSettledEnterPmf kind:data(any) addr:0x02123144
+s_ewb_ice_state_sink_update_pmf kind:data(any) addr:0x0212310c
+s_ewb_ice_state_arena_enter_pmf kind:data(any) addr:0x02123114
+s_ewb_ice_state_sink_enter_pmf kind:data(any) addr:0x0212311c
+s_ewb_ice_state_arena_update_pmf kind:data(any) addr:0x02123124
+s_ewb_ice_state_report_update_pmf kind:data(any) addr:0x0212312c
+s_ewb_ice_state_report_enter_pmf kind:data(any) addr:0x02123134
+s_ewb_ice_state_settled_update_pmf kind:data(any) addr:0x0212313c
+s_ewb_ice_state_settled_enter_pmf kind:data(any) addr:0x02123144
 _ZTI13daObjEwbIce_c kind:data(any) addr:0x0212314c
 _ZTS13daObjEwbIce_c kind:data(any) addr:0x02123158
-g_profile_EWB_ICE_A kind:data(any) addr:0x02123168 ambiguous
-g_profile_EWB_ICE_B kind:data(any) addr:0x02123184 ambiguous
-g_profile_EWB_ICE_C kind:data(any) addr:0x021231a0 ambiguous
-sEwbIceModelColumn kind:data(any) addr:0x021231bc
-sEwbIceCollisionColumn kind:data(any) addr:0x021231c0
-sEwbIceClpsColumn kind:data(any) addr:0x021231c4
+g_profile_ewb_ice_a kind:data(any) addr:0x02123168 ambiguous
+g_profile_ewb_ice_b kind:data(any) addr:0x02123184 ambiguous
+g_profile_ewb_ice_c kind:data(any) addr:0x021231a0 ambiguous
+s_ewb_ice_model_column kind:data(any) addr:0x021231bc
+s_ewb_ice_collision_column kind:data(any) addr:0x021231c0
+s_ewb_ice_clps_column kind:data(any) addr:0x021231c4
 _ZTV13daObjEwbIce_c kind:data(any) addr:0x021231e8
-daObjEwbIce_c_vtblSlot27 kind:data(any) addr:0x02123254 ambiguous
+da_obj_ewb_ice_c_vtbl_slot27 kind:data(any) addr:0x02123254 ambiguous
 g_king_ice_donketu_dead_animation_file kind:bss addr:0x02123280
 g_king_ice_donketu_walk_animation_file kind:bss addr:0x02123288
 g_king_ice_donketu_jump_ed_animation_file kind:bss addr:0x02123290
