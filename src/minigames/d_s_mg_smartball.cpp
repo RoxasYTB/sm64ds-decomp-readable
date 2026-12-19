@@ -76,6 +76,37 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #define SMARTBALL_CELL_CENTER 4
 #define SMARTBALL_CELL_PITCH 24 /* px between two cells' centres */
 #define SMARTBALL_NUM_LINES 8
+#define SMARTBALL_NUM_KINOKOS 25
+#define SMARTBALL_NUM_PROBES 32 /* UpdatePhysics tests a ring of 32 points, DEG(360) / 32 apart */
+#define SMARTBALL_STUCK_FRAMES 120 /* IsFinished: a ball this long without moving is done */
+#define SMARTBALL_SWALLOW_FRAMES 128 /* ArmExpire when a hole swallows the ball */
+#define SMARTBALL_ANA_PULL_DIV 64   /* a ball over a hole is pulled in by 1/64 of the overlap */
+#define SMARTBALL_PASSES_BALLS 0x11 /* the push-out loop tests the other balls in its first 17 passes */
+#define SMARTBALL_PASSES_MAX 0x21   /* and runs at most 33 passes */
+#define SMARTBALL_QUEUE_STEP 15     /* mQueueGap per place in the queue */
+#define SMARTBALL_SPRING_SOUND_COOLDOWN 5 /* soundTimer after the spring launches a ball */
+#define SMARTBALL_VOLUME_ROLL_MIN 0x40 /* the roll sound joins the flick from this volume */
+/* Tiles of the board's collision map, as GetTile reports them. */
+#define SMARTBALL_TILE_WEDGE_RIGHT 0x24d /* half-tile triangle: x + z >= 8, x >= z */
+#define SMARTBALL_TILE_WEDGE_LEFT 0x24e  /* x + z < 8, x < z */
+#define SMARTBALL_TILE_DIAMOND 0x24f     /* the diamond around the tile's centre */
+#define SMARTBALL_TILE_BAR_A 0x28f       /* vertical bar, x from 1 to 6 */
+#define SMARTBALL_TILE_BAR_B 0x2af
+#define SMARTBALL_TILE_PX 8              /* a map tile is 8 px square */
+#define SMARTBALL_TILE_HALF_PX 4
+#define SMARTBALL_BOTTOM_ROW_START (SMARTBALL_NUM_CELLS - SMARTBALL_GRID) /* index of the bottom row's first cell */
+/* Corners of a wing blade's quad, and of a propeller blade's diamond. */
+enum {
+    SMARTBALL_WING_BASE_L, SMARTBALL_WING_BASE_R, SMARTBALL_WING_TIP_L, SMARTBALL_WING_TIP_R
+};
+enum {
+    SMARTBALL_PROP_TIP_A, SMARTBALL_PROP_WAIST_L, SMARTBALL_PROP_WAIST_R, SMARTBALL_PROP_TIP_B
+};
+#define SMARTBALL_WING_BLADE_DX 16 /* x offset of each blade sprite from the wing, px */
+#define SMARTBALL_FANFARE_BLINK_MASK 0x3c /* lit cells blink: on while (timer & mask) >= ON */
+#define SMARTBALL_FANFARE_BLINK_ON 0x1e
+#define SMARTBALL_TILE_BYTES 2 /* a BG map entry is a u16 */
+#define SMARTBALL_LINK_LEFT_BYTES 4 /* the left join tile is two tiles left of the cell's centre */
 /* param1's low byte: nonzero picks the alternate sprite sets. */
 #define SMARTBALL_VARIANT_MASK 0xff
 /* PlayBank2WithTrackParams's second argument, the same at every call here. */
@@ -370,48 +401,48 @@ void cMgSmartball_wing_c::Trigger() {
 }
 
 void cMgSmartball_wing_c::RebuildVerts() {
-    mVertices[0].x = -FX32_CONST(4);
-    mVertices[0].y = 0;
-    mVertices[1].x = FX32_CONST(4);
-    mVertices[1].y = 0;
-    mVertices[2].x = -FX32_CONST(4);
-    mVertices[2].y = -FX32_CONST(24);
-    mVertices[3].x = FX32_CONST(4);
-    mVertices[3].y = -FX32_CONST(24);
-    mVertices[SMARTBALL_VERTS_PER_QUAD].x = -FX32_CONST(4);
-    mVertices[SMARTBALL_VERTS_PER_QUAD].y = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x = FX32_CONST(4);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x = -FX32_CONST(4);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y = -FX32_CONST(24);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].x = FX32_CONST(4);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].y = -FX32_CONST(24);
+    mVertices[SMARTBALL_WING_BASE_L].x = -FX32_CONST(4);
+    mVertices[SMARTBALL_WING_BASE_L].y = 0;
+    mVertices[SMARTBALL_WING_BASE_R].x = FX32_CONST(4);
+    mVertices[SMARTBALL_WING_BASE_R].y = 0;
+    mVertices[SMARTBALL_WING_TIP_L].x = -FX32_CONST(4);
+    mVertices[SMARTBALL_WING_TIP_L].y = -FX32_CONST(24);
+    mVertices[SMARTBALL_WING_TIP_R].x = FX32_CONST(4);
+    mVertices[SMARTBALL_WING_TIP_R].y = -FX32_CONST(24);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L].x = -FX32_CONST(4);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L].y = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].x = FX32_CONST(4);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].y = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].x = -FX32_CONST(4);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].y = -FX32_CONST(24);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R].x = FX32_CONST(4);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R].y = -FX32_CONST(24);
 
-    ((Vector2 *)&mVertices[0])->Rotate((s16)-mAngle);
-    ((Vector2 *)&mVertices[1])->Rotate((s16)-mAngle);
-    ((Vector2 *)&mVertices[2])->Rotate((s16)-mAngle);
-    ((Vector2 *)&mVertices[3])->Rotate((s16)-mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + 1])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + 2])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + 3])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_WING_BASE_L])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_WING_BASE_R])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_WING_TIP_L])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_WING_TIP_R])->Rotate((s16)-mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R])->Rotate(mAngle);
 
-    mVertices[0].x += mCurrent.x - FX32_CONST(16);
-    mVertices[0].y += mCurrent.y + FX32_CONST(40);
-    mVertices[1].x += mCurrent.x - FX32_CONST(16);
-    mVertices[1].y += mCurrent.y + FX32_CONST(40);
-    mVertices[2].x += mCurrent.x - FX32_CONST(16);
-    mVertices[2].y += mCurrent.y + FX32_CONST(40);
-    mVertices[3].x += mCurrent.x - FX32_CONST(16);
-    mVertices[3].y += mCurrent.y + FX32_CONST(40);
-    mVertices[SMARTBALL_VERTS_PER_QUAD].x += mCurrent.x + FX32_CONST(16);
-    mVertices[SMARTBALL_VERTS_PER_QUAD].y += mCurrent.y + FX32_CONST(40);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x += mCurrent.x + FX32_CONST(16);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y += mCurrent.y + FX32_CONST(40);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x += mCurrent.x + FX32_CONST(16);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y += mCurrent.y + FX32_CONST(40);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].x += mCurrent.x + FX32_CONST(16);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_WING_BASE_L].x += mCurrent.x - FX32_CONST(16);
+    mVertices[SMARTBALL_WING_BASE_L].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_WING_BASE_R].x += mCurrent.x - FX32_CONST(16);
+    mVertices[SMARTBALL_WING_BASE_R].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_WING_TIP_L].x += mCurrent.x - FX32_CONST(16);
+    mVertices[SMARTBALL_WING_TIP_L].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_WING_TIP_R].x += mCurrent.x - FX32_CONST(16);
+    mVertices[SMARTBALL_WING_TIP_R].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L].x += mCurrent.x + FX32_CONST(16);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].x += mCurrent.x + FX32_CONST(16);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].x += mCurrent.x + FX32_CONST(16);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].y += mCurrent.y + FX32_CONST(40);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R].x += mCurrent.x + FX32_CONST(16);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R].y += mCurrent.y + FX32_CONST(40);
 }
 
 int cMgSmartball_wing_c::HitTest(Vector2 *point) {
@@ -433,45 +464,45 @@ int cMgSmartball_wing_c::HitTest(Vector2 *point) {
 
     triangle0Point.x = point->x;
     triangle0Point.y = point->y;
-    triangle0A.x = mVertices[0].x;
-    triangle0A.y = mVertices[0].y;
-    triangle0B.x = mVertices[1].x;
-    triangle0B.y = mVertices[1].y;
-    triangle0C.x = mVertices[2].x;
-    triangle0C.y = mVertices[2].y;
+    triangle0A.x = mVertices[SMARTBALL_WING_BASE_L].x;
+    triangle0A.y = mVertices[SMARTBALL_WING_BASE_L].y;
+    triangle0B.x = mVertices[SMARTBALL_WING_BASE_R].x;
+    triangle0B.y = mVertices[SMARTBALL_WING_BASE_R].y;
+    triangle0C.x = mVertices[SMARTBALL_WING_TIP_L].x;
+    triangle0C.y = mVertices[SMARTBALL_WING_TIP_L].y;
     if (PointInTriangle(&triangle0Point, &triangle0A, &triangle0B, &triangle0C))
         return 1;
 
     triangle1Point.x = point->x;
     triangle1Point.y = point->y;
-    triangle1A.x = mVertices[1].x;
-    triangle1A.y = mVertices[1].y;
-    triangle1B.x = mVertices[2].x;
-    triangle1B.y = mVertices[2].y;
-    triangle1C.x = mVertices[3].x;
-    triangle1C.y = mVertices[3].y;
+    triangle1A.x = mVertices[SMARTBALL_WING_BASE_R].x;
+    triangle1A.y = mVertices[SMARTBALL_WING_BASE_R].y;
+    triangle1B.x = mVertices[SMARTBALL_WING_TIP_L].x;
+    triangle1B.y = mVertices[SMARTBALL_WING_TIP_L].y;
+    triangle1C.x = mVertices[SMARTBALL_WING_TIP_R].x;
+    triangle1C.y = mVertices[SMARTBALL_WING_TIP_R].y;
     if (PointInTriangle(&triangle1Point, &triangle1A, &triangle1B, &triangle1C))
         return 1;
 
     triangle2Point.x = point->x;
     triangle2Point.y = point->y;
-    triangle2A.x = mVertices[SMARTBALL_VERTS_PER_QUAD].x;
-    triangle2A.y = mVertices[SMARTBALL_VERTS_PER_QUAD].y;
-    triangle2B.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x;
-    triangle2B.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y;
-    triangle2C.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x;
-    triangle2C.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y;
+    triangle2A.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L].x;
+    triangle2A.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_L].y;
+    triangle2B.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].x;
+    triangle2B.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].y;
+    triangle2C.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].x;
+    triangle2C.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].y;
     if (PointInTriangle(&triangle2Point, &triangle2A, &triangle2B, &triangle2C))
         return 1;
 
     triangle3Point.x = point->x;
     triangle3Point.y = point->y;
-    triangle3A.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x;
-    triangle3A.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y;
-    triangle3B.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x;
-    triangle3B.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y;
-    triangle3C.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 3].x;
-    triangle3C.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 3].y;
+    triangle3A.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].x;
+    triangle3A.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_BASE_R].y;
+    triangle3B.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].x;
+    triangle3B.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_L].y;
+    triangle3C.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R].x;
+    triangle3C.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_WING_TIP_R].y;
     return PointInTriangle(&triangle3Point, &triangle3A, &triangle3B, &triangle3C);
 }
 
@@ -483,13 +514,13 @@ void cMgSmartball_wing_c::Update() {
         Mg_RenderSpriteBoth(sSmartballWingBodySprites[1], mCurrent.x >> 12, (mCurrent.y >> 12) + SMARTBALL_PLATE_DY,
                             -1, SMARTBALL_LAYER_MID);
     }
-    OAM::Render(0, sSmartballWingSprites[0], (mCurrent.x >> 12) - 16, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y,
+    OAM::Render(0, sSmartballWingSprites[0], (mCurrent.x >> 12) - SMARTBALL_WING_BLADE_DX, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y,
                 -1, 1, FX32_ONE, FX32_ONE, (unsigned short)(short)(-DEG(90) - mAngle), -1);
-    OAM::Render(0, sSmartballWingSprites[0], (mCurrent.x >> 12) + 16, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y,
+    OAM::Render(0, sSmartballWingSprites[0], (mCurrent.x >> 12) + SMARTBALL_WING_BLADE_DX, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y,
                 -1, 1, FX32_ONE, FX32_ONE, (unsigned short)(short)(mAngle - DEG(90)), -1);
-    OAM::Render(0, sSmartballWingSprites[1], (mCurrent.x >> 12) - 16, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y + SMARTBALL_PLATE_DY,
+    OAM::Render(0, sSmartballWingSprites[1], (mCurrent.x >> 12) - SMARTBALL_WING_BLADE_DX, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y + SMARTBALL_PLATE_DY,
                 -1, SMARTBALL_LAYER_MID, FX32_ONE, FX32_ONE, (unsigned short)(short)(-DEG(90) - mAngle), -1);
-    OAM::Render(0, sSmartballWingSprites[1], (mCurrent.x >> 12) + 16, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y + SMARTBALL_PLATE_DY,
+    OAM::Render(0, sSmartballWingSprites[1], (mCurrent.x >> 12) + SMARTBALL_WING_BLADE_DX, (mCurrent.y >> 12) + SMARTBALL_WING_BLADE_Y + SMARTBALL_PLATE_DY,
                 -1, SMARTBALL_LAYER_MID, FX32_ONE, FX32_ONE, (unsigned short)(short)(mAngle - DEG(90)), -1);
 }
 
@@ -659,7 +690,7 @@ void cMgSmartball_board_c::Update() {
                                         1);
                 mCellHighlight[i] = 1;
                 mCellHighlight[i + SMARTBALL_GRID] = 1;
-                mCellHighlight[i + 2 * SMARTBALL_GRID] = 1;
+                mCellHighlight[i + SMARTBALL_BOTTOM_ROW_START] = 1;
                 break;
             case SMARTBALL_LINE_ROW_TOP:
             case SMARTBALL_LINE_ROW_MID:
@@ -721,7 +752,7 @@ void cMgSmartball_board_c::Update() {
                                         mCurrent.y >> 12, -1, 1);
                 mCellHighlight[SMARTBALL_GRID - 1] = 1;
                 mCellHighlight[SMARTBALL_CELL_CENTER] = 1;
-                mCellHighlight[2 * SMARTBALL_GRID] = 1;
+                mCellHighlight[SMARTBALL_BOTTOM_ROW_START] = 1;
                 break;
             }
         }
@@ -733,7 +764,7 @@ void cMgSmartball_board_c::Update() {
 
         if (ang < DEG(90))
             idx = j + SMARTBALL_SPRITE_CELL_BACK;
-        else if (mCellHighlight[j] == 1 && (mFanfareTimer & 0x3c) >= 0x1e)
+        else if (mCellHighlight[j] == 1 && (mFanfareTimer & SMARTBALL_FANFARE_BLINK_MASK) >= SMARTBALL_FANFARE_BLINK_ON)
             idx = j + SMARTBALL_SPRITE_CELL_LIT;
         else
             idx = j + SMARTBALL_SPRITE_CELL_FRONT;
@@ -794,7 +825,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
     for (i = -1; i <= 1; i++) {
         int row = (cy + i) << 6;
         jj = -1;
-        kk = -2;
+        kk = -SMARTBALL_TILE_BYTES;
         do {
             if (idx == 0) {
                 tile = (u16)(jj + b0);
@@ -803,8 +834,8 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
             }
             p = (char *)G2S_GetBG3ScrPtr();
             t1 = tile | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + row + cx * 2 + kk, t1, 2);
-            kk += 2;
+            MI_CpuFill16(p + row + cx * SMARTBALL_TILE_BYTES + kk, t1, SMARTBALL_TILE_BYTES);
+            kk += SMARTBALL_TILE_BYTES;
             jj++;
         } while (jj <= 0);
         b0 += SMARTBALL_TILE_ROW_STEP;
@@ -822,7 +853,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         for (i2 = -1; i2 <= 1; i2++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i2) << 6);
             t2 = (base + SMARTBALL_TILE_ROW_STEP * i2) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * 2 - 4, t2, 2);
+            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES - SMARTBALL_LINK_LEFT_BYTES, t2, SMARTBALL_TILE_BYTES);
         }
     }
 
@@ -831,7 +862,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         for (i3 = -1; i3 <= 0; i3++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i3) << 6);
             t3 = (SMARTBALL_TILE_LINK_END + SMARTBALL_TILE_ROW_STEP * i3) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * 2 + 2, t3, 2);
+            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, t3, SMARTBALL_TILE_BYTES);
         }
         return;
     }
@@ -841,7 +872,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         for (i4 = -1; i4 <= 1; i4++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i4) << 6);
             t4 = (SMARTBALL_TILE_LINK_CLAIMED + SMARTBALL_TILE_ROW_STEP * i4) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * 2 + 2, t4, 2);
+            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, t4, SMARTBALL_TILE_BYTES);
         }
         return;
     }
@@ -851,7 +882,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         for (i5 = -1; i5 <= 1; i5++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i5) << 6);
             t5 = (SMARTBALL_TILE_LINK_OPEN_RIGHT + SMARTBALL_TILE_ROW_STEP * i5) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * 2 + 2, t5, 2);
+            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, t5, SMARTBALL_TILE_BYTES);
         }
     }
 }
@@ -883,14 +914,14 @@ void cMgSmartball_board_c::ClaimCell(int i) {
     Sound::PlayBank2_2D(NCS_SE_MGM_AB_P_TURN);
     count = 0;
     if (slot < SMARTBALL_GRID) {
-        if (mCells[slot + SMARTBALL_GRID] == 1 && mCells[slot + 2 * SMARTBALL_GRID] == 1) {
+        if (mCells[slot + SMARTBALL_GRID] == 1 && mCells[slot + SMARTBALL_BOTTOM_ROW_START] == 1) {
             mLineTimer[slot] = SMARTBALL_LINE_TIMER_FRAMES;
             mFanfareTimer = SMARTBALL_FANFARE_FRAMES;
             mLineScored[slot] = 1;
             count += 1;
             mLinesScored++;
         }
-    } else if (slot < 2 * SMARTBALL_GRID) {
+    } else if (slot < SMARTBALL_BOTTOM_ROW_START) {
         if (mCells[slot - SMARTBALL_GRID] == 1 && mCells[slot + SMARTBALL_GRID] == 1) {
             mLineTimer[slot - SMARTBALL_GRID] = SMARTBALL_LINE_TIMER_FRAMES;
             mFanfareTimer = SMARTBALL_FANFARE_FRAMES;
@@ -899,10 +930,10 @@ void cMgSmartball_board_c::ClaimCell(int i) {
             mLinesScored++;
         }
     } else {
-        if (mCells[slot - 2 * SMARTBALL_GRID] == 1 && mCells[slot - SMARTBALL_GRID] == 1) {
-            mLineTimer[slot - 2 * SMARTBALL_GRID] = SMARTBALL_LINE_TIMER_FRAMES;
+        if (mCells[slot - SMARTBALL_BOTTOM_ROW_START] == 1 && mCells[slot - SMARTBALL_GRID] == 1) {
+            mLineTimer[slot - SMARTBALL_BOTTOM_ROW_START] = SMARTBALL_LINE_TIMER_FRAMES;
             mFanfareTimer = SMARTBALL_FANFARE_FRAMES;
-            mLineScored[slot - 2 * SMARTBALL_GRID] = 1;
+            mLineScored[slot - SMARTBALL_BOTTOM_ROW_START] = 1;
             count += 1;
             mLinesScored++;
         }
@@ -944,7 +975,7 @@ void cMgSmartball_board_c::ClaimCell(int i) {
         }
         break;
     case SMARTBALL_GRID - 1:
-        if (mCells[SMARTBALL_CELL_CENTER] == 1 && mCells[2 * SMARTBALL_GRID] == 1) {
+        if (mCells[SMARTBALL_CELL_CENTER] == 1 && mCells[SMARTBALL_BOTTOM_ROW_START] == 1) {
             mLineTimer[SMARTBALL_LINE_DIAGONAL_UP] = SMARTBALL_LINE_TIMER_FRAMES;
             mFanfareTimer = SMARTBALL_FANFARE_FRAMES;
             mLineScored[SMARTBALL_LINE_DIAGONAL_UP] = 1;
@@ -960,7 +991,7 @@ void cMgSmartball_board_c::ClaimCell(int i) {
             count += 1;
             mLinesScored++;
         }
-        if (mCells[SMARTBALL_GRID - 1] == 1 && mCells[2 * SMARTBALL_GRID] == 1) {
+        if (mCells[SMARTBALL_GRID - 1] == 1 && mCells[SMARTBALL_BOTTOM_ROW_START] == 1) {
             mLineTimer[SMARTBALL_LINE_DIAGONAL_UP] = SMARTBALL_LINE_TIMER_FRAMES;
             mFanfareTimer = SMARTBALL_FANFARE_FRAMES;
             mLineScored[SMARTBALL_LINE_DIAGONAL_UP] = 1;
@@ -968,7 +999,7 @@ void cMgSmartball_board_c::ClaimCell(int i) {
             mLinesScored++;
         }
         break;
-    case 2 * SMARTBALL_GRID:
+    case SMARTBALL_BOTTOM_ROW_START:
         if (mCells[SMARTBALL_GRID - 1] == 1 && mCells[SMARTBALL_CELL_CENTER] == 1) {
             mLineTimer[SMARTBALL_LINE_DIAGONAL_UP] = SMARTBALL_LINE_TIMER_FRAMES;
             mFanfareTimer = SMARTBALL_FANFARE_FRAMES;
@@ -1370,7 +1401,7 @@ void cMgSmartball_slot_c::SaveSnapshot() {
 /* Slot 2: clears the reels, timers and sound handle. */
 void cMgSmartball_slot_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < SMARTBALL_NUM_REELS; i++) {
         mReelOffset[i].x = 0;
         mReelOffset[i].y = 0;
         mReelVel[i].x = 0;
@@ -1664,103 +1695,103 @@ int cMgSmartball_propeller_c::HitTest(Vector2 *p) {
 
     s0.x = p->x;
     s0.y = p->y;
-    s1.x = mVertices[0].x;
-    s1.y = mVertices[0].y;
-    s2.x = mVertices[1].x;
-    s2.y = mVertices[1].y;
-    s3.x = mVertices[2].x;
-    s3.y = mVertices[2].y;
+    s1.x = mVertices[SMARTBALL_PROP_TIP_A].x;
+    s1.y = mVertices[SMARTBALL_PROP_TIP_A].y;
+    s2.x = mVertices[SMARTBALL_PROP_WAIST_L].x;
+    s2.y = mVertices[SMARTBALL_PROP_WAIST_L].y;
+    s3.x = mVertices[SMARTBALL_PROP_WAIST_R].x;
+    s3.y = mVertices[SMARTBALL_PROP_WAIST_R].y;
     if (PointInTriangle(&s0, &s1, &s2, &s3))
         return 1;
 
     t0.x = p->x;
     t0.y = p->y;
-    t1.x = mVertices[3].x;
-    t1.y = mVertices[3].y;
-    t2.x = mVertices[1].x;
-    t2.y = mVertices[1].y;
-    t3.x = mVertices[2].x;
-    t3.y = mVertices[2].y;
+    t1.x = mVertices[SMARTBALL_PROP_TIP_B].x;
+    t1.y = mVertices[SMARTBALL_PROP_TIP_B].y;
+    t2.x = mVertices[SMARTBALL_PROP_WAIST_L].x;
+    t2.y = mVertices[SMARTBALL_PROP_WAIST_L].y;
+    t3.x = mVertices[SMARTBALL_PROP_WAIST_R].x;
+    t3.y = mVertices[SMARTBALL_PROP_WAIST_R].y;
     if (PointInTriangle(&t0, &t1, &t2, &t3))
         return 1;
 
     u0.x = p->x;
     u0.y = p->y;
-    u1.x = mVertices[SMARTBALL_VERTS_PER_QUAD].x;
-    u1.y = mVertices[SMARTBALL_VERTS_PER_QUAD].y;
-    u2.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x;
-    u2.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y;
-    u3.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x;
-    u3.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y;
+    u1.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A].x;
+    u1.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A].y;
+    u2.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].x;
+    u2.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].y;
+    u3.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].x;
+    u3.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].y;
     if (PointInTriangle(&u0, &u1, &u2, &u3))
         return 1;
 
     v0.x = p->x;
     v0.y = p->y;
-    v1.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 3].x;
-    v1.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 3].y;
-    v2.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x;
-    v2.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y;
-    v3.x = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x;
-    v3.y = mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y;
+    v1.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].x;
+    v1.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].y;
+    v2.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].x;
+    v2.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].y;
+    v3.x = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].x;
+    v3.y = mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].y;
     return PointInTriangle(&v0, &v1, &v2, &v3) != 0;
 }
 
 void cMgSmartball_propeller_c::RebuildVerts() {
-    mVertices[0].x = FX32_CONST(32);
-    mVertices[0].y = 0;
-    mVertices[1].x = 0;
-    mVertices[1].y = -FX32_CONST(11);
-    mVertices[2].x = 0;
-    mVertices[2].y = FX32_CONST(11);
-    mVertices[3].x = -FX32_CONST(32);
-    mVertices[3].y = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD].x = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD].y = FX32_CONST(32);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x = -FX32_CONST(11);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x = FX32_CONST(11);
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].x = 0;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].y = -FX32_CONST(32);
+    mVertices[SMARTBALL_PROP_TIP_A].x = FX32_CONST(32);
+    mVertices[SMARTBALL_PROP_TIP_A].y = 0;
+    mVertices[SMARTBALL_PROP_WAIST_L].x = 0;
+    mVertices[SMARTBALL_PROP_WAIST_L].y = -FX32_CONST(11);
+    mVertices[SMARTBALL_PROP_WAIST_R].x = 0;
+    mVertices[SMARTBALL_PROP_WAIST_R].y = FX32_CONST(11);
+    mVertices[SMARTBALL_PROP_TIP_B].x = -FX32_CONST(32);
+    mVertices[SMARTBALL_PROP_TIP_B].y = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A].x = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A].y = FX32_CONST(32);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].x = -FX32_CONST(11);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].y = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].x = FX32_CONST(11);
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].y = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].x = 0;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].y = -FX32_CONST(32);
 
-    ((Vector2 *)&mVertices[0])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[1])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[2])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[3])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + 1])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + 2])->Rotate(mAngle);
-    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + 3])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_PROP_TIP_A])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_PROP_WAIST_L])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_PROP_WAIST_R])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_PROP_TIP_B])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R])->Rotate(mAngle);
+    ((Vector2 *)&mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B])->Rotate(mAngle);
 
-    mVertices[0].x += mCurrent.x;
-    mVertices[0].y += mCurrent.y;
-    mVertices[1].x += mCurrent.x;
-    mVertices[1].y += mCurrent.y;
-    mVertices[2].x += mCurrent.x;
-    mVertices[2].y += mCurrent.y;
-    mVertices[3].x += mCurrent.x;
-    mVertices[3].y += mCurrent.y;
-    mVertices[SMARTBALL_VERTS_PER_QUAD].x += mCurrent.x;
-    mVertices[SMARTBALL_VERTS_PER_QUAD].y += mCurrent.y;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].x += mCurrent.x;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 1].y += mCurrent.y;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].x += mCurrent.x;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 2].y += mCurrent.y;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].x += mCurrent.x;
-    mVertices[SMARTBALL_VERTS_PER_QUAD + 3].y += mCurrent.y;
+    mVertices[SMARTBALL_PROP_TIP_A].x += mCurrent.x;
+    mVertices[SMARTBALL_PROP_TIP_A].y += mCurrent.y;
+    mVertices[SMARTBALL_PROP_WAIST_L].x += mCurrent.x;
+    mVertices[SMARTBALL_PROP_WAIST_L].y += mCurrent.y;
+    mVertices[SMARTBALL_PROP_WAIST_R].x += mCurrent.x;
+    mVertices[SMARTBALL_PROP_WAIST_R].y += mCurrent.y;
+    mVertices[SMARTBALL_PROP_TIP_B].x += mCurrent.x;
+    mVertices[SMARTBALL_PROP_TIP_B].y += mCurrent.y;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A].x += mCurrent.x;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_A].y += mCurrent.y;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].x += mCurrent.x;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_L].y += mCurrent.y;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].x += mCurrent.x;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_WAIST_R].y += mCurrent.y;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].x += mCurrent.x;
+    mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].y += mCurrent.y;
 }
 
 /* Slot 1: draws the two propeller caps rotated by the base angle. */
 void cMgSmartball_propeller_c::Update() {
     int b = (short)((((long long)FX_SinCosTable_[((unsigned short)mAngle >> 4) * 2 + 1] << 12) +
-                     0x800) >>
+                     FX32_CONST(0.5)) >>
                     12);
     int a;
     Matrix2x2 mtx;
 
     mtx.m00 = b;
-    a = (short)((((long long)FX_SinCosTable_[((unsigned short)mAngle >> 4) * 2] << 12) + 0x800) >>
+    a = (short)((((long long)FX_SinCosTable_[((unsigned short)mAngle >> 4) * 2] << 12) + FX32_CONST(0.5)) >>
                 12);
     mtx.m11 = b;
     mtx.m01 = a;
@@ -2141,7 +2172,7 @@ int cMgSmartball_ball_c::IsOut() {
     if (state3a == 1)
         return 1;
     int v = mCurrent.y;
-    if (v < -0xa0000)
+    if (v < -FX32_CONST(160))
         return 1;
     if (v < 0) {
         if (mCurrent.x < FX32_CONST(208))
@@ -2162,7 +2193,7 @@ int cMgSmartball_ball_c::ArmExpire(int val) {
 int cMgSmartball_ball_c::IsFinished() {
     if ((mpManager->param1 & SMARTBALL_VARIANT_MASK) != 0 && mCurrent.x < FX32_CONST(224) && mCurrent.y >= FX32_CONST(80) &&
         mCurrent.y < FX32_CONST(136)) {
-        if (mStuckFrames >= 120)
+        if (mStuckFrames >= SMARTBALL_STUCK_FRAMES)
             return 1;
     }
     if (mInPlay == 0)
@@ -2354,7 +2385,7 @@ int cMgSmartball_ball_c::AtSpring(Vector2 *b) {
         return 0;
     if (b->x >= FX32_CONST(220)) {
         CopyObjectPos(local, base->mpSpring);
-        if (b->y >= local[1] - 0x20000)
+        if (b->y >= local[1] - FX32_CONST(32))
             return 1;
     }
     return 0;
@@ -2369,31 +2400,31 @@ int cMgSmartball_ball_c::OnSlope(Vector2 *p) {
     local[1] = p->y;
     v = mpManager->GetTile(local);
 
-    if (v == 0x24d) {
-        z = (p->y >> 12) & 7;
-        x = (p->x >> 12) & 7;
+    if (v == SMARTBALL_TILE_WEDGE_RIGHT) {
+        z = (p->y >> 12) & (SMARTBALL_TILE_PX - 1);
+        x = (p->x >> 12) & (SMARTBALL_TILE_PX - 1);
         diff = x - z;
-        if (x + z >= 8 && diff >= 0)
+        if (x + z >= SMARTBALL_TILE_PX && diff >= 0)
             return 1;
-    } else if (v == 0x24e) {
-        z = (p->y >> 12) & 7;
-        x = (p->x >> 12) & 7;
+    } else if (v == SMARTBALL_TILE_WEDGE_LEFT) {
+        z = (p->y >> 12) & (SMARTBALL_TILE_PX - 1);
+        x = (p->x >> 12) & (SMARTBALL_TILE_PX - 1);
         diff = x - z;
-        if (x + z < 8 && diff < 0)
+        if (x + z < SMARTBALL_TILE_PX && diff < 0)
             return 1;
-    } else if (v == 0x24f) {
-        z = (p->y >> 12) & 7;
-        x = (p->x >> 12) & 7;
+    } else if (v == SMARTBALL_TILE_DIAMOND) {
+        z = (p->y >> 12) & (SMARTBALL_TILE_PX - 1);
+        x = (p->x >> 12) & (SMARTBALL_TILE_PX - 1);
         diff = x - z;
-        if (x + z >= 4 && x + z < 12 && diff >= -4 && diff < 4)
+        if (x + z >= SMARTBALL_TILE_HALF_PX && x + z < SMARTBALL_TILE_PX + SMARTBALL_TILE_HALF_PX && diff >= -SMARTBALL_TILE_HALF_PX && diff < SMARTBALL_TILE_HALF_PX)
             return 1;
-    } else if (v == 0x28f) {
-        x = (p->x >> 12) & 7;
-        if (x >= 1 && x < 7)
+    } else if (v == SMARTBALL_TILE_BAR_A) {
+        x = (p->x >> 12) & (SMARTBALL_TILE_PX - 1);
+        if (x >= 1 && x < SMARTBALL_TILE_PX - 1)
             return 1;
-    } else if (v == 0x2af) {
-        x = (p->x >> 12) & 7;
-        if (x >= 1 && x < 7)
+    } else if (v == SMARTBALL_TILE_BAR_B) {
+        x = (p->x >> 12) & (SMARTBALL_TILE_PX - 1);
+        if (x >= 1 && x < SMARTBALL_TILE_PX - 1)
             return 1;
     }
     return 0;
@@ -2407,7 +2438,7 @@ int cMgSmartball_ball_c::NeedsRespawn(Vector2 *arg) {
         int dx = arg->x - mSwallowX;
         int dxsq = FX_MUL(dx, dx);
         int dzsq = FX_MUL(dz, dz);
-        return dxsq + dzsq >= 0x100000;
+        return dxsq + dzsq >= FX32_CONST(16 * 16);
     }
 
     x = arg->x;
@@ -2432,8 +2463,8 @@ int cMgSmartball_ball_c::NeedsRespawn(Vector2 *arg) {
     }
 
     z2 = arg->y;
-    if (z2 >= 0x80000) {
-        if (z2 < 0x88000 && x < FX32_CONST(224))
+    if (z2 >= FX32_CONST(128)) {
+        if (z2 < FX32_CONST(136) && x < FX32_CONST(224))
             return 1;
         {
             Vector2 p, q0, q1, q2;
@@ -2450,12 +2481,12 @@ int cMgSmartball_ball_c::NeedsRespawn(Vector2 *arg) {
         }
         if (arg->x >= FX32_CONST(8) && arg->x < FX32_CONST(224) && arg->y >= FX32_CONST(162))
             return 1;
-    } else if (z2 < -0x70000) {
+    } else if (z2 < -FX32_CONST(112)) {
         int u = x - FX32_CONST(128);
-        int v = z2 + 0x70000;
+        int v = z2 + FX32_CONST(112);
         int usq = FX_MUL(u, u);
         int vsq = FX_MUL(v, v);
-        if (usq + vsq >= 0x3840000)
+        if (usq + vsq >= FX32_CONST(120 * 120))
             return 1;
     }
     return 0;
@@ -2487,7 +2518,7 @@ void cMgSmartball_ball_c::QueueBehind() {
     if ((vm1 == cur && GetObjBoard(mgr, cur)->mInPlay != 0) || (val == cur && mInPlay == 0)) {
         p = GetObjBoard(mgr, cur);
         CopyObjectPos(local1, p);
-        newpos = local1[0] - 0x10000;
+        newpos = local1[0] - FX32_CONST(16);
         pos = mCurrent.x;
         if (pos < newpos && pos < FX32_CONST(200))
             mCurrent.x = newpos;
@@ -2496,24 +2527,24 @@ void cMgSmartball_ball_c::QueueBehind() {
         mVel.x = 0;
         mVel.y = 0;
 
-        mCurrent.y = FX_Div(FX_MUL(mCurrent.x, 0xa000), FX32_CONST(216)) + FX32_CONST(144);
+        mCurrent.y = FX_Div(FX_MUL(mCurrent.x, FX32_CONST(10)), FX32_CONST(216)) + FX32_CONST(144);
 
         if (mIndex > mpManager->mServeIndex) {
-            mQueueGap = (mIndex - mpManager->mServeIndex) * 0xf;
+            mQueueGap = (mIndex - mpManager->mServeIndex) * SMARTBALL_QUEUE_STEP;
         }
         return;
     }
 
     p = GetObjBoard(mgr, vm1);
     CopyObjectPos(local2, p);
-    mCurrent.x = local2[0] - 0x10000;
+    mCurrent.x = local2[0] - FX32_CONST(16);
     mVel.x = 0;
     mVel.y = 0;
 
-    mCurrent.y = FX_Div(FX_MUL(mCurrent.x, 0xa000), FX32_CONST(216)) + FX32_CONST(144);
+    mCurrent.y = FX_Div(FX_MUL(mCurrent.x, FX32_CONST(10)), FX32_CONST(216)) + FX32_CONST(144);
 
     if (mIndex > mpManager->mServeIndex) {
-        mQueueGap = (mIndex - mpManager->mServeIndex) * 0xf;
+        mQueueGap = (mIndex - mpManager->mServeIndex) * SMARTBALL_QUEUE_STEP;
     }
 }
 
@@ -2594,7 +2625,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         hitC[i] = 0;
         hitB[i] = 0;
         i++;
-    } while (i < 32);
+    } while (i < SMARTBALL_NUM_PROBES);
     anyHit = 0;
     specialHit = 0;
     nearKinoko = 0;
@@ -2604,7 +2635,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         do {
             nearby[clearIndex] = 0;
             clearIndex++;
-        } while (clearIndex < 25);
+        } while (clearIndex < SMARTBALL_NUM_KINOKOS);
     } else {
         int probeIndex = 0;
         do {
@@ -2617,13 +2648,13 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                               probeIndex >= mgr->mKinokoCount ? 0 : mgr->mpKinokos[probeIndex]);
                 dist.x -= kinokoPos.x;
                 dist.y -= kinokoPos.y;
-                if (dist.LenSq() <= 0x900000LL) {
+                if (dist.LenSq() <= FX32_CONST(48 * 48)) {
                     nearby[probeIndex] = 1;
                     nearKinoko = 1;
                 }
             }
             probeIndex++;
-        } while (probeIndex < 25);
+        } while (probeIndex < SMARTBALL_NUM_KINOKOS);
     }
 
     depth = 0;
@@ -2765,9 +2796,9 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             }
             angle += DEG(11.25);
             i++;
-        } while (i < 32);
+        } while (i < SMARTBALL_NUM_PROBES);
 
-        if (pass < 0x11 && state3a == 0) {
+        if (pass < SMARTBALL_PASSES_BALLS && state3a == 0) {
             entityLoopIndex = 0;
             if (mpManager->mBallCount > 0) {
                 do {
@@ -2780,7 +2811,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                                 CopyObjectPos(&entityPos, other);
                                 entityDelta.SetDiff(&mCurrent, &entityPos);
                                 delta = entityDelta;
-                                if (delta.LenSq() <= 0x100000LL) {
+                                if (delta.LenSq() <= FX32_CONST(16 * 16)) {
                                     angle = 0;
                                     mgr = mpManager;
                                     other = GetObjBoard(mgr, entityLoopIndex);
@@ -2796,7 +2827,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                                             work.y += mCurrent.y;
                                             radialDelta.SetDiff(&work, &otherPos);
                                             delta = radialDelta;
-                                            if (delta.LenSq() < 0x40000LL) {
+                                            if (delta.LenSq() < FX32_CONST(8 * 8)) {
                                                 targetIndex = entityLoopIndex;
                                                 hit[i] = 1;
                                                 hitA[i] = 1;
@@ -2805,7 +2836,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                                             }
                                             angle += DEG(11.25);
                                             i++;
-                                        } while (i < 32);
+                                        } while (i < SMARTBALL_NUM_PROBES);
                                     }
                                 }
                             }
@@ -2830,7 +2861,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             }
             angle += DEG(11.25);
             i++;
-        } while (i < 32);
+        } while (i < SMARTBALL_NUM_PROBES);
         normal.Normalize();
         normal.Scale(FX32_CONST(0.5));
         {
@@ -2839,9 +2870,9 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             moveDelta.SetDiff(&mCurrent, &mSnapshot);
         }
         dot = moveDelta.Len();
-        depth += 0x80;
+        depth += FX32_CONST(1.0 / 32);
         pass++;
-    } while (blocked == 1 && pass < 0x21 && depth <= dot);
+    } while (blocked == 1 && pass < SMARTBALL_PASSES_MAX && depth <= dot);
 
     i = 0;
     response.x = 0;
@@ -2851,40 +2882,40 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             if (hitB[i] == 1) {
                 radial.x = 0;
                 radial.y = FX32_ONE;
-                radial.Rotate(i * 0x10000 / 32);
+                radial.Rotate(i * DEG(360) / SMARTBALL_NUM_PROBES);
                 response.x -= radial.x;
                 response.y -= radial.y;
             }
             i++;
-        } while (i < 32);
+        } while (i < SMARTBALL_NUM_PROBES);
     } else {
         do {
             if (hitA[i] == 1 && hitC[i] == 0) {
                 radial.x = 0;
                 radial.y = FX32_ONE;
-                radial.Rotate(i * 0x10000 / 32);
+                radial.Rotate(i * DEG(360) / SMARTBALL_NUM_PROBES);
                 response.x -= radial.x;
                 response.y -= radial.y;
             }
             i++;
-        } while (i < 32);
+        } while (i < SMARTBALL_NUM_PROBES);
     }
 
     if (response.x != 0 || response.y != 0) {
         normalized.SetNormalized(&response);
         dot = FX_MUL(mVel.x, response.x) + FX_MUL(mVel.y, response.y);
         if (onSpring == 1) {
-            responseScale = FX_MUL(dot, 0x1800);
+            responseScale = FX_MUL(dot, FX32_CONST(1.5));
         } else if (hitSlope == 1) {
             u32 randomScale;
             u32 randomAngle;
-            responseScale = FX_MUL(dot, 0x1400);
+            responseScale = FX_MUL(dot, FX32_CONST(1.25));
             randomScale =
-                ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 0x10) >> 15)
+                ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & RAND_15_MASK) * 0x10) >> 15)
                  << 12);
             responseScale += FIX_MUL_SU(responseScale, randomScale >> 6);
             randomAngle = RandomIntInternal(&gMinigameRng.value);
-            response.Rotate((s16)(((((randomAngle >> 16) & 0x7fff) << 12) >> 15) - 0x800));
+            response.Rotate((s16)(((((randomAngle >> 16) & RAND_15_MASK) << 12) >> 15) - DEG(11.25)));
         } else if (hitKinoko == 1) {
             u32 randomScale;
             u32 randomAngle;
@@ -2892,16 +2923,16 @@ void cMgSmartball_ball_c::UpdatePhysics() {
             mVel.y = 0;
             responseScale = -FX32_CONST(2.0);
             randomScale =
-                ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 0x10) >> 15)
+                ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & RAND_15_MASK) * 0x10) >> 15)
                  << 12);
-            responseScale += FIX_MUL_US(randomScale >> 5, -0x2000);
+            responseScale += FIX_MUL_US(randomScale >> 5, -FX32_CONST(2));
             randomAngle = RandomIntInternal(&gMinigameRng.value);
-            response.Rotate((s16)(((((randomAngle >> 16) & 0x7fff) << 12) >> 15) - 0x800));
+            response.Rotate((s16)(((((randomAngle >> 16) & RAND_15_MASK) << 12) >> 15) - DEG(11.25)));
         } else if (hitExit == 1) {
             u32 randomScale;
-            responseScale = FX_MUL(dot, 0x1a00);
+            responseScale = FX_MUL(dot, FX32_CONST(1.625));
             randomScale =
-                ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * 0x10) >> 15)
+                ((((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & RAND_15_MASK) * 0x10) >> 15)
                  << 12);
             responseScale += FIX_MUL_SU(responseScale, randomScale >> 6);
             if (mCurrent.x < FX32_CONST(24) && response.y > 0) {
@@ -2909,7 +2940,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                 response.y = FX32_ONE;
             }
         } else {
-            responseScale = FX_MUL(dot, 0x1200);
+            responseScale = FX_MUL(dot, FX32_CONST(1.125));
         }
         mVel.x -= FX_MUL(responseScale, response.x);
         mVel.y -= FX_MUL(responseScale, response.y);
@@ -2925,7 +2956,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         if (mCurrent.x < FX32_CONST(232))
             mCurrent.x = FX32_CONST(232);
         CopyObjectPos(&specialPos, mpManager->mpSpring);
-        mCurrent.y = specialPos.y - 0x20001 - mRadius;
+        mCurrent.y = specialPos.y - FX32_CONST(32) - 1 - mRadius;
         GetObjectDelta(&specialDelta0, mpManager->mpSpring);
         if (specialDelta0.y >= -FX32_ONE)
             return;
@@ -2936,23 +2967,23 @@ void cMgSmartball_ball_c::UpdatePhysics() {
         GetObjectDelta(&specialDelta2, mpManager->mpSpring);
         mVel.y = specialDelta2.y;
         if (mVel.y < -FX32_CONST(6))
-            mVel.y = (mVel.y + FX32_CONST(6)) / 4 - 0x6000;
+            mVel.y = (mVel.y + FX32_CONST(6)) / 4 - FX32_CONST(6);
 
         if (soundTimer == 0) {
             if (mVel.y < -FX32_CONST(6)) {
                 PlayBank2AtScreenX(NCS_SE_MGM_AB_FLICK, mCurrent.x);
                 PlayBank2AtScreenX(NCS_SE_MGM_AB_ROLL, mCurrent.x);
             } else {
-                volume = (-mVel.y << 7) / 0x6000;
-                if (volume > 0x7f)
-                    volume = 0x7f;
+                volume = (-mVel.y << 7) / FX32_CONST(6);
+                if (volume > SMARTBALL_VOLUME_MAX)
+                    volume = SMARTBALL_VOLUME_MAX;
                 if (volume < 0)
                     volume = 0;
-                PlayBank2WithTrackParams(NCS_SE_MGM_AB_FLICK, 5, volume, 0, ScreenXToPan(mCurrent.x));
-                if (volume >= 0x40)
-                    PlayBank2WithTrackParams(NCS_SE_MGM_AB_ROLL, 5, volume, 0, ScreenXToPan(mCurrent.x));
+                PlayBank2WithTrackParams(NCS_SE_MGM_AB_FLICK, SMARTBALL_SE_TRACK, volume, 0, ScreenXToPan(mCurrent.x));
+                if (volume >= SMARTBALL_VOLUME_ROLL_MIN)
+                    PlayBank2WithTrackParams(NCS_SE_MGM_AB_ROLL, SMARTBALL_SE_TRACK, volume, 0, ScreenXToPan(mCurrent.x));
             }
-            soundTimer = 5;
+            soundTimer = SMARTBALL_SPRING_SOUND_COOLDOWN;
         }
         if (soundPlayed != 0)
             return;
@@ -3004,16 +3035,16 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                     mSwallowZ = hazardPos2.y;
                     other = i >= mpManager->mAnaCount ? 0 : mpManager->mpAnas[i];
                     ((cMgSmartball_ana_c *)other)->Swallow();
-                    ArmExpire(0x80);
+                    ArmExpire(SMARTBALL_SWALLOW_FRAMES);
                     state3a = 1;
                     return;
                 }
                 correction = hazardDelta;
                 correction.Normalize();
                 correction.x = FX_MUL(correction.x, dot);
-                correction.x /= 64;
+                correction.x /= SMARTBALL_ANA_PULL_DIV;
                 correction.y = FX_MUL(correction.y, dot);
-                correction.y /= 64;
+                correction.y /= SMARTBALL_ANA_PULL_DIV;
                 mVel.x -= correction.x;
                 mVel.y -= correction.y;
                 return;
