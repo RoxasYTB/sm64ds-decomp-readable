@@ -70,6 +70,17 @@ enum daObjRotateUpdownLift_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA 15
+#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM 0xffff /* param1 of the invisible anchor that the lift on waypoint 2 spawns */
+#define OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS 10 /* nodes of an UpdownPath */
+#define OBJ_ROTATE_UPDOWN_LIFT_PITCH_AFTER 3 /* the lift pitches while its waypoint index is above this... */
+#define OBJ_ROTATE_UPDOWN_LIFT_PITCH_BEFORE 8 /* ...and below this */
+#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT 2 /* the waypoint index whose lift spawns the anchor */
+#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_NODE 5 /* ...above this node's height */
+#define OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN 1 /* mVariant in the Battan King map */
+#define OBJ_ROTATE_UPDOWN_LIFT_VARIANT_HS 2 /* mVariant of the ACTOR_HS_UPDOWN_LIFT */
+#define OBJ_ROTATE_UPDOWN_LIFT_MEGA_KILL_ANGLE 0x2000 /* UpdateKillByMegaChar's first argument */
+#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_SHRINK FX32_CONST(0.0078125) /* shadow shrinks by this much per unit of height... */
+#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_Z_BASE FX32_CONST(160) /* ...from this z length */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
@@ -284,11 +295,11 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
     mClipOffsetY = -((int)(h + ((unsigned)h >> 31)) >> 1);
     mClipRadius = (int)(cap + ((unsigned)cap >> 31)) >> 4;
 
-    int shr = FX_MUL(h, 32);
+    int shr = FX_MUL(h, OBJ_ROTATE_UPDOWN_LIFT_SHADOW_SHRINK);
     int variantC = mVariant;
     int sx = shadowSizeX.v[variantC] - shr;
     int cosine = FX_CosIdx((u16)mAngle.x >> 4);
-    int fac = 0xa0000 - shr;
+    int fac = OBJ_ROTATE_UPDOWN_LIFT_SHADOW_Z_BASE - shr;
     if (cosine < 0)
         cosine = -cosine;
     DropShadowScaleXYZ(mShadowModel, mShadowMat, sx, h,
@@ -306,7 +317,7 @@ void daObjRotateUpdownLift_c::WriteModelMatrix()
 
 int daObjRotateUpdownLift_c::CleanupResources()
 {
-    if (param1 == 0xffff)
+    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -319,7 +330,7 @@ int daObjRotateUpdownLift_c::Render()
 {
     if (mIsDead)
         return 1;
-    if (param1 == 0xffff)
+    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM)
         return 1;
     mModel.Render(0);
     return 1;
@@ -346,11 +357,11 @@ int daObjRotateUpdownLift_c::Behavior()
     if (mIsDead != 0)
         return 1;
 
-    if (param1 == 0xffff) {
+    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         int isParent;
         keepSound = 1;
         isParent = actorID;
-        isParent = (isParent == 0x1d);
+        isParent = (isParent == ACTOR_UPDOWN_LIFT);
         if (isParent != 0) {
             daObjRotateUpdownLift_c *platform0;
             daObjRotateUpdownLift_c *platform1;
@@ -394,7 +405,7 @@ int daObjRotateUpdownLift_c::Behavior()
         return 1;
     }
 
-    if (UpdateKillByMegaChar(0x2000, 0, 0, 0) != 0)
+    if (UpdateKillByMegaChar(OBJ_ROTATE_UPDOWN_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
 
     {
@@ -415,7 +426,7 @@ int daObjRotateUpdownLift_c::Behavior()
     stepLen = sRotateUpdownLiftStepLengths[mVariant];
     prevIndex = mWaypointIndex - 1;
     if (prevIndex < 0)
-        prevIndex = 9;
+        prevIndex = OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS - 1;
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &cur);
     MTX_MultVec43(&sUpdownPaths[mVariant].node[prevIndex], &gScratchMtx, &prev);
@@ -441,9 +452,9 @@ int daObjRotateUpdownLift_c::Behavior()
 
     if (arrived != 0) {
         mWaypointIndex++;
-        if (mWaypointIndex >= 10)
+        if (mWaypointIndex >= OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS)
             mWaypointIndex = 0;
-        if (mWaypointIndex > 3 && mWaypointIndex < 8)
+        if (mWaypointIndex > OBJ_ROTATE_UPDOWN_LIFT_PITCH_AFTER && mWaypointIndex < OBJ_ROTATE_UPDOWN_LIFT_PITCH_BEFORE)
             mPitchStep = DEG(45);
         else
             mPitchStep = 0;
@@ -453,7 +464,7 @@ int daObjRotateUpdownLift_c::Behavior()
 
     {
         int isHs = actorID;
-        isHs = (isHs == 0x1e);
+        isHs = (isHs == ACTOR_HS_UPDOWN_LIFT);
         if (isHs == 0) {
             UpdateShadowAndClip();
             mMeshCollider.SetClipRadius(FX32_CONST(336));
@@ -479,7 +490,7 @@ int daObjRotateUpdownLift_c::InitResources()
     void *bmd;
     void *kcl;
 
-    if (param1 == 0xffff) {
+    if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         mFlags &= ~MFLAG_CLIP_RENDER;
         SetRanges(0, FX32_ONE, 0, 0);
         return 1;
@@ -493,17 +504,17 @@ int daObjRotateUpdownLift_c::InitResources()
     mVariant = 0;
     {
         if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
-            mVariant = 2;
+            mVariant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_HS;
         else if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP)
-            mVariant = 1;
+            mVariant = OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN;
     }
 
     mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
 
-    if (mWaypointIndex == 2) {
+    if (mWaypointIndex == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT) {
         Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);
-        spawnAt.y += sUpdownPaths[mVariant].node[5].y;
-        Spawn(ACTOR_UPDOWN_LIFT, 0xffff, spawnAt, 0, mAreaId, -1);
+        spawnAt.y += sUpdownPaths[mVariant].node[OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_NODE].y;
+        Spawn(ACTOR_UPDOWN_LIFT, OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM, spawnAt, 0, mAreaId, -1);
     }
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
