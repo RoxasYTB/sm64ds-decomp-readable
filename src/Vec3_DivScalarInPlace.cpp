@@ -1,8 +1,7 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx_cp.h"
 
-#define S32_MAX_VALUE 0x7fffffff /* a division by zero saturates to the extreme of the dividend's sign */
+#define S32_MAX_VALUE 0x7fffffff
 #define S32_MIN_VALUE ((s32)0x80000000)
 
 Vector3 *Vec3_DivScalarInPlace(Vector3 *v, int s) {

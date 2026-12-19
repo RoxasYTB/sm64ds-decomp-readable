@@ -6,28 +6,14 @@
 #include "dCcPos_c.h"
 #include "math/Matrix.h"
 
-/* The flame jet actor. The destructor supplies the otherwise-missing layout
- * evidence: the ROM destroys Vector3[12] at 0x3a4, then dCcPos_c[12] at 0xd4,
- * before entering dActor_c's base destructor. The factory's 0x46c allocation
- *
- * SM64DS proves this class as daObjFlamethrower_c through RTTI, allocation
- * size and vtable identity. The factory and profile spellings below are
- * reconstructed source-style names -- evidence-bounded proposals, not
- * recovered SM64DS symbols.
- *
- * daObjFlamethrower_c_classInit (historical alias
- * Flamethrower_Spawn) installs this class's cartridge vtable. It backs the
- * OBJ_FLAMETHROWER registry profile, whose descriptor is
- * reconstructed as g_profile_OBJ_FLAMETHROWER.
- * literal closes the object after the state fields below. */
 struct daObjFlamethrower_c : dActor_c {
-    dCcPos_c mColliders[12];     /* 0x0d4 */
-    Vector3 mFlamePositions[12]; /* 0x3a4 */
-    Matrix4x3 mTransform;        /* 0x434 */
-    u8 mState;                   /* 0x464 */
-    u8 mActiveFlames;            /* 0x465 */
-    u16 mTimer;                  /* 0x466 */
-    u32 mSoundHandle;            /* 0x468 */
+    dCcPos_c mColliders[12];
+    Vector3 mFlamePositions[12];
+    Matrix4x3 mTransform;
+    u8 mState;
+    u8 mActiveFlames;
+    u16 mTimer;
+    u32 mSoundHandle;
 
     virtual ~daObjFlamethrower_c() {}
     virtual int InitResources();

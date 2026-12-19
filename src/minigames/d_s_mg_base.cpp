@@ -1,21 +1,3 @@
-//cpp
-/* ov004/dScMgBase_c -- the behavior every minigame scene shares, and the
- * sprite, OAM and graphics helpers that sit with it.
- *
- * Definitions are in ROM order, lowest address first, under
- * defer_codegen off. The one exception is the constructor and destructor
- * at the end, which sit in a defer_codegen on bracket with the constructor
- * written first: see the note there.
- *
- * GraphCallback0, the key function of dScMgBase_c::graphCallback_c, is here,
- * and so is ~dScMgBase_c, the key function of dScMgBase_c itself, so this
- * file emits both classes' vtables and RTTI.
- *
- * Still unnamed: the header's unk_ fields, and the bytes it leaves as
- * padding that this file reaches by offset (+0xb0); the func_ov004 and data_ov004
- * helpers are unnamed in symbols.txt.
- */
-
 #include "dScMgBase_c.h"
 #include "MgMenuRow.h"
 #include "dWipe_c.h"
@@ -51,43 +33,33 @@
 #include "mg_banner_ids.h"
 #include "nitro/pad/pad_keys.h"
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
 
-
-/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
 #define ASSET_D_2D_MG_BG_PAUSE_NSC_BIN  0x0067
 
-/* MgMenuRow::musicMode, as Mg_GetMusicMode returns it. */
-#define MG_MUSIC_MODE_OFF   0 /* the music stops */
-#define MG_MUSIC_MODE_TRACK 1 /* Mg_GetMusicTrack's track plays */
-
+#define MG_MUSIC_MODE_OFF   0
+#define MG_MUSIC_MODE_TRACK 1
 
 #pragma defer_codegen off
 
-/* The scene's spawn parameter (param1): byte 0 picks the menu-row variant, byte 1 is the
-   save-table id and byte 2 the game index. */
 #define MG_PARAM_BYTE_MASK      0xff
 #define MG_PARAM_SAVE_MASK      0xff00
 #define MG_PARAM_LOW_MASK       0xffff
 
-/* The saved records: the top five, ranked by gMgMenuRow.scoringMode. */
 #define MG_NUM_RECORDS          5
-#define MG_SCORING_LOWER_BETTER 5 /* a time in frames: the lowest wins */
+#define MG_SCORING_LOWER_BETTER 5
 
-/* GetGameLanguage's value: the row of sMgSpriteTables and the other per-language tables. */
 #define MG_GAME_LANG_SPANISH    1
 #define MG_GAME_LANG_FRENCH     2
 #define MG_GAME_LANG_GERMAN     3
 #define MG_GAME_LANG_ITALIAN    4
 
-/* Words of a language's sMgSpriteTables row, named by where the scene draws them. */
-#define MG_SPR_STOCK_X          1  /* beside the stock count; the record rows' second label */
+#define MG_SPR_STOCK_X          1
 #define MG_SPR_CREDITS_ICON     2
 #define MG_SPR_TOP_CENTER_LABEL 3
 #define MG_SPR_TOP_RIGHT_LABEL  4
-#define MG_SPR_MINUTES_MARK     7  /* after the whole seconds of a record time */
+#define MG_SPR_MINUTES_MARK     7
 #define MG_SPR_TOP_LEFT_LABEL   8
 #define MG_SPR_TALLY_ICON       9
 #define MG_SPR_PROMPT           10
@@ -96,14 +68,12 @@
 #define MG_SPR_BLINK_B          0x12
 #define MG_SPR_RECORD_LABEL_4   0x13
 
-/* Screen and layout, in pixels. The top screen is drawn MG_SCREEN_H + sMgTopScreenYOffset
-   above the bottom one. */
 #define MG_SCREEN_W             0x100
 #define MG_SCREEN_H             0xc0
 #define MG_FRAMES_PER_SEC       60
 #define MG_CENTISECS            100
 #define MG_RADIX                10
-#define MG_FRAME_CYCLE          0x28 /* mFrameCounter's wrap; the blink sprite flips at half */
+#define MG_FRAME_CYCLE          0x28
 #define MG_HUD_Y                12
 #define MG_STOCK_ICON_X         12
 #define MG_STOCK_LABEL_X        30
@@ -117,33 +87,29 @@
 #define MG_TOP_CENTER_LABEL_X   96
 #define MG_PROMPT_X             192
 #define MG_PROMPT_Y             176
-#define MG_PROMPT_BLINKS        4U  /* blinking cycles before it stays on */
+#define MG_PROMPT_BLINKS        4U
 #define MG_PROMPT_PERIOD        48U
 #define MG_PROMPT_ON_FRAMES     24U
 
-/* Fx records and the sparkle's frame table. */
 #define MG_NUM_FX               0x40
 #define MG_SPARKLE_FRAMES       16
 #define MG_NUM_BANNERS          3
-#define MG_FX_ROUND             FX32_CONST(0.5) /* rounds the 12-bit shift of a product */
+#define MG_FX_ROUND             FX32_CONST(0.5)
 
-/* Music volumes, Sound::PlaySub's second and third arguments. */
 #define MG_MUSIC_VOLUME_FULL    0x7f
 #define MG_MUSIC_VOLUME_DUCKED  0x40
 
-/* BG tiles: 8x8 pixels at 4 bits, 32 tiles to a row of a 256-pixel layer. */
 #define MG_TILE_MASK            7
 #define MG_TILE_BYTES           32
 #define MG_TILE_ROW_BYTES       4
 #define MG_BG_TILES_PER_ROW     32
 #define MG_NIBBLE_MASK          0xf
 #define MG_PAINT_WORD_BYTES     4
-#define MG_BRUSH_ENTRIES        768     /* a 32 x 24 screen */
+#define MG_BRUSH_ENTRIES        768
 #define MG_BRUSH_ENTRY_BYTES    2
 #define MG_BRUSH_CHAR_BYTES     0x6000
-#define MG_PALETTE_BYTES        0x20    /* one 16-colour palette */
+#define MG_PALETTE_BYTES        0x20
 
-/* The overlay menu: three buttons, the touch pad's button boxes and the slide-in. */
 #define MG_MENU_NUM_ITEMS       3
 #define MG_MENU_RESUME          0
 #define MG_MENU_QUIT            1
@@ -160,43 +126,39 @@
 #define MG_MENU_ITEM2_START_Y   0xe0
 #define MG_MENU_ITEM0_HALF_W    0x60
 #define MG_MENU_ITEM0_HALF_H    0x18
-#define MG_BUTTON_HALF_W        0x40   /* the other menu items' and the banner buttons' box */
+#define MG_BUTTON_HALF_W        0x40
 #define MG_BUTTON_HALF_H        0x13
 #define MG_MENU_PICK_DELAY      16
 #define MG_MENU_PHASE_MAX       0x10000
 #define MG_MENU_PHASE_STEP      0x1000
-#define MG_QUIT_SOUND_ARG       0x3c   /* StopMinigameMusicAndSounds's argument: 60 frames */
+#define MG_QUIT_SOUND_ARG       0x3c
 #define MG_QUIT_FADE_TYPE       5
 #define MG_FONT_ID              2
 
-/* Display registers the menu saves and restores. */
 #define MG_DISPCNT_PLANES_MASK  (GX_PLANEMASK_ALL << 8)
 #define MG_DISPCNT_WINDOWS_MASK 0xe000
 #define MG_POWCNT1_SWAP_MASK    0x8000
-#define MG_BG_PLTT_SIZE         0x200   /* one engine's BG palette */
-#define MG_SAVED_PLTT_SIZE      0x400   /* the main and sub BG palettes, saved together */
-#define MG_MENU_PLTT_OFFSET     0x20    /* the main BG palette is kept from palette 1 up */
+#define MG_BG_PLTT_SIZE         0x200
+#define MG_SAVED_PLTT_SIZE      0x400
+#define MG_MENU_PLTT_OFFSET     0x20
 #define MG_MENU_PLTT_SIZE       (MG_BG_PLTT_SIZE - MG_MENU_PLTT_OFFSET)
-#define MG_MENU_MAIN_PLTT_SIZE  0xa0    /* what the menu loads there */
+#define MG_MENU_MAIN_PLTT_SIZE  0xa0
 #define MG_MENU_SUB_PLTT_SIZE   0x80
-#define MG_SUB_OBJ_MENU_OFFSET  0x6000  /* where the menu screen's characters sit in the sub OBJ VRAM */
+#define MG_SUB_OBJ_MENU_OFFSET  0x6000
 #define MG_SUB_OBJ_MENU_SIZE    0x2000
 #define MG_COLOR_BYTES          2
 #define MG_OBJ_CHAR_OFFSET      0x4000
 #define MG_COMMON_PLTT_SIZE     0x100u
 #define MG_WORK_BUFFER_SIZE     0x4000
 
-/* OAM lists: 8-byte entries ended by an entry whose attr3 is MG_OAM_LIST_END. */
 #define MG_OAM_LIST_END         0xffff
 #define MG_OAM_LIST_MAX         32
 #define MG_OAM_CHARNO_MASK      0x3ff
 
-/* Numbers: Mg_DrawNumber's digits are 8 pixels apart up to MG_NUMBER_MAX; the digit sets are
-   ten glyphs from sMgDigitSprites. */
 #define MG_NUMBER_MAX           999999
 #define MG_NUMBER_DIGITS        6
 #define MG_DIGIT_PITCH          8
-#define MG_PLACE_E5             5   /* digit positions: the exponent of ten */
+#define MG_PLACE_E5             5
 #define MG_PLACE_E4             4
 #define MG_PLACE_E3             3
 #define MG_PLACE_E2             2
@@ -208,21 +170,19 @@
 #define MG_PLACE_VALUE_E1       10
 #define MG_DIGIT_SET_A          0xa
 #define MG_DIGIT_SET_B          0x14
-#define MG_DIGIT_SET_B_REMAP    0x1e /* Mg_DrawNumber draws set B from here */
+#define MG_DIGIT_SET_B_REMAP    0x1e
 #define MG_DIGIT_SET_C          50
-#define MG_ROT_PITCH            32   /* Mg_DrawNumberRotated's digit spacing at scale 1 */
+#define MG_ROT_PITCH            32
 #define MG_BIG_DIGIT_PITCH      16
-#define MG_ALIGN_START          2    /* starts at x */
-#define MG_TALLY_STEP_D3D       2    /* the tally timer's step in a 3D scene (1 otherwise) */
-#define MG_SCORING_TALLY        1    /* record rows labelled with the tally icon and the stock label */
-#define MG_SCORING_CREDITS      2    /* ... with the credits icon and the stock label */
-#define MG_SCORING_PLAIN        3    /* a bare number */
-#define MG_SCORING_LABEL_4      4    /* ... with sprite word 0x13 and the stock label */
-#define MG_TOP_RIGHT_LABEL_DX   0x44 /* the top-right counter's label, left of its number */
+#define MG_ALIGN_START          2
+#define MG_TALLY_STEP_D3D       2
+#define MG_SCORING_TALLY        1
+#define MG_SCORING_CREDITS      2
+#define MG_SCORING_PLAIN        3
+#define MG_SCORING_LABEL_4      4
+#define MG_TOP_RIGHT_LABEL_DX   0x44
 #define MG_COUNTER_DIGITS_MAX   6
 
-/* Tally of units drawn upward from (MG_TALLY_X, MG_TALLY_Y): MG_TALLY_GROUP of them close up
-   into a number. */
 #define MG_TALLY_X              240
 #define MG_TALLY_Y              0xa8
 #define MG_TALLY_GROUP          5
@@ -235,8 +195,6 @@
 #define MG_TALLY_TIME_SHORT     0x3c
 #define MG_TALLY_TIME_LONG      0x78
 
-/* Record table: five rows MG_RECORD_PITCH apart, one more revealed every MG_RECORD_REVEAL_STEP
-   frames, then the reveal timer loops over MG_RECORD_LOOP_START .. MG_RECORD_LOOP_END - 1. */
 #define MG_RECORD_X             0xa8
 #define MG_RECORD_Y             0x28
 #define MG_RECORD_PITCH         0x18
@@ -255,13 +213,13 @@
 #define MG_CREDITS_NUMBER_DX    12
 
 struct MgFx {
-    Vector2 mPos;  /* 0x00 */
-    Vector2 mVecA; /* 0x08 */
-    Vector2 mVecB; /* 0x10 */
+    Vector2 mPos;
+    Vector2 mVecA;
+    Vector2 mVecB;
     u8 pad_18[2];
-    s16 mTimer;    /* 0x1a -- counts down to 0; 0 = free */
-    s16 mDuration; /* 0x1c -- mTimer's starting value */
-    s16 mState;    /* 0x1e -- index into both PMF tables */
+    s16 mTimer;
+    s16 mDuration;
+    s16 mState;
     MgFx() {}
     ~MgFx() {}
     void DrawFlyTo();
@@ -273,9 +231,6 @@ struct MgFx {
 typedef void (MgFx::*EntPMF)();
 
 extern "C" {
-/* Static minigame base state: the graphCallback_c registry instance, the
-   MgFx record pool, and the two PMF state tables the dispatchers call
-   through. Declaration order is the ROM's __sinit order. */
 void *sMgWorkBuffer;
 int sMgPaintWord;
 dScMgBase_c *gMgScene;
@@ -293,7 +248,7 @@ extern "C" {
 extern void *sMgWorkBuffer;
 extern dGraph_c::callback_c *gGraphCallback;
 void Mg_UpdateFx(MgFx *c);
-extern dFdBrightness_c *gSceneFader; /* the installed screen fader */
+extern dFdBrightness_c *gSceneFader;
 extern unsigned short gPadDataPressed[];
 extern int gFrameStep;
 extern void Mg_CommitRecords(void);
@@ -304,10 +259,6 @@ extern MgEntry gMgMenuRow;
 extern unsigned char gMainScreenWindows;
 extern unsigned char gSubScreenWindows;
 
-
-/* One table of OAM sprite lists per language, indexed by
-   GetGameLanguage(); the helpers below hand its lists to the OAM
-   wrappers. */
 extern OamAttr *sMgTextSpritesEnglish[];
 extern OamAttr *sMgTextSpritesSpanish[];
 extern OamAttr *sMgTextSpritesFrench[];
@@ -325,8 +276,7 @@ extern void Mg_SetSessionBest(int);
 extern void *LoadFile(int handle);
 extern void *LoadFileByPath(const char *path);
 extern int sMgSparkleSpritesGuard;
-/* Five one-entry OamAttr templates; attr3 = 0xffff ends each list.
-   DrawSparkle interleaves them into the 16-frame sMgSparkleSprites. */
+
 int sMgBannerButtonsArmed = 1;
 
 OamAttr sMgSparkleSourceSprite4[] = {
@@ -391,11 +341,7 @@ extern void Banner_Init(struct MgBanner *e, int c, int a1, int a2, int a3, int s
 extern unsigned char sMgBannerGfxSlotUsed[];
 extern void Mg_DrawRecordRow(dScMgBase_c *scene, int x, int y, int val);
 extern const int sMgCounterMaxByDigits[] = {0, 9, 99, 999, 9999, 99999, 999999};
-/* The five sub-screen OBJ images SaveScreenForMenu decompresses over
-   OBJ VRAM, indexed by GetGameLanguage(): 0 English, 1 Spanish,
-   2 French, 3 German, 4 Italian. Each is an LZ16 stream that expands
-   to the 0x2000 bytes it copied out of the sub-screen OBJ area. */
-/* 0: English */
+
 char sMgMenuScreenEnglish[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
     0x21, 0x33, 0x00, 0x11, 0x32, 0x33, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0xa0,
@@ -493,7 +439,6 @@ char sMgMenuScreenEnglish[] = {
     0xf0, 0x01, 0xa0, 0x01,
 };
 
-/* 2: French */
 char sMgMenuScreenFrench[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
     0x21, 0x33, 0x00, 0x11, 0x32, 0x33, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0xa0,
@@ -596,7 +541,6 @@ char sMgMenuScreenFrench[] = {
     0x01, 0x00, 0x00, 0x00,
 };
 
-/* 4: Italian */
 char sMgMenuScreenItalian[] = {
     0x10, 0x00, 0x20, 0x00, 0x20, 0x00, 0x00, 0x20, 0x01, 0x11, 0x00, 0x11, 0x11, 0x21, 0x00, 0x00,
     0x21, 0x33, 0x33, 0x00, 0x31, 0x44, 0x44, 0xa8, 0x00, 0x03, 0x54, 0x40, 0x03, 0x44, 0x20, 0x1c,
@@ -700,7 +644,6 @@ char sMgMenuScreenItalian[] = {
     0xf0, 0x01, 0xa0, 0x01,
 };
 
-/* 1: Spanish */
 char sMgMenuScreenSpanish[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x10, 0x11, 0x00, 0x00, 0x11, 0x22, 0x00, 0x00, 0x10,
     0x21, 0x33, 0x00, 0x11, 0x32, 0x43, 0x00, 0x10, 0x31, 0x44, 0x15, 0x10, 0x43, 0x54, 0x11, 0x00,
@@ -808,7 +751,6 @@ char sMgMenuScreenSpanish[] = {
     0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0xf0, 0x01, 0xf0, 0x01, 0xf0, 0x01, 0x00, 0x01,
 };
 
-/* 3: German */
 char sMgMenuScreenGerman[] = {
     0x10, 0x00, 0x20, 0x00, 0x00, 0x10, 0x11, 0x11, 0x11, 0x10, 0x22, 0x22, 0x22, 0x02, 0x10, 0x32,
     0x33, 0x33, 0x10, 0x33, 0x00, 0x03, 0x43, 0x10, 0x15, 0x11, 0x11, 0x00, 0x03, 0x31, 0x44, 0x15,
@@ -966,18 +908,6 @@ extern void Banner_Free(MgBanner *e);
 extern void Banner_Press(MgBanner *e);
 extern int Banner_IsPressFinished(MgBanner *e);
 
-/* dScMgBase_c::IsAltVariant - slot 35, the LAST slot of dScMgBase_c's own
-   eighteen.  Twenty bytes, and the end of the 18-35 keystone range: with this
-   declared the class emits its full 36-slot vtable from source and no table in
-   the minigame family is a prefix any more.
-
-   It is a predicate on the scene's own spawn parameter: `param1 & 0xff`, the
-   fBase_c word at +0x08 that every fBase_c is constructed with, tested against
-   zero.  dScMgAmida_c is the only class in the family that overrides it, and
-   it asks the narrower question (`== 1`); the other 31 tables carry this body.
-
-   `IsAltVariant` is coined here (it was `Virtual8C`, after the +0x8c vtable
-   offset): the low byte of param1 picks the second menu-row variant. */
 int dScMgBase_c::IsAltVariant()
 {
     return (param1 & MG_PARAM_BYTE_MASK) != 0;
@@ -1004,18 +934,10 @@ s32 GetGameLanguage(void)
 }
 }
 
-/* Returns mLastRecordRank: the index (0..4) at which RankSessionBest last
-   inserted a score into the five saved records, or -1 if it placed nowhere
-   (the constructor also seeds -1). The int is unused: the one caller,
-   DrawRecordTable, passes mRankedScore in r1. */
 int dScMgBase_c::GetLastRecordRank(int) {
     return mLastRecordRank;
 }
 
-/* Returns the index (0..4) at which `value` would enter the scene's five
-   saved records, or -1. Scoring mode 5 (gMgMenuRow.scoringMode) is
-   lower-is-better and never places a value <= 0; every other mode is
-   higher-is-better. The `(unsigned)` casts make the compares unsigned. */
 int dScMgBase_c::FindRecordRank(int value) {
     int i;
     if (gMgMenuRow.scoringMode == MG_SCORING_LOWER_BETTER) {
@@ -1035,11 +957,6 @@ int dScMgBase_c::FindRecordRank(int value) {
 
 namespace Mg_SaveRecordPairExterns {
 extern "C" {
-/* Saves a two-value result into saved records 0 and 1 of the current scene.
-   A first value <= 0 replaces both with the menu row's record defaults 0
-   and 1; a second value <= 0 alone falls back to default 1. A positive value
-   is capped at 9999. Nothing is written when both already match;
-   otherwise gMgSaveDirty is set to 1. */
 void Mg_SaveRecordPair(int first, int second) {
     int v0 = first, v1 = second;
     if (gMgScene == 0) return;
@@ -1066,7 +983,6 @@ void Mg_SaveRecordPair(int first, int second) {
 
 namespace Mg_GetSavedRecord1Externs {
 extern "C" {
-/* Saved record 1 of the current scene, or 0 with no scene. */
 int Mg_GetSavedRecord1(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0) return 0;
@@ -1077,8 +993,6 @@ int Mg_GetSavedRecord1(void) {
 
 namespace Mg_GetSavedRecord0Externs {
 extern "C" {
-/* Saved record 0 of the current scene; an empty record reads as the menu
-   row's record default 0. 0 with no scene. */
 int Mg_GetSavedRecord0(void) {
     if (gMgScene != 0) {
         int r = GetMinigameRecord(gMgScene->GetSaveTable(), 0);
@@ -1108,13 +1022,6 @@ int Mg_GetSubmittedScore(void);
 }
 }
 
-/* Ranks the session best (mSessionBest, from Mg_GetSessionBest) among the
-   five saved records with FindRecordRank and keeps that rank in
-   mLastRecordRank (-1 when it placed nowhere). If it placed, the lower rows shift
-   down and the submitted score mSubmittedScore (Mg_GetSubmittedScore) -- not the
-   ranked value -- is written into that row, and gMgSaveDirty is set to 1.
-   Either way the new-record flag is cleared, the session best moves to
-   mRankedScore and is then reset to 0. */
 void dScMgBase_c::RankSessionBest() {
     using namespace RankSessionBestExterns;
     int n = FindRecordRank(Mg_GetSessionBest());
@@ -1143,7 +1050,6 @@ void dScMgBase_c::RankSessionBest() {
 
 namespace Mg_ClearNewRecordFlagExterns {
 extern "C" {
-/* Clears the new-record flag mNewRecord. */
 void Mg_ClearNewRecordFlag(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
@@ -1155,10 +1061,6 @@ void Mg_ClearNewRecordFlag(void) {
 
 namespace Mg_SetSessionBestExterns {
 extern "C" {
-/* Stores `score` as the session best (mSessionBest). If it beats the saved
-   top record (mTopRecord), it becomes the new record and mNewRecord is set.
-   Beating it means, compared unsigned: in scoring mode 5, nonzero and either
-   lower or no record yet (0); otherwise higher. */
 void Mg_SetSessionBest(int score)
 {
     dScMgBase_c *scene = gMgScene;
@@ -1182,7 +1084,6 @@ void Mg_SetSessionBest(int score)
 
 namespace Mg_GetSessionBestExterns {
 extern "C" {
-/* The session best, mSessionBest; 0 with no scene. */
 int Mg_GetSessionBest(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
@@ -1195,9 +1096,6 @@ int Mg_GetSessionBest(void) {
 
 namespace Mg_SubmitScoreExterns {
 extern "C" {
-/* Submits a score: stores it in mSubmittedScore (outside scoring mode 5, capped
-   at the menu row's scoreCap when that is nonzero) and passes it to
-   Mg_SetSessionBest when it beats the session best. */
 void Mg_SubmitScore(int score) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0) return;
@@ -1222,7 +1120,6 @@ void Mg_SubmitScore(int score) {
 
 namespace Mg_GetSubmittedScoreExterns {
 extern "C" {
-/* The submitted score, mSubmittedScore; 0 with no scene. */
 int Mg_GetSubmittedScore(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
@@ -1235,7 +1132,6 @@ int Mg_GetSubmittedScore(void) {
 
 namespace Mg_IsNewRecordExterns {
 extern "C" {
-/* The new-record flag, mNewRecord; 0 with no scene. */
 int Mg_IsNewRecord(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
@@ -1248,7 +1144,6 @@ int Mg_IsNewRecord(void) {
 
 namespace Mg_SetTopRecordExterns {
 extern "C" {
-/* Sets the saved top record (mTopRecord); no-op with no scene. */
 void Mg_SetTopRecord(int v) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
@@ -1260,7 +1155,6 @@ void Mg_SetTopRecord(int v) {
 
 namespace Mg_GetTopRecordExterns {
 extern "C" {
-/* The saved top record (mTopRecord); 0 with no scene. */
 int Mg_GetTopRecord(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) {
@@ -1271,7 +1165,6 @@ int Mg_GetTopRecord(void) {
 }
 }
 
-/* The scene's save-table id: byte 1 of param1. */
 int dScMgBase_c::GetSaveTable() {
     return (param1 & MG_PARAM_SAVE_MASK) >> 8;
 }
@@ -1315,8 +1208,7 @@ extern int GetGameLanguage(void);
 extern void Mg_RenderSpriteOnNoMtx(OamAttr *, int, int, int, int);
 }
 }
-/* State 1's draw: word 2 of the current language's entry in
-   sMgSpriteTables, at mPos >> 12. */
+
 void MgFx::DrawFlyTo() {
     int idx = DrawFlyToExterns::GetGameLanguage();
     OamAttr **t = sMgSpriteTables[idx];
@@ -1328,31 +1220,27 @@ extern "C" {
 extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
-/* State 0's draw. The first call builds the 16-entry frame table
-   sMgSparkleSprites from five words at sMgSparkleSourceSprites (bit 0 of
-   sMgSparkleSpritesGuard marks it built); the frame is picked by the low four
-   bits of mTimer. */
+
 void MgFx::DrawSparkle() {
     if ((sMgSparkleSpritesGuard & 1) == 0) {
-        /* d[n] is the sprite of step n of the 16-step twinkle; s[0..4] are its five source sprites. */
         OamAttr **s = sMgSparkleSourceSprites;
         OamAttr **d = sMgSparkleSprites;
         d[0] = s[0];
         d[1] = s[0];
         d[2] = s[0];
         d[3] = s[0];
-        d[4] = s[0]; // step 4 of the twinkle shows source sprite 0
-        d[5] = s[4]; // step 5 of the twinkle shows source sprite 4
-        d[6] = s[4]; // step 6 of the twinkle shows source sprite 4
-        d[7] = s[3]; // step 7 of the twinkle shows source sprite 3
-        d[8] = s[2]; // step 8 of the twinkle shows source sprite 2
-        d[9] = s[1]; // step 9 of the twinkle shows source sprite 1
-        d[10] = s[2]; // step 10 of the twinkle shows source sprite 2
-        d[11] = s[2]; // step 11 of the twinkle shows source sprite 2
-        d[12] = s[3]; // step 12 of the twinkle shows source sprite 3
-        d[13] = s[4]; // step 13 of the twinkle shows source sprite 4
-        d[14] = s[4]; // step 14 of the twinkle shows source sprite 4
-        d[15] = s[0]; // step 15 of the twinkle shows source sprite 0
+        d[4] = s[0];
+        d[5] = s[4];
+        d[6] = s[4];
+        d[7] = s[3];
+        d[8] = s[2];
+        d[9] = s[1];
+        d[10] = s[2];
+        d[11] = s[2];
+        d[12] = s[3];
+        d[13] = s[4];
+        d[14] = s[4];
+        d[15] = s[0];
         sMgSparkleSpritesGuard |= 1;
     }
     {
@@ -1365,7 +1253,6 @@ void MgFx::DrawSparkle() {
 
 namespace Mg_DrawFxExterns {
 extern "C" {
-/* Draws one record through its state's handler. */
 extern "C" void Mg_DrawFx(MgFx *c) {
     (c->*sMgFxDrawTable[c->mState])();
 }
@@ -1380,10 +1267,7 @@ inline long long inline_fn(int value) {
 }
 }
 }
-/* State 1's update. Counts mTimer down, calling Mg_GainCredits(1) on
-   the frame it reaches 0, then places mPos between the two vectors by the
-   remaining fraction s = mTimer / mDuration: x = mVecA.x * s + mVecB.x * (1 - s),
-   y = mVecB.y + s * s * (mVecA.y - mVecB.y), all fx32. */
+
 void MgFx::UpdateFlyTo() {
     using namespace UpdateFlyToExterns;
     {
@@ -1407,8 +1291,6 @@ void MgFx::UpdateFlyTo() {
     }
 }
 
-/* State 0's update: counts mTimer down, passes mVecA to Vector2::Scale with
-   0xff8, then adds mVecB into mVecA and mVecA into mPos. */
 void MgFx::UpdateDrift() {
     ApproachLinear2(mTimer, 0, 1);
     mVecA.Scale(FX32_CONST(0.998));
@@ -1420,7 +1302,6 @@ void MgFx::UpdateDrift() {
 
 namespace Mg_UpdateFxExterns {
 extern "C" {
-/* Updates one record through its state's handler. */
 extern "C" void Mg_UpdateFx(MgFx *c) {
     (c->*sMgFxUpdateTable[c->mState])();
 }
@@ -1429,8 +1310,6 @@ extern "C" void Mg_UpdateFx(MgFx *c) {
 
 namespace Mg_InitFxExterns {
 extern "C" {
-/* Fills record `c`. mDuration starts equal to mTimer; either vector may
-   be omitted with a null pointer. */
 void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
     e->mState = state;
     e->mTimer = timer;
@@ -1452,8 +1331,7 @@ void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, V
 namespace Mg_SpawnFxExterns {
 extern "C" {
 void Mg_InitFx(MgFx *e, short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB);
-/* Fills the first free record of the 0x40 at sMgFxPool (see
-   Mg_InitFx); does nothing without a position or a free record. */
+
 void Mg_SpawnFx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *vecB) {
     if (pos == 0)
         return;
@@ -1468,8 +1346,6 @@ void Mg_SpawnFx(short state, short timer, Vector2 *pos, Vector2 *vecA, Vector2 *
 }
 }
 
-/* dScMgBase_c::graphCallback_c::GraphCallback3 -- slot 3: calls the
-   registered scene's OnGraphCallback3 (slot 25, +0x64) and reports handled. */
 int dScMgBase_c::graphCallback_c::GraphCallback3()
 {
     dScMgBase_c *p = mScene;
@@ -1481,12 +1357,6 @@ int dScMgBase_c::graphCallback_c::GraphCallback3()
     return 1;
 }
 
-/* dScMgBase_c::graphCallback_c::GraphCallback2 -- slot 2.
- *
- * Unlike slots 0, 1 and 3, this one RETURNS the scene's OnGraphCallback2 (slot 24,
- * +0x60) result rather than discarding it and reporting handled; it only
- * reports handled when no scene is registered.
- */
 int dScMgBase_c::graphCallback_c::GraphCallback2()
 {
     dScMgBase_c *p = mScene;
@@ -1498,8 +1368,6 @@ int dScMgBase_c::graphCallback_c::GraphCallback2()
     return p->OnGraphCallback2();
 }
 
-/* dScMgBase_c::graphCallback_c::GraphCallback1 -- slot 1: calls the
-   registered scene's OnGraphCallback1 (slot 22, +0x58) and reports handled. */
 int dScMgBase_c::graphCallback_c::GraphCallback1()
 {
     dScMgBase_c *p = mScene;
@@ -1511,8 +1379,6 @@ int dScMgBase_c::graphCallback_c::GraphCallback1()
     return 1;
 }
 
-/* dScMgBase_c::graphCallback_c::GraphCallback0 -- slot 0: calls the
-   registered scene's OnGraphCallback0 (slot 23, +0x5c) and reports handled. */
 int dScMgBase_c::graphCallback_c::GraphCallback0()
 {
     dScMgBase_c *p = mScene;
@@ -1524,19 +1390,13 @@ int dScMgBase_c::graphCallback_c::GraphCallback0()
     return 1;
 }
 
-/* graphCallback_c ctor -- the base callback_c vptr store, the derived vptr
-   store, and mScene = 0 are the three writes the ROM body makes. */
 dScMgBase_c::graphCallback_c::graphCallback_c() : mScene(0) {}
 
-/* dScMgBase_c::OnGraphCallback3 - slot 25: nonzero while the menu is closed. */
 int dScMgBase_c::OnGraphCallback3()
 {
     return mMenuOpen == 0;
 }
 
-/* dScMgBase_c::OnGraphCallback2 - slot 24. When mMenuOpen differs from its latch
-   mMenuScreenSaved, calls SaveScreenForMenu (slot 29) if the menu has opened or
-   RestoreScreenFromMenu (slot 30) if it has closed, then latches it. */
 int dScMgBase_c::OnGraphCallback2()
 {
     int v2 = mMenuOpen;
@@ -1552,13 +1412,11 @@ int dScMgBase_c::OnGraphCallback2()
     return 1;
 }
 
-/* dScMgBase_c::OnGraphCallback1 - slot 22 */
 int dScMgBase_c::OnGraphCallback1()
 {
     return 1;
 }
 
-/* dScMgBase_c::OnGraphCallback0 - slot 23 */
 int dScMgBase_c::OnGraphCallback0()
 {
     return 1;
@@ -1566,7 +1424,6 @@ int dScMgBase_c::OnGraphCallback0()
 
 namespace Mg_GetScoringModeExterns {
 extern "C" {
-/* The menu row's scoring mode, or -1 with no scene. */
 int Mg_GetScoringMode(void) {
     if (gMgScene != 0) {
         return gMgMenuRow.scoringMode;
@@ -1578,9 +1435,6 @@ int Mg_GetScoringMode(void) {
 
 namespace Mg_GetMusicModeExterns {
 extern "C" {
-/* The menu row's music mode, or 0 with no scene. The
-   music helpers below treat 0 as "stop the music" and 1 as "play
-   Mg_GetMusicTrack's track". */
 int Mg_GetMusicMode(void) {
     if (gMgScene != 0) {
         return gMgMenuRow.musicMode;
@@ -1592,7 +1446,6 @@ int Mg_GetMusicMode(void) {
 
 namespace Mg_GetMusicTrackExterns {
 extern "C" {
-/* The scene's music track, mMusicTrack; 5 with no scene. */
 int Mg_GetMusicTrack(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) return scene->mMusicTrack;
@@ -1603,11 +1456,6 @@ int Mg_GetMusicTrack(void) {
 
 namespace Mg_RestoreMusicExterns {
 extern "C" {
-/* Sound::PlaySub with third argument 0 and its flag set starts nothing:
-   it only sets the music volume target (sMusicVolumeTarget, which
-   ChangeMusicVolume and PauseMusic also write) back to 0x7f, with step
-   0x7f000, and zeroes sSubVolumeTarget. Then, while a scene exists and in
-   music mode 1, this loads the scene's track. */
 void Mg_RestoreMusic(void)
 {
     Sound::PlaySub(0, MG_MUSIC_VOLUME_FULL, 0, FX32_CONST(127), 1);
@@ -1620,10 +1468,6 @@ void Mg_RestoreMusic(void)
 
 namespace Mg_PlayJingleExterns {
 extern "C" {
-/* While a scene exists, starts sequence `id` on Sound::PlaySub's own
-   player (sSubHandle) unless it is already the current one, and sets
-   the music volume target to 0x40 [GUESS: ducks the music; PauseMusic uses
-   0x40 too]. The Mg_GetMusicMode result is not used. */
 void Mg_PlayJingle(void* id) {
     if (gMgScene == 0) return;
     Mg_GetMusicMode();
@@ -1634,7 +1478,6 @@ void Mg_PlayJingle(void* id) {
 
 namespace Mg_StartMusicExterns {
 extern "C" {
-/* Music mode 0 stops the music; mode 1 plays the scene's track. */
 void Mg_StartMusic(void) {
     if (gMgScene == 0) return;
     int r = Mg_GetMusicMode();
@@ -1650,9 +1493,6 @@ void Mg_StartMusic(void) {
 
 namespace Mg_InitMusicExterns {
 extern "C" {
-/* Music mode 0 stops the music, and replays the scene's track only when
-   the menu row's scene ID is 0x16f; any nonzero mode plays the
-   track. */
 void Mg_InitMusic(void) {
     if (gMgScene == 0)
         return;
@@ -1667,28 +1507,6 @@ void Mg_InitMusic(void) {
 }
 }
 }
-
-/* dScMgBase_c::PaintSquare - slot 34.  THE BRUSH.
-
-   Walks a `size` x `size` square centred on (cx, cy) and paints every cell
-   inside it with palette index `colour`.  The address arithmetic is the DS
-   4bpp background-character layout: `(x/8 + (y/8)*32)*32 + (y&7)*4` picks the
-   word holding eight pixels of one row of one 8x8 tile, `(x&7)*4` is the
-   nibble inside it, and MIi_CpuCopy32 is used for the read and the write-back
-   rather than a plain load/store.  Sixteen colours, one nibble per pixel.  All
-   four sides clip.
-
-   It reads exactly the two object fields slot 33 (InitEngines) initialises.
-   mBrushLayer is the layer index: 0..3 select G2S_GetBG0CharPtr through
-   GetBG3CharPtr, and anything else returns without drawing -- which is what
-   slot 33's -1 buys.  mBrushOnMain gates the wrapped region above the touch
-   screen, where the MAIN engine's G2_GetBG*CharPtr are used instead and y is
-   folded by `+ sMgTopScreenYOffset + 0xc0`.  So slot 33 leaves the brush
-   disabled and a minigame arms it by choosing a layer.
-
-   `PaintSquare` is coined here from what the body does; it was `Virtual88`,
-   after the +0x88 vtable offset. The cartridge names no method of this
-   class. */
 
 void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
     int oi;
@@ -1780,16 +1598,6 @@ void dScMgBase_c::PaintSquare(int cx, int cy, int colour, int size) {
     } while (oi < size);
 }
 
-/* dScMgBase_c::Mg_DrawLine: a Bresenham line from (x0, y0)
- * to (x1, y1), plotted point by point through the virtual PaintSquare (slot 34).
- * A zero-length line plots once. Load-bearing codegen, measured:
- * - The plot calls are the header's virtual PaintSquare, spelled directly. A
- *   function-pointer temp evaluated before the call puts the vtable load ahead
- *   of the stack argument, in a separate register.
- * - yy1 = y1 is a copy the vertical loop compares against (the ROM's [sp, #0xc]
- *   slot); the horizontal loop compares x1 itself.
- * - adx and ady are copied before their sign tests, in that order. Testing in
- *   the other order swaps the register pair and the flag reuse. */
 void dScMgBase_c::Mg_DrawLine(int x0, int y0, int x1, int y1, int colour, int size) {
     int dx, dy, adx, ady, err;
     int yy1;
@@ -1896,17 +1704,7 @@ void dScMgBase_c::DrawMenu() {
             Matrix2x2 *pmtx = &mtx;
             int scale = FX_Inv(FX_MUL(FX_SinIdx(idx), FX32_CONST(0.5)) + FX32_CONST(1.0));
 
-            /* Kept volatile: the ROM clears the matrix through a pointer
-               held in r6, in order 0, 4, 8, 0xc, before the diagonal
-               stores. Measured 2026-11-16 (#821 r22): plain stores through
-               pmtx, and the matrix cleared by member (directly or through
-               pmtx), fold the address to sp-relative and reorder the
-               stores (10/118); a counted clear loop gives 0x1e0 or 0x1e4,
-               and a copy from a const zero matrix 0x204, against 0x1d8.
-               r28: the volatile pointer taken from &mtx in this block
-               instead of pmtx, 24 of 118 words off. */
             {
-                /* Kept (#821 r79): an inline ClearMtx22 through pmtx or &mtx is 10 words off. */
                 volatile Matrix2x2 *vp = pmtx;
                 vp->m00 = 0;
                 vp->m01 = 0;
@@ -1934,8 +1732,6 @@ void dScMgBase_c::DrawMenu() {
 
 namespace Mg_DrawSpriteListExterns {
 extern "C" {
-/* Draws an OAM sprite list: calls Mg_DrawSpriteListEntry on each 8-byte
-   entry from `list`, up to and including the one whose attr3 is 0xffff. */
 extern "C" void Mg_DrawSpriteList(OamAttr *list, int x, int y, Matrix2x2 *mtx) {
     u16 attr3;
     do {
@@ -1951,9 +1747,6 @@ namespace Mg_DrawSpriteListEntryExterns {
 extern "C" {
 extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
 
-/* Draws one sprite-list entry at (x, y) through Mg_RenderSpriteOnMtx.
-   When the scene's GetDisplayMode (slot 26) returns 2, the copy
-   drawn has 0x200 subtracted from its charNo (attr2 bits 0..9). */
 extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2 *mtx) {
     GXOamAttr attr = *entry;
     if (gMgScene->GetDisplayMode() == MG_DISPLAY_D3D) {
@@ -1972,14 +1765,6 @@ static inline short Abs(short v) {
     return v;
 }
 
-/* The overlay menu's frame while it is open: slides the items in and, on
-   a new touch with nothing highlighted, highlights the touched item in
-   mMenuCursor (within 0x60 x 0x18 of item 0, 0x40 x 0x13 of the others, by
-   Short2::SetDiff's offsets) and sets the pick delay (0x10 for
-   item 0, else 0). Once mMenuCursorPhase reaches 0x10000 and that timer
-   reaches 0, item 0 (and any other value) calls CloseMenu
-   (slot 28), item 1 starts a scene fade, and item 2 calls
-   mTouchOptions.Open() and clears the highlight. */
 void dScMgBase_c::UpdateMenu() {
     unsigned char idx = gActivePlayerSlot;
     unsigned short flags = gPadDataPressed[idx * 2];
@@ -2013,7 +1798,6 @@ void dScMgBase_c::UpdateMenu() {
         if (Abs(d0.x) < MG_MENU_ITEM0_HALF_W && Abs(d0.y) < MG_MENU_ITEM0_HALF_H) {
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
             mMenuCursor = MG_MENU_RESUME;
-            /* 0x10 for item 0 and 0 for the others */
             mMenuPickDelay = MG_MENU_PICK_DELAY;
         } else if (Abs(d1.x) < MG_BUTTON_HALF_W && Abs(d1.y) < MG_BUTTON_HALF_H) {
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
@@ -2057,14 +1841,6 @@ void dScMgBase_c::UpdateMenu() {
     }
 }
 
-/* dScMgBase_c::RestoreScreenFromMenu - slot 30. */
-
-/*       ROM   ldr r0,[pc,#0x38] / mov r3,#0x4000000 / ldr r1,[r3] / ...
-       int   ldr r1,[pc,#0x38] / mov r4,#0x4000000 / ldr r2,[r4] / ...
-
-   Spelled `void` it is byte-exact.  Both overrides and decl_common.h:2321
-   already said void; the retail source did too. */
-
 void dScMgBase_c::RestoreScreenFromMenu() {
     gMainScreenLayers = 0;
     gSubScreenLayers = 0;
@@ -2076,10 +1852,7 @@ void dScMgBase_c::RestoreScreenFromMenu() {
     GXS_SetVisibleWnd(gSubScreenWindows);
 
     GX_LoadBGPltt(mSavedBgPltt, MG_MENU_PLTT_OFFSET, MG_MENU_PLTT_SIZE);
-    /* The sub palette is reached as colour 0x100 of the buffer: as
-       mSavedBgPltt + 0x200 (or &mSavedBgPltt[0x200], a stepped u8 local, or a
-       u16 [0x200] / [2][0x100] buffer) mwccarm folds the two offsets into one
-       0x4428 literal, 53 of 93 words off (#821, 2026-11-16). */
+
     GXS_LoadBGPltt((u16 *)mSavedBgPltt + MG_BG_PLTT_SIZE / 2, 0, MG_MENU_SUB_PLTT_SIZE);
 
     if (GetDisplayMode() != MG_DISPLAY_D3D) {
@@ -2098,13 +1871,6 @@ void dScMgBase_c::RestoreScreenFromMenu() {
 
 namespace CloseMenuExterns {
 extern "C" {
-/* dScMgBase_c::CloseMenu - slot 28.
-
-   A hit from underneath closes the three-item overlay menu
-   that OpenMenu opens, resets the polymorphic touch-icon set, and
-   re-enables the 3D engines only if the class's own GetDisplayMode
-   says so. */
-
 extern void Enable3dEngines();
 }
 }
@@ -2120,25 +1886,6 @@ void dScMgBase_c::CloseMenu() {
 
 namespace SaveScreenForMenuExterns {
 extern "C" {
-/* dScMgBase_c::SaveScreenForMenu - slot 29.
-
-   It fills mSavedSubObjChars and mSavedBgPltt; RestoreScreenFromMenu puts
-   them back. The sub palette goes in as `(u16 *)mSavedBgPltt + 0x100`, as in
-   RestoreScreenFromMenu: mSavedBgPltt + 0x200 folds the two offsets into one
-   0x4428 literal, 63 of 122 words off (#821, 2026-11-16).
-
-   WHAT IT DOES.  The name is coined from this body; until 2026-10-14 the
-   slot carried `OnAimedAtWithEgg`, transplanted from include/dActor_c.h at
-   the same slot index.  Nothing in the cartridge carries a method name for
-   this class.  The body saves the screen and then draws over it.  It stashes POWCNT1's
-   screen-swap bit and the two BG-enable bytes into the object, clears every
-   layer- and window-enable bit in both DISPCNTs, saves 0x400 bytes of BG
-   palette out of palette RAM into +0x4228 and loads the menu's palettes over
-   the top, then saves 0x2000 bytes of sub-screen OBJ VRAM at 0x06606000 into
-   +0x2228 and decompresses a per-language image over that.  Its one caller in
-   this module is dScMgBase_c::OnGraphCallback2, which reaches it only on a rising edge
-   of mMenuOpen.  That is the three-item overlay menu going up, not a Yoshi egg.
-   See the slot 29 block in include/dScMgBase_c.h for why the name is kept. */
 extern int GetGameLanguage(void);
 }
 }
@@ -2192,9 +1939,6 @@ void dScMgBase_c::SaveScreenForMenu() {
     }
 }
 
-/* dScMgBase_c::OpenMenu - slot 27. Unless mMenuDisabled is set, opens
-   the three-item overlay menu: items start at their slide-in positions,
-   the prompt is disabled and nothing is highlighted. */
 void dScMgBase_c::OpenMenu()
 {
     if (mMenuDisabled != 0) return;
@@ -2211,13 +1955,6 @@ void dScMgBase_c::OpenMenu()
     mMenuCursorPhase = 0;
 }
 
-/* Sets up the brush that PaintSquare paints with: stores
-   `en` in mBrushOnMain and the layer `mode` (0..3) in mBrushLayer, fills
-   the first 0x300 screen entries of that sub-screen BG layer (and of the
-   main-screen one when `en` is set) with tile numbers 0..0x2ff under
-   palette `base`, zeroes 0x6000 bytes of the layer's character data, and
-   loads the 0x20-byte palette sMgBrushPalette into palette slot `base` on
-   both screens. Any other mode returns at once. */
 void dScMgBase_c::InitBrush(char en, int mode, int base) {
     volatile unsigned short v0, v1, v2, v3, v4, v5, v6, v7;
     volatile unsigned short w0, w1, w2, w3, w4, w5, w6, w7;
@@ -2323,10 +2060,6 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
 
 namespace Mg_CopySpriteListExterns {
 extern "C" {
-/* One OAM record: GXOamAttr's attr0/attr1 word, then attr2's fields and
-   attr3. GXOamAttr itself (nitro/gx/gxcommon.h) compiles Mg_CopySpriteList
-   to 0xa4 bytes against the ROM's 0xac, through either of its attr3
-   spellings. */
 typedef struct Item {
     u32 attr01;
     u32 charNo : 10;
@@ -2335,10 +2068,6 @@ typedef struct Item {
     u32 attr3 : 16;
 } Item;
 
-/* Copies an OAM sprite list (8-byte entries, ending at the one whose
-   attr3 is 0xffff) from `src` to `dst`, adding `add` to each tile number
-   (the low ten bits of attr2). At most 0x20 entries: the 32nd is given the
-   0xffff terminator. Returns the number of entries written. */
 int Mg_CopySpriteList(Item *src, Item *dst, int add) {
     int n = 1;
     int i;
@@ -2359,8 +2088,6 @@ int Mg_CopySpriteList(Item *src, Item *dst, int add) {
 }
 }
 
-/* OAM::Render is a C++-linkage member of the global OAM namespace, so its
- * declaration sits outside the address namespace and its extern "C" block. */
 struct OamAttr; struct Matrix2x2;
 namespace OAM {
 void Render(bool draw, OamAttr *obj, int px, int py, int pal, int prio, Matrix2x2 *mtx);
@@ -2368,15 +2095,6 @@ void Render(bool, OamAttr *, int, int, int, int, int, int, int, int);
 int Render(bool, OamAttr *, int, int, int, int, int, int);
 void RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority);
 }
-
-/* The sprite wrappers from here to Mg_RenderSpriteBothMtx share one gate.
- * With no scene they draw nothing. With the menu closed and the scene's
- * GetDisplayMode (slot 26) returning 2 they read
- * dScMgD3DBase_c::mDrawSubScreen and draw once, or not at all. Otherwise they
- * take their normal path. The cast is proven by that gate: 2 is returned only
- * by dScMgD3DBase_c's body, which its four children
- * inherit without overriding, so the scene is a dScMgD3DBase_c whenever the
- * field is read. */
 
 namespace Hud_RenderSpriteExterns {
 extern "C" {
@@ -2463,7 +2181,6 @@ void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *m) {
 namespace RenderOamMainScreenExterns {
 extern "C" {
 extern "C" {
-
 extern "C" void RenderOamMainScreen(OamAttr *oam, int x, int y, int palette, int priority) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0)
@@ -2667,8 +2384,6 @@ void Mg_RenderSpriteBothMtx(OamAttr *a0, int a1, int a2, Matrix2x2 *a3) {
 
 namespace Mg_GetTopScreenYOffsetExterns {
 extern "C" {
-/* Get and set sMgTopScreenYOffset: the offset PaintSquare and the sprite
-   wrappers above add, with 0xc0, to y on their upper-screen path. */
 int Mg_GetTopScreenYOffset(void) {
     return sMgTopScreenYOffset;
 }
@@ -2683,13 +2398,6 @@ void Mg_SetTopScreenYOffset(int v) {
 }
 }
 
-/* dScMgBase_c::GetDisplayMode - slot 26: which display layout the scene
- * uses. BeforeInitResources turns the 3D engines on for any nonzero answer.
- *
- * `return 0;` here, `return 1;` in dScMgSingle3DBase_c's override and
- * `return 2;` in dScMgD3DBase_c's.  Three distinct constants out of three
- * bodies is what makes the return type int rather than void, and it is why the
- * caller has to be able to tell the three apart. */
 int dScMgBase_c::GetDisplayMode()
 {
     return MG_DISPLAY_2D;
@@ -2704,8 +2412,6 @@ s32 dScMgBase_c::Render()
     return 1;
 }
 
-/* Draws the menu instead of the scene while it is open. The two loops draw
- * the three banner records in two passes, those with mGfxSlot clear first. */
 int dScMgBase_c::BeforeRender()
 {
     int i;
@@ -2758,9 +2464,6 @@ s32 dScMgBase_c::Behavior()
     return 1;
 }
 
-/* Handles input and the menu, runs the UI state controller and the shared
- * records, approaches mCreditsShown toward mCredits, and advances the 40-frame
- * counter. Returns 0 to stop the derived scene's behavior this frame. */
 int dScMgBase_c::BeforeBehavior()
 {
     int mode;
@@ -2850,7 +2553,6 @@ void dScMgBase_c::AfterCleanupResources(u32 vfSuccess)
     dScene_c::AfterCleanupResources(vfSuccess);
 }
 
-/* Finishes the display and font setup, then reports to dScene_c. */
 void dScMgBase_c::AfterInitResources(u32 vfSuccess)
 {
     InitMainScreenBg();
@@ -2859,12 +2561,8 @@ void dScMgBase_c::AfterInitResources(u32 vfSuccess)
     dScene_c::AfterInitResources(vfSuccess);
 }
 
-/* Mg_ResetBannerLayout takes no parameter. The `add r0, r4, #0x4000` just
-   before the call is the base of the mNewRecord store, left in r0. */
 void Mg_ResetBannerLayout(void);
 
-/* Sets up the scene and both displays. Slots 26, 31 and 33 must stay
- * virtual calls so derived scenes can override them. */
 bool dScMgBase_c::BeforeInitResources()
 {
     if (dScene_c::BeforeInitResources() == 0) return 0;
@@ -2893,8 +2591,6 @@ bool dScMgBase_c::BeforeInitResources()
 
 namespace Mg_ResumeSharedStateExterns {
 extern "C" {
-/* Clears mStateController.mSuspended, so BeforeBehavior and BeforeRender
-   step and draw the UI state controller again. */
 void Mg_ResumeSharedState(void)
 {
     dScMgBase_c *scene = gMgScene;
@@ -2906,8 +2602,6 @@ void Mg_ResumeSharedState(void)
 
 namespace Mg_SetSharedStateExterns {
 extern "C" {
-/* Sets the UI state controller's state and clears mRecordRevealTimer. The singleton
-   is read again after SetState, as the ROM does. */
 extern "C" void Mg_SetSharedState(s32 state) {
     dScMgBase_c *scene = gMgScene;
     if (!scene)
@@ -2921,9 +2615,7 @@ extern "C" void Mg_SetSharedState(s32 state) {
 namespace FreeGfxSlotsByIdExterns {
 extern "C" {
 extern MgBanner gMgBanners[];
-/* Calls Banner_Free on each of the three 0x134-byte records at
-   gMgBanners whose word at +0x20 equals `arg` -- or, for 0x1d,
-   on each whose word is not 0x1d. */
+
 void FreeGfxSlotsById(int arg)
 {
   int i;
@@ -2939,7 +2631,6 @@ void FreeGfxSlotsById(int arg)
         }
       p++;
     }
-
   }
   else
   {
@@ -2951,7 +2642,6 @@ void FreeGfxSlotsById(int arg)
         }
       p++;
     }
-
   }
 }
 }
@@ -2959,7 +2649,6 @@ void FreeGfxSlotsById(int arg)
 
 namespace Mg_CheckBannerButtonExterns {
 extern "C" {
-
 struct Vec2 {
     short x;
     short y;
@@ -2983,15 +2672,6 @@ int Mg_CheckBannerButton(int arg) {
         int cy = gTouchInfo[idx].y;
         for (i = 0; i < MG_NUM_BANNERS; i++, o++) {
             if (arg == o->mFileIndex && o->mArrived != 0) {
-                /* Kept volatile: the ROM round-trips the banner position
-                   through a stack pair (strh, then ldrsh) before the
-                   subtractions. Measured 2026-11-16 (#821 r22): direct
-                   `o->mX - cx` ints, a plain Vec2 assigned by member, a
-                   short[2] and a brace-initialised Vec2 all drop the
-                   round trip (0x180 against 0x190). */
-                /* Kept (#821 r72): the only shared short pair, Vec2s, belongs
-                   to TrmpLine.h; retyping would not remove the volatile. */
-                /* Kept (#821 r79): an inline GetBannerPos(o, &pos) into a plain Vec2 is 0x180. */
                 volatile struct Vec2 pos;
                 int dx, dy;
                 short ty;
@@ -3034,9 +2714,7 @@ int Mg_CheckBannerButton(int arg) {
 namespace Mg_ShowBannerExterns {
 extern "C" {
 extern struct MgBanner gMgBanners[];
-/* Hands its arguments to Banner_Init for the first of the three
-   records at gMgBanners whose mFileIndex is 0x1d (free); does nothing
-   when none is. */
+
 void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6) {
     int i;
     for (i = 0; i < MG_NUM_BANNERS; i++) {
@@ -3075,9 +2753,6 @@ extern void Hud_RenderSprite(OamAttr *fn, s32 a, s32 b, s32 r3arg, s32 stack_arg
 }
 }
 
-/* Draws per-language sprite word 0x11 or 0x12 at (x, y): word 0x11 for the
-   first 20 frames of the 40-frame mFrameCounter cycle, word 0x12 for the
-   rest. */
 void dScMgBase_c::DrawBlinkSprite(s32 x, s32 y) {
     using namespace DrawBlinkSpriteExterns;
     s32 frame = mFrameCounter;
@@ -3094,9 +2769,6 @@ void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
 
-/* Draws the per-language prompt sprite at (0xc0, 0xb0) while mPromptEnabled
-   is set: blinking (shown for the first 0x18 frames of each 0x30-frame
-   mPromptBlinkTimer cycle) for four cycles, then every frame. */
 void dScMgBase_c::DrawPrompt() {
     using namespace DrawPromptExterns;
     if (mPromptEnabled == 0)
@@ -3132,16 +2804,6 @@ static inline int sdiv2(int e) {
 }
 }
 
-/* Draws a tally of `sb` in a column at x 0xf0, upward from y 0xa8: one
-   icon (per-language sprite word 9) per unit, and from five upward the
-   whole fives as a number (Mg_DrawNumber) beside sprite word 11 with
-   only the remainder as icons. mTallyShown holds the last tally. A rise plays
-   sound 0x1bb and starts the mTallyAnimTimer counter -- one step a
-   frame, two when slot 26 returns 2 -- while the newest icon blinks with a
-   period of 60 mTallyAnimTimer steps (30 frames when slot 26 returns 2); a fall
-   stops it. When the tally reaches a multiple of
-   five, the icons close up as mTallyAnimTimer runs from mTimeLimit to
-   mTimeLimit + 0x20, with sound 0x1ba as they start. */
 void dScMgBase_c::DrawTally(int sb) {
     using namespace DrawTallyExterns;
     OamAttr **r8;
@@ -3306,12 +2968,6 @@ void dScMgBase_c::DrawTally(int sb) {
     }
 }
 
-/* Draws the five saved records in rows 0x18 apart from (0xa8, 0x28),
-   revealing one more row every 0x14 frames as mRecordRevealTimer counts up. mRecordRevealTimer
-   then loops over 0x64..0x8b, and the session best (mRankedScore) blinks on
-   that 40-frame loop: in the row of the rank it took (mLastRecordRank, read
-   through GetLastRecordRank), or in a row below the five when it placed
-   nowhere. GetLastRecordRank ignores the score passed to it. */
 void dScMgBase_c::DrawRecordTable() {
     int a2 = MG_RECORD_Y;
     int n;
@@ -3381,12 +3037,6 @@ extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 }
 
-/* Draws one record row at y. In scoring mode 5 (gMgMenuRow.scoringMode)
-   `val` is a time in frames, drawn as seconds, sprite word 7, tenths and
-   hundredths ending at x, and a negative val draws nothing. Otherwise
-   modes 1, 2 and 4 draw two label sprites at x 0x58 and 0x68 first; mode
-   3 then draws val 4 px left through Mg_DrawNumber, every other mode
-   through Mg_DrawBigNumber. A negative val draws no number. */
 void dScMgBase_c::DrawRecordRow(int x, int y, int val) {
     using namespace DrawRecordRowExterns;
     int idx = GetGameLanguage();
@@ -3450,8 +3100,7 @@ namespace Mg_DrawTopLeftCounterExterns {
 extern "C" {
 s32 GetGameLanguage(void);
 void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
-/* Draws sprite word 8 at (0x20, 0xc) and `value`, starting at x
-   0x48, through Mg_DrawNumber. */
+
 void Mg_DrawTopLeftCounter(int value) {
     int i = GetGameLanguage();
     RenderOamMainScreen(sMgSpriteTables[i][MG_SPR_TOP_LEFT_LABEL], MG_TOP_LEFT_X, MG_HUD_Y, -1, -1);
@@ -3464,8 +3113,7 @@ namespace Mg_DrawTopRightCounterExterns {
 extern "C" {
 s32 GetGameLanguage(void);
 void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
-/* Draws a0, capped at sMgCounterMaxByDigits[a1], right-aligned at (0xf4,
-   0xc), and sprite word 4 to its left at an x that a1 sets. */
+
 void Mg_DrawTopRightCounter(int a0, int a1){
     int lim = sMgCounterMaxByDigits[a1];
     int c = a0;
@@ -3483,7 +3131,6 @@ void Mg_DrawTopRightCounter(int a0, int a1){
 
 namespace Mg_GetLevelExterns {
 extern "C" {
-/* The scene's mLevel; 0 with no scene. */
 int Mg_GetLevel(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene != 0) return scene->mLevel;
@@ -3494,7 +3141,6 @@ int Mg_GetLevel(void) {
 
 namespace Mg_LoseCreditsExterns {
 extern "C" {
-/* Subtracts `amount` from the scene's mCredits (dScMgBase_c::SubCredits). */
 void Mg_LoseCredits(int amount) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0)
@@ -3506,7 +3152,6 @@ void Mg_LoseCredits(int amount) {
 
 namespace Mg_GainCreditsExterns {
 extern "C" {
-/* Adds `amount` to the scene's mCredits (dScMgBase_c::AddCredits). */
 void Mg_GainCredits(int amount) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0)
@@ -3516,7 +3161,6 @@ void Mg_GainCredits(int amount) {
 }
 }
 
-/* mCredits -= val, clamped to 0..9999. */
 void dScMgBase_c::SubCredits(int val) {
     int credits = mCredits;
     credits -= val;
@@ -3527,7 +3171,6 @@ void dScMgBase_c::SubCredits(int val) {
     mCredits = credits;
 }
 
-/* mCredits += delta, clamped to 0..9999. */
 void dScMgBase_c::AddCredits(s32 delta) {
     s32 credits = mCredits + delta;
     if (credits < 0)
@@ -3537,9 +3180,6 @@ void dScMgBase_c::AddCredits(s32 delta) {
     mCredits = credits;
 }
 
-/* Draws sprite word 2 at (x, y) on wrapper `screen` (Mg_DrawCreditsIcon),
-   then mCreditsShown beside it: below 100 through Mg_DrawBigNumber,
-   otherwise through Mg_DrawNumber. */
 void dScMgBase_c::DrawCredits(int x, int y, int screen) {
     Mg_DrawCreditsIcon(x, y, screen, -1);
     int shown = mCreditsShown;
@@ -3552,8 +3192,6 @@ void dScMgBase_c::DrawCredits(int x, int y, int screen) {
 
 namespace Mg_RenderSpriteOnMtxExterns {
 extern "C" {
-/* a3 picks the wrapper: -1 RenderOamBothScreens, 0 Mg_RenderSubSpritePalMtx,
-   anything else Mg_RenderMainSpritePalMtx; each is passed -1 in its place. */
 void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5) {
     if (a3 == -1) {
         RenderOamBothScreens(a0, a1, a2, -1, a4, a5);
@@ -3573,8 +3211,7 @@ extern "C" {
 void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
 void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);
 void RenderOamMainScreen(OamAttr *a, int b, int c, int d, int e);
-/* `sel` picks the wrapper: -1 Mg_RenderSpriteBoth, 0 Hud_RenderSprite,
-   anything else RenderOamMainScreen; each is passed -1 in its place. */
+
 void Mg_RenderSpriteOn(OamAttr *a, int b, int c, int sel, int e) {
     if (sel == -1) {
         Mg_RenderSpriteBoth(a, b, c, -1, e);
@@ -3591,9 +3228,6 @@ void Mg_RenderSpriteOn(OamAttr *a, int b, int c, int sel, int e) {
 
 namespace Mg_RenderSpriteOnNoMtxExterns {
 extern "C" {
-/* Mg_RenderSpriteOnMtx without a matrix: the wrappers get 0. `screen` picks
-   the wrapper as there; `list` is the sprite list each one hands on to
-   OAM::Render. */
 void Mg_RenderSpriteOnNoMtx(OamAttr *list, int x, int y, int screen, int priority) {
     if (screen == -1) {
         RenderOamBothScreens(list, x, y, -1, priority, 0);
@@ -3613,7 +3247,6 @@ extern "C" {
 extern int GetGameLanguage(void);
 extern void Mg_RenderSpriteOnNoMtx(OamAttr *, int, int, int, int);
 
-/* Draws sprite word 2 at (r0, r1) through Mg_RenderSpriteOnNoMtx. */
 void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3) {
     int idx = GetGameLanguage();
     OamAttr **t = sMgSpriteTables[idx];
@@ -3622,8 +3255,6 @@ void Mg_DrawCreditsIcon(int r0, int r1, int r2, int r3) {
 }
 }
 
-/* Draws the mHudScore tally through DrawTally (a tail call). The three
-   arguments every caller passes go unread. */
 void dScMgBase_c::DrawScoreTally(int, int, int) {
     DrawTally(mHudScore);
 }
@@ -3632,7 +3263,6 @@ namespace Mg_DrawTopCenterCounterExterns {
 extern "C" {
 extern int GetGameLanguage(void);
 extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-/* Draws `arg` centred at (0x80, 0xc) and sprite word 3 at (0x60, 0xc). */
 void Mg_DrawTopCenterCounter(int arg) {
     int r;
     Mg_DrawBigNumber(MG_TOP_CENTER_X, MG_HUD_Y, arg, 1, -1, 0, 0);
@@ -3647,10 +3277,6 @@ extern "C" {
 extern OamAttr *sMgDigitSprites[];
 extern void Mg_RenderSpriteOnNoMtx(OamAttr *glyph, int x, int a2, int a3, int a4);
 
-/* Draws `val`, capped at 999999, in digits 8 px apart: glyph
-   sMgDigitSprites[fb + digit], where fb 0 means 0xa and 0x14 means
-   0x1e. Mode 0 centres the number on x, mode 1 ends it at x, any other
-   mode starts it at x. */
 void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
     int d[MG_NUMBER_DIGITS];
     int i;
@@ -3733,21 +3359,6 @@ void Mg_DrawNumber(int x, int a1, int val, int a3, int a4, int mode, int fb) {
 #pragma opt_propagation off
 namespace Mg_DrawNumberRotatedExterns {
 extern "C" {
-/* Draws a score number rotated by an angle: splits the value (clamped to
-   9999) into thousands, hundreds, tens and units, builds the rotation-and-
-   scale matrix from the sine table, and draws the digits centred on x: four
-   digits from x-0x30, three from x-0x20, two from x-0x10, a lone unit at x.
-   The fixed-point multiply and the 2x2 rotation are the NitroSDK FX_Mul and
-   MTX_Rot22 shapes, written as local inlines. Spelled that way the
-   allocator keeps the thousands counter in r0 as the cartridge does; with
-   the products written out in the body it lands in ip or r3.
-   Kept, measured (#821, 2026-11-16): without opt_propagation off this body is
-   38 of 137 words off (the counters start from a zero in r3 or lr, not the
-   thousands counter in r0, and the two smulls take other registers); through
-   fx.h's FX_MUL 36; `th = hu = te = 0` or three separate zeros 36-40; the
-   counters as for-loop variables 51-52; divide-and-subtract digits 0x23c.
-   Round 17: each counter zeroed just before its own while loop 52, the
-   `x = x - k` / `th = th + 1` spellings 52. */
 extern void Mg_RenderSpriteOnMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
 extern OamAttr *sMgDigitSprites[];
 
@@ -3803,11 +3414,6 @@ extern "C" {
 extern OamAttr *sMgDigitSprites[];
 extern void Mg_RenderSpriteOnNoMtx(OamAttr *a0, int a1, int a2, int a3, int a4);
 
-/* Draws `num` in digits 16 px apart, glyph sMgDigitSprites[idx +
-   digit]. The units digit sits at a1 for sel 1 (or any value but 0 and
-   2), at a1 + 8 per extra digit for sel 0, and at a1 + 16 per extra digit
-   for sel 2, so the number ends at, centres on, or starts at a1. 0 draws
-   one glyph; a negative num draws nothing. */
 void Mg_DrawBigNumber(int a1, int a2, int num, int a4, int a5, int sel, int idx)
 {
     unsigned t = num;
@@ -3850,9 +3456,6 @@ extern "C" {
 extern int GetGameLanguage(void);
 extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 
-/* Unless asIcons is 1, draws sprite words 0 and 1 at (12, 12) and (30, 12)
-   and count from x 0x30. With asIcons 1, draws sprite word 0 count times,
-   16 px apart from (12, 12). */
 void Mg_DrawStockCounter(int count, int asIcons) {
     OamAttr **table = sMgSpriteTables[GetGameLanguage()];
     OamAttr *sb = table[0];
@@ -3874,21 +3477,6 @@ void Mg_DrawStockCounter(int count, int asIcons) {
 
 namespace InitEnginesExterns {
 extern "C" {
-/* dScMgBase_c::InitEngines - slot 33.  The ROM names nothing here: InitEngines
-   is the repo's no-name spelling after the +0x84 vtable offset, as fBase_c
-   uses for Virtual34 and Virtual38.  See the slot-33 block in
-   include/dScMgBase_c.h.
-
-   ENGINE BRING-UP.  Graphics modes for both engines (GX mode 1/0/0, GXS mode
-   0), VRAM banks assigned to BG and OBJ on both screens, and BOTH BG-enable
-   shadows -- gMainScreenLayers for the main engine, gSubScreenLayers for the sub --
-   initialised to 0x10, which is the value slots 30 and 31 later save, clear
-   bits out of and restore.  A language-indexed character file (indexed by
-   GetGameLanguage into sMgStockCounterFiles) is decompressed into BOTH engines'
-   BG char VRAM at 0x06404000 and 0x06604000, OBJ palette file 0xc3 is loaded
-   into both, and the scene object is published into the global registry --
-   sMgGraphCallback.mScene = this, then gGraphCallback points at that registry.
-   The object fields it touches are its own: +0x68 cleared and +0x6c set to -1. */
 extern void Mg_DisableAllBanks(void);
 extern void Mg_ResetBgOffsets(void);
 extern s32 GetGameLanguage(void);
@@ -3959,15 +3547,6 @@ void dScMgBase_c::InitEngines() {
 
 namespace InitMainScreenBgExterns {
 extern "C" {
-/* dScMgBase_c::InitMainScreenBg - slot 32.
-
-   It touches no collision.  It is slot 31 with the other display engine: three
-   read-modify-writes leave the MAIN BG1CNT at 0x0400000a holding exactly 0x1000,
-   the layer's scroll is reset, BG1's bit is cleared from gMainScreenLayers -- the
-   MAIN BG-enable shadow slot 30 restores the main DISPCNT from, where 31 cleared
-   the sub's gSubScreenLayers -- and a language-indexed character file plus the
-   shared screen map (file 0x67 here, 0x5b there) are installed.  It builds this
-   minigame's TOP-screen background, from AfterInitResources. */
 extern int GetGameLanguage(void);
 extern unsigned int LoadCompressedFileAt(int fileID, void *target);
 extern unsigned char gMainScreenLayers;
@@ -3992,14 +3571,6 @@ void dScMgBase_c::InitMainScreenBg() {
 
 namespace InitSubScreenBgExterns {
 extern "C" {
-/* dScMgBase_c::InitSubScreenBg - slot 31.
-
-   It also does not kill anything.  Three read-modify-writes leave the sub
-   engine's BG1CNT holding exactly 0x10 -- priority 0, no mosaic -- then the
-   layer's scroll is reset, BG1's bit is cleared from the sub BG-enable shadow
-   that slot 30 restores the sub DISPCNT from, and a language-indexed character
-   file plus the shared screen map (file 0x5b) are installed.  It builds this
-   minigame's touch-screen background, from BeforeInitResources. */
 extern int GetGameLanguage(void);
 extern unsigned int LoadCompressedFileAt(int fileID, void *target);
 extern unsigned char gSubScreenLayers;
@@ -4024,7 +3595,6 @@ void dScMgBase_c::InitSubScreenBg() {
 
 namespace Mg_ResetBgOffsetsExterns {
 extern "C" {
-/* Resets the scroll of all eight BG layers, main and sub, to (0, 0). */
 void Mg_ResetBgOffsets(void) {
     SetBg0Offset(0, 0);
     SetBg1Offset(0, 0);
@@ -4046,19 +3616,15 @@ void Mg_DisableAllBanks(void) {
 }
 }
 
-/* dScMgBase_c::OnDealDone - slot 21. */
 void dScMgBase_c::OnDealDone()
 {
 }
 
-/* Slot 20: the shared results state calls it once while it shows a new
-   record (dMgState_c, state 17). See dScMgBase_c.h. */
-/* The base does nothing: the ROM body is a single `bx lr`. */
 void dScMgBase_c::OnNewRecord()
 {
 }
 
-int dScMgBase_c::CanEndState(int /* mode */)
+int dScMgBase_c::CanEndState(int )
 {
     return 1;
 }
@@ -4067,8 +3633,6 @@ void dScMgBase_c::StartRound(int arg)
 {
 }
 
-/* Calls StartRound (slot 18) with `state`. Its callers, all in dMgState_c,
-   pass the finished state's mState. */
 void dScMgBase_c::CallStartRound(int state) {
     StartRound(state);
 }
@@ -4086,9 +3650,6 @@ short sMgSceneKindByGame[] = {
 }
 }
 
-/* The constructor keeps param1's low half with a read through this
-   accessor. Measured (#821 r68): a plain `param1 = param1 & 0xffff` or
-   `&=` makes the constructor 0x180 of 0x17c. */
 inline u32 dScMgBase_c::GetParam1() const {
     return param1;
 }
@@ -4101,7 +3662,7 @@ dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
     mQuitFadeStarted = 0;
 
     gMgScene = this;
-    mLevel = gMgMenuRow.level; /* dScMiniGm_c::mStartLevel */
+    mLevel = gMgMenuRow.level;
 
     mSceneKind = sMgSceneKindByGame[(param1 >> 16) & MG_PARAM_BYTE_MASK];
     param1 = GetParam1() & MG_PARAM_LOW_MASK;

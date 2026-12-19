@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
@@ -8,9 +7,6 @@ extern void Model_StepAnims(Ov007Model *self);
 extern void Model_BlendPose(Ov007Model *self);
 void ModelComponents_UpdateWeightedMatrices(struct ModelComponents *model);
 
-/* One frame of the model: builds its matrix against the view matrix
- * `other`, steps its animations and skins it; at half rate with flags & 2 the
- * in-between frames average this pose with the next one. */
 void Model_Update(Ov007Model *self, void *other) {
     struct ModelComponents *model = self->model;
     int advance = 0;

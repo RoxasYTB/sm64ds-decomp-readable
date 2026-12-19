@@ -1,18 +1,3 @@
-//cpp
-/* With defer_codegen off the optimizer brackets below bind to the functions
- * they enclose, and .text is emitted in source order, so this file is
- * written in ascending ROM order. Keep it.
- */
-
-// leftovers:
-// - Slot1 InitResources fills the reel strips through a char* cursor stepped
-//   one 21-byte row per reel, cast back to the class for mReelStrip: the
-//   member-indexed form mReelStrip[j][i] DIFFs (measured).
-// - SaveScreenForMenu/RestoreScreenFromMenu keep slot-identity names from
-//   the vtable; the OAM SECONDSE symbol read at Render is a link artifact of
-//   the address, not a proven field.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgSlots_AssetId {
     ASSET_D_2D_BADWIZER_NSC_BIN = 0x0001,
     ASSET_D_2D_GRADE_NSC_BIN = 0x0004,
@@ -37,43 +22,43 @@ enum dScMgSlots_AssetId {
 };
 
 #define SLOT3_WIN_REEL_DY      0x10
-#define SLOT3_FIRST_SYMBOL_X   0x30 /* x of the first symbol of a reel row, px; also the offset of the match marker from its column */
-#define SLOT3_MATCH_SOUND_MASK 0x3f /* the reach sound repeats every 64 frames */
+#define SLOT3_FIRST_SYMBOL_X   0x30
+#define SLOT3_MATCH_SOUND_MASK 0x3f
 #define SLOT3_MATCH_SOUND_AT   0x20
 
-#define SLOT3_STRIP_LENGTH_MID 4  /* ... at difficulties 1 and 2 */
-#define SLOT3_STRIP_LENGTH_MAX 5  /* ... from 3 on; also the size of one reel's strip */
-#define SLOT3_SYMBOLS_DRAWN    4  /* symbols drawn per reel: the visible ones plus one scrolling in */
-#define SLOT3_STRIP_LENGTH_MIN 3  /* strip length at difficulty 0 */
+#define SLOT3_STRIP_LENGTH_MID 4
+#define SLOT3_STRIP_LENGTH_MAX 5
+#define SLOT3_SYMBOLS_DRAWN    4
+#define SLOT3_STRIP_LENGTH_MIN 3
 
 #include "mg_number.h"
-#define SLOT_SYMBOL_WILD       5  /* reel symbol that matches every other symbol */
-#define SLOT1_SYMBOL_OVER      0xd /* symbol the reels end on at game over */
-#define SLOT3_PAYOUT_CENTRE    6  /* credits a matching centre column pays */
-#define SLOT3_PAYOUT_SIDE      3  /* ... a matching left or right column */
-#define SLOT3_COIN_TIMER       20 /* StateTimer value at which the next coin is paid */
+#define SLOT_SYMBOL_WILD       5
+#define SLOT1_SYMBOL_OVER      0xd
+#define SLOT3_PAYOUT_CENTRE    6
+#define SLOT3_PAYOUT_SIDE      3
+#define SLOT3_COIN_TIMER       20
 #define SLOT3_COIN_RETRIGGER   5
-#define SLOT3_LOSS_TICK_1      0x14 /* mStateTimer values at which a credit is lost after a miss */
+#define SLOT3_LOSS_TICK_1      0x14
 #define SLOT3_LOSS_TICK_2      0x28
 #define SLOT3_LOSS_TICK_3      0x3c
-#define SLOT3_WIN_FRAMES       40 /* mStateTimer of the win payout */
+#define SLOT3_WIN_FRAMES       40
 #define SLOT3_LOSS_FRAMES      80
-#define SLOT3_REEL_ROW_FIRST_Y 0x40 /* touch y at which the first reel's row starts, px */
-#define SLOT3_REEL_ROW_H       0x18 /* ... and each reel's row height */
+#define SLOT3_REEL_ROW_FIRST_Y 0x40
+#define SLOT3_REEL_ROW_H       0x18
 #define SLOT3_REEL_ROW_1_Y     (SLOT3_REEL_ROW_FIRST_Y + SLOT3_REEL_ROW_H)
 #define SLOT3_REEL_ROW_2_Y     (SLOT3_REEL_ROW_1_Y + SLOT3_REEL_ROW_H)
 #define SLOT3_GAME_OVER_FRAMES (2 * SLOT_ONE_SECOND)
-#define SLOT_SPRITE_PRIORITY   2 /* OAM priority of the payout and reel sprites */
-#define SLOT3_REEL_ROW_END_Y   0x88 /* end of the third reel's row */
+#define SLOT_SPRITE_PRIORITY   2
+#define SLOT3_REEL_ROW_END_Y   0x88
 #define SLOT3_MAX_DIFFICULTY   5
-#define SLOT3_FACE_PARTS       3 /* sSlot3FaceSprites per symbol, one per column */
+#define SLOT3_FACE_PARTS       3
 #define SLOT3_REEL_CENTRE_X    128
-#define SLOT3_REEL_ROW_Y       0x60 /* y of the reel window on the lower screen, px */
+#define SLOT3_REEL_ROW_Y       0x60
 #define SLOT3_MATCH_BLINK_BIT  0x20
 #define SLOT3_MATCH_MARKER_Y   0x4c
 #define SLOT3_MATCH_MARKER_DY  0x18
-#define SLOT3_WIN_PANEL_Y      0x28 /* y of the win / loss panel, px */
-#define SLOT3_WIN_ICON_DX      0x20 /* panel parts, px right of the winning column's x */
+#define SLOT3_WIN_PANEL_Y      0x28
+#define SLOT3_WIN_ICON_DX      0x20
 #define SLOT3_WIN_LABEL_DX     0x30
 #define SLOT3_WIN_NUMBER_DX    0x40
 #define SLOT3_LOSS_ICON_X      0x70
@@ -83,16 +68,16 @@ enum dScMgSlots_AssetId {
 #define SLOT3_LAMP1_Y          0x30
 #define SLOT3_LAMP2_X          0x40
 #define SLOT3_LAMP2_Y          0x10
-#define SLOT_LANG_SPRITE_BET   2  /* language sprite drawn once per bet, and in front of payouts */
+#define SLOT_LANG_SPRITE_BET   2
 #define SLOT3_LANG_SPRITE_WIN_LABEL  13
 #define SLOT3_LANG_SPRITE_LOSE_LABEL 14
 #define SLOT1_LANG_SPRITE_PAYOUT_LABEL 1
 #define SLOT_BG3_PRIORITY      3
 #define SLOT3_RESULT_BANNER_START_Y (~0x1b)
-#define SLOT_BLINK_FRAMES      72 /* a lamp or wild blink lasts this many frames */
-#define SLOT_BLINK_MASK        7  /* it toggles every 8 frames */
+#define SLOT_BLINK_FRAMES      72
+#define SLOT_BLINK_MASK        7
 #define SLOT_MAX_BETS          3
-#define SLOT_BET_ICON_X        0xb0 /* x of the first bet marker, px */
+#define SLOT_BET_ICON_X        0xb0
 #define SLOT_BET_ICON_PITCH    0x10
 #define SLOT_BET_ICON_Y        0xb0
 #define SLOT_PAYOUT_TICK_MASK  3
@@ -106,13 +91,13 @@ enum dScMgSlots_AssetId {
 #define SLOT1_CREDITS_Y        0xb0
 #define SLOT1_WILD_ROW_Y       0x30
 #define SLOT1_MATCH_ROW_Y      0x40
-#define SLOT1_PAYOUT_ICON_X    0x18 /* first wild / symbol icon of a payout row */
+#define SLOT1_PAYOUT_ICON_X    0x18
 #define SLOT1_PAYOUT_ICON_PITCH 0x10
 #define SLOT1_PAYOUT_LABEL_X   0x50
 #define SLOT1_PAYOUT_NUMBER_X  0x60
-#define SLOT1_WILD_ICON_SPRITE 0xb /* sSlot1Sprites index of the wild icon */
-#define SLOT1_SYMBOL_ICON_BASE 6   /* sSlot1Sprites index of symbol 0's icon */
-#define SLOT1_TOUCH_RADIUS     0x20 /* a touch within this many px of a reel stops it */
+#define SLOT1_WILD_ICON_SPRITE 0xb
+#define SLOT1_SYMBOL_ICON_BASE 6
+#define SLOT1_TOUCH_RADIUS     0x20
 #define SLOT1_PAYOUT_DELAY_FRAMES 100
 #define SLOT1_OVER_PAUSE_FRAMES 10
 #define SLOT1_SCENE_WIPE_TYPE  2
@@ -142,23 +127,21 @@ enum dScMgSlots_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* Indices into sSlot3StateTable, named after the state each row runs. */
-#define SLOT_ONE_SECOND       60 /* frames */
+#define SLOT_ONE_SECOND       60
 #define SLOT_HALF_SECOND      30
 #define SLOT_MAX_LEVEL        9998
 #define SLOT_BANNER_X         0x80
 #define SLOT_TOP_SCREEN_Y_OFFSET 0x20
 #define SLOT_BG_PLTT_OFFSET   0x60
 #define SLOT_BG_PLTT_BYTES    0x1a0
-#define SLOT_SCREEN_BYTES     0x800 /* one 32x32 BG screen */
+#define SLOT_SCREEN_BYTES     0x800
 #define SLOT_SUB_BG1_SCROLL_X 0x100
 #define SLOT_CREDITS_X        0xc
 #define SLOT_CREDITS_Y        0xc
 #define SLOT_TALLY_X          0xe0
 #define SLOT_TALLY_Y          0x14
-#define SLOT_PRESS_FRAMES     6 /* mPressTime */
+#define SLOT_PRESS_FRAMES     6
 
-/* Slot3 (three-by-three face reels). Symbols are 80 px squares. */
 #define SLOT3_SYMBOL_SIZE     0x50
 #define SLOT3_START_CREDITS   12
 #define SLOT3_BANNER_X        0x80
@@ -170,11 +153,10 @@ enum dScMgSlots_AssetId {
 #define SLOT3_BLEND_EV1       0xc
 #define SLOT3_BLEND_EV2       4
 
-/* Slot1 (single-row reels with symbol strips). */
 #define SLOT1_START_CREDITS   10
 #define SLOT1_BANNER_Y        0x40
 #define SLOT1_OBJ_PLTT_BYTES  0x40
-#define SLOT1_REEL_SCROLL_UNIT 64 /* px added to a reel's scroll offset at a time */
+#define SLOT1_REEL_SCROLL_UNIT 64
 #define SLOT1_BG2_PRIORITY    2
 #define SLOT1_GRADE_CHAR_OFFSET 0x7800
 #define SLOT1_BG1_FILL        0x43e4
@@ -185,27 +167,18 @@ enum dScMgSlots_AssetId {
 #define SLOT3_INTRO       0
 #define SLOT3_SPIN        1
 #define SLOT3_JUDGE       2
-#define SLOT3_PAYOUT_WIN  3 /* StatePayout, the round paid out */
-#define SLOT3_PAYOUT_NONE 4 /* StatePayout, the round paid nothing */
+#define SLOT3_PAYOUT_WIN  3
+#define SLOT3_PAYOUT_NONE 4
 #define SLOT3_WAIT        5
 #define SLOT3_GAME_OVER   6
 #define SLOT3_DONE        7
 
-
 #pragma defer_codegen off
-/* Codegen is deferred by default in mwccarm 2004/b56, which is why its
- * optimisation pragmas are otherwise file-global last-wins. With it off, the
- * positional brackets below bind to the functions they enclose -- and .text is
- * then emitted in SOURCE order, so this file is written in ASCENDING ROM order.
- */
 
-/* dScMgSlot1_c::mState, as dScMgSlot1_c::Behavior dispatches it. A round
-   that pays nothing with no credits left runs the game-over reels: each
-   reel rolls to the blank stop, then a short pause. */
 #define SLOT1_START        0
 #define SLOT1_READY        1
 #define SLOT1_SPIN_DELAY   2
-#define SLOT1_SPIN         3  /* reels spin; a touch stops one */
+#define SLOT1_SPIN         3
 #define SLOT1_JUDGE        4
 #define SLOT1_PAYOUT_DELAY 5
 #define SLOT1_PAYOUT       6
@@ -217,22 +190,17 @@ enum dScMgSlots_AssetId {
 #define SLOT1_OVER_PAUSE1  12
 #define SLOT1_OVER_REEL2   13
 
-/* The reels, and the symbols on one dScMgSlot1_c strip. */
 #define SLOT_REEL_COUNT    3
 #define SLOT1_STRIP_LENGTH 21
 
 typedef void (dScMgSlot3_c::*SlotState)();
 
-/* A dScMgSlot3_c field's byte offset, for the sites that add it to an
-   integer or stepped base the way the ROM does; the member spellings
-   change those functions' code. */
 #define SLOT3_OFF(member) ((int)&((dScMgSlot3_c *)0)->member)
 
 extern "C" {
 extern int sMgMainBannerY;
 void SetBg1Offset(int a, int b);
 int GetGameLanguage(void);
-// Retained caller ABI: narrowing to the definition's u16 adds a mask in InitMainScreenBg.
 unsigned int LoadCompressedFileAt(int fileID, void *target);
 extern unsigned char gMainScreenLayers;
 extern void Mg_SubmitScore(int self);
@@ -268,10 +236,6 @@ extern int Mg_RenderSubSpriteScaled(void *a0, int a1, int a2, int a3, int a4, in
 }
 extern int Sound_PlayIfNotActive(int, int, int, short);
 
-/* Slot1's one-cell sprites. Six 16x16 symbol icons, the payout line's
- * sSlot1Sprites[mMatchedSymbol + 6]; the last is also drawn once per wild
- * reel (sSlot1Sprites[11]). The 64x64 reel cell is sSlot1Sprites[13], the
- * symbol Behavior's case 7 rolls onto every reel when the credits run out. */
 OamAttr sSlot1SymbolIcon0 = {0x00f8, 0x41f8, 0x009e, 0xffff};
 OamAttr sSlot1SymbolIcon1 = {0x00f8, 0x41f8, 0x005e, 0xffff};
 OamAttr sSlot1SymbolIcon2 = {0x00f8, 0x41f8, 0x00de, 0xffff};
@@ -280,63 +244,28 @@ OamAttr sSlot1SymbolIcon4 = {0x00f8, 0x41f8, 0x00dc, 0xffff};
 OamAttr sSlot1SymbolIcon5 = {0x00f8, 0x41f8, 0x00da, 0xffff};
 OamAttr sSlot1GameOverReelSprite = {0x40f0, 0xc1e0, 0x012c, 0xffff};
 
-/* The bet icon, plain and lit; betIcon_c::Render picks one by mOn. */
 OamAttr sSlotBetIconSprite = {0x40f7, 0x81f0, 0x00d6, 0xffff};
 OamAttr sSlotBetIconLitSprite = {0x40f8, 0x81f0, 0x10d6, 0xffff};
 OamAttr *sSlotBetIconSprites[2] = {&sSlotBetIconSprite, &sSlotBetIconLitSprite};
 
-/* Where mWildBlink is placed for one and for two wild reels: x, then y. */
 s16 sSlotWildBlinkPos[2][2] = {{0xd8, 0xa0}, {0xd8, 0x88}};
 
-/* ~dScMgSlot1_c() (D1, complete-object destructor). The empty body is the
-   original ownership model: the compiler destroys the typed mBetIcon member,
-   emitting betIcon_c's then dThIcon_c's vtable writes, before chaining to the
-   dScMgBase_c base destructor. */
 dScMgSlot1_c::~dScMgSlot1_c() {}
 
-/* The compiler emits D0 from the complete-object destructor above. */
-
-/* The compiler destroys mMascot, then the inlined dScMgSingle3DBase_c
-   destructor runs. */
 dScMgSlot3_c::~dScMgSlot3_c() {}
 
-/* The compiler emits D0 from the complete-object destructor above. */
-
-/* dScMgSlot3_c::RestoreScreenFromMenu - slot 30 override: puts BG1CNT
-   back, then runs the base restore. This body is the arity witness cited
-   in include/dScMgBase_c.h's slot-30 block.  The read-modify-write below clobbers
-   r1 before the tail call, so the base cannot be taking a second argument. */
 void dScMgSlot3_c::RestoreScreenFromMenu() {
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                      GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
     dScMgBase_c::RestoreScreenFromMenu();
 }
 
-/* dScMgSlot3_c::SaveScreenForMenu - slot 29 override.
-
-   This body is the third and strongest witness that slot 29 takes no
-   explicit parameter.  It CLOBBERS r1 -- the masked read-modify-write of the
-   sub display-control register below compiles to `ldrh r1,[r2]; and; orr;
-   strh` -- and only then tail-branches into the base with `bx ip`.  A second
-   argument passed in r1 would reach dScMgBase_c::SaveScreenForMenu as a
-   display-control word, so the base cannot be reading one. */
 void dScMgSlot3_c::SaveScreenForMenu() {
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     dScMgBase_c::SaveScreenForMenu();
 }
 
-/* dScMgSlot3_c::InitMainScreenBg - slot 32, the only override of it in the family.
-
-   Not an AfterClsn: the base slot has no ROM name at all, and the one the
-   recovery pass borrowed belongs to dPathLiftActor_c, two forks away.  See the
-   slot-32 block in include/dScMgBase_c.h.
-
-   The base's body verbatim -- main BG1CNT reduced to 0x1000, scroll reset, BG1
-   cleared from the main BG-enable shadow, this class's own language table and
-   the shared screen map -- and then one more write, leaving BG1CNT at 0x1118
-   instead of 0x1000: the same layer, pointed at this minigame's own character
-   and screen base blocks. */
 void dScMgSlot3_c::InitMainScreenBg() {
     int idx;
 
@@ -436,9 +365,6 @@ void dScMgSlot3_c::StateJudge() {
     if (DecIfAbove0_Byte(&mStateTimer) != 0)
         return;
 
-    /* Kept (#821 r73): plain members without self and its barrier are
-       0x1c0 of 0x1b8 (104 words off). r96: the same with block-scoped
-       loop indices, as for or do-while. */
     self = (char *)this;
     for (column = 0; column < SLOT_REEL_COUNT; column++) {
         int reelIndex;
@@ -453,10 +379,6 @@ void dScMgSlot3_c::StateJudge() {
                 break;
             }
         } while (++reelIndex < SLOT_REEL_COUNT);
-        // Retain the compiler address barrier; deleting it grows this body by 32 bytes.
-        // Plain members (mResultSymbols[0][column], mReelPos[reelIndex], ...) with
-        // for, do-while or an inlined index hoist this+0x5031 into a stack slot:
-        // 0x1c0 against 0x1b8 (2026-11-16).
         self = (char *)((unsigned)self | (column - column));
     }
 
@@ -622,18 +544,18 @@ void dScMgSlot3_c::StartRound(int mode) {
         v = mReelDifficulty;
         if (v <= 0) {
             mStripLength = SLOT3_STRIP_LENGTH_MIN;
-        } else if (v <= 2) { // difficulties 1 and 2
+        } else if (v <= 2) {
             mStripLength = SLOT3_STRIP_LENGTH_MID;
         } else {
             mStripLength = SLOT3_STRIP_LENGTH_MAX;
         }
 
         v2 = mReelDifficulty;
-        if (v2 <= 0 || v2 == 1 || v2 == 3) { // difficulties 0, 1 and 3: the middle reel runs the other way
+        if (v2 <= 0 || v2 == 1 || v2 == 3) {
             mReelReverse[0] = 0;
             mReelReverse[1] = 1;
             mReelReverse[2] = 0;
-        } else if (v2 == 2 || v2 == 4) { // difficulties 2 and 4: the outer reels run the other way
+        } else if (v2 == 2 || v2 == 4) {
             mReelReverse[0] = 1;
             mReelReverse[1] = 0;
             mReelReverse[2] = 1;
@@ -690,44 +612,9 @@ void dScMgSlot3_c::StartRound(int mode) {
     }
 }
 
-// Bracketed, not file-global: with #pragma defer_codegen off these bind to
-// the functions between them. Measured -- this member DIFFs without them and
-// the members outside them DIFF with them applied file-wide.
-// Kept: pragma-free member spellings match except the mReelPos[i] load, which needs it.
-// Re-measured (#821): with the pragma, the `c` alias and every launder gone --
-// mResultSymbols[i2][j2], mReelStrip[i2][row], mReelWinPos[i2], mReelPos[i2],
-// j2 * 0x50 + 0x30 for the y counters, and the marker scan comparing mWinSymbol
-// directly instead of through a `u8 t` copy -- 401 of 410 words align and
-// the body is 0x664 against 0x668. The one miss is the scrolling pass's
-// mReelPos[i2] load: the ROM loads =0x4fe4 from the pool and does
-// `ldr [this + i2 * 4, r0]`, mwcc folds it to add #0x4000 / ldr #0xfe4 and
-// drops the pool word. Spellings tried for that load, none of which brings
-// the pool word back (all 0x664): `int a = mReelPos[i2]; a >>= 12`,
-// `(int)mReelPos[i2]`, `*(mReelPos + i2)`, a `s32 *pos = &mReelPos[i2]`,
-// `a` hoisted to the branch block and `row++; row %= mStripLength` (each
-// 401/410); rem before row 395/410; row/rem each reading mReelPos[i2]
-// 387/410; the outer loop on `i` 390/410. Keeping the old `(int)this`
-// offset launder without the pragma grows the body to 0x678. Keeping the
-// y counters (`y += 0x50`) instead measured 395/410; the indexed spelling
-// under the pragma measured 257 words off.
 #pragma opt_strength_reduction off
-/* dScMgSlot3_c::Render -- vtable slot 9.
- *
- * Draws the three reels -- the win-line pass at state 6 and the scrolling pass
- * otherwise -- then the payout markers, the dMeter_c, and the two swinging lamps whose
- * angles are mLamp1Angle/mLamp2Angle.
- *
- * The pragma is load-bearing, not tidying; the `(int)` launder on the two indexed
- * reads of mReelPos (0x4fe4) and mReelWinPos (0x4ff4) is there for the same
- * reason, and those two stay raw: every member spelling of them DIFFs
- * (measured). So do the row walks through `p` and the y counters in the two
- * reel passes and the mResultSymbols reads in the marker scan; mReelStopped[i]
- * and the plain members take their real spellings. */
+
 s32 dScMgSlot3_c::Render() {
-    /* Kept (#821 r73): mReelPos[i2] / mReelWinPos[i2] for the two
-       c-based reads is 0x65c of 0x668. Re-measured (#821 r109): mReelPos[i2]
-       alone 19 words off, mReelWinPos[i2] alone 309, both 310; the same through
-       ((dScMgSlot3_c *)c)->. */
     char *c = (char *)this;
     int i;
 
@@ -846,7 +733,7 @@ s32 dScMgSlot3_c::Render() {
     } else if (mState == SLOT3_PAYOUT_NONE && mWinColumn < 0) {
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT_LANG_SPRITE_BET], SLOT3_LOSS_ICON_X, SLOT3_WIN_PANEL_Y, 0);
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT3_LANG_SPRITE_LOSE_LABEL], SLOT3_LOSS_LABEL_X, SLOT3_WIN_PANEL_Y, 0);
-        Mg_DrawBigNumber(SLOT3_LOSS_NUMBER_X, SLOT3_WIN_PANEL_Y, 3, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_40); /* 3 credits lost */
+        Mg_DrawBigNumber(SLOT3_LOSS_NUMBER_X, SLOT3_WIN_PANEL_Y, 3, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_40);
     }
 
     Mg_RenderMainSpriteScaled(sSlotLamp1Sprite, SLOT3_LAMP1_X, SLOT3_LAMP1_Y, -1, 0, FX32_CONST(1.0), mLamp1Angle);
@@ -857,15 +744,6 @@ s32 dScMgSlot3_c::Render() {
 
 #pragma opt_strength_reduction on
 
-/* dScMgSlot3_c::Behavior -- vtable slot 6.
- *
- * Steps the reel state machine through the pointer-to-member table at
- * sSlot3StateTable, ticks the frame counter at 0x503f, spins the two reel
- * offsets while state 1 is running, and flips the blend bit in gMainScreenLayers off a
- * coin toss so the machine's lights flicker.
- *
- * The state table uses this class's pointer-to-member type.
- */
 s32 dScMgSlot3_c::Behavior() {
     int i;
     u8 lightsOn;
@@ -892,7 +770,6 @@ s32 dScMgSlot3_c::Behavior() {
     return 1;
 }
 
-/* Load the reel assets and initialise the scene state. */
 s32 dScMgSlot3_c::InitResources() {
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                      GX_BG_CHARBASE_0x18000, GX_BG_EXTPLTT_01);
@@ -986,8 +863,6 @@ s32 dScMgSlot3_c::InitResources() {
     return 1;
 }
 
-/* The constructor is inline, so the factory below holds it: the base
-   constructors, mParticle and mMascot are the compiler's. */
 inline dScMgSlot3_c::dScMgSlot3_c() {}
 
 void *dScMgSlot3_c_classInit(void) {
@@ -1015,9 +890,6 @@ void SlotLamp::Tick() {
         gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
 }
 
-/* mPayoutLamp (0x469c, a SlotLamp) blinks bit 1 of gSubScreenLayers the same
- * way: a timer and an on flag. Clear clears it, Start starts it and
- * Tick ticks it. */
 void SlotLamp::Clear() {
     mTimer = 0;
     mOn = 0;
@@ -1045,34 +917,19 @@ void SlotBlink::Tick() {
     }
 }
 
-/* mMatchBlink and mWildBlink (0x4684, 0x4690) are SlotBlinks: s16 x and y,
- * a timer and a visible flag. Clear clears one, Start starts one, Tick
- * ticks it and Draw draws it. */
 void SlotBlink::Clear() {
     mTimer = 0;
     mVisible = 0;
 }
 
-/* dThIcon_c.h keeps its words at 0x1c and 0x20 as mParamA/mParamB because
- * each derived icon gives them its own role. This file-local view names
- * dScMgSlot1_c::betIcon_c's:
- * - mBetCount: OnTouch adds one per touch, up to 3; betIcon_c::Render
- *   draws that many bet coins; Behavior state 3 records mCredits plus
- *   mPayoutMultiplier per bet.
- * - mPayoutTicks: ArmPayout loads mBetCount * multiplier * 4;
- *   betIcon_c::Behavior counts it down, paying a credit every 4 ticks, and
- *   Behavior state 6 waits for it to reach 0.
- * Reset clears both. */
 struct SlotBetIcon {
-    u8 mIcon[0x1c];   /* 0x00 -- dThIcon_c's vptr and named fields */
-    s32 mBetCount;    /* 0x1c */
-    s32 mPayoutTicks; /* 0x20 */
+    u8 mIcon[0x1c];
+    s32 mBetCount;
+    s32 mPayoutTicks;
 };
 typedef char SlotBetIcon_size_must_be_0x24[sizeof(SlotBetIcon) == 0x24 ? 1 : -1];
 #define BET_ICON(p) ((SlotBetIcon *)(p))
 
-/* The symbol name is a misreading: Behavior state 5 passes &mBetIcon and
- * the payout multiplier, and this arms the bet icon's payout countdown. */
 void dScMgSlot1_c::betIcon_c::ArmPayout(int value) {
     BET_ICON(this)->mPayoutTicks = (BET_ICON(this)->mBetCount * value) << 2;
 }
@@ -1140,8 +997,6 @@ void dScMgSlot1_c::CloseMenu() {
     SetSubBg1Offset(SLOT_SUB_BG1_SCROLL_X, 0);
 }
 
-/* Slot 27. Takes no argument: the ROM body never reads r1. The qualified
- * base call is the ROM's direct branch. */
 void dScMgSlot1_c::OpenMenu() {
     SetSubBg1Offset(0, 0);
     dScMgBase_c::OpenMenu();
@@ -1191,7 +1046,6 @@ void dScMgSlot1_c::InitHud() {
     mCreditsShown = mCredits;
 }
 
-/* Slot 18. */
 void dScMgSlot1_c::StartRound(int i) {
     if (i == MG_STATE_WIN) {
         mPrevMatchedSymbol = mMatchedSymbol;
@@ -1202,11 +1056,6 @@ void dScMgSlot1_c::StartRound(int i) {
     mState = SLOT1_START;
 }
 
-/* dScMgSlot1_c::Render -- the recovered symbol at this address
-   (_ZN3OAM7SECONDSE, i.e. "OAM::SECONDS") was a name-recovery-heuristic
-   artifact, not a real name; this function genuinely is Render (see
-   include/dScMgSlot1_c.h's file banner). mBetIcon.Render() is the ROM's
-   virtual call through the typed nested betIcon_c member at 0x4660. */
 s32 dScMgSlot1_c::Render() {
     int i, pos, drawY, j;
     unsigned char wildCount;
@@ -1255,17 +1104,6 @@ s32 dScMgSlot1_c::Render() {
     return 1;
 }
 
-/* Mario Slot's per-frame state machine (vtable slot 6). Byte-exact since
- * 2026-10-12; the 19-word residue banked as a compiler floor was a source
- * artefact. The object is spelled ONE way here, through members: a draft
- * that read some fields as members and others through `char *c =
- * (char *)this` with literal offsets made 2004/b56 form the hoisted touch
- * record address as one folded `add r0, r0, r2, lsl #2` (0x818); with a
- * single name it materializes `lsl r1, r2, #2` / `add r0, r0, r1` as the
- * cartridge does (+0x268). Case 7 is the one deliberate exception: the ROM
- * walks the reel-symbol rows with a strided copy of `this` (mov r5, r4).
- * The touch x/y are read INSIDE the hit loop through gTouchInfo, not hoisted
- * by hand; the compiler hoists them and that colours the loop. */
 s32 dScMgSlot1_c::Behavior() {
     int i;
 
@@ -1344,7 +1182,6 @@ s32 dScMgSlot1_c::Behavior() {
                     }
                 }
             }
-
         } else {
             int stopped = 1;
             for (i = 0; i < SLOT_REEL_COUNT; i++) {
@@ -1470,10 +1307,6 @@ s32 dScMgSlot1_c::Behavior() {
     return 1;
 }
 
-/* The ov004 scroll words (sMgScoreDigitsX..sMgMainBannerX) name
- * no struct; they are stored raw. The reel-table fill walks the source table
- * with a stepped pointer: indexing it as tbl[j * 21 + i] measured 0x4cc vs
- * 0x4bc. Folding the two fill loops onto one counter measured 13 words off. */
 s32 dScMgSlot1_c::InitResources() {
     volatile unsigned short fill;
     int i, j;
@@ -1592,8 +1425,6 @@ s32 dScMgSlot1_c::InitResources() {
     return 1;
 }
 
-/* The constructor is inline, so the factory below holds it: the base
-   constructor, mBetIcon, and the three marker clears. */
 inline dScMgSlot1_c::dScMgSlot1_c() {
     mMatchBlink.Clear();
     mWildBlink.Clear();
@@ -1606,14 +1437,10 @@ void *dScMgSlot1_c_classInit(void) {
 
 BaseSpawnInfo<void> g_profile_MG_SLOT1 = {dScMgSlot1_c_classInit, 364, 364};
 
-/* Slot3's states, indexed by mState. Payout serves both the win (3) and the
- * loss (4). Each &dScMgSlot3_c::X is its own {function, adjustment} constant
- * in .data, which the static initializer copies in. */
 SlotState sSlot3StateTable[8] = {
     &dScMgSlot3_c::StateIntro,    &dScMgSlot3_c::StateSpin,   &dScMgSlot3_c::StateJudge,
     &dScMgSlot3_c::StatePayout,   &dScMgSlot3_c::StatePayout, &dScMgSlot3_c::StateWait,
     &dScMgSlot3_c::StateGameOver, &dScMgSlot3_c::StateDone,
 };
 
-/* Cell order, then sSmartballPathBuf at +0x24. */
 int sSmartballCellOrder[41];

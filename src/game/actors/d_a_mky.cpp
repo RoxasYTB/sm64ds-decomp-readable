@@ -1,6 +1,3 @@
-//cpp
-/* daMky_c -- Tall Tall Mountain Ukiki (UKIKI_THIEF 0x10b, UKIKI_STAR 0x10c).
- */
 #pragma defer_codegen off
 
 #include "types.h"
@@ -28,40 +25,38 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-#define MKY_MSG_EATEN_CAP_SPAWNED 0xc2 /* eaten-step message once mHasSpawnedCap is set */
-#define MKY_MSG_EATEN_NO_CAP 0xc3    /* eaten-step message while mHasSpawnedCap is clear */
-#define MKY_MSG_GRAB_CAP_SPAWNED 0xbe      /* grab-step message once mHasSpawnedCap is set */
-#define MKY_MSG_GRAB_NO_CAP 0xbf     /* grab-step message while mHasSpawnedCap is clear */
-#define MKY_TURN_STEP_FAST 0xa28     /* ApproachLinear step per frame when fleeing or chasing */
-#define MKY_TURN_STEP_SLOW 0x514     /* half of that: turn toward the player */
-#define MKY_PATH_ID_MASK 0xff        /* param1 low byte: path id */
-#define MKY_CAGE_PUSH_STEP 0x400     /* mCagePushProgress gained per frame while he pushes the cage */
-#define MKY_CAGE_PUSH_END 0x17ffd    /* mCagePushProgress at which the push is over */
-#define MKY_RUN_STEP_FRAME_A 0xa /* run animation frames that play the footstep sound */
+#define MKY_MSG_EATEN_CAP_SPAWNED 0xc2
+#define MKY_MSG_EATEN_NO_CAP 0xc3
+#define MKY_MSG_GRAB_CAP_SPAWNED 0xbe
+#define MKY_MSG_GRAB_NO_CAP 0xbf
+#define MKY_TURN_STEP_FAST 0xa28
+#define MKY_TURN_STEP_SLOW 0x514
+#define MKY_PATH_ID_MASK 0xff
+#define MKY_CAGE_PUSH_STEP 0x400
+#define MKY_CAGE_PUSH_END 0x17ffd
+#define MKY_RUN_STEP_FRAME_A 0xa
 #define MKY_RUN_STEP_FRAME_B 0xc
-#define MKY_WAIT1_SCRATCH_FRAME_A 7 /* wait animation 1 frames that play the scratch sound */
+#define MKY_WAIT1_SCRATCH_FRAME_A 7
 #define MKY_WAIT1_SCRATCH_FRAME_B 0x28
-#define MKY_WAIT3_VOICE_FRAME 8 /* wait animation 3 frame that plays the voice */
-#define MKY_ANIM_IDX_WRAP 0xb /* mAnimIdx wraps to 0 at this value */
-#define MKY_TURN_DIV 2 /* UpdateAngle divisor of his turn toward the next path node */
-#define MKY_CARRY_WARIO_ROWS 2 /* rows added to sMkyCarryOffsets' index when Wario carries him */
-#define MKY_CARRY_INDEX_MASK 0xff /* the index is kept to a byte */
-#define MKY_CAP_PITCH (-0x3f00) /* pitch of the cap on his head, angle units (about -89 degrees) */
-#define MKY_HEAD_JOINT 5 /* the head joint of mAnmModel */
-#define MKY_PUSH_VEC_Y 0x77a /* y of the local vector set at the top of St_PushCage_Main (fx32, about 0.47) */
-#define MKY_PUSH_VEC_Z 0x501 /* its z (fx32, about 0.31) */
-#define MKY_CAGE_FACING_YAW (-0x1fb2) /* yaw he turns to before pushing the cage, angle units (about -45 degrees) */
-#define MKY_NO_CLSN_ID 0xffffffff /* GetClsnID result when the sphere touched nothing */
-#define MKY_CHOICE_DECLINE 2 /* gMsgChoiceResult for the second answer */
-#define MKY_CAP_TYPE_TOUCH_WAIT 2 /* OBJ_MARIO_CAP type 2: waits for a touch */
-#define MKY_CAP_TYPE_SLIDE_TIMED 5 /* OBJ_MARIO_CAP type 5: slides, then times out */
-#define MKY_TALK_CAMERA_FLAG_3 2 /* ShowMessage's camera argument: the player calls the camera's SetFlag_3 */
-#define MKY_NUM_PLAYABLE_CAP_OWNERS 3 /* characters with a cap: Mario, Luigi, Wario */
+#define MKY_WAIT3_VOICE_FRAME 8
+#define MKY_ANIM_IDX_WRAP 0xb
+#define MKY_TURN_DIV 2
+#define MKY_CARRY_WARIO_ROWS 2
+#define MKY_CARRY_INDEX_MASK 0xff
+#define MKY_CAP_PITCH (-0x3f00)
+#define MKY_HEAD_JOINT 5
+#define MKY_PUSH_VEC_Y 0x77a
+#define MKY_PUSH_VEC_Z 0x501
+#define MKY_CAGE_FACING_YAW (-0x1fb2)
+#define MKY_NO_CLSN_ID 0xffffffff
+#define MKY_CHOICE_DECLINE 2
+#define MKY_CAP_TYPE_TOUCH_WAIT 2
+#define MKY_CAP_TYPE_SLIDE_TIMED 5
+#define MKY_TALK_CAMERA_FLAG_3 2
+#define MKY_NUM_PLAYABLE_CAP_OWNERS 3
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define MKY_NUM_MONKEY_ANIM_FILES 10
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MKY_RETURN_TO_PERCH_RESET_TIMER_FRAMES 150
 #define MKY_ENTER_STATE10_ACTION_TIMER_FRAMES 30
 #define MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES 120
@@ -71,18 +66,14 @@
 #define MKY_ENTER_STATE4_ACTION_TIMER_FRAMES 60
 #define MKY_INIT_RESOURCES_RESET_TIMER_FRAMES 150
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define MKY_MSG_ST_PUSH_CAGE_MAIN 0xbd
 #define MKY_MSG_ST_STAR_EATEN_MAIN 0xc1
 #define MKY_MSG_ST_STAR_GRABBED_MAIN 0xc0
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MKY_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define MKY_SHADOW_ALPHA 15
 
-/* daMky_c::mSubState in St_PushCage_Main. */
 #define PUSH_STEP_FOLLOW_PATH 0
 #define PUSH_STEP_TURN_TO_PLAYER 1
 #define PUSH_STEP_TALK 2
@@ -95,29 +86,24 @@
 #define PUSH_STEP_JUMP_OFF 9
 #define PUSH_STEP_WAIT_BASKET_GONE 10
 
-/* daMky_c::mSubState in St_KeepAway_Main. */
 #define KEEP_STEP_FLEE 0
 #define KEEP_STEP_APPROACH 1
 #define KEEP_STEP_STAND 2
 
-/* daMky_c::mSubState in St_ThiefEaten_Main. */
 #define THIEF_EATEN_STEP_WAIT_IN_MOUTH 0
 #define THIEF_EATEN_STEP_MESSAGE 1
 #define THIEF_EATEN_STEP_WAIT_TALK_END 2
 #define THIEF_EATEN_STEP_WAIT_SPAT 3
 
-/* daMky_c::mSubState in St_StarEaten_Main. */
 #define STAR_EATEN_STEP_WAIT_IN_MOUTH 0
 #define STAR_EATEN_STEP_ASK 1
 #define STAR_EATEN_STEP_WAIT_ANSWER 2
 #define STAR_EATEN_STEP_WAIT_ASK_AGAIN 3
 
-/* daMky_c::mSubState in St_StarGrabbed_Main. */
 #define STAR_GRAB_STEP_ASK 0
 #define STAR_GRAB_STEP_WAIT_ANSWER 1
 #define STAR_GRAB_STEP_WAIT_ASK_AGAIN 2
 
-/* daMky_c::mSubState in St_ThiefGrabbed_Main. */
 #define THIEF_GRAB_STEP_TAKE_CAP 0
 #define THIEF_GRAB_STEP_MESSAGE 1
 #define THIEF_GRAB_STEP_WAIT_TALK_END 2
@@ -125,7 +111,6 @@
 #define THIEF_GRAB_STEP_TOGGLE_CAP 4
 #define THIEF_GRAB_STEP_WAIT_LET_GO 5
 
-/* sMkyStates indices: the state ChangeState takes. */
 #define STATE_FOLLOW 0
 #define STATE_KEEP_AWAY 1
 #define STATE_JUMP 2
@@ -138,46 +123,36 @@
 #define STATE_WAIT 9
 #define STATE_FLEE 10
 
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_HM_BASKET 103
 #define ACTOR_PLAYER 191
 #define ACTOR_MONKEY_THIEF 267
 #define ACTOR_MONKEY_STAR 268
 #define ACTOR_OBJ_MARIO_CAP 269
 
-/* The animation handles, declared here ahead of the members that read
- * them; defined at the bottom in retail __sinit order. */
 extern AnimFile gMonkeyHoldAnimationFile;
 extern AnimFile gMonkeyJumpStAnimationFile;
 extern AnimFile gMonkeyJumpEdAnimationFile;
 extern AnimFile gMonkeyRunAnimationFile;
-extern AnimFile gMonkeyWait1AnimationFile; /* wait 1 */
+extern AnimFile gMonkeyWait1AnimationFile;
 extern AnimFile gMonkeyWait2AnimationFile;
 extern AnimFile gMonkeyWait3AnimationFile;
 extern AnimFile gMonkeyWait4AnimationFile;
 
-/* The carry offsets, one per hold pose: UpdateModelAndCap picks one by
- * index. The table is defined at the bottom, in retail __sinit order. */
 struct MkyOff {
     Vector3 offset;
     MkyOff(int, int, int, int);
     MkyOff(int, int, int);
+#ifndef SM64DS_MOD_OPT
     ~MkyOff();
+#endif
 };
 typedef char MkyOff_size_must_be_0xc[sizeof(MkyOff) == 0xc ? 1 : -1];
 
 extern MkyOff sMkyCarryOffsets[4];
 
-/* Actor IDs 0xbf, 0x10b and 0x10c are PLAYER, UKIKI_THIEF and UKIKI_STAR.
- * dActor_c::mFlags bits 0x20000 and 0x40000 are the two yoshi-mouth states.
- * These int-returning predicates are what make the ROM materialize 0/1
- * before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -206,27 +181,16 @@ static inline int IsPlayingAnim(daMky_c *mky, SharedFilePtr &animFile) {
     return mky->mAnmModel.file == animFile.filePtr;
 }
 
-/* ~daMky_c is the first virtual DECLARED in include/daMky_c.h and it is
- * defined here, out of line, so it is this class's key function: this TU owns
- * _ZTV7daMky_c, _ZTI7daMky_c and _ZTS7daMky_c.
- *
- * The body is empty on purpose.  The compiler writes the whole of both
- * variants from the class definition: the vptr store, then dExtAnmModel_c,
- * dExtShadowModel_c, dCcAc_c and dBgCh_Actr destroyed in reverse declaration order
- * (PathPtr is trivial and skipped), then ~dActor_c; D0 additionally inlines
- * all of that and tail-calls Memory::Deallocate. */
 daMky_c::~daMky_c()
 {
 }
 
-/* Vtable slot 18.  Two instructions: mov r0,#7; bx lr. */
 s32 daMky_c::OnYoshiTryEat()
 {
     return YOSHI_EAT_CARRY;
 }
 
 void daMky_c::ReturnToPerch() {
-
     extern dClipper gClipper;
     extern Matrix4x3 gViewMtx;
     struct Vector3 a, b, out, asr;
@@ -390,7 +354,6 @@ int daMky_c::UpdateSafePos() {
     return 0;
 }
 int daMky_c::RevertOffLedge() {
-
 #define ABS(x) ((x) < 0 ? -(x) : (x))
     if (this->mWithMeshClsn.IsOnGround() != 0) {
         dBgCh_Gnd rg;
@@ -486,9 +449,7 @@ void daMky_c::UpdateModelAndCap() {
     obj->mPos.y = this->mPos.y;
     obj->mPos.z = this->mPos.z;
 }
-/* State 10's tick. Steers mAngle.y toward HorzAngleToCPlayer() + 0x8000 -- the
- * heading away from the player -- at the 0x13000 EnterState10 armed, and hands
- * over to state 0 once mActionTimer runs out. */
+
 int daMky_c::St_Flee_Main() {
     short ang = this->HorzAngleToCPlayer() + DEG(180);
     ApproachLinear(this->mAngle.y, ang, MKY_TURN_STEP_FAST);
@@ -521,10 +482,6 @@ int daMky_c::EnterState10(){
     return 1;
 }
 
-/* State 9's tick. It never moves: EnterState9 zeroed mHorzSpeed and nothing here
- * restores it. It cycles the idle animations and waits for the one condition that
- * lets this Ukiki resume -- the star back within 0x514000 of mPerchPos (state 1),
- * the thief standing on plain collision again (state 0). */
 int daMky_c::St_Wait_Main() {
     CycleIdleAnimation();
     this->mAnmModel.Advance();
@@ -557,12 +514,7 @@ int daMky_c::EnterState9()
     return 1;
 }
 
-/* State 8's tick. Walks mPathPtr to UKIKI_CAGE (actor 0x67) and talks (message
- * 0xbd), then shoves the cage: mCagePushProgress climbs 0x400 a frame while the
- * cage carries mHorzSpeed 0x400 and then falls, and once the cage is gone the
- * Ukiki marks itself for destruction. */
 int daMky_c::St_PushCage_Main() {
-
     dActor_c *cage = dActor_c::FindWithActorID(ACTOR_HM_BASKET, 0);
     daPly_c *player = this->ClosestPlayer();
     Vector3 v;
@@ -637,7 +589,6 @@ int daMky_c::St_PushCage_Main() {
             this->mActionTimer = MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES;
             this->mSubState++;
         }
-        /* fallthrough */
     case PUSH_STEP_PUSH: {
         this->mCagePushProgress += MKY_CAGE_PUSH_STEP;
         if (this->mCagePushProgress > MKY_CAGE_PUSH_END) {
@@ -646,7 +597,6 @@ int daMky_c::St_PushCage_Main() {
             }
         }
     }
-        /* fallthrough */
     case PUSH_STEP_WAIT_JINGLE:
         if (DecIfAbove0_Byte(&this->mActionTimer) == 0) {
             Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
@@ -686,9 +636,6 @@ int daMky_c::EnterState8() {
     return 1;
 }
 
-/* State 7's tick, reached only from the two in-mouth states. EnterState7 cleared
- * the 0x80000 flag, dropped mEatingPlayer and placed the Ukiki 0x4b000 in front of
- * the player, so this half only waits for the ground and then resumes. */
 int daMky_c::St_LeaveMouth_Main() {
     dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
     if (this->mWithMeshClsn.JustHitGround() || this->mWithMeshClsn.IsOnGround()) {
@@ -773,9 +720,6 @@ int daMky_c::EnterState7()
     return 1;
 }
 
-/* State 6's tick -- the star Ukiki in Yoshi's mouth; HandleContact sends the star
- * here while IsBeingEaten. Message 0xc1 is a question: yes drops the Ukiki and
- * queues state 8, the cage. */
 int daMky_c::St_StarEaten_Main() {
     extern u8 gMsgChoiceResult;
     if (IsInYoshiMouth(this))
@@ -793,7 +737,6 @@ int daMky_c::St_StarEaten_Main() {
             mPos = mPlayer->mPos;
             mSubState++;
         } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
-            /* Out of Yoshi altogether; the ROM re-tests the mouth bit. */
             mEatingPlayer = 0;
             ChangeState(this->mPrevState);
         }
@@ -847,9 +790,6 @@ int daMky_c::EnterState6()
     return 1;
 }
 
-/* State 5's tick -- the thief in Yoshi's mouth; HandleContact sends the thief here
- * while IsBeingEaten. Message 0xc2 or 0xc3 depending on mHasSpawnedCap; on the way
- * out it respawns the cap with parameter 5 and queues state 10. */
 int daMky_c::St_ThiefEaten_Main() {
     if (IsInYoshiMouth(this)) {
         int *p = &this->mPlayer->mPos.x;
@@ -868,7 +808,6 @@ int daMky_c::St_ThiefEaten_Main() {
             }
             this->mSubState++;
         } else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
-            /* Out of Yoshi altogether; the ROM re-tests the mouth bit. */
             mEatingPlayer = 0;
             ChangeState(this->mPrevState);
         }
@@ -919,11 +858,7 @@ int daMky_c::EnterState5() {
     return 1;
 }
 
-/* State 4's tick -- the star Ukiki held by the player; HandleContact sends the star
- * here when TryGrab succeeds. Message 0xc0 is a question: yes starts state 8, no
- * re-asks after mActionTimer. Being let go sends it to state 1 or state 9. */
 int daMky_c::St_StarGrabbed_Main() {
-
     extern dCamera_c *gCamera;
     extern unsigned char gMsgChoiceResult;
 
@@ -1021,19 +956,12 @@ int daMky_c::EnterState4(){
     return 1;
 }
 
-/* State 3's tick -- the thief held by the player; HandleContact sends the thief here
- * when TryGrab succeeds. With mHasSpawnedCap set it takes the cap (SaveData::
- * PlayerLoseCap or the player's mHasNoCap, plus the 0x10d cap actor); with it clear
- * it hands the cap back and flees into state 10. */
 int daMky_c::St_ThiefGrabbed_Main() {
     typedef short s16;
     typedef signed char s8;
     typedef unsigned char u8;
     typedef unsigned int u32;
     typedef int s32;
-
-
-    /* The arm9 symbols.txt row spells this Vector3_16 (not Vector3s) — a wrong mangling here left the reloc BLIND and broke mwldarm. */
 
     extern dCamera_c *gCamera;
     int msg;
@@ -1069,7 +997,6 @@ int daMky_c::St_ThiefGrabbed_Main() {
                 Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
         }
         this->mSubState++;
-        /* fall through */
     case THIEF_GRAB_STEP_MESSAGE: {
         s16 ang;
         Vector3 camPos;
@@ -1152,7 +1079,6 @@ int daMky_c::St_ThiefGrabbed_Main() {
             this->mHasSpawnedCap ^= 1;
             break;
         }
-        /* fall through */
     }
     case THIEF_GRAB_STEP_WAIT_LET_GO:
         if (!IsFlagSet(this, ACTOR_FLAG_HELD) || IsFlagSet(this, ACTOR_FLAG_DROPPED)) {
@@ -1189,9 +1115,6 @@ int daMky_c::EnterState3()
     return 1;
 }
 
-/* State 2's tick. EnterState2 set the jump-start animation, the launch speeds and
- * the limited-movement flag; this waits for JustHitGround, then clears that flag,
- * returns to the run animation and resumes mPrevState. */
 int daMky_c::St_Jump_Main() {
     this->mAnmModel.Advance();
     this->UpdatePos(&this->mdCcAc_c);
@@ -1237,10 +1160,6 @@ int daMky_c::EnterState2() {
     return 1;
 }
 
-/* State 1's tick. Holds the player at arm's length through three substates: 0 runs
- * away (the player's heading + 0x8000) at 0x13000 inside 0x190000, 1 closes again at
- * 0xc000 beyond 0x258000, 2 stands still in between. Cornered on a wall within
- * 0x12c000 of a fast or airborne player, it jumps (state 2). */
 int daMky_c::St_KeepAway_Main() {
     typedef short s16;
 
@@ -1325,8 +1244,6 @@ int daMky_c::EnterState1(){
     return 1;
 }
 
-/* State 0's tick -- the thief's resting behaviour. It always turns toward the
- * closest player, walks at 0xc000 past 0x15e000 and stops to idle inside 0xfa000. */
 int daMky_c::St_Follow_Main() {
     typedef short s16;
     int dist = this->DistToCPlayer();
@@ -1377,21 +1294,13 @@ void daMky_c::ChangeState(int idx) {
 }
 extern ModelFile gMonkeyModelFile;
 
-/* File-scope extern "C" for the six virtuals below. A block-scope extern
- * inside a daMky_c method gets C++ linkage and the reference mangles a
- * second time, so these callees are declared here. The daMky_c methods
- * above are members of this class and are not redeclared. */
 extern "C" {
-
 extern ModelFile gMarioCapModelFile;
 extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
 extern SharedFilePtr *sMonkeyAnimFiles[10];
 }
 
-/* Vtable slot 3.  Releases the four shared files the class holds plus its
- * ten-entry table; it never touches `this`, which is why the legacy C form
- * could declare itself nullary and still reproduce. */
 s32 daMky_c::CleanupResources()
 {
     int i;
@@ -1404,13 +1313,10 @@ s32 daMky_c::CleanupResources()
     return 1;
 }
 
-/* Vtable slot 12.  The ROM body is one `bx lr`: the override exists only to
- * occupy the slot. */
 void daMky_c::OnPendingDestroy()
 {
 }
 
-/* Vtable slot 9. */
 s32 daMky_c::Render()
 {
     if (IsInYoshiMouth(this))
@@ -1419,7 +1325,6 @@ s32 daMky_c::Render()
     return 1;
 }
 
-/* Vtable slot 6. */
 s32 daMky_c::Behavior()
 {
     if (IsTooFarAwayFromPlayer(FX32_CONST(1500)) != 0 && mState != STATE_PUSH_CAGE) {
@@ -1444,7 +1349,6 @@ s32 daMky_c::Behavior()
     return 1;
 }
 
-/* Vtable slot 0. */
 s32 daMky_c::InitResources()
 {
     int i;
@@ -1495,10 +1399,6 @@ s32 daMky_c::InitResources()
     return 1;
 }
 
-/* Vtable slot 19.  The cartridge's twelve bytes at this address are a linker
- * long-branch veneer to _ZN7fBase_c18MarkForDestructionEv in arm9 -- r0 still
- * holds `this` at the jump and the daPly_c& is dropped -- so the source form
- * that reproduces it is a one-line forwarding member with no return. */
 void daMky_c::OnTurnIntoEgg(daPly_c &player) {
     MarkForDestruction();
 }
@@ -1510,12 +1410,6 @@ daMky_c *daMky_c_classInit_MONKEY_STAR() {
 daMky_c *daMky_c_classInit_MONKEY_THIEF() {
     return new daMky_c();
 }
-
-/* File handles, the eleven state pairs, and the four carry offsets.
- * Definition order is the retail __sinit order: model, ten animations,
- * the state table, then the four Vector3s. mwcc emits
- * __sinit_d_a_mky.cpp from these, including one ~Vector3 registration
- * per offset against the destructor this TU already emits. */
 
 enum {
     ASSET_MONKEY_BMD = 0x03aa,
@@ -1543,8 +1437,6 @@ AnimFile gMonkeyWait2AnimationFile(ASSET_MONKEY_WAIT2_BCA);
 AnimFile gMonkeyWait3AnimationFile(ASSET_MONKEY_WAIT3_BCA);
 AnimFile gMonkeyWait4AnimationFile(ASSET_MONKEY_WAIT4_BCA);
 
-/* Eleven {enter, update} pairs. Brace-init is what makes __sinit copy the
- * 22 pointer-to-member constants; a constructor body here scalarizes. */
 extern "C" daMky_c::StateFunctions sMkyStates[11] = {
     {&daMky_c::EnterState0, &daMky_c::St_Follow_Main},
     {&daMky_c::EnterState1, &daMky_c::St_KeepAway_Main},
@@ -1559,11 +1451,6 @@ extern "C" daMky_c::StateFunctions sMkyStates[11] = {
     {&daMky_c::EnterState10, &daMky_c::St_Flee_Main},
 };
 
-/* Vector3(x, y, z) matches only the first offset. The other three store
- * y before z, which is what an unsigned-int view does, and the first is
- * three field stores. ~MkyOff is not defined here: after this TU's vague
- * ~Vector3 is stripped it is aliased onto _ZN7Vector3D1Ev, the one
- * destructor the cartridge registers for all four. */
 inline MkyOff::MkyOff(int px, int py, int pz, int) {
     offset.x = px;
     offset.y = py;

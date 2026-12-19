@@ -1,4 +1,3 @@
-//cpp
 #include "dScEntry_c.h"
 #include "private/ov075_entry_mesh.h"
 #include "BMD_File.h"
@@ -16,66 +15,43 @@
 #include "nitro/fx/fx_trig.h"
 
 #define ENTRY_RIPPLE_FRAMES 100
-#define ENTRY_GRID_DIM      20 /* vertices per side */
-/* The BMD material word: texture format (bits 26-28), S size (20-22), T size (23-25). */
+#define ENTRY_GRID_DIM      20
 #define ENTRY_MAT_TEX_FMT(p)    (((p) >> 0x1a) & 7)
 #define ENTRY_MAT_TEX_SIZE_S(p) (((p) >> 0x14) & 7)
 #define ENTRY_MAT_TEX_SIZE_T(p) (((p) >> 0x17) & 7)
-#define ENTRY_MESH_POLYGON_ATTR 0x11f0088 /* polygon id 1, alpha 31, front faces only, light 3 */
-#define ENTRY_SMALL_PALETTE_BYTES 8 /* up to this size a palette is allocated from the start of the VRAM, larger ones from the end */
-#define ENTRY_TOUCH_SCALE_SHIFT 3 /* the touch offset is shrunk to 1/8 */
-#define ENTRY_NORMAL_AXIS(c)    ((c) >> 3 & 0x3ff) /* 1.12 fixed to the 10-bit signed field of a packed normal */
-#define ENTRY_RIPPLE_SPEED      0x18444 /* the front advances this far per frame, about 24.27 units */
-#define ENTRY_RIPPLE_AMPLITUDE  0x3a000 /* 58 units at the start, then ... */
-#define ENTRY_RIPPLE_DECAY      0x947 /* ... this much less each frame */
+#define ENTRY_MESH_POLYGON_ATTR 0x11f0088
+#define ENTRY_SMALL_PALETTE_BYTES 8
+#define ENTRY_TOUCH_SCALE_SHIFT 3
+#define ENTRY_NORMAL_AXIS(c)    ((c) >> 3 & 0x3ff)
+#define ENTRY_RIPPLE_SPEED      0x18444
+#define ENTRY_RIPPLE_AMPLITUDE  0x3a000
+#define ENTRY_RIPPLE_DECAY      0x947
 #define ENTRY_RIPPLE_WAVELENGTH 364
-#define ENTRY_TEX_EXTENT        0x80000 /* the texture's s and t range: 128 texels in 20.12 */
-/* The rows of mState after InitGrid's: UpdateRipple, DrawGrid. */
+#define ENTRY_TEX_EXTENT        0x80000
 #define ENTRY_MESH_HANDLER_BEHAVIOR 1
 #define ENTRY_MESH_HANDLER_RENDER   2
 
-/* The archive files this unit loads, named after their ROM file names. An id
- * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
- * language from 0xa000: English, French, German, Italian, Spanish) plus the
- * file index inside it. */
 enum EntryMeshFileId {
     FILE_RAINBOW_BMD = 0x8418,
 };
 
-/* ROM order: the ENTRY factory, then EntryMesh. */
 #pragma defer_codegen off
 
-/* The ENTRY profile's factory. */
 void *dScEntry_c_classInit_ENTRY(void) {
     return new dScEntry_c;
 }
 
-/* EntryMesh: the entry-menu grid mesh dEntObj_c keeps at +0xe80
- * (include/private/ov075_entry_mesh.h). dEntObj_c::Init calls Init,
- * its Behavior and Render call Behavior and Render, which run the
- * {init, behavior, render} handler row this file's static initializer builds:
- * InitGrid, UpdateRipple and DrawGrid. */
-
 extern "C" {
-/* local extern: the geometry-engine matrix load, declared only in
-   decl_common.h, which clashes with dScEntry_c.h's vtable spellings. */
 void G3_LoadMtx43(void *);
 }
-/* local extern: the BMD texture and palette VRAM loaders. */
 unsigned int Vram_AllocPalette(const void *, unsigned int);
 unsigned int Vram_AllocPaletteFromEnd(const void *, unsigned int);
-/* local extern: the camera matrix, declared per consumer (d_ext_model.cpp,
-   d_ent_obj.cpp). */
+
 extern Matrix4x3 gViewMtx;
-/* The mesh texture handle (file 0x8418) and the handler row: the static
-   initializer constructs the one and fills the other. */
+
 extern ModelFileB EntryMeshTextureFile;
 extern EntryMeshHandler EntryMeshHandlers[3];
 
-/* Push the cached material to the geometry engine: diffuse/ambient,
- * specular/emission, the texture image param and the palette base, then a
- * fixed polygon attribute, through NitroSDK's G3 immediate inlines. Same
- * shape as daPicGate_c::LoadMaterial. */
 void EntryMesh::SendMaterial() {
     REG_DIF_AMB = mMaterial.difAmb;
     REG_SPE_EMI = mMaterial.speEmi;
@@ -88,8 +64,6 @@ void EntryMesh::SendMaterial() {
     REG_POLYGON_ATTR = ENTRY_MESH_POLYGON_ATTR;
 }
 
-/* Build mMtx from mPos (recentred on the 0xfa000 grid middle, in 1/8
- * units) and mAngleY, and keep its inverse in mInvMtx. */
 void EntryMesh::CalcMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, (mPos.x - FX32_CONST(250)) >> 3, (mPos.y - FX32_CONST(250)) >> 3,
                               mPos.z >> 3);
@@ -99,19 +73,13 @@ void EntryMesh::CalcMatrix() {
     mInvMtx = gScratchMtx;
 }
 
-/* A BMD_Material's two colour words, which BMD_File.h still keeps inside
- * pad_28 (a shared header with hundreds of consumers): SendMaterial pushes
- * the copies to DIF_AMB and SPE_EMI. Names as in EntryMesh::mMaterial. */
 struct BMDMaterialColors {
     char pad_00[0x28];
-    int difAmb; /* 0x28 */
-    int speEmi; /* 0x2c */
+    int difAmb;
+    int speEmi;
 };
 typedef char BMDMaterialColors_size_must_be_0x30[sizeof(BMDMaterialColors) == 0x30 ? 1 : -1];
 
-/* Load the mesh's texture and palette from its BMD file into VRAM and keep
- * the addresses with the first material's colours and the texture's
- * parameter word; 0 if either load failed. */
 int EntryMesh::LoadTexture(BMD_File *file) {
     char *d;
     BMD_Texture *tex;
@@ -129,7 +97,6 @@ int EntryMesh::LoadTexture(BMD_File *file) {
         mMaterial.pltAddr = Vram_AllocPalette(pal->data, sz);
     else
         mMaterial.pltAddr = Vram_AllocPaletteFromEnd(pal->data, sz);
-    /* d is the first BMD_Material. */
     mMaterial.difAmb = ((BMDMaterialColors *)d)->difAmb;
     mMaterial.speEmi = ((BMDMaterialColors *)d)->speEmi;
     mMaterial.param = tex->flags;
@@ -138,7 +105,6 @@ int EntryMesh::LoadTexture(BMD_File *file) {
     return 1;
 }
 
-/* Map a touched world point into grid space and start a ripple there. */
 void EntryMesh::TouchAt(Vector3 *touch) {
     Vector3 origin;
     Vector3 r;
@@ -153,8 +119,6 @@ void EntryMesh::TouchAt(Vector3 *touch) {
     StartRipple(r.x, r.y);
 }
 
-/* Pack each vertex's normal from the cross product of its row and column
- * neighbour differences (one-sided at the grid edges), z halved. */
 void EntryMesh::CalcNormals() {
     VecFx32 ej;
     VecFx32 ei;
@@ -206,7 +170,6 @@ void EntryMesh::CalcNormals() {
     }
 }
 
-/* Hold the border vertices (x or y at 0 or the 0x1f4000 far edge) flat. */
 void EntryMesh::PinBorder() {
     int i;
     for (i = 0; i < mNumVertices; i++) {
@@ -216,9 +179,6 @@ void EntryMesh::PinBorder() {
     }
 }
 
-/* The ripple's height at distance dist from mRippleCenter: a sine of the
- * phase, scaled by an amplitude that decays with the ripple's age and with
- * distance. 0 once the ripple is over or before its front reaches dist. */
 int EntryMesh::RippleHeight(int dist) {
     int cnt = mRippleTimer;
     int amp, slope, decay, envelope, idx, sine;
@@ -239,25 +199,16 @@ int EntryMesh::RippleHeight(int dist) {
     return FX_MUL(sine, envelope);
 }
 
-/* The ripple's amplitude after age frames. */
 int EntryMesh::RippleAmplitude(int age) {
     return ENTRY_RIPPLE_AMPLITUDE - age * ENTRY_RIPPLE_DECAY;
 }
 
-/* The sine phase at distance dist, behind the advancing mRipplePhase. */
 short EntryMesh::RipplePhase(int dist) {
     int t = FX_Div(DEG(360) - 1, FX32_CONST(ENTRY_RIPPLE_WAVELENGTH));
     int v = FX_MUL(dist, t);
     return (v - mRipplePhase);
 }
 
-/* Store each vertex's flat (z = 0) distance from mRippleCenter. flat is
-   copy-initialized from the POD VecFx32, which mwcc block-moves (ldm/stm);
-   assigning it after the declaration copies the three words one by one.
-   A Vector3 flat built from v->pos grows this function 0x78 -> 0x88, and
-   mRippleCenter stays VecFx32 for the reason the header gives (re-measured
-   #821 r111: a Vector3 mRippleCenter makes dEntObj_c's object emit an
-   EntryMesh destructor the ROM does not have). */
 void EntryMesh::CalcDistances() {
     int i;
     for (i = 0; i < mNumVertices; i++) {
@@ -268,7 +219,6 @@ void EntryMesh::CalcDistances() {
     }
 }
 
-/* Start a 100-frame ripple at grid point (x, y). */
 void EntryMesh::StartRipple(int x, int y) {
     mRippleCenter.x = x;
     mRippleCenter.y = y;
@@ -277,12 +227,6 @@ void EntryMesh::StartRipple(int x, int y) {
     mRippleTimer = ENTRY_RIPPLE_FRAMES;
 }
 
-/* The render handler. Concatenates mMtx with the camera matrix
- * (gViewMtx) and loads the result as both the directional and the
- * position matrix, shines white light 3 straight down -z, sends the material,
- * then draws the (mGridDim[0] - 1) x mGridDim[1] grid as triangle strips:
- * each inner iteration emits vertex (i, j) and vertex (i + 1, j), its 1.19.12
- * position at >>7. The same draw as daPicGate_c::DrawRippleImage. */
 void EntryMesh::DrawGrid() {
     Matrix4x3 mtx;
     int i, j;
@@ -317,8 +261,6 @@ void EntryMesh::DrawGrid() {
     G3_PopMtx(1);
 }
 
-/* The behavior handler: while the ripple runs, set every vertex's height,
- * repack the normals, hold the border flat and advance the phase. */
 void EntryMesh::UpdateRipple() {
     int i;
     if (DecIfAbove0_Short(&mRippleTimer) == 0)
@@ -332,9 +274,6 @@ void EntryMesh::UpdateRipple() {
     mRipplePhase = mRipplePhase + DEG(24);
 }
 
-/* The init handler: lay the vertices out on a flat 0x1f4000-wide square,
- * the last row and column snapped to the far edge, with texture
- * coordinates across 0..0x80000 (v flipped). */
 void EntryMesh::InitGrid() {
     int x = 0;
     int y = 0;
@@ -352,39 +291,34 @@ void EntryMesh::InitGrid() {
             int s = du * col;
             int t = ENTRY_TEX_EXTENT - dv * row;
             v->texCoord = GX_ST(s, t);
-            if (col == mGridDim[0] - 2) // the last cell: snap to the far edge
+            if (col == mGridDim[0] - 2)
                 x = FX32_CONST(500);
             else
                 x += FX32_CONST(500) / (mGridDim[0] - 1);
         }
         x = 0;
-        if (row == mGridDim[1] - 2) // the last cell: snap to the far edge
+        if (row == mGridDim[1] - 2)
             y = FX32_CONST(500);
         else
             y += FX32_CONST(500) / (mGridDim[1] - 1);
     }
 }
 
-/* Free the vertex array. */
 int EntryMesh::Destroy() {
     ::operator delete[](mVertices);
     return 1;
 }
 
-/* Run the row's render handler (DrawGrid). */
 int EntryMesh::Render() {
     (this->*mState[ENTRY_MESH_HANDLER_RENDER])();
     return 1;
 }
 
-/* Run the row's behavior handler (UpdateRipple). */
 int EntryMesh::Behavior() {
     (this->*mState[ENTRY_MESH_HANDLER_BEHAVIOR])();
     return 1;
 }
 
-/* Allocate a 20 x 20 grid, load its texture from the shared mesh file, run
- * the init handler (InitGrid) and place the mesh at pos, turned by angleY. */
 int EntryMesh::Init(const Vector3 *pos, int angleY) {
     mGridDim[0] = ENTRY_GRID_DIM;
     mGridDim[1] = ENTRY_GRID_DIM;

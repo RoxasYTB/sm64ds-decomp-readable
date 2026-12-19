@@ -1,26 +1,15 @@
-/* Stage data of level 22, "Hight Mt" in the debug stage select (files
- * data/stage/high_mt/: Tall, Tall Mountain). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_HIGH_MT_ALL_BMD = 0x0752,
     ASSET_HIGH_MT_KCL = 0x0750,
     ASSET_HIGH_MT_ICG_BIN = 0x0753,
     ASSET_HIGH_MT_ICL_BIN = 0x0754,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The fixed 0x20-byte collision-property block actors hand to
- * dBgW_Kc::SetFile: two entry slots and all-ones filler. */
 
 extern const u16 sHighMtArea0TexAnimRotations[2];
 extern const fx32 sHighMtArea0TexAnimScales[1];
@@ -199,12 +188,10 @@ ObjSubTable sHighMtObjSubTables[9] = {
 };
 
 StandardEntry sHighMtEntrances[5] = {
-    /* 0: from Castle 2F, sCastle2fExits[2] */
     {0x0000, 0x0064, (s16)0xf61d, 0x15ae, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0064, (s16)0xef79, 0x14b4, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, 0x0064, (s16)0xef79, 0x16a8, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, (s16)0xfe0c, (s16)0xef48, 0x15e0, 0x0000, 0x4000, 0x0000, 0x0008},
-    /* 4: from High Slider, sHighSliderExits[0] */
     {0x0000, (s16)0xf6a0, (s16)0xf6a0, 0x0f3c, 0x0000, (s16)0xa71d, 0x0000, 0x0010},
 };
 

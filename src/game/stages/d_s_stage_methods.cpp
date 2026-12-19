@@ -1,40 +1,3 @@
-//cpp
-/* dScStage_c -- the playable level scene, arm9.
- *
- * In ROM order: the destructor pair; the VE_
- * (VS exit), LC_ (level clear) and PS_ (pause screen) groups; the stage's
- * free-function layer (level loading and the player/minigame start paths,
- * the per-level tables and their setters, minimap areas, the Event bit
- * accessors, star/cannon queries, the wipe-fader helpers); the class's
- * rendering, resource and input members (graph callbacks, RenderModel*,
- * LoadModel/LoadFog/LoadSkybox, Render, Behavior, CheckInput,
- * CleanupResources, InitResources, LoadGraphics2D); the level-overlay loaders;
- * and the factory dScStage_c_classInit last, the way every scene TU ends.
- * UpdateMessage sits with the message code and is not part of
- * this range. The free functions are C++ linkage; symbols.txt records
- * the Itanium names.
- *
- * _ZTS10dScStage_c. _ZTI10dScStage_c, base word
- * _ZTI8dScene_c. _ZTV10dScStage_c. The out-of-line destructor is
- * the key function. Under `#pragma defer_codegen off` it emits D1,
- * D0, then a base-object D2 the cartridge does
- * not carry; the factory's inlined `new` adds dScene_c's and dBase_c's D2,
- * which the cartridge does not carry either (manifest compiler_only_output).
- */
-
-// leftovers:
-// - RenderNumber keeps a local extern spelled over the member's mask-emitting
-//   parameter conversions. InitResources calls LoadGraphics2D with the comparison
-//   itself as the bool, which is what the ROM passes.
-// - LoadTextureTransformers spells `new` as an explicit operator new call
-//   plus a null-guarded constructor call, a form from before the allocator
-//   was named _Znwm, when a new-expression could not link; the fader array passes dFdWipe_c's constructor and destructor by address.
-// - CheckCameraInput keeps `#pragma opt_strength_reduction off`; PS_Update keeps
-//   `#pragma opt_common_subs off` (switched back on after it), the
-//   stale-tmpv levers in PS_Update's case 0xa and the `aa` staging in its
-//   case-1 star scroll. The data_ov001_ and data_ov002_ handles keep
-//   linker names.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
 
 #include "KuppaScript.h"
@@ -98,155 +61,133 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #include "Link.h"
 #include "ArchiveIds.h"
 
-/* The sound groups of the VS courses (gCurrentStarId 2). */
 #define STAGE_SOUND_GROUP_VS_MAIN      0x2B
 #define STAGE_SOUND_GROUP_VS_CROSS     0x2C
 #define STAGE_SOUND_GROUP_VS_ISLAND    0x2D
 #define STAGE_SOUND_GROUP_PEACH_SLIDER 0x2E
 
-/* sPauseState / sNextPauseState: the page of the pause screen PS_Update runs.
- * Each page has an _INIT state that draws it and goes on to its input state. */
-#define PAUSE_STATE_CASTLE_INIT    0x00 /* the castle page: a course's stars, with arrows */
-#define PAUSE_STATE_CASTLE         0x01 /* continue, controls, options, quit */
-#define PAUSE_STATE_COURSE_INIT    0x02 /* the page inside a course */
-#define PAUSE_STATE_COURSE         0x03 /* continue, controls, options, exit course */
-#define PAUSE_STATE_VS_INIT        0x04 /* the VS page */
-#define PAUSE_STATE_VS             0x05 /* continue, exit course, quit */
-#define PAUSE_STATE_VS_QUIT        0x06 /* fades back to the main menu */
-#define PAUSE_STATE_CONTROLS_INIT  0x07 /* the controller-mode page (opened by SELECT too) */
+#define PAUSE_STATE_CASTLE_INIT    0x00
+#define PAUSE_STATE_CASTLE         0x01
+#define PAUSE_STATE_COURSE_INIT    0x02
+#define PAUSE_STATE_COURSE         0x03
+#define PAUSE_STATE_VS_INIT        0x04
+#define PAUSE_STATE_VS             0x05
+#define PAUSE_STATE_VS_QUIT        0x06
+#define PAUSE_STATE_CONTROLS_INIT  0x07
 #define PAUSE_STATE_CONTROLS       0x08
-#define PAUSE_STATE_OPTIONS_INIT   0x09 /* the sound and backlight page */
+#define PAUSE_STATE_OPTIONS_INIT   0x09
 #define PAUSE_STATE_OPTIONS        0x0a
-#define PAUSE_STATE_NO_MENU        0x0b /* the player cannot pause: only unpausing */
-#define PAUSE_STATE_QUIT_INIT      0x0c /* quit: continue, save and quit, quit without saving */
+#define PAUSE_STATE_NO_MENU        0x0b
+#define PAUSE_STATE_QUIT_INIT      0x0c
 #define PAUSE_STATE_QUIT           0x0d
-#define PAUSE_STATE_SAVE_INIT      0x0e /* "saving..." */
-#define PAUSE_STATE_SAVING         0x0f /* saves, then unpauses or fades to the main menu */
-#define PAUSE_STATE_DONT_SAVE_INIT 0x10 /* "quit without saving?" */
-#define PAUSE_STATE_DONT_SAVE      0x11 /* quit / back */
-#define PAUSE_STATE_DONT_SAVE_DONE 0x12 /* fades to the main menu or unpauses */
-#define PAUSE_STATE_EXIT_COURSE    0x13 /* back to the castle (or the VS course select) */
+#define PAUSE_STATE_SAVE_INIT      0x0e
+#define PAUSE_STATE_SAVING         0x0f
+#define PAUSE_STATE_DONT_SAVE_INIT 0x10
+#define PAUSE_STATE_DONT_SAVE      0x11
+#define PAUSE_STATE_DONT_SAVE_DONE 0x12
+#define PAUSE_STATE_EXIT_COURSE    0x13
 
-/* gGamePaused. */
 #define GAME_PAUSE_NONE    0
 #define GAME_PAUSE_OPEN    1
-#define GAME_PAUSE_CLOSING 2 /* Behavior calls PS_Cleanup once sMenuWaitTimer runs out */
+#define GAME_PAUSE_CLOSING 2
 
-/* gLevelClearStep: the level clear screen LC_Update runs. */
-#define LC_STEP_INIT        0 /* the text and the three buttons */
-#define LC_STEP_COUNT_COINS 1 /* counts the course's coins up, a life every 50 */
-#define LC_STEP_MENU_INIT   2 /* shows the buttons */
-#define LC_STEP_MENU        3 /* save and continue, save and quit, continue without saving */
-#define LC_STEP_SAVE_INIT   4 /* "saving..." */
+#define LC_STEP_INIT        0
+#define LC_STEP_COUNT_COINS 1
+#define LC_STEP_MENU_INIT   2
+#define LC_STEP_MENU        3
+#define LC_STEP_SAVE_INIT   4
 #define LC_STEP_SAVING      5
-#define LC_STEP_CLOSE       6 /* back to play, or the fade to the main menu */
-/* LC_Update's waits: after the last coin, then before the buttons. */
+#define LC_STEP_CLOSE       6
 #define LC_COINS_DONE_WAIT_FRAMES 30
 #define LC_MENU_WAIT_FRAMES       60
 
-/* sVsExitScreenStep: the VS exit screen VE_Update runs. */
-#define VS_EXIT_STEP_MENU 0 /* retry / quit */
-#define VS_EXIT_STEP_FADE 1 /* starts the fade to the entry or the main menu */
+#define VS_EXIT_STEP_MENU 0
+#define VS_EXIT_STEP_FADE 1
 #define VS_EXIT_STEP_DONE 2
 
-/* The buttons of each menu, as sSelectedMenuButton numbers them (top to bottom;
-   the OK/Back row comes after the last one). */
 #define LC_BUTTON_SAVE_CONTINUE     0
 #define LC_BUTTON_SAVE_QUIT         1
-#define LC_BUTTON_NO_SAVE           2 /* continue without saving */
+#define LC_BUTTON_NO_SAVE           2
 #define PAUSE_BUTTON_CONTINUE       0
 #define PAUSE_BUTTON_CONTROLS       1
 #define PAUSE_BUTTON_OPTIONS        2
-#define PAUSE_BUTTON_QUIT           3 /* the castle page */
-#define PAUSE_BUTTON_EXIT_COURSE    3 /* the course page */
+#define PAUSE_BUTTON_QUIT           3
+#define PAUSE_BUTTON_EXIT_COURSE    3
 #define VS_PAUSE_BUTTON_CONTINUE    0
 #define VS_PAUSE_BUTTON_EXIT_COURSE 1
 #define VS_PAUSE_BUTTON_QUIT        2
 #define QUIT_BUTTON_CONTINUE        0
-#define QUIT_BUTTON_SAVE            1 /* save and quit */
+#define QUIT_BUTTON_SAVE            1
 #define QUIT_BUTTON_DONT_SAVE       2
 #define DONT_SAVE_BUTTON_QUIT       0
 #define DONT_SAVE_BUTTON_BACK       1
-#define CONTROLS_ROW_OK_BACK        3 /* rows 0-2 are the CONTROLLER_MODE_* */
+#define CONTROLS_ROW_OK_BACK        3
 #define OPTIONS_ROW_SOUND           0
 #define OPTIONS_ROW_BACKLIGHT       1
 #define OPTIONS_ROW_OK_BACK         2
 
-/* The menu buttons are painted on BG1 by rewriting the palette bits (12-15) of
-   their screen entries and keeping the tile number. */
-#define CONTROLS_PLTT_SHIFT         0x4000 /* the controller-mode page's rows use palettes 5 and 6 */
+#define CONTROLS_PLTT_SHIFT         0x4000
 #define OPTIONS_PLTT_ROW_NORMAL     0x3000
 #define OPTIONS_PLTT_ROW_HIGHLIGHT  0x4000
-#define OPTIONS_PLTT_BOX_NORMAL     0x5000 /* the sound box and the backlight buttons */
+#define OPTIONS_PLTT_BOX_NORMAL     0x5000
 #define OPTIONS_PLTT_BOX_HIGHLIGHT  0x6000
 #define OPTIONS_SOUND_BOX_TILE_OFFSET 0xae
 
-/* The pause screen's castle page shows one main course at a time; past the
-   fifteen comes the page with the castle's star total. */
 #define PAUSE_PAGE_TOTAL            0xf
 #define PAUSE_NUM_PAGES             0x10
 #define NUM_STARS_PER_COURSE        7
 #define COINS_PER_LIFE              50
 #define CIRCLE_WIPE_FRAMES          30
 #define ZOOM_BUTTON_ACTIVE_FRAMES   16
-#define MUSIC_QUIT_FADE_FRAMES      10 /* StopLoadedMusic_Layer1: the fade to the main menu */
+#define MUSIC_QUIT_FADE_FRAMES      10
 
-/* PS_Init and the pause's close ignore the pause buttons this long. */
 #define PAUSE_INPUT_LOCKOUT_FRAMES 0xf
 
-/* gCameraPressState[player]: what the player's touch is holding. */
 #define CAMERA_TOUCH_NONE   0
-#define CAMERA_TOUCH_ARROWS 1 /* a touch-screen camera button (L or R) */
-#define CAMERA_TOUCH_ZOOM   2 /* the zoom button */
+#define CAMERA_TOUCH_ARROWS 1
+#define CAMERA_TOUCH_ZOOM   2
 
-/* The menu buttons on the touch screen: full-width rows MENU_BUTTON_PITCH
- * pixels apart, each from its page's top row; BG_TILE_OFFSET is the first tile
- * of the 32-tile screen-map row under pixel row y. */
 #define MENU_BUTTON_X        8
 #define MENU_BUTTON_WIDTH    240
 #define MENU_BUTTON_HEIGHT   32
 #define MENU_BUTTON_PITCH    40
-#define MENU_TOP_CASTLE_PAGE 32 /* four buttons: castle pause page, controller modes */
-#define MENU_TOP_COURSE_PAGE 24 /* four buttons: course pause page */
-#define MENU_TOP_3_BUTTONS   40 /* level clear, VS pause, quit */
+#define MENU_TOP_CASTLE_PAGE 32
+#define MENU_TOP_COURSE_PAGE 24
+#define MENU_TOP_3_BUTTONS   40
 #define MENU_ROW_Y(top, n)     ((top) + (n) * MENU_BUTTON_PITCH)
 #define BG_TILE_OFFSET(y)      ((y) / 8 * 32)
 #define MENU_ROW_TILES(top, n) BG_TILE_OFFSET(MENU_ROW_Y(top, n))
 #define VS_EXIT_RETRY_Y      56
 #define VS_EXIT_QUIT_Y       104
-#define MENU_OK_BACK_Y       152 /* the OK/Back row, the don't-save buttons */
+#define MENU_OK_BACK_Y       152
 #define MENU_BACK_BUTTON_X   216
 #define DONT_SAVE_QUIT_X     0x28
 #define DONT_SAVE_BACK_X     0x88
 #define DONT_SAVE_BUTTON_WIDTH 0x50
 
-/* Screen geometry, in pixels: the DS screens are 256x192. */
 #define STAGE_SCREEN_CENTER_X 128
 #define SCREEN_MAX_X          255
 #define SCREEN_MAX_Y          191
 
-/* The two touch-screen bouncing arrows (or three, with the touch camera). */
 #define BOUNCING_ARROW_Y_UP         0xae
 #define BOUNCING_ARROW_Y_DOWN       0xb0
-#define BOUNCING_ARROW_TOGGLE_SLOW  0x10 /* gGlobalTimer bit that flips the arrow height at one frame per step */
-#define BOUNCING_ARROW_TOGGLE_FAST  8    /* the same when gFrameStep is not 1 */
+#define BOUNCING_ARROW_TOGGLE_SLOW  0x10
+#define BOUNCING_ARROW_TOGGLE_FAST  8
 #define BOUNCING_ARROW_X_LEFT       64
 #define BOUNCING_ARROW_X_RIGHT      192
 #define BOUNCING_ARROW_X_EDGE_LEFT  12
 #define BOUNCING_ARROW_X_EDGE_RIGHT 244
 
-
-/* The level clear screen's text and message palette. */
-#define LC_PALETTE_CYCLE_FRAMES            12 /* three palettes of the message file, four frames each */
+#define LC_PALETTE_CYCLE_FRAMES            12
 #define LC_PALETTE_STEP_SHIFT              2
-#define LC_MESSAGE_PLTT_OFFSET             0x1c0 /* OBJ palette byte offset the message colours go to */
+#define LC_MESSAGE_PLTT_OFFSET             0x1c0
 #define LC_MESSAGE_PLTT_SIZE               0x10
 #define LC_CONGRATULATIONS_Y               56
 #define LC_HIGH_SCORE_BELOW_CONGRATS_Y     112
 #define LC_HIGH_SCORE_Y                    128
 #define LC_COIN_COUNTER_Y                  128
 #define LC_COIN_COUNTER_Y_BELOW_CONGRATS   112
-#define LC_NEW_RECORD_SHIFT_Y              16 /* the coin counter moves down under the high score text */
+#define LC_NEW_RECORD_SHIFT_Y              16
 #define LC_COIN_ICON_X                     104
 #define LC_COIN_TIMES_X                    120
 #define LC_COIN_TIMES_DY                   8
@@ -259,15 +200,13 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define QUIT_NUM_BUTTONS                   3
 #define OPTIONS_NUM_ROWS                   2
 
-/* The page arrows of the castle page (sPressedPauseArrow while one is held)... */
 #define PAUSE_ARROW_PREV_PAGE        1
 #define PAUSE_ARROW_NEXT_PAGE        2
-/* ...and of the sound arrows on the options page, which number them the other way. */
 #define OPTIONS_ARROW_RIGHT          1
 #define OPTIONS_ARROW_LEFT           2
 #define PAUSE_ARROW_PRESS_FRAMES     3
-#define PAUSE_PAGE_UNDERFLOW         0xFF /* the u8 page counter stepped back from 0 */
-#define PAUSE_ARROW_ZONE_WIDTH       56   /* the page arrows' touch zones: top corners of the screen */
+#define PAUSE_PAGE_UNDERFLOW         0xFF
+#define PAUSE_ARROW_ZONE_WIDTH       56
 #define PAUSE_ARROW_ZONE_HEIGHT      32
 #define PAUSE_ARROW_RIGHT_ZONE_X     200
 #define PAUSE_ARROW_LEFT_X           20
@@ -282,16 +221,13 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define RENDER_NUMBER_MAX_DIGITS     3
 #define RENDER_NUMBER_DIGIT_WIDTH    9
 
-/* The controller-mode page (BG2CNT's screen base is the mode row's map, from 13) and
- * its touch rows: three rows MENU_BUTTON_PITCH apart. */
 #define CONTROLS_BG2_MAP_BASE        0xd
 #define CONTROLS_BG2CNT_KEEP_MASK    0x43
 #define CONTROLS_BG2CNT_CHAR_BASE    0x10
 #define CONTROLS_ROW_Y(n)            (30 + (n) * MENU_BUTTON_PITCH)
 #define CONTROLS_ROW_BUTTON_Y(n)     (32 + (n) * MENU_BUTTON_PITCH)
 #define CONTROLS_ROW_HIT_HEIGHT      36
-#define CONTROLS_LAST_BUTTON(mode)   ((mode) + 1) /* sLastSmallButton: 0 is none */
-/* The OK button's x and width on the controller-mode and options pages, by language. */
+#define CONTROLS_LAST_BUTTON(mode)   ((mode) + 1)
 #define CONTROLS_OK_X                0x4c
 #define CONTROLS_OK_WIDTH            0x54
 #define CONTROLS_OK_X_ES             0x44
@@ -304,7 +240,6 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define OPTIONS_OK_WIDTH_ES          0x70
 #define OPTIONS_OK_X_DE              0x48
 #define OPTIONS_OK_WIDTH_DE          0x60
-/* sLastSmallButton on the options page. */
 #define OPTIONS_LAST_SOUND_LEFT      1
 #define OPTIONS_LAST_SOUND_RIGHT     2
 #define OPTIONS_LAST_BACKLIGHT_ON    3
@@ -312,17 +247,15 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define OPTIONS_LAST_BACKLIGHT_FLIP  5
 #define OPTIONS_SOUND_BOX_FLASH_FRAMES 8
 
-/* VS banners. */
 #define VS_NEW_STAR_BLINK_PERIOD     60
 #define VS_NEW_STAR_BLINK_OFF_FRAMES 10
-#define VS_BANNER_Y                  48 /* "new star appeared" and "get the star" */
-#define VS_COUNTDOWN_Y               80 /* the red numbers and "go" */
+#define VS_BANNER_Y                  48
+#define VS_COUNTDOWN_Y               80
 
-/* Tables and counts. */
 #define NUM_LEVEL_RETURN_ENTRIES       8
 #define NUM_DEATH_TABLE_LEVEL_PARTS    3
 #define DEATH_TABLE_WORDS              16
-#define DEATH_TABLE_BIT_MASK           0x1f /* 32 actor ids per word */
+#define DEATH_TABLE_BIT_MASK           0x1f
 #define MAX_SPIKE_BOMBS                8
 #define NUM_MAP_CAP_ICONS              9
 #define MAX_STAR_MARKERS               12
@@ -331,16 +264,16 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define NUM_ACTOR_BANK_OVERLAYS        7
 #define NUM_VS_STAR_SPAWN_ORDERS       6
 #define NUM_PAD_BUTTON_BITS            16
-#define STAGE_SOUND_ENTRIES_PER_LEVEL  3 /* sStageSoundGroups, sStageSoundBanks, sStageMusicIds: one entry per star group */
+#define STAGE_SOUND_ENTRIES_PER_LEVEL  3
 #define STAGE_SOUND_BANK_DEFAULT       0x36
-#define STAR_ID_VS_SOUND_GROUP         2 /* VS stage sound groups apply to this star id */
+#define STAR_ID_VS_SOUND_GROUP         2
 #define STAGE_BG0_PRIORITY             2
 #define STAGE_BG2_PRIORITY             2
 #define STAGE_START_FRAME_STEP         2
-#define BG_SCREEN_MAP_SIZE             0x800 /* one 256x256 text screen map, in bytes */
-#define BG_SCREEN_MAP_OFFSET(n)        ((n) * BG_SCREEN_MAP_SIZE) /* the n-th map of a screen-map file */
-#define BG_SCREEN_ROW_BYTES            0x40  /* one row of 32 tile entries */
-#define BG1_MAP_SELECT                 BG_SCREEN_MAP_OFFSET(1) /* maps of the pause screens' BG1 file area */
+#define BG_SCREEN_MAP_SIZE             0x800
+#define BG_SCREEN_MAP_OFFSET(n)        ((n) * BG_SCREEN_MAP_SIZE)
+#define BG_SCREEN_ROW_BYTES            0x40
+#define BG1_MAP_SELECT                 BG_SCREEN_MAP_OFFSET(1)
 #define BG1_MAP_SAVE                   BG_SCREEN_MAP_OFFSET(2)
 #define BG1_MAP_PLAY_MODE              BG_SCREEN_MAP_OFFSET(3)
 #define BG1_MAP_OPTION                 BG_SCREEN_MAP_OFFSET(4)
@@ -348,10 +281,10 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define BG2_MAP_TOUCH_AREA_MODEC       BG_SCREEN_MAP_OFFSET(2)
 #define BG2_MAP_PAGE_OR_TOUCH_TO_SELECT BG_SCREEN_MAP_OFFSET(3)
 #define BG2_MAP_TOUCH_TO_SELECT_CASTLE BG_SCREEN_MAP_OFFSET(5)
-#define BG_SCR_ROW_1                   BG_SCR_WIDTH_TILES /* offsets, in entries, of the rows below a button's top row */
+#define BG_SCR_ROW_1                   BG_SCR_WIDTH_TILES
 #define BG_SCR_ROW_2                   (BG_SCR_WIDTH_TILES * 2)
 #define BG_SCR_ROW_3                   (BG_SCR_WIDTH_TILES * 3)
-#define MENU_BACKGROUND_DIM            7 /* brightness taken off the screens behind a menu */
+#define MENU_BACKGROUND_DIM            7
 #define PAUSE_LABEL_Y                  96
 #define NUM_OK_BACK_BUTTONS            2
 #define SAVE_MENU_NUM_BUTTONS          2
@@ -370,28 +303,26 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define PLAYER_TRG_SEQS_DEFAULT        2
 #define PLAYER_TRG_SEQS_VS             5
 #define PLAYER_SEQS_VS                 3
-#define STAR_CAMERA_SETTINGS_ALL_DEFAULT 0x44444444 /* nibble 4 for every setting */
+#define STAR_CAMERA_SETTINGS_ALL_DEFAULT 0x44444444
 #define STAR_CAMERA_SETTING_BITS       4
 #define STAR_CAMERA_SETTING_MASK       0xf
-#define WATER_HEIGHT_NONE              0x80000000 /* below any level */
+#define WATER_HEIGHT_NONE              0x80000000
 #define GX_ALL_DISPLAY_LAYERS          0x1f
-#define SAVE_FLAG2_CASTLE_MUSIC        0x200 /* gSaveBlock.file.flags2 bit tested before the 1F music starts */
+#define SAVE_FLAG2_CASTLE_MUSIC        0x200
 #define TERESA_HOUSE_MAIN_ENTRANCE     4
 #define PLAYROOM_REC_ROOM_ENTRANCE     4
 #define CANNON_WIPE_START_INTERP       0xc00
-#define MINIMAP_ID_UNSET_RAW           0xf /* the loader's "none", read as -1 */
+#define MINIMAP_ID_UNSET_RAW           0xf
 #define LEVEL_INFO_SKYBOX_WORD         6
 #define LEVEL_INFO_SKYBOX_SHIFT        4
 #define LEVEL_INFO_SKYBOX_MASK         0x1f
 #define SKYBOX_POLYGON_ID              2
 
-/* BMD material flags. */
 #define BMD_MATERIAL_POLYGON_ID_MASK    0x1f0000
 #define BMD_MATERIAL_FLAG_HIDDEN        0x80000000
 #define BMD_MATERIAL_ALPHA_FOG_MASK     0x3f000000
 #define BMD_MATERIAL_ALPHA_FOG_DEFAULT  0x13000000
 
-/* Fog ramps (G3X_SetFogTable takes 32 densities). */
 #define FOG_NUM_DENSITIES                32
 #define FOG_DENSITY_MAX                  0x7f
 #define FOG_COLOR_ALPHA                  31
@@ -400,35 +331,27 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define FOG_NORMAL_DENSITY_STEP          4
 #define FOG_UNDERWATER_DENSITY_STEP      2
 
-/* Touch-screen controls. */
 #define TOUCH_DELAY_FRAMES           5
-#define TOUCH_STICK_RADIUS           0x24 /* the stick's travel, in pixels */
+#define TOUCH_STICK_RADIUS           0x24
 #define TOUCH_STICK_RADIUS_DUAL_HAND 0x30
 #define TOUCH_STICK_DEAD_ZONE        4
 
-/* VS message ids (Message::OpenMessageVS, DisplayVsExitText). */
 #define MSG_VS_CONNECTION_ERROR 0x13
 #define MSG_VS_EXIT             0x1f
 
-/* "Saving..." stays up this long; the file is written on the first frame and
- * "saved" shows at the half. */
 #define SAVE_STATUS_FRAMES 120
 
-#define VS_COUNTDOWN_START         3  /* 3, 2, 1, go */
+#define VS_COUNTDOWN_START         3
 #define VS_COUNTDOWN_STEP_FRAMES   40
 #define VS_NEW_STAR_BANNER_FRAMES  180
 
 #define NUM_PLAYERS_MAX    4
 #define START_NUM_LIVES    4
-#define PLAYER_HEALTH_FULL 0x880 /* eight wedges */
+#define PLAYER_HEALTH_FULL 0x880
 #define MAX_NUM_LIVES      0x64
 #define MAX_NUM_RED_COINS  0x63
 #define MAX_NUM_COINS      255
 
-/* The archive files this unit loads, named after their ROM file names. An id
- * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
- * language from 0xa000: English, French, German, Italian, Spanish) plus the
- * file index inside it. */
 enum StageFileId {
     FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
     FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN = 0x9802,
@@ -470,10 +393,6 @@ enum StageFileId {
 
 struct OamAttr;
 
-/* Definition order is the static-init order. The callback's implicit
-   constructor stores the base vptr, then this vtable, and leaves the matrix
-   and affine words zero. dClipper's virtual destructor is what makes mwcc
-   register it; the callback has none. */
 dScStage_c::graphCallback_c sStageGraphCallback;
 dClipper gClipper;
 
@@ -502,33 +421,20 @@ extern int gFrameStep;
 extern u8 gBacklightEnabled;
 extern u8 gOptionsHiddenSetting;
 extern s16 gPlayerHealth[];
-/* The actor update mask for the next frame. While it is non-zero, only actors
-   whose mFlags share a bit with it run their behaviour (dActor_c::
-   BeforeBehavior tests gActorUpdateMask, which Behavior copies from this word
-   at the top of every frame; writers that need it at once copy it themselves).
-   Cutscenes set their own bit, and pausing is refused while any bit is set.
-   ACTOR_UPDATE_MASK_STAGE_ENDING (dActor_c.h) is set with the fade out of
-   every exit: VE_Init, LC_Update's exit choice, and the pause screen's exit
-   and save-and-quit paths. */
+
 extern unsigned int gNextActorUpdateMask;
 extern unsigned int gActorUpdateMask;
 extern const u8 sDecimalDivisors[];
-/* Kept (#821 r79): the bound read through an inline ButtonTileCount(idx), the loop as a while
-   on it, and *(sOkBackButtonTileWidths + idx) are all 0x148 against 0x154. */
+
 extern volatile int sOkBackButtonTileWidths[];
 extern u16 sOkBackButtonTileOffsets[];
 extern u16 sOptionsMenuButtonTileOffsets[];
 extern u16 sBacklightButtonTileOffsets[];
 extern s16 sCourseNameMessageIds[];
 extern u8 gMsgBoxOpen;
-/* The main engine's enabled layers, the same byte for DISPCNT bits 8..12:
-   CommitDisplayState commits it every VBlank. BG0 is the 3D scene, BG3 the message
-   text and OBJ the top-screen sprites. */
+
 extern u8 gMainScreenLayers;
-/* The sub engine's enabled layers, DISPCNT_SUB bits 8..12 shifted down to bit
-   0 (DISPLAY_LAYER_*, nitro/hw/registers.h); every writer copies it in with
-   `<< 8`. On the stage, BG3 is the map picture and OBJ every bottom-screen
-   sprite. */
+
 extern u8 gSubScreenLayers;
 extern Timer gRaceTimer;
 extern int gSessionState;
@@ -542,16 +448,9 @@ extern OamAttr *gControllerModeTextsDe[];
 extern OamAttr *gControllerModeTextsFr[];
 }
 
-/* The level-state globals the stage's free functions below read and write: the
-   level/entrance/star selection, the per-player lives, coins and stars, the
-   area, minimap and overlay tables. Byte flags sit in the stage's .bss block
-   together with the pause-screen state above. */
-/* One array member, not four words: C++ scalarizes a struct copy of four
-   named fields, and the ROM's copy is a single ldm/stm block move. */
 struct MinimapDesc {
     u32 w[4];
 };
-/* SetNextLevel's return table: level, return level, entrance. */
 struct LevelReturnEntry {
     s8 level;
     s8 returnLevel;
@@ -560,32 +459,23 @@ struct LevelReturnEntry {
 struct OvTbl {
     unsigned int t[7];
 };
-/* The object at gSceneFader; only its slot-5 and slot-7 queries are called
-   from this file. */
-/* The level record sLevelInfo points at, as far as this file and dMap_c
-   read it: the per-area table at +0x10 and its count at +0x14. Each area
-   entry carries its texture animation and the minimap GetMinimapID falls
-   back to when no minimap-change record applies. */
+
 struct LevelTexAnim {
     int x;
     BTA_File *bta;
-    s8 minimapId; /* 0x08 */
+    s8 minimapId;
     char pad[3];
 };
 struct LevelInfo {
     char pad[8];
-    u16 modelFile; /* 0x08 -- LoadModel passes it to LoadAndSetFile */
+    u16 modelFile;
     char pad_0a[2];
-    /* GetMinimapTilesFile; dMap_c decompresses it into the minimap BG3 characters. */
-    u16 minimapTilesFile; /* 0x0c */
-    /* GetMinimapPaletteFile; dMap_c loads it as the minimap BG extended palette. */
-    u16 minimapPaletteFile; /* 0x0e */
-    LevelTexAnim *entries;  /* 0x10 */
-    unsigned char count;    /* 0x14 */
-    /* Bit 0: StartWithFarCamera. */
-    u8 cameraFlags; /* 0x15 */
-    /* GetLevelMinimapScale; dMap_c stores it as mScale. */
-    s16 minimapScale; /* 0x16 */
+    u16 minimapTilesFile;
+    u16 minimapPaletteFile;
+    LevelTexAnim *entries;
+    unsigned char count;
+    u8 cameraFlags;
+    s16 minimapScale;
 };
 
 extern "C" {
@@ -608,19 +498,7 @@ extern const OvTbl sActorBankOverlayIds[];
 extern const int sLevelOverlayIds[];
 extern const unsigned char sLevelActorBanks[][7];
 extern u8 gMatchPlayerCount;
-/* Where the stage goes next. Each destination is a sublevel, an entrance
-   and a star; the crash screen prints the current three as "StageNo",
-   "PlayerID" (the entrance) and "LayerNo" (the star), and gCurrentAreaId as
-   "RoomNo". LoadLevel and SetNextLevel fill the gNext* set; InitResources
-   moves it into the current set and resets gNextSublevel to -1, so a
-   non-negative gNextSublevel means a level change is pending. LoadLevel with
-   a return entrance records the sublevel being left as gReturnSublevel, and
-   SetNextLevel (the exit path) sends the player back there. The checkpoint
-   set keeps a destination reached from level 6, 7 or 0xb while a return is
-   set; a later LoadLevel with a return entrance into the same level
-   resumes at it. */
-/* The cartridge gives each of these a four-byte slot; the byte-sized ones
-   keep s8/u8 because that is the width every reader loads. */
+
 s8 gNextSublevel = -1;
 u8 gStarSelectPickedCharacter = 0xff;
 s8 gCheckpointSublevel = -1;
@@ -635,80 +513,44 @@ int gLevelMinY = (int)0x80000000;
 extern u16 *gButtonMapsByControlMode[];
 extern LevelInfo *gLevelInfoTable[];
 extern s32 gStageResourcesReady;
-/* The scene's graph callback: the scene registers its own object here and
-   clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (BeginFrame), GraphCallback1 before the frame wait
-   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
-   of every scene's nested graphCallback_c (include/dGraph_c.h). */
+
 extern dGraph_c::callback_c *gGraphCallback;
-/* The stage's .bss: the pause, VS-exit and
-   level-clear screens' state, the level and player globals the free
-   functions keep, and the per-level tables. mwcc sorts a TU's objects by
-   size, so the run ascends from bytes to the death table. The graph callback
-   and dClipper (defined above) and the compiler's destructor-registration
-   node for dClipper sit between the tables. */
-/* The pause page to show next: PS_Update moves it into sPauseState at the
-   top of each frame. */
+
 static u8 sNextPauseState;
 u8 gNextStarId;
-/* Set once RenderVsModeNewStar has played sound 0x2c in the current blink
-   of the "new star" banner; cleared in each off phase and when the banner is
-   armed, so the sound repeats once per blink. */
+
 static u8 sVsNewStarSoundPlayed;
 u8 gNumViewObjs;
 static u8 sSelectedHiddenSetting;
 u8 gReturnEntranceId;
 u8 gGameOverScreenActive;
-/* How many stars of gVsStarSpawnOrder have been collected: InitResources
-   zeroes it, daStar_c bumps it when a star that waited for its marker is
-   collected, and daStar_c and daKrb_c compare their star id against
-   gVsStarSpawnOrder[gNumVsStarsCollected]. */
+
 u8 gNumVsStarsCollected;
 u8 gLevelClearScreenActive;
-/* Counts down from 3 frames after a pause arrow is touched; PS_Update clears
-   sPressedPauseArrow when it reaches 0. */
+
 static u8 sPauseArrowPressTimer;
 static u8 sNumEntranceObjs;
-/* Set when the pause was opened with SELECT rather than START. */
 static u8 sPausedWithSelect;
-/* How many players this stage runs with: InitResources copies it from
-   gMatchPlayerCount (1 at boot; dScEntry_c::EnterMatchLoading can set 4), and
-   the player loops run to it. */
+
 u8 gNumPlayers;
 u8 gCurrentStarId;
 u8 gLastCollectedStarId;
 u8 gCollectedStarId;
 static u8 sMenuWaitTimer;
 static u8 sPauseUnusedFlag;
-/* The sound mode shown on the options page (0..2): seeded from GetSoundMode
-   when the page opens, stepped by the arrows (each step applied with
-   SetSoundMode) and applied again on OK. */
+
 static u8 sSelectedSoundMode;
-/* The pause arrow drawn pressed in, 0 for none. On the course page 1 is the
-   left arrow and 2 the right (PS_Render moves that arrow two pixels out); the
-   sound-options page sets 2 for its left arrow and 1 for its right. */
+
 static u8 sPressedPauseArrow;
-/* Another options-page countdown: PS_Update repaints the page when it
-   reaches 0, like sSoundBoxFlashTimer and sBacklightFlashTimer. Nothing in the
-   ROM sets it non-zero (its only other access is PS_Init's clear). */
+
 static u8 sOptionsRepaintTimer;
-/* Set when the OK/Back row was the button pressed: when sMenuHighlightDelay
-   runs out PS_Update repaints that row instead of the big buttons. Pressing a
-   big button or opening a page clears it. */
+
 static u8 sOkBackRowPressed;
-/* Frames until the selected big button's highlight is redrawn. Touching or
-   confirming the button that is already selected sets it to 4 frames, and
-   UpdateMenuButtons, PS_UpdateOkAndBackButtons and PS_UpdateSaveMenu draw the
-   highlight palette only once it is 0, so the press blinks. Each update loop
-   repaints the buttons when it reaches 0. */
+
 static u8 sMenuHighlightDelay;
-/* The pause page shown, the switch PS_Update runs. */
 static u8 sPauseState;
 static u8 sCheckpointEntranceId;
-/* This console's player: InitResources stores GetLocalPlayerId(), the local
-   player number, so the HUD, the pause screen and the camera index the
-   per-player arrays (gPlayers, gPlayerHealth, gNumStageStars) by it. */
+
 u8 gLocalPlayerId;
 u8 gCarriedYoshiEggParams;
 static u8 sNumFogObjs;
@@ -722,122 +564,69 @@ u8 gInCannonView;
 static u8 sLevelOverlaysPreloaded;
 static u8 sBuzzerSoundJustPlayed;
 static u8 sStopMusicDuringFade;
-/* Non-zero while a talk or event is pointing the player at the Touch Screen:
-   dMeter_c::Render then calls RenderBouncingArrows, which draws the three
-   down-arrows along the foot of the top screen. Every writer that sets it
-   also plays sound 0x24 -- the intro Lakitu partway through message 0x182,
-   the 0x74a sign, the red Bob-omb buddy, a cap icon flashing on the map, the
-   end of a teleport -- and clears it once that is over. InitResources clears
-   it on stage load. */
+
 u8 gShowTouchScreenArrows;
 u8 gShowRedCoinMarkers;
 u8 gCameraZoomUnusedFlag;
 static u8 sVsExitScreenStep;
-/* Non-zero from VE_Init (the VS time-up exit screen: exit text, both screens
-   dimmed) until the next InitResources; sVsExitScreenStep above is that
-   screen's step (0 waiting for a choice, 1 chosen, 2 scene fade started).
-   Every "is play suspended" test ORs it with gGamePaused (pause) and
-   gLevelClearScreenActive, so while it is set the HUD, camera, actor behaviour and
-   button input all stand still. */
+
 u8 gVsExitScreenActive;
-/* StartMinigameMenu's argument: ExitMinigameMenu loads the rec room when it
-   is set and fades to the main menu otherwise. */
+
 static u8 sReturnToRecRoom;
-/* Which of the two buttons along the foot of the controls and options pages
-   is selected while sSelectedMenuButton is on that row: 0 the left (OK) and 1
-   the right (Back). PS_UpdateOkAndBackButtons highlights button i when this is
-   i; choosing 1 returns to the previous pause page. It is a selection, not a
-   "pressed" flag. */
+
 static u8 sBackButtonSelected;
-/* Set when opening the pause stopped a running gRaceTimer; PS_Cleanup
-   restarts the timer and clears it. */
+
 static u8 sPausedDuringTimer;
-/* The small touch button (arrow or mode box, 1..5) last pressed on the
-   controls and options pages: pressing it again needs a new pen-down edge, so
-   a held pen does not repeat. */
+
 static u8 sLastSmallButton;
 static u8 sLevelClearPaletteTimer;
 u8 gNewStarCollected;
 static u8 sLevelClearNewRecord;
-/* How many big buttons the current menu has (2 to 4); UpdateMenuButtons
-   repaints that many from sMenuButtonTileOffsets. On the controls page a
-   sSelectedMenuButton equal to it means the bottom OK/Back row. */
+
 static u8 sNumMenuButtons;
-/* The save screen's countdown, shared by the pause and level-clear save
-   menus: set to 120, the file is saved at 120 and the "saved" text shown at
-   60; the menu moves on at 0. */
+
 static u8 sSaveMenuTimer;
 u8 gVsCountdownNumber;
 u8 gLevelEntryBand;
-/* Non-zero while the pause screen is up. dActor_c::BeforeBehavior, the
-   camera, the meter and the map stand still while it is set. */
+
 u8 gGamePaused;
-/* The course the pause screen shows stars and the coin record for, stepped by
-   the course arrows. 0xf is the castle: the total star count, with no
-   star/coin line. */
+
 static u8 sPauseDisplayedCourse;
-/* Set to 4 frames when a backlight button is touched without changing the
-   backlight, or when the toggle flips it. PS_UpdateOptionsMenu draws the
-   selected backlight button with the highlight palette (0x6000) only while it
-   is 0, so the press blinks; PS_Update repaints the page when it reaches 0. */
+
 static u8 sBacklightFlashTimer;
 static u8 sNumTeleportDestObjs;
 u8 gLevelClearStep;
-/* 0 in the adventure (StartFile), 1 in VS (PrepareVsMode), 2 while the
-   ending's fall-in-front-of-the-castle cutscene runs: KuppaScript sets it when
-   it resumes sCutsceneEndingMarioFall and clears it when that script ends. */
+
 u8 gGameMode;
-/* The controller mode chosen on the controls page (0..2), seeded from the
-   player's record, saved through SetControllerMode, and the index of the
-   callout-text sprite PS_Render draws. */
+
 static u8 sSelectedControllerMode;
-/* The selected big button of the pause, VS-exit and course-clear menus (the
-   cursor row on the controls page). The menus read it when the selection is
-   confirmed. */
+
 static u8 sSelectedMenuButton;
-/* Set to 8 when an arrow steps the sound mode. While it is non-zero
-   PS_UpdateOptionsMenu draws the SOUND box with palette 0x5000 instead of the
-   highlight 0x6000, and PS_Update repaints the page when it reaches 0. */
+
 static u8 sSoundBoxFlashTimer;
 u8 gNumMinimapTileObjs;
-/* The backlight button drawn selected on the options page: 0 the left (on)
-   and 1 the right (off). Seeded from gBacklightEnabled ^ 1 when the page opens;
-   touching a button sets it, and the toggle flips it. The buttons show it only
-   when PS_UpdateOptionsMenu repaints the page. */
+
 static u8 sSelectedBacklightButton;
-/* Set when no course 0..14 has a star yet: the pause screen then shows only
-   the castle total (sPauseDisplayedCourse 0xf) and neither draws nor reads
-   the course arrows. */
+
 static u8 sCourseArrowsHidden;
-/* The lives count: SetPlayerGlobals starts it at 4, GiveLives clamps it to
-   0..100, KillPlayer and HitDeathPlane go to game over at 0, and
-   dMeter_c::RenderLifeCount draws it. */
+
 s8 gNumLives;
 s8 gCurrentSublevel;
 u8 gPrevReturnState;
-/* Frames the pause screen ignores input for: PS_Init and PS_Cleanup set it
-   to 0xf and Behavior counts it down; the pages return while it is
-   non-zero, and the pause cannot be opened again until it is 0. */
+
 static u16 sPauseInputLockout;
-/* Frames left on the current VS start-countdown number (40 each); gVsCountdownNumber
-   is the number. When the number reaches 0 it is rearmed once more, and
-   RenderVsModeCountdown draws the closing banner while it runs. */
+
 static u16 sVsCountdownTimer;
-/* Frames left on the VS "new star appeared" banner: ShowVsNewStarBanner sets 180,
-   RenderVsModeNewStar counts it down and blinks the banner. */
+
 static u16 sVsNewStarTimer;
 s8 gNumRedCoins[4];
-/* gNumRedCoins + 1 and gNumStageStars + 1: NumRedCoins and NumVsStarsObtained
-   load each sum's second element through its own literal. */
+
 extern s8 gNumRedCoinsOfPlayer1;
-/* Stars collected in this stage, one count per player: the silver stars of a
-   course (shown as that many star icons on the HUD; the next silver star's
-   sound is 0x19 + it) and each player's stars in a VS match. */
+
 s8 gNumStageStars[4];
 extern s8 gNumStageStarsOfPlayer1;
 static StageArea *sStageAreas;
-/* The stage's camera: LoadEntranceObjects spawns it (profile 0x14c) once the
-   players are placed, and CleanupResources clears it. */
+
 dCamera_c *gCamera;
 struct FogObjEntry {
     u8 enabled;
@@ -849,8 +638,7 @@ struct FogObjEntry {
 };
 
 static char *sFogObjs;
-/* The level model's components, kept by LoadModel and cleared by
-   CleanupResources; CopyTexPalFromLevelModel reads it. */
+
 static int sLevelModelData;
 static dFdWipe_c *sWipes;
 static LVL_Overlay::StandardEntry *sEntranceObjs;
@@ -858,62 +646,40 @@ s32 gWaterHeight;
 static void *sTeleportDestObjs;
 u16 *gMinimapTileObjs;
 void *gUnusedType13Objs;
-/* The castle rabbit with the star key: daMip_c rabbit 7 registers itself
-   while save flags1 bit 0x40 is clear, and dMap_c blinks its icon on the
-   map under the same test. */
+
 dActor_c *gCastleKeyRabbit;
 static LevelInfo *sLevelInfo;
-/* The row of VS_STAR_SPAWN_ORDERS the stars appear in: InitResources picks
-   row Link_GetFrameCounter() % 6. */
+
 u8 *gVsStarSpawnOrder;
 static short *sMinimapScaleObjs;
 static s32 sEventFlags;
-/* Per player: 1 while the pen is held on a camera button. CheckCameraInput
-   sets it; player touch control and dMap_c ignore the pen while it is set. */
+
 u8 gCameraPressState[4];
 static void *sViewObjs;
 short gNumCoins[4];
-/* Each big button's offset, in screen entries, into the sub engine's BG1
-   map; the menu that opens sets them with sNumMenuButtons. */
+
 static u16 sMenuButtonTileOffsets[4];
-/* Per player: the camera-button mask (0x100 or 0x200) the pen held last
-   frame, so CheckCameraInput reports a press only when it changes. */
+
 static u16 sCameraTouchMasks[4];
-/* Per cap slot (gMapCapIconOwners, nine of them): the character whose cap it is,
-   0 Mario, 1 Luigi, 2 Wario. ClaimMapCapIconSlot stores its caller's byte when it
-   claims the slot, and dMap_c::Render picks the map icon by it. */
+
 u8 gMapCapIconCharacters[9];
-/* Per STAR_MARKERS slot: the marker type SetStarMarker stores. dMap_c::Render
-   draws types 0..3 from OAM::MM_STAR_MARKERS (type 3 does not blink); type 4
-   draws no star marker, only a red-coin icon while gShowRedCoinMarkers is
-   set. */
+
 u8 gStarMarkerTypes[12];
-/* The live players, one per gNumPlayers slot; LevelObjects fills it. */
 daPly_c *gPlayers[4];
-/* The level's spike bombs (daKirai_c), registered by AddSpikeBomb and
-   removed by ClearSpikeBomb; dMap_c draws an icon for each. */
+
 dActor_c *gSpikeBombs[8];
-/* The cap slots: the actor whose cap each of the nine holds, 0 when free.
-   ClaimMapCapIconSlot claims one, dCapIcon_c::Unlink frees it. */
+
 int gMapCapIconOwners[9];
-/* The map's star markers, twelve slots: SetStarMarker stores the actor and
-   gStarMarkerTypes its type; InitResources clears them. */
+
 dActor_c *STAR_MARKERS[12];
-/* The per-player input records. CheckInput fills them from the pad and the
-   touch screen each frame and ResetInput clears them; the player, camera,
-   meter and map read them. */
+
 ControllerInput gControllerInputs[4];
-/* The actor death table: a 16-word bit row per level part, indexed by an
-   actor's deathTableID. InitResources clears it only when the course
-   changes, so it survives a reload of the same course. */
+
 static u32 sActorDeathTable[3][16];
 extern dFdBrightness_c *gSceneFader;
 extern dFdColor_c gSceneColorFader;
 extern int gRunningKuppaScript;
 
-/* gGameMode is 0 in the adventure (StartFile stores it), 1 in VS
-   (PrepareVsMode) and 2 in the castle-fall cutscene. These int-returning
-   predicates are what make the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode() {
     return gGameMode == GAME_MODE_VS;
 }
@@ -922,7 +688,6 @@ static inline int IsGameMode(int mode) {
     return gGameMode == mode;
 }
 
-/* gGameMode 2 is the cutscene of Mario falling into the castle. */
 static inline int IsCastleFallCutsceneRunning() {
     return gGameMode == GAME_MODE_CASTLE_FALL;
 }
@@ -935,7 +700,6 @@ static inline int IsLevelEntryDone(daPly_c *player) {
     return player->mLevelEntryDone != 0;
 }
 
-/* The stylus is down this frame and was not last frame. */
 static inline int IsTouchJustBegun(int slot) {
     return gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0;
 }
@@ -946,9 +710,6 @@ extern u16 gPadDataPressed[];
 extern u16 gVsTimerTickTimer;
 }
 
-/* The free functions this file defines, declared ahead of their first use
-   (the ones decl_common.h and the block above already declare are not
-   repeated). */
 struct ObjTeleport;
 int IsActorOnCurrentMinimap(int x);
 void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d);
@@ -1009,34 +770,20 @@ void UnloadLevelOverlays(int levelID);
 void LoadLevelOverlays(int level);
 void LoadOrUnloadObjectOverlays(void (*fn)(int), int levelID);
 
-// Outside extern "C" so the namespace mangles to _ZN8Particle9RenderAllEv.
 namespace Particle {
 void RenderAll();
 }
 
-// The Sound entry points InitResources and CleanupResources call that no
-// header declares yet.
 namespace Sound {
 void ResetPlayerVoiceGroup();
 void LoadGroupAndSetBank(int group, int bank);
 void SetMusic(u32 player, u32 music);
 }
 
-
 #pragma defer_codegen off
 
-/* Destroy through dScStage_c's own three fields -- dBgW_Kc at 0x91c, dExtSimpleModel_c at
- * 0x86c, dPa_c at 0x50 -- in reverse declaration order, then
- * dScene_c (now inline-defined in dScene_c.h, so its vptr store and dBase_c's
- * inline in turn), then fBase_c's subobject destructor, called rather than
- * inlined because fBase_c's is not. The deleting variant destroys the same
- * chain and then hands the object back through dScene_c's inline operator
- * delete -- declared there rather than on dBase_c, because mwcc only inlines
- * it when found on the class itself or its IMMEDIATE base, which for
- * dScStage_c is dScene_c. One definition emits both. */
 dScStage_c::~dScStage_c() {}
 
-/* Per frame of the VS exit screen: the button highlight and wait timers, then its steps. */
 void dScStage_c::VE_Update() {
     u8 t = sMenuHighlightDelay;
     u8 t2;
@@ -1079,7 +826,7 @@ void dScStage_c::VE_Update() {
             sVsExitScreenStep = VS_EXIT_STEP_FADE;
             gVsExitingCourse = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176) // unused: both paths return; x 40..215
+            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                 return;
             return;
         } else {
@@ -1117,7 +864,6 @@ void dScStage_c::VE_Update() {
     }
     }
 }
-/* Opens the VS exit screen: its text, two buttons and the backgrounds it draws on. */
 void dScStage_c::VE_Init() {
     unsigned int a;
     unsigned int b;
@@ -1146,8 +892,7 @@ void dScStage_c::VE_Init() {
     G2_SetBlendBrightness(a | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
     G2S_SetBlendBrightness(b | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
-/* Draws the bouncing arrows on the bottom screen: three while paused menus allow
- * it or in the touch-arrow mode, otherwise the two at the screen edges. */
+
 void dScStage_c::RenderBouncingArrows() {
     int arrowY;
     unsigned char paused;
@@ -1167,7 +912,6 @@ void dScStage_c::RenderBouncingArrows() {
         OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 }
-/* Draws the level clear screen: the cycling message palette and the course clear text. */
 void dScStage_c::LC_Render() {
     sLevelClearPaletteTimer = sLevelClearPaletteTimer + gFrameStep;
     if (sLevelClearPaletteTimer >= LC_PALETTE_CYCLE_FRAMES)
@@ -1226,7 +970,6 @@ void dScStage_c::LC_Render() {
     if (gLevelClearStep == LC_STEP_MENU)
         RenderBouncingArrows();
 }
-/* Per frame of the level clear screen: the button timers, then its steps. */
 void dScStage_c::LC_Update() {
     if (sMenuHighlightDelay != 0) {
         sMenuHighlightDelay = sMenuHighlightDelay - gFrameStep;
@@ -1441,15 +1184,9 @@ void dScStage_c::LC_Update() {
         return;
     }
 }
-/* Kept, measured (#821, 2026-11-16): without opt_strength_reduction off this
- * is 0x450 against the ROM's 0x460, with the loop's gTouchInfo[i] and
- * sCameraTouchMasks[i] reads reduced to walking pointers. Reading the mode
- * through cam->mode at either site alone leaves 0x450; at both 0x440, where
- * the ROM forms gControllerInputs[i] with mla. Looping to the cached player
- * count 0x450. */
+
 #pragma opt_strength_reduction off
-/* Turns camera taps on the touch screen into camera button presses, per player,
- * when no menu or screen is open. */
+
 void dScStage_c::CheckCameraInput() {
     ControllerInput *cam = gControllerInputs;
     if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 && gMsgBoxOpen == 0) {
@@ -1462,19 +1199,18 @@ void dScStage_c::CheckCameraInput() {
                 cam->held = 0;
                 if (gTouchInfo[i].held != 0) {
                     if (gCamera->mFlags & CAMERA_FLAG_USER_TURN) {
-                        // cam->mode here builds 32 bytes shorter; the indexed read is the ROM shape.
                         u8 state = gControllerInputs[i].mode;
-                        if ((state == CONTROLLER_MODE_STANDARD && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) || // standard layout: left (x <= 88) or right (x >= 167) camera strip at the bottom, y >= 138
-                                            (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) || // the right camera strip, y >= 138
-                            (state == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) { // dual-hand layout: the right camera strip starts lower, y >= 154
+                        if ((state == CONTROLLER_MODE_STANDARD && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) ||
+                                            (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) ||
+                            (state == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) {
                             if (IsTouchJustBegun(i) || *st == CAMERA_TOUCH_ARROWS) {
                                 u16 mask;
-                                if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x < 43) || // standard layout: the left camera button is x < 43
-                                    (gTouchInfo[i].x >= 167 && gTouchInfo[i].x < 209)) // the right strip's left button is x 167..208
+                                if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x < 43) ||
+                                    (gTouchInfo[i].x >= 167 && gTouchInfo[i].x < 209))
                                     mask = PAD_BUTTON_L;
-                                else if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x >= 48 && // standard layout: the right camera button is x 48..88
-                                          gTouchInfo[i].x <= 88) || // upper end (x <= 88) of that right button
-                                         gTouchInfo[i].x >= 214) // the right strip's right button is x >= 214
+                                else if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x >= 48 &&
+                                          gTouchInfo[i].x <= 88) ||
+                                         gTouchInfo[i].x >= 214)
                                     mask = PAD_BUTTON_R;
                                 else {
                                     mask = sCameraTouchMasks[i];
@@ -1503,17 +1239,17 @@ void dScStage_c::CheckCameraInput() {
                     u8 state2 = gControllerInputs[i].mode;
                     if (state2 != CONTROLLER_MODE_STANDARD) {
                         if (IsTouchJustBegun(i) &&
-                            ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) || // touch layout: the zoom button press zone is x >= 215, y >= 141
-                             (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 && // dual-hand layout: the zoom press zone is x >= 215, y 115..150
-                              gTouchInfo[i].y < 151))) { // upper end (y < 151) of the dual-hand zoom zone
+                            ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) ||
+                             (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 &&
+                              gTouchInfo[i].y < 151))) {
                             gZoomButtonActiveTimer = ZOOM_BUTTON_ACTIVE_FRAMES;
                             cam->pressed |= PLAYER_INPUT_CAMERA_VIEW;
                             *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
                         } else if (*st == CAMERA_TOUCH_ZOOM) {
-                            if ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) || // keeps the zoom touch while held: the zone is 2 px wider on the left (x >= 213), y >= 141
-                                (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 && // dual-hand layout: x >= 213, y 115..150
-                                 gTouchInfo[i].y < 151)) { // upper end (y < 151) of the held zone
+                            if ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) ||
+                                (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 &&
+                                 gTouchInfo[i].y < 151)) {
                                 cam->touching = 0;
                             } else {
                                 *st = CAMERA_TOUCH_NONE;
@@ -1544,7 +1280,6 @@ void dScStage_c::CheckCameraInput() {
     }
 }
 #pragma opt_strength_reduction on
-/* Draws num with up to three 9-pixel-wide digits, without leading zeros. */
 void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
     int leading = 0;
     Matrix2x2 *mtx = 0;
@@ -1564,7 +1299,6 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
         num = num % sDecimalDivisors[i];
     }
 }
-/* Draws the pause screen: the arrows, the VS pause banner or the course's star list. */
 void dScStage_c::PS_Render() {
     if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != PAUSE_STATE_NO_MENU &&
         sPauseState != PAUSE_STATE_SAVE_INIT && sPauseState != PAUSE_STATE_SAVING && (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS)) {
@@ -1608,10 +1342,10 @@ void dScStage_c::PS_Render() {
             if (starCount != 0) {
                 do {
                     if (IsStarCollected(sPauseDisplayedCourse, star) != 0) {
-                        OAM::Render(false, &OAM::MM_SMALL_STAR, x, STAR_ROW_Y, -1, -1, 0); // y of the stars row on the course page
-                        shown = (shown + 1) & 0xff; // the ROM keeps the count in a byte
+                        OAM::Render(false, &OAM::MM_SMALL_STAR, x, STAR_ROW_Y, -1, -1, 0);
+                        shown = (shown + 1) & 0xff;
                     } else {
-                        OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0); // y of the stars row on the course page
+                        OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0);
                         missing = 1;
                     }
                     x += STAR_ROW_STEP;
@@ -1619,33 +1353,33 @@ void dScStage_c::PS_Render() {
                 } while (shown != starCount);
             }
             if (missing == 0 && starCount != NUM_STARS_PER_COURSE) {
-                OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0); // y of the stars row on the course page
+                OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0);
             }
             unsigned char coinRecord = SaveData::GetCoinRecord(sPauseDisplayedCourse);
-            OAM::Render(false, &OAM::COIN, 112, 112, -1, -1, 0); // course page, bottom screen: coin icon at (112, 112)
-            OAM::Render(false, &OAM::TIMES, 128, 120, -1, -1, 0); // the 'x' sign at (128, 120)
-            RenderNumber(coinRecord, 136, 112, 1, 8); // the coin record at (136, 112)
+            OAM::Render(false, &OAM::COIN, 112, 112, -1, -1, 0);
+            OAM::Render(false, &OAM::TIMES, 128, 120, -1, -1, 0);
+            RenderNumber(coinRecord, 136, 112, 1, 8);
             if (IsStarCollected(sPauseDisplayedCourse, 0) != 0) {
-                OAM::Render(false, &OAM::MM_SMALL_STAR, 176, 120, -1, -1, 0); // the star with index 0, when collected, at (176, 120)
+                OAM::Render(false, &OAM::MM_SMALL_STAR, 176, 120, -1, -1, 0);
             }
         } else {
-            OAM::Render(false, &OAM::MM_SMALL_STAR, 112, 96, -1, -1, 0); // castle page: star icon at (112, 96)
-            OAM::Render(false, &OAM::TIMES, 128, 96, -1, -1, 0); // the 'x' sign at (128, 96)
-            RenderNumber(CountStarsCollectedInLevelToDisplay(COURSE_CASTLE), 136, 88, 1, 8); // total stars at (136, 88)
+            OAM::Render(false, &OAM::MM_SMALL_STAR, 112, 96, -1, -1, 0);
+            OAM::Render(false, &OAM::TIMES, 128, 96, -1, -1, 0);
+            RenderNumber(CountStarsCollectedInLevelToDisplay(COURSE_CASTLE), 136, 88, 1, 8);
         }
     } else if (gMainScreenLayers & DISPLAY_LAYER_BG3) {
         if (sPauseDisplayedCourse < PAUSE_PAGE_TOTAL) {
             unsigned char r4v = CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse);
-            OAM::Render(false, &OAM::MM_SMALL_STAR, 88, 140, -1, -1, 0); // sub-page of a course: star icon at (88, 140)
-            OAM::Render(false, &OAM::TIMES, 104, 140, -1, -1, 0); // the 'x' sign at (104, 140)
-            RenderNumber(r4v, 112, 132, 1, 1); // star count at (112, 132)
+            OAM::Render(false, &OAM::MM_SMALL_STAR, 88, 140, -1, -1, 0);
+            OAM::Render(false, &OAM::TIMES, 104, 140, -1, -1, 0);
+            RenderNumber(r4v, 112, 132, 1, 1);
             unsigned char r4v2 = SaveData::GetCoinRecord(sPauseDisplayedCourse);
-            OAM::Render(false, &OAM::COIN, 136, 132, -1, -1, 0); // coin icon at (136, 132)
-            OAM::Render(false, &OAM::TIMES, 152, 140, -1, -1, 0); // the 'x' sign at (152, 140)
-            RenderNumber(r4v2, 160, 132, 1, 1); // coin record at (160, 132)
+            OAM::Render(false, &OAM::COIN, 136, 132, -1, -1, 0);
+            OAM::Render(false, &OAM::TIMES, 152, 140, -1, -1, 0);
+            RenderNumber(r4v2, 160, 132, 1, 1);
         }
         if (sPauseState == PAUSE_STATE_NO_MENU) {
-            OAM::RenderSub(&OAM::PAUSE, STAGE_SCREEN_CENTER_X, 96); // the PAUSE label, screen centre
+            OAM::RenderSub(&OAM::PAUSE, STAGE_SCREEN_CENTER_X, 96);
         }
     }
 
@@ -1654,21 +1388,21 @@ void dScStage_c::PS_Render() {
         if (sSelectedMenuButton == CONTROLS_ROW_OK_BACK) {
             if (sBackButtonSelected == 0) {
                 if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                    OAM::Render(true, &OAM::TINY_STAR, 70, ((sSelectedMenuButton * 5) + 6) * 8, -1, // cursor star: x 70 in Spanish; y = (button * 5 + 6) tile rows of 8 px
+                    OAM::Render(true, &OAM::TINY_STAR, 70, ((sSelectedMenuButton * 5) + 6) * 8, -1,
                                 -1, 0);
                 } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                    OAM::Render(true, &OAM::TINY_STAR, 78, ((sSelectedMenuButton * 5) + 6) * 8, -1, // x 78 in German
+                    OAM::Render(true, &OAM::TINY_STAR, 78, ((sSelectedMenuButton * 5) + 6) * 8, -1,
                                 -1, 0);
                 } else {
-                    OAM::Render(true, &OAM::TINY_STAR, 86, ((sSelectedMenuButton * 5) + 6) * 8, -1, // x 86 in the other languages
+                    OAM::Render(true, &OAM::TINY_STAR, 86, ((sSelectedMenuButton * 5) + 6) * 8, -1,
                                 -1, 0);
                 }
             } else {
-                OAM::Render(true, &OAM::TINY_STAR, 206, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, // x 206: the Back button
+                OAM::Render(true, &OAM::TINY_STAR, 206, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1,
                             0);
             }
         } else {
-            OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0); // x 38: a mode row
+            OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0);
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             OAM::Render(0, gControllerModeTextsEs[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
@@ -1702,45 +1436,32 @@ void dScStage_c::PS_Render() {
     if (sSelectedMenuButton == OPTIONS_ROW_OK_BACK) {
         if (sBackButtonSelected == 0) {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                OAM::Render(true, &OAM::TINY_STAR, 70, 168, -1, -1, 0); // cursor star next to OK, x 70 in Spanish, y 168
+                OAM::Render(true, &OAM::TINY_STAR, 70, 168, -1, -1, 0);
             } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                OAM::Render(true, &OAM::TINY_STAR, 78, 168, -1, -1, 0); // x 78 in German
+                OAM::Render(true, &OAM::TINY_STAR, 78, 168, -1, -1, 0);
             } else {
-                OAM::Render(true, &OAM::TINY_STAR, 86, 168, -1, -1, 0); // x 86 in the other languages
+                OAM::Render(true, &OAM::TINY_STAR, 86, 168, -1, -1, 0);
             }
         } else {
-            OAM::Render(true, &OAM::TINY_STAR, 206, 168, -1, -1, 0); // x 206: the Back button
+            OAM::Render(true, &OAM::TINY_STAR, 206, 168, -1, -1, 0);
         }
     } else {
-        OAM::Render(true, &OAM::TINY_STAR, 14, ((sSelectedMenuButton * 6) + 7) * 8, -1, -1, 0); // options rows: y = (button * 6 + 7) tile rows of 8 px, x 14
+        OAM::Render(true, &OAM::TINY_STAR, 14, ((sSelectedMenuButton * 6) + 7) * 8, -1, -1, 0);
     }
 
     if (sPressedPauseArrow == OPTIONS_ARROW_LEFT) {
-        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 98, 56, -1, -1, 0); // left sound arrow, nudged 2 px while pressed
+        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 98, 56, -1, -1, 0);
     } else {
-        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 100, 56, -1, -1, 0); // left sound arrow at rest
+        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 100, 56, -1, -1, 0);
     }
 
     if (sPressedPauseArrow == OPTIONS_ARROW_RIGHT) {
-        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 246, 56, -1, -1, 0); // right sound arrow, nudged 2 px while pressed
+        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 246, 56, -1, -1, 0);
         return;
     }
-    OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0); // right sound arrow at rest
+    OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0);
 }
-/* Lever (notes 6au): TWO coupled changes that only work together.
- *   1. the array object is declared `extern volatile int sOkBackButtonTileWidths[];`
- *   2. there is NO named pointer local -- the array is indexed INLINE in the loop bound.
- * A named pointer local puts the base in mwcc's address-constant class, which is colored
- * after every normal web and lands it in r7; that alone was the whole 9-word miss, and it
- * dominates even if the pointer is itself volatile. A plain inline access rematerializes
- * the base in normal birth order but into a scratch register and caches the bound, which
- * drops the tail reload and comes out three words SHORT. The volatile forces the bound to
- * be re-read every iteration (the ROM reloads at +0xc0 and +0x114), which keeps the base
- * live across the inner loop so it must take a callee-saved register -- but via the
- * normal-birth path, not the address-constant class. Result ptr r5 / 0x1000 r6 / idx r7,
- * exactly the ROM. Do NOT reintroduce a named pointer and do NOT drop the volatile;
- * either one alone regresses. Link-verified: VERIFIED, 0 diffs, 0 blind.
- */
+
 void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
     int sl;
     int i;
@@ -1751,7 +1472,7 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
     int j;
 
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-        base = NUM_OK_BACK_BUTTONS; /* the second set of tile offsets */
+        base = NUM_OK_BACK_BUTTONS;
     else
         base = 0;
 
@@ -1782,7 +1503,6 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
         }
     }
 }
-/* Highlights the selected button of the two-button save menu (all plain when b). */
 void dScStage_c::PS_UpdateSaveMenu(bool b) {
     u16 v;
     int i;
@@ -1809,7 +1529,6 @@ void dScStage_c::PS_UpdateSaveMenu(bool b) {
         }
     }
 }
-/* Repaints the options menu: the flashing sound box, then the selected rows. */
 void dScStage_c::PS_UpdateOptionsMenu() {
     int i;
     int j;
@@ -1852,7 +1571,6 @@ void dScStage_c::PS_UpdateOptionsMenu() {
         }
     }
 }
-/* Highlights the selected one of the sNumMenuButtons menu buttons (all plain when b). */
 void dScStage_c::UpdateMenuButtons(bool b) {
     int i;
     for (i = 0; i < sNumMenuButtons; i++) {
@@ -1866,8 +1584,7 @@ void dScStage_c::UpdateMenuButtons(bool b) {
             } else {
                 v = MENU_PLTT_NORMAL;
             }
-            /* Kept (#821 r82): without this no-op narrowing, or with v
-               retyped u16, UpdateMenuButtons is 0x140 of 0x148. */
+
             v = (u16)v;
         } else {
             v = MENU_PLTT_NORMAL;
@@ -1887,8 +1604,7 @@ void dScStage_c::UpdateMenuButtons(bool b) {
         }
     }
 }
-/* Static, like the rest of the PS_ group: restarts the timer, unpauses or
- * stops the music and clears the blend registers, all through globals. */
+
 void dScStage_c::PS_Cleanup() {
     if (sPausedDuringTimer) {
         gRaceTimer.StartTimer();
@@ -1906,18 +1622,11 @@ void dScStage_c::PS_Cleanup() {
     sStopMusicDuringFade = 0;
     gGamePaused = GAME_PAUSE_NONE;
 }
-// Pen-down edge on a held touch.
 static inline int IsTouchPressed(u8 held, u8 slot) {
     return held != 0 && gTouchInfo[slot].edge != 0;
 }
-/* Pause-screen update. */
-/* Kept, measured (#821, 2026-11-16): without opt_common_subs off the body is
- * 0x30a8 against 0x30ac, 33 hunks and 2907 of 3115 words aligned. */
-/* Kept (#821 r79): the back-button test as IsTouchPressed(a0, slot) or as a0 != 0 && edge != 0
-   brings PS_Update to its 0x30ac but 916 words off, against 765 for the nested ifs without the
-   pragma. */
+
 #pragma opt_common_subs off
-/* Per frame of the pause screen: the arrow, sound-box and highlight timers, then its states. */
 void dScStage_c::PS_Update() {
     u8 found;
     u8 changed;
@@ -2045,7 +1754,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 gGamePaused = GAME_PAUSE_CLOSING;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176) // unused: both paths return; x 40..215
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                     return;
                 return;
             }
@@ -2093,7 +1802,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sNextPauseState = PAUSE_STATE_QUIT_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_QUIT);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176) // unused: both paths return; x 40..215
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
                     return;
                 return;
             }
@@ -2122,13 +1831,11 @@ void dScStage_c::PS_Update() {
                     changed = 1;
                     if (sPauseDisplayedCourse == PAUSE_PAGE_UNDERFLOW)
                         sPauseDisplayedCourse = PAUSE_PAGE_TOTAL;
-                    /* Kept (#821 r84): sPauseArrowPressTimer stored directly -> 8 bytes shorter.
-                       Kept (#821 r93): the ROM keeps a dead `cmp #0x38` on vx here; the same
-                       test as a ?: or if/else around two identical stores folds it (8 short). */
+
                     {
                         u8 *p0 = &sPauseArrowPressTimer;
                         u8 *p1 = &sPauseArrowPressTimer;
-                        u8 *p = ((vx & 0xff) < PAUSE_ARROW_ZONE_WIDTH) ? p0 : p1; // vx as a byte, as the ROM compares it
+                        u8 *p = ((vx & 0xff) < PAUSE_ARROW_ZONE_WIDTH) ? p0 : p1;
                         sPressedPauseArrow = PAUSE_ARROW_PREV_PAGE;
                         *p = (gFrameStep * PAUSE_ARROW_PRESS_FRAMES);
                     }
@@ -2653,12 +2360,12 @@ void dScStage_c::PS_Update() {
             tx = gTouchInfo[slot].x;
             relx = (tx - OPTIONS_OK_X);
         }
-        if ((u8)(tx - 0x5a) < 0x14) { // sound left arrow column: x 90..109
+        if ((u8)(tx - 0x5a) < 0x14) {
             ty = gTouchInfo[slot].y;
-            if ((u8)(ty - 46) < 20) { // left arrow row: y 46..65
-                if ((u8)(tx - 0x5c) >= 0x10) // inner box: x 92..107
+            if ((u8)(ty - 46) < 20) {
+                if ((u8)(tx - 0x5c) >= 0x10)
                     return;
-                if ((u8)(ty - 0x30) >= 0x10) // inner box: y 48..63
+                if ((u8)(ty - 0x30) >= 0x10)
                     return;
                 if (sLastSmallButton == OPTIONS_LAST_SOUND_LEFT) {
                     int t = 0;
@@ -2681,7 +2388,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::PS_UpdateOptionsMenu();
                 SetSoundMode(sSelectedSoundMode);
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 92) < 16) // unused: both paths return; same x range as the inner box
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 92) < 16)
                     return;
                 return;
             }
@@ -2690,12 +2397,12 @@ void dScStage_c::PS_Update() {
             u8 ty2;
             int t6;
             int tmpv;
-            if (((u8)(tx - 234) < 20 && (u8)((ty2 = gTouchInfo[slot].y) - 46) < 20) || // right arrow: x 234..253, y 46..65
-                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36) || // sound box: x 110..233, y 38..73
-                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36)) { // left label: x 6..65, y 38..73
-                if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10) && // pressable right arrow: x 236..251, y 48..63
-                    !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32) && // pressable box: x 112..231, y 40..71
-                    ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20)) // pressable left label: x 8..63, y 40..71
+            if (((u8)(tx - 234) < 20 && (u8)((ty2 = gTouchInfo[slot].y) - 46) < 20) ||
+                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36) ||
+                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36)) {
+                if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10) &&
+                    !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32) &&
+                    ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20))
                     return;
                 if (sLastSmallButton == OPTIONS_LAST_SOUND_RIGHT) {
                     int t = 0;
@@ -2721,26 +2428,26 @@ void dScStage_c::PS_Update() {
                 {
                     u8 s3 = gActivePlayerSlot;
                     u8 x3 = gTouchInfo[s3].x;
-                    if ((u8)(x3 - 0xec) < 0x10) { // x 236..251
-                        if ((u8)(gTouchInfo[s3].y - 40) < 16) // y 40..55
+                    if ((u8)(x3 - 0xec) < 0x10) {
+                        if ((u8)(gTouchInfo[s3].y - 40) < 16)
                             return;
                     }
-                    if ((u8)(x3 - 0x70) < 0x78) { // x 112..231
-                        if ((u8)(gTouchInfo[s3].y - 32) < 32) // y 32..63
+                    if ((u8)(x3 - 0x70) < 0x78) {
+                        if ((u8)(gTouchInfo[s3].y - 32) < 32)
                             return;
                     }
-                    if ((u8)(x3 - 8) < 0x38) // x 8..63
+                    if ((u8)(x3 - 8) < 0x38)
                         return;
                     return;
                 }
             }
-            if ((u8)tmpv < 0x3c) { // backlight-on box, tx - 110 < 60: x 110..169
+            if ((u8)tmpv < 0x3c) {
                 u8 ty2b = gTouchInfo[slot].y;
-                if ((u8)(ty2b - 0x56) < 0x24) { // y 86..121
-                    tmpv = tx - 0x70; // button x 112..167
+                if ((u8)(ty2b - 0x56) < 0x24) {
+                    tmpv = tx - 0x70;
                     if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
                         return;
-                    tmpv = ty2b - 0x58; // button y 88..119
+                    tmpv = ty2b - 0x58;
                     if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
                     if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_ON) {
@@ -2763,18 +2470,18 @@ void dScStage_c::PS_Update() {
                     sSelectedBacklightButton = 0;
                     sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
                     dScStage_c::PS_UpdateOptionsMenu();
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 112) < 56) // unused: x 112..167
+                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 112) < 56)
                         return;
                     return;
                 }
             }
-            if ((u8)(tx - 0xae) < 0x3c) { // backlight-off box: x 174..233
+            if ((u8)(tx - 0xae) < 0x3c) {
                 u8 ty3 = gTouchInfo[slot].y;
-                if ((u8)(ty3 - 0x56) < 0x24) { // y 86..121
-                    tmpv = tx - 0xb0; // button x 176..231
+                if ((u8)(ty3 - 0x56) < 0x24) {
+                    tmpv = tx - 0xb0;
                     if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
                         return;
-                    tmpv = ty3 - 0x58; // button y 88..119
+                    tmpv = ty3 - 0x58;
                     if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
                     if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_OFF) {
@@ -2797,18 +2504,18 @@ void dScStage_c::PS_Update() {
                     sSelectedBacklightButton = 1;
                     sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
                     dScStage_c::PS_UpdateOptionsMenu();
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 176) < 56) // unused: x 176..231
+                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 176) < 56)
                         return;
                     return;
                 }
             }
-            if ((u8)t6 < 0x4c) { // backlight label box, tx - 6 < 76: x 6..81
+            if ((u8)t6 < 0x4c) {
                 u8 ty4 = gTouchInfo[slot].y;
-                if ((u8)(ty4 - 0x56) < 0x24) { // y 86..121
-                    tmpv = tx - 8; // button x 8..79
+                if ((u8)(ty4 - 0x56) < 0x24) {
+                    tmpv = tx - 8;
                     if ((u8)tmpv >= OPTIONS_BACKLIGHT_FLIP_WIDTH)
                         return;
-                    tmpv = ty4 - 0x58; // button y 88..119
+                    tmpv = ty4 - 0x58;
                     if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
                     if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_FLIP) {
@@ -3105,18 +2812,10 @@ void dScStage_c::PS_Update() {
 }
 #pragma opt_common_subs on
 
-/* Can the current player pause? Forwards to daPly_c::CanPause on the active
- * entry of the live player list (gPlayers, indexed by gLocalPlayerId).
- * dScStage_c polls it before opening the pause menu. */
-
 int CanLocalPlayerPause(void) {
     return gPlayers[gLocalPlayerId]->CanPause();
 }
 
-/* Open the pause screen: clear the pause-menu state, pick the first page from
- * the level-clear/VS/castle situation, pause the music and darken both
- * screens. Static, like the rest of the pause-screen family -- dScStage_c::
- * Behavior calls it with nothing in r0. */
 void dScStage_c::PS_Init() {
     int isVsMode;
     u8 specialPauseState;
@@ -3175,8 +2874,6 @@ void dScStage_c::PS_Init() {
     G2S_SetBlendBrightness(subBlendTargets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 
-/* Whether the actor is on the minimap shown now. Always false during the
- * castle fall cutscene. */
 int IsActorOnCurrentMinimap(int actor) {
     if (!IsCastleFallCutsceneRunning()) {
         unsigned char saved = *&gCurrentMinimapID;
@@ -3187,8 +2884,6 @@ int IsActorOnCurrentMinimap(int actor) {
     return 0;
 }
 
-/* Whether a button of the local player's controller mode is pressed, outside every
- * menu and screen. */
 extern "C" int IsButtonInputValid(void) {
     int mode;
     int val;
@@ -3229,27 +2924,16 @@ extern "C" int IsButtonInputValid(void) {
     return 0;
 }
 
-/* Vtable slot 2. Every dispatcher calls it as `ldr r1,[r0]; ldr r1,[r1,#8];
-   blx r1` with r0 = the callback object. The matrix at +0x4 stays zero until
-   UpdateMinimap; the static initializer does not seed it. */
 int dScStage_c::graphCallback_c::GraphCallback2() {
     G2S_SetBG3Affine(&matrix, originX, originY, targetX, targetY);
     return 1;
 }
 
-/* Vtable slot 1 of dScStage_c::graphCallback_c: render every particle. */
 int dScStage_c::graphCallback_c::GraphCallback1() {
     Particle::RenderAll();
     return 1;
 }
 
-/* Copy a 16-byte descriptor into the callback object's matrix (+0x4) and store
-   the four affine params after it. The object is one 0x24-byte object; the
-   symbols.txt row sStageGraphCallbackMatrix at the matrix stays only because dsd needs a
-   symbol at every relocs.txt target, and the copy's pool word points there.
-   The MinimapDesc cast stays because the ROM's copy is
-   a single ldm/stm block move and a struct copy of four named fields
-   scalarizes. */
 void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d) {
     *(MinimapDesc *)(&sStageGraphCallback.matrix) = *desc;
     sStageGraphCallback.originX = a;
@@ -3258,30 +2942,22 @@ void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d) {
     sStageGraphCallback.targetY = d;
 }
 
-/* The fader wipe array. dScStage_c::InitResources fills sWipes with
-   __cxa_vec_new(7, 0x60, 8, &dFdWipe_cC1, &dFdWipe_cD1): seven objects of 0x60,
-   which is sizeof(dFdWipe_c). dScStage_c::CleanupResources tears the array
-   down and zeroes it. */
 void StartEntranceFaderWipe(int index) {
     dFdWipe_c *f = &sWipes[index];
     dScene_c::SetFaders(f);
     f->SetToEnd();
 }
 
-/* Start the exit wipe for the current character (per-character wipe table). */
 void StartExitCharacterWipe(void) {
     StartExitFaderWipe(sCharacterExitWipes[gSaveBlock.file.mCharacter]);
 }
 
-/* Starts exit wipe index (sWipes) as the scene fader. */
 extern "C" void StartExitFaderWipe(int index) {
     dFdWipe_c *f = &sWipes[index];
     dScene_c::SetFaders(f);
     f->SetToStart();
 }
 
-/* Once the scene fader has stopped, forgets the active wipe and clears the
- * blending. */
 extern "C" void ReleaseTransitionFaderIfIdle(void) {
     dFdBrightness_c *o = gSceneFader;
     if (o->IsBetweenStartAndEnd() == 0) {
@@ -3290,9 +2966,6 @@ extern "C" void ReleaseTransitionFaderIfIdle(void) {
     }
 }
 
-/* The circle wipe (sWipes[WIPE_CIRCLE]) seen through its fader vtable: slots
-   3/4 (SetBackwardTime/SetForwardTime) are called here with two arguments,
-   slots 8/9 are SetToEnd/SetToStart. Slots 0..2 and 5..7 are not called. */
 struct WipeFader {
     virtual void w0();
     virtual void w1();
@@ -3305,7 +2978,6 @@ struct WipeFader {
     virtual void SetToEnd();
     virtual void SetToStart();
 };
-/* Opens the circle wipe over 30 frames, unless a scene fade is running. */
 extern "C" void OpenCircleWipe(void) {
     if (gSceneFader->IsBetweenStartAndEnd() != 0)
         return;
@@ -3316,7 +2988,6 @@ extern "C" void OpenCircleWipe(void) {
     o2->SetBackwardTime(CIRCLE_WIPE_FRAMES, 0);
 }
 
-/* Closes the circle wipe over 30 frames, unless a scene fade is running. */
 void CloseCircleWipe(void) {
     if (gSceneFader->IsBetweenStartAndEnd() != 0)
         return;
@@ -3327,7 +2998,6 @@ void CloseCircleWipe(void) {
     o2->SetForwardTime(CIRCLE_WIPE_FRAMES, 0);
 }
 
-/* Leaves the cannon view: drops the circle wipe if it is the active one. */
 extern "C" void EndCannonViewWipe(void) {
     if (gTransitionFader == sWipes + WIPE_CIRCLE) {
         gTransitionFader = 0;
@@ -3336,15 +3006,12 @@ extern "C" void EndCannonViewWipe(void) {
     gInCannonView = 0;
 }
 
-/* The circle wipe, past the first six wipes, seen as raw words: +0x4 and
-   +0x8 are written by StartCannonViewWipe. */
 typedef struct WipeEntry {
     u32 pad0;
     u32 currInterp;
     u32 speed;
 } WipeEntry;
 
-/* Enters the cannon view through the circle wipe. */
 void StartCannonViewWipe(void) {
     WipeEntry *entry;
     dScene_c::SetAndStopColorFader();
@@ -3356,13 +3023,10 @@ void StartCannonViewWipe(void) {
     gInCannonView = 1;
 }
 
-/* Sends the player into Big Boo's Haunt, star 0. */
 void EnterBigBoosHaunt(void) {
     LoadLevel(SUBLEVEL_TERESA_HOUSE, 0, 0, LEVEL_RETURN_NONE, 0);
 }
 
-/* Kill the player: if lives remain, leave the level as a death, otherwise
-   trigger a game-over scene fade. Then the Bowser wipe and the death sound. */
 extern "C" void KillPlayer(void) {
     if (gNumLives != 0)
         SetNextLevel(LEVEL_RETURN_DEATH);
@@ -3372,8 +3036,6 @@ extern "C" void KillPlayer(void) {
     Sound_PlayBank2_2D(NCS_SE_SYS_KUPPA_LAUGH);
 }
 
-/* The player hit a death plane: either restart (SetNextLevel) or trigger a
-   scene fade, then always exit with StartExitFaderWipe. */
 void HitDeathPlane(int returnState) {
     if (gNumLives != 0 || returnState == LEVEL_RETURN_NONE)
         SetNextLevel(returnState);
@@ -3382,15 +3044,11 @@ void HitDeathPlane(int returnState) {
     StartExitFaderWipe(WIPE_CIRCLE);
 }
 
-/* Exit the current level alive (SetNextLevel picks where to), then the
-   character's exit wipe. */
 void ExitLevel(void) {
     SetNextLevel(LEVEL_RETURN_EXIT);
     StartExitCharacterWipe();
 }
 
-/* Leaves the level the way back: the return sublevel and entrance (sLevelReturnTable,
- * or the castle grounds), else the castle grounds entrance 13. */
 void SetNextLevel(int returnState) {
     int v = gCurrentSublevel;
     unsigned int i;
@@ -3427,8 +3085,6 @@ void SetNextLevel(int returnState) {
     sReturnState = returnState;
 }
 
-/* Picks star 1 for the next sublevel unless it is a course with star select, the
- * VS mode, or the star is already 1. */
 void SetNextStar(void) {
     int level = SublevelToLevel(gNextSublevel);
     if (gNextStarId == 1)
@@ -3444,8 +3100,6 @@ void SetNextStar(void) {
     gNextStarId = 1;
 }
 
-/* The actor death table: one 16-word row of bits per level part, indexed by
-   an actor's deathTableID. */
 extern "C" void DeathTable_ClearBit(s32 id) {
     if (id < 0)
         return;
@@ -3456,7 +3110,6 @@ extern "C" void DeathTable_ClearBit(s32 id) {
     table[word] = table[word] & bitMask;
 }
 
-/* Marks actor id as dead in the current level part's death table. */
 void DeathTable_SetBit(s32 id) {
     if (id < 0)
         return;
@@ -3468,7 +3121,6 @@ void DeathTable_SetBit(s32 id) {
     table[word] = val | bitMask;
 }
 
-/* Whether actor id is marked dead in the current level part's death table. */
 u32 DeathTable_GetBit(s32 id) {
     if (id < 0)
         return 0;
@@ -3480,28 +3132,20 @@ u32 DeathTable_GetBit(s32 id) {
     return table[word] & bitMask;
 }
 
-/* The event-flag bitfield accessors: Clear/Set/Get over the one-word event
-   table sEventFlags. */
 namespace Event {
-
-/* Clears event flag bit. */
 s32 ClearBit(u32 bit) {
     return sEventFlags &= ~(1 << bit);
 }
 
-/* Sets event flag bit. */
 void SetBit(u32 bit) {
     sEventFlags |= 1 << bit;
 }
 
-/* Reads event flag bit. */
 s32 GetBit(u32 bit) {
     return sEventFlags & (1 << bit);
 }
-
 }
 
-/* Draws the VS "new star appeared" banner while its timer runs, blinking. */
 void dScStage_c::RenderVsModeNewStar() {
     u16 timer = sVsNewStarTimer;
     if (timer == 0)
@@ -3529,8 +3173,6 @@ void dScStage_c::RenderVsModeNewStar() {
     sVsNewStarSoundPlayed = 0;
 }
 
-/* Shows the VS "new star" banner for 180 frames (three seconds), unless the
- * start countdown is still running. */
 extern "C" void ShowVsNewStarBanner(void) {
     if (gVsCountdownNumber != 0)
         return;
@@ -3538,7 +3180,6 @@ extern "C" void ShowVsNewStarBanner(void) {
     sVsNewStarSoundPlayed = 0;
 }
 
-/* Draws the VS "get the star" countdown once every player has entered the level. */
 void dScStage_c::RenderVsModeCountdown() {
     int count = 0;
     int i;
@@ -3581,7 +3222,6 @@ void dScStage_c::RenderVsModeCountdown() {
         OAM::Render(0, &OAM::VS_GO, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-/* The stars all players have collected in this VS round. */
 extern "C" s32 NumVsStarsObtained(void) {
     int i = 1;
     signed char sum = gNumStageStars[0];
@@ -3597,13 +3237,9 @@ extern "C" s32 NumVsStarsObtained(void) {
     return sum;
 }
 
-/* Gives player idx delta VS stars. */
 void GiveVsStars(int idx, int delta) {
     gNumStageStars[idx] += delta;
 }
-
-/* dScStage_c::IsPauseDisabled(). Static: reads only globals, and no
- * caller sets up an object. */
 
 int dScStage_c::IsPauseDisabled() {
     daPly_c *p = gPlayers[0];
@@ -3612,7 +3248,6 @@ int dScStage_c::IsPauseDisabled() {
     return 0;
 }
 
-/* The level's eight spike-bomb slots (daKirai_c's mSlotIndex). */
 void ClearSpikeBomb(int idx) {
     if (idx < 0)
         return;
@@ -3620,7 +3255,6 @@ void ClearSpikeBomb(int idx) {
         gSpikeBombs[idx] = 0;
 }
 
-/* Records a spike bomb in the first free slot of eight; -1 when all are taken. */
 extern "C" int AddSpikeBomb(dActor_c *p) {
     int i;
     for (i = 0; i < 8; i++) {
@@ -3632,33 +3266,27 @@ extern "C" int AddSpikeBomb(dActor_c *p) {
     return -1;
 }
 
-/* Records the actor and type of star marker i. */
 void SetStarMarker(int i, dActor_c *actor, int markerType) {
     STAR_MARKERS[i] = actor;
     gStarMarkerTypes[i] = markerType;
 }
 
-/* Opens the cannon of the current sublevel. */
 extern "C" void OpenCannonInCurLevel(void) {
     OpenCannonInLevel(gCurrentSublevel);
 }
 
-/* Whether the cannon of the current sublevel is open. */
 extern "C" int IsCannonOpenInCurLevel(void) {
     return IsCannonOpenInLevel(gCurrentSublevel);
 }
 
-/* Saves star starID of the current sublevel as collected. */
 void CollectStarInCurLevel(s32 starID) {
     CollectStarInLevel(gCurrentSublevel, starID);
 }
 
-/* Whether star starID of the current sublevel is collected. */
 s32 IsStarCollectedInCurLevel(s32 starID) {
     return IsStarCollectedInLevel(gCurrentSublevel, starID);
 }
 
-/* The red coins all players have collected. */
 signed char NumRedCoins(void) {
     int i = 1;
     signed char sum = gNumRedCoins[0];
@@ -3674,7 +3302,6 @@ signed char NumRedCoins(void) {
     return sum;
 }
 
-/* Gives player i amt red coins, kept between 0 and 99. */
 int GiveRedCoins(int i, int amt) {
     signed char *p = &gNumRedCoins[i];
     gNumRedCoins[i] = (gNumRedCoins[i] + amt);
@@ -3692,7 +3319,6 @@ int GiveRedCoins(int i, int amt) {
     return v;
 }
 
-/* The coins all players have collected. */
 short NumCoins(void) {
     int i = 1;
     int n = gNumPlayers;
@@ -3707,7 +3333,6 @@ short NumCoins(void) {
     return sum;
 }
 
-/* Gives player idx amount coins, kept between 0 and 255. */
 void GiveCoins(int idx, int amount) {
     short *p = gNumCoins;
     short cur = p[idx];
@@ -3722,7 +3347,6 @@ void GiveCoins(int idx, int amount) {
     SpawnHundredCoinStar((char *)gPlayers[idx]);
 }
 
-/* Returns the clamped health, which daPly_c::GiveHealth hands straight back. */
 extern "C" int GiveHealth(int idx, int amt) {
     int v;
     gPlayerHealth[idx] += amt;
@@ -3739,8 +3363,6 @@ extern "C" int GiveHealth(int idx, int amt) {
     return v;
 }
 
-/* Stores the level's lowest and highest collision heights, widened by 100
- * units on each side. */
 extern "C" void SetLevelHeightBounds(int minY, int maxY) {
     gLevelMinY = minY;
     gLevelMaxY = maxY;
@@ -3748,22 +3370,17 @@ extern "C" void SetLevelHeightBounds(int minY, int maxY) {
     gLevelMaxY += 100 * FX32_ONE;
 }
 
-/* The save file keeps the active player's controller mode at
-   gSaveBlock+0x42 (FileSaveData::controllerMode, include/SaveBlock.h). */
 void InitControllerMode(int idx, u8 val) {
     gControllerInputs[idx].mode = val;
     if (idx == gActivePlayerSlot)
         gSaveBlock.file.controllerMode = val;
 }
 
-/* Sets the local player's controller mode, in the input state and the save file. */
 void SetControllerMode(unsigned char mode) {
     gControllerInputs[gActivePlayerSlot].mode = mode;
     gSaveBlock.file.controllerMode = mode;
 }
 
-/* Takes the first free one of the nine minimap cap icons for an actor and a
- * character. Returns its slot, or -1 when all nine are taken. */
 int ClaimMapCapIconSlot(int owner, unsigned char character) {
     int i;
     for (i = 0; i < NUM_MAP_CAP_ICONS; i++) {
@@ -3776,47 +3393,31 @@ int ClaimMapCapIconSlot(int owner, unsigned char character) {
     return -1;
 }
 
-/* Member, not static: LoadSkybox reaches it with r0 still holding `this` and
- * no argument set up. The body reads the level record through the global at
- * rather than through a field, so the bytes cannot show the
- * `this` -- the call site is the evidence. */
 int dScStage_c::GetSkyboxID() {
     unsigned int *p = (unsigned int *)sLevelInfo;
     return (p[LEVEL_INFO_SKYBOX_WORD] >> LEVEL_INFO_SKYBOX_SHIFT) & LEVEL_INFO_SKYBOX_MASK;
 }
 
-/* The level's minimap scale. */
 int GetLevelMinimapScale(void) {
     return sLevelInfo->minimapScale;
 }
 
-/* The level's minimap palette file. */
 int GetMinimapPaletteFile(void) {
     return sLevelInfo->minimapPaletteFile;
 }
 
-/* The level's minimap tile file. */
 int GetMinimapTilesFile(void) {
     return sLevelInfo->minimapTilesFile;
 }
 
-/* sStageAreas points at mAreas (InitResources stores it). In each
-   0xc-byte area record, HideArea/ShowArea toggle mShowing, and
-   mBlockList heads a sorted list of these minimap-change
-   records, threshold at +0, next at +0xc (the link CleanupResources walks
-   when it frees them). GetMinimapID walks next from the head and answers
-   minimapId for the first record whose height an actor is above. */
 struct MinimapChangeNode {
-    int height; /* 0x00 */
-    /* 0xf from the loader becomes -1. */
-    s8 minimapId; /* 0x04 */
+    int height;
+    s8 minimapId;
     char pad5[3];
-    /* Only LoadMinimapChangeObject reads it, to find the new list head. */
-    struct MinimapChangeNode *prev; /* 0x08 */
-    struct MinimapChangeNode *next; /* 0x0c */
+    struct MinimapChangeNode *prev;
+    struct MinimapChangeNode *next;
 };
 
-/* Adds a minimap change at height val to area idx's list, kept highest first. */
 void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
     struct MinimapChangeNode *nn = (MinimapChangeNode *)::operator new(sizeof(MinimapChangeNode));
     StageArea *e = &sStageAreas[idx];
@@ -3850,22 +3451,18 @@ void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
     }
 }
 
-/* Hides area idx. */
 void HideArea(int idx) {
     sStageAreas[idx].mShowing = 0;
 }
 
-/* Shows area idx. */
 void ShowArea(int idx) {
     sStageAreas[idx].mShowing = 1;
 }
 
-/* Whether area idx is shown. */
 unsigned char IsAreaShowing(int idx) {
     return sStageAreas[idx].mShowing;
 }
 
-/* Hides the current area and shows areaID. */
 extern "C" void ChangeArea(int areaID) {
     if (gCurrentAreaId >= 0)
         HideArea(gCurrentAreaId);
@@ -3873,7 +3470,6 @@ extern "C" void ChangeArea(int areaID) {
     ShowArea(areaID);
 }
 
-/* Gives delta lives, kept between 0 and 100. */
 extern "C" void GiveLives(int delta) {
     int v = gNumLives + delta;
     if (v < 0)
@@ -3883,12 +3479,6 @@ extern "C" void GiveLives(int delta) {
     gNumLives = v;
 }
 
-/* The four register parameters are spelled wide because LoadLevelNoReturn
-   (int, u32, u32, u32 in decl_common.h) forwards its own four with no
-   narrowing; the stack-passed returnEntranceId is read back with ldrsb, so it is
-   a signed byte. When it is 0 or more, the current sublevel and that entrance
-   become the way back (gReturnSublevel, gReturnEntranceId): an exit passes its
-   third parameter byte here, 0xff (-1) for none. */
 void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnEntranceId) {
     int cur;
     int chk;
@@ -3933,14 +3523,12 @@ void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnE
     }
 }
 
-/* LoadLevel with no way back: clears the return and checkpoint sublevels. */
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode) {
     LoadLevel(levelID, entranceID, starID, loadMode, -1);
     gReturnSublevel = -1;
     gCheckpointSublevel = -1;
 }
 
-/* Initialise the player globals: lives, health, controller mode. */
 extern "C" void SetPlayerGlobals(void) {
     gNumLives = START_NUM_LIVES;
     s32 i = 0;
@@ -3950,19 +3538,11 @@ extern "C" void SetPlayerGlobals(void) {
         InitControllerMode(i, mode);
         i++;
     } while (i < NUM_PLAYERS_MAX);
-    /* A signed byte here: decl_common.h types it unsigned for its other readers.
-       Measured (#821 r68): declared signed char, dScStarSel_c's two stores
-       lose the `and #0xff` they share with gPlayerCharacters[0]. */
-    /* Kept (#821 r76): no block-copy or type lever (r72-r75) applies to this scalar pin; the r68
-       measurement above stands.
-       Kept (#821 r80): getter tried -> a store with no read to route; `= -1` and `= 0xff` emit
-       mov r3,#0xff, not mvn r3,#0. */
+
     *(s8 *)&gStarSelectPickedCharacter = -1;
     gCarriedYoshiEggParams = 0;
 }
 
-/* Leave the minigame menu, either back to the rec room or fading to the main
-   menu. */
 extern "C" void ExitMinigameMenu(void) {
     if (sReturnToRecRoom) {
         LoadLevelNoReturn(SUBLEVEL_PLAYROOM, PLAYROOM_REC_ROOM_ENTRANCE, 1, LEVEL_RETURN_NONE);
@@ -3973,16 +3553,12 @@ extern "C" void ExitMinigameMenu(void) {
     }
 }
 
-/* Start the minigame menu scene; the argument says whether to return to the
-   rec room afterwards. */
 void StartMinigameMenu(u8 returnToRecRoom) {
     sReturnToRecRoom = returnToRecRoom;
     dScene_c::SetAndStopColorFader();
     dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_WHITE);
 }
 
-/* Set up VS mode: mark the game mode, initialise the player globals, start
-   the scene fade, then reset the save data to its defaults. */
 void PrepareVsMode(void) {
     gGameMode = GAME_MODE_VS;
     SetPlayerGlobals();
@@ -3990,14 +3566,10 @@ void PrepareVsMode(void) {
     SaveData::SetDefaultValues(&gSaveBlock.file);
 }
 
-/* After a game over: start again at the castle grounds. */
 extern "C" void ContinueAfterGameOver(void) {
     StartFile(SUBLEVEL_MAIN_CASTLE, 0);
 }
 
-/* Start a single-player file: clear the game mode, load the level, set the
-   player globals, copy the current character to gPlayerCharacters, one player,
-   clear the star/level flags, then start the scene fade. */
 extern "C" void StartFile(s8 levelID, u8 entranceID) {
     gGameMode = GAME_MODE_ADVENTURE;
     LoadLevelNoReturn(levelID, entranceID, 1, LEVEL_RETURN_NONE);
@@ -4009,17 +3581,14 @@ extern "C" void StartFile(s8 levelID, u8 entranceID) {
     dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
 }
 
-/* Whether the level starts with the far camera (bit 0 of its camera flags). */
 int StartWithFarCamera(void) {
     return (sLevelInfo->cameraFlags & 1) != 0;
 }
 
-/* The star camera setting idx: one nibble of gStarCameraSettings. */
 unsigned char GetStarCameraSetting(int idx) {
     return (gStarCameraSettings >> (idx * STAR_CAMERA_SETTING_BITS)) & STAR_CAMERA_SETTING_MASK;
 }
 
-/* The minimap scale of minimap idx, 0xa00 when it has none. */
 int GetMinimapScale(int idx) {
     if (idx >= 0) {
         if (idx < sNumMinimapScaleObjs)
@@ -4028,19 +3597,11 @@ int GetMinimapScale(int idx) {
     return FX32_CONST(0.625);
 }
 
-/* The six table setters below each store a pointer and its count. Each is
-   called by one LevelObjects loader with that object type's table:
-   LoadMinimapScaleObjects, LoadMinimapTileObjects, LoadFogObjects,
-   LoadTeleportDestObjects, LoadViewObjects and LoadEntranceObjects.
-   InitResources zeroes every count but the entrances' before the level's
-   objects load. */
 void SetMinimapScaleObjs(short *table, int count) {
     sMinimapScaleObjs = table;
     sNumMinimapScaleObjs = count;
 }
 
-/* The minimap for an actor: its area's height bands, read at the actor's
-   height, or the level's own map when the area has none. */
 int GetMinimapID(dActor_c *actor, int arg) {
     int idx = actor->mAreaId;
     StageArea *areas;
@@ -4069,60 +3630,46 @@ int GetMinimapID(dActor_c *actor, int arg) {
     return sLevelInfo->entries[idx].minimapId;
 }
 
-/* Records the level's minimap tile objects. */
 void SetMinimapTileObjs(u16 *table, int count) {
     gMinimapTileObjs = table;
     gNumMinimapTileObjs = count;
 }
 
-/* Records the level's fog objects. */
 void SetFogObjs(char *table, int count) {
     sFogObjs = table;
     sNumFogObjs = count;
 }
 
-/* The level's teleport destinations, eight bytes apart. */
 struct ObjTeleport {
     int a;
     int b;
 };
-/* Teleport destination i of the level. */
 struct ObjTeleport *GetTeleportDestObj(int i) {
     return (ObjTeleport *)sTeleportDestObjs + i;
 }
 
-/* Records the level's teleport destinations. */
 void SetTeleportDestObjs(void *table, int count) {
     sTeleportDestObjs = table;
     sNumTeleportDestObjs = count;
 }
 
-/* The level's camera view records, 0xe bytes apart. */
 struct ViewObj {
     unsigned char d[0xe];
 };
-/* View object idx of the level. */
 struct ViewObj *GetViewObj(int idx) {
     return &((ViewObj *)sViewObjs)[idx];
 }
 
-/* Records the level's view objects. */
 void SetViewObjs(void *table, int count) {
     sViewObjs = table;
     gNumViewObjs = count;
 }
 
-/* Records the level's entrance table. */
 void LVL_Overlay::StandardEntry::SetEntranceObjs(int count) {
     sEntranceObjs = this;
     sNumEntranceObjs = count;
 }
 
-/* Ask the level record which skybox to use and, if there is one, allocate a
- * dExtSimpleModel_c, construct it and load the file for that ID. mSkyboxModel is typed in
- * include/dScStage_c.h because of this store and the virtual destroy in
- * CleanupResources.
- */
 void dScStage_c::LoadSkybox() {
     u32 skyboxID = GetSkyboxID();
     if (!skyboxID)
@@ -4145,16 +3692,11 @@ struct Component {
     char pad28[0x8];
 };
 
-/* Local view of the real ModelComponents (include/dExtModel_c.h): `sub` is that
-   type's `modelFile` (offset 0x0); `components` is its `materials` (offset
-   0x4, 0x30-byte records). */
 struct LocalModelComponents {
-    void *sub;             // offset 0x0 -> *(sub+8) is Inner*
-    Component *components; // offset 0x4
+    void *sub;
+    Component *components;
 };
 
-/* Before the translucent pass: marks the materials of the shown areas by whether
- * they are opaque. */
 void dScStage_c::RenderModelTransparent() {
     ModelComponents *components = &mModel.data;
     BMD_Bone *bone = components->modelFile->bones;
@@ -4177,7 +3719,6 @@ void dScStage_c::RenderModelTransparent() {
     mModel.Render(&sStageModelScale);
 }
 
-/* Draws the shown areas of the level model. */
 void dScStage_c::RenderModel() {
     ModelComponents *components = &mModel.data;
     BMD_Bone *bone = components->modelFile->bones;
@@ -4222,42 +3763,37 @@ void dScStage_c::RenderModel() {
     mModel.Render(&sStageModelScale);
 }
 
-/* Copy each material's texture/palette parameters from the level model's
-   material of the same texture and palette names; returns 0 if any material
-   found no partner. The level model's pair is the one LoadModel leaves in
-   sLevelModelData. */
 struct Tex {
     char *name;
     char pad[0x10];
-}; /* stride 0x14 */
+};
 struct Pal {
     char *name;
     char pad[0xc];
-}; /* stride 0x10 */
+};
 
 struct TexPalEntry {
-    u32 texIdx;      /* 0x00 */
-    u32 palIdx;      /* 0x04 */
-    char pad1[0x14]; /* 0x08 */
-    u32 f1c;         /* 0x1c */
-    u32 f20;         /* 0x20 */
-    char pad2[0xc];  /* 0x24 */
-}; /* 0x30 */
+    u32 texIdx;
+    u32 palIdx;
+    char pad1[0x14];
+    u32 f1c;
+    u32 f20;
+    char pad2[0xc];
+};
 
 struct TexPalModel {
     char pad0[0x18];
-    struct Tex *texArr; /* 0x18 */
-    char pad1[4];       /* 0x1c */
-    struct Pal *palArr; /* 0x20 */
-    u32 count;          /* 0x24 */
+    struct Tex *texArr;
+    char pad1[4];
+    struct Pal *palArr;
+    u32 count;
 };
 
 struct Arg {
-    struct TexPalModel *model;   /* 0x00 */
-    struct TexPalEntry *entries; /* 0x04 */
+    struct TexPalModel *model;
+    struct TexPalEntry *entries;
 };
 
-/* Points a model's textures and palettes at the level model's copies of the same name. */
 extern "C" int CopyTexPalFromLevelModel(void *p) {
     struct Arg *arg = (struct Arg *)p;
     struct Arg *level = (struct Arg *)sLevelModelData;
@@ -4294,7 +3830,6 @@ extern "C" int CopyTexPalFromLevelModel(void *p) {
     return ret;
 }
 
-/* Loads the texture animation of each area that has one. */
 void dScStage_c::LoadTextureTransformers() {
     struct LevelTexAnim *entry = sLevelInfo->entries;
     StageArea *area = mAreas;
@@ -4311,7 +3846,6 @@ void dScStage_c::LoadTextureTransformers() {
     }
 }
 
-/* Loads the level model and sets up its materials. */
 void dScStage_c::LoadModel() {
     mModel.LoadAndSetFile(sLevelInfo->modelFile, 1, -1);
     BMD_File *modelFile;
@@ -4336,8 +3870,6 @@ void dScStage_c::LoadModel() {
     sLevelModelData = (int)components;
 }
 
-/* Sets the fog: the Castle 2F endless-stairs fog when active, else the level's fog,
- * its underwater variant when the camera is underwater. */
 void dScStage_c::RenderFog() {
     Fog *fog = 0;
     if (gCurrentSublevel == SUBLEVEL_CASTLE_2F)
@@ -4353,9 +3885,6 @@ void dScStage_c::RenderFog() {
     G3X_SetFogTable(fog);
 }
 
-/* dScStage_c::LoadFog. Lays down two default ramps -- a shallow one in mFog[0] and
-   a steeper one in mFog[1] -- then lets the level's own fog records, if it has
-   any, overwrite them through Fog::Init. */
 void dScStage_c::LoadFog() {
     unsigned char normalDensity = 0;
     unsigned char underwaterDensity = FOG_DEFAULT_UNDERWATER_DENSITY;
@@ -4392,7 +3921,6 @@ void dScStage_c::LoadFog() {
     }
 }
 
-/* Static: five globals, no object. */
 int dScStage_c::CanPause() {
     if (!IsVsMode())
         return 1;
@@ -4403,22 +3931,14 @@ int dScStage_c::CanPause() {
     return 1;
 }
 
-/* dScStage_c::OnPendingDestroy()
- * fBase_c vtable slot 12 (0x30), called when the dScStage_c scene is marked for
- * destruction, before CleanupResources(). dScStage_c overrides it with an empty body
- * -- no teardown work needed at this point.
- * `this` is dScStage_c* (dScStage_c derives from dScene_c <- dBase_c <- fBase_c).
- */
-
 void dScStage_c::OnPendingDestroy() {
 }
 
 void StageRenderHookStub(void);
 extern "C" void Session_DrawLinkIcon(void);
 void CapIconMgr_Update(void);
-/* Draws the stage: area texture animations, particles, fog, skybox and level model. */
 int dScStage_c::Render() {
-    if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) { // the flags are bytes
+    if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) {
         StageArea *area = mAreas;
         int areaIndex;
         for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++, area++) {
@@ -4470,9 +3990,7 @@ int dScStage_c::Render() {
                 wingBits |= (u8)((hasWings & 1) << playerIndex);
             }
         }
-        /* The link's desync check (LinkSettings.h). Both indices are
-           the same byte on the cartridge, so the wing bits overwrite the
-           position XOR before it is ever sent. */
+
         SetLinkByte(LINK_BYTE_SYNC_POSITION, positionXor);
         SetLinkByte(LINK_BYTE_SYNC_WINGS, wingBits);
     }
@@ -4484,7 +4002,7 @@ int dScStage_c::Render() {
             coinCounterY += LC_NEW_RECORD_SHIFT_Y;
         OAM::Render(0, &OAM::COIN, LC_COIN_ICON_X, coinCounterY, -1, -1, 0);
         OAM::Render(0, &OAM::TIMES, LC_COIN_TIMES_X, coinCounterY + LC_COIN_TIMES_DY, -1, -1, 0);
-        RenderNumber(sLevelClearCoinCount, LC_COIN_NUMBER_X, coinCounterY, 1, 8); // x 128; 1, 8 as the other RenderNumber calls
+        RenderNumber(sLevelClearCoinCount, LC_COIN_NUMBER_X, coinCounterY, 1, 8);
     }
     LC_Render();
     return 1;
@@ -4499,7 +4017,6 @@ void TurnScreensBackOn();
 void Session_Leave();
 }
 
-/* State 6 is written by the wireless teardown path. */
 static inline int HasConnectionError() {
     return gSessionState == SESSION_CONNECTION_ERROR;
 }
@@ -4508,7 +4025,6 @@ static inline u32 MaskOff(u32 x, u32 m) {
     return x & ~m;
 }
 
-/* Per frame of the stage: input, pause and menus, scripts, messages and level changes. */
 int dScStage_c::Behavior() {
     gActorUpdateMask = gNextActorUpdateMask;
     CheckCameraInput();
@@ -4657,8 +4173,6 @@ int dScStage_c::Behavior() {
     return 1;
 }
 
-/* Clears every player's input during cutscenes, before the intro is done, or while a
- * Kuppa script runs; otherwise reads the touch screen. */
 void dScStage_c::CheckInput() {
     if (!IsVsMode()) {
         if (IsCastleFallCutsceneRunning() || !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
@@ -4812,9 +4326,6 @@ void dScStage_c::CheckInput() {
     } while (playerIndex < gNumPlayers);
 }
 
-/* Fills the density ramp from a near/far pair, then writes the fog registers.
-   The ramp is walked with a running `p`, not `mDensity[i]`: MEASURED,
-   the indexed spelling changes the function's size. */
 void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     int dist;
     int step;
@@ -4843,7 +4354,6 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     }
 }
 
-/* Holds every player's touch-screen input for 5 frames. */
 void SetTouchScreenDelay(void) {
     ControllerInput *p = gControllerInputs;
     int i;
@@ -4853,7 +4363,6 @@ void SetTouchScreenDelay(void) {
     }
 }
 
-/* Clears every player's input but keeps the controller mode. */
 void ResetInput(void) {
     ControllerInput *p = gControllerInputs;
     int i;
@@ -4870,21 +4379,15 @@ void ResetInput(void) {
     }
 }
 
-/* dScStage_c::CleanupResources() (arm9, size 0x264)
- * Releases the level file handles, tears down fader/mesh-collider/message
- * state and unloads the level overlays/archive. Returns 1.
- */
 extern "C" {
 void UnloadArchive(int);
 }
 
-/* Destroy through vtable slot 1 (D0). */
 static inline void DestroyVirt(void **o) {
     if (o)
         ((void (*)(void *))((void **)o[0])[1])(o);
 }
 
-/* Releases what the stage loaded: common models, voices, scripts, skybox and level. */
 int dScStage_c::CleanupResources() {
     u32 fileIndex;
 
@@ -4963,30 +4466,6 @@ int dScStage_c::CleanupResources() {
     return 1;
 }
 
-// MATCHING. dScStage_c::InitResources (arm9, size 0xa84), mwccarm 2004/b56.
-//
-// This function sat at a declared floor of 3-4 words for two campaigns. The residue was
-// never an allocator preference: GetSoundGroupID takes TWO arguments and this file
-// declared it with one. The callee reads r1 before it ever writes it --
-// `cmp r1,#1`, `cmp r1,#4`, `cmp r1,#2` -- so the second argument is real, and
-// GetSoundGroupID (later in this file) is defined as `(int group, int sub)`. A `bl` is
-// byte-identical whether or not an argument is passed, so no byte gate, linkcheck or
-// fdiff run could see the error.
-//
-// Passing gCurrentStarId (already loaded and compared at +0x514/+0x520) keeps that value
-// live in r1 all the way to the call at +0x570. That blocks r1 for the `bank` web, so
-// bank is coloured r2 (`mov r2,#0x36` at +0x524, `ldrb r2,[r1,r2]` at +0x580) and the
-// join copy `mov r1,r2` at +0x584 becomes necessary -- all three residual words at once.
-//
-// The levers are coupled: the old draft's widening cast on the LoadGroupAndSetBank
-// argument existed only to buy back the size the missing copy cost. With the copy
-// restored it overshoots, so the plain spelling is the matching one.
-//   (2-arg, plain) = MATCH   (2-arg, widened) = 1   (1-arg, plain) = 0xa80   (1-arg, widened) = 3
-//
-// The two pairs of stores below (f284/f294 and gLevelClearStep/gLevelClearScreenActive) are in ROM statement order.
-// Swapping either pair is byte-identical -- the literal-pool words are relocations and
-// therefore wildcards to the byte gate -- but sends each address to the wrong pool slot.
-// match.py --strict-relocs is what distinguishes them; keep this order.
 void ResetInput(void);
 extern "C" int SublevelToLevel(int i);
 extern "C" void Initialise3dGraphics(int arg);
@@ -4999,7 +4478,6 @@ int IsLevelTinyHugeIslandOutside(int level);
 extern "C" int Link_GetMode(void);
 extern "C" u32 Link_GetFrameCounter(void);
 extern "C" {
-
 void Enable3dEngines(void);
 void UnloadArchive(int i);
 void LoadTextNarcs(void);
@@ -5009,9 +4487,7 @@ void RandomState_Seed(int *p, int v);
 }
 void CapIconMgr_ResetLists(void);
 
-/* Loads the stage: players, overlays, level data, models, sound and the 2D screens. */
 int dScStage_c::InitResources() {
-
     if (mWaitingForLoad == 0) {
         if (IsVsMode()) {
             Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
@@ -5027,8 +4503,7 @@ int dScStage_c::InitResources() {
 
         int nextLevel = SublevelToLevel(gNextSublevel);
         int previousLevel = SublevelToLevel(gCurrentSublevel);
-        /* Bit n stands for sublevel SUBLEVEL_KOOPA1_BOSS + n. */
-        u32 sublevelBit = ((u8)gNextSublevel + (u8)-SUBLEVEL_KOOPA1_BOSS) & 0xFF; // a byte: sublevels before the first boss wrap to large bit numbers
+        u32 sublevelBit = ((u8)gNextSublevel + (u8)-SUBLEVEL_KOOPA1_BOSS) & 0xFF;
         int isBossFight = 0;
         if (sublevelBit <= SUBLEVEL_EX_WARIO - SUBLEVEL_KOOPA1_BOSS) {
             if ((1 << sublevelBit) & BOSS_FIGHT_SUBLEVEL_BITS)
@@ -5053,8 +4528,7 @@ int dScStage_c::InitResources() {
                 int idx = 0;
                 s8 *p1 = gNumRedCoins;
                 s8 *vsStars = gNumStageStars;
-                /* Sampled once, before the loop: IsVsMode() here, or IsGameMode(GAME_MODE_VS)
-                   tested inside the loop, is 12 bytes short or 12 long. */
+
                 int vsModeCounters = IsGameMode(GAME_MODE_VS);
                 u8 loadMode = sReturnState;
                 do {
@@ -5301,7 +4775,6 @@ int dScStage_c::InitResources() {
     return 1;
 }
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum ZN10dScStage_c14LoadGraphics2DEbi_AssetId {
     ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN = 0x022f,
     ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN = 0x0230,
@@ -5327,7 +4800,6 @@ void SetSubBg1Offset(int a, int b);
 void SetSubBg2Offset(int a, int b);
 }
 
-/* Sets up the 2D layers: font, bottom screen backgrounds and the menu graphics. */
 void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     char *screenMap;
     char *subBg2Screen;
@@ -5494,18 +4966,14 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap);
 }
 
-/* Slot 1 keeps the fader/sound reset and skips Scene's graphics setup.
- * The boolean result and this pointer pass through the ROM's tail call. */
 bool dScStage_c::BeforeInitResources() {
     return ResetFadersAndSound();
 }
 
-/* Whether sublevel is one of Tiny-Huge Island's two outside sides. */
 int IsLevelTinyHugeIslandOutside(int sublevel) {
     return sublevel == SUBLEVEL_TIBI_DEKA_D || sublevel == SUBLEVEL_TIBI_DEKA_T;
 }
 
-/* Whether sublevel is inside the castle: ground floor, basement, upper floors or the rec room. */
 int IsLevelInsideCastle(int sublevel) {
     if (sublevel == SUBLEVEL_CASTLE_1F || sublevel == SUBLEVEL_CASTLE_B1 ||
         sublevel == SUBLEVEL_CASTLE_2F || sublevel == SUBLEVEL_PLAYROOM)
@@ -5513,24 +4981,19 @@ int IsLevelInsideCastle(int sublevel) {
     return 0;
 }
 
-/* The sound group of sublevel group; Bob-omb Battlefield has its own for stars 1, 2, 4. */
 int GetSoundGroupID(int group, int sub) {
     unsigned char v = sStageSoundGroups[group * STAGE_SOUND_ENTRIES_PER_LEVEL];
     if (group != SUBLEVEL_BOMBHEI_MAP)
         return v;
-    if (sub == 1 || sub == 4) // stars 1 and 4 share a sound group
+    if (sub == 1 || sub == 4)
         return STAGE_SOUND_GROUP_BOB_STARS_1_4;
-    if (sub == 2) // star 2 has its own
+    if (sub == 2)
         return STAGE_SOUND_GROUP_BOB_STAR_2;
     return v;
 }
 
-/* Unloads the per-level overlay (if any) then the object overlays. A free
- * C++ function: the ROM symbol is the compiler's mangling of
- * UnloadLevelOverlays(int). */
 extern "C" void UnloadOverlay(int ovID);
 
-/* Unloads the level overlay and the object overlays of levelID. */
 void UnloadLevelOverlays(int levelID) {
     if (sLoadedLevelOverlay != -1) {
         UnloadOverlay(sLoadedLevelOverlay);
@@ -5539,15 +5002,11 @@ void UnloadLevelOverlays(int levelID) {
     LoadOrUnloadObjectOverlays(UnloadOverlay, levelID);
 }
 
-/* The entry scene's early load: bring a level's overlays in before the
-   stage starts, and leave sLevelOverlaysPreloaded set so the stage's own
-   LoadLevelOverlays call only checks the overlay and clears it. Coined name. */
 void PreloadLevelOverlays(int levelID) {
     LoadLevelOverlays(levelID);
     sLevelOverlaysPreloaded = 1;
 }
 
-/* Loads the level overlay and the object overlays of level (or checks the preloaded one). */
 void LoadLevelOverlays(int level) {
     if (sLevelOverlaysPreloaded) {
         if (sLoadedLevelOverlay != sLevelOverlayIds[level])
@@ -5563,8 +5022,6 @@ void LoadLevelOverlays(int level) {
     LoadOrUnloadObjectOverlays(LoadOverlay, level);
 }
 
-/* Loads or unloads, through fn, the actor-bank overlays sublevel idx uses and the
- * Bowser fight and common overlays. */
 void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
     unsigned int i;
     if (IsVsMode())
@@ -5587,21 +5044,11 @@ void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
     fn((int)&OVERLAY_102_ID);
 }
 
-/* The STAGE registry factory. Every instruction falls out of the one `new`:
- * fBase_c::operator new(sizeof(dScStage_c)), fBase_c's C2, the inlined
- * dBase_c and dScene_c vptr stores and pauseFlags ORs, this class's vptr,
- * then the out-of-line constructors of mParticle, mModel and
- * mMeshCollider in member order. The null check is `new`'s own.
- * Reconstructed source-style name (later EAD lineage supplies classInit);
- * historical alias Stage_Spawn. */
 dScStage_c *dScStage_c_classInit() {
     return new dScStage_c();
 }
 
 extern "C" {
-/* The decimal divisors RenderNumber uses, the stage OAM/camera tables and the
-   twelve-overlay pointer record, the six VS star spawn orders, and the stage
-   sound records GetSoundGroupID and LoadAndSetMusic_Layer1 read. */
 extern const u8 sDecimalDivisors[4] = {
     0x64,
     0x0a,
@@ -5630,7 +5077,6 @@ extern const u8 sCharacterExitWipes[308] = {
     0x9c, 0x01, 0x9d, 0x01, 0x9e, 0x01, 0x9f, 0x01, 0xa0, 0x01, 0xa1, 0x01, 0xa2, 0x01, 0xa3, 0x01,
     0xa4, 0x01, 0xb3, 0x01,
 };
-/* The twelve overlay model files every stage loads and releases. */
 extern ModelFile gCoinYellowPoly4ModelFile;
 extern ModelFile gCoinYellowPoly32ModelFile;
 extern ModelFile gCoinRedPoly4ModelFile;
@@ -5644,18 +5090,18 @@ extern ModelFile gPowerStarModelFile;
 extern ModelFile gTransparentStarModelFile;
 extern ModelFile gNumberModelFile;
 extern SharedFilePtr *const sStageCommonModelFiles[12] = {
-    &gCoinYellowPoly4ModelFile,  // data/normal_obj/coin/coin_poly4.bmd
-    &gCoinYellowPoly32ModelFile, // data/normal_obj/coin/coin_poly32.bmd
-    &gCoinRedPoly4ModelFile,     // data/normal_obj/coin/coin_red_poly4.bmd
-    &gCoinRedPoly32ModelFile,    // data/normal_obj/coin/coin_red_poly32.bmd
-    &gMarioCapModelFile,        // data/normal_obj/obj_mario_cap/mario_cap.bmd
-    &gLuigiCapModelFile,        // data/normal_obj/obj_mario_cap/luigi_cap.bmd
-    &gWarioCapModelFile,        // data/normal_obj/obj_mario_cap/wario_cap.bmd
-    &gYoshiEggModelFile,        // data/player/yoshi_egg.bmd
-    &gYoshiCubeEggModelFile,        // data/player/yoshi_cube_egg.bmd
-    &gPowerStarModelFile,        // data/normal_obj/star/obj_star.bmd
-    &gTransparentStarModelFile,  // data/normal_obj/star/obj_star_kara.bmd
-    &gNumberModelFile,        // data/normal_obj/number/number.bmd
+    &gCoinYellowPoly4ModelFile,
+    &gCoinYellowPoly32ModelFile,
+    &gCoinRedPoly4ModelFile,
+    &gCoinRedPoly32ModelFile,
+    &gMarioCapModelFile,
+    &gLuigiCapModelFile,
+    &gWarioCapModelFile,
+    &gYoshiEggModelFile,
+    &gYoshiCubeEggModelFile,
+    &gPowerStarModelFile,
+    &gTransparentStarModelFile,
+    &gNumberModelFile,
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},

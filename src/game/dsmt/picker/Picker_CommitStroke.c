@@ -3,9 +3,6 @@
 
 extern void StrokePath_Clear(void *strokePath);
 
-/* Commits the stroke being drawn as the next group (Picker_CommitStrokeAt) and
- * clears the path. Returns 0 when there is nothing to commit or no free
- * group, 2 when this commit used the last group, else 1. */
 int Picker_CommitStroke(Ov007Picker *self) {
     int status = 1;
     Ov007StrokePath *strokePath = self->path;

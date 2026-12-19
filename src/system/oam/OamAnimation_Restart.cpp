@@ -1,10 +1,3 @@
-//cpp
-/* Restart an OamAnimation at frame 0 (OamAnimation_SetFrame).
- * sOamRestartInit exists so this file emits its empty initializer (bx lr, no
- * relocations), between the RNG initializer and d_s_stage_methods.cpp. The
- * object is deadstripped: the initializer never references it, and a .bss
- * byte after Timer.cpp would shift every later symbol.
- */
 #include "OamAnimation.h"
 
 extern "C" int OamAnimation_SetFrame(OamAnimation *anim, int idx);

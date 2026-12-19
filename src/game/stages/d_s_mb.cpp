@@ -1,24 +1,3 @@
-//cpp
-/* dScMB_c -- the multi-boot download scene, arm9.
- *
- * Twelve class functions plus the factory
- * dScMB_c_classInit, which abuts InitResources and stores this class's
- * vtable. The next symbol, dBgCh::IsOwnedBy, opens the collision-query
- * run and is not part of the scene.
- *
- * _ZTS7dScMB_c. _ZTI7dScMB_c, base word _ZTI8dScene_c.
- * Nested _ZTIN7dScMB_c15graphCallback_cE,
- * _ZTSN7dScMB_c15graphCallback_cE. _ZTV7dScMB_c.
- * The out-of-line destructor is the key function. Under
- * `#pragma defer_codegen off` it emits D1, D0,
- * then a base-object D2 the cartridge does not carry. That pragma also
- * makes emission ROM-ascending, so this file is written in ROM order.
- */
-
-// leftovers: graphCallback_c::Init initialises the global graph callback,
-// retaining the raw store to its unmodelled byte at +0x0f; its untyped
-// parameter is measured (see the note on it below).
-// LoadMultiBootResources stays free (no receiver).
 #include "dScMB_c.h"
 #include "ProfileId.h"
 #include "nitro/hw/registers.h"
@@ -37,31 +16,28 @@
 #include "sound_data.h"
 #include "ArchiveIds.h"
 
-/* dScMB_c::mStep, the multiboot download; Behavior gives up after
-   MB_TIMEOUT_FRAMES short of MB_STEP_DONE. */
 #define MB_SCREEN_CENTER_X       128
-#define MB_WAVE_CENTER_Y         128 /* the wave of letters is centred on the screen */
-#define MB_WAVE_SHIFT            10 /* FX_SinIdx (20.12) >> 10: +-4 px */
+#define MB_WAVE_CENTER_Y         128
+#define MB_WAVE_SHIFT            10
 #define MB_BACKDROP_WHITE        0xffff
-#define MB_TILE_BYTES            0x20 /* a 4bpp tile */
+#define MB_TILE_BYTES            0x20
 #define MB_OBJ_FIRST_TILE        0x94
-#define MB_PLTT_BYTES            0x20 /* one 16-colour palette */
-#define MB_PLTT5_OFFSET          0xa0 /* palette 5 of the OBJ palettes */
-#define MB_STEP_WAIT_LOAD_SIGNAL 0 /* then the language's OBJ graphics */
+#define MB_PLTT_BYTES            0x20
+#define MB_PLTT5_OFFSET          0xa0
+#define MB_STEP_WAIT_LOAD_SIGNAL 0
 #define MB_STEP_WAIT_JOB         1
 #define MB_STEP_UNUSED_2         2
 #define MB_STEP_UNUSED_3         3
-#define MB_STEP_START_LOAD       4 /* LoadMultiBootResources in a job */
+#define MB_STEP_START_LOAD       4
 #define MB_STEP_WAIT_LOAD        5
 #define MB_STEP_WAIT_FILES       6
-#define MB_STEP_WAIT_HANDSHAKE   7 /* then the fade to the VS entry */
+#define MB_STEP_WAIT_HANDSHAKE   7
 #define MB_STEP_DONE             8
 
-#define MB_STILL_FRAMES 120 /* the text rests between two spins */
+#define MB_STILL_FRAMES 120
 #define MB_TIMEOUT_FRAMES        5400
 
 extern "C" {
-/* The multiboot scene's OBJ graphics: palettes 0 and 5 and the LZ16 tiles. */
 u8 sMultibootObjPalette[32] = {
     0x7f, 0x1a, 0x00, 0x00, 0x9c, 0x7f, 0xb5, 0x7e, 0x31, 0x7e, 0xac, 0x7d, 0x28, 0x7d, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -100,7 +76,6 @@ void DecompressLZ16(void *src, void *dst);
 void Session_ArmHandshake(void);
 
 void RunSceneOverlayHooks(int t);
-/* Linker-defined overlay IDs: the address is the overlay number. */
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
@@ -108,37 +83,20 @@ extern struct OamAttr *gLanguageObjSprites[];
 
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
-/* The scene's graph callback: the scene registers its own object here and
-   clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (BeginFrame), GraphCallback1 before the frame wait
-   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
-   of every scene's nested graphCallback_c (include/dGraph_c.h). */
+
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
 }
 void *CreateHeapInSoundMemory(void);
 
-/* Whether the loader job Behavior waits on has finished: InitResources seeds
-   it from AsyncJob_Start's return value (1 when the job ran synchronously) and
-   Behavior's step 1 polls AsyncJob_IsDone into it. It is this TU's .bss, sorted
-   between LoadMultiBootResources's static and sMBGraphCallback. d_s_boot keeps
-   the same flag for its own job as sBootJobDone. */
 int sMBJobDone;
 
-/* The scene's graph callback. A global, not a member: InitResources points
-   it at the scene and hands it to the graph hook. Its constructor is inline,
-   so mwcc emits __sinit_d_s_mb.cpp to run it (was the handwritten
-   __sinit_02074fb8). */
 dScMB_c::graphCallback_c sMBGraphCallback;
 
 #pragma defer_codegen off
 
 dScMB_c::~dScMB_c() {}
 
-/* The untyped parameter pair is measured, not sloppy: spelling `c` as
-   dScMB_c::graphCallback_c * (or `owner` as dScMB_c *, with `this` at the one
-   call site) moves this function's bytes. The casts stay. */
 void dScMB_c::graphCallback_c::Init(void *owner) {
     dScMB_c::graphCallback_c *callback = (dScMB_c::graphCallback_c *)this;
     callback->mOwner = owner;
@@ -149,8 +107,6 @@ void dScMB_c::graphCallback_c::Init(void *owner) {
     callback->mUnusedFlag = 0;
 }
 
-/* Each frame: the fader, then the waiting text on both screens, spinning, then still
- * for 120 frames. */
 int dScMB_c::graphCallback_c::GraphCallback3() {
     if (mOwner != 0) {
         ((dScMB_c *)mOwner)->UpdateFader();
@@ -203,37 +159,30 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
     return 1;
 }
 
-/* Nothing on this graph stage. */
 int dScMB_c::graphCallback_c::GraphCallback2() {
     return 0;
 }
 
-/* Nothing on this graph stage. */
 int dScMB_c::graphCallback_c::GraphCallback0() {
     return 0;
 }
 
-// Its sole caller ignores the result; AdvanceFade itself returns void.
 void dScMB_c::UpdateFader() {
     if (fader.IsAtStart())
         return;
     fader.AdvanceFade();
 }
 
-/* Unregisters the graph callback and stops the color fader. */
 s32 dScMB_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
     return 1;
 }
 
-/* Everything is drawn by the graph callback. */
 s32 dScMB_c::Render() {
     return 1;
 }
 
-/* Steps of the multiboot download: show the waiting text, load the resources in a
- * job, wait for the session, then fade to the VS entry scene; gives up after 5400 frames. */
 s32 dScMB_c::Behavior() {
     switch (mStep) {
     case MB_STEP_WAIT_LOAD_SIGNAL:
@@ -255,22 +204,17 @@ s32 dScMB_c::Behavior() {
             break;
     }
         mStep++;
-        /* fallthrough */
     case MB_STEP_UNUSED_2:
         mStep++;
-        /* fallthrough */
     case MB_STEP_UNUSED_3:
         mStep++;
-        /* fallthrough */
     case MB_STEP_START_LOAD:
         AsyncJob_Start(LoadMultiBootResources, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
         mStep++;
-        /* fallthrough */
     case MB_STEP_WAIT_LOAD:
         if (AsyncJob_IsDone() == 0)
             break;
         mStep++;
-        /* fallthrough */
     case MB_STEP_WAIT_FILES:
         if (Link_HasFileReadFailed() != 0)
             break;
@@ -279,7 +223,6 @@ s32 dScMB_c::Behavior() {
         Link_DropLoadRequest();
         Session_ArmHandshake();
         mStep++;
-        /* fallthrough */
     case MB_STEP_WAIT_HANDSHAKE:
         if (Session_IsHandshakeDone() == 0)
             break;
@@ -299,16 +242,14 @@ s32 dScMB_c::Behavior() {
     return 1;
 }
 
-/* The download job: the archives, the text, the VS overlays and their heaps. */
 void LoadMultiBootResources(int unused) {
     LoadArchive(ARCHIVE_AR0);
     mHeap::Heap_t *heap = (mHeap::Heap_t *)CreateOverlayGapHeap();
-    /* The default heap to restore after each load. */
     static mHeap::Heap_t *sPrevHeap = heap->SetDefault();
     LoadTextNarcs();
     LoadArchive(ARCHIVE_EN1);
     sPrevHeap->SetDefault();
-    RunSceneOverlayHooks(6); // scene overlay hook group 6
+    RunSceneOverlayHooks(6);
     LoadOverlay((int)&OVERLAY_100_ID);
     LoadOverlay((int)&OVERLAY_102_ID);
     sPrevHeap = ((mHeap::Heap_t *)CreateHeapInSoundMemory())->SetDefault();
@@ -316,14 +257,13 @@ void LoadMultiBootResources(int unused) {
     sPrevHeap->SetDefault();
 }
 
-/* Sets up both screens for the waiting text: backgrounds, palettes and OBJ tiles. */
 s32 dScMB_c::InitResources() {
     volatile u16 fillMain;
     volatile u16 fillSub;
 
     GX_DispOff();
     GXS_DispOff();
-    Session_Start(2); // session mode 2 has no SESSION_ name in Link.h
+    Session_Start(2);
 
     GX_SetPower(GX_POWER_ALL);
     MultiplayerScreens_SetUpDisplay();
@@ -340,7 +280,6 @@ s32 dScMB_c::InitResources() {
     fillSub = MB_BACKDROP_WHITE;
     MI_CpuFill16((char *)HW_DB_BG_PLTT, fillSub, sizeof(u16));
 
-    /* From OBJ tile 0x94 onwards; a 4bpp tile is 0x20 bytes. */
     DecompressLZ16(&sMultibootObjTilesLz, (u8 *)G2_GetOBJCharPtr() + MB_OBJ_FIRST_TILE * MB_TILE_BYTES);
     GX_LoadOBJPltt(&sMultibootObjPalette, 0, MB_PLTT_BYTES);
     GX_LoadOBJPltt(&sMultibootObjPalette5, MB_PLTT5_OFFSET, MB_PLTT_BYTES);
@@ -372,7 +311,6 @@ s32 dScMB_c::InitResources() {
     return 1;
 }
 
-/* The MULTIBOOT profile's factory. */
 void *dScMB_c_classInit(void) {
     return new dScMB_c;
 }

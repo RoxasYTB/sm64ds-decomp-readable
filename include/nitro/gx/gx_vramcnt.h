@@ -1,24 +1,6 @@
 #ifndef NITRO_GX_GX_VRAMCNT_H
 #define NITRO_GX_GX_VRAMCNT_H
 
-/* NitroSDK's VRAM bank control (gx_vramcnt.h), defined in
- * src/engine/gx/GX_VramCnt.cpp (pret pokediamond
- * arm9/lib/NitroSDK/src/GX_vramcnt.c). Only the functions this game links
- * are declared.
- *
- * The SetBankFor* banks are int, the SDK's GXVRam* enum parameters. Every
- * definition compiles to the same bytes with int as with u16, and the callers
- * that pass a saved bank word (the EndLoad* functions, the d3d minigame
- * base's restores) do so with no narrowing in the ROM; a u16 parameter
- * inserted an lsl/lsr pair at each of them. Reset gives a user's banks back
- * to the LCDC, Disable switches them off altogether; both return the banks
- * the user held. Parameters stay unnamed: a name in a shared header takes an
- * @NNN in every includer. */
-
-/* The SDK's bank bits (GXVRam) and the bank sets each user can be given
- * (GXVRamBG, GXVRamOBJ, ...), as macros: the setters below take int. A
- * set's name gives its size in KiB, then the slots it fills for the palette
- * users, then its banks. */
 #define GX_VRAM_NONE 0x0000
 #define GX_VRAM_A    0x0001
 #define GX_VRAM_B    0x0002
@@ -162,13 +144,11 @@ unsigned short GX_DisableBankForSubOBJ(void);
 unsigned short GX_DisableBankForSubBGExtPltt(void);
 unsigned short GX_DisableBankForSubOBJExtPltt(void);
 
-/* The banks a user currently holds. */
 int GX_GetBankForTex(void);
 int GX_GetBankForTexPltt(void);
 int GX_GetBankForSubBG(void);
 int GX_GetBankForSubOBJ(void);
 
-/* The bytes of VRAM a user currently holds (the SDK returns u32). */
 int GX_GetSizeOfTex(void);
 int GX_GetSizeOfTexPltt(void);
 

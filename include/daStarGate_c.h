@@ -6,8 +6,6 @@
 
 struct daPly_c;
 
-/* Six-byte configuration selected by param1. The member spellings are
-   lineage-supported; its stride and every access are ROM-proven. */
 struct daStarGateInfo {
     s8 numStars;
     s8 saveFlag;
@@ -15,19 +13,7 @@ struct daStarGateInfo {
     s16 notMarioMsgID;
 };
 
-/* daStarGate_c_classInit allocates 0x118 bytes, constructs dActor_c, and constructs a
- * dExtCommonModel_c at 0xd4. D1 destroys that model before chaining to dActor_c.
- * Render writes the model matrix at 0xe0..0x10f, while Behavior reads the
- * state pointer at 0x110; together those uses close the derived layout.
- *
- * SM64DS RTTI names the implementation daStarGate_c. The reconstructed
- * factory daStarGate_c_classInit (historical alias
- * StarDoor_Spawn) constructs it for the STAR_GATE
- * registry profile.
- */
 struct daStarGate_c : dActor_c {
-    /* The exact nested type spelling is lineage-supported rather than ROM
-       text. Its layout is ROM-proven: two 8-byte CodeWarrior PTMFs. */
     struct State {
         typedef bool (daStarGate_c::*StateFunc)(daPly_c *player);
 
@@ -35,9 +21,9 @@ struct daStarGate_c : dActor_c {
         StateFunc main;
     };
 
-    dExtCommonModel_c mModel;          /* 0x0d4 */
-    State      *mState;          /* 0x110 */
-    u8          mCloseDoorTimer; /* 0x114 */
+    dExtCommonModel_c mModel;
+    State      *mState;
+    u8          mCloseDoorTimer;
     u8          pad_115[0x3];
 
     virtual ~daStarGate_c() {}
@@ -48,12 +34,8 @@ struct daStarGate_c : dActor_c {
     virtual s32 Render();
     virtual void OnPendingDestroy();
 
-    /* param1, the spawn word; defined inline in d_a_star_gate.cpp. */
     u32 GetParam1() const;
 
-    /* The English method names and pointer parameter spellings below are
-       lineage-supported reconstructions. The class ownership, argument count,
-       PTMF ABI, and call graph are proven by the ROM. */
     bool ChangeState(State *nextState, daPly_c *player);
     daPly_c *CalculateRelativePlayerPos();
     bool IsInFrontOfPlayer(daPly_c *player);
@@ -68,8 +50,6 @@ struct daStarGate_c : dActor_c {
     bool St_Unlocking_Init(daPly_c *player);
     bool St_Unlocking_Main(daPly_c *player);
 
-    /* These state names come from later source lineage. Their addresses,
-       contents, and use as five separate state descriptors are ROM-proven. */
     static State ST_OPEN_CLOSE;
     static State ST_STAY_CLOSED;
     static State ST_WAIT;
@@ -84,4 +64,4 @@ typedef char daStarGate_c_size_must_be_0x118[
 typedef char daStarGateInfo_size_must_be_0x6[
     sizeof(daStarGateInfo) == 0x6 ? 1 : -1];
 
-#endif /* DASTARGATE_C_H */
+#endif

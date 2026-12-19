@@ -1,12 +1,3 @@
-/* GXS -- 2D VRAM uploads (the Nitro SDK's gx_load2d.c).
- * Owns .text: the VRAM load family -- BG character and
- * screen loads, the OBJ/OAM/palette loads, and the extended-palette banked
- * upload family (GXS_EndLoadOBJExtPltt .. GXS_BeginLoadBGExtPltt). The file
- * holds both engines' loaders, GX_ and GXS_ alike, under pret's names
- * (pokediamond arm9/lib/NitroSDK/src/GX_load2d.c, nitro/gx/gx_load.h) and in
- * its source order. The 3D uploads from GX_EndLoadTexPltt up are gx_load3d.c
- * (src/engine/gx/GX.cpp).
- */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_vramcnt.h"
@@ -14,21 +5,14 @@
 #include "nitro/hw/mmap_global.h"
 #include "private/gxdma.h"
 
-/* OBJ character VRAM has a fixed base, so the SDK's getters
- * (G2_/G2S_GetOBJCharPtr, nitro/gx/gx_bgcnt.h) are inlines, not calls.
- * LoadOBJ reads the base through one, which keeps the base in a register
- * where a literal would fold into each copy's address add. */
-
-/* GX sub-screen extended palette VRAM bases */
 #define GXS_OBJ_EXT_PLTT 0x068a0000u
 #define GXS_BG_EXT_PLTT  0x06898000u
 
-extern int GXi_DmaId; // RENDER_DMA_CHANNEL: DMA channel number, -1 if none
+extern int GXi_DmaId;
 
 extern "C" {
-
-u32 sSubBGExtPltt; // BG ext-palette bank BeginLoadBG saves
-u32 sSubOBJExtPltt; // OBJ ext-palette bank BeginLoadOBJ saves
+u32 sSubBGExtPltt;
+u32 sSubOBJExtPltt;
 
 void GX_LoadBGPltt(const void *pSrc, u32 offset, u32 szByte) {
     GXi_DmaCopy16(GXi_DmaId, pSrc, (void *)(HW_BG_PLTT + offset), szByte);
@@ -144,9 +128,6 @@ void GXS_LoadBG3Char(const void *pSrc, u32 offset, u32 szByte) {
     GXi_DmaCopy32(GXi_DmaId, pSrc, (void *)(base + offset), szByte);
 }
 
-// Clears the sub-engine BG ext-palette enable bit and unmaps the bank back to
-// LCDC (GX_ResetBankForSubBGExtPltt); the result is held for
-// GXS_EndLoadBGExtPltt.
 void GXS_BeginLoadBGExtPltt() {
     sSubBGExtPltt = GX_ResetBankForSubBGExtPltt();
 }
@@ -161,8 +142,6 @@ void GXS_EndLoadBGExtPltt(void) {
     sSubBGExtPltt = 0;
 }
 
-// The OBJ counterpart (GX_ResetBankForSubOBJExtPltt); the result is held for
-// GXS_EndLoadOBJExtPltt.
 void GXS_BeginLoadOBJExtPltt() {
     sSubOBJExtPltt = GX_ResetBankForSubOBJExtPltt();
 }
@@ -176,5 +155,4 @@ void GXS_EndLoadOBJExtPltt(void) {
     GX_SetBankForSubOBJExtPltt(sSubOBJExtPltt);
     sSubOBJExtPltt = 0;
 }
-
-} // extern "C"
+}

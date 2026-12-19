@@ -1,16 +1,3 @@
-//cpp
-/* DTCM control (SDK os_tcm.c), .text.
- * HAND-ASM PRIMITIVE: mrc/mcr p15 read and write the CP15 control and TCM
- * region registers, which no C construct compiles to, so the asm blocks are
- * the faithful source.
- *
- * OS_EnableDTCM (ntrtwl/NitroSDK libraries/os/src/os_tcm.c, the same three
- * instructions) sets the DTCM enable bit (0x10000) in the control register
- * c1. OS_GetDTCMAddress (pret/pokediamond OS_tcm.c, declared in
- * nitro/os/tcm.h) reads the DTCM region register (c9,c1,0) and masks off the
- * size field, leaving the 4 KiB-aligned base.
- */
-
 #include "nitro/os/tcm.h"
 
 asm void OS_EnableDTCM(void)

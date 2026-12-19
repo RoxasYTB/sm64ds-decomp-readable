@@ -1,60 +1,3 @@
-//cpp
-/**
- * Course-entry / results scene.
- *
- * ov075 hosts ENTRY(6) and RESULT(7); both spawn dScEntry_c. Nested
- * icon_c (nine dThIcon_c leaves) and graphCallback_c (dGraph_c::callback_c
- * leaf). GraphCallback2 writes the sub BG2 screen base, decompresses the screen,
- * then steps every live icon through Render. icon_c::Behavior bobs the
- * selected character; icon_c::Render draws course, arrow and character
- * OAM.
- *
- * dScEntry_c_classInit_ENTRY / RESULT are reconstructed (RTTI dScEntry_c,
- * ENTRY/RESULT registry). Retail does not store those spellings. RESULT
- * is in d_s_entry_methods.cpp, this unit's upper part past the hole.
- * ENTRY (d_s_entry_entry.cpp) opens the next unit.
- *
- * deslop
- * The helpers are members with coined names: icon_c::Place, the three
- *   graphCallback_c setters, RenderIcons, SetSlotBorderPalette and
- *   RenderPlayerScores. The cartridge keeps none of their spellings.
- * Leftover: Link_IsNotHost is still the arm9 vs/region gate
- *   (MB_IsMultiBootChild, else gLinkLocalPlayerId). This TU's icon_c::Render
- *   case 13. Naming belongs in arm9.
- * Leftover: ApproachLinear2 stays mangled. No header. This TU's
- *   icon_c::Behavior.
- * Leftover: sChoiceIconSprites / sLeftArrowSprite / sRightArrowSprite / sCharacterIconSprites are
- *   OAM. sSoundCaptionHalfExtentsByLanguage, sBacklightCaptionHalfExtentsByLanguage,
- *   sCenterButtonHalfExtentsByLanguage and sIconHalfExtents (each with a second,
- *   unnamed label inside it) are language- or type-indexed
- *   width/height pairs (4-byte stride). Their BSS remains external. The
- *   sprite templates and pointer lists now have native definitions below;
- *   original artwork names are still unknown.
- * Leftover: gVsCourseIndex is still the linker name of the selected
- *   character. This TU's icon_c::Behavior. Naming belongs in arm9.
- * Leftover: g_profile_ENTRY / g_profile_RESULT live outside this TU
- *   (S14). leftover return new belongs with the factories.
- *
- * Source order IS the ROM's: `#pragma defer_codegen off` below makes
- * mwccarm emit .text in source order instead of reverse. Do not reorder.
- * Under deferred codegen the out-of-line destructor emitted D0 before D1,
- * which is why the pair used to stay in its own files. Written first in
- * this ascending file, it emits D1, D0, D2 -- the cartridge's order --
- * and the unreferenced D2 is dropped at link. The destructor is the key
- * function, so this file also emits the vtable and the typeinfo chain;
- * its own and nested-class metadata now use complete native data ranges;
- * ancestor copies retain their separately configured homes.
- *
- * The unit goes on past this file.
- * 37 separately owned functions still sit in the hole after it,
- * each its own file. d_s_entry_methods.cpp now owns the rest
- * (the player-select and sync steps, the helpers through
- * SetSteps, the six scene methods, the RESULT factory and the
- * OamAnimation and icon_c constructors). A licensed range cannot step
- * over the remaining helpers. The code past the ENTRY factory is
- * dEntObj_c, not this class.
- */
-
 #pragma defer_codegen off
 
 #include "dScEntry_c.h"
@@ -66,7 +9,6 @@
 #include "math/Approach.h"
 
 extern "C" {
-
 void DecompressLZ16(void *, void *);
 void Deallocate(void *);
 
@@ -82,30 +24,13 @@ extern OamAttr sRightArrowSprite[];
 extern OamAttr *sCharacterIconSprites[];
 }
 
-
-/* Written first so D1 and D0 are emitted first, as in the cartridge. The
- * body is empty: tearing down the four OamAnimations and the nine icon_c
- * leaves in reverse declaration order, then chaining to dScene_c, is all
- * compiler-generated. */
 dScEntry_c::~dScEntry_c() {}
-
-/* The deleting destructor (D0) has no source of its own: the compiler emits
-   it from the definition above. */
 
 dScEntry_c::icon_c::~icon_c() {}
 
 OamAnimation::~OamAnimation() {}
 
 void dScEntry_c::icon_c::Render() {
-    /* Kept (#821 r21). The ROM stores mX/mY to the stack and reads them back
-       at each OAM call. A plain s16[2] or two s16 locals stay in registers
-       (0x248 against 0x250); a Vector3s is 7 words off (wrong frame slots).
-       A local four-byte { s16 x, y; } with an empty inline destructor
-       matches exactly, as any non-POD aggregate would, but nothing in the
-       ROM names such a type, so it would only trade one launder for
-       another. dMgPsOpt_c's twin Render has the same pair. */
-    /* Kept (#821 r79): a local anonymous { s16 x, y; } and a brace-initialised s16 xy[2] are
-       0x248. */
     volatile s16 xy[2];
     u16 *screenMap;
     int paletteBits;
@@ -129,7 +54,7 @@ void dScEntry_c::icon_c::Render() {
         spriteIndex = mParamB;
         if (mOn == 0) {
             if (mReady != 0)
-                spriteIndex += ENTRY_NUM_VS_COURSES; /* the second set of icons: ready courses */
+                spriteIndex += ENTRY_NUM_VS_COURSES;
         }
         spriteData = (void *)sChoiceIconSprites[spriteIndex];
 
@@ -150,7 +75,6 @@ void dScEntry_c::icon_c::Render() {
     case ENTRY_ICON_SOUND_MODE:
     case ENTRY_ICON_BACKLIGHT_SWITCH:
         paletteBits = (mOn != 0) ? ENTRY_PLTT_OPTION_ON : ENTRY_PLTT_OPTION_OFF;
-        /* Cases 0..2 share the fill loop with cases 8..11. */
         if (0) {
         case ENTRY_ICON_HALF_BUTTON:
         case ENTRY_ICON_UNUSED_PANEL:
@@ -205,8 +129,6 @@ void dScEntry_c::icon_c::Render() {
     OAM ::RenderSub((OamAttr *)sprite, xy[0], xy[1]);
 }
 
-/* A course icon (type 13) slides up while its course is picked and down otherwise,
- * taking the new pick once out of sight. */
 void dScEntry_c::icon_c::Behavior() {
     if (mParamA == ENTRY_ICON_COURSE_MARKER) {
         if (mParamB == gVsCourseIndex) {
@@ -219,11 +141,6 @@ void dScEntry_c::icon_c::Behavior() {
     dThIcon_c::Behavior();
 }
 
-/* Coined: sets an icon's type and index, then places its touch area. Types
- * below 7 fire when the pen enters, 7..12 on a new touch, 13 never. Types
- * 5, 6 and 11 are captions whose half extents depend on the language; the
- * rest share one table indexed by type. dMgPsOpt_c's PsOpt_PlaceIcon is the
- * same routine for the minigame options panel. */
 void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     int touchKind;
     int widthLanguage, heightLanguage;
@@ -252,26 +169,20 @@ void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     }
 }
 
-/* Ties the callback to scene and its BG2 screen base. */
 void dScEntry_c::graphCallback_c::Init(dScEntry_c *scene, int screenBase) {
     entryScene = scene;
     bg2ScreenBase = screenBase;
 }
 
-/* Sets the bottom screen's BG2 screen base. */
 void dScEntry_c::graphCallback_c::SetBg2ScreenBase(int screenBase) {
     bg2ScreenBase = screenBase;
 }
 
-/* GraphCallback2 decompresses the queued screen into BG2 at the next VBlank
-   and frees it. A screen queued before that keeps its place. */
 void dScEntry_c::graphCallback_c::QueueBg2Screen(void *screen) {
     if (compressedBg2Screen == 0)
         compressedBg2Screen = screen;
 }
 
-/* On the graph's second stage: sets the BG2 screen base, unpacks a queued BG2 screen
- * and draws the scene's icons. */
 int dScEntry_c::graphCallback_c::GraphCallback2() {
     u16 value = (u16)(REG_DB_BG2CNT & ~ENTRY_BGCNT_SCRBASE_MASK);
     REG_DB_BG2CNT = value | (bg2ScreenBase << 8);
@@ -291,7 +202,6 @@ int dScEntry_c::graphCallback_c::GraphCallback2() {
 
 dScEntry_c::graphCallback_c::graphCallback_c() : compressedBg2Screen(0), entryScene(0) {}
 
-/* Coined: GraphCallback2 calls it in VBlank to draw every live icon. */
 void dScEntry_c::RenderIcons() {
     int iconCount = mIconCount;
     int iconIndex = 0;
@@ -306,28 +216,7 @@ void dScEntry_c::RenderIcons() {
     } while (iconIndex < iconCount);
 }
 
-/* recovered: dScEntry_c recolours the border of one VS/wireless entry-menu slot box.
- *
- * G2_GetBG1ScrPtr gives the BG1 screen map and Session_GetSlotOfRank maps the slot index to
- * the entry's palette row. The box for `slot` starts at row 4 + 2n, column 4, with a
- * row pitch of 5 + n rows, where n = 4 - gSessionPlayerCount (the player count), so the
- * entry offset is slot * (32n + 0xa0) + (64n + 0x84).
- *
- * The border is written as four single entries - the left and right columns of rows 1
- * and 2 - followed by a 24-wide sweep over rows 0 and 3, which also covers the corners.
- * Each write replaces the 4-bit palette field (bits 12..15) of the map entry and leaves
- * the tile number and flip bits alone. `dim` selects the palette four rows earlier,
- * which is how an inactive slot is drawn.
- *
- * The palette is a u16 and the field is spelled `(u16)(pal << 12)`: mwccarm narrows
- * that as `lsl #0x1c` in place on the palette's own register, then `lsr #16` folded
- * into each `orr`, with the loop's copy hoisted - exactly the ROM's register use.
- * Spelling the shift through separate named temporaries gives the same schedule but
- * a rotated register assignment.
- */
-
 extern "C" {
-
 int Session_GetSlotOfRank(int val);
 }
 extern u8 gSessionPlayerCount;
@@ -336,7 +225,6 @@ static inline void SetPalette(u16 *entry, u16 pal) {
     *entry = (*entry & ENTRY_SCR_NO_PALETTE) | (u16)(pal << 12);
 }
 
-/* Paints the border of player slot slot in its station's palette, dimmer when dim. */
 void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
     int players = gSessionPlayerCount;
     u16 *map = (u16 *)G2_GetBG1ScrPtr();
@@ -344,7 +232,7 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
     u16 *p;
     int i;
     int n = ENTRY_MAX_PLAYERS - players;
-    int offset = slot * (n * 0x20 + 0xa0) + (n * 0x40 + 0x84); // slot pitch and first slot offset, in map entries; both grow for fewer players
+    int offset = slot * (n * 0x20 + 0xa0) + (n * 0x40 + 0x84);
 
     p = map + offset;
     if (dim)
@@ -361,32 +249,6 @@ void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
     }
 }
 
-/* recovered: dScEntry_c draws the per-player rows of the VS/wireless entry menu.
- *
- * One row per joined player (gSessionPlayerCount of them). With d = 4 - players, the rows
- * start at x = sScoreRowStartX[d] and step by 16d + 0x38, which is how the layout
- * spreads two players wider apart than four.
- *
- * Each row emits three things through OAM::Render: the player icon at y = 0x98, the
- * character-index sprite at x + 0x1c, and a three-digit score at y = 0xb0. The score is
- * the shared base at gDebugSettings+0x1d4 plus this player's delta from gNumCoins,
- * split by / 100, / 10 and % 10. Leading zeros are suppressed and the pen advances by 8
- * for a drawn digit and 4 for a skipped one, so the number stays centred. Where a call
- * returns an OAM attribute block, the low ten bits of the second word are the tile
- * index, and the digit or character index is ADDED to it rather than stored - that is
- * the `(val & ~0x3ff) | ((n + (val << 22 >> 22)) & 0x3ff)` in each block.
- *
- * Two spellings carry the register assignment and are load-bearing:
- *   - `rem` (the n % 100 remainder) is declared INSIDE the digit block, after `dx`.
- *     Giving that web a name and that rank is what hands the strength-reduced row
- *     offset r7 and the remainder r8; with the remainder anonymous the two swap, and
- *     with `rem` declared in any outer scope it lands in sb instead.
- *   - in the LAST digit block only, the attribute field is added as
- *     `(val << 22 >> 22) + digit`, not `digit + (val << 22 >> 22)`. The three earlier
- *     blocks read their digit from a value that is already in hand, so either order
- *     colours the same; here the digit is divided out at the point of use and the
- *     operand order decides which of r0/r1 holds the shifted attribute word.
- */
 extern "C" {
 extern u8 sScoreRowStartX[4];
 extern OamAttr sScoreStarIconSprite[];
@@ -401,7 +263,6 @@ static inline int EntryPlayerIndex(int slot) {
     return Session_GetSlotOfRank(slot);
 }
 
-/* Draws every player's icon and score below the figures. */
 void dScEntry_c::RenderPlayerScores() {
     int count = gSessionPlayerCount;
     int stride;
@@ -469,9 +330,6 @@ void dScEntry_c::RenderPlayerScores() {
     }
 }
 
-/* Sprite-template lists reached through the Entry animation tables.
- * Both entries are drawn; attr3 == 0xffff ends the list after its last sprite.
- * Original list identifiers and artwork roles remain unproven. */
 extern "C" {
 OamAttr sEntryAnimSprites[6] = {
     {0x8018, 0x0008, 0xe282, 0x0000},
@@ -482,12 +340,6 @@ OamAttr sEntryAnimSprites[6] = {
     {0x0009, 0x11d5, 0xe11e, 0xffff},
 };
 }
-
-/* Templates consumed by the four choice icons, selected-character icon and
- * player-result rows. The final entry is drawn before attr3 terminates each
- * list. Numeric identities are retained where artwork roles are unproven.
- * The eight-pointer list has four base choices plus four alternate choices;
- * the five-pointer list includes the initial selection at index 4. */
 
 extern "C" {
 OamAttr sChoiceIcon3Sprite[1] = {
@@ -559,10 +411,7 @@ OamAttr *sChoiceIconSprites[8] = {
 }
 
 #pragma defer_codegen on
-/* Width/height pairs and the step sets __sinit installs. One Pair type, so
-   every pair registers the same empty destructor. Groups of five are what
-   makes the language stores schedule like the ROM. Definition order is the
-   static-init order. */
+
 extern dScEntry_c::Step sEnterSoloConfirmStep;
 extern dScEntry_c::Step sEnterStepFadeOutStep;
 extern dScEntry_c::Step sRenderWaitingTextStep;
@@ -656,13 +505,9 @@ dScEntry_c::StepSet sEntrySoundSettingsSteps = {sEnterSoundSettingsStep, sUpdate
                                            sRenderSoundSettingsStep};
 dScEntry_c::StepSet sEntrySettingsSyncSteps = {sEnterSettingsSyncStep, sUpdateSettingsSyncStep, 0};
 
-/* Left x of the first player row, indexed by 4 - players. */
 extern "C" u8 sScoreRowStartX[4] = {0x20, 0x2c, 0x48, 0x00};
 
-/* Course id started for each VS course slot. */
 extern "C" s8 sVsCourseSublevels[4] = {SUBLEVEL_VS_MAIN, SUBLEVEL_VS_ISLAND, SUBLEVEL_PEACH_SLIDER,
                                         SUBLEVEL_VS_CROSS};
 
-/* X the language tag is drawn at, indexed by language. Read-only, so the
-   compiler files it in .rodata where the cartridge keeps it. */
 extern "C" const s16 sLeftButtonXByLanguage[6] = {0x56, 0x56, 0x4e, 0x56, 0x46, 0x00};

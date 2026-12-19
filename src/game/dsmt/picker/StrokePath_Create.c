@@ -5,11 +5,6 @@
 extern void StrokePath_Init(Ov007StrokePath *path);
 extern void StrokePath_Clear(void *path);
 
-/* Allocates a stroke path of the given representation with room for
- * `capacity` points:
- * planar paths get their X/Y coordinate and segment-angle arrays, the
- * alternate one its 12-byte point storage; every path gets segment lengths,
- * and progress thresholds when flags has OV007_PATH_HAS_PROGRESS. */
 Ov007StrokePath *StrokePath_Create(int representation, int capacity, int flags) {
     Ov007StrokePath *path = MenuMem_Alloc(0, sizeof(Ov007StrokePath));
     StrokePath_Init(path);

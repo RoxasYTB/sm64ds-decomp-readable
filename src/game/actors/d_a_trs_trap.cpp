@@ -1,54 +1,3 @@
-//cpp
-/* Big Boo's Haunt animated-furniture traps -- ov063/daTrsTrap_c.
- *
- * One class, four registry profiles: the rising staircase (KAIDAN 0x41), the
- * tilting trapdoor (TERESAPIT 0xa0), the sliding bookshelf (BOOKSHELF 0x9e)
- * and the spinning merry-go-round (MERRYGOROUND 0x9f). InitResources reads the
- * profile's actor id back as mIndex, which selects the model/collision/CLPS
- * row and the per-frame state body. The staircase master spawns its two
- * fellow steps, the bookshelf its three book-switches (BOOK_SWITCH 0xd5); the
- * trapdoor and the merry-go-round react to the player standing on the mesh.
- *
- * The statics live here too: the eight file handles (four model, four
- * collision) and the dispatch table are defined at the bottom of this file,
- * so mwcc emits __sinit_d_a_trs_trap.cpp
- * and its .ctor entry. Defining the destructor out of line makes this TU
- * emit the vtable and the RTTI chain; the manifest licenses them as
- * deadstrip-data at their ROM homes.
- *
- * `#pragma defer_codegen off` makes source order the emission order, so the
- * file runs in ROM order, destructor first.
- *
- * deslop leftovers:
- * - The ROM re-reads the loaded KCL from filePtr rather than keeping
- *   dBgW_Kc::LoadFile's return.
- * - The dispatch table is a pointer-to-member of daTrsTrap_c itself. An
- *   earlier draft bound it to an opaque forward-declared class on the theory
- *   that a polymorphic receiver changes the {ptr, adj} record shape; that is
- *   false here -- under 2004/b56 the real class gives byte-identical bodies
- *   and relocation records.
- * - The four state bodies are members (the dispatch table's PMF records
- *   need member functions). Three take N64's names for the same objects
- *   (bhv_merry_go_round_loop, bhv_haunted_bookshelf_loop,
- *   bhv_bbh_tilting_trap_platform_loop); the staircase's is coined to
- *   match. So are the model
- *   matrix refresh and the merry-go-round occupancy test. The collision
- *   matrix refresh, the settle step and the book-switch callback keep the C
- *   linkage they matched with as separate files; they take the daTrsTrap_c
- *   and read its members.
- * - The trapdoor state adds mAngVelX to mAngle.x with a plain `+=`. An
- *   earlier draft spelled it through a `(long long)(int)&mAngle.x` launder on
- *   the claim that the member form changes codegen; re-measured, it
- *   reproduces, and retiring the launder renumbers this TU's @NNN locals
- *   (re-keyed in config/tu_manifest.d/ov063/daTrsTrap_c.json).
- * - Behavior names mStateTimer directly at both sites (TRAP-2709
- *   experiment: unified spelling matches).
- * - The trap stores its uniqueID in the spawned BOOK_SWITCH's
- *   daBook_c::mLinkedActorID. +0x154 here has no recovered reader. No
- *   g_profile_* rows live here.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_trs_trap_AssetId {
     ASSET_TH_HONDANA_BMD = 0x06bb,
     ASSET_TH_HONDANA_KCL = 0x06bc,
@@ -72,55 +21,45 @@ enum d_a_trs_trap_AssetId {
 #include "sound_data.h"
 #include "ProfileId.h"
 
-/* Actor id, from symbols/actor_debug_names.tsv. */
 #define ACTOR_BOOK_SWITCH 0xd5
 
-/* daTrsTrap_c::mState for a staircase step. */
 #define STAIRS_STATE_START 0
 #define STAIRS_STATE_RISE 1
 #define STAIRS_STATE_SETTLE 2
 #define STAIRS_STATE_CHIME 3
 #define STAIRS_STATE_DONE 4
-#define STAIRS_NUM_SETTLE_FRAMES 4       /* entries of sStaircaseSettleOffsets */
-#define STAIRS_RISE_PER_FRAME 8          /* units the step rises each frame */
-#define STAIRS_TOP_STEP 2                /* the top step is the one that plays the chime */
-#define STAIRS_STEP_PARAM_SHIFT 8        /* param1 bits 8..9: this step's index */
+#define STAIRS_NUM_SETTLE_FRAMES 4
+#define STAIRS_RISE_PER_FRAME 8
+#define STAIRS_TOP_STEP 2
+#define STAIRS_STEP_PARAM_SHIFT 8
 #define STAIRS_STEP_PARAM_MASK 3
-#define STAIRS_NUM_EXTRA_STEPS 2         /* steps 1 and 2 are spawned by step 0 */
-#define STAIRS_STEP_SPACING_Z FX32_CONST(200) /* each further step is this much further back in z */
-#define STAIRS_STEP_ID_STRIDE 0x100      /* spawn param1 of step i is i << 8 */
-#define MERRY_GO_ROUND_SPIN DEG(0.703125) /* mAngVelY while it turns, angle units per frame */
-#define BOOKSHELF_BOOKS_FIRST 1          /* mBookFlags book bits after the first book is pressed */
-#define BOOKSHELF_BOOKS_FIRST_TWO 3      /* ... after the first two */
-#define BOOKSHELF_CHIME_DELAY_FRAMES 30  /* frames before the opening chime is played */
-#define BOOKSHELF_CHIME_END_FRAMES 100   /* frames after which the bookshelf starts to slide */
-#define BOOKSHELF_SLIDE_FRAMES 101       /* frames the slide sound plays before the shelf waits for the chime to end */
-#define BOOKSHELF_NUM_BOOKS 3            /* book switches the bookshelf spawns */
-#define BOOKSHELF_OFFSET_STRIDE 2        /* sBookSwitchSpawnOffsets holds x/y pairs */
-#define TRAP_TILT_REST_ANGLE 0xbb8       /* |mAngle.x| below which the unoccupied door stops swinging */
-#define TRAP_TILT_REST_FRAMES 15         /* ... or after this many frames */
-#define TRAP_TILT_RETURN_SPEED 0xc8      /* angle units per frame the door swings back */
-#define TRAP_CLSN_SCALE 0x199      /* collision-mesh scale of every trap but the merry-go-round (0x199 is about 0.1 in 20.12) */
-#define TRAP_BOOK_FACING DEG(-180)       /* the book switches' y rotation */
-#define TRAP_POS_TO_MATRIX_SHIFT 3       /* matrix units are position >> 3 */
+#define STAIRS_NUM_EXTRA_STEPS 2
+#define STAIRS_STEP_SPACING_Z FX32_CONST(200)
+#define STAIRS_STEP_ID_STRIDE 0x100
+#define MERRY_GO_ROUND_SPIN DEG(0.703125)
+#define BOOKSHELF_BOOKS_FIRST 1
+#define BOOKSHELF_BOOKS_FIRST_TWO 3
+#define BOOKSHELF_CHIME_DELAY_FRAMES 30
+#define BOOKSHELF_CHIME_END_FRAMES 100
+#define BOOKSHELF_SLIDE_FRAMES 101
+#define BOOKSHELF_NUM_BOOKS 3
+#define BOOKSHELF_OFFSET_STRIDE 2
+#define TRAP_TILT_REST_ANGLE 0xbb8
+#define TRAP_TILT_REST_FRAMES 15
+#define TRAP_TILT_RETURN_SPEED 0xc8
+#define TRAP_CLSN_SCALE 0x199
+#define TRAP_BOOK_FACING DEG(-180)
+#define TRAP_POS_TO_MATRIX_SHIFT 3
 
-/* daTrsTrap_c::mIndex, the trap kind: its index into sTrsTrapStates. */
 #define TRAP_STAIRCASE 0
 #define TRAP_TILTING 1
 #define TRAP_BOOKSHELF 2
 #define TRAP_MERRY_GO_ROUND 3
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_KAIDAN 65
-
-/* CLPS.h forward-declares the block; these two tables are the plain 8-word
-   layout every overlay uses. */
 
 #pragma defer_codegen off
 
-/* The per-trap resource rows, indexed by mIndex: the model handle, the
-   collision-mesh handle, the CLPS block, and the bookshelf's six book-switch
-   spawn offsets (x/y pairs). */
 extern SharedFilePtr *const sTrapModelFiles[4];
 extern SharedFilePtr *const sTrapCollisionFiles[4];
 CLPS_Block sThTrapClpsBlock = {
@@ -158,31 +97,21 @@ CLPS_Block *sTrapClpsBlocks[4] = {&sThKaidanClpsBlock, &sThTrapClpsBlock,
 s32 sBookSwitchSpawnOffsets[6] = {0x00002000, 0x000d4000, 0x00055000,
                               0x00043000, 0xfff83000, 0x0008e000};
 
-/* The four dispatch records, bound to this trap's own class (see above).
-   Defined at the bottom of this file. */
 typedef void (daTrsTrap_c::*PMF)();
 extern PMF sTrsTrapStates[];
 
-/* --------------------------------------------------------------------------
- * The one file-scope extern "C" region.
- * ------------------------------------------------------------------------ */
 extern "C" {
-/* Staircase settle offsets, one signed byte per frame 0..3. */
 extern const signed char sStaircaseSettleOffsets[4] = {-8, 8, -4, 4};
-/* Staircase rise limits, indexed by mStepIndex. */
 extern const int sStaircaseStepLimits[3] = {200, 400, 600};
 }
 u8 IsAreaShowing(int idx);
 
-/* InitResources tests the profile's actor id as a 0/1 value. */
 static inline int IsActorType(u16 actorType, int id) {
     return actorType == id;
 }
 
 daTrsTrap_c::~daTrsTrap_c() {}
 
-/* The model matrix: position (>> 3) and the three angles, into
-   mModel.mat4x3 at 0xf0. Called from Behavior. */
 void daTrsTrap_c::UpdateModelTransform() {
     Vector3 v;
     Vec3_Asr(&v, &mPos, TRAP_POS_TO_MATRIX_SHIFT);
@@ -191,8 +120,6 @@ void daTrsTrap_c::UpdateModelTransform() {
     mModel.mat4x3 = gScratchMtx;
 }
 
-/* The collision matrix mClsnMat from position and angles, then the moving
-   mesh follows it. Called from InitResources and Behavior. */
 void daTrsTrap_c::UpdateClsnMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
@@ -200,8 +127,6 @@ void daTrsTrap_c::UpdateClsnMatrix() {
     mMovingMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* Staircase settle: frames 0..3 nudge mPos.y by the signed table entry
-   (<< 12); any later frame reports done. */
 int daTrsTrap_c::SettleStaircase(int frame) {
     if ((unsigned int)frame > STAIRS_NUM_SETTLE_FRAMES - 1 || (short)frame < 0)
         return 1;
@@ -209,8 +134,6 @@ int daTrsTrap_c::SettleStaircase(int frame) {
     return 0;
 }
 
-/* Merry-go-round state: spins by mAngVelY while mState is 0, keeps the
-   occupancy flag and the looping sound going. */
 void daTrsTrap_c::UpdateMerryGoRound() {
     short *t;
     if (mState != 0) {
@@ -224,9 +147,6 @@ void daTrsTrap_c::UpdateMerryGoRound() {
     mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_TURNTABLE, mCamSpacePos, 0);
 }
 
-/* Merry-go-round occupancy. The first call only latches mInitLatch; after
-   that mOccupiedFlag is set while a rider stands on the mesh or the area is
-   showing. */
 void daTrsTrap_c::UpdateOccupiedFlag() {
     if (mInitLatch == 0) {
         mInitLatch += 1;
@@ -239,9 +159,6 @@ void daTrsTrap_c::UpdateOccupiedFlag() {
     }
 }
 
-/* Bookshelf state. Hidden (mVisible clear) once the player is past the
-   wall; state 0 waits for all three book-switches, 1 plays the secret chime,
-   2 slides the shelf, 3 finishes the chime and removes the shelf. */
 void daTrsTrap_c::UpdateBookshelf() {
     Vector3 pp;
     dActor_c *p;
@@ -310,8 +227,6 @@ void daTrsTrap_c::UpdateBookshelf() {
     }
 }
 
-/* Book-switch callback: ORs switch bit m into mBookFlags, then the right or
-   wrong chime -- the order is 1, then 1|2, then all three. */
 void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
     unsigned char v = mBookFlags & BOOKSHELF_BOOKS_MASK;
@@ -322,9 +237,6 @@ void daTrsTrap_c::OnBookSwitch(int m) {
     Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
 }
 
-/* Trapdoor state. While an actor stands on it, mAngVelX tilts toward the
-   rider's z offset; with nobody on it the door swings back and stops at
-   level. The tilt is applied twice in the standing case, as in the ROM. */
 void daTrsTrap_c::UpdateTiltingTrap() {
     if (mStandingActor != 0) {
         mAngVelX = (s16)((mStandingActor->mPos.z - mPos.z) >> 0xc);
@@ -353,9 +265,6 @@ void daTrsTrap_c::UpdateTiltingTrap() {
     mAngle.x += mAngVelX;
 }
 
-/* Staircase rise state. Waits until the master step (or this one, for the
-   master) is released; then rises 8 per frame to this step's limit, settles
-   through SettleStaircase, and the last step plays the secret chime. */
 void daTrsTrap_c::UpdateStaircase() {
     int limit;
     daTrsTrap_c *other;
@@ -377,7 +286,6 @@ void daTrsTrap_c::UpdateStaircase() {
         mPos.y = mHomePos.y;
         mRiseProgress = 0;
         mState++;
-        /* fallthrough */
     case STAIRS_STATE_RISE:
         mPos.y += FX32_CONST(STAIRS_RISE_PER_FRAME);
         mRiseProgress += STAIRS_RISE_PER_FRAME;
@@ -408,8 +316,6 @@ void daTrsTrap_c::UpdateStaircase() {
     }
 }
 
-/* Vtable slot 3. Unhooks the moving mesh and releases this trap's model and
- * collision rows. */
 int daTrsTrap_c::CleanupResources() {
     mMovingMeshCollider.Disable();
     sTrapModelFiles[mIndex]->Release();
@@ -419,8 +325,6 @@ int daTrsTrap_c::CleanupResources() {
 
 void daTrsTrap_c::OnPendingDestroy() {}
 
-/* Vtable slot 9. Draws the model unless this trap is parked invisible (an
- * untriggered step, or the bookshelf while the player is past the wall). */
 int daTrsTrap_c::Render() {
     if (mVisible == 0)
         return 1;
@@ -428,14 +332,10 @@ int daTrsTrap_c::Render() {
     return 1;
 }
 
-/* Vtable slot 6. One call through this trap's state body every frame, then
- * the model/collision refresh and the standing-actor clear. mStateTimer
- * counts frames in the state and restarts whenever the body moves on. */
 int daTrsTrap_c::Behavior() {
     unsigned char before = mState;
     int idx = mIndex;
     (this->*sTrsTrapStates[idx])();
-    /* Count frames in state; restart on transition. */
     mStateTimer++;
     if (before != mState) {
         mStateTimer = 0;
@@ -446,20 +346,6 @@ int daTrsTrap_c::Behavior() {
     return 1;
 }
 
-/* Vtable slot 0. KAIDAN's master step (step index 0) drops into place and
- * spawns fellow steps 1 and 2; every trap then snapshots its home position,
- * loads its model/collision row, seats the moving-mesh collider with the
- * UpdatePosAndAngs callback, and -- for the bookshelf -- spawns its three
- * book-switches along the offset table.
- *
- * Two shapes in the spawn loop's preheader are load-bearing for the byte
- * match, not style (notes/mwccarm-codegen.md 6v):
- *   - the offset table is referenced by SYMBOL at the use site, never through
- *     a named local. Naming it fixes its colour but makes LICM hoist it to the
- *     front of the preheader; unnamed, LICM hoists it in first-use order and
- *     lands it where the ROM has it.
- *   - v16's three fields are written x, y, z in that order; any other order
- *     swaps the two strh at +0x2a0/+0x2a4. */
 int daTrsTrap_c::InitResources() {
     u16 actorType;
     u32 param;
@@ -567,11 +453,6 @@ int daTrsTrap_c::InitResources() {
     return 1;
 }
 
-/* Source order is construction order: the eight file handles first (the two
- * resource tables sTrapModelFiles/sTrapCollisionFiles index them per variant), then the
- * dispatch records. __sinit_d_a_trs_trap.cpp emits the constructions, the
- * destructor registrations and the record copies; the registration nodes are
- * compiler temporaries. */
 extern ModelFile gThKaidanModelFile;
 extern ModelFile gThTrapModelFile;
 extern ModelFile gThHondanaModelFile;

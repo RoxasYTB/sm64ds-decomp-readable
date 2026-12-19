@@ -1,27 +1,26 @@
-//cpp
-#define TRMP_NUM_MARIOS             4      /* size of the mMarios pool */
+#define TRMP_NUM_MARIOS             4
 #define TRMP_NUM_SCORE_POPUPS       5
-#define TRMP_START_SCROLL_Y         0x20   /* BG2 scroll at level 0 */
-#define TRMP_MAX_SCROLL_Y           0x50   /* BG2 scroll at the top level */
+#define TRMP_START_SCROLL_Y         0x20
+#define TRMP_MAX_SCROLL_Y           0x50
 #define TRMP_COMBO_PER_LEVEL        10
-#define TRMP_BG2_CHAR_CLEAR_BYTES   0x4000 /* blank tiles before the LZ16 tiles */
-#define TRMP_BG3_CHAR_CLEAR_BYTES   0x6000 /* the whole BG3 tile area */
-#define TRMP_DOOR_SWITCH_FRAMES     0x2d0  /* 720: minimum, and random range, of the door switch delay */
-#define TRMP_DOOR_BLINK_START       60     /* the door sign blinks for the last second */
+#define TRMP_BG2_CHAR_CLEAR_BYTES   0x4000
+#define TRMP_BG3_CHAR_CLEAR_BYTES   0x6000
+#define TRMP_DOOR_SWITCH_FRAMES     0x2d0
+#define TRMP_DOOR_BLINK_START       60
 #define TRMP_DOOR_BLINK_FRAMES      10
 #define TRMP_SCROLL_HOLD_FRAMES     120
-#define TRMP_MARIO_INTERVAL_FRAMES  360    /* between two Marios walking in */
-#define TRMP_MARIO_INTERVAL_SPEEDUP 180    /* most the combo can shave off */
-#define TRMP_LEVELS_PER_HEIGHT_CYCLE 5 /* the scroll height climbs over 5 levels, then restarts */
+#define TRMP_MARIO_INTERVAL_FRAMES  360
+#define TRMP_MARIO_INTERVAL_SPEEDUP 180
+#define TRMP_LEVELS_PER_HEIGHT_CYCLE 5
 #define TRMP_STROKE_COLOUR          2
-#define TRMP_STROKE_WIDTH           0xc    /* Mg_DrawLine size of the live stroke */
+#define TRMP_STROKE_WIDTH           0xc
 #define TRMP_STROKE_WIDTH_FINE      4
 #define TRMP_DRAG_SOUND_TRACK       2
 #define TRMP_SCROLL_SPEED           2
-#define TRMP_SIGN_PRIORITY          2      /* OAM priority of the door signs and arrows */
-#define TRMP_BRUSH_ROW_BYTES        4      /* one tile row: 8 pixels of 4 bits */
-#define TRMP_TILE_COORD_MASK        7      /* pixel coordinate within an 8x8 tile */
-#define TRMP_PIXEL_MASK             0xf    /* one 4-bit pixel */
+#define TRMP_SIGN_PRIORITY          2
+#define TRMP_BRUSH_ROW_BYTES        4
+#define TRMP_TILE_COORD_MASK        7
+#define TRMP_PIXEL_MASK             0xf
 #define TRMP_MAX_LIVES              3
 #define TRMP_LIFE_ICON_X            0x6e
 #define TRMP_LIFE_ICON_STEP         0x12
@@ -30,20 +29,20 @@
 #define TRMP_SIGN_ABOVE_ARROW       32
 #define TRMP_BG_PLTT_OFFSET         0x1a0
 #define TRMP_PLTT_BYTES             0x60
-#define TRMP_BRUSH_LAYER            3      /* the BG the stylus brush paints on */
+#define TRMP_BRUSH_LAYER            3
 #define TRMP_TOP_SCREEN_Y_OFFSET    0x10
 #define TRMP_BLEND_EV               0x10
-#define TRMP_PHASE_FRAMES           90     /* intro and results phases */
+#define TRMP_PHASE_FRAMES           90
 #define TRMP_PLAY_START_FRAMES      30
 #define TRMP_EXIT_WAIT_FRAMES       180
-#define TRMP_PROMPT_COMBO           3      /* the stylus prompt is hidden at this combo */
-#define TRMP_FULL_COMBO             5      /* from this combo a Mario walks in whenever the timer is done */
-#define TRMP_MIN_MARIOS             3      /* ... or when fewer than this many Marios are in play */
+#define TRMP_PROMPT_COMBO           3
+#define TRMP_FULL_COMBO             5
+#define TRMP_MIN_MARIOS             3
 #define TRMP_ARROW_REST_X           0x20
 #define TRMP_BG2_BASE_Y             0xc0
-#define TRMP_EDGE_LEFT              0x24   /* strokes starting and ending beyond these x (px) are rejected with the buzzer */
+#define TRMP_EDGE_LEFT              0x24
 #define TRMP_EDGE_RIGHT             0xd4
-#define TRMP_BRUSH_SCREEN_TILES     768    /* 32x24 tiles */
+#define TRMP_BRUSH_SCREEN_TILES     768
 #define TRMP_BRUSH_PLTT_OFFSET      0xe0
 #define TRMP_BRUSH_PLTT_BYTES       0x20
 #define TRMP_SCREEN_W               0x100
@@ -58,27 +57,7 @@
 #include "math/CalcLib.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/fx/fx_cp.h"
-/* dScMgTrampoline_c -- Trampoline Time. Draw a line on the touch screen
- * (up to three at once) and bounce Mario to the lit door. Three misses
- * end the round.
- *
- * Functions are written in reverse of ROM order; do not reorder.
- * `opt_loop_invariants off` above PaintSquare has no matching `on`, so it
- * applies to the whole file. Measured 2026-11-06: PaintSquare is the only
- * function in the TU whose bytes move when invariants are hoisted, and the
- * setting still cannot be narrowed to it -- this TU leaves codegen deferred,
- * so mwccarm reads the state at the end of the file and an `on` placed after
- * PaintSquare (or after the function following it) puts hoisting back for
- * PaintSquare as well.
- *
- * leftovers:
- * - TrmpFx_Spawn, ClearAll, UpdateAll and DrawAll stay free: no object
- *   receiver. InitPool, Link and Unlink are TrmpScorePopup methods.
- *   TrmpFx_Spawn is the entry dMgTrmpln2Mario_c calls.
- * - ov004 helpers and most data symbols are unnamed.
- */
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_s_mg_trampoline_AssetId {
     ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN = 0x00a5,
     ASSET_D_2D_MG_BG_TRAMPOLINE_NCL_BIN = 0x00a6,
@@ -111,12 +90,10 @@ extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Mg_CommitRecords(void);
 extern "C" s32 GetGameLanguage(void);
 
-/* Screen Y of the two trampoline rows. Read-only, so this is rodata. */
 extern const int sTrmpRowScreenY[2] = {-48, 120};
 
 OamAttr sTrmpRowMarkerOam[1] = {{0x00f0, 0x81f0, 0x101c, 0xffff}};
 OamAttr *sTrmpRowMarkerSprite = sTrmpRowMarkerOam;
-/* Named parameters keep the PMF @NNN literals stable once these are methods. */
 void TrmpFx_Link(TrmpScorePopup *entry);
 
 extern TrmpScorePopup *sTrmpFxList;
@@ -127,7 +104,6 @@ extern TrmpScorePopup *sTrmpFxPool;
 
 extern int sTrmpBrushWord[];
 
-/* 32-byte BG palette loaded at offset 0xe0. Color 2 is 0x7fff. */
 extern const unsigned char sTrmpBrushPltt[32] = {
     0x00, 0x00, 0x00, 0x00, 0xff, 0x7f, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -182,7 +158,6 @@ void TrmpFx_InitPool(TrmpScorePopup *records, int count);
 void TrmpLine_LoadTextures(void);
 extern "C" void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight);
 void TrmpFx_ClearAll(void);
-
 
 extern "C" void PlayBank2AtScreenX(int, int);
 void TrmpFx_UpdateAll(void);
@@ -293,7 +268,6 @@ extern OamAttr *sMgTextSpritesGerman[];
 
 extern OamAttr *sMgTextSpritesItalian[];
 
-/* Data owned by the same original TU. */
 BaseSpawnInfo<dScMgTrampoline_c> g_profile_MG_TRAMPOLINE = {
     dScMgTrampoline_c_classInit,
     0x180,
@@ -311,9 +285,6 @@ OamAttr **sTrmpPuffXByLanguage[] = {sTrmpPuffEnglish, sTrmpPuffSpanish, sTrmpPuf
 
 TrmpScorePopup::TrmpScorePopup() {}
 
-/* `new dScMgTrampoline_c` reproduces it: the inline dScMgD3DBase_c
-   constructor, then this class's vtable, the three element arrays and the
-   door mark's clear. */
 dScMgTrampoline_c *dScMgTrampoline_c_classInit(void) {
     return new dScMgTrampoline_c;
 }
@@ -328,7 +299,7 @@ void dScMgTrampoline_c::InitDisplay() {
     objChar = LoadFile(sTrmpNcgByLanguage[GetGameLanguage()]);
     objPltt = LoadFile(ASSET_D_2D_MG_TRAMPOLINE_NCL_BIN);
 
-    G2_SetBG2Priority(2); /* behind BG3 (priority 1) */
+    G2_SetBG2Priority(2);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                          GX_BG_CHARBASE_0x10000);
     G2_BG2Mosaic(0);
@@ -359,8 +330,6 @@ void dScMgTrampoline_c::InitDisplay() {
     InitBrush(TRMP_BRUSH_LAYER);
 }
 
-/* Slot 0. Sets up the two cameras and the fog, then ends with a virtual
- * call to StartRound(-1), the scene's reset hook. */
 s32 dScMgTrampoline_c::InitResources() {
     s32 fov;
 
@@ -369,11 +338,11 @@ s32 dScMgTrampoline_c::InitResources() {
     InitDisplay();
     gMainScreenLayers =
         DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
-    G3X_SetFog(false, 0, 2, 0x1000); /* fog off; slope 2, offset 0x1000 kept for when it is enabled */
-    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8; /* set bit 3 (alpha blending), clear bits 12-13 (the RDLINES underflow and RAM overflow flags) */
+    G3X_SetFog(false, 0, 2, 0x1000);
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]); /* sine of 11.25 deg: entry 128 of the 4096-entry table, two fx32 per entry */
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]);
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
@@ -400,17 +369,13 @@ s32 dScMgTrampoline_c::InitResources() {
 }
 void TrmpLine_ClearAll(u32);
 
-/* The stylus origin (0, 0) a round starts from. StartRound copies the whole
-   pair into mTouchStart and mTouch, and the two struct copies are what keep
-   retail's second pair of reads (field-by-field halfword copies would be
-   folded into one). */
 extern Vec2s gShort2Zero;
 
-void dScMgTrampoline_c::StartRound(int /* arg */) {
+void dScMgTrampoline_c::StartRound(int ) {
     volatile unsigned short fill;
     int heightMix;
 
-    G2_SetBlendAlpha(1, 0x3e /* second target: BG1-BG3, OBJ and the backdrop */, TRMP_BLEND_EV, TRMP_BLEND_EV);
+    G2_SetBlendAlpha(1, 0x3e , TRMP_BLEND_EV, TRMP_BLEND_EV);
 
     mTouchStart = gShort2Zero;
     mTouch = gShort2Zero;
@@ -419,10 +384,7 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
     mLevel = 0;
     if (mLevel > FX32_CONST(2.4409179688))
         mLevel = FX32_CONST(2.4409179688);
-    /* mLevel is u32 on dScMgBase_c (dScMg3DEsp_c's evidence). This function
-       divides and takes a remainder of it, where signedness IS codegen -- it
-       reads the field SIGNED, which is what this header used to declare
-       locally. Cast at the use site rather than retype the shared base. */
+
     heightMix = (((s32)mLevel % TRMP_LEVELS_PER_HEIGHT_CYCLE) << 12) / (TRMP_LEVELS_PER_HEIGHT_CYCLE - 1);
     mScrollY = FX_MUL(FX32_ONE - heightMix, TRMP_START_SCROLL_Y) + FX_MUL(heightMix, TRMP_MAX_SCROLL_Y);
     mScrollTargetY = mScrollY;
@@ -454,8 +416,7 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
     BeginIntro();
 }
 
-/* dScMgTrampoline_c::CanEndState, from its vtable slot. */
-int dScMgTrampoline_c::CanEndState(int /* mode */) {
+int dScMgTrampoline_c::CanEndState(int ) {
     Puff_ClearAll(0, sTrmpPuffXByLanguage[GetGameLanguage()]);
     return 1;
 }
@@ -496,22 +457,14 @@ void dScMgTrampoline_c::StateIntro() {
         }
 
         TrmpLine::CreateStartLineT1();
-        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, FX32_CONST(8) /* x = 8 px, 20.12 */);
+        PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, FX32_CONST(8) );
         BeginPlay();
         return;
     }
 
     {
         int t = FX_Div(counter << 12, FX32_CONST(90));
-        /* Kept volatile: the ROM spills the previous point to the stack
-           across the random draw; plain locals DIFF (measured 2026-11-08).
-           Re-measured 2026-11-16 (#821 r22): a whole-struct copy
-           `Vec2s prev = mTouch` keeps the stack slot but loads it with
-           ldrh, not ldrsh (10/104); member-wise Vec2s, s16[2] (assigned
-           or brace-initialised) and (&prev)->x are all kept in registers.
-           Kept (#821 r79): `const Vec2s prev = mTouch`, `Vec2s prev(mTouch)`
-           and the copy's fields cast back to s16 are 10 words off (ldrh);
-           the copy taken before the FX_Div is 0x1a4. */
+
         volatile s16 prevX = mTouch.x;
         volatile s16 prevY = mTouch.y;
         int penX = sTrmpStartTouchX * t + sTrmpIntroFromX * (FX32_CONST(1.0) - t);
@@ -563,7 +516,7 @@ void dScMgTrampoline_c::UpdateScroll() {
         ApproachLinear(mScrollY, mScrollTargetY, TRMP_SCROLL_SPEED);
         mScrollOffsetY = 0;
     } else {
-        mScrollOffsetY = (mScrollHoldTimer & 2) >> 1; /* 1 px shake, toggling every 2 frames */
+        mScrollOffsetY = (mScrollHoldTimer & 2) >> 1;
     }
 }
 
@@ -593,7 +546,7 @@ void dScMgTrampoline_c::StatePlay() {
             }
             mTimer = TRMP_MARIO_INTERVAL_FRAMES;
             {
-                int speedUp = sTrmpComboCount * 2; /* 2 frames shaved per combo */
+                int speedUp = sTrmpComboCount * 2;
                 if (speedUp > TRMP_MARIO_INTERVAL_SPEEDUP)
                     speedUp = TRMP_MARIO_INTERVAL_SPEEDUP;
                 mTimer -= speedUp;
@@ -612,7 +565,7 @@ void dScMgTrampoline_c::StatePlay() {
             }
             Sound::PlayBank2_2D(NCS_SE_MGS_GOLDOR);
             {
-                unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff; /* 31-bit random */
+                unsigned int rnd = RandomIntInternal(&gActorRng.value) & 0x7fffffff;
                 int scaled = (rnd >> 19) * TRMP_DOOR_SWITCH_FRAMES;
                 mDoorSwitchTimer = (s16)((scaled >> 12) + TRMP_DOOR_SWITCH_FRAMES);
                 mDoorBlinkTimer = 0;
@@ -730,9 +683,6 @@ void dScMgTrampoline_c::UpdateTouchInput() {
     }
 }
 
-/* Slot 6. The field at 0x5004 is a pointer to member function: the current
- * state, one of the five State functions. The header keeps it as two raw
- * words, so it is cast to dScMgTrampoline_c::State here to dispatch. */
 s32 dScMgTrampoline_c::Behavior() {
     int saved = sTrmpComboCount;
     TrmpFx_UpdateAll();
@@ -744,9 +694,6 @@ s32 dScMgTrampoline_c::Behavior() {
     return 1;
 }
 
-/* Draws the three miss icons, the two door arrows, and the flashing mark.
-   The arrows slide in mArrow1X / mArrow2X; mDoorBlinkPhase picks the frame
-   on the lit side. */
 s32 dScMgTrampoline_c::Render() {
     int lives;
     int iconX;
@@ -772,7 +719,7 @@ s32 dScMgTrampoline_c::Render() {
         }
     }
 
-    Mg_DrawTopRightCounter(sTrmpComboCount, 4 /* digits */);
+    Mg_DrawTopRightCounter(sTrmpComboCount, 4 );
 
     side = mDoorSide;
     door0Frame = 1;
@@ -801,13 +748,11 @@ s32 dScMgTrampoline_c::Render() {
     return 1;
 }
 
-/* Slot 3. */
 s32 dScMgTrampoline_c::CleanupResources() {
     Mg_CommitRecords();
     return 1;
 }
 
-/* dScMgTrampoline_c::OnGraphCallback2, from its vtable slot. */
 int dScMgTrampoline_c::OnGraphCallback2() {
     if (!dScMgD3DBase_c::OnGraphCallback2())
         return 0;
@@ -825,12 +770,10 @@ int dScMgTrampoline_c::OnGraphCallback2() {
     return 1;
 }
 
-/* dScMgTrampoline_c::OnGraphCallback3, from its vtable slot. */
 int dScMgTrampoline_c::OnGraphCallback3() {
     return dScMgD3DBase_c::OnGraphCallback3() != 0;
 }
 
-/* dScMgTrampoline_c::OnGraphCallback0, from its vtable slot. */
 int dScMgTrampoline_c::OnGraphCallback0() {
     volatile u16 fill;
     Vec2s from;
@@ -878,7 +821,7 @@ int dScMgTrampoline_c::OnGraphCallback0() {
 void dScMgTrampoline_c::InitBrush(int layer) {
     volatile unsigned short t0;
     volatile unsigned short t1;
-    int tile = 0x7000; /* screen entry: palette 7, tile 0 */
+    int tile = 0x7000;
     char *scrPtr;
     char *charPtr;
     int i;
@@ -919,17 +862,8 @@ void dScMgTrampoline_c::InitBrush(int layer) {
     GX_LoadBGPltt(sTrmpBrushPltt, TRMP_BRUSH_PLTT_OFFSET, TRMP_BRUSH_PLTT_BYTES);
 }
 
-/* Kept for PaintSquare: see the file comment above for why it reaches the
-   whole TU instead of just that function. Kept (#821 r79): y recomputed
-   from the row counter and the inner loop as a do-while are 0x180, a
-   tile local 0x188, against 0x170. */
 #pragma opt_loop_invariants off
 
-/* Slot 34, the brush stamp. dScMgD3DBase_c does not override this slot,
-   so each trampoline class has its own; they differ only in the shape
-   table (sTrmpBrushWord here, _02142f78 in dScMgTrampoline2_c).
-   bgLayer (+0x6c, in the base padding) picks the character base. No
-   wrapped-region branch: a 3D minigame owns the top screen. */
 void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
     int half;
     int left;
@@ -968,11 +902,10 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
                         }
 
                         addr =
-                            (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & TRMP_TILE_COORD_MASK) * 4 /* 4bpp tile row address: 32 tiles per row, 32 bytes per tile, 4 bytes per pixel row */);
+                            (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & TRMP_TILE_COORD_MASK) * 4 );
 
                         MIi_CpuCopy32(addr, sTrmpBrushWord, TRMP_BRUSH_ROW_BYTES);
-                        /* Kept as `-1 ^`: the `~` spelling DIFFs here (measured 2026-11-08). */
-                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & TRMP_TILE_COORD_MASK) * 4)))) | /* 8 pixels of 4 bits per tile row */
+                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & TRMP_TILE_COORD_MASK) * 4)))) |
                                             (colour << ((x & TRMP_TILE_COORD_MASK) * 4));
                         MIi_CpuCopy32(sTrmpBrushWord, addr, TRMP_BRUSH_ROW_BYTES);
                     }
@@ -989,7 +922,6 @@ void TrmpScorePopup::TrmpFx_InitPool(int count) {
     sTrmpFxCount = count;
 }
 
-/* .c-derived member: C linkage for the whole block */
 void TrmpFx_Spawn(int x, int y) {
     int i;
     for (i = sTrmpFxCount - 1; i >= 0; i--) {
@@ -1000,7 +932,6 @@ void TrmpFx_Spawn(int x, int y) {
     }
 }
 
-/* .c-derived member: C linkage for the whole block */
 void TrmpFx_ClearAll(void) {
     int i;
     for (i = 0; i < sTrmpFxCount; i++) {
@@ -1009,7 +940,6 @@ void TrmpFx_ClearAll(void) {
     sTrmpFxList = 0;
 }
 
-/* .c-derived member: C linkage for the whole block */
 void TrmpFx_UpdateAll(void) {
     int i;
     for (i = 0; i < sTrmpFxCount; i++) {
@@ -1017,7 +947,6 @@ void TrmpFx_UpdateAll(void) {
     }
 }
 
-/* .c-derived member: C linkage for the whole block */
 void TrmpFx_DrawAll(void) {
     TrmpScorePopup *node = sTrmpFxList;
     if (node == 0)
@@ -1058,7 +987,6 @@ void TrmpScorePopup::TrmpFx_Unlink() {
     }
 }
 
-/* Fills a slot with fixed parameters and tail-calls TrmpFx_Link. */
 void TrmpScorePopup::Spawn(int y, int number) {
     x = FX32_CONST(272);
     this->y = y;

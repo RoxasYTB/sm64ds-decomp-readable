@@ -1,67 +1,25 @@
-//cpp
-/* Bob-omb Squad. The player aims a Bob-omb with the stylus and fires it
- * up the board; a shot that reaches a target knocks the balls loose.
- * 76 functions, the class's whole linker
- * unit, closing with its factory dScMgPachinko_c_classInit. Below it is the
- * pair-match card game (d_s_mg_m_carlo2.cpp); above it is the next class's
- * destructor.
- *
- * Functions run in ROM order here, lowest address first, under `#pragma
- * defer_codegen off`. Do not reorder.
- *
- * Everything between D0 and StartRound is a dScMgPachinko_c member: every
- * caller passes the scene in r0. The five state tables are pointer-to-member
- * tables on the scene, filled at static init from &dScMgPachinko_c:: member
- * pointers: balls (7 states), Bob-ombs (5), pipes (4), the flyer (5) and the
- * background (4).
- */
-
-// leftovers:
-// - The func_ and data_ helpers are unnamed in symbols.txt.
-// - Ball_AimAtTarget and BobOmb_StateAim keep the field-base addressing
-//   above; natural indexing misses in each (AimAtTarget's note gives the
-//   sizes; StateAim's note gives its two measurements, 2026-11-13).
-//   Re-measured (#821, round 42): AimAtTarget's three trailing record
-//   writes as mBall[i].f are 0x24c of 0x240, through the `ball` pointer
-//   already in scope 0x234, and with the angle read through it as well
-//   0x228. They are spelled as `ball`'s own initialiser, re-evaluated
-//   (#821 r73, identical object); `ball->` for any one of the three is
-//   0x23c-0x244.
-// - The BG2 character fills (ClearAimLine, _CheckTargetsLeft,
-//   _DrawAimLine, InitResources) go through a volatile zero; in
-//   ClearAimLine a by-reference fill wrapper is 7 words off
-//   (measured 2026-11-06). Re-measured (#821, round 42): plain locals are
-//   short in all four (0x98 of 0xac, 0xc8 of 0xd0, 0x404 of 0x40c, 0x41c
-//   of 0x42c), and passing the 0 straight to MI_CpuFill16 gives the same
-//   short sizes in the first three.
-// - PlotSubBg2Pixels, Ball_DrawAll, Ball_AimAtTarget and BobOmb_StateAim
-//   each keep one optimizer pragma. No file-wide form exists (#821, round
-//   42): opt_loop_invariants off over the whole file moves 4 other
-//   functions, opt_common_subs off 32, opt_propagation off 51, and
-//   opt_prelinearize off is an internal compiler error in Bg_Update.
-
-#define PACHINKO_HIT_RADIUS         0x18 /* px: a shot or a ball this close to a target counts as a hit */
-#define PACHINKO_HIT_NEAR           0x10 /* px: the target's box reaches this far left and above */
+#define PACHINKO_HIT_RADIUS         0x18
+#define PACHINKO_HIT_NEAR           0x10
 #define PACHINKO_HIT_PAUSE_FRAMES   0x20
-#define PACHINKO_FX_KIND_B          2    /* Fx_Spawn kind drawn from sPachinkoFxSpritesB */
-#define PACHINKO_FX_FRAME_TICKS     6    /* frames per effect frame */
+#define PACHINKO_FX_KIND_B          2
+#define PACHINKO_FX_FRAME_TICKS     6
 #define PACHINKO_FX_LAST_FRAME_A    3
 #define PACHINKO_FX_LAST_FRAME_B    5
-#define PACHINKO_FX_TARGET_LEAD     2    /* the hit target disappears this many frames before the effect ends */
+#define PACHINKO_FX_TARGET_LEAD     2
 #define PACHINKO_BALL_POP_FRAMES    16
 #define PACHINKO_FLYER_TRACKS       4
-#define PACHINKO_FLYER_SLOW_RIGHT_X 0xc0 /* a flyer heading right starts slowing here, px */
-#define PACHINKO_FLYER_TURN_RIGHT_X 0xf0 /* ... and turns round here */
+#define PACHINKO_FLYER_SLOW_RIGHT_X 0xc0
+#define PACHINKO_FLYER_TURN_RIGHT_X 0xf0
 #define PACHINKO_FLYER_SLOW_LEFT_X  0x40
 #define PACHINKO_FLYER_TURN_LEFT_X  0x10
-#define PACHINKO_FLYER_PAUSE_RAND   8    /* it then pauses 16 to 30 frames, in steps of two */
+#define PACHINKO_FLYER_PAUSE_RAND   8
 #define PACHINKO_FLYER_PAUSE_MIN    16
-#define PACHINKO_FLYER_DESCEND_END  0xc0 /* px above the screen where the descent stops */
-#define PACHINKO_FLYER_PASSES_RAND  3    /* passes across the screen before it leaves: 2 to 4 */
+#define PACHINKO_FLYER_DESCEND_END  0xc0
+#define PACHINKO_FLYER_PASSES_RAND  3
 #define PACHINKO_FLYER_PASSES_MIN   2
-#define PACHINKO_FLYER_DELAY_RAND   32   /* frames before a flyer appears: 512 plus 0..31 times 8 (or 4 with one target left) */
+#define PACHINKO_FLYER_DELAY_RAND   32
 #define PACHINKO_FLYER_DELAY_MIN    512
-#define PACHINKO_PIPE_TICKS         4    /* frames per pipe animation frame */
+#define PACHINKO_PIPE_TICKS         4
 #define PACHINKO_PIPE_START_FRAMES  3
 #define PACHINKO_PIPE_LOOP_FRAMES   6
 #define PACHINKO_PIPE_IDLE_FRAMES   8
@@ -70,14 +28,14 @@
 #define PACHINKO_SUB_BG3_PRIORITY   2
 #define PACHINKO_DECO_ROWS          PACHINKO_NUM_ROWS
 #define PACHINKO_SCORE_DIGITS       6
-#define PACHINKO_BG_SINK_Y          0x40 /* the sinking background is off the screen from here, px */
+#define PACHINKO_BG_SINK_Y          0x40
 #define PACHINKO_BG_SCROLL_END_X    (-0x90)
 #define PACHINKO_BG_WAIT_FRAMES     600
-#define PACHINKO_BALL_SIDE_BASE     FX32_CONST(0.375) /* sideways drift speed at wave level 0 */
+#define PACHINKO_BALL_SIDE_BASE     FX32_CONST(0.375)
 #define PACHINKO_BALL_SIDE_PER_LEVEL_SHIFT 7
-#define PACHINKO_BALL_FALL_BASE     FX32_CONST(0.25)  /* initial fall speed at low levels */
+#define PACHINKO_BALL_FALL_BASE     FX32_CONST(0.25)
 #define PACHINKO_BALL_FALL_PER_LEVEL FX32_CONST(0.0390625)
-#define PACHINKO_BALL_FALL_HIGH_BASE FX32_CONST(0.71875) /* ... above PACHINKO_WAVE_LEVEL_BOOST */
+#define PACHINKO_BALL_FALL_HIGH_BASE FX32_CONST(0.71875)
 #define PACHINKO_BALL_LIMIT_BASE    FX32_CONST(0.375)
 #define PACHINKO_BALL_LIMIT_HIGH    FX32_CONST(0.84375)
 #define PACHINKO_BALL_FALL_RAND     8
@@ -86,13 +44,13 @@
 #define PACHINKO_BALL_WALL_RIGHT    0xf0
 #define PACHINKO_BALL_WALL_LEFT     0x10
 #define PACHINKO_BALL_DRIFT_ACCEL   FX32_CONST(0.0078125)
-#define PACHINKO_DRIFT_RIGHT        1 /* mBall driftDir values besides 0 (straight) */
+#define PACHINKO_DRIFT_RIGHT        1
 #define PACHINKO_DRIFT_LEFT         2
 #define PACHINKO_DRIFT_TIMER_RAND   32
 #define PACHINKO_DRIFT_TIMER_MIN    32
 #define PACHINKO_DRIFT_RETURN_MIN   16
 #define PACHINKO_DRIFT_PAUSE_RAND   16
-#define PACHINKO_GLIDE_NUM          9 /* glide speed: nine tenths of the distance */
+#define PACHINKO_GLIDE_NUM          9
 #define PACHINKO_GLIDE_DEN          10
 #define PACHINKO_FALL_TRACKS        6
 #define PACHINKO_FALL_PITCH_RANGE   0x180
@@ -114,21 +72,18 @@
 #include "math/CalcLib.h"
 #include "mg_banner_ids.h"
 
-/* Behavior's phase (mPhase) */
 #define PACHINKO_NUM_ROWS      3
 #define PACHINKO_NUM_TARGETS   4
 #define PACHINKO_NUM_PIPES     2
 #define PACHINKO_NUM_POPUPS    30
 #define PACHINKO_MAX_LEVEL     9998
 #define PACHINKO_MAX_COMBO     5
-#define PACHINKO_BALL_STRIDE   0x38 /* sizeof(dScMgPachinko_ball) */
-#define PACHINKO_SHOT_STRIDE   0x38 /* size of one mShot record */
+#define PACHINKO_BALL_STRIDE   0x38
+#define PACHINKO_SHOT_STRIDE   0x38
 
-/* A random 0 or 1. */
 #define PACHINKO_COIN_FLIP() PACHINKO_RAND(2)
-#define PACHINKO_RAND_MASK    0x7fff /* RandomIntInternal gives 15 usable bits */
+#define PACHINKO_RAND_MASK    0x7fff
 
-/* Timing, frames. */
 #define PACHINKO_POPUP_FRAMES       48
 #define PACHINKO_END_DELAY          64
 #define PACHINKO_SHOT_FRAMES        64
@@ -136,9 +91,8 @@
 #define PACHINKO_FIRST_WAVE_DELAY   96
 #define PACHINKO_WAVE_START_DELAY   80
 #define PACHINKO_MIN_WAVE_DELAY     32
-#define PACHINKO_PROMPT_HIDE_SCORE  3000 /* the touch prompt is hidden from this score on */
+#define PACHINKO_PROMPT_HIDE_SCORE  3000
 
-/* Waves: every PACHINKO_SPAWNS_PER_LEVEL spawns raise mWaveLevel. */
 #define PACHINKO_SPAWNS_PER_LEVEL   10
 #define PACHINKO_WAVE_LEVEL_LIMIT   0x28
 #define PACHINKO_WAVE_SLOT_ROWS     16
@@ -152,10 +106,9 @@
 #define PACHINKO_ROW_TILT           0x1000
 #define PACHINKO_ROUND_HALF         0x800
 
-/* Screen layout, px. */
-#define PACHINKO_LAUNCH_X       0x80  /* where shots are launched from */
+#define PACHINKO_LAUNCH_X       0x80
 #define PACHINKO_LAUNCH_Y       0x20
-#define PACHINKO_LAUNCH_RADIUS  6     /* a shot this close to the launch point has not been pulled yet */
+#define PACHINKO_LAUNCH_RADIUS  6
 #define PACHINKO_DRAG_MAX_X     0xf8
 #define PACHINKO_DRAG_MIN_X     8
 #define PACHINKO_DRAG_MAX_Y     0xb8
@@ -180,21 +133,19 @@
 #define PACHINKO_BALL_MIN_Y         0x110
 #define PACHINKO_BALL_TOP_Y         0xf2
 
-/* Sub-screen BG2 holds the aim line: 4bpp, 8x8 tiles. */
 #define PACHINKO_BG2_BYTES          0x6000
 #define PACHINKO_TILE_PIXEL_MASK    7
-#define PACHINKO_PLOT_DOT_SIZE      2 /* PlotSubBg2Pixels draws a 2x2 dot */
+#define PACHINKO_PLOT_DOT_SIZE      2
 #define PACHINKO_AIM_SEGMENTS       2
 #define AIM_LEFT_PIVOT_X            0x6c
 #define AIM_RIGHT_PIVOT_X           0x94
 #define AIM_PIVOT_Y                 0x22
 #define AIM_LINE_OFFSET             4
-#define AIM_LINE_COLOR              2 /* pixel value written into the 4bpp tile */
+#define AIM_LINE_COLOR              2
 
-/* Resource loading. */
 #define PACHINKO_BG_PLTT_OFFSET     0x60
 #define PACHINKO_BG_PLTT_BYTES      0x1a0
-#define PACHINKO_SCREEN_BYTES       0x800 /* one 32x32 BG screen */
+#define PACHINKO_SCREEN_BYTES       0x800
 #define PACHINKO_OBJ_PLTT_BYTES     0x100
 #define PACHINKO_BG2_FILL           0x3073
 #define PACHINKO_BG2_FILL_BYTES     0x1000
@@ -206,35 +157,26 @@
 #define PACHINKO_PLAY    1
 #define PACHINKO_RESULTS 2
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN        0x0005
 #define ASSET_D_2D_KOOPA_SHIP_UP_NSC_BIN       0x0006
 #define ASSET_D_2D_MG_BG_KOOPA_SHIP_UP_NCG_BIN 0x0046
 
-
-/* Indices into sPachinkoBgStateTable, named after the state each row runs. */
 #define BG_WAITING  0
 #define BG_RISE_IN  1
 #define BG_SCROLL   2
 #define BG_SINK_OUT 3
 
-
-/* Indices into sPachinkoFlyerStateTable, named after the state each row runs. */
 #define FLYER_WAITING 0
 #define FLYER_DESCEND 1
 #define FLYER_CROSS   2
 #define FLYER_PAUSE   3
 #define FLYER_LEAVE   4
 
-
-/* Indices into sPachinkoPipeStateTable, named after the state each row runs. */
 #define PIPE_PICK 0
 #define PIPE_RISE 1
 #define PIPE_SINK 2
 #define PIPE_IDLE 3
 
-
-/* Indices into sPachinkoBallStateTable, named after the state each row runs. */
 #define BALL_WAITING   0
 #define BALL_FALL      1
 #define BALL_DRIFT     2
@@ -243,16 +185,12 @@
 #define BALL_SPIN_AWAY 5
 #define BALL_POP       6
 
-
-/* Indices into sPachinkoBobOmbStateTable, named after the state each row runs. */
 #define BOBOMB_WAIT_GRAB 0
 #define BOBOMB_AIM       1
 #define BOBOMB_FLYING    2
 #define BOBOMB_FALL_AWAY 3
 #define BOBOMB_REMOVE    4
 
-
-/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN 0x005c
 #define ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN 0x005d
 #define ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN 0x005e
@@ -262,27 +200,15 @@
 #define ASSET_D_2D_MG_PACHINKO_NCG_BIN         0x00e0
 #define ASSET_D_2D_MG_PACHINKO_NCL_BIN         0x00e1
 
-
-/* The five state tables are pointer-to-member tables on the scene. */
 typedef void (dScMgPachinko_c::*PMF)(int);
 
-/* The sprite record Mg_RenderSpriteBothScaled draws; only handled by pointer here. */
 struct OamAttr;
 
-/* The 2x2 rotate-and-scale matrix Ball_DrawAll hands the sprite
-   drawer. */
 #include "Matrix2x2.h"
 
-/* The two functions that keep the ROM's field-base addressing
- * (Ball_AimAtTarget, BobOmb_StateAim) reach a record field as the scene
- * plus the field's whole-scene offset, then add the pre-scaled index
- * i * 0x38; each one's note gives what mBall[i].f / mShot[i].f measured.
- * Ball_AimAtTarget spells it through mBall itself; SHOT_OFF is the
- * whole-scene offset StateAim adds to its scene cursor. */
 #define SHOT_BASE ((int)&((dScMgPachinko_c *)0)->mShot)
 #define SHOT_OFF(member) (SHOT_BASE + (int)&((dScMgPachinko_shot *)0)->member)
 
-/* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
 #define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 namespace cstd {
@@ -295,8 +221,6 @@ namespace Sound {
 }
 
 extern "C" {
-
-/* --- shared ov004, main and library helpers --- */
 extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern void Mg_DrawBigNumber(int x, int y, int h, int a, int b, int c, int d);
 extern int Mg_GetSubmittedScore(void);
@@ -321,16 +245,13 @@ extern void FreeGfxSlotsById(int arg);
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
 extern void Deallocate(void *p);
-/* local extern: nitro/gx/gx_load.h leaves GX_LoadBG3Scr out until
- * decl_common.h's non-const spelling of it goes. */
+
 extern void GX_LoadBG3Scr(void *dst, u32 offset, u32 len);
 
-/* --- ROM data this TU reads --- */
 extern unsigned char gMainScreenLayers;
 extern u8 gSubScreenLayers;
 
 extern OamAttr *sPachinkoDecoSprite;
-/* Pipe and target tables, address order. Equal sizes stay in this order. */
 extern const unsigned char sPachinkoPipeRiseStartFrames[4] = {4, 5, 6, 0};
 extern const unsigned char sPachinkoPipeSinkStartFrames[4] = {6, 5, 4, 0};
 extern const unsigned char sPachinkoPipeRiseFrames[8] = {0, 1, 2, 3, 2, 1, 0, 0};
@@ -355,20 +276,17 @@ extern OamAttr *sPachinkoBobOmbSprites;
 extern u16 sPachinkoPopScores[];
 extern u8 sPachinkoWaveSlots[];
 
-/* The five state tables; their definitions are the tail of this file. */
 extern PMF sPachinkoBgStateTable[];
 extern PMF sPachinkoPipeStateTable[];
 extern PMF sPachinkoBobOmbStateTable[];
 extern PMF sPachinkoFlyerStateTable[];
 extern PMF sPachinkoBallStateTable[];
-
-} /* extern "C" */
+}
 extern int ScreenXToPan(int a);
 extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
 extern int Sound_PlayIfNotActive(int handle, int player, int id, short unused);
 
-/* Both D1 and D0 come from this one definition. */
 dScMgPachinko_c::~dScMgPachinko_c()
 {
 }
@@ -502,7 +420,6 @@ void dScMgPachinko_c::Bg_StateWaiting(int idx) {
     Deco_ShowAll();
 }
 
-/* Dispatches through sPachinkoBgStateTable. */
 void dScMgPachinko_c::Bg_Update() {
     if (mBg[0].active) {
         (this->*sPachinkoBgStateTable[mBg[0].state])(0);
@@ -673,9 +590,6 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
     }
 }
 
-/* Moves flyer i down: y += vy. While y is still below -0xc0 it slows
-   (vy -= 0x60); once it reaches -0xc0 it snaps to -0xc0000 and stops.
-   Then hands on to Flyer_StateCross. */
 void dScMgPachinko_c::Flyer_StateDescend(int i) {
     mFlyer[i].y += mFlyer[i].vy;
     if (mFlyer[i].y >> 12 >= -PACHINKO_FLYER_DESCEND_END) {
@@ -713,7 +627,6 @@ void dScMgPachinko_c::Flyer_StateWaiting(int idx) {
     mFlyer[idx].vy = FX32_CONST(2);
 }
 
-/* Dispatches through sPachinkoFlyerStateTable. */
 void dScMgPachinko_c::Flyer_Update() {
     if (mFlyer[0].active == 0)
         return;
@@ -833,14 +746,10 @@ void dScMgPachinko_c::CheckTargetsLeft() {
     Pipe_SetAll(1);
 }
 
-/* Does not read `this`. */
 void dScMgPachinko_c::DrawScore() {
     Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), PACHINKO_SCORE_DIGITS);
 }
 
-/* Draws the high score: the stored best comes back from Mg_GetTopRecord
-   as a full word and goes straight to the HUD's number drawer. Does not
-   read `this`. */
 void dScMgPachinko_c::DrawTopRecord() {
     Mg_DrawTopLeftCounter(Mg_GetTopRecord());
 }
@@ -907,27 +816,9 @@ void dScMgPachinko_c::ClearAimLine() {
 }
 
 #pragma push
-/* Kept (#821 r79): py, line, tileY and lineOfs recomputed in the inner loop, do-while loops and
-   a py counter are 10, 10 and 34 words off of 32. */
+
 #pragma opt_loop_invariants off
-/* Sets the 2x2 block of pixels centred on (x, y) in the sub BG2 character
-   data, 4bpp tiles laid out 32 to a row: y picks the tile row and the
-   4-byte line inside the tile, x the tile column and the nibble. It does
-   not read `this`.
-   Kept, measured (#821, 2026-11-16): without opt_loop_invariants off this
-   body is the right 0x80 (j's zero still comes off the stack) but 10 of 32
-   words off: py & 7 and py >> 3 swap order and xb, lineOfs and rowTile
-   rotate registers. 36 orders of the staged assignments land on the same
-   10 words or a word short; dropping x0 (a fresh px), or hoisting rowTile
-   and xb out of the inner loop, is 0x7c, and the unstaged one-line index
-   is 0x78. dScMgPachinko2_c's twin keeps the same pragma.
-   The byte-offset store stays too (#821, re-measured 2026-11-16): the ROM
-   adds lineOfs to the tile's address as a register offset. With tile =
-   rowTile + (x >> 3), bp[tile * 8 + line] is 0x7c, and (bp + tile * 8)[line],
-   a u32 *tile local or bp[tile * 8 + (lineOfs >> 2)] is 0x84. A 32-byte
-   tile type (u32 (*)[8], a { u32 line[8]; } struct, a tile row pointer,
-   either operand order) is the right 0x80 but 15 of 32 words off: line * 4
-   is folded into the tile base and the registers rotate. */
+
 void dScMgPachinko_c::PlotSubBg2Pixels(int x, int y, int colour) {
     int i, j, py, line, tileY, lineOfs, rowTile, xb, x0;
     u32 *bp;
@@ -1204,8 +1095,6 @@ void dScMgPachinko_c::Pipe_StateRise(int i) {
     mPipe[i].sprite = sPachinkoPipeRiseStartFrames[0];
 }
 
-/* Rolls a random kind for pipe n from sPachinkoPipeKinds and resets it to
-   rise (or, for kind 2, sink). */
 void dScMgPachinko_c::Pipe_StatePick(int n) {
     u32 rnd = RandomIntInternal(&gMinigameRng.value);
     int kind = sPachinkoPipeKinds[(((rnd >> 16) & PACHINKO_RAND_MASK) * 2) >> 15];
@@ -1223,7 +1112,6 @@ void dScMgPachinko_c::Pipe_StatePick(int n) {
     mPipe[n].visible = 1;
 }
 
-/* Dispatches through sPachinkoPipeStateTable. */
 void dScMgPachinko_c::Pipe_UpdateAll() {
     int i;
     for (i = 0; i < PACHINKO_NUM_PIPES; i++) {
@@ -1252,9 +1140,7 @@ void dScMgPachinko_c::Pipe_ResetAll() {
 }
 
 #pragma push
-/* Kept (#821 r79): FX_Mul's operands swapped, FX_Mul(scale, trig) at the call, a one-expression
-   or s64-parameter FX_Mul, trig locals first, the sine product first and scale re-read per call
-   are 6 to 44 words off of 60; 6 is the floor (scale lands in sl, not ip). */
+
 #pragma opt_prelinearize off
 static inline int FX_Mul(int v1, int v2)
 {
@@ -1262,23 +1148,6 @@ static inline int FX_Mul(int v1, int v2)
     return (int)((t + PACHINKO_ROUND_HALF) >> 12);
 }
 
-/* Draws the 30 balls. A ball with `visible` set is drawn with the sprite
- * `sprite` picks, at its position plus offX/offY, through a 2x2
- * rotate-and-scale matrix: `rotation` is the angle (>> 4 indexes the shared
- * sine/cosine table) and the 20.12 `scale` is the scale. The products go through FX_Mul; spelled out in the body
- * they put the scale in the first smull's Rm instead of the table value.
- * Kept, measured (#821, 2026-11-16): without opt_prelinearize off this local
- * FX_Mul (and the SDK's own fx32 FX_Mul body) is 42 of 60 words off, every
- * callee-saved register in the loop rotated. Through fx.h's FX_MUL macro it is
- * 6 words off: the scale lands in sl instead of ip, so the two smulls take
- * other registers. 36 orders of the scale, sprite and matrix locals, the
- * matrix stores and the x/y reads, swapped FX_MUL operands, a fx32 or long
- * scale and an `idx` local all stay at 6. A ball pointer (local or walked)
- * is 56; a function-scope matrix 42.
- * Re-measured (#821, round 18): FX_MUL without the pragma stays 6 words off
- * with fx64 casts on both operands or on the scale alone, a block-scope loop
- * counter and a u16 rotation local. The sine product first is 18 off, fx16
- * or int sine/cosine locals 42, the scale re-read per product 52. */
 void dScMgPachinko_c::Ball_DrawAll() {
     int i;
     for (i = 0; i < BALL_NUM; i++) {
@@ -1343,27 +1212,9 @@ void dScMgPachinko_c::Ball_CheckPipes(int idx) {
 }
 
 #pragma push
-/* Kept (#821 r79): the angle read as ball->angle with the trig inline in FX_MUL, and a u16 & to
-   the angle slot, are 0x234 and 0x23c against 0x240. */
+
 #pragma opt_common_subs off
-/* Re-aims ball `i` at a randomly chosen active target. Bails out if no
- * mTarget slot is active, or if the ball has sunk below y=0. Takes the length
- * of the ball's current velocity vector, scales it to 9/10, picks a random
- * active mTarget, and rewrites the velocity as that speed pointed along
- * atan2 towards the chosen target, then fires a sound whose pan comes from
- * the ball's x.
- *
- * The two velocity-component base offsets must be introduced in the order
- * below: the constant pool emits 0x4668 before 0x466c, and the declaration
- * order is what fixes it.
- * opt_common_subs stays off: typed mBall[i] spellings land at 0x1fc-0x260 of 0x240 with or without it, so the field-base forms remain.
- * Kept, re-measured (#821, 2026-11-16): this body without the pragma is 0x23c;
- * the plain typed body (one sqrt expression, while-loop re-roll, every field
- * as mBall[i].f) is 0x260 without it and 0x230 with it. The ROM reaches each
- * field as its own this + offset base indexed by i * 0x38, the shape common
- * subexpressions off gives. Round 18: a `ball` pointer for every field is
- * 0x204 without the pragma and 0x200 with it; the squared length summed in
- * an s64 local is 0x260 / 0x230, as the one-expression form. */
+
 void dScMgPachinko_c::Ball_AimAtTarget(int i) {
     int idx;
     int n;
@@ -1705,21 +1556,6 @@ void dScMgPachinko_c::Ball_UpdateAll() {
     }
 }
 
-/* Ball `i` against every live Bob-omb: the first shot that has left the
- * launcher (state 2 or later) and lies within 0x18 pixels pops the ball. The
- * ball takes the shot's heading as its spin rotation, starts spinning away
- * (state 5) at 0x2000 along it, plays the pop sound and spawns the burst for
- * the shot's combo (capped at 5), and the shot's combo goes up by one.
- *
- * Two spellings are load-bearing, measured 2026-11-13:
- * - dx is taken before dy, and every operand of the sum of squares carries its
- *   own (s64) cast: (s64)dx * dx moves the loop counter and record base into
- *   other registers (16 words), and dy first emits the y field's offset to the
- *   literal pool ahead of x (5 words).
- * - the cosine and sine of the offset pair go through named fx16 locals;
- *   inline, the spin radius and the table read swap registers (16 words).
- */
-
 void dScMgPachinko_c::Ball_CheckHitByBobOmb(int i) {
     int j;
 
@@ -1887,47 +1723,8 @@ void dScMgPachinko_c::BobOmb_StateWaitGrab(int i) {
 
 #pragma push
 #pragma opt_propagation off
-/* One Bob-omb's stylus frame (mShot[i]). While the stylus is down the shot
- * follows the touch point through its grab offset, clamped into the 8..0xf8 x
- * 8..0xb8 box, the offset is re-derived, and the drag-speed sound is re-armed
- * at 0x17b or 0x17c depending on whether the distance from the launcher grew
- * by more than ten. On release the launch fires: the pull-back vector becomes
- * the shot's angle and speed (the square root scaled by 1.953, clamped to
- * 0xa000), that speed drives the sine table into velX/velY, and the shot is
- * re-seated at 0x80000, 0x28000 if the pull was too short.
- *
- * Four spellings only move registers, and each was measured:
- * - dy is taken before dx in both distance blocks;
- * - the second sine read goes through a named `const s16 *` (non-const changes
- *   the size; doing the same to the first read is worse), which keeps the two
- *   reads of FX_SinCosTable_ from sharing one table base;
- * - the last y clamp stores through `py`, assigned between the two x clamps;
- * - the first velocity word's table index is a block-scope local, not inline
- *   and not at function scope.
- * `opt_propagation off` was measured against deleting it outright.
- * The field-base form stays (measured 2026-11-13): typed mShot[i] under
- * opt_propagation off recomputes i * 0x38 after each call and branch (0x3e8
- * bytes of 0x3bc); typed without the pragma is the right size but schedules
- * the touch loads, the x/y reloads and the clamps differently (74 words,
- * unmoved by declaration order, idx type, vx/vy order, `py`, inline touch
- * reads, `+=` or else-if clamps).
- * Kept, re-measured (#821, 2026-11-16) in dScMgPachinko2_c::Ball_StateAim's
- * typed shape without the pragma: 0x3bc and 65 of 239 words off, every one in
- * the held branch (touch loads, x/y stores and reloads, clamp addresses); the
- * release branch, FX_CosIdx/FX_SinIdx products included, is exact. 16 held-
- * branch variants (touch locals or inline, int or u32 idx, operand and
- * read order) give 65-71; a shot pointer for the x clamps 62. With the pragma
- * that shape is 0x3e8. Round 18: plain mShot[i] at every use with typed
- * touch reads is 84 off (0x3e8 with the pragma); the twin's flat byte-view
- * touch reads bring it to 35, a launder for a pragma, so not taken.
- * The two velocity reads stay hand-indexed into FX_SinCosTable_: through
- * FX_CosIdx / FX_SinIdx the products take swapped registers (17-22 DIFF in
- * eleven spellings: inline, index local, fx16 local, speed read first).
- */
+
 void dScMgPachinko_c::BobOmb_StateAim(int i) {
-    /* Kept (#821 r73): (char *)&mShot[0].f + off is neutral for 11 of the 13
-       fields but not x/y (0x3b4 / 0x3c4), and x/y through an inline
-       (char *)this with the rest field-based is 0x3ac: the cursor copy pins. */
     char *c = (char *)this;
     s32 cx;
     s32 *py;
@@ -2153,7 +1950,7 @@ void dScMgPachinko_c::ResetRound() {
         mPipe[k].timer = 0;
         mPipe[k].sprite = 0;
         mPipe[k].state = PIPE_PICK;
-        mPipe[k].pad12 = 0; /* a byte nothing else touches */
+        mPipe[k].pad12 = 0;
         mPipe[k].active = 0;
         mPipe[k].visible = 0;
     }
@@ -2205,16 +2002,8 @@ void dScMgPachinko_c::ResetRound() {
     Bg_Start();
 }
 
-/* Vtable slot 18, an override of
-   dScMgBase_c::StartRound(int). The signature must repeat the base
-   declaration exactly, or mwcc appends a slot instead of overriding. */
 void dScMgPachinko_c::StartRound(int n)
 {
-    /* The score increment reads mLevel through a const view of `this`.
-       Without it mwcc CSEs the +0xbc field address into its own register
-       (add r2,r4,#0xbc / ldr [r2] / str [r2]) and the function grows a
-       word; the cartridge re-issues ldr r1,[r4,#0xbc] / str r1,[r4,#0xbc].
-       Same lever as dScMgPachinko2_c::StartRound. */
     const dScMgPachinko_c *ro = this;
 
     mPhase = PACHINKO_SETUP;
@@ -2229,7 +2018,6 @@ void dScMgPachinko_c::StartRound(int n)
     Bg_Start();
 }
 
-/* Vtable slot 9. */
 s32 dScMgPachinko_c::Render()
 {
     DrawTopRecord();
@@ -2245,7 +2033,6 @@ s32 dScMgPachinko_c::Render()
     return 1;
 }
 
-/* Vtable slot 6. */
 s32 dScMgPachinko_c::Behavior()
 {
     switch (mPhase) {
@@ -2300,7 +2087,6 @@ s32 dScMgPachinko_c::Behavior()
     return 1;
 }
 
-/* Vtable slot 0. */
 s32 dScMgPachinko_c::InitResources()
 {
     char *b;
@@ -2431,10 +2217,6 @@ void *dScMgPachinko_c_classInit() {
 
 BaseSpawnInfo<void> g_profile_MG_PACHINKO = {dScMgPachinko_c_classInit, 368, 368};
 
-/* The five state tables, defined in retail copy order: Bob-ombs, balls,
-   pipes, the flyer, then the background. Each &dScMgPachinko_c::X is its
-   own {function, adjustment} constant in .data, which
-   __sinit_d_s_mg_pachinko.cpp copies in. */
 PMF sPachinkoBobOmbStateTable[5] = {
     &dScMgPachinko_c::BobOmb_StateWaitGrab, &dScMgPachinko_c::BobOmb_StateAim,
     &dScMgPachinko_c::BobOmb_StateFlying,   &dScMgPachinko_c::BobOmb_StateFallAway,

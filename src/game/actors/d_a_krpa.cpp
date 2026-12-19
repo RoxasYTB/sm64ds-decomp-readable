@@ -1,33 +1,3 @@
-//cpp
-/* daKrpa_c -- the flame spitter (KERONPA), ov070; it spits KERONPA_FIRE.
- *
- * It turns toward the closest visible player within 700.0 (0x800 a frame)
- * and pulses in size from a frame table. With a player tracked, and while
- * it stands above gWaterHeight, it counts 115 frames and then spits: on
- * frame 30 of that animation it spawns KERONPA_FIRE (actor 0x10f, see
- * d_a_kp_fr.cpp) 80.0 in front of itself and plays sound 0x105. A collider
- * hit with flag 0x10 knocks it away tumbling (a mega kill, state 3). A
- * touch while it is being eaten (flag 0x20000) sends it to state 2, which
- * poofs it once neither 0x20000 nor 0x40000 is set.
- *
- * One TU, 25 functions. It began as the old one-function files
- * concatenated in reverse ROM order.
- *
- * DO NOT "TIDY" THESE -- each one is load-bearing:
- *   mwcc emits one .text section per ordinary definition in reverse source
- *   order; the inline destructor group comes out retail D1 then D0, no D2.
- *   ExecuteKnockedAway calls dBgCh_Actr_UpdateDiscreteNoLava_veneer: the
- *   veneer is the retail call destination.
- */
-
-// What stays, and why:
-// - The data_ov070_* SharedFilePtr / BCA / frame tables / state records are
-//   overlay .data, not this TU's data claim (consumers: the spit sequencer
-//   and the size-pulse reader in this TU).
-// - The two Matrix4x3_FromRotation* helpers keep a local extern "C": this
-//   TU's Matrix4x3 is the nested one, and math/MtxStack.h does not declare
-//   FromRotationXYZExt.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 
 #include "daKrpa_c.h"
@@ -46,32 +16,25 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KRPA_ENTER_IDLE_STATE_TIMER_FRAMES 115
 #define KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES 115
 #define KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES 45
 
-/* Opacity (0..31) of the drop shadow. */
 #define KRPA_SHADOW_ALPHA 15
-#define KRPA_IDLE_CURVE_FRAMES 100 /* frames of sKrpaIdleScaleCurve */
-#define KRPA_SPIT_CURVE_FRAMES 71 /* frames of sKrpaSpitScaleCurve */
-#define KRPA_SPIT_FIRE_FRAME 30 /* spit scale-curve frame on which the fireball leaves */
-#define KRPA_SHADOW_RADIUS 70 /* shadow radius per unit of scale */
+#define KRPA_IDLE_CURVE_FRAMES 100
+#define KRPA_SPIT_CURVE_FRAMES 71
+#define KRPA_SPIT_FIRE_FRAME 30
+#define KRPA_SHADOW_RADIUS 70
 
-/* sKrpaStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 #define STATE_SPIT 1
 #define STATE_EATEN 2
 #define STATE_KNOCKED_AWAY 3
 
-
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_KERONPA_FIRE 271
 
@@ -149,9 +112,7 @@ int daKrpa_c::Render() {
     return 1;
 }
 
-
 void daKrpa_c::OnPendingDestroy() {}
-
 
 int daKrpa_c::CleanupResources() {
     gKeronpaModelFile.Release();
@@ -179,8 +140,6 @@ extern const s32 sKrpaSpitTranslationKeys[1] = {
     0x0000,
 };
 
-/* Idle: two bones, scale keyed every frame on both, vertical translation on
- * the first bone. */
 extern const BCA_BoneTrack sKrpaIdleBoneTracks[2] = {
     {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
@@ -190,7 +149,6 @@ extern const BCA_BoneTrack sKrpaIdleBoneTracks[2] = {
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
 };
 
-/* Spit: two bones, scale on both, pitch on the first. */
 extern const BCA_BoneTrack sKrpaSpitBoneTracks[2] = {
     {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
      {{0, 1, 0}, {0, 0, 70}, {0, 0, 70}},
@@ -225,7 +183,6 @@ extern const s32 sKrpaScaleTranslationKeys[272] = {
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
-    /* Translation cycles through one rise and fall over the 100-frame idle. */
     0x0000, 0x07a7, 0x06b5, 0x05ce, 0x04f5, 0x0429, 0x036c, 0x02bf, 0x0222, 0x0197, 0x011f,
     0x00ba, 0x006a, 0x0030, 0x000c, 0x0000, 0x000c, 0x0030, 0x006a, 0x00ba, 0x011f, 0x0197,
     0x0222, 0x02bf, 0x036c, 0x0429, 0x04f5, 0x05ce, 0x06b5, 0x07a7, 0x08a4, 0x09ab, 0x0aba,
@@ -237,7 +194,6 @@ extern const s32 sKrpaScaleTranslationKeys[272] = {
     0x1533, 0x1400, 0x12cd, 0x119b, 0x106b, 0x0f3e, 0x0e14, 0x0cf0, 0x0bd2, 0x0aba, 0x09ab, 0x08a4,
 };
 
-/* The ROM templates UpdateFileOffsets rebases on load. */
 BCA_File sKrpaIdleAnimation = {
     {2, 0},
     100,
@@ -374,8 +330,7 @@ int daKrpa_c::EnterKnockedAway() {
     this->mStateIndex = STATE_KNOCKED_AWAY;
     return 1;
 }
-/* The collision update veneer is retained because it is the retail call
- * destination; the rest are ordinary real class calls. */
+
 int daKrpa_c::ExecuteKnockedAway() {
     this->mAngle.x = this->mAngle.x - DEG(22.5);
     this->mAnmModel.Advance();
@@ -447,22 +402,10 @@ void daKrpa_c::HandlePlayerHit() {
     this->ChangeState(STATE_KNOCKED_AWAY);
 }
 
-
 int daKrpa_c::OnYoshiTryEat() {
     return YOSHI_EAT_FIRE;
 }
 
-
-/* No separate body: the inline class destructor plus vtable instantiation
- * makes mwcc emit the retail deleting variant after D1. */
-
-
-/* No separate body: the inline class destructor emits this complete variant
- * first, through the class vtable instantiated in this TU. */
-
-/* Retail initializer order is the model handle (file 0x351) with its
- * destructor registration, then the eight {init,behavior} state-method
- * records copied in ascending table slot. */
 ModelFile gKeronpaModelFile(ASSET_KERONPA_BMD);
 daKrpaState sKrpaStates[4] = {
     {(daKrpaStateMethod)&daKrpa_c::EnterIdle, (daKrpaStateMethod)&daKrpa_c::ExecuteIdle},

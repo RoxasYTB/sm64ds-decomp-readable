@@ -1,16 +1,8 @@
-//cpp
 #include "common.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
 extern "C" {
-/* The table reads stay hand-indexed: the ROM doubles all three indices up
-   front, before the first call. Through FX_SinIdx/FX_CosIdx
-   (nitro/fx/fx_trig.h) each index is doubled at its own call instead, and
-   the function grows by 8 bytes, whether the shifted angles are locals (in
-   either order, declared together or at each call) or inline arguments. */
-/* mat = mat * RotZ(rz) * RotY(ry) * RotX(rx), angles as 0x10000-per-turn
- * binary angles. */
 void Math_RotateZYX(union Matrix4x3 *mat, int rx, int ry, int rz) {
     union Matrix4x3 t;
     int ix = (rx >> 4) * 2;

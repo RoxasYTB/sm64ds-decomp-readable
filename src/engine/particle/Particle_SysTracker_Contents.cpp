@@ -1,29 +1,10 @@
-//cpp
-/* dPa_c::level_c.
- *
- * The level-emitter registry: 64 emitter_c slots chained in 16 hash
- * buckets by id & 0xf. emitter_c::entry and emitter_c::cleanup set one
- * slot up and tear it down. level_c walks the slots, creates a system and
- * adds it to or cuts it from the table.
- *
- * Names: `dPa_c::level_c` is ROM RTTI (the callback classes are nested in
- * it). The member names follow Twilight Princess's dPa_control_c::level_c,
- * whose routines are this algorithm; see include/dPa_c.h.
- *
- * leftovers:
- * - emitter_c::entry copies mEmitter into a local before writing the
- *   direction. Writing through the member directly DIFFs entry.
- * - execute tests mStatus through IsRequested, an int-returning inline
- *   predicate. A plain if on emitter->mStatus == 1 DIFFs execute.
- * - gParticleControl is the global dPa_c. This TU does not own it.
- */
 #include "Particle__System.h"
 
-#define PA_EMITTERS_PER_LEVEL   0x40 /* the entries of level_c::mEmitter */
-#define PA_NUM_BUCKETS          16   /* the heads of mTable */
-#define PA_BUCKET_MASK          0xf  /* an emitter id picks its bucket with id & this */
-#define PA_SYSTEM_FLAG_4000     0x4000 /* particle system definition flag cleared on every entry (no recovered meaning) */
-#define PA_FIXED_POLYGON_ID     5    /* the polygon id forced on systems 0x50 and 0x52 when their range allows it */
+#define PA_EMITTERS_PER_LEVEL   0x40
+#define PA_NUM_BUCKETS          16
+#define PA_BUCKET_MASK          0xf
+#define PA_SYSTEM_FLAG_4000     0x4000
+#define PA_FIXED_POLYGON_ID     5
 
 bool dPa_c::level_c::emitter_c::entry(u32 id, u32 nameId, Vector3 &position,
                                       const Vector3_16f *direction, callback_c *callback) {
@@ -32,7 +13,7 @@ bool dPa_c::level_c::emitter_c::entry(u32 id, u32 nameId, Vector3 &position,
     mEmitter = gParticleControl->mManager->AddSystem(nameId, position);
     if (mEmitter == 0)
         return false;
-    if (nameId == 0x52 || nameId == 0x50) { // systems 0x50 and 0x52 (names not recovered)
+    if (nameId == 0x52 || nameId == 0x50) {
         if (mEmitter->polygonIDs.min <= PA_FIXED_POLYGON_ID && mEmitter->polygonIDs.max >= PA_FIXED_POLYGON_ID)
             mEmitter->polygonIDs.current = PA_FIXED_POLYGON_ID;
     }
@@ -76,7 +57,6 @@ dPa_c::level_c::level_c() {
         mTable[i] = 0;
 }
 
-/* mStatus is 1 while the emitter was requested this frame. */
 static inline int IsRequested(const dPa_c::level_c::emitter_c *emitter) {
     return emitter->mStatus == 1;
 }

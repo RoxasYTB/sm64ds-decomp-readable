@@ -1,41 +1,3 @@
-//cpp
-/* dsmt_menu_sound -- ov007 unit: 11 functions, .text only.
- *
- * The title menu's sound module. ov007 is the title and file-select menu
- * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
- * vtable, so no class name is claimed; the file is named after
- * its module.
- *
- * What the code does. The module owns 0x39 sound handles,
- * gMenuSoundHandles[0..0x38], one per entry of the sound-id table
- * gMenuSoundSeqIds, and four request flags, gMenuSoundLoopRequests[0..3],
- * for the looping sounds on handles 0x35..0x38. MenuSound_Create (called
- * from the init dispatcher, StartMenu) takes the handles from the
- * "sound" heap and the flags from the "sound request" heap;
- * MenuSound_Destroy (called from Menu_Shutdown, which tears every
- * menu module down) stops and releases them. MenuSound_StartSeq plays one
- * sound on its own handle and MenuSound_Play is the out-of-module
- * entry to it: a tail-call veneer the rest of the menu calls. A looping
- * sound is kept alive by MenuSound_KeepLoop, which starts it if it is not
- * playing and sets its request flag; MenuSound_UpdateLoops (called from
- * Menu_Update) stops every loop that was not requested since its
- * last run and clears the flags. MenuSound_UpdateSpeedLoop, MenuSound_UpdateModulationLoop and
- * MenuSound_UpdateTempoLoop keep loops 0x35, 0x36 and 0x37 alive and set their parameters
- * from their callers' values. MenuSound_Stop stops one sound and
- * MenuSound_StopAll stops all of them, with the caller's fade argument.
- *
- * Edges: every function here touches this module's bss block
- * (gSpeedLoopLoudFrames up to sParticleSprites) or calls one that does, and nothing outside the
- * range touches it. The previous function, MenuGfx_ResetVram, is one of
- * the init dispatcher's own helpers and touches none of it; the next one,
- * ParticleSprites_Update, belongs to the module whose bss block starts at
- * sParticleSprites.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- */
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nnsys/snd/player.h"
@@ -45,21 +7,18 @@
 #include "menu_sound_ids.h"
 #include "sound_data.h"
 
-/* NNS_SndPlayerSet* arguments. */
-#define MENU_SOUND_ALL_TRACKS     0xf  /* track mask: tracks 0-3 */
+#define MENU_SOUND_ALL_TRACKS     0xf
 #define MENU_SOUND_MAX_VOLUME     0x7f
-#define MENU_SOUND_STOP_FADE      5    /* frames MenuSound_Destroy fades each sound out over */
-#define MENU_SOUND_TEMPO_NORMAL   0x100 /* tempo ratio 1.0 */
+#define MENU_SOUND_STOP_FADE      5
+#define MENU_SOUND_TEMPO_NORMAL   0x100
 
-/* The speed loop reads the Q12 length of the smoothed (dx, dy) as a speed. */
-#define SPEEDLOOP_SMOOTH_WEIGHT   1000 /* Q12 weight of the new sample in the smoothing */
-#define SPEEDLOOP_QUIET_SPEED     5000 /* at or below: silent, pitch at its lowest */
-#define SPEEDLOOP_LOUD_SPEED      7000 /* at or above: full loudness */
-#define SPEEDLOOP_PITCH_MAX_SPEED FX32_CONST(5) /* at or above: pitch at its highest */
-#define SPEEDLOOP_PITCH_DROP      0x300 /* pitch drop at rest, 768 = one octave in 1/64 semitones */
-#define SPEEDLOOP_HOLD_FRAMES     3     /* frames the loud/quiet verdict must hold before it flips */
+#define SPEEDLOOP_SMOOTH_WEIGHT   1000
+#define SPEEDLOOP_QUIET_SPEED     5000
+#define SPEEDLOOP_LOUD_SPEED      7000
+#define SPEEDLOOP_PITCH_MAX_SPEED FX32_CONST(5)
+#define SPEEDLOOP_PITCH_DROP      0x300
+#define SPEEDLOOP_HOLD_FRAMES     3
 
-/* The modulation loop's ramps, in frames. */
 #define MODLOOP_DEPTH_RAMP_FRAMES 180
 #define MODLOOP_SPEED_RAMP_FRAMES 120
 #define MODLOOP_FADE_OUT_FRAMES   30
@@ -73,8 +32,8 @@ extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *, int);
 extern "C" int NNS_SndArcPlayerStartSeqArc(void *, unsigned int, int);
 
 extern int gMenuSoundSeqIds[];
-extern char gMenuSoundHeapName[]; /* "sound" */
-extern char gMenuSoundRequestHeapName[]; /* "sound request" */
+extern char gMenuSoundHeapName[];
+extern char gMenuSoundRequestHeapName[];
 int gSpeedLoopLoudFrames;
 int gSpeedLoopQuietFrames;
 int gSpeedLoopUpdateCount;
@@ -83,7 +42,6 @@ int gSpeedLoopInputX;
 int *gMenuSoundLoopRequests;
 NNSSndHandle *gMenuSoundHandles;
 
-/* Starts sound idx on its own handle. */
 int MenuSound_StartSeq(int idx) {
     NNS_SndHandleInit(&gMenuSoundHandles[idx]);
     return NNS_SndArcPlayerStartSeqArc(&gMenuSoundHandles[idx], NCS_SEQARC_SYSTEM, gMenuSoundSeqIds[idx]);
@@ -130,10 +88,7 @@ int *MenuSound_UpdateLoops(void) {
         if (gMenuSoundLoopRequests[i] == 0) {
             if (gMenuSoundHandles[sound].player != 0) {
                 NNS_SndPlayerStopSeq(&gMenuSoundHandles[sound], 1);
-                /* Never true (i is a loop index, 0..3): the reset of
-                 * MenuSound_UpdateSpeedLoop's smoothed input looks meant for
-                 * sound 0x35. The ROM keeps the test; without it MenuSound_UpdateLoops
-                 * does not match. */
+
                 if (i == MENU_SOUND_TITLE_DRAWLINE) {
                     gSpeedLoopInputX = 0;
                     gSpeedLoopInputY = 0;
@@ -147,19 +102,16 @@ int *MenuSound_UpdateLoops(void) {
     return arr;
 }
 
-/* Tail-call veneer: ldr ip, [pc]; bx ip; .word MenuSound_StartSeq. */
 extern "C" int MenuSound_Play(int idx) {
     return MenuSound_StartSeq(idx);
 }
 
-/* Stops sound idx if it is playing. */
 void MenuSound_Stop(int idx, int arg) {
     if (gMenuSoundHandles[idx].player == 0)
         return;
     NNS_SndPlayerStopSeq(&gMenuSoundHandles[idx], arg);
 }
 
-/* Keeps looping sound idx (0x35..0x38) alive this frame: starts it if idle and sets its request flag. */
 void MenuSound_KeepLoop(int idx) {
     if (gMenuSoundHandles[idx].player == 0) {
         MenuSound_StartSeq(idx);
@@ -167,12 +119,10 @@ void MenuSound_KeepLoop(int idx) {
     gMenuSoundLoopRequests[idx - MENU_SOUND_FIRST_LOOP] = 1;
 }
 
-/* Q12 lerp: from at t = 0, to at t = 0x1000. */
 static inline int BlendFx(int from, int to, int t) {
     return (int)(((s64)(FX32_CONST(1.0) - t) * from + (s64)t * to) >> 12);
 }
 
-/* Loop 0x35: volume and pitch follow the smoothed speed of (dx, dy). */
 void MenuSound_UpdateSpeedLoop(int dx, int dy) {
     int x = BlendFx(gSpeedLoopInputX, dx << 12, SPEEDLOOP_SMOOTH_WEIGHT);
     int y = BlendFx(gSpeedLoopInputY, dy << 12, SPEEDLOOP_SMOOTH_WEIGHT);
@@ -245,7 +195,6 @@ static inline int scale_div(int v, int range, int scale) {
     return (q * scale) >> 12;
 }
 
-/* Loop 0x36: modulation depth and speed ramp up over `frames`, or down when fading out. */
 void MenuSound_UpdateModulationLoop(int frames, int fadingOut) {
     NNSSndHandle *handle = &gMenuSoundHandles[MENU_SOUND_FACE_SUCK_LV];
     int depth, speed;
@@ -266,7 +215,6 @@ void MenuSound_UpdateModulationLoop(int frames, int fadingOut) {
     NNS_SndPlayerSetTrackModSpeed(handle, MENU_SOUND_ALL_TRACKS, speed);
 }
 
-/* Loop 0x37: tempo ratio and pitch shift with v. */
 void MenuSound_UpdateTempoLoop(int v) {
     NNSSndHandle *handle = &gMenuSoundHandles[MENU_SOUND_FACE_REV_LV];
     MenuSound_KeepLoop(MENU_SOUND_FACE_REV_LV);
@@ -275,7 +223,6 @@ void MenuSound_UpdateTempoLoop(int v) {
     NNS_SndPlayerSetTrackPitch(handle, MENU_SOUND_ALL_TRACKS, shift);
 }
 
-/* Stops every playing sound with the given fade. */
 extern "C" void MenuSound_StopAll(int arg) {
     int i;
     for (i = 0; i < MENU_SOUND_COUNT; i++) {

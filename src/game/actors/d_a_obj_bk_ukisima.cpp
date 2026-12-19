@@ -1,25 +1,3 @@
-//cpp
-/**
- * Whomp's Fortress spinning disc.
- *
- * No fields. InitResources / CleanupResources hand this overlay's
- * model and collision files to daObjKaitendai_c's shared ov002
- * helpers, plus a starting angle at sBkUkisimaSpinStep.
- * InitResourcesFrom types the slots as SharedFilePtr *m[2]
- * and CLPS_Block *clps.
- *
- * daObjBk_Ukisima_c_classInit is reconstructed (RTTI daObjBk_Ukisima_c,
- * BK_UKISIMA registry). Retail does not store that spelling.
- *
- * Notes:
- * - InitResourcesFrom / CleanupResourcesFrom are daObjKaitendai_c's
- *   Init/Cleanup helpers (the base leaves those slots pure virtual),
- *   defined in d_a_obj_kaitendai.cpp.
- * - sBkUkisimaSpinStep is the start-angle halfword.
- * - g_profile_BK_UKISIMA lives outside this TU (S14).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_bk_ukisima_AssetId { ASSET_BK_UKISIMA_BMD = 0x05a1, ASSET_BK_UKISIMA_KCL = 0x05a2 };
 
 #include "SpawnInfo.h"
@@ -28,9 +6,7 @@ enum d_a_obj_bk_ukisima_AssetId { ASSET_BK_UKISIMA_BMD = 0x05a1, ASSET_BK_UKISIM
 
 #include "ResourceDescriptor.h"
 
-/* Starting angle the disc is placed at. */
 s16 sBkUkisimaSpinStep = 0x80;
-/* The descriptor stays ROM data. */
 extern ResourceDescriptor sBkUkisimaResources;
 extern struct CLPS_Block sObjBkUkisimaClps;
 
@@ -46,7 +22,6 @@ s32 daObjBk_Ukisima_c::CleanupResources() {
     return CleanupResourcesFrom(&sBkUkisimaResources);
 }
 
-/* Retail construction order. mwcc emits __sinit_d_a_obj_bk_ukisima.cpp. */
 ModelFile gBkUkisimaModelFile(ASSET_BK_UKISIMA_BMD);
 ClsnFile gBkUkisimaCollisionFile(ASSET_BK_UKISIMA_KCL);
 

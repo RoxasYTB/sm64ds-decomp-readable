@@ -1,32 +1,3 @@
-/* The power-management PXI channel (the Nitro SDK's spi/ARM9/pm.c),
- * arm9 .text.
- *
- * Each command sender takes the channel lock (PMi_Lock) and sends one to
- * three words to the ARM7 on PXI tag 8 (PMi_SendPxiData); all but
- * PMi_SendSleepStart first store a completion callback and its argument.
- * PMi_CommonCallback, the tag's receive callback, stores any reply and
- * finishes through PMi_CallCallbackAndUnlock. Each
- * synchronous form passes PMi_DummyCallback, which stores the result in a
- * stack word, and spins in PMi_WaitBusy until the lock drops.
- *
- * Names and spellings: ntrtwl/NitroSDK has the C source (spi/ARM9/src/pm.c),
- * and pret's pokediamond (SPI_pm.s) and pmd-sky (spi_pm.s) carry it as
- * assembly under the same function names. Each function here is matched to
- * one of theirs by its body: the PXI command it sends, the utility command
- * numbers, and the registers it reads and writes. The statics take pm.c's
- * names. mwccarm emits the bodies in reverse, so PMi_Lock, the first in
- * source, is the highest in the ROM.
- *
- * This SDK is older than all three. There are no sleep callback lists
- * (PM_GoSleepMode saves neither the backlights nor the display registers),
- * no amplifier or sound control (no PMi_SetAmp), and no register write or
- * LED-pattern read, so the LED-pattern sender is the lowest function.
- * PM_ForceToPowerOffAsync sends the command without turning the LCD on
- * first, and PMi_WaitBusy spins on the lock without polling the PXI receive
- * FIFO. The register-read slots are four (REG0VALUE..REG3VALUE), not five.
- * PM_GoSleepMode waits out the wake-up before it checks for a pulled card,
- * not after.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/interrupt.h"
@@ -40,32 +11,26 @@
 #include "nitro/pxi/fifo.h"
 #include "nitro/pxi/init.h"
 
-#define PM_DATA_BYTE_MASK 0xff /* the data byte of a command word */
-#define PM_SPIN_100MS 0x332340 /* OS_SpinWait cycles: 100 ms at the 33.5 MHz system clock */
+#define PM_DATA_BYTE_MASK 0xff
+#define PM_SPIN_100MS 0x332340
 
-/* The SDK's nitro/types.h spellings; include/types.h has no BOOL. */
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
 #define NULL 0
 
-/* pm.c's packet builders: a start/end bit pair, the packet's sequence number,
- * then a command and one data byte, or a halfword of data. */
 inline u32 PMi_MakeData1(u32 bit, u32 seq, u32 command, u32 data) {
     return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((command) << 8) | ((data) & PM_DATA_BYTE_MASK);
 }
 
 inline u32 PMi_MakeData2(u32 bit, u32 seq, u32 data) {
-    return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((data) & 0xffff); // the data field is a halfword
+    return (bit) | ((seq) << SPI_PXI_INDEX_SHIFT) | ((data) & 0xffff);
 }
 
 #define PMi_SetCallback(callback, arg)      do {                                        PMi_Work.callback = (callback);         PMi_Work.callbackArg = (arg);       } while (0)
 
 #define PMi_WAIT_FRAME 7
 
-/* The SDK's inline IME helpers (nitro/os/common/interrupt.h): each returns
- * the previous IME. Local because an inline body in nitro/os/interrupt.h
- * would renumber the @NNN symbols of all its includers. */
 static inline BOOL OS_EnableIrq(void) {
     u16 prep = REG_IME;
     REG_IME = 1;
@@ -84,7 +49,6 @@ static inline BOOL OS_RestoreIrq(BOOL enable) {
     return prep;
 }
 
-/* The display's power bit (nitro/gx/gx.h's GXi_PowerLCD). */
 #define REG_GX_POWCNT_LCD_MASK 0x0001
 
 static inline void GXi_PowerLCD(BOOL enable) {
@@ -96,9 +60,9 @@ static inline void GXi_PowerLCD(BOOL enable) {
 }
 
 extern u8 PMi_IsInit[];
-extern volatile int PMi_SyncFlag; /* SPI_PXI_COMMAND_PM_SYNC (0x60) answered */
-extern int PMi_SleepEndFlag;      /* SPI_PXI_COMMAND_PM_SLEEP_END (0x62) answered */
-extern u32 PMi_LCDCount;          /* the VBlank count when the LCD last went off */
+extern volatile int PMi_SyncFlag;
+extern int PMi_SleepEndFlag;
+extern u32 PMi_LCDCount;
 extern OSMutex PMi_Mutex;
 
 void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
@@ -222,9 +186,6 @@ u32 PMi_SendSleepStart(u16 trigger, u16 keyIntrData) {
         PMi_MakeData1(SPI_PXI_START_BIT | SPI_PXI_END_BIT, 0, SPI_PXI_COMMAND_PM_SYNC, 0);
     PMi_SendPxiData(pxi_send_data);
 
-    /* The later SDK spins on PMi_SyncFlag by name; this one waits through a
-     * pointer, as PMi_WaitBusy does. By name, mwcc schedules the clear after
-     * PMi_SetLCDPower's argument set-up instead of before it. */
     p = &PMi_SyncFlag;
     while (*p == 0) {
     }
@@ -431,7 +392,6 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 keyPattern) {
 
     OS_Halt();
 
-    /* 100 ms at the 33.5 MHz system clock. */
     OS_SpinWait(PM_SPIN_100MS);
 
     if (trigger & PM_TRIGGER_CARD) {
@@ -529,8 +489,4 @@ u32 PMi_SendLEDPatternCommand(PMLEDPattern pattern) {
     return sendResult;
 }
 
-/* The PM/SPI state: PMi_IsInit, the sync/sleep flags, the LCD count,
-   PMi_Work, the mutex and the register buffer, up to cardi_arg. One object
-   so the interior labels keep their symbols.txt addresses; the card
-   interface's own bss (cardi_arg on) belongs to card_common.c. */
 u8 PMi_IsInit[0x5c];

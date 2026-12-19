@@ -18,9 +18,6 @@ extern void Display_AllocBgLayers(Ov007Display *display, int count);
 extern Ov007BgLayer *BgLayer_CreateFromFile(int screenFile, int bg, int priority);
 extern struct Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer);
 
-/* Builds the display record and fills its tables: 4 character and 6
- * palette records, 6 sprite banks, 8 BG layers (one layer slot each), plus
- * the 9 item nodes. */
 void Work_CreateDisplay(void) {
     Ov007Display *display;
     int i;

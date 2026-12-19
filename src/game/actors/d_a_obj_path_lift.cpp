@@ -1,28 +1,3 @@
-//cpp
-/* ov100/daObjPathLift_c -- PATH_LIFT (31).
- *
- * SM64DS proves daObjPathLift_c through RTTI (_ZTI/_ZTS at ov100
- * ), the PATH_LIFT registry profile, and the factory's
- * allocation/vptr shape. ov100 is mixed; this is the path lift, not STAR_DOOR
- * / daStarGate_c. Historical project alias: PathLift.
- *
- * mwccarm emits ordinary function sections in reverse source order.
- * classInit is this TU's highest ROM address, so it comes
- * first, ahead of InitResources. The inline destructor declared in
- * daObjPathLift_c emits the retail D1/D0 pair itself and emits no leaf D2
- * body.
- *
- * classInit is `return new daObjPathLift_c()`. dPathLiftActor_c's implicit
- *   constructor inlines into it (dBgActor_c C2, the base vptr, mModels,
- *   mPath), then the leaf vptr and mShadowModel, which is the ROM's
- *   sequence. The emitted dBgActor_c and dPathLiftActor_c D2 helpers have
- *   no ROM home and are deadstripped in the manifest.
- * UpdateModelMatrix and UpdateShadow are coined names; the ROM records none.
- *
- * What stays: gCurrentSublevel == SUBLEVEL_CAVE is a level-ID check (the current
- *   level); gGameMode == 1 is the mode-1 check used tree-wide.
- */
-
 #include "daObjPathLift_c.h"
 #include "GameMode.h"
 #include "Sublevel.h"
@@ -36,11 +11,9 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-#define OBJ_PATH_LIFT_BLINK_FRAMES 0x5a /* while mWaitTimer is below this the lift is drawn every other frame */
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_PATH_LIFT_BLINK_FRAMES 0x5a
 #define OBJ_PATH_LIFT_INIT_RESOURCES_TIMER_FRAMES 180
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_PATH_LIFT_SHADOW_ALPHA 15
 
 extern CLPS_Block gPathLiftClps;
@@ -49,8 +22,6 @@ extern unsigned char gGameMode;
 
 extern ModelFile gKokutenModelFile;
 
-/* Runtime asset handles: below 0x8000 resolved through the overlay 0 file table,
- * from 0x8000 file n of ARCHIVE/arc0.narc, from 0x9c00 file n of ARCHIVE/ar1.narc. */
 enum daObjPathLift_c_AssetId {
     ASSET_OBJ_PATHLIFT_BMD = 0x9c0d,
     ASSET_OBJ_PATHLIFT_KCL = 0x9c0e
@@ -193,20 +164,6 @@ void daObjPathLift_c::UpdateShadow() {
         DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), groundDepth, scaleZ, OBJ_PATH_LIFT_SHADOW_ALPHA);
     }
 }
-/* -------------------------------------------------------------------------- */
-/* ROM ordinals 0 and 1 -- the destructor group.                              */
-/* Both come from the `~daObjPathLift_c() {}` in the header: the compiler     */
-/* writes the group, and only the INLINE form writes it in the cartridge's    */
-/* order. An out-of-line definition here emits D2, D0, D1 instead, which is   */
-/* why this class's destructor is declared with a body and defined nowhere    */
-/* in this file. mwcc still emits _ZTV15daObjPathLift_c for it, so the        */
-/* vtable and the RTTI records stay comparable to the cartridge -- see this   */
-/* TU's compiler_only_output rows, which check every one of them and then     */
-/* discard the copy dsd already delinks.                                     */
-/* -------------------------------------------------------------------------- */
 
-/* Static-init globals (was the handwritten __sinit_ov100_02147d7c shard).
- * Definition order is the retail initializer's construction order: the
- * model handle (file 0x9c0d), then the collision handle (file 0x9c0e). */
 ModelFile gObjPathliftModelFile(ASSET_OBJ_PATHLIFT_BMD);
 ClsnFile gObjPathliftCollisionFile(ASSET_OBJ_PATHLIFT_KCL);

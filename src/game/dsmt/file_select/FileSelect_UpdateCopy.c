@@ -20,18 +20,14 @@ extern void FileSelect_CountStars(void);
 extern int MenuSound_Play(int source);
 extern void MessageWindow_Close(void);
 
-/* The copy steps of the file select. FILE_COPY_PICK takes a used source
- * file, then a target (a used target asks before it is overwritten);
- * FILE_COPY_RUN sends the copy command for that pair, re-counts the stars
- * and shows the outcome (a failure waits for a press), then picks again. */
-enum CopyPhase { /* stateWork */
+enum CopyPhase {
     COPY_PICK_SOURCE = 0,
     COPY_PICK_TARGET = 1,
-    COPY_EMPTY_NOTICE = 2,     /* the picked source is empty */
-    COPY_CONFIRM_OVERWRITE = 3 /* the picked target is in use */
+    COPY_EMPTY_NOTICE = 2,
+    COPY_CONFIRM_OVERWRITE = 3
 };
 
-enum CopyRunPhase { /* stateWork */
+enum CopyRunPhase {
     COPY_RUN_START = 0,
     COPY_RUN_DONE = 1,
     COPY_RUN_FAILED = 2,

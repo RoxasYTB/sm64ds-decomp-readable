@@ -1,14 +1,3 @@
-//cpp
-/* The flag at the end of Koopa the Quick's race. While it is armed,
- * Mario touching the cylinder stops the timer and plays sound 0x1f/0x14.
- * From frame 90 it retries 0x1f/0x7f until PlaySub accepts it. The model
- * sits 60 units above the actor. defer_codegen off: D1 then D0, no D2.
- */
-// What stays:
-// - The player test stays `b = (actorID == 0xbf)` as an int. A bool does
-//   not match Behavior.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daRFlag_c_AssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_WAIT_BCA = 0x0489 };
 
 #include "daRFlag_c.h"
@@ -19,12 +8,11 @@ enum daRFlag_c_AssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_W
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define R_FLAG_BEHAVIOR_VICTORY_TIMER_FRAMES_LIMIT 90
-#define R_FLAG_ACTOR_PLAYER 191 /* actor id of a player */
-#define R_FLAG_GOAL_BGM_RATE 0x8777 /* Sound::PlaySub's fx32 argument for the retry of NCS_BGM_GOAL (about 8.5) */
-#define R_FLAG_CLSN_RADIUS 0x35555 /* mdCcAc_c radius: 53.33 units in fx32 */
-#define R_FLAG_TOUCH_CHECK_OFF 0xff /* initial mHasTouchedFlag; nonzero, so the touch test in Behavior stays off until something clears it */
+#define R_FLAG_ACTOR_PLAYER 191
+#define R_FLAG_GOAL_BGM_RATE 0x8777
+#define R_FLAG_CLSN_RADIUS 0x35555
+#define R_FLAG_TOUCH_CHECK_OFF 0xff
 
 struct BMD_File;
 struct BCA_File;
@@ -36,14 +24,8 @@ extern AnimFile gObjRaceFlagWaitAnimationFile;
 
 #pragma defer_codegen off
 
-/* Empty body: the vptr store and the member destructors (dCcAc_c at 0xd4,
- * dExtAnmModel_c at 0x108, then dActor_c) are consequences of the class. D0's
- * deallocation is the inline operator delete on dActor_c. */
 daRFlag_c::~daRFlag_c() {}
 
-/* Builds the model matrix from the actor's facing and position.
- * The flag graphic sits 60.0 (0x3c000) above mPos.y. dExtSimpleModel_c-matrix
- * translation is in 1/8 world units, so the position is shifted down by 3. */
 void daRFlag_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;

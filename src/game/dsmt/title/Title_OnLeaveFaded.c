@@ -3,9 +3,6 @@
 
 extern void Menu_OpenFileSelect(void);
 
-/* The screen-fade callback Title_UpdateLeave installs: the main button
- * opens the file select, an idle timeout replays the opening, any other
- * choice goes back to the scene. */
 void Title_OnLeaveFaded(void) {
     Ov007Work *work = gMenuWork;
     int choice = work->pendingChoice;

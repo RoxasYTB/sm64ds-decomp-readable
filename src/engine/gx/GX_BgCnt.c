@@ -1,31 +1,10 @@
-/* The 2D engines' BG base-address getters (the Nitro SDK's gx_bgcnt.c),
- * arm9 .text.
- *
- * For each of BG0..BG3 there is a screen-base and a character-base getter
- * for the main engine (G2_, VRAM at HW_BG_VRAM) and for the sub engine
- * (G2S_, HW_DB_BG_VRAM). Only the main engine's getters add DISPCNT's
- * screen and character offsets, in 64 KiB blocks; the sub engine has fixed
- * bases. A screen base counts in 2 KiB units and a character base in 16 KiB
- * units. BG2 and BG3 depend on the BG mode: where the layer is
- * extended-affine (BG2 in mode 5, BG3 in modes 3-5), the colour-mode bit of
- * its control word selects a bitmap, whose screen base counts in 16 KiB units
- * and which has no character base. BG3 has no layer in mode 6.
- *
- * pret's pokediamond GX_bgcnt.c defines the sixteen getters in this order,
- * each G2S_ getter directly after its G2_ twin: BG0 screen through BG3
- * character. mwccarm emits the bodies in reverse, so G2S_GetBG3CharPtr is
- * lowest and G2_GetBG0ScrPtr highest.
- *
- * Declared in include/nitro/gx/gx_bgcnt.h.
- */
 #include "types.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx.h"
 #include "nitro/gx/gx_bgcnt.h"
 
-#define GX_BG_SCREEN_BLOCK_SIZE 0x10000 /* bytes per BGSCREENOFFSET step */
+#define GX_BG_SCREEN_BLOCK_SIZE 0x10000
 
-/* The BG control words' base fields, under the SDK's names. */
 #define REG_G2_BG0CNT_SCREENBASE_SHIFT     8
 #define REG_G2_BG0CNT_SCREENBASE_MASK      0x1f00
 #define REG_G2_BG0CNT_CHARBASE_SHIFT       2
@@ -94,7 +73,6 @@ void *G2S_GetBG1ScrPtr(void) {
     return (void *)(HW_DB_BG_VRAM + offset * 0x800);
 }
 
-/* Mode 6 (the large bitmap) returns the engine's VRAM itself. */
 void *G2_GetBG2ScrPtr(void) {
     u32 bgMode = (REG_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
     u32 bg = REG_BG2CNT;
@@ -221,7 +199,6 @@ void *G2S_GetBG1CharPtr(void) {
     return (void *)(HW_DB_BG_VRAM + offset * 0x4000);
 }
 
-/* A bitmap layer has no character base. */
 void *G2_GetBG2CharPtr(void) {
     int bgMode = (REG_DISPCNT & REG_GX_DISPCNT_BGMODE_MASK) >> REG_GX_DISPCNT_BGMODE_SHIFT;
     u32 bg = REG_BG2CNT;

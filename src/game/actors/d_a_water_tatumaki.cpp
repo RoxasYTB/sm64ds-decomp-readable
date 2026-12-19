@@ -1,43 +1,5 @@
-//cpp
-/* Dire, Dire Docks whirlpool (WATER_TATUMAKI). A player who comes within
- * 300 of the centre is caught and swung down the funnel; once they pass the
- * centre, KillPlayer runs once. Anyone merely inside 1100 is pulled inward,
- * unless they are metal. The model is water_tatumaki.bmd (handle 0x4a9) and
- * the joint animation is water_tatumaki.bca (handle 0x4a8). The texture
- * animation is the overlay BTA sWhirlpoolBta, not a NitroFS file.
- * Fourteen functions in ov026; the registry
- * factory daWater_Tatumaki_c_classInit is the last. No g_profile in this TU.
- *
- * Distances below are 20.12 (1.0 == 0x1000). Angles are s16, full circle
- * 0x10000.
- *
- * Two states: spin (InitStateSpin / StateSpin, installed by InitResources)
- * and drag (InitStateDrag / StateDrag, installed by StateSpin once the
- * player reaches the centre). SetState installs a state.
- *
- * What stays:
- * - StateDrag copies the player position through a const reference into a
- *   Vector3 that is never read again. Vector3 is non-POD, so mwccarm
- *   keeps the three stores; a POD triple without volatile was 0x178
- *   against ROM 0x190.
- * - StateDrag, InitStateDrag, StateSpin, UpdateModelMatrix: a TU-local reference to mPos.x grows those
- *   functions by 4 bytes (0x190, 0x98, 0x18c, 0x74 become 0x194, 0x9c,
- *   0x190, 0x78).
- * - InitStateDrag: deleting the stores of 0 to mPullHeight and
- *   mPullRadius is 0x90 against ROM 0x98. Deleting mUnusedWord = 0 is 0x94
- *   against ROM 0x98. The ROM zeroes both heights and then overwrites
- *   them; mUnusedWord is stored 0 and never read in this TU.
- * - Behavior: the spray position is `Vector3 pos = mPos; pos.y += lift;`
- *  . Passing mPos.x, mPos.y + 0x384000, mPos.z directly is 0xc8
- *   against ROM 0xe0.
- * - Without #pragma defer_codegen off the sections come out in reverse
- *   source order (InitResources first, D1 last). The pragma is what puts
- *   this TU in ROM order. D2 still has no cartridge home.
- */
+#define WATER_TATUMAKI_POS_SHIFT 3
 
-#define WATER_TATUMAKI_POS_SHIFT 3 /* mPos shifted down by 3 for the model matrix */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daWater_Tatumaki_c_AssetId {
     ASSET_WATER_TATUMAKI_BCA = 0x04a8,
     ASSET_WATER_TATUMAKI_BMD = 0x04a9
@@ -57,50 +19,37 @@ enum daWater_Tatumaki_c_AssetId {
 #include "math/MtxStack.h"
 #include "Particle__System.h"
 
-/* 20.12 distances and s16 angles used by the funnel. Same numeric value can
-   be a fix12 step and an angle; the names stay with the call that uses them. */
 enum {
     kAnimSpeed = 0x1000,
     kSpinTarget = 0x1000,
     kSpinStep = 0x200,
     kTightRadius = 0x100,
     kRadiusStep = 0x1000,
-    kFunnelDepth = 0x64000, /* 100.0 */
-    kSinkStep = 0x4000,     /* 4.0 */
-    kChaseStep = 0x1e000,   /* 30.0 */
+    kFunnelDepth = 0x64000,
+    kSinkStep = 0x4000,
+    kChaseStep = 0x1e000,
     kHalfTurn = 0x8000,
     kLookDown = -0x2000,
     kPullTilt = 0x2000,
-    kCaptureReach = 0x12c000, /* 300.0 */
-    kDrawReach = 0x44c000,    /* 1100.0 */
+    kCaptureReach = 0x12c000,
+    kDrawReach = 0x44c000,
     kDrawDivisor = 35,
-    kSprayLift = 0x384000, /* 900.0 above the actor */
+    kSprayLift = 0x384000,
     kSprayEffect = 0x139
 };
 
-/* File handles this TU's static initializer constructs, and the two state
-   records it copies pointer-to-member descriptors into. Definitions are at
-   the end of the file. */
-
-extern "C" ModelFile gWaterTatumakiModelFile;                  /* water_tatumaki.bmd, 0x4a9 */
-extern "C" AnimFile gWaterTatumakiAnimationFile;               /* water_tatumaki.bca, 0x4a8 */
-extern daWater_Tatumaki_c::State sSpinState;                   /* spin, waiting to catch */
-extern daWater_Tatumaki_c::State sDragState;                   /* drag the player down */
-/* The whirlpool texture animation in the stage-map TU. */
+extern "C" ModelFile gWaterTatumakiModelFile;
+extern "C" AnimFile gWaterTatumakiAnimationFile;
+extern daWater_Tatumaki_c::State sSpinState;
+extern daWater_Tatumaki_c::State sDragState;
 extern BTA_File sWhirlpoolBta;
 
-/* local extern: no shared header declares these. */
 extern "C" {
 extern void KillPlayer(void);
 }
 
 daWater_Tatumaki_c::~daWater_Tatumaki_c() {}
 
-/* D0 is emitted from the destructor above. #pragma defer_codegen off puts
-   D1 then D0, which is the cartridge order. The trailing D2 has no ROM home. */
-
-/* Drag, each frame: orbit the player around the funnel and sink them. Below
-   the centre, kill them once. */
 int daWater_Tatumaki_c::StateDrag() {
     Vector3 target;
     Vector3 offset;
@@ -152,7 +101,6 @@ int daWater_Tatumaki_c::StateDrag() {
     return 1;
 }
 
-/* Drag, on entry: start the orbit where the player is standing. */
 int daWater_Tatumaki_c::InitStateDrag() {
     daPly_c *player = this->ClosestPlayer();
     if (player) {
@@ -174,8 +122,6 @@ int daWater_Tatumaki_c::InitStateDrag() {
     return 1;
 }
 
-/* Spin, each frame: catch a player who has reached the centre, otherwise
-   draw a non-metal player inward. The pull is stronger when they are closer. */
 int daWater_Tatumaki_c::StateSpin() {
     daPly_c *player = this->ClosestPlayer();
     if (player != 0) {
@@ -233,12 +179,10 @@ int daWater_Tatumaki_c::StateSpin() {
     return 1;
 }
 
-/* Spin, on entry: nothing to set up. */
 int daWater_Tatumaki_c::InitStateSpin() {
     return 1;
 }
 
-/* Install a state and run its enter half, if it has one. */
 int daWater_Tatumaki_c::SetState(const State *state) {
     mState = state;
     const State *s = mState;
@@ -247,7 +191,6 @@ int daWater_Tatumaki_c::SetState(const State *state) {
     return (this->*s->enter)();
 }
 
-/* Rebuild the model matrix from the position and angles. */
 void daWater_Tatumaki_c::UpdateModelMatrix() {
     Vector3 pos;
     Vec3_Asr(&pos, &mPos, WATER_TATUMAKI_POS_SHIFT);
@@ -315,16 +258,10 @@ int daWater_Tatumaki_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daWater_Tatumaki_c through
- * RTTI, allocation size, vtable identity, and the WATER_TATUMAKI registry
- * profile; later EAD lineage supplies classInit. Exact original spelling is
- * not preserved. Historical alias: Whirlpool_Spawn. */
 daWater_Tatumaki_c *daWater_Tatumaki_c_classInit() {
     return new daWater_Tatumaki_c();
 }
 
-/* Static initializer: model handle, anim handle, then the two state records.
-   The pointer-to-member descriptors stay anonymous compiler objects. */
 ModelFile gWaterTatumakiModelFile(ASSET_WATER_TATUMAKI_BMD);
 AnimFile gWaterTatumakiAnimationFile(ASSET_WATER_TATUMAKI_BCA);
 

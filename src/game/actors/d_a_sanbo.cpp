@@ -1,38 +1,3 @@
-//cpp
-/* daSanbo_c -- Pokey (ov096).
- *
- * Head (actor id 0xf0) and body segments (0xf1) are the same class.
- * mPrevSegment / mNextSegment link the pieces. Both factories are
- * return new daSanbo_c(). There is no out-of-line constructor.
- *
- * Source order is ROM-descending. mwccarm emits .text in reverse
- * source order, and the inline destructor in include/daSanbo_c.h
- * emits D1 then D0 with no D2. Do not reorder, and do not write
- * the destructor out of line.
- *
- * All helpers are daSanbo_c members; the func_ov096_<addr> names are
- * ours, not recovered. The state pairs they serve live in
- * sSanboStates, filled by this translation unit's native
- * static initializer. CalcShyAwayAngle's ROM signature carried a
- * dead first argument (r0) that was never read -- as a member its
- * real argument lands in r1 either way.
- *
- * deslop leftovers:
- *   - UpdateDiscreteNoLava2Veneer is the veneer onto
- *   dBgCh_Actr::UpdateDiscreteNoLava_2 (UpdateKnockback,
- *   UpdateMegaKill, UpdateFloorAndWalls).
- *   - UpdateFloorAndWalls copies the floor and wall collision normals;
- *   the wall normal is unused.
- *   - gSanboHeadModelFile and gSanboBodyModelFile are the head
- *   and segment file handles (InitResources LoadFile, CleanupResources
- *   Release). Both actor profiles are defined with their factories below.
- *   - HandleAttacks keeps five int[3] positions. One
- *   Vector3 in their place changes that function.
- *   - gScratchMtx is the scratch matrix UpdateModelAndShadow fills
- *   before copying it onto the model. Actor id 0x135 is only the id that function shoves
- *   the segment away from.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daSanbo_c_AssetId {
     ASSET_SANBO_BODY_BMD = 0x041a,
     ASSET_SANBO_HEAD_BMD = 0x041b
@@ -58,35 +23,29 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-#define SANBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define SANBO_HURT_DAMAGE 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SANBO_ENTER_MEGA_KILL_TIMER_FRAMES 45
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SANBO_POS_SHIFT 3
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SANBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
 #define SANBO_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
 
-/* Opacity (0..31) of the drop shadow. */
 #define SANBO_SHADOW_ALPHA 15
-#define SANBO_COIN_KIND_BLUE 2 /* GivePlayerCoins' last argument: the blue coin (actor 0x122) */
-#define SANBO_COIN_SPAWN_BEHAVIOR 2 /* param1 of the blue coin it drops: coin behavior 2 */
-#define SANBO_SEGMENT_PHASE 0x13000 /* a segment's mSegAngY is the next one's plus this */
-#define SANBO_SEGMENT_RADIUS 0xe000 /* radius of the sway circle of a stacked segment, 20.12: 14 units */
-#define SANBO_SPROUT_DELAY_FRAMES 90 /* head's mTimer unless mInstantSprout: frames before the next segment sprouts */
-#define SANBO_GROW_STEP 0x12c /* ApproachLinear step of the growing segment's scale, ~0.07 per frame */
-#define SANBO_SWAY_STEP 0x500 /* mSegAngY advance per frame */
-#define SANBO_SPROUT_BELOW_INDEX 4 /* a segment sprouts the next one only while its index is below this */
-#define SANBO_LAST_INSTANT_INDEX 3 /* from this index on, the head's mInstantSprout is cleared */
-#define SANBO_PARTICLE_SCALE_FULL 0x7fff /* particle callbackScale: full size (Q15) */
-#define SANBO_WANDER_RANDOM_MASK 0x7fff /* random yaw change: this mask minus DEG(90), so +-90 degrees */
-#define SANBO_TURN_RATE 0x320 /* ApproachLinear step of the yaw toward its target */
+#define SANBO_COIN_KIND_BLUE 2
+#define SANBO_COIN_SPAWN_BEHAVIOR 2
+#define SANBO_SEGMENT_PHASE 0x13000
+#define SANBO_SEGMENT_RADIUS 0xe000
+#define SANBO_SPROUT_DELAY_FRAMES 90
+#define SANBO_GROW_STEP 0x12c
+#define SANBO_SWAY_STEP 0x500
+#define SANBO_SPROUT_BELOW_INDEX 4
+#define SANBO_LAST_INSTANT_INDEX 3
+#define SANBO_PARTICLE_SCALE_FULL 0x7fff
+#define SANBO_WANDER_RANDOM_MASK 0x7fff
+#define SANBO_TURN_RATE 0x320
 
-
-/* mState values, named after the function that enters each one. */
 #define STATE_STACKED 0
 #define STATE_LEADER 1
 #define STATE_KNOCKBACK 2
@@ -94,11 +53,9 @@ enum daSanbo_c_AssetId {
 #define STATE_STACKED_GROWING 4
 #define STATE_MEGA_KILL 5
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_BLUE_COIN 290
 #define ACTOR_ONIMASU 309
@@ -106,21 +63,16 @@ enum daSanbo_c_AssetId {
 enum { SANBO_HEAD = 0xf0, SANBO_BODY = 0xf1 };
 
 extern "C" {
-
 }
 
 extern ModelFile gSanboHeadModelFile;
 extern ModelFile gSanboBodyModelFile;
 extern daSanbo_c::StateFunc sSanboStates[];
 
-/* Both profiles construct this class. The synthesized ctor stores
- * `_ZTV9daSanbo_c + 2`; do not restate a file-local `extern _ZTV`. */
-
 daSanbo_c *daSanbo_c_classInit_SANBO(void) {
     return new daSanbo_c();
 }
 
-/* Same class, SANBO_BODY profile (actor id 0xf1). */
 daSanbo_c *daSanbo_c_classInit_SANBO_BODY(void) {
     return new daSanbo_c();
 }
@@ -129,7 +81,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Only the head pays out a coin. Every piece then destroys itself. */
 void daSanbo_c::OnTurnIntoEgg(daPly_c &player) {
     if (IsActorID(this, SANBO_HEAD))
         GivePlayerCoins(player, 1, SANBO_COIN_KIND_BLUE);
@@ -265,11 +216,9 @@ int daSanbo_c::EnterStacked() {
 
 namespace Sound { void PlayBank0(unsigned int id, const Vector3 &pos); }
 
-
 extern "C" {
 }
 
-/* A segment tracks the one in front of it while that piece is still small. */
 int daSanbo_c::UpdateStackedBody() {
     daSanbo_c *next = mNextSegment;
 
@@ -306,7 +255,6 @@ int daSanbo_c::UpdateStackedBody() {
     return 1;
 }
 
-/* mInstantSprout on the head picks a zero delay or a 90-frame one. */
 int daSanbo_c::EnterLeader() {
     daSanbo_c *head = GetHead();
     u8 timer = head->mInstantSprout;
@@ -326,7 +274,6 @@ int daSanbo_c::EnterLeader() {
     return 1;
 }
 
-/* Grow this segment, then sprout the next one when the timer expires. */
 int daSanbo_c::UpdateLeader() {
     int scale = mScale.x;
     int copied;
@@ -364,7 +311,6 @@ int daSanbo_c::UpdateLeader() {
 }
 
 int daSanbo_c::EnterKnockback() {
-
     if (IsActorID(this, SANBO_HEAD)) {
         dActor_c::Spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, mPos, (Vector3_16 *)0, mAreaId, -1);
     }
@@ -412,7 +358,6 @@ int daSanbo_c::UpdateKnockback() {
 }
 
 int daSanbo_c::EnterInMouth() {
-
     UnlinkSegment();
     mHorzSpeed = 0;
     mState = STATE_IN_MOUTH;
@@ -434,7 +379,6 @@ int daSanbo_c::EnterStackedGrowing() {
     return 1;
 }
 
-/* Follow the segment ahead. Once its scale reaches full size, settle. */
 int daSanbo_c::UpdateStackedOnGrowingBody() {
     daSanbo_c *next = mNextSegment;
 
@@ -572,7 +516,6 @@ void daSanbo_c::HandleAttacks() {
     int state;
     daSanbo_c *prev;
     struct Vector3 pos;
-    /* Five vectors on purpose. One shared local changes this function. */
     Vector3 vv1;
     Vector3 vv2;
     Vector3 vv3;
@@ -729,7 +672,6 @@ int daSanbo_c::CalcShyAwayAngle(int x) {
 }
 
 void daSanbo_c::PoofAndDestroy() {
-
     PoofDust();
     MarkForDestruction();
 }
@@ -775,35 +717,26 @@ daSanbo_c *daSanbo_c::GetHead() {
     return 0;
 }
 
-/* Constant height used by the segment particles and the head's shadow. */
 int daSanbo_c::OnAimedAtWithEgg()
 {
     return FX32_CONST(60);
 }
 
-/* Returns a constant. The body ignores `this`. */
 int daSanbo_c::OnYoshiTryEat()
 {
     return YOSHI_EAT_SWALLOW;
 }
 
-/* D1 and D0 come from the inline destructor in include/daSanbo_c.h.
- * An out-of-line body here would emit D2 and put D0 below D1. */
-
-ModelFile gSanboHeadModelFile(ASSET_SANBO_HEAD_BMD); /* head model */
-ModelFile gSanboBodyModelFile(ASSET_SANBO_BODY_BMD); /* segment model */
-
-/* Native member pointers emit twelve descriptors in .data. The initializer
- * copies them into this runtime table as six entry/update pairs. The state
- * numbers and address-named helpers are retained reconstruction identities. */
+ModelFile gSanboHeadModelFile(ASSET_SANBO_HEAD_BMD);
+ModelFile gSanboBodyModelFile(ASSET_SANBO_BODY_BMD);
 
 daSanbo_c::StateFunc sSanboStates[12] = {
-    &daSanbo_c::EnterStacked,        &daSanbo_c::UpdateStackedBody,          /* state 0 */
-    &daSanbo_c::EnterLeader,         &daSanbo_c::UpdateLeader,               /* state 1 */
-    &daSanbo_c::EnterKnockback,      &daSanbo_c::UpdateKnockback,            /* state 2 */
-    &daSanbo_c::EnterInMouth,        &daSanbo_c::UpdateInMouth,              /* state 3 */
-    &daSanbo_c::EnterStackedGrowing, &daSanbo_c::UpdateStackedOnGrowingBody, /* state 4 */
-    &daSanbo_c::EnterMegaKill,       &daSanbo_c::UpdateMegaKill,             /* state 5 */
+    &daSanbo_c::EnterStacked,        &daSanbo_c::UpdateStackedBody,
+    &daSanbo_c::EnterLeader,         &daSanbo_c::UpdateLeader,
+    &daSanbo_c::EnterKnockback,      &daSanbo_c::UpdateKnockback,
+    &daSanbo_c::EnterInMouth,        &daSanbo_c::UpdateInMouth,
+    &daSanbo_c::EnterStackedGrowing, &daSanbo_c::UpdateStackedOnGrowingBody,
+    &daSanbo_c::EnterMegaKill,       &daSanbo_c::UpdateMegaKill,
 };
 SpawnInfo<daSanbo_c> g_profile_SANBO = {
     daSanbo_c_classInit_SANBO, 0xf0, 0x5f, 0x10000002, 0x1f4000, 0x1f4000, 0x1000000, 0x1000000};

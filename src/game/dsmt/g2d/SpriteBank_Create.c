@@ -2,8 +2,6 @@
 #include "nitro/mi/memory.h"
 #include "Ov007MenuMem.h"
 
-/* Allocates a sprite bank for `cellCount` cells and `animCount`
- * animations, each table zeroed record by record. */
 Ov007SpriteBank *SpriteBank_Create(int cellCount, int animCount) {
     Ov007SpriteBank *bank = MenuMem_Alloc(0, sizeof(Ov007SpriteBank));
     bank->cells = MenuMem_Alloc(0, cellCount * sizeof(Ov007Cell));

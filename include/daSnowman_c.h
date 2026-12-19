@@ -3,24 +3,6 @@
 
 #include "types.h"
 
-/* Derives from dEnemyBase_c: the destructor stores this class's vtable, then the
- * base's, then destroys whatever the base owns before chaining further up.
- * Everything below 0x110 belongs to the chain above and is inherited.
- *
- * SM64DS proves this class as daSnowman_c through RTTI, allocation size and
- * vtable identity. The factory and profile spellings below are reconstructed
- * source-style names -- evidence-bounded proposals, not recovered SM64DS
- * symbols.
- *
- * daSnowman_c_classInit (historical alias MrBlizzard_Spawn)
- * allocates 0x46c and installs this class's cartridge vtable. It backs the
- * SNOWMAN registry profile, whose descriptor is reconstructed
- * as g_profile_SNOWMAN.
- *
- * Field names from 0x398 down marked "coined" are named for what the matched
- * bodies in src/game/actors/d_a_snowman.cpp do with them, not recovered.
- */
-
 #include "dEnemyBase_c.h"
 #include "dExtAnmModel_c.h"
 #include "dCcAcPos_c.h"
@@ -28,12 +10,6 @@
 #include "dBgCh_Actr.h"
 
 struct daSnowman_c : dEnemyBase_c {
-    /* One state: `enter` runs once from SetState, `execute` every
-       frame from Behavior. The ten records live in ov081 .bss
-       (sRotateState up to sRiseFromGroundState, 0x10 apart);
-       __sinit_ov081_02128154 copies
-       each pair of member pointers in from .data.
-       State, enter and execute are coined names. */
     struct State {
         int (daSnowman_c::*enter)();
         int (daSnowman_c::*execute)();
@@ -42,53 +18,45 @@ struct daSnowman_c : dEnemyBase_c {
             : enter(enterFn), execute(executeFn) {}
     };
 
-    dCcAcPos_c mdCcAcPos_c;           /* 0x110 */
-    dBgCh_Actr mWithMeshClsn;         /* 0x150 */
-    dExtAnmModel_c mAnmModel;         /* 0x30c */
-    dExtShadowModel_c mShadowModel;         /* 0x370 */
-    Matrix4x3 mShadowMatrix;          /* 0x398 -- coined; handed to DropShadowRadHeight */
-    /* Coined. The render step builds it from bone 5 of mAnmModel and hands
-       its address to the cap actor at +0xc8, which rides on it. */
-    Matrix4x3 mCapMatrix;             /* 0x3c8 */
-    State *mState;                    /* 0x3f8 */
-    /* Coined. The uniqueID of the actor StateSpawnSnowballEnter spawns (0xe0);
-       it is carried at mHandPos and thrown toward the closest player. */
-    u32 mSnowballID;                  /* 0x3fc */
-    s32 mCapUniqueID;                 /* 0x400 */
+    dCcAcPos_c mdCcAcPos_c;
+    dBgCh_Actr mWithMeshClsn;
+    dExtAnmModel_c mAnmModel;
+    dExtShadowModel_c mShadowModel;
+    Matrix4x3 mShadowMatrix;
+
+    Matrix4x3 mCapMatrix;
+    State *mState;
+
+    u32 mSnowballID;
+    s32 mCapUniqueID;
     u8  pad_404[0x4];
-    /* Coined. Walk uses it as a hop-phase counter (0 start, 1 landed,
-       then frames until the next hop). Spin stores mAngle.y - player
-       angle and uses the sign to pick the spin direction. */
-    s32 mStep;                        /* 0x408 */
-    s32 mClosestPlayerIdx;            /* 0x40c -- coined; written by FindClosestPlayerDist */
-    s32 mTimer;                       /* 0x410 -- coined; lean frames, then spin frames */
-    s16 mInitAngleY;                  /* 0x414 */
+
+    s32 mStep;
+    s32 mClosestPlayerIdx;
+    s32 mTimer;
+    s16 mInitAngleY;
     u8  pad_416[0x2];
-    s32 mPathId;                      /* 0x418 */
-    s32 mType;                        /* 0x41c */
-    s32 mPathNodeCount;               /* 0x420 */
-    s32 mPathNodeIndex;               /* 0x424 */
+    s32 mPathId;
+    s32 mType;
+    s32 mPathNodeCount;
+    s32 mPathNodeIndex;
     u8  pad_428[0xc];
-    Vector3 mHandPos;                 /* 0x434 -- coined; the held snowball is pinned here */
-    Vector3 mCapPos;                  /* 0x440 -- coined; the cap actor is pinned here */
-    Vector3 mHomePos;                 /* 0x44c */
-    s32 mHopStep;                     /* 0x458 -- coined; distance moved per frame toward a path node */
-    s32 mSinkOffsetY;                 /* 0x45c -- coined; added to mPos.y when rendering */
-    u32 mParticleID1;                 /* 0x460 -- coined; Particle::System::New handle */
-    u32 mParticleID2;                 /* 0x464 -- coined; Particle::System::New handle */
-    /* Coined. Set to 2 on a 0x40 hit while the player's param1 is 2.
-       Behavior plays 0x166 once the death update has finished, then clears it. */
-    u8  mDeathSound;                  /* 0x468 */
-    /* Coined. Kind 3's cap watch: 0 until the first look, 1 while the
-       cap stays lost, 2 once the player has it. Nonzero also suppresses
-       the coin drop, so a watcher that becomes kind 2 does not pay coins. */
-    u8  mCapPhase;                    /* 0x469 */
+    Vector3 mHandPos;
+    Vector3 mCapPos;
+    Vector3 mHomePos;
+    s32 mHopStep;
+    s32 mSinkOffsetY;
+    u32 mParticleID1;
+    u32 mParticleID2;
+
+    u8  mDeathSound;
+
+    u8  mCapPhase;
     u8  pad_46a[0x2];
 
-    /* --- vtable --- */
     virtual ~daSnowman_c();
 
-    virtual s32   OnAimedAtWithEgg();      /* slot 29 */
+    virtual s32   OnAimedAtWithEgg();
 
     int Behavior();
     int CleanupResources();
@@ -126,4 +94,4 @@ struct daSnowman_c : dEnemyBase_c {
 
 typedef char daSnowman_c_size_must_be_0x46c[sizeof(daSnowman_c) == 0x46c ? 1 : -1];
 
-#endif /* DASNOWMAN_C_H */
+#endif

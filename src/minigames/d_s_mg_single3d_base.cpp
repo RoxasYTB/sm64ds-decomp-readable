@@ -1,17 +1,3 @@
-//cpp
-/* Ov004_Deallocate and Deallocate
- * are different functions; each call site keeps the one the ROM calls.
- *
- * leftovers:
- * - The GX/GXS/G2S/CP15 engine calls stay file-local namespace
- *   declarations: no shared header declares them.
- * - Ov004_LoadFile keeps its local declaration: its own definition
- *   is still declared without the argument and result.
- * - The ov004 registry words stay raw: sMgTopScreenYOffset and the
- *   file-id table sSingle3DCommonNcgByLanguage name no struct this TU can see.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_s_mg_single3_d_base_AssetId {
     ASSET_D_2D_MG_BG_CARD2_NCG_BIN = 0x0026,
     ASSET_D_2D_MG_BG_CARD2_NCL_BIN = 0x0027,
@@ -33,17 +19,14 @@ enum d_s_mg_single3_d_base_AssetId {
 #include "mg_display_mode_ids.h"
 #include "mg_banner_ids.h"
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
-#define SINGLE3D_OBJ_CHAR_OFFSET 0x4000 /* the common OBJ tiles are loaded after the first 16 KB */
-#define SINGLE3D_OBJ_PLTT_BYTES  0x100u /* the common palette goes at byte 0x100 and is 0x100 bytes long */
-#define SINGLE3D_VF_SUCCESS      2      /* the vfSuccess value for which the light and model cleanup runs */
+#define SINGLE3D_OBJ_CHAR_OFFSET 0x4000
+#define SINGLE3D_OBJ_PLTT_BYTES  0x100u
+#define SINGLE3D_VF_SUCCESS      2
 #define SINGLE3D_BG_PLTT_OFFSET  0xa0
 #define SINGLE3D_BG_PLTT_BYTES   0x160
-#define SINGLE3D_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
+#define SINGLE3D_SCREEN_BYTES    0x800
 
-
-/* SDK calls this file makes. */
 #include "nitro/os/cache.h"
 
 extern "C" {
@@ -53,8 +36,7 @@ void Ov004_Deallocate(void *p);
 void Mg_ResetBgOffsets(void);
 void Mg_DisableAllBanks(void);
 s32 GetGameLanguage(void);
-/* Forwards to LoadFile. Its own definition is still declared without the
- * argument and result, so this file keeps a local declaration. */
+
 void *Ov004_LoadFile(int fileId);
 void Mg_ResetOverlays(void);
 void FreeGfxSlotsById(int id);
@@ -68,18 +50,14 @@ extern int gFrameStep;
 extern dGraph_c::callback_c *gGraphCallback;
 }
 
-/* Slot 33 brings up both graphics engines, assigns VRAM banks and loads
- * the language's OBJ characters and the OBJ palettes into both engines
- * before publishing this scene, then sets lights 0 and 1 to white. All
- * thirteen children inherit this override. */
 void dScMgSingle3DBase_c::InitEngines()
 {
     void *fileData;
 
     GXS_DispOn();
     sMgTopScreenYOffset = 0;
-    Mg_ResetBgOffsets(); /* zero all eight BG scroll offsets */
-    Mg_DisableAllBanks(); /* GX::DisableAllBanks */
+    Mg_ResetBgOffsets();
+    Mg_DisableAllBanks();
     gMainScreenLayers = DISPLAY_LAYER_OBJ;
     gSubScreenLayers = DISPLAY_LAYER_OBJ;
     GX_SetBGCharOffset(0);
@@ -103,7 +81,7 @@ void dScMgSingle3DBase_c::InitEngines()
     Ov004_Deallocate(fileData);
     Mg_ResetOverlays();
     gFrameStep = 1;
-    G3X_SetFog(false, 0, 2 /* fog shift */, 0x1000 /* fog offset */);
+    G3X_SetFog(false, 0, 2 , 0x1000 );
     InitialiseVramGlobals();
     FreeGfxSlotsById(MG_BANNER_NONE);
     sMgGraphCallback.mScene = this;
@@ -112,14 +90,12 @@ void dScMgSingle3DBase_c::InitEngines()
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
 }
 
-/* Slot 2 runs the base, then initializes particles. */
 void dScMgSingle3DBase_c::AfterInitResources(u32 vfSuccess)
 {
     dScMgBase_c::AfterInitResources(vfSuccess);
     mParticle.Initialise();
 }
 
-/* Slot 7 steps the particle tracker only when the global update flag is set. */
 int dScMgSingle3DBase_c::BeforeBehavior()
 {
     if (dScMgBase_c::BeforeBehavior() == 0)
@@ -129,7 +105,6 @@ int dScMgSingle3DBase_c::BeforeBehavior()
     return 1;
 }
 
-/* Slot 10 renders particles after the common scene is ready. */
 int dScMgSingle3DBase_c::BeforeRender()
 {
     if (!dScMgBase_c::BeforeRender())
@@ -138,9 +113,6 @@ int dScMgSingle3DBase_c::BeforeRender()
     return 1;
 }
 
-/* Slot 5: when vfSuccess is 2, put light 0 back to the scene default (white,
- * from (0, -1/sqrt2, -1/sqrt2)) and free the common model data, then run the
- * base. */
 void dScMgSingle3DBase_c::AfterCleanupResources(u32 vfSuccess)
 {
     if (vfSuccess == SINGLE3D_VF_SUCCESS) {
@@ -151,14 +123,11 @@ void dScMgSingle3DBase_c::AfterCleanupResources(u32 vfSuccess)
     dScMgBase_c::AfterCleanupResources(vfSuccess);
 }
 
-/* Slot 26 identifies this branch of minigame scenes with the value 1. */
 int dScMgSingle3DBase_c::GetDisplayMode()
 {
     return MG_DISPLAY_SINGLE3D;
 }
 
-/* Load the sub screen's BG3 characters, palette and map, releasing each
- * buffer. */
 void LoadCard2SubBg3(void *) {
     void *fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
     gSubScreenLayers |= DISPLAY_LAYER_BG3;
@@ -176,7 +145,3 @@ void LoadCard2SubBg3(void *) {
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(1);
 }
-
-/* The inline destructor plus AfterInitResources as key function emit D1
- * and D0 in cartridge order. Children inline this base teardown, so there
- * is no standalone D2. */

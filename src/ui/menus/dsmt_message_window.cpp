@@ -1,60 +1,3 @@
-//cpp
-/* dsmt_message_window -- ov007 unit: 27 functions, .text only.
- *
- * The title menu's message window and its text renderer. ov007 is the title
- * and file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it
- * has no ROM RTTI or vtable, so no class name is claimed and the file keeps
- * the unit<addr> name.
- *
- * What the code does. The text renderer draws a string of the menu's
- * message bank into one of three 4bpp character planes
- * (gMenuTextPlanes[0..2]) one glyph at a time: MenuText_DrawGlyph blits
- * one 8x16 glyph of the glyph sheet at the cursor (column
- * gMenuTextColumn in pixels, line gMenuTextLine in tile rows) in
- * the current colour (gMenuTextColor) and advances the cursor by the
- * glyph's width; MenuText_RepeatGlyph repeats one glyph, MenuText_DrawString
- * draws a 0xff-terminated string (0xfd breaks the line) left-aligned,
- * centred or right-aligned, MenuText_DrawNumber draws a number of up to
- * three digits and MenuText_DrawSlotHeading a slot heading.
- * MenuText_MessageIDToIndex maps a message id to the bank's message index
- * through the arm9 range table at sObjectMessageRanges. MenuText_Init binds the
- * bank, the glyph sheet and the planes and lays out the three BG screens
- * (gMenuTextSourceScreen / gMenuTextSubScreen / gMenuTextMainScreen, which MenuText_GetSourceScreen
- * / GetSubScreen / GetMainScreen hand out); MenuText_LoadFontPalette loads
- * the font palette.
- *
- * The message window is two Ov007Sprites, a tiled frame and a translucent
- * fill, built by MessageWindow_Create and freed by MessageWindow_Destroy.
- * MessageWindow_Open opens it for a message kind (placing and sizing the
- * frame, MessageWindow_LayoutFrame laying out the frame's tile map),
- * MessageWindow_Update runs it each frame (grow, hold, show, shrink) and
- * draws the message once the window is nearly open, MessageWindow_Close
- * starts closing it and MessageWindow_Draw draws it. DrawSoundAndBacklightText
- * draws the file-select header and MenuText_DrawRecordBoard the record board;
- * MenuText_ScrollRecordBoard scrolls the record board through planes 0 and 1.
- *
- * Edges. The bss block from gGlyphSheetFirstTile on and the screens
- * gMenuTextSourceScreen, gMenuTextSubScreen and gMenuTextMainScreen, the
- * .data words and the .rodata tables gSlotHeadingGlyphs up to
- * gMessageWindowFirstLines are referenced by the functions from
- * MenuText_ClearMainPlane up to MenuText_MessageIDToIndex and by nothing
- * else in the overlay. The previous function, MenuEffect_AllocTextureVram,
- * ends dsmt_menu_effect (bss gMenuEffectPaletteVramHigh up to
- * gGlyphSheetFirstTile). MenuText_MessageIDToIndex touches no overlay
- * data; it sits between this block's last user and dsmt_picker_scene, whose start
- * edge leaves it out, and every caller of it is here.
- *
- * Code generation. Each place where a shape is load-bearing says so.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The MenuText_ and MessageWindow_ names are
- * coined from the bodies (MessageWindow after the in-tree
- * Ov007MessageWindow); the ones still called from files in open PRs keep
- * their ROM names.
- */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 #include "Ov007Sprite.h"
@@ -63,53 +6,49 @@
 #include "nitro/mi/memory.h"
 #include "menu_sound_ids.h"
 
-#define MENU_GLYPH_SPACE      0x4d /* the 4-pixel space */
-#define MENU_GLYPH_UNKNOWN    0x47 /* the dash drawn for "no slot" */
-#define MENU_UNKNOWN_DASHES   5    /* how many of them */
-#define MENU_STRING_BREAK     0xfd /* line break inside a message string */
-#define MENU_STRING_END       0xff /* string terminator */
+#define MENU_GLYPH_SPACE      0x4d
+#define MENU_GLYPH_UNKNOWN    0x47
+#define MENU_UNKNOWN_DASHES   5
+#define MENU_STRING_BREAK     0xfd
+#define MENU_STRING_END       0xff
 #define MENU_SPACE_WIDTH      4
-#define MENU_PLANE_WIDTH      256  /* pixels in one text plane line */
-#define MENU_GLYPH_ROWS       16   /* pixel rows in one glyph */
-#define MENU_TILE_PAIR_WORDS  0xf8 /* words from the end of a glyph's first tile to its second (one sheet row, less the tile) */
-#define MENU_NUMBER_DIGIT_PX  7    /* advance of one digit of MenuText_DrawNumber */
+#define MENU_PLANE_WIDTH      256
+#define MENU_GLYPH_ROWS       16
+#define MENU_TILE_PAIR_WORDS  0xf8
+#define MENU_NUMBER_DIGIT_PX  7
 #define MENU_SLOT_HEADING_MSG 0x1f63
-#define MENU_MSG_RANGE_LAST   0x1f40 /* ids from here on use the last range-table entry */
-#define MENU_SCREEN_BYTES     0x600  /* one 32x24 BG screen map */
-#define MENU_TEXT_SCREEN_ROWS 24     /* rows of that screen map */
-#define MENU_TEXT_PALETTE     0xf    /* BG palette the text tiles use */
-#define MENU_FONT_PLTT_OFFSET 0x1f6  /* byte offset of colours 0xb..0xf of palette 15, the text colours */
-#define MENU_FONT_PLTT_SIZE   10     /* bytes loaded there */
-#define MENU_STRING_MAX       0x100  /* longest line DrawString lays out */
+#define MENU_MSG_RANGE_LAST   0x1f40
+#define MENU_SCREEN_BYTES     0x600
+#define MENU_TEXT_SCREEN_ROWS 24
+#define MENU_TEXT_PALETTE     0xf
+#define MENU_FONT_PLTT_OFFSET 0x1f6
+#define MENU_FONT_PLTT_SIZE   10
+#define MENU_STRING_MAX       0x100
 #define MENU_NUMBER_DIGITS    3
-#define MENU_TILE_ROWS        8      /* pixel rows of a tile */
-#define MENU_TILE_WORDS       8      /* words of a 4bpp tile */
-#define MENU_PLANE_ROWS       0x17   /* tile rows of one text plane */
-#define MENU_PLANE_ROW_WORDS  0x100  /* words of one tile row of a plane */
-#define MENU_PLANE_ROW_BYTES  0x400  /* bytes of one tile row of a plane */
-#define MENU_BOARD_ROWS       0x24   /* tile rows of the record board plane */
-#define MENU_PLANE_BOARD      2      /* the off-screen plane DrawRecordBoard draws into */
-#define MENU_GLYPH_ONE        1      /* digit one: drawn 2 pixels in */
+#define MENU_TILE_ROWS        8
+#define MENU_TILE_WORDS       8
+#define MENU_PLANE_ROWS       0x17
+#define MENU_PLANE_ROW_WORDS  0x100
+#define MENU_PLANE_ROW_BYTES  0x400
+#define MENU_BOARD_ROWS       0x24
+#define MENU_PLANE_BOARD      2
+#define MENU_GLYPH_ONE        1
 #define MENU_ONE_KERN         2
 
-/* Text colours (gTextColorMasks index; palette 15). */
-#define MENU_TEXT_COLOR_SELECTED   0xb /* the file-select header's lit option */
-#define MENU_TEXT_COLOR_UNSELECTED 0xc /* its dimmed option */
-#define MENU_TEXT_COLOR_ICON       0xd /* star and coin glyphs */
+#define MENU_TEXT_COLOR_SELECTED   0xb
+#define MENU_TEXT_COLOR_UNSELECTED 0xc
+#define MENU_TEXT_COLOR_ICON       0xd
 #define MENU_TEXT_COLOR_DEFAULT    0xe
-#define MENU_TEXT_COLOR_WINDOW     0xf /* the message window's text */
+#define MENU_TEXT_COLOR_WINDOW     0xf
 
-/* Glyphs the record board draws. */
 #define MENU_GLYPH_COIN  0xee
 #define MENU_GLYPH_TIMES 0xef
 #define MENU_GLYPH_STAR  0xf0
 
-/* DrawString's alignment modes: the column is the start, middle or end of the line. */
 #define MENU_STRING_CENTER 0
 #define MENU_STRING_LEFT   1
 #define MENU_STRING_RIGHT  2
 
-/* Record board layout (MenuText_DrawRecordBoard): lines of the board and the columns, px. */
 #define BOARD_LINES            18
 #define BOARD_LINE_HEADING     0
 #define BOARD_LINE_SUBHEADS    1
@@ -118,16 +57,14 @@
 #define BOARD_COURSES_PER_SLOT 0xf
 #define BOARD_COL_HEADING      0x5d
 #define BOARD_COL_SUBHEAD_LEFT 0x30
-#define BOARD_COL_RIGHT        0xc0 /* the right-hand heading, and the coin record */
+#define BOARD_COL_RIGHT        0xc0
 #define BOARD_COL_LEVEL_1D     0xc
 #define BOARD_COL_COURSE       6
 #define BOARD_COL_STARS        0x9c
-#define BOARD_MAX_STARS_SHOWN  7    /* the per-course star count is clamped to this */
-/* Course record bytes in a slot's records: three tables of one byte per slot and course. */
+#define BOARD_MAX_STARS_SHOWN  7
 #define BOARD_OFFSET_STARS      0x11
 #define BOARD_OFFSET_COINS      0x3e
 #define BOARD_OFFSET_FIRST_STAR 0x6b
-/* Message ids the board prints. */
 #define BOARD_MSG_SUBHEAD_LEFT      0x1f57
 #define BOARD_MSG_SUBHEAD_RIGHT     0x1f58
 #define BOARD_MSG_SUBHEAD_RIGHT_ALT 0x1f62
@@ -136,22 +73,19 @@
 #define MENU_MSG_BACKLIGHT_ON       0x1f51
 #define MENU_MSG_BACKLIGHT_OFF      0x1f52
 
-/* The sound/backlight header (DrawSoundAndBacklightText): columns and lines. */
 #define HEADER_SOUND_COL     0xac
 #define HEADER_SOUND_LINE    4
 #define HEADER_BACKLIGHT_ON_COL  0x8c
 #define HEADER_BACKLIGHT_OFF_COL 0xcc
 #define HEADER_BACKLIGHT_LINE    0xa
 
-/* Message window frame sizes by kind group, px (the position is in MessageWindow_Open). */
 #define MSGWIN_NOTICE_WIDTH   192
-#define MSGWIN_NOTICE_HEIGHT  88  /* kinds 1, 2, 6, 7, 8 */
-#define MSGWIN_PROGRESS_HEIGHT 64 /* kinds 3, 4, 5, 10, 11 (same width) */
+#define MSGWIN_NOTICE_HEIGHT  88
+#define MSGWIN_PROGRESS_HEIGHT 64
 #define MSGWIN_CHOICE_WIDTH   200
-#define MSGWIN_CHOICE_HEIGHT  104 /* kinds 9 and 12 */
-#define MSGWIN_TEXT_SCALE     0xaf0 /* open amount (Q12) from which the text is drawn, and below which it is wiped */
+#define MSGWIN_CHOICE_HEIGHT  104
+#define MSGWIN_TEXT_SCALE     0xaf0
 #define MSGWIN_HOLD_FRAMES    60
-/* Tile ids in gMessageWindowFrameTiles (0xffff: not drawn). */
 #define FRAME_TILE_NONE          0xffff
 #define FRAME_TILE_TOP_LEFT      0
 #define FRAME_TILE_TOP           1
@@ -168,30 +102,26 @@
 #define FILL_POLYGON_ATTR        0x800
 #define FRAME_BORDER_PX          2
 
-/* The window's state machine, as MessageWindow_Update steps it. */
 enum Ov007MessageWindowState {
-    OV007_WINDOW_OPENING = 0, /* scale grows to 0x1000 */
-    OV007_WINDOW_HOLDING = 1, /* kinds 1, 2, 6..8: wait 60 frames before showing */
-    OV007_WINDOW_SHOWN = 2,   /* closes itself after gMessageWindowShowFrames[kind] frames, if set */
-    OV007_WINDOW_CLOSING = 3, /* scale shrinks to 0 */
+    OV007_WINDOW_OPENING = 0,
+    OV007_WINDOW_HOLDING = 1,
+    OV007_WINDOW_SHOWN = 2,
+    OV007_WINDOW_CLOSING = 3,
     OV007_WINDOW_CLOSED = 4
 };
 
-/* The window record at gMessageWindow. */
 typedef struct Ov007MessageWindow {
-    s32 kind;      /* 0x00: the message kind MessageWindow_Open opened */
-    s32 state;     /* 0x04: Ov007MessageWindowState */
-    s32 timer;     /* 0x08: frames in the holding / shown state */
-    s32 scale;     /* 0x0c: Q12 open amount, 0..0x1000 */
-    s32 textDrawn; /* 0x10: the message is on plane 0 */
-    s32 pad_14;    /* 0x14: cleared by MenuText_ClearMainPlane; no reader found */
-    s32 textLine;  /* 0x18: the tile row the message starts on */
+    s32 kind;
+    s32 state;
+    s32 timer;
+    s32 scale;
+    s32 textDrawn;
+    s32 pad_14;
+    s32 textLine;
 } Ov007MessageWindow;
 
 typedef char Ov007MessageWindow_size_must_be_0x1c[sizeof(Ov007MessageWindow) == 0x1c ? 1 : -1];
 
-/* The range table at sObjectMessageRanges: message ids from firstId on map to
- * message indices from firstIndex on. A firstId of 0x1f40 or more ends it. */
 typedef struct Ov007MessageRange {
     u16 firstId;
     u16 firstIndex;
@@ -199,34 +129,34 @@ typedef struct Ov007MessageRange {
 
 extern Ov007MessageRange sObjectMessageRanges[];
 
-extern s32 gMenuTextColor;                /* text colour: gTextColorMasks index */
-extern Ov007MessageWindow gMessageWindow; /* the window */
-extern u8 gGlyphWidths[];               /* glyph widths in pixels */
-extern char gMessageBankName[];             /* the bank's name, passed to the binder */
-extern u16 gGlyphSheetFirstTile;          /* the glyph sheet's first tile; 2 bytes, next symbol +4 */
-u32 *gGlyphSheet;                /* the glyph sheet, 4bpp tiles */
-Ov007Sprite *gMessageWindowFrame;        /* the window frame */
-s32 gMenuTextColumn;                 /* text cursor: column in pixels */
-s32 gMenuTextLine;                 /* text cursor: line in tile rows */
-Ov007Sprite *gMessageWindowFill;        /* the window fill */
-struct Ov007Camera *gMessageWindowCamera; /* the camera the window is placed with */
-s32 gMenuTextLanguage;                 /* the language: column of gMessageWindowFirstLines */
-u32 *gMenuTextPlanes[3];             /* the three character planes */
-u16 gMessageWindowFrameTiles[650];            /* the frame's tile map */
-u16 gMenuTextSourceScreen[768];            /* BG screen, 32x24 */
-u16 gMenuTextSubScreen[768];            /* BG screen copy */
-u16 gMenuTextMainScreen[768];            /* BG screen copy */
+extern s32 gMenuTextColor;
+extern Ov007MessageWindow gMessageWindow;
+extern u8 gGlyphWidths[];
+extern char gMessageBankName[];
+extern u16 gGlyphSheetFirstTile;
+u32 *gGlyphSheet;
+Ov007Sprite *gMessageWindowFrame;
+s32 gMenuTextColumn;
+s32 gMenuTextLine;
+Ov007Sprite *gMessageWindowFill;
+struct Ov007Camera *gMessageWindowCamera;
+s32 gMenuTextLanguage;
+u32 *gMenuTextPlanes[3];
+u16 gMessageWindowFrameTiles[650];
+u16 gMenuTextSourceScreen[768];
+u16 gMenuTextSubScreen[768];
+u16 gMenuTextMainScreen[768];
 
-extern const u8 gSlotHeadingGlyphs[];   /* slot-heading glyphs */
-extern const u8 gDigitGlyphs[];   /* digit glyphs */
-extern const u16 gMenuFontPalette[];  /* font palette, 10 colours */
-extern const s32 gSoundModeMessageIds[];  /* file-select header messages */
-extern const s32 gMenuTextPlaneSizes[3]; /* plane sizes in bytes */
-extern const u16 gMessageWindowMessageIds[];  /* message per window kind */
-extern const s16 gMessageWindowShowFrames[];  /* shown-state frames per window kind; 0 stays open */
-extern const u32 gGlyphKeepMasks[];  /* keep-masks per pixel offset in a tile */
-extern const u32 gTextColorMasks[];  /* colour masks per text colour */
-extern const u8 gMessageWindowFirstLines[80]; /* first text line per kind and language */
+extern const u8 gSlotHeadingGlyphs[];
+extern const u8 gDigitGlyphs[];
+extern const u16 gMenuFontPalette[];
+extern const s32 gSoundModeMessageIds[];
+extern const s32 gMenuTextPlaneSizes[3];
+extern const u16 gMessageWindowMessageIds[];
+extern const s16 gMessageWindowShowFrames[];
+extern const u32 gGlyphKeepMasks[];
+extern const u32 gTextColorMasks[];
+extern const u8 gMessageWindowFirstLines[80];
 
 extern "C" int MenuSound_Play(int sound);
 extern void BgScreen_FillTileSequence(unsigned short *dst, int b, int c);
@@ -235,20 +165,17 @@ extern "C" void InputLock_Set(int i);
 extern int Math_SplitDigits(int value, int count, char *digits, int base);
 extern int MessageBank_GetText(int unused, unsigned int messageIndex);
 extern void MessageBank_Unbind(void);
-/* local extern: the definition (dsmt_message_bank.cpp) takes two parameters;
- * this call passes the bank's name as a third, which retail never reads. */
+
 struct MessageBank;
 extern void MessageBank_Bind(int unused, struct MessageBank *bank, const char *name);
 
 extern "C" void MessageWindow_Close(void);
 void MenuText_ClearMainPlane(void);
 
-/* Glyph `glyph`'s advance in pixels; 0x4d is the 4-pixel space. */
 static inline int GlyphWidth(int glyph) {
     return glyph == MENU_GLYPH_SPACE ? MENU_SPACE_WIDTH : gGlyphWidths[glyph];
 }
 
-/* Returns the message index for message id `id`. */
 int MenuText_MessageIDToIndex(int id) {
     int i = 0;
     for (;;) {
@@ -264,11 +191,6 @@ int MenuText_MessageIDToIndex(int id) {
     }
 }
 
-/* Draws glyph `glyph` into plane `plane` at the cursor and advances the
- * cursor by its width. Glyph 0x4d is a 4-pixel space; a glyph that would run
- * past column 0x100 is dropped. Each glyph is 8 pixels by 16: its two tiles
- * sit one sheet row apart, and a glyph that starts inside a tile spills its
- * right part into the next tile. */
 void MenuText_DrawGlyph(int plane, int glyph) {
     int w;
     u32 pal;
@@ -322,9 +244,6 @@ void MenuText_DrawGlyph(int plane, int glyph) {
         u32 s = *src++ & palmask;
         *dst = (*dst & gGlyphKeepMasks[rem]) | (s << shift);
         if (rem != 0) {
-            /* Both halves index the const keep-mask table directly; the
-               compiler shares the one load. A `mask` local hoists the
-               complement out of the loop instead (0x174). */
             u32 *d2 = (dst + MENU_TILE_WORDS);
             *d2 = (*d2 & ~gGlyphKeepMasks[rem]) | (s >> (32 - shift));
         }
@@ -338,7 +257,6 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     gMenuTextColumn += w;
 }
 
-/* Draws glyph `glyph` `n` times. */
 void MenuText_RepeatGlyph(int plane, int glyph, int n) {
     int i = 0;
     if (n <= 0)
@@ -349,10 +267,6 @@ void MenuText_RepeatGlyph(int plane, int glyph, int n) {
     } while (i < n);
 }
 
-/* Draws string `s` from the cursor. Each line is laid out first, then drawn
- * left-aligned (mode 1), centred (mode 0) or right-aligned (mode 2) on the
- * starting column; 0xfd ends a line (the next starts two tile rows down) and
- * 0xff ends the string. */
 void MenuText_DrawString(int plane, u8 *s, int mode) {
     u8 buf[MENU_STRING_MAX];
     int newline;
@@ -409,14 +323,12 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
         }
         if (newline) {
             gMenuTextColumn = x0;
-            gMenuTextLine += 2; /* the next line starts two tile rows down */
+            gMenuTextLine += 2;
         }
         s++;
     } while (cont);
 }
 
-/* Draws `value` as up to three decimal digits (blank digits are skipped),
- * then moves the cursor 7 pixels per digit drawn. */
 void MenuText_DrawNumber(int plane, int value) {
     char buf[3];
     int i;
@@ -424,7 +336,7 @@ void MenuText_DrawNumber(int plane, int value) {
     int count;
     char *p;
     saved = gMenuTextColumn;
-    count = Math_SplitDigits(value, MENU_NUMBER_DIGITS, buf, 10); /* decimal */
+    count = Math_SplitDigits(value, MENU_NUMBER_DIGITS, buf, 10);
     p = buf + MENU_NUMBER_DIGITS - 1;
     for (i = MENU_NUMBER_DIGITS - 1; i >= 0; i--) {
         if (*p >= 0)
@@ -434,8 +346,6 @@ void MenuText_DrawNumber(int plane, int value) {
     gMenuTextColumn = saved + count * MENU_NUMBER_DIGIT_PX;
 }
 
-/* Draws the heading of save slot `slot`: message 0x1f63 and the slot's
- * glyph, or five dashes for no slot. */
 void MenuText_DrawSlotHeading(int plane, int slot) {
     int msg;
 
@@ -451,11 +361,6 @@ void MenuText_DrawSlotHeading(int plane, int slot) {
     }
 }
 
-/* Lays out the frame's tile map for the frame's size (8-pixel tiles: the
- * corners 0, 2, 8 and 0xa, the edges 1, 4, 6 and 9, the inside 0xffff) and
- * fits the fill inside the frame. The fill values go through volatile
- * locals, the corpus idiom for MIi_CpuClear16's value argument, and the
- * right-edge index's no-op long long round trip is load-bearing. */
 void MessageWindow_LayoutFrame(void) {
     volatile u16 v0;
     volatile u16 v1;
@@ -507,8 +412,6 @@ void MessageWindow_LayoutFrame(void) {
     Sprite_PlaceInWorld(gMessageWindowFrame, gMessageWindowCamera);
 }
 
-/* Starts the window for message kind `kind` in state `state` and clears
- * plane 0. */
 void MessageWindow_Start(int kind, int state) {
     volatile int z = 0;
     gMessageWindow.state = state;
@@ -520,16 +423,12 @@ void MessageWindow_Start(int kind, int state) {
     InputLock_Set(0);
 }
 
-/* Marks the window closed. */
 void MessageWindow_SetClosed(void) {
     gMessageWindow.kind = 0;
     gMessageWindow.state = OV007_WINDOW_CLOSED;
     InputLock_Clear(0);
 }
 
-/* Builds the window's sprites once (the fill: plain translucent quad; the
- * frame: tiled from gMessageWindowFrameTiles with texture `texture`) and resets
- * the window to closed. */
 void MessageWindow_Create(int camera, int texture, int language) {
     if (gMessageWindowFill == 0 && gMessageWindowFrame == 0) {
         gMessageWindowFill = Sprite_Create(1);
@@ -555,11 +454,7 @@ void MessageWindow_Create(int camera, int texture, int language) {
     gMenuTextLanguage = language;
 }
 
-/* Unbinds the glyph sheet and the bank and frees the window's sprites. */
 void MessageWindow_Destroy(void) {
-    // The guard folds away, but it keeps sheet and baseTile alive through
-    // propagation, so both addresses load before the zero (ROM: zero in r0,
-    // baseTile in r1, sheet in r2). notes/mwccarm-codegen.md 6dh.
     u32 **sheet = &gGlyphSheet;
     u16 *baseTile = &gGlyphSheetFirstTile;
     if (sheet != 0 && baseTile != 0) {
@@ -577,11 +472,6 @@ void MessageWindow_Destroy(void) {
     }
 }
 
-/* Binds message bank `bank`, glyph sheet `sheet` (first tile `baseTile`)
- * and the planes (the third optional), clears them, lays out the BG
- * screen and its two copies, and opens no window. The zero values go
- * through volatile locals, the corpus idiom for MIi_CpuClearFast's value
- * argument. */
 void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1, int plane2,
                    void *bank) {
     MessageBank_Bind(0, (struct MessageBank *)bank, gMessageBankName);
@@ -619,7 +509,6 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
     MenuText_ClearMainPlane();
 }
 
-/* Loads the font palette into both engines' BG palettes. */
 void MenuText_LoadFontPalette(void) {
     GX_LoadBGPltt(gMenuFontPalette, MENU_FONT_PLTT_OFFSET, MENU_FONT_PLTT_SIZE);
     GXS_LoadBGPltt(gMenuFontPalette, MENU_FONT_PLTT_OFFSET, MENU_FONT_PLTT_SIZE);
@@ -637,22 +526,6 @@ extern "C" void *MenuText_GetSourceScreen(void) {
     return gMenuTextSourceScreen;
 }
 
-/* Draws the record board of save slot `slot` into plane 2 (ov007,
- * 0x360 bytes). Line 0 prints the slot heading and the slot's star count;
- * line 1 prints one of two headings by `alt`; line 0x11 prints the level-0x1d
- * star count. Lines 2..0x10 print one course each: its other-star count
- * (clamped to 7), coin record and first-star marker.
- *
- * The ROM keeps the repeated constants in the frame (0x1c..0x4c) and reloads
- * them at each use; mwcc does that by itself for the literals. Shapes that
- * are load-bearing (re-measured 2026-11-16): `zero` is a volatile local
- * assigned right before the call (the corpus idiom for MIi_CpuClearFast's
- * value argument); `boardLine = 0; cursorLine = 0;` precede the loop so the
- * zero-valued slots store from the counter register; base15 is assigned
- * AFTER the call (a declaration initializer computes it before); the clamp
- * is a ternary, not an if (an if moves the 7's spill store); row/m use `+=`
- * for the ROM's add operand order; the line-1 heading is an if/else inside
- * case 1 (the 0x1f58 chain is the else arm, not part of case 0x11). */
 extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
     volatile int zero;
     int boardLine;
@@ -726,12 +599,10 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
             break;
         }
         }
-        cursorLine += 2; /* two tile rows a board line */
+        cursorLine += 2;
     }
 }
 
-/* Shows the record board (plane 2) scrolled by `n` tile rows across
- * planes 1 and 0, 0x17 rows each, clearing what it does not cover. */
 extern "C" void MenuText_ScrollRecordBoard(int n) {
     volatile int z1, z2, z3, z4;
     if (n < MENU_PLANE_ROWS) {
@@ -758,9 +629,6 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
     }
 }
 
-/* Draws the file-select header into plane 0 from the boot arguments: the
- * message for soundModeItem, then messages 0x1f51 and 0x1f52 in colours 0xb
- * and 0xc, swapped when backlightOn is clear. */
 void Ov007BootArgs::DrawSoundAndBacklightText() {
     int r;
     BgScreen_FillTileSequence(gMenuTextSourceScreen, MENU_TEXT_SCREEN_ROWS, MENU_TEXT_PALETTE);
@@ -798,9 +666,6 @@ void Ov007BootArgs::DrawSoundAndBacklightText() {
     MenuText_DrawString(0, (u8 *)r, 0);
 }
 
-/* Opens the window for message kind `kind` (0 opens nothing): places and
- * sizes the frame for the kind, picks the first text line for the kind and
- * language, and lays the frame out. */
 extern "C" void MessageWindow_Open(int kind) {
     switch (kind) {
     case MSGWIN_NONE:
@@ -824,7 +689,7 @@ extern "C" void MessageWindow_Open(int kind) {
         gMessageWindowFrame->screenY = FX32_CONST(90);
         gMessageWindowFrame->width = MSGWIN_NOTICE_WIDTH;
         gMessageWindowFrame->height = MSGWIN_PROGRESS_HEIGHT;
-        gMessageWindow.textLine = HEADER_BACKLIGHT_LINE; /* first text row (the table below overrides it) */
+        gMessageWindow.textLine = HEADER_BACKLIGHT_LINE;
         break;
     case MSGWIN_COPY_CONFIRM:
     case MSGWIN_ERASE_CONFIRM:
@@ -832,7 +697,7 @@ extern "C" void MessageWindow_Open(int kind) {
         gMessageWindowFrame->screenY = FX32_CONST(110);
         gMessageWindowFrame->width = MSGWIN_CHOICE_WIDTH;
         gMessageWindowFrame->height = MSGWIN_CHOICE_HEIGHT;
-        gMessageWindow.textLine = HEADER_BACKLIGHT_LINE; /* first text row (the table below overrides it) */
+        gMessageWindow.textLine = HEADER_BACKLIGHT_LINE;
         break;
     }
     gMessageWindow.textLine = ((const u8(*)[6])gMessageWindowFirstLines)[kind][gMenuTextLanguage];
@@ -840,15 +705,10 @@ extern "C" void MessageWindow_Open(int kind) {
     MessageWindow_LayoutFrame();
 }
 
-/* Q12 product, truncated. */
 static inline int MulFx(int a, int b) {
     return (((s64)a * b) >> 12);
 }
 
-/* Runs the window for one frame. Opening, it grows by 0x100 a frame and
- * draws the kind's message once it is 0xaf0 open (kinds 5 and 0xb also play
- * a sound); closing, it wipes the message below 0xaf0 and shrinks to closed.
- * Both sprites are scaled by scale * (2 - scale), an ease-out. */
 void MessageWindow_Update(void) {
     switch (gMessageWindow.state) {
     case OV007_WINDOW_OPENING:
@@ -859,7 +719,7 @@ void MessageWindow_Update(void) {
                 MI_CpuFillFast(gMenuTextPlanes[0], zero, gMenuTextPlaneSizes[0]);
             } else if (gMessageWindow.scale >= MSGWIN_TEXT_SCALE) {
                 gMenuTextColor = MENU_TEXT_COLOR_WINDOW;
-                gMenuTextColumn = MENU_PLANE_WIDTH / 2; /* centred: DrawString mode 0 */
+                gMenuTextColumn = MENU_PLANE_WIDTH / 2;
                 gMenuTextLine = gMessageWindow.textLine;
                 MenuText_DrawString(0,
                                     (u8 *)MessageBank_GetText(
@@ -943,7 +803,6 @@ void MessageWindow_Update(void) {
     }
 }
 
-/* Starts closing the window. */
 void MessageWindow_Close(void) {
     int kind = gMessageWindow.kind;
     gMessageWindow.state = OV007_WINDOW_CLOSING;
@@ -951,28 +810,23 @@ void MessageWindow_Close(void) {
     gMessageWindow.scale = FX32_CONST(1.0);
 }
 
-/* The message kind the window was opened for. */
 int MessageWindow_GetKind(void) {
     return gMessageWindow.kind;
 }
 
-/* Draws the window: the fill, then the frame. */
 void MessageWindow_Draw(void) {
     Sprite_Draw(gMessageWindowFill);
     Sprite_Draw(gMessageWindowFrame);
 }
 
-/* Nonzero unless the window is closed. */
 extern "C" int MessageWindow_IsOpen(void) {
     return gMessageWindow.state != OV007_WINDOW_CLOSED;
 }
 
-/* Nonzero while the window is fully open and showing its message. */
 extern "C" int MessageWindow_IsShown(void) {
     return gMessageWindow.state == OV007_WINDOW_SHOWN;
 }
 
-/* Clears plane 0. */
 void MenuText_ClearMainPlane(void) {
     volatile int x = 0;
     MI_CpuFillFast(gMenuTextPlanes[0], x, gMenuTextPlaneSizes[0]);

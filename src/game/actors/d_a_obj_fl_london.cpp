@@ -1,25 +1,3 @@
-//cpp
-/**
- * Lethal Lava Land lava bridge -- ov022/daObjFl_London_c (8 functions).
- *
- * One .text run, plus the class's .data run
- * (_ZTI, _ZTS, g_profile_FL_LONDON, _ZTV). The run
- * ends where _ZTI16daObjFl_Seesaw_c begins.
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
- * emits one .text section per function in the reverse of source order.
- *
- * daObjFl_London_c_classInit is reconstructed (RTTI daObjFl_London_c,
- * LAVA_BRIDGE / FL_LONDON registry). Retail does not store that spelling.
- *
- * What stays, and why:
- * - gFlLondonModelFile / gFlLondonCollisionFile are the SharedFilePtr
- *   handles and sFlLondonClpsBlock the CLPS block.
- * - Behavior writes mPrevAngle.z through a short* (member assignment
- *   size-DIFFs).
- * - Inline destructor (out-of-line emits D0 before D1 plus a homeless D2).
- */
-
 #include "common.h"
 #include "daObjFl_London_c.h"
 #include "SpawnInfo.h"
@@ -31,16 +9,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_FL_LONDON_INIT_RESOURCES_COOLDOWN_FRAMES 15
 #define OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES 15
 
 struct CLPS_Block;
 
-/* File-scope objects at the end of this file construct the two resource
- * handles (model file 0x5fd, collision file 0x5fe). mwcc emits
- * __sinit_d_a_obj_fl_london.cpp from those definitions. */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjFl_London_c_AssetId {
     ASSET_FL_LONDON_BMD = 0x05fd,
     ASSET_FL_LONDON_KCL = 0x05fe
@@ -54,8 +27,6 @@ daObjFl_London_c *daObjFl_London_c_classInit() {
     return new daObjFl_London_c();
 }
 
-/* The actor profile the registry points at. Word 0 relocates to the
- * factory above; the rest is the ROM's, read back. */
 extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
     daObjFl_London_c_classInit,
     0x0049,
@@ -83,8 +54,6 @@ s32 daObjFl_London_c::InitResources() {
 s32 daObjFl_London_c::Behavior() {
     if (DecIfAbove0_Byte(&mCooldown) == 0) {
         if (mFlag == 0) {
-            /* MATCH: mPrevAngle.z = mPrevAngle.z - 0x100 size-DIFFs (member
-             * addressing CSEs the field). */
             mPrevAngle.z -= DEG(1.40625);
             if (mPrevAngle.z <= -DEG(45)) {
                 mPrevAngle.z = -DEG(45);
@@ -128,9 +97,6 @@ s32 daObjFl_London_c::CleanupResources() {
     return 1;
 }
 
-/* Rebuild the model matrix from the actor's three angles, then publish the
- * position at 1/8 scale. Both callers (InitResources and Behavior) are in
- * this TU. */
 void daObjFl_London_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -138,17 +104,5 @@ void daObjFl_London_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* Both destructors are emitted from the INLINE `~daObjFl_London_c() {}` in
- * include/daObjFl_London_c.h -- there is deliberately no body here.
- *
- * Defining ~daObjFl_London_c() out of line HERE instead would break the TU two
- * ways: mwccarm would emit D0 before D1, reversing
- * ROM order so objisolate refuses the entire TU, and it would emit a third
- * symbol, D2, which has no address anywhere in the cartridge.
- */
-
-/* Static-init globals (was the handwritten __sinit_ov022_02112dec shard).
- * Definition order is the retail initializer's construction order: the
- * model handle (file 0x5fd), then the collision handle (file 0x5fe). */
 ModelFile gFlLondonModelFile(ASSET_FL_LONDON_BMD);
 ClsnFile gFlLondonCollisionFile(ASSET_FL_LONDON_KCL);

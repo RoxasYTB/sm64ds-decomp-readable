@@ -1,6 +1,3 @@
-//cpp
-/* French controller-mode texts (gControllerModeTextsFr; GetOwnerLanguage() == 2). ov001 .data.
- * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"
 

@@ -1,4 +1,3 @@
-
 #include "Ov007OamNode.h"
 #include "nitro/gx/gxcommon.h"
 
@@ -8,12 +7,6 @@ extern void OamNode_StepAnim(Ov007OamNode *node, Ov007CellAnim *anim);
 extern int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
                                unsigned char priorityIn, int mosaicIn, int slot);
 
-/* Draws `node` and its subtree into OAM buffer `oam` from `slot` on: the
- * node at (x, y) plus its own offset, then its next sibling at the parent's
- * position and its children at its own. A node shows only while it and every
- * ancestor are visible (shownIn), takes the parent's priority unless that is
- * > 3, and is mosaic when it or an ancestor is. Returns the next free
- * slot. */
 int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
                         unsigned char priorityIn, int mosaicIn, int slot) {
     int shown, mosaic, screenX, screenY;

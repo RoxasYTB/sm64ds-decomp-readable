@@ -1,14 +1,6 @@
 #ifndef NITRO_CP_DIVIDER_H
 #define NITRO_CP_DIVIDER_H
 
-/* NitroSDK's hardware divider (nitro/cp/divider.h). CP_SetDiv* selects the
- * mode and writes both operands, which starts the division; CP_SetDivImm*
- * writes the operands under the mode already set. CP_GetDiv* waits on
- * DIVCNT's busy bit, the *Imm variants read without waiting.
- *
- * Inline bodies: an includer's compiler-numbered @NNN symbols move with
- * them, so only the files that drive the divider include this. */
-
 #include "types.h"
 #include "nitro/hw/registers.h"
 
@@ -82,4 +74,4 @@ static inline s32 CP_GetDivRemainder32(void) {
     return CP_GetDivRemainderImm32();
 }
 
-#endif /* NITRO_CP_DIVIDER_H */
+#endif

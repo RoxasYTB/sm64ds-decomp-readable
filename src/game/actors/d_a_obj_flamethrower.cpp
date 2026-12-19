@@ -1,43 +1,3 @@
-//cpp
-/* ov095/daObjFlamethrower_c -- the flame jet (OBJ_FLAMETHROWER).
- *
- * A chain of flame segments along mTransform, one dCcPos_c each.
- * Twelve segments normally; nine in Big Boo's Haunt (LEVEL_ID 0xc),
- * where each segment's height is a sine bow under mPos.y. State 0
- * pulls the jet in one segment a frame and state 1 pushes it back
- * out; each phase lasts 60 frames. Every active segment burns Mario
- * and recycles a pair of flame particles. param1's low byte selects
- * the pair: not 0xff is effects 0x4f and 0x50 and the jet is re-aimed
- * every frame; 0xff is effects 0x51 and 0x52 and the jet stays where
- * InitResources put it, except in Big Boo's Haunt, which re-aims
- * anyway.
- *
- * InitResources is written above Behavior so deferred codegen emits
- * them in ROM order. The destructor stays the inline header body:
- * that is what places D1 then D0 ahead of both.
- *
- * daObjFlamethrower_c_classInit (historical alias
- * Flamethrower_Spawn) sits at the very top of this file, ahead of
- * InitResources: under the default (non-off) deferred codegen this TU emits
- * .text in REVERSE of source order, so being written first is what puts it
- * LAST in .text -- ROM-ascending, after InitResources. The native factory
- * constructs the member arrays through their real class constructors. The
- * Vector3 array uses its empty default constructor.
- *
- * Notes (each measured with mwccarm 2004/b56):
- * - InitResources: a Vector3* / dCcPos_c* walk was 0x16c against the
- *   ROM's 0x174. The cartridge keeps a pointer that starts at this
- *   and strides by 0xc, storing through +0x3a4, plus a second pointer
- *   already at +0x3a4 for dCcPos_c::Init. Folding the offset into the
- *   array pointer drops those 8 bytes.
- * - Behavior: mActiveFlames++ / -- encodes as ldrb [this, #0x465].
- *   The ROM read-modify-writes through a computed address, which
- *   `u8 *active = &mActiveFlames` reproduces. The segment loop is the
- *   same shape as InitResources (this-based, stores at +0x3a4 /
- *   +0x104 / +0xf8). Those two spellings together were 0x454 against
- *   0x470.
- */
-
 #include "daObjFlamethrower_c.h"
 #include "decl_common.h"
 #include "daPly_c.h"
@@ -48,15 +8,14 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/MtxStack.h"
 
-/* LEVEL_ID 0xc is Big Boo's Haunt (its course overlay is ov020). */
 enum {
     kBigBoosHaunt = 0xc,
     kSegments = 12,
     kBbhSegments = 9,
     kPhaseFrames = 60,
     kAltParam = 0xff,
-    kKindMask = 0xff, /* param1's low byte: the kind */
-    kSoundBank = 3, /* Sound::PlayLong's bank argument */
+    kKindMask = 0xff,
+    kSoundBank = 3,
     kOffScreen = 8,
     kPlayerActorId = 0xbf,
     kFlameSound = 0x180,
@@ -68,12 +27,6 @@ enum {
 
 extern signed char gCurrentSublevel;
 
-/* sFlamethrowerSegmentScales is the per-segment scale, 0x1000 + i * 0x745:
- * collision radius and height are that times 0x14 and 0x28, and the
- * particle call takes it too. sFlamethrowerSegmentOffsetsZ is the local-Z
- * placement, fx12, 0x28000 + i * 0x122c8, rotated by mTransform and
- * added to the previous
- * segment. */
 extern const s16 sFlamethrowerSegmentScales[12] = {
     0x1000, 0x1745, 0x1e8a, 0x25cf, 0x2d14, 0x3459, 0x3b9e, 0x42e3, 0x4a28, 0x516d, 0x58b2, 0x5ff7,
 };
@@ -87,9 +40,6 @@ extern const s32 sFlamethrowerSegmentOffsetsZ[12] = {
     0x950b0, 0xa7378, 0xb9640, 0xcb908, 0xddbd0, 0xefe98,
 };
 
-/* The implicit constructor builds twelve collision cylinders and twelve
- * flame positions in member order. Vector3's empty default constructor
- * is the original array callback. */
 daObjFlamethrower_c *daObjFlamethrower_c_classInit() {
     return new daObjFlamethrower_c;
 }
@@ -161,7 +111,6 @@ int daObjFlamethrower_c::Behavior() {
     switch (mState) {
     case 0:
         if (mActiveFlames != 0) {
-            /* Through its address. mActiveFlames-- is ldrb [this, #0x465]. */
             active = &mActiveFlames;
             *active = (*active - 1);
         }

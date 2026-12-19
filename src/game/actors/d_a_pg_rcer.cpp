@@ -1,17 +1,3 @@
-//cpp
-/* daPgRcer_c -- the Cool Cool Mountain racing penguin (PENGUIN_RACER).
- * The path comes from param1. A fall past 0x7d0000 or the cheat volume
- * sets mPlayerCheated; NumStars() == PG_RCER_TOTAL_STARS selects the big penguin.
- *
- * Remaining reconstruction:
- * - Actor position and scale triples are scalar members in dActor_c;
- *   vector views retain their established layout and load grouping.
- * - The state table keeps its address name.
- *   The file handles, the state table, both volumes and
- *   g_profile_PENGUIN_RACER are this TU's statics; mwcc emits their
- *   initializer, __sinit_d_a_pg_rcer.cpp.
- */
-
 #include "daPgRcer_c.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
@@ -29,65 +15,55 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-#define PG_RCER_TOTAL_STARS 150 /* NumStars() once every star is collected */
-#define PG_RCER_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
-#define PG_RCER_MODEL_SCALE 0x1999 /* mScale on x and z: ~1.6 */
-#define PG_RCER_STAR_ID_SHIFT 8 /* param1 bits 8..11 are the star id */
+#define PG_RCER_TOTAL_STARS 150
+#define PG_RCER_STAR_MARKER_TYPE 2
+#define PG_RCER_MODEL_SCALE 0x1999
+#define PG_RCER_STAR_ID_SHIFT 8
 #define PG_RCER_STAR_ID_MASK 0xf
-#define PG_RCER_TURN_RATE 0x514 /* ApproachLinear step of his turn toward the player, angle units per frame */
-#define PG_RCER_SHOW_MESSAGE_LAST 2 /* ShowMessage's last argument; ordinary NPC talks pass 0 */
-#define PG_RCER_CHOICE_NO 2 /* gMsgChoiceResult: the player declined the race */
-#define PG_RCER_RELEASE_DELAY_FRAMES 90 /* ReleaseFromTalk: frames the player waits before leaving the talk */
-#define PG_RCER_PATH_TURN_DIVISOR 2 /* UpdateAngle divisor of his heading along the path */
-#define PG_RCER_NODES_BEFORE_END 2 /* the path counts as finished this many nodes before its last */
-#define PG_RCER_FOOT_FRAME_A 9 /* walk-animation frames on which a foot comes down */
+#define PG_RCER_TURN_RATE 0x514
+#define PG_RCER_SHOW_MESSAGE_LAST 2
+#define PG_RCER_CHOICE_NO 2
+#define PG_RCER_RELEASE_DELAY_FRAMES 90
+#define PG_RCER_PATH_TURN_DIVISOR 2
+#define PG_RCER_NODES_BEFORE_END 2
+#define PG_RCER_FOOT_FRAME_A 9
 #define PG_RCER_FOOT_FRAME_B 0x15
-#define PG_RCER_MSG_CHEATED 0xa9 /* final talk when the player cheated */
-#define PG_RCER_MSG_PENGUIN_WON 0xaa /* ... when the penguin won */
-#define PG_RCER_MSG_PLAYER_WON 0xa8 /* ... when the player won */
-#define PG_RCER_STAR_SPAWN_MODE 4 /* UntrackAndSpawnStar's howToSpawnStar */
-#define PG_RCER_SPEED_PER_NODE 0x54cc /* target speed gained per path node the player is ahead (~5.3 units) */
-#define PG_RCER_BASE_SPEED FX32_CONST(74.5) /* target speed with the player level with him */
-#define PG_RCER_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+#define PG_RCER_MSG_CHEATED 0xa9
+#define PG_RCER_MSG_PENGUIN_WON 0xaa
+#define PG_RCER_MSG_PLAYER_WON 0xa8
+#define PG_RCER_STAR_SPAWN_MODE 4
+#define PG_RCER_SPEED_PER_NODE 0x54cc
+#define PG_RCER_BASE_SPEED FX32_CONST(74.5)
+#define PG_RCER_PARAM_PATH_ID_MASK 0xff
 
-/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define PG_RCER_MSG_STATE_SHOW_INIT_TEXT 0xab
 #define PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2 0xa7
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PG_RCER_NUM_ANIM_FILES 7
 #define PG_RCER_NUM_MODEL_FILES 3
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES 90
 
-/* Opacity (0..31) of the drop shadow. */
 #define PG_RCER_SHADOW_ALPHA 15
 
-/* daPgRcer_c::mActionStep in StateShowInitText. */
 #define INIT_TEXT_STEP_TURN_TO_PLAYER 0
 #define INIT_TEXT_STEP_WAIT_ANSWER 1
 
-/* daPgRcer_c::mActionStep in StatePrepareForRace. */
 #define PREPARE_STEP_RELEASE_TALK 0
 #define PREPARE_STEP_TURN_TO_START 1
 #define PREPARE_STEP_WAIT_ANIM 2
 
-/* daPgRcer_c::mActionStep in StateRace. */
 #define RACE_STEP_START_SLIDE 0
 #define RACE_STEP_SLIDE 1
 #define RACE_STEP_STAND_UP 2
 
-/* daPgRcer_c::mActionStep in StateFinishRace. */
 #define FINISH_STEP_WALK_TO_END 0
 #define FINISH_STEP_TURN_TO_PLAYER 1
 
-/* daPgRcer_c::mActionStep in StateShowFinalText. */
 #define FINAL_TEXT_STEP_WAIT_PLAYER_NEAR 0
 #define FINAL_TEXT_STEP_TURN_TO_PLAYER 1
 #define FINAL_TEXT_STEP_WAIT_ANSWER 2
 
-/* sPgRcerStates indices: the state SetState installs. */
 #define STATE_WAIT_FOR_MARIO 0
 #define STATE_SHOW_INIT_TEXT 1
 #define STATE_PREPARE_FOR_RACE 2
@@ -95,15 +71,11 @@
 #define STATE_FINISH_RACE 4
 #define STATE_SHOW_FINAL_TEXT 5
 
-
-
 extern "C" {
-
-extern unsigned char gMsgChoiceResult;                /* talk-script choice */
+extern unsigned char gMsgChoiceResult;
 }
 extern unsigned char NumStars(void);
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum PgRcerAssetId {
     ASSET_PENGUIN_BMD = 0x03fb,
     ASSET_PENGUIN_ANGRY_BTP = 0x03fd,
@@ -118,19 +90,17 @@ enum PgRcerAssetId {
     ASSET_PENGUIN_WALK_BCA = 0x0408
 };
 
-/* This TU's statics, in the order the retail initializer
-   builds them. */
 ModelFile gOV019PenguinModelFile(ASSET_PENGUIN_BMD);
-AnimFile gOV019PenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA); /* idle */
+AnimFile gOV019PenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA);
 AnimFile gOV019PenguinWalkAnimationFile(ASSET_PENGUIN_WALK_BCA);
-AnimFile gPenguinJumpStAnimationFile(ASSET_PENGUIN_JUMP_ST_BCA);           /* jump */
-AnimFile gPenguinJumpEdAnimationFile(ASSET_PENGUIN_JUMP_ED_BCA);           /* land */
-AnimFile gPenguinDiveAnimationFile(ASSET_PENGUIN_DIVE_BCA);                /* race start */
-AnimFile gPenguinSliderAnimationFile(ASSET_PENGUIN_SLIDER_BCA);            /* race */
-AnimFile gPenguinStandUpAnimationFile(ASSET_PENGUIN_STAND_UP_BCA);         /* near finish */
-TexSeqFile gOV019PenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP); /* lost */
-TexSeqFile gPenguinSliderTextureSequenceFile(ASSET_PENGUIN_SLIDER_BTP);    /* race */
-TexSeqFile gOV019PenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP); /* neutral */
+AnimFile gPenguinJumpStAnimationFile(ASSET_PENGUIN_JUMP_ST_BCA);
+AnimFile gPenguinJumpEdAnimationFile(ASSET_PENGUIN_JUMP_ED_BCA);
+AnimFile gPenguinDiveAnimationFile(ASSET_PENGUIN_DIVE_BCA);
+AnimFile gPenguinSliderAnimationFile(ASSET_PENGUIN_SLIDER_BCA);
+AnimFile gPenguinStandUpAnimationFile(ASSET_PENGUIN_STAND_UP_BCA);
+TexSeqFile gOV019PenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP);
+TexSeqFile gPenguinSliderTextureSequenceFile(ASSET_PENGUIN_SLIDER_BTP);
+TexSeqFile gOV019PenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP);
 
 extern SharedFilePtr *const sPgRcerModelFiles[3] = {
     &gOV019PenguinAngryTextureSequenceFile,
@@ -144,7 +114,6 @@ extern SharedFilePtr *const sPgRcerAnimFiles[7] = {
     &gPenguinStandUpAnimationFile,
 };
 
-/* The six states, {init, behavior}; SetState installs one. */
 daPgRcerState sPgRcerStates[6] = {
     {&daPgRcer_c::InitStateWaitForMario, &daPgRcer_c::StateWaitForMario},
     {&daPgRcer_c::InitStateShowInitText, &daPgRcer_c::StateShowInitText},
@@ -153,7 +122,6 @@ daPgRcerState sPgRcerStates[6] = {
     {&daPgRcer_c::InitStateFinishRace, &daPgRcer_c::StateFinishRace},
     {&daPgRcer_c::InitStateShowFinalText, &daPgRcer_c::StateShowFinalText}};
 
-/* The finish volume and the cheat volume. */
 Vector3 sRaceGoalPos(-0x18c28a1, -0x164c644, -0x18f1a11);
 Vector3 sRaceTalkPos(-0x1290000, 0x600000, 0);
 
@@ -161,11 +129,6 @@ daPgRcer_c *daPgRcer_c_classInit() {
     return new daPgRcer_c();
 }
 
-/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h): the
-   factory, behavior and render priorities (the behavior priority equals the
-   PENGUIN_RACER registry id), actor flags, then the clip offset Y, clip
-   radius, clip distance and far distance passed to SetRanges. The retail
-   values are unchanged. */
 SpawnInfo<daPgRcer_c> g_profile_PENGUIN_RACER = {
     daPgRcer_c_classInit, 0x0103, 0x0075, 2, 0x96000, 0x96000, 0x02648000, 0x02648000};
 
@@ -260,7 +223,6 @@ void daPgRcer_c::CallStateBehavior() {
     (this->**p)();
 }
 
-/* State 0: idle. */
 int daPgRcer_c::InitStateWaitForMario() {
     mVertAccel = 0;
     mTerminalVelocity = 0;
@@ -288,7 +250,6 @@ int daPgRcer_c::StateWaitForMario() {
     return 1;
 }
 
-/* State 1: invite. */
 int daPgRcer_c::InitStateShowInitText() {
     mActionStep = INIT_TEXT_STEP_TURN_TO_PLAYER;
     PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
@@ -341,7 +302,6 @@ int daPgRcer_c::StateShowInitText() {
     return 1;
 }
 
-/* State 2: jump into the countdown. */
 int daPgRcer_c::InitStatePrepareForRace() {
     mAnmModel.SetAnim((BCA_File *)gPenguinJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mVertAccel = -FX32_CONST(2);
@@ -386,7 +346,6 @@ int daPgRcer_c::StatePrepareForRace() {
     return 1;
 }
 
-/* State 3: the race. */
 int daPgRcer_c::InitStateRace() {
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);
@@ -508,7 +467,6 @@ int daPgRcer_c::StateRace() {
     return 1;
 }
 
-/* State 4: walk up to the player. */
 int daPgRcer_c::InitStateFinishRace() {
     mAnmModel.SetAnim((BCA_File *)gOV019PenguinWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
@@ -561,7 +519,6 @@ int daPgRcer_c::StateFinishRace() {
     return 1;
 }
 
-/* State 5: result, and the star if the penguin did not win. */
 int daPgRcer_c::InitStateShowFinalText() {
     mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
@@ -704,8 +661,6 @@ int daPgRcer_c::IsNearPathNode(Vector3 *pos, unsigned int nodeIndex) {
     return dist <= FX32_CONST(800);
 }
 
-/* The further ahead the player is, in path nodes, the faster the penguin
- * runs. Clamped to 0x30000..0x65000. */
 int daPgRcer_c::GetTargetSpeed(int playerLead) {
     int speed = playerLead * PG_RCER_SPEED_PER_NODE + PG_RCER_BASE_SPEED;
 

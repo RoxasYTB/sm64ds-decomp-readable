@@ -1,23 +1,3 @@
-//cpp
-/* daCoin_c -- the coin actor: yellow, red (actor 0x121) and blue (0x122).
- *
- * One out-of-line destructor is the key function. Under defer_codegen off
- * it emits D1, D0, then a D2 the cartridge does not keep, and .text follows
- * source order.
- */
-// leftovers:
-// - The FL_COIN puzzle manager (actor 0x4f) has no header, so its live-coin
-//   count at +0xd6 stays a raw offset.
-// - GetClsnPos keeps the free (res, self) spelling: the real member returns
-//   Vector3 by value. GetWallResult and GetFloorResult have no header member.
-//   dBgCh_Lin and dBgPi C1/D1 run on raw char buffers.
-// - SpawnHundredCoinStar stays a free extern "C": GiveCoins passes a daPly_c,
-//   not a coin.
-// - DiscreteNoLava_veneer keeps a local extern. Its definition drops the r0
-//   it forwards.
-// - Several bodies keep `(int)ptr + off` casts. PMF records
-//   stay on the sinit side, not this TU's .data.
-
 #pragma defer_codegen off
 
 #include "common.h"
@@ -46,12 +26,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_BC_SWITCH 10
 #define ACTOR_BLOCK_L 15
 #define ACTOR_FL_COIN 79
@@ -60,86 +37,74 @@
 #define ACTOR_RED_COIN 289
 #define ACTOR_BLUE_COIN 290
 
-/* ACTOR ids of the platforms a coin rests on (PROFILE_RC_TIKUWA, PROFILE_RC_KAITEN,
-   and 156, PROFILE_KM3_KAITENDAI or PROFILE_TT_FUTA). */
 #define ACTOR_RC_TIKUWA 126
 #define ACTOR_RC_KAITEN 129
 #define ACTOR_KAITENDAI 156
-#define MFLAG_BEYOND_FAR 0x10 /* mFlags: beyond mFarDistance */
-/* mFlags bits 0x20000 and 0x40000 (Yoshi's mouth) and 0x80000 (spat out). */
+#define MFLAG_BEYOND_FAR 0x10
 #define COIN_YOSHI_MOUTH_BITS 0xe0000
-/* mCoinFlags (see CoinFlagBits). */
 #define COIN_FLAG_LAUNCH_SOUND 2
 #define COIN_BOUNCES_MASK 0x1c
 #define COIN_FLOOR_STATE_MASK 0xe0
 #define COIN_FLOOR_STATE_SHIFT 5
-#define COIN_BOUNCE_LIMIT 3 /* bounces the damping is scaled over; later ones keep a third */
-#define COIN_HEAL_PER_COIN 0x100 /* Heal amount per coin collected */
+#define COIN_BOUNCE_LIMIT 3
+#define COIN_HEAL_PER_COIN 0x100
 #define COIN_BLUE_VALUE 5
 #define COIN_RED_VALUE 2
 #define COIN_NUM_RED_COINS 8
-#define COIN_MAX_SPAWN_FILTER 7 /* mSpawnFilter 1 to 7 numbers a red coin of a set; 0xff means none */
+#define COIN_MAX_SPAWN_FILTER 7
 #define COIN_NO_FILTER 0xff
-#define COIN_SPAWN_FILTER_MASK 7 /* param1 bits 4..6 */
-#define COIN_STAR_NO_MARKER_PARAM 0x40 /* ORed into the param of the star the eighth red coin spawns */
-#define COIN_STAR_100_PARAM 0x20 /* param of the star the 100th coin spawns */
+#define COIN_SPAWN_FILTER_MASK 7
+#define COIN_STAR_NO_MARKER_PARAM 0x40
+#define COIN_STAR_100_PARAM 0x20
 #define COIN_STAR_COUNT 100
-#define COIN_EVENT_100_STAR 0x1f /* Event bit set once the 100-coin star was spawned */
-#define COIN_NUM_STAR_MARKERS 12 /* STAR_MARKERS has twelve slots */
-#define COIN_MARKER_TYPE 4 /* SetStarMarker's last argument */
-#define COIN_BEHAVIOR_MASK 0xf /* param1's low nibble */
+#define COIN_EVENT_100_STAR 0x1f
+#define COIN_NUM_STAR_MARKERS 12
+#define COIN_MARKER_TYPE 4
+#define COIN_BEHAVIOR_MASK 0xf
 #define COIN_NUM_BEHAVIORS 9
-#define COIN_BEHAVIOR_FIXED_FLOOR 7 /* behaviors 1 and 7 probe the floor once */
-#define COIN_BEHAVIOR_NO_SHADOW 8 /* no shadow, 45-frame life, collision off */
-#define COIN_BEHAVIOR_VS_ONLY 6 /* outside VS mode: never disappears, collision off */
-#define COIN_BEHAVIOR_FACING 5 /* behavior 5 takes its yaw from param1 */
-#define COIN_PARAM_FLIP 8 /* param1 bit 3: yaw plus half a turn */
-#define COIN_PARAM_ANGLE_MASK 0x70 /* param1 bits 4..6: yaw in eighths of a turn */
+#define COIN_BEHAVIOR_FIXED_FLOOR 7
+#define COIN_BEHAVIOR_NO_SHADOW 8
+#define COIN_BEHAVIOR_VS_ONLY 6
+#define COIN_BEHAVIOR_FACING 5
+#define COIN_PARAM_FLIP 8
+#define COIN_PARAM_ANGLE_MASK 0x70
 #define COIN_SHADOW_ALPHA 0xf
 #define COIN_FOLLOW_FRAMES 65
 #define COIN_LAUNCH_FRAMES 450
 #define COIN_SLIDE_FRAMES 300
 #define COIN_IDLE_FRAMES 250
 #define COIN_DEFAULT_FRAMES 210
-#define COIN_BLINK_FRAMES 45 /* it blinks in the last 45 frames */
+#define COIN_BLINK_FRAMES 45
 #define COIN_TIMER_FOREVER 0xffff
-#define COIN_TIMER_LONG 0xf000 /* a timer above this is cut to COIN_BOUNCE_END_FRAMES on a bounce */
+#define COIN_TIMER_LONG 0xf000
 #define COIN_BOUNCE_END_FRAMES 15
 #define COIN_NO_CLSN_FRAMES 15
 
 namespace Event { s32 GetBit(u32 bit); void SetBit(u32 bit); }
 
-/* mCoinType. */
 enum {
     COIN_YELLOW = 0,
     COIN_RED = 1,
     COIN_BLUE = 2
 };
 
-/* mBehaviorType picks the per-frame handler. The movement handlers switch a
- * coin to this state once it has stopped. */
 enum {
     BEHAVIOR_RESTING = 4
 };
 
-/* CoinFlagBits::floorState. */
 enum {
-    FLOOR_DYNAMIC = 0,   /* the shadow is ray-cast down every frame */
-    FLOOR_FIXED = 1,     /* mFloorPosY holds the floor height */
-    FLOOR_NO_SHADOW = 2, /* set for behavior 8; no shadow is drawn */
-    FLOOR_UNPROBED = 7   /* set for behaviors 1 and 7 until the floor is probed */
+    FLOOR_DYNAMIC = 0,
+    FLOOR_FIXED = 1,
+    FLOOR_NO_SHADOW = 2,
+    FLOOR_UNPROBED = 7
 };
 
-/* The byte at mCoinFlags (+0x3ae). */
 struct CoinFlagBits {
-    u8 active : 1;             /* Render draws nothing while it is clear */
-    u8 launchSoundPending : 1; /* Behavior clears it and plays sound 0x30 */
-    u8 bounces : 3;            /* bounces so far; scales the next one */
-    u8 floorState : 3;         /* FLOOR_* */
+    u8 active : 1;
+    u8 launchSoundPending : 1;
+    u8 bounces : 3;
+    u8 floorState : 3;
 };
-
-/* ROM symbols. Mangled spellings live inside extern "C" so the C++ front end
- * does not mangle them a second time. */
 
 extern "C" int SublevelToLevel(int i);
 
@@ -151,10 +116,6 @@ extern int SurfaceInfo_TestFlag0x20(int *p);
 
 extern unsigned char gGameMode;
 
-/* gGameMode is 1 in VS mode: PrepareVsMode stores it. Actor ID 0x122 is the
-   blue coin. dActor_c::mFlags bit 0x08 is written by the framework while the
-   actor is off screen. These int-returning predicates are what make the ROM
-   materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
     return gGameMode == GAME_MODE_VS;
 }
@@ -171,9 +132,6 @@ daCoin_c::~daCoin_c()
 {
 }
 
-/* Red coin, first frame: looks for a BLOCK_L actor within 150 units. If there is
- * one the coin is marked as sitting in it (mInBrickBlock) and the block keeps a
- * pointer back to the coin. */
 void daCoin_c::LinkToBlock() {
     dActor_c *block;
 
@@ -191,8 +149,6 @@ void daCoin_c::LinkToBlock() {
     mBlockScanned = 1;
 }
 
-/* If this coin's death-table bit is set, lets its star marker react (see
- * FindStarMarker) and kills the coin. Returns 1 when it did. */
 int daCoin_c::KillIfCollected() {
     daStarBase_c *marker;
 
@@ -203,11 +159,6 @@ int daCoin_c::KillIfCollected() {
     return 1;
 }
 
-/* Floor probe for a coin whose floorState is FLOOR_UNPROBED. In levels 0x1c and
- * 0x27 it first looks for an RC_TIKUWA, RC_KAITEN or KM3_KAITENDAI actor (0x7e,
- * 0x81, 0x9c) just below the coin and takes its top as the floor. Failing that
- * it casts a ray 500 units down: a hit on a surface owned by an actor sets
- * FLOOR_DYNAMIC, any other hit records the hit height and sets FLOOR_FIXED. */
 void daCoin_c::ProbeFloor() {
     extern signed char gCurrentSublevel;
 
@@ -265,9 +216,6 @@ void daCoin_c::ProbeFloor() {
     }
 }
 
-/* Yoshi-mouth check: returns 1 if any of the mFlags bits 0x20000, 0x40000 or
- * 0x80000 is set. Otherwise it zeroes mEatingPlayer, clears those bits (already
- * clear on this path) and returns 0. */
 int daCoin_c::CheckInYoshiMouth() {
     unsigned int flagBits;
     unsigned int inMouth;
@@ -293,8 +241,6 @@ int daCoin_c::CheckInYoshiMouth() {
     return zero;
 }
 
-/* Finds the STARBASE actor (0xb4, a daStarBase_c) whose star id equals this
- * coin's mSpawnFilter and whose state is 0. Null if there is none. */
 daStarBase_c *daCoin_c::FindStarMarker() {
     daStarBase_c *marker = 0;
     while (1) {
@@ -307,7 +253,6 @@ daStarBase_c *daCoin_c::FindStarMarker() {
     return 0;
 }
 
-/* Bounce off a wall: turns the heading (mPrevAngle.y) around the wall normal. */
 void daCoin_c::BounceOffWall() {
     if (mWithMeshClsn.IsOnWall() == 0) return;
     Vector3 normal;
@@ -316,13 +261,6 @@ void daCoin_c::BounceOffWall() {
     mPrevAngle.y = ReflectAngle(normal.x, normal.z, mPrevAngle.y);
 }
 
-/* Shared per-frame tail of the movement handlers. Counts down the no-collision
- * timer and the disappear timer (the coin is killed when the latter reaches 1),
- * moves the coin, and runs the mesh collision -- the continuous variant when
- * the speed vector (mSpeed) is longer than the collision
- * radius. Landing on a floor with surface flag 0x20 while falling makes a big
- * splash and leaves the coin sinking slowly (gravity -0x800, terminal velocity
- * -0x5000). */
 void daCoin_c::Step() {
     DecIfAbove0_Byte(&mNoClsnTimer);
     if (DecIfAbove0_Short(&mDisappearTimer) == 1) {
@@ -347,12 +285,6 @@ void daCoin_c::Step() {
     mWithMeshClsn.StopDetectingWater();
 }
 
-/* Refreshes the model matrices (rotation from mAngle.y, translation as position
- * >> 3) and the shadow, once per frame. The shadow is skipped while the
- * 0x40000 yoshi-mouth state bit is set, for an inactive coin, and for a red
- * coin sitting in a block.
- * FLOOR_DYNAMIC drops it 500 units with a fixed radius; FLOOR_FIXED sizes it
- * from the distance down to mFloorPosY. */
 void daCoin_c::UpdateModelMatrix() {
     int inYoshiMouth;
     int floorState;
@@ -392,7 +324,6 @@ void daCoin_c::UpdateModelMatrix() {
     }
 }
 
-/* Blue coin picked up: 5 coins and 0x500 health for the player. */
 void daCoin_c::CollectBlueCoin(daPly_c *player) {
     mDisappearTimer = 0;
     KillAndTrackInDeathTable();
@@ -401,11 +332,6 @@ void daCoin_c::CollectBlueCoin(daPly_c *player) {
     player->Heal(COIN_BLUE_VALUE * COIN_HEAL_PER_COIN);
 }
 
-/* Red coin picked up: plays bank-3 sound 0x11 (0x12 for a swimming player),
- * gives 2 coins and 0x200 health. For a coin with a spawn filter of 1..7 it
- * also counts the red coin, puts up the running total as a score popup and plays
- * sound 0x2f + total. When the eighth is collected it spawns a STAR (0xb2) 120
- * units above the coin's STARBASE and hands that marker over to the star. */
 void daCoin_c::CollectRedCoin(daPly_c *player) {
     Vector3 pos;
     Vector3 starPos;
@@ -451,8 +377,6 @@ void daCoin_c::CollectRedCoin(daPly_c *player) {
     marker->mBits.spawned = 1;
 }
 
-/* Yellow coin picked up: same sound choice as the red coin, 1 coin and 0x100
- * health. */
 void daCoin_c::CollectYellowCoin(daPly_c *player) {
     mDisappearTimer = 0;
     KillAndTrackInDeathTable();
@@ -464,11 +388,6 @@ void daCoin_c::CollectYellowCoin(daPly_c *player) {
     player->Heal(COIN_HEAL_PER_COIN);
 }
 
-/* Hundred-coin star. Takes the daPly_c (GiveCoins calls it with the player
- * number's entry already counted): unless event bit 0x1f is set, the level is
- * below 0xf and the player's coin total has reached 100, spawns a STAR (0xb2,
- * param 0x20) 300 units above the player, sets the event bit and gives the
- * star a marker. */
 void SpawnHundredCoinStar(char *raw) {
     extern signed char gCurrentSublevel;
     extern short gNumCoins[];
@@ -496,10 +415,6 @@ void SpawnHundredCoinStar(char *raw) {
     star->AddStarMarker();
 }
 
-/* Collection by the player: if the coin was hit by a player (hitFlags 0x400000)
- * it stops its disappear timer and hands out the reward for its coin type
- * (blue: CollectBlueCoin, red: CollectRedCoin, else
- * CollectYellowCoin). Returns 1 when it did. */
 int daCoin_c::CheckPlayerHit() {
     unsigned int playerID = mdCc_c.otherOwner;
     if (playerID != 0) {
@@ -520,9 +435,6 @@ int daCoin_c::CheckPlayerHit() {
     return 0;
 }
 
-/* Follows mFollowTarget: copies its position (raised by 0xc8000), and marks
- * the coin for destruction once the disappear timer, counted up here, passes
- * 0x40. */
 void daCoin_c::StateFollowTarget() {
     mDisappearTimer += 1;
     {
@@ -538,12 +450,6 @@ void daCoin_c::StateFollowTarget() {
     mDisappearTimer = 0;
 }
 
-/* Handler that launches the coin when the player comes near: with no bounces
- * yet, and the closest player within 1200 units (600 in level 0xb), it takes
- * the player's horizontal speed (clamped to 20..40 units, doubled in level
- * 0xb) as its own, gets an upward speed of 20 units, counts one bounce, enables
- * limited movement and sets the disappear timer to 0x1c2. On any landing on a
- * floor without surface flag 0x20 it plays sound 0x52 and hops (0x19000). */
 void daCoin_c::StateLaunchNearPlayer() {
     extern signed char gCurrentSublevel;
 
@@ -578,11 +484,6 @@ void daCoin_c::StateLaunchNearPlayer() {
     BounceOffWall();
 }
 
-/* Movement handler: runs the shared tail and wall bounce, and on a landing on a
- * floor without surface flag 0x20 plays sound 0x52 and hops. A coin with no
- * horizontal speed is given 0x13000 and a disappear timer of 0x12c; the hop
- * then heads back toward the closest player if one is within 1200 units, else
- * toward the farthest one. */
 void daCoin_c::StateSlideAwayFromMario() {
     Step();
     BounceOffWall();
@@ -604,14 +505,6 @@ void daCoin_c::StateSlideAwayFromMario() {
     }
 }
 
-/* Tumbling handler for the coins that bounce and slide: bounces off an FL_COIN
- * (0x4f) puzzle manager found through mPuzzleManagerID once the coin has fallen
- * to its height, and otherwise off the floor. Each bounce bumps the bounce
- * count and scales the vertical speed by an fx32 factor that shrinks with it
- * (2/3, 1/3, then 0x555/0x1000) and halves the horizontal speed. On a sloped
- * floor it accelerates along the surface normal by sSlopeAccelByFloorClass for the
- * floor's class, caps the speed at 0x1c000 and steers toward the slope. The
- * coin settles (BEHAVIOR_RESTING) once its vertical speed is spent. */
 void daCoin_c::StateBounce() {
     extern const int sSlopeAccelByFloorClass[];
 
@@ -715,8 +608,6 @@ void daCoin_c::StateBounce() {
     mBehaviorType = BEHAVIOR_RESTING;
 }
 
-/* Timer-only handler: counts down the disappear and no-collision timers and
- * kills the coin when the disappear timer reaches 1. */
 void daCoin_c::StateRest() {
     DecIfAbove0_Short(&mDisappearTimer);
     DecIfAbove0_Byte(&mNoClsnTimer);
@@ -724,10 +615,6 @@ void daCoin_c::StateRest() {
         KillAndTrackInDeathTable();
 }
 
-/* Waiting handler for a coin that starts inactive (the blue coins whose spawn
- * filter is under 8). Once event bit mSpawnFilter is set it becomes active,
- * re-enables its collider, rests, and takes its disappear timer from the
- * BC_SWITCH actor (0xa) if there is one, else 0xfa. */
 void daCoin_c::StateIdle() {
     dActor_c *found;
 
@@ -745,9 +632,6 @@ void daCoin_c::StateIdle() {
     }
 }
 
-/* Movement handler that stops the coin dead on contact: shared tail, zero
- * horizontal speed on a wall, and on the ground zero vertical speed and
- * gravity, then BEHAVIOR_RESTING. */
 void daCoin_c::StateDrop() {
     Step();
     if (mWithMeshClsn.IsOnWall()) mHorzSpeed = 0;
@@ -764,10 +648,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
 
 s32 daCoin_c::CleanupResources()
 {
-    /* Vtable slot 3. Releases the files this coin's own type loaded, gives up its
-     * star-tracking slot, decrements the live-coin count on the FL_COIN puzzle
-     * manager that spawned it and, unless it is disappearing on a timer, puts up
-     * the collection sparkle a little above itself. */
     extern ModelFile gNumberModelFile;
     extern SharedFilePtr *const sCoinPoly32ModelFiles[];
     extern SharedFilePtr *const sCoinPoly4ModelFiles[];
@@ -803,7 +683,6 @@ int daCoin_c::Render()
     inYoshiMouth = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inYoshiMouth) return 1;
     {
-        /* blinks while the disappear timer is below 0x2d */
         unsigned short timer = mDisappearTimer;
         if (timer < COIN_BLINK_FRAMES && (timer & 1))
             return 1;
@@ -817,9 +696,6 @@ int daCoin_c::Render()
 
 int daCoin_c::Behavior()
 {
-    /* Plays the launch sound once, un-binds a blue coin from its area when it
-     * appears, handles collection and Yoshi's mouth, then runs the handler
-     * selected by mBehaviorType and refreshes the collider. */
     typedef void (daCoin_c::*Handler)();
     extern Handler sCoinStates[];
 
@@ -865,19 +741,6 @@ extern void SetStarMarker(int i, dActor_c *actor, int v2);
 
 s32 daCoin_c::InitResources()
 {
-    /* Vtable slot 0. mBehaviorType is the low nibble of param1 (9..15 become 1)
-     * and selects the physics (launch speed, gravity, terminal velocity), the
-     * floor state and the flag bits in mCoinFlags. The actor ID picks the coin
-     * type (0x121 red, 0x122 blue, else yellow), which decides the models
-     * loaded and whether a red coin claims a star-tracking slot. The rest builds
-     * the two models, the shadow cylinder, the actor collider and the mesh
-     * collider, then sets the disappear and no-collision timers.
-     *
-     * Launders kept: the three `mCoinFlags = (mCoinFlags & ~m) | v` stores
-     * go through `*(u8 *)((int)&mCoinFlags)`. Spelled as the plain member,
-     * each one changes the code (measured per site); the plain `&=`/`|=`
-     * sites take the member as is. */
-
     extern s8 gCurrentSublevel;
     extern u8 gCurrentStarId;
     extern dActor_c *STAR_MARKERS[COIN_NUM_STAR_MARKERS];
@@ -1036,7 +899,6 @@ s32 daCoin_c::InitResources()
 }
 
 void daCoin_c::OnTurnIntoEgg(daPly_c &player) {
-    /* Vtable slot 19. Each path hands the payout to a helper. */
     int coinType = mCoinType;
 
     if (coinType == COIN_RED) {
@@ -1054,7 +916,6 @@ s32 daCoin_c::OnYoshiTryEat()
     return YOSHI_EAT_SWALLOW;
 }
 
-/* Blue, red and yellow coin factories, in ROM order. */
 daCoin_c *daCoin_c_classInit_BLUE_COIN() {
     return new daCoin_c();
 }
@@ -1067,7 +928,6 @@ daCoin_c *daCoin_c_classInit_COIN() {
     return new daCoin_c();
 }
 
-/* The three coin actor profiles. */
 extern "C" SpawnInfo<daCoin_c> g_profile_COIN = {
     daCoin_c_classInit_COIN,
     0x0120,
@@ -1101,7 +961,6 @@ extern "C" SpawnInfo<daCoin_c> g_profile_BLUE_COIN = {
     0x00bb8000,
 };
 
-/* Per-behavior handler table (indexed by mBehaviorType). */
 typedef void (daCoin_c::*CoinHandler)();
 
 CoinHandler sCoinStates[9] = {
@@ -1111,7 +970,6 @@ CoinHandler sCoinStates[9] = {
     &daCoin_c::StateBounce,      &daCoin_c::StateIdle,
     &daCoin_c::StateFollowTarget};
 
-/* Initialized data this file is the only complete referrer for. */
 extern ModelFile gCoinYellowPoly4ModelFile;
 extern ModelFile gCoinRedPoly4ModelFile;
 extern ModelFile gCoinBluePoly4ModelFile;

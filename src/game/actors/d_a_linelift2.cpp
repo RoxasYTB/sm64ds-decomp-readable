@@ -1,32 +1,3 @@
-//cpp
-/**
- * The path lift (profiles KM2_SUSUMU and KM3_LIFT).
- *
- * Rides the level path named by param1's low nibble, node to node, at
- * 10.0 a frame. It waits at the first node until something the mesh
- * callback recognises stands on it for 20 frames, runs to the end of the
- * path, turns round, and runs back. Resource set 0 also sinks up to 30.0
- * while it is loaded and pauses 20 frames before each return leg; the
- * other set loops end to end without stopping.
- *
- * daLinelift2_c_classInit_KM2_SUSUMU / _KM3_LIFT are reconstructed
- * (RTTI daLinelift2_c, KM2_SUSUMU / KM3_LIFT registry profiles). Retail
- * does not store those spellings. Historical aliases:
- * SquareMetalNetLift_Spawn, ArrowPathLift_Spawn.
- *
- * InitResources is the key function, first
- * non-inline virtual: D1 at daLinelift2_c, D0 at daLinelift2_c.
- *
- * Functions run in reverse ROM order; do not reorder.
- */
-
-// Notes:
-// - Vec3_Sub is defined on a file-local struct Vec3, so no shared header
-//   declares it yet; it is declared here. VEC_Add takes Vector3 now.
-// - Behavior lowers mPos.y by the sink offset and restores it before the
-//   model update, which the cartridge does too; the dead store is its own.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_linelift2_AssetId {
     ASSET_KM2_SUSUMU_BMD = 0x0669,
     ASSET_KM2_SUSUMU_KCL = 0x066a,
@@ -43,12 +14,10 @@ enum d_a_linelift2_AssetId {
 #include "cstd.h"
 #include "nitro/fx/fx_trig.h"
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define LINELIFT2_CLSN_SCALE 0x199
-#define LINELIFT2_PATH_ID_PARAM_MASK 15 /* param1's low nibble is the path id */
-#define LINELIFT2_TURN_BACK_NODES 2 /* at the end it turns back to the second-to-last node: mNodeCount minus this */
+#define LINELIFT2_PATH_ID_PARAM_MASK 15
+#define LINELIFT2_TURN_BACK_NODES 2
 
-/* daLinelift2_c::mState, the index into gLinelift2StateFuncs. */
 #define STATE_WAIT 0
 #define STATE_FORWARD 1
 #define STATE_RETURN 2
@@ -75,15 +44,14 @@ CLPS_Block *gLinelift2ClpsBlocks[2] = {
     &sKm3RiftClpsBlock,
     &sKm2SusumuClpsBlock,
 };
-extern StateFunc gLinelift2StateFuncs[];          /* by mState */
+extern StateFunc gLinelift2StateFuncs[];
 
 enum {
     kPlayerActorID = 0xbf,
     kWaitFrames = 20,
-    kRideSpeed = 0xa000, /* 10.0 */
+    kRideSpeed = 0xa000,
 };
 
-/* How far the platform gives under a load, and how fast it gets there. */
 static const int cSinkDepth = 0x1e000;
 static const int cSinkRate = 0x5000;
 
@@ -95,10 +63,6 @@ daLinelift2_c *daLinelift2_c_classInit_KM2_SUSUMU() {
     return new daLinelift2_c();
 }
 
-/* The collider's stood-on callback word: drop the collider, forward the
-   rider to the lift. long_calls emits the pooled `ldr ip,[pc,#8]; bx ip`
-   absolute tail-call; bracketed closed immediately because it is
-   positional. */
 #pragma long_calls on
 void daLinelift2_c::StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider) {
     ((daLinelift2_c *)lift)->OnStoodOn(rider);
@@ -130,7 +94,6 @@ int daLinelift2_c::InitResources() {
     mBasePos.z = mPos.z;
     mPathPtr.GetNode(mTargetPos, mNodeIndex);
 
-    /* The first node is usually where we are standing; head for the next one. */
     if (Vec3_Equal(&mTargetPos, &mBasePos)) {
         mNodeIndex++;
         mPathPtr.GetNode(mTargetPos, mNodeIndex);
@@ -146,8 +109,7 @@ int daLinelift2_c::Behavior() {
     int old = mState;
     (this->*gLinelift2StateFuncs[old])();
     mStateTimer += 1;
-    /* Restart the clock on a state change, and stop feeding the collider a
-       velocity while the state is switching over. */
+
     if (old != mState) {
         mStateTimer = 0;
         mMeshCollider.SetBeforeClsnCallback(0);
@@ -179,8 +141,6 @@ int daLinelift2_c::CleanupResources() {
     return 1;
 }
 
-/* State 0: wait at the first node until something has stood on the lift
-   for 20 frames, then set off along the path at 10.0 a frame. */
 void daLinelift2_c::StateWait() {
     if (mIsPressed != 0) {
         if (mStateTimer <= kWaitFrames)
@@ -200,7 +160,6 @@ void daLinelift2_c::StateWait() {
     mStateTimer = 0;
 }
 
-/* State 1: run forward; at the path's end, turn round (state 2). */
 void daLinelift2_c::StateForward() {
     if (StepAlongPath() == -1) {
         mState = STATE_RETURN;
@@ -214,8 +173,6 @@ void daLinelift2_c::StateForward() {
     }
 }
 
-/* State 2: run back facing the other way. Resource set 0 pauses 20 frames
-   first and settles in state 0 at the start; the other set loops. */
 void daLinelift2_c::StateReturn() {
     s16 old = mAngle.y;
     mAngle.y = mBaseAngleY + DEG(180);
@@ -236,10 +193,6 @@ void daLinelift2_c::StateReturn() {
     mAngle.y = mBaseAngleY;
 }
 
-/* One step along the path. Moves by the velocity; within half a step of the
-   target node, snaps onto it, picks the next node in the direction of travel
-   (mState 1 forward, otherwise back) and re-aims. Returns -1 when that runs
-   off either end of the path, 1 on reaching a node, 0 in between. */
 int daLinelift2_c::StepAlongPath() {
     int result;
     VEC_Add(&mPos, &mSpeed, &mPos);
@@ -281,9 +234,6 @@ int daLinelift2_c::StepAlongPath() {
     return 0;
 }
 
-/* Aim the velocity from `from` toward `to` at mHorzSpeed: pitch into
-   mPrevAngle.x, heading into mPrevAngle.y, components into mSpeed.x /
-   mSpeed.y / mSpeed.z. */
 void daLinelift2_c::SetVelocityToward(const Vector3 *to, const Vector3 *from) {
     Vector3 d;
     Vec3_Sub(&d, to, from);
@@ -295,14 +245,6 @@ void daLinelift2_c::SetVelocityToward(const Vector3 *to, const Vector3 *from) {
     mSpeed.z = FX_MUL(horz, FX_CosIdx((u16)mPrevAngle.y >> 4));
 }
 
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */
-
-/* Source order is construction order: the two model files, the two
- * collision files, then the state table. __sinit_d_a_linelift2.cpp emits
- * the constructions, registers the destructors -- the registration nodes
- * are compiler temporaries -- and copies the three pointer-to-member
- * constants (compiler temporaries in .data) into the table. */
 ModelFile gKm3RiftModelFile(ASSET_KM3_RIFT_BMD);
 ModelFile gKm2SusumuModelFile(ASSET_KM2_SUSUMU_BMD);
 ClsnFile gKm3RiftCollisionFile(ASSET_KM3_RIFT_KCL);

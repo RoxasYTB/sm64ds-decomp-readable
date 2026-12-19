@@ -1,11 +1,6 @@
 #ifndef NITRO_HW_MMAP_TCM_H
 #define NITRO_HW_MMAP_TCM_H
 
-/* DTCM layout constants, under NitroSDK's names (nitro/hw/ARM9/mmap_tcm.h).
- * The top 0x40 bytes of DTCM are the system reserve; the SVC stack sits
- * below it and the IRQ stack below that. A new thread's context carves its
- * SVC stack off the top of the thread's own. */
-
 #include "nitro/hw/mmap_global.h"
 
 #define HW_SVC_STACK_SIZE  0x40
@@ -26,4 +21,4 @@
 #define HW_INTR_CHECK_BUF  (HW_DTCM_SYSRV + HW_DTCM_SYSRV_OFS_INTR_CHECK)
 #define HW_INTR_VECTOR_BUF (HW_DTCM_SYSRV + HW_DTCM_SYSRV_OFS_INTR_VECTOR)
 
-#endif /* NITRO_HW_MMAP_TCM_H */
+#endif

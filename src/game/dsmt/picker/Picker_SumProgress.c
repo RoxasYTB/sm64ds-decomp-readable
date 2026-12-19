@@ -1,7 +1,5 @@
 #include "Ov007Picker.h"
 
-/* Sums the progress threshold of each committed group's last point (the
- * progress Picker_AppendPoint recorded when it appended that point). */
 int Picker_SumProgress(Ov007Picker *self) {
     int i;
     int sum = 0;

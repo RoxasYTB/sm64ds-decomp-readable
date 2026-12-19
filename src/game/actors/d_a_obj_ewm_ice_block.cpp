@@ -1,20 +1,3 @@
-//cpp
-/* The big ice block that moves along a path (registry profile EWM_ICE_BLOCK),
- * The out-of-line destructor is the key
- * function, so this TU emits _ZTV/_ZTI/_ZTS18daObjEwmIceBlock_c: _ZTS is
- * "18daObjEwmIceBlock_c" and _ZTI reads
- * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
- * previously called the class BigMovingIceBlock (coined). #pragma
- * defer_codegen off lays .text down in source order, and the classInit
- * factory appends after InitResources. The factory name is reconstructed
- * (historical alias BigMovingIceBlock_Spawn); retail does not store it.
- */
-
-// leftovers:
-// - q stays branch-scoped: hoisting it renumbers the static-init
-//   temporaries, whose numbers the manifest pins.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjEwmIceBlock_c_AssetId {
     ASSET_EWM_ICE_BROCK_BMD = 0x05ed,
     ASSET_EWM_ICE_BROCK_KCL = 0x05ee
@@ -26,9 +9,8 @@ enum daObjEwmIceBlock_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
-#define OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+#define OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK 0xff
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_EWM_ICE_BLOCK_CLSN_SCALE 0x199
 
 struct EwmIceFileTable {
@@ -36,7 +18,7 @@ struct EwmIceFileTable {
     SharedFilePtr *collision;
     CLPS_Block *clps;
 };
-extern EwmIceFileTable sEwmIceBlockFiles; /* defined with the file handles */
+extern EwmIceFileTable sEwmIceBlockFiles;
 extern "C" {
 extern void hold_d_a_obj_ewm_ice_block(dBgW_KcMbg *self, void *kcl, const Matrix4x3 *mtx, int scale,
                                        short angle, void *clps);
@@ -149,8 +131,8 @@ daObjEwmIceBlock_c *daObjEwmIceBlock_c_classInit() {
     return new daObjEwmIceBlock_c();
 }
 
-ModelFile gEwmIceBrockModelFile(ASSET_EWM_ICE_BROCK_BMD);    /* model */
-ClsnFile gEwmIceBrockCollisionFile(ASSET_EWM_ICE_BROCK_KCL); /* collision */
+ModelFile gEwmIceBrockModelFile(ASSET_EWM_ICE_BROCK_BMD);
+ClsnFile gEwmIceBrockCollisionFile(ASSET_EWM_ICE_BROCK_KCL);
 
 extern CLPS_Block sEwmIceBlockClpsBlock;
 

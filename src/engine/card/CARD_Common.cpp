@@ -1,22 +1,3 @@
-//cpp
-/* Card access common code (the Nitro SDK's card_common.c),
- * arm9 .text.
- *
- * pret/pokediamond's NitroSDK CARD_common.c has these nine functions in this
- * order: CARDi_SetTask, CARDi_LockResource, CARDi_UnlockResource,
- * CARDi_InitCommon, CARDi_WaitAsync, CARD_LockRom, CARD_UnlockRom,
- * CARD_LockBackup, CARD_UnlockBackup. The rest of that file (CARD_IsEnabled,
- * CARD_CheckEnabled, CARD_Enable, CARDi_TryWaitAsync, CARD_GetResultCode) is
- * not in this ROM.
- *
- * mwccarm defers C bodies and emits them in reverse, so the ROM runs
- * bottom-up: CARD_UnlockBackup, CARDi_SetTask.
- *
- * This SDK is older than pret's. CARDiCommon is smaller (no request type,
- * retry or mode fields), CARDi_InitCommon has no multiboot-child checks and
- * never calls CARD_Enable, and CARDi_SetTask resolves the relative priorities
- * 0x20 / 0x21 against the calling thread.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/cache.h"
@@ -25,38 +6,27 @@
 #include "nitro/mi/memory.h"
 #include "nitro/pxi/fifo.h"
 
-#define CARD_TASK_STACK_SIZE 0x400 /* bytes of the card task thread stack */
+#define CARD_TASK_STACK_SIZE 0x400
 
-#define CARD_THREAD_PRIORITY_LOWEST 31 /* the lowest OS thread priority value */
+#define CARD_THREAD_PRIORITY_LOWEST 31
 
 extern "C" {
-
-/* local extern: no header declares this yet. */
-
 #define OS_LOCK_ID_ERROR (-3)
 #define CARD_TARGET_NONE 0
 #define CARD_TARGET_ROM 1
 #define CARD_TARGET_BACKUP 2
 #define CARD_THREAD_PRIORITY_DEFAULT 4
-/* Relative priorities: one step above / below the calling thread. */
 #define CARD_THREAD_PRIORITY_HIGHER 0x20
 #define CARD_THREAD_PRIORITY_LOWER 0x21
 
-/* The file's bss, in the SDK's own layout: the request block ARM7 reads
- * and answers in, the card common state, then the card thread's 0x400-byte
- * stack, whose top is the first word past it (gCurrentBackupSpec's address). */
 CARDiCommandArg cardi_arg;
 CARDiCommon cardi_common;
 u32 cardi_thread_stack[0x100];
-/* The word just past cardi_thread_stack: its address is the stack's top. */
 struct CardBackupSpec;
 extern struct CardBackupSpec *gCurrentBackupSpec;
 
 typedef int BOOL;
 
-/* The PXI callback for the FS tag, registered by CARDi_InitCommon. ARM7's
- * reply ends the request in flight: clear CARD_STAT_REQ and wake the thread
- * that sent it. */
 void CARDi_OnFifoRecv(PXIFifoTag tag, u32 data, BOOL err) {
     if ((tag == PXI_FIFO_TAG_FS) && err) {
         CARDiCommon *const p = &cardi_common;
@@ -65,8 +35,6 @@ void CARDi_OnFifoRecv(PXIFifoTag tag, u32 data, BOOL err) {
     }
 }
 
-/* The card thread's body. It sleeps until CARDi_SetTask raises CARD_STAT_TASK,
- * runs the task, and the task's CARDi_EndTask clears the bit again. */
 void CARDi_TaskThread(void *arg) {
     CARDiCommon *const p = &cardi_common;
     for (;;) {
@@ -146,7 +114,6 @@ void CARDi_InitCommon(void) {
     p->lock_target = CARD_TARGET_NONE;
     p->cmd = &cardi_arg;
     {
-        /* MI_CpuFillFast's value: the ROM passes it through a stack slot. */
         volatile u32 fill = 0;
         MI_CpuFillFast(&cardi_arg, fill, sizeof(cardi_arg));
     }

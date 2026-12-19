@@ -1,4 +1,3 @@
-//cpp
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "Ov007Camera.h"
@@ -6,10 +5,6 @@
 #include "math/MtxStack.h"
 
 extern "C" {
-
-/* Turns the screen point (screenX, screenY), in fixed-point pixels, at the
- * given depth back into a world point through the camera's field of view and
- * inverse view matrix. */
 void Camera_Unproject(Ov007Camera *camera, int screenX, int screenY, int depth, VecFx32 *out) {
     VecFx32 local;
     Matrix4x3 inverseView;

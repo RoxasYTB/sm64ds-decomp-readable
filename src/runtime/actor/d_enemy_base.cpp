@@ -1,50 +1,3 @@
-//cpp
-/**
- * Shared base for enemies and other actors that use the enemy collision,
- * death and Yoshi-eat handling.
- *
- * IsGoingOffCliff probes straight down from the actor and stores the
- * result in mCliffState. AngleAwayFromWallOrCliff turns the actor when
- * that probe says the floor is gone or too steep.
- *
- * The constructor and destructor bodies are empty. The compiler supplies
- * the base call and the vptr store (see the constructor note). Source
- * order is the reverse of the ROM because codegen is deferred.
- * decl_common.h is left out: its helper spellings disagree with this file.
- *
- * The out-of-line destructor is the class's key function. It emits D2, D0
- * and D1 in cartridge order, so this
- * object carries _ZTV/_ZTI/_ZTS12dEnemyBase_c and the inherited RTTI. The
- * manifest's compiler_only_output licenses them.
- *
- * This TU also owns the module's second static initializer: the two
- * non-const PMF tables at the end of the file make mwcc emit
- * __sinit_d_enemy_base.cpp, byte-identical to retail __sinit_ov002_02100938
- * (0x1a4, eighteen relocations), plus the .ctor word and the sixteen
- * pointer-to-member descriptors. See notes/sinit-ownership-pilot-ov002.md.
- *
- * The name is the cartridge's: ov002 holds _ZTI12dEnemyBase_c and
- * _ZTS12dEnemyBase_c, and da1up_c's
- * __si_class_type_info reaches them through its +8 word.
- *
- * leftovers:
- *   - Each named local draws one @NNN number, so dropping one renumbers this
- *     TU's pointer-to-member records (measured). The manifest's
- *     defined_symbol_renames rows pair the numbers mwcc emits now with the
- *     pinned names; a change that adds or drops a named local has to shift
- *     their `from` side to match.
- *   - FinishStompDeath keeps an int parameter it never reads: its caller
- *     passes one; the form without it comes out 0x50 against the ROM's
- *     0x5c (measured note in place).
- *   - UpdateFireDeath passes its particle position as
- *     `*(int *)((char *)v + N)`; indexing v[] directly comes out 0xd4 against
- *     the ROM's 0xfc (measured). SpawnParticlesIfHitOtherObj keeps its
- *     coin tests as nested int compares: neither bool nor a single `&&`
- *     matches (the `&&` form is 0xa0 against 0xb8).
- *   - Death slots 4 and 8 are named from the code that selects them; slot 7
- *     keeps address-derived names, as nothing found sets it (see the table
- *     comment at the end of this file).
- */
 #include "dEnemyBase_c.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
@@ -64,71 +17,38 @@
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
-#define ENEMY_COIN_SPEED_MIN_PERCENT   100 /* a death coin leaves at 100 to 149 percent of 8 units per frame */
+#define ENEMY_COIN_SPEED_MIN_PERCENT   100
 #define ENEMY_COIN_SPEED_RANGE_PERCENT 50
-#define ENEMY_STOMP_SQUASH_FRAMES      5    /* the stomp death flattens mScale.y from this frame on */
-#define ENEMY_STOMP_MIN_SCALE_Y        0x4cc /* the flattest y scale (0.2998) */
-#define ENEMY_YOSHI_THROW_SPEED        FX32_CONST(20) /* horizontal speed of a spat-out enemy when Yoshi's own is lower */
+#define ENEMY_STOMP_SQUASH_FRAMES      5
+#define ENEMY_STOMP_MIN_SCALE_Y        0x4cc
+#define ENEMY_YOSHI_THROW_SPEED        FX32_CONST(20)
 #define ENEMY_YOSHI_THROW_BONUS        FX32_CONST(10)
-#define ENEMY_YOSHI_THROW_SCALE        0x14cc /* 1.2998: the factor on the spat-out horizontal speed */
+#define ENEMY_YOSHI_THROW_SCALE        0x14cc
 #define ENEMY_PERCENT                  100
-#define ENEMY_DCC_YOSHI_EATEN          0x20000 /* a dCc_c::flags bit (no DCC_ name) raised while Yoshi is eating the enemy */
+#define ENEMY_DCC_YOSHI_EATEN          0x20000
 
-/* Actor ids (ProfileId.h) this file tests. */
 #define ENEMY_ACTOR_ID_PLAYER   0xbf
 #define ENEMY_ACTOR_ID_COIN     0x120
 #define ENEMY_ACTOR_ID_RED_COIN 0x121
-/* mDeathTimer starts, in frames. */
 #define ENEMY_STOMP_DEATH_FRAMES          15
 #define ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES 8
 #define ENEMY_INVINCIBLE_DEATH_FRAMES     30
 #define ENEMY_SPIT_OUT_FRAMES             5
-#define ENEMY_NUM_COIN_TYPES              4 /* mCoinType 1..3: sEnemyCoinActorIds */
-/* UpdateWMClsn's sel (0: continuous) */
+#define ENEMY_NUM_COIN_TYPES              4
 #define ENEMY_CLSN_CONTINUOUS_NO_LAVA 1
 #define ENEMY_CLSN_DISCRETE_NO_LAVA   2
 #define ENEMY_CLSN_DISCRETE_NO_LAVA_2 3
-/* UpdateKillByInvincibleChar's flags */
 #define ENEMY_KILL_SPAWN_COIN  0x1
 #define ENEMY_KILL_TRACK_DEATH 0x2
 
-/* Written as the real constructor, which is the form the legacy shard recovered
-   and byte-matched. Two steps, and neither is spelled below: the dActor_c
-   base-subobject call, then this class's own vptr store. `dEnemyBase_c : dActor_c`
-   supplies the first and `virtual ~dEnemyBase_c()` the second, in the order mwcc
-   always uses (notes/ctor-migration.md sec 6: base calls -> derived vptr store ->
-   members -> body).
-
-   The base call is a real `bl` only because include/dActor_c.h DECLARES dActor_c()
-   and never defines it; left undeclared the compiler would synthesise and inline
-   the base construction here and the candidate would land short. That is
-   notes/ctor-migration.md sec 2, and it is why dEnemyBase_c.h declares
-   dEnemyBase_c() the same way for the classes below it.
-
-   One definition emits C1 AND C2 (sec 1). There is no C1 file and no C1 in the ROM
-   -- nothing constructs a standalone dEnemyBase_c, so the linker never kept one;
-   the manifest licenses the C1 this TU emits as compiler-only output. */
 dEnemyBase_c::dEnemyBase_c()
 {
 }
 
-/* One definition, three emitted sections: D2, D0, D1. */
-/* Store this class's vtable over the one dActor_c's constructor left, then run the
-   dActor_c subobject destructor. D0 additionally returns the object to the actor
-   heap through dEnemyBase_c's own inline operator delete (see include/dEnemyBase_c.h). The
-   three legacy files each spelled one variant; the compiler emits all three from
-   this. */
 dEnemyBase_c::~dEnemyBase_c()
 {
 }
 
-/* Runs the mesh collision (sel picks which of four update flavours), then caches
-   whichever surface normals came back: the floor result's into mFloorNormal,
-   the wall result's into mWallNormal. Those two CopyNormalTo calls are what
-   evidence both as Vector3 members.
-
-   On a floor that does not limit movement, the vertical velocity is re-derived
-   so the motion stays in the floor plane. */
 void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
     switch (sel) {
     case ENEMY_CLSN_CONTINUOUS_NO_LAVA:
@@ -166,12 +86,7 @@ void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
     }
 }
 
-/* Its legacy file built this from a local `struct dEnemyBase_c : dActor_c` shadow with a
-   local POD `struct Vector3`; both are the real ones now. Measured: using
-   types.h's Vector3 -- which declares ~Vector3(){} and is therefore NOT a POD --
-   for the local `v` costs nothing here, all 0x13c bytes reproduce, which is what
-   lets dActor_c::Spawn take it by const reference as its real signature says. */
-extern const u16 sEnemyCoinActorIds[]; /* coin actor IDs: 0x120, 0x121, 0x122 */
+extern const u16 sEnemyCoinActorIds[];
 
 void dEnemyBase_c::SpawnCoin()
 {
@@ -188,7 +103,7 @@ void dEnemyBase_c::SpawnCoin()
             mCoinType = 1;
         for (i = 0; i < mExtraCoinCount + 1; i++) {
             dActor_c *coin =
-                dActor_c::Spawn(sEnemyCoinActorIds[mCoinType - 1], 0xf2, v, 0, mAreaId, -1); // daCoin_c param1 0xf2: behavior 2, spawn filter bits 4..6 all set
+                dActor_c::Spawn(sEnemyCoinActorIds[mCoinType - 1], 0xf2, v, 0, mAreaId, -1);
             if (coin != 0) {
                 u32 rnd1 = RandomIntInternal(&gActorRng.value);
                 u32 rnd2 = RandomIntInternal(&gActorRng.value);
@@ -204,25 +119,17 @@ void dEnemyBase_c::SpawnCoin()
     PoofDust();
 }
 
-/* Start the death the caller stored in mDeathState: clear mFlags bit
-   0x10000000, zero mDeathTimer, run that state's start handler from
-   sEnemyDeathStartFuncs, then set mVertAccel to -0x2000 and clear the bit again.
-   The attacker and the (nullable) collision are passed through to the
-   handler; the handlers read the attacker and ignore the collision. The body
-   overwrites r3 before reading it: what callers leave there comes from their
-   mDeathState store, not a fourth argument. ov004 has a different function at
-   this address. */
 typedef void (dEnemyBase_c::*DeathStartPMF)(dActor_c *, dBgCh_Actr *);
 extern DeathStartPMF sEnemyDeathStartFuncs[];
 
 void dEnemyBase_c::KillByAttack(dActor_c *a, dBgCh_Actr *b) {
     if (mDeathState == ENEMY_DEATH_NONE)
         return;
-    mFlags &= ~0x10000000; // 0x10000000: a profile-authored mFlags bit with no recovered consumer; cleared as the kill starts
+    mFlags &= ~0x10000000;
     mDeathTimer = 0;
     (this->*sEnemyDeathStartFuncs[mDeathState - 1])(a, b);
     mVertAccel = -FX32_CONST(2);
-    mFlags &= ~0x10000000; // the same bit, cleared again once the death is set up
+    mFlags &= ~0x10000000;
 }
 
 void dEnemyBase_c::StartInvincibleCharDeath(dActor_c *, dBgCh_Actr *) {}
@@ -231,9 +138,6 @@ int dEnemyBase_c::UpdateInvincibleCharDeath(dBgCh_Actr &) {
     return 0;
 }
 
-/* Stop the enemy (zero mHorzSpeed and mSpeed.y), start a 0xf-frame
-   mDeathTimer, then clear mFlags bit 0x1. UpdateStompDeath flattens the
-   enemy while the timer runs. */
 void dEnemyBase_c::StartStompDeath(dActor_c *, dBgCh_Actr *) {
     mHorzSpeed = 0;
     mSpeed.y = 0;
@@ -241,27 +145,19 @@ void dEnemyBase_c::StartStompDeath(dActor_c *, dBgCh_Actr *) {
     mFlags &= ~0x1;
 }
 
-/* Knock-back strength per player character, indexed by the attacking
-   player's param1. On the cartridge param1 reads 0 for Mario, 1 for Luigi
-   and 3 for Yoshi; 2 is Wario, whose combo kick the player code also
-   lengthens on param1 == 2. Entries 4 and 5 are not identified. */
 extern "C" {
 extern const u16 sPlayerKnockbackStrength[];
 }
 
-/* Actor ID 0xbf is the player. Int-returning, as the 0/1 the ROM
-   materialises before testing it requires. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ENEMY_ACTOR_ID_PLAYER;
 }
 
-/* The flatter of the two knock-backs: 20.0 up and, from a player,
-   strength * 0.16 along the ground (24.0 at strength 150); then sound 9. */
 void dEnemyBase_c::SetLowKnockback(dActor_c *arg) {
     mSpeed.y = FX32_CONST(20);
     if (IsPlayerActor(arg)) {
         u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
-        mHorzSpeed = (t << 0xf) / 50; // strength / 50 of 8 units (the << 15 is 8.0 in fx32)
+        mHorzSpeed = (t << 0xf) / 50;
     } else {
         mHorzSpeed = FX32_CONST(20);
     }
@@ -274,8 +170,6 @@ void dEnemyBase_c::StartPunchDeath(dActor_c *a, dBgCh_Actr *) {
     SetLowKnockback(a);
 }
 
-/* The steeper of the two: from a player, strength * 0.08 + 32.0 up and
-   strength * 0.08 along the ground (44.0 and 12.0 at strength 150). */
 void dEnemyBase_c::SetHighKnockback(dActor_c *arg) {
     if (IsPlayerActor(arg)) {
         u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
@@ -284,7 +178,7 @@ void dEnemyBase_c::SetHighKnockback(dActor_c *arg) {
         int d1 = ip / ENEMY_PERCENT;
         int d2 = scaled / ENEMY_PERCENT;
         mHorzSpeed = d1;
-        mSpeed.y = (d2 + 0x20) << 12; // (strength * 8 / 100 + 32) whole units upward
+        mSpeed.y = (d2 + 0x20) << 12;
     } else {
         mHorzSpeed = FX32_CONST(10);
         mSpeed.y = FX32_CONST(40);
@@ -309,9 +203,6 @@ void dEnemyBase_c::StartDiveDeath(dActor_c *a, dBgCh_Actr *) {
     SetLowKnockback(a);
 }
 
-/* Slot 6. A thrown Bob-omb's blast selects it on the cartridge: the enemy
-   is knocked away from the attacker's position on the high arc, which for a
-   non-player attacker is a fixed 10.0 along the ground and 40.0 up. */
 void dEnemyBase_c::StartExplosionDeath(dActor_c *a, dBgCh_Actr *) {
     mPrevAngle.y = Vec3_HorzAngle(&a->mPos, &mPos);
     SetHighKnockback(a);
@@ -322,18 +213,16 @@ void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
     mSpeed.y = FX32_CONST(10);
 
     if (IsPlayerActor(a))
-        mHorzSpeed = (sPlayerKnockbackStrength[(unsigned short)a->param1] << 15) / 50; // strength / 50 of 8 units (the << 15 is 8.0 in fx32)
+        mHorzSpeed = (sPlayerKnockbackStrength[(unsigned short)a->param1] << 15) / 50;
     else
         mHorzSpeed = FX32_CONST(20);
 
-    mHorzSpeed /= 6; // the short knockback is a sixth as fast
+    mHorzSpeed /= 6;
     mDeathTimer = ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES;
     mFlags &= ~1;
     Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
 }
 
-/* mDeathState selects which death handler from a table of POINTERS TO MEMBER
-   FUNCTION, then the position and mesh collision are updated regardless. */
 typedef int (dEnemyBase_c::*DeathPMF)(dBgCh_Actr &);
 extern DeathPMF sEnemyDeathFuncs[];
 
@@ -348,17 +237,6 @@ int dEnemyBase_c::UpdateDeath(dBgCh_Actr &clsn) {
     return ret;
 }
 
-/* FinishStompDeath is written LOWER in this file (the whole TU runs highest
-   ROM address first).
-
-   ITS int PARAMETER IS REAL AND IS LOAD-BEARING, and merging is what proved
-   it. FinishStompDeath's own file defined it as `(void *c)` and never read a
-   second argument; this file declared it `(char *, int)` and passed one. Built
-   the one-argument way, this function comes out 0x50 against the ROM's 0x5c --
-   twelve bytes and three instructions short, because `x` no longer has to
-   survive the body in a callee-saved register. So both observations are true at once: the
-   caller passes it, the callee ignores it, and the definition below carries
-   the parameter unused. */
 int dEnemyBase_c::UpdateStompDeath(dBgCh_Actr &clsn) {
     int x = (int)&clsn;
     if (mDeathTimer >= ENEMY_STOMP_SQUASH_FRAMES) {
@@ -381,7 +259,6 @@ int dEnemyBase_c::UpdateKnockbackDeath(dBgCh_Actr &clsn) {
     return 1;
 }
 
-/* `x` is unused on purpose -- see the note on UpdateStompDeath, which passes it. */
 int dEnemyBase_c::FinishStompDeath(int x) {
     if (mDeathTimer != 0)
         return 0;
@@ -403,7 +280,7 @@ int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
         v.z = z;
     } else {
         int z = mPos.z;
-        int y = mPos.y + n * 0x50; // n steps of 0x50 (0.02 units) above mPos
+        int y = mPos.y + n * 0x50;
         int x = mPos.x;
         v.x = x;
         v.y = y;
@@ -431,9 +308,6 @@ int dEnemyBase_c::UpdateShortKnockbackDeath(dBgCh_Actr &clsn) {
     return 0;
 }
 
-/* Written as the real method over the real dBgCh_Lin/dBgPi classes, which is the
-   form the legacy shard recovered and byte-matched. The two by-value fx32
-   parameters the mangled name claims are spelled as themselves. */
 int dEnemyBase_c::IsGoingOffCliff(dBgCh_Actr &clsn, fx32 down, s16 maxSlope, bool detectWater,
                                   bool allowObjFloor, fx32 up) {
     Vector3 start;
@@ -466,7 +340,7 @@ int dEnemyBase_c::IsGoingOffCliff(dBgCh_Actr &clsn, fx32 down, s16 maxSlope, boo
             Vector3 normal;
             line.surface.CopyNormalTo(normal);
             if (normal.y < FX_CosIdx((u16)maxSlope >> 4))
-                mCliffState = 2; // cliff state 2: the floor ahead is steeper than the slope limit
+                mCliffState = 2;
         } else {
             mCliffState = 1;
         }
@@ -474,8 +348,6 @@ int dEnemyBase_c::IsGoingOffCliff(dBgCh_Actr &clsn, fx32 down, s16 maxSlope, boo
     return mCliffState != 0;
 }
 
-/* On a wall, reflect the heading off it; on a cliff edge (mCliffState), turn
-   around; otherwise report that nothing was done. */
 int dEnemyBase_c::AngleAwayFromWallOrCliff(dBgCh_Actr &clsn, short &outAngle) {
     if (clsn.IsOnWall()) {
         outAngle = ReflectAngle(mWallNormal.x, mWallNormal.z, outAngle);
@@ -487,30 +359,8 @@ int dEnemyBase_c::AngleAwayFromWallOrCliff(dBgCh_Actr &clsn, short &outAngle) {
     return 1;
 }
 
-/* One frame of "this enemy is in Yoshi's mouth / has just been spat out". The
-   three mFlags bits pick the phase: 0x40000 = held in the mouth (track the
-   eater's position and return 2), 0x20000 = swallowed (return 1), 0x80000 = just
-   spat out, in which case the launch velocity is built from the eater's facing
-   angle and then the body flies under mesh collision until it lands.
-
-   The launch block was the last residue: the cartridge fills the load-use slot
-   after `ldr r0,[r6,#0xd0]` with the rounding constant (mov r3,#0x800) while every
-   spelling tried here filled it with the position base (add r1,r6,#0x5c). Writing
-   the eater test in its POSITIVE sense -- `if (eater != 0) { launch } else v =
-   0x14000;` rather than `if (eater == 0) v = 0x14000; else { launch }` -- puts the
-   launch block first in the linearisation and the slot falls the cartridge's way.
-   Same branch, same semantics; only the order the two arms are visited in.
-
-   The eater is mEatingPlayer, read as a dActor_c for its position, facing and
-   speed. On landing, the floor normal's X/Z (scaled by 8) is added into
-   mSpeed.x/mSpeed.z and mHorzSpeed becomes the horizontal length of the
-   mSpeed.x/mSpeed.y/mSpeed.z triple. mSpitOutTimer is set to 5 at the spit
-   and counted down here; the subclasses read 5 and 0 off it. */
-
-/* The three dActor_c::mFlags bits Yoshi's mouth drives. */
 enum { YOSHI_SWALLOWED = 0x20000, YOSHI_HOLDING = 0x40000, YOSHI_SPAT_OUT = 0x80000 };
 
-/* Int-returning, as the 0/1 the ROM materialises before each test requires. */
 static inline int HasFlag(int flags, int bit) {
     return (flags & bit) != 0;
 }
@@ -532,7 +382,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
             mPos.y += FX32_CONST(48);
         }
         mEatenByYoshi = 0;
-        return 2; // result 2: the enemy was released this frame
+        return 2;
     }
     if (HasFlag(flags, YOSHI_SWALLOWED)) {
         mEatenByYoshi = 0;
@@ -586,7 +436,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
                 mEatenByYoshi = 0;
             } else {
                 fr->surface.CopyNormalTo(mFloorNormal);
-                mSpeed.y = FX_Div((mSpeed.y * -50) / 100, mFloorNormal.y); // bounces back at half the downward speed
+                mSpeed.y = FX_Div((mSpeed.y * -50) / 100, mFloorNormal.y);
             }
             mSpeed.x += mFloorNormal.x << 3;
             mSpeed.z += mFloorNormal.z << 3;
@@ -595,17 +445,13 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
         mAngle.y = mPrevAngle.y;
         if (lim == 0)
             clsn.ClearLimMovFlag();
-        return 3; // result 3: the spat-out enemy bounced
+        return 3;
     }
     mEatingPlayer = 0;
     mFlags &= ~(YOSHI_SWALLOWED | YOSHI_HOLDING | YOSHI_SPAT_OUT);
     mEatenByYoshi = 0;
     return 0;
 }
-
-/* While mEatenByYoshi is set, a cylinder collision against anything other than actor
-   IDs 0x120/0x121 spawns the mega-character particles; otherwise bit 0x20000 on
-   the collision is raised. Clearing mEatenByYoshi clears that bit instead. */
 
 int dEnemyBase_c::SpawnParticlesIfHitOtherObj(dCc_c &clsn) {
     if (mEatenByYoshi != 0) {
@@ -695,18 +541,8 @@ void dEnemyBase_c::SpawnMegaCharParticles(dActor_c &other, char *p) {
     Particle::System::New(0, kPtclAttackHitB, dst.x, dst.y, dst.z, 0, 0);
 }
 
-/* What happens when a mega/invincible Mario runs an enemy over. The enemy is
-   turned to face the player, given the launch velocity the caller passed, put into
-   death state 8 with a 30-frame timer, and two particle systems are spawned at its
-   position raised by whatever OnAimedAtWithEgg (vtable slot 29) reports.
-
-   The third parameter is genuinely unused -- every caller materialises it and no
-   body reads it. include/dEnemyBase_c.h carries the census that proves both the
-   arity and this address's overlay; this member spent a long time spelled
-   dEnemyBase_c::KillByInvincibleChar because the mangled name was sitting on ov004's unrelated
-   function at the same address. */
 void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player, fx32) {
-    mFlags &= ~0x10000001; // 0x10000001: ACTOR_MFLAG_CLIP_BEHAVIOR and the profile bit 0x10000000, cleared as the kill starts
+    mFlags &= ~0x10000001;
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
@@ -725,13 +561,6 @@ void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player,
     player.IncMegaKillCount();
 }
 
-/* One frame of the death an invincible (mega) character inflicts. `flags` is a
-   two-bit selector, not a boolean: bit 0 drops a coin, bit 1 books the kill in
-   the death table. Both reference parameters are null-checked -- the compiler
-   emits the test rather than folding it away, so `&ref == 0` is how the ROM's
-   check is spelled. The model spins about the height OnAimedAtWithEgg (vtable
-   slot 29) reports, the point Yoshi's egg aims at: it is lifted to that height,
-   rotated, and dropped back. */
 int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &anim,
                                              unsigned int flags) {
     Vector3 v;
@@ -748,7 +577,7 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
         if (flags & ENEMY_KILL_TRACK_DEATH)
             KillAndTrackInDeathTable();
         mDeathState = ENEMY_DEATH_NONE;
-        return 2; // result 2: the kill has been set up
+        return 2;
     }
 
     UpdatePos(0);
@@ -762,7 +591,7 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
         mAngle.x += mSpinRateX;
         mAngle.y += mSpinRateY;
         mAngle.z += mSpinRateZ;
-        Vec3_Asr(&v, &mPos, 3); // scaled down by 8 into the model matrix space
+        Vec3_Asr(&v, &mPos, 3);
         Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, OnAimedAtWithEgg() >> 3, 0);
         Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
@@ -772,23 +601,6 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
     return 1;
 }
 
-/* The two state-handler tables. KillByAttack dispatches the first on
-   mDeathState; UpdateDeath dispatches the second on mDeathState. Non-const
-   pointer-to-member arrays live in .bss, so mwcc generates this TU's static
-   initializer to copy the descriptor records in at overlay load.
-
-   The slot names come from hitting a Goomba (daKrb_c) on the cartridge,
-   with breakpoints on its hit reaction, on KillByAttack and on the start
-   handlers. A stomp or a ground pound sets mDeathState 1, a punch 2, a
-   breakdance, a slide kick or the third hit of the punch combo 3, a dive 5,
-   and a thrown Bob-omb's blast 6. Other enemies pick the slot for a hit kind
-   differently: daMenbo_c and daBasabasa_c send a dive or an egg to slot 2,
-   and daNknk_c sends a metal player's touch to slot 6. Slot 4 was not
-   produced on the cartridge; it is named from the code: daKrb_c, daMenbo_c,
-   daBasabasa_c, daHyuhyu_c and daYureiMucho_c send a fire hit (0x40000 in
-   the hit mask) there. Slot 8 is entered without its start handler:
-   KillByInvincibleChar and daFPknBall_c set mDeathState 8 and the launch
-   themselves, so that handler is empty. Nothing found selects slot 7. */
 DeathStartPMF sEnemyDeathStartFuncs[8] = {
     &dEnemyBase_c::StartStompDeath,     &dEnemyBase_c::StartPunchDeath,
     &dEnemyBase_c::StartKickDeath,      &dEnemyBase_c::StartFireDeath,
@@ -803,6 +615,5 @@ DeathPMF sEnemyDeathFuncs[8] = {
     &dEnemyBase_c::UpdateShortKnockbackDeath,  &dEnemyBase_c::UpdateInvincibleCharDeath,
 };
 
-/* Initialized data this file is the only complete referrer for. */
 const unsigned short sEnemyCoinActorIds[4] = {288, 289, 290, 0};
 const unsigned short sPlayerKnockbackStrength[6] = {150, 150, 400, 80, 400, 0};

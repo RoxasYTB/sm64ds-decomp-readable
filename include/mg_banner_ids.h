@@ -1,9 +1,6 @@
 #ifndef MG_BANNER_IDS_H
 #define MG_BANNER_IDS_H
 
-/* The minigame banners: the id Mg_ShowBanner and Mg_SetNextBanner take,
- * one per banner file Mg_LoadBannerFiles loads (src/minigames/d_mg_banner.cpp),
- * named after its msg_*_ncg file. MG_BANNER_NONE shows nothing. */
 #define MG_BANNER_RETRY           0
 #define MG_BANNER_GIVE_UP         1
 #define MG_BANNER_QUIT            2
@@ -35,11 +32,8 @@
 #define MG_BANNER_FIVE_CARD       28
 #define MG_BANNER_NONE            29
 
-/* The style argument of Mg_ShowBanner (Banner_Init) that picks the banner's
- * own style from its id. */
-/* How a banner enters and animates: indices into the per-style setup, update and draw tables. */
 #define MG_BANNER_STYLE_NONE         0
-#define MG_BANNER_STYLE_SLIDE_TOP    1  /* slides in from above */
+#define MG_BANNER_STYLE_SLIDE_TOP    1
 #define MG_BANNER_STYLE_SLIDE_BOTTOM 2
 #define MG_BANNER_STYLE_SLIDE_LEFT   3
 #define MG_BANNER_STYLE_SLIDE_RIGHT  4
@@ -50,7 +44,7 @@
 #define MG_BANNER_STYLE_POP_SPIN_A   9
 #define MG_BANNER_STYLE_FALL         10
 #define MG_BANNER_STYLE_DROP         11
-#define MG_BANNER_STYLE_LEVEL_NUMBER 12 /* draws the level number */
-#define MG_BANNER_STYLE_AUTO 0xd /* pick the style from the banner */
+#define MG_BANNER_STYLE_LEVEL_NUMBER 12
+#define MG_BANNER_STYLE_AUTO 0xd
 
 #endif

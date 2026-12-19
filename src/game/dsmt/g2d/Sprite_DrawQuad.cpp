@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007Sprite.h"
 #include "Ov007Texture.h"
@@ -9,14 +8,6 @@ extern "C" void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, in
 extern "C" int gSpriteQuadScale;
 #include "nitro/gx/g3imm_cmd.h"
 
-/* The NitroSDK immediate-mode commands evaluate their arguments right to
- * left, which is the load order the ROM shows for the texcoord and translate
- * operands. */
-
-/* Draws the sprite's textured quad in `color` at `alpha` (0-31) with
- * polygon id `polygonId`, moved by `offset`; `flags` is the sprite's
- * drawFlags for the plain pass (Sprite_Draw passes 0 for its
- * shadow pass). */
 extern "C" void Sprite_DrawQuad(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags,
                                     s16 *offset) {
     int texelWidth = 0;

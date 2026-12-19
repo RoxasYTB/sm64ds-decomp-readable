@@ -1,6 +1,3 @@
-//cpp
-/* Crash-screen input, drawing, and tiny print implementation. mwccarm emits
- * the bodies in reverse, so the print routines come first in source. */
 #include "types.h"
 #include "Heap.h"
 #include "fBase_c.h"
@@ -21,45 +18,43 @@
 #include "dScene_c.h"
 #include "nitro/hw/mmap_global.h"
 
-#define CRASH_ROW_BUILD       0   /* row of the build time, at column CRASH_COL_BUILD */
+#define CRASH_ROW_BUILD       0
 #define CRASH_COL_BUILD       3
-#define CRASH_COL_RIGHT       20  /* the registers, SPSR, CP15 and the time sit in the right half */
-#define CRASH_ROW_ENTRANCE    2   /* gCurrentEntranceId */
-#define CRASH_ROW_STAR        3   /* gCurrentStarId */
-#define CRASH_ROW_AREA        4   /* gCurrentAreaId */
+#define CRASH_COL_RIGHT       20
+#define CRASH_ROW_ENTRANCE    2
+#define CRASH_ROW_STAR        3
+#define CRASH_ROW_AREA        4
 #define CRASH_ROW_LOOP_PROC   6
 #define CRASH_ROW_PROFILE     7
-#define CRASH_ROW_FILE_ID     8   /* gLastUsedFileID */
+#define CRASH_ROW_FILE_ID     8
 #define CRASH_ROW_IRQ         10
 #define CRASH_ROW_WFS_STAT    11
-#define CRASH_ROW_REGISTERS   3   /* the first register row; they run down from here */
-#define CRASH_ROW_ASSERT_FILE 15  /* the assert's file and line */
+#define CRASH_ROW_REGISTERS   3
+#define CRASH_ROW_ASSERT_FILE 15
 #define CRASH_ROW_ASSERT_MSG  16
 #define CRASH_ROW_ROOT_HEAP   20
 #define CRASH_ROW_GAME_HEAP   21
 #define CRASH_ROW_SPSR        20
 #define CRASH_ROW_CP15        21
 #define CRASH_ROW_TIME        23
-#define CRASH_REGISTER_NAME_STRIDE 3 /* characters per register name in sCrashRegisterNames */
+#define CRASH_REGISTER_NAME_STRIDE 3
 
-#define CRASH_COLS 32 /* the crash screen is a 32-column text grid */
+#define CRASH_COLS 32
 #define CRASH_POS(row, col) ((row) * CRASH_COLS + (col))
 
 #define CRASH_PRINT_BUFFER_SIZE 0x100
-#define CRASH_NUM_LOOP_PROCS    6      /* fManager_c::m_nowLoopProc 1..5 */
-#define CRASH_NO_ACTOR          0xffff /* no process running, no spawn */
-#define CRASH_NUM_REGISTERS     17     /* r0..r15 and cpsr */
-#define CRASH_SAVED_SPSR_INDEX  0x19   /* then cp15 */
+#define CRASH_NUM_LOOP_PROCS    6
+#define CRASH_NO_ACTOR          0xffff
+#define CRASH_NUM_REGISTERS     17
+#define CRASH_SAVED_SPSR_INDEX  0x19
 #define CRASH_SCR_BLANK         0xff
 #define CRASH_SCREEN_SIZE       0x800
 #define CRASH_FONT_CHAR_SIZE    0x2000
-#define CRASH_BACKDROP_COLOR    0x7c00 /* blue */
+#define CRASH_BACKDROP_COLOR    0x7c00
 #define CRASH_FONT_PLTT_OFFSET  0x1a0
 #define CRASH_FONT_PLTT_SIZE    0x60
 #define CRASH_SCREEN_LINES      192
 
-/* gCrashScreenUnlockStep: L+R+Left+A, release, Down+B, release,
- * Start+Select; the debug button skips straight to CRASH_STEP_INIT. */
 #define CRASH_STEP_IDLE         0
 #define CRASH_STEP_RELEASE_1    1
 #define CRASH_STEP_DOWN_B       2
@@ -86,8 +81,7 @@ extern u8 gBaseCreationState;
 extern unsigned int gLastUsedFileID;
 extern int gWfsStat;
 extern char sCrashTimeTemplate[];
-/* These seven are contiguous and nondecreasing in size, so they survive
-   mwccarm's .data sort. The format strings on either side do not. */
+
 char sCrashHeaderString[4] = "EF ";
 char sCrashStageNoFormat[16] = "StageNo %2d:%s";
 char sCrashPlayerIdFormat[16] = "PlayerID %1d";
@@ -343,7 +337,6 @@ void RunCrashScreenFrame(void) {
         break;
     }
 
-    /* Wait for the next VBlank (line 192): out of this one, then into it. */
     while ((int)REG_VCOUNT >= CRASH_SCREEN_LINES) {
     }
     while ((int)REG_VCOUNT < CRASH_SCREEN_LINES) {

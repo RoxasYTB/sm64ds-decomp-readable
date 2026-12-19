@@ -1,5 +1,3 @@
-//cpp
-
 #define COLOR_RED_MASK   0x1f
 #define COLOR_GREEN_MASK 0x3e0
 #define COLOR_GREEN_SHIFT 5
@@ -18,8 +16,6 @@ extern "C" {
     } \
   } while (0)
 
-/* Blends two BGR555 colours channel by channel: `from` at fraction 0, `to` at
- * fraction 1.0. */
 unsigned short Color_Blend(int fraction, int from, int to) {
     int red, green, blue;
     BLEND(red, fraction, from, to, COLOR_RED_MASK, 0);

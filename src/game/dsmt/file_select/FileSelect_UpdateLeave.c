@@ -9,9 +9,6 @@ extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void Menu_ReturnToTitle(void);
 extern void FileSelect_OnLeaveFaded(void);
 
-/* FILE_LEAVE: locks input, and half a second later fades out (back to the
- * title when nothing was chosen, else to FileSelect_OnLeaveFaded) and stops
- * the music. */
 void FileSelect_UpdateLeave(void) {
     Ov007Work *work = gMenuWork;
     if (work->states[STATES_STEP]->stateTicks == 0) {

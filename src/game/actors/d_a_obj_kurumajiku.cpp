@@ -1,16 +1,3 @@
-//cpp
-/* Rickshaw axle shared by the daKpa_c in the Dark World and daKpa_c in the Sky
- * actors. It turns the model and carries up to four mounted carts.
- *
- * This TU owns ov002: the two destructors (D0
- * daObjKurumajiku_c::~daObjKurumajiku_c, D1 daObjKurumajiku_c::~daObjKurumajiku_c) and the five functions below, in ROM order under
- * `#pragma defer_codegen off`, ending with the shared setup helper
- * InitResourcesFrom; the discarded class metadata is recorded in the manifest.
- *
- * Note: sKurumajikuCartMountOffsets holds the four rider mount offsets
- * (defined below).
- */
-
 #pragma defer_codegen off
 
 #include "daObjKurumajiku_c.h"
@@ -19,19 +6,14 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define OBJ_KURUMAJIKU_NUM_MOUNTED_ACTOR_IDS 4
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KURUMAJIKU_CLSN_SCALE 0x199
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
 typedef char AxleResources_size_must_be_0x0c[sizeof(daObjKurumajiku_c::Resources) == 0x0c ? 1 : -1];
 
-/* The four rider mount offsets, one per cart: +-0x190000 on y and on x,
-   each 0x12c000 along z. */
 Vector3 sKurumajikuCartMountOffsets[4] = {
     Vector3(0, 0x190000, 0x12c000),
     Vector3(0, -0x190000, 0x12c000),
@@ -39,30 +21,14 @@ Vector3 sKurumajikuCartMountOffsets[4] = {
     Vector3(-0x190000, 0, 0x12c000),
 };
 
-/* No source here: both destructor variants come from the ONE
- * inline body in include/daObjKurumajiku_c.h, which the class's descendants need
- * visible to inline its vptr store.
- *
- * The two calls below are never executed. Under `#pragma defer_codegen off`
- * the compiler emits ordinary functions at parse time in source order, so the
- * delete-expression pulls the deleting variant out of line first and the
- * explicit destructor call pulls the complete-object variant out second --
- * the cartridge's D0-then-D1 order, which no deferred form reaches without a
- * D2 the image does not contain. A delete-expression for D0 because
- * dBgActor_c declares Kill, a key function reachable from this class. */
-
-/* Not called. Forces the out-of-line copy of the deleting destructor. */
 void daObjKurumajiku_c_EmitDeletingDestructor(daObjKurumajiku_c *p) {
     delete p;
 }
 
-/* Not called. Forces the out-of-line copy of the inline destructor. */
 void daObjKurumajiku_c_EmitDestructor(daObjKurumajiku_c *p) {
     p->~daObjKurumajiku_c();
 }
 
-/* Build the model transform. dExtSimpleModel_c translation uses 1/8 of the
-   world position. The return value is the z word, which no caller reads. */
 int daObjKurumajiku_c::UpdateModelTransform() {
     Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, 0, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -72,7 +38,6 @@ int daObjKurumajiku_c::UpdateModelTransform() {
     return z;
 }
 
-/* Disable the moving collision before releasing the model and collision files. */
 int daObjKurumajiku_c::CleanupResourcesFrom(Resources *resources) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -86,13 +51,11 @@ s32 daObjKurumajiku_c::Render() {
     return 1;
 }
 
-/* The angle advances even while bit 3 suppresses rider and collision updates. */
 s32 daObjKurumajiku_c::Behavior() {
     int i;
     Vector3 mid;
     Vector3 res;
     mAngle.z += DEG(1.40625);
-    // Widening the comparison to int preserves the retail branch sequence.
     int suppressed = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (suppressed)
         return 1;
@@ -118,10 +81,6 @@ s32 daObjKurumajiku_c::Behavior() {
     return 1;
 }
 
-/* The shared setup both descendants' InitResources call: load the model and
-   the collision mesh from the descendant's resource record, then spawn four
-   riders of the given actor id at the axle and keep their uniqueIDs in
-   mMountedActorIds for Behavior to carry. */
 int daObjKurumajiku_c::InitResourcesFrom(Resources *resources, unsigned int riderActorID) {
     int i;
     void *file;

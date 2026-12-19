@@ -1,22 +1,15 @@
-/* Stage data of level 8, "Kaizoku Irie" in the debug stage select (files
- * data/stage/kaizoku_irie/: Jolly Roger Bay). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KAIZOKU_IRIE_ALL_BMD = 0x0761,
     ASSET_KAIZOKU_IRIE_KCL = 0x075f,
     ASSET_KAIZOKU_IRIE_ICG_BIN = 0x0762,
     ASSET_KAIZOKU_IRIE_ICL_BIN = 0x0763,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
 
 extern const fx32 sKaizokuIrieArea0TexAnimScales[1];
 extern const u16 sKaizokuIrieArea0TexAnimRotations[1];
@@ -217,7 +210,6 @@ CLPS_Block sKiIwaClpsBlock = {
 };
 
 StandardEntry sKaizokuIrieEntrances[4] = {
-    /* 0: from Castle 1F, sCastle1fExits[1] */
     {0x0000, (s16)0xe85e, 0x0af0, (s16)0xff06, 0x0000, 0x2aaa, 0x0000, 0x0500},
     {0x0000, (s16)0xe796, 0x044c, (s16)0xfe0c, 0x0000, 0x1c71, 0x0000, 0x0000},
     {0x0000, (s16)0xe700, 0x044c, (s16)0xfea2, 0x0000, 0x1c71, 0x0000, 0x0000},

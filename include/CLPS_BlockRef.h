@@ -3,8 +3,6 @@
 
 struct CLPS_Block;
 
-/* One-word value handle held by dBgW_Kc. Its constructor, assignment and
- * destructor shapes are all ROM-proven (operator= and ~CLPS_BlockRef). The exact original wrapper spelling is not. */
 struct CLPS_BlockRef {
     CLPS_Block *ptr;
 
@@ -16,4 +14,4 @@ struct CLPS_BlockRef {
 typedef char CLPS_BlockRef_size_must_be_0x4[
     sizeof(CLPS_BlockRef) == 0x4 ? 1 : -1];
 
-#endif /* CLPS_BLOCK_REF_H */
+#endif

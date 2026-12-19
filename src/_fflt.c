@@ -1,21 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _fflt (ITCM) -- signed 32-bit integer to float
-// conversion. Toolchain runtime, shipped as assembly; there is no C source for it in the
-// game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(float)i` on an
-// int (checked by compiling that expression).
-//
-// Takes the sign off into r2, normalises with `clz`, and builds the result from the
-// 0x9e exponent bias directly. If the eight bits shifted out of the bottom are non-zero
-// the value is inexact, so it reads the FP status word through __rt_fp_status_addr, sets the
-// inexact flag and then picks a rounding direction from the mode bits: round-to-nearest
-// (ties to even, hence the `ands r3, r1, #0x7f` / `andeqs r3, r0, #1` pair), toward
-// +infinity, or toward zero. An enabled inexact trap exits through SoftFp_TrapFloatUnary with
-// the packed exception code 0x40000208, and 0x40000308 is the same for the round-up path.
-//
-// The argument registers are pushed across the call as they are in every other routine in
-// this block, which is the tell that these are one hand-written assembly file.
-
 extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);
 

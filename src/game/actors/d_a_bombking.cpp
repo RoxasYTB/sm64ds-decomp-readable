@@ -1,25 +1,3 @@
-//cpp
-/* daBombking_c -- King Bob-omb (BOMBKING), Bob-omb Battlefield.
- * The destructor is out of line and first. defer_codegen off emits D1 then
- * D0 at the head, so source order is ROM order.
- */
-/* leftovers: the held matrix pointer at actor+0xc8 is dActor_c::mCarryMatrix.
- * UpdateHandMatrix stores the king's own as the member; the stores into
- * the held actor (there and in the throw helper) and the reads in Render and
- * Behavior still use the raw offset on that other actor.
- * dBgCh_Actr::SetWaterTrackFlag is the call
- * that ORs 0x4000 into dBgCh_Actr::mFlags; inlining the or deletes the call.
- * PlayBank3SoundAtPosition plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3. dCamera_c::ShakeFromPoint shakes the camera.
- * BeThrown launches the grabbed player; GrabbedBy
- * starts the hold state. LightFuse arms a bob-omb fuse;
- * ChaseClosestPlayer makes it chase. GetHealth in TickGrabPlayer is
- * called with no receiver: r0 is whatever the previous call left.
- * The resource handles, the carry offsets and the eighteen state records
- * are this TU's statics; mwcc emits their initializer,
- * __sinit_d_a_bombking.cpp. The records keep their
- * data_ov078_* address names, as their handlers keep func_ov078_*.
- */
-
 #include "common.h"
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
@@ -41,70 +19,62 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-/* daBombking_c::mActionStep in the knockback state. */
 #define KNOCKBACK_STEP_FALL 0
 #define KNOCKBACK_STEP_LANDED 1
 
-/* daBombking_c::mActionStep in the jump back to the arena. */
 #define RETURN_STEP_LAUNCH 0
 #define RETURN_STEP_FLY 1
 #define RETURN_STEP_LANDED 2
 
-/* daBombking_c::mActionStep in the bounce off the hill. */
 #define BOUNCE_STEP_FALL 0
 #define BOUNCE_STEP_BOUNCED 1
 
-/* daBombking_c::mActionStep while thrown. */
 #define THROWN_STEP_FLY 0
 #define THROWN_STEP_LANDED 1
 
-/* daBombking_c::mActionStep while held by a player. */
 #define HELD_STEP_HELD 0
 #define HELD_STEP_STRUGGLE 1
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_BOMBHEI 206
 
-#define BK_NUM_BOMB_SLOTS 2 /* bombs it can have out at once (mSpawnedId) */
+#define BK_NUM_BOMB_SLOTS 2
 #define BK_POS_SHIFT 3
-#define BK_STAR_MARKER_TYPE 2 /* TrackStar's markerType */
-#define BK_STAR_SPAWN_HOW 4   /* UntrackAndSpawnStar's howToSpawnStar */
-#define BK_STAR_ID_MASK 0xf   /* the star number is param1's low nibble */
+#define BK_STAR_MARKER_TYPE 2
+#define BK_STAR_SPAWN_HOW 4
+#define BK_STAR_ID_MASK 0xf
 #define BK_MAX_HEALTH 3
-#define BK_TURN_DIV 5 /* ApproachAngle divisor of its turns */
-#define BK_BONE_STOMP 6 /* mBlendAnmModel.data.transforms index whose position is the stomp dust and shake point */
-#define BK_BONE_HAND 10 /* transforms index of the hand, mHoldMtx */
+#define BK_TURN_DIV 5
+#define BK_BONE_STOMP 6
+#define BK_BONE_HAND 10
 #define BK_OPACITY_FULL 0x1f
-#define BK_FAST_ANIM_SPEED 2 /* mAnimSpeed while walking fast or defeated */
-#define BK_BLEND_FRAMES 8 /* SetAnim's numBlendFrames */
+#define BK_FAST_ANIM_SPEED 2
+#define BK_BLEND_FRAMES 8
 #define BK_BLEND_FRAMES_SHORT 4
 #define BK_DEFEATED_FRAMES 50
 #define BK_CARRY_FRAMES 50
 #define BK_DAMAGED_FRAMES 50
 #define BK_KNOCKBACK_FRAMES 200
 #define BK_BOUNCE_FRAMES 5
-#define BK_WALK_STEP_SOUND_FRAMES 5 /* frames between two footstep sounds */
+#define BK_WALK_STEP_SOUND_FRAMES 5
 #define BK_WALK_SOUND_FRAMES 15
 #define BK_SWING_SOUND_FRAMES 20
-#define BK_THROW_RELEASE_FRAME 0x14 /* animation frame at which the held actor is thrown */
-#define BK_STOMP_FRAME 0x46 /* animation frame of the stomp: screen shake and sound */
+#define BK_THROW_RELEASE_FRAME 0x14
+#define BK_STOMP_FRAME 0x46
 #define BK_BOMB_RELEASE_FRAME 0x13
 #define BK_BOMB_FUSE_FRAMES 0x78
-#define BK_BOMBHEI_PARAM 2 /* the param Spawn gets for the bomb-omb it throws */
-#define BK_BOMB_TURN_DIV 0xa /* ApproachAngle divisor while it faces the player to throw */
+#define BK_BOMBHEI_PARAM 2
+#define BK_BOMB_TURN_DIV 0xa
 #define BK_THROW_COOLDOWN_FRAMES 100
 #define BK_INACTIVE_MUSIC_FRAMES 200
 #define BK_SHADOW_SHRINK 0x180
 #define BK_SHADOW_ALPHA 0xf
-#define BK_MSG_HIT 0x95 /* message when it is hit, except at star 1 */
-#define BK_MSG_HIT_BASE 0x9a /* at star 1: plus the player's param1 */
+#define BK_MSG_HIT 0x95
+#define BK_MSG_HIT_BASE 0x9a
 #define BK_MSG_RETURN_HOME 0x94
-#define BK_MSG_INTRO 0x93 /* intro message, except at star 1 */
-#define BK_MSG_INTRO_BASE 0x96 /* at star 1: plus the player's param1 */
-/* Raw mFlags values it writes: the profile's bit 0x10000000 (consumer unrecovered)
-   plus the clip bits dActor_c.h describes (0x1 clip test, with 0x2 on render). */
+#define BK_MSG_INTRO 0x93
+#define BK_MSG_INTRO_BASE 0x96
+
 #define BK_FLAGS_BASE 0x10000000
 #define BK_FLAG_CLIP_RENDER 0x2
 #define BK_FLAG_CLIP_BEHAVIOR 0x1
@@ -113,29 +83,9 @@ namespace cstd {
 s16 atan2(s32, s32);
 }
 
-/* Remaining reconstruction views. Reconciled by hand against include/: every type
- * the real headers already define (Vector3, Matrix4x3, u8/u16/s16,
- * dActor_c, fBase_c, daPly_c, BMD_File, dExtBlendAnmModel_c) was DROPPED here -- the
- * generated preamble redefined all of them. The shapes below are surviving
- * views from the legacy shards, not evidence of original local classes. */
-
-/* A snapshot of a player's mPos is copy-initialized into a POD VecFx32: that
- * copy is a block move (ldm/stm), while any copy of the non-POD Vector3 is
- * memberwise. The six snapshots are therefore VecFx32 locals initialised from
- * the player's Vector3 position (a VecFx32 is the Vector3's own base, so the
- * copy slices to the block move), and the five that reach Vec3_Dist go in as
- * they are. `Vector3 v = p->mPos;` at all six grows five Tick functions by 8
- * bytes and changes TickKnockback's code at the same size. */
 struct BCA_File;
 typedef daBombking_c::StateFunction PMF;
 
-/* Resource handles owned by this TU. The static initializer constructs the
- * model (id 0x2c7) and twelve animations (ids 0x2bb..0x2c6) and registers
- * each destructor. The constructors, Load and Release use a u16 fileID at +0, a u8
- * reference count at +2 and the loaded file at +4. Names follow the runtime
- * asset paths; they are reconstructed identifiers. */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum BombkingAssetId {
     ASSET_BOMBKING_DAMAGE_BCA = 0x02bb,
     ASSET_BOMBKING_GETUP_BCA = 0x02bc,
@@ -152,8 +102,6 @@ enum BombkingAssetId {
     ASSET_BOMB_KING_BMD = 0x02c7
 };
 
-/* This TU's statics, in the order the retail initializer
- * builds them. */
 ModelFile gBombkingModelFile(ASSET_BOMB_KING_BMD);
 AnimFile gBombkingGetupAnimationFile(ASSET_BOMBKING_GETUP_BCA);
 AnimFile gBombkingDamageAnimationFile(ASSET_BOMBKING_DAMAGE_BCA);
@@ -168,21 +116,13 @@ AnimFile gBombkingWalk1AnimationFile(ASSET_BOMBKING_WALK1_BCA);
 AnimFile gBombkingWalk2AnimationFile(ASSET_BOMBKING_WALK2_BCA);
 AnimFile gBombkingStartAnimationFile(ASSET_BOMBKING_START_BCA);
 
-/* Carry offsets for the held player: AttachHeldPlayer uses the second
- * when daPly_c::param1 is 2. */
 Vector3 sHeldPlayerCarryOffsets[2] = {
     Vector3(0x2c000, -0x19000, 0x34000),
     Vector3(0x44000, -0x19000, 0x34000),
 };
 
-/* Offset of both collision spheres from the king's position, read
- * field by field in InitResources and Behavior. Initialized data, not
- * built by the initializer. */
 VecFx32 sCollisionSphereOffset = {0, 0x3c000, 0};
 
-/* State records: {enter, tick}. KingBobOmb_SetState runs the first and
- * Behavior the second. The handlers keep their address names, so the
- * records keep theirs. */
 PMF sInactiveState[2] = {&daBombking_c::EnterInactive, &daBombking_c::TickInactive};
 PMF sIntroTalkState[2] = {&daBombking_c::EnterIntroTalk, &daBombking_c::TickIntroTalk};
 PMF sActivateState[2] = {&daBombking_c::EnterActivate, &daBombking_c::TickActivate};
@@ -203,8 +143,6 @@ PMF sWalkHomeState[2] = {&daBombking_c::EnterWalkHome, &daBombking_c::TickWalkHo
 PMF sDefeatedState[2] = {&daBombking_c::EnterDefeated, &daBombking_c::TickDefeated};
 
 extern "C" {
-/* Canonical single declaration per ROM data symbol -- the generated
-     * preamble carried up to three contradictory spellings of each. */
 extern unsigned char gCurrentStarId;
 
 extern dCamera_c *gCamera;
@@ -215,9 +153,6 @@ extern int gLevelMinY;
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern "C" void Sound_SetRange0(void);
 
-/* `defer_codegen off` flips .text emission from reversed to source order,
- * which is why this file is written ROM-ASCENDING.
- */
 #pragma defer_codegen off
 
 daBombking_c::~daBombking_c() {}
@@ -231,8 +166,6 @@ int daBombking_c::CheckKnockbackHit() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 void daBombking_c::DetonateSpawnedBombs() {
     int i = 0;
     do {
@@ -244,8 +177,6 @@ void daBombking_c::DetonateSpawnedBombs() {
         i++;
     } while (i < BK_NUM_BOMB_SLOTS);
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickDefeated() {
     dCamera_c *cam = gCamera;
@@ -291,8 +222,6 @@ int daBombking_c::TickDefeated() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterDefeated() {
     this->mAnimSpeed = BK_FAST_ANIM_SPEED;
     this->mHorzSpeed = 0;
@@ -303,15 +232,12 @@ int daBombking_c::EnterDefeated() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::TickWalkHome() {
     short ang = Vec3_HorzAngle(&this->mPos, &this->mHomePos);
     if (CheckKnockbackHit() == 1)
         return 1;
     daPly_c *p = this->ClosestPlayer();
     if (p != 0) {
-        /* A Vector3 copy of p->mPos is memberwise: 0x124 -> 0x12c. */
         VecFx32 v = p->mPos;
         if (Vec3_Dist(&this->mArenaPos, &v) < FX32_CONST(1600)) {
             if (this->mArenaPos.y - FX32_CONST(100) < v.y) {
@@ -332,7 +258,6 @@ int daBombking_c::TickWalkHome() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::EnterWalkHome() {
     this->mVertAccel = -FX32_CONST(2);
     this->mAnimSpeed = BK_FAST_ANIM_SPEED;
@@ -340,8 +265,6 @@ int daBombking_c::EnterWalkHome() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingWalk1AnimationFile.filePtr, BK_BLEND_FRAMES_SHORT, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickThrowPlayer() {
     if (CheckKnockbackHit() == 1) {
@@ -367,7 +290,6 @@ int daBombking_c::TickThrowPlayer() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 struct BCA_File;
 
 int daBombking_c::EnterThrowPlayer() {
@@ -376,8 +298,6 @@ int daBombking_c::EnterThrowPlayer() {
     this->mHorzSpeed = 0;
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickCarryPlayer() {
     if (CheckKnockbackHit() == 1) {
@@ -425,7 +345,6 @@ int daBombking_c::TickCarryPlayer() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::EnterCarryPlayer() {
     mVertAccel = -FX32_CONST(2);
     mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingWalk2AnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE, 0);
@@ -434,7 +353,6 @@ int daBombking_c::EnterCarryPlayer() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::TickGrabPlayer() {
     if (CheckKnockbackHit() == 1 || (this->mHeldActor != 0 && this->mHeldActor->GetHealth() == 0)) {
         DetonateSpawnedBombs();
@@ -451,16 +369,12 @@ int daBombking_c::TickGrabPlayer() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterGrabPlayer() {
     this->mVertAccel = -FX32_CONST(2);
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingLiftAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickGetUp() {
     s16 ang = this->HorzAngleToCPlayer();
@@ -471,8 +385,6 @@ int daBombking_c::TickGetUp() {
     }
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterGetUp() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingGetupAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
@@ -488,7 +400,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::TickKnockback() {
     short msg;
 
@@ -534,7 +445,7 @@ int daBombking_c::TickKnockback() {
             return 1;
         }
         if (Vec3_Dist(&mArenaPos, &mPos) < FX32_CONST(600)) {
-            short d = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 12; /* random angle in 22.5-degree steps, clamped to a quarter turn each way below */
+            short d = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 12;
             if (d < -DEG(90))
                 d = -DEG(90);
             else if (d > DEG(90))
@@ -567,8 +478,6 @@ int daBombking_c::TickKnockback() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterKnockback() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
@@ -584,8 +493,6 @@ int daBombking_c::EnterKnockback() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::TickDamaged() {
     s16 ang = this->HorzAngleToCPlayer();
     ApproachAngle(&this->mPrevAngle.y, ang, 1, DEG(7.03125), DEG(7.03125));
@@ -595,16 +502,12 @@ int daBombking_c::TickDamaged() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterDamaged() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
     this->mStateTimer = BK_DAMAGED_FRAMES;
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickHomeTalk() {
     Vector3 a;
@@ -680,15 +583,11 @@ int daBombking_c::TickHomeTalk() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterHomeTalk() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, BK_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickReturnHome() {
     short horz;
@@ -740,7 +639,6 @@ int daBombking_c::TickReturnHome() {
     if (this->mWithMeshClsn.IsOnGround() != 0) {
         daPly_c *pl = this->ClosestPlayer();
         if (pl != 0) {
-            /* POD: the ROM copy-inits with ldm/stm; a Vector3 copy is memberwise. */
             VecFx32 D = pl->mPos;
             if (Vec3_Dist(&this->mArenaPos, &D) > FX32_CONST(1600) || this->mArenaPos.y - FX32_CONST(100) > D.y) {
                 this->mSpeed.x = 0;
@@ -785,8 +683,6 @@ int daBombking_c::TickReturnHome() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterReturnHome() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpAnimationFile.filePtr, 0, ANIM_PLAY_ONCE,
                                  FX32_ONE, 0);
@@ -801,8 +697,6 @@ int daBombking_c::EnterReturnHome() {
     this->mVertAccel = -FX32_CONST(6);
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickBounceOffHill() {
     if (this->mStateTimer != 0)
@@ -827,8 +721,6 @@ int daBombking_c::TickBounceOffHill() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterBounceOffHill() {
     this->mVertAccel = -FX32_CONST(2);
     this->mSpeed.y = FX32_CONST(30);
@@ -841,7 +733,6 @@ int daBombking_c::EnterBounceOffHill() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::TickThrown() {
     if (this->mWithMeshClsn.IsOnGround() != 0) {
         this->mHorzSpeed = 0;
@@ -882,8 +773,6 @@ int daBombking_c::TickThrown() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterThrown() {
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingDamageAnimationFile.filePtr, 0, ANIM_LOOP, FX32_ONE,
                                  0);
@@ -898,8 +787,6 @@ int daBombking_c::EnterThrown() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::TickHeldByPlayer() {
     if (this->mActionStep == HELD_STEP_HELD && IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
         this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStruggleAnimationFile.filePtr, 0, ANIM_LOOP,
@@ -912,7 +799,6 @@ int daBombking_c::TickHeldByPlayer() {
         KingBobOmb_SetState(&sThrownState);
         return 1;
     }
-    /* A Vector3 copy of obj->mPos is memberwise: 0x1a8 -> 0x1b0. */
     VecFx32 copy = obj->mPos;
     if (Vec3_Dist(&this->mArenaPos, &copy) > FX32_CONST(1600) || this->mArenaPos.y - FX32_CONST(10) > copy.y) {
         this->mHeldActor->DropActor();
@@ -936,7 +822,6 @@ int daBombking_c::TickHeldByPlayer() {
     }
     return 1;
 }
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::EnterHeldByPlayer() {
     this->mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
@@ -945,8 +830,6 @@ int daBombking_c::EnterHeldByPlayer() {
     this->mActionStep = HELD_STEP_HELD;
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickThrowBomb() {
     struct Vector3 in, out, v[2];
@@ -1018,8 +901,6 @@ int daBombking_c::TickThrowBomb() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterThrowBomb() {
     int i;
     int r;
@@ -1046,8 +927,6 @@ int daBombking_c::EnterThrowBomb() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::TickChase() {
     daPly_c *p;
     dActor_c *a;
@@ -1070,7 +949,6 @@ int daBombking_c::TickChase() {
 
     p = this->ClosestPlayer();
     if (p != 0) {
-        /* A Vector3 copy of p->mPos is memberwise: 0x2ec -> 0x2f4. */
         VecFx32 v = p->mPos;
         if (Vec3_Dist(&this->mArenaPos, &v) > FX32_CONST(1600) || (this->mArenaPos.y - FX32_CONST(10)) > v.y) {
             this->mHorzSpeed = 0;
@@ -1129,11 +1007,11 @@ int daBombking_c::TickChase() {
                             if (this->mSpawnedId[index] == 0) {
                                 empty++;
                                 if (empty == BK_NUM_BOMB_SLOTS)
-                                    this->mPhase ^= 3; /* mPhase swaps between 1 and 2 */
+                                    this->mPhase ^= 3;
                             }
                         }
                         v4a0 = this->mPhase;
-                        if ((v4a0 == 2 /* second slot free */ && this->mSpawnedId[1] == 0)
+                        if ((v4a0 == 2  && this->mSpawnedId[1] == 0)
                             || (v4a0 == 1 && empty == BK_NUM_BOMB_SLOTS)) {
                             KingBobOmb_SetState(sThrowBombState);
                             return 1;
@@ -1146,8 +1024,6 @@ int daBombking_c::TickChase() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterChase() {
     this->mAnimSpeed = 1;
     this->mHorzSpeed = FX32_CONST(5);
@@ -1156,7 +1032,6 @@ int daBombking_c::EnterChase() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::TickActivate() {
     Vector3 s;
     Vector3 d;
@@ -1191,8 +1066,6 @@ int daBombking_c::TickActivate() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterActivate() {
     this->mVertAccel = -FX32_CONST(2);
     this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStartAnimationFile.filePtr, BK_BLEND_FRAMES, ANIM_PLAY_ONCE,
@@ -1204,7 +1077,6 @@ int daBombking_c::EnterActivate() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::TickIntroTalk() {
     daPly_c *target = this->mTalkingPlayer;
     int *src = &target->mPos.x;
@@ -1225,13 +1097,9 @@ int daBombking_c::TickIntroTalk() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 int daBombking_c::EnterIntroTalk() {
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickInactive() {
     int dist;
@@ -1260,7 +1128,6 @@ int daBombking_c::TickInactive() {
 
     player = this->ClosestPlayer();
     if (player != 0) {
-        /* POD: the ROM copy-inits with ldm/stm; a Vector3 copy is memberwise. */
         VecFx32 ppos = player->mPos;
 
         if (this->mIntroTalked == 0) {
@@ -1293,7 +1160,6 @@ int daBombking_c::TickInactive() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::EnterInactive() {
     this->mHorzSpeed = 0;
     this->mAnimSpeed = 1;
@@ -1303,12 +1169,10 @@ int daBombking_c::EnterInactive() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daBombking_c::ShakeScreen(int strength) {
     gCamera->ShakeFromPoint(&mPos, strength);
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::KingBobOmb_SetState(void *pv) {
     mState = (PMF *)pv;
     PMF *q = mState;
@@ -1316,7 +1180,6 @@ int daBombking_c::KingBobOmb_SetState(void *pv) {
     return (this->**q)();
 }
 
-/* -------------------------------------------------------------------------- */
 void daBombking_c::UpdateShadow() {
     int h = mPos.y;
     if (this->mWithMeshClsn.IsOnGround() == 0) {
@@ -1344,7 +1207,6 @@ void daBombking_c::UpdateShadow() {
     DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, scale, ip + FX32_CONST(40), BK_SHADOW_ALPHA);
 }
 
-/* -------------------------------------------------------------------------- */
 void daBombking_c::UpdateHandMatrix() {
     struct Vector3 lv;
     int i;
@@ -1356,7 +1218,6 @@ void daBombking_c::UpdateHandMatrix() {
     MTX_Concat43(&this->mBlendAnmModel.data.transforms[BK_BONE_HAND], &this->mBlendAnmModel.mat4x3,
                  &this->mHoldMtx);
 
-    /* Held-matrix pointer: dActor_c's mCarryMatrix. */
     this->mCarryMatrix = &this->mHoldMtx;
     this->mThrowPos.x = 0;
     this->mThrowPos.y = 0;
@@ -1390,8 +1251,6 @@ void daBombking_c::UpdateHandMatrix() {
     }
 }
 
-/* -------------------------------------------------------------------------- */
-
 void daBombking_c::AttachHeldPlayer() {
     daPly_c *player = mHeldActor;
     int idx = 0;
@@ -1401,7 +1260,6 @@ void daBombking_c::AttachHeldPlayer() {
     this->mBlendAnmModel.mat4x3 = *res;
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::CleanupResources()
 {
     gBombkingModelFile.Release();
@@ -1420,12 +1278,10 @@ int daBombking_c::CleanupResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daBombking_c::OnPendingDestroy()
 {
 }
 
-/* -------------------------------------------------------------------------- */
 int daBombking_c::Render()
 {
     void *held = mHeldActor;
@@ -1439,8 +1295,6 @@ int daBombking_c::Render()
     mBlendAnmModel.dExtSimpleModel_c::Render(0);
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 int daBombking_c::Behavior()
 {
@@ -1510,9 +1364,6 @@ int daBombking_c::Behavior()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* SharedFilePtr's complete declaration is included above. The file handles
-   below still use their existing ROM-backed data declarations. */
 int daBombking_c::InitResources()
 {
     BMD_File *f;
@@ -1568,21 +1419,17 @@ int daBombking_c::InitResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Egg-aim query. Returns the fixed distance the slot stores. */
 s32 daBombking_c::OnAimedAtWithEgg() {
     return FX32_CONST(250);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Registry factory for the BOMBKING profile. */
 daBombking_c *daBombking_c_classInit(void) {
     return new daBombking_c();
 }
 
 SpawnInfo<daBombking_c> g_profile_BOMBKING = {
     daBombking_c_classInit,
-    0x00bd, /* BOMBKING registry id 189 */
+    0x00bd,
     0x002c,
     0x10000003,
     0x00000000,

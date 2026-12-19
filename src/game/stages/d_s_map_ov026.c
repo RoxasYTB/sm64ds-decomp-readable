@@ -1,25 +1,15 @@
-/* Stage data of level 18, "Water Land" in the debug stage select (files
- * data/stage/water_land/: Dire, Dire Docks). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_WATER_LAND_ALL_BMD = 0x07f5,
     ASSET_WATER_LAND_KCL = 0x07f3,
     ASSET_WATER_LAND_ICG_BIN = 0x07f6,
     ASSET_WATER_LAND_ICL_BIN = 0x07f7,
 };
-
-/* The compiler buckets globals by ascending sizeof and emits each bucket in
- * its own order; the definitions below are arranged so the emitted object
- * file's section order equals the ROM's address order.
- */
 
 extern const u16 sWhirlpoolBtaKeyRotations[2];
 extern const u16 sWaterLandArea0TexAnimRotations[2];
@@ -381,7 +371,6 @@ ViewEntry sWaterLandViews[1] = {
 char sWaterLandArea1TexAnimMaterialName1[16] = "mat_zy_water_1";
 
 StandardEntry sWaterLandEntrances[5] = {
-    /* 0: from Castle B1, sCastleB1Exits[5] */
     {0x0000, (s16)0xe37c, 0x0b82, (s16)0xff9c, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, (s16)0xe37c, 0x0b82, 0x00c8, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe37c, 0x0b82, 0x01f4, 0x0000, 0x4000, 0x0000, 0x0000},

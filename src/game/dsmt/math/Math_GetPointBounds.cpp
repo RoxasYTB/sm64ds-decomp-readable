@@ -1,9 +1,4 @@
-//cpp
 #include "nitro/fx/fx.h"
-// Find the first point at each axis minimum and maximum.
-// points must contain at least one point; each output index is optional.
-// Plain coordinate values: shared Vector3 has nontrivial construction and
-// destruction, changing these copies (280 bytes instead of the required 320).
 
 extern "C" {
 void Math_GetPointBounds(VecFx32 *points, int pointCount, int *outMinX, int *outMaxX, int *outMinY,

@@ -1,27 +1,15 @@
-/* Stage data of level 37, "Koopa2 Map" in the debug stage select (files
- * data/stage/koopa2_map/: Bowser in the Fire Sea). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KOOPA2_MAP_ALL_BMD = 0x0782,
     ASSET_KOOPA2_MAP_KCL = 0x077a,
     ASSET_KOOPA2_MAP_ICG_BIN = 0x0783,
     ASSET_KOOPA2_MAP_ICL_BIN = 0x0784,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
-
-/* The fixed 0x20-byte collision-property record the platform actors hand to
- * dBgW_Kc::SetFile: the 'CLPS' header (entry stride 8 at +4, live-entry count
- * at +6), two entry slots and all-ones filler to the end of the record. A
- * count-1 block carries the filler in its second slot as well. */
 
 extern const u16 sKoopa2MapArea0TexAnimRotations[2];
 extern const fx32 sKoopa2MapArea0TexAnimScales[1];
@@ -243,12 +231,10 @@ PathNode sKoopa2MapPathNodes[10] = {
 };
 
 StandardEntry sKoopa2MapEntrances[5] = {
-    /* 0: from Castle B1, sCastleB1Exits[6] */
     {0x0000, (s16)0xe250, (s16)0xf894, 0x0000, 0x0000, 0x4000, 0x0000, 0x0200},
     {0x0000, (s16)0xe250, (s16)0xf574, (s16)0xfe70, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe250, (s16)0xf574, 0x00c8, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe250, (s16)0xf574, 0x0190, 0x0000, 0x4000, 0x0000, 0x0000},
-    /* 4: back from Koopa2 Boss, sKoopa2MapExits[0] */
     {0x0000, 0x1644, 0x13ec, 0x0064, 0x0000, 0x4000, 0x0000, 0x0210},
 };
 

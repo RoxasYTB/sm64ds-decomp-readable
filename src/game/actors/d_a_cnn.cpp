@@ -1,46 +1,3 @@
-//cpp
-/* Variant 2 starts sunk into the ground. When a player touches it, it climbs
- * them in, rises, turns, tilts up, follows the camera until the player has
- * been shot out, then sinks again. The other variants aim at a random heading
- * near their home angle and, while a player is within 2048.0, fire a water
- * bomb (WATERBOMB, spawn parameter 3) and recoil; variant 1 never runs its
- * states and only holds its barrel up.
- * Behavior runs one of four states out of a pointer-to-member table that the
- * module's static initializer fills:
- *
- *   0 StateAim           ease the barrel to its target, then fire
- *   1 StateFire          count down, launch a water bomb, recoil
- *   2 StateWaitForRider  wait for a player to climb in
- *   3 StateLoad          rise, turn, shoot the player out
- *
- * THE DESTRUCTOR IS INLINE AND EMPTY in the class header, so this TU emits
- * _ZTV7daCnn_c, _ZTI7daCnn_c and _ZTS7daCnn_c with the inherited bases' RTTI
- * records, and D1 then D0 in the cartridge's order.
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
- * emits one .text section per function in the REVERSE of source order, so
- * the highest-address ROM function, the factory, is written FIRST here. Do
- * not reorder.
- *
- * The state, aim and pose names are descriptive; the cartridge keeps no
- * names for them. The state table's pointer-to-member records are still the
- * sinit's .data words, resolved to the mangled spellings through symbols.txt.
- * Leftover: UpdateModel and InitResources reach the model's bone
- *   records through raw offsets; BMD_Bone does not name those fields.
- * Leftover: the fire state's launch block keeps the legacy match's shape (a
- *   volatile velocity copy read through an opaque pointer, hand-hoisted
- *   sine/cosine operands); written plainly it schedules differently and
- *   grows 4 bytes. The load state keeps an unused Vector3 that holds the
- *   ROM's 0x1c frame. The smoke rotation is read as three u16 words: copied
- *   as a Vector3_16 the compiler loads it with ldrsh, the ROM with ldrh.
- * Leftover: the water bomb's model file handles (gWaterBombModelFile,
- *   d_a_wbm.cpp's; gAbukuModelFile, ov002's) and the particle rotation
- *   (sCnnUpAxis) are unnamed rows this TU does not own;
- *   Player_StartCannonAim / daPly_c::TryEnterCannonState is an unnamed
- *   daPly_c helper.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_cnn_AssetId { ASSET_HOUDAI_BMD = 0x045e };
 
 #include "common.h"
@@ -58,34 +15,25 @@ enum d_a_cnn_AssetId { ASSET_HOUDAI_BMD = 0x045e };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* daCnn_c::mState, the index into sCnnStates. */
 #define STATE_AIM 0
 #define STATE_FIRE 1
 #define STATE_WAIT_FOR_RIDER 2
 #define STATE_LOAD 3
 
-/* daCnn_c::mLoadStep, the steps of StateLoad. */
 #define LOAD_STEP_RISE 0
 #define LOAD_STEP_TURN 1
 #define LOAD_STEP_TILT_UP 2
 #define LOAD_STEP_WAIT_FOR_SHOT 3
 #define LOAD_STEP_LOWER 4
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
 typedef void (daCnn_c::*State)();
 
-/* The two models the water bomb loads (d_a_wbm.cpp defines
-   gWaterBombModelFile), which InitResources preloads for the bombs it fires. */
 extern ModelFile gWaterBombModelFile;
 extern ModelFile gAbukuModelFile;
-/* The smoke particles' base rotation, x/y/z. */
 extern u16 sCnnUpAxis[3];
 
-/* local extern: arm9/ov002/ov102 C helpers with no shared header yet. The
-   two daPly_c helpers are defined in d_a_ply_methods.cpp, the Bob-omb one in
-   d_a_bmb.cpp. */
 extern "C" {
 int AngleDiff(int a, int b);
 short GetAngleToCamera(int playerNo);
@@ -93,16 +41,8 @@ short GetAngleToCamera(int playerNo);
 int Player_StartCannonAim(daPly_c *player);
 }
 
-/* ------------------------------------------------------------------------
- * The model handle and the state table's four member pointers, in
- * static-initializer order: the initializer constructs the handle, registers
- * its destructor, then copies the pointers from .data. InitResources feeds
- * the model to dExtSimpleModel_c::LoadFile.
- * ------------------------------------------------------------------------ */
 ModelFile gHoudaiModelFile(ASSET_HOUDAI_BMD);
 
-/* The member pointers the initializer copies into the table. Each record is one
-   eight-byte {fn, adj} pair. */
 extern State sCnnStateAimPmf;
 extern State sCnnStateFirePmf;
 extern State sCnnStateWaitForRiderPmf;
@@ -117,33 +57,31 @@ State sCnnStates[4] = {
 
 enum {
     kPlayerActorID = 0xbf,
-    kBobOmbActorID = 0xce,    /* BOMBHEI */
-    kWaterBombActorID = 0xd0, /* WATERBOMB */
+    kBobOmbActorID = 0xce,
+    kWaterBombActorID = 0xd0,
 };
 
 #define CNN_PITCH_RANGE_MASK 0xfff
-#define CNN_PITCH_MIN 0x1000 /* the target pitch is this plus a random 0..0xfff */
+#define CNN_PITCH_MIN 0x1000
 #define CNN_YAW_RANGE_MASK 0x3fff
 #define CNN_AIM_STEP 0x100
 #define CNN_FIRE_FRAMES 120
-#define CNN_SHOT_FRAME 60 /* mTimer value at which the ball is spawned */
-#define CNN_BALL_SPAWN_PARAM 3 /* spawnParam */
-#define CNN_SHOT_SPEED 100 /* units per frame, times the sine or cosine of the barrel pitch */
+#define CNN_SHOT_FRAME 60
+#define CNN_BALL_SPAWN_PARAM 3
+#define CNN_SHOT_SPEED 100
 #define CNN_LOAD_DELAY 10
 #define CNN_LOAD_TURN_STEP 0x200
 #define CNN_SETTLE_STEP 0x800
 
-/* -------------------------------------------------------------------------- */
 daCnn_c *daCnn_c_classInit() {
     return new daCnn_c();
 }
 
-/* -------------------------------------------------------------------------- */
 int daCnn_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gHoudaiModelFile);
     mModel.SetFile(file, 1, -1);
     mBarrelRestY = mModel.data.bones[1].transY;
-    mVariant = param1 & 3; /* param1's low two bits */
+    mVariant = param1 & 3;
     mTimer = 0;
     mPos.y -= FX32_CONST(80);
     mSpawnPos.x = mPos.x;
@@ -152,7 +90,7 @@ int daCnn_c::InitResources() {
     mHomeAngleY = mPrevAngle.y;
     mLoadStep = LOAD_STEP_RISE;
 
-    if (mVariant != 2) { /* variant 2 skips this block */
+    if (mVariant != 2) {
         if (mVariant == 1)
             mAngle.x = DEG(45);
         mTargetPitch = DEG(45);
@@ -174,7 +112,6 @@ int daCnn_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daCnn_c::Behavior() {
     if (mVariant != 1)
         (this->*sCnnStates[mState])();
@@ -185,7 +122,6 @@ int daCnn_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daCnn_c::Render() {
     if (mState == STATE_LOAD && mLoadStep >= LOAD_STEP_WAIT_FOR_SHOT)
         return 1;
@@ -195,7 +131,6 @@ int daCnn_c::Render() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daCnn_c::CleanupResources() {
     gHoudaiModelFile.Release();
     gWaterBombModelFile.Release();
@@ -203,10 +138,6 @@ int daCnn_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Pick the next aim: a random pitch in 0x1000..0x1fff and a random heading
-   within a quarter turn either side of home, at least 0x800 from the current
-   heading. */
 void daCnn_c::PickNextAim() {
     int angleY;
     mTargetPitch = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16 & CNN_PITCH_RANGE_MASK) + CNN_PITCH_MIN);
@@ -217,8 +148,6 @@ void daCnn_c::PickNextAim() {
     } while (AngleDiff(angleY, mTargetAngleY) < DEG(11.25));
 }
 
-/* -------------------------------------------------------------------------- */
-/* State 0, aim. */
 void daCnn_c::StateAim() {
     short prevAngleY = mPrevAngle.y;
     ApproachLinear(mPrevAngle.x, mTargetPitch, CNN_AIM_STEP);
@@ -238,22 +167,10 @@ void daCnn_c::StateAim() {
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* State 1, fire: while a player is within 2048.0, count down; at 60 launch a
-   water bomb out of the barrel with a puff of smoke and kick the barrel back,
-   and at 0 pick a new aim. The barrel slides back under mRecoilSpeed and
-   springs home. */
 void daCnn_c::StateFire() {
     Vector3_16 rot;
     Vector3 pos;
-    /* The launch block keeps the legacy match's statement shape: the
-       sine/cosine operands are hoisted by hand and the ball's velocity is
-       read through an opaque pointer into a volatile copy. Written as plain
-       member expressions the block schedules differently and grows 4 bytes.
-       A Vector3 copy of mSpeed drops the stores (0x2ac / 0x2b0 against 0x2bc). */
-    /* Kept: an inline TwoStepsAhead(out, from, step) helper fed a Vector3 copy, an
-       assigned copy or &ball->mSpeed, and a plain int[3], are 0x2ac, 0x2c0, 0x2ac and 0x2b0
-       against 0x2bc. */
+
     volatile int vel[3];
     daPly_c *closest;
     int timer;
@@ -309,8 +226,6 @@ void daCnn_c::StateFire() {
 
         ball->UpdatePos(0);
 
-        /* The muzzle is two frames of the ball's travel out from the spawn
-           point. */
         {
             const Vector3 *vp = &ball->mSpeed;
             int vx = vp->x;
@@ -355,10 +270,6 @@ void daCnn_c::StateFire() {
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* State 2, wait: when a player touches the collider, climb them in and start
-   the load sequence. A player carrying a Bob-omb has it handed to
-   daBmb_c::Explode instead. */
 void daCnn_c::StateWaitForRider() {
     u32 id = mdCcAc_c.otherOwner;
     dActor_c *other;
@@ -388,24 +299,13 @@ void daCnn_c::StateWaitForRider() {
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* State 3, the load sequence. The rider is pinned 208.0 above the cannon
-   (and turned with it until step 3) while the cannon
-     0  rises out of the ground to its spawn height and shakes the camera,
-     1  turns to mTargetAngleY,
-     2  tilts its barrel up and hands the rider over to Player_StartCannonAim,
-     3  follows the camera until the rider has been shot out,
-     4  sinks back into the ground and returns to waiting. */
 void daCnn_c::StateLoad() {
-    /* Never used, but it holds the frame at the ROM's 0x1c with quakePos at
-       sp+0xc; without it the frame is 0xc. */
     Vector3 pos;
     Vector3 quakePos;
 
     if (mLoadStep < LOAD_STEP_LOWER) {
         daPly_c *rider;
         int x, y, z;
-        /* z first (statement order) colors y into r2 like the ROM */
         z = mPos.z;
         y = mPos.y + FX32_CONST(208);
         rider = mPlayer;
@@ -481,7 +381,7 @@ void daCnn_c::StateLoad() {
             settled++;
         if (ApproachLinear(mAngle.y, mHomeAngleY, CNN_SETTLE_STEP))
             settled++;
-        if (settled != 2) /* both axes are back at their rest angle */
+        if (settled != 2)
             break;
         if (mPos.y > mSpawnPos.y - FX32_CONST(400))
             break;
@@ -498,9 +398,6 @@ void daCnn_c::StateLoad() {
     mTimer++;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Place the model and pose the barrel: yaw on the root bone, pitch and the
-   recoil slide on the barrel bone. */
 void daCnn_c::UpdateModel() {
     u16 pitch = mAngle.x;
     s16 yaw = mAngle.y;
@@ -516,6 +413,3 @@ void daCnn_c::UpdateModel() {
     bones[1].transY = mBarrelRestY + (mRecoil * FX_CosIdx(pitch >> 4)) / 0x1000;
     bones[1].transZ = (mRecoil * FX_SinIdx(pitch >> 4)) / 0x1000;
 }
-
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */

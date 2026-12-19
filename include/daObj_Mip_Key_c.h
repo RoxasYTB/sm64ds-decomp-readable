@@ -3,34 +3,27 @@
 
 #include "types.h"
 
-/* ROM RTTI identifies dEnemyBase_c as the base.
- * Constructor/destructor calls place dExtSimpleModel_c at 0x110 and dExtShadowModel_c at 0x160;
- * the factory allocates 0x1a0 bytes. */
-
 #include "dEnemyBase_c.h"
 #include "dExtSimpleModel_c.h"
 #include "dExtShadowModel_c.h"
 
 struct daObj_Mip_Key_c;
 typedef int (daObj_Mip_Key_c::*MipKeyPMF)();
-// Inferred state shape: sinit copies two 8-byte PMFs into each 16-byte object.
-// Field names describe their observed use, not recovered source spellings.
 struct MipKeyState {
     MipKeyPMF enter;
     MipKeyPMF execute;
 };
 
 struct daObj_Mip_Key_c : dEnemyBase_c {
-    dExtSimpleModel_c mModel;       /* 0x110 */
-    dExtShadowModel_c mShadowModel; /* 0x160 */
-    MipKeyState *mState;            /* 0x188 */
-    daPly_c *mPlayer;               /* 0x18c */
-    s32 mMipUniqueId;                    /* 0x190 */
-    s32 mTalkState;                 /* 0x194 */
-    s32 mWaitForTalk;               /* 0x198 */
-    s32 mKeyKind;                    /* 0x19c */
+    dExtSimpleModel_c mModel;
+    dExtShadowModel_c mShadowModel;
+    MipKeyState *mState;
+    daPly_c *mPlayer;
+    s32 mMipUniqueId;
+    s32 mTalkState;
+    s32 mWaitForTalk;
+    s32 mKeyKind;
 
-    /* --- vtable --- */
     virtual ~daObj_Mip_Key_c();
 
     int Behavior();
@@ -39,8 +32,6 @@ struct daObj_Mip_Key_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
 
-    /* State bodies: the loose key waits, then chases the player; once caught
-       it is carried and runs the save conversation. */
     void FinishConversation();
     int StateCarried();
     int StateCarriedEnter();
@@ -52,4 +43,4 @@ struct daObj_Mip_Key_c : dEnemyBase_c {
 
 typedef char daObj_Mip_Key_c_size_must_be_0x1a0[sizeof(daObj_Mip_Key_c) == 0x1a0 ? 1 : -1];
 
-#endif /* DAOBJ_MIP_KEY_C_H */
+#endif

@@ -1,15 +1,3 @@
-//cpp
-/* daManta_c -- Jolly Roger Bay manta (MANTA 226).
- *
- * What stays, and why:
- * - ExecuteSwim compares mRingIDs[mRingRead] with the hit
- *   ring's uniqueID in cartridge order (cmp r0, r1). Swapping the
- *   operands DIFFs. The 0x3ac/+4 dance stays; uniqueID is the word
- *   at +4 of that ring.
- * - Behavior keeps the mSpeed.z copy after the terminal clamp.
- *   Dropping it loses the reload of dActor_c's z speed.
- */
-
 #pragma defer_codegen off
 
 #include "decl_common.h"
@@ -24,28 +12,23 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define MANTA_PATH_ID_PARAM_MASK 0xff
 #define MANTA_STAR_ID_PARAM_SHIFT 12
 #define MANTA_STAR_ID_PARAM_MASK 15
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MANTA_POS_SHIFT 3
-#define MANTA_YAW_STEP 0x60 /* ApproachLinear step of the yaw toward the next node, angle units (about 0.5 degrees) */
-#define MANTA_PITCH_STEP 0x40 /* the same for the pitch */
-#define MANTA_FALL_NODE 3 /* path node the manta is snapped onto during the castle-fall script */
-#define MANTA_FALL_PITCH (-0xcfd) /* its fixed pitch there, angle units (about -18 degrees) */
-#define MANTA_FALL_YAW 0xb50 /* its fixed yaw there, angle units (about 16 degrees) */
+#define MANTA_YAW_STEP 0x60
+#define MANTA_PITCH_STEP 0x40
+#define MANTA_FALL_NODE 3
+#define MANTA_FALL_PITCH (-0xcfd)
+#define MANTA_FALL_YAW 0xb50
 
-/* init at +0, execute at +8. Same shape as daWater_Ring_c::State.
- * The overlay image stores each as (function, this-delta) with delta 0. */
 struct MantaState {
     int (daManta_c::*init)();
     int (daManta_c::*execute)();
 };
 
 enum {
-    /* Runtime asset handles: data/enemy/manta/manta.bmd and manta_swim.bca. */
     MANTA_MODEL_FILE = 0x39d,
     MANTA_SWIM_ANIMATION_FILE = 0x39e,
     MANTA_STAR = 0xb2,
@@ -70,23 +53,17 @@ extern unsigned char gGameMode;
 
 extern MantaState sSwimState;
 
-/* Cylinder offset (0, -0x3c000, 0x50000): a POD twin, since a Vector3
- * global would carry its constructor into .bss. */
 struct MantaCylinderOffset {
     fx32 x, y, z;
 };
 extern MantaCylinderOffset sMantaHurtOffset;
 
-/* One written destructor. The compiler emits D1 then D0 from the
- * members above; D0 adds dEnemyBase_c's inline operator delete. */
 daManta_c::~daManta_c() {}
 
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == MANTA_PLAYER;
 }
 
-/* Cylinder follows sMantaHurtOffset. A PLAYER inside it is hurt
- * from this actor's position. */
 void daManta_c::HurtTouchingPlayer() {
     Vector3 offset;
     offset.x = sMantaHurtOffset.x;
@@ -108,8 +85,6 @@ void daManta_c::HurtTouchingPlayer() {
     }
 }
 
-/* State execute. Advance the swim anim, hurt, drop the next ring,
- * score an in-order pass, and spawn the star once five have landed. */
 int daManta_c::ExecuteSwim() {
     dActor_c *spawned;
     Vector3 num1;
@@ -151,9 +126,7 @@ int daManta_c::ExecuteSwim() {
                 mRingRead += 1;
                 if (mRingRead >= MANTA_RING_SLOTS)
                     mRingRead = 0;
-                /* mRingIDs[mRingRead] == mHitRing->uniqueID in one expression
-                 * is cmp r1, r0 either operand order; the cartridge is cmp r0, r1,
-                 * which needs the slot and the ring id each reusing a local. */
+
                 int slot = mRingRead;
                 int ringId = (int)mHitRing;
                 s32 *ids = mRingIDs;
@@ -184,7 +157,6 @@ int daManta_c::ExecuteSwim() {
     return 1;
 }
 
-/* State init. Swim anim at 1.0, empty ring list. */
 int daManta_c::EnterSwim() {
     mAnmModel.SetAnim((BCA_File *)gMantaSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHitRing = 0;
@@ -197,7 +169,6 @@ int daManta_c::EnterSwim() {
     return 1;
 }
 
-/* Install state and run its init PMF. A null init is "do nothing". */
 int daManta_c::ChangeState(MantaState *state) {
     mState = state;
     MantaState *current = mState;
@@ -206,9 +177,6 @@ int daManta_c::ChangeState(MantaState *state) {
     return (this->*(current->init))();
 }
 
-/* Position >> 3 and the angle triple become the model matrix. Bone 3's
- * transform is then folded in, and its translation << 3 is where the
- * next ring spawns. */
 void daManta_c::UpdateModelAndRingPos() {
     Vector3 scaled;
     Vec3_Asr(&scaled, &mPos, MANTA_POS_SHIFT);
@@ -332,8 +300,6 @@ int daManta_c::InitResources() {
     }
 
     {
-        /* ContinueKuppaScriptIfNecessary stores 2 here. That visit snaps
-         * the manta onto node 3 at a fixed pose and clears mFlags. */
         if (IsGameMode(GAME_MODE_CASTLE_FALL)) {
             mPathNode = MANTA_FALL_NODE;
             mPrevAngle.x = MANTA_FALL_PITCH;
@@ -354,8 +320,6 @@ daManta_c *daManta_c_classInit() {
     return new daManta_c();
 }
 
-/* dExtSimpleModel_c, anim, then the state record. The record's pointer-to-member
- * descriptors stay anonymous. This is what emits __sinit_d_a_manta.cpp. */
 ModelFile gMantaModelFile(MANTA_MODEL_FILE);
 AnimFile gMantaSwimAnimationFile(MANTA_SWIM_ANIMATION_FILE);
 MantaState sSwimState = {

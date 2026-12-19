@@ -1,7 +1,6 @@
 #include "Ov007Display.h"
 #include "Ov007MenuMem.h"
 
-/* Allocates a palette record (the menu's alloc hook) and fills it. */
 Ov007Palette *Palette_Create(const void *colors, int colorCount) {
     Ov007Palette *pal = MenuMem_Alloc(0, sizeof(Ov007Palette));
     pal->colors = colors;

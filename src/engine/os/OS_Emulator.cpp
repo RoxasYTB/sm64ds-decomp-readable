@@ -1,26 +1,10 @@
-//cpp
-/* Console detection (the Nitro SDK's os_emulator.c), in arm9 .text.
- *
- * OS_GetConsoleType works out once what the game runs on, caches it in
- * OSi_ConsoleTypeCache (OSi_ConsoleTypeCache) and returns it. The high nibble says
- * which machine it is, the device bits say whether a development cartridge
- * is in the GBA slot, and the low bits give the main memory size.
- *
- * pret's pmd-sky os_emulator.c defines OS_IsRunOnEmulator,
- * OS_GetConsoleType, OSi_GetDeviceType and OSi_IsRunOnDebugger in this
- * order. mwccarm emits the bodies in reverse, so the ROM runs from
- * OSi_IsRunOnDebugger up to OS_IsRunOnEmulator.
- * Here OS_IsRunOnEmulator always returns FALSE, the same as pret's
- * pokediamond, while OS_GetConsoleType still does the full detection.
- */
 #include "nitro/os/system.h"
 #include "nitro/hw/mmap_shared.h"
 #include "nitro/os/spinLock.h"
 #include "nitro/os/emulator.h"
 
 extern "C" {
-
-int OSi_ConsoleTypeCache = (int)OSi_CONSOLE_NOT_DETECT; /* OSi_ConsoleTypeCache */
+int OSi_ConsoleTypeCache = (int)OSi_CONSOLE_NOT_DETECT;
 
 int OSi_GetDeviceType(void);
 int OSi_IsRunOnDebugger(void);

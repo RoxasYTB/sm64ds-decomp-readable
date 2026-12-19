@@ -1,16 +1,3 @@
-//cpp
-/* dExtAnmTexPat_c::UpdateFileOffsets -- the BTP load-time fixup, arm9
- * Every record table is stored file-relative; this
- * walks the header in order, rebasing each table pointer and the name word
- * inside each record (the same words BTP_BindToModel later reads through
- * Prepare).
- *
- * The records are walked through the shared views of their layout. The old
- * `{ int v = *(int *)(p + 4); if (v) ... = v + base; }` spelling was kept
- * for a CSE problem that a plain typed name-pointer assignment no longer
- * shows: through typed record pointers it builds the same bytes. The three
- * key-table pointers are now named from BTP_ApplyFrame's indexed reads.
- */
 #include "dExtAnmTexPat_c.h"
 
 #define REBASE(type, p) ((type *)((char *)(p) + base))

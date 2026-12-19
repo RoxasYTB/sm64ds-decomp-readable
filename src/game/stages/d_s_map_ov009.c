@@ -1,22 +1,15 @@
-/* Stage data of level 1, "Main Castle Map" in the debug stage select (files
- * data/stage/main_castle/: the castle grounds). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_MAIN_CASTLE_ALL_BMD = 0x0797,
     ASSET_MAIN_CASTLE_KCL = 0x0795,
     ASSET_MAIN_CASTLE_ICG_BIN = 0x0798,
     ASSET_MAIN_CASTLE_ICL_BIN = 0x0799,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sMainCastleArea0TexAnimRotations[1];
 extern const u16 sObjMcWaterTexAnimRotations[1];
@@ -262,25 +255,16 @@ StandardEntry sMainCastleEntrances[14] = {
     {0x0000, (s16)0xfa95, 0x00fe, 0x1a0b, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfc25, 0x00fe, 0x19a7, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xf9cd, 0x00fe, 0x1943, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    /* 4: from Castle 1F, sCastle1fExits[4] */
     {0x0000, (s16)0xffce, 0x030c, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0778},
-    /* 5: from Castle B1, sCastleB1Exits[2] */
     {0x0000, 0x0cb2, (s16)0xfe0d, (s16)0xfccc, 0x0000, 0x2000, 0x0000, 0x0018},
-    /* 6: from Horisoko, sHorisokoExits[0] */
     {0x0000, (s16)0xf150, (s16)0xfb50, (s16)0xf2ea, 0x0000, 0x0000, 0x0000, 0x00f8},
-    /* 7: from Water Land, sWaterLandExits[0] */
     {0x0000, 0x10cc, (s16)0xfc18, 0x1644, 0x0000, (s16)0xa000, 0x0000, 0x00f8},
     {0x0000, 0x0000, 0x03c2, 0x02bc, 0x0000, (s16)0x8000, 0x0000, 0x0078},
-    /* 9: from Metal Switch, sMetalSwitchExits[0] */
     {0x0000, (s16)0xe638, 0x0740, (s16)0xeffc, 0x0000, (s16)0xaaab, 0x0000, 0x0308},
-    /* 10: from Rainbow Mario, sRainbowMarioExits[0];
-     * when Rainbow Mario ends other than by its exit (SetNextLevel) */
+
     {0x0000, 0x13ec, 0x0dac, 0x1518, 0x0000, (s16)0x8000, 0x0000, 0x0378},
-    /* 11: back from Horisoko, sMainCastleStar1Exits[2] */
     {0x0000, (s16)0xf31c, (s16)0xfe3e, 0x0014, 0x0000, 0x4000, 0x0000, 0x0420},
-    /* 12: from Castle 1F, sCastle1fExits[13] */
     {0x0000, 0x0032, 0x030c, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0778},
-    /* 13: after leaving a course with no return entrance (SetNextLevel) */
     {0x0000, 0x0000, 0x03cb, 0x0320, 0x0000, (s16)0x8000, 0x0000, 0x0278}};
 
 SimpleEntry sMainCastleArea0SimpleObjects[29] = {{0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27},

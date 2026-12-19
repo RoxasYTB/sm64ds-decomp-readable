@@ -1,17 +1,3 @@
-//cpp
-/* The constructor precedes the destructor definition. C2 and D2 have no
- * cartridge home. ToWorldSpace, ToColliderSpace and GetScaleY are the
- * non-virtual members DetectClsn and GetNormal call by address, and
- * daObjKm2_Nobiru_c reads scaleY through GetScaleY.
- * SetFile and SetScaleY are real methods taking the scale as a scalar
- * fx32, which is what the bytes pass. ToColliderSpace multiplies y by
- * invScaleY after the parent's inverse matrix; ToWorldSpace applies scaleY
- * before the parent's scaled matrix.
- */
-/* dBgW_KcMbgSclY: mesh collider stretched in y (Snowman's body, lift
- * chains). RTTI _ZTS14dBgW_KcMbgSclY and _ZTI14dBgW_KcMbgSclY, vtable
- * _ZTV14dBgW_KcMbgSclY.
- */
 #include "types.h"
 #include "dBgW_KcMbgSclY.h"
 #include "dBgCh_Lin.h"
@@ -24,8 +10,7 @@
 #include "math/CalcLib.h"
 
 extern "C" {
-/* local extern: no header in include/ declares it. */
-extern dBgCh_Lin gKcMbgScratchLine; /* the scratch line, in collider space */
+extern dBgCh_Lin gKcMbgScratchLine;
 }
 
 dBgW_KcMbgSclY::dBgW_KcMbgSclY() {}
@@ -50,8 +35,6 @@ s32 dBgW_KcMbgSclY::GetScaleY() {
     return scaleY;
 }
 
-/* World -> collider space: the parent's inverse-scale matrix, then a divide
- * out of the y stretch. */
 void dBgW_KcMbgSclY::ToColliderSpace(Vector3 *worldPos, Vector3 *localPos) {
     MTX_MultVec43(worldPos, &invScaledMat, localPos);
     fx32 inverseVerticalScale = invScaleY;
@@ -60,8 +43,6 @@ void dBgW_KcMbgSclY::ToColliderSpace(Vector3 *worldPos, Vector3 *localPos) {
     localPos->y = FX_MUL(localPos->y, inverseVerticalScale);
 }
 
-/* Collider -> world space: fold the y stretch in first, then the parent's
- * scaled matrix. */
 void dBgW_KcMbgSclY::ToWorldSpace(Vector3 *localPos, Vector3 *worldPos) {
     Vector3 scaledPos;
     scaledPos.x = localPos->x;
@@ -112,11 +93,9 @@ int dBgW_KcMbgSclY::DetectClsn(dBgCh_Gnd &ground) {
     return hit;
 }
 
-
 int dBgW_KcMbgSclY::DetectClsn(dBgCh_SphCrr &sphere) {
     Vector3 centre;
     Vector3 localCentre;
-    /* The local query's push-out bounds, and the same bounds scaled back out. */
     Vector3 localMin, localMax;
     Vector3 scaledMin, scaledMax;
     int inverseScale;
@@ -172,12 +151,6 @@ int dBgW_KcMbgSclY::DetectClsn(dBgCh_SphCrr &sphere) {
     return hit;
 }
 
-
-/* A vertically-scaled mesh collider cannot be tested against a world-space
- * segment directly, so both endpoints are transformed into collider space,
- * the unscaled dBgW_Kc test runs on the scratch line there, and the winning
- * point transforms back out. The qualified dBgW_Kc::DetectClsn call keeps
- * this override from dispatching back into itself. */
 int dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin &ray) {
     Vector3 start, end, worldPos;
 
@@ -202,8 +175,6 @@ int dBgW_KcMbgSclY::DetectClsn(dBgCh_Lin &ray) {
     return hit;
 }
 
-/* The mesh only stretches in y, so the normal's x and z scale by scaleY
- * and the vector is re-normalized. The double scaleY read mirrors the ROM. */
 void dBgW_KcMbgSclY::GetNormal(s16 triID, Vector3 &res) {
     KCL_File *mesh = kclFile;
     u16 normalIndex = mesh->tris[triID].normalIdx;

@@ -1,22 +1,8 @@
 #ifndef NITRO_OS_SPINLOCK_H
 #define NITRO_OS_SPINLOCK_H
 
-/*
- * Lock words for the resources the two CPUs share, under the NitroSDK's own
- * names (nitro/os/common/spinLock.h). The bodies are os_spinLock.c, in
- * src/engine/os/OS_SpinLock.cpp.
- *
- * A lock word's lockFlag holds the lock ID of whoever has it, or 0 when it is
- * free. Lock IDs come from OS_GetLockID (0x40..0x7f on the ARM9) and go back
- * with OS_ReleaseLockID. Every lock call returns 0 on success; a positive
- * value is the ID of the current owner.
- *
- * The parameters are unnamed on purpose: a named parameter in a shared
- * declaration costs every including C++ file an @NNN number.
- */
-
 #include "types.h"
-#include "nitro/hw/mmap_shared.h" /* HW_LOCK_ID_FLAG_MAIN, HW_*_LOCK_BUF */
+#include "nitro/hw/mmap_shared.h"
 
 typedef volatile struct OSLockWord {
     u32 lockFlag;
@@ -24,7 +10,6 @@ typedef volatile struct OSLockWord {
     u16 extension;
 } OSLockWord;
 
-/* Set in a lock word's ownerID while the ARM9 holds it. */
 #define OS_MAINP_LOCKED_FLAG 0x40
 
 #define OS_ReadOwnerOfLockCartridge() OS_ReadOwnerOfLockWord((OSLockWord *)HW_CTRDG_LOCK_BUF)
@@ -57,4 +42,4 @@ void OS_ReleaseLockID(u16);
 }
 #endif
 
-#endif /* NITRO_OS_SPINLOCK_H */
+#endif

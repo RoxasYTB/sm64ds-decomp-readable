@@ -1,14 +1,3 @@
-//cpp
-// Notes (measured spellings that do not match):
-// - Behavior and UpdateDeathState each build the coin position in separate
-//   locals. `pos.y = mPos.y + 0x136000` costs 9 words of Behavior.
-// - The four Play*Sound methods call Sound.h's PlayBank3SoundAt, the
-//   position-relative sound veneer, with mCamSpacePos.
-// - TurnTowardPlayer and UpdateDeathSink are daOts_c's shared steppers
-//   and keep their labels with that class. g_profile_DONKETU is not in this
-//   TU.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDonketu_c_AssetId {
     ASSET_DONKETU_BMD = 0x02df,
     ASSET_DONKETU_DEAD_BCA = 0x02e0,
@@ -27,23 +16,20 @@ enum daDonketu_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_COIN 288
 
-#define DONKETU_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
-#define DONKETU_KILL_WITH_COINS 2 /* its result that makes it drop a coin */
+#define DONKETU_KILL_MODE 3
+#define DONKETU_KILL_WITH_COINS 2
 #define DONKETU_ROT_JITTER_MASK 0x3ff
-#define DONKETU_COIN_SPAWN_PARAM 2 /* spawnParam */
+#define DONKETU_COIN_SPAWN_PARAM 2
 #define DONKETU_TURN_FRAMES 10
 #define DONKETU_TURN_STEP 0x700
 #define DONKETU_RUN_FRAMES 44
-#define DONKETU_STEP_FRAME_1 4 /* animation frames that play the step sound */
+#define DONKETU_STEP_FRAME_1 4
 #define DONKETU_STEP_FRAME_2 7
 
-/* The Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sDonketuFileTable;
 
-/* DONKETU factory. Written first so it emits last. */
 daDonketu_c *daDonketu_c_classInit() {
     return new daDonketu_c();
 }
@@ -54,11 +40,6 @@ int daDonketu_c::InitResources() {
     return InitResourcesCommon();
 }
 
-/* 0 runs the shared worker, 1 is already handled, 2 drops a coin (actor
- * 0x120, subtype 2) and bumps the Big Bully's kill count. The same drop is
- * written again in UpdateDeathState. The coin faces mPrevAngle.y + 0x8000
- * plus a 10-bit roll, and launches upward.
- */
 int daDonketu_c::Behavior() {
     int outcome = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, DONKETU_KILL_MODE);
     if (outcome != 0) {
@@ -87,10 +68,6 @@ int daDonketu_c::Behavior() {
     return BehaviorCommon();
 }
 
-/* The state-4 half of the same drop Behavior does for the invincible-char kill.
- * UpdateDeathSink is the shared daOts_c death-animation step: it returns 0
- * while the bully is still falling apart, and the coin goes out on the frame it
- * finally returns non-zero. */
 void daDonketu_c::UpdateDeathState() {
     if (UpdateDeathSink() == 0)
         return;
@@ -121,11 +98,6 @@ void daDonketu_c::UpdateDeathState() {
     }
 }
 
-/* Below ten ticks the bully stands still and plays the wind-up through the
- * shared daOts_c stepper; from ten on it charges at 0xf000 and the cycle timer
- * wraps at 0x2c. The Big Bully's override is the same shape with a faster charge
- * and a shorter cycle. The ROM uses r0 as a scratch register in both arms, which
- * mwcc only does when nothing is returned, so the slot is void. */
 void daDonketu_c::UpdateRunState() {
     if (mStateTimer < DONKETU_TURN_FRAMES) {
         mHorzSpeed = 0;
@@ -140,7 +112,6 @@ void daDonketu_c::UpdateRunState() {
     }
 }
 
-/* Frames 4 and 7 of the walk cycle are the two footfalls. */
 void daDonketu_c::PlayStepSound() {
     if (mAnmModel.WillHitFrame(DONKETU_STEP_FRAME_1) == 0) {
         if (mAnmModel.WillHitFrame(DONKETU_STEP_FRAME_2) == 0)
@@ -161,8 +132,6 @@ void daDonketu_c::PlayDeathSound() {
     PlayBank3SoundAt(NCS_SE_SCT_DON_FALL, &mCamSpacePos);
 }
 
-/* The small Bully's model and animation handles, in the sinit call order the
- * sDonketuFileTable file table repeats. */
 ModelFile gDonketuModelFile(ASSET_DONKETU_BMD);
 AnimFile gDonketuDeadAnimationFile(ASSET_DONKETU_DEAD_BCA);
 AnimFile gDonketuHitAnimationFile(ASSET_DONKETU_HIT_BCA);

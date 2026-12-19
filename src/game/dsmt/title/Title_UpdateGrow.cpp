@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "Ov007MenuState.h"
@@ -7,17 +6,12 @@
 #include "math/ProgressRatio.h"
 
 extern "C" {
-
 extern void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
 
-#define TITLE_GROW_RISE_FRAMES 10   /* the figure grows for this many frames... */
-#define TITLE_GROW_END_FRAME 30     /* ...then settles back until this frame */
-#define TITLE_GROW_OVERSHOOT 0x7d0  /* Q12: how far above full size it peaks */
+#define TITLE_GROW_RISE_FRAMES 10
+#define TITLE_GROW_END_FRAME 30
+#define TITLE_GROW_OVERSHOOT 0x7d0
 
-/* TITLE_GROW: the figure pops in. Over 10 frames its growth overshoots to
- * about 1.5 (quadratic ease-in), over the next 20 it settles back to 1, and
- * the title goes idle; the buttons come in at frame 10. Yoshi's figure
- * (figureIndex 1) does not pop: it stays at full size. */
 void Title_UpdateGrow(void)
 {
     int ticks = gMenuWork->states[STATES_STEP]->stateTicks;

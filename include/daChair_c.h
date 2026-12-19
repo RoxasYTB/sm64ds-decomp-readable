@@ -7,56 +7,37 @@
 #include "dCcAcPos_c.h"
 #include "dBgCh_Actr.h"
 
-/* Big Boo's Haunt haunted chair. ROM RTTI ov020 names the class
- * daChair_c; the debug table names CHAIR (326). One direct base, dActor_c at
- * offset zero. Slots 0, 3, 6, 9, 16 and 17 are the only overrides.
- *
- * daChair_c_classInit allocates 0x3a8 bytes, constructs dActor_c, then the
- * four owned objects below. Both destructor variants destroy those objects
- * in reverse order at these exact offsets.
- *
- * classInit is reconstructed (RTTI daChair_c, CHAIR registry). Historical
- * alias HauntedChair_Spawn. Retail does not store that spelling.
- */
 struct daChair_c : dActor_c {
-    dExtSimpleModel_c mModel;       /* 0x0d4 */
-    dExtShadowModel_c mShadowModel; /* 0x124 */
-    Matrix4x3 mShadowMat;           /* 0x14c */
-    dCcAcPos_c mCylinder;           /* 0x17c */
-    dBgCh_Actr mWithMeshClsn;       /* 0x1bc */
+    dExtSimpleModel_c mModel;
+    dExtShadowModel_c mShadowModel;
+    Matrix4x3 mShadowMat;
+    dCcAcPos_c mCylinder;
+    dBgCh_Actr mWithMeshClsn;
 
-    s32 mState;          /* 0x378 */
-    u32 mTargetID;       /* 0x37c -- uniqueID of the nearby PIANO */
-    Vector3 mHomePos;    /* 0x380 */
-    Vector3 mClsnOffset; /* 0x38c */
-    s16 mStateValue0;    /* 0x398 */
-    s16 mStateValue1;    /* 0x39a */
-    s16 mStateValue2;    /* 0x39c */
-    u16 mStateTimer;     /* 0x39e */
-    u16 mActionTimer;    /* 0x3a0 */
-    s16 mTargetAngle;    /* 0x3a2 */
-    s16 *mTrackedAngle;  /* 0x3a4 */
+    s32 mState;
+    u32 mTargetID;
+    Vector3 mHomePos;
+    Vector3 mClsnOffset;
+    s16 mStateValue0;
+    s16 mStateValue1;
+    s16 mStateValue2;
+    u16 mStateTimer;
+    u16 mActionTimer;
+    s16 mTargetAngle;
+    s16 *mTrackedAngle;
 
-    /* INLINE, AND DECLARED FIRST. The cartridge puts D1 below
-       D0 and carries no D2, which is what mwccarm 2004/b56
-       emits for an in-class destructor. InitResources is then the first
-       out-of-line virtual -- the key function -- so this TU emits the
-       vtable. */
     virtual ~daChair_c() {}
 
-    virtual s32 InitResources();    /* slot  0 -- key function */
-    virtual s32 CleanupResources(); /* slot  3 */
-    virtual s32 Behavior();         /* slot  6 */
-    virtual s32 Render();           /* slot  9 */
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
 
-    /* The four Behavior switch targets. Their descriptive original names are
-     * absent from the image, so the ROM-evidenced state indices are kept. */
     void State0();
     void State1();
     void State2();
     void State3();
 
-    /* Coined. */
     int ApproachStateValue(s16 *value, s16 *velocity, s32 target, s16 threshold, s16 acceleration,
                            s16 multiplier);
     void Break();

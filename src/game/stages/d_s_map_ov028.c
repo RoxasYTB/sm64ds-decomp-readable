@@ -1,22 +1,14 @@
-/* Stage data of level 20, "Snow Kama" in the debug stage select (files
- * data/stage/snow_kama/: the Snowman's Land igloo). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_SNOW_KAMA_ALL_BMD = 0x07b5,
     ASSET_SNOW_KAMA_KCL = 0x07b3,
     ASSET_SNOW_KAMA_ICG_BIN = 0x07b6,
     ASSET_SNOW_KAMA_ICL_BIN = 0x07b7,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sSnowKamaArea0TexAnimRotations[2];
 extern const fx32 sSnowKamaArea0TexAnimScales[1];
@@ -127,7 +119,6 @@ CLPS_Block64 sSnowKamaClps = {
 };
 
 StandardEntry sSnowKamaEntrances[4] = {
-    /* 0: from Snow Land, sSnowLandExits[0] */
     {0x0000, 0x0008, 0x0000, 0x0b10, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xff79, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0009, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},

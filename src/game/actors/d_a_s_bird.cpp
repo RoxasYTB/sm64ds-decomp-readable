@@ -1,11 +1,3 @@
-//cpp
-/* Castle grounds birds -- ov009/daSBird_c, profile SBIRD (BIRD 343).
- *
- * Behavior runs one of four states through sSBirdStates, a member
- * pointer table the static initializer fills: StateSpawnFlock,
- * StateWaitForPlayer, StateLaunchFlock, StateFly.
- */
-
 #pragma defer_codegen off
 #include "daSBird_c.h"
 #include "common.h"
@@ -21,34 +13,28 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define S_BIRD_N_PARAM_MASK 0xf
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define S_BIRD_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define S_BIRD_SHADOW_ALPHA 15
-#define S_BIRD_TARGET_Z -FX32_CONST(3990) /* z of the point the flock flies to (x is -20 units) */
-#define S_BIRD_TARGET_PITCH_Y -FX32_CONST(10000) /* the leader's pitch aims at a point this far below its own height */
-#define S_BIRD_FOLLOW_DIST_DIVISOR 25 /* a follower's speed is its distance to the owner divided by this... */
-#define S_BIRD_PITCH_STEP 0x8c /* ApproachLinear steps per frame: pitch, yaw and bank */
+#define S_BIRD_TARGET_Z -FX32_CONST(3990)
+#define S_BIRD_TARGET_PITCH_Y -FX32_CONST(10000)
+#define S_BIRD_FOLLOW_DIST_DIVISOR 25
+#define S_BIRD_PITCH_STEP 0x8c
 #define S_BIRD_YAW_STEP 0x320
 #define S_BIRD_BANK_STEP 0x258
-#define S_BIRD_MAX_BANK DEG(67.5) /* the bank angle follows the yaw lag up to this */
-#define S_BIRD_FOLLOWER_PARAM 0x10 /* param1 of a follower spawned on the fly (no leader count in the low nibble) */
-#define S_BIRD_PITCH_BASE 5000 /* launch pitch: this minus a random 0..3999 */
+#define S_BIRD_MAX_BANK DEG(67.5)
+#define S_BIRD_FOLLOWER_PARAM 0x10
+#define S_BIRD_PITCH_BASE 5000
 #define S_BIRD_PITCH_RANGE 4000
-#define S_BIRD_SCATTER_RANGE 400 /* followers spawn within a random 400-unit square... */
-#define S_BIRD_SCATTER_OFFSET 160 /* ...offset by this, around the leader */
+#define S_BIRD_SCATTER_RANGE 400
+#define S_BIRD_SCATTER_OFFSET 160
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_THINK_WHILE_INVISIBLE 0x10000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SBIRD 343
 
-/* daSBird_c::mState, the index into sSBirdStates. */
 #define SBIRD_STATE_SPAWN_FLOCK 0
 #define SBIRD_STATE_WAIT_FOR_PLAYER 1
 #define SBIRD_STATE_LAUNCH_FLOCK 2
@@ -69,23 +55,17 @@ struct SBirdStateTable {
 
 extern SBirdStateTable sSBirdStates;
 
-/* The flock's random draws are unsigned: a signed % or >> changes codegen. */
 static inline u32 Random() {
     return RandomIntInternal(&gActorRng.value);
 }
 
-/* Empty body: mShadowModel then mAnmModel teardown, the vptr store and
-   dActor_c's teardown are synthesised. */
 daSBird_c::~daSBird_c() {}
 
-/* Follower attach -- spawn loops store the leader's uniqueID. */
 void daSBird_c::AttachToLeader(int ownerID) {
     mIsLeader = 0;
     mOwnerID = ownerID;
 }
 
-/* Fly state -- sSBirdStates[3]. Steers toward the leader's position
-   (or the target point when leading) and derives forward/vertical speed. */
 void daSBird_c::StateFly() {
     UpdatePos(0);
     dActor_c *owner = dActor_c::FindWithID(mOwnerID);
@@ -127,16 +107,6 @@ void daSBird_c::StateFly() {
     mSpeed.y = FX_MUL(mFlySpeed, FX_SinIdx((u16)mPrevAngle.x >> 4));
 }
 
-/* State 2. Spawn the flock and take off in one step: when the closest player is
-   within 0x7d0, a leader spawns (param1 & 0xf) - 1 followers on its own
-   position, aims the flock at the fixed target and chirps; then every bird
-   picks a random pitch and heading and enters state 3. Nothing in this TU
-   stores mState = 2, so this entry is reached only by a spawner that sets it.
-
-   The stores sit in the taken arm of `if (player) { ... } else { return; }`
-   with the sound call after the join. Written as `if (!player) return;` the
-   call's argument setup is hoisted above the last store and the function
-   comes out five words short. */
 void daSBird_c::StateLaunchFlock() {
     if (mIsLeader) {
         daPly_c *player = ClosestPlayer();
@@ -172,9 +142,6 @@ void daSBird_c::StateLaunchFlock() {
     mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
-/* State 1. The leader waits for the closest player to come within 0x7d0 and
-   chirps; a follower waits for its leader to take off. Then the bird picks a
-   random pitch and enters state 3. */
 void daSBird_c::StateWaitForPlayer() {
     if (mIsLeader) {
         daPly_c *player = ClosestPlayer();
@@ -206,8 +173,6 @@ void daSBird_c::StateWaitForPlayer() {
     mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
-/* State 0. A leader spawns (param1 & 0xf) - 1 followers scattered around it
-   and aims the flock at the fixed target; every bird then waits in state 1. */
 void daSBird_c::StateSpawnFlock() {
     if (mIsLeader) {
         int n = param1 & S_BIRD_N_PARAM_MASK;
@@ -280,11 +245,6 @@ daSBird_c *daSBird_c_classInit() {
     return new daSBird_c();
 }
 
-/* Static-resource ownership (was the retired 0xcc handwritten initializer).
- * Definition order is the retail initializer's construction order: the
- * model handle (file 1080), the animation handle (file 1081). Their
- * registration nodes are compiler temporaries, like the PMF descriptors
- * the table initializer below materializes. */
 ModelFile gBirdModelFile(1080);
 AnimFile gBirdFlyAnimationFile(1081);
 

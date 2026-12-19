@@ -1,23 +1,15 @@
-/* Stage data of level 5, "Castle 2F" in the debug stage select (files
- * data/stage/castle_2f/: the castle upper floors). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_CASTLE_2F_ALL_BMD = 0x06fa,
     ASSET_CASTLE_2F_KCL = 0x06f3,
     ASSET_CASTLE_2F_ICG_BIN = 0x06fb,
     ASSET_CASTLE_2F_ICL_BIN = 0x06fc,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u32 sCastle2fStarCamera[1];
 extern ObjTable sCastle2fArea1ObjTable;
@@ -286,31 +278,20 @@ StandardEntry sCastle2fArea1Objects[11] = {
 };
 
 StandardEntry sCastle2fEntrances[15] = {
-    /* 0: from Castle 1F, sCastle1fExits[7] */
     {0x0000, (s16)0xfbe6, 0x01f4, (s16)0xfa56, 0x0000, (s16)0x8000, 0x0000, 0x0700},
     {0x0000, (s16)0xfc7c, 0x04b0, (s16)0xf18c, 0x0000, 0x0000, 0x0000, 0x0009},
     {0x0000, (s16)0xfda8, 0x04b0, (s16)0xf18c, 0x0000, 0x0000, 0x0000, 0x0009},
     {0x0000, (s16)0xfed4, 0x04b0, (s16)0xf18c, 0x0000, 0x0000, 0x0000, 0x0009},
-    /* 4: back from Water City, sCastle2fExits[1] */
     {0x0000, (s16)0xfd7c, 0x0622, (s16)0xefd5, 0x0000, 0x0000, 0x0000, 0x0589},
-    /* 5: back from Hight Mt, sCastle2fExits[2] */
     {0x0000, (s16)0xfd76, 0x05aa, (s16)0xff06, 0x0000, (s16)0x8000, 0x0000, 0x0591},
-    /* 6: back from Snow Land, sCastle2fExits[3] */
     {0x0000, 0x0d7a, 0x06b0, (s16)0xef52, 0x0000, 0x0000, 0x0000, 0x059b},
-    /* 7: back from Tibi Deka D, sCastle2fExits[0]; back from Tibi Deka T, sCastle2fExits[4] */
     {0x0000, (s16)0xede8, 0x0834, (s16)0xf767, 0x0000, 0x4000, 0x0000, 0x0222},
-    /* 8: back from Clock Tower, sCastle2fExits[5] */
     {0x0000, (s16)0xff38, 0x0b22, 0x0bea, 0x0000, (s16)0x8000, 0x0000, 0x05ac},
-    /* 9: back from Koopa3 Map, sCastle2fExits[6]; after leaving Koopa3 Map (sLevelReturnTable) */
     {0x0000, (s16)0xff1f, 0x12c0, (s16)0xe39a, 0x0000, 0x0000, 0x0000, 0x0435},
-    /* 10: back from Rainbow Cruise, sCastle2fExits[8] */
     {0x0000, (s16)0xf2ea, 0x0abe, 0x06d6, 0x0000, 0x4000, 0x0000, 0x0454},
-    /* 11: back from Ex Wario Map, sCastle2fExits[10];
-     * after leaving Ex Wario Map (sLevelReturnTable) */
+
     {0x0000, 0x0d7f, 0x06bd, (s16)0xff5b, 0x0000, (s16)0x8000, 0x0000, 0x05cb},
-    /* 12: back from Rainbow Mario, sCastle2fExits[9] */
     {0x0000, 0x0b86, 0x0abe, 0x06d6, 0x0000, (s16)0xc000, 0x0000, 0x045c},
-    /* 13: from Castle 1F, sCastle1fExits[12] */
     {0x0000, (s16)0xfc4a, 0x01f4, (s16)0xfa56, 0x0000, (s16)0x8000, 0x0000, 0x0700},
     {0x0000, 0x05b7, 0x0497, (s16)0xf759, 0x0000, (s16)0xc000, 0x0000, 0x0769},
 };

@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007Mesh.h"
 #include "common.h"
 #include "Ov007Fixed.h"
@@ -7,20 +6,14 @@
 extern "C" {
 extern void Math_NormalizeVectors16(Vector3_16 *vectors, int count, int clamp);
 
-/* Fixed-point rounding after the cross-product multiplies. */
 static inline s16 Fx12Round(int x) {
     return (s16)((x + FX_ROUND_HALF) >> 12);
 }
 
-/* Kept as an inline helper: spelling the same z differences as plain subtraction
- * is size-exact but moves 13 words. */
 static inline int ZDiff(int a, int b) {
     return a - b;
 }
 
-/* Computes the two triangle normals of each cell of the height grid, the
- * diagonal alternating with the row. The two pragmas are needed to match:
- * without them the compiler reorders the loop. */
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 

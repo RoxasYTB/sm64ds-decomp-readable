@@ -5,8 +5,6 @@
 extern VecFx32 gLightDefaultSource;
 extern void Light_UpdateDirection(Ov007Light *light);
 
-/* Builds hardware light `id`: white, enabled, shining from
- * gLightDefaultSource towards the origin. */
 Ov007Light *Light_Create(int id) {
     Ov007Light *light = MenuMem_Alloc(0, sizeof(Ov007Light));
     light->id = id;

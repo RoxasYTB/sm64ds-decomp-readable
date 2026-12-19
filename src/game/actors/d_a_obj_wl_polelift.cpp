@@ -1,18 +1,3 @@
-//cpp
-/* leftovers:
- * - The destructor stays inline. Out of line it emits D0 before D1,
- *   and a D2.
- * - gWlPoleLiftModelFile is the BMD handle and sWlPoleliftColliderOffset
- *   the collision offset. gSaveBlock is the save block.
- *
- * daObjWlPolelift_c, the Wet-Dry World pole lift. It rides the path
- * in param1 at 10.0 a frame, pauses 60 frames at a dead end, and
- * drops a shadow. InitResources requires a bit of 0x204 in
- * gSaveBlock.file.flags1.. _ZTS17daObjWlPolelift_c
- * and the vtable name the class. classInit is
- * reconstructed.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 
 #include "SpawnInfo.h"
@@ -25,31 +10,25 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #include "SaveBlock.h"
 #include "nitro/fx/fx_cp.h"
 
-#define OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+#define OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK 0xff
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_WL_POLELIFT_SHADOW_ALPHA 15
-#define OBJ_WL_POLELIFT_SAVE_FLAGS 0x204 /* gSaveBlock.file.flags1 bits (unnamed): the lift only loads when one is set; see d_a_obj_bk_killerdai.cpp */
-#define OBJ_WL_POLELIFT_NODE_REACHED_DIST FX32_CONST(10) /* within this distance of a node (one frame of travel) the lift snaps onto it */
-#define OBJ_WL_POLELIFT_END_PAUSE_FRAMES 60 /* pause at a dead end of a path that does not loop */
+#define OBJ_WL_POLELIFT_SAVE_FLAGS 0x204
+#define OBJ_WL_POLELIFT_NODE_REACHED_DIST FX32_CONST(10)
+#define OBJ_WL_POLELIFT_END_PAUSE_FRAMES 60
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
 extern "C" {
 extern ModelFile gWlPoleLiftModelFile;
 }
 
-/* Collider offset (0, 0x28000, 0), between this class's typeinfo and its
- * name. Three ints, not a Vector3: the C++ type would register ~Vector3. */
 extern "C" int sWlPoleliftColliderOffset[3] = {0, 0x28000, 0};
 
 daObjWlPolelift_c *daObjWlPolelift_c_classInit() {
     return new daObjWlPolelift_c();
 }
 
-/* Load the lift model, bind its path and collision state, and initialize the
- * actor-owned shadow and cylinder. */
 s32 daObjWlPolelift_c::InitResources() {
     model.SetFile(dExtSimpleModel_c::LoadFile(gWlPoleLiftModelFile), 1, -1);
     if ((gSaveBlock.file.flags1 & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
@@ -69,8 +48,6 @@ s32 daObjWlPolelift_c::InitResources() {
     return 1;
 }
 
-/* Move toward the current path node, reverse or wrap at path ends, and keep
- * the owned collision and shadow state aligned with the lift. */
 s32 daObjWlPolelift_c::Behavior() {
     Vector3 node;
     Vector3 prevNode;
@@ -159,20 +136,16 @@ s32 daObjWlPolelift_c::Behavior() {
     return 1;
 }
 
-/* Vtable slot 9. The owned dExtSimpleModel_c renders through its own vtable. */
 s32 daObjWlPolelift_c::Render() {
     model.Render(0);
     return 1;
 }
 
-/* Vtable slot 3. Releases the one shared file the class holds and reports
- * success; it never touches the object. */
 s32 daObjWlPolelift_c::CleanupResources() {
     gWlPoleLiftModelFile.Release();
     return 1;
 }
 
-/* Rebuild the model matrix from the actor's Y rotation and position. */
 void daObjWlPolelift_c::UpdateModelTransform() {
     Matrix4x3_FromRotationY(&model.mat4x3, mAngle.y);
     model.mat4x3.t.x = mPos.x >> 3;
@@ -180,21 +153,12 @@ void daObjWlPolelift_c::UpdateModelTransform() {
     model.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* Copy the model matrix into the drop-shadow matrix, drop it to the ground
- * and hand the owned dExtShadowModel_c to dActor_c::DropShadowScaleXYZ. */
 void daObjWlPolelift_c::UpdateShadow() {
     dropShadowMtx = model.mat4x3;
     dropShadowMtx.t.y = groundY >> 3;
     DropShadowScaleXYZ(shadow, dropShadowMtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), OBJ_WL_POLELIFT_SHADOW_ALPHA);
 }
 
-/* _ZN17daObjWlPolelift_cD1Ev and _ZN17daObjWlPolelift_cD0Ev are NOT written
- * here on purpose: the inline destructor in
- * include/daObjWlPolelift_c.h emits D1 then D0 -- the cartridge's order -- and
- * no D2. tools/tiers.py scores both through that inline definition. */
-
-/* Static-init global (was the handwritten __sinit_ov026_02112b7c shard):
- * the model handle (file 0x6db). */
 ModelFile gWlPoleLiftModelFile(ASSET_WL_POLE_LIFT_BMD);
 
 extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_WL_POLELIFT = {daObjWlPolelift_c_classInit,

@@ -5,46 +5,24 @@
 #include "dExtSimpleModel_c.h"
 #include "dCcAc_c.h"
 
-/* daObjWc_Obj03_c -- Wet-Dry World's water diamond (profile WATER_DIAMOND,
- * actor 97, ov029). The name is the cartridge's own RTTI: the typeinfo string
- * reads daObjWc_Obj03_c and every method mangles against that
- * spelling. The project's earlier coined name, WaterDiamond, survives only in
- * the rename ledger.
- *
- * The factory allocates 0x160 bytes. dActor_c ends at 0xd4; dExtSimpleModel_c sits at
- * 0x0d4 and dCcAc_c at 0x124, the same layout dBgActor_c uses, independently
- * proven by both destructor variants destroying those members in reverse
- * order before chaining to dActor_c.
- *
- * The 31-slot ROM vtable differs from dActor_c only in slots 0, 3, 6, 9, 16
- * and 17, exactly the virtual declarations below. The three non-virtual
- * helpers form the rest of the same high-confidence ten-function TU and are
- * called directly by Behavior.
- *
- * The destructor is declared LAST and INLINE on purpose. Class instantiation
- * via the factory's `new` emits the retail D1/D0 pair in cartridge order
- * without a separate leaf D2 body;
- * out of line mwccarm emits D0 ahead of D1 and adds the D2 the ROM never
- * carried.
- */
 struct daObjWc_Obj03_c : dActor_c {
-    dExtSimpleModel_c mModel;   /* 0x0d4 */
-    dCcAc_c mCylinder;          /* 0x0124 */
-    u32     mWaterID;           /* 0x0158 -- unique ID of actor 0x65 */
-    u8      mWaterParam;        /* 0x015c -- selects the matching WDW water */
-    u8      mActive;            /* 0x015d -- water movement in progress */
+    dExtSimpleModel_c mModel;
+    dCcAc_c mCylinder;
+    u32     mWaterID;
+    u8      mWaterParam;
+    u8      mActive;
     u8      pad_15e[0x2];
 
-    virtual s32 InitResources();              /* slot  0 */
-    virtual s32 CleanupResources();           /* slot  3 */
-    virtual s32 Behavior();                   /* slot  6 */
-    virtual s32 Render();                     /* slot  9 */
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
 
     void CheckClsnWithPlayer();
     void SetWaterID();
     void UpdateModelTransform();
 
-    virtual ~daObjWc_Obj03_c() {}             /* slots 16 (D1), 17 (D0) */
+    virtual ~daObjWc_Obj03_c() {}
 };
 
 typedef char daObjWc_Obj03_c_size_must_be_0x160[

@@ -4,55 +4,15 @@
 #include "types.h"
 #include "dCcAc_c.h"
 
-/* An dActor_c-attached cylinder that keeps its own position, vtable
- * _ZTV10dCcAcPos_c.
- *
- * VTABLE, 4 slots, read out of the ROM:
- *
- *   slot 0  ~dCcAcPos_c (D1)
- *   slot 1  ~dCcAcPos_c (D0)
- *   slot 2  GetPos()     - `add r0, r0, #0x34', this->pos
- *   slot 3  GetOwnerID() - the veneer, see below
- *
- * Derives from dCcAc_c, not from dCc_c directly: its
- * typeinfo is the 12-byte __si_class_type_info kind whose base
- * pointer resolves to dCcAc_c, and the ROM names this class dCcAcPos_c. C1
- * agrees -- it calls dCcAc_c's C2, then stores this vtable.
- *
- * SLOT 3 STAYS THE VENEER. The cartridge word is _ZN10dCcAcPos_c10GetOwnerIDEv,
- * twelve bytes: `ldr ip,[pc]; bx ip; .word _ZN7dCcAc_c10GetOwnerIDEv`. It is not the base
- * body. The definition is the qualified call; -interworking
- * lowers that call to the veneer, and declaring the override here is what
- * makes the key function's vtable bind the slot to the veneer. Leaving the
- * function inherited binds slot 3 to dCcAc_c::GetOwnerID and the emitted
- * table no longer matches the cartridge.
- *
- * THE DESTRUCTOR IS DECLARED FIRST. One ~dCcAcPos_c() in
- * src/engine/collision/d_cc_ac.cpp emits D2, D0 and D1. D2 has no ROM home.
- * See include/dExtModel_c.h for the key-function rule.
- *
- * LAYOUT: dCcAc_c is 0x34 and pos starts at exactly 0x34, so the
- * object is 0x40.
- *
- * GetPos here shadows the parent's: dCcAc_c returns the owner's
- * position, this one returns its own field.
- */
-
-
 struct dCcAcPos_c : dCcAc_c {
-    Vector3 pos;            /* 0x34 */
+    Vector3 pos;
 
-    /* --- vtable, in ROM order. Do not reorder. --- */
-    virtual ~dCcAcPos_c();   /* slots 0 (D1), 1 (D0) */
-    virtual Vector3 &GetPos();              /* slot 2 - our pos, not the owner's */
-    virtual u32 GetOwnerID();               /* slot 3 - veneer to dCcAc_c::GetOwnerID */
+    virtual ~dCcAcPos_c();
+    virtual Vector3 &GetPos();
+    virtual u32 GetOwnerID();
 
-    /* Defined out of line in src/engine/collision/d_cc_ac.cpp. The body is
-     * empty; C1 is the dCcAc_c base step and the vptr store. C2 is the
-     * homeless base-object variant of that same definition. */
     dCcAcPos_c();
 
-    /* --- non-virtual --- */
     void Init(dActor_c *actor, const Vector3 &offset, fx32 radius, fx32 height, u32 flags,
               u32 vulnFlags);
     void SetPosRelativeToActor(const Vector3 &offset);
@@ -61,4 +21,4 @@ struct dCcAcPos_c : dCcAc_c {
 typedef char dCcAcPos_c_size_must_be_0x40[
     sizeof(dCcAcPos_c) == 0x40 ? 1 : -1];
 
-#endif /* DCCACPOS_C_H */
+#endif

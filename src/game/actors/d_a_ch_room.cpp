@@ -1,29 +1,8 @@
-//cpp
-/* An area-transition trigger box -- ov002/daChRoom_c (VIRTUAL_DOOR).
- *
- * Behavior turns the player's offset into the box's frame. Inside the box
- * and 100..400 units off its plane, it moves the player to the area on that
- * side: mAngle.x on the -z side, mAngle.z on the +z side.
- *
- * Notes:
- * - Vec3_Sub / Vec3_RotateYAndTranslate have no owning header; tree-wide
- *   parameter spellings disagree.
- * - gPlayers is the player table, gLocalPlayerId the current player
- *   index. Typed here as dActor_c *: Behavior only uses mPos and mAreaId.
- * - gZeroVector3 is arm9's zero Vector3 (0xc bytes of .bss after
- *   GAME_HEAP_PTR, constructed (0, 0, 0) in Heap.cpp); here it is the
- *   translation Vec3_RotateYAndTranslate adds.
- * - D1/D0 come from the header's inline dtor: writing them out of line here
- *   ICEs mwccarm (ELFgen.c:483) beside a real D1, and emits D0 before D1
- *   plus a homeless D2.
- */
-
 #include "daChRoom_c.h"
 #include "daPly_c.h"
 #include "SpawnInfo.h"
 #include "math/CalcLib.h"
 
-/* arm9 C helpers with no shared header. */
 extern "C" {
 void ChangeArea(int);
 }
@@ -40,8 +19,8 @@ extern "C" SpawnInfo<daChRoom_c> g_profile_CH_ROOM = {
     daChRoom_c_classInit, 0x015c, 0x015c, 0, 0, 0, 0, 0};
 
 int daChRoom_c::InitResources() {
-    mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1; /* param1 low nibble: width in steps of 100 units */
-    mScale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100)); /* param1 second nibble: height in steps of 100 units */
+    mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
+    mScale.y = (((param1 >> 4 & 15) + 1) * FX32_CONST(100));
     mAngle.y = -mAngle.y;
     return 1;
 }

@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
@@ -24,11 +23,6 @@ extern void ItemView_Update(struct Ov007ItemView *view);
 extern "C" void ItemNode_Update(struct Ov007ItemNode *self);
 extern void LayerSlot_Update(struct Ov007LayerSlot *slot);
 
-/* One frame of menu logic: item-view touches, the message window, the
- * states[0] screen machine (its enter handler on the first tick, then its
- * update), then every item view, item node and layer slot. Screens: 0 title,
- * 1 picker entry, 2 picker edit, 3 picker drawing, 4 picker exit, 5 file
- * select, 6 title restart. */
 void Menu_UpdateScreens(void)
 {
     Ov007Work *work = gMenuWork;

@@ -1,23 +1,15 @@
-/* Stage data of level 3, "Main Garden Map" in the debug stage select (files
- * data/stage/main_garden/: the castle courtyard). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_MAIN_GARDEN_ALL_BMD = 0x079c,
     ASSET_MAIN_GARDEN_KCL = 0x079a,
     ASSET_MAIN_GARDEN_ICG_BIN = 0x079d,
     ASSET_MAIN_GARDEN_ICL_BIN = 0x079e,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sMainGardenArea0TexAnimRotations[2];
 extern const fx32 sMainGardenArea0TexAnimScales[1];
@@ -150,15 +142,12 @@ PathNode sMainGardenPathNodes[12] = {
 };
 
 StandardEntry sMainGardenEntrances[7] = {
-    /* 0: after leaving Teresa House (sLevelReturnTable) */
     {0x0000, 0x0000, 0x0096, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0408},
     {0x0000, (s16)0xff9c, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0064, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x012c, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfed4, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    /* 5: from Castle 1F, sCastle1fExits[5] */
     {0x0000, 0x0000, 0x0000, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0700},
-    /* 6: back from Vs Cross, sMainGardenExits[1] */
     {0x0000, 0x0cb2, 0x01a4, (s16)0xf574, 0x0000, 0x0000, 0x0000, 0x0410},
 };
 

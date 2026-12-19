@@ -1,16 +1,12 @@
-//cpp
 #include "Ov007Picker.h"
 #include "Ov007MenuMem.h"
 
 extern "C" {
 extern void PointList_Destroy(Ov007PointList *list);
-/* A long-branch veneer to MenuMem_Free, the free hook. */
 extern void Link_Free(void *block);
 extern void StrokePath_Destroy(void *path);
 }
 
-/* Frees a committed group, if there is one: its point list, its points
- * and their rest copies, its links, its stroke, its head and tail links. */
 extern "C" void Picker_FreeGroup(Ov007Picker *self, int groupIndex) {
     if (self->groups[groupIndex] == 0)
         return;

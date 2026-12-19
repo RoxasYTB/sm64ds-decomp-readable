@@ -1,35 +1,3 @@
-//cpp
-/* STATES: the actor's state is a pointer to a pair of pointers-to-member
- * (enter, main). ov094's __sinit builds five of them from constants in .data.
- * Names are read off what each main handler does:
- *
- * The fourteen functions whose first parameter was the owl are non-static
- * methods. The cartridge keeps no English spelling. Each Enter/Update pair is
- * one state's enter and main handler. ChangeState still takes the State
- * pointer.
- *
- * The actor-id test in TryPickUpRider goes through the int-returning
- *   IsPlayerActor; a bare `other->actorID != ACTOR_PLAYER` shrinks the method
- *   from ROM 0x110 to object 0x104.
- * Leftover: UpdateDormant stores mPos into `d` and then overwrites all
- *   three fields. Dropping those three stores shrank the method from ROM
- *   0x12c to object 0x114. The stores stay.
- * Leftover: dBgCh_Actr::ResetSphereQuery has no member declaration in a shared
- *   header.
- * Leftover: mOwlScratch is scratch that each state uses differently (fade phase,
- *   sound latch, bobbing phase).
- * Leftover: the rider matrix pointer at +0xc8, and the model matrix at +0x328
- *   and bone-matrix pointer at +0x320, stay raw offsets from the actor.
- *   Writing them as mAnmModel members hoists the base.
- * Note: UpdateHover holds `player->mStateFlags & 0x800` in a u16 local; the
- *   ROM masks, then shifts the result through 16 bits. The plain mask test
- *   is 0x234 of 0x23c (ands, no shift).
- * Leftover: RandomIntInternal returns int (math/CalcLib.h); UpdateHover and
- *   EnterHover shift it as u32, the ROM's logical shift. Behavior tests the
- *   carry state twice; the else is what the ROM emits.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daOwl_c_AssetId {
     ASSET_OWL_BMD = 0x03cb,
     ASSET_OWL_FLY_1_BCA = 0x03cc,
@@ -41,17 +9,13 @@ enum daOwl_c_AssetId {
 
 #include "decl_common.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OWL_ENTER_CARRYING_STATE_TIMER_FRAMES 30
 #define OWL_UPDATE_HOVER_STATE_TIMER_FRAMES 50
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OWL_MSG_UPDATE_HOVER 0xa2
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OWL_POS_SHIFT 3
 
-/* Spawn offset. 20.12. The middle word is -32.0. */
 int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "daOwl_c.h"
 #include "nitro/fx/fx_trig.h"
@@ -66,16 +30,14 @@ int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* Opacity (0..31) of the drop shadow. */
 #define OWL_SHADOW_ALPHA 15
-#define OWL_FLAP_FRAME 2 /* the wing-beat sound plays while the fly animation is at or before this frame */
-#define OWL_GRIP_FLAP_FRAMES 10 /* mStateTimer set while a rider holds on: frames the glide sound is held off */
-#define OWL_TURN_DIVISOR 0xa /* ApproachAngle divisor of its yaw and pitch */
-#define OWL_WANDER_RANDOM_MASK 0x3f /* hover wander time is OWL_UPDATE_HOVER_STATE_TIMER_FRAMES plus this much random */
-#define OWL_BOB_PHASE_STEP 0x200 /* mOwlScratch advance per frame: phase of the hover bob */
-#define OWL_BOB_AMPLITUDE FX32_CONST(100) /* height of the hover bob (a sine of the phase times this) */
+#define OWL_FLAP_FRAME 2
+#define OWL_GRIP_FLAP_FRAMES 10
+#define OWL_TURN_DIVISOR 0xa
+#define OWL_WANDER_RANDOM_MASK 0x3f
+#define OWL_BOB_PHASE_STEP 0x200
+#define OWL_BOB_AMPLITUDE FX32_CONST(100)
 
-/* One BSS state: two pointer-to-member constants, copied by the initializer. */
 struct OwlState {
     int (daOwl_c::*enter)();
     int (daOwl_c::*main)();
@@ -113,7 +75,6 @@ enum {
 
 #define OWL_TIMER(o)        ((o)->mStateTimer)
 
-/* Whole animation frame of the dExtAnmModel_c, as the ROM extracts it. */
 #define OWL_FRAME(o)        ((u16)((o)->mAnmModel.currFrame >> 12))
 
 extern signed char gCurrentSublevel;
@@ -124,25 +85,14 @@ extern "C" {
 int GetOwlGripState(void *c);
 }
 
-/* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
- * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* The whole body is compiler-emitted: one vptr store, then dExtShadowModel_c
- * (0x370), dExtAnmModel_c (0x30c), dBgCh_Actr (0x150) and dCcAcPos_c (0x110) in
- * reverse declaration order, then dEnemyBase_c::~dEnemyBase_c. D1 is the
- * evidence for the header's four member types; D0 adds dEnemyBase_c's inline
- * operator delete. */
 daOwl_c::~daOwl_c()
 {
 }
 
-/* Hover, once the talk is over: if the player is touching the owl, grab it.
- * The contact owner is the actor id in the hit-box; only the player (0xbf)
- * counts. Attaches the player, zeroes the owl's velocity and enters the carry
- * state; if the attach is refused the rider is dropped again. */
 void daOwl_c::TryPickUpRider() {
     Vector3 st;
     Vector3 offset;
@@ -174,9 +124,6 @@ void daOwl_c::TryPickUpRider() {
     ChangeState(OWL_STATE_CARRY);
 }
 
-/* Main of the return state. Phase 0 fades the owl out (with an upward speed);
- * once invisible it jumps to just above the anchor and starts phase 1, which
- * eases it onto the anchor while fading back in, then goes to hover. */
 int daOwl_c::UpdateReturn() {
     if (mOwlScratch == 0) {
         if (mOpacity != 0) {
@@ -205,8 +152,6 @@ int daOwl_c::UpdateReturn() {
     return 1;
 }
 
-/* Enter of the return state: restart the fade and play the animation
- * gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterReturn() {
     mOwlScratch = 0;
     mStateTimer = 0;
@@ -215,10 +160,6 @@ int daOwl_c::EnterReturn() {
     return 1;
 }
 
-/* Main of the carry state. Once the 30-frame timer has run out it keeps
- * sound 0x18c playing, plays sound 0x139 once per animation loop, levels the pitch, and
- * hands the rider back (to the return state) when the rider lets go, is lost,
- * or the owl hits a wall. */
 int daOwl_c::UpdateCarrying() {
     daPly_c *rider;
 
@@ -262,7 +203,6 @@ int daOwl_c::UpdateCarrying() {
     }
 
     rider = mRider;
-    /* The second null test is dead, but the ROM keeps it as a real cmp. */
     if (rider == 0 || (rider != 0 && (rider)->GetOwlGripState() < 0)) {
         mRider = 0;
         mOwlScratch = 0;
@@ -272,7 +212,6 @@ int daOwl_c::UpdateCarrying() {
     return 1;
 }
 
-/* Enter of the carry state: 30-frame timer, animation gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterCarrying() {
     mStateTimer = OWL_ENTER_CARRYING_STATE_TIMER_FRAMES;
     mOwlScratch = 0;
@@ -281,11 +220,6 @@ int daOwl_c::EnterCarrying() {
     return 1;
 }
 
-/* Main of the hover state. Until a conversation has happened it tries to
- * start one with the player (message 0xa2) and, if that takes, enters the talk
- * state. Otherwise it wanders: when it is too far from the anchor it turns
- * back toward it, else it picks a random heading and duration. It bobs on a
- * sine table around the anchor's height and moves along its heading. */
 int daOwl_c::UpdateHover() {
     if (mTalkState == TALK_IDLE) {
         if (ClosestPlayer() != 0) {
@@ -317,9 +251,6 @@ int daOwl_c::UpdateHover() {
     ApproachAngle(&mPrevAngle.y, mWanderAngleY, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     ApproachAngle(&mPrevAngle.x, 0, OWL_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
-    /* The forward step rotated into the speed, and a zero vector nothing
-       reads. Without it the function is 0x230 of 0x23c.
-       Kept: as a `speed` local the transform writes, copied to mSpeed -> 0x254. */
     Vector3 step(0, 0, FX32_CONST(5));
     Vector3 unused(0, 0, 0);
 
@@ -331,8 +262,6 @@ int daOwl_c::UpdateHover() {
     return 1;
 }
 
-/* Enter of the hover state: animation gOwlFlyFreeAnimationFile[1] at normal speed, random heading and a
- * 50..113 frame wander timer. */
 int daOwl_c::EnterHover() {
     mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
@@ -341,16 +270,12 @@ int daOwl_c::EnterHover() {
     return 1;
 }
 
-/* Main of the talk state: turn to face the player (yaw, then pitch toward a
- * point 200 units above its feet). When the player's talk state goes negative
- * the conversation is over; mark it done and return to hover. */
 int daOwl_c::UpdateTalk() {
     if (mTalkTarget == 0) {
         ChangeState(OWL_STATE_HOVER);
         return 1;
     }
-    /* Kept: `Vector3 v = mTalkTarget->mPos;` is three ldr/str (UpdateTalk 0x100, 9 words
-       off); the ROM's ldm/stm needs a POD source. */
+
     VecFx32 v = *(VecFx32 *)&mTalkTarget->mPos;
     Vector3 w;
     w.x = v.x;
@@ -370,7 +295,6 @@ int daOwl_c::UpdateTalk() {
     return 1;
 }
 
-/* Enter of the talk state: stop, and play the animation gOwlFlyFreeAnimationFile[1]. */
 int daOwl_c::EnterTalk() {
     mSpeed.x = 0;
     mSpeed.y = 0;
@@ -379,11 +303,6 @@ int daOwl_c::EnterTalk() {
     return 1;
 }
 
-/* Main of the dormant state. Watches the nearest player and keeps the owl 400
- * units above that player's ground height. When the player's position is
- * within 40 units of the owl (VEC_Mag < 0x28000) it sets the anchor 800 units
- * from the owl along a fixed yaw, faces it, and enters hover.
- */
 int daOwl_c::UpdateDormant() {
     daPly_c *p = ClosestPlayer();
     if (p != 0 && p->mClimbClsn != 0) {
@@ -418,13 +337,11 @@ int daOwl_c::UpdateDormant() {
     return 1;
 }
 
-/* Enter of the dormant state: animation gOwlFlyFreeAnimationFile[1]. */
 int daOwl_c::EnterDormant() {
     mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-/* Switch state: store it, then run its enter handler if it has one. */
 int daOwl_c::ChangeState(State *state) {
     mCurrentState = state;
     State *s = mCurrentState;
@@ -433,8 +350,6 @@ int daOwl_c::ChangeState(State *state) {
     return (this->*(s->mEnter))();
 }
 
-/* Per-frame model setup: world matrix from position (>> 3) and angles, the
- * model's opacity, its shadow matrix, and the drop shadow. */
 void daOwl_c::UpdateModelTransform() {
     Matrix4x3 out;
     Vector3 v;
@@ -449,9 +364,6 @@ void daOwl_c::UpdateModelTransform() {
     DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(800), OWL_SHADOW_ALPHA);
 }
 
-/* Carry state's placement: take the rider's matrix (pointer at rider + 0xc8),
- * offset and rotate it, and use the result as the owl's own position, yaw and
- * model matrix. */
 void daOwl_c::FollowRiderMatrix() {
     daPly_c *m;
     if (mRider == 0)
@@ -514,7 +426,6 @@ int daOwl_c::Behavior()
             PlayBank3SoundAtPosition(NCS_SE_SCT_OWL, &mCamSpacePos);
         }
     }
-    /* The ROM tests this state twice; the else is unreachable. */
     if (mCurrentState == OWL_STATE_CARRY) {
         if (mCurrentState == OWL_STATE_CARRY) {
             FollowRiderMatrix();
@@ -586,10 +497,6 @@ daOwl_c *daOwl_c_classInit() {
     return new daOwl_c();
 }
 
-/* Static-resource ownership, formerly the handwritten __sinit_ov094_021367e8.
- * Definition order is the retail initializer's construction order. The
- * registration nodes and the pointer-to-member descriptors are compiler
- * temporaries. */
 ModelFile gOwlModelFile(ASSET_OWL_BMD);
 AnimFile gOwlFly1AnimationFile(ASSET_OWL_FLY_1_BCA);
 AnimFile gOwlFly2AnimationFile(ASSET_OWL_FLY_2_BCA);

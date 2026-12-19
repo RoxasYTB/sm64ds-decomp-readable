@@ -1,23 +1,3 @@
-//cpp
-/* Sound -- the game's public sound API and the state block behind it.
- *
- * Run: the 16-bucket sound-object registry at
- * gSoundRegistry (find/alloc/link/unlink/sweep), the voice-group loaders,
- * the banked Play wrappers, the music-layer state machine, and the boot
- * init and per-frame update entry points Sound_InitArchive/Sound_Update.
- * include/Sound.h models the namespace.
- *
- * leftovers:
- * - Sound::Play is defined void; PlayBank0's caller harvests r0 through a
- *   cast of its address (the same return-split the shards carried).
- *   Play2D returns Player_PlaySoundEffect's result, which its tail call
- *   leaves in r0.
- * - ChangeMusicVolume is Sound::ChangeMusicVolume(unsigned int, int). The
- *   second value is a 0x1000-scaled volume, spelled fx32 in the header.
- * - `int dd = (int)(((long long)d))' in Sound_KeepLoopingWithTrackParams is load-bearing
- *   (#821 r97): `int dd = d;`, passing d itself, and x and p declared at
- *   their first set are each 5 words off.
- */
 #include "types.h"
 #include "Sound.h"
 #include "private/watchdog_alarm.h"
@@ -29,10 +9,10 @@
 #include "sound_data.h"
 #include "CaptureEffect.h"
 
-#define SOUND_SCREEN_PAN_MIN  0x1a  /* ScreenXToPan: pan at the left edge of the screen */
-#define SOUND_SCREEN_PAN_MAX  0x66  /* ...and at the right edge (the full range is 0 to 127) */
-#define SOUND_SCREEN_PAN_SPAN 0x4c  /* MAX - MIN */
-#define SOUND_PLAYER_LAST     0x1f  /* the last of the 32 sequence players */
+#define SOUND_SCREEN_PAN_MIN  0x1a
+#define SOUND_SCREEN_PAN_MAX  0x66
+#define SOUND_SCREEN_PAN_SPAN 0x4c
+#define SOUND_PLAYER_LAST     0x1f
 #define SOUND_SUB_VOLUME_MASK 0xff
 
 #define SOUND_HEAP_SIZE        0x100000
@@ -40,16 +20,14 @@
 #define SOUND_VOLUME_RAMP_DUCK 0xc999
 #define SOUND_ALL_TRACKS       0xffff
 #define SOUND_PAN_CENTER       0x40
-/* SetTrackParams flags */
 #define TRACK_PARAM_VOLUME 0x1
 #define TRACK_PARAM_PITCH  0x2
 #define TRACK_PARAM_PAN    0x4
-#define NUM_PLAYER_SEQ_LIMITS        10 /* sPlayerSeqLimits */
-#define NUM_PLAYERS_STOPPED_ON_PAUSE 11 /* sPlayersStoppedOnPause */
+#define NUM_PLAYER_SEQ_LIMITS        10
+#define NUM_PLAYERS_STOPPED_ON_PAUSE 11
 #define SND_REG_NUM_ENTRIES 64
 #define SND_REG_NUM_BUCKETS 16
 #define SND_REG_BUCKET_MASK 0xf
-/* Sublevel.h names, for the music that changes inside a level. */
 #define SND_SUBLEVEL_CASTLE_1F     2
 #define SND_SUBLEVEL_CASTLE_B1     4
 #define SND_SUBLEVEL_CASTLE_2F     5
@@ -61,11 +39,9 @@
 #define SND_SUBLEVEL_WATER_CITY    0x15
 #define SND_SUBLEVEL_PLAYROOM      0x32
 
-/* SoundEngine's sound heap, opaque here. */
 struct SndHeap;
 typedef void (*SndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 data2);
 
-/* Foreign callees. */
 extern "C" int NNS_SndArcPlayerStartSeqArc(void *a, u32 b, int c);
 extern "C" int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int b, int c, int d, int e, int f);
 extern "C" u32 NNS_SndHeapGetFreeSize(struct SndHeap *heap);
@@ -87,14 +63,12 @@ extern "C" void NNS_SndArcInit(NNSSndArc *arc, const char *path, struct SndHeap 
 extern "C" int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 extern "C" void CaptureThread_Start(int arg);
 extern "C" {
-
 extern void CaptureEffect_Start(void *a, int b, int mode);
 }
 
 extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
 extern "C" int NNS_SndArcPlayerStartSeq(void *g, unsigned int x);
 extern "C" {
-
 extern void MusicTrackFades_Reset(void);
 extern void MusicTrackFades_SetMode(NNSSndHandle *handle, int v);
 extern void MusicTrackFades_FadeToMode(void *p, int s);
@@ -107,7 +81,6 @@ extern void CaptureEffect_SetKind(int self);
 extern "C" void SoundEngine_EndSleep(void);
 extern "C" void BeginSleep(void);
 
-/* In-TU functions, declared once so callers ahead of their definitions link. */
 extern void MoveVolumeUnlessMuted(NNSSndHandle *handle, int vol, int mode);
 extern int LoadSoundGroup(void *a, struct SndHeap *heap);
 extern void Sound_InitArchive(void);
@@ -129,53 +102,31 @@ extern int SndRegTable_Unlink(char *table, char *n);
 extern int Player_PlaySoundEffect(NNSSndHandle *handle, int seqArcNo, int index);
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 
-/* Module state. Volumes are 0..0x7f; the current ones are 20.12 fixed point
-   and ramp toward their targets by one shared step (UpdateMusicVolume,
-   Sound_Update). The "sub" channel is the second sequence Sound::PlaySub
-   starts on its own handle, ducking the music while it plays. */
-
-/* While no volumes are saved, -1. Sound::PauseMusic and DuckMusicVolume save
-   both targets here and duck them to 0x40; Sound::UnpauseMusic and
-   RestoreMusicVolume put them back. */
 static signed char sSavedMusicVolume = -1;
 static signed char sSavedSubVolume = -1;
 
-/* The bank Sound::LoadGroupAndSetBank last set; Player_PlaySoundEffect
-   starts a type-3 sequence with it. */
 static signed char sCurrentBank = -1;
 
 static signed char sMusicVolumeTarget = 0x7f;
 
-/* The sequence Sound::PlaySub started on sSubHandle, -1 when none. The player
-   and daSoundObj_c read it. */
 int gSubSoundID = -1;
 
-/* While not -1, ComputeMusicTrackMode uses it as sublevel 8's track mode;
-   daMugenBGM_c sets it. */
 int gMusicTrackModeOverride = -1;
 
-/* The track mode ComputeMusicTrackMode last picked for the music handle (the mode
-   MusicTrackFades_SetMode and MusicTrackFades_FadeToMode take). */
 static int sMusicTrackMode = -1;
 
-/* The music each layer's LoadAndSetMusic asked for, -1 when none. */
 static int sLayer1Music = -1;
 static int sLayer2Music = -1;
 static int sLayer3Music = -1;
 
 static signed char sSubVolumeTarget;
 
-/* Raised and dropped again by the lid-close handler UpdateLidState. While it
-   is set, MoveVolumeUnlessMuted moves every volume to 0 at once. */
 unsigned char gSoundMuted;
 
-/* The voice group Sound_LoadVoiceGroup loaded, 0 when none. */
 static unsigned char sPlayerVoiceGroup;
 
-/* The group Sound::LoadGroupAndSetBank loaded. */
 static unsigned char sLoadedGroup;
 
-/* Set once Sound_InitArchive has brought sound up. */
 unsigned char gSoundInitialized;
 
 static int sHeapStateBeforeVoices;
@@ -184,23 +135,19 @@ static int sTeresaHouseAmbience;
 int gMusicVolume;
 static int sVolumeRampStep;
 
-/* The sound heap Sound_InitArchive carves out of a 0x100000-byte block. */
 static struct SndHeap *sSndHeap;
 
 int gSubVolume;
 
-/* Sequence handles. */
 static NNSSndHandle sMusicHandle;
 static NNSSndHandle sSoundEffectHandle;
 
 static int sHeapStateAfterBaseGroup;
 
-/* The music now playing on sMusicHandle; daSetSE_c reads it. */
 int gCurrentMusicID;
 
 static NNSSndHandle sSubHandle;
 
-/* The sound archive Sound_InitArchive opens. */
 static char sSndArc[0x88];
 
 extern int gCaptureEffectBuffer;
@@ -208,12 +155,10 @@ extern unsigned char gLocalPlayerId;
 extern signed char gCurrentSublevel;
 extern daPly_c *gPlayers[];
 extern signed char gCurrentAreaId;
-/* Sound bank offsets, one byte per bank. */
 extern const unsigned char sVoiceBankOffsets[8] = {
     0, 64, 128, 192, 192, 0, 0, 0,
 };
-/* The eleven sound-player numbers StopPlayersForPause stops; the twelfth byte is
-   padding. */
+
 extern const u8 sPlayersStoppedOnPause[12] = {
     2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 15, 0,
 };
@@ -223,23 +168,18 @@ typedef struct {
     int maxSeq;
 } SoundPlayerDefault;
 
-/* What RestoreSoundPlayerLimits restores and DisableSoundPlayersForCredits zeroes:
-   each sound player's playable sequence count. */
 static SoundPlayerDefault sPlayerSeqLimits[NUM_PLAYER_SEQ_LIMITS] = {
     {9, 6}, {10, 3}, {15, 1}, {17, 5}, {18, 1}, {19, 1}, {28, 1}, {13, 3}, {2, 2}, {3, 1},
 };
 
-/* The sound-object registry: a counter/cursor header, a fixed 0x40-entry pool
- * of 0x14-byte nodes at +0x8, and 16 hash-bucket heads at +0x508 chaining the
- * live entries by id&0xf. */
 typedef struct SndRegEntry {
-    int id;                        /* unique id; 0 marks a free slot */
-    short fadeFrames;              /* 0x04 - fade-out passed to NNS_SndPlayerStopSeq */
-    unsigned char inUse;           /* in-use flag checked by the sweeps */
+    int id;
+    short fadeFrames;
+    unsigned char inUse;
     unsigned char pad7[1];
-    NNSSndHandle handle;      /* 0x08 */
-    struct SndRegEntry *prev; /* 0x0c - bucket chain, toward the head */
-    struct SndRegEntry *next; /* 0x10 - bucket chain, away from the head */
+    NNSSndHandle handle;
+    struct SndRegEntry *prev;
+    struct SndRegEntry *next;
 
     void StartSound(int a1, int a2, int a3, short a5);
     void StartSoundAt(int a1, int a2, int a3, const Vector3 *s0, short s1);
@@ -250,11 +190,11 @@ typedef struct SndRegEntry {
 void SndRegTable_Clear(void *vc);
 
 typedef struct SndRegTable {
-    int counter;                 /* 0x00 - handed out as the unique id */
-    unsigned char cursor;        /* 0x04 - round-robin cursor into entries */
+    int counter;
+    unsigned char cursor;
     unsigned char pad5[3];
-    SndRegEntry entries[SND_REG_NUM_ENTRIES]; /* 0x08 */
-    SndRegEntry *buckets[SND_REG_NUM_BUCKETS];    /* 0x508 - chain heads by id&0xf */
+    SndRegEntry entries[SND_REG_NUM_ENTRIES];
+    SndRegEntry *buckets[SND_REG_NUM_BUCKETS];
 
     int AddSoundAt(int a1, int a2, const Vector3 *a3, short s1);
     int AddSound(int a1, int a2, short a3);
@@ -284,7 +224,6 @@ int LoadSoundGroup(void *a, struct SndHeap *heap) {
 }
 
 void InitSound(void) {
-    /* arity split (banked): caller passes 0, def is (void) */
     ((void (*)(int))Sound_InitArchive)(0);
 }
 
@@ -307,8 +246,8 @@ void Sound_InitArchive(void) {
     NNS_SndHandleInit(&sSoundEffectHandle);
     gSoundRegistry.InitHandles();
     Sound2_Init(&sSndArc);
-    CaptureThread_Start(2); // CaptureThread_Start argument 2: the thread's priority
-    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, CAPTURE_EFFECT_NONE); // 0x1000: the size of gCaptureEffectBuffer, bytes
+    CaptureThread_Start(2);
+    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, CAPTURE_EFFECT_NONE);
     gSoundInitialized = 1;
 }
 
@@ -334,7 +273,6 @@ extern "C" void Sound_Update(void) {
 }
 
 namespace Sound {
-
 void LoadAndSetMusic_Layer1(int j)
 {
     sMusicTrackMode = -1;
@@ -352,7 +290,6 @@ void LoadAndSetMusic_Layer1(int j)
     sLayer1Music = j;
     ResetMusicVolumes();
 }
-
 }
 
 int ComputeMusicTrackMode(void) {
@@ -398,7 +335,6 @@ int ComputeMusicTrackMode(void) {
 }
 
 namespace Sound {
-
 void StopLoadedMusic_Layer1(unsigned int arg)
 {
     gCurrentMusicID = ~0u;
@@ -439,7 +375,6 @@ void UnpauseMusic(void)
     NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_MAIN, 0);
     NNS_SndPlayerPauseByPlayerNo(NCS_PLAYER_BGM_SUB, 0);
 }
-
 }
 
 extern "C" void DuckMusicVolume(void) {
@@ -489,7 +424,6 @@ namespace Sound {
 bool PlaySub(unsigned int a, unsigned int b, unsigned int c, int d, int e) {
     int x;
     if (c == 0) {
-        /* e is a word-sized flag: retail tests it with a full-word ldr, never ldrb. */
         if (!e) {
             x = gSubSoundID;
             if ((x >= 0 && x != a) ||
@@ -519,7 +453,6 @@ bool PlaySub(unsigned int a, unsigned int b, unsigned int c, int d, int e) {
 }
 
 namespace Sound {
-
 void LoadAndSetMusic_Layer3(unsigned int musicId)
 {
     sLayer3Music = musicId;
@@ -562,12 +495,6 @@ void SetMusic(unsigned int j1, unsigned int j2)
     Sound_StartSeq(&sMusicHandle, j2);
 }
 
-/* ONE parameter, although this symbol used to be spelled with two (`...Ejj`).
-   The second was never read here, and every ROM call site passes a single
-   argument -- `LDRB r0, [...]; BL`, r1 untouched. The extra `j` kept the symbol
-   unspellable from C++: a truthful declaration mangled to ...Ej and matched
-   nothing, so callers had to hand-spell the two-parameter name and pass one
-   argument. The symbol is now ...Ej and include/Sound.h declares it. */
 void EndMusic(unsigned int playerNo) {
     if (gCurrentMusicID < 0)
         return;
@@ -612,7 +539,6 @@ void StopLoadedMusic_Layer2(void)
     }
     Sound_StartSeq(&sMusicHandle, a);
 }
-
 }
 
 void SetTrackParams(NNSSndHandle *handle, int flags, int c, int d, int e) {
@@ -625,7 +551,6 @@ void SetTrackParams(NNSSndHandle *handle, int flags, int c, int d, int e) {
 }
 
 namespace Sound {
-
 unsigned int Play2D(unsigned int j1, unsigned int j2) {
     return Player_PlaySoundEffect(&sSoundEffectHandle, j1, j2);
 }
@@ -650,7 +575,6 @@ extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a) {
 }
 
 namespace Sound {
-
 unsigned int PlayBank3_2D(unsigned int a)
 {
     return Play2D(NCS_SEQARC_SCENE, a);
@@ -660,7 +584,6 @@ unsigned int PlayBank2_2D(unsigned int a)
 {
     return Play2D(NCS_SEQARC_SYSTEM, a);
 }
-
 }
 
 extern "C" void PlayBank2AtScreenX(int a, int b) {
@@ -687,7 +610,6 @@ extern "C" void PlayBank3SoundAt(unsigned int id, const Vector3 *v) {
 }
 
 namespace Sound {
-
 void PlayBank3(u32 id, const Vector3 &pos)
 {
     Play(NCS_SEQARC_SCENE, id, pos);
@@ -701,7 +623,7 @@ void PlayBank0(u32 id, const Vector3 &pos)
 void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
 {
     char *s = (char *)NNS_SndArcGetSeqArcParam(j1, j2);
-    int t = (unsigned char)s[5]; // byte 5 of the sequence archive parameter: the player number
+    int t = (unsigned char)s[5];
     if (t == NCS_PLAYER_SE_SCENE_TRG || t == NCS_PLAYER_SE_PLAYER_TRG) {
         SoundSlot *slot = Sound_PickVoiceSlot(&v, j1, j2);
         if (slot == 0)
@@ -715,7 +637,6 @@ void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
     Player_PlaySoundEffect(&sSoundEffectHandle, j1, j2);
     Sound_SetVolumePanFromPos(&sSoundEffectHandle, &v);
 }
-
 }
 
 extern "C" void Sound_PlayAtWithPitch(int a, int b, const Vector3 *c, int d) {
@@ -764,7 +685,6 @@ void Sound_ApplyPosition(NNSSndHandle *handle, int type, int code, const Vector3
 }
 
 namespace Sound {
-
 int PlayLong(u32 handle, u32 a, u32 b, const Vector3 &pos, s16 e)
 {
     if (Sound_IsInRange(&pos, a, b) == 0)
@@ -779,7 +699,6 @@ int PlayLong(u32 handle, u32 a, u32 b, const Vector3 &pos, s16 e)
 
     return gSoundRegistry.AddSoundAt(a, b, &pos, e);
 }
-
 }
 
 extern "C" int PlayBank2IfNotActive(int handle, int sound, short arg) {
@@ -825,13 +744,11 @@ unsigned int PlayCharVoice2D(unsigned int a, unsigned int b) {
 }
 
 namespace Sound {
-
 unsigned int PlayCharVoice(unsigned int a, unsigned int b, const Vector3 &v)
 {
     return ((unsigned int (*)(unsigned int, unsigned int, const Vector3 &))Play)(
         1, b + sVoiceBankOffsets[a], v);
 }
-
 }
 
 int PlayCharVoiceLong(unsigned int p0, unsigned int p1, unsigned int p2, const Vector3 *p3, short p4) {
@@ -840,7 +757,6 @@ int PlayCharVoiceLong(unsigned int p0, unsigned int p1, unsigned int p2, const V
 }
 
 namespace Sound {
-
 void LoadGroupAndSetBank(int a, int b)
 {
     if (Link_IsNotHost() != 0) {
@@ -865,14 +781,13 @@ void LoadGroupAndSetBank(int a, int b)
 
 void LoadInitialGroup(int group)
 {
-    LoadGroupAndSetBank(group, 0x20); // bank 0x20
+    LoadGroupAndSetBank(group, 0x20);
 }
 
 void UnsetPlayerVoiceGroup(void)
 {
     sPlayerVoiceGroup = 0;
 }
-
 }
 
 void Sound_LoadVoiceGroup(void *self) {
@@ -885,7 +800,6 @@ void Sound_LoadVoiceGroup(void *self) {
 }
 
 namespace Sound {
-
 void ResetPlayerVoiceGroup(void)
 {
     if (Link_IsNotHost() == 0) {
@@ -893,7 +807,6 @@ void ResetPlayerVoiceGroup(void)
     }
     sPlayerVoiceGroup = 0;
 }
-
 }
 
 int Sound_LoadGroupAboveVoices(void *c) {
@@ -1200,7 +1113,4 @@ int SndRegTable_Unlink(char *table, char *n) {
     return ((SndRegEntry *)n)->StopSound();
 }
 
-/* re-hosted arm9 data */
-/* The sound driver's mixer state, SaveBlock and the save-file tables up to
-   Timer's state; interior labels keep their symbols.txt addresses. */
 u8 gSoundAndSaveBss[0x1348];

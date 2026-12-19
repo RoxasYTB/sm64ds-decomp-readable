@@ -1,6 +1,3 @@
-//cpp
-/* Music track-volume ramps and the sound-capture effect helpers. mwccarm
- * emits the bodies in reverse, so the capture startup function comes first. */
 #include "types.h"
 #include "nnsys/snd/player.h"
 #include "nitro/os/cache.h"
@@ -10,19 +7,17 @@
 #include "CaptureEffect.h"
 #include "sound_data.h"
 
-#define SURROUND_CARRY 2  /* samples carried between calls (carry[]) */
-#define ECHO_DELAY_LINE 24 /* EchoChan echo[24] in CaptureEffect.h */
+#define SURROUND_CARRY 2
+#define ECHO_DELAY_LINE 24
 
-
-#define CAPTURE_SAMPLE_MIN (-0x8000) /* the lowest 16-bit PCM sample */
-#define CAPTURE_SAMPLE_MAX 0x7fff    /* the highest */
+#define CAPTURE_SAMPLE_MIN (-0x8000)
+#define CAPTURE_SAMPLE_MAX 0x7fff
 
 #define CAPTURE_SURROUND_DECAY 0x3000
 #define CAPTURE_SAMPLE_RATE    32000
 
-/* Dynamic music: two track groups per sequence ramp to and from silence. */
 #define NUM_MUSIC_TRACK_FADES  2
-#define MUSIC_TRACK_VOLUME_MAX 0x7f000 /* 0x7f, Q12 */
+#define MUSIC_TRACK_VOLUME_MAX 0x7f000
 #define WATER_TRACKS_BASE   0x0003
 #define WATER_TRACKS_EXTRA  0x3ffc
 #define OBAKE_TRACKS        0x0070
@@ -300,7 +295,6 @@ extern "C" void MusicTrackFades_FadeToMode(NNSSndHandle *a, int mode) {
     }
 }
 
-/* The per-track volume deltas, one constant per ramp above. */
 const int sTrackFadeStepMode4 = 0x1451;
 const int sTrackFadeStepModes5And6 = 0x1451;
 const int sTrackFadeStepMode2 = 0x0a28;
@@ -397,7 +391,7 @@ extern "C" void MusicTrackFades_SetMode(NNSSndHandle *a, int mode) {
 }
 
 void MusicTrackFades_Update(NNSSndHandle *c) {
-    s32 t[4]; // t[0] 0, t[1] MUSIC_TRACK_VOLUME_MAX, t[2] and t[3] 0
+    s32 t[4];
     s32 i;
     s32 a;
     s32 e;

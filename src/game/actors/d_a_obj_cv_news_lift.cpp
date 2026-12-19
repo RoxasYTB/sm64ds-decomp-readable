@@ -1,42 +1,3 @@
-//cpp
-/* ov021/daObjCvNewsLift_c -- the four-platform lift (CV_NEWS_LIFT).
- *
- * A dBgActor_c. The main mesh carries four hanging platforms, each with
- * its own model and moving-mesh collider. Stepping on a platform lowers
- * it and drives the lift that way; standing on the main mesh tilts the
- * lift toward the player. A wall ahead bumps it, wobbles, then reverses
- * onto the opposite platform (0/1 and 2/3). Left alone it blinks and
- * snaps home.
- *
- * mwccarm emits .text in reverse source order, so the factory is written
- * first and the destructor last.
- *
- * Notes (each measured with mwccarm 2004/b56):
- * - InitResources: mMeshCollider.stoodOnCallback = &MainMeshCallback, and a cast
- *   store of UpdatePosWithTransform into beforeClsnCallback, are each
- *   0x254 against 0x258.
- * - InitResources: probePos.y = mPos.y - 0x14000 is 0x254 against 0x258.
- * - InitResources: dExtSimpleModel_c::LoadFile's return in place of filePtr differs
- *   by 20 words.
- * - OnMainMeshRide: copying mTargetRotation in a loop is 0x100 against
- *   0x104.
- * - Behavior: the reset assigns both quaternions from gIdentityQuaternion by
- *   value, and each struct copy reloads its four words. A const
- *   Quaternion source lets the second copy reuse the first one's loads:
- *   0x594 against 0x5a4. Dropping (u16)(s16) on mWobblePhase is 0x59c, and so
- *   is writing rayStart[1] and rayStart[2] by name. Dropping the zero
- *   fills of rayFrom and rayTo is 0x54c.
- * - UpdateClsnTransforms: mPlatformMats[i] = differs by 8 words;
- *   *platformMat = is 0x194 against 0x198; folding i = 0 into the
- *   for-init differs by 4 words. The this-cursor store stays.
- * - UpdateModelTransforms: an empty blink test is 0x18c against 0x1a8.
- *   The trailing return stays.
- * - MainMeshCallback and Platform0Callback: testing actorID == 0xbf
- *   inline is 0x34 against 0x40. The int temporary stays on all five
- *   callbacks.
- * - gIdentityQuaternion stays an address name.
- */
-
 #include "daObjCvNewsLift_c.h"
 #include "SharedFilePtr.h"
 #include "SpawnInfo.h"
@@ -51,12 +12,10 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define OBJ_CV_NEWS_LIFT_NUM_PLATFORM_MODELS 4
 #define OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS 4
 #define OBJ_CV_NEWS_LIFT_NUM_PLATFORM_YAWS 4
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_RESET_TIMER_FRAMES 300
 #define OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_TILT_HOLD_TIMER_FRAMES 10
 #define OBJ_CV_NEWS_LIFT_ON_PLATFORM0_RIDE_RESET_TIMER_FRAMES 300
@@ -69,26 +28,22 @@
 #define OBJ_CV_NEWS_LIFT_RENDER_RESET_TIMER_FRAMES_LIMIT 45
 #define OBJ_CV_NEWS_LIFT_UPDATE_MODEL_TRANSFORMS_RESET_TIMER_FRAMES_LIMIT 45
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CV_NEWS_LIFT_CLSN_SCALE 0x199
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_CV_NEWS_LIFT_POS_SHIFT 3
-#define OBJ_CV_NEWS_LIFT_TILT_SCALE 48 /* the player's height in the lift's frame is multiplied by this before the target tilt is built */
-#define OBJ_CV_NEWS_LIFT_PLATFORM_2 2 /* mLoweredPlatform values of the two platforms that tip about z: 2 one way, 3 the other */
+#define OBJ_CV_NEWS_LIFT_TILT_SCALE 48
+#define OBJ_CV_NEWS_LIFT_PLATFORM_2 2
 #define OBJ_CV_NEWS_LIFT_PLATFORM_3 3
-#define OBJ_CV_NEWS_LIFT_WOBBLE_PHASE_STEP 0x1f00 /* mWobblePhase advance per frame, angle units (about 44 degrees) */
-#define OBJ_CV_NEWS_LIFT_WOBBLE_AMP 0x1a /* wobble amplitude per remaining frame of mWobbleTimer */
-#define OBJ_CV_NEWS_LIFT_NUM_RAYS 3 /* probe lines cast ahead of the lift */
-#define OBJ_CV_NEWS_LIFT_BUMP_SOUND NCS_SE_SCT_OPELIFT_STOP /* played when a probe line hits the wall */
-#define OBJ_CV_NEWS_LIFT_TILT_SLERP 0x199 /* Quaternion_SLerp factor of the tilt toward its target (fx32, about 0.1) */
+#define OBJ_CV_NEWS_LIFT_WOBBLE_PHASE_STEP 0x1f00
+#define OBJ_CV_NEWS_LIFT_WOBBLE_AMP 0x1a
+#define OBJ_CV_NEWS_LIFT_NUM_RAYS 3
+#define OBJ_CV_NEWS_LIFT_BUMP_SOUND NCS_SE_SCT_OPELIFT_STOP
+#define OBJ_CV_NEWS_LIFT_TILT_SLERP 0x199
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjCvNewsLift_c_ActorId {
     ACTOR_PLAYER = 191,
 };
 
-/* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjCvNewsLift_c_AssetId {
     ASSET_CV_LIFT_BTN_BMD = 0x05d5,
     ASSET_CV_LIFT_BTN_KCL = 0x05d6,
@@ -96,14 +51,11 @@ enum daObjCvNewsLift_c_AssetId {
     ASSET_CV_NEWS_LIFT_KCL = 0x05d8
 };
 
-/* This TU's file handles and platform offsets, in the order the retail
-   initializer builds them. */
 ModelFile gCvNewsLiftModelFile(ASSET_CV_NEWS_LIFT_BMD);
 ClsnFile gCvNewsLiftCollisionFile(ASSET_CV_NEWS_LIFT_KCL);
 ModelFile gCvLiftButtonModelFile(ASSET_CV_LIFT_BTN_BMD);
 ClsnFile gCvLiftButtonCollisionFile(ASSET_CV_LIFT_BTN_KCL);
 
-/* Where each platform hangs from the main mesh: +Z, -Z, +X and -X. */
 Vector3 gNewsLiftPlatformOffsets[4] = {
     Vector3(0, 0x32000, 0xc8000),
     Vector3(0, 0x32000, -0xc8000),
@@ -111,34 +63,22 @@ Vector3 gNewsLiftPlatformOffsets[4] = {
     Vector3(-0xc8000, 0x32000, 0),
 };
 
-/* The two one-entry blocks the lift body and its button platform hand to
-   SetFile. CLPS.h keeps CLPS_Block opaque: an eight-byte header whose
-   halfword at +4 is the entry stride, then one eight-byte CLPS. */
-
 extern struct CLPS_Block sObjCvNewsLiftClps0;
 extern struct CLPS_Block sObjCvNewsLiftClps1;
 
-/* The identity quaternion. */
 extern Quaternion gIdentityQuaternion;
-/* Yaw for the +Z, -Z, +X and -X platforms, in the transform loops' order. */
 u16 sNewsLiftPlatformYaws[4] = {0, 0x8000, 0x4000, 0xc000};
 
-/* CV_NEWS_LIFT factory. classInit is the EAD shape; the cartridge's RTTI
- * names the class, not this function. */
 daObjCvNewsLift_c *daObjCvNewsLift_c_classInit() {
     return new daObjCvNewsLift_c();
 }
 
-/* One callback per collider. Only the player (actor 0xbf) is handled.
- * The comparison stays in an int; see the notes above. */
 void daObjCvNewsLift_c::MainMeshCallback(dBgW *clsn, dActor_c *owner, dActor_c *other) {
     int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c *>(owner)->OnMainMeshRide(other);
 }
 
-/* The player is on the main mesh: hold the lift and, unless it is bumped,
- * tilt the target pose toward the player's position in the lift's frame. */
 void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
     mPlayerOnMesh = 1;
     mResetTimer = OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_RESET_TIMER_FRAMES;
@@ -254,13 +194,6 @@ s32 daObjCvNewsLift_c::InitResources() {
     return 1;
 }
 
-/* While the player stands on a platform the lift drives along that
- * platform's facing and casts three lines ahead; a hit within 0x1f000 bumps
- * it. A bump wobbles the lift from the sine table, then reverses the
- * direction (0 and 1, 2 and 3 are opposite platforms). The shared tail slerps
- * the tilt toward its target, snaps home when mResetTimer runs out and
- * rebuilds both sets of matrices. The wobble cast, the volatile rest-pose
- * reads and the ray-element pointer writes are load-bearing; see the notes. */
 s32 daObjCvNewsLift_c::Behavior() {
     Vector3 rayStart[3];
     Vector3 rayFrom[3];
@@ -430,7 +363,6 @@ s32 daObjCvNewsLift_c::Behavior() {
     return 1;
 }
 
-/* Blinks on odd frames while the reset countdown is under 45. */
 s32 daObjCvNewsLift_c::Render() {
     if (mResetTimer < OBJ_CV_NEWS_LIFT_RENDER_RESET_TIMER_FRAMES_LIMIT && (mResetTimer & 1))
         return 1;
@@ -451,8 +383,6 @@ s32 daObjCvNewsLift_c::CleanupResources() {
     return 1;
 }
 
-/* The render-side twin of UpdateClsnTransforms: the same pose, built at model
- * scale (positions shifted down by 3), written into the models' matrices. */
 void daObjCvNewsLift_c::UpdateModelTransforms() {
     Matrix4x3 tilt;
     int i;
@@ -484,14 +414,10 @@ void daObjCvNewsLift_c::UpdateModelTransforms() {
         offset++;
     }
 
-    /* Same test as Render, and then nothing. An empty if drops it. */
     if (mResetTimer < OBJ_CV_NEWS_LIFT_UPDATE_MODEL_TRANSFORMS_RESET_TIMER_FRAMES_LIMIT && (mResetTimer & 1))
         return;
 }
 
-/* Rebuild the collision matrices: the main mesh from position, tilt and
- * facing, then each platform hung at its offset (lowered by 0x1e000 while
- * the player stands on it and the lift is not bumped). */
 void daObjCvNewsLift_c::UpdateClsnTransforms() {
     Matrix4x3 tilt;
     int i;
@@ -522,7 +448,6 @@ void daObjCvNewsLift_c::UpdateClsnTransforms() {
         gScratchMtx = mClsnMat;
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, hang.x, hang.y, hang.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, sNewsLiftPlatformYaws[i]);
-        /* this stepped one matrix at a time. An index or *platformMat misses. */
         cursor->mPlatformMats[0] = gScratchMtx;
         platformCollider->Transform(*platformMat, mAngle.y);
         offset++;
@@ -532,6 +457,5 @@ void daObjCvNewsLift_c::UpdateClsnTransforms() {
     }
 }
 
-/* Typed registry descriptor; priorities, flags and clip ranges match retail. */
 extern "C" SpawnInfo<daObjCvNewsLift_c> g_profile_CV_NEWS_LIFT = {
     daObjCvNewsLift_c_classInit, 0x44, 0x8b, 6, 0, 0x2a8000, 0x1900000, 0x1900000};

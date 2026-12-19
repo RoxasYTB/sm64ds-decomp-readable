@@ -5,30 +5,19 @@
 struct Vector3;
 struct Vector3_16;
 
-/* One entry of the level's path table: a 6-byte header naming the run of nodes
-   that makes up a single path. The node positions live in a second flat table
-   of 6-byte (three s16) records, indexed from firstNode. */
 struct PathDef {
-    u16 firstNode;          /* 0x000 */
-    u8  numNodes;           /* 0x002 */
-    u8  pad_003;            /* 0x003 */
-    u8  param;            /* 0x004 - per-path parameter, see GetUnk004 */
-    u8  flags;              /* 0x005 - 0x80 marks a closed path */
+    u16 firstNode;
+    u8  numNodes;
+    u8  pad_003;
+    u8  param;
+    u8  flags;
 };
 
-/* A handle on one path. FromID builds it by indexing the definition table;
-   everything else reads through def. */
 struct PathPtr {
-    struct PathDef *def;    /* 0x000 */
-    s32 unusedWord;            /* 0x004 - the constructor zeroes it; nothing reads it */
+    struct PathDef *def;
+    s32 unusedWord;
 #ifdef __cplusplus
-    /* methods */
-    /* DECLARED, NEVER DEFINED HERE, and that is the point: an implicit or
-       inline-defined constructor would be synthesised into every constructing
-       TU, and src/engine/path/PathPtr.cpp needs the compiler to emit the
-       constructor as its own function instead. See notes/ctor-migration.md
-       section 2. The ROM body is two zero stores, 0x10 bytes --
-       exactly this declaration plus the init list below it. */
+
     PathPtr();
     void FromID(unsigned int id);
     unsigned int Loops() const;

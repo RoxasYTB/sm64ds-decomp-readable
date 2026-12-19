@@ -12,9 +12,6 @@ extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void FileSelect_CountStars(void);
 extern void InputLock_Clear(int i);
 
-/* Enter handler of the file select: starts its music, frees the title's
- * figure scene, loads screen set 3 with its layers, lights and fade-in,
- * counts the stars and zeroes the scroll of BG layers 6 and 7. */
 void FileSelect_Enter(void) {
     Ov007BgLayer **layers;
     Ov007BgLayer *layer;

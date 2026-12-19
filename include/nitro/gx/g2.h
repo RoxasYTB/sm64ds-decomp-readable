@@ -4,14 +4,6 @@
 #include "types.h"
 #include "nitro/hw/registers.h"
 
-/* gx_g2.c, under the SDK's names with C linkage (ntrtwl/NitroSDK
- * libraries/gx/src/g2.c). Parameters unnamed: a named parameter here
- * renumbers every includer's @NNN.
- *
- * The SDK passes each register block as a u32 address; this tree passes
- * the `volatile unsigned short *` its callers already hold. MtxFx22 is
- * Matrix2x2. G2x_SetBlendBrightnessExt_ is not in this ROM. */
-
 struct Matrix2x2;
 
 #ifdef __cplusplus
@@ -25,11 +17,6 @@ void G2x_ChangeBlendBrightness_(volatile unsigned short *, int);
 }
 #endif
 
-/* The SDK's public wrappers: each passes one engine's register block to the
- * x_ worker above (G2_ for engine A, G2S_ for engine B). The SDK writes them
- * as static inlines; they are macros here because an inline body in a shared
- * header renumbers every includer's @NNN symbols. The expansion is the same
- * call either way. */
 #define G2_SetBG2Affine(mtx, centerX, centerY, x1, y1)     G2x_SetBGyAffine_(&REG_BG2PA, (mtx), (centerX), (centerY), (x1), (y1))
 #define G2_SetBG3Affine(mtx, centerX, centerY, x1, y1)     G2x_SetBGyAffine_(&REG_BG3PA, (mtx), (centerX), (centerY), (x1), (y1))
 #define G2S_SetBG2Affine(mtx, centerX, centerY, x1, y1)     G2x_SetBGyAffine_(&REG_DB_BG2PA, (mtx), (centerX), (centerY), (x1), (y1))
@@ -42,12 +29,9 @@ void G2x_ChangeBlendBrightness_(volatile unsigned short *, int);
 #define G2_ChangeBlendBrightness(brightness)     G2x_ChangeBlendBrightness_(&REG_BLDCNT, (brightness))
 #define G2S_ChangeBlendBrightness(brightness)     G2x_ChangeBlendBrightness_(&REG_DB_BLDCNT, (brightness))
 
-/* Blending off: BLDCNT's effect field back to none. */
 #define G2_BlendNone() (REG_BLDCNT = 0)
 #define G2S_BlendNone() (REG_DB_BLDCNT = 0)
 
-/* A background's scroll offset: horizontal in BGxOFS bits 0-8, vertical in
-   bits 16-24, written as one word. */
 #define G2_SetBG0Offset(hOffset, vOffset) (REG_BG0OFS = (u32)(((hOffset) & 0x1ff) | (((vOffset) << 16) & 0x1ff0000)))
 #define G2_SetBG1Offset(hOffset, vOffset) (REG_BG1OFS = (u32)(((hOffset) & 0x1ff) | (((vOffset) << 16) & 0x1ff0000)))
 #define G2_SetBG2Offset(hOffset, vOffset) (REG_BG2OFS = (u32)(((hOffset) & 0x1ff) | (((vOffset) << 16) & 0x1ff0000)))
@@ -57,18 +41,12 @@ void G2x_ChangeBlendBrightness_(volatile unsigned short *, int);
 #define G2S_SetBG2Offset(hOffset, vOffset) (REG_DB_BG2OFS = (u32)(((hOffset) & 0x1ff) | (((vOffset) << 16) & 0x1ff0000)))
 #define G2S_SetBG3Offset(hOffset, vOffset) (REG_DB_BG3OFS = (u32)(((hOffset) & 0x1ff) | (((vOffset) << 16) & 0x1ff0000)))
 
-/* The window planes and positions (WININ, WINOUT, WINnH/WINnV). The SDK's
- * GXWndPlane masks select BG0-BG3 and OBJ; `effect` enables the colour
- * special effect inside that region. The plane setters keep the SDK
- * inline's shape -- read into a temporary, OR the effect bit in, store --
- * and the position setters pack x1/y1 into the high byte, x2/y2 the low. */
 #define GX_WND_PLANEMASK_NONE 0x00
 #define GX_WND_PLANEMASK_BG0  0x01
 #define GX_WND_PLANEMASK_BG1  0x02
 #define GX_WND_PLANEMASK_BG2  0x04
 #define GX_WND_PLANEMASK_BG3  0x08
 #define GX_WND_PLANEMASK_OBJ  0x10
-/* The backdrop, as G2_SetBlendBrightness takes it (BLDCNT bit 5; bits 0-4 are the planes above). */
 #define GX_BLEND_PLANEMASK_BD 0x20
 
 #define G2x_SetWndPlane_(reg, mask, shift, wnd, effect) \

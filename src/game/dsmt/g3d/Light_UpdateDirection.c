@@ -2,7 +2,6 @@
 #include "Ov007Fixed.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Rederives the light's direction from its two points. */
 void Light_UpdateDirection(Ov007Light *light) {
     VecFx32 v;
     VEC_Subtract(&light->target, &light->source, &v);

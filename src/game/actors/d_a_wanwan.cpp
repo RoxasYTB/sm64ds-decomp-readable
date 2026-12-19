@@ -1,17 +1,3 @@
-//cpp
-/**
- * daWanwan_c -- Bob-omb Battlefield Chain Chomp. Seven links, the stump it
- * spawns (STUMP 0x1b, daObjPile_c) and the fence it finds
- * (CHAIN_CHOMP_FENCE 0x29, daObjWanwanShutter_c).
- */
-/* leftovers: the rows of sWanwanStates reach the twelve state members
- * through 8-byte PMF descriptors that stay ROM-supplied data; the table copies
- * them by value. g_profile_WANWAN is not this file's data. The factory
- * constructs the real class, including its two Vector3[7] arrays. The four
- * resource handles keep address names;
- * their definitions drive this file's static initializer.
- */
-
 #include "common.h"
 #include "daWanwan_c.h"
 #include "daBmb_c.h"
@@ -31,7 +17,6 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* daWanwan_c::mReleaseStep in the fence-break cutscene (state 3). */
 #define ESCAPE_STEP_FACE_PLAYER 0
 #define ESCAPE_STEP_HOP_1 1
 #define ESCAPE_STEP_HOP_2 2
@@ -43,24 +28,23 @@
 #define ESCAPE_STEP_WAIT_EVENT_END 8
 #define ESCAPE_STEP_WAIT_DESPAWN 9
 
-/* daWanwan_c::mState, the index into sWanwanStates that SetState takes; the names are the table's own strings. */
-#define WANWAN_NUM_LINKS 7                /* chain links: mLinkPos / mLinkModels / mLinkShadows entries */
-#define WANWAN_VULN_FLAGS 0x26ff0         /* mdCcAcPos_c hit mask */
+#define WANWAN_NUM_LINKS 7
+#define WANWAN_VULN_FLAGS 0x26ff0
 #define WANWAN_SHADOW_ALPHA 15
-#define WANWAN_SHADOW_DEPTH_SCALE FX32_CONST(0.09375) /* shadow radius lost per unit of height above ground */
-#define WANWAN_LINK_SCALE 0xb68           /* fx32 scale of the chain links and of the link positions' spread */
-#define WANWAN_BROKEN_CHAIN_SCALE_BONUS 0x190 /* extra link scale while attacking with a broken chain */
-#define WANWAN_TURN_STEP 0x190            /* angle step toward mTargetAngY per frame */
-#define WANWAN_AIM_STEP 0x320             /* angle step toward the player per frame */
-#define WANWAN_STUMP_SPAWN_PARAM 0x11     /* param1 of the stump (daObjPile_c) it spawns */
-#define WANWAN_SHADOW_MIN_HEIGHT FX32_ONE /* the shadow's height above the ground never goes below one unit */
-#define WANWAN_HURT_DAMAGE 3              /* Hurt's second argument when the chomp hits a player */
-#define WANWAN_WAIT_FRAMES 120            /* frames it pauses when waiting or when it starts walking */
-#define WANWAN_ATTACK_HOLD_FRAMES 60      /* frames it stays lunging before it returns to walking */
-#define WANWAN_PITCH_DIVISOR 4            /* ApproachAngle divisor of its pitch back to level */
-#define WANWAN_CHAIN_STRETCH_RATE FX32_CONST(0.5) /* ApproachAsymptoticMinStep rate and step of the leash stretch */
-#define WANWAN_ESCAPE_STEP_FRAMES 60      /* frames it holds between steps of the fence-break cutscene */
-#define WANWAN_DAMAGE_FRAMES 60           /* frames of the giant-damage launch */
+#define WANWAN_SHADOW_DEPTH_SCALE FX32_CONST(0.09375)
+#define WANWAN_LINK_SCALE 0xb68
+#define WANWAN_BROKEN_CHAIN_SCALE_BONUS 0x190
+#define WANWAN_TURN_STEP 0x190
+#define WANWAN_AIM_STEP 0x320
+#define WANWAN_STUMP_SPAWN_PARAM 0x11
+#define WANWAN_SHADOW_MIN_HEIGHT FX32_ONE
+#define WANWAN_HURT_DAMAGE 3
+#define WANWAN_WAIT_FRAMES 120
+#define WANWAN_ATTACK_HOLD_FRAMES 60
+#define WANWAN_PITCH_DIVISOR 4
+#define WANWAN_CHAIN_STRETCH_RATE FX32_CONST(0.5)
+#define WANWAN_ESCAPE_STEP_FRAMES 60
+#define WANWAN_DAMAGE_FRAMES 60
 #define STATE_WAIT 0
 #define STATE_WALK 1
 #define STATE_ATTACK 2
@@ -68,7 +52,6 @@
 #define STATE_BOMB_DAMAGE 4
 #define STATE_GIANT_DAMAGE 5
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
 
@@ -78,32 +61,22 @@ enum {
     kFenceActorId = 0x29,
     kPlayerActorId = 0xbf,
     kBobOmbActorId = 0xce,
-    kRestLift = 0xc8000,   /* 200.0, spawn offset and rest height */
-    kChainSlack = 0x50000, /* idle leash */
-    kChainMax = 0x64000    /* fully extended lunge */
+    kRestLift = 0xc8000,
+    kChainSlack = 0x50000,
+    kChainMax = 0x64000
 };
 
-/* This int-returning predicate is what makes the ROM materialize 0/1
-   before testing it. */
 static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
-
-/* The four file handles, defined at the end of this file. filePtr is the
- * BMD or BCA the load just filled in.
- *   gWanwanModelFile  body BMD   sinit 0x9c02, dExtSimpleModel_c::LoadFile, mAnmModel
- *   gWanwanChainModelFile  link BMD   sinit 0x9c01, dExtSimpleModel_c::LoadFile, mLinkModels
- *   gWanwanWaitAnimationFile  idle BCA   sinit 0x9c04, dExtFrameCtrl_c::LoadFile
- *   gWanwanAttackAnimationFile  lunge BCA  sinit 0x9c03, dExtFrameCtrl_c::LoadFile
- */
 
 extern "C" {
 extern ModelFile gWanwanModelFile;
 extern ModelFile gWanwanChainModelFile;
 extern AnimFile gWanwanWaitAnimationFile;
 extern AnimFile gWanwanAttackAnimationFile;
-extern int sWanwanContactOffset[]; /* collision offset (0, -200, 0) */
-extern dCamera_c *gCamera;  /* CAMERA */
+extern int sWanwanContactOffset[];
+extern dCamera_c *gCamera;
 
 int AngleDiff(int a, int b);
 int ApproachAsymptoticMinStep(void *p, int a, int b, int c, int d);
@@ -148,9 +121,6 @@ int daWanwan_c::InitResources() {
     SetState(STATE_WALK);
 
     {
-        /* dst is the actor address advanced by one Vector3 per link, so
-           dst->mLinkPos[0] is link cnt's position. A pointer that already
-           points at the array is two instructions longer. */
         int cnt = 0;
         daWanwan_c *dst = this;
         do {
@@ -245,14 +215,7 @@ int daWanwan_c::CleanupResources() {
     return 1;
 }
 
-/* Place the head and each link, then drop a cylinder shadow under them. */
 void daWanwan_c::UpdateModelTransform() {
-    /* Each matrix's translation is position >> 3.
-       m and sm walk mLinkModels and mLinkShadows. e and o are the actor
-       address advanced by one Vector3 and one dExtSimpleModel_c per link, so
-       e->mLinkPos[0] is link i's position and o->mLinkModels[0] is the model
-       m points at. Storing the translation through m, or walking mLinkPos
-       with a Vector3 pointer, changes the emitted loop. */
     Matrix4x3 identity;
     int i;
     int t;
@@ -291,7 +254,6 @@ void daWanwan_c::UpdateModelTransform() {
     }
 }
 
-/* Forward chain: head at the actor, then links 1..6, carrying mLinkDelta. */
 void daWanwan_c::UpdateChainSegments() {
     int yoff;
     Vector3 dvec;
@@ -319,7 +281,6 @@ void daWanwan_c::UpdateChainSegments() {
     rotated.z = 0;
     head.z = -kRestLift;
 
-    /* setup order is load-bearing: seg before state so add/cmp schedule matches */
     seg = &mLinkPos[1];
     dst = &mLinkDelta[1];
     state = mState;
@@ -396,9 +357,6 @@ void daWanwan_c::UpdateChainSegments() {
     }
 }
 
-/* Backward chain, from the stump end (link 6) toward the head: each link is
- * pulled to mChainExtension from the one behind it, link 6 from a point
- * 0x1e000 above the stump. */
 void daWanwan_c::CapChainToPivot() {
     Vector3 dir;
     Vector3 head;
@@ -417,8 +375,6 @@ void daWanwan_c::CapChainToPivot() {
     int i;
     int z;
 
-    /* This setup runs twice. Without the first copy the body is 28 bytes
-       shorter. */
     z = mChainExtension;
     head.x = 0;
     head.y = 0;
@@ -470,12 +426,10 @@ void daWanwan_c::CapChainToPivot() {
         sum.y = mul.y;
         sum.z = mul.z;
         --i;
-        /* Advance a target address; convert only valid elements above. */
         cursor -= sizeof(*cur);
     } while (i >= 0);
 }
 
-/* Blend the actor position into the chain. Integer (7-i)/7 is 1 only for i == 0. */
 void daWanwan_c::PinChainToHead() {
     Vector3 *p;
     int i;
@@ -493,9 +447,6 @@ void daWanwan_c::PinChainToHead() {
     } while (i < WANWAN_NUM_LINKS);
 }
 
-/* Hit response. Egg (actor 9, hit 0x2000) pops the scale into state 0.
- * Explosion (0x4000) and a Bob-omb (0xce) go to state 4. A mega hit from
- * the player (0xbf, hit 0x10) starts the bite (state 5) and hurts when facing. */
 void daWanwan_c::HandleCylinderHit() {
     dActor_c *other;
     unsigned id;
@@ -551,8 +502,6 @@ void daWanwan_c::HandleCylinderHit() {
     }
 }
 
-/* Pull the chomp back inside chainExtension * 7 + 200 of the spawn point.
- * A fully extended lunge (state 2, extension 0x64000) also kills both speeds. */
 void daWanwan_c::RestrictToChain() {
     Vector3 v;
     Vector3 out;
@@ -578,14 +527,11 @@ void daWanwan_c::RestrictToChain() {
     }
 }
 
-/* Landing one-shot. Sound 0x39 at camera-space position, then the dust. */
 void daWanwan_c::PlayLandingEffects() {
     PlayBank3SoundAt(NCS_SE_SCT_WANWAN_WALK, &mCamSpacePos);
     HugeLandingDust(true);
 }
 
-/* Start the release cutscene when the stump's mStepsLeft is 0 and the player
- * accepts the no-control lock. */
 int daWanwan_c::TryStartReleaseCutscene() {
     daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
     if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(PLAYER_NOCTRL_FACE_CAMERA, -1, 0) != 0) {
@@ -598,7 +544,6 @@ int daWanwan_c::TryStartReleaseCutscene() {
 
 typedef void (daWanwan_c::*WanwanPmf)();
 
-/* The descriptor objects the initializer copies into the table. */
 extern "C" WanwanPmf sStateWaitInitPmf;
 extern "C" WanwanPmf sStateWaitMainPmf;
 extern "C" WanwanPmf sStateWalkInitPmf;
@@ -612,13 +557,12 @@ extern "C" WanwanPmf sStateBombDamageMainPmf;
 extern "C" WanwanPmf sStateGiantDamageInitPmf;
 extern "C" WanwanPmf sStateGiantDamageMainPmf;
 
-/* The state-name strings the table's name pointers reference. */
-extern "C" char sWaitStateName[]; /* WAIT */
-extern "C" char sWalkStateName[]; /* WALK */
-extern "C" char sAttackStateName[]; /* ATTACK */
-extern "C" char sEscapeDemoStateName[]; /* ESCAPE_DEMO */
-extern "C" char sBombDamageStateName[]; /* BOMB_DAMAGE */
-extern "C" char sGiantDamageStateName[]; /* GIANT_DAMAGE */
+extern "C" char sWaitStateName[];
+extern "C" char sWalkStateName[];
+extern "C" char sAttackStateName[];
+extern "C" char sEscapeDemoStateName[];
+extern "C" char sBombDamageStateName[];
+extern "C" char sGiantDamageStateName[];
 
 struct WanwanStateRow {
     WanwanPmf enter;
@@ -636,7 +580,6 @@ void daWanwan_c::SetState(int i) {
     (this->*sWanwanStates[mState].enter)();
 }
 
-/* State 0 enter: stop, hold for 0x78 frames, play the idle BCA. */
 void daWanwan_c::StateWaitInit() {
     mSpeed.y = 0;
     mHorzSpeed = 0;
@@ -644,7 +587,6 @@ void daWanwan_c::StateWaitInit() {
     SetChompAnim(this, gWanwanWaitAnimationFile);
 }
 
-/* State 0 update: scale back to 1.0, then idle. */
 void daWanwan_c::StateWaitMain() {
     mSpeed.y = 0;
     ApproachLinear(mScale.x, FX32_ONE, FX32_CONST(0.3125));
@@ -655,7 +597,6 @@ void daWanwan_c::StateWaitMain() {
     SetState(STATE_WALK);
 }
 
-/* State 1 enter: gravity back on, idle BCA, 0x78-frame pause. */
 void daWanwan_c::StateWalkInit() {
     mSpeed.y = 0;
     mVertAccel = -FX32_CONST(2);
@@ -663,8 +604,6 @@ void daWanwan_c::StateWalkInit() {
     SetChompAnim(this, gWanwanWaitAnimationFile);
 }
 
-/* State 1 update. Tries the release, turns toward mTargetAngY, and on the
- * ground lunges (state 2) when the player is close and in front. */
 void daWanwan_c::StateWalkMain() {
     if (TryStartReleaseCutscene())
         return;
@@ -687,9 +626,6 @@ void daWanwan_c::StateWalkMain() {
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
-/* State 2 enter: sound 0x3a, lunge BCA, launch along the vertical angle to
- * the player (raised 0x50000). The third argument of the sound call is real
- * in this body; the two-argument definition ignores it. */
 void daWanwan_c::StateAttackInit() {
     Vector3 tgt;
     daPly_c *player;
@@ -701,7 +637,6 @@ void daWanwan_c::StateAttackInit() {
     SetChompAnim(this, gWanwanAttackAnimationFile);
     player = ClosestPlayer();
 
-    /* ROM load order: y, z, x — then y+0x50000, store x, setup call, store y/z */
     {
         int y = player->mPos.y;
         int z = player->mPos.z;
@@ -723,7 +658,6 @@ void daWanwan_c::StateAttackInit() {
     mActionTimer = WANWAN_ATTACK_HOLD_FRAMES;
 }
 
-/* State 2 update: stretch the leash to kChainMax, then back to idle. */
 void daWanwan_c::StateAttackMain() {
     if (TryStartReleaseCutscene())
         return;
@@ -733,7 +667,6 @@ void daWanwan_c::StateAttackMain() {
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
-/* State 3 enter: idle BCA, snap back to the rest height, clear clip flags. */
 void daWanwan_c::StateEscapeDemoInit() {
     SetChompAnim(this, gWanwanWaitAnimationFile);
     mSpeed.y = 0;
@@ -746,7 +679,6 @@ void daWanwan_c::StateEscapeDemoInit() {
     mPos.y = mSpawnPos.y + kRestLift;
 }
 
-/* State 3 update: the fence-break cutscene. mReleaseStep is the phase. */
 void daWanwan_c::StateEscapeDemoMain() {
     daObjWanwanShutter_c *fence;
     Vector3 partnerPos;
@@ -766,7 +698,6 @@ void daWanwan_c::StateEscapeDemoMain() {
     camera = gCamera;
     angleToPlayer = HorzAngleToCPlayer();
     angleToAnchor = Vec3_HorzAngle(&mPos, &mSpawnPos);
-    /* Steps 0-6 make the chomp the camera's mFocusActor. */
     switch (mReleaseStep) {
     case ESCAPE_STEP_FACE_PLAYER:
         camera->mFocusActor = this;
@@ -862,15 +793,12 @@ void daWanwan_c::StateEscapeDemoMain() {
     static_cast<dExtFrameCtrl_c &>(mAnmModel).Advance();
 }
 
-/* State 4 enter: sound 0x3a and a hard upward speed. */
 void daWanwan_c::StateBombDamageInit() {
     PlayBank3SoundAt(NCS_SE_SCT_WANWAN_ATTACK, &mCamSpacePos);
     mSpeed.y = FX32_CONST(300);
     mVertAccel = 0;
 }
 
-/* State 4 update. The early exits fall out of the bottom: the ROM leaves r0
- * alone on those paths, and a valueless return is not available to the host. */
 void daWanwan_c::StateBombDamageMain() {
     ApproachLinear(mScale.x, FX32_ONE, FX32_CONST(0.3125));
     mScale.z = mScale.x;
@@ -882,7 +810,6 @@ void daWanwan_c::StateBombDamageMain() {
     }
 }
 
-/* State 5 enter: face mPrevAngle.y and launch. */
 void daWanwan_c::StateGiantDamageInit() {
     mAngle.y = mPrevAngle.y;
     mActionTimer = WANWAN_DAMAGE_FRAMES;
@@ -891,8 +818,6 @@ void daWanwan_c::StateGiantDamageInit() {
     mVertAccel = -FX32_CONST(10);
 }
 
-/* State 5 update: back to idle when the timer ends. On the ground the
- * vertical speed copies the horizontal one, which then brakes. */
 void daWanwan_c::StateGiantDamageMain() {
     if (DecIfAbove0_Short(&mActionTimer) == 0)
         SetState(STATE_WALK);
@@ -901,15 +826,6 @@ void daWanwan_c::StateGiantDamageMain() {
     ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
 }
 
-/* Both variants come from the inline destructor in daWanwan_c.h.
- * That emits D1 then D0 and no D2, which is the ROM order. */
-
-/* Order is the retail initializer: model 0x9c02, model 0x9c01, anim 0x9c04,
- * anim 0x9c03, then the six state rows. mwcc emits __sinit_d_a_wanwan.cpp
- * from these definitions. The table's enter/update fields copy from the ROM
- * PMF descriptors by value; the name pointers are the static part. */
-/* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
-   0x9c00 + n is file n of ARCHIVE/ar1.narc. */
 enum daWanwan_c_AssetId {
     ASSET_CHAIN_BMD = 0x9c01,
     ASSET_WANWAN_BMD = 0x9c02,
@@ -931,8 +847,6 @@ extern "C" WanwanStateRow sWanwanStates[6] = {
     {sStateGiantDamageInitPmf, sStateGiantDamageMainPmf, sGiantDamageStateName},
 };
 
-/* Names and the collision offset. Pointer-to-member descriptors stay ROM
-   copies: mwcc puts `&Method` in .bss and copies it from an @ temporary. */
 char sWalkStateName[8] = "WALK";
 char sWaitStateName[8] = "WAIT";
 char sAttackStateName[8] = "ATTACK";

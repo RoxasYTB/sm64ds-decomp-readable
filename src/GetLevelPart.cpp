@@ -1,10 +1,3 @@
-//cpp
-/* Which part of a course a sublevel belongs to. sLevelPartTable is that table.
- * sLevelPartInit exists so this file emits its empty initializer (bx lr, no
- * relocations), between Sound.cpp and SublevelToLevel.cpp. The object is
- * deadstripped: the initializer never references it, and a .bss byte in this
- * gap would shift every later symbol.
- */
 extern const signed char sLevelPartTable[52] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1,
     2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0,

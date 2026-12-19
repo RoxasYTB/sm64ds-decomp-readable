@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007Mesh.h"
 #include "types.h"
 #include "common.h"
@@ -7,8 +6,6 @@
 #define SEND_VTX(p) G3_Vtx(((p)->x >> shift), ((p)->y >> shift), ((p)->z >> shift))
 #define SEND_NRM(q) G3_Normal((q)->x, (q)->y, (q)->z)
 
-/* Flat-shaded mesh emitter: two triangles per cell, each with its own face
- * normal, the diagonal alternating with the row. Sibling of Mesh_EmitSmooth. */
 void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColumns, s32 cellRows, s32 shift) {
     s32 column, row;
     s32 direction;

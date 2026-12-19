@@ -1,24 +1,3 @@
-//cpp
-/* ov006/dScMgJump2_c -- the second jump minigame, 30 functions, ending with the factory
- * dScMgJump2_c_classInit and the Jump2Popup constructor it registers.
- *
- * Functions run in REVERSE of ROM order (highest address first); do not
- * reorder. The legacy file for State_Play had
- * `#pragma opt_propagation off`; it is not needed, and carried here it
- * would apply to every function in the file.
- *
- * leftovers:
- *   - Jump2Popup_InitPool, ..ef05c, ..eeff0, ..eef90, ..eef58 and ..ef2b8
- *     stay free: none takes the object (they walk the element list globals
- *     or program the light registers), so a receiver exists only to be
- *     passed, not used. Jump2Popup's empty constructor and destructor
- *     are also dScMgTrampoline2_c's: its hand-built factory and array
- *     cleanup register them by their mangled names.
- *   - The func_ov006_020cNNN and func_ov004_* externs are foreign callees
- *     (the board objects' TUs and the minigame base), not this TU's own.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_s_mg_jump2_AssetId {
     ASSET_D_2D_MG_JUMP_NCL_BIN = 0x00d1,
     ASSET_JUMP_BACK01_BMD = 0x0203,
@@ -27,7 +6,7 @@ enum d_s_mg_jump2_AssetId {
 
 #include "dScMgJump2_c.h"
 
-#define JUMP2_START_HEYHOS      3  /* Heyhos in play when a round starts; more join at combos 3, 10 and 20 */
+#define JUMP2_START_HEYHOS      3
 #define JUMP2_MAX_HEYHOS        6
 #define JUMP2_NUM_POPUPS        0x10
 #define JUMP2_NUM_PLAYERS       3
@@ -35,10 +14,10 @@ enum d_s_mg_jump2_AssetId {
 #define JUMP2_OBJ_PLTT_BYTES    0x80
 #define JUMP2_TOP_SCREEN_Y_OFFSET 0x10
 #define JUMP2_INTRO_FRAMES      120
-#define JUMP2_SETTLE_FRAMES     240 /* frames between two settle steps at combo 0 */
-#define JUMP2_SETTLE_SPEEDUP    6   /* frames shaved off per combo */
+#define JUMP2_SETTLE_FRAMES     240
+#define JUMP2_SETTLE_SPEEDUP    6
 #define JUMP2_MIN_SETTLE_FRAMES 0x3c
-#define JUMP2_TUNING_BASE       0x1600 /* Jump3D_SetTuning: base value plus 16 per combo, capped */
+#define JUMP2_TUNING_BASE       0x1600
 #define JUMP2_TUNING_MAX        0x2200
 #define JUMP2_COMBO_FOURTH      3
 #define JUMP2_COMBO_FIFTH       0xa
@@ -46,7 +25,7 @@ enum d_s_mg_jump2_AssetId {
 #define JUMP2_END_FRAMES        32
 #define JUMP2_PARTICLE_LIFE_FRAMES 0xf0
 #define JUMP2_PARTICLE_INTERVAL 0x2c
-#define JUMP2_LIFE_X            0x6e /* x of the first life icon, then JUMP2_LIFE_STEP apart */
+#define JUMP2_LIFE_X            0x6e
 #define JUMP2_LIFE_Y            12
 #define JUMP2_LIFE_STEP         0x12
 #define JUMP2_POPUP_LIFE_FRAMES 0x80
@@ -71,12 +50,8 @@ extern const s16 FX_SinCosTable_[];
 
 typedef void (dScMgJump2_c::*dScMgJump2_cState)();
 
-/* File-scope objects at the end of this file construct the two model
- * handles (files 0x203 and 0x204). mwcc emits __sinit_d_s_mg_jump2.cpp
- * from those definitions. */
-
-extern ModelFile gOV006JumpBack01ModelFile; /* model file 0x203 */
-extern ModelFile sJump2Back02ModelFile;     /* model file 0x204 */
+extern ModelFile gOV006JumpBack01ModelFile;
+extern ModelFile sJump2Back02ModelFile;
 
 extern "C" {
 extern struct Jump2PopupLink *sJump2PopupList;
@@ -98,7 +73,6 @@ extern int sJump3DMariosLeft;
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
 
-/* Per-language NCG handles, in GetGameLanguage order. */
 int sJump2NcgByLanguage[5] = {208, 210, 205, 206, 207};
 extern OamAttr *sMgTextSpritesEnglish[];
 extern OamAttr *sMgTextSpritesSpanish[];
@@ -124,27 +98,19 @@ extern void Jump3D_SetLowGravity(void);
 extern void Heyho_ReactAll(void);
 extern int Heyho_InitPool(Heyho *ptr, int n);
 
-/* Empty and out of line: mPopups' element constructor, which the factory
- * below registers with __cxa_vec_ctor (dScMgTrampoline2_c's factory reuses
- * it). Written above the factory because this TU emits .text in reverse
- * source order, and the ROM has it directly after the factory. */
 Jump2Popup::Jump2Popup() {}
 
 dScMgJump2_c *dScMgJump2_c_classInit() {
     return new dScMgJump2_c;
 }
 
-/* The MG_JUMP2 profile. It shares one .data run
- * with the {fn, 0} member-pointer constants the state functions below emit
- * for each `mState = &dScMgJump2_c::State_*`. */
 BaseSpawnInfo<dScMgJump2_c> g_profile_MG_JUMP2 = {
     dScMgJump2_c_classInit,
     0x175,
     0x175,
 };
 
-/* Slot 18: resets the round and arms the start countdown. */
-void dScMgJump2_c::StartRound(int /* arg */) {
+void dScMgJump2_c::StartRound(int ) {
     Jump3D_DisableInput();
     Jump3D_Arrange(0, 0);
     sHeyhoCount = JUMP2_START_HEYHOS;
@@ -153,13 +119,11 @@ void dScMgJump2_c::StartRound(int /* arg */) {
     BeginIntro();
 }
 
-/* Slot 19. */
-int dScMgJump2_c::CanEndState(int /* mode */) {
+int dScMgJump2_c::CanEndState(int ) {
     Puff_ClearAll(0, 0);
     return 1;
 }
 
-/* Slot 0. */
 s32 dScMgJump2_c::InitResources() {
     void *tiles, *palette;
     s32 fov;
@@ -173,10 +137,10 @@ s32 dScMgJump2_c::InitResources() {
     Deallocate(palette);
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    G3X_SetFog(false, 0, 2, 0x1000); /* fog off; slope 2, offset 0x1000 kept for when it is enabled */
+    G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]); /* sine of 22.5 deg: entry 256 of the 4096-entry table, two fx32 per entry */
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]);
 
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -FX32_CONST(100);
@@ -219,12 +183,6 @@ s32 dScMgJump2_c::InitResources() {
     return 1;
 }
 
-/* The state functions: five run through mState (see the header's
- * state-machine note); the other three are the transitions that install
- * one and arm mStateTimer. mTextureOffsetT accumulates
- * mTextureScrollRate >> 12 each tick and wraps at 0x1000.
- *
- * This one arms the countdown and installs the next state. */
 void dScMgJump2_c::BeginIntro() {
     mStateTimer = JUMP2_INTRO_FRAMES;
     mTextureOffsetT = 0;
@@ -267,7 +225,7 @@ void dScMgJump2_c::State_Play() {
         done = 1;
         break;
     case 1:
-        if (ApproachLinear2(mStateTimer, 0, 2)) /* one unsettled Heyho left: the settle timer runs twice as fast */
+        if (ApproachLinear2(mStateTimer, 0, 2))
             done = 1;
         break;
     default:
@@ -297,11 +255,11 @@ void dScMgJump2_c::State_Play() {
     if (prevScore != sJumpComboCount) {
         switch (sJumpComboCount) {
         case JUMP2_COMBO_FOURTH:
-            sHeyhoCount = 4; /* the fourth Heyho joins */
+            sHeyhoCount = 4;
             mPromptEnabled = 0;
             break;
         case JUMP2_COMBO_FIFTH:
-            sHeyhoCount = 5; /* the fifth joins */
+            sHeyhoCount = 5;
             break;
         case JUMP2_COMBO_SIXTH:
             sHeyhoCount = JUMP2_MAX_HEYHOS;
@@ -349,9 +307,6 @@ void dScMgJump2_c::State_Result() {
 
 void dScMgJump2_c::State_Idle() {}
 
-/* Slot 6. mParticleID is a particle system's unique ID, handed to
- * NewCleanParticle and back each frame. The object FromUniqueID returns is
- * a Particle::System. */
 s32 dScMgJump2_c::Behavior() {
     mParticleID =
         Particle::System::NewCleanParticle(mParticleID, JUMP2_PARTICLE_LIFE_FRAMES, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0);
@@ -364,7 +319,6 @@ s32 dScMgJump2_c::Behavior() {
     (this->*mState)();
     return 1;
 }
-
 
 void Jump2_SetLights(void) {
     Vector3 light0;
@@ -387,8 +341,6 @@ void Jump2_SetLights(void) {
     G3_LightVector(GX_LIGHTID_1, light1.x, light1.y, light1.z);
 }
 
-/* Slot 9. */
-// Consumed runtime-material prefix; this is not the BMD file record.
 struct MaterialScrollView {
     u8 prefix[0x18];
     s32 textureOffsetT;
@@ -400,14 +352,12 @@ s32 dScMgJump2_c::Render() {
     int x;
     int i;
 
-    Mg_DrawTopRightCounter(sJumpComboCount, 4 /* digits */);
+    Mg_DrawTopRightCounter(sJumpComboCount, 4 );
     Jump2Popup_DrawAll();
     Jump2_SetLights();
     Matrix4x3_FromTranslation(&gScratchMtx, 0, -FX32_CONST(339), -FX32_CONST(160));
     mModel.mat4x3 = gScratchMtx;
 
-    /* The ROM copy-initializes the scale with one ldm/stm block move, which
-       only a POD VecFx32 gives (a Vector3 copy is memberwise). */
     VecFx32 scale = sJump2RenderScale;
 
     {
@@ -438,8 +388,6 @@ s32 dScMgJump2_c::Render() {
     return 1;
 }
 
-/* Slot 3. sJump2BackFile points at the model's file handle; it is
- * released and cleared. */
 s32 dScMgJump2_c::CleanupResources() {
     sJump2BackFile->Release();
     sJump2BackFile = 0;
@@ -541,16 +489,7 @@ void Jump2Popup::DrawNumber() {
     Mg_DrawBigNumber(x >> 12, y >> 12, number, -1, -1, 0, sJump2PopupDigitBase);
 }
 
-/* Empty and out of line, the partner of the constructor above. */
 Jump2Popup::~Jump2Popup() {}
 
-/* Generated from the destructor below. */
-
-/* Defined in the class body in include/dScMgJump2_c.h, which explains why.
-   mwccarm emits D1 and D0 from it, in this order. */
-
-/* Static-init globals (was the handwritten __sinit_ov006_02130f00 shard).
- * Definition order is the retail initializer's construction order: the
- * 0x203 model handle, then the 0x204 model handle. */
 ModelFile gOV006JumpBack01ModelFile(ASSET_JUMP_BACK01_BMD);
 ModelFile sJump2Back02ModelFile(ASSET_JUMP_BACK02_BMD);

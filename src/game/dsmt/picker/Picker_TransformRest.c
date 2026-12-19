@@ -2,7 +2,6 @@
 #include "Ov007Picker.h"
 #include "Matrix2x2.h"
 
-/* Applies a 2x2 fixed-point matrix to every rest point's x/y about restPos. */
 void Picker_TransformRest(char *picker, struct Matrix2x2 *matrix) {
     Ov007Picker *self = (Ov007Picker *)picker;
     int i;

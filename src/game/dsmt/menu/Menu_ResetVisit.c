@@ -4,9 +4,6 @@ extern void InputLock_Set(int i);
 extern void Camera_FrameItemViews(void);
 extern void ItemView_ResetSprite(struct Ov007ItemView *view, struct Ov007Camera *camera);
 
-/* Resets the manager's per-visit state, re-aims camera 1
- * (Camera_FrameItemViews) and puts every item view back at its home point
- * under it. */
 void Menu_ResetVisit(void)
 {
     InputLock_Set(0);

@@ -1,21 +1,13 @@
-/* Stage data of level 30, "Suisou" in the debug stage select (files
- * data/stage/suisou/: the Secret Aquarium). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_SUISOU_ALL_BMD = 0x07c9,
     ASSET_SUISOU_KCL = 0x07c7,
     ASSET_SUISOU_ICG_BIN = 0x07ca,
     ASSET_SUISOU_ICL_BIN = 0x07cb,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern s16 sSuisouMinimapScales[1];
 extern u16 sSuisouMinimapTiles[1];
@@ -92,7 +84,6 @@ ObjSubTable sSuisouObjSubTables[6] = {
 };
 
 StandardEntry sSuisouEntrances[4] = {
-    /* 0: from Castle 1F, sCastle1fExits[10] */
     {0x0000, 0x0000, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0x0000, 0x0080},
     {0x0000, (s16)0xfe0c, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0x0000, 0x0080},
     {0x0000, (s16)0xff38, (s16)0xfd44, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0080},

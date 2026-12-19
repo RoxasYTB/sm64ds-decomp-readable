@@ -1,16 +1,10 @@
-//cpp
 #include "private/watchdog_alarm.h"
-
-/* Link start. This is the only writer of gLinkStarted. The actor RNG
-   gActorRng is the next bss word, so the seed lives here. Actors only
-   read it. */
 
 extern "C" {
 unsigned char gLinkStarted;
 }
 extern unsigned char gLinkedPlayerCount;
-/* The boot message block copied into the message tables: a 64-byte header,
-   then the Italian and Spanish title messages as UTF-16. */
+
 extern const u8 sLinkParentParam[584] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x01, 0x00, 0x03, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0xc8, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
@@ -50,11 +44,7 @@ extern const u8 sLinkParentParam[584] = {
     0x70, 0x00, 0x20, 0x00, 0x79, 0x00, 0x6f, 0x00, 0x75, 0x00, 0x20, 0x00, 0x6f, 0x00, 0x75, 0x00,
     0x74, 0x00, 0x2e, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-/* Owner-info records. sDownloadPlayRegistryES, sDownloadPlayRegistryEN, sDownloadPlayRegistryFR and
-   sDownloadPlayRegistryDE are the records at +28, +56, +84 and +112. The four pointers
-   in each record are relocated. */
-/* UTF-16 title, then the two download asset paths the owner-info rows name.
-   Sized arrays: the paths are shorter than 52 and the rest is zero. */
+
 char sDownloadPlayTitle[36] = {
     'S', 0, 'u', 0, 'p', 0, 'e', 0, 'r', 0, ' ', 0, 'M', 0, 'a', 0, 'r', 0,
     'i', 0, 'o', 0, ' ', 0, '6', 0, '4', 0, ' ', 0, 'D', 0, 'S', 0, 0,   0,
@@ -96,8 +86,8 @@ extern void OS_GetOwnerInfo(unsigned char *dst);
 extern "C" void Link_Init(void *a, const void *b);
 extern "C" int Link_GetPresentPlayerCount(void);
 
-#define OWNER_INFO_SIZE    0x50 /* the older SDK OSOwnerInfo, see OS_GetOwnerInfo */
-#define OWNER_LANG_FRENCH  2 /* the owner language byte, NitroSDK OS_LANGUAGE order */
+#define OWNER_INFO_SIZE    0x50
+#define OWNER_LANG_FRENCH  2
 #define OWNER_LANG_GERMAN  3
 #define OWNER_LANG_ITALIAN 4
 #define OWNER_LANG_SPANISH 5
@@ -132,11 +122,8 @@ void StartLink(void)
     gLinkStarted = 1;
 }
 
-/* One s32 seeded to 1. The empty destructor is LevelRng_Destroy, already
-   defined in InitBacklightAndRandom.cpp, so this declaration is not emitted. */
 extern "C" void RandomState_Seed(int *p, int v);
 #include "LevelRng.h"
-
 
 inline LevelRng::LevelRng() {
     RandomState_Seed(&value, 1);

@@ -36,7 +36,14 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                the numbers inside a unit macro (include/units.h), a value written
                in its unit: FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800;
                DEG(90) is a quarter turn, not 0x4000; GX_RGB(31, 16, 0) is a
-               colour by channel, not 0x21f. Named
+               colour by channel, not 0x21f. Data literals are counted apart
+               too (data_literals_in_function_bodies), by where they stand and
+               never by a comment, so both trees are judged alike: in a local
+               table (T t[] = { ... }); the whole value assigned to a named
+               variable or member (mClsnRadius = 0x4a;); a whole argument of a
+               call to a named function or macro (IsWallAhead(0x3c, 0x78)). A
+               placeholder name (unk_, param_N, func_0200...) names nothing, so
+               upstream's `unk_10 = 5;` or `func_02012345(5)` stays magic. Named
                constants are numeric #defines, enumerators and file-scope
                const/constexpr scalars.
   addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit
@@ -80,7 +87,16 @@ def git(*args, cwd=REPO):
 
 
 def read_tree(rev, prefixes, exts=None):
-    """{path: text} for every blob under prefixes at rev, through one cat-file --batch."""
+    """{path: text} for every blob under prefixes at rev, through one cat-file --batch.
+    rev WORKTREE reads the working copy instead (a quick look before a commit)."""
+    if rev == "WORKTREE":
+        out = {}
+        for pref in prefixes:
+            for f in sorted((REPO / pref).rglob("*")):
+                rel = f.relative_to(REPO).as_posix()
+                if f.is_file() and (not exts or rel.endswith(exts)):
+                    out[rel] = f.read_text(encoding="utf-8", errors="replace")
+        return out
     names = [p for p in git("ls-tree", "-r", "--name-only", rev, "--", *prefixes).split("\n") if p]
     if exts:
         names = [p for p in names if p.endswith(exts)]
@@ -356,14 +372,83 @@ def in_local_table(body, pos):
     return False
 
 
+P_CALLEE = re.compile(r"([A-Za-z_]\w*)\s*$")
+NOT_CALLEES = {"if", "while", "for", "switch", "return", "sizeof", "case", "else", "do"}
+P_DEST = re.compile(r"(?:^|[^=!<>+\-*/%&|^])=\s*$")
+P_DEST_NAME = re.compile(r"([A-Za-z_]\w*)\s*=\s*$")
+P_CAST = re.compile(r"\(\s*(?:const\s+|unsigned\s+|signed\s+|struct\s+)*[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\**\s*\)\s*$")
+
+
+def _before_literal(body, pos):
+    """The text before the literal at pos, without a leading minus sign or casts."""
+    pre = body[max(0, pos - 160):pos]
+    while True:
+        s = pre.rstrip()
+        if s.endswith("-") and not s.endswith("--"):
+            pre = s[:-1]
+            continue
+        m = P_CAST.search(s)
+        if m and not P_CALLEE.search(s[:m.start()]):
+            pre = s[:m.start()]
+            continue
+        return s
+
+
+def placeholder_name(name):
+    return bool(P_LOCAL.match(name) or P_MEMBER.match(name) or P_FUNC.search(name)
+                or P_DATA.search(name) or addr_ident(name))
+
+
+def named_destination(body, m):
+    """`name = LIT;`: the whole value given to a named variable or member, which names it."""
+    pre = _before_literal(body, m.start())
+    if not P_DEST.search(pre):
+        return False
+    if not body[m.end():m.end() + 8].lstrip().startswith(";"):
+        return False
+    d = P_DEST_NAME.search(pre)
+    return bool(d) and not placeholder_name(d.group(1))
+
+
+def named_argument(body, m):
+    """`f(a, LIT, b)`: a whole argument of a call to a named function or macro, whose
+    parameter names it."""
+    pre = _before_literal(body, m.start())
+    if not pre.endswith(("(", ",")):
+        return False
+    post = body[m.end():m.end() + 8].lstrip()
+    if not post.startswith((",", ")")):
+        return False
+    depth = 0
+    for i in range(len(pre) - 1, -1, -1):
+        c = pre[i]
+        if c in ")]":
+            depth += 1
+        elif c in "([":
+            if depth == 0:
+                if c == "[":
+                    return False
+                callee = P_CALLEE.search(pre[:i])
+                return bool(callee) and callee.group(1) not in NOT_CALLEES \
+                    and not placeholder_name(callee.group(1))
+            depth -= 1
+        elif c in ";{}" or (c == "=" and depth == 0 and i and pre[i - 1] not in "=!<>"):
+            return False
+    return False
+
+
 def data_kind(p, off, body, m):
-    """A literal left as data on purpose: on a line with a comment that says what it is,
-    or in a local table (brace initializer). Counted apart from the magic numbers."""
+    """A literal left as data on purpose, by where it stands in the code (never by a
+    comment, so both trees are judged alike): in a local table (brace initializer), the
+    whole value assigned to a named variable or member, or a whole argument of a call to
+    a named function. A placeholder name (unk_, param_N, func_0200...) names nothing.
+    Counted apart from the magic numbers."""
     if in_local_table(body, m.start()):
         return "local_table"
-    ln = p.code_with_asm.count("\n", 0, off + m.start())
-    if ln < len(p.commented) and p.commented[ln]:
-        return "commented_line"
+    if named_destination(body, m):
+        return "named_destination"
+    if named_argument(body, m):
+        return "named_argument"
     return None
 
 
@@ -405,6 +490,7 @@ def tree_stats(rev):
                 lines["asm"] += 1
             else:
                 lines[k] += 1
+        lines["with_comment"] += sum(p.commented)
         lines["comment_text"] += sum(1 for raw, k in zip(p.raw_lines, p.line_kinds)
                                      if ("//" in raw or "/*" in raw or raw.lstrip().startswith("*")))
         # identifiers: address names over all code (asm included, it calls them by name);
@@ -836,7 +922,7 @@ def charts(st):
     row(S, "Unknown members (unk_)", b["types"]["members_placeholder"], h["types"]["members_placeholder"], "lower")
     S = "Constants"
     row(S, "Magic numbers in functions", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"], "lower")
-    row(S, "Numbers left as commented data", sum(b["constants"].get("data_literals_in_function_bodies", {}).values()), sum(h["constants"].get("data_literals_in_function_bodies", {}).values()), "info")
+    row(S, "Numbers named by their destination or parameter", sum(b["constants"].get("data_literals_in_function_bodies", {}).values()), sum(h["constants"].get("data_literals_in_function_bodies", {}).values()), "info")
     row(S, "Named constants", b["constants"]["named_constants_total"], h["constants"]["named_constants_total"], "higher")
     row(S, "Enums", b["types"]["enum_definitions"], h["types"]["enum_definitions"], "higher")
     S = "Addresses"
@@ -848,7 +934,7 @@ def charts(st):
     S = "Files and lines"
     row(S, "Files in src/unnamed", b["files"]["src_unnamed_files"], h["files"]["src_unnamed_files"], "lower")
     row(S, "Lines of C/C++ code", b["lines"].get("code", 0), h["lines"].get("code", 0), "info")
-    row(S, "Comment lines", b["lines"].get("comment", 0), h["lines"].get("comment", 0), "info")
+    row(S, "Lines with a comment", b["lines"].get("with_comment", 0), h["lines"].get("with_comment", 0), "lower")
     d = st["duplicates"]
     S = "Duplicated code (report only)"
     rows.append({"section": S, "label": "Identical functions", "value": d["identical"]["functions"], "groups": d["identical"]["groups"], "bytes": d["identical"]["bytes_duplicated"]})
@@ -895,14 +981,15 @@ def readme_block(st):
         ("Unknown members (`unk_...`)", b["types"]["members_placeholder"], h["types"]["members_placeholder"]),
         ("Enums", b["types"]["enum_definitions"], h["types"]["enum_definitions"]),
         ("Named constants (numeric `#define`s, enumerators, `const`s)", b["constants"]["named_constants_total"], h["constants"]["named_constants_total"]),
-        ("Magic numbers in function bodies (trivial literals and commented data apart, see above)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
-        ("Numbers left as data on purpose (on a commented line, or in a local table)", sum(b["constants"].get("data_literals_in_function_bodies", {}).values()), sum(h["constants"].get("data_literals_in_function_bodies", {}).values())),
+        ("Magic numbers in function bodies (trivial literals and data apart, see above)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
+        ("Numbers named by where they stand (local table, named variable or member, named parameter)", sum(b["constants"].get("data_literals_in_function_bodies", {}).values()), sum(h["constants"].get("data_literals_in_function_bodies", {}).values())),
         ("Address literals in the code (RAM, TCM, I/O, VRAM; named hardware definitions apart)", b["addresses"]["source_literals_total_excluding_defs"], h["addresses"]["source_literals_total_excluding_defs"]),
         ("Address-like numbers in comments", b["addresses"]["address_comments"], h["addresses"]["address_comments"]),
         ("Absolute pins in the mod link's linker script", sf["pins_before"], sf["pins_after"]),
         ("Files in `src/unnamed/`", b["files"]["src_unnamed_files"], h["files"]["src_unnamed_files"]),
         ("Lines of C/C++ code (`src/`, `include/`, asm blocks apart)", ls["code_lines_before"], ls["code_lines_after"]),
         ("Comment-only lines", ls["comment_lines_before"], ls["comment_lines_after"]),
+        ("Lines that carry a comment (alone or after code)", ls["commented_lines_before"], ls["commented_lines_after"]),
         ("All lines, blank ones included", ls["total_lines_before"], ls["total_lines_after"]),
     ]
     out = [README_BEGIN, "",
@@ -923,8 +1010,9 @@ def readme_block(st):
             f"- `src/unnamed/` is {'empty' if st['files']['unnamed_after'] == 0 else 'down to ' + n(st['files']['unnamed_after']) + ' files'}: "
             f"{n(st['files']['moved_out_of_unnamed'])} of its files went to a folder named after what they do and are still "
             "the same file to git (50% similar or more); the others changed more than that on the way.",
-            "- Code lines go up where an enum or a named constant is added, and comment lines go down where an "
-            "address comment is removed: the line count is not the goal.",
+            "- There is no comment left in `src/` and `include/`: what a comment used to say is a name, an enum, "
+            "a unit macro or a link symbol now. Code lines go up where an enum or a named constant is added: the "
+            "line count is not the goal.",
             ""]
     d = st.get("duplicates", {})
     if "identical" in d:
@@ -949,13 +1037,61 @@ def readme_block(st):
     return "\n".join(out)
 
 
+BA_BEGIN = "<!-- stats.py:before-after:begin (generated by tools/readable/stats.py --readme, do not edit by hand) -->"
+BA_END = "<!-- stats.py:before-after:end -->"
+MOD_JSON = REPO / "docs" / "stats" / "mod.json"
+
+
+def kib(v):
+    return f"{v / 1024:,.1f} KiB"
+
+
+def before_after_block(st):
+    b, h = st["base"], st["head"]
+    sb, sh = st["symbols"]["before"], st["symbols"]["after"]
+    ls = st["lines_saved"]
+    rows = [
+        ("All lines in `src/` and `include/`", ls["total_lines_before"], ls["total_lines_after"]),
+        ("Lines of C/C++ code", ls["code_lines_before"], ls["code_lines_after"]),
+        ("Lines that carry a comment", ls["commented_lines_before"], ls["commented_lines_after"]),
+        ("Functions named after their address", sb["functions_placeholder"], sh["functions_placeholder"]),
+        ("Data symbols named after their address", sb["data_placeholder"], sh["data_placeholder"]),
+        ("Magic numbers in function bodies", b["constants"]["magic_literals_in_function_bodies"],
+         h["constants"]["magic_literals_in_function_bodies"]),
+        ("Address literals in the code", b["addresses"]["source_literals_total_excluding_defs"],
+         h["addresses"]["source_literals_total_excluding_defs"]),
+        ("Absolute pins in the linker script", st["shift"]["pins_before"], st["shift"]["pins_after"]),
+    ]
+    out = [BA_BEGIN, "", "| | tangosdev | this fork | change |", "|---|---:|---:|---:|"]
+    for label, x, y in rows:
+        out.append(f"| {label} | {n(x)} | {n(y)} | {change(x, y)} |")
+    m = st.get("mod")
+    if m:
+        r, o = m["retail_code_bytes"], m["opt_code_bytes"]
+        out.append(f"| Code and data the game loads (main, ITCM, the {m['overlays']} overlays) | "
+                   f"{kib(r)} | {kib(o)} (`mod --opt`) | {change(r, o).replace('+', '')} |")
+        out.append(f"| Duplicate functions folded at link time | 0 | {n(m['icf_functions'])} "
+                   f"({n(m['icf_bytes'])} bytes) | |")
+        if m.get("speed"):
+            out.append(f"| {m['speed']['label']} | {m['speed']['before']} | {m['speed']['after']} | |")
+    out += ["", BA_END]
+    return "\n".join(out)
+
+
+def _replace_block(t, begin, end, block, p):
+    a, b = t.find(begin), t.find(end)
+    if a < 0 or b < 0:
+        raise SystemExit(f"{p}: no {begin!r} ... {end!r} block")
+    return t[:a] + block + t[b + len(end):]
+
+
 def write_readme(path, st):
     p = pathlib.Path(path)
     t = p.read_text()
-    a, b = t.find(README_BEGIN), t.find(README_END)
-    if a < 0 or b < 0:
-        raise SystemExit(f"{p}: no {README_BEGIN!r} ... {README_END!r} block")
-    p.write_text(t[:a] + readme_block(st) + t[b + len(README_END):])
+    t = _replace_block(t, README_BEGIN, README_END, readme_block(st), p)
+    if BA_BEGIN in t:
+        t = _replace_block(t, BA_BEGIN, BA_END, before_after_block(st), p)
+    p.write_text(t)
 
 
 # ---------------------------------------------------------------- main
@@ -1070,8 +1206,11 @@ def main():
         "code_lines_saved": b["lines"].get("code", 0) - h["lines"].get("code", 0),
         "asm_lines_before": b["lines"].get("asm", 0), "asm_lines_after": h["lines"].get("asm", 0),
         "comment_lines_before": b["lines"].get("comment", 0), "comment_lines_after": h["lines"].get("comment", 0),
+        "commented_lines_before": b["lines"].get("with_comment", 0), "commented_lines_after": h["lines"].get("with_comment", 0),
         "total_lines_before": b["lines"]["total"], "total_lines_after": h["lines"]["total"],
     }
+    if MOD_JSON.is_file():
+        st["mod"] = json.loads(MOD_JSON.read_text())
     if "skipped" not in st["duplicates"]:
         st["charts"] = charts(st)
     out = pathlib.Path(a.json)

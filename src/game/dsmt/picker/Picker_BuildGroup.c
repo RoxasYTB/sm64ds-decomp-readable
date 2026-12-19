@@ -5,21 +5,6 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-/* Builds group `groupIndex`'s spring chain: a point list over the stroke's points
- * (PointList_Create), each point's position (the stroke point
- * unprojected through the camera) and a copy of it, a link per point from
- * posPoint, and the head and tail links.
- *
- * The list's flags are 1 (own points), plus 2 (closed) when the path's
- * length (StrokePath_GetLength) times params->closeFactor is at least the
- * distance from the first point to the last. The scaled length has to be
- * computed BEFORE the dx/dz differences: with the multiply after them the
- * compiler colours the two pointer loads the other way round and the whole
- * block moves. The per-point addresses stay int base + byte offset: char *
- * bases lengthen the function by 12 bytes. flagsThenOffset is one variable on
- * purpose: it holds the list flags, then the byte size, then the running byte
- * offset, as the cartridge keeps all three in the same register. */
-
 extern int StrokePath_GetLength(Ov007StrokePath *path);
 extern Ov007Link *Link_Create(void);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);

@@ -1,43 +1,3 @@
-//cpp
-/* SoundEngine, the sequencer half of the sound module:
- * NitroSystem's sound library. Among
- * it are snd_main.c's NNS_SndInit and NNS_SndMain, all of
- * snd_player.c (the 32-record player table
- * sPlayer), snd_arc.c (the current archive
- * sCurrent) and snd_heap.c. Each named body
- * matches pret/pokediamond's NNS_SND_player.s, NNS_SND_sndarc.s and
- * NNS_SND_heap.s and the Sonic Rush Adventure decomp's sources by field
- * offsets and callees; the bodies run in reverse source order. The
- * resource manager, the capture functions,
- * NNSi_SndSeqArcGetSeqInfo and
- * the fader carry pret's names from
- * NNS_SND_resource_mgr.s, NNS_SND_capture.s, NNS_SND_seqdata.s and
- * NNS_SND_fader.s, matched body for body. NNSi_SndInitResourceMgr comes
- * last of its file here where pret's comes first, and the capture file
- * has a thread procedure and starter (CaptureThread_Main, CaptureThread_Start) that
- * pret's revision does not. The public Sound:: calls in
- * the earlier sound TU land in this range. No RTTI names a class for
- * these workers.
- *
- * leftovers:
- * - The workers outside those files (the SoundStream_, StreamPlayer_ and
- *   capture-thread functions) carry names read off their bodies and
- *   callers, not pret's. No class is evidenced to hang them on.
- * - SndArc_LoadInfoTables sits where snd_arc.c's NNS_SndArcSetup does, but this
- *   2004 build reads the header in NNS_SndArcInit and tests the heap in
- *   the caller, so it keeps a descriptive name rather than pret's.
- * - Sound::Player::SetPlayableSeqCount and the two Sound::Info*::GetWithID
- *   members are snd_player.c's NNS_SndPlayerSetPlayableSeqCount and
- *   snd_arc.c's NNS_SndArcGetSeqInfo/NNS_SndArcGetBankInfo. Moving them
- *   off include/Sound.h renumbers @NNN in its consumers. The player-side views name the
- *   nnsys/snd types (NNSSndSeqPlayer, NNSSndHandle, NNSSndFader); the
- *   sound heap is the local struct SndHeap (Sound.cpp holds one opaque);
- *   StreamCommand keeps its own local layout.
- * - OS_DisableInterrupts and OS_RestoreInterrupts stay namespace-scope externs so
- *   they mangle as the IRQ TU defines them.
- * - Channel and heap records stay address arithmetic. A guessed
- *   sequencer member is not what these bodies share.
- */
 #include "types.h"
 #include "nitro/fs/file.h"
 #include "nitro/fs/archive.h"
@@ -54,64 +14,56 @@
 #include "nitro/os/system.h"
 #include "nitro/mi/memory.h"
 
-#define SND_ARC_ITEM_SEQ          0 /* the load kinds of an archive entry (e->b0 switch) */
+#define SND_ARC_ITEM_SEQ          0
 #define SND_ARC_ITEM_BANK         1
 #define SND_ARC_ITEM_WAVE_ARC     2
 #define SND_ARC_ITEM_SEQ_ARC      3
-#define SND_BANK_NUM_WAVE_ARCS    4      /* wave archive ids in a bank record */
-#define SND_WAVE_ARC_NONE         0xffff /* an unused wave archive slot */
-#define SND_STREAM_FLAG_TIMER_ON  2      /* fc bit 1: the channel timer runs */
-#define SND_DECIBEL_FLOOR         0x2d3  /* the lowest volume in decibel-table units (-723) */
-#define SND_NUM_PLAYERS           32     /* the entries of sPlayer */
-#define SND_NODE_LINK_OFFSET      0xc    /* offset of the NNSFndLink inside a player list node */
-#define SND_FOURCC_FATB           0x46415442 /* "FATB" */
-#define SND_FOURCC_FNTB           0x464e5442 /* "FNTB" */
-#define SND_FOURCC_FIMG           0x46494d47 /* "FIMG" */
+#define SND_BANK_NUM_WAVE_ARCS    4
+#define SND_WAVE_ARC_NONE         0xffff
+#define SND_STREAM_FLAG_TIMER_ON  2
+#define SND_DECIBEL_FLOOR         0x2d3
+#define SND_NUM_PLAYERS           32
+#define SND_NODE_LINK_OFFSET      0xc
+#define SND_FOURCC_FATB           0x46415442
+#define SND_FOURCC_FNTB           0x464e5442
+#define SND_FOURCC_FIMG           0x46494d47
 
 struct NNSSndPlayerHeap;
 struct StreamCommand;
 struct StreamPlayer;
 
 typedef short s16;
-/* A block NNS_SndHeapAlloc carves from a sound heap: its link in the heap's
-   newest level, then what freeing the level calls back with. The caller's
-   memory starts at 0x20. */
+
 typedef void (*SndHeapDisposeCallback)(void *mem, u32 size, u32 data1, u32 data2);
 struct SndHeapBlock {
-    NNSFndLink link;                 /* 0x00 */
-    u32 size;                        /* 0x08 */
-    SndHeapDisposeCallback callback; /* 0x0c */
-    u32 data1;                       /* 0x10 */
-    u32 data2;                       /* 0x14 */
+    NNSFndLink link;
+    u32 size;
+    SndHeapDisposeCallback callback;
+    u32 data1;
+    u32 data2;
     u8 pad18[8];
-    u8 mem[1]; /* 0x20 */
+    u8 mem[1];
 };
-/* A sound heap (NNS_SndHeapCreate): a frame heap and the stack of levels
-   NewSection pushes. A level is a 0x14-byte list of the blocks carved
-   since it was pushed, linked into `levels` at 0xc; NNS_SndHeapLoadState pops
-   levels back to a count and NNS_SndHeapClear pops them all, calling each
-   block's dispose callback, newest first. */
+
 struct SndHeap {
-    NNSFndHeapHandle frmHeap; /* 0x0 */
-    NNSFndList levels;        /* 0x4 */
+    NNSFndHeapHandle frmHeap;
+    NNSFndList levels;
 };
 typedef int s32;
 typedef void (*FP)(void *, int, int *, int, int, int);
 typedef signed char s8;
-/* The Nitro binary file header every NARC, SDAT, SSEQ and SSAR file opens
-   with (IsValidArchiveBinary checks a NARC's), and the header each of its blocks
-   starts with (NNS_FndMountArchive walks a NARC's by kind and size). */
+
 struct NitroFileHeader {
-    u32 magic;      /* 0x00 */
-    u16 byteOrder;  /* 0x04 */
-    u16 version;    /* 0x06 */
-    u32 fileSize;   /* 0x08 */
-    u16 headerSize; /* 0x0c */
-    u16 numBlocks;  /* 0x0e */
+    u32 magic;
+    u16 byteOrder;
+    u16 version;
+    u32 fileSize;
+    u16 headerSize;
+    u16 numBlocks;
 };
 struct NitroBlockHeader {
-    u32 kind; /* 0x0 */
-    u32 size; /* 0x4 */
+    u32 kind;
+    u32 size;
 };
 struct NarcFileSpan {
     int start;
@@ -123,32 +75,28 @@ struct NarcFatBlock {
     u16 reserved;
     NarcFileSpan files[1];
 };
-/* One sequence of a sequence archive: its offset in the archive's data
-   (-1 for none), then the same parameters a Sound::InfoSequenceEntry
-   carries after its fileId. */
+
 struct Elem {
-    int offset;         /* 0x0 */
-    u16 bankId;         /* 0x4: Sound::InfoInstrumentBankEntry id */
-    u8 volume;          /* 0x6: the player's initial volume */
-    u8 channelPriority; /* 0x7 */
-    u8 playerPriority;  /* 0x8: NNSi_SndPlayerAllocSeqPlayer's priority */
-    u8 playerNumber;    /* 0x9: sPlayer record */
+    int offset;
+    u16 bankId;
+    u8 volume;
+    u8 channelPriority;
+    u8 playerPriority;
+    u8 playerNumber;
 };
-/* A loaded sequence file: past the file and DATA block headers, the offset
-   of its sequence data from the file start. */
+
 struct P5 {
-    NitroFileHeader fileHeader;   /* 0x00 */
-    NitroBlockHeader blockHeader; /* 0x10 */
-    int baseOffset;               /* 0x18 */
+    NitroFileHeader fileHeader;
+    NitroBlockHeader blockHeader;
+    int baseOffset;
 };
-/* A loaded sequence archive: a sequence file whose DATA block goes on with
-   the count of its sequences and their table (NNSi_SndSeqArcGetSeqInfo). */
+
 struct ElemTable {
-    NitroFileHeader fileHeader;   /* 0x00 */
-    NitroBlockHeader blockHeader; /* 0x10 */
-    int baseOffset;               /* 0x18 */
-    int count;                    /* 0x1c */
-    struct Elem arr[1];           /* 0x20 */
+    NitroFileHeader fileHeader;
+    NitroBlockHeader blockHeader;
+    int baseOffset;
+    int count;
+    struct Elem arr[1];
 };
 struct Entry {
     unsigned char kind;
@@ -161,121 +109,104 @@ struct List {
     unsigned int count;
     struct Entry entries[1];
 };
-/* The sound archive sCurrent points at, opened by NNS_SndArcInit.
-   0x00..0x30 is the archive file's own header, read from offset 0; its
-   (offset, size) pairs locate the blocks SndArc_LoadInfoTables loads. */
+
 struct NNSSndArc {
-    /* 0x00 */ NitroFileHeader fileHeader;
-    /* 0x10 */ int symbolOffset; /* the SYMB block, loaded only on request */
-    /* 0x14 */ int symbolSize;
-    /* 0x18 */ int infoOffset;
-    /* 0x1c */ int infoSize;
-    /* 0x20 */ int fileTableOffset;
-    /* 0x24 */ int fileTableSize;
-    /* 0x28 */ int fileImageOffset; /* the FILE block; files are read by fileTable offset */
-    /* 0x2c */ int fileImageSize;
-    /* 0x30 */ FSFile file;
-    /* 0x74 */ FSFileID fileId;         /* filled from the path by FS_ConvertPathToFileID */
-    /* 0x7c */ struct Hdr84
-        *fileTable; /* per-file records (NNS_SndArcGetFileAddress, NNS_SndArcReadFile) */
-    /* 0x80 */ void *symbols;           /* loaded only when SndArc_LoadInfoTables's flag is set */
-    /* 0x84 */ void *info;              /* the Info*Entry::GetWithID tables */
+     NitroFileHeader fileHeader;
+     int symbolOffset;
+     int symbolSize;
+     int infoOffset;
+     int infoSize;
+     int fileTableOffset;
+     int fileTableSize;
+     int fileImageOffset;
+     int fileImageSize;
+     FSFile file;
+     FSFileID fileId;
+     struct Hdr84
+        *fileTable;
+     void *symbols;
+     void *info;
 };
-/* The INFO block NNSSndArc::info points at. After its 8-byte block
-   header come the offsets, from the block start, of its record tables; each
-   lookup below reads one, bounds-checks the id against the table's count and
-   returns the record at the id's offset (0 for none). */
-/* A count, then one file offset per id. Offset 0 means the id is absent. */
+
 struct SoundOffsetTable {
     unsigned count;
     int offset[1];
 };
 struct SndInfoBlock {
     NitroBlockHeader header;
-    int seqTable;     /* 0x08: Sound::InfoSequenceEntry::GetWithID */
-    int seqArcTable;  /* 0x0c: NNS_SndArcGetSeqArcInfo */
-    int bankTable;    /* 0x10: Sound::InfoInstrumentBankEntry::GetWithID */
-    int waveArcTable; /* 0x14: NNS_SndArcGetWaveArcInfo; a bank's four ids index it */
-    int playerTable;  /* 0x18: NNS_SndArcGetPlayerInfo; NNS_SndArcPlayerSetup reads each record's
-                         playable-seq count from its first byte */
-    int groupTable;   /* 0x1c: NNS_SndArcGetGroupInfo */
+    int seqTable;
+    int seqArcTable;
+    int bankTable;
+    int waveArcTable;
+    int playerTable;  
+    int groupTable;
 };
-/* The sequence-archive and wave-archive records (NNS_SndArcGetSeqArcInfo,
-   NNS_SndArcGetWaveArcInfo): the file id of the archive. */
+
 struct SndArchiveInfo {
     u32 fileId;
 };
-/* A player record (NNS_SndArcGetPlayerInfo): how many sequences the player plays at
-   once, and the heap NNS_SndPlayerCreateHeap gives each of them. */
+
 struct SndPlayerInfo {
     u8 seqMax;
     u8 pad1[3];
     u32 heapSize;
 };
-/* One file record: NNS_SndArcReadFile reads `size` bytes from `offset` into the
-   SDAT; NNSi_SndArcLoadFile sizes its buffer from NNS_SndArcGetFileSize's `size`, and
-   NNS_SndArcSetFileAddress caches the loaded copy that NNS_SndArcGetFileAddress hands back. */
+
 struct FatEntry {
-    int offset;    /* 0x0 */
-    int size;      /* 0x4 */
-    void *address; /* 0x8 */
+    int offset;
+    int size;
+    void *address;
     int pad_c;
 };
 struct Hdr84 {
     NitroBlockHeader header;
     int count;
-    struct FatEntry entries[1]; /* 0xc, count of them */
+    struct FatEntry entries[1];
 };
 enum Fmt {
     FMT_A = 0,
     FMT_B = 1
 };
-/* The capture stream at sCaptureStream, started by NNSi_SndCaptureStart and
-   stopped by NNSi_SndCaptureStop. Its alarm, AlarmCallback, hands each finished
-   block to f30 (directly, or through the sound thread CaptureThread_Main). */
+
 struct T {
-    /* 0x00 */ int f0; /* nonzero while running */
-    /* 0x04 */ int f4; /* the start mode; 1 sets the output selector */
-    /* 0x08 */ int f8; /* passed through to f30 */
-    /* 0x0c */ int fc; /* the two buffers, f14 bytes each */
-    /* 0x10 */ int f10;
-    /* 0x14 */ int f14;
-    /* 0x18 */ int f18; /* current block, wraps at f2c */
-    /* 0x1c */ int f1c; /* channels locked by NNS_SndLockChannel */
-    /* 0x20 */ int f20; /* SND_StartTimer / SND_StopTimer channel mask */
-    /* 0x24 */ int f24; /* capture mask */
-    /* 0x28 */ int f28; /* alarm number from NNS_SndAllocAlarm, or -1 */
-    /* 0x2c */ int f2c; /* block count */
-    /* 0x30 */ void (*f30)(int, int, int, int, int);
-    /* 0x34 */ int f34;          /* passed through to f30 */
-    /* 0x38 */ NNSSndFader fade; /* channel volume ramp, NNSi_SndCaptureMain */
-    /* 0x48 */ int f48;          /* stop once fade finishes */
-    /* 0x4c */ int f4c;          /* last volume sent with SND_SetChannelVolume */
+     int f0;
+     int f4;
+     int f8;
+     int fc;
+     int f10;
+     int f14;
+     int f18;
+     int f1c;
+     int f20;
+     int f24;
+     int f28;
+     int f2c;
+     void (*f30)(int, int, int, int, int);
+     int f34;
+     NNSSndFader fade;
+     int f48;
+     int f4c;
 };
-/* One message the alarm posts to sCaptureQueue (the 8-slot ring
-   sCaptureMessages): the stream, the block size, its offset, and the block
-   address in each buffer. */
+
 struct Q {
     struct T *f0;
     int f4, f8, fc, f10;
 };
 struct C {
-    /* 0x00 */ char pad0[8];
-    /* 0x08 */ int cbArg0;    /* passed through to callback */
-    /* 0x0c */ int fc;      /* bit 0: on sSoundStreamList, bit 1: timer started */
-    /* 0x10 */ int bufSize; /* split into blockCount blocks */
-    /* 0x14 */ int blockCount;
-    /* 0x18 */ FP callback; /* called by AdvanceBlock once per block */
-    /* 0x1c */ int cbArg1;   /* passed through to callback */
-    /* 0x20 */ int f20;     /* current block, wraps at blockCount */
-    /* 0x24 */ int volume;  /* SoundStream_SetVolume: plus each channel's sStreamChannelInfo entry */
-    /* 0x28 */ int f28;     /* alarm number from NNS_SndAllocAlarm */
-    /* 0x2c */ int f2c;     /* the channels' mask: SND_StartTimer / SND_StopTimer,
-                               unlocked by SoundStream_UnlockChannels */
-    /* 0x30 */ int chanCount;
-    /* chanCount channel numbers; room for all 16, as the stream that embeds
-       this goes on at 0x44 */
-    /* 0x34 */ unsigned char chans[16];
+     char pad0[8];
+     int cbArg0;
+     int fc;
+     int bufSize;
+     int blockCount;
+     FP callback;
+     int cbArg1;
+     int f20;
+     int volume;
+     int f28;
+     int f2c;
+     int chanCount;
+
+     unsigned char chans[16];
     void AdvanceBlock(void *);
     void StartChannelTimer();
 };
@@ -284,65 +215,48 @@ struct E
   int bufferAddr;
   int volumeOffset;
 };
-/* The 16 sequence players at sSeqPlayer: nnsys/snd/player.h's
-   NNSSndSeqPlayer (fader at 0x1c, status at 0x2c, playerNo at 0x3c). The
-   free list sFreeList and the priority list sPrioList link them
-   through prioLink, their sPlayer record's first list through
-   playerLink. */
-/* The sound archive embeds the shared NitroSDK FSArchive before its NARC view. */
+
 struct S82 {
-    /* 0x00 */ FSArchive arc;
-    /* 0x50 */ char *narc;         /* the file IsValidArchiveBinary checked for 'NARC' */
-    /* 0x54 */ NarcFatBlock *f54;  /* its FATB block */
-    /* 0x58 */ unsigned char *f58; /* its FIMG data */
+     FSArchive arc;
+     char *narc;
+     NarcFatBlock *f54;
+     unsigned char *f58;
 };
 struct StreamCommand {
     char pad0[8];
     void *owner_8;    
 };
-/* The 4 streams at sStreamPlayers (stride 0x12c), each a C (0x00..0x44)
-   followed by its own state. */
+
 struct StreamPlayer : C {
-    /* 0x044 */ FSFile file;
-    /* 0x088 */ char pad1[0xc8 - 0x88];
-    /* volume ramp StreamPlayers_Update steps; its value >> 8 indexes SNDi_DecibelTable */
-    /* 0x0c8 */ NNSSndFader fade;
-    /* 0x0d8 */ char pad1b[0xf0 - 0xd8];
-    /* 0x0f0 */ u32 uf0;
-    /* StreamPlayers_Update reads the next two only while uf0 bit 0 is set: a nonzero
-       stopPending stops the stream at once (StreamPlayer_Stop), and a nonzero
-       startReady lets a pending start (bit 2) go through StartChannelTimer, after
-       which StreamPlayers_Update swaps bit 2 for bit 1. Nothing in this file writes either (medium
-       confidence). */
-    /* 0x0f4 */ int stopPending;
-    /* 0x0f8 */ int startReady;
-    /* 0x0fc */ char pad2[0x100 - 0xfc];
-    /* 0x100 */ int useCount; /* StreamPlayer_DropChannelUse releases on the last drop */
-    /* 0x104 */ char pad3[0x114 - 0x104];
-    /* 0x114 */ int *u114;
-    /* 0x118 */ char pad4[0x11c - 0x118];
-    /* 0x11c */ int volumeIndex; /* indexes SNDi_DecibelTable; StreamPlayers_Update adds the fade term */
-    /* 0x120 */ int lastVolume;  /* last value StreamPlayers_Update sent with SoundStream_SetVolume */
-    /* 0x124 */ char pad5[0x12c - 0x124];
+     FSFile file;
+     char pad1[0xc8 - 0x88];
+     NNSSndFader fade;
+     char pad1b[0xf0 - 0xd8];
+     u32 uf0;
+
+     int stopPending;
+     int startReady;
+     char pad2[0x100 - 0xfc];
+     int useCount;
+     char pad3[0x114 - 0x104];
+     int *u114;
+     char pad4[0x11c - 0x118];
+     int volumeIndex;
+     int lastVolume;
+     char pad5[0x12c - 0x124];
 };
-/* A player heap: NNS_SndPlayerCreateHeap carves one per playable sequence and parks it
-   on its sPlayer record's second list; NNSi_SndPlayerAllocHeap hands it to a
-   sequence player, whose heap word points back here. */
+
 struct NNSSndPlayerHeap {
-    /* 0x00 */ NNSFndLink link;         /* the record's second list */
-    /* 0x08 */ struct SndHeap *heap;    /* NNS_SndHeapCreate's heap, freed by NNS_SndHeapDestroy */
-    /* 0x0c */ NNSSndSeqPlayer *player; /* claimant; its heap word points back here */
-    /* 0x10 */ int playerIndex;         /* sPlayer slot whose list holds this */
+     NNSFndLink link;
+     struct SndHeap *heap;
+     NNSSndSeqPlayer *player;
+     int playerIndex;
 };
 
 extern "C" {
-/* C-linkage callback types used by foreign decls. */
-/* Foreign callees and data. */
-
 extern int __aeabi_idiv(int a, int b);
 extern const s16 SNDi_DecibelTable[];
-/* Player table through the 16 sequence players. Later BSS in this file is a
-   separate cluster: its sizes drop back under these arrays, so it stays extern. */
+
 #pragma cplusplus off
 int sSoundLibraryInitialized;
 unsigned int sCaptureLock;
@@ -359,7 +273,7 @@ extern struct E sStreamChannelInfo[];
 extern int sCaptureMessageIndex;
 extern int sCaptureThreadStarted;
 extern OSMessageQueue sCaptureQueue;
-extern void *sCaptureQueueMessages[]; /* the message array of sCaptureQueue */
+extern void *sCaptureQueueMessages[];
 extern struct T sCaptureStream;
 extern OSThread sCaptureThread;
 extern struct Q sCaptureMessages[];
@@ -408,7 +322,6 @@ extern void SND_DestroyWaveArc(struct SNDWaveArc *waveArc);
 extern void SND_DestroyBank(struct SNDBankData *bank);
 extern void SND_AssignWaveArc(struct SNDBankData *bank, int index, struct SNDWaveArc *waveArc);
 
-/* In-span forward declarations. */
 extern int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, u32 idx);
 extern int NNS_FndUnmountArchive(struct S82 *self);
 extern unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *o, unsigned int i);
@@ -601,8 +514,8 @@ extern "C" void StreamPlayers_Update(void) {
                     if (stream->startReady != 0) {
                         stream->StartChannelTimer();
                         {
-                            stream->uf0 |= 2; // uf0 bit 1 set, bit 2 cleared as the channel timer starts
-                            stream->uf0 &= ~4; // see the line above
+                            stream->uf0 |= 2;
+                            stream->uf0 &= ~4;
                         }
                     }
                 }
@@ -1152,7 +1065,6 @@ extern "C" struct SndHeap *NNS_SndHeapCreate(u32 addr, u32 size) {
     NNSFndHeapHandle frmHeap;
     if (aligned > end)
         return 0;
-    /* The SndHeap InitHeap fills sits at aligned; the frame heap takes the rest. */
     if (end - aligned < sizeof(struct SndHeap))
         return 0;
     frmHeap = NNS_FndCreateFrmHeapEx((void *)(aligned + sizeof(struct SndHeap)),
@@ -1813,7 +1725,7 @@ extern "C" void SoundStream_SetVolume(struct C *c, int volume) {
         do {
             idx = c->chans[i];
             int r = SND_CalcChannelVolume(c->volume + sStreamChannelInfo[idx].volumeOffset);
-            SND_SetChannelVolume(1 << idx, r & 0xff, r >> 8); // the volume split into its low byte and the byte above
+            SND_SetChannelVolume(1 << idx, r & 0xff, r >> 8);
             i++;
         } while (i < c->chanCount);
     }
@@ -1840,7 +1752,6 @@ extern "C" void SoundStream_Release(struct C *c) {
 }
 
 void C::AdvanceBlock(void *arg) {
-    /* Kept (#821 r84): bufferAddr added inline (either order) -> bytes differ. */
     int i;
     int q = (u32)this->bufSize / (u32)this->blockCount;
     int scaled = q * this->f20;
@@ -1981,27 +1892,18 @@ extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle *handle) {
     }
 }
 
-/* NitroSystem's NNS_SndPlayerSetVolume: if the handle holds a player, set
-   its extVolume. This and the setters after it run in reverse snd_player.c
-   source order, the order the Sonic Rush Adventure decomp lists them in;
-   the handle and player types are nnsys/snd/player.h's. */
 extern "C" void NNS_SndPlayerSetVolume(NNSSndHandle *handle, int volume) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         player->extVolume = (u8)volume;
 }
 
-/* NitroSystem's NNS_SndPlayerSetInitialVolume: if the handle holds a
-   player, set its initVolume. */
 extern "C" void NNS_SndPlayerSetInitialVolume(NNSSndHandle *handle, int volume) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         player->initVolume = (u8)volume;
 }
 
-/* NitroSystem's NNS_SndPlayerMoveVolume: unless the player is fading out
-   (status 2), fade its volume to targetVolume over `frames` frames
-   (NNSi_SndFaderSet, which works in 8.8 fixed point). */
 extern "C" void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, int frames) {
     NNSSndSeqPlayer *player = handle->player;
     if (player == 0)
@@ -2011,27 +1913,18 @@ extern "C" void NNS_SndPlayerMoveVolume(NNSSndHandle *handle, int targetVolume, 
     NNSi_SndFaderSet(&player->fader, targetVolume << 8, frames);
 }
 
-/* NitroSystem's NNS_SndPlayerSetChannelPriority: SND_SetPlayerChannelPriority
-   on the player number. */
 extern "C" void NNS_SndPlayerSetChannelPriority(NNSSndHandle *handle, int priority) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         SND_SetPlayerChannelPriority(player->playerNo, priority);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTrackMute: if the handle holds a player,
-   mute (flag 1) or unmute the tracks in trackBitMask through
-   SND_SetTrackMute on its player number. */
 extern "C" void NNS_SndPlayerSetTrackMute(NNSSndHandle *handle, int trackBitMask, int flag) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         SND_SetTrackMute(player->playerNo, trackBitMask, flag);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTrackVolume: if the handle holds a player,
-   set the tracks in trackBitMask to volume (0..127) through
-   SND_SetTrackVolume, converted by SND_CalcDecibel, which
-   is the SNDi_DecibelTable lookup SNDi_DecibelTable[volume]. */
 extern "C" void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, int trackBitMask, int volume) {
     NNSSndSeqPlayer *player = handle->player;
     if (player == 0)
@@ -2039,44 +1932,30 @@ extern "C" void NNS_SndPlayerSetTrackVolume(NNSSndHandle *handle, int trackBitMa
     SND_SetTrackVolume(player->playerNo, trackBitMask, SNDi_DecibelTable[volume]);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTrackPitch: SND_SetTrackPitch
-   (SNDTrack.ext_pitch at 0xc) on the player number. The track setters
-   below take the same shape; each SND_ callee is one SNDi_SetTrackParam
-   write at the SNDTrack offset named. */
 extern "C" void NNS_SndPlayerSetTrackPitch(NNSSndHandle *handle, int trackBitMask, int pitch) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         SND_SetTrackPitch(player->playerNo, trackBitMask, pitch);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTrackPan: SND_SetTrackPan (SNDTrack.ext_pan
-   at 9). */
 extern "C" void NNS_SndPlayerSetTrackPan(NNSSndHandle *handle, int trackBitMask, int pan) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         SND_SetTrackPan(player->playerNo, trackBitMask, pan);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTrackModDepth: SND_SetTrackModDepth
-   (SNDTrack.mod.depth at 0x1a). The source puts
-   NNS_SndPlayerSetTrackPanRange between this and the pan setter; it is
-   absent here (the two are adjacent), presumably dead-stripped. */
 extern "C" void NNS_SndPlayerSetTrackModDepth(NNSSndHandle *handle, int trackBitMask, int depth) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         SND_SetTrackModDepth(player->playerNo, trackBitMask, depth);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTrackModSpeed: SND_SetTrackModSpeed
-   (SNDTrack.mod.speed at 0x19). */
 extern "C" void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle *handle, int trackBitMask, int speed) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)
         SND_SetTrackModSpeed(player->playerNo, trackBitMask, speed);
 }
 
-/* NitroSystem's NNS_SndPlayerSetTempoRatio: SND_SetPlayerTempoRatio (an
-   SNDi_SetPlayerParam write of SNDPlayer.tempo_ratio at 0x1a). */
 extern "C" void NNS_SndPlayerSetTempoRatio(NNSSndHandle *handle, int ratio) {
     NNSSndSeqPlayer *player = handle->player;
     if (player)

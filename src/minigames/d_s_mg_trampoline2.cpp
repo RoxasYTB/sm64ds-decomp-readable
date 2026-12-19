@@ -1,48 +1,47 @@
-//cpp
 #define TRMP2_BG2_PRIORITY      2
-#define TRMP2_BRUSH_LAYER       3 /* BG layer the lines are drawn on */
-#define TRMP2_FOG_SHIFT         2 /* fog is off; the shift and offset are the usual defaults */
+#define TRMP2_BRUSH_LAYER       3
+#define TRMP2_FOG_SHIFT         2
 #define TRMP2_FOG_OFFSET        0x1000
-#define TRMP2_HALF_FOV_INDEX    128 /* sin/cos table index of half the field of view, 11.25 degrees */
-#define TRMP2_BLEND_EVA         0x2e /* G2_SetBlendAlpha arguments: the blended planes and the two coefficients */
+#define TRMP2_HALF_FOV_INDEX    128
+#define TRMP2_BLEND_EVA         0x2e
 #define TRMP2_BLEND_EV1         0x10
 #define TRMP2_BLEND_EV2         0x10
 #define TRMP2_INTRO_FRAMES      90
 #define TRMP2_RESULTS_FRAMES    90
 #define TRMP2_EXIT_FRAMES       180
-#define TRMP2_WAVE_DELAY        120 /* frames between two item waves */
+#define TRMP2_WAVE_DELAY        120
 #define TRMP2_FIRST_SCORE_GATE  1000
-#define TRMP2_LINE_WIDTH        2 /* Mg_DrawLine width and colour of the line being drawn */
+#define TRMP2_LINE_WIDTH        2
 #define TRMP2_LINE_COLOUR_INTRO 0xc
 #define TRMP2_LINE_COLOUR       4
 #define TRMP2_DRAG_SOUND_TRACKS 2
-#define TRMP2_BRUSH_ROW_BYTES   4   /* one tile row: 8 pixels of 4 bits */
-#define TRMP2_PIXEL_MASK        0xf /* one 4-bit pixel */
+#define TRMP2_BRUSH_ROW_BYTES   4
+#define TRMP2_PIXEL_MASK        0xf
 #define TRMP2_NUM_LIVES         3
 #define TRMP2_SCREEN_W         256
-#define TRMP2_LIVES_X           0x6e /* x of the first life icon, px; 4 less in Spanish and Italian */
+#define TRMP2_LIVES_X           0x6e
 #define TRMP2_LIVES_X_SHIFT     4
 #define TRMP2_LIVES_Y           12
 #define TRMP2_LIVES_PITCH       0x12
 #define TRMP2_SCORE_DIGITS      6
-#define TRMP2_TUNING_PER_TEN    64 /* Trmp2Mario_SetTuning: 64 more per ten items hit, on top of 1.0 */
+#define TRMP2_TUNING_PER_TEN    64
 #define TRMP2_ITEMS_FOR_PROMPT  3
 #define TRMP2_NUM_SCORE_GATES   4
-#define TRMP2_NUM_PATTERNS      6 /* scripted waves; after them the waves are drawn at random */
+#define TRMP2_NUM_PATTERNS      6
 #define TRMP2_RANDOM_WAVE_STEPS 4
-#define TRMP2_NUM_KINDS         11 /* item positions a random wave can use */
+#define TRMP2_NUM_KINDS         11
 #define TRMP2_RARE_KIND_A       7
 #define TRMP2_RARE_KIND_B       10
 #define TRMP2_MAX_WAVE_ITEMS    7
-#define TRMP2_EDGE_MARGIN       0x18 /* px: a line may not start and end within this strip of the same screen edge */
+#define TRMP2_EDGE_MARGIN       0x18
 #define TRMP2_ARROW_SCALE       0xA00
 #define TRMP2_EMIT_PARTICLE_LIFE 0xf0
 #define TRMP2_BRUSH_FIRST_TILE  0x7000
-#define TRMP2_TILE_ROW_BYTES    4  /* one pixel row of an 8x8 4-bit tile */
+#define TRMP2_TILE_ROW_BYTES    4
 #define TRMP2_TILE_BYTES        32
 #define TRMP2_TILES_PER_ROW     32
-#define TRMP2_TILE_COORD_MASK   7   /* pixel coordinate within an 8x8 tile */
-#define TRMP2_FIRST_SIDE_KIND   5   /* kinds 0-4 sit on the centre line, 5-10 on the left and right edges */
+#define TRMP2_TILE_COORD_MASK   7
+#define TRMP2_FIRST_SIDE_KIND   5
 #define TRMP2_PIXEL_MASK        0xf
 
 #include "dFdBrightness_c.h"
@@ -55,7 +54,6 @@
 #include "nitro/fx/fx.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/fx/fx_cp.h"
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_s_mg_trampoline2_AssetId {
     ASSET_D_2D_MG_BG_TRAMPOLINE_HARD_NCG_BIN = 0x00a2,
     ASSET_D_2D_MG_BG_TRAMPOLINE_HARD_NCL_BIN = 0x00a3,
@@ -65,33 +63,6 @@ enum d_s_mg_trampoline2_AssetId {
 };
 
 #pragma opt_loop_invariants off
-/* dScMgTrampoline2_c -- Trampoline Terror. Draw lines on the touch screen
- * so Mario can bounce through the shapes that drop in.
- *
- * Functions are in reverse ROM order; do not reorder.
- * opt_loop_invariants is off for the whole file. Measured 2026-11-06:
- * PaintSquare is the only function in the TU whose bytes move when
- * invariants are hoisted, and the setting still cannot be narrowed to it --
- * this TU leaves codegen deferred, so mwccarm reads the state at the end of
- * the file and an `on` placed after PaintSquare (or after the function
- * following it) puts hoisting back for PaintSquare as well.
- * Kept, re-measured (#821, 2026-11-16): without the pragma the other 41
- * functions still match and PaintSquare is 0x188 of 0x170 (hoisted
- * constants spill past the ROM's five stack words). dScMgTrampoline_c's
- * spelling of the same body 0x188; for loops with x and y as products of
- * the counters 0x184-0x18c; the layer read once before the loops 0x188.
- * The siblings in d_s_mg_trampoline.cpp and d_s_mg_teresa.cpp keep the
- * same pragma. Kept (#821 r79): y recomputed from the row counter, the
- * inner loop as a do-while and a row pointer are 0x180/0x180/0x18c.
- * TUBUILD CONFLICT
- * lines stay; the manifest pairs them.
- *
- * leftovers:
- * - 0x7acc has no matched read.
- * - The 0x78-element pool helpers stay free functions over char *; they
- *   read the record through Trmp2Spinner.h's view.
- * - TrmpItem's +0x1a8 array (five Vector2s, mUnusedVec) has no known role.
- */
 
 #include "common.h"
 #include "types.h"
@@ -114,21 +85,18 @@ enum d_s_mg_trampoline2_AssetId {
 #include "owner_language_ids.h"
 extern const s16 FX_SinCosTable_[];
 
-
-/* local: the ROM re-reads the slot byte at each use here, so keep the read volatile. */
 #define TRMP2_POOL_MARIOS    5
 #define TRMP2_POOL_ITEMS     10
 #define TRMP2_POOL_POPUPS    10
 #define TRMP2_POOL_SPINNERS  0x14
-#define TRMP2_SPINNER_SIZE   0x78 /* sizeof(Trmp2Spinner) */
+#define TRMP2_SPINNER_SIZE   0x78
 #define TRMP2_SPINNER_LIFE_FRAMES 240
 #define TRMP2_MAX_LEVEL      9998
-#define TRMP2_RAND_MASK      0x7fffffff /* RandomIntInternal result without the sign bit */
+#define TRMP2_RAND_MASK      0x7fffffff
 
-/* Screen: the brush layer is drawn on BG2, 4bpp, 8x8 tiles. */
 #define TRMP2_SCREEN_W       0x100
 #define TRMP2_SCREEN_H       0xc0
-#define TRMP2_SCREEN_TILES   768 /* 32 x 24 tiles */
+#define TRMP2_SCREEN_TILES   768
 #define TRMP2_BG2_BYTES      0x6000
 #define TRMP2_BG2_CHAR_OFFSET 0x4000
 #define TRMP2_BG_PLTT_OFFSET 0x1a0
@@ -140,13 +108,9 @@ extern const s16 FX_SinCosTable_[];
 
 #define ACTIVE_SLOT (gActivePlayerSlot)
 
-/* The forward declarations below are local stand-ins for types that have
- * no header yet (issue #2497). */
-
 struct BMD_File;
 
 struct Vector3_16f;
-
 
 struct Tbl {
     int a, b, c;
@@ -156,8 +120,6 @@ typedef unsigned char u8;
 
 typedef unsigned short u16;
 
-/* A scripted wave supplies one position and three parameters per item.
- * Positions are Q12; angles rotate the item's forward vector in the XY plane. */
 struct Trampoline2WaveDef {
     int count;
     const VecFx32 *positions;
@@ -165,10 +127,6 @@ struct Trampoline2WaveDef {
     const short *itemTypes;
     const short *motionTypes;
 };
-
-/* TUBUILD CONFLICT -- alternate body of struct 'dExtSimpleModel_c', from the legacy file for Trmp2Spinner_Destruct, NOT applied:
-struct dExtSimpleModel_c { ~dExtSimpleModel_c(); };
-*/
 
 void Trmp2Spinner_Update(char *obj);
 void Trmp2Spinner_Init(void *obj, int hitCount);
@@ -201,10 +159,7 @@ extern s16 sTrmp2IntroFromX;
 extern s16 sTrmp2IntroToX;
 extern s16 sTrmpStartTouchY;
 extern short sTrmpStartTouchX;
-/* The stylus origin (0, 0) a round starts from. StartRound copies the whole
-   pair into mTouchStart and mTouch, and the two struct copies are what keep
-   retail's second pair of reads (field-by-field halfword copies would be
-   folded into one). */
+
 extern Vec2s gShort2Zero;
 extern u8 gMainScreenLayers;
 extern void *LoadFile(int handle);
@@ -221,10 +176,7 @@ extern OamAttr *sMgTextSpritesSpanish[];
 extern OamAttr *sMgTextSpritesFrench[];
 extern OamAttr *sMgTextSpritesGerman[];
 extern OamAttr *sMgTextSpritesItalian[];
-/* Both callers use the existing ov006 helpers' void(void) contracts. The
- * unrelated daPly_c::St_Null_Init at the same RAM address belongs to ov002. */
 
-/* Data owned by this production TU; the original TU grouping is inferred. */
 int sTrmp2TouchBlocked = 1;
 BaseSpawnInfo<dScMgTrampoline2_c> g_profile_MG_TRAMPOLINE2 = {
     dScMgTrampoline2_c_classInit,
@@ -249,8 +201,6 @@ extern "C" void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4)
 int ScreenXToPan(int a);
 int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
-/* The three models, mTexAnim and mUnusedVec are all built before the
-   empty body, in declaration order. */
 TrmpItem::TrmpItem() {}
 
 dScMgTrampoline2_c *dScMgTrampoline2_c_classInit(void) {
@@ -298,8 +248,6 @@ void dScMgTrampoline2_c::InitDisplay() {
     InitBrush(TRMP2_BRUSH_LAYER);
 }
 
-/* Vtable slot 0 (the name is inferred): load the screens, set up both
- * cameras and the object pools, then start a round through StartRound. */
 s32 dScMgTrampoline2_c::InitResources() {
     s32 fov;
 
@@ -340,8 +288,7 @@ s32 dScMgTrampoline2_c::InitResources() {
     return 1;
 }
 
-/* Vtable slot 18: reset the round. */
-void dScMgTrampoline2_c::StartRound(int /* arg */) {
+void dScMgTrampoline2_c::StartRound(int ) {
     G2_SetBlendAlpha(1, TRMP2_BLEND_EVA, TRMP2_BLEND_EV1, TRMP2_BLEND_EV2);
 
     mTouchStart = gShort2Zero;
@@ -378,8 +325,7 @@ void dScMgTrampoline2_c::StartRound(int /* arg */) {
     BeginIntro();
 }
 
-/* CanEndState: the vtable slot is this class's own; the name is inferred. */
-int dScMgTrampoline2_c::CanEndState(int /* mode */) {
+int dScMgTrampoline2_c::CanEndState(int ) {
     Puff_ClearAll(0, sTrmp2PuffXByLanguage[GetGameLanguage()]);
     return 1;
 }
@@ -426,14 +372,7 @@ void dScMgTrampoline2_c::StateIntro() {
 
     {
         int t = FX_Div(counter << 12, FX32_CONST(90));
-        /* Kept volatile: the ROM spills the previous point to the stack
-           across the random draw, as in dScMgTrampoline_c::StateIntro.
-           Measured 2026-11-16 (#821 r22): plain s16 locals shrink it
-           to 0x198 of 0x1a0; a whole-struct copy `Vec2s prev = mTouch`
-           keeps the stack slot but loads it with ldrh, not ldrsh
-           (10/104). Kept (#821 r79): memberwise Vec2s prev, an s16 prev[2]
-           array, int locals and `prev = mTouch` assigned after declaration
-           are 0x198. */
+
         volatile s16 old9c = mTouch.x;
         volatile s16 old9e = mTouch.y;
         int mixRaw = sTrmp2IntroToX * t + sTrmp2IntroFromX * (FX32_ONE - t);
@@ -452,7 +391,6 @@ void dScMgTrampoline2_c::StateIntro() {
 void dScMgTrampoline2_c::BeginPlay() {
     mTimer = TRMP2_EXIT_FRAMES;
     mInputEnabled = 1;
-    /* The callee ignores r0; this + 0x7b00 lands mid-element in mScorePopups. */
     Trmp2Mario_PlaceAtStart();
     mState = &dScMgTrampoline2_c::StatePlay;
 }
@@ -472,7 +410,7 @@ void dScMgTrampoline2_c::StatePlay() {
         if (sTrmpItemsHit == TRMP2_ITEMS_FOR_PROMPT)
             mPromptEnabled = 0;
     }
-    Trmp2Mario_SetTuning((sTrmpItemsHit / 10) * TRMP2_TUNING_PER_TEN + FX32_ONE); /* one step per ten items hit */
+    Trmp2Mario_SetTuning((sTrmpItemsHit / 10) * TRMP2_TUNING_PER_TEN + FX32_ONE);
     if (sTrmp2Lives == 0) {
         mInputEnabled = 0;
         BeginResults();
@@ -613,25 +551,24 @@ void dScMgTrampoline2_c::UpdateTouchInput() {
     }
 }
 
-/* The band (0-4, roughly top to bottom) of a random-wave spawn point; each band has a left and a right slot in SpawnWave's occupancy mask. */
 int Trmp2_ColumnForKind(int x) {
     switch (x) {
     case 0:
     case 1:
-    case 2: /* kinds 0-2: the three upper points of the centre line */
-        return 0; /* the kinds sharing column 0 */
-    case 5: /* kind 5: left edge, upper */
-    case 8: /* kind 8: right edge, upper (same height as 5) */
+    case 2:
+        return 0;
+    case 5:
+    case 8:
         return 1;
-    case 3: /* kind 3: centre line, fourth point */
-    case 4: /* kind 4: centre line, lowest point */
-        return 2; /* band 2 */
-    case 6: /* kind 6: left edge, middle */
-    case 9: /* kind 9: right edge, middle */
-        return 3; /* band 3 */
-    case 7: /* kind 7: left edge, below the floor line */
-    case 10: /* kind 10: right edge, below the floor line */
-        return 4; /* band 4 */
+    case 3:
+    case 4:
+        return 2;
+    case 6:
+    case 9:
+        return 3;
+    case 7:
+    case 10:
+        return 4;
     }
     return 0;
 }
@@ -641,27 +578,27 @@ unsigned short Trmp2_OccupancyBits(int sel, int b) {
     switch (sel) {
     case 0:
         if (b == 0)
-            r |= 4; /* bit 2 */
+            r |= 4;
         break;
     case 1:
         if (b == 0)
-            r |= 0x60; /* bits 5 and 6 */
+            r |= 0x60;
         else
-            r |= 2; /* bit 1 */
+            r |= 2;
         break;
-    case 2: /* band 2 */
+    case 2:
         if (b == 0)
-            r |= 0x48; /* bits 3 and 6 */
+            r |= 0x48;
         break;
-    case 3: /* band 3 */
+    case 3:
         if (b == 0)
-            r |= 0x100; /* bit 8 */
+            r |= 0x100;
         else
-            r |= 0x28; /* bits 3 and 5 */
+            r |= 0x28;
         break;
-    case 4: /* band 4: only the right slot blocks anything */
+    case 4:
         if (b == 1)
-            r |= 0x80; /* bit 7 */
+            r |= 0x80;
         break;
     }
     return r;
@@ -669,7 +606,7 @@ unsigned short Trmp2_OccupancyBits(int sel, int b) {
 
 int Trmp2_PickFaceA(int x) {
     fx32 r;
-    if (x < 5) { /* kinds 0-4 take faces 4 or 5, the others 6 or 7: 3 in 4 get the first */
+    if (x < 5) {
         r = RAND_FX();
         return r < FX32_CONST(0.75) ? TRMP_MOTION_SWAY : TRMP_MOTION_SPIN_SWAY;
     }
@@ -724,7 +661,7 @@ void dScMgTrampoline2_c::SpawnWave() {
             column = Trmp2_ColumnForKind(kind);
             {
                 int shift = column * 2;
-                int rightBit = 2 << shift; /* each column owns two occupancy bits: left, then right */
+                int rightBit = 2 << shift;
                 int leftBit = 1 << shift;
                 int savedOccupancy;
 
@@ -778,8 +715,6 @@ void dScMgTrampoline2_c::SpawnWave() {
     }
 }
 
-/* Steps the score-pop list, the particle, and the current state.
-   mRamp is written into the particle's byte at +0x58. */
 s32 dScMgTrampoline2_c::Behavior() {
     int saved = sTrmp2Score;
 
@@ -801,8 +736,6 @@ s32 dScMgTrampoline2_c::Behavior() {
     return 1;
 }
 
-/* Vtable slot 9. Light 0 points down -z tilted -0x4000 about x; lights 0 and
- * 1 are white. */
 s32 dScMgTrampoline2_c::Render() {
     Vector3 m;
     int count;
@@ -848,14 +781,12 @@ s32 dScMgTrampoline2_c::Render() {
     return 1;
 }
 
-/* Vtable slot 3: two teardown calls. */
 s32 dScMgTrampoline2_c::CleanupResources() {
     TrmpItem::ReleaseFiles();
     Mg_CommitRecords();
     return 1;
 }
 
-/* OnGraphCallback2: the vtable slot is this class's own; the name is inferred. */
 int dScMgTrampoline2_c::OnGraphCallback2() {
     if (!dScMgD3DBase_c::OnGraphCallback2())
         return 0;
@@ -873,22 +804,16 @@ int dScMgTrampoline2_c::OnGraphCallback2() {
     return 1;
 }
 
-/* OnGraphCallback3: the vtable slot is this class's own; the name is inferred. */
 int dScMgTrampoline2_c::OnGraphCallback3() {
     return dScMgD3DBase_c::OnGraphCallback3() != 0;
 }
 
-/* A stylus point's x. Read through this accessor, OnGraphCallback0
-   loads mTouchStart.x again for the line it creates, as the cartridge
-   does, after the edge test has already read it. */
 static inline s16 PointX(const Vec2s *point) {
     return point->x;
 }
 
-/* OnGraphCallback0: the vtable slot is this class's own; the name is inferred. */
 int dScMgTrampoline2_c::OnGraphCallback0() {
-
-    s16 buf[5]; /* buf[0] is the fill value that clears the layer; buf[1..4] hold the line as x0, y0, x1, y1 */
+    s16 buf[5];
 
     if (!dScMgBase_c::OnGraphCallback0())
         return 0;
@@ -913,7 +838,7 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
             buf[1] = mTouchStart.x;
             buf[2] = mTouchStart.y;
             buf[3] = mTouch.x;
-            buf[4] = mTouch.y; /* end y of the line (buf[1..4] = x0, y0, x1, y1) */
+            buf[4] = mTouch.y;
             if (TrmpLine::Create(&buf[1], &buf[3])) {
                 PlayBank2AtScreenX(NCS_SE_MGS_TRPOL2, (mTouchStart.x + mTouch.x) << 11);
             } else {
@@ -951,11 +876,11 @@ void dScMgTrampoline2_c::InitBrush(int layer) {
         scrPtr = (char *)G2_GetBG1ScrPtr();
         charPtr = (char *)G2_GetBG1CharPtr();
         break;
-    case 2: /* BG2 */
+    case 2:
         scrPtr = (char *)G2_GetBG2ScrPtr();
         charPtr = (char *)G2_GetBG2CharPtr();
         break;
-    case 3: /* BG3 */
+    case 3:
         scrPtr = (char *)G2_GetBG3ScrPtr();
         charPtr = (char *)G2_GetBG3CharPtr();
         break;
@@ -975,9 +900,6 @@ void dScMgTrampoline2_c::InitBrush(int layer) {
     GX_LoadBGPltt(sTrmp2BrushPltt, TRMP2_BRUSH_PLTT_OFFSET, TRMP2_BRUSH_PLTT_BYTES);
 }
 
-/* Vtable slot 34 (name not evidenced): plot an n by n square of 4-bit pixels
- * into the current touch-screen layer. The same body as dScMgTrampoline_c's,
- * with its own scratch buffer. */
 void dScMgTrampoline2_c::PaintSquare(int x_base, int y, int val, int n) {
     int half;
     int x0;
@@ -1005,10 +927,10 @@ void dScMgTrampoline2_c::PaintSquare(int x_base, int y, int val, int n) {
                         case 1:
                             ret = G2_GetBG1CharPtr();
                             break;
-                        case 2: /* BG2 */
+                        case 2:
                             ret = (char *)G2_GetBG2CharPtr();
                             break;
-                        case 3: /* BG3 */
+                        case 3:
                             ret = G2_GetBG3CharPtr();
                             break;
                         default:
@@ -1036,7 +958,6 @@ Trmp2Spinner::Trmp2Spinner() {
     mLifeTimer = 0;
 }
 
-/* mModel's destructor runs after the body. */
 Trmp2Spinner::~Trmp2Spinner() {
     sTrmp2StarModelFile.Release();
 }
@@ -1132,9 +1053,9 @@ void Trmp2Spinner_Init(void *r0, int value) {
     } else if (rnd < t.b) {
         idx = 1;
     } else if (rnd < t.c) {
-        idx = 2; /* colour 2 of sTrmp2SpinnerColors: random roll between thresholds b and c */
+        idx = 2;
     } else {
-        idx = 3; /* colour 3 of sTrmp2SpinnerColors: random roll at or above threshold c */
+        idx = 3;
     }
     spinner->mModel.SetEmissionColor(sTrmp2SpinnerColors[idx]);
     int scale = value * TRMP2_ARROW_SCALE;
@@ -1173,20 +1094,10 @@ extern "C" void Trmp2Spinner_UpdateMatrix(char *raw) {
     SPINNER(raw)->mModel.Render(&SPINNER(raw)->mScale);
 }
 
-/* The body is empty; mUnusedVec, mTexAnim and the models are destroyed
-   after it, in reverse declaration order. */
 TrmpItem::~TrmpItem() {}
 
-/* D1 and D0 come from the inline destructor in dScMgTrampoline2_c.h. */
-
-/* sTrmp2StarModelFile is the spinners' star model, file ID 537:
- * Trmp2Spinner_SetModel loads it and ~Trmp2Spinner releases it. */
 ModelFileA sTrmp2StarModelFile(ASSET_MINI_STAR_BMD);
 
-/* Scripted wave constants and random-wave positions. The array lengths follow
- * the observed consumers; original declaration grouping is not recovered.
- * The pinned linker's ALIGNALL(4) separates odd-length short arrays naturally.
- * Palette and spinner colors use the native 16-bit DS palette format. */
 extern const short sTrmp2Wave3MotionTypes[2] = {2, 2};
 extern const short sTrmp2Wave3Angles[2] = {0x4000, 0x4000};
 extern const short sTrmp2Wave3ItemTypes[2] = {2, 2};
@@ -1239,5 +1150,4 @@ extern const Trampoline2WaveDef sTrmp2SpawnDefs[6] = {
     {3, sTrmp2Wave4Positions, sTrmp2Wave4Angles, sTrmp2Wave4ItemTypes, sTrmp2Wave4MotionTypes},
     {5, sTrmp2Wave5Positions, sTrmp2Wave5Angles, sTrmp2Wave5ItemTypes, sTrmp2Wave5MotionTypes}};
 
-/* Ledge flag, then the effect and spinner words through sTrmp2Spinners. */
 int sTrmpAnyOnLedge[8];

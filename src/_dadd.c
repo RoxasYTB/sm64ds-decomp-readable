@@ -1,29 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _dadd (ITCM) -- double-precision add. The
-// compiler emits a call to this for every `+` on a double; it is the toolchain's own
-// runtime, shipped as assembly, and there is no C source for it in the game.
-//
-// Operands arrive in r0:r1 and r2:r3 and the sum comes back in r0:r1, already outside the
-// C ABI for doubles. The entry XORs the two sign bits into `ip`: same sign falls straight
-// into this function's own magnitude-ADD core (right after the header, no branch taken);
-// differing signs need a magnitude SUBTRACT instead, so the taken branch tail-jumps into
-// `_dsub` (the double-subtract primitive two rows down) at its OWN magnitude-
-// subtract core, `_dsub_core` (its header's +0x10). `_dsub` is built
-// the same way in reverse: its own same-sign case IS a subtract (falls into its local
-// core) and its differing-sign case tail-jumps back into THIS function's magnitude-add
-// core, `_dadd_core` (this function's header's +0x10) -- a live entry into
-// the middle of a sibling function's body, which no C construct can express (there is no
-// way to jump into another function's interior and keep executing with its register
-// state, let alone have two functions each be the other's continuation).
-// config/arm9/itcm/symbols.txt carries `_dadd_core` and `_dsub_core` as the two label
-// aliases this cross-linkage needs.
-//
-// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
-// matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
-// exception code -- the same helpers _dmul uses, confirming this is one
-// hand-written runtime block, not compiled C.
-
 #include "softfp_trap.h"
 
 extern unsigned int *__rt_fp_status_addr(void);

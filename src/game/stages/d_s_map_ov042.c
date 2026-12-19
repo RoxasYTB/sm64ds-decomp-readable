@@ -1,22 +1,13 @@
-/* Stage data of level 34, "Rainbow Mario" in the debug stage select (files
- * data/stage/rainbow_mario/: Wing Mario Over the Rainbow). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_RAINBOW_MARIO_ALL_BMD = 0x07b0,
     ASSET_RAINBOW_MARIO_KCL = 0x07ae,
     ASSET_RAINBOW_MARIO_ICG_BIN = 0x07b1,
     ASSET_RAINBOW_MARIO_ICL_BIN = 0x07b2,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern s16 sRainbowMarioMinimapScales[1];
 extern u16 sRainbowMarioMinimapTiles[1];
@@ -80,7 +71,6 @@ ObjSubTable sRainbowMarioObjSubTables[6] = {
 };
 
 StandardEntry sRainbowMarioEntrances[4] = {
-    /* 0: from Castle 2F, sCastle2fExits[9] */
     {0x0000, 0x0000, 0x0abe, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, 0x0064, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},
     {0x0000, 0x0190, 0x06d6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0278},

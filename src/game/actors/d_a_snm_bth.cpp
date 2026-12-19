@@ -1,34 +1,18 @@
-//cpp
-/* The snowman's breath. Fifty SnowmanBreathParticle members sit in this
- * file because their functions sit between the actor's destructor and its
- * other methods. Its RTTI names dActor_c as the base.
- * Was SnowmanBreath. Key function ~daSnmBth_c under
- * defer_codegen off: D1 daSnmBth_c, D0 daSnmBth_c, D2 deadstripped.
- */
-// leftovers:
-// - SnowmanBreathParticle is a coined name. ov027 has no type string for
-//   the member struct.
-// - IsPlayerInRange tests the box as one positive `&&` condition. The
-//   negated `||` form makes the function 4 bytes larger.
-
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SNM_BTH_TRY_SPAWN_TIMER_FRAMES 22
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define SNM_BTH_MSG_BEHAVIOR 0xbb
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SNM_BTH_POS_SHIFT 3
-#define SNM_BTH_CAP_SPAWN_PARAM 3 /* low byte of the cap's spawn param (its param1 << 8 is the player character) */
-#define SNM_BTH_ANGLE_RANGE_MASK 0x1fff /* random spread of the heading, 0 to just under 45 degrees (centred by DEG(22.5)) */
-#define SNM_BTH_TALK_STEP_WAIT_END 2 /* talk step: wait for the player's talk to finish */
-#define SNM_BTH_PARTICLE_PERIOD_MASK 7 /* a particle is launched on 7 frames out of 8 */
-#define SNM_BTH_PARTICLE_COUNT 50 /* the size of the mParticles ring */
-#define SNM_BTH_GAME_MODE_CASTLE_FALL 2 /* gGameMode value (GameMode.h GAME_MODE_CASTLE_FALL): Render and Behavior do nothing */
-#define SNM_BTH_START_POS_X 0x3fa770 /* InitResources places the actor at this fixed spot (y is 3250 units) */
+#define SNM_BTH_CAP_SPAWN_PARAM 3
+#define SNM_BTH_ANGLE_RANGE_MASK 0x1fff
+#define SNM_BTH_TALK_STEP_WAIT_END 2
+#define SNM_BTH_PARTICLE_PERIOD_MASK 7
+#define SNM_BTH_PARTICLE_COUNT 50
+#define SNM_BTH_GAME_MODE_CASTLE_FALL 2
+#define SNM_BTH_START_POS_X 0x3fa770
 #define SNM_BTH_START_POS_Z 0x46988e
 #define SNM_BTH_START_ANGLE_Y 0x5d30
 #pragma defer_codegen off
@@ -48,12 +32,10 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_PENGUIN_DEFENDER 258
 #define ACTOR_OBJ_MARIO_CAP 269
 
-/* This scene owns the position used by the breath effect. */
 extern Vector3 sSnowmanBreathOrigin;
 
 extern "C" {
@@ -63,9 +45,6 @@ extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
 }
 
-
-/* Actor ID 0xbf is PLAYER. int-returning, so the ROM materializes the 0/1
- * before testing it; a direct `!=` does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -226,8 +205,6 @@ int daSnmBth_c::IsPlayerInRange()
     return 0;
 }
 
-/* daSnmBth_c::CleanupResources -- vtable slot 3. Releases the three shared
- * files the class holds; it never touches `this`. */
 int daSnmBth_c::CleanupResources()
 {
     gMarioCapModelFile.Release();
@@ -236,8 +213,6 @@ int daSnmBth_c::CleanupResources()
     return 1;
 }
 
-/* daSnmBth_c::OnPendingDestroy -- vtable slot 12. The ROM body is empty: the
- * override exists only to occupy the slot. */
 void daSnmBth_c::OnPendingDestroy()
 {
 }
@@ -346,15 +321,11 @@ int daSnmBth_c::InitResources()
     return 1;
 }
 
-/* SNOWMAN_BREATH factory. */
 daSnmBth_c *daSnmBth_c_classInit() {
     return new daSnmBth_c();
 }
 
-/* Construction and destructor registration belong to this translation unit. */
 Vector3 sSnowmanBreathOrigin(0x27a52b, 0xdf2000, 0x2626bb);
 
-/* The actor registry uses this factory, priorities, flags and clip ranges.
- * SpawnInfo and the profile name are reconstructed interface names. */
 extern "C" SpawnInfo<daSnmBth_c> g_profile_SNOWMAN_BREATH = {
     daSnmBth_c_classInit, 0x113, 0x86, 0x00800002, 0, 0x3e8000, 0x1000000, 0x7d0000};

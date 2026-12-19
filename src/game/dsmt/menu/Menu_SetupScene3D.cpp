@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007Work.h"
 #include "Ov007Camera.h"
@@ -10,11 +9,7 @@
 #include "nitro/gx/g3imm_light.h"
 #include "nitro/fx/fx.h"
 #include "Vector3Bits.h"
-/* C++ because of the Ov007Texture member calls. C++ copies a VecFx32 field by
-   field, so the light sources are copied as Vector3Bits to get the block copy
-   the cartridge does. */
 
-/* The lights' source points: lights[0] per menu, lights[1] in menu 0. */
 extern "C" VecFx32 gSceneLight0Sources[];
 extern "C" VecFx32 gTitleLight1Source;
 
@@ -30,18 +25,12 @@ extern "C" void PickerScene_Create(int transitionMode, int figureIndex);
 extern "C" void MeshScene_Create(void);
 extern "C" void FileCache_Release(int slot);
 
-
-/* Sets up one of the menu's 3D scenes: the title face (toon shading), the
- * sketch picker, or the mesh backdrop (highlight shading). Places the lights,
- * binds the menu textures (two of them from the language's own file), then
- * sets the scene's camera, VRAM regions, textures and objects. */
 extern "C" void Menu_SetupScene3D(int scene) {
     int languageFile = 0;
     int i;
     void *menuTextures;
 
     Menu_FadeToonPalette(0, 0);
-
 
     *(Vector3Bits *)&gMenuWork->lights[0]->source = *(Vector3Bits *)&gSceneLight0Sources[scene];
 
@@ -75,7 +64,7 @@ extern "C" void Menu_SetupScene3D(int scene) {
         ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_SETTINGS_BUTTONS])->UploadToVram();
         ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_OK_LOCALIZED])->UploadToVram();
         ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_TITLE_BUTTONS])->UploadToVram();
-        ((Ov007Texture *)gMenuWork->textures[9])->UploadToVram(); /* texture 9 of the menu file: no other code names it */
+        ((Ov007Texture *)gMenuWork->textures[9])->UploadToVram();
         ((Ov007Texture *)gMenuWork->textures[MENU_TEXTURE_MESSAGE_WINDOW])->UploadToVram();
         MenuEffect_UploadVram();
     } break;

@@ -1,27 +1,3 @@
-//cpp
-/* daTgz_c -- the Spiny on the castle roof, ov077.
- *
- * Six PMF state records (SetState picks one): 0 Spin, 1 Walk, 2 Knockback,
- * 3 YoshiMouth, 4 Spit, 5 KnockedAway. State 0 is the
- * spinning bounce that settles back into the walk (state 1); state 4 spins
- * the same way after its carrier lets go. State 5 is the knock-away: it springs
- * up at vertical speed 40.0, flips backward 0x1000 a frame, and on landing
- * (or 45 frames later) drops a coin, poofs and is destroyed. It caches the
- * water surface under it once, splashes on entry, and poofs away if it sinks
- * too far or drops below course 0x1c's floor. Outside states 4 and 5, while
- * it is more than 1500.0 from the player it stops updating and counts
- * mDespawnTimer down from 44 frames, then is destroyed with no poof.
- *
- * Load-bearing:
- *   Function order is ROM-ascending. `#pragma defer_codegen off` makes
- *   CodeWarrior emit each definition where it stands, and the destructor pair
- *   comes out D1 then D0. One ~daTgz_c() emits both; a hand-mangled D0 next
- *   to it is the mwccarm ICE (ELFgen.c:483).
- *
- * deslop leftovers:
- * - St_Spit_Init and St_YoshiMouth_Main: carrier->mPos.x/.y/.z is -4
- *   (0x17c->0x178, 0xac->0xa8). The ROM keeps add #0x5c then [0]/[4]/[8].
- */
 #include "decl_common.h"
 #include "ParticleIds.h"
 #include "Particle__System.h"
@@ -43,33 +19,28 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
-#define TGZ_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define TGZ_HURT_DAMAGE 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES 45
 #define TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES 44
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define TGZ_POS_SHIFT 3
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define TGZ_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE)
 
-/* Opacity (0..31) of the drop shadow. */
 #define TGZ_SHADOW_ALPHA 15
-#define TGZ_GROUND_PROBE_HEIGHT FX32_CONST(200) /* the ground probe starts this far above it */
-#define TGZ_TUMBLE_SPEED 0x4e20 /* mAngle.x advance per frame while it tumbles after a hit */
-#define TGZ_DROP_BOUNCE_PERCENT 60 /* the knocked-away and spit-out bounces keep this share of the fall speed */
-#define TGZ_KNOCKBACK_BOUNCE_PERCENT 50 /* the knockback bounce keeps this share */
+#define TGZ_GROUND_PROBE_HEIGHT FX32_CONST(200)
+#define TGZ_TUMBLE_SPEED 0x4e20
+#define TGZ_DROP_BOUNCE_PERCENT 60
+#define TGZ_KNOCKBACK_BOUNCE_PERCENT 50
 #define TGZ_PERCENT 100
-#define TGZ_DROWN_DEPTH FX32_CONST(200) /* it disappears this far below the water surface */
-#define TGZ_TURN_RATE 0x64 /* ApproachLinear step of its yaw toward mTurnTarget, angle units per frame */
-#define TGZ_WALK_SPEED 0x1b33 /* mHorzSpeed once it starts walking: ~1.7 units per frame */
-#define TGZ_PROFILE_FLAG_10000000 0x10000000 /* profile-authored mFlags bit (consumer not recovered), set when it lands from the spit state */
+#define TGZ_DROWN_DEPTH FX32_CONST(200)
+#define TGZ_TURN_RATE 0x64
+#define TGZ_WALK_SPEED 0x1b33
+#define TGZ_PROFILE_FLAG_10000000 0x10000000
 
 #pragma defer_codegen off
 
-/* gTgzStates indices: the state SetState installs. */
 #define STATE_SPIN 0
 #define STATE_WALK 1
 #define STATE_KNOCKBACK 2
@@ -77,25 +48,17 @@
 #define STATE_SPIT 4
 #define STATE_KNOCKED_AWAY 5
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
-/* The BCA gTgzWalkAnimFile has loaded. */
 #define TGZ_BCA (gTgzWalkAnimFile.filePtr)
 
-/* Runtime asset handle, distinct from the NitroFS file ID. */
 enum daTgz_c_AssetId { ASSET_TOGEZO_WALK_BCA = 0x042b };
 
 AnimFile gTgzWalkAnimFile(ASSET_TOGEZO_WALK_BCA);
 
-/* One {enter, update} record per state; SetState selects one and
- * CallStateEnter and CallStateUpdate call through it. State 1's entry returns
- * nothing, so its pointer is cast to the shared record type. */
 typedef daTgz_c::StateFunc TgzState;
 typedef daTgz_c::State TgzStateRecord;
 
@@ -109,7 +72,6 @@ TgzStateRecord gTgzStates[6] = {
 };
 
 extern "C" {
-/* Lakitu's model handles, owned and constructed by d_a_jgm.cpp's static init. */
 extern ModelFile gPaipoModelFile;
 extern ModelFile gTogezoModelFile;
 
@@ -119,28 +81,20 @@ extern signed char gCurrentSublevel;
 int SurfaceInfo_TestFlag0x20(int *p);
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
-/* Vtable slot 16. The compiler writes the whole body: one vtable store, the
- * members in reverse, then ~dActor_c. Slot 17 (D0) is the deleting variant of
- * this same definition. */
 daTgz_c::~daTgz_c()
 {
 }
 
-/* Vtable slot 18. */
 int daTgz_c::OnYoshiTryEat()
 {
     return YOSHI_EAT_HOLD;
 }
 
-/* Vtable slot 29: the height an egg aims at (30.0). */
 int daTgz_c::OnAimedAtWithEgg()
 {
     return FX32_CONST(30);
 }
 
-/* Until one is found, probe for a water surface below the Spiny and cache
- * its height in mWaterY. Returns how far above it the Spiny is (0 while
- * nothing has been found). */
 int daTgz_c::GetHeightAboveWater() {
     if (this->mWaterY == 0) {
         dBgCh_Gnd rg;
@@ -165,7 +119,6 @@ int daTgz_c::GetHeightAboveWater() {
     return this->mPos.y - this->mWaterY;
 }
 
-/* Is the Spiny below the cached water surface? */
 int daTgz_c::IsUnderwater() {
     int waterY = this->mWaterY;
     if (waterY == 0)
@@ -173,8 +126,6 @@ int daTgz_c::IsUnderwater() {
     return waterY > this->mPos.y;
 }
 
-/* Toxic floor destroys the Spiny. A sloped floor rewrites vertical speed
- * from mSpeed.x/mSpeed.z and pitches mAngle.x/mAngle.z to the normal. */
 void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
     Vector3 pos;
     Vector3 normal;
@@ -220,8 +171,6 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
     }
 }
 
-/* Hit response while walking or spinning. Egg and the knock-up destroy or
- * launch; a shell / metal / attack hit in state 1 starts the chase. */
 void daTgz_c::HandlePlayerCollision() {
     daPly_c *player;
     int b;
@@ -293,10 +242,6 @@ static inline int IsBeingEaten(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-/* Hit response during the spin. Mega sets the heading away from the player
- * (Vec3_HorzAngle takes the angle from its first point to its second) and
- * turns the model the other way to face him, then knocks it away; fire is
- * ignored; anything else hurts the player. */
 void daTgz_c::HandlePlayerCollisionSpinning() {
     unsigned int id = this->mdCcAc_c.otherOwner;
     if (id == 0)
@@ -327,8 +272,6 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-/* Tumble matrix: translate to pos>>3, up by the egg-aim height, rotate, then
- * back down by that height, and keep the result on the anim model's matrix. */
 void daTgz_c::UpdateTumbleMatrix() {
     int v[3];
     Vec3_Asr(reinterpret_cast<Vector3 *>(v), &this->mPos, TGZ_POS_SHIFT);
@@ -342,7 +285,6 @@ void daTgz_c::UpdateTumbleMatrix() {
     this->mAnmModel.mat4x3 = gScratchMtx;
 }
 
-/* Upright matrix on the still model in states 0 and 4, otherwise on the anim. */
 void daTgz_c::UpdateModelMatrix() {
     int v = this->mState;
     int b = 1;
@@ -376,7 +318,6 @@ void daTgz_c::UpdateMatrixAndShadow() {
     this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), TGZ_SHADOW_ALPHA);
 }
 
-/* State 5 update: tumble backward until the ground or the 45-frame timer. */
 int daTgz_c::St_KnockedAway_Main() {
     mAngle.x = mAngle.x - DEG(22.5);
     mAnmModel.dExtFrameCtrl_c::Advance();
@@ -400,7 +341,6 @@ int daTgz_c::St_KnockedAway_Main() {
     return 1;
 }
 
-/* State 5 entry: launch upward at 40.0 and arm the 45-frame tumble. */
 int daTgz_c::St_KnockedAway_Init() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     mHorzSpeed = FX32_CONST(10);
@@ -418,7 +358,6 @@ int daTgz_c::St_KnockedAway_Init() {
     return 1;
 }
 
-/* State 4 update: the same spin as state 0, after the carrier lets go. */
 int daTgz_c::St_Spit_Main() {
     Vector3 vec;
     int x, y, z;
@@ -464,7 +403,6 @@ int daTgz_c::St_Spit_Main() {
     return 1;
 }
 
-/* State 4 entry: leave the carrier, pop up in front of it, and start spinning. */
 int daTgz_c::St_Spit_Init() {
     dActor_c *carrier;
     s16 sinv;
@@ -522,12 +460,10 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
     return (actor->mFlags & bit) != 0;
 }
 
-/* Held update: stick to the carrier, or on release enter state 4 / the walk. */
 int daTgz_c::St_YoshiMouth_Main() {
     if (IsInYoshiMouth(this)) {
         dActor_c *carrier = mEatingPlayer;
-        /* Address of the triple, then [0]/[4]/[8]. Three field loads fold the
-           0x5c into the ldr and drop the add the ROM kept. */
+
         int *src = &carrier->mPos.x;
         mPos.x = src[0];
         mPos.y = src[1];
@@ -542,7 +478,6 @@ int daTgz_c::St_YoshiMouth_Main() {
     return 1;
 }
 
-/* State 3 (held) entry. */
 int daTgz_c::St_YoshiMouth_Init() {
     mHorzSpeed = 0;
     mdCcAc_c.Clear();
@@ -550,7 +485,6 @@ int daTgz_c::St_YoshiMouth_Init() {
     return 1;
 }
 
-/* State 2 update: bounce, then stand up into the walk. */
 int daTgz_c::St_Knockback_Main() {
     int v;
 
@@ -584,9 +518,6 @@ int daTgz_c::St_Knockback_Main() {
     return 1;
 }
 
-/* State 2 entry: hop away from the player that just hit us. mPrevAngle.y is
- * the heading dActor_c::UpdatePos integrates mHorzSpeed along, and
- * Vec3_HorzAngle(hitter, self) points from the hitter to us. */
 int daTgz_c::St_Knockback_Init() {
     mHorzSpeed = FX32_CONST(5);
     mSpeed.y = FX32_CONST(13);
@@ -597,7 +528,6 @@ int daTgz_c::St_Knockback_Init() {
     return 1;
 }
 
-/* State 1 update: walk, turning toward mTurnTarget, until the timer expires. */
 int daTgz_c::St_Walk_Main() {
     int d;
     ApproachLinear(mAngle.y, mTurnTarget, TGZ_TURN_RATE);
@@ -622,7 +552,6 @@ int daTgz_c::St_Walk_Main() {
     return 1;
 }
 
-/* State 1 entry. */
 void daTgz_c::St_Walk_Init() {
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);
@@ -635,7 +564,6 @@ void daTgz_c::St_Walk_Init() {
     mState = STATE_WALK;
 }
 
-/* State 0 update: spin, splash, and settle into the walk. */
 int daTgz_c::St_Spin_Main() {
     int underwater;
     int d;
@@ -698,7 +626,6 @@ int daTgz_c::St_Spin_Main() {
     return 1;
 }
 
-/* State 0 entry. */
 int daTgz_c::St_Spin_Init() {
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);
@@ -793,8 +720,6 @@ int daTgz_c::InitResources()
     return 1;
 }
 
-/* Vtable slot 19. Yoshi's egg is worth one coin -- paid directly while the
- * player is collecting a cap, otherwise counted as an egg coin. */
 void daTgz_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap())
         GivePlayerCoins(player, 1, 0);
@@ -807,15 +732,13 @@ daTgz_c *daTgz_c_classInit() {
     return new daTgz_c;
 }
 
-/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h). The
- * retail values are unchanged. */
 SpawnInfo<daTgz_c> g_profile_TOGEZO = {
-    daTgz_c_classInit, /* classInit */
-    0x0104,            /* behaviorPriority */
-    0x0076,            /* renderPriority */
-    0x10000002,        /* actorFlags */
-    0,                 /* clipOffsetY */
-    0x3c000,           /* clipRadius */
-    0x01000000,        /* clipDistance */
-    0x007d0000         /* farDistance */
+    daTgz_c_classInit,
+    0x0104,
+    0x0076,
+    0x10000002,
+    0,
+    0x3c000,
+    0x01000000,
+    0x007d0000
 };

@@ -1,32 +1,3 @@
-//cpp
-/* *
- * Fwoosh, the cloud that blows (profile HYUHYU).
- *
- * The cloud (mVariant 0) turns toward the nearest player. Once that player
- * is within 1000.0 and passes the signed bearing threshold, it plays its
- * blow animation; on
- * frames 31 and later it emits the two gust particle streams and, every
- * other frame, spawns a gust -- another HYUHYU actor with param1 = 1 --
- * aimed at the player with a little random spread in heading. When the
- * animation ends it waits 100 frames before it can blow again.
- *
- * A gust (mVariant 1) has no model. It flies 30.0 a frame along its pitch
- * and heading while its pitch climbs, and removes itself after 40 frames or
- * on touching the ground or a wall. A player it hits, unless metal, mega,
- * already collecting a cap, is blown away. Wings and balloon form prevent
- * the subsequent cap loss; otherwise an eligible cap is dropped as an
- * OBJ_MARIO_CAP actor that flies off.
- *
- * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
- * section per function in the reverse of source order.
- *
- * The six state handlers (StateWait*, StateBlow*, StateGustFly*), SetState
- * and the two helpers are daHyuhyu_c members. ov091's static initializer
- * copies the handlers' pointer-to-members into the three state records
- * mState points at.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_hyuhyu_AssetId {
     ASSET_HYUHYU_BMD = 0x032f,
     ASSET_HYUHYU_ATTACK_BCA = 0x0330,
@@ -47,22 +18,19 @@ enum d_a_hyuhyu_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_HYUHYU 231
 #define ACTOR_OBJ_MARIO_CAP 269
 
-#define HYUHYU_PARAM_MASK 0xff /* param1's low byte: the variant, 0xff stands for 0 */
-#define HYUHYU_FLAGS_BASE 0x10000000 /* profile bit, consumer unrecovered */
+#define HYUHYU_PARAM_MASK 0xff
+#define HYUHYU_FLAGS_BASE 0x10000000
 #define HYUHYU_POS_SHIFT 3
 #define HYUHYU_APPROACH_RATE 0xa
-#define HYUHYU_BREATH_FRAME 31 /* animation frame that plays the breath sound */
-#define HYUHYU_JITTER_MASK 3 /* a random 0..3 quarter steps of 0x1000 */
+#define HYUHYU_BREATH_FRAME 31
+#define HYUHYU_JITTER_MASK 3
 #define HYUHYU_WAIT_TIME 100
 #define HYUHYU_GUST_TIME 40
 #define HYUHYU_PITCH_STEP 0x80
@@ -73,21 +41,16 @@ struct BMD_File;
 extern ModelFile gMarioCapModelFile;
 extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
-extern daHyuhyu_c_State sHyuhyuBlowState; /* cloud: blowing */
-extern daHyuhyu_c_State sHyuhyuGustFlyState; /* gust: flying */
-extern daHyuhyu_c_State sHyuhyuWaitState; /* cloud: waiting */
-
-/* C helpers with no shared header. */
+extern daHyuhyu_c_State sHyuhyuBlowState;
+extern daHyuhyu_c_State sHyuhyuGustFlyState;
+extern daHyuhyu_c_State sHyuhyuWaitState;
 
 void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 
-extern ModelFile gHyuhyuModelFile; /* BMD */
-extern AnimFile gHyuhyuAttackAnimationFile;  /* BCA: blow */
-extern AnimFile gHyuhyuWaitAnimationFile;  /* BCA: wait */
+extern ModelFile gHyuhyuModelFile;
+extern AnimFile gHyuhyuAttackAnimationFile;
+extern AnimFile gHyuhyuWaitAnimationFile;
 
-/* Actor ID 0xbf is PLAYER; dActor_c::mFlags bit 0x40000 is set while the
- * actor is in Yoshi's mouth. int-returning, so the ROM materializes the 0/1
- * before testing it; a direct test does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -96,30 +59,26 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-ModelFile gHyuhyuModelFile(ASSET_HYUHYU_BMD);       /* BMD */
-AnimFile gHyuhyuAttackAnimationFile(ASSET_HYUHYU_ATTACK_BCA); /* BCA: blow */
-AnimFile gHyuhyuWaitAnimationFile(ASSET_HYUHYU_WAIT_BCA);   /* BCA: wait */
+ModelFile gHyuhyuModelFile(ASSET_HYUHYU_BMD);
+AnimFile gHyuhyuAttackAnimationFile(ASSET_HYUHYU_ATTACK_BCA);
+AnimFile gHyuhyuWaitAnimationFile(ASSET_HYUHYU_WAIT_BCA);
 
 typedef int (daHyuhyu_c::*HyuhyuStateFn)();
 
-/* The six state member-pointer records live in .data; the static initializer copies them into the
- * three state records below, one {enter, execute} pair each. */
-extern HyuhyuStateFn sHyuhyuWaitInitPmf; /* StateWaitInit */
-extern HyuhyuStateFn sHyuhyuWaitMainPmf; /* StateWaitMain */
-extern HyuhyuStateFn sHyuhyuBlowInitPmf; /* StateBlowInit */
-extern HyuhyuStateFn sHyuhyuBlowMainPmf; /* StateBlowMain */
-extern HyuhyuStateFn sHyuhyuGustFlyInitPmf; /* StateGustFlyInit */
-extern HyuhyuStateFn sHyuhyuGustFlyMainPmf; /* StateGustFlyMain */
+extern HyuhyuStateFn sHyuhyuWaitInitPmf;
+extern HyuhyuStateFn sHyuhyuWaitMainPmf;
+extern HyuhyuStateFn sHyuhyuBlowInitPmf;
+extern HyuhyuStateFn sHyuhyuBlowMainPmf;
+extern HyuhyuStateFn sHyuhyuGustFlyInitPmf;
+extern HyuhyuStateFn sHyuhyuGustFlyMainPmf;
 
 daHyuhyu_c_State sHyuhyuWaitState = {sHyuhyuWaitInitPmf,
-                                        sHyuhyuWaitMainPmf}; /* cloud: waiting */
+                                        sHyuhyuWaitMainPmf};
 daHyuhyu_c_State sHyuhyuBlowState = {sHyuhyuBlowInitPmf,
-                                        sHyuhyuBlowMainPmf}; /* cloud: blowing */
+                                        sHyuhyuBlowMainPmf};
 daHyuhyu_c_State sHyuhyuGustFlyState = {sHyuhyuGustFlyInitPmf,
-                                        sHyuhyuGustFlyMainPmf}; /* gust: flying */
+                                        sHyuhyuGustFlyMainPmf};
 
-/* The dEnemyBase_c C2, the vptr store and the dCcAc_c / dBgCh_Actr /
-   dExtAnmModel_c C1s at 0x110 / 0x144 / 0x300 all fall out of the one `new`. */
 daHyuhyu_c *daHyuhyu_c_classInit() {
     return new daHyuhyu_c();
 }
@@ -179,9 +138,7 @@ int daHyuhyu_c::Behavior() {
     mAngle.x = mPrevAngle.x;
     mAngle.y = mPrevAngle.y;
     mAngle.z = mPrevAngle.z;
-    /* Fall, no faster than mTerminalVelocity. The cartridge reloads and
-       rewrites mSpeed.z here too (a whole-vector store, most likely); a plain
-       clamp misses. */
+
     {
         int speed = mSpeed.y + mVertAccel;
         int limit = mTerminalVelocity;
@@ -229,7 +186,6 @@ int daHyuhyu_c::CleanupResources() {
     return 1;
 }
 
-/* The model matrix: translation at 1/8 scale, then the rotation. */
 void daHyuhyu_c::UpdateModelTransform() {
     Vector3 pos;
     Vec3_Asr(&pos, &mPos, HYUHYU_POS_SHIFT);
@@ -238,7 +194,6 @@ void daHyuhyu_c::UpdateModelTransform() {
     mAnmModel.mat4x3 = gScratchMtx;
 }
 
-/* Enter `state`, running its enter handler if it has one. */
 int daHyuhyu_c::SetState(daHyuhyu_c_State *state) {
     mState = state;
     daHyuhyu_c_State *cur = mState;
@@ -247,15 +202,11 @@ int daHyuhyu_c::SetState(daHyuhyu_c_State *state) {
     return (this->*cur->enter)();
 }
 
-/* Cloud, waiting: enter. Loop the wait animation. */
 int daHyuhyu_c::StateWaitInit() {
     mAnmModel.SetAnim((BCA_File *)gHyuhyuWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-/* Cloud, waiting: execute. Turn toward the nearest player; blow once the
-   cool-down is over, that player is within 1000.0, and the signed bearing
-   returned by Vec3_HorzAngle is below 0x1000. */
 int daHyuhyu_c::StateWaitMain() {
     daPly_c *player = ClosestPlayer();
 
@@ -276,15 +227,11 @@ int daHyuhyu_c::StateWaitMain() {
     return 1;
 }
 
-/* Cloud, blowing: enter. Play the blow animation once. */
 int daHyuhyu_c::StateBlowInit() {
     mAnmModel.SetAnim((BCA_File *)gHyuhyuAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
-/* Cloud, blowing: execute. From frame 31 on, stream the gust particles
-   and spawn a gust at the nearest player every other frame; when the
-   animation ends, cool down for 100 frames and wait again. */
 int daHyuhyu_c::StateBlowMain() {
     Vector3_16 rot;
     Vector3 pos;
@@ -348,14 +295,11 @@ int daHyuhyu_c::StateBlowMain() {
     return 1;
 }
 
-/* Gust, flying: enter. Live 40 frames. */
 int daHyuhyu_c::StateGustFlyInit() {
     mStateTimer = HYUHYU_GUST_TIME;
     return 1;
 }
 
-/* Gust, flying: execute. Climb, fly 30.0 a frame along pitch and heading,
-   and go away when the time runs out or the gust touches ground or wall. */
 int daHyuhyu_c::StateGustFlyMain() {
     Vector3 fwd;
     fwd.x = 0;
@@ -371,15 +315,6 @@ int daHyuhyu_c::StateGustFlyMain() {
     return 1;
 }
 
-/* What the collision cylinder hit this frame.
-   The cloud: fire hurts it, an egg or a metal player pops it, and a mega
-   player destroys it for a mega-kill.
-   A gust: blows a player away unless metal, mega or collecting a cap.
-   Wings and balloon form prevent the subsequent cap loss. When mCharacter
-   and the player's param1 differ the player is switched back with
-   SetNewHatCharacter; otherwise the cap is recorded as lost (once). Either
-   way an OBJ_MARIO_CAP is dropped and flies off along the gust. The player
-   tests go through the int-returning IsPlayerActor: a plain `!=` misses. */
 void daHyuhyu_c::HandleCylinderHit() {
     u32 hitFlags;
     u32 id = mdCcAc_c.otherOwner;
@@ -463,6 +398,3 @@ void daHyuhyu_c::HandleCylinderHit() {
         }
     }
 }
-
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */

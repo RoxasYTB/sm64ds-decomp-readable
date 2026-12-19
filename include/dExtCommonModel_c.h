@@ -6,53 +6,20 @@
 #include "dExtModel_c.h"
 #include "math/Matrix.h"
 
-/* dExtModel_c sibling with a POINTER to pooled components, vtable
- * _ZTV17dExtCommonModel_c:
- *
- *   slot 0  ~dExtCommonModel_c (D1)
- *   slot 1  ~dExtCommonModel_c (D0)
- *   slot 2  DoSetFile(char *, int, int)
- *
- * Three slots, so unlike dExtSimpleModel_c its Render is NON-virtual. DoSetFile takes
- * its components from the shared pool via GetCommonModelComponents instead of building
- * them in place, which is the whole difference from dExtSimpleModel_c.
- *
- * THE DESTRUCTOR IS DECLARED FIRST AND D1 IS A REAL METHOD -- the
- * key-function arrangement from include/dExtModel_c.h, and the objisolate
- * exemption to it recorded there. D0 and D2 stay C files.
- *
- * LAYOUT evidence: C1 calls dExtModel_c::C2, stores the vptr, zeroes the
- * data pointer at +0x8 and copies mat4x3 from IDENTITY_MATRIX4X3 to +0xc. The
- * mat4x3 landing at +0xc is what pins the components as a pointer here and
- * rules the embedded struct out of dExtModel_c.
- *
- * SetPolygonID and SetMaterialFlags are named from their dExtSimpleModel_c
- * counterparts. SetPolygonID has the identical callee in the identical call
- * position. SetMaterialFlags is the same material-flag OR pass, called from
- * DoSetFile at the point where dExtSimpleModel_c::DoSetFile calls its own,
- * with the same 0x8000 mask.
- */
-
 struct dExtCommonModel_c : dExtModel_c {
-    ModelComponents *data;     /* 0x08 - pool entry from GetCommonModelComponents */
-    Matrix4x3 mat4x3;          /* 0x0c */
+    ModelComponents *data;
+    Matrix4x3 mat4x3;
 
-    /* DECLARED, NEVER DEFINED HERE -- same reasoning as dExtSimpleModel_c (include/dExtSimpleModel_c.h)
-       and dExtModel_c: undeclared, the compiler synthesises this constructor and
-       INLINES it into every holder; the ROM calls _ZN17dExtCommonModel_cC1Ev
-       out of line instead. */
     dExtCommonModel_c();
 
-    /* --- vtable, in ROM order. Do not reorder. --- */
-    virtual ~dExtCommonModel_c();                           /* slots 0 (D1), 1 (D0) */
-    virtual int DoSetFile(char *file, int a, int b);  /* slot 2 */
+    virtual ~dExtCommonModel_c();
+    virtual int DoSetFile(char *file, int a, int b);
 
-    /* --- non-virtual --- */
     void Render(const VecFx32 *scale);
     void SetPolygonID(u32 id);
-    void SetMaterialFlags(u32 flags); /* ORs flags into every material */
+    void SetMaterialFlags(u32 flags);
 };
 
 typedef char dExtCommonModel_c_size_must_be_0x3c[sizeof(dExtCommonModel_c) == 0x3c ? 1 : -1];
 
-#endif /* DEXTCOMMONMODEL_C_H */
+#endif

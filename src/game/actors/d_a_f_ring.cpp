@@ -1,16 +1,3 @@
-//cpp
-/* daFRing_c: Bowser's shockwave rings (FIRERING), ov060.
- */
-/* Notes:
- * - gKpaShwaveModelFile / gKpaShwaveAnimationFile / gKpaShwaveTextureSequenceFile are the model, animation and
- *   texture-sequence handles. LoadFile takes the handle and SetAnim /
- *   Prepare read its filePtr.
- * - sFRingMatAnim / sFRingTexAnim are the BMA and BTA this TU's
- *   dExtAnmMaterial_c::Prepare and dExtAnmTexSRT_c::Prepare load. They sit
- *   in the level overlay; only ov048 has an animation record at both words.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daFRing_c_AssetId {
     ASSET_KPA_SHWAVE_BCA = 0x0383,
     ASSET_KPA_SHWAVE_BMD = 0x0384,
@@ -20,8 +7,8 @@ enum daFRing_c_AssetId {
 #pragma defer_codegen off
 
 #define FRING_REACH_PER_FRAME 0x22
-#define FRING_LAST_FRAME 70 /* the shockwave stops hurting from this frame */
-#define FRING_POLYGON_ID 0x13 /* SetFile: the model's polygon ID */
+#define FRING_LAST_FRAME 70
+#define FRING_POLYGON_ID 0x13
 #define FRING_MATERIAL_FLAGS 0x4000
 
 #include "decl_common.h"
@@ -128,16 +115,12 @@ s32 daFRing_c::InitResources() {
     return 1;
 }
 
-/* Definition order is the retail initializer's construction order: the model
- * handle, then the animation handle, then the texture-sequence handle. */
 ModelFile gKpaShwaveModelFile(ASSET_KPA_SHWAVE_BMD);
 AnimFile gKpaShwaveAnimationFile(ASSET_KPA_SHWAVE_BCA);
 TexSeqFile gKpaShwaveTextureSequenceFile(ASSET_KPA_SHWAVE_BTP);
 
-/* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
 u8 sFRingBssTail[0xc];
 
-/* return new builds the ring and its eight animators. */
 daFRing_c *daFRing_c_classInit(void) {
     return new daFRing_c;
 }

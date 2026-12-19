@@ -2,7 +2,6 @@
 
 extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int n);
 
-/* Recomputes every segment of a planar path (StrokePath_UpdateSegment). */
 void StrokePath_UpdateSegments(Ov007StrokePath *path) {
     int i;
     switch (path->representation) {

@@ -6,8 +6,6 @@ extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void InputLock_Set(int i);
 extern void Title_OnLeaveFaded(void);
 
-/* TITLE_LEAVE: on its first frame fades out to Title_OnLeaveFaded and,
- * unless the opening is only being replayed, stops the music. */
 void Title_UpdateLeave(void) {
     Ov007Work *work = gMenuWork;
     if (work->states[STATES_STEP]->stateTicks != 0)

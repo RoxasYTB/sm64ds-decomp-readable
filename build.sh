@@ -71,21 +71,24 @@ matching|check|mod|shift)
     "${WINE}" cmd /c exit </dev/null >/dev/null 2>&1 9>&- || true
     t0=$(date +%s)
     if [[ "${target}" == mod || "${target}" == shift ]]; then
-        kinds=""; pad=(); prepared=0
+        kinds=""; pad=(); prepared=0; opt=0
         while (( $# )); do
             case "$1" in
             --prepared) prepared=1 ;;
+            --opt) opt=1 ;;
             --pad) pad=(--pad "$2"); shift ;;
             *) kinds="$1" ;;
             esac
             shift
         done
         if (( ! prepared )); then
+            mod_opt_flag=(); (( opt )) && mod_opt_flag=(--mod-opt)
             "${PY}" tools/rombuild.py -j "${JOBS:-$(( $(nproc) * 2 ))}" --fast --no-data-check \
-                --no-check --no-rom
+                --no-check --no-rom "${mod_opt_flag[@]}"
         fi
         if [[ "${target}" == mod ]]; then
-            "${PY}" tools/modbuild/modbuild.py
+            opt_flag=(); (( opt )) && opt_flag=(--opt)
+            "${PY}" tools/modbuild/modbuild.py "${opt_flag[@]}"
             rom=build/sm64ds-mod.nds
         else
             "${PY}" tools/modbuild/modbuild.py --shift "${kinds:-text,data,ov,ovdata}" "${pad[@]}"
@@ -113,5 +116,5 @@ matching|check|mod|shift)
     echo "SHA-1 ${sha} PASS (retail EU)"
     ;;
 *)
-    echo "usage: $0 matching|check [rombuild args] | mod [--prepared] | shift [KINDS] [--pad N] [--prepared]" >&2; exit 2 ;;
+    echo "usage: $0 matching|check [rombuild args] | mod [--prepared] [--opt] | shift [KINDS] [--pad N] [--prepared]" >&2; exit 2 ;;
 esac

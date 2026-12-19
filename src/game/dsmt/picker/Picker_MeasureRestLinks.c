@@ -5,9 +5,6 @@
 #define MEASURE_BETWEEN_END_POINTS 1
 #define MEASURE_REST_TO_LIVE_POINTS 2
 
-/* Re-measures group idx's links: from restPos to each rest point (flag 0),
- * between their own end points (flag 1), or from restPos to each live point
- * (flag 2). */
 void Picker_MeasureRestLinks(Ov007Picker *self, int idx, int flag) {
     int i;
     Ov007Link *link;

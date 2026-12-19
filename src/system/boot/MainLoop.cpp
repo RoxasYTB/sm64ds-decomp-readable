@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Heap.h"
 #include "Memory.h"
@@ -18,29 +17,25 @@
 #include "fManager_c.h"
 #include "sound_data.h"
 
-#define LINK_ERROR_LOOP_DELAY   0xb4 /* frame-step units counted down before the lid state is run */
+#define LINK_ERROR_LOOP_DELAY   0xb4
 #define BLEND_ALL_PLANES (GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 | GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ | GX_BLEND_PLANEMASK_BD)
-#define BRIGHTNESS_FULL_WHITE 0x1f /* positive: fade to white; the hardware clamps values above 16 to 16 */
-#define HELD_KEYS_HISTORY_COUNT 0x20 /* entries in gHeldKeysHistory */
-#define DEBUG_SETTINGS_FLAGS_OFFSET 0x108 /* offset in gDebugSettings of a flag word */
-#define DEBUG_KEEP_VBLANK_COUNT 0x10 /* when set, gVBlanksThisFrame is not cleared after the link step */
+#define BRIGHTNESS_FULL_WHITE 0x1f
+#define HELD_KEYS_HISTORY_COUNT 0x20
+#define DEBUG_SETTINGS_FLAGS_OFFSET 0x108
+#define DEBUG_KEEP_VBLANK_COUNT 0x10
 
-/* gLidState: closing the lid mutes, dims, plays the sleep sound, then sleeps;
-   opening wakes, plays the wake sound and unmutes after a settle time. */
 #define LID_OPEN          0
-#define LID_CLOSING       1 /* backlights off; the sleep sound after gLidTimer */
-#define LID_CLOSED        2 /* the sound plays out, then sleep */
+#define LID_CLOSING       1
+#define LID_CLOSED        2
 #define LID_ASLEEP        3
-#define LID_WAKING        4 /* until the LCDs are back on */
-#define LID_OPENED        5 /* the wake sound after gLidTimer */
-#define LID_SETTLING      6 /* then sound comes back */
-#define LID_SCREENS_FORCED_ON 7 /* TurnScreensBackOn, for the link error loop */
-/* gLidTimer loads, in frames. */
-#define LID_SOUND_FRAMES_CHILD  60  /* a download-play child's shorter sounds */
+#define LID_WAKING        4
+#define LID_OPENED        5
+#define LID_SETTLING      6
+#define LID_SCREENS_FORCED_ON 7
+#define LID_SOUND_FRAMES_CHILD  60
 #define LID_SLEEP_SOUND_FRAMES  120
 #define LID_WAKE_SOUND_FRAMES   180
 
-/* gMainLoopStep: the step of RunMainLoop under way. */
 #define MAIN_LOOP_STEP_BEGIN_FRAME   2
 #define MAIN_LOOP_STEP_SPAWN_SCENE   3
 #define MAIN_LOOP_STEP_MANAGERS      4
@@ -67,7 +62,6 @@ extern unsigned char gLinkStarted;
 extern unsigned char gSoftResetDisabled;
 extern int gSessionState;
 extern int gFrameStep;
-/* Cleared when gSessionState is 6. The three zero bytes after it are ALIGNALL(4). */
 unsigned char gLidSoundsEnabled = 1;
 extern unsigned char gLidState;
 extern unsigned char gSoundMuted;
@@ -105,28 +99,16 @@ extern "C" void WaitForNextFrame(void);
 extern "C" int OnCardPulledOut(void);
 
 extern "C" {
-
-/* Sleep with the lid closed. gIsSleeping is up while it sleeps (the
-   pull-out thread CardPulledOutThread reads it). It wakes on the lid opening or
-   the card being pulled. The lid check UpdateLidState calls it. */
 void SleepUntilLidOpens(void) {
     gIsSleeping = 1;
     PM_GoSleepMode(PM_TRIGGER_COVER_OPEN | PM_TRIGGER_CARD, 0, 0);
     gIsSleeping = 0;
 }
 
-/* Register OnCardPulledOut as the card pull-out callback, during boot
-   (NitroStartUp). OnCardPulledOut starts the thread that shuts the game
-   down and returns 0, so the SDK leaves the shutdown to it. */
 void RegisterCardPulledOutCallback(void) {
     CARD_SetPulledOutCallback(OnCardPulledOut);
 }
 
-/* Turn both backlights off for a closed lid, once: keep their states
-   (PM_GetBackLight into gSavedTopBacklight and gSavedBottomBacklight), then
-   PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF), as
-   TurnBacklightOff does. gBacklightsOffForLid records it. The lid check
-   UpdateLidState calls it when the lid closes. */
 void TurnBacklightsOffForLid(void) {
     if (gBacklightsOffForLid[0])
         return;
@@ -135,9 +117,6 @@ void TurnBacklightsOffForLid(void) {
     gBacklightsOffForLid[0] = 1;
 }
 
-/* Put the backlights back as TurnBacklightsOffForLid kept them: the top from
-   gSavedTopBacklight, the bottom from gSavedBottomBacklight. The lid check
-   UpdateLidState calls it when the lid opens again. */
 void RestoreBacklights(void) {
     if (gBacklightsOffForLid[0] == 0)
         return;
@@ -160,7 +139,6 @@ void UpdateLidState(void) {
     closed = PAD_DetectFold();
     t = gSessionState;
     delta = gFrameStep;
-    /* materialized compare kept: if (t == SESSION_CONNECTION_ERROR) or an inline predicate drops 3 insns */
     t = t == SESSION_CONNECTION_ERROR;
     if (t != false)
         gLidSoundsEnabled = 0;
@@ -304,8 +282,6 @@ void RunLinkErrorLoop(void) {
 }
 }
 
-/* The main loop (main.cpp), never returning. gMainLoopStep records the
-   step it is in. */
 void RunMainLoop(void) {
     G2_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
     G2S_SetBlendBrightness(BLEND_ALL_PLANES, BRIGHTNESS_FULL_WHITE);
@@ -351,6 +327,4 @@ void RunMainLoop(void) {
     } while (1);
 }
 
-/* Boot, lid, IRQ and main-loop state. Interior labels keep their configured
-   addresses inside this one .bss run. */
 unsigned char gBacklightsOffForLid[0x54];

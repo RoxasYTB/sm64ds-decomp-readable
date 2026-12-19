@@ -1,45 +1,3 @@
-//cpp
-/* leftovers:
- * - defer_codegen off stays, and the file stays in ROM order, the
- *   same form as d_s_entry.cpp directly below. Reordering moves the
- *   run.
- * - This is the upper part of dScEntry_c's translation unit. The
- *   lower part is d_s_entry.cpp, an
- *   intact object that owns the vtable, the typeinfo and the entry_*
- *   .data claims. The two now abut. Joining them makes one intact
- *   object over the whole unit that must also own the
- *   unit's .bss step sets and its initializer __sinit_ov075_0211bb00,
- *   which is still a shard. That join is its own promotion.
- * - The host steps are members with coined
- *   names (recruit, solo confirm, solo start, session start).
- * - The transition helpers use native Step member-pointer copies.
- * - The destructor, the key function, is in d_s_entry.cpp. This file
- *   defines no virtual the class declares first, so it emits no
- *   dScEntry_c vtable or typeinfo.
- * - OamAnimation() and icon_c() stay out of line, closing the run
- *   after the RESULT factory. Both profile factories are
- *   `return new dScEntry_c`.
- * - The header names the entry object and shared step workspace. The
- *   transition helpers use the typed pending StepSet pointer at 0x6c.
- * - InitResources keeps its `int isResult = (actorID == 7)' flag locals.
- *   Folding the first one into its condition rewrites the function
- *   (999 words, measured).
- * - The arm9 globals and the dEntObj_c helpers it calls keep their
- *   linker names. Naming belongs with recovered members.
- *
- * dScEntry_c, the course-entry / results scene. ov075 .text
- * of this file: the round tally, the two InitResources
- * halves, the settings, quit, rematch and results steps, the
- * course-select and match-loading steps, the player-select and sync
- * steps, the
- * waiting-text render, the helpers through SetSteps, the
- * six scene methods, the RESULT factory, then the OamAnimation and
- * icon_c constructors. The ENTRY factory is not in
- * this file. It sits past the constructor tail that closes this
- * run. The code after it is reached from dEntObj_c (d_ent_obj.cpp)
- * and through tables __sinit_ov075_0211c51c reads, not from this
- * class.
- */
 #pragma defer_codegen off
 
 #include "types.h"
@@ -56,10 +14,6 @@
 #include "dFdBrightness_c.h"
 #include "AsyncJob.h"
 #include "Heap.h"
-
-/* The Nitro SDK's sub-engine palette loader. No header in the tree
- * declares the namespace yet; d_s_star_sel_methods.cpp spells it the
- * same way. */
 
 extern "C" void Session_ArmHandshake(void);
 extern int gSessionState;
@@ -82,18 +36,11 @@ extern "C" int Link_GetMode(void);
 extern "C" void UnloadArchive(int i);
 extern "C" void Session_Start(int arg);
 
-/* The scene's graph callback: the scene registers its own object here and
-   clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (BeginFrame), GraphCallback1 before the frame wait
-   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (CommitDisplayState, RunGraphCallback3). dGraph_c::callback_c is the ROM-proven base
-   of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern s32 gFrameStep;
 
-/* The scene manager Behavior polls through its slot 5. */
 extern dFdBrightness_c *gSceneFader;
 
 #include "dEntObj_c.h"
@@ -111,40 +58,36 @@ extern dFdBrightness_c *gSceneFader;
 #include "Link.h"
 #include "ArchiveIds.h"
 
-/* ChangeStepsAfterDelay delays: after a menu choice, after a sync. */
 #define ENTRY_MENU_DELAY_FRAMES 20
 
-/* Screen layout and counts of the VS entry scenes, in pixels unless noted (the DS screens are 256x192). */
 #define ENTRY_MIN_PLAYERS              2
 #define ENTRY_MAX_ROUND_WINS           99
-#define ENTRY_VS_STAR_ID               2 /* the star id VS levels are entered with */
+#define ENTRY_VS_STAR_ID               2
 #define ENTRY_SCREEN_CENTER_X          128
-#define ENTRY_OK_ROW_Y                 168 /* the OK / Back buttons of the bottom screen */
+#define ENTRY_OK_ROW_Y                 168
 #define ENTRY_SCREEN_MAP_BYTES         0x800
 #define ENTRY_FRAME_STEP               2
 #define ENTRY_FADE_MAX_BRIGHTNESS      16
 #define ENTRY_BG_PRIORITY_FRONT        2
 #define ENTRY_BG_PRIORITY_BACK         3
-#define ENTRY_BG2_BASE_WAITING         6 /* the screen base of the "one moment" message */
+#define ENTRY_BG2_BASE_WAITING         6
 #define ENTRY_BG2_BASE_ERROR           5
-#define ENTRY_BG2_PAGE_OFFSET          256 /* the control and sound pages sit one screen to the right or below */
+#define ENTRY_BG2_PAGE_OFFSET          256
 #define ENTRY_RESULTS_BG_PLTT_SIZE     0x1c0
 #define ENTRY_RESULTS_OBJ_PLTT_SIZE    0x140
 #define ENTRY_RESULTS_SUB_OBJ_PLTT_SIZE 0x200
 #define ENTRY_RESULTS_BG1_PRIORITY     2
-#define ENTRY_RESULTS_LANG_CHAR_OFFSET 0x6000 /* where the language's text characters follow the shared ones */
+#define ENTRY_RESULTS_LANG_CHAR_OFFSET 0x6000
 #define ENTRY_SELECT_PLTT_SIZE         0xc0
 #define ENTRY_SUB_BG_PLTT_FIRST_SIZE   0xe0
 #define ENTRY_SUB_BG_PLTT_SECOND_SIZE  0x120
 
-/* Blend targets (BLDCNT) and fades. */
 #define ENTRY_BLEND_LAYERS_SETTINGS    (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG3)
 #define ENTRY_BLEND_SUB_LAYERS         (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ)
 #define ENTRY_BLEND_ALL_LAYERS         0x1f
-#define ENTRY_BLEND_BRIGHTNESS_DIM     5 /* used as ~5, i.e. -6 */
+#define ENTRY_BLEND_BRIGHTNESS_DIM     5
 #define ENTRY_ERROR_DIM                6
 
-/* The sound settings page. */
 #define ENTRY_SOUND_ROW_Y              56
 #define ENTRY_SOUND_ROW_PITCH          48
 #define ENTRY_BACKLIGHT_ROW_Y          104
@@ -155,7 +98,7 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_SOUND_RIGHT_ARROW_X      244
 #define ENTRY_BACKLIGHT_ON_X           140
 #define ENTRY_BACKLIGHT_OFF_X          204
-#define ENTRY_CAPTION_X_MARGIN         8 /* added to the caption's half width: its left edge sits 8 px from the screen edge */
+#define ENTRY_CAPTION_X_MARGIN         8
 #define ENTRY_SOUND_NUM_LABELS         2
 #define ENTRY_SOUND_LABEL_TILE_ROW     6
 #define ENTRY_SOUND_LABEL_TILE_COL     2
@@ -166,40 +109,37 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_ARROW_X_LEFT             64
 #define ENTRY_ARROW_X_RIGHT            192
 
-/* The controller mode page and the button pairs. */
 #define ENTRY_CONTROL_TEXT_Y           96
 #define ENTRY_CONTROL_ROW_Y            48
 #define ENTRY_CONTROL_ROW_PITCH        40
 #define ENTRY_CONTROL_CURSOR_X         38
-#define ENTRY_ICON_COUNT_PAIR          2 /* two side-by-side or stacked buttons */
+#define ENTRY_ICON_COUNT_PAIR          2
 #define ENTRY_HALF_BUTTON_LEFT_X       80
 #define ENTRY_HALF_BUTTON_RIGHT_X      176
 
-/* Results screen. */
 #define ENTRY_TITLE_Y                  32
 #define ENTRY_RESULT_TEXT_Y            96
 #define ENTRY_RESULT_FIGURE_Y          136
 #define ENTRY_LOSER_FIGURE_LEFT_X      108
 #define ENTRY_LOSER_FIGURE_RIGHT_X     166
 #define ENTRY_LOSER_FIGURE_Y           110
-#define ENTRY_RESULT_FIGURE_PLTT_BASE  0xa /* the figures' palettes, then one per player */
+#define ENTRY_RESULT_FIGURE_PLTT_BASE  0xa
 #define ENTRY_SCORE_ROW_Y              48
 #define ENTRY_SCORE_ROW_PITCH          40
 #define ENTRY_SCORE_TENS_X             206
 #define ENTRY_SCORE_ONES_X             216
 #define ENTRY_BLINK_FRAMES             3
 
-/* Course select and player select. */
 #define ENTRY_COURSE_ICON_X            32
 #define ENTRY_COURSE_ICON_Y            72
 #define ENTRY_COURSE_ICON_PITCH        64
-#define ENTRY_COURSE_MARKER_START_Y    20 /* the marker starts this far above the screen */
+#define ENTRY_COURSE_MARKER_START_Y    20
 #define ENTRY_PANEL_TILE_ROW           11
 #define ENTRY_PANEL_TILE_COL           11
 #define ENTRY_PANEL_TILES_HIGH         10
 #define ENTRY_PANEL_TILES_WIDE         9
-#define ENTRY_PANEL_PLTT_BASE          10 /* + the local player id */
-#define ENTRY_WAVE_SHIFT               10 /* FX_SinCosTable_ (20.12) >> 10: a wave of +-4 px */
+#define ENTRY_PANEL_PLTT_BASE          10
+#define ENTRY_WAVE_SHIFT               10
 #define ENTRY_WAVE_CENTER_Y            96
 #define ENTRY_WAVE_SUB_CENTER_Y        28
 #define ENTRY_QUIT_MESSAGE_FRAMES      180
@@ -208,32 +148,28 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_DISCONNECT_QUIT_Y        120
 #define ENTRY_ALPHA_EV1                0xc
 #define ENTRY_ALPHA_EV2                4
-#define ENTRY_REMOTE_PLAYERS_MASK      0xe /* bits of players 1 to 3 */
+#define ENTRY_REMOTE_PLAYERS_MASK      0xe
 #define ENTRY_SOUND_GROUP              0x2b
-/* mStepPhase while waiting for the players (case 0 waits for them all). */
 #define PLAYER_WAIT_FIRST_HANDSHAKE    1
 #define PLAYER_WAIT_HOST_SIGNAL        2
 #define PLAYER_WAIT_SECOND_HANDSHAKE   3
 #define ENTRY_RESUME_MESSAGE_FRAMES    120
 #define ENTRY_SYNC_DELAY_FRAMES 5
-/* The VS "one moment, please" message the sync screens show. */
-#define ENTRY_MSG_MAP_POS(row) ((row) * 0x20 + 5) /* DisplayMessageVS: text map offset of the message, column 5 of the given row */
-#define ENTRY_MSG_FIELD_WIDTH 0xb0 /* DisplayMessageVS: width in pixels of the centred text field */
+#define ENTRY_MSG_MAP_POS(row) ((row) * 0x20 + 5)
+#define ENTRY_MSG_FIELD_WIDTH 0xb0
 #define VS_MSG_ONE_MOMENT ENTRY_MSG_MAP_POS(10)
 
-/* Durations in frames (mStepDelay and the waiting counters). */
-#define ENTRY_QUIT_FRAMES                 20  /* EnterQuit: before the fade */
-#define ENTRY_RESULTS_FRAMES              600 /* the results stay up at most this long */
-#define ENTRY_RESULTS_SKIP_DELAY          540 /* below it a touch skips them */
+#define ENTRY_QUIT_FRAMES                 20
+#define ENTRY_RESULTS_FRAMES              600
+#define ENTRY_RESULTS_SKIP_DELAY          540
 #define ENTRY_RESULTS_READY_DELAY         480
 #define ENTRY_MATCH_LOAD_MAX_FRAMES       240
 #define ENTRY_PLAYER_SELECT_INTRO_FRAMES  180
-#define ENTRY_PLAYER_WAIT_TIMEOUT         900  /* playerWaitTicks: then the session aborts */
-#define ENTRY_SYNC_TIMEOUT                2700 /* syncTicks: then the session aborts */
-#define ENTRY_WAVE_PAUSE_FRAMES           120  /* between two waves of the waiting text */
-#define ENTRY_ERROR_MUSIC_FADE_FRAMES     4 /* StopLoadedMusic_Layer1 on a connection error */
+#define ENTRY_PLAYER_WAIT_TIMEOUT         900
+#define ENTRY_SYNC_TIMEOUT                2700
+#define ENTRY_WAVE_PAUSE_FRAMES           120
+#define ENTRY_ERROR_MUSIC_FADE_FRAMES     4
 
-/* The sound settings' icons (mIcons) and rows (mSelectedIcon). */
 #define ENTRY_SOUND_ICON_LEFT_ARROW        0
 #define ENTRY_SOUND_ICON_RIGHT_ARROW       1
 #define ENTRY_SOUND_ICON_MODE              2
@@ -247,15 +183,10 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_SOUND_ROW_SOUND              0
 #define ENTRY_SOUND_ROW_BACKLIGHT          1
 #define ENTRY_SOUND_ROW_OK                 2
-/* The control settings: icons 0-2 and their rows are the CONTROLLER_MODE_*. */
 #define ENTRY_CONTROL_ICON_OK              3
 #define ENTRY_CONTROL_ICON_BACK            4
 #define ENTRY_CONTROL_NUM_ICONS            5
 
-/* The archive files this unit loads, named after their ROM file names. An id
- * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
- * language from 0xa000: English, French, German, Italian, Spanish) plus the
- * file index inside it. */
 enum EntryFileId {
     FILE_D_2D_BATTLE_BTM_RESULTS_LOSES_NSC_BIN = 0x8401,
     FILE_D_2D_BATTLE_BTM_RESULTS_NCG_BIN = 0x8402,
@@ -323,7 +254,6 @@ void DisplayRecruitTextVS(void);
 extern u8 gLinkedPlayerCount;
 extern OamAttr *gLanguageObjSprites[];
 extern dScEntry_c::StepSet sEntryPlayerSyncSteps;
-// Behavior slot of the player-sync step set, at sEntryPlayerSyncSteps + 8.
 extern dScEntry_c::Step sEntryPlayerSyncBehaviorStep;
 extern dScEntry_c::StepSet sEntrySoloStartSteps;
 extern dScEntry_c::StepSet sEntryQuitConfirmSteps;
@@ -332,10 +262,6 @@ extern u8 gSessionDisconnectBits;
 extern u8 gSessionSlotPresent[];
 extern dScEntry_c::StepSet sEntrySoloConfirmSteps;
 extern dScEntry_c::StepSet sEntrySessionStartSteps;
-
-/* Course-select and match-loading steps, directly below the player-select
- * run in ROM order. The declarations below are the union of the six shards'
- * extern blocks, minus names this file already declares. */
 
 extern "C" int Link_IsLoadSignalRaised(void);
 extern "C" int AsyncJob_IsDone(void);
@@ -352,17 +278,12 @@ extern dScEntry_c::StepSet sEntryControlSettingsSteps;
 extern dScEntry_c::StepSet sEntrySoundSettingsSteps;
 extern struct OamAttr sCourseSelectTitleSprite[];
 
-/* Result tally, the two InitResources halves and the settings, quit,
- * rematch and results steps, in ROM order ahead of the course-select
- * steps. */
-
 extern s8 gNumStageStars[];
 extern s16 gNumCoins[];
 extern u8 gVsRoundWinners[];
 extern u8 gVsRoundWins[];
 extern u8 gSessionPlayerCount;
 extern u8 gSessionDisconnectBits;
-/* Raw on purpose: gDebugSettings (untyped arm9 .bss, 8 TUs) has no recovered layout. */
 extern char gDebugSettings[];
 extern u8 gBacklightEnabled;
 extern PadData gPadData[];
@@ -375,7 +296,6 @@ extern int sPlayModeSelectScreenFiles[];
 extern int *sControllerModeTextsByLanguage[];
 extern OamAttr *sLoseTextSpritesByLanguage[];
 extern OamAttr *sWinTextSpritesByLanguage[];
-/* {frame table, frame count} pair OamAnimation::Init reads as int[2]. */
 typedef struct {
     const OamAnimFrame *frames;
     s32 count;
@@ -426,7 +346,6 @@ extern dScEntry_c::StepSet sEntryRecruitSteps;
 extern dScEntry_c::StepSet sEntryQuitSteps;
 extern const short sLeftButtonXByLanguage[6];
 
-/* Counts each player's round wins and marks the players with the most. */
 void dScEntry_c::TallyRoundWinners() {
     int max;
     u8 b;
@@ -455,7 +374,7 @@ void dScEntry_c::TallyRoundWinners() {
             i = i + 1;
             pc = pc + 1;
             if (max < t) {
-                max = t & 0xff; // the winners' counts are bytes
+                max = t & 0xff;
             }
         } while (i < ENTRY_MAX_PLAYERS);
 
@@ -484,7 +403,7 @@ void dScEntry_c::TallyRoundWinners() {
                 i = w;
                 do {
                     if (*pc != 0 && w < gNumCoins[i]) {
-                        w = gNumCoins[i] & 0xff; // the coin counts are bytes
+                        w = gNumCoins[i] & 0xff;
                     }
                     i = i + 1;
                     pc = pc + 1;
@@ -545,7 +464,6 @@ void dScEntry_c::TallyRoundWinners() {
     } while (i < ENTRY_MAX_PLAYERS);
 }
 
-/* Loads the results screen: the top and bottom graphics, palettes and the player figures. */
 s32 dScEntry_c::InitResultResources() {
     int k;
     void *pltt;
@@ -630,8 +548,8 @@ s32 dScEntry_c::InitResultResources() {
     k = 0;
     if (n > 0) {
         acc = k;
-        step = (ENTRY_MAX_PLAYERS - n) * 0x20 + 0xa0; // name tile step between ranks
-        base = (ENTRY_MAX_PLAYERS - n) * 0x40 + 0xa5; // first name tile; both move down for fewer players
+        step = (ENTRY_MAX_PLAYERS - n) * 0x20 + 0xa0;
+        base = (ENTRY_MAX_PLAYERS - n) * 0x40 + 0xa5;
         do {
             unsigned char ch = Session_GetSlotOfRank(k);
             Message::DrawPlayerNameVS((unsigned short)(base + acc), (signed char)ch, 1);
@@ -645,10 +563,8 @@ s32 dScEntry_c::InitResultResources() {
     return 1;
 }
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum EntryAssetId { ASSET_D_2D_BATTLE_FRAMEWORK_GAMESTART_P_NSC_BIN = 0x025e };
 
-/* Loads the entry screen and picks its first steps: recruiting, or the player select. */
 s32 dScEntry_c::InitEntryResources() {
     void *pltt;
     int mode;
@@ -692,7 +608,6 @@ s32 dScEntry_c::InitEntryResources() {
     return 1;
 }
 
-/* Leaves the settings for the settings sync (host) or the course select, after 20 frames. */
 void dScEntry_c::LeaveSettings() {
     if (gSessionState) {
         ChangeStepsAfterDelay(&sEntrySettingsSyncSteps, ENTRY_MENU_DELAY_FRAMES);
@@ -701,7 +616,6 @@ void dScEntry_c::LeaveSettings() {
     }
 }
 
-/* Starts the VS match on the picked course. */
 void dScEntry_c::StartMatch() {
     PrepareVsMode();
     u8 course = gVsCourseIndex;
@@ -710,9 +624,6 @@ void dScEntry_c::StartMatch() {
     gSessionActive = 1;
 }
 
-/* ArePlayersReady's twin for the rematch handshake (coined name): every
- * joined player must show the rematch ready bit (link settings byte 2,
- * bit 4) that EnterRematchSync raises through SetLocalPlayerReadyForRematch. */
 int dScEntry_c::ArePlayersReadyForRematch() {
     int i;
     for (i = 0; i < ENTRY_MAX_PLAYERS; i++) {
@@ -725,7 +636,6 @@ int dScEntry_c::ArePlayersReadyForRematch() {
     return 1;
 }
 
-/* Whether every connected player is ready. */
 int dScEntry_c::ArePlayersReady() {
     int player = 0;
     u8 *active = gSessionSlotPresent;
@@ -743,8 +653,6 @@ int dScEntry_c::ArePlayersReady() {
     return 1;
 }
 
-/* Whether player (the local one when negative) pressed a confirm button; other buttons
- * play the error sound. */
 int dScEntry_c::CheckMenuConfirm(int player) {
     u16 pressed;
     if (player >= 0)
@@ -759,7 +667,6 @@ int dScEntry_c::CheckMenuConfirm(int player) {
     return 0;
 }
 
-/* Clears the round wins, the match records and the picked course. */
 void dScEntry_c::ResetMatchRecords() {
     int i;
     for (i = 0; i < ENTRY_MAX_PLAYERS; i++) {
@@ -769,7 +676,6 @@ void dScEntry_c::ResetMatchRecords() {
     gVsCourseIndex = 0;
 }
 
-/* Waits until every player is ready, then moves on to the course select. */
 void dScEntry_c::UpdateSettingsSync() {
     if (IsGoSignalRaised()) {
         ClearLocalPlayerReady();
@@ -787,19 +693,17 @@ void dScEntry_c::UpdateSettingsSync() {
     RaiseGoSignal();
 }
 
-/* Shows the waiting message and marks the local player ready. */
 void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
-    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     SetLocalPlayerReady();
     Sound_PlayBank2_2D(NCS_SE_BTL_ONE_MOMENT_PLEASE);
 }
 
-/* Draws the selection cursor and the bobbing arrows of the sound settings. */
 void dScEntry_c::RenderSoundSettings() {
     unsigned char idx = mSelectedIcon;
     int cursorX, cursorY;
@@ -813,7 +717,6 @@ void dScEntry_c::RenderSoundSettings() {
     }
     OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 
-    /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
     int arrowY = (mStepWork[1] & ENTRY_ARROW_BOB_BIT) ? ENTRY_ARROW_Y_UP : ENTRY_ARROW_Y_DOWN;
     OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_ARROW_X_LEFT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
@@ -821,7 +724,6 @@ void dScEntry_c::RenderSoundSettings() {
     OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_ARROW_X_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-/* Per frame of the sound settings: leave, or change the sound mode and the backlight. */
 void dScEntry_c::UpdateSoundSettings() {
     int w = GetLocalPlayerId();
     int dir;
@@ -855,14 +757,14 @@ void dScEntry_c::UpdateSoundSettings() {
                     if (mode == NUM_SOUND_MODES - 1)
                         newmode = 0;
                     else
-                        newmode = (mode + 1) & 0xff; // the mode is a byte
+                        newmode = (mode + 1) & 0xff;
                     mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].mOn = 0;
                     mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].Press();
                 } else {
                     if (mode == 0)
                         newmode = NUM_SOUND_MODES - 1;
                     else
-                        newmode = (mode - 1) & 0xff; // the mode is a byte
+                        newmode = (mode - 1) & 0xff;
                     mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].mOn = 0;
                     mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].Press();
                 }
@@ -896,9 +798,6 @@ void dScEntry_c::UpdateSoundSettings() {
         }
     }
 
-    /* Light the selected option's label: two 11 x 2-tile strips of the
-       BG2 screen from tile (2, 6), six rows apart, take palette 4 when
-       their index is mSelectedIcon and palette 3 otherwise. */
     {
         int i;
         for (i = 0; i < ENTRY_SOUND_NUM_LABELS; i++) {
@@ -913,7 +812,6 @@ void dScEntry_c::UpdateSoundSettings() {
     }
 }
 
-/* Opens the sound settings: the option screen, its text and the icons. */
 void dScEntry_c::EnterSoundSettings() {
     sEntryGraphCallback.QueueBg2Screen(LoadFile(sOptionScreenFiles[GetLanguageIndex()]));
 
@@ -952,7 +850,6 @@ void dScEntry_c::EnterSoundSettings() {
 
 #undef SH
 
-/* Draws the controller mode text and the selection cursor of the control settings. */
 void dScEntry_c::RenderControlSettings() {
     int *tbl = sControllerModeTextsByLanguage[GetLanguageIndex()];
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
@@ -971,7 +868,6 @@ void dScEntry_c::RenderControlSettings() {
     OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 }
 
-/* Per frame of the control settings: keep the picked mode and leave, or move the cursor. */
 void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
@@ -1047,7 +943,6 @@ void dScEntry_c::UpdateControlSettings() {
     }
 }
 
-/* Opens the control settings: one icon per controller mode, then the two bottom buttons. */
 void dScEntry_c::EnterControlSettings() {
     int i;
     int r;
@@ -1085,7 +980,7 @@ void dScEntry_c::EnterControlSettings() {
     else
         SetBg2Offset(0, ENTRY_BG2_PAGE_OFFSET);
 
-    Message::DisplayControlSettingsTextVS(5); // VS text table message 5
+    Message::DisplayControlSettingsTextVS(5);
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(ENTRY_BLEND_LAYERS_SETTINGS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
@@ -1094,20 +989,18 @@ void dScEntry_c::EnterControlSettings() {
     ClearLocalPlayerReady();
 }
 
-/* Shows the quit message on the bottom screen. */
 void dScEntry_c::EnterQuitMessage() {
     gMainScreenLayers =
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     gSubScreenLayers = gSubScreenLayers & (~DISPLAY_LAYER_BG0);
     sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
-    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x17, -1); // VS text table message 0x17
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x17, -1);
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
     G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
     mStepDelay = ENTRY_SETTINGS_STEP_DELAY_FRAMES;
 }
 
-/* Fades back to the main menu once the delay runs out. */
 void dScEntry_c::UpdateQuit() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
@@ -1117,7 +1010,6 @@ void dScEntry_c::UpdateQuit() {
     gSessionActive = 1;
 }
 
-/* Unloads the VS overlays before quitting. */
 void dScEntry_c::EnterQuit() {
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     mStepDelay = ENTRY_QUIT_FRAMES;
@@ -1126,12 +1018,10 @@ void dScEntry_c::EnterQuit() {
 }
 
 static inline unsigned IsMode6(dScEntry_c *scene) {
-    /* materialized: returning the comparison directly shrinks the caller (0x15c) */
     unsigned dok = (scene->actorID == PROFILE_ENTRY);
     return dok;
 }
 
-/* Per frame of the quit prompt: yes quits, no goes back. */
 void dScEntry_c::UpdateQuitConfirm() {
     int id;
 
@@ -1165,12 +1055,6 @@ void dScEntry_c::UpdateQuitConfirm() {
     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
 }
 
-/* The ENTRY scene (actorID 6) only has Message::DisplayDontSaveTextVS draw sub-screen
- * message 0x19; the RESULT scene loads file 0x9802, draws message 0x16
- * and takes the rematch prompt's render step. The mode test is a static
- * inline predicate (the ROM materializes the bool), and the render step
- * is one aggregate copy, which keeps both loads ahead of the flag
- * read-modify-write. */
 static inline int IsEntryScene(const dScEntry_c *scene) {
     return scene->actorID == PROFILE_ENTRY;
 }
@@ -1179,18 +1063,17 @@ static inline int IsResultScene(const dScEntry_c *scene) {
     return scene->actorID == PROFILE_RESULT;
 }
 
-/* Opens the quit prompt, with the don't-save text of the entry or the results screen. */
 void dScEntry_c::EnterQuitConfirm() {
     void *fh;
 
     gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
     if (IsEntryScene(this)) {
-        Message::DisplayDontSaveTextVS(0x19); // VS text table message 0x19
+        Message::DisplayDontSaveTextVS(0x19);
     } else {
         gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG2;
         fh = LoadFile(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(fh);
-        Message::DisplayDontSaveTextVS(0x16); // VS text table message 0x16
+        Message::DisplayDontSaveTextVS(0x16);
         gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG2;
         mRenderStep = sEntryRematchPromptSteps.render;
     }
@@ -1201,7 +1084,6 @@ void dScEntry_c::EnterQuitConfirm() {
     mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
 }
 
-/* Waits for every player to choose a rematch, then starts it. */
 void dScEntry_c::UpdateRematchSync() {
     if (gSessionDisconnectBits != 0) {
         ClearLocalPlayerReadyForRematch();
@@ -1227,11 +1109,10 @@ void dScEntry_c::UpdateRematchSync() {
     RaiseGoSignal();
 }
 
-/* Shows the waiting message and marks the local player ready for a rematch. */
 void dScEntry_c::EnterRematchSync() {
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
-    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     if (gSessionDisconnectBits == 0) {
@@ -1241,16 +1122,11 @@ void dScEntry_c::EnterRematchSync() {
     Sound_PlayBank2_2D(NCS_SE_BTL_ONE_MOMENT_PLEASE);
 }
 
-/* Renders each joined player's two-digit count (the shared base at
- * gDebugSettings+0x1d4 plus that player's gVsRoundWins, mod 100) as
- * tens/ones OAM digits, then every 3 calls toggles a blink flag and has
- * SetSlotBorderPalette repaint each round winner's slot border bright or
- * dim by it. mStepWork[0] counts frames and mStepWork[1] is the flag. */
 void dScEntry_c::RenderWinCounts() {
     int count = gSessionPlayerCount;
     int d = ENTRY_MAX_PLAYERS - count;
-    int yBase = d * 16 + ENTRY_SCORE_ROW_Y; // fewer players: the rows start lower
-    int stride = d * 8 + ENTRY_SCORE_ROW_PITCH; // and are further apart
+    int yBase = d * 16 + ENTRY_SCORE_ROW_Y;
+    int stride = d * 8 + ENTRY_SCORE_ROW_PITCH;
     int n, tens;
     int i = 0;
 
@@ -1264,7 +1140,7 @@ void dScEntry_c::RenderWinCounts() {
             n = n % ENTRY_SCORE_MODULUS;
             tens = n / ENTRY_SCORE_BASE;
             if (tens != 0) {
-                p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_TENS_X, yBase + yOff, 8 /* palette */, -1, FX32_ONE,
+                p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_TENS_X, yBase + yOff, 8 , -1, FX32_ONE,
                                        0);
                 if (p != 0) {
                     int *q = (p + 1);
@@ -1272,7 +1148,7 @@ void dScEntry_c::RenderWinCounts() {
                     *q = (val & ~ENTRY_OAM_TILE_MASK) | ((tens + ((u32)(val << 22) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
             }
-            p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_ONES_X, yBase + yOff, 8 /* palette */, -1, FX32_ONE, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_ONES_X, yBase + yOff, 8 , -1, FX32_ONE, 0);
             if (p != 0) {
                 int *q = (p + 1);
                 int val = *q;
@@ -1301,7 +1177,6 @@ void dScEntry_c::RenderWinCounts() {
     }
 }
 
-/* Per frame of the rematch prompt: yes waits for the others, no goes to the quit prompt. */
 void dScEntry_c::UpdateRematchPrompt() {
     int id;
     if (gSessionDisconnectBits != 0) {
@@ -1328,16 +1203,13 @@ void dScEntry_c::UpdateRematchPrompt() {
     Sound_PlayBank2_2D(NCS_SE_BTL_RTN);
 }
 
-/* Sets gMainScreenLayers bits 0xe and records them in mDisconnectHideMask; on
- * a player disconnect HandlePlayerDisconnect clears gMainScreenLayers by
- * ~mDisconnectHideMask, and UpdateRematchSync clears both on its own. */
 void dScEntry_c::EnterRematchPrompt() {
     gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.SetBg2ScreenBase(1);
     sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN));
     LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
                          G2S_GetBG3ScrPtr());
-    Message::DisplayVsExitText(0x1f); // VS text table message 0x1f
+    Message::DisplayVsExitText(0x1f);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
@@ -1356,7 +1228,6 @@ void dScEntry_c::EnterRematchPrompt() {
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_VSSHIRO);
 }
 
-/* Draws the results: the title, every score and the win or lose text. */
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
     OAM::Render(false, sResultsTitleSprite, ENTRY_SCREEN_CENTER_X, ENTRY_TITLE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
@@ -1380,8 +1251,6 @@ void dScEntry_c::RenderResults() {
             i++;
         } while (1);
 
-        /* mStepWork[1] is the sprite drawn at 0xe00 scale; every third
-           frame (mStepWork[0]) it moves one along the string and wraps. */
         mStepWork[0]++;
         if (mStepWork[0] >= ENTRY_BLINK_FRAMES) {
             mStepWork[0] = 0;
@@ -1402,7 +1271,6 @@ void dScEntry_c::RenderResults() {
     OamAnimation_Draw(&mOamAnimations[1], ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_FIGURE_Y);
 }
 
-/* Per frame of the results: waits for the go signal or the timer, then the rematch prompt. */
 void dScEntry_c::UpdateResults() {
     int id;
     int acc;
@@ -1417,8 +1285,6 @@ void dScEntry_c::UpdateResults() {
         Sound_PlayBank2_2D(NCS_SE_BTL_RESULT_MENU_LAUNCH_USER);
     } else {
         if (Link_IsHost() != 0) {
-            /* mStepWork[3]: set once the mStepDelay countdown has run out
-               and SetLocalPlayerReady has been sent; this step reads it back. */
             if (mStepWork[3] == 0) {
                 acc = 0;
                 for (i = 0; i < ENTRY_MAX_PLAYERS; i++) {
@@ -1468,7 +1334,6 @@ void dScEntry_c::UpdateResults() {
     }
 }
 
-/* Opens the results: the win or lose screen and its animations, for 600 frames. */
 void dScEntry_c::EnterResults() {
     int id;
 
@@ -1501,7 +1366,7 @@ void dScEntry_c::EnterResults() {
 
     Message::ClearTextLayerVS(0);
 
-    Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24); // name centred into 0x20 tiles at screen offset 0x40
+    Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG0;
 
@@ -1510,15 +1375,10 @@ void dScEntry_c::EnterResults() {
     mStepWork[3] = 0;
 }
 
-/* The behavior of the step set at sEntryArmLinkHandshakeSteps, which the static
- * initializer fills and no code installs. It only arms the link
- * handshake (Session_ArmHandshake). */
 void dScEntry_c::ArmLinkHandshake() {
     Session_ArmHandshake();
 }
 
-
-/* Per frame of the match loading: loads the course, then waits for every station. */
 void dScEntry_c::UpdateMatchLoading() {
     if (mSawLoadSignal == 0) {
         if (Link_IsLoadSignalRaised() != 0)
@@ -1554,8 +1414,6 @@ void dScEntry_c::UpdateMatchLoading() {
     mBehaviorStep = 0;
 }
 
-/* Loads the archive of the picked course, unloads the other course archives and
- * preloads the course's overlays. */
 void dScEntry_c::LoadCourseResources(int course) {
     mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
     LoadArchive(ARCHIVE_AR1);
@@ -1572,7 +1430,6 @@ void dScEntry_c::LoadCourseResources(int course) {
     PreloadLevelOverlays(sVsCourseSublevels[course]);
 }
 
-/* Opens the match loading: the figures walk out and the load takes 240 frames at most. */
 void dScEntry_c::EnterMatchLoading() {
     mEntObj->SendPlayersToExits();
     mStepDelay = ENTRY_MATCH_LOAD_MAX_FRAMES;
@@ -1583,12 +1440,10 @@ void dScEntry_c::EnterMatchLoading() {
     Link_RaiseLoadRequest();
 }
 
-/* Draws the course select title. */
 void dScEntry_c::RenderCourseSelectTitle() {
     OAM::Render(0, sCourseSelectTitleSprite, ENTRY_SCREEN_CENTER_X, ENTRY_TITLE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-/* Per frame of the course select: follows the host's pick and its go signal. */
 void dScEntry_c::UpdateCourseSelect() {
     if (Link_IsNotHost() && GetParentCourseIndex() != gVsCourseIndex) {
         gVsCourseIndex = GetParentCourseIndex();
@@ -1644,7 +1499,7 @@ void dScEntry_c::UpdateCourseSelect() {
                     SetCourseSelectAction(1);
                     RaiseGoSignal();
                 } else if (gPadData[gActivePlayerSlot].pressed & PAD_BUTTON_START) {
-                    SetCourseSelectAction(2); // START pressed
+                    SetCourseSelectAction(2);
                     RaiseGoSignal();
                 }
             }
@@ -1657,7 +1512,6 @@ void dScEntry_c::UpdateCourseSelect() {
     }
 }
 
-/* Opens the course select: its screens, message and one icon per course. */
 void dScEntry_c::EnterCourseSelect() {
     int index;
     int x;
@@ -1671,9 +1525,9 @@ void dScEntry_c::EnterCourseSelect() {
                          G2S_GetBG3ScrPtr());
 
     if (Link_IsHost() != 0)
-        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(16), ENTRY_MSG_FIELD_WIDTH, 0x21, -1); // VS text table message 0x21
+        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(16), ENTRY_MSG_FIELD_WIDTH, 0x21, -1);
     else
-        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
+        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
 
@@ -1688,14 +1542,13 @@ void dScEntry_c::EnterCourseSelect() {
         ++icon;
     }
 
-    gVsCourseIndex = ENTRY_NUM_VS_COURSES; // none picked yet: the marker icon
+    gVsCourseIndex = ENTRY_NUM_VS_COURSES;
     mIcons[ENTRY_NUM_VS_COURSES].Place(ENTRY_ICON_COURSE_MARKER, ENTRY_NUM_VS_COURSES, ENTRY_SCREEN_CENTER_X, -ENTRY_COURSE_MARKER_START_Y);
     mIconCount = ENTRY_NUM_VS_COURSES + 1;
     SetLocalPlayerReady();
     ClearGoSignal();
 }
 
-/* Per frame of the player select intro: the figures walk to their slots, then the select. */
 void dScEntry_c::UpdatePlayerSelectIntro() {
     if (Link_IsNotHost()) {
         if (!mPlayerSelectReady) {
@@ -1728,7 +1581,6 @@ void dScEntry_c::UpdatePlayerSelectIntro() {
     RaiseGoSignal();
 }
 
-/* Opens the player select: its backgrounds and the panel of the local station. */
 void dScEntry_c::EnterPlayerSelectIntro() {
     int row;
     int col;
@@ -1741,7 +1593,6 @@ void dScEntry_c::EnterPlayerSelectIntro() {
         LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG1_FGIS_NSC_BIN, G2S_GetBG2ScrPtr());
     LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG2_NSC_BIN, G2S_GetBG3ScrPtr());
 
-    // Color the 9-by-10 tile panel for this player's wireless station.
     tiles = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + ENTRY_PANEL_TILE_ROW * ENTRY_SCR_WIDTH_TILES + ENTRY_PANEL_TILE_COL;
     palette = (static_cast<u32>(GetLocalPlayerId() + ENTRY_PANEL_PLTT_BASE) << 28) >> 16;
     for (row = 0; row < ENTRY_PANEL_TILES_HIGH; ++row) {
@@ -1762,7 +1613,6 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     Sound_PlayBank2_2D(NCS_SE_BTL_YOU_ARE);
 }
 
-/* Per frame of the player sync: waits for every station, 900 frames at most. */
 void dScEntry_c::UpdatePlayerSync() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_DOWNLOADING, 0);
 
@@ -1812,14 +1662,12 @@ void dScEntry_c::UpdatePlayerSync() {
         gSessionAbortRequested = 1;
 }
 
-/* Opens the player sync: the waiting screen on the stations that are not the host. */
 void dScEntry_c::EnterPlayerSync() {
-    // Download-play clients and non-host stations install the waiting screen.
     if (Link_IsNotHost()) {
         gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
         void *screen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(screen);
-        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
+        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
         mIconCount = 0;
         mWaiting.wavePhase = 0;
@@ -1830,7 +1678,6 @@ void dScEntry_c::EnterPlayerSync() {
     mWaiting.syncTicks = 0;
 }
 
-/* Draws the waiting text, its glyphs waving one after another. */
 void dScEntry_c::RenderWaitingText() {
     OamAttr *glyph = gLanguageObjSprites[GetLanguageIndex()];
 
@@ -1844,8 +1691,7 @@ void dScEntry_c::RenderWaitingText() {
             int y;
             if (phase >= 0 && phase < DEG(360)) {
                 waving = true;
-                // The intermediate narrowing preserves the retail ARM shifts.
-                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)phase >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_CENTER_Y; // two table words (sin, cos) per angle step
+                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)phase >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_CENTER_Y;
             } else {
                 y = ENTRY_WAVE_CENTER_Y;
             }
@@ -1866,16 +1712,6 @@ void dScEntry_c::RenderWaitingText() {
     }
 }
 
-/* The wireless host's steps, every name coined from the bodies. On the host
- * the scene starts in the recruit steps (sEntryRecruitSteps) while link
- * mode 3 gathers players. The host's start button then leads to the solo
- * confirm steps (sEntrySoloConfirmSteps) when nobody joined, or closes
- * recruiting (Link_ReleaseDownloadPlayWait_Veneer) and takes the session start steps
- * (sEntrySessionStartSteps). Both wait for the link mode to drop back to 0. The
- * solo path goes on to course select through sEntrySoloStartSteps; the session
- * path opens link mode 1 and goes on to player sync. */
-
-/* Behavior of the session start steps. */
 void dScEntry_c::UpdateSessionStart() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_DOWNLOADING, 0);
     if (mStepPhase == 0) {
@@ -1891,14 +1727,12 @@ void dScEntry_c::UpdateSessionStart() {
     SetSteps(&sEntryPlayerSyncSteps);
 }
 
-/* Enter step of the session start steps: the waiting screen InitResources
-   loaded (FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN) goes to BG2. */
 void dScEntry_c::EnterSessionStart() {
     mEntObj->WalkPlayersToSlots();
     gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.QueueBg2Screen(gSessionWaitingScreen);
     gSessionWaitingScreen = 0;
-    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
+    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mWaiting.wavePhase = 0;
@@ -1907,7 +1741,6 @@ void dScEntry_c::EnterSessionStart() {
     mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId());
 }
 
-/* Behavior of the solo start steps. */
 void dScEntry_c::UpdateSoloStart() {
     int linkMode = Link_GetMode();
     if (linkMode != 0)
@@ -1920,13 +1753,10 @@ void dScEntry_c::UpdateSoloStart() {
     SetSteps(&EntryCourseSelectSteps);
 }
 
-/* Enter step of the solo start steps. */
 void dScEntry_c::EnterSoloStart() {
     mIconCount = 0;
 }
 
-/* Behavior of the solo confirm steps. Yes plays alone; no asks whether to
-   quit (sEntryQuitConfirmSteps). */
 void dScEntry_c::UpdateSoloConfirm() {
     if (mStepPhase == 0)
         mStepPhase = mEntObj->PlaySelectAnimWhenIdle(GetLocalPlayerId()) != 0;
@@ -1953,12 +1783,10 @@ void dScEntry_c::UpdateSoloConfirm() {
     Sound_PlayBank2_2D(NCS_SE_BTL_RTN);
 }
 
-/* Enter step of the solo confirm steps: message 0x11 over a yes/no pair,
-   and the recruiting link step is asked to wind down (Session_Stop). */
 void dScEntry_c::EnterSoloConfirm() {
     gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
-    sEntryGraphCallback.SetBg2ScreenBase(2); // BG2 screen base 2
-    Message::DisplayDontSaveTextVS(0x11); // VS text table message 0x11
+    sEntryGraphCallback.SetBg2ScreenBase(2);
+    Message::DisplayDontSaveTextVS(0x11);
 
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mSelectedIcon = 1;
@@ -1973,8 +1801,6 @@ void dScEntry_c::EnterSoloConfirm() {
     }
 }
 
-/* Render step of the recruit steps: RenderWaitingText's wave, drawn from
-   the language's glyph list sRecruitTextSpritesByLanguage at y 0x1c. */
 void dScEntry_c::RenderRecruitText() {
     OamAttr *attr;
 
@@ -1992,7 +1818,7 @@ void dScEntry_c::RenderRecruitText() {
 
             if (ang >= 0 && ang < DEG(360)) {
                 flag = true;
-                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_SUB_CENTER_Y; // two table words (sin, cos) per angle step
+                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_SUB_CENTER_Y;
             } else {
                 y = ENTRY_WAVE_SUB_CENTER_Y;
             }
@@ -2017,8 +1843,6 @@ void dScEntry_c::RenderRecruitText() {
     }
 }
 
-/* Behavior of the recruit steps. The host's start button (icon 0) ends
-   recruiting; with four players it ends without waiting for it. */
 void dScEntry_c::UpdateRecruit() {
     int localPlayer = GetLocalPlayerId();
     int playerCount = gSessionPlayerCount;
@@ -2045,7 +1869,6 @@ void dScEntry_c::UpdateRecruit() {
     Sound_PlayBank2_2D(NCS_SE_BTL_TOP_START_BUT);
 }
 
-/* Enter step of the recruit steps. */
 void dScEntry_c::EnterRecruit() {
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(1);
@@ -2058,7 +1881,6 @@ void dScEntry_c::EnterRecruit() {
     mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
 }
 
-/* One step of the fade out, every other frame; at full brightness the pending steps start. */
 void dScEntry_c::UpdateStepFadeOut() {
     ++mFadeTick;
     if (mFadeTick & 1)
@@ -2071,7 +1893,6 @@ void dScEntry_c::UpdateStepFadeOut() {
     SetSteps(mPendingSteps);
 }
 
-/* Starts the fade out from brightness 0. */
 void dScEntry_c::EnterStepFadeOut() {
     G2_BlendNone();
     G2S_SetBlendBrightness(ENTRY_BLEND_SUB_LAYERS, 0);
@@ -2079,7 +1900,6 @@ void dScEntry_c::EnterStepFadeOut() {
     mFadeTick = 0;
 }
 
-/* Counts the step delay down, then starts the pending steps. */
 void dScEntry_c::UpdateStepDelay() {
     mStepDelay -= gFrameStep;
     if (mStepDelay > 0)
@@ -2087,13 +1907,10 @@ void dScEntry_c::UpdateStepDelay() {
     SetSteps(mPendingSteps);
 }
 
-/* State 6 is written by the wireless teardown path. Keep the materialized
- * predicate: flattening it changes the retail branch sequence. */
 static inline int HasConnectionError() {
     return gSessionState == SESSION_CONNECTION_ERROR;
 }
 
-/* A player left: hides the screens, shows who left and resumes with resumeSteps. */
 void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     u8 activePeerMask;
     u8 *peerActive;
@@ -2115,11 +1932,11 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         {
             if ((disconnectFlags & SESSION_DISCONNECT_LOST_MASK) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
                 if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(5), ENTRY_MSG_FIELD_WIDTH, 0x15, -1); // VS text table message 0x15
+                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(5), ENTRY_MSG_FIELD_WIDTH, 0x15, -1);
                 else
-                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x15, -1); // VS text table message 0x15
+                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x15, -1);
             } else {
-                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x13, -1); // VS text table message 0x13
+                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x13, -1);
             }
         }
         mBehaviorStep = 0;
@@ -2136,9 +1953,9 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         if ((Link_IsNotHost() && gSessionSlotPresent[0] == 0) ||
             (Link_IsHost() && activePeerMask == 0)) {
             if (Link_IsNotHost())
-                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1b, 0); // VS text table message 0x1b
+                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1b, 0);
             else
-                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1a, -1); // VS text table message 0x1a
+                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1a, -1);
             Session_Leave();
             ChangeStepsAfterDelay(&sEntryQuitMessageSteps, ENTRY_QUIT_MESSAGE_FRAMES);
             gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
@@ -2150,7 +1967,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             for (player = 0; player < ENTRY_MAX_PLAYERS; player++) {
                 int bit = 1 << player;
                 if (disconnectFlags & bit) {
-                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1c, (s8)(u8)player); // VS text table message 0x1c
+                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1c, (s8)(u8)player);
                     gSessionDisconnectBits = gSessionDisconnectBits & ~bit;
                     ChangeStepsAfterDelay(resumeSteps, ENTRY_RESUME_MESSAGE_FRAMES);
                     Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
@@ -2163,7 +1980,6 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     mIconCount = 0;
 }
 
-/* Fades out, then runs steps; the current render step stays during the fade. */
 void dScEntry_c::ChangeStepsWithFade(const StepSet *steps) {
     mPendingSteps = steps;
     Step render = mRenderStep;
@@ -2171,7 +1987,6 @@ void dScEntry_c::ChangeStepsWithFade(const StepSet *steps) {
     mRenderStep = render;
 }
 
-/* Waits delay frames, then runs steps; the current render step stays meanwhile. */
 void dScEntry_c::ChangeStepsAfterDelay(const StepSet *steps, s32 delay) {
     mPendingSteps = steps;
     mStepDelay = delay;
@@ -2180,7 +1995,6 @@ void dScEntry_c::ChangeStepsAfterDelay(const StepSet *steps, s32 delay) {
     mRenderStep = render;
 }
 
-/* Switches to steps and runs its enter step. */
 void dScEntry_c::SetSteps(const StepSet *steps) {
     mEnterStep = steps->enter;
     mBehaviorStep = steps->behavior;
@@ -2189,9 +2003,6 @@ void dScEntry_c::SetSteps(const StepSet *steps) {
         (this->*mEnterStep)();
 }
 
-/* Slot 3. Releases the level-entry scratch buffer, unregisters the
- * graph callback, drops the voice group and clears the shared
- * model-data array. */
 s32 dScEntry_c::CleanupResources() {
     Session_ArmHandshake();
     if (gSessionWaitingScreen != 0) {
@@ -2204,10 +2015,8 @@ s32 dScEntry_c::CleanupResources() {
     return 1;
 }
 
-/* Slot 12. Empty override. */
 void dScEntry_c::OnPendingDestroy() {}
 
-/* Slot 9. */
 s32 dScEntry_c::Render() {
     if (mRenderStep != 0)
         (this->*mRenderStep)();
@@ -2215,8 +2024,6 @@ s32 dScEntry_c::Render() {
     return 1;
 }
 
-/* Slot 6. Restores the sub-screen brightness after a step change, then the
- * per-frame step, then every live icon. */
 s32 dScEntry_c::Behavior() {
     if (mIsFading != 0) {
         mFadeTick++;
@@ -2257,7 +2064,6 @@ s32 dScEntry_c::Behavior() {
     return 1;
 }
 
-/* Slot 0. */
 s32 dScEntry_c::InitResources() {
     Enable3dEngines();
     MultiplayerScreens_SetUpDisplay();
@@ -2351,14 +2157,10 @@ s32 dScEntry_c::InitResources() {
     return 1;
 }
 
-/* Slot 1 forwards this and the boolean result through an interworking
- * tail call. ResetFadersAndSound returns only false or true on its two
- * exits. */
 bool dScEntry_c::BeforeInitResources() {
     return ResetFadersAndSound();
 }
 
-/* The RESULT profile's factory: the results screen is a dScEntry_c too. */
 void *dScEntry_c_classInit_RESULT(void) {
     return new dScEntry_c;
 }
@@ -2367,10 +2169,6 @@ OamAnimation::OamAnimation() {}
 
 dScEntry_c::icon_c::icon_c() {}
 
-/* Language glyph lists, file ids, and the two four-sprite templates.
- * Five languages, so each pointer or id row is five words. The animation
- * pairs are the {frames, count} records Init copies. Definition order
- * inside one section is address order: equal sizes keep source order. */
 extern OamAttr sRecruitTextSpritesEn[];
 extern OamAttr sRecruitTextSpritesFr[];
 extern OamAttr sRecruitTextSpritesDe[];

@@ -1,44 +1,3 @@
-//cpp
-/* daDemo_c -- the KuppaScript cutscene actor (debug name DEMO).
- *
- * KuppaScript commands 0x12 and up spawn or find a daDemo_c whose param1 is
- * the command byte; RunCommand then calls handler command[6] of
- * sCommandTable with the rest of the record and its first and last frames.
- *
- * param1 picks what the actor is:
- *   0x12        Lakitu (c_jugem model)
- *   0x13        Peach: the opening files, or the 13 ending animations when
- *               gGameMode is 2
- *   0x14..0x16  a pipe (obj_dokan)
- *   0x17        Peach's letter
- *   0x18        a Power Star
- *   0x19        clouds (obj_kumo), drawn three times at sCloudViewPositions
- *   0x1a..0x2d  birds (s_bird)
- *   0x2e        the staff roll (StaffRoll, at mStaffRoll)
- *   0x2f        the scrolling sub-screen backgrounds (ScrollState, at mScroll)
- *
- * The nested model classes derive from the arm9 model classes, so this file
- * emits vague-linkage typeinfo copies of dExtAnmModel_c, dExtSimpleModel_c,
- * dExtModel_c and dExtFrameCtrl_c (notes/model-rtti-names.md).
- *
- * Matching notes:
- *   FadeInCredit, FadeOutCredit, ShrinkWindowTopUnused, ShrinkWindowTop and
- *   UpdateStarFrame keep opt_common_subs off; the brackets bind per member
- *   only under defer_codegen off.
- *   UpdateBurst and the OAM tail family return a callee's r0 by falling off
- *   the end; the callees are declared int so the passthrough is spelled.
- *   RunCommand's command table is a function-local static of member
- *   pointers, filled on first use behind its guard word.
- *   StartScroll's body is `return CreateScroll();`; under -interworking
- *   mwccarm emits that tail call as the 12-byte ldr ip / bx ip veneer.
- *   The mStaffRoll block is daDemo_c::StaffRoll, a record recovered from its
- *   helpers (no RTTI names it). Its step handlers are members: the state
- *   tables hold &StaffRoll:: pointers and the dispatchers call
- *   (this->*table[step])(i). StarStep6FlyInAndOrbit's speed clamp and
- *   RearmStarOrbit's step add the index in bytes to the field address.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDemo_c_AssetId {
     ASSET_D_2D_ED_STAR_NCG_BIN = 0x022c,
     ASSET_D_2D_STAFF_ROLL_CAKE_4BIT_NCG_BIN = 0x024f,
@@ -134,34 +93,25 @@ struct OamAttr;
 
 #pragma defer_codegen off
 
-/* StaffRoll's helpers are members and reach its stars, dolls and window
-   fields by name. */
 typedef daDemo_c::StaffRoll StaffRoll;
 
-/* shadow typedef 's16' */
 typedef signed short s16;
 
-/* shadow struct 'OamEnt' */
 struct OamEnt {
-    s16 x;        /* 0 */
-    s16 y;        /* 2 */
-    s16 ang;      /* 4 */
-    s16 pad;      /* 6 */
-    int enabled;  /* 8 */
+    s16 x;
+    s16 y;
+    s16 ang;
+    s16 pad;
+    int enabled;
 };
 
-/* shadow struct 'ParticleCallback' */
 struct ParticleCallback;
 
-/* pointer-to-member taking (cmd, a2, a3) — RunCommand's table */
 typedef void (daDemo_c::*PMF3)(unsigned char*, int, int);
 
-/* The StaffRoll's dispatch tables: a step handler takes the star, window or
-   credit slot it advances; a cue handler takes nothing. */
 typedef void (StaffRoll::*StaffRollStep)(int);
 typedef void (StaffRoll::*StaffRollCue)();
 
-/* shadow struct 'Ent' */
 struct Ent
 {
   int out0;
@@ -173,25 +123,19 @@ struct Ent
   char pad30[0x1c];
 };
 
-/* shadow struct 'BMD_File' */
 struct BMD_File;
 
-/* shadow typedef 's32' */
 typedef int s32;
 
-/* shadow typedef 'u8' */
 typedef unsigned char u8;
 
-/* shadow typedef 'u16' */
 typedef unsigned short u16;
 
 extern "C" {
-
 extern unsigned char gSubScreenLayers;
 extern OamAttr gScrollCenterSprite;
 extern void SetSubBg0Offset(int a, int b);
 extern void SetSubBg1Offset(int a, int b);
-/* The scene fader: dScene_c::SetFaders(dFdBrightness_c *) assigns it. */
 extern dFdBrightness_c *gSceneFader;
 extern u8 gMapIntroZooming;
 extern int gGlobalTimer;
@@ -200,10 +144,8 @@ extern struct OamAttr *sSparkleSprites[];
 extern const int sStarBurstTimes[];
 }
 
-
 extern "C" int GetOwnerLanguage(void);
-/* The firmware language GetOwnerLanguage returns; anything else draws the
-   English "THE END". */
+
 enum OwnerLanguage {
     OS_LANGUAGE_FRENCH = 2,
     OS_LANGUAGE_GERMAN = 3,
@@ -211,7 +153,6 @@ enum OwnerLanguage {
     OS_LANGUAGE_SPANISH = 5
 };
 extern "C" {
-
 extern void OamRender10_d_a_demo(int a, struct OamAttr *attr, int x, int y, int e, int f, int g,
                                  int h, int i, int j);
 extern struct OamAttr* sTheEndSpritesByLanguage[];
@@ -220,10 +161,8 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #include "Message.h"
 #include "sound_data.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
 
-/* param1: the KuppaScript command byte that spawned the actor (see the top). */
 #define DEMO_LAKITU 0x12
 #define DEMO_PEACH 0x13
 #define DEMO_PIPE_FIRST 0x14
@@ -236,7 +175,6 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define DEMO_STAFF_ROLL 0x2e
 #define DEMO_SCROLL 0x2f
 
-/* ScrollState::state, the seven states of UpdateScroll. */
 #define SCROLL_STATE_SLIDE_IN 0
 #define SCROLL_STATE_WAIT_ZOOM 1
 #define SCROLL_STATE_SCROLL_UP 2
@@ -245,34 +183,32 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define SCROLL_STATE_SCROLL_OUT 5
 #define SCROLL_STATE_DONE 6
 
-/* Sub-screen scroll block (param1 0x2f). */
-#define DEMO_PLANE_BACKDROP 0x20 /* the backdrop bit of a blend target mask */
+#define DEMO_PLANE_BACKDROP 0x20
 #define SCROLL_BLEND_TARGET (GX_PLANEMASK_BG3 | DEMO_PLANE_BACKDROP)
 #define SCROLL_STATE_BYTES 0x36
-#define SCROLL_FADE_STEP_FRAMES 24 /* frames per fadeLevel step */
+#define SCROLL_FADE_STEP_FRAMES 24
 #define SCROLL_FADE_LEVELS 0x10
 #define SCROLL_FINAL_ALPHA_SELF 12
 #define SCROLL_FINAL_ALPHA_OTHER 4
-#define SCROLL_NUM_SPRITES 3 /* sprite slots the loops use (the arrays have four) */
+#define SCROLL_NUM_SPRITES 3
 #define SCROLL_SPRITE_RIGHT_X 0x140
 #define SCROLL_SPRITE_LEFT_X (-0x40)
 #define SCROLL_SPRITE_PRIORITY 2
-#define SCROLL_SPRITE_BAND_HEIGHT 48 /* each slot's sprites respawn in its own 48-pixel band */
+#define SCROLL_SPRITE_BAND_HEIGHT 48
 #define SCROLL_SPRITE_DELAY_STEP 0x40
 #define SCROLL_CENTER_SPRITE_X 0x80
-#define SCROLL_CENTER_SLIDE_START_Y (-8) /* centerSpriteY[0] starts here ... */
-#define SCROLL_CENTER_SLIDE_END_Y 8      /* ... and stops here */
-#define SCROLL_CENTER_SLIDE_BOTTOM_Y 0xc8 /* centerSpriteY[1] starts here */
-#define SCROLL_CUE_ZOOM 3       /* mCue the zoom state waits for */
-#define SCROLL_CUE_SCROLL_OUT 4 /* mCue the scroll-out state waits for */
-#define SCROLL_BG_FADE_Y 0x80   /* bg1Y at which the fade begins */
-#define SCROLL_BG_END_Y 0xe0    /* bg1Y at which the layers are hidden */
+#define SCROLL_CENTER_SLIDE_START_Y (-8)
+#define SCROLL_CENTER_SLIDE_END_Y 8
+#define SCROLL_CENTER_SLIDE_BOTTOM_Y 0xc8
+#define SCROLL_CUE_ZOOM 3
+#define SCROLL_CUE_SCROLL_OUT 4
+#define SCROLL_BG_FADE_Y 0x80
+#define SCROLL_BG_END_Y 0xe0
 #define SCROLL_BG0_START_X 0x30
 #define SCROLL_BG0_START_Y 0x20
 
-/* Staff roll: sparkles, burst, credit text. */
-#define STAFF_NUM_SPARKLES 64 /* tracking records of the kira callback */
-#define SPARKLE_ANG_SECOND_SPRITE 0x80 /* e->ang bit that picks the second sparkle sprite */
+#define STAFF_NUM_SPARKLES 64
+#define SPARKLE_ANG_SECOND_SPRITE 0x80
 #define SPARKLE_MAX_STEP 7
 #define KIRA_DEF_PARAM_MAX 0x1000
 #define KIRA_SYS_PARAM_MAX 0x800
@@ -284,11 +220,11 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define KIRA_SYS_PARAM_FLIGHT 0x200
 #define KIRA_DEF_PARAM_DIM 0xccc
 #define KIRA_SYS_PARAM_DIM 0x155
-#define BURST_TIMES_MASK 3 /* sStarBurstTimes has four entries */
+#define BURST_TIMES_MASK 3
 #define BURST_NUM_PERIODS 10
 #define STAFF_BURST_X 0x80
 #define STAFF_BURST_Y 0x60
-#define THE_END_SPRITE_FRENCH_SPANISH 2 /* indices into sTheEndSpritesByLanguage */
+#define THE_END_SPRITE_FRENCH_SPANISH 2
 #define THE_END_SPRITE_ITALIAN 3
 #define CREDIT_HOLD_FRAMES 57
 #define CREDIT_BLEND_STEP_FRAMES 2
@@ -296,22 +232,21 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define CREDIT_BLEND_LEVELS 0x10
 #define CREDIT_FADE_FRAMES 30
 #define CREDIT_START_FRAMES 30
-#define CREDIT_NO_TEXT 0x15 /* StartCredit shows nothing for this index */
+#define CREDIT_NO_TEXT 0x15
 
-/* Staff roll: dolls and the open window. */
 #define STAFF_NUM_DOLLS 5
-#define DOLL_LAYOUT_MIN_CHARACTERS 2 /* sDollLayoutByCharacterCount starts at two characters */
-#define DOLL_SLOT_WARIO 2 /* the slot placed only when character 2 is unlocked */
-#define STAFF_CHAR_LUIGI 1 /* SaveData character indices (PLAYER_CHAR_LUIGI, PLAYER_CHAR_WARIO) */
+#define DOLL_LAYOUT_MIN_CHARACTERS 2
+#define DOLL_SLOT_WARIO 2
+#define STAFF_CHAR_LUIGI 1
 #define STAFF_CHAR_WARIO 2
 #define DOLL_ORIGIN_X 0xe0
 #define DOLL_ORIGIN_Y 0x66
-#define DOLL_LAYOUT_STRIDE 4 /* ints per doll: x, y, priority, frame */
+#define DOLL_LAYOUT_STRIDE 4
 #define DOLL_LAYOUT_PRIORITY 2
 #define DOLL_LAYOUT_FRAME 3
-#define WINDOW_KIND_WIDEN 2 /* index into sWindowSteps */
+#define WINDOW_KIND_WIDEN 2
 #define WINDOW_WIDEN_DELAY_FRAMES 0x10
-#define WINDOW_STEP FX32_CONST(1.5) /* growth or shrink per frame, each edge */
+#define WINDOW_STEP FX32_CONST(1.5)
 #define WINDOW_CENTER_X FX32_CONST(224)
 #define WINDOW_CENTER_Y FX32_CONST(102)
 #define WINDOW_OPEN_LEFT FX32_CONST(128)
@@ -326,9 +261,8 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define PALETTE_BYTES 0x200
 #define SCREEN_DATA_BYTES 0x800
 
-/* Staff roll: the four stars, one per character. */
 #define STAFF_NUM_STARS 4
-#define STAFF_THREE_UNLOCKED 3 /* with three characters unlocked star 2 flies its own path */
+#define STAFF_THREE_UNLOCKED 3
 #define STAR_SLOT_THIRD 2
 #define STAR_SLOT_FOURTH 3
 #define STAR_STATE_ORBIT 2
@@ -350,7 +284,7 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define STAR_SWOOP_TARGET_X 0xe0
 #define STAR_SWOOP_TARGET_Y 0x46
 #define STAR_APPROACH_DECEL FX32_CONST(0.0703)
-#define STAR_ARRIVE_DIST 2 /* whole units from the target that count as arrived */
+#define STAR_ARRIVE_DIST 2
 #define STAR_FULL_TURN DEG(360)
 #define STAR_THREE_STAR_ARC DEG(270)
 #define STAR_ORBIT_SPEED_MAX DEG(2.8125)
@@ -363,28 +297,27 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define STAR_FLYIN_FIRST_DELAY 0x78
 #define STAR_FLYIN_DELAY 0x20
 
-/* Script handlers. */
 #define DEMO_NUM_COMMANDS 24
-#define DEMO_CMD_INDEX 6 /* byte of a command record that picks the handler */
-#define DEMO_CMD_ARGS 7  /* offset of the handler's arguments */
+#define DEMO_CMD_INDEX 6
+#define DEMO_CMD_ARGS 7
 #define DEMO_NUM_CLOUDS 3u
 #define DEMO_PEACH_TEXSEQ_COUNT 0x16
 #define DEMO_PEACH_ENDING_ANIMS 0xD
-#define DEMO_REC_POS_Y 2 /* record halfword offsets: whole-unit x at 0, y, z */
+#define DEMO_REC_POS_Y 2
 #define DEMO_REC_POS_Z 4
-#define DEMO_REC_AFTER_POS 6 /* first halfword after the position */
+#define DEMO_REC_AFTER_POS 6
 #define DEMO_REC_ANGLE_X 6
 #define DEMO_REC_ANGLE_Y 8
 #define DEMO_REC_ANGLE_Z 0xa
 #define DEMO_REC_MAGNITUDE 0xc
-#define DEMO_SPLINE_REC_SECOND 4 /* offset of the second spline table word */
-#define RAND_FX12_MASK 0xfff /* twelve random bits: a fraction of one in 20.12 */
+#define DEMO_SPLINE_REC_SECOND 4
+#define RAND_FX12_MASK 0xfff
 #define DEMO_OPACITY_FULL 0x1f
-#define DEMO_STEER_SLOW 0x20 /* SteerTowardPoint amt: 1/32 of the remaining turn per call */
+#define DEMO_STEER_SLOW 0x20
 #define DEMO_STEER_FAST 8
 #define DEMO_POS_SHIFT 3
 #define DEMO_BLEND_LEVELS 0x10
-#define ASYMPTOTIC_NO_MAX 0x7fffffff /* ApproachAsymptotic max: no step cap */
+#define ASYMPTOTIC_NO_MAX 0x7fffffff
 #define DEMO_FLYOUT_TURN_FRAME 0x3c
 #define DEMO_FLYOUT_STAGE2_FRAME 0x6a
 #define DEMO_FLYOUT_TILT_END_FRAME 0xa9
@@ -393,7 +326,6 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #define DEMO_ORBIT_PHASE_DIV 0x14
 
 extern "C" {
-
 extern struct OamAttr *gStaffRollDollSprites[];
 }
 
@@ -437,7 +369,6 @@ extern StaffRollStep sStarStates[];
 }
 
 extern "C" {
-/* local extern dropped: decl_common.h already declares LoadFont(u8) */
 extern StaffRollCue sWindowCues[];
 extern void SetSubBg3Offset(int a, int b);
 extern void *LoadFile(int handle);
@@ -448,21 +379,15 @@ extern "C" void Deallocate(void *p);
 
 extern void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 extern "C" {
-
-/* The animation table of the anmModel_c variants: handlers 6c34 and 7038
-   start an entry, and Behavior chains through it. */
 extern daDemo_c::anmModel_c::AnimEntry gDemoAnimEntries[];
 extern u16 gKuppaScriptFrame;
 extern dCamera_c *gCamera;
 extern VecFx32 sCameraFlightViewTarget;
 }
 
-/* local extern dropped: decl_common.h declares gInvViewMtx */
 extern "C" {
-
 extern void ApproachAsymptotic(int* p, int target, int scale, int max);
 
-/* local extern dropped: decl_common.h declares gInvViewMtx */
 extern int gFrameStep;
 extern int sFlyOutCameraOffset[3];
 extern unsigned char gLocalPlayerId;
@@ -471,9 +396,7 @@ extern int sOrbitCenter[3];
 extern Matrix4x3 gInvViewMtx;
 extern unsigned char gGameMode;
 extern ModelFile gPowerStarModelFile;
-/* Lakitu's model handle, owned and constructed by d_a_c_jugem.cpp. */
 extern ModelFile gCJugemModelFile;
-/* The demo's own model handles, defined at the bottom of this file. */
 extern ModelFile gDemoPeachLetterModelFile;
 extern ModelFile gDemoPipeModelFile;
 extern ModelFile gDemoCloudModelFile;
@@ -487,30 +410,15 @@ extern SharedFilePtr *sDemoPeachOpeningAnimList[1];
 extern SharedFilePtr *sDemoPeachEndingAnimList[];
 extern SharedFilePtr *sDemoPeachEndingTexSeqList[];
 extern int sLastCameraFlightSoundFrame;
-/* Lakitu's texture-sequence and animation handles, also d_a_c_jugem.cpp's. */
 extern TexSeqFile gCJugemWaitCTextureSequenceFile;
 extern AnimFile gCJugemWaitAnimationFile;
-/* The file handles and their registration nodes are defined at the
-   bottom of this file; only the 12-byte gap between the two out-of-order
-   nodes stays here so the function-local Vector3 statics keep their retail
-   addresses. */
+
 int sOrbitOffset[3];
 }
 
 daDemo_c::~daDemo_c()
 {
 }
-
-/* the D0 deleting destructor this file is enrolled for emits from the
-   ~daDemo_c definition at ordinal 0 below; objisolate keeps the
-   variant this file's delinks entry names. */
-
-/* Sub-screen fade step (param1 0x2f, states 2 and 3). While fadeLevel is
- * non-zero it counts fadeTimer to 0x18, then drops fadeLevel by one and calls
- * G2x_SetBlendAlpha_ on 0x4001050 with (4, 0x28, fadeLevel, 0x10 - fadeLevel).
- * When fadeLevel reaches zero it clears bit 2 of gSubScreenLayers, writes that
- * mask into bits 8..12 of 0x4001000, sets the blend to (0, 0x28, 0xc, 4),
- * advances the state and gives the three sprite slots delays 0x10/0x20/0x30. */
 
 void daDemo_c::StepFade() {
     int i, v;
@@ -535,10 +443,6 @@ void daDemo_c::StepFade() {
     }
 }
 
-/* Moving-sprite step. For each active slot, on frames where FRAME_TIMER bit 0
- * is clear, spriteX += spriteVelX and the RNG is stepped (result unused); a
- * slot that reaches x 0x140 moving right or x -0x40 moving left goes idle with
- * spriteDelay (slot + 1) << 5. Every active slot is drawn each frame. */
 extern "C" struct OamAttr *gScrollSprites[];
 
 void daDemo_c::StepSprites() {
@@ -562,17 +466,12 @@ void daDemo_c::StepSprites() {
     }
 }
 
-/* Sprite respawn. Counts each slot's non-zero spriteDelay down; when it hits
- * zero on an idle slot, RNG bit 0 picks x -0x40 moving right or x 0x140 moving
- * left, and y is (rng >> 16) % 48 + 0x30 * slot. Does nothing in state 6. */
-
 void daDemo_c::RespawnSprites() {
     int i;
     int base;
     u8 state;
     state = mScroll->state;
-    /* The redundant `state >= 3` is compiled into the ROM: `state > 5` alone
-       builds 8 bytes short. */
+
     if (state >= SCROLL_STATE_FADE && state > SCROLL_STATE_SCROLL_OUT) return;
     i = 0;
     base = 0;
@@ -598,15 +497,10 @@ void daDemo_c::RespawnSprites() {
     }
 }
 
-/* Draw the two centre sprites at x 0x80. */
-
 void daDemo_c::DrawCenterSprites() {
     OAM::RenderSub(&gScrollCenterSprite, SCROLL_CENTER_SPRITE_X, mScroll->centerSpriteY[0]);
     OAM::RenderSub(&gScrollCenterSprite, SCROLL_CENTER_SPRITE_X, mScroll->centerSpriteY[1]);
 }
-
-/* Scroll the two sub-screen BG layers in opposite directions (bg1 x down
- * one, bg0 x up one) and write both offsets to the hardware. */
 
 void daDemo_c::ScrollBackgrounds() {
     mScroll->bg1X -= 1;
@@ -615,30 +509,10 @@ void daDemo_c::ScrollBackgrounds() {
     SetSubBg1Offset(mScroll->bg1X, mScroll->bg1Y);
 }
 
-/* CleanupResources for param1 0x2f: free the scroll block. */
-
 int daDemo_c::FreeScroll() {
     ::operator delete(this->mScroll);
     return 1;
 }
-
-/* Behavior for param1 0x2f: the scroll block's seven states.
- *   0  each frame the scene fader (gSceneFader) reports IsAtStart,
- *      centerSpriteY[0]++ and centerSpriteY[1]--; next state when
- *      centerSpriteY[0] reaches 8 (it starts at -8)
- *   1  wait for mCue == 3 (written by script handler 26c4), then set
- *      gMapIntroZooming to 1
- *   2  on frames with FRAME_TIMER bit 0 clear, bg1Y++ and bg0Y--; at
- *      bg1Y 0x80, next state and sprite delays 1/0x41/0x81. Also runs the
- *      horizontal scroll (237c) and the fade step (1fcc)
- *   3  fade step and horizontal scroll; the fade step advances the state
- *      when fadeLevel reaches zero
- *   4  wait for mCue == 4, horizontal scroll
- *   5  on frames with FRAME_TIMER bit 0 clear, bg1Y++ and bg0Y--; at
- *      bg1Y 0xe0, next state and bits 0..1 of gSubScreenLayers cleared into
- *      bits 8..12 of 0x4001000. Also runs the horizontal scroll (237c)
- *   6  nothing
- * Every state then runs 2340, 2210 and 20f4. */
 
 int daDemo_c::UpdateScroll() {
     switch (mScroll->state) {
@@ -722,23 +596,16 @@ int daDemo_c::CreateScroll() {
     return 1;
 }
 
-/* Script handler (table entry 23): mCue = p[0], the value 23f0 waits on. */
-
 int daDemo_c::SetCue(unsigned char *src) {
     this->mCue = src[0];
     return 1;
 }
 
-/* StartScroll -- tail call to CreateScroll,
- * emitted as ldr ip, [pc]; bx ip; .word CreateScroll. Command 22 in RunCommand's table.
- */
 int daDemo_c::StartScroll() {
     return CreateScroll();
 }
 
 void StaffRoll::DrawSparkles() {
-    /* The kira callback's tracking records: dPa_c.h keeps them as opaque
-       words, so OamEnt views each one as the sparkle sprite it draws. */
     struct OamEnt *e = (struct OamEnt *)this->kira.trackingRecords;
     int i;
     for (i = 0; i < STAFF_NUM_SPARKLES; i++, e++) {
@@ -832,7 +699,6 @@ void StaffRoll::DrawTheEnd() {
 }
 
 void StaffRoll::ShowTheEnd() {
-    /* 0x1d8/0x1d9 and the position: see DrawTheEnd. */
     endActive = 1;
     endVisible = 1;
     endX = FX32_CONST(128);
@@ -840,7 +706,6 @@ void StaffRoll::ShowTheEnd() {
 }
 
 void StaffRoll::HideTheEnd() {
-    /* 0x1d8/0x1d9: see DrawTheEnd. */
     endActive = 0;
     endVisible = 0;
 }
@@ -858,7 +723,6 @@ void StaffRoll::WaitCreditBeforeFinish(int i) {
 }
 
 void StaffRoll::FadeInCredit(int idx) {
-
     if (credit[idx].timer == 0) {
         gSubScreenLayers |= GX_PLANEMASK_BG0;
     }
@@ -881,7 +745,6 @@ void StaffRoll::FadeInCredit(int idx) {
 }
 
 void StaffRoll::FadeOutCredit(int idx) {
-
     credit[idx].timer++;
     credit[idx].blendTimer++;
 
@@ -927,8 +790,6 @@ void StaffRoll::UpdateCredit() {
     (this->*sCreditSteps[this->credit[0].step])(0);
 }
 
-/* Matched byte-for-byte with mwccarm 1.2/sp2p3 (overlay ov002).
- */
 void StaffRoll::StartCredit(int n) {
     if (n == 0) return;
     if (n == CREDIT_NO_TEXT) return;
@@ -940,7 +801,7 @@ void StaffRoll::StartCredit(int n) {
     n = (n - 1) << 1;
     credit[0].message = (unsigned char)n;
     Message::ResetSubBg0ScreenMap();
-    Message::DisplayCreditText(n & 0xff); /* the message id is a byte */
+    Message::DisplayCreditText(n & 0xff);
     gSubScreenLayers |= GX_PLANEMASK_BG0;
 }
 
@@ -1076,8 +937,6 @@ void StaffRoll::UpdateWidenWindow(int idx) {
     (this->*sWidenWindowSteps[sel])(idx);
 }
 
-/* Entry 3 of the open-window step table: a byte-identical copy of ShrinkWindowTop.
- * Never selected, because ShrinkWindowTop resets the step to 0 when it finishes. */
 void StaffRoll::ShrinkWindowTopUnused(int i) {
     this->window[i].top += WINDOW_STEP;
     if (this->window[i].top >= WINDOW_CENTER_Y) {
@@ -1221,7 +1080,6 @@ void StaffRoll::StopWindow() {
 }
 
 extern "C" {
-
 extern OamAttr *sStarSprites[];
 }
 
@@ -1337,17 +1195,11 @@ void StaffRoll::StartStarSwoop(int i) {
     this->stars[i].step = this->stars[i].step + 1;
 }
 
-/* Steps stars[idx] through its swoop: StartStarSwoop parks it off-screen at
- * (-16, -16), FlyStarToTarget accelerates it in toward (0xe0, 0x46), then
- * OrbitStarAtSwoopEnd circles it around (0xe0, 0x66), spiralling in from radius
- * 0x20 to 0x18. */
 void StaffRoll::UpdateStarSwoop(int idx) {
     unsigned char sel = this->stars[idx].step;
     (this->*sStarSwoopSteps[sel])(idx);
 }
 
-/* Per-star update of stars[i]: approach the target, then orbit; the last
- * star's full orbit re-arms every active star. */
 void StaffRoll::StarStep8FlyInAndOrbit(int i) {
     int idx, dx, dy;
     unsigned short ang;
@@ -1515,17 +1367,6 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
     }
 }
 
-/* recovered: per-star update of the four stars[]. Star idx first burns its
- * delay; while its phase is 0 it steps x/y along heading at speed,
- * decelerates at the -0x2000 floor, and either snaps onto targetX/targetY
- * within 2 units (phase++, orbitTravel reset, heading 0xc000) or turns the
- * heading toward atan2(dy,dx) in 0x100 steps. Arrived stars orbit at radius
- * around (0x80000,0x60000) at angSpeed. When the last star
- * (this->CountUnlockedCharacters()-1) has orbited past 0x10000, every active star
- * is re-armed: step bumped, loops/phase/orbitTravel cleared, radius 0x38000,
- * heading from sStarStep6ArrivalHeadings[j] (0 for j==2 when the unlock count is
- * 3).
- */
 void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
     {
         unsigned short v = this->stars[idx].delay;
@@ -1896,16 +1737,6 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
     this->stars[i].targetY = FX32_CONST(40);
 }
 
-/* recovered: the third of the three per-star approach/orbit updaters in this
- * family (StarStep6FlyInAndOrbit, StarStep4FlyInAndOrbit, this one), over the same
- * stars[] fields: delay, phase, x/y, heading, speed, targetX/targetY,
- * radius, angSpeed, orbitTravel.
- *
- * Differences from StarStep4FlyInAndOrbit, each visible in the bytes: the speed
- * clamp works from the +0x2000 side (`cmp #0x2000 / subge #0x120`), the
- * arrived stars orbit with the heading ADDED to the angular speed, the
- * re-arm loop reads sStarStep2ArrivalHeadings and has no unlock-count==3 case.
- */
 void StaffRoll::StarStep2FlyInAndOrbit(int i) {
     int idx, dx, dy;
     unsigned short ang;
@@ -2008,7 +1839,6 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
 }
 
 void StaffRoll::StarStep1OrbitAndLeave(int i) {
-
     if (this->stars[i].phase == 0) {
         int idx;
         {
@@ -2347,7 +2177,6 @@ void StaffRoll::ActivateStars() {
     int n = this->CountUnlockedCharacters();
     int i;
     for (i = 0; i < n; i++) {
-        /* +0x38 is Star::pad_38: written twice here, read nowhere. */
         this->stars[i].active = 1;
         this->stars[i].visible = 0;
         this->stars[i].heading = 0;
@@ -2375,32 +2204,32 @@ void StaffRoll::SetCue(int idx) {
 
 void StaffRoll::WidenWindowPlaceDolls4() {
     this->StartWidenWindow();
-    this->PlaceDolls(4); /* last doll slot placed */
+    this->PlaceDolls(4);
 }
 
 void StaffRoll::SetupWindowPlaceDolls4() {
     this->SetupWindow();
-    this->PlaceDolls(4); /* last doll slot placed */
+    this->PlaceDolls(4);
 }
 
 void StaffRoll::SetupWindowPlaceDolls3() {
     this->SetupWindow();
-    this->PlaceDolls(3); /* last doll slot placed */
+    this->PlaceDolls(3);
 }
 
 void StaffRoll::SetupWindowPlaceDolls2() {
     this->SetupWindow();
-    this->PlaceDolls(2); /* last doll slot placed */
+    this->PlaceDolls(2);
 }
 
 void StaffRoll::SetupWindowPlaceDolls1() {
     this->SetupWindow();
-    this->PlaceDolls(1); /* last doll slot placed */
+    this->PlaceDolls(1);
 }
 
 void StaffRoll::SetupWindowPlaceDolls0() {
     this->SetupWindow();
-    this->PlaceDolls(0); /* last doll slot placed */
+    this->PlaceDolls(0);
 }
 
 void StaffRoll::SetupWindowCue3() {
@@ -2415,8 +2244,6 @@ void StaffRoll::OpenWindowCue() {
     this->StartOpenWindow();
 }
 
-/* LoadFontCue -- tail-call veneer to LoadFont with r0=0.
- */
 void StaffRoll::LoadFontCue() {
     LoadFont(0);
 }
@@ -2483,7 +2310,7 @@ void StaffRoll::Init() {
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_STAFF_ROLL_CAKE_4BIT_NCL_BIN);
-    GX_LoadBGPltt(f, 0, 2); /* 2 bytes: just the backdrop colour of the main screen */;
+    GX_LoadBGPltt(f, 0, 2); ;
     GXS_LoadBGPltt(f, 0, PALETTE_BYTES);
     Deallocate(f);
 
@@ -2658,25 +2485,6 @@ int daDemo_c::anmModel_c::LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePt
     return 1;
 }
 
-/* D0, the deleting destructor. Same class shape as the D1 file beside this one;
- * one destructor definition emits D0/D1/D2 and objisolate keeps the variant this
- * file's delinks entry names, ending in a tail call to operator delete.
- * The D0 variant here emits from the ~anmModel_c definition at ordinal 113. */
-
-/* D1, the complete-object destructor.
- *
- * The shape here is the whole finding. The cartridge destroys the dExtAnmModel_c /
- * dExtSimpleModel_c BASE before the Vector3 array at the class's own tail -- a normal
- * C++ destructor destroys members first and never reaches it. param_c is a
- * real base declared FIRST, so bases destroy in reverse declaration order:
- * the model base runs before the Vector3 array, and param_c lands at the
- * object tail (0x64/0x50), which is exactly what the vmi typeinfo records
- * encode.
- *
- * The base holds only the array. The class's own members come after both
- * bases (0x70..0x83), so declaring them leaves the array at 0x64; deleting
- * mTexSeq is the dExtAnmTexPat_c's own virtual D0, which is the slot-1 call
- * the ROM makes. */
 daDemo_c::anmModel_c::~anmModel_c()
 {
     SharedFilePtr *file;
@@ -2706,27 +2514,6 @@ int daDemo_c::simpleModel_c::LoadModel(SharedFilePtr *fp, int n) {
     return ((dExtModel_c *)this)->SetFile(f, 1, n) != 0;
 }
 
-/* D0, the deleting destructor. Same class shape as the D1 file beside this one;
- * one destructor definition emits D0/D1/D2 and objisolate keeps the variant this
- * file's delinks entry names, ending in a tail call to operator delete.
- * The D0 variant here emits from the ~simpleModel_c definition at ordinal 116. */
-
-/* D1, the complete-object destructor.
- *
- * The shape here is the whole finding. The cartridge destroys the dExtAnmModel_c /
- * dExtSimpleModel_c BASE before the Vector3 array at the class's own tail -- a normal
- * C++ destructor destroys members first and never reaches it. param_c is a
- * real base declared FIRST, so bases destroy in reverse declaration order:
- * the model base runs before the Vector3 array, and param_c lands at the
- * object tail (0x64/0x50), which is exactly what the vmi typeinfo records
- * encode.
- *
- * The base holds only the array; mFile is the class's own member and lands
- * after both bases, at 0x5c. */
-/* defer_codegen on for this one definition: it is the second MI destructor
- * defined in the TU, and under defer off the second family emits D1 before
- * D0, which is not the cartridge's order. Deferred, its D2/D0/D1 flush at
- * the next definition and land D0 below D1. */
 #pragma defer_codegen on
 daDemo_c::simpleModel_c::~simpleModel_c()
 {
@@ -2736,7 +2523,6 @@ daDemo_c::simpleModel_c::~simpleModel_c()
     }
 }
 #pragma defer_codegen off
-
 
 daDemo_c::param_c::param_c() {
     mScale[0].x = 0;
@@ -2766,11 +2552,6 @@ int daDemo_c::PlayBank3Sound(unsigned char *p) {
     PlayBank3SoundAtPosition(v, &mCamSpacePos);
     return 1;
 }
-
-/* Script handler 15: turn to face the point whose whole-unit coordinates
- * are the unaligned shorts at p+0/+2/+4, and take the short at p+6 as the
- * horizontal speed. The legacy per-function file recorded its match under
- * mwccarm 1.2/sp2p3; this TU builds under the 2004/b56 pin. */
 
 int daDemo_c::FaceTargetAndMove(unsigned char *p) {
     Vector3 target;
@@ -2826,7 +2607,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
             this->mMagnitude = m + FX32_CONST(25);
         }
         VEC_Add(&this->mPos, &gCamera->pos, &this->mPos);
-        if (first > 700) { /* from this script frame on, the actor sits 150 units lower */
+        if (first > 700) {
             this->mPos.y -= FX32_CONST(150);
         }
         if (first != sLastCameraFlightSoundFrame) {
@@ -2840,13 +2621,9 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
     }
     this->mOpacity = DEMO_OPACITY_FULL;
     if ((*flag) == 0) {
-        /* First call stores the look-at point and registers ~Vector3(). */
-        static __attribute__((aligned(8))) Vector3 sLookTarget(-FX32_CONST(554), FX32_CONST(3044), FX32_CONST(686)); /* aligned(8) keeps the static in its ROM slot */
+        static __attribute__((aligned(8))) Vector3 sLookTarget(-FX32_CONST(554), FX32_CONST(3044), FX32_CONST(686));
         SteerTowardPoint(&sLookTarget, DEMO_STEER_SLOW);
     } else {
-        /* sCameraFlightViewTarget is a statically initialized .data VecFx32 (a
-         Vector3, which declares constructors, would be built by __sinit
-         instead); MtxStack.h's MTX_MultVec43 takes the SDK's VecFx32. */
         MTX_MultVec43(&sCameraFlightViewTarget, &gInvViewMtx, &v);
         Vec3_LslInPlace(&v, DEMO_POS_SHIFT);
         SteerTowardPoint(&v, DEMO_STEER_FAST);
@@ -2856,11 +2633,6 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
     this->mPrevAngle.z = this->mAngle.z;
     return 1;
 }
-
-/* Script handler 10: position (p[0..5], whole units shifted into 20.12) and
- * angles (p[6..11]) from the record, mMagnitude = p[12] << 12, scale 0xb33, and
- * the animation's currFrame set from a random draw scaled by
- * numFramesAndFlags. */
 
 int daDemo_c::PlaceFromRecord(unsigned char *p) {
     int b;
@@ -2895,11 +2667,6 @@ int daDemo_c::PlaceFromRecord(unsigned char *p) {
     return 1;
 }
 
-/* Turn mAngle.x/mAngle.y toward v by 1/amt of the remaining difference per
- * call (step capped at 0x4000, 90 degrees), then set mSpeed.x, mSpeed.y and
- * mSpeed.z to mMagnitude times the Z axis row of the animated model's
- * matrix. */
-
 void daDemo_c::SteerTowardPoint(struct Vector3 *v, int amt) {
     Matrix4x3 *m;
     ApproachAngle(&this->mAngle.x, Vec3_VertAngle((&this->mPos), v), amt, DEG(90), 0);
@@ -2909,8 +2676,6 @@ void daDemo_c::SteerTowardPoint(struct Vector3 *v, int amt) {
     this->mSpeed.y = FX_MUL(this->mMagnitude, m->r.m[2][1]);
     this->mSpeed.z = FX_MUL(this->mMagnitude, m->r.m[2][2]);
 }
-
-/* Script handler 9: clear mFlags bit 0x2. */
 
 int daDemo_c::DisableRenderClip() {
     this->mFlags &= ~MFLAG_CLIP_RENDER;
@@ -3014,13 +2779,6 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     return 1;
 }
 
-/* Script handler 4: keeps the actor at a fixed view-space point and opens and
- * closes the demo message window. On the record's start frame, when in[0] is
- * non-zero, it stores the point in the model's mScale (the param_c tail base),
- * sets fixed angles and calls Message::OpenDemoMessage. Every frame mPos = that
- * point times gInvViewMtx, then << 3; mMagnitude approaches in[0] << 12 by
- * in[1] << 8 (Message::CloseDemoMessage is called when it arrives at 0 with in[1]
- * non-zero) and drives mOpacity and the blend registers at 0x4000050. */
 int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     int a = in[0] << 12;
     int b = in[1] << 8;
@@ -3051,13 +2809,6 @@ int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     return 1;
 }
 
-/* Script handler 3: keeps the actor at a view-space point that mRate slides
- * toward sViewEnd. On the start frame, when src[0] is non-zero, it sets fixed
- * angles and clears mRate. Every frame ApproachAsymptotic moves mRate
- * toward 1.0 (src[0] non-zero) or 0, and the anim model's mScale (the param_c
- * tail base) becomes base + (sViewEnd - base) * mRate, with base sViewStart or
- * sViewIdle by the same test. mPos = that point times gInvViewMtx, then << 3;
- * mMagnitude approaches src[0] << 12 by src[1] << 8 and drives mOpacity. */
 int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     int a = src[0];
     int b = src[1];
@@ -3074,7 +2825,6 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
         this->mRate = 0;
     }
 
-    /* First call stores each view-space endpoint and registers ~Vector3(). */
     static Vector3 sViewStart(FX32_CONST(2.5), -FX32_CONST(17.4375), -FX32_CONST(4.125));
     static Vector3 sViewEnd(FX32_CONST(3.1875), -FX32_CONST(17.4375), -FX32_CONST(5.875));
     static Vector3 sViewIdle(FX32_CONST(4.75), -FX32_CONST(15.125), -FX32_CONST(15.9375));
@@ -3114,7 +2864,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
 
     if (mode == gKuppaScriptFrame) {
         if (mode == 0) {
-            gFrameStep = 3; /* wait three VBlanks per frame: the cutscene's frame rate */
+            gFrameStep = 3;
             return 1;
         }
 
@@ -3185,12 +2935,7 @@ int daDemo_c::FlyOutBehindPlayer(void *unused, int mode)
     return 1;
 }
 
-/* Script handler 1: turns the actor around a fixed centre (sOrbitCenter)
- * with Vec3_RotateYAndTranslate, the yaw mPrevAngle.y growing 0x200 a frame and
- * the radius mMagnitude easing to 0x64000, bobbing it by the cosine of mPhase
- */
 int daDemo_c::UpdateOrbit(void *unused, int mode) {
-
     if (mode == gKuppaScriptFrame) {
         this->mMagnitude = FX32_CONST(1400);
         *&this->mPhase = -DEG(22.5);
@@ -3290,33 +3035,31 @@ int daDemo_c::MoveAlongSplines(unsigned char *p, u16 id) {
 }
 
 void daDemo_c::RunCommand(unsigned char *command, int first, int last) {
-    /* Indexed by the command byte command[6]. The handlers take what they read
-       from the command, so each is cast to the table's signature. */
     static PMF3 sCommandTable[DEMO_NUM_COMMANDS] = {
-        (PMF3)&daDemo_c::MoveAlongSplines,       /* 0 */
-        (PMF3)&daDemo_c::UpdateOrbit,            /* 1 */
-        (PMF3)&daDemo_c::FlyOutBehindPlayer,    /* 2 */
-        (PMF3)&daDemo_c::UpdateViewSpaceSlide,   /* 3 */
-        (PMF3)&daDemo_c::UpdateViewSpaceMessage, /* 4 */
-        (PMF3)&daDemo_c::UpdateRiseOrSink,       /* 5 */
-        (PMF3)&daDemo_c::UpdateSpin,             /* 6 */
-        (PMF3)&daDemo_c::UpdateFadeIn,           /* 7 */
-        (PMF3)&daDemo_c::UpdateDescent,          /* 8 */
-        (PMF3)&daDemo_c::DisableRenderClip,      /* 9 */
-        (PMF3)&daDemo_c::PlaceFromRecord,        /* 10 */
-        (PMF3)&daDemo_c::FlyFromCamera,    /* 11 */
-        (PMF3)&daDemo_c::PlayAnimationEntry,     /* 12 */
-        (PMF3)&daDemo_c::SetOpacity,             /* 13 */
-        (PMF3)&daDemo_c::SetPoseFromRecord,      /* 14 */
-        (PMF3)&daDemo_c::FaceTargetAndMove,      /* 15 */
-        (PMF3)&daDemo_c::PlayBank3Sound,         /* 16 */
-        (PMF3)&daDemo_c::PlayLongSound,          /* 17 */
-        (PMF3)&daDemo_c::PlayBank1Sound,         /* 18 */
-        (PMF3)&daDemo_c::Despawn,                /* 19 */
-        (PMF3)&daDemo_c::CreateStaffRoll,        /* 20 */
-        (PMF3)&daDemo_c::SetStaffRollCue,        /* 21 */
-        (PMF3)&daDemo_c::StartScroll,            /* 22 */
-        (PMF3)&daDemo_c::SetCue,                 /* 23 */
+        (PMF3)&daDemo_c::MoveAlongSplines,
+        (PMF3)&daDemo_c::UpdateOrbit,
+        (PMF3)&daDemo_c::FlyOutBehindPlayer,
+        (PMF3)&daDemo_c::UpdateViewSpaceSlide,
+        (PMF3)&daDemo_c::UpdateViewSpaceMessage,
+        (PMF3)&daDemo_c::UpdateRiseOrSink,
+        (PMF3)&daDemo_c::UpdateSpin,
+        (PMF3)&daDemo_c::UpdateFadeIn,
+        (PMF3)&daDemo_c::UpdateDescent,
+        (PMF3)&daDemo_c::DisableRenderClip,
+        (PMF3)&daDemo_c::PlaceFromRecord,
+        (PMF3)&daDemo_c::FlyFromCamera,
+        (PMF3)&daDemo_c::PlayAnimationEntry,
+        (PMF3)&daDemo_c::SetOpacity,
+        (PMF3)&daDemo_c::SetPoseFromRecord,
+        (PMF3)&daDemo_c::FaceTargetAndMove,
+        (PMF3)&daDemo_c::PlayBank3Sound,
+        (PMF3)&daDemo_c::PlayLongSound,
+        (PMF3)&daDemo_c::PlayBank1Sound,
+        (PMF3)&daDemo_c::Despawn,
+        (PMF3)&daDemo_c::CreateStaffRoll,
+        (PMF3)&daDemo_c::SetStaffRollCue,
+        (PMF3)&daDemo_c::StartScroll,
+        (PMF3)&daDemo_c::SetCue,
     };
     (this->*sCommandTable[command[DEMO_CMD_INDEX]])(command + DEMO_CMD_ARGS, first, last);
 }
@@ -3328,7 +3071,6 @@ int daDemo_c::CleanupResources()
         return FreeStaffRoll();
     if (r1 == DEMO_SCROLL)
         return FreeScroll();
-    /* The guards are compiled in: bare deletes build 0x70, not the ROM's 0x80. */
     if (mModel)
         delete mModel;
     if (mAnmModel)
@@ -3336,8 +3078,6 @@ int daDemo_c::CleanupResources()
     return 1;
 }
 
-/* daDemo_c::OnPendingDestroy -- vtable slot 12. The ROM body is empty: the
- * override exists only to occupy the slot. */
 void daDemo_c::OnPendingDestroy()
 {
 }
@@ -3360,7 +3100,7 @@ int daDemo_c::Render() {
             s.p->t.y = tbl[1];
             s.p->t.z = tbl[2];
             mModel->Render(0);
-            tbl += 3; /* x, y, z of the next cloud */
+            tbl += 3;
             i++;
         } while ((unsigned)i < DEMO_NUM_CLOUDS);
         return 1;
@@ -3383,8 +3123,7 @@ int daDemo_c::Behavior()
 {
     Vector3 v;
     Vector3 asr;
-    /* Kept: v filled from mPos directly, as a struct copy, via a
-       block-scoped Vector3(x, y + 0x96000, z), or with the sum in yy -> DIFF. */
+
     u32 t;
     t = this->param1;
     if (t == DEMO_STAFF_ROLL) {
@@ -3442,11 +3181,6 @@ int daDemo_c::Behavior()
     return 1;
 }
 
-/* Each new-expression inlines the nested class's implicit construction:
- * param_c's constructor on the tail base, the model base's C2, then the
- * class vptr and, for anmModel_c, the dExtFrameCtrl_c base's secondary vptr
- * at +0x50. The model base sits at offset 0, so storing the result in
- * mModel/mAnmModel needs no null test. */
 int daDemo_c::InitResources()
 {
     int t;
@@ -3483,7 +3217,7 @@ int daDemo_c::InitResources()
     } else if (param1 == DEMO_LETTER) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPeachLetterModelFile, 0x19) /* LoadModel's index argument */ == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoPeachLetterModelFile, 0x19)  == 0)
             return 0;
     } else if (param1 == DEMO_POWER_STAR) {
         this->mModel = new simpleModel_c;
@@ -3493,7 +3227,7 @@ int daDemo_c::InitResources()
     } else if (param1 == DEMO_CLOUDS) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoCloudModelFile, 0x13) /* LoadModel's index argument */ == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gDemoCloudModelFile, 0x13)  == 0)
             return 0;
     } else if (param1 >= DEMO_BIRD_FIRST && param1 <= DEMO_BIRD_LAST) {
         this->mAnmModel = new anmModel_c;
@@ -3509,19 +3243,11 @@ int daDemo_c::InitResources()
     return 1;
 }
 
-/* `new daDemo_c` is the whole sequence the loose factory spelled by hand:
- * fBase_c::operator new(0x104), dActor_c's base constructor, then the vptr
- * store. */
 daDemo_c *daDemo_c_classInit(void) {
     return new daDemo_c;
 }
 
-
-/* File handles and the ten state tables. mwcc emits __sinit_d_a_demo.cpp
-   from these definitions: constructors in retail order, then the
-   pointer-to-member copies. */
 extern "C" {
-
 OamAttr sStarSprite0[1] = {{0x20f0, 0x81f0, 0x0100, 0xffff}};
 OamAttr sStarSprite3[1] = {{0x20f0, 0x81f0, 0x0118, 0xffff}};
 OamAttr sSparkleSprite0[1] = {{0x00f8, 0x41f8, 0x701e, 0xffff}};
@@ -3530,7 +3256,6 @@ OamAttr sSparkleSprite1[1] = {{0x00f8, 0x41f8, 0x705e, 0xffff}};
 
 struct OamAttr *sSparkleSprites[2] = {sSparkleSprite0, sSparkleSprite1};
 extern "C" {
-
 ModelFile gDemoPeachLetterModelFile(ASSET_PEACH_LETTER_US_BMD);
 ModelFile gDemoPeachHighModelFile(ASSET_PEACH_HIGH_BMD);
 ModelFile gDemoPeachLowModelFile(ASSET_PEACH_LOW_BMD);
@@ -3566,15 +3291,11 @@ TexSeqFile gDemoPeachWalkTextureSequenceFile(ASSET_PEACH_WALK_BTP);
 ModelFile gDemoPipeModelFile(ASSET_OBJ_DOKAN_BMD);
 ModelFile gDemoCloudModelFile(ASSET_OBJ_KUMO_BMD);
 
-/* One-entry file lists InitResources hands to anmModel_c::LoadFiles:
-   the BCA list and the BTP list for param1 0x12 and
-   0x13, and the BCA list for 0x1a..0x2d. */
 SharedFilePtr *sDemoPeachOpeningTexSeqList[1] = {&gDemoPeachOpeningWinkTextureSequenceFile};
 SharedFilePtr *sDemoBirdAnimList[1] = {&gBirdFlyAnimationFile};
 SharedFilePtr *sDemoLakituTexSeqList[1] = {&gCJugemWaitCTextureSequenceFile};
 SharedFilePtr *sDemoLakituAnimList[1] = {&gCJugemWaitAnimationFile};
 SharedFilePtr *sDemoPeachOpeningAnimList[1] = {&gDemoPeachOpeningWaitAnimationFile};
-/* The last cue time FlyFromCamera played sound 0x6a for. */
 int sLastCameraFlightSoundFrame = -1;
 OamAttr sStarSprite1[1] = {{0x20f0, 0x81f0, 0x0108, 0xffff}};
 OamAttr sStarSprite2[1] = {{0x20f0, 0x81f0, 0x0110, 0xffff}};
@@ -3632,12 +3353,6 @@ StaffRollStep sCreditSteps[6] = {
     &StaffRoll::FadeInCredit,    &StaffRoll::WaitCreditBeforeFinish,  &StaffRoll::FinishCredit};
 }
 
-/* Star routine tables, indexed by star (0..3). Headings and orbit arcs are
- * in binary angle units (0x10000 is a full turn); a return order becomes a
- * delay of order * 64 frames.
- * sDollLayout*Characters hold five (x, y, priority, frame) rows, x and y
- * relative to (0xe0, 0x66); PlaceDolls picks one by how many characters
- * are unlocked. Each "THE END" sprite list ends with attr3 == 0xffff. */
 const unsigned short sStarStep6ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
 const unsigned short sStarStep8ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
 const unsigned short sStarStep4ArrivalHeadings[4] = {0xc000, 0x4000, 0x8000, 0x0};
@@ -3663,7 +3378,6 @@ const int sDollLayout3Characters[20] = {
 const int sDollLayout4Characters[20] = {
     -12, 40, 1, 0, 11, 40, 1, 2, 23, 32, 2, 4, -24, 32, 2, 6, 0, 32, 2, 8,
 };
-/* Staff-roll star tile column for frame 0..31: 0..15 then back to 0. */
 const int sStarFrameTiles[32] = {
     0,  1,  2,  3,  4,  5,  6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
     15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5,  4,  3,  2,  1,  0,

@@ -1,65 +1,45 @@
-//cpp
-/* Memory Master (MG_MEMORY_J). Deal the cards, move the markers, judge pairs.
- *
- * Functions are in ROM order; do not reorder. The local pragmas keep their
- * emission. Earlier probes are in
- * notes/experiments/pr2875-source-repair-0920.json.
- *
- * leftovers:
- * - DrawCards steps a char* by 0x18 from this. mCards[i] and a card
- *   pointer both change that loop.
- * - CheckFinished's clear-bonus call reads mCredits through WordAt, as
- *   dScMgMemory_c's twin does; the plain read changes four words.
- *   mUnusedCount is only cleared.
- * - Camera_InitDealerView sets mCamera and tail-calls
- *   Camera_UpdateMatrices. Render and InitResources call that wrapper.
- * - Mg_SaveRecordPair stays the linker name. Its body is not in this
- *   file.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 
-#define MEMORY2_PLAYER_REST_X     12  /* a player's rest x is 12 + 16 * player (pixels) */
+#define MEMORY2_PLAYER_REST_X     12
 #define MEMORY2_PLAYER_REST_STEP  16
-#define MEMORY2_PLAYER_REST_Y     44  /* the rest y is -44 */
-#define MEMORY2_ARRIVE_RADIUS     3   /* a player this close to its rest spot stops */
-#define MEMORY2_CARD_ARRIVE_RADIUS 6  /* same for a flying card */
+#define MEMORY2_PLAYER_REST_Y     44
+#define MEMORY2_ARRIVE_RADIUS     3
+#define MEMORY2_CARD_ARRIVE_RADIUS 6
 #define MEMORY2_CARD_TOUCH_HALF_W 0x10
 #define MEMORY2_CARD_TOUCH_HALF_H 0x16
 #define MEMORY2_MAX_MISSES        5
-#define MEMORY2_COINS_PER_LIFE    5   /* payout per miss left */
+#define MEMORY2_COINS_PER_LIFE    5
 #define MEMORY2_FLIP_ALL_FRAMES   32
 #define MEMORY2_NO_CARD           0xff
 #define MEMORY2_NUM_PREVIEW_CARDS 8
-#define MEMORY2_MESSAGE_X         0xe0 /* x, y of the score tally drawn as the on-screen message */
+#define MEMORY2_MESSAGE_X         0xe0
 #define MEMORY2_MESSAGE_Y         0x14
-#define MEMORY2_CURSOR_X          0xe0 /* x, y of the blinking cursor sprite */
+#define MEMORY2_CURSOR_X          0xe0
 #define MEMORY2_CURSOR_Y          0xa0
 #define MEMORY2_CREDITS_X         0xc
 #define MEMORY2_CREDITS_Y         0xc
-#define MEMORY2_CURSOR_BLINK_FRAMES 20 /* frames per blink phase */
+#define MEMORY2_CURSOR_BLINK_FRAMES 20
 #define MEMORY2_RESULT_WAIT_FRAMES  64
 #define MEMORY2_CARD_DELAY_FRAMES   16
-#define MEMORY2_DIFFICULTY_EASY       0 /* mDifficulty: set from mHudScore in SetupDifficulty (1 is the medium layout) */
+#define MEMORY2_DIFFICULTY_EASY       0
 #define MEMORY2_DIFFICULTY_HARD       2
-#define MEMORY2_FLIP_TIME_MASK        0xff /* the flip frame-time table holds bytes in u16 slots */
-#define MEMORY2_PAIR_SIZE         2   /* equal cards that make a pair */
-#define MEMORY2_FLIP_FRAMES       5   /* flip animation frames per card value in sMemory2CardFrameSprites */
+#define MEMORY2_FLIP_TIME_MASK        0xff
+#define MEMORY2_PAIR_SIZE         2
+#define MEMORY2_FLIP_FRAMES       5
 #define MEMORY2_LAST_FLIP_FRAME   4
-#define MEMORY2_CARD_W            0x18 /* card sprite width, px */
-#define MEMORY2_FLY_CATCHUP_PX    4   /* a flying card this close to the previous one pushes it off too */
-#define MEMORY2_PREVIEW_STEP_FRAMES 20 /* preview time: 80 frames plus 20 per difficulty level */
+#define MEMORY2_CARD_W            0x18
+#define MEMORY2_FLY_CATCHUP_PX    4
+#define MEMORY2_PREVIEW_STEP_FRAMES 20
 #define MEMORY2_PREVIEW_BASE_FRAMES 80
-#define MEMORY2_DEAL_SIGNALS_NORMAL 2 /* deal signals the dealer must raise before each card is placed */
+#define MEMORY2_DEAL_SIGNALS_NORMAL 2
 #define MEMORY2_DEAL_SIGNALS_HARD   3
 #define MEMORY2_DEAL_SIGNALS_FOURTH 4
 #define MEMORY2_SHUFFLE_ROUNDS    4
-#define MEMORY2_PAIRS_EASY        8   /* mTargetPairs per difficulty (also the number of card values in play) */
+#define MEMORY2_PAIRS_EASY        8
 #define MEMORY2_PAIRS_MEDIUM      9
 #define MEMORY2_PAIRS_HARD        10
-#define MEMORY2_MEDIUM_SCORE      5   /* mHudScore needed for difficulty 1 */
-#define MEMORY2_HARD_SCORE        10  /* mHudScore needed for difficulty 2 */
+#define MEMORY2_MEDIUM_SCORE      5
+#define MEMORY2_HARD_SCORE        10
 #define MEMORY2_NUM_PLAYERS       3
 #define MEMORY2_OBJ_PLTT_BYTES    0x100
 #define MEMORY2_TOP_SCREEN_Y_OFFSET 0x20
@@ -82,13 +62,11 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "mg_limits.h"
 #include "mg_banner_ids.h"
 
-/* Indices into sMemory2StateTable, named after the state each row runs. */
 #define MEMORY2_SETUP  0
 #define MEMORY2_PLAY   1
 #define MEMORY2_JUDGE  2
 #define MEMORY2_RESULT 3
 #define MEMORY2_EXIT   4
-
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -104,30 +82,27 @@ extern "C" dScMgMemory2_cState sMemory2RoundTable[];
 
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
-/* The third difficulty's card resting positions: four rows of five x/y
- * screen pairs, bottom row first. sMemory2CardPositionsPerDifficulty[2]. */
+
 u16 sMemory2CardPositionsDifficulty2[40] = {
     0x0040, 0x00a8, 0x0060, 0x00a8, 0x0080, 0x00a8, 0x00a0, 0x00a8, 0x00c0, 0x00a8,
     0x0040, 0x0078, 0x0060, 0x0078, 0x0080, 0x0078, 0x00a0, 0x0078, 0x00c0, 0x0078,
     0x0040, 0x0048, 0x0060, 0x0048, 0x0080, 0x0048, 0x00a0, 0x0048, 0x00c0, 0x0048,
     0x0040, 0x0018, 0x0060, 0x0018, 0x0080, 0x0018, 0x00a0, 0x0018, 0x00c0, 0x0018,
 };
-/* Sprite index per card value and flip frame (value * 5 + frame): values
- * 1..10 are {0, 1, 2, match frame, match frame}; value 0 and the last word
- * are zero. */
+
 u16 sMemory2CardFrameSprites[56] = {
-    0, 0, 0, 0,  0,  // card back
-    0, 1, 2, 4,  3,  // value 1
-    0, 1, 2, 6,  5,  // value 2
-    0, 1, 2, 8,  7,  // value 3
-    0, 1, 2, 10, 9,  // value 4
-    0, 1, 2, 12, 11, // value 5
-    0, 1, 2, 14, 13, // value 6
-    0, 1, 2, 16, 15, // value 7
-    0, 1, 2, 18, 17, // value 8
-    0, 1, 2, 20, 19, // value 9
-    0, 1, 2, 22, 21, // value 10
-    0,               // unused
+    0, 0, 0, 0,  0,
+    0, 1, 2, 4,  3,
+    0, 1, 2, 6,  5,
+    0, 1, 2, 8,  7,
+    0, 1, 2, 10, 9,
+    0, 1, 2, 12, 11,
+    0, 1, 2, 14, 13,
+    0, 1, 2, 16, 15,
+    0, 1, 2, 18, 17,
+    0, 1, 2, 20, 19,
+    0, 1, 2, 22, 21,
+    0,
 };
 extern OamAttr *sMemory2CardSprites[];
 extern const s32 sMemory2FlyAwayLimitPerMode[3] = {
@@ -203,16 +178,11 @@ extern void MgCoins_Update(void);
 void LoadCard2SubBg3(void *);
 void Mg_PlaceBannersOnTopScreen(void);
 
-/* The scene seen through a pointer stepped one card at a time, for the
- * DrawCards walk. */
 #define MEMORY2(p) ((dScMgMemory2_c *)(p))
 
 #pragma defer_codegen off
 
-/* Destroys mDealer, then the inherited scene. CodeWarrior emits both D1 and
- * D0 from this one definition. */
 dScMgMemory2_c::~dScMgMemory2_c() {}
-/* Deleting variant, emitted from the destructor above. */
 
 void dScMgMemory2_c::DrawMessage() {
     if (mMessageVisible == 0)
@@ -230,8 +200,6 @@ void dScMgMemory2_c::UpdateCursor() {
     if (mCursor.visible == 0)
         return;
     {
-        /* Kept (#821 r83): blinkTimer++, += 1 and `++blinkTimer < 20` on the
-           member all lose the ROM's register-held timer address. */
         unsigned short *timer = &mCursor.blinkTimer;
         *timer = *timer + 1;
         if (*timer < MEMORY2_CURSOR_BLINK_FRAMES)
@@ -256,7 +224,7 @@ void dScMgMemory2_c::HideCursor() {
     mCursor.enabled = 0;
 }
 
-void dScMgMemory2_c::PlayerWait(int /* player */) {}
+void dScMgMemory2_c::PlayerWait(int ) {}
 
 void dScMgMemory2_c::PlayerMove(int player) {
     int targetX = player * MEMORY2_PLAYER_REST_STEP + MEMORY2_PLAYER_REST_X;
@@ -320,9 +288,6 @@ void dScMgMemory2_c::InitPlayers() {
     if (markerCount >= MEMORY2_MAX_MISSES)
         markerCount = MEMORY2_MAX_MISSES;
 
-    /* Up to five markers, but mPlayers holds three (ResetGame clears three,
-     * and mCursor follows at 0x53c4): markers 3 and 4 land past the array,
-     * as they do in the ROM. */
     mMaxMisses = markerCount;
     for (markerIndex = 0; markerIndex < markerCount; markerIndex++) {
         mPlayers[markerIndex].active = 1;
@@ -331,10 +296,6 @@ void dScMgMemory2_c::InitPlayers() {
     }
 }
 
-/* WordAt stays for the clear bonus's mCredits read: as a plain member the
-   multiply-add takes its registers the other way round (4 of 41 words),
-   whichever side of the + mCredits sits on. mHudScore and the miss path's
-   reads are plain. */
 void Mg_SaveRecordPair(int r0arg, int r1arg);
 inline int *WordAt(char *p) {
     return (int *)p;
@@ -390,26 +351,14 @@ void dScMgMemory2_c::JudgePair() {
     }
 }
 
-// opt_propagation off keeps the card loop's constant live, as in the ROM.
-/* Kept, measured (#821, 2026-11-16), the same as dScMgMemory_c::DrawCards,
- * its twin: the ROM copies the loop's zero into `dimmed` (mov r0, sb) and
- * computes it after the sprite index. Without the pragma this body is 27 of
- * 42 words off; mCards[cardIndex] in a for or do-while 27; `dimmed` passed
- * as `mState != STATE_JUDGE_PAIRS` or a ternary 26; the sprite index before
- * `dimmed` 29; a card pointer, local or walked, 36. */
 #pragma push
 #pragma opt_propagation off
 void dScMgMemory2_c::DrawCards() {
-    /* Kept (#821 r73): mCards[cardIndex] at every use is 0xac of 0xa8 (40
-       words off) with the pragma, 0xa8 but 27 off without it. */
     char *raw = (char *)this;
     int cardIndex;
     int sprite, dimmed;
     char *p;
 
-    /* p walks the 20 cards. sMemory2CardFrameSprites is indexed [value][frame].
-     * mCards[cardIndex] in a for or do-while loop, with or without the
-     * pragma, and a dMgMemory2Card_c pointer walk all change this function. */
     p = raw;
     cardIndex = 0;
     do {
@@ -490,7 +439,7 @@ void dScMgMemory2_c::CardFlipDown(int cardIndex) {
         mCards[cardIndex].state = CARD_SELECT;
 }
 
-void dScMgMemory2_c::CardWait(int /* card */) {}
+void dScMgMemory2_c::CardWait(int ) {}
 
 void dScMgMemory2_c::CardFlipUp(int cardIndex) {
     unsigned short *timer = &mCards[cardIndex].animTimer;
@@ -550,7 +499,7 @@ void dScMgMemory2_c::CardSelect(int cardIndex) {
     Mg_SaveRecordPair(mCredits, mHudScore);
 }
 
-void dScMgMemory2_c::CardIdle(int /* card */) {}
+void dScMgMemory2_c::CardIdle(int ) {}
 
 void dScMgMemory2_c::CardMove(int cardIndex) {
     int coordinateIndex = cardIndex * 2;
@@ -832,7 +781,7 @@ void dScMgMemory2_c::RoundShowCards() {
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_LS);
     else if (shown == MEMORY2_PAIR_SIZE)
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
-    else if (shown >= 3) /* three or more cards shown at once */
+    else if (shown >= 3)
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
     if (queued != 0)
         return;
@@ -854,10 +803,6 @@ void dScMgMemory2_c::RoundDealFourth() {
     }
 }
 
-/* Once the dealer has signaled three deal steps, activate and count the
- * next card. At the
- * difficulty's limit (sMemory2HardDealsPerMode) move to substate 5 on difficulty 1, 4
- * otherwise. */
 void dScMgMemory2_c::RoundDealHard() {
     int cardIndex;
     if (mDealSignals < MEMORY2_DEAL_SIGNALS_HARD) {
@@ -1120,7 +1065,7 @@ void dScMgMemory2_c::OnDealDone() {
     MgCoins_PlaceBet(mMaxMisses);
 }
 
-int dScMgMemory2_c::CanEndState(int /* mode */) {
+int dScMgMemory2_c::CanEndState(int ) {
     if (mState == STATE_RESULT && mSubstate == RESULT_WAIT) {
         if (mDealer.IsIdle() == 0)
             return 0;
@@ -1130,8 +1075,7 @@ int dScMgMemory2_c::CanEndState(int /* mode */) {
     return mState == STATE_EXIT;
 }
 
-/* Clear the board, go back to StateSetup and reload the miss limit. */
-void dScMgMemory2_c::StartRound(int /* arg */) {
+void dScMgMemory2_c::StartRound(int ) {
     dScMgBase_c *scene;
     int missLimit;
     ResetGame();
@@ -1147,8 +1091,6 @@ void dScMgMemory2_c::StartRound(int /* arg */) {
     mMaxMisses = missLimit;
 }
 
-/* Vtable slot 9: set the camera, then draw credits, coins, the message,
- * cursor, cards and dealer. */
 s32 dScMgMemory2_c::Render() {
     Camera_InitDealerView(&mCamera);
     DrawCredits(MEMORY2_CREDITS_X, MEMORY2_CREDITS_Y, 0);
@@ -1160,9 +1102,6 @@ s32 dScMgMemory2_c::Render() {
     return 1;
 }
 
-/* Vtable slot 6: run the current state, then the two per-frame calls every
- * minigame in this family makes. __sinit_ov006_021314e4 fills the state table
- * with StateSetup, StatePlay, StateJudge, StateResult and StateExit. */
 s32 dScMgMemory2_c::Behavior() {
     (this->*sMemory2StateTable[mState])();
     MgCoins_Update();
@@ -1170,10 +1109,6 @@ s32 dScMgMemory2_c::Behavior() {
     return 1;
 }
 
-/* Vtable slot 0: load the language's card art into both OBJ banks with the
- * shared palette, reset the board, then set up the timer and the dMeter_c.
- * LoadCard2SubBg3 is the shared free function that loads the sub-screen
- * card background. */
 s32 dScMgMemory2_c::InitResources() {
     void *art;
     void *palette;
@@ -1190,7 +1125,6 @@ s32 dScMgMemory2_c::InitResources() {
     Deallocate(palette);
     gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     ResetGame();
-    /* 0x4660..0x471c is dScMgSingle3DBase_c's minigame camera. */
     Camera_InitDealerView(&mCamera);
     if (mDealer.Load() == 0)
         return 0;
@@ -1209,14 +1143,6 @@ void *dScMgMemory2_c_classInit() {
     return new dScMgMemory2_c;
 }
 
-/* Static-init globals (was the handwritten __sinit_ov006_021314e4 shard).
- * The sprite-pointer table plus the five PMF state tables plain-copied
- * from the ROM constants, in retail copy order: the permuted sprite
- * pointers, the five main states, the ten round states, the four result
- * states, the seven card states, then the three player states. Native member
- * pointers emit the 29 eight-byte descriptor constants the initializer copies.
- * The manifest binds those compiler-local constants to the configured pmf_ names. */
-/* The non-actor profile is interleaved with the member-pointer constants. */
 extern "C" BaseSpawnInfo<void> g_profile_MG_MEMORY_J = {dScMgMemory2_c_classInit, 0x016b, 0x016b};
 
 extern "C" OamAttr *sMgCardSprites[];
@@ -1257,5 +1183,4 @@ dScMgMemory2_cCardState sMemory2PlayerTable[3] = {
     &dScMgMemory2_c::PlayerWait,
 };
 
-/* Board delay, then the card-list words through sMCarloSecondPick. */
 short sMCarloBoardDelay[16];

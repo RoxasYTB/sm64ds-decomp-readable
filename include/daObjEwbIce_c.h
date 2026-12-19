@@ -1,22 +1,3 @@
-/* class daObjEwbIce_c : dBgActor_c. Real C++ form.
- *
- * Base and size from the factories (daObjEwbIce_c_classInit_EWB_ICE_A/B/C,
- * src/game/actors/d_a_obj_ewb_ice.cpp):
- * fBase_c::operator new(828) -- 0x33c -- then dBgActor_c::dBgActor_c(),
- * then stores _ZTV13daObjEwbIce_c. No intermediate: the destructor stores only
- * its own vptr and dBgActor_c's, with zero extra member-destructor calls
- * in between (~daObjEwbIce_c in src/game/actors/d_a_obj_ewb_ice.cpp), so every
- * field below 0x320 is a scalar, not a sub-object.
- *
- * dBgActor_c ends at 0x320; daObjEwbIce_c adds 0x1c more bytes, closing exactly
- * on 0x33c (the operator new literal), matching the old AUTO-GENERATED
- * header's own field span -- kept as-is, just re-parented.
- *
- * SM64DS RTTI names the implementation daObjEwbIce_c. The reconstructed
- * factory daObjEwbIce_c_classInit_EWB_ICE_A (historical alias
- * CccArena_Spawn) constructs it for the EWB_ICE_A
- * registry profile.
- */
 #ifndef DAOBJEWBICE_C_H
 #define DAOBJEWBICE_C_H
 #include "types.h"
@@ -24,48 +5,30 @@
 
 #include "dBgActor_c.h"
 
-/* Enter/update pair installed at 0x320. Defined in the TU; a pointer is all
-   the header needs, and the pair is 8+8 so Behavior's update lives at +8. */
 struct daObjEwbIce_State;
 
 struct daObjEwbIce_c : dBgActor_c {
-    /* dBgActor_c's own last named fields (mMegaKnockback and
-       mMegaKnockbackTimer) are u8, so its sizeof (0x320) includes 2 bytes of
-       pure tail padding to reach 4-byte alignment. mwcc reuses that tail padding for a derived class's first
-       member when that member's OWN alignment does not require the full
-       round-up -- a byte field placed first lands at 0x31e, not 0x320,
-       which the ROM disagrees with (Behavior reads [this, #0x320]).
-       Claiming it explicitly here forces the state pointer to its real offset. */
     u8 pad_31e[0x2];
-    daObjEwbIce_State *mState; /* 0x320 */
+    daObjEwbIce_State *mState;
     u8 pad_324[0x4];
-    s32 mWobbleAmp; /* 0x328 -- arena ice, reset to 0x400 each wobble frame */
-    u8 mVariant; /* 0x32c -- 0/1/2 from actorID 0xaa/0xab/0xac; indexes the three ov073 file tables */
-    u8 mSpawnIndex; /* 0x32d -- the per-variant global counter's value at spawn */
+    s32 mWobbleAmp;
+    u8 mVariant;
+    u8 mSpawnIndex;
     u8 pad_32e[0x2];
-    u16 mTimer;       /* 0x330 -- DecIfAbove0_Short */
-    u16 mWobblePhase; /* 0x332 -- advanced by 0x800 while the arena ice wobbles */
-    s32 mBossID;      /* 0x334 -- arena ice copies daKing_Donketu_c::uniqueID */
-    s32 mUnusedWord;      /* 0x338 -- InitResources clears it; no reader in this TU */
+    u16 mTimer;
+    u16 mWobblePhase;
+    s32 mBossID;
+    s32 mUnusedWord;
 
-    /* --- vtable --- */
     virtual ~daObjEwbIce_c();
 
-    /* Slot 31, dBgActor_c's own new virtual (include/dBgActor_c.h).
-       Attributed by the vtable: slot 31 of _ZTV13daObjEwbIce_c
-       (address point + 0x7c) relocates to daObjEwbIce_c::Kill in
-       config/arm9/overlays/ov073/relocs.txt. NOT the key function: the destructor is
-       declared out of line and defined identically in both D1Ev.cpp and
-       D0Ev.cpp, so those two TUs keep emitting the vtable -- checked with
-       objisolate, not assumed. */
-    virtual void Kill(); /* slot 31 */
+    virtual void Kill();
 
     int Behavior();
     int CleanupResources();
     int InitResources();
     int Render();
 
-    /* State handlers, reached through the daObjEwbIce_State records. */
     int StateSettled_Update();
     int StateSettled_Enter();
     int StateArena_Update();

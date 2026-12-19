@@ -1,21 +1,16 @@
 #include "types.h"
 #include "private/throw_context.h"
 
-#define EH_FRAME_HAS_FP        0x40 /* byte 0: the frame has a frame pointer */
-#define EH_FRAME_ARGS_PUSHED   0x20 /* byte 0: arguments were pushed on entry */
-#define EH_FRAME_FP_IS_R7      0x80 /* byte 0: the frame pointer is r7, not r11 */
-#define EH_FRAME_HEADER_LEN    2    /* the flags byte and the saved-register byte precede the varints */
-#define EH_FRAME_SAVED_LR      0x4000 /* bit 14 of mSavedRegMask: lr is always saved */
+#define EH_FRAME_HAS_FP        0x40
+#define EH_FRAME_ARGS_PUSHED   0x20
+#define EH_FRAME_FP_IS_R7      0x80
+#define EH_FRAME_HEADER_LEN    2
+#define EH_FRAME_SAVED_LR      0x4000
 #define EH_FP_REG_R7           7
 #define EH_FP_REG_R11          11
 
 u8 *ReadUnsignedVarInt(u8 *src, int *dst);
 
-/* C++ exception runtime: read the frame header at the action table's start.
- * Byte 0 holds the flags (0x20 arguments pushed, 0x40 frame pointer, 0x80
- * that pointer is r7). Byte 1 holds the saved r4..r11 mask; lr is always
- * saved. Then come the frame size and, with a frame pointer, a second
- * LEB128. mFP becomes the frame pointer's value, or mSP when there is none. */
 void ThrowContext::ReadFrameHeader(ActionIterator *it) {
     u8 *data = it->mActionTable;
     unsigned int flags = data[0];

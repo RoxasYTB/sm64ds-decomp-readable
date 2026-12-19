@@ -5,13 +5,6 @@ extern struct EHIndexEntry *EH_SearchIndexTable(struct EHIndexEntry *base, int c
 extern unsigned char *EH_SkipActionTableHeader(unsigned char *p);
 extern unsigned char *ReadUnsignedVarInt(unsigned char *p, int *out);
 
-/* EH runtime: find the action table that covers the code address pc. The
-   index entries {start, size with an inline flag in bit 0, table} are
-   searched with EH_SearchIndexTable. The table is stored inline in the entry
-   when bit 0 is set, otherwise it is a pointer. After the header
-   (EH_SkipActionTableHeader) come {gap, length, action offset} varint records. The
-   record covering pc sets info->mAction to the table plus its action
-   offset; the table and action pointers stay 0 when nothing covers it. */
 void EH_FindActionTable(int pc, ActionIterator *info) {
     struct EHIndexEntry *e;
     unsigned char *p;

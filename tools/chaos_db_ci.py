@@ -401,7 +401,7 @@ def main():
             # recovery prose above them grows -- so the leading comment block, never a
             # fixed byte window.
             head = asm_policy.header_region(text)
-            cls = asm_policy.classify(text) if src_path else None
+            cls = asm_policy.classify(text, src_path) if src_path else None
             # Policy D (Tango's ruling on the 2026-08 enrollment audit, section 6;
             # retired, in git history): a file
             # that exists is not evidence if the byte gate cannot get a verdict out of
@@ -419,12 +419,12 @@ def main():
             # The gate is applied only to records the OLD test would have counted, so
             # that it is credited with what it actually removed rather than with every
             # record the class happens to describe.
-            countable = bool(src_path) and asm_policy.counts_as_matched(text)
+            countable = bool(src_path) and asm_policy.counts_as_matched(text, src_path)
             # Assembly that counts, kept separately visible. It is a real match -- the
             # original was assembly, so the asm block IS the recovered source -- but it
             # is not C, and a bar that says "byte-exact C" has to be able to say how
             # much of itself is not.
-            hand_asm = countable and asm_policy.has_hand_banner(text)
+            hand_asm = countable and asm_policy.has_hand_banner(text, src_path)
             bytegate_fail = countable and src_path is not None and src_path in wont_build
             matched = countable and not bytegate_fail
             total_b += size

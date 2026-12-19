@@ -1,15 +1,10 @@
-/* libspl spl_emitter.c: emitter init/update, manager draw traversal and texture binding. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
-#define SPL_DRAW_BILLBOARD 0 /* drawType values */
+#define SPL_DRAW_BILLBOARD 0
 #define SPL_DRAW_DIRECTIONAL_BILLBOARD 1
 #define SPL_DRAW_POLYGON   2
-#define SPL_DRAG_BASE      0x180 /* added to data->airResistance in 20.12 */
+#define SPL_DRAG_BASE      0x180
 
-/* Bind a particle texture record: set its image and palette (texture
-   coordinates from the texcoord command, texGen 1), then load a texture
-   matrix that scales by its width and height. SPLManager_DoDraw binds the system's
-   texture with it, and each particle's own when the texture animates. */
 void SPLUtil_SetTexture(struct SPLTexture *self) {
     struct SPLTextureParam p = self->param;
     G3_TexImageParam(p.fmt, GX_TEXGEN_TEXCOORD, p.sizeS, p.sizeT, p.repeat, p.flip, p.color0,
@@ -21,26 +16,12 @@ void SPLUtil_SetTexture(struct SPLTexture *self) {
     G3_MtxMode(GX_MTXMODE_POSITION);
 }
 
-/* Empty: the per-particle texture bind SPLManager_DoDraw uses when the
-   definition does not animate its texture. The name is pret's SPL's, for
-   the same role (SPLManager_DrawParticles' `hasTexAnim ? SPLUtil_SetTexture
-   : SPLUtil_SetTexture_Stub`). */
 void SPLUtil_SetTexture_Stub(struct SPLTexture *texture) {}
 
-/* recovered: shared common types */
 struct H2 {
     u16 a, b;
 };
 
-/* Initialise a Particle::System that Particle::Manager::AddSystem
- * (Particle_Manager.cpp) has just taken from the free list: clear its links
- * and both particle lists, store the definition and position, zero the
- * velocity, age and callback value, and seed the emitter from the
- * definition's header.
- *
- * The views are include/private/spl_particle_views.h's; the definition
- * header's fields are named for the System field this function seeds from
- * them. */
 void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->mDefinition = p18;
     o->callbackFlags = 0;
@@ -73,14 +54,6 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->m70 = 0;
 }
 
-/* SPLEmitter_Update   [mwccarm 2004/b56]
- * Particle system update: emit, run the per-particle animation and behavior
- * tables, integrate, spawn children and retire expired particles, then the
- * same for the child particles. The child loop's time byte is staged in an int
- * local (the animation callbacks' lifeRate type) ahead of the call loop, as
- * the ROM keeps it in a register across it.
- */
-
 typedef void (*Cb1)(void *, void *, int);
 typedef void (*Cb2)(u32, void *, void *);
 
@@ -94,142 +67,128 @@ typedef struct {
     u32 data;
 } Ent2;
 
-/* File-local views of Particle::System, its particles and its definition
- * (include/Particle__System.h, Particle__Element.h, Particle__Manager.h are
- * C++). Only the fields this update loop touches are named. The definition
- * has NitroSDK SPL's SPLResource order (header, scale/color/alpha/texture
- * animations, child resource, behaviors), and the names follow SPL's.
- * UpdateData, UpdateChild and UpdateDef stay file-local, apart from
- * include/private/spl_particle_views.h's PtclData, PtclChild and PtclDef,
- * which leave what this loop reads as padding: the follow-emitter and
- * behavior bits, the emitter lifetime, air resistance, the child emission
- * timing and the behavior table. */
 typedef struct PtclNode {
-    struct PtclNode *next; /* 0x00 */
-    void *prev;            /* 0x04 */
-    Vector3 basePosition;  /* 0x08 */
-    Vector3 offset;        /* 0x14 */
-    Vector3 velocity;      /* 0x20 */
-    u16 lifetime;          /* 0x2c */
-    u16 age;               /* 0x2e */
+    struct PtclNode *next;
+    void *prev;
+    Vector3 basePosition;
+    Vector3 offset;
+    Vector3 velocity;
+    u16 lifetime;
+    u16 age;
     u8 pad_30[0x6];
-    u16 angle;        /* 0x36 */
-    s16 angularSpeed; /* 0x38 */
+    u16 angle;
+    s16 angularSpeed;
     u8 pad_3a[0x2];
-    u16 loopTimeFactor; /* 0x3c -- age * it >> 8 drives the looping animations */
-    u16 lifeRateFactor; /* 0x3e -- age * it >> 8 drives the one-shot animations */
+    u16 loopTimeFactor;
+    u16 lifeRateFactor;
 } PtclNode;
 
 typedef struct {
-    PtclNode *head; /* 0x00 */
-    s32 count;      /* 0x04 */
+    PtclNode *head;
+    s32 count;
 } PtclList;
 
-/* SPL's SPLResourceFlags: the bits this loop tests. */
 typedef struct {
     u32 emissionType : 4;
     u32 drawType : 2;
     u32 circleAxis : 2;
-    u32 hasScaleAnim : 1; /* bit 8 */
-    u32 hasColorAnim : 1; /* bit 9 */
-    u32 hasAlphaAnim : 1; /* bit 10 */
-    u32 hasTexAnim : 1;   /* bit 11 */
+    u32 hasScaleAnim : 1;
+    u32 hasColorAnim : 1;
+    u32 hasAlphaAnim : 1;
+    u32 hasTexAnim : 1;
     u32 hasRotation : 1;
     u32 randomInitAngle : 1;
     u32 : 1;
-    u32 followEmitter : 1;    /* bit 15 -- particles track the system's position */
-    u32 hasChildResource : 1; /* bit 16 */
+    u32 followEmitter : 1;
+    u32 hasChildResource : 1;
     u32 : 15;
 } UpdateFlags;
 
 typedef struct {
-    UpdateFlags flags; /* 0x00 */
+    UpdateFlags flags;
     u8 pad_04[0x24];
-    u16 emitterLifeTime; /* 0x28 -- emission stops once the system's age reaches it; 0 never stops */
+    u16 emitterLifeTime;
     u8 pad_2a[0x8];
-    u8 airResistance; /* 0x32 -- velocities scale by (airResistance + 0x180) / 0x200 each frame */
+    u8 airResistance;
 } UpdateData;
 
-/* SPL's SPLChildResourceFlags: the bits this loop tests. */
 typedef struct {
-    u16 usesBehaviors : 1; /* bit 0 -- run the parent's behaviors on the children too */
-    u16 hasScaleAnim : 1;  /* bit 1 */
-    u16 hasAlphaAnim : 1;  /* bit 2 */
+    u16 usesBehaviors : 1;
+    u16 hasScaleAnim : 1;
+    u16 hasAlphaAnim : 1;
     u16 rotationType : 2;
-    u16 followEmitter : 1; /* bit 5 */
+    u16 followEmitter : 1;
     u16 : 10;
 } UpdateChildFlags;
 
 typedef struct {
-    UpdateChildFlags flags; /* 0x00 */
+    UpdateChildFlags flags;
     u8 pad_02[0xb];
-    u8 emissionDelay; /* 0x0d -- children start (emissionDelay + 1) / 256 into the parent's life */
-    u8 emissionInterval; /* 0x0e -- then every emissionInterval frames */
+    u8 emissionDelay;
+    u8 emissionInterval;
 } UpdateChild;
 
-/* The animation records' flag words, with SPL's names. The loop bit picks
- * which of a particle's two time bytes drives the animation. */
 typedef struct {
     u8 pad_00[0x8];
-    u16 loop : 1; /* 0x08 */
+    u16 loop : 1;
     u16 : 15;
 } UpdateScaleAnim;
 
 typedef struct {
     u8 pad_00[0x8];
-    u16 randomStartColor : 1; /* 0x08 -- the colour is picked once, not animated */
+    u16 randomStartColor : 1;
     u16 loop : 1;
     u16 : 14;
 } UpdateColorAnim;
 
 typedef struct {
     u8 pad_00[0x2];
-    u16 randomRange : 8; /* 0x02 */
+    u16 randomRange : 8;
     u16 loop : 1;
     u16 : 7;
 } UpdateAlphaAnim;
 
 typedef struct {
     u8 pad_00[0x8];
-    u32 frameCount : 8; /* 0x08 */
+    u32 frameCount : 8;
     u32 step : 8;
-    u32 randomizeInit : 1; /* the texture is picked once, not animated */
+    u32 randomizeInit : 1;
     u32 loop : 1;
     u32 : 14;
 } UpdateTexAnim;
 
 typedef struct {
-    UpdateData *data;           /* 0x00 */
-    UpdateScaleAnim *scaleAnim; /* 0x04 */
-    UpdateColorAnim *colorAnim; /* 0x08 */
-    UpdateAlphaAnim *alphaAnim; /* 0x0c */
-    UpdateTexAnim *texAnim;     /* 0x10 */
-    UpdateChild *child;         /* 0x14 */
-    Ent2 *behaviors;            /* 0x18 -- each adds its push into a particle's acceleration */
-    u16 behaviorCount;          /* 0x1c */
+    UpdateData *data;
+    UpdateScaleAnim *scaleAnim;
+    UpdateColorAnim *colorAnim;
+    UpdateAlphaAnim *alphaAnim;
+    UpdateTexAnim *texAnim;
+    UpdateChild *child;
+    Ent2 *behaviors;
+    u16 behaviorCount;
 } UpdateDef;
 
 typedef struct {
-    void *next;           /* 0x00 */
-    void *previous;       /* 0x04 */
-    PtclList particles;   /* 0x08 */
-    PtclList particles2;  /* 0x10 */
-    UpdateDef *def;       /* 0x18 */
-    u32 terminate : 1;    /* 0x1c bit 0 */
-    u32 stopGenerate : 1; /* bit 1 */
+    void *next;
+    void *previous;
+    PtclList particles;
+    PtclList particles2;
+    UpdateDef *def;
+    u32 terminate : 1;
+    u32 stopGenerate : 1;
     u32 : 30;
-    Vector3 position; /* 0x20 */
-    Vector3 velocity; /* 0x2c -- added to every particle's offset each frame */
-    u16 age;          /* 0x38 */
+    Vector3 position;
+    Vector3 velocity;
+    u16 age;
     u8 pad_3a[0x1e];
-    u8 emitInterval; /* 0x58 */
+    u8 emitInterval;
     u8 pad_59[0xf];
-    void (*callback)(void *); /* 0x68 */
+    void (*callback)(void *);
 } PtclSystem;
 
 typedef struct {
     u8 pad_00[0x14];
-    PtclList freeParticles; /* 0x14 -- expired particles go back here */
+    PtclList freeParticles;
 } PtclManager;
 
 void SPLEmitter_Update(void *manager, void *self) {
@@ -245,8 +204,8 @@ void SPLEmitter_Update(void *manager, void *self) {
     u16 behaviorCount;
     PtclNode *node;
     u8 time[2];
-    Ent1 table1[4]; // four entries
-    Ent1 tableB[4]; // four entries
+    Ent1 table1[4];
+    Ent1 tableB[4];
     s32 acc[3];
     UpdateData *data;
     int childTime;
@@ -460,12 +419,6 @@ void SPLEmitter_Update(void *manager, void *self) {
     }
 }
 
-/* Draw the current system's particles, then its child particles: bind the
- * definition's texture, pick the draw routine by draw type (billboard,
- * directional billboard, polygon), and when the definition animates its
- * texture rebind each particle's own before drawing it
- * (SPLUtil_SetTexture_Stub is the no-op). pret's SPL splits this into SPLManager_DrawParticles and
- * SPLManager_DrawChildParticles. */
 void SPLManager_DoDraw(void *self) {
     ManagerView *mgr = self;
     ParticleSystem *system = mgr->mCurrentSystem;
@@ -525,13 +478,6 @@ void SPLManager_DoDraw(void *self) {
         n = n->next;
     } while (n != 0);
 }
-
-/* SPLEmitter_Emit -- tail-call veneer to SPLEmitter_EmitParticles:
- * ldr ip, [pc]; bx ip; then the target's address.
- *
- * Forwards both of its arguments in r0 and r1. A tail call leaves them alone,
- * so the old (void) spelling matched as well.
- */
 
 void SPLEmitter_Emit(void *self, void *list) {
     SPLEmitter_EmitParticles(self, list);

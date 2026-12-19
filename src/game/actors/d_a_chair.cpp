@@ -1,22 +1,3 @@
-//cpp
-/* InitResources is the key function, so this TU emits the vtable; both destructor variants are
- * inline. common.h comes before daChair_c.h so the shadow-matrix copy
- * stays twelve words.
- */
-// What stays, and why:
-// - The extern "C" block holds the arm9 helpers that have no shared header
-//   (Vec3_Sub, VEC_Add, AngleDiff,
-//   Matrix4x3_FromRotationZXYExt).
-//   UpdateContinuous. PlayBank3SoundAt is Sound.h's bank-3 player, one past
-//   Sound::PlayBank3.
-// - The wall normal goes through the CopyNormalTo reference pun. Vec3 POD
-//   twins (player copy, diff, normal, hurt pos): a Vector3 local emits its
-//   destructor call. Copying player->mPos.x field by field changes State2's
-//   size.
-// - g_profile_CHAIR is not in this TU. gChairModelFile is the model
-//   handle.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 
 #include "SpawnInfo.h"
@@ -35,59 +16,49 @@ enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
-/* daChair_c::mState. INIT arms the chair off a nearby Mad Piano; WAIT wobbles
- * until the player comes close, then LAUNCH flies it at the player. A chair
- * the piano bumps goes to TIP_OVER instead. */
 #define CHAIR_STATE_INIT 0
 #define CHAIR_STATE_WAIT 1
 #define CHAIR_STATE_LAUNCH 2
 #define CHAIR_STATE_TIP_OVER 3
 
-/* The chair model's shared file, defined at the end of this file so the
- * constructor does not enter .text. Init loads it, Cleanup releases it. */
 extern ModelFile gChairModelFile;
 
-/* Actor IDs from the ROM's actor table. */
 enum ChairActorId {
-    kPianoActorId = 0xf9, /* Mad Piano; State0 arms off it */
+    kPianoActorId = 0xf9,
     kPlayerActorId = 0xbf,
 };
 
-/* Sound IDs, named by the state that plays them. */
 enum ChairSfxId {
-    kSfxWobble = 0x5f, /* State1: chair rocks the other way */
-    kSfxWindup = 0x5c, /* State2: wind-up ends */
-    kSfxHop = 0x5d,    /* State2: hop timer expires, aims at the player */
+    kSfxWobble = 0x5f,
+    kSfxWindup = 0x5c,
+    kSfxHop = 0x5d,
 };
 
 #define CHAIR_SHADOW_ALPHA 0xf
-#define CHAIR_TIP_START_LEFT 0xfa24 /* -0x5dc as an unsigned 16-bit value */
+#define CHAIR_TIP_START_LEFT 0xfa24
 #define CHAIR_TIP_START_RIGHT 0x5dc
-#define CHAIR_WOBBLE_PERIOD_BIT 8 /* mStateTimer bit that alternates the wobble direction */
+#define CHAIR_WOBBLE_PERIOD_BIT 8
 #define CHAIR_WOBBLE_STEP 4
-#define CHAIR_WOBBLE_ANGLE 0x32 /* wobble angle per wobble step */
+#define CHAIR_WOBBLE_ANGLE 0x32
 #define CHAIR_WOBBLE_FRAMES 30
 #define CHAIR_STATE_VALUE2_START 0xc8
 #define CHAIR_ACTION_FRAMES 40
-#define CHAIR_SWING_ACCEL 0x14 /* ApproachStateValue: velocity change per frame towards the target angle */
-#define CHAIR_BRAKE_MULT 2 /* ApproachStateValue: braking is twice the push while moving away from the target */
-#define CHAIR_WINDUP_TILT (-0xfa0) /* target pitch (mAngle.x) the chair leans back to before launch */
-#define CHAIR_WINDUP_SNAP_SPEED 0xc8 /* the windup tilt snaps to its target when crossed slower than this per frame */
-#define CHAIR_TIP_SNAP_SPEED 0xfa0 /* same for the tipping angle in State3 */
+#define CHAIR_SWING_ACCEL 0x14
+#define CHAIR_BRAKE_MULT 2
+#define CHAIR_WINDUP_TILT (-0xfa0)
+#define CHAIR_WINDUP_SNAP_SPEED 0xc8
+#define CHAIR_TIP_SNAP_SPEED 0xfa0
 #define CHAIR_WINDUP_END 70
-#define CHAIR_WINDUP_RISE_END 50 /* mSpeed.y is 6.0 before this frame, 0 after */
+#define CHAIR_WINDUP_RISE_END 50
 #define CHAIR_SPIN_FRAMES 20
 #define CHAIR_SPIN_STEP 0x2710
 #define CHAIR_OFFSET_SCALE 0x50
 #define CHAIR_LIFT_SCALE 0x28
 
-/* local extern: arm9 C helpers with no shared header yet. Vec3_Sub takes the
-   shared Vector3 interface; this TU keeps NitroSDK VecFx32 views. */
 extern "C" {
 int AngleDiff(int a, int b);
 }
 
-/* CHAIR registry factory. */
 daChair_c *daChair_c_classInit(void) {
     return new daChair_c();
 }
@@ -160,11 +131,6 @@ void daChair_c::Break() {
     MarkForDestruction();
 }
 
-/* One step of a spring-like approach of the angle *pos to target, with velocity *vel.
-   The angle moves by the velocity; when it reaches the target, or crosses it while the
-   speed is below thresh, it snaps to the target, stops, and 1 is returned. Otherwise the
-   velocity gains accel towards the target, multiplied by mult while it still points away
-   from the target (the braking is mult times stronger than the push). */
 int daChair_c::ApproachStateValue(s16 *pos, s16 *vel, s32 target, s16 thresh, s16 accel, s16 mult) {
     short old = pos[0];
     pos[0] = old + vel[0];
@@ -192,7 +158,6 @@ void daChair_c::State0() {
     mStateValue0 = 0;
     mStateValue1 = 0;
     mStateValue2 = 0;
-    /* The chair arms off the Mad Piano. */
     piano = dActor_c::FindWithActorID(kPianoActorId, 0);
     mTargetID = 0;
     if (piano == 0)
@@ -213,7 +178,6 @@ void daChair_c::State1() {
 
     target = dActor_c::FindWithID(mTargetID);
     if (target != 0) {
-        /* The three words are loaded before either Vec3 call. */
         av = &target->mPos;
         targetPos.x = av->x;
         targetPos.y = av->y;
@@ -221,7 +185,7 @@ void daChair_c::State1() {
         if (Vec3_Dist(&mPos, &targetPos) >= FX32_CONST(250))
             return;
         delta = (Vec3_HorzAngle(&mPos, &targetPos) - mAngle.y + DEG(45));
-        if (delta & 0x4000) /* bit 14 of the angle: 90-degree steps */ {
+        if (delta & 0x4000)  {
             mTrackedAngle = &mAngle.z;
             if (delta > 0)
                 mTargetAngle = DEG(90);
@@ -289,7 +253,7 @@ void daChair_c::State2() {
         else
             mSpeed.y = 0;
         ApproachStateValue(&mAngle.x, &mStateValue0, CHAIR_WINDUP_TILT, CHAIR_WINDUP_SNAP_SPEED, CHAIR_SWING_ACCEL, CHAIR_BRAKE_MULT);
-        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0 /* snaps only on an exact hit */, CHAIR_SWING_ACCEL, 1 /* no extra braking */);
+        ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0 , CHAIR_SWING_ACCEL, 1 );
         if (mStateTimer == CHAIR_WINDUP_END)
             PlayBank3SoundAt(kSfxWindup, &mCamSpacePos);
     } else {
@@ -305,8 +269,7 @@ void daChair_c::State2() {
                 player = ClosestPlayer();
                 if (player == 0)
                     return;
-                /* Copied through a plain vector. Copying player->mPos.x
-                 * field by field changes the code size. */
+
                 pp = (VecFx32 *)&player->mPos;
                 playerPos.x = pp->x;
                 playerPos.y = pp->y;
@@ -314,7 +277,6 @@ void daChair_c::State2() {
                 Vec3_Sub(&diff, &playerPos, &mPos);
                 mPrevAngle.y = cstd::atan2(diff.x, diff.z);
                 mPrevAngle.x = cstd::atan2(diff.y, Vec3_HorzLen(&diff)) * -1;
-                /* mSpeed.x / mSpeed.z: lateral velocity beside mSpeed.y. */
                 reach = FX_MUL(FX_CosIdx((u16)mPrevAngle.x >> 4), FX32_CONST(50));
                 mSpeed.x = FX_MUL(reach, FX_SinIdx((u16)mPrevAngle.y >> 4));
                 mSpeed.y = FX_MUL(FX_SinIdx((u16)mPrevAngle.x >> 4), -FX32_CONST(50));
@@ -348,7 +310,6 @@ void daChair_c::State2() {
         actor = dActor_c::FindWithID(id);
         if (actor == 0)
             return;
-        /* Direct comparison drops the ROM's store-then-load. */
         isPlayer = (actor->actorID == kPlayerActorId);
         if (isPlayer == 0)
             return;
@@ -360,7 +321,7 @@ void daChair_c::State2() {
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
-            ((daPly_c *)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+            ((daPly_c *)actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
         }
     }
 }

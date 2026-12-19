@@ -4,16 +4,7 @@
 #include "private/wm_views.h"
 #include "nitro/mi/memory.h"
 
-#define MB_GAME_INFO_LEN_NO_USER 0x10 /* gameInfoLength when userGameInfoLength is 0 */
-
-/* On a download-play child, rebuild the parent's WMBssDesc from the
- * MBParentBssDesc the boot loader left in MBParam (nitro/mb/mb.h). This is
- * the SDK's MB_ReadMultiBootParentBssDesc, whose body ntrtwl's NitroSDK has
- * in libraries/mb/src/mb_child.c. The beacon's first MB_BSSDESC_SIZE bytes
- * come over as-is; the game info is then filled in from the arguments, with
- * the parent's ggid and tgid taken from the first six bytes of its SSID.
- * Field names follow the SDK's WMBssDesc/WMGameInfo; this SDK version writes
- * ggid as two halfwords, so the shared view splits it. */
+#define MB_GAME_INFO_LEN_NO_USER 0x10
 
 void MB_ReadMultiBootParentBssDesc(WMBssDesc *p_desc, u16 parent_max_size, u16 child_max_size,
                                    int ks_flag, int cs_flag) {

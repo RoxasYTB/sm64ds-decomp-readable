@@ -1,8 +1,5 @@
-//cpp
 #include "Ov007MenuState.h"
 
-/* Seed a different last-tick state so the first update performs state entry.
- * State IDs are signed halfwords; initialState is narrowed on storage. */
 void MenuState_Init(Ov007MenuState *state, int initialState) {
     s16 beforeInitialState = (s16)(initialState - 1);
     state->currentState = (s16)initialState;

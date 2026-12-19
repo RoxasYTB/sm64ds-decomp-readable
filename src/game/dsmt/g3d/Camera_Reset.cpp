@@ -1,13 +1,9 @@
-//cpp
 #include "types.h"
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/MtxStack.h"
 extern "C" void MTX_Identity44_(void *matrix);
 
-/* Resets a camera: eye at z 1.0 looking at the origin, y up, a 30-degree
- * fovy, 4:3 aspect, near 1.0 and far 400.0, the whole 256x192 screen as the
- * viewport and identity view and projection matrices. */
 extern "C" void Camera_Reset(Ov007Camera *cam) {
     cam->eye.y = 0;
     cam->eye.x = cam->eye.y;

@@ -1,29 +1,3 @@
-//cpp
-/* dScTitle_c -- the title / level-select screen, ov003.
- *
- * A 0x36-entry level list (sTitleLevelEntries) with a cursor, gTitleCursor,
- * that D-pad up and down move one entry at a time, wrapping (up adds 0x35,
- * which is -1 modulo 0x36), a confirm that either fades to the picked level
- * or hands off to one of the two special entries, and a scrolling window,
- * gTitleListTop, that keeps the cursor on screen. Its startup use is not
- * established by these consumers. 11 functions:
- * the seven dScene_c slots every direct child
- * overrides (0, 3, 6, 9, 12, 16, 17 -- the class adds no new virtual), the
- * scroll helper TitleScrollLevelList, the factory dScTitle_c_classInit,
- * which abuts InitResources, and above it the two BG0 text
- * writers only the scroll helper calls. D1/D0 are not written here: the
- * header's inline destructor plus the key function (InitResources) emits
- * them, D1 first, the ROM's order.
- *
- * Source order is the reverse of the ROM's -- mwccarm emits .text in
- * reverse source order. Do not reorder.
- *
- * deslop leftovers:
- * - TitleScrollLevelList's name is coined, like TitlePrintLevelRow and
- *   TitlePrintString. Both call sites pass this, and the method form matches.
- *   The body does not read the receiver.
- */
-
 #include "dScTitle_c.h"
 #include "GameMode.h"
 #include "Sublevel.h"
@@ -49,55 +23,37 @@
 #include "sound_data.h"
 #include "nitro/pad/pad_keys.h"
 
-/* The cursor's key repeat: the first step waits longer. */
 #define TITLE_REPEAT_FIRST_FRAMES 8
 #define TITLE_DECIMAL_BASE        10
-#define TITLE_NUMBER_COLUMNS      3 /* the two digits and a blank column before the name */
+#define TITLE_NUMBER_COLUMNS      3
 #define TITLE_FONT_CHAR_BYTES     0x2000
 #define TITLE_FONT_PLTT_BYTES     0x200
-#define TITLE_BG0_MAP_ENTRIES     0x1800 /* 6 screen maps of 1024 entries, all cleared to blanks */
+#define TITLE_BG0_MAP_ENTRIES     0x1800
 #define TITLE_FRAME_STEP          2
 #define TITLE_SOUND_GROUP         2
-#define DEBUG_SETTING_TITLE_CLEARED_A 0x340 /* two gDebugSettings bytes the title clears on entry */
+#define DEBUG_SETTING_TITLE_CLEARED_A 0x340
 #define DEBUG_SETTING_TITLE_CLEARED_B 0x341
-#define TITLE_CURSOR_FIRST_ROW    2 /* the cursor's y is its row from the list top + 2, times 8 */
-#define TITLE_CURSOR_X            8 /* the cursor sprite's x, in attr1 (the upper half of attr01) */
+#define TITLE_CURSOR_FIRST_ROW    2
+#define TITLE_CURSOR_X            8
 #define TITLE_REPEAT_FRAMES       2
 
-/* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
-
-/* Stack slot whose address Render passes to OAM::EnableSubOAM. The callee
- * does not read it; the call still has to materialize the pointer in r0. */
 struct OamTmp {
     int x;
 };
 
-/* ROM symbols this TU references that no header in the tree declares yet,
- * spelt by their exact final names under C linkage the way decl_common.h
- * spells its own. Everything else these
- * functions call comes from decl_common.h or Sound.h and is deliberately
- * NOT repeated here. */
 extern "C" {
-/* The level-list cursor index. RECONCILED: the three legacy sources spelt
- * it `int[]`, `int` and `u32`. `u32` is the one the bytes need, because
- * Behavior's `% 0x36` is an unsigned reduction; the array spelling was only
- * ever read at [0]. */
 extern u32 gTitleCursor;
 extern dFdBrightness_c *gSceneFader;
 extern PadData gPadData[];
 extern u8 gGameMode;
-/* The scene-wide colour fader, dScene_c's dFdColor_c in
-   src/game/stages/d_scene.cpp. */
+
 extern dFdColor_c gSceneColorFader;
 extern char gBuildTimeString[];
 extern u8 gMainScreenLayers;
 extern int gFrameStep;
 extern char gDebugSettings[];
 extern void Enable3dEngines(void);
-/* The print helper reads name; Behavior reads the signed level ID and entrance.
- * IDs -2 and -1 select the versus and minigame scenes. The two trailing bytes
- * are natural alignment padding; no observed consumer reads them. These type
- * and field names describe the consumers, not recovered original spellings. */
+
 struct TitleLevelEntry {
     const char *name;
     s8 levelID;
@@ -105,23 +61,18 @@ struct TitleLevelEntry {
 };
 typedef char TitleLevelEntry_size_must_be_0x08[sizeof(TitleLevelEntry) == 0x08 ? 1 : -1];
 
-/* The two entries of the list that are not levels. */
 #define TITLE_ENTRY_MINIGAME (-1)
 #define TITLE_ENTRY_VS       (-2)
-/* sTitleLevelEntries' length: the 52 sublevels and the two entries above. */
 #define TITLE_LEVEL_COUNT 54
-/* The level list on BG0 (debug font tiles). */
 #define TITLE_BLANK_TILE        0xff
 #define TITLE_DIGIT_TILE_0      0x30
 #define TITLE_LIST_FIRST_ROW    2
 #define TITLE_LIST_END_ROW      23
 #define TITLE_LIST_COL          3
 #define TITLE_ROW_END_COL       0x1d
-#define TITLE_CURSOR_ROWS_ABOVE 10 /* the cursor's row in a scrolled list */
-#define TITLE_CURSOR_ROWS_TO_END 11 /* ...and the rows from it to the end */
+#define TITLE_CURSOR_ROWS_ABOVE 10
+#define TITLE_CURSOR_ROWS_TO_END 11
 
-/* Displayed strings retain their exact cartridge spelling. The compiler owns
- * the literal pool; the manifest binds its generated names to address labels. */
 extern const TitleLevelEntry sTitleLevelEntries[] = {
     {"Test Map", SUBLEVEL_TEST_MAP, 0},
     {"Main Castle Map", SUBLEVEL_MAIN_CASTLE, 0},
@@ -180,9 +131,6 @@ extern const TitleLevelEntry sTitleLevelEntries[] = {
 };
 }
 
-/* The stylus went down this frame: held, with the held state just changed
- * (see PlayerInput.h). Int-returning, so the ROM materializes the 0/1 it
- * ORs into the confirm test. */
 static inline int IsTouchStarted() {
     int started = 0;
     u8 slot = gActivePlayerSlot;
@@ -191,12 +139,6 @@ static inline int IsTouchStarted() {
     return started;
 }
 
-/* prints one row of the level list into the BG0 screen
- * map at (row, col): the level number in two digits (a blank for a leading
- * zero), a blank, the level's name from sTitleLevelEntries, then blanks out
- * to column 0x1d. Coined name. Called only from TitleScrollLevelList. Each
- * tile goes through MIi_CpuClear16 from a volatile temporary, five of them;
- * that is the spelling the bytes need. */
 void TitlePrintLevelRow(int level, int row, int col) {
     volatile u16 t0, t1, t2, t3, t4;
     int tens = level / TITLE_DECIMAL_BASE;
@@ -208,7 +150,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
     t1 = ones + TITLE_DIGIT_TILE_0;
     MI_CpuFill16(d + 1, t1, sizeof(u16));
     t2 = TITLE_BLANK_TILE;
-    short *d2 = d + 2; // third entry of the row
+    short *d2 = d + 2;
     d += TITLE_NUMBER_COLUMNS;
     MI_CpuFill16(d2, t2, sizeof(u16));
     int cnt = TITLE_ROW_END_COL - col;
@@ -226,9 +168,6 @@ void TitlePrintLevelRow(int level, int row, int col) {
     }
 }
 
-/* copies a NUL-terminated string into the BG0 screen map
- * at (row, col), one tile per character. Called only from
- * TitleScrollLevelList, for the caption. Coined name. */
 void TitlePrintString(signed char *s, int row, int col) {
     short *p = (short *)G2_GetBG0ScrPtr() + (col + (row << 5));
     if (*s == 0)
@@ -238,24 +177,10 @@ void TitlePrintString(signed char *s, int row, int col) {
     } while (*s != 0);
 }
 
-/* Reconstructed source-style name: SM64DS proves dScTitle_c through RTTI,
- * allocation size, vtable identity, and the TITLE registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: dScTitle_c_classInit.
- *
- * Every instruction the cartridge has here falls out of the one `new`.
- * loads 0x54 -- the class's own size -- into fBase_c::operator
- * new; the inlined ctor runs fBase_c's C2, stores dBase_c then dScene_c's
- * vptrs, ORs pauseFlags 1 and 4 (dScene_c::dScene_c), then stores this
- * class's vptr. The null check is the one `new` itself emits. */
 dScTitle_c *dScTitle_c_classInit(void) {
     return new dScTitle_c();
 }
 
-/* vtable slot 0, KEY FUNCTION. Brings the 2D engines up
- * for the title screen: banks, graphics mode, BG0 char/palette and the OBJ
- * set, blanks the BG0 screen map, then seeds the scroll window from the
- * cursor and starts the title music. */
 s32 dScTitle_c::InitResources() {
     UnloadArchives();
     Enable3dEngines();
@@ -294,18 +219,11 @@ s32 dScTitle_c::InitResources() {
     return 1;
 }
 
-/* vtable slot 3. The title scene owns only its voice
- * group; releasing that is the whole teardown. */
 s32 dScTitle_c::CleanupResources() {
     Sound::UnsetPlayerVoiceGroup();
     return 1;
 }
 
-/* vtable slot 6. Level-select cursor update: on confirm
- * (A or START, or a new stylus touch) starts the scene fade / loads the
- * picked level from sTitleLevelEntries; otherwise D-pad up or down moves the
- * cursor one entry (up adds 0x35) with the repeat delay at mRepeatDelay,
- * wrapping the index modulo 0x36. */
 s32 dScTitle_c::Behavior() {
     if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) | IsTouchStarted()) != 0) {
         u32 i;
@@ -352,14 +270,12 @@ s32 dScTitle_c::Behavior() {
     return 1;
 }
 
-/* vtable slot 9. Real C++ method over the shared header;
- * this body never touches its own fields. */
 s32 dScTitle_c::Render() {
     OamTmp tmp;
     OAM::EnableSubOAM(&tmp);
     {
         int idx = OAM::objCountMain;
-        unsigned int v = ((gTitleCursor - gTitleListTop + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff; // row in 8-px units, as the OAM y byte
+        unsigned int v = ((gTitleCursor - gTitleListTop + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff;
         GXOamAttr *p = &OAM::bufferMain[idx];
         p->attr01 = v | (TITLE_CURSOR_X << 16);
         p->attr2 = 0;
@@ -367,18 +283,8 @@ s32 dScTitle_c::Render() {
     return 1;
 }
 
-/* vtable slot 12. Nothing to unwind; the slot exists only
- * so dScene_c's teardown has something to call. */
 void dScTitle_c::OnPendingDestroy() {}
 
-/* scrolls the level-list window so the cursor stays on
- * screen: clamps the first shown entry, gTitleListTop, redraws the visible rows
- * through TitlePrintLevelRow, then repaints the caption. Coined name.
- * The body does not read this; both call sites still pass the receiver.
- *
- * RECONCILED: decl_common.h already declares gTitleListTop `extern int`, so
- * the legacy `int[]` spelling is dropped in favour of the header's scalar
- * and the `[0]` subscripts became scalar accesses. */
 void dScTitle_c::TitleScrollLevelList() {
     int v = gTitleCursor;
     int nv = v - TITLE_CURSOR_ROWS_ABOVE;
@@ -403,14 +309,4 @@ void dScTitle_c::TitleScrollLevelList() {
     TitlePrintString((signed char *)gBuildTimeString, 0, 0);
 }
 
-/* D0 and D1: neither is written here.
- * The header's inline destructor is what emits the pair, D1 first, the
- * ROM's order (out of line mwccarm emits D2, D0, D1 plus a D2 the ROM never
- * carried). The key function is InitResources -- the first DECLARED
- * non-inline virtual -- and defining it here emits the vtable whose slots
- * 16/17 odr-use both halves. The empty bodies still reproduce all 0x8c
- * bytes: three inlined vptr stores plus fBase_c::~fBase_c, and D0's
- * inherited operator delete. See include/dScTitle_c.h. */
-
-/* Non-actor registry profile: allocating factory, behavior and render priorities. */
 extern "C" BaseSpawnInfo<dScTitle_c> g_profile_TITLE = {dScTitle_c_classInit, 2, 4};

@@ -1,22 +1,14 @@
-/* Stage data of level 32, "Horisoko" in the debug stage select (files
- * data/stage/horisoko/: Vanish Cap Under the Moat). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_HORISOKO_ALL_BMD = 0x075c,
     ASSET_HORISOKO_KCL = 0x075a,
     ASSET_HORISOKO_ICG_BIN = 0x075d,
     ASSET_HORISOKO_ICL_BIN = 0x075e,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern s16 sHorisokoMinimapScales[1];
 extern u16 sHorisokoMinimapTiles[1];
@@ -94,7 +86,6 @@ ViewEntry sHorisokoViews[3] = {
 };
 
 StandardEntry sHorisokoEntrances[4] = {
-    /* 0: from Main Castle Map, sMainCastleStar1Exits[2] */
     {0x0000, (s16)0xe890, 0x1770, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},
     {0x0000, (s16)0xe958, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},
     {0x0000, (s16)0xea84, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200},

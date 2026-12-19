@@ -1,19 +1,3 @@
-//cpp
-/* leftovers:
- * - decl_common.h is not included.
- * - GetFloorResult / GetWallResult return the raw word; a dBgPi* return
- *   disagrees with the definitions, so the callers still cast.
- *   TouchesWater and FX_Div are the const method and the divide.
- * - holder->mPos.x/.y/.z in place of the word triple changes EnterState7 and
- *   UpdateState6.
- * - UpdateState0 keeps mPhase++. mPhase = (u8)(mPhase + 1) is 0x144
- *   against 0x158, and mSpinAngleY += 0xc00 is four words off.
- * - The hit mask 0x66fe0 stays numeric.
- * - The loaded BCA is gGamaguchiWalkAnimationFile.filePtr. GmchDrawReg is the
- *   one-slot init sentinel the folded sinit needs.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daGmch_c_AssetId {
     ASSET_GAMAGUCHI_BMD = 0x02fd,
     ASSET_GAMAGUCHI_JUMP_BCA = 0x02fe,
@@ -22,7 +6,6 @@ enum daGmch_c_AssetId {
     ASSET_GAMAGUCHI_WALK_END_BCA = 0x0301
 };
 
-/* daGmch_c::mStateIndex, the index into sGmchStates. */
 #define GMCH_STATE_HIDDEN 0
 #define GMCH_STATE_WALK 1
 #define GMCH_STATE_WALK_END 2
@@ -33,7 +16,6 @@ enum daGmch_c_AssetId {
 #define GMCH_STATE_SPAT_OUT 7
 #define GMCH_STATE_KNOCKED_AWAY 8
 
-/* mPhase in GMCH_STATE_HIDDEN: sink into the ground, wait for the player, rise. */
 #define GMCH_HIDDEN_PHASE_SINK 0
 #define GMCH_HIDDEN_PHASE_WAIT_PLAYER 1
 #define GMCH_HIDDEN_PHASE_RISE 2
@@ -60,126 +42,56 @@ enum daGmch_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-#define GMCH_HOP_CHANCE 7 /* chance in ten that it hops rather than walks */
+#define GMCH_HOP_CHANCE 7
 #define GMCH_DEATH_COINS 5
 #define GMCH_EGG_COINS 5
-#define GMCH_HURT_HIT_MASK 0x66fe0 /* mdCcAc_c.hitFlags bits that hurt the player */
-#define GMCH_HIT_MASK 0x6eff0 /* mdCcAc_c.Init's hit mask while it is out */
-#define GMCH_FLAGS_BASE 0x10000000 /* mFlags profile bit (consumer unrecovered): set while it shows */
+#define GMCH_HURT_HIT_MASK 0x66fe0
+#define GMCH_HIT_MASK 0x6eff0
+#define GMCH_FLAGS_BASE 0x10000000
 #define GMCH_OPACITY_LEVELS 0x20
-#define GMCH_OPACITY_FULL 0x1f /* mState while it is fully visible */
+#define GMCH_OPACITY_FULL 0x1f
 #define GMCH_SUNK_LEVEL 1
 #define GMCH_FADE_STEP 2
 #define GMCH_SHADOW_ALPHA 0xf
 #define GMCH_HOP_FRAMES 45
-#define GMCH_BOUNCE_PERCENT 60 /* a landing keeps this percent of the fall speed, reversed */
+#define GMCH_BOUNCE_PERCENT 60
 #define GMCH_WALK_STEP_FRAME 7
 #define GMCH_WANDER_FRAMES 120
 #define GMCH_NUM_ANIMS 4
 
-
-/* Actor ids are from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_PLAYER = 191
 };
 
-/* dActor_c::mFlags bits 0x20000 / 0x40000: the yoshi-mouth states, written by
-   actor code (see the bit table in dActor_c.h). */
 enum {
     MFLAG_YOSHI_MOUTH_A = 0x20000,
     MFLAG_YOSHI_MOUTH_B = 0x40000
 };
 
-/* mdCcAc_c.hitFlags bit set when a mega-sized character hits the cylinder. */
 enum {
     HIT_MEGA_CHARACTER = 0x10
 };
 
-/* Non-virtual state handlers. daGmch_c is already complete here; the
-   pointer-to-member call through mStatePmfPair still matches. */
 typedef void (daGmch_c::*StateFn)();
 
-/* The state table's PMF type.  Sixteen of the eighteen halves return int;
-   EnterState1 is the lone void (its header decl stands), so it is cast in
-   below.  The invokers keep reading the pair through StateFn. */
 typedef int (daGmch_c::*StatePmf)();
 struct StatePair { StatePmf enter, update; };
 
-/* Four animation handles, in the order CleanupResources and InitResources walk. */
 extern SharedFilePtr *const sGamaguchiAnimationFiles[4];
 
-/* The draw offset is a plain Vector3, and `Vector3 v = {...}` cannot
-   produce its init: brace init is constant initialization, so nothing runs
-   in __sinit at all -- no stores, no destructor registration.  mwcc splits
-   the two retail actions the way it does because the cartridge object was
-   constructed: the stores come from a constructor body and the destructor
-   registers as _ZN7Vector3D1Ev.  This one-slot sentinel supplies the
-   stores from its ctor; the declared-ahead Vector3 then earns only the
-   registration.  The sentinel's own 1-byte bss has no cartridge counterpart
-   and is deadstripped in the manifest. */
 struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = FX32_CONST(2); v.z = 0; } };
 
-/* External function bridges used by class methods, with C linkage.
- *
- * A class member function may not sit in a linkage-specification region, so
- * once a member becomes `daGmch_c::Something` a declaration written in its body
- * gets C++ linkage and the reference mangles.  The bridges used by these
- * methods are declared once here. The factory is `new daGmch_c()` and does
- * not redeclare the member constructors.
- *
- * Of the original 54 declarations, exactly NINE had more than one type spelling
- * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer, UpdateDiscreteNoLava2Veneer,
- * dExtAnmModel_c::SetAnim, Vec3_HorzAngle, DecIfAbove0_Byte, Sound::PlayBank0,
- * ApproachLinear and RandomIntInternal.  Collapsing each onto ONE spelling was
- * measured, not assumed, and eight of the nine cost nothing:
- *
- *   TWO were never different types at all.  fx32 is `typedef s32`, so
- *   Vec3_Dist and dActor_c::DistToCPlayer spelt `fx32` and spelt `int` are
- *   the same declaration written twice.
- *
- *   FIVE disagreed only about something no call site can see: a return value
- *   that every caller discards or compares against zero (UpdateDiscreteNoLava2Veneer,
- *   dExtAnmModel_c::SetAnim, DecIfAbove0_Byte) or which pointer type spells the same
- *   address (Vec3_HorzAngle, dExtAnmModel_c::SetAnim, and ApproachLinear, which
- *   takes the short & its mangled name encodes).
- *
- *   ONE needed a call site adapted rather than a declaration chosen.
- *   Sound::PlayBank0's position is the camera-space vector, passed as
- *   mCamSpacePos.
- *   Same address, same register, and the member still matches.
- *
- * The RNG definition returns `int`; ChooseNextState needs an explicit unsigned
- * conversion before `% 10` to preserve the unsigned remainder encoded in the
- * ROM. This keeps the shared signature truthful without changing that codegen.
- *
- * Data is different -- mwccarm leaves a file-scope variable's name unmangled in
- * C++ -- so every `data_*` declaration stays at block scope in the member that
- * recovered it.  The sinit's own five handles and the PMF state table moved
- * here wholesale as file-scope definitions, and GmchDrawReg supplies the draw
- * offset's .init stores so the plain Vector3 earns its registered destructor
- * instead of constant initialization. */
-
-/* One definition, two ROM variants (the D2 mwccarm also emits is
-   deadstripped), and this is the key function: it is the first virtual
-   daGmch_c.h declares out of line, so this TU is where the class's
-   _ZTV/_ZTI/_ZTS are emitted.  The compiler writes both bodies -- the vptr
-   store, the five members destroyed in reverse construction order, then
-   ~dActor_c -- and D0 additionally reaches Memory::Deallocate through
-   fBase_c's operator delete.  Nothing belongs in the braces. */
 daGmch_c::~daGmch_c()
 {
 }
 
-/* Vtable slot 18.  The ROM body ignores `this` and returns a constant. */
 int daGmch_c::OnYoshiTryEat()
 {
     return YOSHI_EAT_HOLD;
 }
 
-/* Vtable slot 29.  The ROM body ignores `this` and returns a constant. */
 int daGmch_c::OnAimedAtWithEgg()
 {
     return FX32_CONST(57.5);
@@ -202,7 +114,7 @@ void daGmch_c::ChooseNextState()
     } else if (distC < FX32_CONST(500)) {
         mNextState = GMCH_STATE_HOP;
     } else {
-        if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < GMCH_HOP_CHANCE /* out of 10 */)
+        if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < GMCH_HOP_CHANCE )
             mNextState = GMCH_STATE_HOP;
         else
             mNextState = GMCH_STATE_WALK;
@@ -236,9 +148,6 @@ void daGmch_c::SpawnCoinsAndDie()
     KillAndTrackInDeathTable();
 }
 
-/* The actor found through mdCcAc_c.otherOwner is only acted on when its
-   actorID is ACTOR_PLAYER, so it is typed as one.  Bounce and Hurt stay
-   bridges: daPly_c.h does not declare them yet. */
 void daGmch_c::CheckPlayerContact()
 {
     daPly_c *player;
@@ -301,11 +210,10 @@ void daGmch_c::CheckPlayerContact()
         hurtPos.x = mPos.x;
         hurtPos.y = mPos.y;
         hurtPos.z = mPos.z;
-        player->Hurt(hurtPos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+        player->Hurt(hurtPos, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-/* Adjust vertical speed from the floor normal; callers need no result. */
 void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
@@ -313,7 +221,6 @@ void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {
-            /* mSpeed.x / mSpeed.z: world velocity X/Z next to mSpeed.y. */
             s32 velX = mSpeed.x;
             s32 velZ = mSpeed.z;
             int termX = FX_MUL(floorNormal.x, velX);
@@ -332,10 +239,6 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-/* Both model matrices are edited through the shared scratch matrix
-   gScratchMtx: copied out whole, transformed in place, copied back.  The
-   slot-29 calls are this class's own OnAimedAtWithEgg, dispatched virtually
-   exactly as the ROM does. */
 void daGmch_c::UpdateDrawMatrices()
 {
     extern Matrix4x3 gScratchMtx;
@@ -367,7 +270,7 @@ void daGmch_c::UpdateDrawMatrices()
         mModel.mat4x3 = gScratchMtx;
     }
 
-    mModel.ApplyOpacity((GMCH_OPACITY_LEVELS - mState) & 0xff, 0); /* opacity is a byte */
+    mModel.ApplyOpacity((GMCH_OPACITY_LEVELS - mState) & 0xff, 0);
 
     mMatrix.t.x = mPos.x >> 3;
     mMatrix.t.y = mPos.y >> 3;
@@ -408,13 +311,12 @@ int daGmch_c::EnterState8()
     return 1;
 }
 
-/* The angle reset is on the IsOnGround path, not the JustHitGround one. */
 int daGmch_c::UpdateState7()
 {
     mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     mAngle.x = mAngle.x + DEG(22.5);
     if (mWithMeshClsn.JustHitGround() != 0) {
-        mSpeed.y = mSpeed.y * -GMCH_BOUNCE_PERCENT / 100; /* percent */
+        mSpeed.y = mSpeed.y * -GMCH_BOUNCE_PERCENT / 100;
     } else if (mWithMeshClsn.IsOnGround() != 0) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
@@ -433,12 +335,8 @@ int daGmch_c::UpdateState7()
     return 1;
 }
 
-/* mEatingPlayer is re-read before each use, as the ROM reloads it: the stores in
-   between go to this object's own fields, but the shards were written with the
-   reload and the bytes keep it. */
 int daGmch_c::EnterState7()
 {
-
     Vector3 rayStart;
     dActor_c *holder;
     s32 *holderPos;
@@ -457,7 +355,6 @@ int daGmch_c::EnterState7()
     mAngle.y = holderAngle;
     mPrevAngle.y = mAngle.y;
 
-    /* Word triple through &mPos.x. Naming the three fields is 0x178 vs 0x17c. */
     holder = mEatingPlayer;
     holderPos = &holder->mPos.x;
     mPos.x = holderPos[0];
@@ -495,7 +392,6 @@ int daGmch_c::UpdateState6()
     int flagSet;
     flagSet = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flagSet) {
-        /* Same word triple. Naming the three fields is 0x9c vs 0xa0. */
         s32 *sv = &mEatingPlayer->mPos.x;
         mPos.x = sv[0];
         mPos.y = sv[1];
@@ -702,8 +598,6 @@ int daGmch_c::UpdateState0()
         break;
     }
 
-    /* += 0xc00 differs by 4 words at the same 0x158. ldrsh's offset is 8
-       bits, so 0x3ec is split: add this,#0x300, then [rN,#0xec]. */
     {
         s16 spin = mSpinAngleY;
         mSpinAngleY = (s16)(spin + DEG(16.875));
@@ -726,16 +620,12 @@ int daGmch_c::EnterState0()
     return 1;
 }
 
-/* Invokes PMF[1] -- the update half -- of the pair mStatePmfPair points at. */
 void daGmch_c::CallStateUpdate()
 {
     StateFn *p = ((StateFn *)mStatePmfPair) + 1;
     (this->*(*p))();
 }
 
-/* Invokes PMF[0] -- the "enter" half -- of the current state's pair.  It is
-   never BL'd: SetState takes its address from a literal pool and tail-calls
-   it through `bx ip`. */
 void daGmch_c::CallStateEnter()
 {
     StateFn *p = (StateFn *)mStatePmfPair;
@@ -750,8 +640,6 @@ void daGmch_c::SetState(int n)
     CallStateEnter();
 }
 
-/* Vtable slot 3.  Releases one shared file, then a four-entry table; it never
-   touches `this`. */
 int daGmch_c::CleanupResources()
 {
     extern ModelFile gGamaguchiModelFile;
@@ -763,15 +651,10 @@ int daGmch_c::CleanupResources()
     return 1;
 }
 
-/* Vtable slot 12.  The ROM body is one `bx lr`: the override exists only to
-   occupy the slot. */
 void daGmch_c::OnPendingDestroy()
 {
 }
 
-/* Vtable slot 9.  Draws the dExtAnmModel_c only above mState 1 and the dExtSimpleModel_c only at
-   or below 0x1f, so the two overlap for 2..0x1f.  Both draws go through the
-   models' own slot-5 Render, virtually, as the ROM dispatches them. */
 int daGmch_c::Render()
 {
     bool inMouth = mFlags & MFLAG_YOSHI_MOUTH_B;
@@ -786,8 +669,6 @@ int daGmch_c::Render()
     return 1;
 }
 
-/* Vtable slot 6.  Runs the current state's update half, then the shared
-   per-frame work. */
 int daGmch_c::Behavior()
 {
     CallStateUpdate();
@@ -801,7 +682,6 @@ int daGmch_c::Behavior()
     return 1;
 }
 
-/* Vtable slot 0. */
 int daGmch_c::InitResources()
 {
     extern ModelFile gGamaguchiModelFile;
@@ -848,9 +728,6 @@ int daGmch_c::InitResources()
     return 1;
 }
 
-/* Vtable slot 19.  Gives the player 5 coins -- as cap-collection coins if Yoshi
-   is wearing the cap, otherwise as egg coins -- then kills this actor and
-   tracks it in the death table. */
 void daGmch_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap())
         GivePlayerCoins(player, GMCH_EGG_COINS, 0);
@@ -859,18 +736,10 @@ void daGmch_c::OnTurnIntoEgg(daPly_c &player) {
     KillAndTrackInDeathTable();
 }
 
-/* The GAMAGUCHI factory. `new` calls fBase_c::operator new (_ZN7fBase_cnwEm),
- * and daGmch_c has no user-declared constructor, so `new` is the base
- * constructor, the vtable store and the five member subobjects in field
- * order (mAnmModel, mModel, mShadowModel, mdCcAc_c, mWithMeshClsn). */
 daGmch_c *daGmch_c_classInit(void) {
     return new daGmch_c();
 }
 
-/* Construction order is source order: the five file handles first (model,
- * then the four animations), then the nine {enter, update} state pairs,
- * then the draw offset, whose destructor registers last. The
- * registration nodes and the PMF literals are compiler temporaries. */
 ModelFile gGamaguchiModelFile(ASSET_GAMAGUCHI_BMD);
 AnimFile gGamaguchiWalkAnimationFile(ASSET_GAMAGUCHI_WALK_BCA);
 AnimFile gGamaguchiWalkEndAnimationFile(ASSET_GAMAGUCHI_WALK_END_BCA);
@@ -900,6 +769,5 @@ extern Vector3 sGmchDrawPivot;
 GmchDrawReg gmchDrawReg(sGmchDrawPivot);
 Vector3 sGmchDrawPivot;
 
-/* Registry priorities, flags and clipping ranges use the shared actor profile contract. */
 extern "C" SpawnInfo<daGmch_c> g_profile_GAMAGUCHI = {
     daGmch_c_classInit, 0x105, 0x77, 0x10000007, 0x3f000, 0x50000, 0x1000000, 0xa28000};

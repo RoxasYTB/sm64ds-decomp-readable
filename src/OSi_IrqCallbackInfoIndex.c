@@ -1,7 +1,3 @@
-/* os_irqTable.c's OSi_IrqCallbackInfoIndex: the IE bit of each one-shot
-   callback slot in OSi_IrqCallbackInfo, DMA 0-3 then timers 0-3. OSi_IrqCallback
-   reads it to set the bit in the IRQ check word and to mask the interrupt
-   again. */
 #include "types.h"
 #include "nitro/hw/registers.h"
 

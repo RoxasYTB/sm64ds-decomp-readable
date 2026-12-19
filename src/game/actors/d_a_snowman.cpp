@@ -1,24 +1,3 @@
-//cpp
-/* daSnowman_c — Mr. Blizzard (SNOWMAN, registry id 0xdf).
- *
- * param1's low byte is the path, the next byte is the kind. Kind 0 walks
- * that path and throws a snowball (SNOWBALL, 0xe0). Any other kind starts
- * buried and rises when a player comes near. Kind 2 wears Mario's cap
- * (OBJ_MARIO_CAP, 0x10d). When that one is gone it plants a kind-3 watcher
- * here (param 0x300) which turns into kind 2 the next time the player loses
- * the cap. Kind 3 does not render.
- *
- * The ten state handlers stay address-named: each one is a pointer-to-member
- * in a daSnowman_c::State, and the ROM symbol is the address.
- *
- * deslop leftovers:
- * - RotateTowardPlayer: naming player mPos.x/.y/.z is 0x190 -> 0x18c.
- * - FindClosestPlayerDist: the same loads are 0xb8 -> 0xb4.
- * - StateThrowSnowballExecute: the same loads differ by 3 words; size stays 0x17c.
- * - CheckAttacks: `if (actorID == PLAYER)` is 0x21c -> 0x210.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daSnowman_c_AssetId {
     ASSET_SNOWMAN_JUMP_ED_BCA = 0x041e,
     ASSET_SNOWMAN_JUMP_ST_BCA = 0x041f,
@@ -48,14 +27,13 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
-#define SNOWMAN_SQUASH_STEP 0x50 /* mScale change per frame while the snowman flattens; also the height at which it counts as flat */
+#define SNOWMAN_SQUASH_STEP 0x50
 
-#define SNOWMAN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+#define SNOWMAN_FLAGS_BASE 0x10000000
 
-#define SNOWMAN_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
-#define SNOWMAN_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
+#define SNOWMAN_HURT_DAMAGE 2
+#define SNOWMAN_EXTRA_COIN_COUNT 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SNOWMAN_ROTATE_TOWARD_PLAYER_TIMER_FRAMES_LIMIT 40
 #define SNOWMAN_STATE_MELT_EXECUTE_STATE_TIMER_FRAMES 20
 #define SNOWMAN_STATE_DEATH_EXECUTE_TIMER_FRAMES_LIMIT 40
@@ -63,62 +41,51 @@ enum daSnowman_c_AssetId {
 #define SNOWMAN_STATE_ROTATE_ENTER_STATE_TIMER_FRAMES 20
 #define SNOWMAN_STATE_WALK_ENTER_STATE_TIMER_FRAMES 10
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define SNOWMAN_PATH_ID_PARAM_MASK 0xff
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SNOWMAN_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define SNOWMAN_SHADOW_ALPHA 15
-#define SNOWMAN_CAP_SPIN_MASK 0xf /* the knocked-off cap gets a random yaw of this many 22.5-degree steps */
-#define SNOWMAN_DEATH_SOUND_PENDING 2 /* mDeathSound: the disappear sound is still owed when the death ends */
-#define SNOWMAN_SINK_STEP 0x199 /* ApproachLinear step of mSinkOffsetY, ~0.1 unit per frame */
-#define SNOWMAN_THROW_FRAME 10 /* frame of the throw animation on which the snowball is let go */
-#define SNOWMAN_WALK_STEP_PRE_JUMP 1 /* mStep: waiting to jump to the next node */
-#define SNOWMAN_WALK_STEP_AIRBORNE 2 /* mStep: in the air */
-#define SNOWMAN_WALK_NUM_STEPS 0xb /* mStep counts landings up to this value, then resets to 0 */
-#define SNOWMAN_NUM_CAP_BONE 5 /* animation transform whose matrix the cap follows */
-#define SNOWMAN_CAP_MATERIAL 2 /* material list index of bone 0 that holds the cap */
-#define SNOWMAN_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
-#define SNOWMAN_CAP_SPAWN_FALL 0xc /* param1 low byte of the OBJ_MARIO_CAP it drops: type FALL */
-#define SNOWMAN_PARAM_KIND_MASK 0xff00 /* param1's high byte is the kind */
-#define SNOWMAN_NO_VALUE 0xff /* mPathId / mType value meaning "unset": both become 0 */
+#define SNOWMAN_CAP_SPIN_MASK 0xf
+#define SNOWMAN_DEATH_SOUND_PENDING 2
+#define SNOWMAN_SINK_STEP 0x199
+#define SNOWMAN_THROW_FRAME 10
+#define SNOWMAN_WALK_STEP_PRE_JUMP 1
+#define SNOWMAN_WALK_STEP_AIRBORNE 2
+#define SNOWMAN_WALK_NUM_STEPS 0xb
+#define SNOWMAN_NUM_CAP_BONE 5
+#define SNOWMAN_CAP_MATERIAL 2
+#define SNOWMAN_KILL_MODE 3
+#define SNOWMAN_CAP_SPAWN_FALL 0xc
+#define SNOWMAN_PARAM_KIND_MASK 0xff00
+#define SNOWMAN_NO_VALUE 0xff
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
 
-/* mType (param1 bits 8..15): the kinds kSpawnCapWearer / kSpawnWatcher spawn. */
-#define SNOWMAN_TYPE_CAP_WEARER 2   /* wears the lost cap */
-#define SNOWMAN_TYPE_WATCHER 3      /* waits for the cap to be lost */
+#define SNOWMAN_TYPE_CAP_WEARER 2
+#define SNOWMAN_TYPE_WATCHER 3
 
-/* mCapPhase, the watcher's wait in Behavior. */
 #define CAP_PHASE_CHECK 0
 #define CAP_PHASE_CAP_LOST 1
 #define CAP_PHASE_WAIT_LOSS 2
-
 
 namespace cstd {
 s16 atan2(s32, s32);
 }
 
-/* Registry ids this file spawns or compares. */
 enum {
-    kPlayerId = 0xbf,     /* PLAYER */
-    kSnowmanId = 0xdf,    /* SNOWMAN */
-    kSnowballId = 0xe0,   /* SNOWBALL */
-    kMarioCapId = 0x10d   /* OBJ_MARIO_CAP */
+    kPlayerId = 0xbf,
+    kSnowmanId = 0xdf,
+    kSnowballId = 0xe0,
+    kMarioCapId = 0x10d
 };
 
-/* param1 values whose high byte is the kind. */
 enum {
-    kSpawnCapWearer = 0x200, /* kind 2 */
-    kSpawnWatcher = 0x300    /* kind 3 */
+    kSpawnCapWearer = 0x200,
+    kSpawnWatcher = 0x300
 };
 
-/* Sound::Play2D(NCS_SEQARC_SYSTEM, id). This TU calls the wrapper, not Play2D. */
-/* How fast RotateTowardPlayer turns, as ApproachAngle's three limits. */
 struct daSnowmanTurnRate {
     s16 divisor;
     s16 band;
@@ -126,10 +93,8 @@ struct daSnowmanTurnRate {
 };
 extern daSnowmanTurnRate sTurnParams[2];
 extern "C" int AngleDiff(int a, int b);
-/* Sound::Play(NCS_SEQARC_SCENE, id, pos) — PlayBank3. This TU calls the wrapper. */
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
-/* Cylinder offset (0, 0x1e000, 0): a POD twin, since a Vector3 global
- * would carry its constructor into .bss. */
+
 struct SnowmanCylinderOffset {
     fx32 x, y, z;
 };
@@ -140,28 +105,25 @@ extern union Matrix4x3 gScratchMtx;
 
 typedef char daSnowman_State_size_must_be_0x10[sizeof(daSnowman_c::State) == 0x10 ? 1 : -1];
 
-extern ModelFile gSnowBallModelFile;        /* snowball model, file 0x424 */
-extern ModelFile gSnowmanModelModelFile;        /* body model, file 0x420 */
-extern AnimFile gSnowmanWaitAnimationFile;   /* wait, file 0x423 */
-extern AnimFile gSnowmanThrowAnimationFile;         /* throw, file 0x422 */
-extern AnimFile gSnowmanSleepAnimationFile;         /* sink, file 0x421 */
-extern AnimFile gSnowmanJumpStAnimationFile; /* hop start, file 0x41f */
-extern AnimFile gSnowmanJumpEdAnimationFile; /* hop land, file 0x41e */
+extern ModelFile gSnowBallModelFile;
+extern ModelFile gSnowmanModelModelFile;
+extern AnimFile gSnowmanWaitAnimationFile;
+extern AnimFile gSnowmanThrowAnimationFile;
+extern AnimFile gSnowmanSleepAnimationFile;
+extern AnimFile gSnowmanJumpStAnimationFile;
+extern AnimFile gSnowmanJumpEdAnimationFile;
 
-/* The ten states, by the address of their .bss record, with the handlers
-   the static initializer pairs into each as (enter, execute). */
-extern daSnowman_c::State sRotateState;   /* daSnowman_c::StateRotateEnter, daSnowman_c::StateRotateExecute: face the player */
-extern daSnowman_c::State sMeltState;   /* daSnowman_c::StateMeltEnter, daSnowman_c::StateMeltExecute: melt away */
-extern daSnowman_c::State sSpawnSnowballState;   /* daSnowman_c::StateSpawnSnowballEnter, daSnowman_c::StateSpawnSnowballExecute: make a snowball */
-extern daSnowman_c::State sThrowSnowballState;   /* daSnowman_c::StateThrowSnowballEnter, daSnowman_c::StateThrowSnowballExecute: throw it */
-extern daSnowman_c::State sSnowmanWalkState;   /* daSnowman_c::StateWalkEnter, daSnowman_c::StateWalkExecute: walk the path */
-extern daSnowman_c::State sBurrowState;   /* daSnowman_c::StateBurrowEnter, daSnowman_c::StateBurrowExecute: sink */
-extern daSnowman_c::State sHopState;   /* daSnowman_c::StateHopEnter, daSnowman_c::StateHopExecute: hop to a node */
-extern daSnowman_c::State sHideUnhideState;   /* daSnowman_c::StateHideUnhideEnter, daSnowman_c::StateHideUnhideExecute: wait buried */
-extern daSnowman_c::State sDeathState;   /* daSnowman_c::StateDeathEnter, daSnowman_c::StateDeathExecute: spin and fall */
-extern daSnowman_c::State sRiseFromGroundState;   /* daSnowman_c::StateRiseFromGroundEnter, daSnowman_c::StateRiseFromGroundExecute: rise */
+extern daSnowman_c::State sRotateState;
+extern daSnowman_c::State sMeltState;
+extern daSnowman_c::State sSpawnSnowballState;
+extern daSnowman_c::State sThrowSnowballState;
+extern daSnowman_c::State sSnowmanWalkState;
+extern daSnowman_c::State sBurrowState;
+extern daSnowman_c::State sHopState;
+extern daSnowman_c::State sHideUnhideState;
+extern daSnowman_c::State sDeathState;
+extern daSnowman_c::State sRiseFromGroundState;
 
-/* The touch handler tests the toucher's actor id as a 0/1 value. */
 static inline int IsPlayer(dActor_c *a) {
     return a->actorID == kPlayerId;
 }
@@ -170,8 +132,6 @@ daSnowman_c::~daSnowman_c()
 {
 }
 
-/* Drops the snowball and flings the cap. Kind 2 also plants a kind-3
-   watcher at home. */
 void daSnowman_c::ReleaseHeldObjects() {
     dActor_c *a;
     unsigned int id = this->mSnowballID;
@@ -206,9 +166,6 @@ void daSnowman_c::ReleaseHeldObjects() {
     }
 }
 
-/* Turns toward the closest visible player at the rate row idx gives. With
-   idx 1 it also leans back while the player stays off to one side, and
-   after 40 frames of that topples over. */
 void daSnowman_c::RotateTowardPlayer(int idx) {
     daPly_c *player;
     struct Vector3 v;
@@ -219,8 +176,6 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
     if (player == 0)
         return;
 
-    /* Read through one base pointer, y and z first: naming the three
-       fields directly reschedules the loads. */
     {
         int *pp = &player->mPos.x;
         int py = pp[1];
@@ -231,7 +186,6 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
     }
     ang = Vec3_HorzAngle(&this->mPos, &v);
 
-    /* Both rows in the ROM are 1, 0x1000, 0x1000; idx still selects one. */
     ApproachAngle(&this->mPrevAngle.y, ang, sTurnParams[idx].divisor,
                   sTurnParams[idx].band, sTurnParams[idx].maxStep);
 
@@ -260,7 +214,6 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
     this->mAngle.y = this->mPrevAngle.y;
 }
 
-/* Reacts to whatever the collision cylinder touched this frame. */
 void daSnowman_c::CheckAttacks() {
     Vector3 v;
     v.x = sCylinderOffset.x;
@@ -322,7 +275,6 @@ void daSnowman_c::CheckAttacks() {
     ReleaseHeldObjects();
 }
 
-/* Distance to the closest player; leaves that player's index behind. */
 int daSnowman_c::FindClosestPlayerDist() {
     int min = FX32_CONST(10000);
     int i = 0;
@@ -333,7 +285,7 @@ int daSnowman_c::FindClosestPlayerDist() {
             daPly_c *obj = gPlayers[i];
             if (obj != 0) {
                 int dist;
-                int *s = &obj->mPos.x; /* one base pointer; see daSnowman_c::RotateTowardPlayer */
+                int *s = &obj->mPos.x;
                 v.x = s[0];
                 v.y = s[1];
                 v.z = s[2];
@@ -352,7 +304,6 @@ int daSnowman_c::FindClosestPlayerDist() {
     return min;
 }
 
-/* State "melt", execute: shrink and sink, then pay out coins and die. */
 int daSnowman_c::StateMeltExecute() {
     Vector3 v;
     if (this->mType != 0 || this->mWithMeshClsn.IsOnGround() != 0) {
@@ -360,8 +311,7 @@ int daSnowman_c::StateMeltExecute() {
         ApproachLinear(this->mScale.z, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
         ApproachLinear(this->mScale.y, 0, SNOWMAN_SQUASH_STEP);
         ApproachLinear(this->mSinkOffsetY, -FX32_CONST(4), SNOWMAN_SINK_STEP);
-        /* Every read of mStateTimer here is ldrh: it is counted down
-           through DecIfAbove0_Short, which takes it unsigned. */
+
         if (this->mStateTimer == 0)
             this->mStateTimer = SNOWMAN_STATE_MELT_EXECUTE_STATE_TIMER_FRAMES;
         if (this->mScale.y < SNOWMAN_SQUASH_STEP) {
@@ -378,7 +328,6 @@ int daSnowman_c::StateMeltExecute() {
     return 1;
 }
 
-/* State "melt", enter. */
 int daSnowman_c::StateMeltEnter() {
     this->mInitAngleY = 0;
     this->mTimer = 0;
@@ -407,11 +356,9 @@ int daSnowman_c::StateMeltEnter() {
     return 1;
 }
 
-/* State "spin and fall", execute. */
 int daSnowman_c::StateDeathExecute() {
     Vector3 v;
-    /* Source written as (>0 ? sub : add) so mwccarm inversion emits the
-       ROM's le/add arm first, then the unconditional sub arm. */
+
     if (this->mStep > 0)
         this->mInitAngleY -= DEG(2.8125);
     else
@@ -433,7 +380,6 @@ int daSnowman_c::StateDeathExecute() {
     return 1;
 }
 
-/* State "spin and fall", enter. */
 int daSnowman_c::StateDeathEnter() {
     int id = this->mSnowballID;
     if (id != 0) {
@@ -450,7 +396,6 @@ int daSnowman_c::StateDeathEnter() {
     return 1;
 }
 
-/* State "sink", execute. */
 int daSnowman_c::StateBurrowExecute() {
     struct Vector3 pos;
     int t;
@@ -477,7 +422,6 @@ int daSnowman_c::StateBurrowExecute() {
     return 1;
 }
 
-/* State "sink", enter. */
 int daSnowman_c::StateBurrowEnter() {
     unsigned int id = this->mSnowballID;
     if (id != 0) {
@@ -495,7 +439,6 @@ int daSnowman_c::StateBurrowEnter() {
     return 1;
 }
 
-/* State "throw", execute: lets go on frame 10, aimed at the closest player. */
 int daSnowman_c::StateThrowSnowballExecute() {
     Vector3 in, out, v[2];
     dActor_c *target;
@@ -514,7 +457,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
                 player = this->ClosestPlayer();
                 if (player != 0) {
                     int angle;
-                    int *q = &player->mPos.x; /* one base pointer; see daSnowman_c::RotateTowardPlayer */
+                    int *q = &player->mPos.x;
                     v[1].x = q[0];
                     v[1].y = q[1];
                     v[1].z = q[2];
@@ -542,13 +485,11 @@ int daSnowman_c::StateThrowSnowballExecute() {
     return 1;
 }
 
-/* State "throw", enter. */
 int daSnowman_c::StateThrowSnowballEnter() {
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
-/* State "make a snowball", execute. */
 int daSnowman_c::StateSpawnSnowballExecute() {
     dActor_c *ball = dActor_c::FindWithID(this->mSnowballID);
     if (ball != 0 && ball->mVertAccel == 0) {
@@ -569,7 +510,6 @@ int daSnowman_c::StateSpawnSnowballExecute() {
     return 1;
 }
 
-/* State "make a snowball", enter: spawns it in the hand. */
 int daSnowman_c::StateSpawnSnowballEnter() {
     dActor_c *a = dActor_c::Spawn(kSnowballId, 0, this->mHandPos, 0, this->mAreaId, -1);
     if (a)
@@ -579,7 +519,6 @@ int daSnowman_c::StateSpawnSnowballEnter() {
     return 1;
 }
 
-/* State "face the player", execute. */
 int daSnowman_c::StateRotateExecute() {
     RotateTowardPlayer(0);
     if (this->mStateTimer == 0)
@@ -589,7 +528,6 @@ int daSnowman_c::StateRotateExecute() {
     return 1;
 }
 
-/* State "face the player", enter. */
 int daSnowman_c::StateRotateEnter() {
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (this->mType == SNOWMAN_TYPE_CAP_WEARER)
@@ -600,7 +538,6 @@ int daSnowman_c::StateRotateEnter() {
     return 1;
 }
 
-/* State "rise", execute. */
 int daSnowman_c::StateRiseFromGroundExecute() {
     if (this->mSpeed.y < 0) {
         if (this->mHomePos.y > this->mPos.y) {
@@ -614,7 +551,6 @@ int daSnowman_c::StateRiseFromGroundExecute() {
     return 1;
 }
 
-/* State "rise", enter. */
 int daSnowman_c::StateRiseFromGroundEnter() {
     struct Vector3 pos;
 
@@ -632,14 +568,12 @@ int daSnowman_c::StateRiseFromGroundEnter() {
     return 1;
 }
 
-/* State "wait buried", execute: rise when a player comes near. */
 int daSnowman_c::StateHideUnhideExecute() {
     if (FindClosestPlayerDist() < FX32_CONST(600))
         SetState(&sRiseFromGroundState);
     return 1;
 }
 
-/* State "wait buried", enter. */
 int daSnowman_c::StateHideUnhideEnter() {
     int v = this->mType;
     if (v != SNOWMAN_TYPE_CAP_WEARER && v != SNOWMAN_TYPE_WATCHER) {
@@ -651,7 +585,6 @@ int daSnowman_c::StateHideUnhideEnter() {
     return 1;
 }
 
-/* State "hop to a node", execute. */
 int daSnowman_c::StateHopExecute() {
     struct Vector3 node;
     struct Vector3 diff;
@@ -683,12 +616,10 @@ int daSnowman_c::StateHopExecute() {
     return 1;
 }
 
-/* State "hop to a node", enter: nothing to do. */
 int daSnowman_c::StateHopEnter() {
     return 1;
 }
 
-/* State "walk the path", execute. */
 int daSnowman_c::StateWalkExecute() {
     struct Vector3 node;
 
@@ -727,7 +658,6 @@ int daSnowman_c::StateWalkExecute() {
     return 1;
 }
 
-/* State "walk the path", enter: step onto the next node when close enough. */
 int daSnowman_c::StateWalkEnter() {
     struct Vector3 node;
     struct Vector3 diff;
@@ -755,7 +685,6 @@ int daSnowman_c::StateWalkEnter() {
     return 1;
 }
 
-/* Enters a state: records it, then runs its enter handler if it has one. */
 int daSnowman_c::SetState(State *state) {
     this->mState = state;
     if (this->mState->enter == 0)
@@ -763,8 +692,6 @@ int daSnowman_c::SetState(State *state) {
     return (this->*this->mState->enter)();
 }
 
-/* Poses the model, then carries the cap on bone 5 and the snowball on
-   bone 3, and drops the shadow while standing on the path. */
 void daSnowman_c::UpdateModelMatrices() {
     Vector3 src, dst;
     int t;
@@ -901,7 +828,6 @@ int daSnowman_c::Behavior()
         && mState != &sMeltState
         && SaveData::HasPlayerLostCap()
         && mCapUniqueID == 0) {
-
         p = ClosestPlayer();
         if (p != 0) {
             int param = SNOWMAN_CAP_SPAWN_FALL;
@@ -912,7 +838,6 @@ int daSnowman_c::Behavior()
                 mCapUniqueID = cap->uniqueID;
             }
         }
-
     }
     mAngle.x = mPrevAngle.x;
     mAngle.y = mPrevAngle.y;
@@ -1027,7 +952,6 @@ int daSnowman_c::InitResources()
     return 1;
 }
 
-/* Slot 29. Callers add this to the actor's Y before the egg-aim particles. */
 s32 daSnowman_c::OnAimedAtWithEgg() {
     return FX32_CONST(152);
 }
@@ -1036,8 +960,6 @@ daSnowman_c *daSnowman_c_classInit() {
     return new daSnowman_c();
 }
 
-/* Formerly the handwritten __sinit_ov081_02128154. Definition order is
- * the retail initializer's construction order. */
 ModelFile gSnowBallModelFile(ASSET_SNOW_BALL_BMD);
 ModelFile gSnowmanModelModelFile(ASSET_SNOWMAN_MODEL_BMD);
 AnimFile gSnowmanWaitAnimationFile(ASSET_SNOWMAN_WAIT_BCA);

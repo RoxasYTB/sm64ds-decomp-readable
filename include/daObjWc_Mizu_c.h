@@ -4,54 +4,30 @@
 #include "types.h"
 #include "dBgW_KcMbg.h"
 
-/* Derives from dBgActor_c: the destructor stores this class's vtable, then
- * dBgActor_c's -- inlined -- then destroys the dBgW_KcMbg at 0x124 and
- * the dExtSimpleModel_c at 0xd4 before chaining to dActor_c. All three belong to dBgActor_c.
- * Everything this header used to restate below 0x31e was dActor_c's and
- * dBgActor_c's, and is inherited now.
- *
- * SIZE IS THE OBSERVED FIELD SPAN, rounded up. It guards this declaration; it
- * is not independent evidence about the ROM. Factory literal 840 = 0x348.
- */
-
 #ifdef __cplusplus
 
 #include "dBgActor_c.h"
 #include "dExtAnmTexSRT_c.h"
 
-/* WDW water (profile WDW_WATER 101). ov029 RTTI:
- * _ZTI __si_class_type_info; base dBgActor_c
- * _ZTS "14daObjWc_Mizu_c"
- * _ZTV address point
- * Ugly RTTI name is final. Historical alias: WDW_Water.
- */
-
 struct daObjWc_Mizu_c : dBgActor_c {
     u8 pad_31e[0x2];
-    dExtAnmTexSRT_c mTextureTransformer; /* 0x320 */
-    s32 mTargetPosY;                     /* 0x334 */
-    u8 mUseSpawnPosY; /* 0x338 -- param1 & 1; when clear InitResources overrides mPos.y from the WDW water-level table sWcMizuWaterLevels[setting] */
+    dExtAnmTexSRT_c mTextureTransformer;
+    s32 mTargetPosY;
+    u8 mUseSpawnPosY;
     u8 pad_339[0x3];
-    s32 mSoundID;   /* 0x33c */
-    s8 mTrueAreaID; /* 0x340 -- mAreaId as spawned; s8 like it */
+    s32 mSoundID;
+    s8 mTrueAreaID;
     u8 pad_341;
-    /* Behavior adds 0x200 per frame; (u16)>>4 indexes FX_SinCosTable_.
-       Same sine-table shape as daObjFl_UkiKi_c::mPhaseAngle. Was pad_341[3]
-       covering this live halfword. */
-    s16 mPhaseAngle;  /* 0x342 */
-    s32 mWaterHeight; /* 0x344 */
 
-    /* INLINE ON PURPOSE. Out of line, mwccarm emits D0 ahead of D1 plus an
-       unhomed D2; the cartridge keeps D1 below D0.
-       Defined in the class body it yields the retail D1/D0 pair and no D2.
-       First non-inline virtual below (InitResources) is then the key function,
-       so this class's TU still homes _ZTV/_ZTI/_ZTS. */
+    s16 mPhaseAngle;
+    s32 mWaterHeight;
+
     virtual ~daObjWc_Mizu_c() {}
 
-    virtual int InitResources();    /* slot  0 */
-    virtual int CleanupResources(); /* slot  3 */
-    virtual int Behavior();         /* slot  6 */
-    virtual int Render();           /* slot  9 */
+    virtual int InitResources();
+    virtual int CleanupResources();
+    virtual int Behavior();
+    virtual int Render();
 
     void UpdateClsnTransform();
     void UpdateModelTransform();
@@ -59,6 +35,6 @@ struct daObjWc_Mizu_c : dBgActor_c {
 
 typedef char daObjWc_Mizu_c_size_must_be_0x348[sizeof(daObjWc_Mizu_c) == 0x348 ? 1 : -1];
 
-#endif /* __cplusplus */
+#endif
 
-#endif /* DAOBJWC_MIZU_C_H */
+#endif

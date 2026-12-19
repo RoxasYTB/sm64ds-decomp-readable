@@ -1,24 +1,15 @@
-/* Stage data of level 15, "Fire Mt" in the debug stage select (files
- * data/stage/fire_mt/: the Lethal Lava Land volcano). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_FIRE_MT_ALL_BMD = 0x0748,
     ASSET_FIRE_MT_KCL = 0x0745,
     ASSET_FIRE_MT_ICG_BIN = 0x0749,
     ASSET_FIRE_MT_ICL_BIN = 0x074a,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sFireMtArea0TexAnimRotations[2];
 extern const fx32 sFireMtArea0TexAnimScales[1];
@@ -124,7 +115,6 @@ TeleportDest sFireMtFog[1] = {
 };
 
 StandardEntry sFireMtEntrances[4] = {
-    /* 0: from Fire Land, sFireLandExits[0] */
     {0x0000, (s16)0xfc7c, 0x0708, (s16)0xfc18, 0x0000, 0x5555, 0x0000, 0x0208},
     {0x0000, (s16)0xfb82, 0x0064, (s16)0xfc7c, 0x0000, 0x5555, 0x0000, 0x0008},
     {0x0000, (s16)0xfc18, 0x0064, (s16)0xfd12, 0x0000, 0x5555, 0x0000, 0x0008},

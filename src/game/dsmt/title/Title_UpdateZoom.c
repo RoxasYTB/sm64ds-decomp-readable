@@ -10,27 +10,14 @@
 #include "math/ProgressRatio.h"
 #include "menu_sound_ids.h"
 
-/* TITLE_ZOOM: leaving the title for the face screens. After a stylus tap
- * (transitionMode 1) the figure bounces back to full size over 12 frames and
- * the zoom ends with its tap animation; after B (transitionMode 0) the
- * animations hold and camera 0 glides onto the face (target and distance
- * along a smoothstep-squared curve) for 40 frames. Then the picker entry
- * screen starts; meanwhile light 1 fades out and the screen quads blend away.
- *
- * Codegen note: `paletteFadeFrame = ticks - 2; blendFrames = 40;` must be
- * assigned BEFORE the fx32 store block (the compiler sinks both defs to the
- * block exit, ahead of the predicated flag write); assigning them after the
- * block instead lands the movge first and rotates the block's coloring.
- */
-
-#define TITLE_ZOOM_BOUNCE_FRAMES            12 /* after a tap: the figure bounces back to full size */
-#define TITLE_ZOOM_TAP_BLEND_FRAMES         30 /* the screen quads blend away over this many frames */
-#define TITLE_ZOOM_PALETTE_LEAD_FRAMES      0x12 /* the palette fade starts this many frames before the bone animation ends */
-#define TITLE_ZOOM_TAP_END_MARGIN           2 /* the zoom ends on the tap animation's second to last frame */
-#define TITLE_ZOOM_GLIDE_EASE_FRAMES        30 /* camera 0's ease curve */
-#define TITLE_ZOOM_GLIDE_FRAMES             40 /* the whole glide; also its blend length */
+#define TITLE_ZOOM_BOUNCE_FRAMES            12
+#define TITLE_ZOOM_TAP_BLEND_FRAMES         30
+#define TITLE_ZOOM_PALETTE_LEAD_FRAMES      0x12
+#define TITLE_ZOOM_TAP_END_MARGIN           2
+#define TITLE_ZOOM_GLIDE_EASE_FRAMES        30
+#define TITLE_ZOOM_GLIDE_FRAMES             40
 #define TITLE_ZOOM_PALETTE_FADE_START_TICK  2
-#define TITLE_ZOOM_FADE_PALETTE             2 /* palette index Menu_FadeToonPalette fades */
+#define TITLE_ZOOM_FADE_PALETTE             2
 #define TITLE_ZOOM_FADE_FRAMES              15
 
 extern int MenuSound_Play(int sound);
@@ -145,7 +132,7 @@ void Title_UpdateZoom(void) {
     }
 
     if (done != 0) {
-        gMenuWork->pendingBgMode = 2; /* the picker's background mode */
+        gMenuWork->pendingBgMode = 2;
         gMenuWork->states[STATES_SCREEN]->requestedState = SCREEN_PICKER_ENTRY;
     }
 

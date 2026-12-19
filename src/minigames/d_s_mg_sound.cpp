@@ -1,13 +1,3 @@
-//cpp
-/* Boom-box minigame. Each round deals mNotes on the touch screen; a touch
- * plays that pitch and pops icons in mPops. The class is a
- * dScMgSingle3DBase_c.
- *
- * The compiler emits .text in reverse source order, so the functions run
- * here from the highest address down. Do not reorder.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgSound_c_AssetId {
     ASSET_D_2D_MG_BG_SOUND2_NCG_BIN = 0x0098,
     ASSET_D_2D_MG_BG_SOUND2_NCL_BIN = 0x0099,
@@ -19,36 +9,36 @@ enum dScMgSound_c_AssetId {
 #define SOUND_MAX_TRIES        3
 #define SOUND_INTRO_FRAMES     32
 #define SOUND_RESULT_FRAMES    80
-#define SOUND_MAX_NOTES        10 /* note cards on the board */
-#define SOUND_MAX_PAIRS        5  /* two cards per pair */
+#define SOUND_MAX_NOTES        10
+#define SOUND_MAX_PAIRS        5
 #define SOUND_MAX_PAIR_USES    2
-#define SOUND_NUM_PATTERNS     5  /* levels 0..4 each have a pattern; later levels pick one at random */
-#define SOUND_PATTERN_TRIPLE   3  /* the pattern that deals three adjacent pitches */
+#define SOUND_NUM_PATTERNS     5
+#define SOUND_PATTERN_TRIPLE   3
 #define SOUND_PITCHES_PER_GROUP 3
-#define SOUND_TOUCH_RADIUS     0x18 /* a touch this close (pixels) to a card picks it */
+#define SOUND_TOUCH_RADIUS     0x18
 #define SOUND_OBJ_PLTT_BYTES   0x100
-#define SOUND_BG_PLTT_OFFSET   0x60  /* byte offset and size of the BG palette part loaded for the sub-screen background */
+#define SOUND_BG_PLTT_OFFSET   0x60
 #define SOUND_BG_PLTT_BYTES    0x1a0
-#define SOUND_BG_SCREEN_BYTES  0x800 /* 32x32 tile map */
+#define SOUND_BG_SCREEN_BYTES  0x800
 #define SOUND_BANNER_X         0x80
 #define SOUND_BANNER_Y         0xa8
 #define SOUND_TALLY_X          0xe0
 #define SOUND_TALLY_Y          0x14
-#define SOUND_PATTERN_SFX_A    0  /* the deal patterns; their notes play through Sound_PlayBank2_2D */
-#define SOUND_PATTERN_VOICES   1  /* notes are character voices on mBank (PlayCharVoice2D) */
+#define SOUND_PATTERN_SFX_A    0
+#define SOUND_PATTERN_VOICES   1
 #define SOUND_PATTERN_SFX_B    2
-#define SOUND_PATTERN_MIXED    4  /* each note's sSoundNotePlaybackKinds entry picks an effect or a voice */
-#define SOUND_PLAYBACK_SFX     2  /* sSoundNotePlaybackKinds: play the note as a sound effect */
-#define SOUND_BANKS            4  /* character voice banks; also the voices per group in the pattern-1 note table */
-#define SOUND_VOICE_NOTE_BASE  0x1a /* first note id of the pattern-1 voice groups in sSoundNoteSfx */
-#define SOUND_NOTE_LAST_FRAME  6  /* the last frame of the card-open animation */
-#define SOUND_FLY_CATCHUP_PX   4  /* a scrolling card this close to the next pulls it along */
-#define SOUND_NUM_ROWS         2  /* rows of note cards */
-#define SOUND_POPS_PER_NOTE    3  /* icons popped when a card opens */
-#define SOUND_STAGGER_NOTE     7  /* the note id whose pops start with a timer head start */
-#define SOUND_WIN_A_FRAMES     2  /* frames of the first win sprite animation */
+#define SOUND_PATTERN_MIXED    4
+#define SOUND_PLAYBACK_SFX     2
+#define SOUND_BANKS            4
+#define SOUND_VOICE_NOTE_BASE  0x1a
+#define SOUND_NOTE_LAST_FRAME  6
+#define SOUND_FLY_CATCHUP_PX   4
+#define SOUND_NUM_ROWS         2
+#define SOUND_POPS_PER_NOTE    3
+#define SOUND_STAGGER_NOTE     7
+#define SOUND_WIN_A_FRAMES     2
 #define SOUND_WIN_B_FRAMES     3
-#define SOUND_POP_ORIGIN_X     8  /* offset from a pop's position to its sprite origin, px */
+#define SOUND_POP_ORIGIN_X     8
 #define SOUND_POP_ORIGIN_Y     0x10
 
 #include "dScMgSound_c.h"
@@ -71,30 +61,21 @@ enum dScMgSound_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* mPops[].phase: the row of the pop's own table (sSoundPop00Table to
-   sSoundPop12Table) it runs; every table has the same three rows. */
 #define POP_START  0
 #define POP_FLY    1
 #define POP_FINISH 2
 
-/* mState, as Behavior dispatches it. */
 #define ROUND_START      0
 #define ROUND_PLAY       1
-#define ROUND_RESULT     2 /* waits for the result, then celebrates a win */
+#define ROUND_RESULT     2
 #define ROUND_LOSS_DELAY 3
 
-
-/* Indices into sSoundNoteStateTable, named after the state each row runs. */
 #define NOTE_WAIT    0
 #define NOTE_OPENING 1
 #define NOTE_OPEN    2
 #define NOTE_CLOSING 3
 #define NOTE_SCROLL  4
 
-
-/* The state/phase dispatch tables hold pointers to members. The compiler
-   gives each &dScMgSound_c::... its own {pmf, delta} constant in .data and
-   the sinit copies those into the tables. */
 typedef void (dScMgSound_c::*Pmf)(int);
 struct PmfEntry {
     Pmf pmf;
@@ -102,14 +83,11 @@ struct PmfEntry {
 
 #define RND (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff)
 
-
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);
 extern OamAttr *sSoundWinSpriteBSprites[];
-/* WinSpriteB reads indices 0 through 2; the fourth stored value is unused here. */
 extern const u16 sSoundWinSpriteBTimes[4] = {50, 3, 3, 50};
 extern OamAttr *sSoundWinSpriteASprites[];
-/* Stored timing suffixes are retained; WinSpriteA reads only indices 0 and 1. */
 extern const u16 sSoundWinSpriteATimes[4] = {50, 4, 50, 0};
 extern void Mg_DrawStockCounter(int a, int b);
 OamAttr sSoundPopsSprite1 = {0x8000, 0x8000, 0x002e, 0x0000};
@@ -138,19 +116,16 @@ extern const int sSoundPop01VX[3] = {0, 1536, -1536};
 extern const int sSoundPop00XOffsets[3] = {0, 32768, -32768};
 extern const int sSoundPop00VX[3] = {4096, 8192, -8192};
 extern const u8 sSoundPop00Dirs[3] = {0, 0, 1};
-/* SpawnPops consumes the first three selectors. The other two stored values
- * are retained; their original grouping is unknown. */
+
 extern const u8 sSoundPopSpawnKinds[5] = {0, 1, 2, 2, 1};
 extern const int sSoundScrollRowLengthAlt[4] = {4, 4, 5, 5};
 extern const int sSoundScrollRowLength[4] = {3, 4, 4, 4};
 extern const int sSoundRowLengthAlt[4] = {4, 4, 5, 5};
 extern const int sSoundRowLength[4] = {3, 4, 4, 4};
-/* Note frames use indices 0 through 6. The final stored timing value in each
- * array is retained without asserting its original purpose or declared bound. */
+
 extern const u16 sSoundNoteClosingTimes[8] = {2, 2, 3, 4, 4, 4, 4, 4};
 extern const u16 sSoundNoteOpeningTimes[8] = {2, 2, 3, 4, 4, 4, 6, 4};
-/* Parallel playback selectors and sound IDs retain all 42 stored entries.
- * Some entries are not exercised by the current deal logic. */
+
 u16 sSoundNotePlaybackKinds[42] = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2,
                                    2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1};
 u16 sSoundNoteSfx[42] = {70,  71,  72,  73,  74,  75,  76,  77,  78,  79,  56,  57,  58,  59,
@@ -160,11 +135,8 @@ extern const u8 sSoundPitchCounts[5] = {10, 4, 10, 4, 14};
 extern const u8 sSoundDealCounts[5] = {6, 6, 8, 6, 8};
 extern const u8 sSoundNoteLayoutByPattern[5] = {0, 0, 1, 0, 1};
 extern const int sSoundPairNoteOffsets[5] = {0, 10, 0, 14, 0};
-/* The level selector uses indices 0 through 3; the fifth stored bank is retained. */
 extern const int sSoundBankByLevel[5] = {3, 0, 1, 2, 3};
-/* Interleaved x/y pairs for the six-, eight- and ten-note layouts.
- * The pointer table retains the ten-note layout although current dealing
- * selects only the first two. These descriptive names are reconstructed. */
+
 u16 sSoundNotePositions6[12] = {64, 32, 128, 32, 192, 32, 64, 112, 128, 112, 192, 112};
 u16 sSoundNotePositions8[16] = {32, 32,  96, 32,  160, 32,  224, 32,
                                 32, 112, 96, 112, 160, 112, 224, 112};
@@ -178,9 +150,6 @@ extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 }
 unsigned int PlayCharVoice2D(u32 bank, u32 id);
-
-/* The note and pop dispatch tables belong to this scene. Declaration
- * order preserves the cartridge static-initialization sequence. */
 
 PmfEntry sSoundNoteStateTable[5] = {
     {&dScMgSound_c::Note_StateWait},   {&dScMgSound_c::Note_StateOpening},
@@ -260,14 +229,8 @@ PmfEntry sSoundPop12Table[3] = {
     {&dScMgSound_c::Pop12_Finish},
 };
 
-/* The body is empty: everything the factory's `new` runs (dScMgBase_c's
-   C2, dScMgSingle3DBase_c's vptr and mParticle, this class's vptr, then
-   mTable's constructor) is the compiler's inlining of the base and member
-   constructors. */
 inline dScMgSound_c::dScMgSound_c() {}
 
-/* The MG_SOUND registry factory. It sits directly after InitResources and
-   installs this class's vtable, so it was compiled with the class. */
 dScMgSound_c *dScMgSound_c_classInit(void) {
     return new dScMgSound_c;
 }
@@ -278,8 +241,6 @@ BaseSpawnInfo<dScMgSound_c> g_profile_MG_SOUND = {
     0x16f,
 };
 
-/* Loads the minigame's graphics for both screens, sets up the camera and
-   the table, then deals the first round. */
 s32 dScMgSound_c::InitResources() {
     void *objChars, *objPltt, *file;
 
@@ -328,12 +289,7 @@ s32 dScMgSound_c::InitResources() {
     return 1;
 }
 
-/* One frame of the round, by mState: 0 starts; 1 plays the round while
-   mIntroTimer controls the prompt; 2 waits for the result, then celebrates
-   a win or advances to 3 for the loss delay. Wins increment the HUD score
-   up to 9999. */
 s32 dScMgSound_c::Behavior() {
-
     switch (mState) {
     case ROUND_START:
         mState = ROUND_PLAY;
@@ -411,7 +367,6 @@ s32 dScMgSound_c::Behavior() {
     return 1;
 }
 
-/* Draws the HUD and each of the scene's layers, then the table. */
 s32 dScMgSound_c::Render() {
     DrawScoreTally(SOUND_TALLY_X, SOUND_TALLY_Y, 1);
     DrawPops();
@@ -423,8 +378,6 @@ s32 dScMgSound_c::Render() {
     return 1;
 }
 
-/* Starts a round. With mode 0 the streak at 0xbc goes up (capped at 9998);
-   otherwise it and the scene's total are cleared. */
 void dScMgSound_c::StartRound(int mode) {
     dScMgBase_c *active;
     int total;
@@ -464,7 +417,6 @@ void dScMgSound_c::StartRound(int mode) {
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_OTOATE);
 }
 
-/* Slot 20, OnNewRecord: plays the table model's win animation. */
 void dScMgSound_c::OnNewRecord() {
     mTable.PlayCheer();
 }
@@ -501,7 +453,7 @@ void dScMgSound_c::ResetRound() {
         mPops[popSlot].visible = 0;
         mPops[popSlot].sprite = 0;
         mPops[popSlot].unusedFlag = 0;
-        mPops[popSlot].active = 0; /* stored twice, as in the ROM */
+        mPops[popSlot].active = 0;
         mPops[popSlot].state = 0;
         mPops[popSlot].phase = POP_START;
         mPops[popSlot].kind = 0;
@@ -529,8 +481,6 @@ void dScMgSound_c::ResetRound() {
     mTable.ResetPose();
 }
 
-/* Choose distinct pitches, make one pair of each, then deal the pairs
- * into the selected screen layout with exactly two uses per pair. */
 void dScMgSound_c::DealNotes() {
     int selectedPattern;
     int pattern;
@@ -595,7 +545,7 @@ void dScMgSound_c::DealNotes() {
     }
     pattern = mPattern;
     if (pattern == SOUND_PATTERN_VOICES || pattern == SOUND_PATTERN_MIXED) {
-        mBank = sSoundBankByLevel[(mLevel >> 2) & (SOUND_BANKS - 1)]; /* the voice bank changes every 4 levels */
+        mBank = sSoundBankByLevel[(mLevel >> 2) & (SOUND_BANKS - 1)];
     }
     pairCount = noteCount >> 1;
     for (pairIndex = 0; pairIndex < pairCount; pairIndex++) {
@@ -746,9 +696,6 @@ void dScMgSound_c::Note_StateClosing(int slot) {
         mNotes[slot].state = NOTE_WAIT;
 }
 
-/* Scrolls one note slot left by 0x10 per call and clears it once it has
-   gone off screen. Its column comes from the per-mode tables
-   sSoundScrollRowLengthAlt and sSoundScrollRowLength. */
 void dScMgSound_c::Note_StateScroll(int slot) {
     int column;
     int previousOffset;
@@ -784,15 +731,13 @@ void dScMgSound_c::Note_StateScroll(int slot) {
         }
     }
 
-    if (mNotes[slot].x >> 12 > -SOUND_TOUCH_RADIUS) /* off the left edge by a card width */
+    if (mNotes[slot].x >> 12 > -SOUND_TOUCH_RADIUS)
         return;
 
     mNotes[slot].alive = 0;
     mNotes[slot].shown = 0;
 }
 
-/* Start scrolling from the last surviving note in each row. Earlier
- * notes follow through Note_StateScroll once their neighbour reaches them. */
 void dScMgSound_c::RevealUnmatched() {
     int rowSize;
     int row;
@@ -827,8 +772,6 @@ void dScMgSound_c::UpdateNotes() {
     }
 }
 
-/* Queue entries pack the note slot in the high byte and pitch + 1 in
- * the low byte. Compare pitches after the reveal delay. */
 void dScMgSound_c::CheckPair() {
     if (mQueueLen < SOUND_MAX_PAIR_USES)
         return;
@@ -838,7 +781,7 @@ void dScMgSound_c::CheckPair() {
             mQueueTimer = 0;
         return;
     }
-    if ((mQueue[0] & 0xff) == (mQueue[1] & 0xff)) { /* compares the low bytes: note + 1 (the high byte is the card slot) */
+    if ((mQueue[0] & 0xff) == (mQueue[1] & 0xff)) {
         mNotes[mQueue[0] >> 8].alive = 0;
         mNotes[mQueue[1] >> 8].alive = 0;
         Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
@@ -896,9 +839,9 @@ void dScMgSound_c::SpawnPops(int noteSlot) {
                 mPops[popSlot].timer = 0;
                 if (mNotes[noteSlot].note == SOUND_STAGGER_NOTE) {
                     if (spawnIndex >= SOUND_POPS_PER_NOTE) {
-                        mPops[popSlot].timer = 16; /* head start of this pop's timer, frames */
+                        mPops[popSlot].timer = 16;
                     } else {
-                        mPops[popSlot].timer = 8; /* head start of this pop timer, frames */
+                        mPops[popSlot].timer = 8;
                     }
                 }
                 mPops[popSlot].scale = FX32_CONST(1.0);
@@ -958,7 +901,7 @@ void dScMgSound_c::Pop00_Fly(int slot) {
     mPops[slot].y += mPops[slot].velY;
     mPops[slot].velY -= FX32_CONST(0.046875);
 
-    if ((mPops[slot].startY - mPops[slot].y) >> 12 >= 0x40) { /* the pop is removed after rising this many pixels */
+    if ((mPops[slot].startY - mPops[slot].y) >> 12 >= 0x40) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -994,7 +937,7 @@ void dScMgSound_c::Pop01_Finish(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
     mPops[slot].velY += FX32_CONST(0.0625);
-    if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x18) /* rise in pixels at which this pop changes phase */
+    if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x18)
         return;
     if (mPops[slot].velY > 0) {
         mPops[slot].active = 0;
@@ -1030,7 +973,7 @@ void dScMgSound_c::Pop02_Finish(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
     mPops[slot].velY += FX32_CONST(0.0625);
-    if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x10) /* rise in pixels at which this pop changes phase */
+    if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x10)
         return;
     if (mPops[slot].velY > 0) {
         mPops[slot].active = 0;
@@ -1066,7 +1009,7 @@ void dScMgSound_c::Pop03_Finish(int slot) {
     mPops[slot].x += mPops[slot].velX;
     mPops[slot].y += mPops[slot].velY;
     mPops[slot].velY += FX32_CONST(0.125);
-    if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x20) /* rise in pixels at which this pop changes phase */
+    if (((mPops[slot].startY - mPops[slot].y) >> 0xc) > 0x20)
         return;
     if (mPops[slot].velY > 0) {
         mPops[slot].active = 0;
@@ -1098,7 +1041,7 @@ void dScMgSound_c::Pop04_Fly(int slot) {
     mPops[slot].velY -= FX32_CONST(0.0078125);
     {
         int risePixels = (mPops[slot].startY - mPops[slot].y) >> 12;
-        if (risePixels >= 0x38) { /* the pop is removed after rising this many pixels */
+        if (risePixels >= 0x38) {
             mPops[slot].active = 0;
             mPops[slot].visible = 0;
         }
@@ -1133,7 +1076,7 @@ void dScMgSound_c::Pop05_Fly(int slot) {
 void dScMgSound_c::Pop05_Finish(int slot) {
     mPops[slot].y += mPops[slot].velY;
     mPops[slot].velY += FX32_CONST(0.0625);
-    if (((mPops[slot].startY - mPops[slot].y) >> 12) <= 0x18) { /* rise in pixels at which this pop changes phase */
+    if (((mPops[slot].startY - mPops[slot].y) >> 12) <= 0x18) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1144,7 +1087,6 @@ void dScMgSound_c::Pop06_Update(int slot) {
     (this->*sSoundPop06Table[phase].pmf)(slot);
 }
 
-/* Arms one pop: visible, no vertical speed, horizontal speed from its kind. */
 void dScMgSound_c::Pop06_Start(int slot) {
     mPops[slot].visible = 1;
     mPops[slot].velY = 0;
@@ -1165,7 +1107,7 @@ void dScMgSound_c::Pop06_Fly(int slot) {
     }
     mPops[slot].velY -= FX32_CONST(0.015625);
     mPops[slot].timer += 1;
-    if (mPops[slot].timer >= 40) { /* frames this pop phase lasts */
+    if (mPops[slot].timer >= 40) {
         mPops[slot].timer = 0;
         mPops[slot].phase = POP_FINISH;
         mPops[slot].dir = 0;
@@ -1192,7 +1134,7 @@ void dScMgSound_c::Pop06_Finish(int slot) {
             mPops[slot].dir = 0;
         }
     }
-    if ((mPops[slot].startY - mPops[slot].y) >> 12 >= 0x30) { /* the pop is removed after rising this many pixels */
+    if ((mPops[slot].startY - mPops[slot].y) >> 12 >= 0x30) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1226,7 +1168,7 @@ void dScMgSound_c::Pop07_Fly(int slot) {
     {
         int rise = mPops[slot].startY - mPops[slot].y;
         rise >>= 12;
-        if (rise >= 0x20) { /* the pop is removed after rising this many pixels */
+        if (rise >= 0x20) {
             mPops[slot].active = 0;
             mPops[slot].visible = 0;
         }
@@ -1261,7 +1203,7 @@ void dScMgSound_c::Pop08_Fly(int slot) {
 void dScMgSound_c::Pop08_Finish(int slot) {
     mPops[slot].y += mPops[slot].velY;
     mPops[slot].velY -= FX32_CONST(0.0234375);
-    if ((mPops[slot].startY - mPops[slot].y) >> 0xc >= 0x3c) { /* the pop is removed after rising this many pixels */
+    if ((mPops[slot].startY - mPops[slot].y) >> 0xc >= 0x3c) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1302,7 +1244,7 @@ void dScMgSound_c::Pop09_Finish(int slot) {
             mPops[slot].scale = FX32_CONST(0.5);
     }
     mPops[slot].timer += 1;
-    if (mPops[slot].timer >= 32) { /* frames this pop phase lasts */
+    if (mPops[slot].timer >= 32) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1343,7 +1285,7 @@ void dScMgSound_c::Pop10_Finish(int slot) {
             mPops[slot].scale = FX32_CONST(0.5);
     }
     mPops[slot].timer += 1;
-    if (mPops[slot].timer >= 32) { /* frames this pop phase lasts */
+    if (mPops[slot].timer >= 32) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1382,7 +1324,7 @@ void dScMgSound_c::Pop11_Finish(int slot) {
             mPops[slot].scale = FX32_CONST(0.65625);
     }
     mPops[slot].timer += 1;
-    if (mPops[slot].timer >= 24) { /* frames this pop phase lasts */
+    if (mPops[slot].timer >= 24) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1423,7 +1365,7 @@ void dScMgSound_c::Pop12_Finish(int slot) {
             mPops[slot].scale = FX32_CONST(0.84375);
     }
     mPops[slot].timer += 1;
-    if (mPops[slot].timer >= 24) { /* frames this pop phase lasts */
+    if (mPops[slot].timer >= 24) {
         mPops[slot].active = 0;
         mPops[slot].visible = 0;
     }
@@ -1433,8 +1375,7 @@ extern "C" void Mg_RenderSpriteBothPalMtx(OamAttr *a0, int a1, int a2, int a3, M
 
 void dScMgSound_c::DrawPops() {
     int slot;
-    /* sin 0 and cos 0, read from the table by hand: FX_SinIdx(0) and
-       FX_CosIdx(0) compile to a different body. */
+
     int sinAngle = FX_SinCosTable_[0];
     long long cosAngle = FX_SinCosTable_[1];
 
@@ -1560,5 +1501,3 @@ void dScMgSound_c::DrawWinSpriteB() {
     Hud_RenderSprite(sSoundWinSpriteBSprites[mSpriteB.frame], mSpriteB.x >> 0xc, mSpriteB.y >> 0xc,
                      -1, -1);
 }
-/* Both destructor variants come from the inline body in dScMgSound_c.h.
-   Declared first in the class, so D1 is emitted before D0. */

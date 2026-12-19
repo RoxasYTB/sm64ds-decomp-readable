@@ -5,9 +5,6 @@
 extern void Settings_HighlightRow(int mode);
 extern Ov007MenuState *Cursor_GetState(void);
 
-/* Once item view 8 is idle, hands chosenItemId to the cursor (items 10/11 as
- * 9) and moves the settings highlight: items 9-11 the sound-mode row, 12/13
- * the backlight row, 8 next to item view 8. */
 void Settings_UpdateCursor(void)
 {
     Ov007Work *work = gMenuWork;
@@ -21,8 +18,7 @@ void Settings_UpdateCursor(void)
     {
         int val = gMenuWork->chosenItemId;
         if (val == -1) return;
-        /* Cursor_GetState returns the menu cursor's state
-         * (Cursor_Update's Ov007Cursor::state) */
+
         if ((unsigned int)(val - BUTTON_SOUND_PREVIOUS) <= 1) {
             Ov007MenuState *menuState = Cursor_GetState();
             menuState->requestedState = BUTTON_SOUND_MODE;

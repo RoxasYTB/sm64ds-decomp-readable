@@ -1,50 +1,18 @@
-//cpp
-/* arm9/ExpandingHeapAllocator -- NitroSystem's expanding heap
- * (NNS_FND_expheap.c).
- *
- * The bodies follow pret/pokediamond's arm9/lib/libnns NNS_FND_expheap.c,
- * which carries twelve of these twenty functions, and the Sonic Rush
- * Adventure decomp's NitroSystem expheap.c for the rest.
- * mwccarm emits a file's functions in reverse order, and the ROM runs
- * NNS_FndGetSizeForMBlockExpHeap up to GetRegionOfMBlock: the source order
- * below reversed. The calls the game never makes (the allocation-mode and
- * per-block group/direction getters) are not in the cartridge.
- *
- * An expanding heap keeps two address-ordered lists of 0x10-byte block
- * headers right after its NNSiFndHeapHead: the free blocks and the used
- * ones. Allocation splits a free block into up to three pieces; freeing
- * merges the block back with its free neighbours (RecycleRegion).
- *
- * Divergences from those sources, each forced by this build:
- * - GetRegionOfMBlock, RemoveMBlock, InsertMBlock, InitMBlock, InitExpHeap,
- *   AllocUsedBlockFromFreeBlock, AllocFromHead, AllocFromTail and
- *   RecycleRegion are static there and have external linkage here, as
- *   pret's own copy and the NNS_FND_list TU's helpers do: the baseline link
- *   does not apply symbol_binding_rewrites to a .text-only TU.
- * - FillAllocMemory's zero goes through a volatile: the ROM passes
- *   MI_CpuFill32's value through a stack slot (OS_CreateThread's fill does
- *   the same).
- * - NNS_FndSetGroupIDForExpHeap takes a u32 groupID, not the SDK's u16: its
- *   one caller passes a u32 through un-narrowed (see include/nnsys/fnd.h).
- */
 #include "nnsys/fnd.h"
 #include "msl/stdlib.h"
 #include "nitro/mi/memory.h"
 
-#define HEAP_GROUP_ID_SHIFT   0 /* attribute bits 0-7: the group ID */
+#define HEAP_GROUP_ID_SHIFT   0
 #define HEAP_GROUP_ID_BITS    8
-#define MBLOCK_ALIGN_SHIFT    8 /* block attribute bits 8-14: the alignment */
+#define MBLOCK_ALIGN_SHIFT    8
 #define MBLOCK_ALIGN_BITS     7
-#define MBLOCK_MODE_SHIFT     15 /* block attribute bit 15: the allocation direction */
+#define MBLOCK_MODE_SHIFT     15
 #define MBLOCK_MODE_BITS      1
-#define MBLOCK_NO_SIZE        0xffffffff /* "nothing found yet" in the best-fit searches */
-
-/* local extern: no header declares this yet. */
+#define MBLOCK_NO_SIZE        0xffffffff
 
 extern "C" {
-
-#define MBLOCK_FREE_SIGNATURE 0x4652 /* 'FR' */
-#define MBLOCK_USED_SIGNATURE 0x5544 /* 'UD' */
+#define MBLOCK_FREE_SIGNATURE 0x4652
+#define MBLOCK_USED_SIGNATURE 0x5544
 #define MIN_ALIGNMENT 4
 
 #define NNSi_FndRoundUp(value, alignment) (((value) + (alignment - 1)) & ~(alignment - 1))
@@ -146,15 +114,11 @@ static inline void SetAllocMode(NNSiFndExpHeapHead *pEHHead, u16 mode) {
     NNSi_FndSetBitValue(pEHHead->feature, 0, 1, mode);
 }
 
-/* The span a block really occupies: its header, plus the alignment padding
-   in front of it. */
 void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block) {
     region->start = SubU32ToPtr(block, GetAlignmentForMBlock(block));
     region->end = GetMBlockEndAddr(block);
 }
 
-/* Unlinks block and returns its predecessor, which is where a merged
-   replacement goes back in. */
 NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list,
                                        NNSiFndExpHeapMBlockHead *block) {
     NNSiFndExpHeapMBlockHead *const prev = block->pMBHeadPrev;
@@ -175,7 +139,6 @@ NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list,
     return prev;
 }
 
-/* Links target in after prev, or at the head when prev is 0. */
 NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
                                        NNSiFndExpHeapMBlockHead *prev) {
     NNSiFndExpHeapMBlockHead *next;
@@ -203,7 +166,6 @@ static inline void AppendMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlock
     (void)InsertMBlock(list, block, list->tail);
 }
 
-/* Stamps a block header at the start of a region. */
 NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *pRegion, u16 signature) {
     NNSiFndExpHeapMBlockHead *block = (NNSiFndExpHeapMBlockHead *)pRegion->start;
 
@@ -220,12 +182,11 @@ static inline NNSiFndExpHeapMBlockHead *InitFreeMBlock(const NNSiMemRegion *pReg
     return InitMBlock(pRegion, MBLOCK_FREE_SIGNATURE);
 }
 
-/* The whole heap starts as one free block. */
 NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) {
     NNSiFndHeapHead *pHeapHd = (NNSiFndHeapHead *)startAddress;
     NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHeapHead(pHeapHd);
 
-    NNSi_FndInitHeapHead(pHeapHd, 0x45585048, /* 'EXPH' */
+    NNSi_FndInitHeapHead(pHeapHd, 0x45585048,
                          AddU32ToPtr(pExpHeapHd, sizeof(NNSiFndExpHeapHead)), endAddress, optFlag);
 
     pExpHeapHd->groupID = 0;
@@ -249,9 +210,6 @@ NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) 
     return pHeapHd;
 }
 
-/* Carves mblock (size bytes) out of a free block: the free space left in
-   front of it and behind it each become a free block again unless too small
-   to hold a header, in which case it is absorbed into the allocation. */
 void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *pEHHead,
                                   NNSiFndExpHeapMBlockHead *pMBHeadFree, void *mblock, u32 size,
                                   u16 direction) {
@@ -299,7 +257,6 @@ void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *pEHHead,
     return mblock;
 }
 
-/* Searches the free list from the low end, aligning upward. */
 void *AllocFromHead(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
     NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHeapHead(pHeapHd);
     const int bAllocFirst = GetAllocMode(pExpHeapHd) == 0;
@@ -332,7 +289,6 @@ void *AllocFromHead(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
     return AllocUsedBlockFromFreeBlock(pExpHeapHd, pMBlkHdFound, foundMBlock, size, 0);
 }
 
-/* Searches the free list from the high end, aligning downward. */
 void *AllocFromTail(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
     NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHeapHead(pHeapHd);
     const int bAllocFirst = GetAllocMode(pExpHeapHd) == 0;
@@ -365,8 +321,6 @@ void *AllocFromTail(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
     return AllocUsedBlockFromFreeBlock(pExpHeapHd, pMBlkHdFound, foundMBlock, size, 1);
 }
 
-/* Returns a region to the free list, merging it with the free blocks
-   directly after and before it. */
 int RecycleRegion(NNSiFndExpHeapHead *pEHHead, const NNSiMemRegion *pRegion) {
     NNSiFndExpHeapMBlockHead *pBlkPrFree = 0;
     NNSiMemRegion freeRgn = *pRegion;
@@ -402,9 +356,6 @@ int RecycleRegion(NNSiFndExpHeapHead *pEHHead, const NNSiMemRegion *pRegion) {
     return 1;
 }
 
-/* Builds an expanding heap in [startAddress, startAddress + size), or
-   returns 0 when the 4-aligned span cannot hold the two heap headers, a
-   block header and one word. */
 NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag) {
     void *endAddress;
 
@@ -428,8 +379,6 @@ void NNS_FndDestroyExpHeap(NNSFndHeapHandle heap) {
     NNSi_FndFinalizeHeap(heap);
 }
 
-/* A non-negative alignment allocates from the low end, a negative one from
-   the high end. */
 void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) {
     void *memory = 0;
 
@@ -448,8 +397,6 @@ void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) 
     return memory;
 }
 
-/* Grows a block in place into the free block right after it, or shrinks it
-   and returns the tail to the free list. Returns the new size, or 0. */
 u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size) {
     NNSiFndExpHeapHead *pEHHead;
     NNSiFndExpHeapMBlockHead *pMBHead;
@@ -531,8 +478,6 @@ void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock) {
     (void)RecycleRegion(pExpHeapHd, &region);
 }
 
-/* The sum of every free block; fragmentation can keep any single
-   allocation from getting this much. */
 u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap) {
     u32 sumSize = 0;
     NNSiFndExpHeapHead *pEHHead = GetExpHeapHeadPtrFromHandle(heap);
@@ -545,8 +490,6 @@ u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap) {
     return sumSize;
 }
 
-/* The largest single block obtainable at this alignment; ties go to the
-   block that wastes least on padding. */
 u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) {
     alignment = abs(alignment);
 
@@ -574,7 +517,6 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) 
     }
 }
 
-/* The group ID every block allocated from now on is stamped with. */
 u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u32 groupID) {
     NNSiFndExpHeapHead *pEHHead = GetExpHeapHeadPtrFromHandle(heap);
     u16 oldGroupID = pEHHead->groupID;
@@ -587,8 +529,6 @@ u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle heap) {
     return GetExpHeapHeadPtrFromHandle(heap)->groupID;
 }
 
-/* Calls visitor on every allocated block. The next block is read first, so
-   the visitor may free the one it is given. */
 void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle heap, NNSFndHeapVisitor visitor,
                                      u32 userParam) {
     NNSiFndExpHeapMBlockHead *pMBHead = GetExpHeapHeadPtrFromHandle(heap)->mbUsedList.head;
@@ -603,5 +543,4 @@ void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle heap, NNSFndHeapVisitor vi
 u32 NNS_FndGetSizeForMBlockExpHeap(const void *memBlock) {
     return GetMBlockHeadCPtr(memBlock)->blockSize;
 }
-
-} /* extern "C" */
+}

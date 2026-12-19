@@ -1,8 +1,5 @@
-//cpp
 #include "types.h"
 
-/* Fills rows 32-entry rows of a BG screen with the tile numbers 0, 1, 2...
- * in palette (palette & 0xf). */
 void BgScreen_FillTileSequence(u16 *screen, int rows, int palette) {
     u32 i = 0;
     u32 hi;

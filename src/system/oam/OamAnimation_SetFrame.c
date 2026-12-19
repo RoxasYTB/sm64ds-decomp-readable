@@ -1,7 +1,5 @@
 #include "OamAnimation.h"
 
-/* Show frame idx: load its attribute list and duration and restart its
- * tick count. Returns 0 (and changes nothing) past the last frame. */
 int OamAnimation_SetFrame(struct OamAnimation *anim, int idx) {
     if (idx >= anim->frameCount)
         return 0;

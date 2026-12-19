@@ -1,19 +1,6 @@
-/* CPU memory fill and copy (SDK mi_memory.c), .text.
- *
- * HAND-ASM PRIMITIVE: every function in the SDK's mi_memory.c is an asm
- * function (ldm/stm block moves and the halfword-safe byte fill/copy
- * ladders), so the asm blocks are the faithful source.
- *
- * mwccarm emits an asm function where it stands (only C bodies are deferred
- * and come out reversed), so the file reads in ROM order. The names are the
- * SDK's, as pret/pokediamond's MI_memory.c spells them; each one's size and
- * place in this run match that file. MIi_CpuSend32 and MI_Copy64B are not in
- * this ROM (nothing called them, so the linker dropped them).
- */
 #include "types.h"
 #include "nitro/mi/memory.h"
 
-/* Fills size bytes with the halfword data. */
 asm void MIi_CpuClear16(u16 data, void *destp, u32 size) {
     mov r3, #0
 loop:
@@ -24,7 +11,6 @@ loop:
     bx lr
 }
 
-/* Copies size bytes one halfword at a time. */
 asm void MIi_CpuCopy16(const void *srcp, void *destp, u32 size) {
     mov ip, #0
 loop:
@@ -36,7 +22,6 @@ loop:
     bx lr
 }
 
-/* Fills size bytes (a multiple of 4) with the word data. */
 asm void MIi_CpuClear32(u32 data, void *destp, u32 size) {
     add ip, r1, r2
 loop:
@@ -46,7 +31,6 @@ loop:
     bx lr
 }
 
-/* Copies size bytes (a multiple of 4) one word at a time. */
 asm void MIi_CpuCopy32(const void *srcp, void *destp, u32 size) {
     add ip, r1, r2
 loop:
@@ -57,7 +41,6 @@ loop:
     bx lr
 }
 
-/* Fills size bytes with the word data: 32 bytes per stm, then a word tail. */
 asm void MIi_CpuClearFast(u32 data, void *destp, u32 size) {
     stmdb sp!, {r4, r5, r6, r7, r8, r9}
     add r9, r1, r2
@@ -82,7 +65,6 @@ loop4:
     bx lr
 }
 
-/* Copies size bytes: 32 bytes per ldm/stm, then a word tail. */
 asm void MIi_CpuCopyFast(const void *srcp, void *destp, u32 size) {
     stmdb sp!, {r4, r5, r6, r7, r8, r9, r10}
     add r10, r1, r2
@@ -102,7 +84,6 @@ loop4:
     bx lr
 }
 
-/* Copies 32 bytes, three words per ldm/stm. */
 asm void MI_Copy32B(const void *pSrc, void *pDest) {
     ldmia r0!, {r2, r3, ip}
     stmia r1!, {r2, r3, ip}
@@ -113,7 +94,6 @@ asm void MI_Copy32B(const void *pSrc, void *pDest) {
     bx lr
 }
 
-/* Copies 36 bytes, three words per ldm/stm. */
 asm void MI_Copy36B(const void *pSrc, void *pDest) {
     ldmia r0!, {r2, r3, ip}
     stmia r1!, {r2, r3, ip}
@@ -124,7 +104,6 @@ asm void MI_Copy36B(const void *pSrc, void *pDest) {
     bx lr
 }
 
-/* Copies 48 bytes, three words per ldm/stm. */
 asm void MI_Copy48B(const void *pSrc, void *pDest) {
     ldmia r0!, {r2, r3, ip}
     stmia r1!, {r2, r3, ip}
@@ -137,10 +116,6 @@ asm void MI_Copy48B(const void *pSrc, void *pDest) {
     bx lr
 }
 
-/* The byte fill that pairs with MI_CpuCopy8. It aligns to a
- * halfword and then a word with read-modify-write at the unaligned head and
- * tail (so the adjacent byte survives), replicates the fill byte across the
- * word, and runs a str-writeback word loop. */
 asm void MI_CpuFill8(void *dstp, u8 data, u32 size) {
     cmp r2, #0
     bxeq lr
@@ -186,11 +161,6 @@ L74:
     bx lr
 }
 
-/* An unaligned byte copy that never issues an 8-bit store. The
- * destination is aligned to a halfword with an edge-preserving read-modify-
- * write, then the copy runs as a halfword shift (when source and destination
- * parity differ) or a word+halfword bulk loop, closing with the same edge RMW
- * tail. */
 asm void MI_CpuCopy8(const void *srcp, void *dstp, u32 size) {
     cmp r2, #0
     bxeq lr

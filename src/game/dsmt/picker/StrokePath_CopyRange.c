@@ -6,9 +6,6 @@ extern Ov007StrokePath *StrokePath_Create(int representation, int capacity, int 
 extern void StrokePath_UpdateSegments(Ov007StrokePath *path);
 extern void StrokePath_UpdateExtrema(Ov007StrokePath *path);
 
-/* Copies points start .. end of src into a new path of the same
- * representation and flags (StrokePath_Create), then recomputes its
- * segments and extrema. */
 Ov007StrokePath *StrokePath_CopyRange(Ov007StrokePath *src, int start, int end) {
     Ov007StrokePath *strokePath;
     int n;

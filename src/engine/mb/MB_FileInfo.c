@@ -1,17 +1,3 @@
-/*
- * The multiboot parent's download-file table, the Nitro SDK's mb_fileinfo.c:
- * reading a program's segments into a buffer (MB_GetSegmentLength,
- * MB_ReadSegment), registering it for download (MB_RegisterFile) and
- * splitting it into the blocks the parent sends (MBi_MakeBlockInfoTable,
- * MBi_get_blockinfo), with the load-area checks both ends apply.
- *
- * This SDK is older than ntrtwl/NitroSDK's copy: there is no segment cache,
- * so MB_ReadSegment reads the two static modules whole, and the
- * authentication code follows them in the buffer, where
- * MB_RegisterFile finds it for MBi_MakeDownloadFileInfo. MB_UnregisterFile
- * and MBi_get_blocknum are not in the ROM: nothing calls them.
- */
-
 #include "types.h"
 #include "nitro/hw/mmap_shared.h"
 #include "nitro/os/system.h"
@@ -24,10 +10,10 @@
 #include "private/mb_views.h"
 #include "private/arm9_a9db8_mb_parent.h"
 
-#define MB_OWN_BINARY_MAX_SIZE (16 * 1024 * 1024) /* the size assumed for the own binary when own_size is 0 */
-#define MB_ROM_ARCHIVE_NAME_LEN 3 /* "rom" */
-#define ROMHDR_CARD_CONTROL     0x60 /* the card control word of the cartridge header */
-#define MB_ROM_CTRL_BITS        0x00406000 /* ORed into it in the copy handed to the child */
+#define MB_OWN_BINARY_MAX_SIZE (16 * 1024 * 1024)
+#define MB_ROM_ARCHIVE_NAME_LEN 3
+#define ROMHDR_CARD_CONTROL     0x60
+#define MB_ROM_CTRL_BITS        0x00406000
 #define MB_FILE_ID_NONE         0xff
 
 typedef int BOOL;
@@ -35,8 +21,6 @@ typedef int BOOL;
 #define FALSE 0
 #define NULL 0
 
-/* mb_child.h and mb_fileinfo.h: where a child may load the downloaded
- * program. */
 #define ROM_HEADER_SIZE_FULL 0x160
 #define MB_AUTHCODE_SIZE 136
 #define MB_DL_SEGMENT_NUM 3
@@ -64,17 +48,12 @@ typedef enum MbSegmentType {
     MB_SEG_ROMHEADER
 } MbSegmentType;
 
-/* The SDK's function-local `static u8 update` in MB_RegisterFile. It is
- * held outside this TU: one byte, then alignment before mb_gameinfo.c's
- * .bss, which the TU build cannot claim yet. */
 extern u8 gGameInfoSeqNoFixed;
 
 extern BOOL MBi_IsStarted(void);
 extern void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent);
 extern void MB_AddGameInfo(MBGameInfo *newGameInfo);
 
-/* fs/file.h's inline, kept here: an inline body in the shared header would
- * renumber every C++ file that includes it. */
 static inline u32 FS_GetPosition(FSFile *p_file) {
     return p_file->prop.file.pos - p_file->prop.file.top;
 }
@@ -112,7 +91,7 @@ static BOOL IsAbleToLoad(u8 segment_no, u32 address, u32 size);
 BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable *, MbDownloadFileInfoHeader *);
 
 u32 MB_GetSegmentLength(FSFile *file) {
-    enum { ROM_HEADER_SIZE_SMALL = 0x60 }; // bytes of the cartridge header read into rom[]
+    enum { ROM_HEADER_SIZE_SMALL = 0x60 };
 
     u8 rom[ROM_HEADER_SIZE_SMALL];
     const RomHeaderView *p = NULL;
@@ -335,7 +314,6 @@ static void MBi_MakeDownloadFileInfo(MbDownloadFileInfoHeader *mbdlFileInfop, co
     }
 }
 
-/* The SDK's OS_Panic calls are OS_Terminate in a final ROM. */
 static void MBi_SetSegmentInfo(const RomHeaderView *mbRomHeaderp, const MbSegmentType *loadSegListp,
                                MbSegmentInfo *seg_infop, u32 *child_recv_buff_addr) {
     const RomStaticRegion *romRegp;
@@ -346,7 +324,6 @@ static void MBi_SetSegmentInfo(const RomHeaderView *mbRomHeaderp, const MbSegmen
 
         if ((romRegp->ram_address >= MB_LOAD_AREA_LO) && (romRegp->ram_address < MB_LOAD_AREA_HI) &&
             ((romRegp->ram_address + romRegp->size) <= MB_LOAD_AREA_HI)) {
-
             seg_infop->size = romRegp->size;
             seg_infop->load_addr = romRegp->ram_address;
 
@@ -367,7 +344,6 @@ static void MBi_SetSegmentInfo(const RomHeaderView *mbRomHeaderp, const MbSegmen
 
         if ((romRegp->ram_address >= MB_LOAD_AREA_LO) &&
             (romRegp->ram_address < MB_BSSDESC_ADDRESS)) {
-
             if (load_last_addr <= MB_ARM7_STATIC_LOAD_AREA_HI) {
             } else if ((load_last_addr < MB_BSSDESC_ADDRESS) &&
                        (romRegp->size <= MB_ARM7_STATIC_RECV_BUFFER_SIZE)) {
@@ -377,7 +353,6 @@ static void MBi_SetSegmentInfo(const RomHeaderView *mbRomHeaderp, const MbSegmen
             }
         } else if ((romRegp->ram_address >= HW_WRAM) &&
                    (romRegp->ram_address < HW_WRAM + MB_ARM7_STATIC_LOAD_WRAM_MAX_SIZE)) {
-
             if (load_last_addr <= (HW_WRAM + MB_ARM7_STATIC_LOAD_WRAM_MAX_SIZE)) {
                 reload_flag = TRUE;
             } else {

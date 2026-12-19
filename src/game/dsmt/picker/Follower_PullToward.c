@@ -3,9 +3,6 @@
 #include "Ov007Spring.h"
 #include "nitro/fx/fx_cp.h"
 
-/* Pulls the follower toward target. Within snapRadius it snaps onto target,
- * its velocity and force cleared; within reach, a force of strength pull
- * along the offset is added; farther away nothing happens. */
 int Follower_PullToward(Ov007Follower *follower, VecFx32 *target, int pull, int reach, int snapRadius) {
     int dx, dy, distanceSquared, distance, pullPerUnit;
     s64 dxWide, dyWide;

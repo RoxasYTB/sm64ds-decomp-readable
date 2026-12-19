@@ -8,40 +8,24 @@
 
 struct daPly_c;
 
-/* Bob-omb Buddy, the pink Bob-omb that opens a level's cannon (profile
- * RED_BOMBHEI). ROM RTTI daRedBombhei_c: _ZTI14daRedBombhei_c in ov084
- * names the string "14daRedBombhei_c" and its base as _ZTI8dActor_c; the
- * vtable is _ZTV14daRedBombhei_c.
- *
- * daRedBombhei_c_classInit allocates 0x1f0, runs dActor_c's
- * C2, stores the vtable and constructs the three members below. Only the
- * slots declared here differ from _ZTV8dActor_c: InitResources (0),
- * CleanupResources (3), Behavior (6), Render (9) and D1/D0 (16/17).
- *
- * daRedBombhei_c_classInit and g_profile_RED_BOMBHEI are
- * reconstructed source-style names -- evidence-bounded proposals, not
- * recovered SM64DS symbols. Historical aliases: BobOmbBuddy (the class),
- * BobOmbBuddy_Spawn, BobOmbBuddy_SpawnInfo.
- */
 struct daRedBombhei_c : dActor_c {
-    dCcAc_c     mdCcAc_c;           /* 0x0d4 -- talk trigger; a player hit starts the talk */
-    dExtAnmModel_c mAnmModel;       /* 0x108 */
-    dExtShadowModel_c mShadowModel;       /* 0x16c */
-    daPly_c *mTalkPlayer;                 /* 0x194 -- the player that walked into mdCcAc_c */
-    u32         mShutterID;         /* 0x198 -- uniqueID of this level's closed cannon shutter, 0 if none */
-    Matrix4x3   mShadowMat;         /* 0x19c */
-    Vector3     mSavedCamLookAt;    /* 0x1cc -- camera, captured when the cannon cutscene starts */
-    Vector3     mSavedCamPos;       /* 0x1d8 */
-    s32         mState;             /* 0x1e4 -- index into the state table, see the TU */
-    u8          mCutsceneStep;      /* 0x1e8 -- step of the cannon-opening cutscene */
+    dCcAc_c     mdCcAc_c;
+    dExtAnmModel_c mAnmModel;
+    dExtShadowModel_c mShadowModel;
+    daPly_c *mTalkPlayer;
+    u32         mShutterID;
+    Matrix4x3   mShadowMat;
+    Vector3     mSavedCamLookAt;
+    Vector3     mSavedCamPos;
+    s32         mState;
+    u8          mCutsceneStep;
     u8          pad_1e9;
-    u8          mCannonOpened;      /* 0x1ea -- picks the "already opened" line next time */
-    u8          mMsgPage;           /* 0x1eb -- message pages advanced this talk */
-    u16         mPrevMsgPageState;  /* 0x1ec -- last frame's message page state */
-    u8 mMsgHint;                    /* 0x1ee -- last frame's value of gShowTouchScreenArrows */
+    u8          mCannonOpened;
+    u8          mMsgPage;
+    u16         mPrevMsgPageState;
+    u8 mMsgHint;
     u8          pad_1ef;
 
-    /* Inline is load-bearing: out of line emits D0 before D1. */
     virtual ~daRedBombhei_c() {}
 
     virtual s32 InitResources();
@@ -70,4 +54,4 @@ struct daRedBombhei_c : dActor_c {
 typedef char daRedBombhei_c_size_must_be_0x1f0[
     sizeof(daRedBombhei_c) == 0x1f0 ? 1 : -1];
 
-#endif /* DAREDBOMBHEI_C_H */
+#endif

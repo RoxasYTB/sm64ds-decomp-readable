@@ -1,11 +1,6 @@
 #include "Ov007Sprite.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Draws sprite `child` relative to sprite `parent`: child takes parent's
- * scale, colour and alpha, is offset by parent's screen position and depth
- * for the screen -> world pass through the camera, drawn with its world
- * position relative to parent's, and then has its own screen position and
- * depth restored. */
 void Sprite_DrawRelative(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera) {
     int savedDepth, savedX, savedY;
 

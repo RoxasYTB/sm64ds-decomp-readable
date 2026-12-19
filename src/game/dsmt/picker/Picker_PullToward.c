@@ -7,10 +7,6 @@ inline long long mul_add(long long base, int factor, long long addend) {
     return base * factor + addend;
 }
 
-/* Eases the picker's pos x/y toward target by scale (Q12) and sets its z,
- * then pulls every point of every group toward target with
- * Follower_PullToward: a point within snapRadius snaps onto it, one within
- * reach is pulled with strength pull. Returns how many points snapped. */
 int Picker_PullToward(Ov007Picker *self, VecFx32 *target, int pull, int snapRadius, int reach,
                         int scale) {
     long long eased;

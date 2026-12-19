@@ -1,22 +1,14 @@
-/* Stage data of level 0, "Test Map" in the debug stage select (files
- * data/stage/test_map/: an unused test stage). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_TEST_MAP_ALL_BMD = 0x07d7,
     ASSET_TEST_MAP_KCL = 0x07d5,
     ASSET_TEST_MAP_ICG_BIN = 0x07d8,
     ASSET_TEST_MAP_ICL_BIN = 0x07d9,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sTestMapMinimapTiles[1];
 extern u32 sTestMapStarCamera;

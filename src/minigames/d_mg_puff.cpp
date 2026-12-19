@@ -1,12 +1,6 @@
-//cpp
-/* The puff pool: three Puff records in sPuffs, the little smoke puffs of
- * the Jump and Trampoline minigames. Those scenes reset the pool through
- * Puff_ClearAll; dMgJump3DMario_c and the Trampoline Marios claim a puff
- * through Puff_Spawn. Draw, Update and Clear act on one record; the pool
- * functions call them on each puff. */
 #include "units.h"
 #define PUFF_COUNT 3
-#define PUFF_MIN_X FX32_CONST(32) /* a puff is kept within x [32, 224] px, 20.12 */
+#define PUFF_MIN_X FX32_CONST(32)
 #define PUFF_MAX_X FX32_CONST(224)
 #define PUFF_FRAMES 90
 #include "nitro/fx/fx.h"
@@ -14,8 +8,6 @@
 #include "math/Approach.h"
 #include "OamAttr.h"
 
-/* One puff sprite: position, velocity, a swaying spread that shrinks by
-   mScale each frame, and a lifetime. */
 struct Puff {
     Puff();
     ~Puff();
@@ -37,13 +29,10 @@ struct Puff {
 };
 
 extern "C" {
-/* local extern: arm9 C helpers with no shared header. */
 int GetGameLanguage(void);
 void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
 }
 
-/* sPuffSprites[language] holds one sprite list per puff slot; each of the
-   fifteen lists below is three OamAttr records. */
 extern "C" OamAttr sPuffGermanSprite1[3];
 extern "C" OamAttr sPuffGermanSprite2[3];
 extern "C" OamAttr sPuffItalianSprite1[3];
@@ -173,7 +162,6 @@ inline Puff::~Puff() {}
 
 inline Puff::Puff() {}
 
-/* The fifteen sprite lists, three per language. attr3 == 0xffff ends each. */
 OamAttr sPuffGermanSprite1[3] = {
     {0x00f8, 0x4018, 0x001a, 0x0000},
     {0x40f8, 0x81d8, 0x0000, 0x0000},
@@ -250,7 +238,6 @@ OamAttr sPuffItalianSprite2[3] = {
     {0x40f8, 0x81f8, 0x0044, 0xffff},
 };
 
-/* One table per language, in its ROM order. */
 OamAttr *sPuffSpritesItalian[3] = {
     sPuffItalianSprite0,
     sPuffItalianSprite1,
@@ -277,5 +264,4 @@ OamAttr *sPuffSpritesFrench[3] = {
     sPuffFrenchSprite2,
 };
 
-/* The goal-row halfword read by d_mg_trmpln2_mario. Two trailing bytes pad to the next BSS claim. */
 short sTrmpGoalRow[2];

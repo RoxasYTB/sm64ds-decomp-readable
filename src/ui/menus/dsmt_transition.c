@@ -1,15 +1,3 @@
-/* dsmt_transition -- ov007 unit: 12 functions, .text only.
- *
- * The title menu's screen-transition engine. A transition record is created
- * empty, configured by its callers, started forwards or backwards, advanced
- * one frame at a time, and finally freed; the unnamed helpers are its start,
- * stop, clear and per-effect appliers. VecTween_Update begins the vector
- * tween unit and is the end edge.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- */
 #include "types.h"
 #include "units.h"
 #include "Ov007Transition.h"
@@ -18,11 +6,9 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/hw/registers.h"
 
-/* A BG mosaic size byte: horizontal size in the low nibble, vertical in the high one. */
 #define TRANSITION_MOSAIC_H_MASK  0x0f
 #define TRANSITION_MOSAIC_V_MASK  0xf0
 #define TRANSITION_MOSAIC_V_SHIFT 4
-/* tr->planes and the masks below: bit n is BGn and bit 4 the OBJ layer (the GX_WND_PLANEMASK bits). */
 
 void Transition_Begin(Ov007Transition *tr);
 void Transition_Finish(Ov007Transition *tr);
@@ -32,8 +18,6 @@ void Transition_ApplyBrightness(Ov007Transition *tr, int t);
 void Transition_ApplyAlpha(Ov007Transition *tr, int t);
 void Transition_ApplyMosaic(Ov007Transition *tr, int t);
 
-/* Blends the BG mosaic sizes from..to at t on the transition's screens. */
-// @symbol Transition_ApplyMosaic
 void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
     unsigned char from = tr->fx.mosaic.from;
     unsigned char to = tr->fx.mosaic.to;
@@ -61,7 +45,7 @@ void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
     }
 
     if (tr->screens & TRANSITION_SCREEN_MAIN) {
-        REG_MOSAIC; /* read and dropped, as the ROM does */
+        REG_MOSAIC;
         if ((flags & GX_WND_PLANEMASK_BG0) || (flags & GX_WND_PLANEMASK_BG1) ||
             (flags & GX_WND_PLANEMASK_BG2) || (flags & GX_WND_PLANEMASK_BG3))
             REG_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
@@ -80,8 +64,6 @@ void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
         REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 }
 
-/* Blends BLDALPHA's eva/evb from..to at t on the transition's screens. */
-// @symbol Transition_ApplyAlpha
 void Transition_ApplyAlpha(Ov007Transition *tr, int t) {
     unsigned char c1 = tr->fx.alpha.evaTo;
     unsigned char c0 = tr->fx.alpha.evaFrom;
@@ -111,8 +93,6 @@ void Transition_ApplyAlpha(Ov007Transition *tr, int t) {
     }
 }
 
-/* Blends master brightness from..to at t on the transition's screens. */
-// @symbol Transition_ApplyBrightness
 void Transition_ApplyBrightness(Ov007Transition *tr, int t) {
     int brightness = tr->fx.brightness.to;
     int from = tr->fx.brightness.from;
@@ -131,20 +111,16 @@ void Transition_ApplyBrightness(Ov007Transition *tr, int t) {
         G2S_ChangeBlendBrightness(brightness);
 }
 
-// @symbol Transition_Create
 Ov007Transition *Transition_Create(void) {
     Ov007Transition *tr = MenuMem_Alloc(0, sizeof(Ov007Transition));
     Transition_Clear(tr);
     return tr;
 }
 
-// @symbol Transition_Destroy
 void Transition_Destroy(void *p) {
     MenuMem_Free(p);
 }
 
-/* Clears a transition record. */
-// @symbol Transition_Clear
 void Transition_Clear(Ov007Transition *tr) {
     tr->screens = 0;
     tr->effect = TRANSITION_EFFECT_NONE;
@@ -161,8 +137,6 @@ void Transition_Clear(Ov007Transition *tr) {
     tr->planes = tr->fx.brightness.from;
 }
 
-/* Ends the transition (state 0, t = FX32_CONST(1.0)) and turns its mosaic or blending off. */
-// @symbol Transition_Finish
 void Transition_Finish(Ov007Transition *tr) {
     tr->state = TRANSITION_IDLE;
     tr->t = FX32_CONST(1.0);
@@ -195,14 +169,10 @@ void Transition_Finish(Ov007Transition *tr) {
     }
 }
 
-/* Same as Transition_Finish. */
-// @symbol Transition_Stop
 void Transition_Stop(Ov007Transition *tr) {
     Transition_Finish(tr);
 }
 
-/* Starts the transition (state 1, t = 0) and writes its effect's starting registers. */
-// @symbol Transition_Begin
 void Transition_Begin(Ov007Transition *tr) {
     tr->state = TRANSITION_RUNNING;
     tr->t = 0;
@@ -280,7 +250,6 @@ void Transition_Begin(Ov007Transition *tr) {
     }
 }
 
-// @symbol Transition_StartForward
 void Transition_StartForward(Ov007Transition *tr, int v) {
     tr->reversed = 0;
     tr->screens = v;
@@ -288,7 +257,6 @@ void Transition_StartForward(Ov007Transition *tr, int v) {
     Transition_Begin(tr);
 }
 
-// @symbol Transition_StartBackward
 void Transition_StartBackward(Ov007Transition *tr, int v) {
     tr->reversed = 1;
     tr->screens = v;
@@ -296,7 +264,6 @@ void Transition_StartBackward(Ov007Transition *tr, int v) {
     Transition_Begin(tr);
 }
 
-// @symbol Transition_Update
 void Transition_Update(Ov007Transition *tr) {
     int eased = 0;
     void (*onEnd)(void);

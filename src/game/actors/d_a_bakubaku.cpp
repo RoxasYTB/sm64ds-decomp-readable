@@ -1,27 +1,3 @@
-//cpp
-/* *
- * daBakubaku_c -- Bubba, the fish that patrols Jolly Roger Bay.
- *
- *   sWanderState wander   enter daBakubaku_c::EnterWander  main daBakubaku_c::ExecuteWander
- *   sBakubakuPauseState pause    enter daBakubaku_c::EnterPause  main daBakubaku_c::ExecutePause
- *   sChaseState chase    enter daBakubaku_c::EnterChase  main daBakubaku_c::ExecuteChase
- *   sSurfaceState surface  enter daBakubaku_c::EnterSurface  main daBakubaku_c::ExecuteSurface   (vert angle > 0)
- *   sDiveState dive     enter daBakubaku_c::EnterDive  main daBakubaku_c::ExecuteDive   (vert angle <= 0)
- *
- * The same sinit constructs the resource handles: gBakubakuModelFile model 0x295,
- * gBakubakuAttackAnimationFile bite anim 0x296, gBakubakuSwimAnimationFile swim anim 0x297 (the word at +4
- * is the loaded BCA/BMD). gWaterHeight is the stage water height
- * (daObjC0Water_c publishes it); sBakubakuBodyOffset / sBakubakuHeadOffset are
- * the body and head cylinder offsets.
- */
-/* leftovers: common.h precedes daBakubaku_c.h to retain the current flat
- * Matrix4x3 copies. The state timer uses unsigned halfword reads, and the
- * state installer retains its StateFn pointer read-back.
- * The forward vectors retain the observed doubled Z store and store order.
- * g_profile_BAKUBAKU remains this file's data, not a class member.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daBakubaku_c_AssetId {
     ASSET_BAKUBAKU_BMD = 0x0295,
     ASSET_BAKUBAKU_ATTACK_BCA = 0x0296,
@@ -42,12 +18,10 @@ enum daBakubaku_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c bit table: flags/vulnFlags/hitFlags share it. */
 enum {
     kCcCharMove = 0x2,
     kCcCharProjectile = 0x4,
@@ -57,10 +31,10 @@ enum {
 
 enum { kPlayerActorId = 0xbf };
 
-#define BAKU_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define BAKU_KILL_MODE 3
 #define BAKU_POS_SHIFT 3
 #define BAKU_SHADOW_ALPHA 0xf
-#define BAKU_ANG_STEP_SHIFT 0xc /* a random 0..15 times 0x1000 */
+#define BAKU_ANG_STEP_SHIFT 0xc
 #define BAKU_WANDER_TIME_MIN 50
 #define BAKU_PAUSE_TIME_MIN 20
 #define BAKU_RETURN_TIME 40
@@ -68,36 +42,28 @@ enum { kPlayerActorId = 0xbf };
 #define BAKU_CHASE_TURN_STEP 0x200
 #define BAKU_CHASE_TIME 300
 #define BAKU_CHASE_COOLDOWN 100
-#define BAKU_LUNGE_END 5 /* mLungePhase counts up to this value */
-#define BAKU_LUNGE_SPLASH 4 /* mLungePhase value that spawns the splash */
-#define BAKU_MOUTH_OPEN_FROM 0x14 /* mouth open between these animation frames */
+#define BAKU_LUNGE_END 5
+#define BAKU_LUNGE_SPLASH 4
+#define BAKU_MOUTH_OPEN_FROM 0x14
 #define BAKU_MOUTH_OPEN_TO 0x3c
 
-/* The cylinder offsets are VecFx32: the retail initializer registers no
- * destructor for them, so they were never Vector3 globals (Vector3 carries
- * a declared ~Vector3, which would register at exit). */
-
-extern ModelFile gBakubakuModelFile;            /* model 0x295 */
-extern AnimFile gBakubakuSwimAnimationFile;            /* swim anim 0x297 */
-extern AnimFile gBakubakuAttackAnimationFile;            /* bite anim 0x296 */
-extern daBakubaku_c::State sWanderState; /* wander */
-extern daBakubaku_c::State sBakubakuPauseState; /* pause */
-extern daBakubaku_c::State sChaseState; /* chase */
-extern daBakubaku_c::State sSurfaceState; /* surface */
-extern daBakubaku_c::State sDiveState; /* dive */
+extern ModelFile gBakubakuModelFile;
+extern AnimFile gBakubakuSwimAnimationFile;
+extern AnimFile gBakubakuAttackAnimationFile;
+extern daBakubaku_c::State sWanderState;
+extern daBakubaku_c::State sBakubakuPauseState;
+extern daBakubaku_c::State sChaseState;
+extern daBakubaku_c::State sSurfaceState;
+extern daBakubaku_c::State sDiveState;
 extern s32 gWaterHeight;
 
-extern VecFx32 sBakubakuBodyOffset; /* body cylinder */
-extern VecFx32 sBakubakuHeadOffset; /* head cylinder */
+extern VecFx32 sBakubakuBodyOffset;
+extern VecFx32 sBakubakuHeadOffset;
 
 extern "C" int AngleDiff(int a, int b);
 
-/* Sound::Play with bank 3. */
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
-/* Both predicates are int-returning, as the ROM materializes the 0/1
-   before testing it. dActor_c::mFlags bit 0x40000 is set while the actor
-   is held in Yoshi's mouth. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kPlayerActorId;
 }
@@ -112,7 +78,7 @@ daBakubaku_c *daBakubaku_c_classInit() {
 
 SpawnInfo<daBakubaku_c> g_profile_BAKUBAKU = {
     daBakubaku_c_classInit,
-    0x00e4, /* BAKUBAKU registry id 228 */
+    0x00e4,
     0x0052,
     3,
     0,
@@ -123,7 +89,7 @@ SpawnInfo<daBakubaku_c> g_profile_BAKUBAKU = {
 
 int daBakubaku_c::OnAimedAtWithEgg()
 {
-    return 0xa0000; /* fx32 160.0, egg aim height */
+    return 0xa0000;
 }
 
 s32 daBakubaku_c::InitResources()
@@ -221,7 +187,6 @@ s32 daBakubaku_c::CleanupResources()
     return 1;
 }
 
-/* dExtSimpleModel_c matrix, shadow matrix, drop shadow. */
 void daBakubaku_c::UpdateModelMatrix() {
     Vector3 v;
     Vec3_Asr(&v, &mPos, BAKU_POS_SHIFT);
@@ -233,8 +198,6 @@ void daBakubaku_c::UpdateModelMatrix() {
     DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(250), FX32_CONST(600), BAKU_SHADOW_ALPHA);
 }
 
-/* Install mState and run its enter hook. The StateFn * read-back of
-   mState is the shape that keeps the store-then-load the ROM emits. */
 int daBakubaku_c::SetState(void *pv) {
     State *p = (State *)pv;
     mState = p;
@@ -243,17 +206,15 @@ int daBakubaku_c::SetState(void *pv) {
     return (this->*(*q))();
 }
 
-/* Wander enter: random yaw and a state timer. */
 int daBakubaku_c::EnterWander() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
-    mAngTarget = ((r >> 8) & 0xf) << BAKU_ANG_STEP_SHIFT; /* random 0..15 */
+    mAngTarget = ((r >> 8) & 0xf) << BAKU_ANG_STEP_SHIFT;
     r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = ((r >> 8) & 0x3f) + BAKU_WANDER_TIME_MIN; /* random 0..63 */
+    mStateTimer = ((r >> 8) & 0x3f) + BAKU_WANDER_TIME_MIN;
     mAnmModel.speed = FX32_ONE;
     return 1;
 }
 
-/* Wander: steer toward the spawn point, or start a chase. */
 int daBakubaku_c::ExecuteWander() {
     Vector3 in;
     Vector3 out;
@@ -286,7 +247,7 @@ int daBakubaku_c::ExecuteWander() {
     }
     if (mStateTimer == 0) {
         unsigned int r = RandomIntInternal(&gActorRng.value);
-        if (((r >> 8) & 3) == 0 /* one chance in four */) {
+        if (((r >> 8) & 3) == 0 ) {
             SetState(&sBakubakuPauseState);
         } else {
             SetState(&sWanderState);
@@ -295,10 +256,9 @@ int daBakubaku_c::ExecuteWander() {
     return 1;
 }
 
-/* Pause enter: short timer, kill the velocity. */
 int daBakubaku_c::EnterPause() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = ((r >> 8) & 0x1f) + BAKU_PAUSE_TIME_MIN; /* random 0..31 */
+    mStateTimer = ((r >> 8) & 0x1f) + BAKU_PAUSE_TIME_MIN;
     mAnmModel.speed = FX32_ONE;
     mSpeed.x = 0;
     mSpeed.y = 0;
@@ -306,7 +266,6 @@ int daBakubaku_c::EnterPause() {
     return 1;
 }
 
-/* Pause: give up into a chase, else wander again. */
 int daBakubaku_c::ExecutePause() {
     if (FindChaseTarget() == 1) {
         SetState(&sChaseState);
@@ -317,7 +276,6 @@ int daBakubaku_c::ExecutePause() {
     return 1;
 }
 
-/* Chase enter. */
 int daBakubaku_c::EnterChase() {
     mStateTimer = BAKU_CHASE_TIME;
     mAnmModel.speed = FX32_CONST(2);
@@ -325,9 +283,7 @@ int daBakubaku_c::EnterChase() {
     return 1;
 }
 
-/* Chase: close on the stored player position, then surface or dive. */
 int daBakubaku_c::ExecuteChase() {
-    /* Out of time, chase aborted, or no target: back to wandering. */
     if (mStateTimer == 0 || ShouldReturnHome() == 1 || FindChaseTarget() == 0) {
         mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mChaseCooldown = BAKU_CHASE_COOLDOWN;
@@ -337,7 +293,7 @@ int daBakubaku_c::ExecuteChase() {
 
     mAngTarget = Vec3_HorzAngle(&mPos, &mTargetPos);
     unsigned int r = RandomIntInternal(&gActorRng.value);
-    int s5 = (int)(((r >> 8) & 3) << 0x1c) >> 0x10; /* random 0..3, times 0x1000 */
+    int s5 = (int)(((r >> 8) & 3) << 0x1c) >> 0x10;
     ApproachLinear(mPrevAngle.y, mAngTarget, BAKU_CHASE_TURN_STEP);
     if (Vec3_HorzDist(&mPos, &mTargetPos) < FX32_CONST(600)) {
         int d = AngleDiff(mAngle.y, mAngTarget);
@@ -360,7 +316,6 @@ int daBakubaku_c::ExecuteChase() {
     return 1;
 }
 
-/* Dive enter: pitch down, and let the cylinders count as char-movement. */
 int daBakubaku_c::EnterDive() {
     mAngTarget = DEG(-90);
     mBodyClsn.flags |= kCcCharMove;
@@ -371,7 +326,6 @@ int daBakubaku_c::EnterDive() {
     return 1;
 }
 
-/* Dive: splash when the mouth crosses the surface, then wander. */
 int daBakubaku_c::ExecuteDive() {
     s16 speed;
     speed = DEG(67.5);
@@ -445,7 +399,7 @@ int daBakubaku_c::ExecuteDive() {
             if (a < BAKU_TURN_STEP) {
                 mChaseCooldown = BAKU_CHASE_COOLDOWN;
                 mAngTarget = mAngle.y;
-                mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER; /* profile clip bits 1|2 */
+                mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
                 mBodyClsn.flags &= ~kCcCharMove;
                 mHeadClsn.flags &= ~kCcCharMove;
                 mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
@@ -454,7 +408,6 @@ int daBakubaku_c::ExecuteDive() {
             }
         }
     } else {
-        /* currFrame is 20.12. lsl #4 / lsr #16 is the integer frame. */
         unsigned int t = (unsigned int)(mAnmModel.currFrame << 4) >> 0x10;
         if (t > BAKU_MOUTH_OPEN_FROM && t < BAKU_MOUTH_OPEN_TO)
             mMouthOpen = 1;
@@ -464,7 +417,6 @@ int daBakubaku_c::ExecuteDive() {
     return 1;
 }
 
-/* Surface enter. */
 int daBakubaku_c::EnterSurface() {
     mLungePhase = 0;
     mMouthOpen = 0;
@@ -472,7 +424,6 @@ int daBakubaku_c::EnterSurface() {
     return 1;
 }
 
-/* Surface toward the player, then wander. */
 int daBakubaku_c::ExecuteSurface() {
     daPly_c *r5 = ClosestPlayer();
     if (r5 == 0)
@@ -499,8 +450,6 @@ int daBakubaku_c::ExecuteSurface() {
         mSpeed.y = out.y;
     }
 
-    /* Once the lunge has started or the bite animation is over, level out
-       and go back to wandering; until then, pitch toward the player. */
     if (mLungePhase != 0 || mAnmModel.Finished() != 0) {
         ApproachLinear(mPrevAngle.x, 0, BAKU_CHASE_TURN_STEP);
         mLungePhase = 1;
@@ -534,7 +483,6 @@ int daBakubaku_c::ExecuteSurface() {
     return 1;
 }
 
-/* Body cylinder: mega-kill or a bite. Head cylinder: mega-kill or Hurt. */
 void daBakubaku_c::HandleCylinderHit() {
     Vector3 v1;
     v1.x = sBakubakuBodyOffset.x;
@@ -593,11 +541,9 @@ void daBakubaku_c::HandleCylinderHit() {
     hv.x = mPos.x;
     hv.y = mPos.y;
     hv.z = mPos.z;
-    f2->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+    f2->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
 }
 
-/* Abort the chase: no player, a wall or floor, or too far from home.
-   Above the water aborts too, except during the dive. */
 int daBakubaku_c::ShouldReturnHome() {
     if (ClosestPlayer() == 0) return 1;
     if (mWithMeshClsn.IsOnWall() != 0
@@ -612,7 +558,6 @@ int daBakubaku_c::ShouldReturnHome() {
     return 0;
 }
 
-/* Mario is a chase target. Stores his position. */
 int daBakubaku_c::FindChaseTarget() {
     daPly_c *pl = ClosestPlayer();
     const Vector3 *s;
@@ -650,5 +595,5 @@ daBakubaku_c::State sChaseState = {&daBakubaku_c::EnterChase, &daBakubaku_c::Exe
 daBakubaku_c::State sDiveState = {&daBakubaku_c::EnterDive, &daBakubaku_c::ExecuteDive};
 daBakubaku_c::State sSurfaceState = {&daBakubaku_c::EnterSurface,
                                            &daBakubaku_c::ExecuteSurface};
-VecFx32 sBakubakuBodyOffset = {0, -0x28000, 0x58000};  /* body cylinder */
-VecFx32 sBakubakuHeadOffset = {0, -0x30000, -0x20000}; /* head cylinder */
+VecFx32 sBakubakuBodyOffset = {0, -0x28000, 0x58000};
+VecFx32 sBakubakuHeadOffset = {0, -0x30000, -0x20000};

@@ -1,33 +1,3 @@
-//cpp
-/* CapIconMgr -- the cap-icon request manager, ov001.
- *
- * This free-function module runs the per-character cap-icon lists.
- * The shared request flags, dispatch state, counts and heads are defined
- * here for this reconstruction; their original TU placement is unknown.
- *
- * The per-frame tick (CapIconMgr_Update) counts down the flash timer,
- * then dispatches: CapIconMgr_DispatchVs in versus mode, the reset pass
- * CapIconMgr_DispatchNoCap when the local player has no cap, or the main
- * dispatcher CapIconMgr_Dispatch. CapIconMgr_ShouldDispatch gates one
- * character's list, CapIconMgr_ShouldCommit and CapIconMgr_ShouldCommitVs
- * decide whether the picked node is committed, CapIconMgr_IsDispatched
- * tests a list's dispatch bits (0 and 1), CapIconMgr_Commit the commit
- * (sound + 60-frame flash), CapIconMgr_SetMapIconShown sets a node's
- * map-icon byte and CapIconMgr_ClearDispatched clears a list's dispatch
- * bits so the list is dispatched again.
- *
- * The CapIconMgr_* names are coined from the bodies and their callers; the
- * cartridge records no names for this module, and nothing in the SDK or
- * NSMBW lineage matches it. They keep C linkage.
- *
- * deslop leftovers:
- * - gPlayers and gMapCapIconOwners are arm9 globals this TU does not own;
- *   the player array's type remains outside this reconstruction.
- * - CapIconMgr_Dispatch and CapIconMgr_DispatchVs read mFlags bits 0, 1
- *   and 3 through the CapIconFlags view below; a mask test on the u8
- *   changes the code (8 bytes shorter in CapIconMgr_DispatchVs).
- */
-
 #include "types.h"
 #include "CapIconMgr.h"
 #include "dActor_c.h"
@@ -36,20 +6,16 @@
 #include "Sublevel.h"
 #include "sound_data.h"
 
-/* Per cap slot: dMap_c::Render draws the slot's cap icon while it is set. */
 extern unsigned char gMapCapIconShown[];
 extern unsigned char gMatchPlayerCount;
 extern signed char gStarSelectPickedCharacter;
 extern int gMapCapIconOwners[];
-/* The daPly_c*[] array. The shards disagreed scalar-vs-array; the array
- * spelling gives the same ldr for both uses ([0] = first element). */
+
 extern daPly_c *gPlayers[];
 extern unsigned char gShowTouchScreenArrows;
 extern unsigned char gGameMode;
 extern signed char gCurrentSublevel;
 
-/* local extern: ClaimMapCapIconSlot's first parameter is an address the callers
- * pass as object pointers; the definition spells it int. */
 int ClaimMapCapIconSlot(int a, u8 b);
 int IsActorOnCurrentMinimap(int x);
 extern "C" int SublevelToLevel(int i);
@@ -67,13 +33,10 @@ void CapIconMgr_Dispatch(void);
 void CapIconMgr_DispatchNoCap(void);
 void CapIconMgr_Update(void);
 
-/* gGameMode is 1 in versus mode. This int-returning predicate is what
- * makes the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
     return gGameMode == 1;
 }
 
-/* dCapIcon_c::mFlags, read bit by bit (see include/CapIcon.h). */
 typedef struct {
     unsigned char bank : 1;
     unsigned char real : 1;
@@ -81,8 +44,6 @@ typedef struct {
     unsigned char skipped : 1;
     unsigned char : 4;
 } CapIconFlags;
-
-/* Definitions emit in reverse source order. */
 
 void CapIconMgr_Update(void)
 {
@@ -320,7 +281,6 @@ int CapIconMgr_ShouldDispatch(int character, daPly_c *player) {
     return 1;
 }
 
-/* The fifth parameter is passed by the caller and never read. */
 int CapIconMgr_ShouldCommit(int character, dCapIcon_c *best, int requestState, int realSeen,
                             int bankSeen) {
     if (requestState == 0 && character == gStarSelectPickedCharacter) {

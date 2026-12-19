@@ -8,8 +8,6 @@ extern Ov007SpriteItem *SpriteItem_Create(int animCount);
 extern void OamNode_AddChild(Ov007OamNode *parent, Ov007OamNode *child);
 extern void SpriteItem_Reset(Ov007SpriteItem *item);
 
-/* Shows the item's node only while it lies within `margin` pixels of the
- * 256x192 screen, and hides it once it leaves. */
 void SpriteItem_CullOffscreen(Ov007SpriteItem *item) {
     s32 y;
     s32 margin;
@@ -38,9 +36,6 @@ void SpriteItem_CullOffscreen(Ov007SpriteItem *item) {
         node->visible = (visible == 0);
 }
 
-/* Builds a sprite group for `layout` (whose count and animation count it
- * reads), an invisible root at priority 4 with an extra record of
- * `extraAnims` animations and one record per item under it. */
 Ov007SpriteGroup *SpriteGroup_Create(int *layout, int extraAnims) {
     Ov007SpriteGroup *grp = MenuMem_Alloc(0, sizeof(Ov007SpriteGroup));
     grp->layout = layout;

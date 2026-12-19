@@ -1,26 +1,3 @@
-//cpp
-/* Production translation unit for ov043/daObjKm1_Ukishima_c, hand-curated.
- * 7 function(s).
- *
- * BitDW floating island of the KM1_UKISHIMA profile (DIAMOND_LIFT 135): a
- * dBgActor_c that drifts forward along its own yaw and turns a quarter
- * turn every 60 frames. ROM RTTI spells the class daObjKm1_Ukishima_c
- * _ZTI+8 points at
- * _ZTI10dBgActor_c. ov043 is daKpa_c in the Dark World.
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
- * emits one .text section per function in the REVERSE of source order, so the
- * highest-address ROM function is written FIRST here. Do not reorder:
- * tools/rombuild.py refuses the object outright when the emitted order and the
- * ROM's disagree.
- *
- * What stays: gKm1UkishimaCollisionFile / gKm1UkishimaModelFile are this overlay's KCL/BMD
- *   handles. sObjKm1UkishimaClps is the CLPS block in overlay .data this
- *   TU does not own.
- * What stays: inline destructor (out-of-line emits D0 before D1).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_km1_ukishima_AssetId {
     ASSET_KM1_UKISHIMA_BMD = 0x0659,
     ASSET_KM1_UKISHIMA_KCL = 0x065a
@@ -32,36 +9,23 @@ enum d_a_obj_km1_ukishima_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_KM1_UKISHIMA_INIT_RESOURCES_TURN_TIMER_FRAMES 60
 #define OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES 60
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KM1_UKISHIMA_CLSN_SCALE 0x199
 
 struct KCL_File;
 struct CLPS_Block;
 
-extern ClsnFile gKm1UkishimaCollisionFile;  /* the KCL  */
-extern ModelFile gKm1UkishimaModelFile; /* the BMD  */
+extern ClsnFile gKm1UkishimaCollisionFile;
+extern ModelFile gKm1UkishimaModelFile;
 
-/* The island's floor and wall pair. */
 extern CLPS_Block sObjKm1UkishimaClps;
 
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daObjKm1_Ukishima_c through
-   RTTI, allocation size, vtable identity, and the KM1_UKISHIMA registry
-   profile; later EAD lineage supplies classInit. Exact original spelling is
-   not preserved. Historical alias: DiamondLift_Spawn.
-
-   Every instruction the cartridge has here falls out of the one `new`.
-   0x320 is the whole object: dBgActor_c's own size, this class's one byte
-   living in its tail padding at 0x31e. */
 daObjKm1_Ukishima_c *daObjKm1_Ukishima_c_classInit() {
     return new daObjKm1_Ukishima_c();
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm1UkishimaModelFile), 1, -1);
     UpdateModelPosAndRotY();
@@ -70,8 +34,6 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     KCL_File *kcl = dBgW_Kc::LoadFile(gKm1UkishimaCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, OBJ_KM1_UKISHIMA_CLSN_SCALE, mAngle.y, sObjKm1UkishimaClps);
 
-    /* The mesh moves with the actor's velocity rather than its transform --
-       the island slides, it does not carry a rotating platform's matrix. */
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
 
     mPrevAngle.y = mAngle.y;
@@ -80,16 +42,10 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Behavior() {
     if (!DecIfAbove0_Byte(&mTurnTimer)) {
         mTurnTimer = OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES;
-        /* A quarter turn, applied to the heading UpdatePos integrates along.
-           MEASURED: it has to be the compound assign. Spelled out as
-           `mPrevAngle.y = mPrevAngle.y + 0x4000` mwcc reloads the field address
-           for the store, the block gets short enough to if-convert, and the
-           ROM's `bne` around it becomes moveq/strbeq/ldrsheq -- 0x70 bytes
-           against the cartridge's 0x78. */
+
         mPrevAngle.y += DEG(90);
     }
 
@@ -101,13 +57,11 @@ s32 daObjKm1_Ukishima_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -117,15 +71,6 @@ s32 daObjKm1_Ukishima_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjKm1_Ukishima_c() {}` in the
-   header is the whole source of both variants: from an inline body mwcc emits
-   D1 and then D0 -- the cartridge's own order -- and no D2, which is the order
-   and the set the ROM carries. Written out of line here instead, mwcc emits D0
-   ahead of D1 and rombuild refuses the object outright. */
-
-/* Source order is construction order: model file 1625, then the collision
- * file 1626. The compiler registers each destructor beside the object. */
 ModelFile gKm1UkishimaModelFile(ASSET_KM1_UKISHIMA_BMD);
 ClsnFile gKm1UkishimaCollisionFile(ASSET_KM1_UKISHIMA_KCL);
 

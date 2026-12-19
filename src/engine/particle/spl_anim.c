@@ -1,19 +1,13 @@
-/* libspl spl_anim.c: particle animation callbacks. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
-/* The particle definition's scale animation (SPL's SPLScaleAnim): the scale
- * ramps start -> mid over life rates [0, in), holds mid until out, then ramps
- * mid -> end over [out, 255]. */
 struct ScaleAnim {
-    short start;       /* 0x0 */
-    short mid;         /* 0x2 */
-    short end;         /* 0x4 */
-    unsigned char in;  /* 0x6 */
-    unsigned char out; /* 0x7 */
+    short start;
+    short mid;
+    short end;
+    unsigned char in;
+    unsigned char out;
 };
 
-/* The scale animation callback. The name is pret's SPL coinage, not a ROM
- * or SDK symbol. lifeRate is the particle's animation time, 0..255. */
 void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     struct ScaleAnim *anim = def->scaleAnim;
     unsigned char in = anim->in;
@@ -33,11 +27,6 @@ void SPLAnim_Scale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     }
 }
 
-/* The colour animation callback: the start colour, then a ramp to the
- * definition's base colour and on to the end colour, stepped or interpolated
- * by flags.interpolate. The name is pret's SPL coinage, not a ROM or SDK symbol.
- * age is the particle's animation time, 0..255 (SPLEmitter_Update passes its life
- * rate, or its loop time when the ramp loops). */
 void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     PtclData *header = data->data;
     struct SPLColorAnim *ramp = data->colorAnim;
@@ -118,12 +107,6 @@ void SPLAnim_Color(ParticleElement *ptcl, PtclDef *data, int age) {
     ptcl->color = ramp->endColor;
 }
 
-/* The particle's 0x40 halfword (SPL's visibility): the base alpha in bits 0-4,
- * the animated alpha in bits 5-9. This
- * callback rewrites the halfword whole, so it uses the local visibility view
- * above rather than spl_particle_views.h's bitfield spelling. */
-
-/* Three 5-bit alpha stops in one halfword. */
 struct AlphaStops {
     u16 start : 5;
     u16 mid : 5;
@@ -131,20 +114,14 @@ struct AlphaStops {
     u16 pad : 1;
 };
 
-/* The particle definition's alpha animation (SPL's SPLAlphaAnim): the alpha
- * ramps start -> mid over life rates [0, in), holds mid until out, then ramps
- * mid -> end, and each step is scaled down by up to randomRange / 256. */
 struct AlphaAnim {
-    struct AlphaStops alpha; /* 0x0 */
-    u8 randomRange;          /* 0x2 */
-    u8 flags;                /* 0x3 */
-    u8 in;                   /* 0x4 */
-    u8 out;                  /* 0x5 */
+    struct AlphaStops alpha;
+    u8 randomRange;
+    u8 flags;
+    u8 in;
+    u8 out;
 };
 
-/* The alpha animation callback. The name is pret's SPL coinage, not a ROM
- * or SDK symbol. gSPLRandomState is the particle code's random seed (the same
- * LCG as SPLEmitter_EmitParticles). */
 void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
     struct AlphaAnim *anim = def->alphaAnim;
     int in = anim->in;
@@ -175,8 +152,6 @@ void SPLAnim_Alpha(struct ParticleAlphaView *ptcl, PtclDef *def, int lifeRate) {
          ((((u32)((value * (SPL_LIFE_RATE_MAX - ((range * (int)(s >> 0x18)) >> 8))) << 8) >> 0x10) & SPL_RGB555_CHANNEL_MASK) << 5));
 }
 
-/* The texture animation callback: picks the frame whose span holds
- * lifeRate. The name is pret's SPL coinage, not a ROM or SDK symbol. */
 void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     struct SPLTexAnim *anim = def->texAnim;
     int i;
@@ -188,9 +163,6 @@ void SPLAnim_Texture(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     }
 }
 
-/* The child particles' scale callback: the scale runs from 1.0 at birth to
- * child->endScale at lifeRate SPL_LIFE_RATE_MAX. The name is pret's SPL coinage, not a ROM
- * or SDK symbol. */
 void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     int endScale;
     int delta;
@@ -199,14 +171,6 @@ void SPLAnim_ChildScale(ParticleElement *ptcl, PtclDef *def, int lifeRate) {
     ptcl->animScale = endScale + delta;
 }
 
-/* The particle's 0x40 halfword (SPL's visibility): the base alpha in bits 0-4
- * (SPLEmitter_EmitParticles seeds it), the animated alpha in bits 5-9. This
- * callback rewrites the halfword whole, so it uses the local visibility view
- * above rather than spl_particle_views.h's bitfield spelling. */
-
-/* The child particles' alpha callback: the animated alpha fades from 31 at
- * birth to 0 at lifeRate SPL_LIFE_RATE_MAX. The name is pret's SPL coinage, not a ROM or
- * SDK symbol. */
 void SPLAnim_ChildAlpha(struct ParticleAlphaView *ptcl, void *def, int lifeRate) {
     u16 *visibility = &ptcl->visibility;
     u16 alpha = ((SPL_LIFE_RATE_MAX - lifeRate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;

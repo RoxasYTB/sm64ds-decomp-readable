@@ -1,9 +1,6 @@
 #include "Ov007BgLayer.h"
 #include "nitro/mi/memory.h"
 
-/* Rebuilds the layer's screen scrolled to pixel (x, y): fills it with tile,
- * copies the overlapping part of source in at the tile offset and keeps the
- * sub-tile remainder as the fine scroll. */
 void BgLayer_Scroll(Ov007BgLayer *self, int x, int y, u16 tile) {
     int ty;
     char *dst;

@@ -1,18 +1,4 @@
-//cpp
-/*   leftovers:
-   - Heyho::mMotion is a real pointer to member, and every motion is a Heyho member. Each
-     &Heyho::X the motions are installed from and compared against is its own {fn, 0}
-     constant in .data.
-   - Heyho::mAnmModel is a real dExtAnmModel_c. Heyho's own constructor and destructor construct and destroy it.
-   - The model and animation handles are file-scope objects; mwcc emits their sinit and
-     destructor registration. The six +-256 side offsets are function-local static Vector3s,
-     so their guards and registrations are inline in the three starters.
-   - Three codegen pins stay, each measured and commented at its site: the volatile re-read
-     of mPath.goal.x in the two starters, SeparateAll's (long long)(int) widening, and
-     React's three-slot Vector3 array (its stack layout).
-   - sJumpAdapters is char *[3] because d_mg_jump3d_mario.cpp fills it that way; JumpAdapter()
-     reads a slot as the dMg3DHeyhoObjAdapter_c it is. */
-#define HEYHO_MOVE_HOVER           0 /* HeyhoPath::moveKind values: the motion started once the Heyho arrives */
+#define HEYHO_MOVE_HOVER           0
 #define HEYHO_MOVE_PATROL_BOB      1
 #define HEYHO_MOVE_BOB_VERTICAL    2
 #define HEYHO_MOVE_BOUNCE_NEAR     3
@@ -23,35 +9,35 @@
 #define HEYHO_MOVE_CIRCLE_UPPER    8
 #define HEYHO_MOVE_CIRCLE_LOWER    9
 #define HEYHO_MOVE_CHASE           10
-#define HEYHO_LEAN_MAX             DEG(67.5)  /* how far a moving Heyho leans toward its direction */
+#define HEYHO_LEAN_MAX             DEG(67.5)
 #define HEYHO_LEAN_STEP            DEG(2.8125)
-#define HEYHO_PHASE_STEP           DEG(2.8125) /* bob phase advance per frame */
-#define HEYHO_EASE                 FX32_CONST(0.0625) /* share of the remaining distance covered per frame */
-#define HEYHO_SIDE_OFFSET          FX32_CONST(256) /* where a Heyho enters from, left or right of its goal */
-#define HEYHO_ENTER_DELAY          8   /* frames before the fly-in sound */
-#define HEYHO_LEAVE_DELAY_RAND     45  /* frames a leaving Heyho waits, 15 to 60 */
+#define HEYHO_PHASE_STEP           DEG(2.8125)
+#define HEYHO_EASE                 FX32_CONST(0.0625)
+#define HEYHO_SIDE_OFFSET          FX32_CONST(256)
+#define HEYHO_ENTER_DELAY          8
+#define HEYHO_LEAVE_DELAY_RAND     45
 #define HEYHO_LEAVE_DELAY_MIN      15
-#define HEYHO_ARRIVE_SPEED         0x10 /* fly-in is over once the speed is below this in x and y */
+#define HEYHO_ARRIVE_SPEED         0x10
 #define HEYHO_REGROUP_ARRIVE_SPEED 0x18
 #define HEYHO_LEAVE_STOP_SPEED     0x20
-#define HEYHO_NUM_JUMPERS          3   /* jumpers a Heyho can be hit by */
-#define HEYHO_NUM_LAYOUT_HEYHOS    3   /* the first Heyhos follow sHeyhoLayoutFlyInPaths, the rest the random grid */
-#define HEYHO_GRID_SIZE            4   /* the random grid is 4 x 4 */
+#define HEYHO_NUM_JUMPERS          3
+#define HEYHO_NUM_LAYOUT_HEYHOS    3
+#define HEYHO_GRID_SIZE            4
 #define HEYHO_SETTLE_ROWS          9
 #define HEYHO_SETTLE_COLS          5
-#define HEYHO_AVOID_RANGE          FX32_CONST(32) /* a jumper nearer than this makes it flee */
+#define HEYHO_AVOID_RANGE          FX32_CONST(32)
 #define HEYHO_FLEE_DISTANCE        FX32_CONST(64)
-#define HEYHO_AREA_MAX_X           FX32_CONST(104) /* a flee waypoint stays inside this box */
+#define HEYHO_AREA_MAX_X           FX32_CONST(104)
 #define HEYHO_AREA_MIN_Y           (-FX32_CONST(168))
 #define HEYHO_AREA_MAX_Y           FX32_CONST(160)
-#define HEYHO_DIAG_SCALE           0xb50 /* 1 / sqrt(2): a diagonal's share of its speed per axis */
+#define HEYHO_DIAG_SCALE           0xb50
 #define HEYHO_HIT_SPIN_END         DEG(90)
 #define HEYHO_HIT_SPIN_STEP        DEG(5.625)
 #define HEYHO_HIT_SCALE            FX32_CONST(1.25)
-#define HEYHO_HIT_RANGE            FX32_CONST(18) /* hit distance for a size of 1.0 */
+#define HEYHO_HIT_RANGE            FX32_CONST(18)
 #define HEYHO_SUB_SCREEN_H         192
 #define HEYHO_POPUP_DY             32
-#define HEYHO_CMD_HIT              1 /* dMgJump3DMario_c::mCommand: the Heyho was hit */
+#define HEYHO_CMD_HIT              1
 #define HEYHO_CMD_HOLD             2
 
 #include "common.h"
@@ -75,25 +61,20 @@
 #include "mg_limits.h"
 #include "mg_profile_ids.h"
 
-/* File ids of the models, animations and texture sequences loaded below. */
 #define ASSET_MG_P_HEYHO_MINI_BMD 0x0217
 #define ASSET_MG_P_HEYHO_WAIT_BCA 0x0218
 
-/* File 0x217 / 0x218 resource handles. The static initializer registers
- * their destructors. */
 extern ModelFile gMgPHeyhoMiniModelFile;
 extern AnimFile gMgPHeyhoWaitAnimFile;
 
 struct BMD_File;
 struct BCA_File;
 
-/* The running scene. */
 extern fBase_c *gCurrentScene;
 
 typedef void (Heyho::*HeyhoMotion)();
 
 extern "C" {
-
 extern int sHeyhoUnsettledCount;
 extern int sJumpComboCount;
 extern int sHeyhoScorePopups;
@@ -103,7 +84,6 @@ extern int sHeyhoCount;
 extern int sHeyhoTakenRows[];
 extern char *sJumpAdapters[];
 extern void *sHeyhoSpawnOwner;
-/* Path tables, smallest first so equal-size ties stay in address order. */
 extern const HeyhoPath sHeyhoFlyInPaths[4][4] = {
     {
         {
@@ -914,31 +894,23 @@ extern MgCamera *sMgSubCamera;
 }
 extern void Jump2Popup_Spawn(int a, int b, int c);
 
-/* The Jump scene's three players, seen through the adapter base the Heyhos
-   test against. */
 static inline dMg3DHeyhoObjAdapter_c *JumpAdapter(int i) {
     return (dMg3DHeyhoObjAdapter_c *)sJumpAdapters[i];
 }
 
-/* Pins the player's anchor to the Heyho it touched. */
 static inline void SetAnchor(dMg3DHeyhoObjAdapter_c *adapter, const Vector3 &pos) {
     adapter->mAnchor.x = pos.x;
     adapter->mAnchor.y = pos.y;
     adapter->mAnchor.z = pos.z;
 }
 
-/* ---- Heyho::Heyho ---- */
 Heyho::Heyho() {}
 
-/* ---- Heyho::~Heyho ---- */
-/* Each Heyho releases both shared resource handles; mAnmModel's destructor
-   runs after the body. */
 Heyho::~Heyho() {
     gMgPHeyhoMiniModelFile.Release();
     gMgPHeyhoWaitAnimFile.Release();
 }
 
-/* ---- Heyho::LoadResources ---- */
 int Heyho::LoadResources() {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gMgPHeyhoMiniModelFile);
     BCA_File *a = dExtFrameCtrl_c::LoadFile(gMgPHeyhoWaitAnimFile);
@@ -947,7 +919,7 @@ int Heyho::LoadResources() {
     }
     mAnmModel.SetAnim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.ClearMaterialFlags(1);
-    mAnmModel.SetMaterialFlags(2); // flag mask 2 (bit 1), see ClearMaterialFlags(1) above
+    mAnmModel.SetMaterialFlags(2);
     int b = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (b != 0) {
         mAnmModel.SetDiffuseColor(GX_RGB(31, 31, 31));
@@ -958,17 +930,11 @@ int Heyho::LoadResources() {
     return 1;
 }
 
-/* The x of a path's goal. Read through this accessor, the fly-in and
-   regroup tests load goal.x again from the copied record the way the
-   cartridge does, instead of reusing the register the copy left it in. */
 static inline int GoalX(const HeyhoPath *path) {
     return path->goal.x;
 }
 
-/* ---- Heyho::StartMotionFlyIn ---- */
 void Heyho::StartMotionFlyIn(const HeyhoPath *path) {
-    /* First call builds the ±256 offsets. mwcc emits each guard, the three
-       stores and the ~Vector3() registration here. */
     static Vector3 sHeyho_StartMotionFlyIn_Left256(-HEYHO_SIDE_OFFSET, 0, 0);
     static Vector3 sHeyho_StartMotionFlyIn_Right256(HEYHO_SIDE_OFFSET, 0, 0);
 
@@ -996,7 +962,6 @@ void Heyho::StartMotionFlyIn(const HeyhoPath *path) {
     mMotion = &Heyho::MotionFlyIn;
 }
 
-/* ---- Heyho::MotionFlyIn ---- */
 void Heyho::MotionFlyIn() {
     mPhase += HEYHO_PHASE_STEP;
 
@@ -1056,9 +1021,7 @@ void Heyho::MotionFlyIn() {
     D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
 }
 
-/* ---- Heyho::StartMotionRegroup ---- */
 void Heyho::StartMotionRegroup(const HeyhoPath *path) {
-    /* Same ±256 offsets as FlyIn, registered on the first regroup. */
     static Vector3 sHeyho_StartMotionRegroup_Left256(-HEYHO_SIDE_OFFSET, 0, 0);
     static Vector3 sHeyho_StartMotionRegroup_Right256(HEYHO_SIDE_OFFSET, 0, 0);
 
@@ -1086,7 +1049,6 @@ void Heyho::StartMotionRegroup(const HeyhoPath *path) {
     mMotion = &Heyho::MotionRegroup;
 }
 
-/* ---- Heyho::MotionRegroup ---- */
 void Heyho::MotionRegroup() {
     int vx, vy;
 
@@ -1166,10 +1128,7 @@ void Heyho::MotionRegroup() {
     }
 }
 
-/* ---- Heyho::React ---- */
 void Heyho::React() {
-    /* Slot 0 is never named; the three-slot array is what gives the ROM's
-       stack layout (two separate locals cost 14 words). */
     Vector3 locals[3];
 
     if (mMotion == &Heyho::StateIdle)
@@ -1177,7 +1136,6 @@ void Heyho::React() {
     if (mMotion == &Heyho::MotionHitSpin)
         return;
 
-    /* Same ±256 offsets, registered after the idle and hit-spin early outs. */
     static Vector3 sHeyho_React_Left256(-HEYHO_SIDE_OFFSET, 0, 0);
     static Vector3 sHeyho_React_Right256(HEYHO_SIDE_OFFSET, 0, 0);
 
@@ -1199,7 +1157,6 @@ void Heyho::React() {
     mMotion = &Heyho::MotionLeave;
 }
 
-/* ---- Heyho::MotionLeave ---- */
 void Heyho::MotionLeave() {
     Vector3 diff, scaled;
     int x, y;
@@ -1227,13 +1184,11 @@ void Heyho::MotionLeave() {
     SetIdle();
 }
 
-/* ---- Heyho::StartMotionHover ---- */
 void Heyho::StartMotionHover() {
     mLean = 0;
     mMotion = &Heyho::MotionHover;
 }
 
-/* ---- Heyho::MotionHover ---- */
 void Heyho::MotionHover() {
     mPhase += HEYHO_PHASE_STEP;
     mVel.x = 0;
@@ -1242,7 +1197,6 @@ void Heyho::MotionHover() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionPatrolBob ---- */
 void Heyho::StartMotionPatrolBob() {
     mVel.x = FX32_CONST(0.5);
     mVel.y = 0;
@@ -1250,7 +1204,6 @@ void Heyho::StartMotionPatrolBob() {
     mMotion = &Heyho::MotionPatrolBob;
 }
 
-/* ---- Heyho::MotionPatrolBob ---- */
 void Heyho::MotionPatrolBob() {
     int v, w;
     mPhase += HEYHO_PHASE_STEP;
@@ -1269,7 +1222,6 @@ void Heyho::MotionPatrolBob() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionBobVertical ---- */
 void Heyho::StartMotionBobVertical() {
     mVel.x = 0;
     mVel.y = FX32_CONST(0.5);
@@ -1278,7 +1230,6 @@ void Heyho::StartMotionBobVertical() {
     mLean = 0;
 }
 
-/* ---- Heyho::MotionBobVertical ---- */
 void Heyho::MotionBobVertical() {
     int goalY = mPath.goal.y;
     int posY = mPos.y;
@@ -1293,7 +1244,6 @@ void Heyho::MotionBobVertical() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionBounceNear ---- */
 void Heyho::StartMotionBounceNear() {
     mLean = 0;
     mVel.x = mPath.startVel.x;
@@ -1302,7 +1252,6 @@ void Heyho::StartMotionBounceNear() {
     mMotion = &Heyho::MotionBounceNear;
 }
 
-/* ---- Heyho::MotionBounceNear ---- */
 void Heyho::MotionBounceNear() {
     int goalY = mPath.goal.y;
     int posY = mPos.y;
@@ -1332,7 +1281,6 @@ void Heyho::MotionBounceNear() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionVShape ---- */
 void Heyho::StartMotionVShape() {
     Vector3 v0, v1, v2, d0, d1, d2, diff;
     int len0, len1, len2;
@@ -1402,7 +1350,6 @@ void Heyho::StartMotionVShape() {
     mMotion = &Heyho::MotionVShape;
 }
 
-/* ---- Heyho::MotionVShape ---- */
 void Heyho::MotionVShape() {
     Vector3 toTop, upDir, toBottom, downDir;
     int r5, r0v;
@@ -1449,7 +1396,6 @@ void Heyho::MotionVShape() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionBounceInRange ---- */
 void Heyho::StartMotionBounceInRange() {
     mVel.x = mPath.startVel.x;
     mVel.y = mPath.startVel.y;
@@ -1457,7 +1403,6 @@ void Heyho::StartMotionBounceInRange() {
     mMotion = &Heyho::MotionBounceInRange;
 }
 
-/* ---- Heyho::MotionBounceInRange ---- */
 void Heyho::MotionBounceInRange() {
     int vx = mVel.x;
     if (vx < 0 && mPos.x < mPath.goal.x + mPath.range.left) {
@@ -1479,7 +1424,6 @@ void Heyho::MotionBounceInRange() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionDiagonal ---- */
 void Heyho::StartMotionDiagonal() {
     Vector3 a, b, da, db, t;
     int la;
@@ -1525,7 +1469,6 @@ void Heyho::StartMotionDiagonal() {
     mMotion = &Heyho::MotionDiagonal;
 }
 
-/* ---- Heyho::MotionDiagonal ---- */
 void Heyho::MotionDiagonal() {
     Vector3 toTop, upDir, toBottom, downDir;
     int r5, r0v;
@@ -1566,7 +1509,6 @@ void Heyho::MotionDiagonal() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionDiagonalMirror ---- */
 void Heyho::StartMotionDiagonalMirror() {
     Vector3 a, b, da, db, t;
     int la;
@@ -1612,7 +1554,6 @@ void Heyho::StartMotionDiagonalMirror() {
     mMotion = &Heyho::MotionDiagonalMirror;
 }
 
-/* ---- Heyho::MotionDiagonalMirror ---- */
 void Heyho::MotionDiagonalMirror() {
     Vector3 toTop, upDir, toBottom, downDir;
     int r5, r0v;
@@ -1653,7 +1594,6 @@ void Heyho::MotionDiagonalMirror() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionCircleUpper ---- */
 void Heyho::StartMotionCircleUpper() {
     mLean = 0;
     mVel.x = mPath.startVel.x;
@@ -1662,7 +1602,6 @@ void Heyho::StartMotionCircleUpper() {
     mMotion = &Heyho::MotionCircleUpper;
 }
 
-/* ---- Heyho::MotionCircleUpper ---- */
 void Heyho::MotionCircleUpper() {
     int vx = mVel.x;
     if (vx < 0 && mPos.x < -FX32_CONST(104)) {
@@ -1688,7 +1627,6 @@ void Heyho::MotionCircleUpper() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionCircleLower ---- */
 void Heyho::StartMotionCircleLower() {
     mLean = 0;
     mVel.x = mPath.startVel.x;
@@ -1697,7 +1635,6 @@ void Heyho::StartMotionCircleLower() {
     mMotion = &Heyho::MotionCircleLower;
 }
 
-/* ---- Heyho::MotionCircleLower ---- */
 void Heyho::MotionCircleLower() {
     int vx = mVel.x;
     if (vx < 0 && mPos.x < -FX32_CONST(104)) {
@@ -1723,7 +1660,6 @@ void Heyho::MotionCircleLower() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionChase ---- */
 void Heyho::StartMotionChase() {
     mLean = 0;
     mDelay = RAND_FX_SCALE(HEYHO_LEAVE_DELAY_RAND) + HEYHO_LEAVE_DELAY_MIN;
@@ -1736,7 +1672,6 @@ void Heyho::StartMotionChase() {
     mMotion = &Heyho::MotionChase;
 }
 
-/* ---- Heyho::MotionChase ---- */
 void Heyho::MotionChase() {
     dMg3DHeyhoObjAdapter_c *best;
     Vector3 bp;
@@ -1859,14 +1794,12 @@ void Heyho::MotionChase() {
     CheckHitB();
 }
 
-/* ---- Heyho::StartMotionHitSpin ---- */
 void Heyho::StartMotionHitSpin() {
     mPhase = 0;
     D3D_PlaySeAtX(NCS_SE_MGS_MUGYU, mPos.x);
     mMotion = &Heyho::MotionHitSpin;
 }
 
-/* ---- Heyho::MotionHitSpin ---- */
 void Heyho::MotionHitSpin() {
     if (mPhase < HEYHO_HIT_SPIN_END) {
         int ang, r0;
@@ -1882,7 +1815,6 @@ void Heyho::MotionHitSpin() {
     Settle();
 }
 
-/* ---- Heyho::Settle ---- */
 void Heyho::Settle() {
     Particle::System *a;
     Particle::System *b;
@@ -1894,7 +1826,6 @@ void Heyho::Settle() {
     b = (Particle::System *)Particle::System::NewSimple(kPtclPoofDustB, mPos.x << 3, mPos.y << 3,
                                                         mPos.z << 3);
     t = (mSize << 0x1c) >> 0x10;
-    /* Both stores go through a; the cartridge never sets b's scale. */
     if (a)
         a->callbackScale = t;
     if (b)
@@ -1917,22 +1848,18 @@ void Heyho::Settle() {
     SetIdle();
 }
 
-/* ---- Heyho::SetIdle ---- */
 void Heyho::SetIdle() {
     mMotion = &Heyho::StateIdle;
 }
 
-/* ---- Heyho::StateIdle ---- */
 void Heyho::StateIdle() {}
 
-/* ---- Heyho::Update ---- */
 void Heyho::Update() {
     (this->*mMotion)();
     mAnmModel.Advance();
     UpdateMatrix();
 }
 
-/* ---- Heyho::Draw ---- */
 void Heyho::Draw() {
     Vector3 v;
     if (mMotion == &Heyho::StateIdle)
@@ -1941,14 +1868,12 @@ void Heyho::Draw() {
     mAnmModel.Render(&v);
 }
 
-/* ---- Heyho::UpdateMatrix ---- */
 void Heyho::UpdateMatrix() {
     MtxStack::transS(mPos.x, mPos.y, mPos.z);
     MtxStack::YrotM(mLean);
     mAnmModel.mat4x3 = MtxStack::get();
 }
 
-/* ---- Heyho::CheckHitB ---- */
 void Heyho::CheckHitB() {
     int i;
     int lim = FX_MUL(mSize, HEYHO_HIT_RANGE);
@@ -2005,7 +1930,6 @@ void Heyho::CheckHitB() {
     }
 }
 
-/* ---- Heyho::CheckHitA ---- */
 void Heyho::CheckHitA() {
     int i;
     int thresh = FX_MUL(mSize, HEYHO_HIT_RANGE);
@@ -2061,13 +1985,10 @@ void Heyho::CheckHitA() {
     }
 }
 
-/* ---- Heyho::IsChasing ---- */
-/* 1 unless the Heyho is leaving, or chasing while still leaning into a turn. */
 int Heyho::IsChasing() {
     return mMotion != &Heyho::MotionLeave && (mMotion != &Heyho::MotionChase || mLean == 0);
 }
 
-/* ---- Heyho_InitPool ---- */
 int Heyho_InitPool(Heyho *heyhos, int count) {
     int i;
     sHeyhoScorePopups = 0;
@@ -2081,7 +2002,6 @@ int Heyho_InitPool(Heyho *heyhos, int count) {
     return 1;
 }
 
-/* ---- Heyho_SpawnAll ---- */
 void Heyho_SpawnAll(void *arg0, int layout) {
     int i;
     sHeyhoLayout = layout;
@@ -2111,7 +2031,6 @@ void Heyho_SpawnAll(void *arg0, int layout) {
     }
 }
 
-/* ---- Heyho_SeparateAll ---- */
 void Heyho_SeparateAll(void) {
     Vector3 v1;
     Vector3 v2;
@@ -2135,12 +2054,6 @@ void Heyho_SeparateAll(void) {
             ai = &oi->mVel;
             for (j = t + 1; j < sHeyhoCount; j++) {
                 if (sHeyhos[j].IsChasing() != 0) {
-                    /* The long long widening is load-bearing (re-measured 2026-11-11):
-                       dropping it costs Heyho_SeparateAll 15 words. Kept (#821 r97):
-                       with it dropped, `Heyho *oj = &sHeyhos[j];` declared here is
-                       7 words off (r7/r8 swap the j stride and oj); oi, pi, ai, v1
-                       and v2 declared at first use as well are 15 to 18, and oj
-                       declared at the top of the j loop is 71 to 92 (size -4/-20). */
                     oj = (Heyho *)((long long)(int)&sHeyhos[j]);
                     pj = &oj->mPos;
                     Vec3_Sub(&v1, pi, pj);
@@ -2161,14 +2074,12 @@ void Heyho_SeparateAll(void) {
     }
 }
 
-/* ---- Heyho_DrawAll ---- */
 void Heyho_DrawAll(void) {
     int i;
     for (i = 0; i < sHeyhoCount; i++)
         sHeyhos[i].Draw();
 }
 
-/* ---- Heyho_SettleAll ---- */
 void Heyho_SettleAll(void) {
     int i;
     for (i = 0; i < sHeyhoCount; i++) {
@@ -2180,14 +2091,12 @@ void Heyho_SettleAll(void) {
     }
 }
 
-/* ---- Heyho_ReactAll ---- */
 void Heyho_ReactAll(void) {
     int i;
     for (i = 0; i < sHeyhoCount; i++)
         sHeyhos[i].React();
 }
 
-/* ---- Heyho_AllIdle ---- */
 int Heyho_AllIdle(void) {
     int i;
     for (i = 0; i < sHeyhoCount; i++) {
@@ -2199,10 +2108,6 @@ int Heyho_AllIdle(void) {
 
 dMg3DHeyhoObjAdapter_c::dMg3DHeyhoObjAdapter_c() : mCommand(0) {}
 
-/* Definitions stay after the last .text function so they do not insert
- * a function into the reverse-emitted .text run. Construction order is
- * the model handle, then the animation handle. The plain counters have
- * no initializer: one would grow the sinit. */
 extern "C" {
 void *sHeyhoSpawnOwner;
 int sHeyhoUnsettledCount;

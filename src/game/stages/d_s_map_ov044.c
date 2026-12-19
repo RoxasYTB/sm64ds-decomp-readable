@@ -1,23 +1,14 @@
-/* Stage data of level 36, "Koopa1 Boss" in the debug stage select (files
- * data/stage/koopa1_boss/: the Bowser in the Dark World fight). The level record
- * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
- * its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KOOPA1_BOSS_ALL_BMD = 0x076b,
     ASSET_KOOPA1_BOSS_KCL = 0x0769,
     ASSET_KOOPA1_BOSS_ICG_BIN = 0x076c,
     ASSET_KOOPA1_BOSS_ICL_BIN = 0x076d,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sKoopa1BossMinimapTiles[1];
 extern ObjSubTable sKoopa1BossArea0ObjSubTables[1];
@@ -75,7 +66,6 @@ CLPS_Block sKoopa1BossClps = {
 };
 
 StandardEntry sKoopa1BossEntrances[4] = {
-    /* 0: from Koopa1 Map, sKoopa1MapExits[0] */
     {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, (s16)0xfe70, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x012c, 0x0190, 0x0000, (s16)0x8000, 0x0000, 0x0078},

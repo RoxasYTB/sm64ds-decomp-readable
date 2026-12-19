@@ -1,26 +1,3 @@
-//cpp
-/**
- * daKpa_c in the Sky's drifting stairs (`dorifu`). Twin of the BitDW
- * leaf (`daObjKm1_Dorifu_c`).
- *
- * No fields of its own. InitResources / CleanupResources hand this
- * overlay's five-plank file table to daObjDorifu_c's shared
- * overloads. InitResources loads each slot 0 with dExtSimpleModel_c::LoadFile,
- * slot 1 with dBgW_Kc::LoadFile, slot 2 as CLPS into SetFile.
- * ov047 sinit constructs those SharedFilePtrs as file IDs
- * 1647 / 1648, 1649 / 1650, 1651 / 1652, 1653 / 1654, 1655 / 1656.
- *
- * daObjKm3_Dorifu_c_classInit is reconstructed (RTTI
- * daObjKm3_Dorifu_c, KM3_DORIFU registry). Retail does not
- * store that spelling.
- *
- * Retail overlay data order is typeinfo, type-name, profile, five-entry
- * file table, vtable. This TU defines the file table (sKm3DorifuResources)
- * and its ten gKm3Dan* handles; g_profile_KM3_DORIFU and the three CLPS
- * blocks are overlay data defined outside it.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_km3_dorifu_AssetId {
     ASSET_KM3_DAN0_BMD = 0x066f,
     ASSET_KM3_DAN0_KCL = 0x0670,
@@ -40,8 +17,7 @@ enum d_a_obj_km3_dorifu_AssetId {
 extern CLPS_Block sObjKm3DorifuClps1;
 extern CLPS_Block sObjKm3DorifuClps2;
 extern CLPS_Block sObjKm3DorifuClps0;
-/* Forty bytes: three resource rows and the next row's model pointer.
-   The following twenty bytes are the next symbol. */
+
 extern SharedFilePtr *sKm3DorifuResources[10];
 
 daObjKm3_Dorifu_c *daObjKm3_Dorifu_c_classInit() {
@@ -56,7 +32,6 @@ s32 daObjKm3_Dorifu_c::CleanupResources() {
     return daObjDorifu_c::CleanupResources((daObjDorifuResources *)sKm3DorifuResources);
 }
 
-/* Retail construction order. mwcc emits __sinit_d_a_obj_km3_dorifu.cpp. */
 ModelFile gKm3Dan0ModelFile(ASSET_KM3_DAN0_BMD);
 ModelFile gKm3Dan1ModelFile(ASSET_KM3_DAN1_BMD);
 ModelFile gKm3Dan2ModelFile(ASSET_KM3_DAN2_BMD);

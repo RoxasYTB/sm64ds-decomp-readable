@@ -1,25 +1,3 @@
-//cpp
-/* Secret Coin (SECRET_COIN 329) -- ov002/daSCoin_c, named by its RTTI. Collecting all five coins of a group spawns POWER_STAR
- * at the STARBASE marker with the same mStarID.
- *
- * Function order is the reverse of the ROM's: mwccarm 2004/b56 emits one
- * .text section per function in reverse source order.
- *
- * D1 daSCoin_c size 0x30,
- * D0 daSCoin_c size 0x44; no destructor body in this TU.
- *
- * NOTES:
- * - SpawnStar copies the marker's position through an int * at its mPos.x:
- *   member reads (marker->mPos.x, ...) and a Vector3 copy
- *   (init, ctor or assignment) are 4 bytes short. The ROM materializes
- *   &marker->mPos first; a `const Vector3 &` local to it matches, but that
- *   only moves the pin.
- * - LinkToBlock's ID tests go through the int-returning HasActorID: a
- *   direct `actorID == id` in the for/else-if loop size-DIFFs.
- * - gNumberModelFile (an ov002 ModelFile handle) and Sound_PlayBank2_2D
- *   (the no-position jingle player, id 0x25 here) have no recovered names.
- */
-
 #include "daSCoin_c.h"
 #include "SpawnInfo.h"
 #include "SharedFilePtr.h"
@@ -32,20 +10,17 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define S_COIN_COLLECT_DEATH_TIMER_FRAMES 30
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define S_COIN_STAR_ID_PARAM_MASK 0xf
 #define S_COIN_GROUP_ID_PARAM_SHIFT 8
 #define S_COIN_GROUP_ID_PARAM_MASK 0xf
-#define S_COIN_GROUP_ANY_ORDER 0xf /* group id of a coin that may be collected out of order, and that leads its set like group 0 */
-#define S_COIN_ROLE_LEADER 1 /* mGroupRole values: the leader keeps the tally... */
-#define S_COIN_ROLE_FOLLOWER 2 /* ...the others point at it through mLeaderUniqueID */
-#define S_COIN_SET_SIZE 5 /* coins to collect to get the star */
-#define S_COIN_STAR_NO_MARKER 0x40 /* star spawn param bit: no map marker (AddStarMarker is called instead) */
+#define S_COIN_GROUP_ANY_ORDER 0xf
+#define S_COIN_ROLE_LEADER 1
+#define S_COIN_ROLE_FOLLOWER 2
+#define S_COIN_SET_SIZE 5
+#define S_COIN_STAR_NO_MARKER 0x40
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_HATENA_BLOCK 20
 #define ACTOR_ITEM_BLOCK 21
 #define ACTOR_STAR 178
@@ -55,8 +30,6 @@
 
 extern ModelFile gNumberModelFile;
 
-/* int-returning, so the ROM materializes the 0/1 of each ID test before
- * branching on it; a direct `actorID == id` does not. */
 static inline int HasActorID(dActor_c *actor, unsigned int id) {
     return actor->actorID == id;
 }
@@ -128,9 +101,6 @@ s32 daSCoin_c::CleanupResources()
     return 1;
 }
 
-/* Finds the STARBASE whose mStarID equals this group's and spawns POWER_STAR
- * (0xb2) 0x12c000 above its position, then calls AddStarMarker on it.
- * Returns without spawning when there is no such marker. */
 void daSCoin_c::SpawnStar()
 {
     daStarBase_c *marker = 0;
@@ -154,11 +124,6 @@ void daSCoin_c::SpawnStar()
     }
 }
 
-/* Runs once (mBlockScanDone guards it). Looks through the actor list for a
- * HATENA_BLOCK (0x14), ITEM_BLOCK (0x15) or PUSHBLOCK (0xc0) closer than
- * 0xc8000 to this coin; on a hit it disables the touch collider and stores
- * itself in the block's held/linked slot. The block collects the coin when
- * it pops. */
 void daSCoin_c::LinkToBlock()
 {
     if (mBlockScanDone != 0) return;
@@ -180,12 +145,6 @@ void daSCoin_c::LinkToBlock()
     mBlockScanDone = 1;
 }
 
-/* Collection handler. Finds the group leader by mLeaderUniqueID; unless this
- * coin is mGroupId 0xf, its mGroupId must equal the leader's mCollectedCount.
- * Plays Sound_PlayBank2_2D(NCS_SE_SYS_SECRETPOINT), bumps the leader's count, spawns the count as a
- * number, and marks the collider flags. The fifth collection starts this
- * coin's mDeathTimer at 0x1e frames; otherwise a mGroupRole 2 coin destroys
- * itself. */
 void daSCoin_c::Collect()
 {
     daSCoin_c *leader = (daSCoin_c *)dActor_c::FindWithID(mLeaderUniqueID);

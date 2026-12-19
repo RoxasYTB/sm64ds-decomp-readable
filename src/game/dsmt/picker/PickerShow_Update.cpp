@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
@@ -17,10 +16,6 @@ typedef char
 #define SHOW_CYCLE_TICKS 240
 #define SHOW_WIGGLE_FRAMES 60
 
-/* Updates the picker show screen. After a one-second intro, every four seconds
- * it wiggles item node 1 and lets PickerShow_PickAnims choose the picker's
- * next scale and move animations; while the picker is busy, or during the
- * intro, both animations are set back to 0. */
 void PickerShow_Update(void) {
     int resetAnims = 0;
     int showTicks = gMenuWork->states[STATES_STEP]->stateTicks - SHOW_INTRO_TICKS;

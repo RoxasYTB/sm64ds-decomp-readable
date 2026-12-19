@@ -1,15 +1,3 @@
-//cpp
-/* Model4 -- VRAM upload for a BMD model.
- *
- * Not part of src/engine/model/d_ext_model.cpp: Matrix3x3_NormalizeRows sits between that TU
- * and this run; dExtAnmTexPat_c::UpdateFileOffsets follows it.
- * The name is the tree's dExtSimpleModel_c class plus the numeric suffix already used
- * for a second translation unit (Juan 2026-10-11).
- *
- * mwccarm's default deferred codegen emits .text in reverse source order, so
- * the definitions are highest address first. Do not reorder.
- */
-
 #include "dExtSimpleModel_c.h"
 #include "Dst.h"
 #include "nitro/gx/g3x.h"
@@ -20,48 +8,29 @@
 #include "nitro/os/tcm.h"
 #include "nitro/os/system.h"
 
-#define MAT_TEXFMT_PLTT4    2          /* the 4-colour palette format: texel data is read in 8-byte units */
-#define MAT_FLAGS_OFFSET    0x1c       /* the flags word inside a material record */
+#define MAT_TEXFMT_PLTT4    2
+#define MAT_FLAGS_OFFSET    0x1c
 #define MAT_RECORD_SIZE     0x30
-#define MAT_TEXGEN_SHIFT    30         /* texture coordinate generation mode, bits 30-31 */
+#define MAT_TEXGEN_SHIFT    30
 #define MAT_TEXGEN_MASK     0xc0000000
-#define MAT_PAL_SMALL_MAX   8          /* palettes this small are packed in 8-byte blocks */
+#define MAT_PAL_SMALL_MAX   8
 
-
-/* BMD_Material::flags is a POLYGON_ATTR word (bits as the hardware register) */
-#define MAT_POLYMODE_MASK   0x30       /* polygon mode, bits 4-5 */
-#define MAT_POLYMODE_SHADOW 0x30       /* mode 3: a shadow polygon */
-#define MAT_RENDER_BACK     0x40       /* draw back faces */
-#define MAT_RENDER_FRONT    0x80       /* draw front faces */
-#define MAT_ALPHA_MASK      0x1f0000   /* alpha, bits 16-20 */
-#define MAT_POLYID_MASK     0x3f000000 /* polygon ID, bits 24-29 */
-#define MAT_DIFFUSE_MASK    0x7fff     /* the diffuse colour of diffuseAmbient (the ambient is above it) */
+#define MAT_POLYMODE_MASK   0x30
+#define MAT_POLYMODE_SHADOW 0x30
+#define MAT_RENDER_BACK     0x40
+#define MAT_RENDER_FRONT    0x80
+#define MAT_ALPHA_MASK      0x1f0000
+#define MAT_POLYID_MASK     0x3f000000
+#define MAT_DIFFUSE_MASK    0x7fff
 #define MAT_LOW_HALF_MASK   0xffff
-/* texture format and VRAM address of a texture's flags (TEXIMAGE_PARAM) */
 #define MAT_TEXFMT_SHIFT    26
 #define MAT_TEXFMT_MASK     7
-#define MAT_TEXFMT_COMP4X4  5          /* the 4x4-texel compressed format */
-#define MAT_PAL_ROUND_16    0xf        /* a VRAM palette block is rounded up to 16 bytes... */
-#define MAT_PAL_MASK_16     0xfff0     /* ...and held to 16 bits */
-#define MAT_PAL_ROUND_8     7          /* the small blocks round up to 8 bytes */
+#define MAT_TEXFMT_COMP4X4  5
+#define MAT_PAL_ROUND_16    0xf
+#define MAT_PAL_MASK_16     0xfff0
+#define MAT_PAL_ROUND_8     7
 #define MAT_PAL_MASK_8      0xfff8
 
-/* The texture and palette VRAM allocators. Each value is a VRAM offset.
-   InitialiseVramGlobals resets them, and the getters below hand them to
-   other allocators. Texture VRAM has two free spans:
-   - [sVramTex4x4TexelDataStart, sVramTex4x4TexelDataEnd) starts as slot 0
-     (0..0x20000). 4x4-compressed texels grow up from the bottom, and plain
-     textures may be taken down from the top (GetVramOffset).
-   - [sVramTex4x4IndexDataStart, sVramTexEnd) starts at slot 1
-     (0x20000..GX_GetSizeOfTex()). The 4x4 index data grows up from the
-     bottom at half the texel rate, and plain textures are taken down from
-     the top.
-   sVramTexSize counts the texture bytes loaded. Palettes grow up from
-   sVramPalStart and are taken down from sVramPalEnd.
-   Most names are the community map's (VRAM_Tex4x4_TexelData_Start and so
-   on). sVramTex4x4TexelDataEnd is coined: the community map calls it
-   VRAM_Tex4x4_MaxSize, but it is an offset that GetVramOffset lowers, not
-   a size. */
 extern "C" {
 extern u32 sVramTex4x4TexelDataStart;
 extern u32 sVramPalStart;
@@ -297,7 +266,7 @@ extern "C" int BMD_GetBlendBufferSize(void *p) {
 }
 
 void Model_SetBlendBuffer(int *p, int v) {
-    p[4] = v; // the fifth word (offset 0x10) of the object
+    p[4] = v;
 }
 
 void ModelComponents::SetMaterialPolygonMode(int mode, int index) {
@@ -326,10 +295,6 @@ void ModelComponents::SetAlpha(unsigned int alpha) {
         SetMaterialAlpha(alpha, i);
 }
 
-/* The two passes dExtShadowModel_c::RenderAll draws each shadow volume with.
-   The mask pass draws back faces as shadow polygons with polygon ID 0, which
-   marks the stencil; the draw pass draws front faces as shadow polygons
-   with polygonID, which shades what the mask marked. */
 void ModelComponents::SetShadowMask(int alpha) {
     int i;
     int n = modelFile->numMaterials;

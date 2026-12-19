@@ -6,10 +6,6 @@ int BMD_FindTexture(const struct BMD_File *model, const char *name);
 int BMD_FindPalette(const struct BMD_File *model, const char *name);
 int BMD_FindMaterial(const void *model, const char *name);
 
-/* dExtAnmTexPat_c::Prepare's body (see dExtAnmTexPat_c.h): resolve the
-   texture-pattern file's three name tables against the BMD, the first
-   to texture indices (BMD_FindTexture), the second to palette indices
-   (BMD_FindPalette) and the third to material indices (BMD_FindMaterial). */
 void BTP_BindToModel(struct BMD_File *model, BTP_File *file) {
     int i;
     BTPNameRecord *rec;

@@ -1,9 +1,6 @@
 #ifndef NITRO_PAD_PAD_KEYS_H
 #define NITRO_PAD_PAD_KEYS_H
 
-/* The key bits of nitro/pad/pad.h alone, macros only: a unit that tests
- * keys can name them without the SDK inlines. */
-
 #define PAD_PLUS_KEY_MASK 0x00f0
 #define PAD_BUTTON_MASK 0x2f0f
 #define PAD_DEBUG_BUTTON_MASK 0x2000

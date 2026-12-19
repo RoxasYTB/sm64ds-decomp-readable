@@ -9,97 +9,59 @@
 
 struct daPly_c;
 
-/* PENGUIN_BABY -- ov072/daPgBby_c, the lost baby penguin of Cool, Cool
- * Mountain that the player carries back to its mother.
- *
- * IDENTITY. ROM RTTI names the class: _ZTS9daPgBby_c, and the
- * __si_class_type_info names dActor_c as its single base. The
- * vtable, _ZTV9daPgBby_c, is exactly dActor_c's 31 slots long. The PENGUIN_BABY profile relocates to
- * daPgBby_c_classInit.
- *
- * SIZE 0x370 is the factory's own fBase_c::operator new literal. The
- * factory constructs the four typed members below in declaration order and
- * the destructor pair tears them down in reverse.
- *
- * STATE MACHINE. mState points at one of six {enter, update} member-pointer
- * pairs in overlay .bss (built by this overlay's static initializer);
- * mStateId mirrors the index and mSubState is the per-state step counter.
- *
- *   0  StateKeepDistanceEnter / StateKeepDistanceUpdate
- *   1  StateDiveEnter / StateDiveUpdate
- *   2  StateHeldEnter / StateHeldUpdate
- *   3  StateWalkToMotherEnter / StateWalkToMotherUpdate
- *   4  StateEatenEnter / StateEatenUpdate
- *   5  StateSpatOutEnter / StateSpatOutUpdate
- *
- * (pairs read from the ROM member-pointer literals
- * and the static initializer that copies them into the table).
- *
- * VTABLE. daPgBby_c overrides dActor_c slots 0 (InitResources), 3
- * (CleanupResources), 6 (Behavior), 9 (Render), 12 (OnPendingDestroy),
- * 16/17 (the destructor pair), 18 (OnYoshiTryEat) and 19 (OnTurnIntoEgg);
- * every other slot holds dActor_c's own word.
- */
 struct daPgBby_c : dActor_c {
-    /* One state is an {enter, update} member-pointer pair; the six-entry
-       table lives in overlay .bss, filled by the overlay's static
-       initializer. */
     typedef int (daPgBby_c::*StateFunc)();
     struct State {
         StateFunc enter;
         StateFunc update;
     };
 
-    dExtAnmModel_c mAnmModel;       /* 0x0d4 */
-    dExtShadowModel_c mShadowModel;       /* 0x138 */
-    dCcAc_c mCylClsn;               /* 0x160 */
-    dBgCh_Actr mWithMeshClsn;       /* 0x194 */
-    /* Copy of mPos.x/.y/.z taken once in InitResources and never written
-       again; the respawn check teleports back here. */
-    Vector3 mSpawnPos;              /* 0x350 */
-    State *mState;                  /* 0x35c -- current {enter, update} pair */
-    daPly_c *mCarrier;              /* 0x360 -- the player holding it */
-    /* Lazily filled with FindWithActorID(0x101, 0) and never cleared.
-       Actor 0x101 (257) is PENGUIN_MOTHER (notes/ead-debug-name-crossref.md). */
-    dActor_c *mMother;              /* 0x364 */
-    s32 mStateId;                   /* 0x368 */
-    u16 mRespawnTimer;              /* 0x36c */
-    u8  mSubState;                  /* 0x36e */
+    dExtAnmModel_c mAnmModel;
+    dExtShadowModel_c mShadowModel;
+    dCcAc_c mCylClsn;
+    dBgCh_Actr mWithMeshClsn;
 
-    void CheckRespawn();                    /* respawn check */
-    void CheckNearMother();                 /* near the mother: state 3 */
-    void CheckDive();                       /* a diving player: state 1 */
-    int  CheckCarrierContact();             /* touched: state 4 or 2 */
-    int GuardStepHeight();                  /* step-height guard */
-    void UpdateFloorAndWalls(dBgCh_Actr *clsn); /* slope/wall pass */
-    void UpdateModelAndShadow();                /* place the model, size the shadow */
-    int  StateSpatOutUpdate();             /* state 5, update */
-    int  StateSpatOutEnter();             /* state 5, enter */
-    int  StateEatenUpdate();             /* state 4, update */
-    int  StateEatenEnter();             /* state 4, enter */
-    int StateWalkToMotherUpdate();          /* state 3, update */
-    int StateWalkToMotherEnter();           /* state 3, enter */
-    int StateHeldUpdate();                  /* state 2, update */
-    int StateHeldEnter();                   /* state 2, enter */
-    int StateDiveUpdate();                  /* state 1, update */
-    int StateDiveEnter();                   /* state 1, enter */
-    int StateKeepDistanceUpdate();          /* state 0, update */
-    int StateKeepDistanceEnter();           /* state 0, enter */
-    void CallStateUpdate();                 /* run the update step */
-    void CallStateEnter();                  /* run the enter step */
-    void ChangeState(int state);            /* switch state, run enter */
+    Vector3 mSpawnPos;
+    State *mState;
+    daPly_c *mCarrier;
 
-    virtual s32  InitResources();               /* slot  0 */
-    virtual s32  CleanupResources();            /* slot  3 */
-    virtual s32  Behavior();                    /* slot  6 */
-    virtual s32  Render();                      /* slot  9 */
-    virtual void OnPendingDestroy();            /* slot 12 */
-    virtual s32  OnYoshiTryEat();               /* slot 18 */
-    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
+    dActor_c *mMother;
+    s32 mStateId;
+    u16 mRespawnTimer;
+    u8  mSubState;
 
-    /* Declared last and inline so class instantiation emits the retail D1/D0
-       pair in that order, with no separate D2 body. */
-    virtual ~daPgBby_c() {}                     /* slots 16 (D1), 17 (D0) */
+    void CheckRespawn();
+    void CheckNearMother();
+    void CheckDive();
+    int  CheckCarrierContact();
+    int GuardStepHeight();
+    void UpdateFloorAndWalls(dBgCh_Actr *clsn);
+    void UpdateModelAndShadow();
+    int  StateSpatOutUpdate();
+    int  StateSpatOutEnter();
+    int  StateEatenUpdate();
+    int  StateEatenEnter();
+    int StateWalkToMotherUpdate();
+    int StateWalkToMotherEnter();
+    int StateHeldUpdate();
+    int StateHeldEnter();
+    int StateDiveUpdate();
+    int StateDiveEnter();
+    int StateKeepDistanceUpdate();
+    int StateKeepDistanceEnter();
+    void CallStateUpdate();
+    void CallStateEnter();
+    void ChangeState(int state);
+
+    virtual s32  InitResources();
+    virtual s32  CleanupResources();
+    virtual s32  Behavior();
+    virtual s32  Render();
+    virtual void OnPendingDestroy();
+    virtual s32  OnYoshiTryEat();
+    virtual void OnTurnIntoEgg(daPly_c &player);
+
+    virtual ~daPgBby_c() {}
 };
 
 typedef char daPgBby_c_size_must_be_0x370[sizeof(daPgBby_c) == 0x370 ? 1 : -1];

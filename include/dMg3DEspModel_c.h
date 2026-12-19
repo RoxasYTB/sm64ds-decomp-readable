@@ -5,9 +5,6 @@
 #include "dExtAnmTexPat_c.h"
 #include "dMg3DEspAnimSet_c.h"
 
-/* The source spelling and ordinary method names are inferred from its sole
- * owner, dScMg3DEsp_c, and each method's role. The 0x21c-byte extent and
- * member lifetime are fixed by its exact constructor/destructor pair. */
 struct dMg3DEspModel_c {
     typedef void (dMg3DEspModel_c::*State)();
 
@@ -20,8 +17,6 @@ struct dMg3DEspModel_c {
     void Reset();
     int InitResources();
 
-    /* The member-function states the data_ov006_0213c7xx records point at;
-       the setters play an animation and stash the next state. */
     void Idle();
     void Hit();
     void StartHit();
@@ -30,19 +25,19 @@ struct dMg3DEspModel_c {
     void Wait();
     void StartWait();
 
-    s32 mUnusedPosX;                      /* 0x000 */
-    s32 mUnusedPosY;                      /* 0x004 */
-    s32 mUnusedPosZ;                      /* 0x008 */
-    dExtAnmModel_c mAnmModel;         /* 0x00c */
-    dExtAnmTexPat_c mTextureSequence; /* 0x070 */
-    dMg3DEspAnimSet_c mAnimSet;       /* 0x084 */
-    u32 mParticleSys;                 /* 0x204 */
-    s32 mShowSparks;                  /* 0x208 */
-    s32 mMuted;                       /* 0x20c */
-    State mState;                     /* 0x210 */
-    s16 mTextureFrame;                /* 0x218 */
-    u8 mPolygonID;                    /* 0x21a */
-    u8 pad_21b;                       /* 0x21b */
+    s32 mUnusedPosX;
+    s32 mUnusedPosY;
+    s32 mUnusedPosZ;
+    dExtAnmModel_c mAnmModel;
+    dExtAnmTexPat_c mTextureSequence;
+    dMg3DEspAnimSet_c mAnimSet;
+    u32 mParticleSys;
+    s32 mShowSparks;
+    s32 mMuted;
+    State mState;
+    s16 mTextureFrame;
+    u8 mPolygonID;
+    u8 pad_21b;
 };
 
 typedef char dMg3DEspModel_c_size_must_be_0x21c[

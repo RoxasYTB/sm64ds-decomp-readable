@@ -1,8 +1,3 @@
-//cpp
-/* daOnms_c -- the rolling crush box (profile ONIMASU), ov092.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daOnms_c_AssetId {
     ASSET_ONIMASU_BMD = 0x03c9,
     ASSET_ONIMASU_KCL = 0x03ca
@@ -22,40 +17,32 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define ONMS_STATE_SIT_STILL_STATE_TIMER_FRAMES_LIMIT 20
 #define ONMS_ROLL_STATE_TIMER_FRAMES_LIMIT 7
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define ONMS_MOVE_KIND_PARAM_MASK 3
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define ONMS_POS_SHIFT 3
-#define ONMS_BOUNCE_SOUND_TYPE 8 /* floor sound type (CLPS) on which a landing box bounces instead of breaking */
-#define ONMS_ORIENT_X_MASK 3     /* mOrientBits: the X, Y and Z quarter-turn counts, two bits each */
+#define ONMS_BOUNCE_SOUND_TYPE 8
+#define ONMS_ORIENT_X_MASK 3
 #define ONMS_ORIENT_Y_MASK 0xc
 #define ONMS_ORIENT_Z_MASK 0x30
-#define ONMS_ORIENT_Z_ODD 0x10   /* low bit of the Z count */
-#define ONMS_ORIENT_Z_HIGH 0x20  /* high bit of the Z count */
-#define ONMS_ORIENT_FLAT_SUM_MASK 0xf /* X and Y counts, summed with the Z count, are a multiple of 4 on a flat side */
+#define ONMS_ORIENT_Z_ODD 0x10
+#define ONMS_ORIENT_Z_HIGH 0x20
+#define ONMS_ORIENT_FLAT_SUM_MASK 0xf
 #define ONMS_QUARTER_MASK 3
-#define ONMS_BOB_AMPLITUDE 0x6793a /* sine amplitude of the hover bob, 20.12: ~103.6 */
-#define ONMS_HOW_PUNCH 0 /* Launch's how: punched, kicked, bumped from below */
+#define ONMS_BOB_AMPLITUDE 0x6793a
+#define ONMS_HOW_PUNCH 0
 #define ONMS_HOW_KICK 1
 #define ONMS_HOW_BUMP 2
-#define ONMS_PLAYER_CHAR_MASK 3 /* param1's low bits are the character */
-#define ONMS_PROFILE_FLAG_BIT25 0x2000000 /* profile-authored mFlags bit (consumer not recovered) that a launch clears */
-#define ONMS_PARAM_PATH_ID_MASK 0xf /* param1 bits 8..11 */
+#define ONMS_PLAYER_CHAR_MASK 3
+#define ONMS_PROFILE_FLAG_BIT25 0x2000000
+#define ONMS_PARAM_PATH_ID_MASK 0xf
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define ONMS_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_ENEMY | DCC_PLAYER)
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
-/* mMoveDir indexes the member-pointer table this file defines below. The
-   compiler copies the nine pointer-to-member descriptors into it at
-   overlay load. */
 enum {
     kDirLand = 0,
     kDirWait = 1,
@@ -68,47 +55,34 @@ enum {
     kDirSink = 8
 };
 
-/* param1 & 3. 3 follows the path in param1 bits 8..11; 0..2 index a script. */
 enum { kMoveAlongPath = 3 };
 
-/* Launch indexes these by how (punch, kick, bump). 20.12 speeds.
-   mwcc emits same-sized .rodata objects in reverse source order, so the
-   horizontal table is written first and lands second in the section. */
 const s32 daOnms_c::sLaunchHorzSpeed[3] = {0x3c000, 0x3c000, 0xc000};
 const s32 daOnms_c::sLaunchVertSpeed[3] = {0x7c000, 0x7c000, 0x8c000};
 
-/* Roll indexes this by mOrientBits. An s8 offset from &mAngle.x; negative subtracts. */
 const s8 daOnms_c::sBankAxis[64] = {
     2, 1,  -3, -2, 0,  1,  0,  -2, 2, 1, -3, -2, 0,  1,  0,  -2, 2, 1,  -3, -2, 0,  1,
     0, -2, 2,  1,  -3, -2, 0,  1,  0, 0, 2,  1,  -3, -2, 0,  1,  0, -2, 2,  1,  -3, -2,
     0, 1,  0,  -2, 2,  1,  -3, -2, 0, 1, 0,  -2, 2,  1,  -3, -2, 0, 0,  0,  -2,
 };
 
-/* One member pointer per mMoveDir. */
 typedef void (daOnms_c::*daOnms_cState)();
 struct daOnms_cStateEntry { daOnms_cState state; };
 
 #define ActorPos(actor) (&(actor)->mPos)
 #define CamPos(actor)   (&(actor)->mCamSpacePos)
 
-/* BMD (dExtSimpleModel_c::LoadFile) and KCL (dBgW_Kc::LoadFile). Cleanup releases both. */
 extern ModelFile gOnimasuModelFile;
 extern ClsnFile gOnimasuCollisionFile;
 extern daOnms_cStateEntry sOnmsStates[9];
 
-/* Sound::Play(NCS_SEQARC_SCENE, id, pos). The overlay calls this wrapper, not Sound::Play. */
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
-/* Stores mRadius: p[6] = value, the word at dBgCh_Actr + 0x18. */
 extern "C" void hold_d_a_onms(dBgW_KcMbg *self, KCL_File *file, const Matrix4x3 *mat, int scale,
                               short angY, void *clps);
-/* Stores beforeClsnCallback: p[6] = value, the word at dBgW + 0x18. */
-/* CLPS block ("CLPS" magic) handed to SetFile. One entry; the 0xFF tail stays unclaimed. */
 char sOnimasuClpsBlock[16] = {
     0x43, 0x4c, 0x50, 0x53, 0x08, 0x00, 0x01, 0x00, 0xc4, 0x0f, 0x00, 0x01, 0xff, 0x00, 0x00, 0x00,
 };
 
-/* Direction scripts, indexed by param1 & 3. A path (kind 3) ignores them.
-   Each run ends at -1, which NextMove wraps back to the first word. */
 s32 sMoveSequence1[35] = {
     2, 0, 2, 0, 5, 0, 5, 0, 5, 0, 1, 4, 0, 4, 0, 4, 0,  3,
     0, 3, 0, 4, 0, 3, 0, 3, 0, 1, 2, 0, 2, 0, 5, 0, -1,
@@ -128,13 +102,10 @@ s32 *sMoveSequences[3] = {
 };
 extern union Matrix4x3 gScratchMtx;
 
-/* D1 tears down dCcAcPos_c, dBgCh_Actr and the inline dBgActor_c base.
-   D0 is that teardown plus the actor-heap free. */
 daOnms_c::~daOnms_c()
 {
 }
 
-/* State 8: sink, then go once 0x3e8000 below the rest height. */
 void daOnms_c::StateSink()
 {
     mPos.y -= FX32_CONST(5);
@@ -142,7 +113,6 @@ void daOnms_c::StateSink()
         MarkForDestruction();
 }
 
-/* State 7: tumble until the box lands, then shake the ground. */
 int daOnms_c::StateBounce()
 {
     Vector3 dustPos;
@@ -164,7 +134,6 @@ int daOnms_c::StateBounce()
     mAngle.y += mTumbleVelY;
     mAngle.z += mTumbleVelZ;
 
-    /* Both early exits return the zero they tested; `return 0` differs. */
     int v = mVertAccel;
     if (v == 0)
         return v;
@@ -185,7 +154,6 @@ int daOnms_c::StateBounce()
     Earthquake(eq, FX32_CONST(1500));
     PlayBank3SoundAtPosition(NCS_SE_SCT_METALBOX_ROLL, CamPos(this));
 
-    /* dustPos is a dead copy the ROM keeps; building dust directly differs. */
     dustPos.x = mPos.x;
     dustPos.y = mPos.y;
     dustPos.z = mPos.z;
@@ -197,9 +165,6 @@ int daOnms_c::StateBounce()
     return 0;
 }
 
-/* State 6: fly and tumble after a hit. A wall destroys the box. Surface
-   type 9 (CLPS w0 >> 19) sinks it, collision kind 8 (CLPS w0 & 31) bounces
-   it, and any other floor breaks it. */
 void daOnms_c::StateKnocked()
 {
     Vector3 saved;
@@ -228,9 +193,7 @@ void daOnms_c::StateKnocked()
         return;
 
     mRestPos.y = mPos.y;
-    /* The wrapper returns the sphere query's dBgPi. Its dBgPc base owns
-       the surface. Keep each CLPS address at its call site; the earlier
-       hoisted-address probe differed by 13 words. */
+
     dBgPi *floor = mWithMeshClsn.GetFloorResult();
 
     if (floor->surface.clps.GetSurfaceType() == SURFACE_TYPE_QUICKSAND_SINK) {
@@ -239,8 +202,6 @@ void daOnms_c::StateKnocked()
         mSpeed.y = 0;
         PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_LAND, CamPos(this));
     } else if (floor->surface.clps.GetSoundType() == ONMS_BOUNCE_SOUND_TYPE) {
-        /* The player's position is read through p: reading o->mPos.x
-           directly changes the code. */
         dActor_c *o;
         int *p;
         mMoveDir = kDirBounce;
@@ -272,7 +233,6 @@ void daOnms_c::StateKnocked()
     mPlayerActor = 0;
 }
 
-/* Path mode: step to the next path node and pick the roll that heads for it. */
 void daOnms_c::NextPathNode() {
     Vector3 old;
 
@@ -316,7 +276,6 @@ void daOnms_c::NextMove()
     mOrientBits |= (mPrevAngle.z >> 0xa) & ONMS_ORIENT_Z_MASK;
 }
 
-/* State 1: sit still, take the next move after 0x14 frames, watch for a hit. */
 void daOnms_c::StateSitStill()
 {
     mTumbling = 0;
@@ -325,7 +284,6 @@ void daOnms_c::StateSitStill()
     CheckPlayerHit();
 }
 
-/* State 0: a roll has ended. Shake the ground on the first frame, then wait. */
 void daOnms_c::StateLand()
 {
     mHorzSpeed = 0;
@@ -361,9 +319,6 @@ void daOnms_c::StateRollPosZ()
     Roll(FX32_CONST(62.5), 0, DEG(11.25), 0);
 }
 
-/* One frame of an eight-frame roll: hop along the sine table, step, and
-   turn the face sBankAxis says is leading. The table is an s8 index from
-   &mAngle.x; a negative index subtracts `bank` from that angle instead. */
 void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
 {
     int idx;
@@ -422,9 +377,6 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
     mRollDone = 1;
 }
 
-/* A player punched (how 0), kicked (1) or bumped the box from below (2).
-   Only a flat side (orient bits 0..3 clear) and a player whose param1 low
-   bits are 2 can launch it. */
 void daOnms_c::Launch(dActor_c *player, u32 how)
 {
     u8 f = mOrientBits;
@@ -461,8 +413,7 @@ void daOnms_c::CheckPlayerHit()
     if (id == 0) return;
     dActor_c *o = dActor_c::FindWithID(id);
     if (o == 0) return;
-    /* PLAYER is actor 0xbf. A flag, not `if (o->actorID != 0xbf)`: the
-       direct test differs. */
+
     if (!IsPlayerActor(o))
         return;
     int f = mdCcAcPos_c.hitFlags;
@@ -478,8 +429,6 @@ void daOnms_c::CheckPlayerHit()
     mPlayerActor = o;
 }
 
-/* Copy the model matrix over the collider and put the actor position in
-   the translation row (words 9..11), then Transform. */
 void daOnms_c::SyncColliderToModel() {
     mClsnMat = mModel.mat4x3;
     mClsnMat.t.x = mPos.x;
@@ -614,10 +563,6 @@ daOnms_c *daOnms_c_classInit() {
     return new daOnms_c();
 }
 
-/* __sinit_d_a_onms.cpp constructs the two file handles in retail order,
- * then copies the nine anonymous pointer-to-member descriptors into the
- * state table Behavior indexes by mMoveDir. StateBounce returns int, so
- * its descriptor needs the cast; the emitted pair is still {addr, 0}. */
 ModelFile gOnimasuModelFile(ASSET_ONIMASU_BMD);
 ClsnFile gOnimasuCollisionFile(ASSET_ONIMASU_KCL);
 daOnms_cStateEntry sOnmsStates[9] = {

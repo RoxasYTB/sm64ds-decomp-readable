@@ -1,32 +1,3 @@
-/* The wireless-download parent's protocol (the Nitro SDK's mb_parent.c),
- * arm9 .text.
- *
- * pPwork holds a state word per child (AID 1..15) and a sixteen-entry file
- * table. MBi_CommParentCallback is the WM parent callback: it moves children
- * through their states on connect and disconnect, hands each MP receive to
- * MBi_CommParentRecvData, and on each send turn MBi_CommParentSendData picks
- * what goes out: a state message to the children waiting on one, a file's
- * download info, or the next block of a file. The application sees each
- * state change through the callback it stores with
- * MB_CommSetParentStateCallback, and answers entry requests with
- * MB_CommResponseRequest.
- *
- * Written as ntrtwl/NitroSDK libraries/mb/src/mb_parent.c, in this older
- * SDK's shape. It has no any_recv_bitmap: MBi_calc_sendblock steps every
- * active file with children waiting, not only those a child asked a block
- * of in this receive. It has no block cache either: MBi_CommParentSendBlock
- * copies straight from the file's source address, and MBi_ReloadCache is
- * absent. A finished WM_End clears the work without calling the state
- * callback again, and MB_SendGameInfoBeacon takes no arguments.
- *
- * Names: pret's pmd-sky keeps this file as assembly in overlay_00, and every
- * function here except MB_CommGetChildrenNumber is matched to one of its
- * functions by body. MB_CommGetChildrenNumber is not in pmd-sky. It takes
- * the SDK's public mb.h name for what its body returns, the count of
- * accepted children. mwccarm emits the bodies in reverse, so
- * MB_CommSetParentStateCallback, the first in source, is the highest in the
- * ROM.
- */
 #include "types.h"
 #include "nitro/mi/memory.h"
 #include "nitro/os/system.h"
@@ -37,9 +8,9 @@
 #include "private/wm_views.h"
 #include "nitro/wm/wm_api.h"
 
-#define MB_AID_LIMIT      16 /* aids 1 to 15 are children; this and above are rejected */
-#define MB_MSG_LEN_NONE   0xffff /* the length value that stands for "no data" in a received message and in the dummy message */
-#define MB_CHILD_REQ_HEADER_SIZE 2 /* bytes of MBi_GetParentMaxSize() the piece buffer size does not count */
+#define MB_AID_LIMIT      16
+#define MB_MSG_LEN_NONE   0xffff
+#define MB_CHILD_REQ_HEADER_SIZE 2
 
 typedef int BOOL;
 #define TRUE 1
@@ -52,9 +23,6 @@ typedef int BOOL;
 
 #define MB_SEND_THRESHOLD 2
 
-/* mb_block.h: the header MBi_MakeParentSendBuffer packs in front of a
- * parent packet: the type byte, then for a block (type 4) its file and
- * block number. */
 typedef struct {
     u8 type;
     u8 pad1[1];
@@ -221,7 +189,6 @@ void MBi_CommParentCallback(u16 type, void *arg) {
         MI_CpuClear8(&pPwork->childggid[sparg->aid - 1], sizeof(u32));
         MI_CpuClear8(&pPwork->childUser[sparg->aid - 1], sizeof(MBUserInfo));
 
-        /* MBi_ClearParentPieceBuffer */
         MI_CpuClear8(pPwork->req_data_buf.data_buf[sparg->aid - 1],
                      (MBi_GetParentMaxSize() - MB_CHILD_REQ_HEADER_SIZE) * (MB_COMM_REQ_DATA_SIZE + 1) / (MBi_GetParentMaxSize() - MB_CHILD_REQ_HEADER_SIZE));
         pPwork->req_data_buf.data_bmp[sparg->aid - 1] = 0;
@@ -327,19 +294,12 @@ void MBi_CommParentCallback(u16 type, void *arg) {
     }
 
     if (type == MB_CALLBACK_END_COMPLETE) {
-        /* MI_CpuClearFast(pPwork, sizeof(MB_CommPWork)): the cartridge
-         * stores the fill value to the stack and reloads it, which only a
-         * volatile reproduces (no inline spelling of the SDK's does). */
         volatile u32 fill = 0;
         MI_CpuFillFast(pPwork, fill, sizeof(MB_CommPWork));
         pPwork = NULL;
     }
 }
 
-/* One child's packet from an MP receive, by its type: an entry request
- * (assembled piece by piece, then answered as the application decides), the
- * child's acceptance of the download info, its next block request, or its
- * stop request. */
 static void MBi_CommParentRecvDataPerChild(void *arg, u16 child) {
     MBCommChildBlockHeader hd;
     int state;
@@ -465,8 +425,6 @@ static void MBi_CommParentRecvDataPerChild(void *arg, u16 child) {
     }
 }
 
-/* An MP receive: clear each registered file's requested block, then pass
- * every child's nonempty packet on. */
 static void MBi_CommParentRecvData(void *arg) {
     WMMpRecvHeader *mpHeader = arg;
     u16 i;
@@ -498,8 +456,6 @@ static int MBi_CommParentSendMsg(u8 type, u16 pollbmp) {
     return MBi_BlockHeaderEnd(MB_COMM_PARENT_HEADER_SIZE, pollbmp, pPwork->common.sendbuf);
 }
 
-/* Send the download info of the next file (mod 16) that a child in
- * REQ_ACCEPTED has entered, to every such child of that file. */
 static int MBi_CommParentSendDLFileInfo(void) {
     MBCommParentBlockHeader hd;
     u8 *databuf = ((u8 *)pPwork->common.sendbuf) + MB_COMM_PARENT_HEADER_SIZE;
@@ -554,8 +510,6 @@ static int MBi_CommParentSendDLFileInfo(void) {
                               pPwork->common.sendbuf);
 }
 
-/* Send the next block of the next file (mod 16) with children waiting on
- * it, copied straight from the file's image. */
 static int MBi_CommParentSendBlock(void) {
     MBCommParentBlockHeader hd;
     u8 *databuf;
@@ -598,10 +552,6 @@ static int MBi_CommParentSendBlock(void) {
                               pPwork->fileinfo[pPwork->cur_fileid].pollbmp, pPwork->common.sendbuf);
 }
 
-/* A send turn: sort the children by state into AID bitmaps and send one
- * thing, the first of: a boot request, a send start, a member-full notice, a
- * kick, the download info, or a block. With nothing to send, a dummy goes
- * to everyone. */
 static int MBi_CommParentSendData(void) {
     struct bitmap {
         u16 connected;
@@ -615,8 +565,6 @@ static int MBi_CommParentSendData(void) {
     int errcode;
 
     {
-        /* MI_CpuClear16(&bmp, sizeof(struct bitmap)), through a volatile
-         * fill value as in MBi_CommParentCallback. */
         volatile u16 fill = 0;
         MI_CpuFill16(&bmp, fill, sizeof(struct bitmap));
     }
@@ -666,9 +614,6 @@ static int MBi_CommParentSendData(void) {
     return errcode;
 }
 
-/* Step file file_id's block cursor: while currentb stays within
- * MB_SEND_THRESHOLD of the highest block a child asked for, send the next
- * block, and otherwise jump back to that block. */
 static void MBi_calc_sendblock(u8 file_id) {
     if (pPwork->fileinfo[file_id].active && pPwork->fileinfo[file_id].pollbmp) {
         if (pPwork->fileinfo[file_id].nextb <= pPwork->fileinfo[file_id].currentb &&

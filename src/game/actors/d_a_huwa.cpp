@@ -1,24 +1,3 @@
-//cpp
-/* daHuwa_c, the Spindrift (HUWAHUWA). ov081, thirteen functions.
- *
- * #pragma defer_codegen off emits .text in source order. One out-of-line
- * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS and a D2
- * the cartridge has no home for (manifest: deadstrip).
- *
- * The registry factory daHuwa_c_classInit (daHuwa_c_classInit) abuts the run and is
- * written last; g_profile_HUWAHUWA stays in another file. The two file
- * handles are constructed by __sinit_ov081_021280e8 (file ids 813 and
- * 814); this TU only loads and releases them.
- *
- * Notes (measured spellings that do not match):
- * - The 0/1 the ROM materializes in HandleCylinderHit, UpdateModelTransform
- *   and Render comes from the int-returning IsPlayerActor / IsInYoshiMouth
- *   inlines. A direct `!=` or bit test is 16 / 12 / 12 bytes short.
- * - Behavior copying player->mPos.x/.y/.z instead of int* at player+0x5c: 0x264 -> 0x260
- *   (-4).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_BCA = 0x032e };
 
 #pragma defer_codegen off
@@ -26,10 +5,10 @@ enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_B
 #define HUWA_COIN_COUNT 3
 #define HUWA_POS_SHIFT 3
 #define HUWA_SHADOW_ALPHA 15
-#define HUWA_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
-#define HUWA_KILL_WITH_COINS 2 /* its result that makes her drop coins */
+#define HUWA_KILL_MODE 3
+#define HUWA_KILL_WITH_COINS 2
 #define HUWA_TURN_STEP 0x200
-#define HUWA_CLIFF_ARG 0x2888 /* IsGoingOffCliff's fourth argument */
+#define HUWA_CLIFF_ARG 0x2888
 #define HUWA_HIT_FLAGS 0xa6efe0
 
 #include "common.h"
@@ -45,15 +24,9 @@ enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_B
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dExtSimpleModel_c file (sinit id 813) and animation (sinit id 814). */
 extern ModelFile gHuwahuwaModelModelFile;
 extern AnimFile gHuwahuwaMoveAnimationFile;
 
-/* dCc_c hitFlags bits this actor tests. 0x10 / 0x2000 / 0x4000 / 0x40000 /
- * 0x400000 are the names in dCc_c.h. 0x20000 is not in that table; this
- * function ORs it with the egg and explosion bits. 0x26fe0 is the attack
- * mask below the bounce check: spin, punch, kick, 0x100, slide, dive,
- * 0x800, egg, explosion and 0x20000. */
 enum {
     kHitMega = 0x10,
     kHitEggOrBlast = 0x26000,
@@ -67,8 +40,6 @@ enum {
     kRecoilFrames = 20
 };
 
-/* int-returning predicates: they are what make the ROM materialize 0/1
- * before testing it. A direct test of the bit or the ID does not. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kPlayerActorId;
 }
@@ -79,14 +50,10 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 
 daHuwa_c::~daHuwa_c() {}
 
-/* Vtable slot 29. 0x3c000 is 60.0; KillByInvincibleChar receives it and
- * does not read it. */
 s32 daHuwa_c::OnAimedAtWithEgg() {
     return FX32_CONST(60);
 }
 
-/* Poof, three coins, bone-1 particle, sound 0xd5, then the death table.
- * PlayBank3SoundAt is Sound::Play(bank 3, id, pos). */
 void daHuwa_c::KillWithCoins() {
     Vector3 dust;
     Vector3 dustCopy;
@@ -119,9 +86,6 @@ void daHuwa_c::KillWithCoins() {
     KillAndTrackInDeathTable();
 }
 
-/* Cylinder hits. Slot 29 is OnAimedAtWithEgg; called through dActor_c so it
- * stays a virtual call. IsSpinning is daPly_c::IsState of the state
- * SpinBounce enters. */
 void daHuwa_c::HandleCylinderHit() {
     dActor_c *other;
     unsigned int id;
@@ -193,11 +157,9 @@ void daHuwa_c::HandleCylinderHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+    player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
 }
 
-/* Yaw the model, plant its translation at pos>>3, then the drop shadow.
- * In Yoshi's mouth (mFlags 0x40000) neither the shadow nor Render runs. */
 void daHuwa_c::UpdateModelTransform() {
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
@@ -325,7 +287,5 @@ daHuwa_c *daHuwa_c_classInit() {
     return new daHuwa_c();
 }
 
-/* The two file-scope resource handles, in retail initializer order: the
-   model file, then the animation file. */
 ModelFile gHuwahuwaModelModelFile(ASSET_HUWAHUWA_MODEL_BMD);
 AnimFile gHuwahuwaMoveAnimationFile(ASSET_HUWAHUWA_MOVE_BCA);

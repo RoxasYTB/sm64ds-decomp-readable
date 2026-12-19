@@ -1,28 +1,3 @@
-//cpp
-/**
- * Rainbow Ride's Tricky Triangles (`dorifu`). Twin of the BitDW
- * leaf (`daObjKm1_Dorifu_c`) and the BitS leaf (`daObjKm3_Dorifu_c`).
- *
- * No fields of its own. InitResources / CleanupResources hand this
- * overlay's five-plank file table to daObjDorifu_c's shared
- * overloads. InitResources loads each slot 0 with dExtSimpleModel_c::LoadFile,
- * slot 1 with dBgW_Kc::LoadFile, slot 2 as CLPS into SetFile.
- * ov036 sinit constructs those SharedFilePtrs as file IDs
- * 1690 / 1691, 1692 / 1693, 1694 / 1695, 1696 / 1697, 1698 / 1699.
- *
- * The five-entry table is defined in this TU. Retail .data
- * order is typeinfo, type-name, profile, table, vtable.
- *
- * daObjRc_Dorifu_c_classInit is reconstructed (RTTI
- * daObjRc_Dorifu_c, RC_DORIFU registry). Retail does not
- * store that spelling.
- *
- * Note: the BMD/KCL SharedFilePtrs and CLPS_Blocks keep their
- * data_ov036_* linker names. The CLPS words sit before this TU's claimed
- * data (typeinfo); the SharedFilePtrs are BSS.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_rc_dorifu_AssetId {
     ASSET_RC_DORIFU0_BMD = 0x069a,
     ASSET_RC_DORIFU0_KCL = 0x069b,
@@ -39,8 +14,6 @@ enum d_a_obj_rc_dorifu_AssetId {
 #include "daObjRc_Dorifu_c.h"
 #include "SpawnInfo.h"
 
-/* The five drifting-stair collision blocks; each pairs a floor entry with a
-   wall entry under it. */
 extern CLPS_Block sObjRcDorifuClps2;
 
 extern CLPS_Block sObjRcDorifuClps3;
@@ -68,7 +41,7 @@ daObjRc_Dorifu_c *daObjRc_Dorifu_c_classInit() {
 
 extern "C" SpawnInfo<daObjRc_Dorifu_c> g_profile_RC_DORIFU = {
     daObjRc_Dorifu_c_classInit,
-    0x007b, /* RC_DORIFU registry id 123 */
+    0x007b,
     0x00fd,
     0,
     0x00500000,
@@ -91,10 +64,6 @@ s32 daObjRc_Dorifu_c::CleanupResources() {
     return daObjDorifu_c::CleanupResources(sRcDorifuResources);
 }
 
-/* Static-init globals (was the handwritten __sinit_ov036_0211279c shard).
- * Definition order is the retail initializer's construction order: the five
- * model handles (files 1690/1692/1694/1696/1698), then the five collision
- * handles (files 1691/1693/1695/1697/1699). */
 ModelFile gRcDorifu0ModelFile(ASSET_RC_DORIFU0_BMD);
 ModelFile gRcDorifu1ModelFile(ASSET_RC_DORIFU1_BMD);
 ModelFile gRcDorifu2ModelFile(ASSET_RC_DORIFU2_BMD);

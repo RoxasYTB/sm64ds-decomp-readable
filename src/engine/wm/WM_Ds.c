@@ -1,11 +1,3 @@
-/* NitroSDK wm_ds.c: WM data sharing. Every MP frame the parent gathers one
- * data set (a 4-byte header and every member's dataLength bytes in AID
- * order) and sends it to the children, who send their own data back.
- * dsInfo holds four sets in a ring; writeIndex is the set being filled,
- * sendIndex the next to send and readIndex the next WM_StepDataSharing
- * hands over. This SDK is older than pret's pokediamond: the sets go out
- * with WM_SetMPDataToPort, WM_DS_STATE_ERROR is 3, not 5, and
- * WM_EndDataSharing is not linked. */
 #include "types.h"
 #include "nitro/mi/memory.h"
 #include "nitro/os/cache.h"
@@ -13,23 +5,20 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
-#define WM_DS_AID_BITS 16 /* bits of the aid bitmap */
-#define WM_DS_CHILD_SEND_INDEX 3 /* a child's initial sendIndex: the last of the WM_DS_DATASET_NUM sets */
-#define WM_DS_CHILD_DATA_HALFWORDS 14 /* data[] offset of the child's own data inside its sending set */
+#define WM_DS_AID_BITS 16
+#define WM_DS_CHILD_SEND_INDEX 3
+#define WM_DS_CHILD_DATA_HALFWORDS 14
 
+#define WM_DS_SEQ_NONE        0xffff
 
-#define WM_DS_SEQ_NONE        0xffff /* a data-sharing sequence number nothing has been received with yet */
-
-/* NitroSDK WMPortSendCallback: only the fields read here. */
 typedef struct WMPortSendCallback {
     char pad0[2];
-    u16 errcode; /* 0x02 */
+    u16 errcode;
     char pad1[0xa - 0x4];
-    u16 port; /* 0x0a */
+    u16 port;
     char pad2[0x1c - 0xc];
-    u16 seqNo; /* 0x1c */
+    u16 seqNo;
 } WMPortSendCallback;
-
 
 void WmDataSharingSetDataCallback(void *arg);
 void WmDataSharingReceiveCallback_Parent(void *arg);
@@ -39,13 +28,6 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent);
 u16 *WmGetSharedDataAddress(WMDataSharingInfo *dsInfo, unsigned aidBitmap, u16 *receiveBuf,
                             int aid);
 
-/* NitroSDK WM_StartDataSharing(dsInfo, port, aidBitmap, dataLength,
- * doubleMode): with MP running, clear the sharing info, add this station's
- * own AID bit to aidBitmap and size a data set as dataLength per member
- * plus the WM_DS_HEADER_SIZE header (at most WM_DS_DATA_SIZE before it). The parent
- * (aid 0) primes the four sets, registers its port receive callback and
- * sends the first set (two in double mode); a child registers its own
- * receive callback and waits. */
 WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap, int dataLength,
                               int doubleMode) {
     u16 childMask = 1;
@@ -59,7 +41,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     volatile unsigned zero;
 
     sys = WM_GetSystemWork();
-    r = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD); // two states follow
+    r = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
     if (r != WM_ERRCODE_SUCCESS)
         return r;
 
@@ -125,7 +107,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
         WM_SetPortCallback(port, WmDataSharingReceiveCallback_Parent, dsInfo);
 
         cur = dsInfo->ds;
-        for (n = 0; n < ((dsInfo->doubleMode == 1) ? 2 : 1); n++) { // two data sets in double mode, otherwise one
+        for (n = 0; n < ((dsInfo->doubleMode == 1) ? 2 : 1); n++) {
             WMErrCode cr;
 
             dsInfo->writeIndex = (dsInfo->writeIndex + 1) % WM_DS_DATASET_NUM;
@@ -151,13 +133,6 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     return WM_ERRCODE_SUCCESS;
 }
 
-/* NitroSDK WM_StepDataSharing(dsInfo, sendData, receiveData): one frame of
- * data sharing. The parent (aid 0) resends a set the last send refused,
- * hands the oldest complete set to receiveData, then merges its own
- * sendData into the set being filled (WmDataSharingReceiveData) and sends
- * whatever is ready (WmDataSharingSendDataSet). A child arms or hands over
- * the received set and sends its own data to the parent. Returns 0 with a
- * set handed over, NO_DATASET when none was ready, FAILED on a send error. */
 WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
                              WMDataSet *receiveData) {
     WMErrCode result;
@@ -168,7 +143,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
     int state;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD); // two states follow
+    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
@@ -262,7 +237,6 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
         }
 
         if (changed != 0) {
-            /* the child stages its own data 0x20 bytes into the set it sends */
             u16 *addr = &dsInfo->ds[dsInfo->sendIndex].data[WM_DS_CHILD_DATA_HALFWORDS];
             WMErrCode cr;
             MI_CpuCopy16(sendData, addr, dsInfo->dataLength);
@@ -279,12 +253,6 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
     return result;
 }
 
-/* The port send callback WM_StartDataSharing, WM_StepDataSharing and
- * WmDataSharingSendDataSet pass to WM_SetMPDataToPort. The sharing it
- * belongs to is the port's WM_SetPortCallback argument. On success the
- * parent records the sent set's sequence number and steps sendIndex; a full
- * send queue backs a child's sendIndex up and asks for a retry
- * (WM_DS_STATE_RETRY_SEND); any other failure is WM_DS_STATE_ERROR. */
 void WmDataSharingSetDataCallback(void *arg) {
     WMPortSendCallback *callback = (WMPortSendCallback *)arg;
     WMArm9Buf *c = WM_GetSystemWork();
@@ -307,11 +275,6 @@ void WmDataSharingSetDataCallback(void *arg) {
     }
 }
 
-/* The parent's port receive callback. PORT_RECV stores the child's data
- * and tries to send the next set; CONNECTED just tries the send;
- * DISCONNECTED stops waiting for that child in the current set (and the
- * next one in double mode) before sending. A failed receive puts the
- * sharing into WM_DS_STATE_ERROR. */
 void WmDataSharingReceiveCallback_Parent(void *arg) {
     WMPortRecvCallback *callback = (WMPortRecvCallback *)arg;
     WMDataSharingInfo *dsInfo = (WMDataSharingInfo *)callback->arg;
@@ -346,10 +309,6 @@ void WmDataSharingReceiveCallback_Parent(void *arg) {
     dsInfo->state = WM_DS_STATE_ERROR;
 }
 
-/* The child's port receive callback. On PORT_RECV it copies the parent's
- * whole data set into ds[writeIndex], records its sequence number and steps
- * writeIndex; CONNECTED and DISCONNECTED are ignored. A failed receive puts
- * the sharing into WM_DS_STATE_ERROR. */
 void WmDataSharingReceiveCallback_Child(void *arg) {
     WMPortRecvCallback *callback = (WMPortRecvCallback *)arg;
     WMArm9Buf *h = WM_GetSystemWork();
@@ -387,10 +346,6 @@ void WmDataSharingReceiveCallback_Child(void *arg) {
     }
 }
 
-/* Store the data member aid sent into the data set still waiting for it
- * (ds[writeIndex], or in double mode the next one), at that member's slot,
- * or zero the slot when there is no data. The bit then moves from the set's
- * aidHeader to its receivedBitmap. */
 void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, int aid, const void *data) {
     u16 mask = (u16)(1 << aid);
     u16 aidBitmap = dsInfo->aidBitmap;
@@ -424,12 +379,6 @@ void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, int aid, const void *da
     OS_RestoreInterrupts(s);
 }
 
-/* Once every member has filled ds[writeIndex], step writeIndex, open the
- * next set (the one after it in double mode) for the ready children and the
- * parent, and send the full set to the children. excludeParent clears the
- * parent's own bit from the sent header. With no child to send to
- * (NO_CHILD) the set counts as sent; any failure but OPERATING is
- * WM_DS_STATE_ERROR. */
 void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent) {
     WMArm9Buf *ctx;
     OSIntrMode saved;
@@ -479,9 +428,6 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent) {
     }
 }
 
-/* NitroSDK WM_GetSharedDataAddress: where member aid's data sits in a
- * received data set, or 0 for a null dsInfo or receiveData or when the set
- * holds nothing from aid (its receivedBitmap bit is clear). */
 u16 *WM_GetSharedDataAddress(WMDataSharingInfo *dsInfo, WMDataSet *receiveData, int aid) {
     if (dsInfo == 0)
         return 0;
@@ -492,9 +438,6 @@ u16 *WM_GetSharedDataAddress(WMDataSharingInfo *dsInfo, WMDataSet *receiveData, 
     return WmGetSharedDataAddress(dsInfo, receiveData->aidHeader, receiveData->data, aid);
 }
 
-/* Member aid's slot in a set: receiveBuf, past dataLength bytes for each
- * member below aid in aidBitmap. pret's later SDK counts them with
- * MATH_CountPopulation; this one steps the bits itself. */
 u16 *WmGetSharedDataAddress(WMDataSharingInfo *dsInfo, unsigned aidBitmap, u16 *receiveBuf,
                             int aid) {
     int i;

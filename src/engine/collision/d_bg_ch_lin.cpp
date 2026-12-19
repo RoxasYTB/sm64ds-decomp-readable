@@ -1,21 +1,3 @@
-//cpp
-/* leftovers:
- * SetObjAndLine's marker stays above the definition: callers still declare
- * the unconverted Vec3* spelling, so the definition does not bind over the
- * plurality. GetClsnPos returns lineEnd through the canonical Vector3
- * value-return interface. The intact TU preserves its hidden-result ABI.
- * ResetResult uses the line base's value-returning endpoint getters.
- * D0 and the dBgPi thunks are emitted from the written destructor.
- */
-/* Compiler-emitted below from the written bodies (D0, dBgPi thunks); also
- * SetObjAndLine -- its callers still declare unconverted Vec3* spellings,
- * so its mark stays up here and the definition does not bind over the
- * plurality.
-*/
-/* dBgCh_Lin: line-segment collision query. dBgCh, a dBgPi hit at 0x10,
- * and a dM3dGLin at 0x38. Type name _ZTS9dBgCh_Lin, vtable _ZTV9dBgCh_Lin,
- * dBgPi secondary vtable VTable_dBgPi_dBgCh_LinThunk. lineEnd starts as the segment end and
- * becomes the hit point. The constructor and destructor are defined first. */
 #include "dBgCh_Lin.h"
 #include "math/CalcLib.h"
 
@@ -60,8 +42,6 @@ void dBgCh_Lin::SetClsnPos(const Vector3 &pos)
     lineEnd = pos;
 }
 
-/* Returns the line endpoint, or the collision point after a hit has
-   replaced lineEnd. */
 Vector3 dBgCh_Lin::GetClsnPos()
 {
     return lineEnd;

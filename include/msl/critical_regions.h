@@ -1,15 +1,6 @@
 #ifndef MSL_CRITICAL_REGIONS_H
 #define MSL_CRITICAL_REGIONS_H
 
-/* MSL's critical regions on NITRO: one NitroSDK mutex per region, with the
- * owning thread's id and a recursion count beside it. MSL inlines
- * __begin_critical_region and __end_critical_region into each caller. The
- * ROM lays the three arrays out as pret pokediamond's
- * arm9/asm/MSL_ARM_critical_regions_NITRO.s does -- __cs_id, __cs_ref, then
- * __cs -- nine regions each.
- * __exit takes region 0 and raise region 7 (+0x1c in the id and count
- * arrays, +0x8c in __cs, whose OSMutex is 0x14 bytes here). */
-
 #include "nitro/os/thread.h"
 
 enum critical_regions {
@@ -37,4 +28,4 @@ extern OSMutex __cs[num_critical_regions];
 }
 #endif
 
-#endif /* MSL_CRITICAL_REGIONS_H */
+#endif

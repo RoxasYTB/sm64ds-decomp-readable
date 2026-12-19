@@ -1,7 +1,5 @@
 #include "Ov007BinFile.h"
 
-/* Indexes a Nitro binary file: records its header and each block's header
- * and data pointer in f. */
 void BinFile_Index(Ov007BinFile *binFile, int file) {
     Ov007BinFileHeader *base;
     int i;

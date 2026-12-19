@@ -1,13 +1,9 @@
-//cpp
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
 #include "nitro/fx/fx_cp.h"
 
 extern "C" void AnimPlayer_Update(void *animPlayer);
 
-/* Poses the model from blendAnim's current frame and blends it in with
- * weight blendFrames / blendFrameCount, counting blendFrames down on the
- * frames that step the animations. */
 void Model_BlendPose(Ov007Model *m) {
     ModelComponents *model = m->model;
     Ov007AnimPlayer *animPlayer = m->blendAnim;

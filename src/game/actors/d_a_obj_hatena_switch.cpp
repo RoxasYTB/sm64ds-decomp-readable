@@ -1,26 +1,3 @@
-//cpp
-/**
- * Question Switch (profile HATENA_SWITCH / QUESTION_SWITCH 26).
- *
- * Ground-pound or walk-on switch: after an 8-frame press latch it swaps the
- * static KCL for the depressed one, sets the save bit, talks, and plays the
- * press animation.
- *
- * daObjHatenaSwitch_c is the ROM RTTI name. ov002 also
- * has EXCLAMATION_SWITCH(11), STAR_SWITCH(12), BLUE_COIN_SWITCH(10); this
- * class is QUESTION_SWITCH, not those.
- *
- * daObjHatenaSwitch_c_classInit is reconstructed (RTTI daObjHatenaSwitch_c,
- * HATENA_SWITCH registry). Retail does not store that spelling. Historical
- * alias QuestionSwitch_Spawn.
- *
- * What stays: gHatenaSwitchStaticClps / gHatenaSwitchMovingClps are CLPS blocks this TU does
- *   not own.
- * What stays: gSaveBlock / gMsgChoiceResult / gMsgBoxOpen are arm9
- *   scratch/save globals.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_hatena_switch_AssetId {
     ASSET_HATENA_SWITCH_BCA = 0x046c,
     ASSET_HATENA_SWITCH_BMD = 0x046d,
@@ -43,39 +20,27 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_HATENA_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES 8
 #define OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES 75
 #define OBJ_HATENA_SWITCH_BEHAVIOR_PRESS_TIMER_FRAMES 8
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_HATENA_SWITCH_MSG_BEHAVIOR 0x183
-#define OBJ_HATENA_SWITCH_BGM_RATE 0x8777 /* Sound::PlaySub's fx32 argument (about 8.5) for NCS_BGM_NAZO */
-#define OBJ_HATENA_SWITCH_TALK_AFTER_HELD 1 /* ShowMessage's after-talk argument: the player stays held by the actor */
-#define OBJ_HATENA_SWITCH_TALK_CAMERA_FLAG_3 2 /* ShowMessage's camera argument: the player calls the camera's SetFlag_3 */
-#define OBJ_HATENA_SWITCH_CHOICE_SKIP 2 /* gMsgChoiceResult of the answer that leaves without saving (1 saves) */
+#define OBJ_HATENA_SWITCH_BGM_RATE 0x8777
+#define OBJ_HATENA_SWITCH_TALK_AFTER_HELD 1
+#define OBJ_HATENA_SWITCH_TALK_CAMERA_FLAG_3 2
+#define OBJ_HATENA_SWITCH_CHOICE_SKIP 2
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HATENA_SWITCH_CLSN_SCALE 0x199
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_HATENA_SWITCH_POS_SHIFT 3
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hatena_switch_ActorId {
     ACTOR_PLAYER = 191,
     ACTOR_BLOCK_S = 194,
 };
 
-/* Plain VecFx32 stack values avoid pulling unrelated Vector3 special
- * members into this TU while preserving their measured three-word ABI. */
-/* Actor ID 0xbf is PLAYER, 0xc2 is CRATE. dActor_c::mFlags bit 0x08 is
- * written by the framework while the actor is off screen. These
- * int-returning predicates are what make the ROM materialize 0/1 before
- * testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -88,8 +53,6 @@ static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
-/* Retail static init constructs these 8-byte handles and registers their
- * destructors. */
 extern ModelFile gHatenaSwitchModelFile;
 extern AnimFile gHatenaSwitchAnimationFile;
 extern ClsnFile gHatenaSwitchStartCollisionFile;
@@ -99,16 +62,10 @@ extern CLPS_Block gHatenaSwitchMovingClps;
 extern u8 gMsgChoiceResult;
 extern u8 gMsgBoxOpen;
 
-/*
- * Every instruction the cartridge has here falls out of the one `new`.
- * Reconstructed spelling from ROM RTTI plus later EAD lineage; historical
- * alias QuestionSwitch_Spawn. */
 daObjHatenaSwitch_c *daObjHatenaSwitch_c_classInit() {
     return new daObjHatenaSwitch_c();
 }
 
-/* HATENA_SWITCH is the literal ROM registry ID. The g_profile spelling is a
- * lineage-supported reconstruction; historical alias QuestionSwitch_SpawnInfo. */
 extern "C" SpawnInfo<daObjHatenaSwitch_c> g_profile_HATENA_SWITCH = {
     daObjHatenaSwitch_c_classInit,
     0x001a,
@@ -305,8 +262,6 @@ s32 daObjHatenaSwitch_c::UpdateClsnState() {
 void daObjHatenaSwitch_c::OnGroundPounded(dActor_c &other) {
     mPressTimer = 0;
 }
-/* ROM ordinals 0/1 -- D1 and D0 are emitted
- * naturally by the inline destructor and InitResources vtable instantiation. */
 
 ModelFile gHatenaSwitchModelFile(ASSET_HATENA_SWITCH_BMD);
 AnimFile gHatenaSwitchAnimationFile(ASSET_HATENA_SWITCH_BCA);

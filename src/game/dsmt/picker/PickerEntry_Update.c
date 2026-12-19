@@ -10,16 +10,12 @@ extern void MenuEffect_RemoveAll(void);
 extern void Menu_SetupScene3D(int scene);
 extern Ov007MenuState *PickerScene_GetDisplayState(void);
 
-#define PICKER_ENTRY_BUTTONS_FRAME 40 /* frame of the run step on which the picker's buttons come up */
+#define PICKER_ENTRY_BUTTONS_FRAME 40
 
 typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->transitionMode == 0x20
                                                           ? 1
                                                           : -1];
 
-/* Updates the picker entry screen, from the title into the picker: captures
- * the display, steps BG modes 3 and 4, frees the figure scene and sets up the
- * picker, then waits for the picker's display state (8 after a tap, 5 after
- * a button) to go to the picker show or picker draw screen. */
 void PickerEntry_Update(void)
 {
     Ov007Work *work = gMenuWork;

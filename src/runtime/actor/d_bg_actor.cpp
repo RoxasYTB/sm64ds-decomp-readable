@@ -1,26 +1,3 @@
-//cpp
-/* dBgActor_c -- the base of the level-object family (ov002).
- *
- * Platforms, lifts, blocks: a model, a moving mesh collider, and the matrix
- * pinning the collider to the model. Kill (slot 31) is the one virtual this
- * class adds -- and the key function, so this TU owns the vtable with D1/D0
- * dragged in beside it. Mega Mario launches these actors flying via
- * KillByMegaChar/UpdateKillByMegaChar; IsClsnInRange* toggle the collider by
- * camera distance. Size is asserted in include/dBgActor_c.h (0x320).
- * The TU ends with the collision events a mover sends to the object whose
- * collider it hit (first in this file).
- *
- * Written last-to-first: mwccarm emits one .text section per function in
- * reverse source order. Do not reorder.
- *
- * deslop leftovers:
- * - UpdateModelMatrixAboutPivot keeps its ROM label: the mega-knockback model-matrix
- *   helper, called only from UpdateKillByMegaChar. It is a member: the ROM
- *   places it between Kill and UpdateKillByMegaChar.
- * - daPly_c is only forward-declared here, so the closest player's position
- *   is read through a dActor_c cast rather than pulling in daPly_c.h.
- * - gScratchMtx is the shared scratch matrix; no header owns it, TU-local.
- */
 #include "dBgActor_c.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
@@ -33,47 +10,12 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_trig.h"
 
-/* --- Collision events. ------------------------------
- *
- * The character side of a hit on a level object: given the mover's dBgCh_Actr
- * (its mesh collider checker) and the mover, find the actor that owns the
- * collider it touched -- a dBgActor_c -- and deliver one dActor_c event to it.
- * One function per event, written from the top slot down:
- *
- *   NotifyFloorGroundPounded          floor    -> OnGroundPounded          (slot 21)
- *   NotifyWallAttacked1               wall     -> OnAttacked1              (slot 22)
- *   NotifyFrontAttacked2              ray      -> OnAttacked2              (slot 23)
- *   NotifyFrontKicked                 ray      -> OnKicked                 (slot 24)
- *   NotifyWallPushed                  wall     -> OnPushed                 (slot 25)
- *   NotifyWallHitByCannonBlastedChar  wall     -> OnHitByCannonBlastedChar (slot 26)
- *   NotifyHitByMegaChar               any      -> OnHitByMegaChar          (slot 27)
- *   NotifyCeilingHitFromUnderneath    ceiling  -> OnHitFromUnderneath      (slot 28)
- *   CheckHazardSurfaces               ceiling/wall hazards that hurt the player
- *
- * Callers are daPly_c, daBmb_c and daObjBlockS_c. They take the mover as the
- * event's `other'. The two ray functions cast a line from 60 units above the
- * mover along its facing -- 100 units for OnAttacked2, 150 for OnKicked, 130
- * for either when the mover's param1 is 2 -- and copy the hit record out of
- * the line checker before asking it for the collider ID.
- *
- * Leftovers: C linkage and each caller's own scalar spelling of these names
- * are kept (decl_common.h declares three of them and daObjBlockS_c a fourth;
- * their parameter types stay agreeable with those). The ceiling and any-hit
- * queries on dBgCh_Actr have no member declaration yet and are called by ROM
- * label. The ray and ceiling hits are copied into a local dBgPi by its
- * implicit copy constructor, and its destructor runs on every exit. */
-
 extern "C" {
-/* dBgCh_Actr queries (src/engine/collision/d_bg_ch_actr.cpp), not yet
-   declared in dBgCh_Actr.h. */
-int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn); /* mSphereClsn.flags & 0x10: the ceiling bit */
-void *dBgCh_Actr_GetUnderResult(void *clsn); /* mSphereClsn.GetUnderResult(): the ceiling hit */
-/* d_a_ply_methods.cpp: sets 0x20 in daPly_c::mStateFlags. */
+int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
+void *dBgCh_Actr_GetUnderResult(void *clsn);
 void MarkHitLevelObject(daPly_c *player);
 }
 
-/* Is this actor of the given kind? An int-returning inline: the ROM
-   materialises the 0/1 result before it branches on it. */
 static inline int IsActorID(const dActor_c *actor, int id) {
     return actor->actorID == id;
 }
@@ -81,16 +23,16 @@ static inline int IsActorID(const dActor_c *actor, int id) {
 #include "BgChEvt.h"
 #include "sound_data.h"
 
-#define MODEL_POS_SHIFT 3 /* the model matrix uses the actor position at 1/8 scale */
+#define MODEL_POS_SHIFT 3
 
-#define BG_ACTOR_ID_PLAYER    0xbf  /* PROFILE_PLAYER */
-#define BG_ACTOR_ID_KI_HASIRA 0x3a  /* PROFILE_KI_HASIRA */
-#define BG_ACTOR_ID_SLIDE_BOX 0x139 /* PROFILE_SLIDE_BOX */
-#define BG_CHAR_WARIO         2     /* daPly_c param1 */
+#define BG_ACTOR_ID_PLAYER    0xbf
+#define BG_ACTOR_ID_KI_HASIRA 0x3a
+#define BG_ACTOR_ID_SLIDE_BOX 0x139
+#define BG_CHAR_WARIO         2
 #define BG_PUNCH_REACH        0x64
 #define BG_KICK_REACH         0x96
 #define BG_WARIO_REACH        0x82
-#define ACTOR_FLAG_OFF_SCREEN 0x8   /* dActor_c::mFlags */
+#define ACTOR_FLAG_OFF_SCREEN 0x8
 #define BG_MEGA_KNOCKBACK_FRAMES 30
 
 int BgChEvt::NotifyFloorGroundPounded(dActor_c *other) {
@@ -267,14 +209,6 @@ int BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c *other) {
     return 0;
 }
 
-/* Only for the player (actor ID 0xbf): a ceiling owned by actor ID 0x3a hurts
- * for 3, a wall owned by actor ID 0x139 hurts for 1 and plays sound 0xb5 at
- * that actor; both with knockback 0xc000. clsn is the mover's dBgCh_Actr
- * (daPly_c::mMeshClsn at +0x380). The ceiling hit is copied into a local
- * dBgPi first, so it takes the lowest stack slot; each hurt point is a
- * Vector3 scoped to its own branch. The scalar Hurt ABI remains a measured
- * reconstruction boundary. */
-
 int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dActor_c *owner;
@@ -294,7 +228,7 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
                     hurtFrom.y = from->y;
                     hurtFrom.z = from->z;
                 }
-                ((daPly_c *)player)->Hurt(hurtFrom, 3, FX32_CONST(12), 1, 0, 1); // the u32 after the source position is 3 here (0 in the other callers)
+                ((daPly_c *)player)->Hurt(hurtFrom, 3, FX32_CONST(12), 1, 0, 1);
                 return 1;
             }
         }
@@ -321,15 +255,10 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
     return 0;
 }
 
-/* Base step, vptr store, then mModel and mMeshCollider in declaration order:
- * the compiler's own sequence, so the body is empty. */
 dBgActor_c::dBgActor_c()
 {
 }
 
-/* Same enable/disable-by-distance as IsClsnInRange, except an off-screen actor
- * (mFlags & 8) always drops its collider, and radius 0 unconditionally enables
- * instead of falling back to the clip volume. */
 int dBgActor_c::IsClsnInRangeOnScreen(fx32 radius, fx32 yOffset) {
     int offScreen = (mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
     if (offScreen) {
@@ -362,9 +291,6 @@ int dBgActor_c::IsClsnInRangeOnScreen(fx32 radius, fx32 yOffset) {
     return 1;
 }
 
-/* Keeps the mesh collider in the world only while the closest player is within
- * radius of (pos + yOffset). Zero radius falls back to the clip volume
- * (mClipRadius, shifted into fx32); zero yOffset to mClipOffsetY. */
 int dBgActor_c::IsClsnInRange(fx32 radius, fx32 yOffset) {
     Vector3 center;
     center.x = mPos.x;
@@ -388,8 +314,6 @@ int dBgActor_c::IsClsnInRange(fx32 radius, fx32 yOffset) {
     return 1;
 }
 
-/* Rebuilds the model matrix from the yaw and drops the position into its
- * translation row at 1/8 scale, the model-space unit. */
 void dBgActor_c::UpdateModelPosAndRotY()
 {
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
@@ -398,8 +322,6 @@ void dBgActor_c::UpdateModelPosAndRotY()
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* The collider follows the model: copy its matrix, overwrite the translation
- * with the actor position, and hand it to the collider. */
 void dBgActor_c::UpdateClsnPosAndRot()
 {
     mClsnMat = mModel.mat4x3;
@@ -409,11 +331,6 @@ void dBgActor_c::UpdateClsnPosAndRot()
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* One frame of the mega-knockback flight KillByMegaChar starts: probe 200
- * units ahead along the launch heading and reverse it into a wall, tumble by
- * the per-frame angle steps, integrate, and Kill() when the fuse runs out.
- * Callers (pushblock, signpost, ski lift, Bill Blaster) pass the X step and a
- * model-pivot height; nonzero return means "still flying". */
 int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, fx32 pivotY) {
     Vector3 probe;
     Vector3 rayEnd;
@@ -447,8 +364,6 @@ int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, f
     return 1;
 }
 
-/* The mega-knockback model matrix: actor position at 1/8 scale, rotated about
- * a pivot pivotY above it (translate up, rotate, translate back). */
 void dBgActor_c::UpdateModelMatrixAboutPivot(int pivotY) {
     Vector3 modelPos;
     Vec3_Asr(&modelPos, &mPos, MODEL_POS_SHIFT);
@@ -459,13 +374,6 @@ void dBgActor_c::UpdateModelMatrixAboutPivot(int pivotY) {
     mModel.mat4x3 = gScratchMtx;
 }
 
-/* Slot 31, the one virtual this class adds (and the key function). Poof 100
- * units up, dust at the actor, sound, gone.
- *
- * MEMBERWISE, NOT `dustPos = pos`. Vector3 declares a destructor (see
- * types.h), so it is non-POD, and a whole-object assignment compiles to an
- * ldm/stm pair -- four instructions where the ROM has six. Three field
- * stores are what the cartridge does. */
 void dBgActor_c::Kill()
 {
     Vector3 pos;
@@ -485,9 +393,6 @@ void dBgActor_c::Kill()
     MarkForDestruction();
 }
 
-/* Mega Mario's shockwave hits: shake the ground, arm the knockback flight
- * (20 u/frame away from the player, 30 up, gravity 2, 30-frame fuse), and
- * take the mesh collider out of the world. */
 void dBgActor_c::KillByMegaChar(daPly_c &player) {
     Vector3 v;
     v.x = mPos.x;
@@ -504,7 +409,3 @@ void dBgActor_c::KillByMegaChar(daPly_c &player) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 }
-
-/* Nothing forces D0/D1 here: this TU defines Kill (slot 31), the class's key
- * function, so the vtable is emitted here and drags both destructor variants
- * with it. */

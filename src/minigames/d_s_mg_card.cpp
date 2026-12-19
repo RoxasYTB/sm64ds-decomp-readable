@@ -1,26 +1,12 @@
-//cpp
-/* Picture Poker: the scene, the player's cards and the dealer's cards
- * (ov006/dScMgCard_c, 37 functions).
- *
- * Keep definition order: the compiler emits functions in reverse. The scene
- * destructor is inline in dScMgCard_c.h, so its D1 and D0 come out first,
- * as in the cartridge. The two card destructors are defined at the bottom
- * of this file and their D1s follow the scene's D0. The card constructors
- * are implicit and come out after the factory that uses them.
- *
- * leftovers:
- *   - the ov004 and ov006 helpers are unnamed in symbols.txt.
- */
-
-#define CARD_RANK_PAIR           1 /* EvaluateHand results, best last */
+#define CARD_RANK_PAIR           1
 #define CARD_RANK_TWO_PAIR       2
 #define CARD_RANK_THREE_OF_KIND  3
 #define CARD_RANK_FULL_HOUSE     4
 #define CARD_RANK_FOUR_OF_KIND   5
 #define CARD_RANK_FIVE_OF_KIND   6
-#define CARD_BUTTON_HALF_W       0x48 /* the touch box around (CARD_HUD_X, CARD_HUD_Y) */
+#define CARD_BUTTON_HALF_W       0x48
 #define CARD_BUTTON_HALF_H       0x14
-#define CARD_ROW_FIRST_X         0x2c /* x of the first card of a row, then CARD_ROW_STEP apart */
+#define CARD_ROW_FIRST_X         0x2c
 #define CARD_ROW_STEP            0x28
 #define CARD_PAYOUT_SPRITE_X     40
 #define CARD_PAYOUT_ROW_Y        0xc
@@ -45,71 +31,65 @@
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_CARD_UP_NCG_BIN 0x00bd
 #define ASSET_D_2D_MG_CARD_UP_NCL_BIN 0x00be
 
-
-/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
+#define CARD_HAND_SIZE   5
+#define CARD_FACE_FRAMES 5
+#define CARD_SORT_KEY_BEST -2
+#define CARD_SORT_KEY_NEXT -1
+#define CARD_FACE_START_WEIGHT 5
+#define CARD_MULTI_SWAP_MIN 2
+#define CARD_PAYOUT_ROW_BOTTOM_Y 0xb0
 
-#define CARD_HAND_SIZE   5 /* cards in each hand */
-#define CARD_FACE_FRAMES 5 /* sprite frames per face in sCardFaceSprites: the flip animation */
-#define CARD_SORT_KEY_BEST -2 /* ArrangeHand: the most frequent face sorts first ... */
-#define CARD_SORT_KEY_NEXT -1 /* ... then the second pair, then the singles (0) */
-#define CARD_FACE_START_WEIGHT 5 /* every face's weight when a round starts */
-#define CARD_MULTI_SWAP_MIN 2 /* exchanging this many cards plays NCS_SE_MGM_C_TURN_ALL1, fewer NCS_SE_MGM_C_TURN_ONLY */
-#define CARD_PAYOUT_ROW_BOTTOM_Y 0xb0 /* y of the first highlight row, the table stacks upward */
-
-/* dScMgCard_c::mState: the round's steps, in the order UpdateState runs them
-   (state 0 is idle before StartRound). */
-#define CARD_ROUND_START         1  /* arms the prompt, waits for the dealer to shuffle */
-#define CARD_ROUND_DEAL_IN       2  /* the first hands fly in, one card per card dealt */
-#define CARD_ROUND_PAUSE         3  /* CARD_DEAL_PAUSE_FRAMES before the exchange prompt */
-#define CARD_ROUND_PICK          4  /* the player marks cards and touches the exchange button */
-#define CARD_ROUND_PLAYER_DRAW   5  /* replacement cards are dealt to the player */
-#define CARD_ROUND_MARK_DEALER   6  /* the dealer marks its unpaired cards for exchange */
-#define CARD_ROUND_DEALER_DRAW   7  /* replacement cards are dealt to the dealer */
-#define CARD_ROUND_REVEAL        8  /* the dealer's cards are put back in the row */
-#define CARD_ROUND_ARRANGE       9  /* both hands are sorted (NCS_SE_MGM_C_SORT) */
-#define CARD_ROUND_WAIT_HOME     10 /* waits for every card to reach its sorted slot */
-#define CARD_ROUND_LIFT          11 /* cards flip (NCS_SE_MGM_C_TURN_POKER) after CARD_LIFT_DELAY_FRAMES */
-#define CARD_ROUND_SHOW_RANKS    12 /* the two hand-rank banners and the record save */
-#define CARD_ROUND_RESOLVE       13 /* win, loss or draw is applied */
-#define CARD_END_SHOW_RESULT     0xe  /* CanEndState: banner for the comparison result */
-#define CARD_END_PAYOUT          0xf  /* starts the payout, loss or refund */
-#define CARD_END_WAIT_COINS      0x10 /* waits for the coin counter to finish */
-#define CARD_END_CHECK_CREDITS   0x11 /* flies both hands off unless the player is out of credits */
-#define CARD_END_WAIT_FLY_OFF    0x12 /* waits CARD_ONE_SECOND for the cards to leave */
+#define CARD_ROUND_START         1
+#define CARD_ROUND_DEAL_IN       2
+#define CARD_ROUND_PAUSE         3
+#define CARD_ROUND_PICK          4
+#define CARD_ROUND_PLAYER_DRAW   5
+#define CARD_ROUND_MARK_DEALER   6
+#define CARD_ROUND_DEALER_DRAW   7
+#define CARD_ROUND_REVEAL        8
+#define CARD_ROUND_ARRANGE       9
+#define CARD_ROUND_WAIT_HOME     10
+#define CARD_ROUND_LIFT          11
+#define CARD_ROUND_SHOW_RANKS    12
+#define CARD_ROUND_RESOLVE       13
+#define CARD_END_SHOW_RESULT     0xe
+#define CARD_END_PAYOUT          0xf
+#define CARD_END_WAIT_COINS      0x10
+#define CARD_END_CHECK_CREDITS   0x11
+#define CARD_END_WAIT_FLY_OFF    0x12
 #define CARD_DEAL_PAUSE_FRAMES   16
 #define CARD_LIFT_DELAY_FRAMES   20
 #define CARD_BANNER_X            0x80
 #define CARD_DEALER_BANNER_Y     0x48
 #define CARD_PLAYER_BANNER_Y     0x78
 #define CARD_TOP_SCREEN_Y_OFFSET 0x20
-#define CARD_BLEND_EVA           0x10 /* G2_SetBlendAlpha coefficients, out of 16 */
+#define CARD_BLEND_EVA           0x10
 #define CARD_BLEND_EVB           8
-#define CARD_OAM_MODE_MASK       0xc00  /* attr0 object-mode bits 10-11 */
-#define CARD_OAM_MODE_XLU        0x400  /* attr0 object mode 1 (semi-transparent), in bits 10-11 */
-#define CARD_OAM_PALETTE_MASK    0xf000 /* attr2 palette number */
-#define CARD_OAM_TMPL_END        0xffff /* the attr3 that ends the template table */
-#define CARD_BLINK_BIT           8    /* mFrameCounter bit that flashes the marked cards */
-#define CARD_PAIR_SIZE           2 /* cards of one face that make a pair */
-#define CARD_HIGHLIGHT_NONE      0 /* index into sCardPayoutHighlightSprites[face]: row not highlighted, */
-#define CARD_HIGHLIGHT_PLAYER    1 /* highlighted for the player's hand, */
-#define CARD_HIGHLIGHT_DEALER    2 /* highlighted for the dealer's hand */
-#define CARD_HUD_BLINK_BIT       0x10 /* mFrameCounter bit that alternates the rank-row highlights */
-#define CARD_TOUCH_X_MIN         8    /* a tap grabs a card when (tap - card pos) is within [8, 0x28] in x ... */
+#define CARD_OAM_MODE_MASK       0xc00
+#define CARD_OAM_MODE_XLU        0x400
+#define CARD_OAM_PALETTE_MASK    0xf000
+#define CARD_OAM_TMPL_END        0xffff
+#define CARD_BLINK_BIT           8
+#define CARD_PAIR_SIZE           2
+#define CARD_HIGHLIGHT_NONE      0
+#define CARD_HIGHLIGHT_PLAYER    1
+#define CARD_HIGHLIGHT_DEALER    2
+#define CARD_HUD_BLINK_BIT       0x10
+#define CARD_TOUCH_X_MIN         8
 #define CARD_TOUCH_X_END         0x29
-#define CARD_TOUCH_Y_END         0x31 /* ... and within [0, 0x30] in y */
-#define CARD_HAND_BASE_Y_ROW     5    /* sprite frames per face in sCardFaceSprites */
-#define CARD_NUM_FACES   6 /* distinct card faces; the value 6 stands for no face */
+#define CARD_TOUCH_Y_END         0x31
+#define CARD_HAND_BASE_Y_ROW     5
+#define CARD_NUM_FACES   6
 #define CARD_LAST_FACE   (CARD_NUM_FACES - 1)
 #define CARD_NO_FACE     6
 #define CARD_MAIN_OBJ_PLTT_BYTES 0x20
 #define CARD_SUB_OBJ_PLTT_BYTES  0x100
-#define CARD_SPRITE_CENTER       24 /* px from a card's position to its sprite origin */
+#define CARD_SPRITE_CENTER       24
 #define CARD_HALF_SECOND   30
 #define CARD_ONE_SECOND    60
 #define CARD_RESULT_DELAY  90
@@ -121,31 +101,27 @@
 #define CARD_HUD_Y         0x58
 #define CARD_PAYOUT_X      0x14
 
-/* dMgCardObj_c::mState and dMgDilarCardObj_c::mState, as their Update
-   dispatches them (see dMgCardObj_c::Update). */
 #define CARD_IDLE     0
-#define CARD_FLY_IN   1  /* fly in from off-screen and settle */
-#define CARD_IN_HAND  2  /* settled in the row; touching it selects it */
-#define CARD_SELECTED 3  /* raised for the exchange; touching it puts it back */
-#define CARD_DISCARD  4  /* leaves for the deck */
-#define CARD_DEAL     5  /* a fresh card turns over into the row */
-#define CARD_AT_DECK  6  /* waits at the deck position */
-#define CARD_FLY_HOME 7  /* flies to its mHome.x slot */
+#define CARD_FLY_IN   1
+#define CARD_IN_HAND  2
+#define CARD_SELECTED 3
+#define CARD_DISCARD  4
+#define CARD_DEAL     5
+#define CARD_AT_DECK  6
+#define CARD_FLY_HOME 7
 #define CARD_HOME     8
-#define CARD_SETTLE   9  /* settles into the dealt row */
+#define CARD_SETTLE   9
 #define CARD_FLY_OFF  0xa
 
-/* By-value five-card ordering table. */
 typedef struct 
 {
   s32 v[5];
 } Five;
 
-/* Sprite template record; attr3 terminates the table at 0xffff. */
 typedef struct OamAttrTmpl {
-    u32 attr0; /* 0x0 */
-    u16 attr2; /* 0x4 */
-    u16 attr3; /* 0x6 */
+    u32 attr0;
+    u16 attr2;
+    u16 attr3;
 } OamAttrTmpl;
 
 extern "C" {
@@ -197,27 +173,10 @@ extern void MgCoins_StartPayout(int a);
 extern void MgCoins_Reset(void);
 extern void LoadCard2SubBg3(void *);
 
-/* `new` inlines the implicit constructor: the base chain, this class's
-   vptr, mDealer, then the two hands through __cxa_vec_ctor. The two card
-   classes' implicit constructors are generated here, as the ROM's
-   _ZN12dMgCardObj_cC1Ev and _ZN17dMgDilarCardObj_cC1Ev, the last two functions of the run. */
 void *dScMgCard_c_classInit() {
     return new dScMgCard_c;
 }
 
-/* Engine calls by their C++ names. The parameter types are read off the
-   ROM's mangled names: `j` unsigned int, `t` unsigned short, `s` short,
-   `Riii` int reference, `Rsss` short reference. */
-
-/* Slot 0. Loads and decompresses the OBJ tiles and palettes for both
- * engines, sets blending, patches the OAM template list, spawns the two rows
- * of five card sprites and resets the shared counters. It ends with a
- * virtual call to StartRound(-1), which resets the round. */
-/* One OAM attribute-template entry: the list is a u32 attr word, then the two
- * 16-bit attrs, then an 8-byte stride. Spelled as a struct rather than as casts
- * off a u32* because the ROM addresses all three off ONE base register at
- * displacements 0/4/6; `*((u16 *)e + 2)` makes b56 materialise a second base
- * (`add r2, r3, #4`), and that one extra instruction moves the literal pool. */
 s32 dScMgCard_c::InitResources()
 {
     void *mainTiles, *mainPalette, *subTiles, *subPalette;
@@ -247,11 +206,7 @@ s32 dScMgCard_c::InitResources()
         u16 last;
         do {
             entry->attr0 = (entry->attr0 & ~CARD_OAM_MODE_MASK) | CARD_OAM_MODE_XLU;
-            /* NOT `entry->attr2 &= ~0xf000;`. Compound assignment makes b56 CSE the
-             * field's address and materialise it (`add r2, r3, #4`), then reach
-             * attr3 at +2 off that; the ROM keeps ONE base and uses +4 / +6.
-             * The extra instruction moves the literal pool and shifts every
-             * pc-relative load in the function. */
+
             u16 bits = entry->attr2;
             entry->attr2 = (bits & ~CARD_OAM_PALETTE_MASK);
             last = entry->attr3;
@@ -266,7 +221,7 @@ s32 dScMgCard_c::InitResources()
         return 0;
 
     {
-        int y = CARD_ROW_FIRST_X; /* the row position, in pixels before << 12 */
+        int y = CARD_ROW_FIRST_X;
         int i;
         for (i = 0; i < CARD_HAND_SIZE; i++) {
             pos[0] = y << 12;
@@ -293,10 +248,6 @@ s32 dScMgCard_c::InitResources()
     return 1;
 }
 
-/* Slot 18 resets the round: clear the selected-card counter and highlights,
- * restore the face weights, redeal both hands, and restart at state 1.
- * The inherited actor-style name is retained for the existing interface;
- * it does not establish this scene callback's original name or event. */
 void dScMgCard_c::StartRound(int mode)
 {
     int i;
@@ -306,10 +257,10 @@ void dScMgCard_c::StartRound(int mode)
     mPlayerHandFace2 = CARD_NO_FACE;
     mDealerHandFace = CARD_NO_FACE;
     mDealerHandFace2 = CARD_NO_FACE;
-    mDealer.StartShuffle(4 /* shuffle rounds */, CARD_HAND_SIZE, &mDealCount);
+    mDealer.StartShuffle(4 , CARD_HAND_SIZE, &mDealCount);
 
     mDealer.mReserved = 1;
-    mDealer.mHand = 2; /* picks the dealer's deal_end2 animation (see Dealer.h) */
+    mDealer.mHand = 2;
     dScMgCard_c::FillWeights(CARD_FACE_START_WEIGHT);
 
     for (i = 0; i < CARD_HAND_SIZE; i++) {
@@ -328,10 +279,6 @@ void dScMgCard_c::StartRound(int mode)
     mState = 1;
 }
 
-/* Slot 19 advances the round-end sequence: show the comparison result,
- * settle the score, fly both hands off, and wait for the final timer.
- * Returns 1 when complete. The inherited actor-style name does not imply
- * that a Picture Poker player has been swallowed. */
 int dScMgCard_c::CanEndState(int mode)
 {
     switch (mState) {
@@ -397,38 +344,21 @@ int dScMgCard_c::CanEndState(int mode)
     return 0;
 }
 
-/* Slot 21 selects a tier from 1 to 4 according to mHudScore and passes it
- * to MgCoins_RaiseBet. The inherited name does not establish an actor
- * ground-pound event or the original name of this scene callback. */
 void dScMgCard_c::OnDealDone() {
     int x = mHudScore;
     int v;
-    if (x < 5) { /* the bet-raise tier steps up every 5 points of mHudScore */
+    if (x < 5) {
         v = 1;
-    } else if (x < 10) { /* tier 2 from 5, 3 from 10, 4 from 15 points */
-        v = 2; /* bet tier 2 */
-    } else if (x < 15) { /* mHudScore 10 to 14 */
-        v = 3; /* bet tier 3 */
-    } else { /* 15 and above */
-        v = 4; /* bet tier 4 */
+    } else if (x < 10) {
+        v = 2;
+    } else if (x < 15) {
+        v = 3;
+    } else {
+        v = 4;
     }
     MgCoins_RaiseBet(v);
 }
 
-/* dScMgCard_c::UpdateState -- the round's own state machine, one long
- * switch on mState that Behavior drives every frame; the tail past the
- * switch Updates all ten cards, both hands, every frame. Steps 1-5 arm
- * the prompt and read the touched slot, mirroring the pick onto the
- * matching card of BOTH hands and waiting for the lift; 6-8 run the
- * dealer's reveal the same way; 9-13 settle the round -- arrange both
- * hands, flip and lift them, evaluate and compare them, then pay the
- * win out or take the loss's chip. mState mostly just `++`s and
- * mStateTimer carries each step's countdown; the two highlight pairs
- * and the card states carry the rest. The singleton
- * gMgScene is the active dScMgBase_c (see its own note in
- * notes/minigame-provenance.md): mCredits is the coin counter,
- * mHudScore the chip tally, mBestHudScore its high-water mark. Coined name;
- * the ROM's symbol is address-only. */
 void dScMgCard_c::UpdateState()
 {
     int cnt3;
@@ -637,7 +567,6 @@ void dScMgCard_c::UpdateState()
             t4 = dScMgCard_c::EvaluateHand(mArray2, &mDealerHandFace);
             t5 = dScMgCard_c::EvaluateHand(mArray1, &mPlayerHandFace);
             if (sCardSelectLocked[0] != 0 && sCardSelectLocked[0] != 0) {
-                /* the hand-value fanfares sit at sound bank 22 up */
                 Mg_ShowBanner(t4 + MG_BANNER_NO_PAIR, CARD_BANNER_X, CARD_DEALER_BANNER_Y, 0, -1, MG_BANNER_STYLE_SLIDE_TOP);
                 Mg_ShowBanner(t5 + MG_BANNER_NO_PAIR, CARD_BANNER_X, CARD_PLAYER_BANNER_Y, 0, -1, MG_BANNER_STYLE_SLIDE_BOTTOM);
                 if (t4 != t5) {
@@ -722,8 +651,6 @@ void dScMgCard_c::UpdateState()
     sCardSwapRequested = 0;
 }
 
-/* Slot 6. mDealer is the 0x270-byte table this family of scenes shares;
- * Dealer::Update steps it. */
 s32 dScMgCard_c::Behavior()
 {
     mFrameCounter += 1;
@@ -733,10 +660,6 @@ s32 dScMgCard_c::Behavior()
     return 1;
 }
 
-/* dScMgCard_c::Render -- vtable slot 9.
- *
- * Attributed by tools/rtti_vtables.py --own dScMgCard_c, this class's own slot 9
- * (dScMgBase_c::Render). */
 s32 dScMgCard_c::Render()
 {
     int hiddenRank;
@@ -780,14 +703,6 @@ s32 dScMgCard_c::Render()
     RenderHud();
 
     {
-        /* The player's five cards, element 4 first: a card outside the marked
-         * pair always draws, a marked one draws on the blink phase only.
-         * Spelled as indexed member access -- mValue read, Render() called
-         * through the element's own vtable, k walking 4 down to 0 -- which
-         * matches the cartridge byte-identically (0x228/0x228). The folded
-         * one-walker member form (a typed pointer stepping back 0x30 a
-         * card) is the spelling that measurably moves bytes (0x210), and is
-         * not used. */
         int k;
         for (k = CARD_HAND_SIZE - 1; k >= 0; k--) {
             unsigned char face = mArray1[k].mValue;
@@ -798,7 +713,6 @@ s32 dScMgCard_c::Render()
     }
 
     {
-        /* the dealer's five: same walk, the dealer's pair */
         int k;
         for (k = CARD_HAND_SIZE - 1; k >= 0; k--) {
             unsigned char face = mArray2[k].mValue;
@@ -812,7 +726,6 @@ s32 dScMgCard_c::Render()
     return 1;
 }
 
-/* Slot 3. Only clears three ov006 globals; `this` is never read. */
 s32 dScMgCard_c::CleanupResources()
 {
     sCardSwapRequested = 0;
@@ -821,10 +734,6 @@ s32 dScMgCard_c::CleanupResources()
     return 1;
 }
 
-/* dScMgCard_c::FillWeights -- sets every one of the six card-face weights to
- * the same value: the deal code passes 5 ("all six faces equally likely"),
- * the win/lose branches pass 0 (the deck goes dead). Coined name; the ROM's
- * symbol is address-only. */
 void dScMgCard_c::FillWeights(int v) {
     int i;
     for (i = 0; i < CARD_NUM_FACES; i++) {
@@ -832,10 +741,6 @@ void dScMgCard_c::FillWeights(int v) {
     }
 }
 
-/* dScMgCard_c::DrawCardValue -- one weighted draw from the six-face deck:
- * roll the seeded RNG scaled by the weight total, then walk the weights
- * subtracting until the running sum goes negative -- that face is the draw,
- * and its weight is spent. Coined name; the ROM's symbol is address-only. */
 int dScMgCard_c::DrawCardValue(void)
 {
   int value = 0;
@@ -851,7 +756,7 @@ int dScMgCard_c::DrawCardValue(void)
   {
       sum -= sCardFaceWeights[i];
       if (sum < 0) {
-          value = i & 0xff; /* the face index fits a byte */
+          value = i & 0xff;
           sCardFaceWeights[i] -= 1;
           break;
       }
@@ -860,9 +765,6 @@ int dScMgCard_c::DrawCardValue(void)
   return value;
 }
 
-/* dScMgCard_c::FindInState -- index of the first card in the hand sitting in
- * the given state, or -1 when no card is. Coined name; the ROM's symbol is
- * address-only. */
 int dScMgCard_c::FindInState(const dMgCardObj_c *hand, int state)
 {
     int i;
@@ -874,8 +776,6 @@ int dScMgCard_c::FindInState(const dMgCardObj_c *hand, int state)
     return -1;
 }
 
-/* dScMgCard_c::CountInState -- how many of the hand's five cards sit in the
- * given state. Coined name; the ROM's symbol is address-only. */
 int dScMgCard_c::CountInState(const dMgCardObj_c *hand, int state)
 {
     int count = 0;
@@ -888,8 +788,6 @@ int dScMgCard_c::CountInState(const dMgCardObj_c *hand, int state)
     return count;
 }
 
-/* dScMgCard_c::AllInState -- true only when every card of the hand sits in
- * the given state. Coined name; the ROM's symbol is address-only. */
 int dScMgCard_c::AllInState(const dMgCardObj_c *hand, int state)
 {
     int i;
@@ -901,8 +799,6 @@ int dScMgCard_c::AllInState(const dMgCardObj_c *hand, int state)
     return 1;
 }
 
-/* dScMgCard_c::AllLifted -- true only when every card of the hand is raised
- * to the full 0x4000 lift. Coined name; the ROM's symbol is address-only. */
 int dScMgCard_c::AllLifted(const dMgCardObj_c *hand)
 {
     int i;
@@ -914,17 +810,10 @@ int dScMgCard_c::AllLifted(const dMgCardObj_c *hand)
     return 1;
 }
 
-/* dScMgCard_c::CompareHands -- poker comparison of the two five-card hands:
- * histogram each hand's face counts, find each hand's strongest count and
- * its runner-up (preferring the higher face index on equal counts), then
- * compare strongest count, runner-up count,
- * strongest face, runner-up face, in that order. Singleton face values do
- * not break ties. Coined name; the ROM's symbol is address-only. */
 int dScMgCard_c::CompareHands(const dMgCardObj_c *handA, const dMgCardObj_c *handB)
 {
     short countsA[CARD_NUM_FACES];
     short countsB[CARD_NUM_FACES];
-    /* Integer round-trips preserve the pinned compiler's histogram stores. */
     short *countA = (short *)(int)countsA;
     short *countB = (short *)(int)countsB;
     int bestCountA, nextCountA;
@@ -1008,10 +897,6 @@ int dScMgCard_c::CompareHands(const dMgCardObj_c *handA, const dMgCardObj_c *han
     return 0;
 }
 
-/* dScMgCard_c::EvaluateHand -- score one hand on the poker scale (nothing,
- * one pair, two pair, three of a kind, full house, four, five), and when out
- * is non-null, name the faces of the winning combination into it. Coined
- * name; the ROM's symbol is address-only. */
 int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
 {
     s16 counts[CARD_NUM_FACES] = {0};
@@ -1048,16 +933,16 @@ int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
     }
 
     switch (bestCount) {
-    case 2: /* a pair */
+    case 2:
         result = (nextCount == CARD_PAIR_SIZE) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
         break;
-    case 3: /* three of a face */
+    case 3:
         result = (nextCount == CARD_PAIR_SIZE) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
         break;
-    case 4: /* four of a face */
+    case 4:
         result = CARD_RANK_FOUR_OF_KIND;
         break;
-    case 5: /* all five */
+    case 5:
         result = CARD_RANK_FIVE_OF_KIND;
         break;
     default:
@@ -1073,9 +958,6 @@ int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
     return result;
 }
 
-/* dScMgCard_c::MarkSingles -- stamp every card whose face appears exactly
- * once in the hand to state 4: the settle step for the cards left out of
- * the winning combination. Coined name; the ROM's symbol is address-only. */
 void dScMgCard_c::MarkSingles(dMgCardObj_c *hand){
     int i;
     dMgCardObj_c *card;
@@ -1099,13 +981,6 @@ void dScMgCard_c::MarkSingles(dMgCardObj_c *hand){
     }
 }
 
-/* dScMgCard_c::ArrangeHand -- the sort that pulls a scored hand together:
- * histogram the faces, decide the winning combination's two faces (the
- * stronger face first), then bubble the five cards by combination rank
- * through the order table at sCardHandOrder, stamp the combination
- * cards' mComboFlag, and SetHome every card to its sorted slot. Returns
- * whether the order changed at all. Coined name; the ROM's symbol is
- * address-only. */
 int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
     s16 counts[CARD_NUM_FACES];
     Five order;
@@ -1171,7 +1046,7 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
         }
     }
     order = sCardHandOrder;
-    n = CARD_HAND_SIZE - 1; /* bubble passes over the five-card order */
+    n = CARD_HAND_SIZE - 1;
 
     {
         do {
@@ -1234,8 +1109,6 @@ int dScMgCard_c::ArrangeHand(dMgCardObj_c *hand) {
     return 0;
 }
 
-/* dScMgCard_c::SettleHand -- the round's settle step: stamp all five cards
- * of one hand to state 9. Coined name; the ROM's symbol is address-only. */
 void dScMgCard_c::SettleHand(dMgCardObj_c *hand) {
     int i;
     for (i = 0; i < CARD_HAND_SIZE; i++) {
@@ -1244,15 +1117,6 @@ void dScMgCard_c::SettleHand(dMgCardObj_c *hand) {
     }
 }
 
-/* dMgCardObj_c::DealIn -- deal one fresh card in: park it at the {x, y} the
- * source pair names, then retarget the approach steps off GetOffscreenY's
- * start height through the Vector2::SetDiff/Vector2::SetScaled transform pair (the same
- * 1:256 fixed-point rounding both hands use), reset the raise state, and
- * draw its face. The mid-body alias reads the just-stored position back
- * out through memory into the target -- spelled exactly so, because a
- * plain `mTarget = mPos;` lets the registers be reused and the reloads
- * vanish (DealIn diverges on 2004/b56). Coined name; the ROM's symbol is
- * address-only. */
 void dMgCardObj_c::DealIn(const s32 *src)
 {
     Vector2 delta;
@@ -1275,11 +1139,6 @@ void dMgCardObj_c::DealIn(const s32 *src)
     mValue = dScMgCard_c::DrawCardValue();
 }
 
-/* dMgCardObj_c::Redeal -- re-fly the card from its own target: the same
- * retarget off GetOffscreenY's start height as DealIn, but from the target
- * pair already on the card, and a wider reset -- the state, the raise
- * amount and its flag, the fly-away stagger, the combo marker -- before
- * drawing a fresh face. Coined name; the ROM's symbol is address-only. */
 void dMgCardObj_c::Redeal()
 {
     Vector2 delta;
@@ -1300,18 +1159,6 @@ void dMgCardObj_c::Redeal()
     mValue = dScMgCard_c::DrawCardValue();
 }
 
-/* dMgCardObj_c::Update -- vtable slot 1, the player's card motion state
- * machine. mState: 1 fly in from off-screen and settle (2, lift raising, on
- * both axes arriving -- the one card sound); 3 retreat a row (the touched
- * card dodging); 4 deal a fresh card at the deck position (6) after asking
- * GetOffscreenY for the start height; 7 fly home to the mHome.x slot (8);
- * 9 settle into the dealt row; 0xa fly off home after the mFlyDelay stagger.
- * The lift runs every frame below the state block (raised toward 0x4000 =
- * one flip frame per 0x1000 of mLift when mLiftFlag is set). The tail is
- * the touch hit-test: the engine globals gate it, then the card must be
- * mid-lift (state 2 or 3, via the st + 254 (0xfe) wrap trick), fully raised (mLift
- * 0x4000), and inside the touch's on-screen window, with 0x14f picking the
- * card up (state 3) and 0x150 putting it back (state 2). */
 void dMgCardObj_c::Update()
 {
     int yReached;
@@ -1389,7 +1236,7 @@ void dMgCardObj_c::Update()
             return;
         {
             unsigned char state = mState;
-            if ((unsigned char)(state + 254) > 1) /* only states CARD_IN_HAND (2) and CARD_SELECTED (3) can be tapped */
+            if ((unsigned char)(state + 254) > 1)
                 return;
             if (mLift != FX32_CONST(4))
                 return;
@@ -1416,11 +1263,6 @@ void dMgCardObj_c::Update()
     }
 }
 
-/* dMgCardObj_c::Render -- vtable slot 0, the player's card. Same table and
- * same index math as the dealer's Render above; the temporaries are spelled
- * out (idx, then e) where the dealer's stay one, because the two bodies'
- * register allocations differ and each spelling is the one its own bytes
- * need. */
 void dMgCardObj_c::Render()
 {
     int idx;
@@ -1431,23 +1273,11 @@ void dMgCardObj_c::Render()
     Hud_RenderSprite(sCardObjSprites[e], (mPos.x >> 12) + CARD_SPRITE_CENTER, (mPos.y >> 12) + CARD_SPRITE_CENTER, -1, -1);
 }
 
-/* dMgCardObj_c::GetOffscreenY -- vtable slot 2. The y the card starts flying
- * in from: 6 screens above the table in 1:4096 fixed point. DealIn reads it
- * through the virtual slot, so the dealer's override carries the same value. */
 s32 dMgCardObj_c::GetOffscreenY()
 {
     return -FX32_CONST(96);
 }
 
-/* dScMgCard_c::RenderHud -- the hand-rank table and the hold prompt. States 4
- * through 0x10 stack six face sprites at x=0x14 from y=0xb0 down; the two
- * hands' highlight pairs (mPlayerHandFace/mPlayerHandFace2 for the player's hand,
- * mDealerHandFace/mDealerHandFace2 for the dealer's) name the rows drawn in a highlight
- * variant -- 1 for the player's values, 2 for the dealer's, and when both
- * hands name the same row the two variants alternate on mFrameCounter bit
- * 4. State 4, once the whole player hand is lifted, adds the prompt
- * sprite at (0x80, 0x58), its variant picking whether every card has
- * reached state 2. Coined name; the ROM's symbol is address-only. */
 void dScMgCard_c::RenderHud()
 {
     short state = mState;
@@ -1478,20 +1308,12 @@ void dScMgCard_c::RenderHud()
         Hud_RenderSprite(sCardHudSprites[1], CARD_HUD_X, CARD_HUD_Y, -1, -1);
 }
 
-/* dMgCardObj_c::SetHome -- aim the card at home slot n (the row pitch is
- * 0x28, the first slot sits at 0x2c) and put it into state 7, the fly-home
- * step. Coined name; the ROM's symbol is address-only. */
 void dMgCardObj_c::SetHome(s32 n) {
     mHome.x = (n * CARD_ROW_STEP + CARD_ROW_FIRST_X) << 12;
     mHome.y = FX32_CONST(128);
     mState = CARD_FLY_HOME;
 }
 
-/* dMgCardObj_c::FlyOff -- the end-of-round fly-away: home becomes the
- * off-screen left, the y step tracks the card's own height, and the
- * x step's frame count becomes the stagger -- one card leaves per frame,
- * counted down from how high the card sits. State 0xa is the fly-away
- * step. Coined name; the ROM's symbol is address-only. */
 void dMgCardObj_c::FlyOff() {
     mHome.x = -FX32_CONST(40);
     mHome.y = mPos.y;
@@ -1503,21 +1325,11 @@ void dMgCardObj_c::FlyOff() {
     mState = CARD_FLY_OFF;
 }
 
-/* dMgDilarCardObj_c::GetOffscreenY -- vtable slot 2, the same answer the base
- * gives: both hands' cards fly in from 6 screens above the table (-0x60000
- * in 1:4096 fixed point), and the override exists so the dealer's class
- * carries the full set of its own slots. */
 s32 dMgDilarCardObj_c::GetOffscreenY()
 {
     return -FX32_CONST(96);
 }
 
-/* dMgDilarCardObj_c::Update -- vtable slot 1, the dealer's card motion.
- * Same states as the player's card (see dMgCardObj_c::Update below) minus
- * the touch handling -- the dealer's card is never touched -- with state 9
- * approaching the row the card was dealt into (0x10000, the dealer's row,
- * where the base flies its player's cards to 0x80000) and the early-return
- * chain kept in exactly this order for the register allocation. */
 void dMgDilarCardObj_c::Update()
 {
     if (mState == CARD_IDLE)
@@ -1582,14 +1394,6 @@ void dMgDilarCardObj_c::Update()
     ApproachLinear(mPos.x, mHome.x, mStep.x);
 }
 
-/* dMgDilarCardObj_c::Render -- vtable slot 0, the dealer's card face down.
- * The sprite bank table sCardFaceSprites is indexed by the card's face
- * (mValue + 1, the +1 skipping the card-back row) and its flip frame
- * (mLift >> 12), and Hud_RenderSprite takes the 1:4096 fixed-point mPos.x/mPos.y
- * back down to pixels, plus the 24-pixel hand margin. Kept compact -- one index
- * temporary -- because that is the register shape the cartridge carries;
- * the base class's Render below spells its temporaries out instead, and
- * the two spellings are not interchangeable. */
 void dMgDilarCardObj_c::Render()
 {
   int k;
@@ -1598,46 +1402,20 @@ void dMgDilarCardObj_c::Render()
   Hud_RenderSprite(sCardObjSprites[k], (mPos.x >> 12) + CARD_SPRITE_CENTER, (mPos.y >> 12) + CARD_SPRITE_CENTER, -1, -1);
 }
 
-/* -------------------------------------------------------------------------- */
-/* The ROM's D1 sets this class's vptr, then the base's, with no call: the
- * base destructor below is inlined into it. */
 dMgDilarCardObj_c::~dMgDilarCardObj_c() {}
 
-/* Defined last so its D1 sits below the dealer card's, as in the ROM.
- * auto_inline lets the dealer card's destructor above inline this body even
- * though it comes later. Without it that D1 calls this class's D2 and is 0x24
- * bytes, not 0x1c. With auto_inline on for the whole file, five scene methods
- * stop matching, so it is scoped to this one definition. Defining this
- * destructor `inline` instead puts its D1 between the scene's D1 and D0.
- * Round 64: both destructors defined `{}` in the class body give the right
- * bytes for both D1s, but both land between the scene's D1 and D0. auto_inline
- * on file-wide with inline_max_size 4, 8, 16 or 32 inlines into the class
- * factory and the dealer card's constructor and still leaves that D1 calling
- * this one (0x24); at 32 StartRound, ArrangeHand and UpdateState change too. */
 #pragma push
-/* Kept (#821 r79): the base destructor defined plainly before the dealer's is a 0x24 D1 that
-   calls D2; an inline definition there or at the end of the file puts D1 between the scene's D1
-   and D0, and D0 is not emitted. */
+
 #pragma auto_inline on
 dMgCardObj_c::~dMgCardObj_c() {}
 #pragma pop
 
-/* The destructor is DEFINED INLINE in include/dScMgCard_c.h. mwcc emits the
- * D1/D0 pair at ROM ordinals 1 and 2 from the vtable slots that name them, in cartridge order -- written
- * out of line here it emitted D0 ahead of D1 and rombuild's fail-closed
- * isolate refused the TU. The header's own banner carries the full reason. */
-
-/* The sprite-pointer table Render indexes by card kind: the elements are
- * not constant, so the cartridge fills it at load time from
- * sMgCardSprites in suit order. */
 OamAttr *sCardObjSprites[15] = {sMgCardSprites[0],   sMgCardSprites[1],   sMgCardSprites[2],
                                 sMgCardSprites[5],   sMgCardSprites[6],   sMgCardSprites[0xd],
                                 sMgCardSprites[0xe], sMgCardSprites[0xb], sMgCardSprites[0xc],
                                 sMgCardSprites[7],   sMgCardSprites[8],   sMgCardSprites[9],
                                 sMgCardSprites[0xa], sMgCardSprites[3],   sMgCardSprites[4]};
 
-/* The card-table templates Init rewrites in place: attr0's shape field to 1
-   and attr2's palette bank to 0, walking until attr3 == 0xffff. */
 OamAttr sCardPayoutOverlayOam[8] = {
     {0x00cc, 0xc1dc, 0x0008, 0x0000}, {0x80cc, 0x401c, 0x0010, 0x0000},
     {0x80ec, 0x401c, 0x0090, 0x0000}, {0x400c, 0xc1dc, 0x0108, 0x0000},
@@ -1645,7 +1423,6 @@ OamAttr sCardPayoutOverlayOam[8] = {
     {0x402c, 0x41fc, 0x018c, 0x0000}, {0x002c, 0x001c, 0x0190, 0xffff},
 };
 
-/* The two play-field sprite lists sCardHudSprites selects between. */
 OamAttr sCardHudSprite0[22] = {
     {0x40f8, 0x81c0, 0x01c0, 0x0000}, {0x40f8, 0x81e0, 0x01c4, 0x0000},
     {0x40f8, 0x8000, 0x01c8, 0x0000}, {0x40f8, 0x8020, 0x01cc, 0x0000},
@@ -1673,8 +1450,6 @@ OamAttr sCardHudSprite1[22] = {
     {0x80f0, 0x4038, 0x0107, 0x0000}, {0x80f0, 0x41c0, 0x0107, 0xffff},
 };
 
-/* Single-sprite lists between the play-field pair and the coin popup list;
-   this scene does not index them. */
 OamAttr sCoinBlocksSprite2[1] = {
     {0x80f0, 0x41fc, 0x000f, 0xffff},
 };

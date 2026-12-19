@@ -1,12 +1,10 @@
 #ifndef EH_ACTION_H
 #define EH_ACTION_H
 
-/* The exception action list (MWCC's EXC_ACTION_*): each action is an opcode byte, its
- * varint operands, and, for the destructor ones, a 4-byte function address. */
-#define EH_ACTION_OP_MASK        0x1f /* the opcode, below the flags */
-#define EH_ACTION_OBJ_IN_REG     0x20 /* the object lives in a saved register, not in the frame */
-#define EH_ACTION_COND_IN_REG    0x40 /* ...and so does the condition variable */
-#define EH_ACTION_END            0x80 /* the last action of the list */
+#define EH_ACTION_OP_MASK        0x1f
+#define EH_ACTION_OBJ_IN_REG     0x20
+#define EH_ACTION_COND_IN_REG    0x40
+#define EH_ACTION_END            0x80
 #define EH_ACTION_BRANCH                1
 #define EH_ACTION_DESTROY_LOCAL         2
 #define EH_ACTION_DESTROY_LOCAL_COND    3

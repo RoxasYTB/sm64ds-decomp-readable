@@ -1,25 +1,3 @@
-//cpp
-/* daMip_c -- MIPS the rabbit (MIP). ov085.
- *
- * defer_codegen off lays .text down in source order. The destructor
- * is the key function: the cartridge has D1 below D0 and no D2.
- *
- * leftovers:
- * - g_profile_MIP stays outside this TU. The file handles, the eight
- *   state records, the carry offsets and the rabbit-count int are
- *   the folded sinit objects at the end of this file.
- * - TestWaterBelow's ground probe stays a stack buffer; clsnY is
- *   detect[12].
- * - Render writes mMaterialColor into each material's texImageParam.
- *   numMaterials is still read through the first word of ModelComponents.
- * - The mirror shadow matrix is mMirrorMtx.
- * - The read-modify-writes of the player's mStateFlags, mTargetAngY and
- *   mEatenTimer are compound assignments (`|=`, `+=`, `++`). An earlier draft
- *   spelled them through pointer locals and a (long long)(int)& launder
- *   because the expanded `x = x | y` form changes the size; the compound form
- *   reproduces.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daMip_c_AssetId {
     ASSET_MIP_BMD = 0x03a4,
     ASSET_MIP_HOLD_BCA = 0x03a5,
@@ -53,30 +31,29 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
-#define MIP_MSG_TALK 0x139              /* message when the player talks to the rabbit */
-#define MIP_MSG_TALK_KEY_RABBIT 0x13d   /* same, for the key rabbit */
-#define MIP_MSG_TALK_ALT_VOICE 0x13a    /* same, for the rabbit with the alternate voice */
-#define MIP_MSG_EATEN_NEW 0x11e         /* message once the rabbit is in Yoshi's mouth, not yet caught */
+#define MIP_MSG_TALK 0x139
+#define MIP_MSG_TALK_KEY_RABBIT 0x13d
+#define MIP_MSG_TALK_ALT_VOICE 0x13a
+#define MIP_MSG_EATEN_NEW 0x11e
 #define MIP_MSG_EATEN_NEW_ALT_VOICE 0x126
-#define MIP_MSG_EATEN_AGAIN 0x122       /* same, rabbit already caught before */
+#define MIP_MSG_EATEN_AGAIN 0x122
 #define MIP_MSG_EATEN_AGAIN_ALT_VOICE 0x12a
-#define MIP_MSG_EATEN_GLOWING 0x144     /* same, glowing rabbit */
-#define MIP_MSG_EATEN_GLOWING_LAST 0x145 /* same, when it is the last glowing rabbit left to find */
+#define MIP_MSG_EATEN_GLOWING 0x144
+#define MIP_MSG_EATEN_GLOWING_LAST 0x145
 #define MIP_MSG_EATEN_KEY_RABBIT 0x13b
-#define MIP_MIRROR_AREA_ID 3            /* gCurrentAreaId of the Castle 2F room with the mirror image */
-#define MIP_TALK_STATE_DROPPED 2        /* mTalkState once the talker has dropped it and the message is held */
-#define MIP_CATCH_STATE_CAUGHT 2        /* mCatchState once the rabbit is in its caught state */
+#define MIP_MIRROR_AREA_ID 3
+#define MIP_TALK_STATE_DROPPED 2
+#define MIP_CATCH_STATE_CAUGHT 2
 #define MIP_OPACITY_FULL 0xff
 
-#define MIP_COLOR_VARIANT_GLOWING 5       /* mColorVariant of the rare glowing rabbit */
-#define MIP_MAX_GLOWING_RABBITS 8         /* sGlowingRabbitsFound stops counting here */
-#define MIP_KEY_RABBIT_ID 7               /* mRabbitId of the rabbit tied to FILE_FLAGS1_RABBIT_7_KEY_TAKEN */
-#define MIP_PARAM_RABBIT_ID_MASK 0xf00    /* param1 bits 8..11: mRabbitId */
+#define MIP_COLOR_VARIANT_GLOWING 5
+#define MIP_MAX_GLOWING_RABBITS 8
+#define MIP_KEY_RABBIT_ID 7
+#define MIP_PARAM_RABBIT_ID_MASK 0xf00
 #define MIP_PARAM_RABBIT_ID_SHIFT 8
-#define MIP_PARAM_CHARACTER_MASK 0xf000   /* param1 bits 12..15: mCharacterId */
+#define MIP_PARAM_CHARACTER_MASK 0xf000
 #define MIP_PARAM_CHARACTER_SHIFT 0xc
 
-/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define MIP_MSG_STATE_CAUGHT_MAIN_BASE 0x11b
 #define MIP_MSG_STATE_CAUGHT_MAIN_BASE_2 0x123
 #define MIP_MSG_STATE_CAUGHT_MAIN 0x12b
@@ -91,88 +68,66 @@ enum daMip_c_AssetId {
 #define MIP_MSG_STATE_CAUGHT_MAIN_8 0x146
 #define MIP_MSG_STATE_CAUGHT_MAIN_9 0x13c
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES 30
 #define MIP_BEHAVIOR_SPIT_OUT_TIMER_FRAMES_LIMIT 5
 #define MIP_BEHAVIOR_EATEN_TIMER_FRAMES_LIMIT 150
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define MIP_PATH_ID_PARAM_MASK 0xff
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define MIP_MSG_STATE_SAVE_TALK_MAIN 0x148
 
-/* Music volume (of 127) while the jingle plays on the sub channel. */
 #define MIP_VOLUME_DUCKED_JINGLE 18
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MIP_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define MIP_SHADOW_ALPHA 15
 
-#define MIP_MUSIC_FADE_DUCK 0x15ccc    /* Sound::PlaySub's fade argument (fx32, about 21.8) when a rabbit jingle starts */
-#define MIP_MUSIC_FADE_RESTORE 0x7444  /* fade argument (fx32, about 7.3) when the area music comes back */
-#define MIP_MUSIC_FADE_OUT 0x8777      /* fade argument (fx32, about 8.5) for the end of a catch jingle */
-#define MIP_RABBIT_ID_ALT_VOICE 6      /* mRabbitId whose talk, caught and eaten lines differ from the others */
-#define MIP_ID_UNSET 0xff              /* mPathId / mRabbitId value that means none */
-#define MIP_SAVE_CHOICE_DECLINE 2       /* gMsgChoiceResult when the player turns the save offer down (1 saves) */
-#define MIP_SAVE_STEP_ASK 0             /* mActionStep of the save talk: show the offer */
-#define MIP_SAVE_STEP_CHOOSE 1          /* wait for the player's choice */
-#define MIP_SAVE_STEP_WAIT_SAVED 2      /* wait for the saving message to close */
-#define MIP_GLOW_KEY_PARAM 0x4d         /* spawnParam of the OBJ_MIP_KEY a glowing rabbit hands out */
-#define MIP_NUM_PATH_NODES_TRACKED 2    /* the two path nodes (current and next) the rabbit moves between */
-#define MIP_CARRY_WARIO_ROWS 2          /* rows added to sMipCarryOffsets' index when Wario carries it */
-#define MIP_CARRY_INDEX_MASK 0xff       /* the index is kept to a byte */
-#define MIP_IDLE_RAND_MASK 0x1f         /* random extra frames of the idle wait, 0..31 */
-#define MIP_IDLE_HEADING_BIAS 0x1800    /* angle units (33.75 degrees) added to the heading back toward its idle spot */
-#define MIP_IDLE_HEADING_RAND_MASK 3    /* random 0..3 steps of 0x1000 angle units (22.5 degrees) subtracted from it */
-#define MIP_MIRROR_FLAG_BACK 0x80       /* material flag cleared for the mirrored render and set again after it */
-#define MIP_MIRROR_FLAG_FRONT 0x40      /* material flag set for the mirrored render (x scale -1) and cleared after it */
-#define MIP_GLOW_ODDS_HIGH_YOSHI 0xf    /* high star tier, Yoshi: glows when a random roll masked by this is 0 (1 in 16) */
-#define MIP_GLOW_ODDS_HIGH 7            /* high star tier, other characters: 1 in 8 */
-#define MIP_GLOW_ODDS_LOW_YOSHI 0x1f    /* low star tier, Yoshi: 1 in 32 */
-#define MIP_GLOW_ODDS_LOW 0xf           /* low star tier, other characters: 1 in 16 */
-#define MIP_STARS_GLOW_TIER_HIGH 81    /* NumStars() from which a rabbit may glow most often */
-#define MIP_STARS_GLOW_TIER_LOW 40     /* NumStars() from which a rabbit may glow at all */
-#define MIP_GLOW_PARTICLE 0x10d        /* particle the glowing rabbit emits */
+#define MIP_MUSIC_FADE_DUCK 0x15ccc
+#define MIP_MUSIC_FADE_RESTORE 0x7444
+#define MIP_MUSIC_FADE_OUT 0x8777
+#define MIP_RABBIT_ID_ALT_VOICE 6
+#define MIP_ID_UNSET 0xff
+#define MIP_SAVE_CHOICE_DECLINE 2
+#define MIP_SAVE_STEP_ASK 0
+#define MIP_SAVE_STEP_CHOOSE 1
+#define MIP_SAVE_STEP_WAIT_SAVED 2
+#define MIP_GLOW_KEY_PARAM 0x4d
+#define MIP_NUM_PATH_NODES_TRACKED 2
+#define MIP_CARRY_WARIO_ROWS 2
+#define MIP_CARRY_INDEX_MASK 0xff
+#define MIP_IDLE_RAND_MASK 0x1f
+#define MIP_IDLE_HEADING_BIAS 0x1800
+#define MIP_IDLE_HEADING_RAND_MASK 3
+#define MIP_MIRROR_FLAG_BACK 0x80
+#define MIP_MIRROR_FLAG_FRONT 0x40
+#define MIP_GLOW_ODDS_HIGH_YOSHI 0xf
+#define MIP_GLOW_ODDS_HIGH 7
+#define MIP_GLOW_ODDS_LOW_YOSHI 0x1f
+#define MIP_GLOW_ODDS_LOW 0xf
+#define MIP_STARS_GLOW_TIER_HIGH 81
+#define MIP_STARS_GLOW_TIER_LOW 40
+#define MIP_GLOW_PARTICLE 0x10d
 
-/* daMip_c::mActionStep in StateCaughtMain. */
 #define CAUGHT_STEP_MESSAGE 0
 #define CAUGHT_STEP_WAIT_TALK_END 1
 
-/* daMip_c::mActionStep in StateFleeMain. */
 #define FLEE_STEP_RUN 0
 #define FLEE_STEP_JUMP_OFF_WALL 1
 
-/* daMip_c::mActionStep in StateIdleMain. */
 #define IDLE_STEP_WAIT 0
 #define IDLE_STEP_RUN_START 1
 #define IDLE_STEP_RUN 2
 #define IDLE_STEP_RUN_END 3
 
-/* mCharacterId (param1 bits 12..15) when no character is named: read as 0. */
 #define MIP_NO_CHARACTER 0xf
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_OBJ_MIP_KEY 229
 
-/* ground probe / collision */
 int SurfaceInfo_TestFlag0x20(int *);
 
-/* daPly_c / Message / Sound / SaveData */
-/* The return type is load-bearing: StateTalkMain tests it in an `if`, so the
-   `void` spelling three of the four legacy files used cannot be the one. */
-
-/* model / animation / shadow */
-
-
-/* maths and the still-unnamed helpers */
 extern "C" int AngleDiff(int, int);
 extern "C" void MTX_Concat33(void *, void *, void *);
 u8 NumStars(void);
@@ -182,16 +137,6 @@ void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 extern "C" void MTX_Scale43_Veneer(void *, int, int, int);
 
 typedef int (daMip_c::*daMip_cStateFn)();
-
-/* File-scope objects at the end of this file construct the seven resource
- * handles (model files 0x452/0x3a4, animation files 0x3a5/0x3a6/0x3a7/
- * 0x3a8/0x3a9), build the four carry-offset vectors, fill the eight state
- * pairs and read the glowing-rabbit count. mwcc emits __sinit_d_a_mip.cpp
- * from those definitions. The carry offsets are one Vector3[4]: mwcc
- * builds and registers each element in turn, with the destructor alias
- * pointing at the ROM's canonical Vector3 D1. (r63 measured four separate
- * Vector3 globals, which hoist each x `mov` ahead of the address load;
- * the array does not.) */
 
 struct MipStatePair {
     daMip_cStateFn a, b;
@@ -231,10 +176,6 @@ extern daMip_cStateFn sStateSaveTalkInitPmf;
 extern daMip_cStateFn sStateSaveTalkMainPmf;
 extern int sGlowingRabbitsFound;
 
-/* Actor ID 0xbf is PLAYER. In dActor_c::mFlags, bit 0x100 is set while a
- * player holds the actor, 0x4000 while it is carried and 0x40000 while it
- * sits in Yoshi's mouth. These int-returning predicates are what make the
- * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -253,15 +194,10 @@ static inline int IsBitSet(u32 flags, u32 bit) {
 
 #pragma defer_codegen off
 
-/* Empty body. The compiler emits the member destructors and, for D0,
-   dEnemyBase_c's operator delete. The cartridge has no D2; the one this
-   TU emits is compiler-only and deadstripped. */
 daMip_c::~daMip_c()
 {
 }
 
-/* Probe 0xc8000 above the rabbit. StateFleeMain and StateIdleMain use the
-   water flag to pick splash over dust. */
 int daMip_c::TestWaterBelow()
 {
     dBgCh_Gnd rg;
@@ -276,9 +212,6 @@ int daMip_c::TestWaterBelow()
     return 0;
 }
 
-/* Pick-up. otherOwner is the actor touching the cylinder; actor 0xbf is
-   daPly_c. hitFlags 0x1000 is the grab bit. A rabbit already caught once
-   (mCatchState) goes to Released instead of Caught. */
 void daMip_c::UpdateGrab()
 {
     extern MipStatePair sCaughtState;
@@ -302,9 +235,6 @@ void daMip_c::UpdateGrab()
     }
 }
 
-/* Eighth-rabbit epilogue, from StateCaughtMain once all eight glowing
-   rabbits are found. Turns toward mSaveTalkPlayer, offers 0x148, then
-   Message::DisplaySaving, then Released. */
 int daMip_c::StateSaveTalkMain()
 {
     extern unsigned char gMsgChoiceResult;
@@ -366,8 +296,6 @@ int daMip_c::StateSaveTalkInit()
     return 1;
 }
 
-/* Ordinary conversation, from StateReleasedMain once StartTalk agrees.
-   Faces mSaveTalkPlayer, picks the line from mRabbitId, then Released. */
 int daMip_c::StateTalkMain()
 {
     extern MipStatePair sReleasedState;
@@ -419,9 +347,6 @@ int daMip_c::StateTalkInit()
     return 1;
 }
 
-/* Standing free. Drops mTalkingPlayer once the carry flags clear, skips
-   the frame while the closest player is mid-message (mStateFlags 0x800),
-   and re-opens the conversation through StartTalk. */
 int daMip_c::StateReleasedMain()
 {
     extern MipStatePair sMipTalkState;
@@ -436,11 +361,9 @@ int daMip_c::StateReleasedMain()
     obj = mTalkingPlayer;
     if (obj != 0) {
         flags = mFlags;
-        /* A plain int, not IsBitSet: the inline swaps obj's and flags'
-           registers here. */
+
         a = (flags & ACTOR_FLAG_THROWN) != 0;
         if (a || IsBitSet(flags, ACTOR_FLAG_DROPPED)) {
-            /* obj is known non-null here; the ROM still re-tests it. */
             if (a && obj != 0)
                 mPrevAngle.y = obj->mAngle.y;
             mdCcAc_c.flags = mdCcAc_c.flags & ~DCC_CHAR_MOVEMENT;
@@ -494,8 +417,6 @@ int daMip_c::StateReleasedInit()
     return 1;
 }
 
-/* Held: the caught conversation, the star spawn (actor 0xe5), and the
-   branch that runs once all eight glowing rabbits are found. */
 int daMip_c::StateCaughtMain()
 {
     extern MipStatePair sMipIdleState;
@@ -704,8 +625,6 @@ int daMip_c::StateRestInit()
     return 1;
 }
 
-/* Runs the path away from the player. Dust or splash at a node, steps
-   mPathDir, and falls back to Rest past 0x4b0000. */
 int daMip_c::StateFleeMain() {
     extern MipStatePair sRestState;
 
@@ -717,8 +636,6 @@ int daMip_c::StateFleeMain() {
     int ysave;
     pl = ClosestPlayer();
     if (pl != 0) {
-        /* A POD copy-init is the ROM's ldm/stm; any Vector3 copy is memberwise.
-           `Vector3 v = pl->mPos;` grows StateFleeMain 0x2a8 -> 0x2b0. */
         VecFx32 v = pl->mPos;
         if (Vec3_Dist(&mPos, &v) > FX32_CONST(1200)) {
             SetState(&sRestState);
@@ -808,7 +725,6 @@ int daMip_c::StateFleeMain() {
     return 1;
 }
 
-/* Whichever neighbouring node is further from the player becomes mPathDir. */
 int daMip_c::StateFleeInit()
 {
     extern AnimFile gMipRunAnimationFile;
@@ -864,15 +780,8 @@ int daMip_c::StateStartleInit()
     return 1;
 }
 
-/* Startle when the closest player comes inside 0x3e8000 from below.
-   Otherwise cycle the idle and drift facing around the spot StateIdleInit
-   stored. */
 int daMip_c::StateIdleMain()
 {
-    /* The splash position is a Vector3 built by its (x, y, z) constructor:
-       that is what loads mFloorY, mPos.z, mPos.x in the ROM's order and keeps
-       the three stores. Vector3's empty destructor emits no cleanup; its D1
-       is already this TU's deadstrip-duplicate (Behavior's locals). */
     extern MipStatePair sStartleState;
     extern AnimFile gMipRunAnimationFile;
     extern AnimFile gMipRunEdAnimationFile;
@@ -898,8 +807,8 @@ int daMip_c::StateIdleMain()
         int t = mRabbitId;
         int cond = 0;
         if (t == MIP_KEY_RABBIT_ID || t == 1 ||
-            (t == 4 && mCharacterId == PLAYER_CHAR_LUIGI) || /* rabbit 4 with Luigi */
-            (t == 4 && mCharacterId == PLAYER_CHAR_YOSHI)) { /* rabbit 4 with Yoshi */
+            (t == 4 && mCharacterId == PLAYER_CHAR_LUIGI) ||
+            (t == 4 && mCharacterId == PLAYER_CHAR_YOSHI)) {
             if (mPos.y + FX32_CONST(100) <= pp.y)
                 cond = 1;
         }
@@ -960,9 +869,6 @@ int daMip_c::StateIdleInit()
     return 1;
 }
 
-/* Stores the state record at mState and runs its Init. Behavior runs the
-   record's second pointer-to-member every frame. The ROM reloads mState
-   after storing it, so the record is read back through the member. */
 int daMip_c::SetState(void *record)
 {
     MipStatePair *state;
@@ -988,8 +894,6 @@ void daMip_c::UpdateMatrixAndShadow()
     DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
-/* While carried, the matrix comes from UpdateCarry plus one of four hold
-   offsets at sMipCarryOffsets. Sliding and param1 == 2 pick the slot. */
 void daMip_c::UpdateCarriedMatrix()
 {
     int idx;
@@ -1011,7 +915,6 @@ void daMip_c::UpdateCarriedMatrix()
     DropShadowRadHeight(mShadowModel1, mShadowMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
-/* Second shadow, on the far side of the mirror plane at x = 0x1086000. */
 void daMip_c::UpdateMirrorShadow()
 {
     Vector3 v;
@@ -1039,8 +942,6 @@ void daMip_c::UpdateMirrorShadow()
     DropShadowRadHeight(mShadowModel2, mMirrorMtx, FX32_CONST(70), FX32_CONST(600), MIP_SHADOW_ALPHA);
 }
 
-/* Seven releases, straight-line. Not address order, so not a table walk.
-   gMipKeyModelFile is the handle the key actor releases too. */
 int daMip_c::CleanupResources()
 {
     extern ModelFile gMipKeyModelFile;
@@ -1061,7 +962,6 @@ int daMip_c::CleanupResources()
     return 1;
 }
 
-/* Empty. The override suppresses the base pending-destroy body. */
 void daMip_c::OnPendingDestroy()
 {
 }
@@ -1081,7 +981,6 @@ int daMip_c::Render()
     mScale.y = mScale.z;
 
     {
-        /* modelFile, then materials. texImageParam is the colour word. */
         ModelComponents *components = &mAnmModel.data;
         BMD_File *modelData = components->modelFile;
         BMD_Material *mat = (BMD_Material *)components->materials;
@@ -1099,9 +998,6 @@ int daMip_c::Render()
     return 1;
 }
 
-/* Mirrored second copy. 0x421800 is
-   (0x1086000 >> 3) << 1, so the subtract reflects X across
-   UpdateMirrorShadow's plane. */
 void daMip_c::RenderMirrorImage()
 {
     Matrix4x3 saved;
@@ -1118,27 +1014,6 @@ void daMip_c::RenderMirrorImage()
     mAnmModel.mat4x3 = saved;
 }
 
-/* The glowing-rabbit chase, and it is mostly a conversation.
- *
- * The opening gate depends on the mode. Normally mIsDisabled latches the rabbit
- * out of the level until gSaveBlock.file.flags2 clears bit 0x20000; in mode 0x32 the
- * test inverts -- the rabbit runs only for the player whose character id matches
- * mCharacterId and latches itself off for everyone else, which is what makes one
- * actor behave differently per player.
- *
- * The talk sequence is mTalkState: 0 offers the message, 1 waits for the
- * player's talk state to end, 2 is done. Which message depends on mRabbitId, on
- * whether this rabbit has already been caught, and -- for the last one -- on
- * whether SaveData says all seven are found.
- *
- * mState is the current animation descriptor. It is compared against four ov085
- * objects rather than dereferenced as a type, so it stays an s32 and those four
- * comparisons are what identify the states.
- *
- * The block before Advance calls MipStatePair::b, the record's second
- * pointer-to-member. mState stays an s32: the four comparisons above identify
- * the states by address.
- * */
 int daMip_c::Behavior()
 {
     extern s8 gCurrentSublevel;
@@ -1326,10 +1201,6 @@ int daMip_c::InitResources()
     if (mPathId == MIP_ID_UNSET)
         mPathId = 0;
 
-    /* dActor_c declares param1 u32, but the ROM shifts these two with ASR, not
-       LSR -- so this call site reads it signed. Without the casts the function
-       comes out two words different; the flat header called 0x008 an s32, which
-       is why this was invisible before the rebase. */
     mRabbitId = ((s32)param1 & MIP_PARAM_RABBIT_ID_MASK) >> MIP_PARAM_RABBIT_ID_SHIFT;
     if (mRabbitId == MIP_ID_UNSET)
         mRabbitId = 0;
@@ -1344,7 +1215,7 @@ int daMip_c::InitResources()
             return 0;
     }
 
-    if ((rabbitId == 5 && mCharacterId == PLAYER_CHAR_MARIO) || (rabbitId == 1 && mCharacterId == PLAYER_CHAR_LUIGI) || /* rabbit 5 with Mario, rabbit 1 with Luigi */
+    if ((rabbitId == 5 && mCharacterId == PLAYER_CHAR_MARIO) || (rabbitId == 1 && mCharacterId == PLAYER_CHAR_LUIGI) ||
         (rabbitId == MIP_RABBIT_ID_ALT_VOICE && mCharacterId == PLAYER_CHAR_YOSHI)) {
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return 0;
@@ -1438,7 +1309,6 @@ s32 daMip_c::OnYoshiTryEat() {
   return YOSHI_EAT_CARRY;
 }
 
-/* Registry factory for the MIP profile. `return new daMip_c()`. */
 daMip_c *daMip_c_classInit(void) {
     return new daMip_c();
 }
@@ -1446,12 +1316,6 @@ daMip_c *daMip_c_classInit(void) {
 extern "C" SpawnInfo<daMip_c> g_profile_MIP = {
     daMip_c_classInit, 0x00bb, 0x0053, 0x00008282, 0x00064000, 0x000c8000, 0x01000000, 0x01000000};
 
-/* Static-init globals (was the handwritten __sinit_ov085_0212f5ec shard).
- * Definition order is the retail initializer's construction order: the two
- * model handles (files 0x452/0x3a4), the five animation handles (files
- * 0x3a5/0x3a6/0x3a7/0x3a8/0x3a9), the four carry-offset vectors (first plain,
- * the rest volatile), the eight state pairs copied from the ROM PMF
- * constants, then the glowing-rabbit count. */
 ModelFile gMipKeyModelFile(ASSET_MIP_KEY_BMD);
 ModelFile gMipModelFile(ASSET_MIP_BMD);
 AnimFile gMipHoldAnimationFile(ASSET_MIP_HOLD_BCA);

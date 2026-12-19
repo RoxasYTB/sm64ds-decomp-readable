@@ -4,13 +4,6 @@
 #include "Ov007Picker.h"
 #include "private/ov007_picker_scene.h"
 
-/* Six portrait drawings, selected by a two-way selector and three-step cycle.
- * Plotting the byte coordinates produces Mario, Luigi and Yoshi portraits.
- * Names are reconstructed from that evidence, not recovered identifiers.
- * The projector uses these as screen X/Y inputs and negates Y; depth is separate.
- * Each stroke is pointCounts[stroke] byte coordinates plus one progress
- * threshold per point; threshold units are unknown.
- */
 static const int sPortraitStrokeCounts[6] = {30, 34, 36, 20, 32, 32};
 extern const int gMarioDrawing1PointCounts[30];
 extern const int gMarioDrawing2PointCounts[34];
@@ -1287,19 +1280,14 @@ static const int *const *sPortraitStrokeProgressThresholds[6] = {
 };
 
 #define PORTRAIT_DRAWINGS_PER_FIGURE 3
-#define PORTRAIT_REPLAY_FRAMES 120 /* length of the replay of a drawing, in frames */
+#define PORTRAIT_REPLAY_FRAMES 120
 
 extern Ov007PickerScene *sPickerScene;
 
-/* The per-figure stroke stages as a pointer: indexing through it, not
- * through gMenuWork->strokeStage, gives the ROM's base + 0xfc then [idx] form. */
 static inline u8 *StrokeStages(void) {
     return gMenuWork->strokeStage;
 }
 
-/* Loads figure idx's next portrait drawing (strokeStage[idx]: 0, 1, 2, then
- * back to 0) into the picker, with a replay of 120 frames; figure 0's third
- * drawing gets 1.5 times that. */
 void Portrait_LoadNextDrawing(int idx) {
     int drawing = idx * PORTRAIT_DRAWINGS_PER_FIGURE + StrokeStages()[idx];
     Picker_LoadDrawing(sPickerScene->picker, sPortraitStrokeCounts[drawing],

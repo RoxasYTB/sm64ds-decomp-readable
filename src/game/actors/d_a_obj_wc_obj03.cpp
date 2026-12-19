@@ -1,31 +1,3 @@
-//cpp
-/* PROMOTED translation unit -- ov029/daObjWc_Obj03_c (10 function(s)).
- *
- * Wet-Dry World's water diamond (profile WATER_DIAMOND, actor 97): a spinning
- * crystal that, when Mario touches it, sets the WDW water (daObjWc_Mizu_c,
- * actor 0x65) target height to this diamond's Y.
- *
- * This one file is the production source for the whole class: the ROM build
- * takes every one of these functions from a single object, the way the
- * cartridge's own build did. It licenses the contiguous .text run
- * in ov029 (config/tu_manifest.d/ov029/daObjWc_Obj03_c.json,
- * config/arm9/overlays/ov029/delinks.txt).
- *
- * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
- * in the reverse of source order, so the highest-address ROM function is
- * written FIRST and the lowest last. Do not reorder these blocks. The
- * destructor is not written here at all; it is inline in
- * include/daObjWc_Obj03_c.h, declared last, and so emits first, which is
- * where the cartridge has it.
- *
- * What stays:
- * - gWcObj03ModelFile is the ModelFile, defined here.
- * - Address-valued `&mAngle.y` in Behavior: a named increment CSEs the field
- *   address. The cartridge keeps r1 as &mAngle.y for both the halfword load
- *   and store.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_wc_obj03_AssetId {
     ASSET_WC_OBJ03_BMD = 0x06d0
 };
@@ -38,42 +10,21 @@ enum d_a_obj_wc_obj03_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj03_ActorId {
     ACTOR_WC_MIZU = 101,
     ACTOR_PLAYER = 191,
 };
 
-/* This TU's file handle: the water-diamond model, file 0x6d0. InitResources
- * loads it, CleanupResources releases it. Defined at the end of this file so
- * the constructor does not enter .text. */
 extern ModelFile gWcObj03ModelFile;
 
-/* -------------------------------------------------------------------------- */
-/* Actor 0xbf is the player. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* Historical alias: WaterDiamond_Spawn -- this entry point carried the
- * project's coined class name until the ROM's RTTI name was adopted.
- * The ROM proves the class through RTTI (_ZTS15daObjWc_Obj03_c at
- * _ZTS15daObjWc_Obj03_c), the 0x160 allocation, the vtable and
- * the WC_OBJ03 registry profile.
- *
- * Every instruction the cartridge has here falls out of the one `new`.
- * daObjWc_Obj03_c_classInit loads 0x160 -- the class's own size -- into the header's leaf
- * operator new; daObjWc_Obj03_c_classInit calls dActor_c's C2, the store lays
- * down this class's vptr, and the two member ctors (dExtSimpleModel_c at 0xd4, dCcAc_c
- * at 0x124) follow. The null check is the one `new` itself emits. The
- * implicit constructor is what keeps the intervening construction inlined;
- * declaring a constructor of our own would emit a `bl` the factory does not
- * have. */
 daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
     return new daObjWc_Obj03_c();
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::InitResources()
 {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
@@ -85,7 +36,6 @@ int daObjWc_Obj03_c::InitResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::Behavior()
 {
     SetWaterID();
@@ -111,24 +61,18 @@ int daObjWc_Obj03_c::Behavior()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::Render()
 {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* daObjWc_Obj03_c::CleanupResources -- vtable slot 3. Releases the one shared
- * file the class holds; it never touches `this`, which is why the legacy C form
- * could declare itself nullary and still reproduce. */
 int daObjWc_Obj03_c::CleanupResources()
 {
     gWcObj03ModelFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::UpdateModelTransform()
 {
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
@@ -137,7 +81,6 @@ void daObjWc_Obj03_c::UpdateModelTransform()
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::SetWaterID()
 {
   dActor_c *water;
@@ -156,7 +99,6 @@ void daObjWc_Obj03_c::SetWaterID()
   MarkForDestruction();
 }
 
-/* -------------------------------------------------------------------------- */
 void daObjWc_Obj03_c::CheckClsnWithPlayer()
 {
     if (mActive != 0)
@@ -179,22 +121,6 @@ void daObjWc_Obj03_c::CheckClsnWithPlayer()
     water->mTargetPosY = mPos.y;
     Sound::PlayBank3(NCS_SE_SCT_WATERLEVEL_SWITCH, mCamSpacePos);
 }
-
-/* -------------------------------------------------------------------------- */
-/* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
- * include/daObjWc_Obj03_c.h and declared LAST. Two measurements force that:
- *   - out of line, mwcc emits D0 ahead of D1 and the cartridge has D1 first,
- *     which rombuild refuses outright;
- *   - out of line it also emits the D2 base-object variant, which the ROM
- *     never carried.
- * Declaring it last, with the factory's `new` instantiating the class, is
- * what emits the used D1/D0 pair in cartridge order and keeps this TU the
- * vtable's home.
- *
- * Both bodies destroy dCcAc_c at +0x124 and dExtSimpleModel_c at +0xd4 in reverse
- * construction order, then chain to dActor_c. D0 then returns the object to
- * the actor heap through dActor_c's inline operator delete.
- */
 
 ModelFile gWcObj03ModelFile(ASSET_WC_OBJ03_BMD);
 

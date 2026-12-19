@@ -1,15 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only runtime primitive).
-//
-// do_autoload -- NitroSDK crt0. BuildInfo is _start_ModuleParams: its
-// first three words are the autoload list, the list end and the packed autoload data.
-// For each {destination, size, bss size} entry it copies the block and zeroes the bss
-// after it; then it zeroes the static bss (params +0x0c..+0x10) and falls into
-// _start_AutoloadDoneCallback (AutoloadCallback, the name dsd needs) with a plain `b`,
-// r0 still pointing at the params.
-//
-// pret/pokediamond's crt0.c has the same loop as an `asm` function, plus a cache-line
-// flush per block that this older SDK does not do. It uses r4-r7 without saving them and
-// never returns by itself, so there is no C to write. Per asm policy.
 extern void AutoloadCallback(void *argv[]);
 extern char BuildInfo[];
 asm void do_autoload(void) {

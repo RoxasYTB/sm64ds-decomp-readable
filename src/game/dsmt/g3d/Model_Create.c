@@ -7,9 +7,6 @@ extern int BMD_GetBlendBufferSize(void *modelFile);
 extern void *AnimPlayer_Create(void);
 extern void Model_Init(Ov007Model *self);
 
-/* Allocates a model record for the BMD file: its ModelComponents, one
- * texture word per material, the pose buffers the flags ask for, and no
- * animations bound yet; then Model_Init sets it up. */
 Ov007Model *Model_Create(struct BMD_File *file, int flags) {
     Ov007Model *model;
     struct ModelComponents *mc;

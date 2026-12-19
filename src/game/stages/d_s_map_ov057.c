@@ -1,22 +1,14 @@
-/* Stage data of level 49, "Ex Wario Boss" in the debug stage select (files
- * data/stage/ex_wario/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_EX_WARIO_ALL_BMD = 0x0738,
     ASSET_EX_WARIO_KCL = 0x0736,
     ASSET_EX_WARIO_ICG_BIN = 0x0739,
     ASSET_EX_WARIO_ICL_BIN = 0x073a,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const fx32 sExWarioArea0TexAnimTranslations[1];
 extern const fx32 sExWarioArea0TexAnimScales[1];
@@ -73,7 +65,6 @@ ViewEntry sExWarioViews[1] = {
 char sExWarioArea0TexAnimMaterialName[] = "mat_zz_nagare";
 
 StandardEntry sExWarioEntrances[1] = {
-    /* 0: from Ex Wario Map, sExWMapExits[0] */
     {0x0000, 0x0000, 0x0a8c, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0578}};
 
 BTA_File sExWarioArea0TexAnim = {0x0169,

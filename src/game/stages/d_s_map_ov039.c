@@ -1,22 +1,14 @@
-/* Stage data of level 31, "Habatake" in the debug stage select (files
- * data/stage/habatake/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_HABATAKE_ALL_BMD = 0x074d,
     ASSET_HABATAKE_KCL = 0x074b,
     ASSET_HABATAKE_ICG_BIN = 0x074e,
     ASSET_HABATAKE_ICL_BIN = 0x074f,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sHabatakeMinimapTiles[1];
 extern s16 sHabatakeMinimapScales[1];

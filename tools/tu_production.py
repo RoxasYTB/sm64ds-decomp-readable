@@ -107,6 +107,104 @@ def prepare_intact_object(raw, entry):
     }
 
 
+_DEAD_REF = re.compile(r"references compiler-only (?:data )?(\S+) at ")
+
+
+def deadstrip_lenient(raw, dead):
+    """`mod --opt` only: deadstrip what can be stripped. SM64DS_MOD_OPT changes what
+    mwcc emits, so a surviving section may now call a copy the retail policy drops:
+    that copy is kept (taken off the list) and the strip tried again. Returns
+    (object or None, the symbols kept)."""
+    dead, kept = list(dead), []
+    while dead:
+        reduced, plan = TB.OI.derive_deadstrip(raw, dead)
+        if reduced is not None:
+            # a kept copy has its canonical twin elsewhere: weak, so the twin wins
+            inv = TB.elf_inventory(reduced)
+            strong = {s["name"] for s in inv["symbols"]
+                      if s["name"] in kept and s.get("bind") in ("STB_GLOBAL", "global")
+                      and s.get("shndx") not in (0, "SHN_UNDEF")}
+            if strong:
+                weak, _ = TB.OI.rewrite_symbol_bindings(
+                    reduced, {n: ("STB_GLOBAL", "STB_WEAK") for n in strong})
+                if weak is not None:
+                    reduced = weak
+            return reduced, kept
+        m = _DEAD_REF.search(str(plan.get("error") or ""))
+        if not m or m.group(1) not in dead:
+            return None, kept + dead
+        dead.remove(m.group(1))
+        kept.append(m.group(1))
+    return None, kept
+
+
+def prepare_intact_object_mod_opt(raw, entry):
+    """Apply structural ELF transforms for `mod --opt` without retail byte-equality gates."""
+    cur = raw
+    inv = TB.elf_inventory(cur)
+    defined = {s["name"] for s in inv["symbols"] if s["name"] and not s["name"].startswith("$")}
+
+    # 1. Deadstrip any compiler-only symbols that were actually emitted
+    policy = entry.get("compiler_only_output") or []
+    dead_syms = [row["symbol"] for row in policy
+                 if isinstance(row, dict) and row.get("symbol") in defined]
+    if dead_syms:
+        reduced, _kept = deadstrip_lenient(cur, dead_syms)
+        if reduced is not None:
+            cur = reduced
+
+    # 2. Rename any canonical duplicate undefined symbols
+    canonical_rows = [row for row in policy
+                      if isinstance(row, dict) and row.get("canonical_symbol") and row.get("symbol")]
+    if canonical_rows:
+        inv2 = TB.elf_inventory(cur)
+        undef = {s["name"] for s in inv2["symbols"] if s.get("shndx") in (0, "SHN_UNDEF")}
+        ren = {r["symbol"]: r["canonical_symbol"] for r in canonical_rows if r["symbol"] in undef}
+        if ren:
+            renamed, _ = TB.OI.rename_undefined_symbols(cur, ren)
+            if renamed is not None:
+                cur = renamed
+
+    # 3. Externalize any vague RTTI symbols that were actually emitted
+    ext_rows = entry.get("externalized_output") or []
+    if ext_rows:
+        inv3 = TB.elf_inventory(cur)
+        def3 = {s["name"] for s in inv3["symbols"] if s["name"] and not s["name"].startswith("$")}
+        ext_syms = [row["symbol"] for row in ext_rows
+                    if isinstance(row, dict) and row.get("symbol") in def3]
+        if ext_syms:
+            plan = TB.OI.externalize_plan(cur, ext_syms)
+            if not plan.get("error"):
+                cur = TB.OI._apply(cur, plan, None)
+
+    # 4. Defined symbol renames, undefined aliases, symbol bindings (best-effort on present syms)
+    renamed_obj, _, _ = TB.apply_defined_symbol_rename_policy(cur, entry)
+    if renamed_obj is not None:
+        cur = renamed_obj
+    aliased_obj, _, _ = TB.apply_undefined_symbol_alias_policy(cur, entry)
+    if aliased_obj is not None:
+        cur = aliased_obj
+    bound_obj, _, _ = TB.apply_symbol_binding_policy(cur, entry)
+    if bound_obj is not None:
+        cur = bound_obj
+
+    # 5. Owned non-text section order + vtable address-point rebias
+    claims, reasons = TB.manifest_section_claims(entry)
+    if not reasons:
+        ordered_obj, _, ord_reasons = TB.prepare_owned_nontext_section_order(cur, entry, claims)
+        if ordered_obj is not None and not ord_reasons:
+            cur = ordered_obj
+        biases, b_reasons = TB.partition_vtable_rebiases(entry, claims)
+        if not b_reasons and biases:
+            linked_obj, _ = TB.OI.rebias_object_symbols(
+                cur, biases, normalize_undefined=True,
+                skip_undefined=TB.policy_dropped_vtable_symbols(entry))
+            if linked_obj is not None:
+                cur = linked_obj
+
+    return cur, {"modOpt": True, "sha256": hashlib.sha256(cur).hexdigest()}
+
+
 def _raise(label, reasons):
     detail = "; ".join(str(reason) for reason in reasons if reason)
     raise ProductionTuError(f"{label}: {detail or 'refused without a reason'}")

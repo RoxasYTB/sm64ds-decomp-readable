@@ -3,14 +3,12 @@
 
 #include "types.h"
 
-/* Texture and palette entries are resolved by name to BMD resource indices. */
 typedef struct BTPNameRecord {
     u16 resourceId;
     u16 pad_02;
     char *name;
 } BTPNameRecord;
 
-/* A sequence is resolved by name to a BMD material and selects a key range. */
 typedef struct BTPSeqRecord {
     u16 materialId;
     u16 pad_02;
@@ -19,8 +17,6 @@ typedef struct BTPSeqRecord {
     u16 firstKey;
 } BTPSeqRecord;
 
-/* Pointers in a BTP file are relative until UpdateFileOffsets rebases them.
- * The three key arrays are parallel u16 tables indexed by BTPSeqRecord. */
 typedef struct BTP_File {
     u16 numFrames;
     u16 numTexRecords;

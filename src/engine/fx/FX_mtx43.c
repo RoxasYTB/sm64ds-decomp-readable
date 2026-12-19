@@ -1,6 +1,3 @@
-/* NitroSDK fx_mtx43.c: fixed-point 4x3 affine matrix construction,
- * vector multiplication, concatenation and inversion. The hand-written asm
- * matrix constructors precede the compiled C bodies in mwccarm's object. */
 #include "types.h"
 #include "common.h"
 #include "math/Matrix.h"
@@ -133,7 +130,6 @@ void MTX_Concat43(const Matrix4x3 *A, const Matrix4x3 *B, Matrix4x3 *dst) {
     }
 }
 
-/* dst = vec * m, rotation then translation (NitroSDK fx_mtx43.c). */
 void MTX_MultVec43(const VecFx32 *vec, const MtxFx43 *m, VecFx32 *dst) {
     fx32 x = vec->x;
     fx32 y = vec->y;
@@ -150,19 +146,6 @@ void MTX_MultVec43(const VecFx32 *vec, const MtxFx43 *m, VecFx32 *dst) {
     dst->z += m->m[3][2];
 }
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. This function was assembly
-// in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
-// switch, etc.), so there is no C to decompile it to -- the asm block is the
-// faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-
-// Sets m to the identity matrix with no translation:
-//   1 0 0
-//   0 1 0
-//   0 0 1
-//   0 0 0   <- translation (x, y, z)
-// 1 is written as 0x1000 (fixed point; the DS has no FPU).
-// m arrives in r0. "stmia r0!, {r2, r3}" stores r2 and r3 into the next
-// two entries of m and moves r0 past them, so m is written in pairs.
 asm void MTX_Identity43_(Matrix4x3 *m)
 {
     mov r2, #0x1000
@@ -176,13 +159,6 @@ asm void MTX_Identity43_(Matrix4x3 *m)
     stmia r0!, {r1, r3}
     bx lr
 }
-
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. This function was assembly
-// in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
-// switch, etc.), so there is no C to decompile it to -- the asm block is the
-// faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_Scale43_ (arm9, Thumb): build 4x3 fx32 scale matrix
-// from (sx, sy, sz): rows {sx,0,0},{0,sy,0},{0,0,sz},{0,0,0}.
 
 #pragma thumb on
 asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
@@ -199,12 +175,6 @@ asm void MTX_Scale43_(Matrix4x3 *m, int sx, int sy, int sz) {
     bx lr
 }
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. This function was assembly
-// in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
-// switch, etc.), so there is no C to decompile it to -- the asm block is the
-// faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotX43_ (arm9, Thumb): build 4x3 fx32 X-rotation matrix
-// from (sin, cos): rows {1,0,0},{0,c,s},{0,-s,c},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
 asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
@@ -225,12 +195,6 @@ asm void MTX_RotX43_(union Matrix4x3 *m, int s, int c) {
     bx lr
 }
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. This function was assembly
-// in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
-// switch, etc.), so there is no C to decompile it to -- the asm block is the
-// faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotY43_ (arm9, Thumb): build 4x3 fx32 Y-rotation matrix
-// from (sin, cos): rows {c,0,-s},{0,1,0},{s,0,c},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
 asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
@@ -249,12 +213,6 @@ asm void MTX_RotY43_(union Matrix4x3 *m, int s, int c) {
     bx lr
 }
 
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match. This function was assembly
-// in the original (SDK/runtime primitive: block copy, matrix/math, CP15, context
-// switch, etc.), so there is no C to decompile it to -- the asm block is the
-// faithful source. Counts as matched (asm-primitive policy), not a C transcription.
-// MTX_RotZ43_ (arm9, Thumb): build 4x3 fx32 Z-rotation matrix
-// from (sin, cos): rows {c,s,0},{-s,c,0},{0,0,1},{0,0,0} with 4096 = 1.0.
 union Matrix4x3;
 
 asm void MTX_RotZ43_(union Matrix4x3 *m, int s, int c) {

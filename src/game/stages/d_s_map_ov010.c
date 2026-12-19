@@ -1,22 +1,15 @@
-/* Stage data of level 2, "Castle 1F" in the debug stage select (files
- * data/stage/castle_1f/: the castle, ground floor). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_CASTLE_1F_ALL_BMD = 0x06f0,
     ASSET_CASTLE_1F_KCL = 0x06e8,
     ASSET_CASTLE_1F_ICG_BIN = 0x06f1,
     ASSET_CASTLE_1F_ICL_BIN = 0x06f2,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern u32 sCastle1fStarCamera[1];
 extern ObjTable sCastle1fArea1ObjTable;
@@ -334,33 +327,18 @@ StandardEntry sCastle1fEntrances[19] = {
     {0x0000, (s16)0xfb50, (s16)0xffce, 0x02bc, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfd12, (s16)0xffce, 0x02bc, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xfe70, 0x0000, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    /* 4: from Main Castle Map, sMainCastleStar1Exits[0] */
     {0x0000, (s16)0xfbb4, 0x0000, 0x076c, 0x0000, (s16)0x8000, 0x0000, 0x0700},
-    /* 5: from Main Garden Map, sMainGardenExits[0] */
     {0x0000, (s16)0xfc18, (s16)0xff9c, (s16)0xedd6, 0x0000, 0x0000, 0x0000, 0x070c},
-    /* 6: back from Snow Mt, sCastle1fExits[2] */
     {0x0000, (s16)0xf736, 0x0000, (s16)0xef66, 0x0000, 0x0000, 0x0000, 0x05bb},
-    /* 7: back from Battan King Map, sCastle1fExits[3] */
     {0x0000, 0x00fa, 0x0064, (s16)0xeed0, 0x0000, 0x0000, 0x0000, 0x05c5},
-    /* 8: back from BombHei Map, sCastle1fExits[0] */
     {0x0000, (s16)0xec14, 0x02bc, (s16)0xfe3e, 0x0000, 0x4000, 0x0000, 0x0599},
-    /* 9: back from Kaizoku Irie, sCastle1fExits[1] */
     {0x0000, 0x1068, 0x02bc, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0x05af},
-    /* 10: back from Koopa1 Map, sCastle1fExits[8]; after leaving Koopa1 Map (sLevelReturnTable) */
     {0x0000, (s16)0xeaf9, 0x01f4, (s16)0xef82, 0x0000, 0x2000, 0x0000, 0x044a},
-    /* 11: from Castle 2F, sCastle2fExits[7] */
     {0x0000, (s16)0xfbe6, 0x01f4, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0720},
-    /* 12: from Castle B1, sCastleB1Exits[0] */
     {0x0000, (s16)0xfbb4, (s16)0xfbe6, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0714},
-    /* 13: back from Suisou, sCastle1fExits[10] */
     {0x0000, 0x0a8c, 0x0514, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0x0237},
-    /* 14: back from Peach Slider Map, sCastle1fExits[9] */
     {0x0000, (s16)0xfc18, 0x03e8, 0x02bc, 0x0000, 0x0000, 0x0000, 0x0200},
-    /* 15: from Play Room, sPlayroomExits[2] */
     {0x0000, 0x01f4, 0x0258, (s16)0xfaba, 0x0000, (s16)0xe000, 0x0000, 0x0720},
-    /* 16: from Castle 2F, sCastle2fExits[11] */
     {0x0000, (s16)0xfc4a, 0x01f4, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0720},
-    /* 17: from Main Castle Map, sMainCastleStar1Exits[3] */
     {0x0000, (s16)0xfc7c, 0x0000, 0x076c, 0x0000, (s16)0x8000, 0x0000, 0x0700},
-    /* 18: from Castle B1, sCastleB1Exits[7] */
     {0x0000, (s16)0xfc7c, (s16)0xfbe6, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0714}};

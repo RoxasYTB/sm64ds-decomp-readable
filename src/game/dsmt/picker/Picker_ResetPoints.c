@@ -3,8 +3,6 @@
 
 extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
 
-/* Re-unprojects every committed stroke point through the camera, resets the
-   live points to it, and puts pos back at its rest position. */
 void Picker_ResetPoints(Ov007Picker *picker) {
     int i;
     for (i = 0; i < picker->groupCount; i++) {

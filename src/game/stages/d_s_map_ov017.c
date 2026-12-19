@@ -1,14 +1,8 @@
-/* Stage data of level 9, "Kaizoku Ship" in the debug stage select (files
- * data/stage/kaizoku_ship/: the Jolly Roger Bay ship). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KAIZOKU_SHIP_ALL_BMD = 0x0766,
     ASSET_KAIZOKU_SHIP_KCL = 0x0764,
@@ -16,16 +10,6 @@ enum {
     ASSET_KAIZOKU_SHIP_ICL_BIN = 0x0768,
 };
 
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The fixed 0x20-byte collision-property record the water actor hands to
- * dBgW_Kc::SetFile: the 'CLPS' header (entry stride 8 at +4, live-entry count
- * at +6), two entry slots and all-ones filler to the end of the record. A
- * count-1 block carries the filler in its second slot as well. */
-
-/* The 0xe-byte view record is followed by two zero bytes before the next
- * label. */
 extern const u16 sObjKsWaterTexAnimRotations[1];
 extern const fx32 sObjKsWaterTexAnimScales[1];
 extern const BTAMaterialRecord sObjKsWaterTexAnimMaterials[1];
@@ -133,7 +117,6 @@ StandardEntry sKaizokuShipArea0Objects[3] = {
 };
 
 StandardEntry sKaizokuShipEntrances[4] = {
-    /* 0: from Kaizoku Irie, sKaizokuIrieExits[0] */
     {0x0000, 0x0384, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x028a, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x047e, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},

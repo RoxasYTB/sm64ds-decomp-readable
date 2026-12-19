@@ -1,41 +1,3 @@
-//cpp
-/* daObjRotateUpdownLift_c -- the rotating up-down lift, ov091.
- *
- * UPDOWN_LIFT (actor 0x1d) and HS_UPDOWN_LIFT (actor 0x1e) share this
- * class. param1's low nibble is the node the lift starts on. A 10-node
- * path in sUpdownPaths (one 0x78-byte path per variant, each node
- * a 12-byte point) is rotated by mAngle.y and added to the spawn position.
- * Variant 0 is the default path, variant 1 when gCurrentSublevel (the level
- * id) is 7, variant 2 when the actor is HS_UPDOWN_LIFT. The step along
- * the path is sRotateUpdownLiftStepLengths[variant] (0x5000 for all three).
- *
- * param1 0xffff is not a riding lift. InitResources spawns one of those
- * at node 2, at the path's first point plus the Y of node 5.
- * Behavior of that watcher finds the two nearby UPDOWN_LIFT actors,
- * holds sound 0x8d until both are dead, and once the player is far
- * (mFlags bit 0x8 and DistToCPlayer > 0x7d0000) puts them back on their
- * spawn node through ResetToHome.
- *
- * Nodes 4..7 set mPitchStep to 0x2000; every other node clears it. The
- * shadow bobs with sin(mAngle.x) and scales with the height above mGroundY.
- *
- * #pragma defer_codegen off lays .text down in source order. The out-of-line
- * destructor emits D1 then D0. The two registry factories abut the rest of
- * the run and come last, HS_UPDOWN_LIFT's first; both profiles stay out of
- * this TU. The "// address (size)" line above each definition is its ROM
- * location.
- *
- * leftovers (member spellings measured and rejected on size):
- * - UpdateShadowAndClip: a Matrix4x3 * local for mShadowMat is +4
- *   (0x1e0 -> 0x1e4); the translation row is stored through `this`.
- * - Behavior: one this+0x3a2 halfword for the arrived pitch is
- *   -0xc (0x488 -> 0x47c); &mPitchBase is a pool add of 0x3a2 and the
- *   step stays this+0x300+0xa4.
- * - InitResources: paths[variant].node[index] swaps the mla registers (3 words, same
- *   size); the char* stride multiply stays.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjRotateUpdownLift_c_AssetId {
     ASSET_OBJ_UPDNLIFT_BMD = 0x0493,
     ASSET_OBJ_UPDNLIFT_KCL = 0x0494,
@@ -62,48 +24,35 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK 15
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE 0x199
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA 15
-#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM 0xffff /* param1 of the invisible anchor that the lift on waypoint 2 spawns */
-#define OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS 10 /* nodes of an UpdownPath */
-#define OBJ_ROTATE_UPDOWN_LIFT_PITCH_AFTER 3 /* the lift pitches while its waypoint index is above this... */
-#define OBJ_ROTATE_UPDOWN_LIFT_PITCH_BEFORE 8 /* ...and below this */
-#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT 2 /* the waypoint index whose lift spawns the anchor */
-#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_NODE 5 /* ...above this node's height */
-#define OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN 1 /* mVariant in the Battan King map */
-#define OBJ_ROTATE_UPDOWN_LIFT_VARIANT_HS 2 /* mVariant of the ACTOR_HS_UPDOWN_LIFT */
-#define OBJ_ROTATE_UPDOWN_LIFT_MEGA_KILL_ANGLE 0x2000 /* UpdateKillByMegaChar's first argument */
-#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_SHRINK FX32_CONST(0.0078125) /* shadow shrinks by this much per unit of height... */
-#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_Z_BASE FX32_CONST(160) /* ...from this z length */
+#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM 0xffff
+#define OBJ_ROTATE_UPDOWN_LIFT_NUM_WAYPOINTS 10
+#define OBJ_ROTATE_UPDOWN_LIFT_PITCH_AFTER 3
+#define OBJ_ROTATE_UPDOWN_LIFT_PITCH_BEFORE 8
+#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_WAYPOINT 2
+#define OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_NODE 5
+#define OBJ_ROTATE_UPDOWN_LIFT_VARIANT_BATTAN 1
+#define OBJ_ROTATE_UPDOWN_LIFT_VARIANT_HS 2
+#define OBJ_ROTATE_UPDOWN_LIFT_MEGA_KILL_ANGLE 0x2000
+#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_SHRINK FX32_CONST(0.0078125)
+#define OBJ_ROTATE_UPDOWN_LIFT_SHADOW_Z_BASE FX32_CONST(160)
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_OFF_SCREEN 0x8
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjRotateUpdownLift_c_ActorId {
     ACTOR_UPDOWN_LIFT = 29,
     ACTOR_HS_UPDOWN_LIFT = 30,
 };
 
-/* Ten nodes, 0x78 bytes. Three of these sit at sUpdownPaths. The nodes
-   are the SDK's plain VecFx32 words: a Vector3 array would register an
-   exit-time destructor the retail .init does not have, and MTX_MultVec43 and
-   Vec3_Add take the VecFx32 as it is. */
 struct UpdownPath {
     VecFx32 node[10];
 };
 
-/* The file table is three records of
-   { SharedFilePtr *model, SharedFilePtr *collision, CLPS_Block *clps }.
-   Each symbol below is one field of that record, so [variant] on that
-   symbol is that field and the stride stays 0xc. */
 struct UpdownFileSlot {
     SharedFilePtr *file;
     u32 pad4;
@@ -122,9 +71,7 @@ extern const s32 sRotateUpdownLiftStepLengths[3] = {
     0x5000,
     0x5000,
 };
-/* Per-variant word triples copied onto the stack. The shadow-width
-   triple lives in its own file: it sits between this class's typeinfo
-   and its name. */
+
 VariantWords sRotateUpdownLiftClipHeights = {{0x200000, 0x200000, 0x500000}};
 VariantWords sRotateUpdownLiftShadowBaseY = {{0x3c000, 0x3c000, 0x78000}};
 VariantWords sRotateUpdownLiftShadowSizeZ = {{0x32000, 0x32000, 0x78000}};
@@ -132,9 +79,6 @@ extern VariantWords sRotateUpdownLiftShadowSizeX;
 extern UpdownFileSlot sRotateUpdownLiftCollisionColumn[];
 extern UpdownClpsSlot sRotateUpdownLiftClpsColumn[];
 
-/* The three file rows: the default and level-7 variants share the object
- * files, the HS variant has its own. The CLPS blocks are the course
- * overlays' shared rock properties. */
 struct UpdownFileRow {
     SharedFilePtr *file;
     SharedFilePtr *collision;
@@ -154,7 +98,6 @@ UpdownFileRow sRotateUpdownLiftFiles[3] = {
     {&gHsUpdownLiftModelFile, &gHsUpdownLiftCollisionFile, &sHsUpdownLiftClpsBlock},
 };
 
-/* Node 5's Y of each path is the watcher's spawn height. */
 UpdownPath sUpdownPaths[3] = {
     {{
         {0x0, 0x5a000, 0x0},
@@ -209,7 +152,6 @@ static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
-/* Put a killed lift back on its spawn node. The watcher calls this. */
 void daObjRotateUpdownLift_c::ResetToHome() {
     Vector3 offset;
     Vector3 pos;
@@ -233,7 +175,6 @@ void daObjRotateUpdownLift_c::ResetToHome() {
 void daObjRotateUpdownLift_c::Kill()
 {
     Particle::System::NewSimple(kPtclUpdownLiftBreak, mPos.x, mPos.y, mPos.z);
-    /* memberwise stores: the (x,y,z) ctor form batches the loads */
     Vector3 v;
     v.x = mPos.x;
     v.y = mPos.y;
@@ -250,8 +191,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* HS_UPDOWN_LIFT ignores the hit. The others count it, play 0x1e, and
-   snap yaw back to the previous angle. */
 void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
     if (IsActorID(this, ACTOR_HS_UPDOWN_LIFT))
         return;
@@ -261,12 +200,7 @@ void daObjRotateUpdownLift_c::OnHitByMegaChar(daPly_c &player) {
     mAngle.y = mPrevAngle.y;
 }
 
-/* Aim the cuboid shadow and the clip volume. Called every frame except
-   for HS_UPDOWN_LIFT. */
 void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
-    /* Holding mShadowMat in a Matrix4x3 * local steals r4 from `this` and
-       the function grows. The three translation words are stored from
-       `this`, not from that pointer. */
     VariantWords shadowBaseY = sRotateUpdownLiftShadowBaseY;
     VariantWords shadowSizeX = sRotateUpdownLiftShadowSizeX;
     VariantWords shadowSizeZ = sRotateUpdownLiftShadowSizeZ;
@@ -306,7 +240,6 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
                        shadowSizeZ.v[variantC] + FX_MUL(fac, cosine), OBJ_ROTATE_UPDOWN_LIFT_SHADOW_ALPHA);
 }
 
-/* Write the model matrix: full rotation, translation at 1/8 of position. */
 void daObjRotateUpdownLift_c::WriteModelMatrix()
 {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
@@ -565,11 +498,6 @@ daObjRotateUpdownLift_c *daObjRotateUpdownLift_c_classInit_UPDOWN_LIFT() {
     return new daObjRotateUpdownLift_c();
 }
 
-/* The four resource handles (model files 0x493/0x61f, collision files
- * 0x494/0x620), in the retail initializer's construction order: mwcc emits
- * __sinit_d_a_obj_rotate_updown_lift.cpp from these definitions. No
- * function uses them directly; the UpdownFileRow table sRotateUpdownLiftFiles
- * points at them. */
 ModelFile gObjUpdnliftModelFile(ASSET_OBJ_UPDNLIFT_BMD);
 ClsnFile gObjUpdnliftCollisionFile(ASSET_OBJ_UPDNLIFT_KCL);
 ModelFile gHsUpdownLiftModelFile(ASSET_HS_UPDOWN_LIFT_BMD);

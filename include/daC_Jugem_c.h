@@ -3,62 +3,37 @@
 
 #include "types.h"
 
-/* Derives from dEnemyBase_c. Two independent witnesses agree on the layout:
- * the class's own destructor destroys each member, and the factory
- * daC_Jugem_c_classInit (historical alias LakituBro_Spawn) constructs the same types at
- * the same offsets before storing _ZTV11daC_Jugem_c.
- *
- *     0x110 dExtAnmModel_c                  0x64    -> 0x174
- *     0x174 dExtAnmModel_c                  0x64    -> 0x1d8
- *     0x1d8 dExtAnmTexPat_c            0x14    -> 0x1ec
- *     0x1ec state-record pointer        0x4    -> 0x1f0
- *     0x1f0 dExtShadowModel_c          0x28    -> 0x218
- *     0x218 dExtShadowModel_c          0x28    -> 0x240
- *     0x240 shadow matrix              0x30    -> 0x270
- *     0x270 shadow matrix              0x30    -> 0x2a0
- *     0x2a0 daPly_c* (who he talks to)   0x4    -> 0x2a4
- *
- * The factory calls fBase_c::operator new(744), so 0x2e8 is this class's
- * sizeof. SM64DS proves it as daC_Jugem_c through RTTI, allocation size and
- * vtable identity; the factory and profile spellings are reconstructed
- * source-style names, not recovered SM64DS symbols.
- */
-
 #include "dEnemyBase_c.h"
 #include "dExtAnmModel_c.h"
 #include "dExtShadowModel_c.h"
 #include "dExtAnmTexPat_c.h"
 
 struct daC_Jugem_c : dEnemyBase_c {
-    /* The state machine this class drives itself with: twelve records, each
-       an {enter, run} pair of pointers-to-member, built by the module sinit.
-       SetState installs one and runs its enter; Behavior calls the run. */
     typedef int (daC_Jugem_c::*StateFn)();
 
-    dExtAnmModel_c mAnmModel1;                          /* 0x110 */
-    dExtAnmModel_c mAnmModel2;                          /* 0x174 */
-    dExtAnmTexPat_c mTextureSequence;                   /* 0x1d8 */
-    StateFn                     *mState;                /* 0x1ec */
-    dExtShadowModel_c            mShadowModel1;         /* 0x1f0 */
-    dExtShadowModel_c            mShadowModel2;         /* 0x218 */
-    Matrix4x3 mShadowMat1;                              /* 0x240 */
-    Matrix4x3 mShadowMat2;                              /* 0x270 */
-    daPly_c *mTalkPlayer;                               /* 0x2a0 */
-    Vector3 mTarget;                                    /* 0x2a4 */
-    Vector3 mCamLook;                                   /* 0x2b0 */
-    Vector3 mCamPos;                                    /* 0x2bc */
-    s32                          mTimer;                /* 0x2c8 */
-    s32                          mAuxCounter;           /* 0x2cc -- per-state scratch */
-    s32                          mVariant;              /* 0x2d0 -- spawn-param variant; picks the init path and the shadow update */
-    s16                          mSavedAngleY;          /* 0x2d4 */
+    dExtAnmModel_c mAnmModel1;
+    dExtAnmModel_c mAnmModel2;
+    dExtAnmTexPat_c mTextureSequence;
+    StateFn                     *mState;
+    dExtShadowModel_c            mShadowModel1;
+    dExtShadowModel_c            mShadowModel2;
+    Matrix4x3 mShadowMat1;
+    Matrix4x3 mShadowMat2;
+    daPly_c *mTalkPlayer;
+    Vector3 mTarget;
+    Vector3 mCamLook;
+    Vector3 mCamPos;
+    s32                          mTimer;
+    s32                          mAuxCounter;
+    s32                          mVariant;
+    s16                          mSavedAngleY;
     u8                           pad_2d6[0x2];
-    s32                          mTalkStep;             /* 0x2d8 */
-    u8                           mHidden;               /* 0x2dc -- Render returns early while set */
+    s32                          mTalkStep;
+    u8                           mHidden;
     u8                           pad_2dd[0x3];
-    s32                          mUnusedApproachWord;               /* 0x2e0 -- written once, never read */
-    u32                          mSfxHandle;            /* 0x2e4 */
+    s32                          mUnusedApproachWord;
+    u32                          mSfxHandle;
 
-    /* --- vtable --- */
     virtual ~daC_Jugem_c();
 
     int Behavior();
@@ -67,36 +42,35 @@ struct daC_Jugem_c : dEnemyBase_c {
     void OnPendingDestroy();
     int Render();
 
-    /* --- state machine --- */
     int SetState(StateFn *record);
 
-    int StateHoverInit();        /* the ambient variant-0 state */
+    int StateHoverInit();
     int StateHoverMain();
-    int StateIntroInit();        /* the camera sweep */
+    int StateIntroInit();
     int StateIntroMain();
-    int StateHiddenInit();       /* hidden, waits for the player */
+    int StateHiddenInit();
     int StateHiddenMain();
-    int StateFlyToPlayerInit();  /* record */
+    int StateFlyToPlayerInit();
     int StateFlyToPlayerMain();
-    int StateTalkInit();         /* the message 0x182 exchange */
+    int StateTalkInit();
     int StateTalkMain();
-    int StateLeaveInit();        /* flies off, destructs */
+    int StateLeaveInit();
     int StateLeaveMain();
-    int StateArriveInit();       /* the variant-1 entry */
+    int StateArriveInit();
     int StateArriveMain();
-    int StateTurnInit();         /* record */
+    int StateTurnInit();
     int StateTurnMain();
-    int StateGuideInit();        /* record */
+    int StateGuideInit();
     int StateGuideMain();
-    int StateBobInit();          /* record */
+    int StateBobInit();
     int StateBobMain();
-    int StateApproachInit();     /* record */
+    int StateApproachInit();
     int StateApproachMain();
 
-    void UpdateShadow();         /* cutscene variant: one shadow at own position */
-    void UpdateShadowPlayer();   /* ambient variant: own shadow plus one ahead of the player */
+    void UpdateShadow();
+    void UpdateShadowPlayer();
 };
 
 typedef char daC_Jugem_c_size_must_be_0x2e8[sizeof(daC_Jugem_c) == 0x2e8 ? 1 : -1];
 
-#endif /* DAC_JUGEM_C_H */
+#endif

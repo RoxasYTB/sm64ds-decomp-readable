@@ -1,12 +1,6 @@
 #ifndef SOUND_DATA_H
 #define SOUND_DATA_H
 
-/* The names in sound_data.sdat's symbol block, as NitroComposer's generated
- * header defines them. Written by tools/readable/sound_names.py from your own
- * ROM: do not edit by hand. A sound effect is an index in its sequence archive
- * (NCS_SEQARC_*); a sequence id is what the music functions take. */
-
-/* Sequences (music and jingles) */
 #define NCS_BGM_PERFECT     0
 #define NCS_BGM_MINIHISCORE 1
 #define NCS_BGM_OVERSLOT    2
@@ -91,14 +85,12 @@
 #define NCS_BGM_VSWIN       81
 #define NCS_BGM_VSLOSE      82
 
-/* Sequence archives */
 #define NCS_SEQARC_PLAYER   0
 #define NCS_SEQARC_VOICE    1
 #define NCS_SEQARC_SYSTEM   2
 #define NCS_SEQARC_SCENE    3
 #define NCS_SEQARC_NINTENDO 4
 
-/* NCS_SEQARC_PLAYER: its sound effects */
 #define NCS_SE_PT_WALK_N              0
 #define NCS_SE_PT_JUMP_N              1
 #define NCS_SE_PT_WARIO_NECK          2
@@ -374,7 +366,6 @@
 #define NCS_SE_PL_DUMMY_6             272
 #define NCS_SE_PL_DUMMY_7             273
 
-/* NCS_SEQARC_VOICE: its sound effects */
 #define NCS_SE_VO_JUMP_S0         0
 #define NCS_SE_VO_JUMP_S1         1
 #define NCS_SE_VO_JUMP_M0         2
@@ -640,7 +631,6 @@
 #define NCS_SE_VT_PEACH_END8_Y    274
 #define NCS_SE_VT_PEACH_END8_O    275
 
-/* NCS_SEQARC_SYSTEM: its sound effects */
 #define NCS_SE_SYS_CURSOR                  0
 #define NCS_SE_SYS_ENTER                   1
 #define NCS_SE_SYS_PAUSE_ON                2
@@ -1156,7 +1146,6 @@
 #define NCS_SE_MGS_LVYEAHH                 512
 #define NCS_SE_MGS_SSOPEN                  513
 
-/* NCS_SEQARC_SCENE: its sound effects */
 #define NCS_SE_SCT_BIGSWITCH          0
 #define NCS_SE_SCT_BIGJUMP            1
 #define NCS_SE_SCT_PIPEWARP           2
@@ -1553,10 +1542,8 @@
 #define NCS_SE_SCL_TELESA             397
 #define NCS_SE_SCL_EXXX2              398
 
-/* NCS_SEQARC_NINTENDO: its sound effects */
 #define NCS_SE_SYS_NINTENDO 0
 
-/* Banks */
 #define NCS_BANK_SE_ACTION          0
 #define NCS_BANK_SE_SYSTEM          1
 #define NCS_BANK_SE_SYSTEM2         2
@@ -1682,7 +1669,6 @@
 #define NCS_BANK_BGM_VSLOSE         132
 #define NCS_BANK_BGM_VSMUTEKI       133
 
-/* Wave archives */
 #define NCS_WAVE_SE_NINTENDO         0
 #define NCS_WAVE_SE_VOICE_OPENING    1
 #define NCS_WAVE_SE_VOICE_ENDING     2
@@ -1773,7 +1759,6 @@
 #define NCS_WAVE_BGM_DOLPIC          87
 #define NCS_WAVE_BGM_VOCAL           88
 
-/* Players */
 #define NCS_PLAYER_BGM_MAIN        0
 #define NCS_PLAYER_BGM_SUB         1
 #define NCS_PLAYER_SE_PLAYER_TRG   2
@@ -1800,7 +1785,6 @@
 #define NCS_PLAYER_SE_PAUSE        30
 #define NCS_PLAYER_SE_MG_COIN      31
 
-/* Groups */
 #define NCS_GRP_STATIC           0
 #define NCS_GRP_NINTENDO         1
 #define NCS_GRP_TITLE            2
@@ -1858,4 +1842,4 @@
 #define NCS_GRP_CHARBGM_WARIO    54
 #define NCS_GRP_CHARBGM_YOSSY    55
 
-#endif /* SOUND_DATA_H */
+#endif

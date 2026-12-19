@@ -1,4 +1,3 @@
-//cpp
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
 
@@ -6,8 +5,6 @@ extern "C" void AnimPlayer_Update(void *);
 extern "C" void BTP_ApplyFrame(void *, void *, unsigned int);
 extern "C" void BTA_ApplyFrame(void *, void *, int);
 
-/* Ticks the model's bone, texture-sequence and texture-SRT players and
- * applies each one's current frame of its animation. */
 void Model_StepAnims(Ov007Model *self) {
     void *model = self->model;
     Ov007AnimPlayer *animPlayer;

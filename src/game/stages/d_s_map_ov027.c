@@ -1,22 +1,15 @@
-/* Stage data of level 19, "Snow Land" in the debug stage select (files
- * data/stage/snow_land/: Snowman's Land). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_SNOW_LAND_ALL_BMD = 0x07ba,
     ASSET_SNOW_LAND_KCL = 0x07b8,
     ASSET_SNOW_LAND_ICG_BIN = 0x07bb,
     ASSET_SNOW_LAND_ICL_BIN = 0x07bc,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sSnowLandArea0TexAnimRotations[1];
 extern const fx32 sSnowLandArea0TexAnimScales[1];
@@ -193,12 +186,10 @@ ObjSubTable sSnowLandArea0ObjSubTables[9] = {
 };
 
 StandardEntry sSnowLandEntrances[5] = {
-    /* 0: from Castle 2F, sCastle2fExits[3] */
     {0x0000, 0x1518, 0x0a8c, 0x0258, 0x0000, (s16)0xc000, 0x0000, 0x0500},
     {0x0000, 0x1518, 0x03e8, 0x0064, 0x0000, (s16)0xc000, 0x0000, 0x0000},
     {0x0000, 0x1518, 0x03e8, (s16)0xfe70, 0x0000, (s16)0xc000, 0x0000, 0x0000},
     {0x0000, 0x1518, 0x03e8, (s16)0xfc7c, 0x0000, (s16)0xc000, 0x0000, 0x0000},
-    /* 4: from Snow Kama, sSnowKamaExits[0] */
     {0x0000, 0x00c8, 0x0834, 0x0578, 0x0000, (s16)0xcaab, 0x0000, 0x0008}};
 
 CLPS_Block224 sSnowLandClps = {

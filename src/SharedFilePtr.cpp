@@ -1,30 +1,3 @@
-//cpp
-/* arm9/SharedFilePtr -- the shared file handle, its card loader, and the
- * per-format LoadFile wrappers built on it.
- *
- * A SharedFilePtr is an eight-byte handle to one file that several actors
- * share: the first LoadFile reads the file in, later ones only count
- * references, and the last Release frees it. Each format's LoadFile
- * (dExtSimpleModel_c, dExtAnmTexPat_c, dExtFrameCtrl_c, dBgW_Kc) loads through the handle
- * and rebases the file's internal offsets the first time it arrives. Those
- * four are members of other classes, but the cartridge emits them in this
- * run, so they live here.
- *
- * The constructors and destructors are the handle kinds' own (coined class
- * names, see include/SharedFilePtr.h). Each derived one is the shape mwcc
- * gives an empty body over a base: push {r4, lr} / mov r4, r0 / bl <base> /
- * mov r0, r4 -- the constructor returns `this` and enters the base's C2, the
- * destructor enters its D2. The file ID rides in r1 untouched down to
- * InitHandle. mwcc emits all four variants of each; the ones the cartridge
- * does not carry are deadstripped compiler output in the manifest.
- *
- * Layout: +0x0 u16 fileID, +0x2 u8 numRefs, +0x4 void *filePtr, as
- * include/SharedFilePtr.h declares it. Every member below reads it.
- *
- * mwccarm's default deferred codegen emits .text in reverse source order, so
- * the definitions run from the highest address down. Do not reorder.
- */
-
 #include "types.h"
 #include "SharedFilePtr.h"
 #include "dExtSimpleModel_c.h"
@@ -35,21 +8,19 @@ namespace Memory {
 void *Allocate(u32 size);
 void *Allocate(u32 size, int align);
 void Deallocate(void *ptr);
-} // namespace Memory
+}
 
 #include "nitro/os/cache.h"
 #include "nitro/mi/memory.h"
 #include "nitro/os/system.h"
 #include "nitro/fs/file.h"
 
-#define FILE_ALLOC_ALIGN  0x20 /* alignment of the file buffers */
-#define LZ77_TAG_SIZE     4    /* the tag precedes the LZ header */
-#define LZ77_MIN_FILE     8    /* the tag and the LZ header: a smaller file has no payload */
-#define SHARED_REF_MAX    255  /* numRefs is a byte */
+#define FILE_ALLOC_ALIGN  0x20
+#define LZ77_TAG_SIZE     4
+#define LZ77_MIN_FILE     8
+#define SHARED_REF_MAX    255
 
 extern "C" {
-/* The last file ID any handle touched: every entry point stores it first,
-   so a crash mid-load names the file. */
 extern unsigned int gLastUsedFileID;
 
 unsigned int GetAssetFileID(unsigned int);
@@ -68,22 +39,16 @@ SharedFilePtr::SharedFilePtr(unsigned int id) {
     InitHandle(id);
 }
 
-/* Publishes the file ID, like every entry point; freeing is Release's job. */
 SharedFilePtr::~SharedFilePtr() {
     gLastUsedFileID = fileID;
 }
 
-/* Stamps a fresh handle: no file, no holders, and the FAT file ID that
-   GetAssetFileID resolves from the overlay-0 file ID. */
 void SharedFilePtr::InitHandle(unsigned int id) {
     filePtr = 0;
     numRefs = 0;
     fileID = GetAssetFileID(id);
 }
 
-/* Resolve fileID to its bytes, either already resident in the overlay-file
-   table or streamed from the card, decompress them if they are LZ-tagged,
-   and stash and return the buffer. */
 void *SharedFilePtr::Load() {
     gLastUsedFileID = fileID;
     unsigned char *p = GetArchivedFileData(fileID);
@@ -144,15 +109,12 @@ void *SharedFilePtr::Load() {
     return filePtr;
 }
 
-/* Frees the file once the last holder lets go. */
 void SharedFilePtr::FreeFile() {
     gLastUsedFileID = fileID;
     Memory::Deallocate(filePtr);
     filePtr = 0;
 }
 
-/* Takes one reference and hands back the file. The first taker loads it;
-   at 255 holders the count would wrap, so the call is refused instead. */
 void *SharedFilePtr::LoadFile() {
     gLastUsedFileID = fileID;
 
@@ -169,7 +131,6 @@ void *SharedFilePtr::LoadFile() {
     return filePtr;
 }
 
-/* Hands one reference back and frees the file when it was the last. */
 void SharedFilePtr::Release() {
     gLastUsedFileID = fileID;
 
@@ -188,7 +149,6 @@ ClsnFile::ClsnFile(unsigned int id) : SharedFilePtr(id) {}
 
 ClsnFile::~ClsnFile() {}
 
-/* Loads a KCL collision file; the first holder rebases its offsets. */
 KCL_File *dBgW_Kc::LoadFile(SharedFilePtr &ptr) {
     u8 refs;
     KCL_File *file;
@@ -206,13 +166,10 @@ ModelFile::ModelFile(unsigned int id) : SharedFilePtr(id) {}
 
 ModelFile::~ModelFile() {}
 
-/* Gives the model file back the heap space past its real size. */
 void SharedFilePtr::ReallocateModelFile() {
     TrimModelFile(filePtr);
 }
 
-/* Loads a BMD model. The first holder rebases its offsets, registers it in
-   the common model data array, and trims its allocation to the real size. */
 BMD_File *dExtSimpleModel_c::LoadFile(SharedFilePtr &ptr) {
     BMD_File *filePtr;
     ptr.LoadFile();
@@ -229,8 +186,6 @@ ModelFileA::ModelFileA(unsigned int id) : ModelFile(id) {}
 
 ModelFileA::~ModelFileA() {}
 
-/* Loads a BMD through the handle and gives it to a dExtModel_c. If SetFile
-   refuses it, the reference is handed back. */
 int SharedFilePtr::SetModelFileOf(dExtModel_c *model, int arg) {
     int result = 0;
     if (model) {
@@ -249,7 +204,6 @@ AnimFile::AnimFile(unsigned int id) : SharedFilePtr(id) {}
 
 AnimFile::~AnimFile() {}
 
-/* Loads a BCA animation; the first holder rebases its offsets. */
 BCA_File *dExtFrameCtrl_c::LoadFile(SharedFilePtr &ptr) {
     u8 refs;
     BCA_File *file;
@@ -267,7 +221,6 @@ TexSeqFile::TexSeqFile(unsigned int id) : SharedFilePtr(id) {}
 
 TexSeqFile::~TexSeqFile() {}
 
-/* Loads a BTP texture animation; the first holder rebases its offsets. */
 BTP_File *dExtAnmTexPat_c::LoadFile(SharedFilePtr &ptr) {
     BTP_File *filePtr;
     ptr.LoadFile();
@@ -282,8 +235,6 @@ ModelFileB::ModelFileB(unsigned int id) : ModelFile(id) {}
 
 ModelFileB::~ModelFileB() {}
 
-/* A BMD LoadFile that rebases the file but, unlike dExtSimpleModel_c::LoadFile, neither
-   registers it in the common model data array nor trims its allocation. */
 void *SharedFilePtr::LoadBmdRebased() {
     BMD_File *loaded;
     LoadFile();

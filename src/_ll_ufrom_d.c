@@ -1,22 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _ll_ufrom_d (ITCM), formerly catalogued as _ll_ufrom_d -- double to unsigned
-// 64-bit integer conversion. Toolchain runtime, shipped as assembly; there is no C source
-// for it in the game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for
-// `(unsigned long long)d` (checked by compiling that expression). The unsigned reading is
-// in the body: the 0x43e bias (0x3ff + 63) puts the hidden bit at bit 63, a negative input
-// returns 0, and an overflow returns all ones.
-//
-// 0x43e is 0x3ff + 63: the biased exponent of a double whose value is exactly 2^63, so
-// `0x43e - (bits >> 20)` is the right shift that lands the 53-bit mantissa in a 64-bit
-// integer. Above 0x40 the result is zero, below zero it overflows, and the two halves are
-// produced separately because the shift can exceed 32 -- the result comes back in r0:r1.
-//
-// Anything shifted out makes the conversion inexact, which is handled the same way as in
-// the rest of the block: read the FP status word through __rt_fp_status_addr, set the inexact
-// flag, and check the enable bits, with the trapping and out-of-range paths leaving
-// through SoftFp_TrapDoubleUnary carrying a packed exception code (0x04c000f8 / 0x40c000f8).
-
 #include "softfp_trap.h"
 
 extern unsigned int *__rt_fp_status_addr(void);

@@ -4,12 +4,6 @@
 #include "types.h"
 #include "nitro/hw/registers.h"
 
-/* NitroSDK's texture-parameter enums (gxcommon.h), packing macros (g3.h)
- * and immediate-mode inlines (g3imm.h), for the sources that bind a texture
- * through them. The parameters keep the SDK's enum types: with u32 or int
- * parameters the TEXIMAGE_PARAM pack schedules differently from the ROM
- * unless opt_propagation is off (notes/mwccarm-codegen.md 6di). */
-
 typedef enum {
     GX_TEXFMT_NONE = 0,
     GX_TEXFMT_A3I5 = 1,
@@ -65,7 +59,6 @@ typedef enum {
 } GXTexFlip;
 
 typedef enum { GX_TEXPLTTCOLOR0_USE = 0, GX_TEXPLTTCOLOR0_TRNS = 1 } GXTexPlttColor0;
-
 
 #define GX_PACK_TEXIMAGE_PARAM(texFmt, texGen, s, t, repeat, flip, pltt0, addr)                \
     ((u32)(((addr) >> 3) | ((texFmt) << 26) | ((texGen) << 30) | ((s) << 20) | ((t) << 23) | \

@@ -1,23 +1,15 @@
-/* Stage data of level 48, "Ex Wario Map" in the debug stage select (files
- * data/stage/ex_w_map/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_EX_W_MAP_ALL_BMD = 0x073d,
     ASSET_EX_W_MAP_KCL = 0x073b,
     ASSET_EX_W_MAP_ICG_BIN = 0x073e,
     ASSET_EX_W_MAP_ICL_BIN = 0x073f,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const fx32 sExWMapArea0TexAnimScales[1];
 extern const BTAMaterialRecord sExWMapArea0TexAnimMaterials[3];
@@ -82,9 +74,7 @@ LevelRec sExWMapLevelInfo = {(struct CLPS_Block *)&sExWMapClps,
                                 0x0a28,
                                 0x0000004f};
 StandardEntry sExWMapEntrances[2] = {
-    /* 0: from Castle 2F, sCastle2fExits[10] */
     {0x0000, (s16)0xfd31, 0x0960, (s16)0xd594, 0x0000, 0x0000, 0x0000, 0x0500},
-    /* 1: back from Ex Wario Boss, sExWMapExits[0] */
     {0x0000, (s16)0xd9d7, (s16)0xf704, 0x1710, 0x0000, 0x51c7, 0x0000, 0x0410},
 };
 ViewEntry sExWMapViews[3] = {

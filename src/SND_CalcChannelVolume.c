@@ -1,17 +1,11 @@
 #include "types.h"
 
-#define SND_VOL_MIN        (-723) /* the table is indexed by x - SND_VOL_MIN */
-#define SND_VOL_HI3_BELOW  (-240) /* x below this gets high byte 3 */
-#define SND_VOL_HI2_BELOW  (-120) /* below this, high byte 2 */
-#define SND_VOL_HI1_BELOW  (-60)  /* below this, high byte 1; otherwise 0 */
+#define SND_VOL_MIN        (-723)
+#define SND_VOL_HI3_BELOW  (-240)
+#define SND_VOL_HI2_BELOW  (-120)
+#define SND_VOL_HI1_BELOW  (-60)
 
-/* NitroSDK SND_util.c SND_CalcChannelVolume, as in pret's pokediamond: turn
- * decibels (-723..0) into a channel volume, the volume byte low and the
- * data shift (0..3) above it. */
-/* SNDi_DecibelTable: the decibel scale SND volume arguments index, 128
-   entries, 0..-723 hundredths of a decibel below full scale. */
 const s16 SNDi_DecibelTable[128] = {
-
     -723, -421, -361, -325, -300, -281, -265, -252, -240, -230, -221, -212, -205, -198, -192, -186,
 
     -180, -175, -170, -165, -161, -156, -152, -148, -145, -141, -138, -134, -131, -128, -125, -122,
@@ -27,13 +21,9 @@ const s16 SNDi_DecibelTable[128] = {
     -24,  -23,  -23,  -22,  -21,  -20,  -19,  -18,  -17,  -17,  -16,  -15,  -14,  -13,  -12,  -12,
 
     -11,  -10,  -9,   -9,   -8,   -7,   -6,   -6,   -5,   -4,   -3,   -3,   -2,   -1,   -1,   0,
-
 };
 
-/* sVolumeTable: the channel volume byte (low) and data shift (bits 8-9) for
-   -723..0 decibels, indexed by SNDi_DecibelTable's value. */
 const u8 sVolumeTable[724] = {
-
     0,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,
 
     1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,   1,
@@ -111,7 +101,6 @@ const u8 sVolumeTable[724] = {
     102, 103, 104, 105, 106, 108, 109, 110, 111, 113, 114, 115, 117, 118, 119, 121, 122, 124, 125,
 
     126, 127,
-
 };
 
 u16 SND_CalcChannelVolume(s32 x) {
@@ -123,9 +112,9 @@ u16 SND_CalcChannelVolume(s32 x) {
         x = 0;
     resultLo = sVolumeTable[x - SND_VOL_MIN];
     if (x < SND_VOL_HI3_BELOW)
-        resultHi = 3; // high byte 3
+        resultHi = 3;
     else if (x < SND_VOL_HI2_BELOW)
-        resultHi = 2; // high byte 2
+        resultHi = 2;
     else if (x < SND_VOL_HI1_BELOW)
         resultHi = 1;
     else

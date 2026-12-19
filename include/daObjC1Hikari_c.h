@@ -5,24 +5,12 @@
 #include "dExtSimpleModel_c.h"
 #include "dCcAcPos_c.h"
 
-/**
- * Castle light beam (profile C1_HIKARI / LIGHT_BEAM(37)).
- *
- * ROM RTTI _ZTI15daObjC1Hikari_c names daObjC1Hikari_c as a direct dActor_c
- * subclass. daObjC1Hikari_c_classInit allocates 0x16c.
- *
- * UpdateModelTransform is an inferred private helper: class ownership,
- * the InitResources call, and codegen are proven; the original English
- * spelling is not.
- */
 struct daObjC1Hikari_c : dActor_c {
-    dExtSimpleModel_c mModel;         /* 0x0d4 */
-    dCcAcPos_c mCylinder;             /* 0x124 */
-    daPly_c *mTalkPlayer;             /* 0x164 */
-    u16 mSoundTimers[2];              /* 0x168 */
+    dExtSimpleModel_c mModel;
+    dCcAcPos_c mCylinder;
+    daPly_c *mTalkPlayer;
+    u16 mSoundTimers[2];
 
-    /* Inline so InitResources can own the vtable and emit retail's D1 then D0
-       pair without an extra D2. */
     virtual ~daObjC1Hikari_c() {}
 
     virtual int InitResources();

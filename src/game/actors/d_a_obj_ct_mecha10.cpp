@@ -1,51 +1,3 @@
-//cpp
-/*
- * daObjCtMecha10_c: the rotating cogs of Tick Tock Clock, one class behind
- * three profiles -- CT_MECHA10 (actor 0x77), CT_MECHA12L (0x79) and
- * CT_MECHA12S (0x7a), ids from symbols/actor_debug_names.tsv.
- *
- * InitResources reads the actor ID the registry spawned it under. 0x77 is the
- * cog that carries Mario: it loads a collision mesh as well as its model,
- * hands the collider dBgW's position/angle updater and takes mRotationState 0.
- * 0x79 and any other ID (CT_MECHA12S in practice) are decorative gears that
- * load a model only and take state 1.
- *
- * Behavior turns the cog toward mTargetAngleY at a fixed 0xc8 per frame. When
- * it arrives and mStepTimer runs out, the target advances by mAngleYStep and
- * the timer is re-seeded from sCtMecha10StepTimers[state][clock setting]. Under
- * clock setting 2 the dwell is re-rolled instead, and every time mDirTimer
- * expires the step direction is re-picked at random (forward two times in
- * three, otherwise reversed). Setting 3 stops the
- * cog: the body only keeps the model and collider where the actor is and
- * returns.
- *
- * ROM: this TU owns text only. ov035 delinks no .data here, so the _ZTV /
- * _ZTI / _ZTS group the class names is compiler-only output, compared against
- * the cartridge's own copies.
- * Source order is reverse ROM order: mwccarm 2004/b56 emits .text back to
- * front under this tree's flags, so the three classInit factories are
- * written first, then InitResources, and CleanupResources last. The
- * destructor pair comes off the in-class `~daObjCtMecha10_c() {}` in
- * include/daObjCtMecha10_c.h and lands ahead of everything, D1 then D0,
- * which is the order the cartridge has.
- *
- * daObjCtMecha10_c_classInit_CT_MECHA10/_CT_MECHA12L/_CT_MECHA12S are
- * reconstructed factory names (RTTI daObjCtMecha10_c, three registry
- * profiles); historical alias: RotatingClockHand_Spawn (CT_MECHA10).
- */
-
-// Notes (each measured): the actorID tests go through IsActorID (testing
-// actorID directly in the ifs reorders the body). dBgW_Kc::SetEdgeToleranceShift and
-// dBgW::SetBeforeClsnCallback are the out-of-line stores into the collider's
-// edgeToleranceShift and beforeClsnCallback; d_bg_w.cpp defines them.
-// Both sTTC2DRotatorSpeeds stores stay (one local
-// shrinks InitResources). mUnusedAngleYStep is written with no reader in this TU.
-// DecIfAbove0_Short, RandomIntInternal, the data_ov035_* files/tables/CLPS
-// block, gLevelEntryBand, gActorRng keep linker names. The three
-// g_profile_* descriptors live outside this TU. daObjCtMecha10_c_classInit_CT_MECHA12L is the
-// historical alias of classInit_CT_MECHA12L, not a function defined here.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjCtMecha10_c_AssetId {
     ASSET_CT_MECHA_OBJ10_BMD = 0x05ce,
     ASSET_CT_MECHA_OBJ10_KCL = 0x05cf,
@@ -60,18 +12,16 @@ enum daObjCtMecha10_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
-#define OBJ_CT_MECHA10_TURN_STEP 0xc8 /* ApproachLinear step of mAngle.y toward its target, angle units (about 1.1 degrees) */
-#define OBJ_CT_MECHA10_REVERSE_ODDS 3 /* a roll divisible by this reverses the spin (1 in 3) */
-#define OBJ_CT_MECHA10_FORWARD_STEPS_MASK 3 /* random 0..3 steps of the forward hold */
-#define OBJ_CT_MECHA10_HOLD_FORWARD_STEP_FRAMES 60 /* frames per step */
-#define OBJ_CT_MECHA10_HOLD_FORWARD_MIN_FRAMES 90 /* plus this */
-#define OBJ_CT_MECHA10_HOLD_REVERSE_STEP_FRAMES 30 /* the reversed spin is held for 1..3 steps of this */
-#define OBJ_CT_MECHA10_PAUSE_STEPS 3 /* mStepTimer is 0..2 steps */
-#define OBJ_CT_MECHA10_PAUSE_STEP_FRAMES 20 /* frames per step */
-#define OBJ_CT_MECHA10_PAUSE_MIN_FRAMES 10 /* plus this */
+#define OBJ_CT_MECHA10_TURN_STEP 0xc8
+#define OBJ_CT_MECHA10_REVERSE_ODDS 3
+#define OBJ_CT_MECHA10_FORWARD_STEPS_MASK 3
+#define OBJ_CT_MECHA10_HOLD_FORWARD_STEP_FRAMES 60
+#define OBJ_CT_MECHA10_HOLD_FORWARD_MIN_FRAMES 90
+#define OBJ_CT_MECHA10_HOLD_REVERSE_STEP_FRAMES 30
+#define OBJ_CT_MECHA10_PAUSE_STEPS 3
+#define OBJ_CT_MECHA10_PAUSE_STEP_FRAMES 20
+#define OBJ_CT_MECHA10_PAUSE_MIN_FRAMES 10
 
-/* Actor ids are the registry profile ids. Clock settings are the byte at
- * gLevelEntryBand: 2 re-rolls the dwell, 3 holds the cog still. */
 enum {
     ACTOR_CT_MECHA10 = 0x77,
     ACTOR_CT_MECHA12L = 0x79,
@@ -79,11 +29,10 @@ enum {
     CLOCK_SETTING_STOPPED = 3
 };
 
-/* Resource handles constructed by this TU's static initializer. */
-extern ModelFile gCtMechaObj12sModelFile;   /* model of the fall-through profile (CT_MECHA12S) */
-extern ClsnFile gCtMechaObj10CollisionFile; /* collision KCL of the id 0x77 cog */
-extern ModelFile gCtMechaObj12lModelFile;   /* model of id 0x79 (CT_MECHA12L) */
-extern ModelFile gCtMechaObj10ModelFile;    /* model of id 0x77 (CT_MECHA10) */
+extern ModelFile gCtMechaObj12sModelFile;
+extern ClsnFile gCtMechaObj10CollisionFile;
+extern ModelFile gCtMechaObj12lModelFile;
+extern ModelFile gCtMechaObj10ModelFile;
 extern CLPS_Block sObjCtMecha10Clps;
 
 extern const s16 sTTC2DRotatorSpeeds[2] = {0xfbbc, 0xf334};
@@ -92,7 +41,7 @@ extern const s16 sCtMecha10StepTimers[2][4] = {
     {20, 5, 5, 0},
     {20, 5, 5, 0},
 };
-extern u8 gLevelEntryBand; /* arm9 clock setting */
+extern u8 gLevelEntryBand;
 
 daObjCtMecha10_c *daObjCtMecha10_c_classInit_CT_MECHA10() {
     return new daObjCtMecha10_c();
@@ -110,10 +59,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* The cog that carries Mario (CT_MECHA10, actor 0x77) is the only one with a
-   collision mesh; the other two profiles are scenery and load a model alone.
-   Either way the dwell and the step magnitude come out of the same two tables,
-   indexed by the state this function just chose. */
 int daObjCtMecha10_c::InitResources() {
     if (IsActorID(this, ACTOR_CT_MECHA10)) {
         mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj10ModelFile), 1, -1);
@@ -139,12 +84,6 @@ int daObjCtMecha10_c::InitResources() {
     return 1;
 }
 
-/* Clock setting 3 stops the cog: hold position and leave. Otherwise turn
-   toward the target, and once there and the dwell has run out, advance the
-   target one step and re-seed the dwell. Setting 2 also re-rolls the dwell
-   at random and, whenever mDirTimer expires, picks the step's direction at
-   random: forward two times in three for 0x5a..0x10e frames, otherwise
-   reversed for 0x1e frames. */
 int daObjCtMecha10_c::Behavior() {
     if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
         UpdateModelPosAndRotY();
@@ -184,8 +123,6 @@ int daObjCtMecha10_c::Render() {
     return 1;
 }
 
-/* Give back exactly what InitResources took: the carrying cog frees its
-   collider and both of its files, each decorative gear its one model. */
 int daObjCtMecha10_c::CleanupResources() {
     if (mRotationState == 0) {
         if (mMeshCollider.IsEnabled())
@@ -201,7 +138,6 @@ int daObjCtMecha10_c::CleanupResources() {
     return 1;
 }
 
-/* Construction order. The three model handles share one destructor literal. */
 ModelFile gCtMechaObj10ModelFile(ASSET_CT_MECHA_OBJ10_BMD);
 ClsnFile gCtMechaObj10CollisionFile(ASSET_CT_MECHA_OBJ10_KCL);
 ModelFile gCtMechaObj12sModelFile(ASSET_CT_MECHA_OBJ12S_BMD);

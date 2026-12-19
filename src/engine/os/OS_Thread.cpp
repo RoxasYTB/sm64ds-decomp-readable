@@ -1,29 +1,3 @@
-//cpp
-/* Thread scheduler (the Nitro SDK's os_thread.c),
- * arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_thread.c is a later revision of this file.
- * Its functions that this ROM keeps appear here in the same source order:
- * OSi_GetUnusedThreadId, OSi_InsertThreadToList, OSi_RemoveThreadFromList,
- * OS_InitThread, OS_CreateThread, OS_ExitThread, OS_JoinThread,
- * OS_IsThreadTerminated, OS_SleepThread, OS_WakeupThread,
- * OS_WakeupThreadDirect, OS_SelectThread, OS_RescheduleThread,
- * OS_SetThreadPriority, OS_GetThreadPriority, OS_SetSwitchThreadCallback,
- * OSi_IdleThreadProc. OS_SetThreadStackWarningOffset is an SDK function pret
- * does not carry; it sits between OS_RescheduleThread and
- * OS_SetThreadPriority.
- *
- * mwccarm defers C bodies and emits them in reverse, so the ROM runs
- * bottom-up: OSi_IdleThreadProc, OSi_GetUnusedThreadId.
- *
- * This SDK predates thread queues as linked lists. A queue is a 16-bit mask
- * of thread ids, OSThreadInfo keeps a 16-entry id table, a thread id is the
- * first free slot of that table, and OS_ExitThread clears the thread's slot.
- * There is no scheduler lock (OS_DisableScheduler), no destructor and no
- * sleep alarm. OS_RescheduleThread is the scheduler itself, called with
- * interrupts already off; pret's interrupts-off wrapper of that name and its
- * static OSi_RescheduleThread are a later split.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/thread.h"
@@ -32,9 +6,8 @@
 #include "nitro/hw/mmap_tcm.h"
 #include "nitro/os/systemWork.h"
 
-#define OS_STACK_CHECK_WORDS 2 /* the check words at the top and the bottom of the stack */
+#define OS_STACK_CHECK_WORDS 2
 
-/* The SDK's nitro/types.h spellings; include/types.h has no BOOL. */
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -46,17 +19,12 @@ typedef int BOOL;
 #define OSi_STACK_CHECKNUM_TOP 0x7bf9dd5bUL
 #define OSi_STACK_CHECKNUM_WARN 0x597dfbd9UL
 
-/* The ROM's layout: the idle and launcher threads sit 0x94 apart, and the
- * thread info block ends where the idle thread begins. */
 typedef char OSThread_size_must_be_0x94[sizeof(OSThread) == 0x94 ? 1 : -1];
 typedef char OSThreadInfo_size_must_be_0x54[sizeof(OSThreadInfo) == 0x54 ? 1 : -1];
 
 extern "C" {
-
-/* NitroSDK linker constants: the address is the value (the LCF assigns
- * SDK_SYS_STACKSIZE = 0 and SDK_IRQ_STACKSIZE = 0x600). */
 extern void SDK_SYS_STACKSIZE(void);
-extern void SDK_SECTION_ARENA_DTCM_START(void); /* the lcf: where the DTCM autoload ends */
+extern void SDK_SECTION_ARENA_DTCM_START(void);
 extern void SDK_IRQ_STACKSIZE(void);
 
 OSSwitchThreadCallback OSi_SystemCallbackInSwitchThread;
@@ -201,7 +169,6 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     thread->context.lr = (u32)OS_ExitThread;
 
     {
-        /* MI_CpuClear32's value: the ROM passes it through a stack slot. */
         volatile int fill = 0;
         MI_CpuFill32((void *)((u32)stack - stackSize + sizeof(u32)), fill, stackSize - OS_STACK_CHECK_WORDS * sizeof(u32));
     }

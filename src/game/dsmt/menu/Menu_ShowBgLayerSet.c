@@ -2,9 +2,6 @@
 #include "Ov007Display.h"
 #include "Ov007LayerSlot.h"
 
-/* Shows (1) or hides (0) a set of the eight BG layers, marking each for
- * upload: 0 sets the full layout, 1 hides layer 1, 2 shows layer 0, 3 hides
- * layers 1-3 and shows 4-7. */
 void Menu_ShowBgLayerSet(int sel) {
     Ov007BgLayer **layers = gMenuWork->display->bgLayers;
     Ov007BgLayer *bgLayer;

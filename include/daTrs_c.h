@@ -1,38 +1,3 @@
-/* Boo (TERESA, actor 0xd1) and Big Boo (BOSS_TERESA, actor 0xd2), ov063/daTrs_c.
- * One class serves both actor ids; mVariant picks the behaviour.
- *
- * Derives from dCapEnemy_c: this class's own destructor tears down its six
- * members, then chains to _ZN11dCapEnemy_cD2Ev -- the exact function the
- * sibling daKrb_c's destructor calls -- and the factories call
- * _ZN11dCapEnemy_cC2Ev before storing _ZTV7daTrs_c.
- *
- * SIZE 0x5e0, both factories' own literal. dCapEnemy_c ends at 0x180;
- * everything from there down is daTrs_c's own. The six members close exactly
- * on one another, in construction and (reversed) in teardown order:
- *
- *     0x184 dCcAcPos_c   0x40  -> 0x1c4
- *     0x1c4 dBgCh_Actr                0x1bc -> 0x380
- *     0x380 dExtAnmModel_c                   0x64  -> 0x3e4
- *     0x3e4 dExtSimpleModel_c                       0x50  -> 0x434
- *     0x434 dExtShadowModel_c (1st)           0x28  -> 0x45c
- *     0x45c dExtShadowModel_c (2nd)           0x28  -> 0x484
- *
- * Slots 18 (OnYoshiTryEat) and 29 (OnAimedAtWithEgg) are this class's own
- * overrides -- see include/dActor_c.h for the slot table.
- *
- * No daTrs_c() constructor is declared: the factories build the object
- * field-by-field through `return new daTrs_c()` (base C2, vtable store, then
- * each member's own constructor), so declaring one risks an implicit body the
- * compiler would inline somewhere the ROM does not.
- *
- * ~daTrs_c() is declared here and defined once, out of line and first, in
- * src/game/actors/d_a_trs.cpp, the TU it shares with daTBasket_c and daTrsIcon_c.
- * Under that file's `#pragma defer_codegen off` it emits D1 and
- * D0 in ROM order; the extra D2 is licensed as homeless.
- *
- * This header has one consumer, src/game/actors/d_a_trs.cpp. Its member names are
- * descriptive readings of how that file uses each field, not ROM names.
- */
 #ifndef DATRS_C_H
 #define DATRS_C_H
 #include "types.h"
@@ -44,50 +9,6 @@
 #include "dExtShadowModel_c.h"
 #include "dBgCh_Actr.h"
 
-/* The flags halfword at 0x5d4. Named (not anonymous inline) so
-   check_header_offsets can parse the member declaration. Bit N is the N-th
-   field; d_a_trs.cpp's TrsFlag enum spells the same bits as masks for the
-   sites that matched as a halfword read-modify-write. From the uses:
-   limitZ (0x1): InitResources sets it when LEVEL_ID is 0xc, mPos.x is 0xbb8000
-       and mAreaId is 2. Behavior then keeps mPos.z >= -0x12c000, and with it
-       set IsPlayerBeyondLimit's leave test is the player's z >= 0x3e8000 instead of the
-       y / horizontal-distance test.
-   carrying (0x2): the carried item (mCarriedModel) is placed and drawn.
-       Cleared once the carried actor is spawned (BeginDefeat, UpdateCageChase) and on
-       the replacement actor RespawnIfHasCap returns.
-   followHeading (0x4): while set, Behavior copies mPrevAngle.y into mAngle.y.
-       SetMoveYawForDuringHit clears it when a knockback starts and ResetAfterHit sets it again
-       when it ends; UpdateDuringDeath clears it when the death spin starts.
-   visible (0x8): Render and the placement helpers do nothing while clear.
-   canAppear (0x10): variants 4 and 0xb leave state 0 only while set.
-       For those variants InitResources sets it when the closest player's
-       mPos.z is above -0x514000 (signed); Behavior's area-reset block sets it
-       too.
-   groundSeen (0x20): Behavior's ground ray found floor less than 0x12c000
-       below. While set, a TERESA below variant 8 falls back to mLastGroundPos
-       when the ray misses or the floor is farther down.
-   hitByParam3Player (0x40): GetAttackStatus sets it when the attacker
-       is a PLAYER (actor 0xbf) whose param1 is 3. The chase handlers clear it
-       every frame; BeginDefeat and UpdateCageChase pick state 4 instead of 3 while it
-       is set, and UpdateBigBooHit takes a hit point only while it is clear.
-   defeated (0x80): UpdateBigBooHit sets it when a Big Boo's mHitPoints reaches 0;
-       Behavior's area-reset block runs only while it is clear.
-   mirrored (0x100): UpdateKeyBooInit sets it (x = -home x, yaw turned by 0x8000)
-       and each relocation (UpdateKeyBooRelocate) toggles it. While set: UpdatePose places
-       the body (mAnmModel) and mShadowModel1 at -x with the yaw negated,
-       and also drops mShadowModel2 at +x;
-       UpdateKeyBooRelocate's particles, UpdateKeyBooHit's particles and UpdateDuringDeath's PoofDustAt
-       (variant 0xf) use -x; UpdateKeyBooHit's camera midpoint is (player x - x) / 2
-       instead of (x + player x) / 2; UpdateKeyBooAttack spawns the fireball at the
-       unnegated position and sets its byte +0x36e to 1 (0 when clear);
-       ApproachTargetOpacityAndUpdateScale picks polygon ID 2 instead of 0x16 below full opacity; and
-       ChaseMario stops counting mAttackTimer down.
-   soundStarted (0x200): UpdateBigBooInactive sets it the first time variant 0xd starts
-       its music-volume dip: Sound::PlaySub(0x20, 0x14, ...), which UpdateBigBoo
-       re-issues until mSoundCount reaches 0x4b and then restores
-       mSavedMusicVolume.
-   camHeld (0x400): UpdateKeyBooHit sets it and calls dCamera_c::SetFlag_3 for the
-       defeat shot; UpdateKeyBooTalk clears it when the message closes. */
 struct BooFlags16 {
     u16 limitZ:1, carrying:1, followHeading:1, visible:1, canAppear:1,
         groundSeen:1, hitByParam3Player:1, defeated:1, mirrored:1,
@@ -96,228 +17,129 @@ struct BooFlags16 {
 typedef char BooFlags16_size_must_be_0x2[sizeof(BooFlags16) == 0x2 ? 1 : -1];
 
 struct daTrs_c : dCapEnemy_c {
-    /* A count, kept on a Big Boo: each Boo that reports to it (mBigBooID)
-       adds one when its death spin ends (UpdateDuringDeath, variants other than 0
-       and 2) or, for variant 2, when its talk starts (UpdateDefeated). Zeroed by InitResources; UpdateBigBooInactive sets it
-       to 0xa for variants 0xc/0xf and waits for >= 5 before appearing, and
-       SpawnStarMarker spawns the ICON_TERESA star marker once it is >= 5. */
-    s32 mBooDefeatCount;           /* 0x180 */
-    dCcAcPos_c mdCcAcPos_c;  /* 0x184 */
-    dBgCh_Actr               mWithMeshClsn;               /* 0x1c4 */
-    dExtAnmModel_c mAnmModel;                             /* 0x380 */
-    /* Not "mModel": dCapEnemy_c's own dExtSimpleModel_c at 0x114 is inherited, and calling
-       this one mModel shadows it. This is the item the Boo carries, not its
-       body (that is mAnmModel): InitResources loads the Boo cage (T_BASKET) or a
-       coin model chosen by mCarriedID. Render draws it at mCarriedScale
-       while `carrying` is set. */
-    dExtSimpleModel_c mCarriedModel;                              /* 0x3e4 */
-    dExtShadowModel_c                mShadowModel1;               /* 0x434 */
-    dExtShadowModel_c                mShadowModel2;               /* 0x45c */
-    /* Refreshed from ClosestPlayer every Behavior; the angle/distance below
-       are measured against it. */
-    daPly_c *mClosestPlayer; /* 0x484 */
-    /* The player this Boo is talking to (UpdateKeyBooTalk StartTalk/GetTalkState). */
-    daPly_c *mTalkPlayer; /* 0x488 */
-    /* Scratch for FindWithID results; every user clears it after the use. */
-    dActor_c *mFoundActor;     /* 0x48c */
-    /* uniqueID of the 0xd/0xe Big Boo, resolved by FindParentBigBoo by scanning the
-       0xd2 actors; re-found by UpdateDefeated. */
-    u32 mBigBooID;             /* 0x490 */
-    /* uniqueID of the spawner: variant 3's UpdateChildSpawner stores its own id in each
-       child it spawns, and CleanupResources bumps that parent's mChildDeaths. */
-    u32 mSpawnerID;            /* 0x494 */
-    /* uniqueID of the MERRYGOROUND (actor 0x9f), resolved on demand by
-       FindTrap; IsTrapOccupied reads byte +0x153 of that actor. */
-    u32 mCachedActorID;        /* 0x498 */
-    /* uniqueID of the ICON_TERESA star marker (actor 0xd3, daTrsIcon_c) a Big
-       Boo spawns (InitResources, SpawnStarMarker). Behavior moves it to the Big Boo
-       every frame, AwardStar has it spawn its star, and CleanupResources
-       destroys it. */
-    u32 mSpawnedActorID;       /* 0x49c */
-    /* Actor id of the carried item, spawned when it is released: T_BASKET
-       (0xd4) for variant 5, COIN/RED_COIN/BLUE_COIN (0x120/0x121/0x122) for
-       variants 0/1/2/6/7/8..0xb; it also picks mCarriedModel's file. END_OF
-       (0x187) is the "nothing" default. */
-    u16 mCarriedID;            /* 0x4a0 */
+    s32 mBooDefeatCount;
+    dCcAcPos_c mdCcAcPos_c;
+    dBgCh_Actr               mWithMeshClsn;
+    dExtAnmModel_c mAnmModel;
+
+    dExtSimpleModel_c mCarriedModel;
+    dExtShadowModel_c                mShadowModel1;
+    dExtShadowModel_c                mShadowModel2;
+
+    daPly_c *mClosestPlayer;
+    daPly_c *mTalkPlayer;
+    dActor_c *mFoundActor;
+
+    u32 mBigBooID;
+
+    u32 mSpawnerID;
+
+    u32 mCachedActorID;
+
+    u32 mSpawnedActorID;
+
+    u16 mCarriedID;
     u8  pad_4a2[0x2];
-    /* mShadowModel1's drop matrix, rebuilt by UpdateModelAndShadow / UpdatePose and handed
-       to DropShadowRadHeight. */
-    Matrix4x3 mShadowMtx; /* 0x4a4 */
-    /* mShadowModel2's drop matrix, same UpdateModelAndShadow/DropShadowRadHeight pair. */
-    Matrix4x3 mShadowMtx2;     /* 0x4d4 */
-    /* Where the carried item sits: UpdateCarriedItemPos copies the Boo's position here
-       (+0xa000 in y, +0x3c000 for the cage) while `carrying` is set, and
-       UpdateModelAndShadow anchors mCarriedModel's matrix at it >> 3. The carried actor
-       is spawned here when it is released. */
-    Vector3 mCarriedPos; /* 0x504 */
-    /* Carried-item draw scale (0xc00 = 0.75 each); Render hands it to
-       mCarriedModel. */
-    Vector3 mCarriedScale; /* 0x510 */
-    /* Spawn position; Behavior restores here on hide and on respawn, and the
-       leash distance is measured from here. */
-    Vector3 mHomePos; /* 0x51c */
-    /* Last grounded position; Behavior falls back here when the raycast finds
-       no ground within range. */
-    Vector3 mLastGroundPos; /* 0x528 */
-    /* Collision center, as an offset from the actor position: the Init offset
-       for mdCcAcPos_c, recomputed by UpdateClsnOffset from the bone matrix. */
-    Vector3 mClsnOff; /* 0x534 */
-    /* Bone-matrix offset captured at Init; UpdateClsnOffset subtracts it back out of
-       the recomputed collision center. */
-    Vector3 mClsnBase; /* 0x540 */
-    /* Camera goals for variant 0xf's intro scene (UpdateKeyBooIntro), built from the
-       talking player's position in case 2 and moved in case 5:
-       Camera_EaseOutToward is handed dCamera_c::pos with mTalkCamPos and
-       dCamera_c::lookAt with mTalkCamLook in cases 3 and 7. */
-    Vector3 mTalkCamPos;  /* 0x54c */
-    Vector3 mTalkCamLook; /* 0x558 */
-    /* Cap anchor: UpdateModelAndShadow repositions the cap from here and the actor
-       angles (y rebuilt from mClsnOff.y plus scale height). */
-    Vector3 mCapPos;           /* 0x564 */
-    s16 mHomeAngleX;           /* 0x570 */
-    s16 mHomeAngleY;           /* 0x572 */
-    s16 mHomeAngleZ;           /* 0x574 */
+
+    Matrix4x3 mShadowMtx;
+    Matrix4x3 mShadowMtx2;
+
+    Vector3 mCarriedPos;
+
+    Vector3 mCarriedScale;
+
+    Vector3 mHomePos;
+
+    Vector3 mLastGroundPos;
+
+    Vector3 mClsnOff;
+
+    Vector3 mClsnBase;
+
+    Vector3 mTalkCamPos;
+    Vector3 mTalkCamLook;
+
+    Vector3 mCapPos;
+    s16 mHomeAngleX;
+    s16 mHomeAngleY;
+    s16 mHomeAngleZ;
     u8  pad_576[0x6];
-    /* MUSIC_VOLUME_LSL_12 (gMusicVolume) as read when variant 0xd
-       appears (UpdateBigBooInactive); UpdateBigBoo hands it >> 0xc to Sound::PlaySub. */
-    s32 mSavedMusicVolume;     /* 0x57c */
-    s32 mDistToPlayer;         /* 0x580 -- Vec3_HorzDist each Behavior */
-    /* The Boo's base scale. Oscillate sets mScale (what
-       Render draws) to this plus a wobble and sizes mdCcAcPos_c from them;
-       the appear path copies it in directly. Runtime (EU, blinded 7/7):
-       poking this resized the drawn Boo; a direct mScale.x write was undone.
-       Both no-op shams were among 4 dropped pairs, so none was scored. */
-    s32 mClsnScale;            /* 0x584 */
-    /* Per-chase randoms, redrawn by UpdateLeashedChase/UpdateChase whenever mStateTimer
-       is 0. mSpeedJitter = (random 0..0xfff) * 5, taken off the 0xa000 speed
-       base handed to SetVelFromPlayerVel; mTurnJitter = (((r << 7) + 0x800) >> 12) for a
-       random r in 0..0xfff, i.e. 0..0x80, added to the 0x180 turn step. */
-    s32 mSpeedJitter;          /* 0x588 */
-    s32 mTurnJitter;           /* 0x58c */
-    s32 mClsnRadius;           /* 0x590 -- int units, shifted << 0xc for Init */
-    s32 mClsnHeight;           /* 0x594 */
-    /* Z bias added to mClsnOffZ (Init seeds the offset with it; UpdateClsnOffset adds
-       it after the recompute). -0x14000, -0x24000 for variant 5. */
-    s32 mClsnZBias;            /* 0x598 */
-    /* Chase leash from mHomePos: ((param1 >> 8) & 0xff) * 0x64000. */
-    s32 mLeashDist;            /* 0x59c */
-    /* Children lost: CleanupResources increments the spawner's (see
-       mSpawnerID); variant 3 stops spawning at 5. UpdateDuringDeath also writes it on
-       the dying Boo itself: 1 when the spin starts, 2 when it ends. */
-    s32 mChildDeaths;          /* 0x5a0 */
-    /* Per-variant death mode (sDeathModeByVariant[mVariant]): nonzero dies
-       into the death table on an invincible kill, 0 goes to state 5. It also
-       picks the end of the death spin (UpdateDying) and what a defeated Big Boo
-       does with its star marker (UpdateBigBooDefeated); 2 is special in UpdateInactive. */
-    s32 mDeathMode;            /* 0x5a4 */
-    s32 mUnusedDeathWord;               /* 0x5a8 -- written 0xa/0, no reader recovered */
-    /* Hurt damage passed to daPly_c::Hurt (sHurtDamageByVariant[mVariant]). */
-    u32 mHurtDamage;           /* 0x5ac */
-    s16 mAngleToPlayer;        /* 0x5b0 -- Vec3_HorzAngle each Behavior */
-    s16 mYawSnapshot;               /* 0x5b2 -- yaw snapshot, no reader recovered */
-    /* Knockback headings: SetMoveYawForDuringHit saves mPrevAngle.y in the first and picks
-       the push direction in the second: the player's yaw, or else by the
-       sign of the cosine of (mPrevAngle.y - mAngleToPlayer) (SINE_TABLE
-       FX_SinCosTable_[2d+1]) -- player behind: mPrevAngle.y, otherwise
-       mPrevAngle.y + 0x8000. MoveDuringHit holds
-       mPrevAngle.y at the second while it runs and ResetAfterHit restores the
-       first. */
-    s16 mPreKnockbackAngleY;   /* 0x5b4 */
-    s16 mKnockbackAngleY;      /* 0x5b6 */
-    /* Phase of the squash-and-stretch wobble: Oscillate reads it
-       >> 4 as a sine-table index and moves mScale.x / mScale.y by opposite
-       amounts. Only zero is ever stored (InitResources, twice), so the name
-       rests on that one reader. Medium confidence. */
-    u16 mWobblePhase; /* 0x5b8 */
-    /* Carried-item yaw: UpdateModelAndShadow adds 0xc00 a frame unless mCarriedID is
-       T_BASKET, so a coin spins and the cage does not. */
-    s16 mCarriedAngleY;        /* 0x5ba */
-    /* Desired yaw: UpdateScriptedPathBoo and ChaseMarioOnLeash set it and steer mPrevAngle.y toward it. */
-    s16 mTargetAngleY;         /* 0x5bc */
-    /* Variant 0xf: frames until the next fireball attack. UpdateKeyBooChase starts
-       state 4 at 0; reloaded with 0xb4 + a 6-bit random (UpdateKeyBooIntro, UpdateKeyBooAttack)
-       or 0x3c + a 6-bit random (UpdateKeyBooRelocate); ChaseMario counts it down when
-       VanishOrAppear returns nonzero and `mirrored` is clear. */
-    u16 mAttackTimer;          /* 0x5be */
-    /* While nonzero the chase handlers skip steering or pass a zero turn
-       step and speed. Stop and VanishOrAppear set it to 30; Behavior counts
-       it down (DecIfAbove0_Short). */
-    u16 mChaseDelay;           /* 0x5c0 */
-    /* Variant 0xf, state 6: set to 0x78 when the relocation starts (UpdateKeyBooHit,
-       UpdateKeyBooChase), counted down by UpdateKeyBooRelocate, and set to 0x78 again once the
-       Boo has moved; UpdateKeyBigBoo skips the fade step while it is above 0x5a. */
-    u16 mRelocateTimer;        /* 0x5c2 */
-    /* Variant 0xf: frames until the next relocation. UpdateKeyBooChase starts state 6
-       at 0; reloaded with 0x12c + (random % 150) (UpdateKeyBooRelocate, UpdateKeyBooIntro);
-       ChaseMario counts it down when VanishOrAppear returns nonzero. */
-    u16 mNextRelocateTimer;    /* 0x5c4 */
-    /* Secret-sound counter (UpdateBigBoo, UpdateDefeated); Behavior hides only at 0. */
-    u16 mSoundCount;           /* 0x5c6 */
-    /* Opacity, 0..0xff; 0xff at Init. Render skips below 8, UpdateModelAndShadow feeds
-       >> 3 to ApplyOpacity, and ApproachTargetOpacityAndUpdateScale moves it toward mTargetOpacity by
-       0x14 a frame. */
-    u8  mOpacity;              /* 0x5c8 */
-    u8  mTargetOpacity;        /* 0x5c9 */
-    /* Hit points: 3 for a Big Boo, 1 for a Boo (InitResources). UpdateBigBooHit and
-       UpdateKeyBooHit take one per hit; UpdateKeyBooAttack indexes sKeyBooTurnSpeedByHitPoints with
-       mHitPoints - 1, and UpdateKeyBooChase / UpdateBigBooChase pick their turn step and speed
-       from it. */
-    u8  mHitPoints;            /* 0x5ca */
-    /* Children spawned (variant 3); gated against mChildDeaths. */
-    u8  mSpawnCount;           /* 0x5cb */
-    /* State within the variant's handler (each handler has its own table). */
-    u8  mState;                /* 0x5cc */
-    u8  mPrevState;            /* 0x5cd -- mStateTimer resets on change */
-    /* Step within a talk or cutscene state (UpdateKeyBooTalk, UpdateKeyBooIntro, UpdateDefeated). */
-    u8  mSubState;             /* 0x5ce */
-    /* Variant from param1's low nibble (+0xc for the 0xd2 boss): 0/1/2/6/9/0xa
-       chase (UpdateBoo), 3 spawner (UpdateChildSpawner), 4/0xb scripted-path Boo that
-       appears, waits for the player, flies to fixed coordinates, then fades
-       (4) or vanishes (0xb) (UpdateStarGatedPathBoo/UpdateScriptedPathBoo),
-       5 star-gated cage carrier (UpdateCageBoo), 7 trio spawner (SpawnCourtyardBooTriplet),
-       8 leashed to its home (UpdateLeashedBoo), 0xc/0xd/0xe Big Boo (UpdateBigBoo),
-       0xf the Big Boo that leaves the OBJ_KEY (UpdateKeyBigBoo). */
-    u8  mVariant;              /* 0x5cf */
-    /* Home area: the IsAreaShowing index and the spawn area. */
-    s8  mAreaIdx;              /* 0x5d0 */
-    /* Talk-message step (0 idle, 1 shown, 2 dropped). */
-    u8  mTalkStep;             /* 0x5d1 */
-    /* Variant 0xf: extra fireball volleys left; UpdateKeyBooChase draws 0..2 when the
-       attack starts and UpdateKeyBooAttack counts it down. */
-    u8  mAttackRepeats;        /* 0x5d2 */
-    u8  mUnusedFlag;               /* 0x5d3 -- zeroed, no reader recovered */
-    /* Typed (not a u8 placeholder) so member access compiles to the ROM's
-       add+ldrh instead of a literal-pool address load. The code tests and
-       sets single bits through mBooFlags, and clears the halfword or changes
-       it by the TrsFlag masks (d_a_trs.cpp) through mTrsFlags. */
+
+    s32 mSavedMusicVolume;
+    s32 mDistToPlayer;
+
+    s32 mClsnScale;
+
+    s32 mSpeedJitter;
+    s32 mTurnJitter;
+    s32 mClsnRadius;
+    s32 mClsnHeight;
+
+    s32 mClsnZBias;
+    s32 mLeashDist;
+
+    s32 mChildDeaths;
+
+    s32 mDeathMode;
+    s32 mUnusedDeathWord;
+    u32 mHurtDamage;
+    s16 mAngleToPlayer;
+    s16 mYawSnapshot;
+
+    s16 mPreKnockbackAngleY;
+    s16 mKnockbackAngleY;
+
+    u16 mWobblePhase;
+
+    s16 mCarriedAngleY;
+    s16 mTargetAngleY;
+
+    u16 mAttackTimer;
+
+    u16 mChaseDelay;
+
+    u16 mRelocateTimer;
+
+    u16 mNextRelocateTimer;
+    u16 mSoundCount;
+
+    u8  mOpacity;
+    u8  mTargetOpacity;
+
+    u8  mHitPoints;
+    u8  mSpawnCount;
+    u8  mState;
+    u8  mPrevState;
+    u8  mSubState;
+
+    u8  mVariant;
+    s8  mAreaIdx;
+    u8  mTalkStep;
+
+    u8  mAttackRepeats;
+    u8  mUnusedFlag;
+
     union {
-        BooFlags16 mBooFlags; /* 0x5d4 */
+        BooFlags16 mBooFlags;
         u16 mTrsFlags;
     };
     u8  pad_5d6[0x2];
-    /* Recycled effect handles (0x95/0x96/0x97/0x98), like daBmb_c's. */
-    u32 mParticle0;            /* 0x5d8 */
-    u32 mParticle1;            /* 0x5dc */
+    u32 mParticle0;
+    u32 mParticle1;
 
     virtual ~daTrs_c();
 
-    /* --- vtable, own overrides --- */
-    virtual int  OnYoshiTryEat();      /* slot 18 */
-    virtual int  OnAimedAtWithEgg();   /* slot 29 */
+    virtual int  OnYoshiTryEat();
+    virtual int  OnAimedAtWithEgg();
 
-    /* param1, the spawn word; defined inline in d_a_trs.cpp. */
     u32 GetParam1() const;
 
-    int  Behavior();           /* slot 6, fBase_c */
+    int  Behavior();
     int  CleanupResources();
     int  InitResources();
     void OnPendingDestroy();
     int  Render();
 
-    /* The func_ov063_* methods. r0 is this Boo. The address is the name:
-       the cartridge does not spell these. UpdateBasketShadow lives on
-       daTBasket_c; SpawnTrackedStar and DeadbandStep stay free
-       (their first parameter is not a daTrs_c). */
     void UpdateClsnOffset();
     int IsPlayerBeyondLimit();
     void SpawnStarMarker();

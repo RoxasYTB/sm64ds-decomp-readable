@@ -1,14 +1,6 @@
 #ifndef NITRO_OS_CONTEXT_H
 #define NITRO_OS_CONTEXT_H
 
-/* A thread's saved CPU state, NitroSDK's nitro/os/common/context.h. The
- * bodies are the hand-written asm of os_context.c: OS_InitContext
- * (src/engine/os/OS_Context.c), OS_SaveContext and OS_LoadContext. The
- * OS_CONTEXT_* offsets are the SDK's, for that asm.
- *
- * The parameters are unnamed on purpose: a named parameter in a shared
- * declaration costs every including C++ file an @NNN number. */
-
 #include "types.h"
 #include "nitro/cp/context.h"
 
@@ -40,21 +32,21 @@ extern "C" {
 #endif
 
 typedef struct OSContext {
-    u32 cpsr;             /* 0x00 */
-    u32 r[13];            /* 0x04 */
-    u32 sp;               /* 0x38 */
-    u32 lr;               /* 0x3c */
-    u32 pc_plus4;         /* 0x40 */
-    u32 sp_svc;           /* 0x44 */
-    CPContext cp_context; /* 0x48 */
+    u32 cpsr;
+    u32 r[13];
+    u32 sp;
+    u32 lr;
+    u32 pc_plus4;
+    u32 sp_svc;
+    CPContext cp_context;
 } OSContext;
 
 void OS_InitContext(OSContext *, u32, u32);
-int OS_SaveContext(OSContext *); /* the SDK's BOOL */
+int OS_SaveContext(OSContext *);
 void OS_LoadContext(OSContext *);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* NITRO_OS_CONTEXT_H */
+#endif

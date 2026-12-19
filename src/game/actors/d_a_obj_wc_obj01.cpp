@@ -1,21 +1,3 @@
-//cpp
-/**
- * Wet-Dry World's square floating board.
- *
- * InitResources loads the shared float-board model and collision, then
- * if the board spawned above the water it raycasts down onto the surface
- * (or the first hit under it) before remembering that rest pose.
- *
- * daObjWcObj01_c_classInit is reconstructed (RTTI daObjWcObj01_c,
- * WC_OBJ01 registry). Retail does not store that spelling.
- *
- * NOTES:
- * - The ray runs from 20.0 above the board down to the water height. The
- *   component stores follow the ROM's order, including the y stores that
- *   are overwritten at once.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_wc_obj01_AssetId { ASSET_WC_OBJ01_BMD = 0x06cc, ASSET_WC_OBJ01_KCL = 0x06cd };
 
 #include "daObjWcObj01_c.h"
@@ -23,8 +5,6 @@ enum d_a_obj_wc_obj01_AssetId { ASSET_WC_OBJ01_BMD = 0x06cc, ASSET_WC_OBJ01_KCL 
 #include "SharedFilePtr.h"
 #include "SpawnInfo.h"
 
-/* The board's model, collision and collision-properties table. The handles
-   themselves are constructed below, with the TU's other static-init globals. */
 extern CLPS_Block sObjWcObj01Clps;
 
 extern ModelFile gWcObj01ModelFile;
@@ -42,7 +22,7 @@ extern "C" SpawnInfo<daObjWcObj01_c> g_profile_WC_OBJ01 = {
     daObjWcObj01_c_classInit, 95, 271, 0x00000002, 0x00060000, 0x00300000, 0x02000000, 0x00000000};
 
 enum {
-    kRayStartAbove = 0x14000 /* 20.0 */
+    kRayStartAbove = 0x14000
 };
 
 daObjWcObj01_c *daObjWcObj01_c_classInit() {
@@ -85,7 +65,5 @@ int daObjWcObj01_c::InitResources() {
     return 0;
 }
 
-/* The static-init globals -- mwcc emits __sinit_d_a_obj_wc_obj01.cpp
-   from these: one ctor veneer plus destructor registration per handle. */
 ModelFile gWcObj01ModelFile(ASSET_WC_OBJ01_BMD);
 ClsnFile gWcObj01CollisionFile(ASSET_WC_OBJ01_KCL);

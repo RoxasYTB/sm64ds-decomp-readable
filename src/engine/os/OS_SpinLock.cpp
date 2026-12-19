@@ -1,45 +1,25 @@
-//cpp
-/* Inter-processor lock words (the Nitro SDK's os_spinLock.c),
- * arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_spinLock.c, compiled with its pinned
- * mwccarm 1.2/sp2p3, emits 19 functions; 18 of them land here in the same
- * order, 17 at the same size. OS_LockCartridge is not in this ROM (nothing
- * calls it). OSi_WaitByLoop, an inline in pret's newer SDK, is a function of
- * its own here and spins with OS_SpinWait instead of the SVC.
- *
- * mwccarm emits an asm function where it stands and defers the C bodies,
- * which come out in reverse. So the three asm functions open the run and the
- * C functions read bottom-up: OSi_WaitByLoop, OS_InitLock.
- */
 #include "nitro/os/system.h"
 #include "nitro/hw/registers.h"
 #include "nitro/os/spinLock.h"
 #include "nitro/mi/memory.h"
 #include "nitro/mi/swap.h"
 
-#define OS_LOCK_ID_INIT           0x7e   /* held only while the lock words are set up */
-#define OS_LOCK_ID_KEPT           0x7f   /* taken right after, and kept */
-#define OS_LOCK_ID_FLAGS_INIT_0  0xffffffff /* initial HW_LOCK_ID_FLAG_MAIN word 0: every bit set */
-#define OS_LOCK_ID_FLAGS_INIT_1  0xffff0000 /* initial word 1: the upper 16 bits set, the lower 16 clear */
-#define OS_SHARED_LOCK_BUF_SIZE   0x28   /* bytes of HW_SHARED_LOCK_BUF cleared at setup */
-#define OS_EXMEMCNT_CARD_ARM7     0x800  /* EXMEMCNT bit 11: the DS card slot belongs to the ARM7 */
-#define OS_EXMEMCNT_CART_ARM7     0x80   /* EXMEMCNT bit 7: the GBA slot belongs to the ARM7 */
-#define OS_UNLOCK_NOT_OWNER       (-2)   /* OSi_DoUnlockByWord: lockID is not the owner */
-#define OS_SPIN_WAIT_CYCLES       0x1000 /* CPU cycles of one OSi_WaitByLoop */
+#define OS_LOCK_ID_INIT           0x7e
+#define OS_LOCK_ID_KEPT           0x7f
+#define OS_LOCK_ID_FLAGS_INIT_0  0xffffffff
+#define OS_LOCK_ID_FLAGS_INIT_1  0xffff0000
+#define OS_SHARED_LOCK_BUF_SIZE   0x28
+#define OS_EXMEMCNT_CARD_ARM7     0x800
+#define OS_EXMEMCNT_CART_ARM7     0x80
+#define OS_UNLOCK_NOT_OWNER       (-2)
+#define OS_SPIN_WAIT_CYCLES       0x1000
 
 extern "C" {
+u32 sIsLockInitialized;
 
-u32 sIsLockInitialized; // OS_InitLock's isInitialized
-
-// Run once from OS_Init. Takes the init word as ID 0x7e and waits for the
-// ARM7 to clear its extension field, marks every ARM9 lock ID free, clears the
-// shared lock words, hands the card and cartridge buses to the ARM7, and leaves
-// the init word held by ID 0x7f.
 void OS_InitLock(void)
 {
     OSLockWord *lockp;
-    // Measured: the ROM passes the fill value through a stack slot.
     volatile u32 zero;
 
     if (sIsLockInitialized) {
@@ -62,7 +42,6 @@ void OS_InitLock(void)
     zero = 0;
     MI_CpuFill32((void *)HW_SHARED_LOCK_BUF, zero, OS_SHARED_LOCK_BUF_SIZE);
 
-    // Card and cartridge buses to the ARM7.
     REG_EXMEMCNT |= OS_EXMEMCNT_CARD_ARM7;
     REG_EXMEMCNT |= OS_EXMEMCNT_CART_ARM7;
 
@@ -148,7 +127,6 @@ s32 OS_TryLockCartridge(u16 lockID)
     return OSi_DoTryLockByWord(lockID, (OSLockWord *)HW_CTRDG_LOCK_BUF, OSi_AllocateCartridgeBus, 1);
 }
 
-// EXMEMCNT bit 7 gives the GBA slot to the ARM7 when set, to the ARM9 when clear.
 void OSi_AllocateCartridgeBus(void)
 {
     REG_EXMEMCNT &= ~OS_EXMEMCNT_CART_ARM7;
@@ -169,7 +147,6 @@ s32 OS_UnlockCard(u16 lockID)
     return OS_UnlockByWord(lockID, (OSLockWord *)HW_CARD_LOCK_BUF, OSi_FreeCardBus);
 }
 
-// EXMEMCNT bit 11 does the same for the DS card slot.
 void OSi_AllocateCardBus(void)
 {
     REG_EXMEMCNT &= ~OS_EXMEMCNT_CARD_ARM7;
@@ -190,16 +167,12 @@ void OSi_WaitByLoop(void)
     OS_SpinWait(OS_SPIN_WAIT_CYCLES);
 }
 
-// The SDK's misspelled-name compatibility entry. A compiled forwarder would
-// route the address through ip; the SDK writes this one as asm through r1.
 asm s32 OS_UnLockCartridge(u16 lockID)
 {
     ldr r1, =OS_UnlockCartridge
     bx r1
 }
 
-// Takes the lowest free ID from the two masks at HW_LOCK_ID_FLAG_MAIN:
-// 0x40 + bit for the first word, 0x60 + bit for the second, -3 if none is left.
 asm s32 OS_GetLockID(void)
 {
     ldr r3, =HW_LOCK_ID_FLAG_MAIN
@@ -239,5 +212,4 @@ asm void OS_ReleaseLockID(u16 lockID)
     str r2, [r3, #0]
     bx lr
 }
-
-} // extern "C"
+}

@@ -1,6 +1,3 @@
-/* NitroSDK fx_trig's FX_SinCosTable_: entry 2i is sin and entry 2i + 1 is
- * cos of a full turn's 4096 steps as fx16 (sin(i * 0x10000 / 4096) in game
- * angle), the table every FX_SinIdx/FX_CosIdx caller indexes by angle >> 4. */
 #include "nitro/fx/fx_trig.h"
 
 const fx16 FX_SinCosTable_[8192] = {

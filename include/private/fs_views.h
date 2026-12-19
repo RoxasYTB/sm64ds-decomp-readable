@@ -1,12 +1,6 @@
 #ifndef PRIVATE_FS_VIEWS_H
 #define PRIVATE_FS_VIEWS_H
 
-/* NitroSDK FSFile / FSArchive / FSDirPos / FSFileID, this ROM's SDK layout, as
- * the FS_* routines in src/ (src/engine/fs/FS_Archive.cpp and
- * FS_CommandDefault.cpp read every field) use them. One plain-C definition
- * shared by the C and C++ files. This SDK is older than pret's: its thread
- * queues are 16-bit masks of thread ids, so FSArchive is 0x50 bytes and
- * FSFile 0x44. */
 struct FSArchive;
 struct FSFile;
 struct FSDirEntry;
@@ -20,119 +14,119 @@ typedef int (*FS_ARCHIVE_WRITE_FUNC)(struct FSArchive *p_arc, const void *src, u
 typedef int (*FS_ARCHIVE_PROC_FUNC)(struct FSFile *p_file, int command);
 
 typedef struct FSFileLink {
-    struct FSFile *prev; /* 0x00 */
-    struct FSFile *next; /* 0x04 -- an archive's command list: its head */
+    struct FSFile *prev;
+    struct FSFile *next;
 } FSFileLink;
 
 typedef struct FSArchive {
     union {
         char ptr[4];
         unsigned int pack;
-    } name;                           /* 0x00 -- up to three characters, zero padded */
-    struct FSArchive *next;           /* 0x04 */
-    struct FSArchive *prev;           /* 0x08 */
-    unsigned short sync_q;            /* 0x0c -- OSThreadQueue: a synchronous caller waits here */
-    unsigned short stat_q;            /* 0x0e -- woken once a suspend takes effect */
-    unsigned int flag;                /* 0x10 */
-    FSFileLink list;                  /* 0x14 */
-    unsigned int base;                /* 0x1c */
-    unsigned int fat;                 /* 0x20 */
-    unsigned int fat_size;            /* 0x24 */
-    unsigned int fnt;                 /* 0x28 */
-    unsigned int fnt_size;            /* 0x2c */
-    unsigned int fat_bak;             /* 0x30 */
-    unsigned int fnt_bak;             /* 0x34 */
-    void *load_mem;                   /* 0x38 */
-    FS_ARCHIVE_READ_FUNC read_func;   /* 0x3c */
-    FS_ARCHIVE_WRITE_FUNC write_func; /* 0x40 */
-    FS_ARCHIVE_READ_FUNC table_func;  /* 0x44 */
-    FS_ARCHIVE_PROC_FUNC proc;        /* 0x48 */
-    unsigned int proc_flag;           /* 0x4c -- which commands go to proc */
+    } name;
+    struct FSArchive *next;
+    struct FSArchive *prev;
+    unsigned short sync_q;
+    unsigned short stat_q;
+    unsigned int flag;
+    FSFileLink list;
+    unsigned int base;
+    unsigned int fat;
+    unsigned int fat_size;
+    unsigned int fnt;
+    unsigned int fnt_size;
+    unsigned int fat_bak;
+    unsigned int fnt_bak;
+    void *load_mem;
+    FS_ARCHIVE_READ_FUNC read_func;
+    FS_ARCHIVE_WRITE_FUNC write_func;
+    FS_ARCHIVE_READ_FUNC table_func;
+    FS_ARCHIVE_PROC_FUNC proc;
+    unsigned int proc_flag;
 } FSArchive;
 
 typedef char FSArchive_size_must_be_0x50[sizeof(FSArchive) == 0x50 ? 1 : -1];
 
 typedef struct FSDirPos {
-    FSArchive *arc;        /* 0x00 */
-    unsigned short own_id; /* 0x04 */
-    unsigned short index;  /* 0x06 */
-    unsigned int pos;      /* 0x08 */
+    FSArchive *arc;
+    unsigned short own_id;
+    unsigned short index;
+    unsigned int pos;
 } FSDirPos;
 
 typedef struct FSFileID {
-    FSArchive *arc;       /* 0x00 */
-    unsigned int file_id; /* 0x04 */
+    FSArchive *arc;
+    unsigned int file_id;
 } FSFileID;
 
 typedef struct FSReadFileInfo {
-    void *dst;            /* 0x00 */
-    unsigned int len_org; /* 0x04 -- the length asked for */
-    unsigned int len;     /* 0x08 -- the length after clamping */
+    void *dst;
+    unsigned int len_org;
+    unsigned int len;
 } FSReadFileInfo;
 
 typedef struct FSWriteFileInfo {
-    const void *src;      /* 0x00 */
-    unsigned int len_org; /* 0x04 */
-    unsigned int len;     /* 0x08 */
+    const void *src;
+    unsigned int len_org;
+    unsigned int len;
 } FSWriteFileInfo;
 
 typedef struct FSSeekDirInfo {
-    FSDirPos pos; /* 0x00 */
+    FSDirPos pos;
 } FSSeekDirInfo;
 
 typedef struct FSReadDirInfo {
-    struct FSDirEntry *p_entry; /* 0x00 */
-    int skip_string;            /* 0x04 */
+    struct FSDirEntry *p_entry;
+    int skip_string;
 } FSReadDirInfo;
 
 typedef struct FSFindPathInfo {
-    FSDirPos pos;       /* 0x00 -- where the search starts */
-    const char *path;   /* 0x0c */
-    int find_directory; /* 0x10 */
+    FSDirPos pos;
+    const char *path;
+    int find_directory;
     union {
-        FSFileID *file; /* 0x14 -- filled when find_directory is 0 */
-        FSDirPos *dir;  /* 0x14 -- filled when find_directory is 1 */
+        FSFileID *file;
+        FSDirPos *dir;
     } result;
 } FSFindPathInfo;
 
 typedef char FSFindPathInfo_size_must_be_0x18[sizeof(FSFindPathInfo) == 0x18 ? 1 : -1];
 
 typedef struct FSGetPathInfo {
-    unsigned char *buf;       /* 0x00 */
-    unsigned int buf_len;     /* 0x04 */
-    unsigned short total_len; /* 0x08 -- 0 until measured */
-    unsigned short dir_id;    /* 0x0a */
+    unsigned char *buf;
+    unsigned int buf_len;
+    unsigned short total_len;
+    unsigned short dir_id;
 } FSGetPathInfo;
 
 typedef struct FSOpenFileFastInfo {
-    FSFileID id; /* 0x00 */
+    FSFileID id;
 } FSOpenFileFastInfo;
 
 typedef struct FSOpenFileDirectInfo {
-    unsigned int top;    /* 0x00 */
-    unsigned int bottom; /* 0x04 */
-    unsigned int index;  /* 0x08 */
+    unsigned int top;
+    unsigned int bottom;
+    unsigned int index;
 } FSOpenFileDirectInfo;
 
 typedef struct FSFile {
-    FSFileLink link;      /* 0x00 */
-    FSArchive *arc;       /* 0x08 */
-    unsigned int stat;    /* 0x0c */
-    int command;          /* 0x10 */
-    int error;            /* 0x14 */
-    unsigned short queue; /* 0x18 -- OSThreadQueue: a synchronous caller sleeps here */
+    FSFileLink link;
+    FSArchive *arc;
+    unsigned int stat;
+    int command;
+    int error;
+    unsigned short queue;
     union {
         struct {
-            unsigned int own_id; /* 0x1c */
-            unsigned int top;    /* 0x20 */
-            unsigned int bottom; /* 0x24 */
-            unsigned int pos;    /* 0x28 */
+            unsigned int own_id;
+            unsigned int top;
+            unsigned int bottom;
+            unsigned int pos;
         } file;
         struct {
-            FSDirPos pos;        /* 0x1c */
-            unsigned int parent; /* 0x28 -- read from the root: the directory count */
+            FSDirPos pos;
+            unsigned int parent;
         } dir;
-    } prop; /* 0x1c */
+    } prop;
     union {
         FSReadFileInfo readfile;
         FSWriteFileInfo writefile;
@@ -142,10 +136,9 @@ typedef struct FSFile {
         FSGetPathInfo getpath;
         FSOpenFileFastInfo openfilefast;
         FSOpenFileDirectInfo openfiledirect;
-    } arg; /* 0x2c */
+    } arg;
 } FSFile;
 
-/* FS_SeekFile's origin. */
 typedef enum FSSeekFileMode { FS_SEEK_SET, FS_SEEK_CUR, FS_SEEK_END } FSSeekFileMode;
 
 typedef char FSFile_size_must_be_0x44[sizeof(struct FSFile) == 0x44 ? 1 : -1];

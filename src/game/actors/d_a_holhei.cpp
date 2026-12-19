@@ -1,31 +1,3 @@
-//cpp
-/* *
- * d_a_holhei.cpp
- * Object - Chuckya (HOLHEI 190)
- *
- * ov062/daHolhei_c. Source order is the reverse of the ROM: mwccarm emits
- * one .text section per function backwards. The destructor stays inline in
- * include/daHolhei_c.h so the cartridge gets D1 then D0 and no D2.
- *
- * The file handles, the carry offsets, the ten state records and
- * g_profile_HOLHEI are this TU's statics; mwcc emits their initializer,
- * __sinit_d_a_holhei.cpp. Each file handle's filePtr is the
- * loaded BMD or BCA. The records keep their data_ov062_* address names;
- * their two handlers are now named for the state they run.
- *
- * Known limits, measured in this TU:
- * - UpdateHeldShadow reloads mHeld before each pos word.
- *   St_Walk_Main copies the player's position through one int pointer;
- *   three separate pl->mPos loads change the code.
- * - BuildHoldMatrix hands &mHoldMtx out through this object's
- *   mCarryMatrix; a grabbed actor's mCarryMatrix gates the hold path.
- *
- * Naming: ChangeState is coined, and so is every St_<State>_Init /
- * St_<State>_Main pair -- the suffix names the record slot the handler
- * sits in, as in daEykn_c and daPly_c. The state handlers and ChangeState
- * are members.
- */
-
 #include "common.h"
 #include "daHolhei_c.h"
 #include "SharedFilePtr.h"
@@ -42,33 +14,28 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
 #define HOLHEI_EXTRA_COINS 4
-#define HOLHEI_KILL_MODE 3 /* UpdateKillByInvincibleChar's last argument */
-#define HOLHEI_WM_CLSN_MODE 3 /* UpdateWMClsn's second argument */
+#define HOLHEI_KILL_MODE 3
+#define HOLHEI_WM_CLSN_MODE 3
 #define HOLHEI_SHADOW_ALPHA 0xf
-#define HOLHEI_TURN_DIV 0xa /* ApproachAngle divisor of its turns */
+#define HOLHEI_TURN_DIV 0xa
 #define HOLHEI_TURN_WAIT_FRAMES 60
-#define HOLHEI_WALK_MIN_FRAMES 0x64 /* a walk lasts this many frames plus 0 to 63 */
+#define HOLHEI_WALK_MIN_FRAMES 0x64
 #define HOLHEI_WALL_TURN_FRAMES 70
 #define HOLHEI_SLOPE_TURN_FRAMES 20
 #define HOLHEI_CHASE_COOLDOWN 30
-#define HOLHEI_CHARGE_STEP_ATTACK 2 /* mChargeStep once it is within 60 units of the chase point */
-#define HOLHEI_LIFT_MIN_FRAMES 0x14 /* a lift lasts this many frames plus 0 to 31 */
-#define HOLHEI_THROW_FRAME 0x14 /* throw animation frame that releases the held actor */
-#define HOLHEI_OBSTRUCTION_SLOPE 2 /* ClassifyObstruction's result for a slope too steep (1 is a wall) */
-#define HOLHEI_MAX_SLOPE 0x1000 /* pitch along its heading above which a slope counts as an obstruction */
+#define HOLHEI_CHARGE_STEP_ATTACK 2
+#define HOLHEI_LIFT_MIN_FRAMES 0x14
+#define HOLHEI_THROW_FRAME 0x14
+#define HOLHEI_OBSTRUCTION_SLOPE 2
+#define HOLHEI_MAX_SLOPE 0x1000
 
-/* A state record: ChangeState stores its address in mState
-   and calls a non-null enter; past the UpdateKillByInvincibleChar check,
-   Behavior calls a non-null update. Every handler returns 1. */
 typedef int (daHolhei_c::*HolheiStateFn)();
 struct HolheiState {
-    HolheiStateFn enter;  /* 0x0 */
-    HolheiStateFn update; /* 0x8 */
+    HolheiStateFn enter;
+    HolheiStateFn update;
 };
 
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
@@ -78,12 +45,6 @@ extern "C" int ApproachAsymptoticMinStep(void *, int, int, int, int);
 extern signed char gCurrentSublevel;
 extern "C" int AngleDiff(int a, int b);
 
-/* Resource handles owned by this TU. The static initializer constructs the
-   model (id 0x327) and five animations (ids 0x328..0x32c) and registers each
-   destructor. Names follow the runtime asset paths; they are reconstructed
-   identifiers. */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum HolheiAssetId {
     ASSET_HORUHEI_BMD = 0x0327,
     ASSET_HORUHEI_LIFT_BCA = 0x0328,
@@ -93,8 +54,6 @@ enum HolheiAssetId {
     ASSET_HORUHEI_WALK_BCA = 0x032c
 };
 
-/* This TU's statics, in the order the retail initializer
-   builds them. */
 ModelFile gHoruheiModelFile(ASSET_HORUHEI_BMD);
 AnimFile gHoruheiLiftAnimationFile(ASSET_HORUHEI_LIFT_BCA);
 AnimFile gHoruheiLiftLoopAnimationFile(ASSET_HORUHEI_LIFT_LOOP_BCA);
@@ -102,16 +61,11 @@ AnimFile gHoruheiStruggleAnimationFile(ASSET_HORUHEI_STRUGGLE_BCA);
 AnimFile gHoruheiThrowAnimationFile(ASSET_HORUHEI_THROW_BCA);
 AnimFile gHoruheiWalkAnimationFile(ASSET_HORUHEI_WALK_BCA);
 
-/* Where a carried actor sits, indexed by its param1 == 2 in
-   HomeCarryOffset. */
 Vector3 sHolheiCarryOffsets[2] = {
     Vector3(0x2c000, -0x14000, -0x78000),
     Vector3(0x44000, -0x14000, -0x78000),
 };
 
-/* State records: {enter, update}. Each record's pair is named for the state
-   it runs; the records themselves keep their address names, because nothing
-   in the ROM says what this file called them. */
 HolheiState sTurnHomeState = {&daHolhei_c::St_TurnHome_Init, &daHolhei_c::St_TurnHome_Main};
 HolheiState sWalkState = {&daHolhei_c::St_Walk_Init, &daHolhei_c::St_Walk_Main};
 HolheiState sWallTurnState = {&daHolhei_c::St_WallTurn_Init, &daHolhei_c::St_WallTurn_Main};
@@ -123,10 +77,6 @@ HolheiState sLiftState = {&daHolhei_c::St_Lift_Init, &daHolhei_c::St_Lift_Main};
 HolheiState sLiftLoopState = {&daHolhei_c::St_LiftLoop_Init, &daHolhei_c::St_LiftLoop_Main};
 HolheiState sThrowState = {&daHolhei_c::St_Throw_Init, &daHolhei_c::St_Throw_Main};
 
-/* Actor ID 0xbf is PLAYER. The mFlags bits this file tests (0x100, 0x400,
-   0x2000, 0x4000) are undocumented, so they go through IsFlagSet. Both are
-   int-returning: that is what makes the ROM materialize the 0/1 before
-   testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -135,17 +85,10 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
     return (actor->mFlags & bit) != 0;
 }
 
-/* The cartridge's body is the one `new`: 0x438 into fBase_c::operator new,
-   dEnemyBase_c's C2, this TU's vtable, then the member C1s. */
 daHolhei_c *daHolhei_c_classInit(void) {
     return new daHolhei_c();
 }
 
-/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h): the
-   factory, behavior and render priorities (the behavior priority equals the
-   HOLHEI registry id, 190), actor flags, then the clip offset Y, clip radius,
-   clip distance and far distance passed to SetRanges. The retail values are
-   unchanged. */
 SpawnInfo<daHolhei_c> g_profile_HOLHEI = {
     daHolhei_c_classInit, 0x00be, 0x0064, 0x10000003, 0xc8000, 0x320000, 0x01000000, 0x01000000};
 
@@ -153,8 +96,6 @@ s32 daHolhei_c::OnAimedAtWithEgg() {
     return FX32_CONST(202);
 }
 
-/* One model and five animations, the shadow, both collision volumes,
-   home and previous positions, then the starting state. */
 int daHolhei_c::InitResources()
 {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gHoruheiModelFile), 1, -1);
@@ -258,7 +199,6 @@ int daHolhei_c::Render()
     dActor_c *held = mHeld;
     if (held != 0 && IsFlagSet(this, ACTOR_FLAG_CARRIED) && held->mCarryMatrix != 0)
         HomeCarryOffset();
-    /* dExtAnmModel_c overrides Render; the ROM calls dExtSimpleModel_c::Render on this member. */
     mModel.dExtSimpleModel_c::Render((const Vector3 *)0);
     return 1;
 }
@@ -278,8 +218,6 @@ int daHolhei_c::CleanupResources()
     return 1;
 }
 
-/* Home the carry offset toward the param1-selected Vector3, then publish
-   the carried matrix onto the model. */
 void daHolhei_c::HomeCarryOffset() {
     int idx = 0;
     if (mHeld->param1 == PLAYER_CHAR_WARIO)
@@ -291,7 +229,6 @@ void daHolhei_c::HomeCarryOffset() {
     mModel.mat4x3 = *r;
 }
 
-/* Bone 3's transform times the model's yaw, stored where a holder looks. */
 void daHolhei_c::BuildHoldMatrix() {
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -301,7 +238,6 @@ void daHolhei_c::BuildHoldMatrix() {
     mCarryMatrix = &mHoldMtx;
 }
 
-/* Shadow under this actor. Off the ground the radius grows. */
 void daHolhei_c::UpdateShadow() {
     mShadowMtx = IDENTITY_MATRIX4X3;
     mShadowMtx.t.x = mPos.x >> 3;
@@ -314,7 +250,6 @@ void daHolhei_c::UpdateShadow() {
     }
 }
 
-/* Shadow under the held actor. mHeld is reloaded before each word. */
 void daHolhei_c::UpdateHeldShadow() {
     mShadowMtx = IDENTITY_MATRIX4X3;
     mShadowMtx.t.x = mHeld->mPos.x >> 3;
@@ -323,8 +258,6 @@ void daHolhei_c::UpdateHeldShadow() {
     DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA);
 }
 
-/* Coined name. Switches to state p and runs its enter function, if any;
-   Behavior runs the record's update from then on. */
 int daHolhei_c::ChangeState(HolheiState *p) {
     mState = p;
     HolheiState *q = mState;
@@ -333,7 +266,6 @@ int daHolhei_c::ChangeState(HolheiState *p) {
     return (this->*q->enter)();
 }
 
-/* Face home, on the walk animation, and wait before turning. */
 int daHolhei_c::St_TurnHome_Init() {
     mTurnWait = HOLHEI_TURN_WAIT_FRAMES;
     mChargeStep = 0;
@@ -343,7 +275,6 @@ int daHolhei_c::St_TurnHome_Init() {
     return 1;
 }
 
-/* Brake, then turn onto mTargetAngY and go back to the walk state. */
 int daHolhei_c::St_TurnHome_Main() {
     ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
     if (mTurnWait == 0) {
@@ -354,21 +285,16 @@ int daHolhei_c::St_TurnHome_Main() {
     return 1;
 }
 
-/* Pick a random facing and a random time on the walk animation. */
 int daHolhei_c::St_Walk_Init() {
     mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + HOLHEI_WALK_MIN_FRAMES); /* 6 random bits */
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + HOLHEI_WALK_MIN_FRAMES);
     mModel.speed = FX32_ONE;
     mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-/* Walk. A wall or the edge bails out; a player near home pulls Chuckya off
-   the path once the chase cooldown has run out. */
 int daHolhei_c::St_Walk_Main() {
-    /* Zeroed and never read again; the three stores are in the ROM.
-       Kept: deleted -> 0x10 shorter; plPos(0, 0, 0) in its place -> frame 8 smaller. */
     Vector3 unused(0, 0, 0);
     Vector3 plPos;
     int r;
@@ -409,7 +335,6 @@ int daHolhei_c::St_Walk_Main() {
     return 1;
 }
 
-/* Step back to the saved position and pick a new facing toward home. */
 int daHolhei_c::St_WallTurn_Init() {
     mPos.x = mPrevPosX;
     mPos.y = mPrevPosY;
@@ -423,7 +348,6 @@ int daHolhei_c::St_WallTurn_Init() {
     return 1;
 }
 
-/* After the timer, either commit the turn into a walk or keep steering. */
 int daHolhei_c::St_WallTurn_Main() {
     if (mStateTimer != 0)
         return 1;
@@ -444,7 +368,6 @@ int daHolhei_c::St_WallTurn_Main() {
     return 1;
 }
 
-/* Stop, and aim the next turn at home. */
 int daHolhei_c::St_SlopeTurn_Init() {
     mSpeed.y = 0;
     mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
@@ -453,8 +376,6 @@ int daHolhei_c::St_SlopeTurn_Init() {
     return 1;
 }
 
-/* Turn toward mTargetAngY. Facing it starts the walk; otherwise the timer
-   is refreshed. When the timer expires, cool down and return to the walk. */
 int daHolhei_c::St_SlopeTurn_Main() {
     ApproachAngle(&mPrevAngle.y, mTargetAngY, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
     if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
@@ -468,15 +389,12 @@ int daHolhei_c::St_SlopeTurn_Main() {
     return 1;
 }
 
-/* Restart the walk animation with the charge not yet begun. */
 int daHolhei_c::St_Charge_Init() {
     mChargeStep = 0;
     mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-/* Charge the player. Step 0 turns, step 1 runs at the saved point, step 2
-   gives up once Chuckya has gone past it. */
 int daHolhei_c::St_Charge_Main() {
     daPly_c *player;
     int r;
@@ -529,13 +447,10 @@ int daHolhei_c::St_Charge_Main() {
     return 1;
 }
 
-/* Nothing to set up: the player's TryGrab has already filled mHeld. */
 int daHolhei_c::St_Grabbed_Init() {
     return 1;
 }
 
-/* While carried: play the grab animation once, then on release copy the
-   holder's facing, mark the cylinder, and hop if param1 is 2. */
 int daHolhei_c::St_Grabbed_Main() {
     if (mGrabAnim == 0 && IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
         mModel.SetAnim((BCA_File *)(gHoruheiStruggleAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
@@ -555,7 +470,6 @@ int daHolhei_c::St_Grabbed_Main() {
     return 1;
 }
 
-/* Pop off: gravity, a launch, and a clear of the runtime flags. */
 int daHolhei_c::St_Thrown_Init() {
     mVertAccel = -FX32_CONST(4);
     mSpeed.y = FX32_CONST(60);
@@ -566,7 +480,6 @@ int daHolhei_c::St_Thrown_Init() {
     return 1;
 }
 
-/* Below the death plane, or on landing: poof, shake, drop coins, die. */
 int daHolhei_c::St_Thrown_Main() {
     Vector3 v[2];
     if (gLevelMinY > mPos.y) {
@@ -590,14 +503,12 @@ int daHolhei_c::St_Thrown_Main() {
     return 1;
 }
 
-/* Play the lift animation once, from the top. */
 int daHolhei_c::St_Lift_Init() {
     mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), ANIM_PLAY_ONCE, FX32_ONE, 0);
     mChargeStep = 0;
     return 1;
 }
 
-/* When the animation finishes, leave this state. */
 int daHolhei_c::St_Lift_Main() {
     if (mModel.Finished()) {
         mChargeStep = 0;
@@ -606,16 +517,14 @@ int daHolhei_c::St_Lift_Main() {
     return 1;
 }
 
-/* Start an animation, then wait a random few frames facing a random way. */
 int daHolhei_c::St_LiftLoop_Init() {
     mModel.SetAnim((BCA_File *)(gHoruheiLiftLoopAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + HOLHEI_LIFT_MIN_FRAMES); /* 5 random bits */
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + HOLHEI_LIFT_MIN_FRAMES);
     mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     return 1;
 }
 
-/* Spin, and leave once the timer reaches zero. */
 int daHolhei_c::St_LiftLoop_Main() {
     mPrevAngle.y += DEG(7.03);
     if (mStateTimer == 0)
@@ -623,14 +532,11 @@ int daHolhei_c::St_LiftLoop_Main() {
     return 1;
 }
 
-/* Play the throw animation once, from the top. */
 int daHolhei_c::St_Throw_Init() {
     mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
-/* On frame 0x14 of the throw animation, launch whoever is held. When the
-   animation finishes, clear the cylinder bit and leave. */
 int daHolhei_c::St_Throw_Main() {
     if (mHeld != 0 && mModel.WillHitFrame(HOLHEI_THROW_FRAME)) {
         (mHeld)->BeThrown(FX32_CONST(40), FX32_CONST(80), mAngle.y);
@@ -644,11 +550,6 @@ int daHolhei_c::St_Throw_Main() {
     return 1;
 }
 
-/* Hit flag 0x10 kills through KillByInvincibleChar. Otherwise, when the
-   hitter is a PLAYER (actor 0xbf): with the closest player's bearing more
-   than 0x2000 (45 degrees) off Chuckya's facing, hit flag 0x1000 lets the
-   hitter try to grab it; within 0x2000, Chuckya tries to grab the hitter
-   (GrabbedBy). */
 void daHolhei_c::HandleCylinderHit() {
     u32 id;
     dActor_c *a;
@@ -697,7 +598,6 @@ void daHolhei_c::HandleCylinderHit() {
     ChangeState(&sLiftState);
 }
 
-/* 1 on a wall, 2 on a slope steeper than 0x1000, else 0. */
 int daHolhei_c::ClassifyObstruction() {
     Vector3 v;
     short slope = 0;

@@ -1,18 +1,3 @@
-//cpp
-/* The screen-fade family: abstract dFader_c,
- * dFdBrightness_c driving MASTER_BRIGHT, dFdColor_c driving BLDY, dFdWipe_c
- * covering the screen with a scaled model, and the no-op dFdDummy_c embedded
- * in dScDSMT_c. mwccarm emits .text sections in reverse source order, so the
- * definitions below run ROM-descending.
- *
- * ~dFader_c() defines the whole destructor family here: mwccarm emits the
- * synthesized variants with the definition, so D2, D0 and D1 land at
- * in cartridge order.
- *
- * leftovers:
- * - The 0x400xxxx MMIO addresses stay literal; no shared register-name
- *   header owns them.
- */
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "dFdWipe_c.h"
@@ -25,16 +10,13 @@
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
 
-// These helpers have native definitions but no shared declaration yet.
 #include "nitro/os/cache.h"
 
-#define FADER_BRIGHTNESS_MAX   16 /* master brightness runs from -16 (black) to 16 (white) */
-#define FADER_BACKDROP_BYTES   2  /* sFaderBlackBackdrop is one palette color */
-#define FADER_BLEND_ALL_PLANES (GX_PLANEMASK_ALL | GX_BLEND_PLANEMASK_BD) /* G2_SetBlendBrightness plane mask: every layer and the backdrop */
+#define FADER_BRIGHTNESS_MAX   16
+#define FADER_BACKDROP_BYTES   2
+#define FADER_BLEND_ALL_PLANES (GX_PLANEMASK_ALL | GX_BLEND_PLANEMASK_BD)
 int ApproachLinear(fx32 &value, fx32 target, fx32 step);
 
-/* Black backdrop colour AdvanceFade reloads (first halfword). The symbol
-   runs to FileLoader's gAssetHandleCount, so the object is four zero bytes. */
 extern "C" {
 char sFaderBlackBackdrop[4];
 }
@@ -47,11 +29,6 @@ dFdBrightness_c::~dFdBrightness_c()
 {
 }
 
-/* One frame of the brightness fade. Nothing reaches the hardware unless the
-   interpolator actually moved, so a settled fade costs two loads. 0x400006c
-   and 0x400106c are MASTER_BRIGHT for the main and sub engines; the level is
-   negated and rescaled from 20.12 into the register's 5-bit field. Past full
-   black the backdrop palette is reloaded as well. */
 void dFdBrightness_c::AdvanceFade()
 {
     fx32 before = currInterp;
@@ -72,8 +49,6 @@ void dFdBrightness_c::AdvanceFade()
     GXS_LoadBGPltt(sFaderBlackBackdrop, 0, FADER_BACKDROP_BYTES);
 }
 
-/* Fade out over `frames` frames: the same rate with the sign flipped.
-   `extra` is not read. Callers still pass it (always 0). */
 int dFdBrightness_c::SetBackwardTime(u32 frames, u32 extra) {
     if (frames == 0) {
         speed = -FX32_ONE;
@@ -83,7 +58,6 @@ int dFdBrightness_c::SetBackwardTime(u32 frames, u32 extra) {
     return IsAtStart();
 }
 
-/* Fade in over `frames` frames: speed = 1.0 / frames. 0 means "instant". */
 int dFdBrightness_c::SetForwardTime(u32 frames, u32 extra) {
     if (frames == 0) {
         speed = FX32_ONE;
@@ -103,9 +77,6 @@ int dFdBrightness_c::IsAtEnd()
     return currInterp == FX32_ONE;
 }
 
-/* True while the fade is in motion: neither snapped to 0.0 nor to 1.0. Both
-   calls go through the vtable (slots 5 and 6), which is how the ROM reaches
-   them and how the slot assignment in dFader_c.h was established. */
 int dFdBrightness_c::IsBetweenStartAndEnd()
 {
     if (IsAtStart() == 0 && IsAtEnd() == 0)
@@ -113,20 +84,16 @@ int dFdBrightness_c::IsBetweenStartAndEnd()
     return 0;
 }
 
-/* Snaps the fade to its end: 1.0 in 20.12 fixed point. */
 void dFdBrightness_c::SetToEnd()
 {
     currInterp = FX32_ONE;
 }
 
-/* Snaps the fade to its start: 0.0 in 20.12 fixed point. */
 void dFdBrightness_c::SetToStart()
 {
     currInterp = 0;
 }
 
-/* Step currInterp one frame toward its target. A positive speed fades toward
-   1.0, a negative one toward 0.0; the helper takes a nonnegative step. */
 void dFader_c::AdvanceInterp()
 {
     fx32 step = speed;
@@ -159,18 +126,10 @@ void dFdColor_c::AdvanceFade()
     }
 }
 
-/* The empty C1 is the clearest single statement of the chain's shape:
-   dFader_c's vptr, then dFdBrightness_c's plus its two field stores, then
-   dFdColor_c's plus its field store, then this class's own, then
-   dExtSimpleModel_c::dExtSimpleModel_c() at +0x10 -- all base ctors inline in their headers, which
-   is why the whole chain flattens into this one body. */
 dFdWipe_c::dFdWipe_c()
 {
 }
 
-/* ~dFdWipe_c: store this class's vptr, destroy the dExtSimpleModel_c member (out of
-   line), run the dFdColor_c sub-object destructor, and -- for D0 -- operator
-   delete. */
 dFdWipe_c::~dFdWipe_c()
 {
 }
@@ -226,24 +185,16 @@ dFdDummy_c::~dFdDummy_c()
 {
 }
 
-/* Vtable slot 2. The whole body is a tail call into the base chain's own
-   AdvanceInterp -- `this' rides through in r0 untouched, which is exactly
-   what the inherited implementation wants. */
 void dFdDummy_c::AdvanceFade()
 {
     AdvanceInterp();
 }
 
-/* dFdDummy_c::SetBackwardTime -- writes speed = -0x1000, then a genuine
-   virtual call through slot 5 (same inherited bodies as below). */
 int dFdDummy_c::SetBackwardTime(u32, u32) {
     speed = -FX32_ONE;
     return IsAtStart();
 }
 
-/* dFdDummy_c::SetForwardTime -- writes speed = 0x1000, then makes a genuine
-   virtual call through slot 6 (dFdDummy_c overrides none of slots 5-9, so
-   this lands on dFdColor_c/dFdBrightness_c's own inherited body). */
 int dFdDummy_c::SetForwardTime(u32, u32) {
     speed = FX32_ONE;
     return IsAtEnd();

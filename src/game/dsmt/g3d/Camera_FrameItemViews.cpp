@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007Work.h"
 #include "nitro/gx/g3_util.h"
@@ -8,8 +7,6 @@ extern "C" void Camera_Reset(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 extern void Camera_LoadProjection(Ov007Camera *cam);
 
-/* Resets the second camera and frames it: distance 8, fovy 0x4da, scaleW
- * 0x12bb, then orbits the eye and rebuilds its view matrix. */
 extern "C" void Camera_FrameItemViews(void) {
     Ov007Camera *cam = gMenuWork->cameras[1];
     Camera_Reset(cam);

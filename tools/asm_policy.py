@@ -45,10 +45,26 @@ The asm detection is lifted from the training-side `eval_match.py` passthrough
 detector (that tool lives in a separate dataset repo, NOT in this tree) rather than
 invented fresh, so the two gates agree on what "asm" looks like.
 """
+import pathlib
 import re
 
 HAND_BANNER = "HAND-ASM PRIMITIVE"
 DRAFT_BANNER = "NONMATCHING"
+
+# The sources carry no comments, so the hand-asm claim lives in a manifest, one
+# repo-relative path per line. A banner in the header still counts (older trees).
+HAND_ASM_MANIFEST = pathlib.Path(__file__).resolve().parents[1] / "config" / "hand-asm-primitives.txt"
+
+
+def _hand_asm_files():
+    try:
+        return {l.strip() for l in HAND_ASM_MANIFEST.read_text(encoding="utf-8").splitlines()
+                if l.strip()}
+    except OSError:
+        return set()
+
+
+HAND_ASM_FILES = _hand_asm_files()
 
 
 def header_region(text):
@@ -67,7 +83,7 @@ def header_region(text):
     return "".join(out)
 
 
-def has_hand_banner(text):
+def has_hand_banner(text, path=None):
     """Does this file declare itself a hand-written assembly primitive?
 
     The HEADER REGION, not the whole file, and that asymmetry with
@@ -82,7 +98,7 @@ def has_hand_banner(text):
     somewhere, and all 109 carry it in the header region, so the tightening costs
     nothing today and closes the hole for later.
     """
-    return HAND_BANNER in header_region(text)
+    return (path in HAND_ASM_FILES) or HAND_BANNER in header_region(text)
 
 
 def has_draft_banner(text):
@@ -170,10 +186,10 @@ def is_asm_passthrough(code):
     return len(_ARM_TELLS.findall(code)) >= 3                     # content backstop
 
 
-def classify(text):
+def classify(text, path=None):
     """"transcribed" (unbannered dcd blob: demote + fail), "unbannered-asm"
     (asm body, no banner, no dcd: warn only), or None (bannered or no asm)."""
-    if HAND_BANNER in text or DRAFT_BANNER in text:
+    if HAND_BANNER in text or DRAFT_BANNER in text or path in HAND_ASM_FILES:
         return None
     if _DCD_RE.search(text):
         return "transcribed"
@@ -182,7 +198,7 @@ def classify(text):
     return None
 
 
-def counts_as_matched(text):
+def counts_as_matched(text, path=None):
     """THE matched test for a source file, shared by every tool that publishes a count.
 
     Three tools computed this independently -- ``chaos_db_ci`` (the published
@@ -228,8 +244,8 @@ def counts_as_matched(text):
     banked ldm/stm ^ forms, swp), and they are enforced the same way they were
     before: by review. This function reads the banner a reviewer accepted.
     """
-    if classify(text) == "transcribed":
+    if classify(text, path) == "transcribed":
         return False
     if not has_draft_banner(text):
         return True
-    return has_hand_banner(text) and not _DCD_RE.search(_strip_comments(text))
+    return has_hand_banner(text, path) and not _DCD_RE.search(_strip_comments(text))

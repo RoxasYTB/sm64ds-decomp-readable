@@ -11,10 +11,7 @@ extern struct Ov007Pad *Pad_Create(void);
 extern struct Ov007Tween *Tween_Create(s32 *out);
 extern void OS_GetOwnerInfo(unsigned char *dst);
 
-/* Builds the work block's state machines, cameras, lights, touch and pad
- * records, tweens and settings, and the menu language from the owner info. */
-/* NitroSDK's OSLanguage values (nitro/os/common/ownerInfo.h). */
-#define OWNER_INFO_BYTES 0x54 /* NitroSDK's OSOwnerInfo */
+#define OWNER_INFO_BYTES 0x54
 
 enum {
     OS_LANGUAGE_JAPANESE = 0,
@@ -44,9 +41,6 @@ void Work_CreateSystems(void) {
 
     gMenuWork->settings = MenuMem_Alloc(0, sizeof(Ov007Settings));
 
-    /* The console's language (the owner info's first byte, NitroSDK
-     * OSLanguage order) to the menu's own numbering; Japanese reads as
-     * English on this cartridge. */
     OS_GetOwnerInfo(ownerInfo);
     language = ownerInfo[0];
     switch (language) {

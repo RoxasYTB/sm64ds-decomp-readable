@@ -1,5 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive: block copy,
-// CP15, IRQ/CPSR, svc, matrix/math, context-switch). No C to decompile to. Per asm policy.
 asm void ClearMemory32ByteBlocks(void *p, unsigned int n) {
     mov r1, r1, lsr #5
     mov r1, r1, lsl #5

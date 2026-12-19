@@ -1,21 +1,3 @@
-//cpp
-// Timed floor switches and the switch which reveals a star.
-//
-// The state handlers and their helpers are daObjSwitch_c members, and the
-// .data records store {init, exec} pointer-to-member pairs
-// over them (sSwitchStates). Reverse source order preserves the retail
-// text order.
-//
-// The unit spans ov002, 24 functions. The run
-// ends with OnStoodOn, the collision callback StoodOnCallback that
-// InitResources installs, and the two registry factories (STAR_SWITCH, then
-// HANSWITCH). They are the highest-address .text, so they sit at the top of
-// the file.
-//
-// leftovers:
-//   - The daStar_c fields at +0x438/+0x440 and mStarID are unnamed upstream;
-//     the int*/unk_ puns stay until daStar_c.h names them.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjSwitch_c_AssetId {
     ASSET_OBJ_BOX_SWITCH_BMD = 0x045c,
     ASSET_OBJ_BOX_SWITCH_KCL = 0x045d,
@@ -35,7 +17,6 @@ enum daObjSwitch_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES 5
 #define OBJ_SWITCH_RESET_TIMERS_PRESS_TIMER_FRAMES 5
 #define OBJ_SWITCH_STATE_IDLE_INIT_PRESS_TIMER_FRAMES 5
@@ -44,31 +25,28 @@ enum daObjSwitch_c_AssetId {
 #define OBJ_SWITCH_STATE_TICKING_INIT_PRESS_TIMER_FRAMES 5
 #define OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT 3
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT 8
 #define OBJ_SWITCH_TIME_LIMIT_PARAM_MASK 0xff
 #define OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK 3
 #define OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT 3
 #define OBJ_SWITCH_EVENT_BIT_PARAM_MASK 15
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_SWITCH_CLSN_SCALE 0x199
 
-#define OBJ_SWITCH_TIME_LIMIT_UNSET 0xff /* param1's time-limit byte meaning "none given" (0 does too) */
-#define OBJ_SWITCH_DEFAULT_TIME_LIMIT 400 /* frames of the star switch's countdown when none is given */
-#define OBJ_SWITCH_TIME_LIMIT_UNIT 10 /* the time-limit byte counts tens of frames */
-#define OBJ_SWITCH_SCALE_X 1 /* ScaleOverTime axis mask bits */
+#define OBJ_SWITCH_TIME_LIMIT_UNSET 0xff
+#define OBJ_SWITCH_DEFAULT_TIME_LIMIT 400
+#define OBJ_SWITCH_TIME_LIMIT_UNIT 10
+#define OBJ_SWITCH_SCALE_X 1
 #define OBJ_SWITCH_SCALE_Y 2
 #define OBJ_SWITCH_SCALE_Z 4
-#define OBJ_SWITCH_SCALE_INSTANT_FRAMES 1 /* ScaleOverTime frames: snaps in one frame */
-#define OBJ_SWITCH_SCALE_ANIM_FRAMES 3 /* ... or over three frames */
-#define OBJ_SWITCH_MUSIC_DUCKED SOUND_VOLUME_HALF /* mMusicVolume while the countdown runs */
-#define OBJ_SWITCH_MUSIC_NORMAL SOUND_VOLUME_MAX /* ... and when it is not */
-#define OBJ_SWITCH_MUSIC_RESTORE_RATE 0x64cc /* ChangeMusicVolume rate used when the volume goes back to normal (~6.3) */
-#define OBJ_SWITCH_MUSIC_DUCK_RATE 0xc999 /* ChangeMusicVolume rate used when the countdown ducks it (~12.6) */
-#define OBJ_SWITCH_FAST_TICK_FRAMES 45 /* the countdown ticks fast when this many frames or fewer remain */
+#define OBJ_SWITCH_SCALE_INSTANT_FRAMES 1
+#define OBJ_SWITCH_SCALE_ANIM_FRAMES 3
+#define OBJ_SWITCH_MUSIC_DUCKED SOUND_VOLUME_HALF
+#define OBJ_SWITCH_MUSIC_NORMAL SOUND_VOLUME_MAX
+#define OBJ_SWITCH_MUSIC_RESTORE_RATE 0x64cc
+#define OBJ_SWITCH_MUSIC_DUCK_RATE 0xc999
+#define OBJ_SWITCH_FAST_TICK_FRAMES 45
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSwitch_c_ActorId {
     ACTOR_HANSWITCH = 11,
     ACTOR_STAR_SWITCH = 12,
@@ -85,9 +63,6 @@ extern ModelFile gStarBoxModelFile;
 extern daObjSwitch_c::Resources gSwitchResources[];
 extern daObjSwitch_c::StateEntry sSwitchStates[];
 
-/* mState: the row of sSwitchStates. */
-/* mSwitchType (param1 & 3 for a box switch): PERMANENT stays pressed, HOLD
- * pops back up when the player steps off, STAR is the timed star switch. */
 #define SWITCH_TYPE_PERMANENT 0
 #define SWITCH_TYPE_HOLD 1
 #define SWITCH_TYPE_STAR 2
@@ -103,9 +78,6 @@ extern ModelFile gObjBoxSwitchModelFile;
 extern ClsnFile gObjBoxSwitchCollisionFile;
 extern ModelFile gObjStarSwitchModelFile;
 extern ClsnFile gObjStarSwitchCollisionFile;
-// local extern: the actual free definition accepts a scalar scale. The
-// genuine member call changes InitResources under 2004/b56; see the
-// committed experiment.
 extern void hold_d_a_obj_switch(void *self, void *file, const Matrix4x3 *matrix, int scale,
                                 s16 angle, void *clps);
 int PlayBank2IfNotActive(int handle, int sound, short arg);
@@ -114,9 +86,6 @@ unsigned char IsAreaShowing(int area);
 void LoadSilverStarAndNumber();
 void UnloadSilverStarAndNumber();
 
-/* Actor ID 0xc is STAR_SWITCH (the other profile this class serves is
-   HANSWITCH); 0xbf is PLAYER. These int-returning predicates are what make
-   the ROM materialize 0/1 before testing it. */
 static inline int IsStarSwitch(dActor_c *actor) {
     return actor->actorID == ACTOR_STAR_SWITCH;
 }
@@ -125,29 +94,14 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjSwitch_c through RTTI,
- * allocation size, vtable identity, and the HANSWITCH registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: ExclamationSwitch_Spawn.
- *
- * `new daObjSwitch_c` is the whole sequence the loose factory spelled by
- * hand: fBase_c::operator new(0x354), dBgActor_c's base constructor, then
- * the vptr store. */
 daObjSwitch_c *daObjSwitch_c_classInit_HANSWITCH(void) {
     return new daObjSwitch_c;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjSwitch_c through RTTI,
- * allocation size, vtable identity, and the STAR_SWITCH registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: StarSwitch_Spawn. */
 daObjSwitch_c *daObjSwitch_c_classInit_STAR_SWITCH(void) {
     return new daObjSwitch_c;
 }
 
-/* The collision callback InitResources installs in mMeshCollider's slot. The
- * slot passes three arguments; OnStoodOn wants the last two.
- * long_calls keeps the pooled absolute tail call. */
 #pragma push
 #pragma long_calls on
 void daObjSwitch_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
@@ -155,9 +109,6 @@ void daObjSwitch_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *o
 }
 #pragma pop
 
-/* The player (actor 0xbf) stepped on the switch: raise mPlayerNearby, which
- * the press states read. Underwater, only a metal or mega player is heavy
- * enough, and the player must be within 0x98 units of the switch. */
 void daObjSwitch_c::OnStoodOn(dActor_c *other) {
     daPly_c *player = static_cast<daPly_c *>(other);
     if (!IsPlayerActor(other))
@@ -485,12 +436,6 @@ int daObjSwitch_c::FindTargetStar() {
     return 0;
 }
 
-/* The four file-scope handles, by Resources entry at gSwitchResources:
- *   dfd4/dfc4  entry 0's model and collision (files 0x45c, 0x45d)
- *   dfcc/dfbc  entry 1's model and collision (files 0x48f, 0x490)
- * Their constructors and the destructor registrations make mwcc emit this TU's
- * static initializer; the five-entry state table adds the ten
- * pointer-to-member copies it performs afterwards. */
 ModelFile gObjBoxSwitchModelFile(ASSET_OBJ_BOX_SWITCH_BMD);
 ClsnFile gObjBoxSwitchCollisionFile(ASSET_OBJ_BOX_SWITCH_KCL);
 ModelFile gObjStarSwitchModelFile(ASSET_OBJ_STAR_SWITCH_BMD);

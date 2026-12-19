@@ -1,25 +1,13 @@
-/* Stage data of level 35, "Koopa1 Map" in the debug stage select (files
- * data/stage/koopa1_map/: Bowser in the Dark World). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KOOPA1_MAP_ALL_BMD = 0x0772,
     ASSET_KOOPA1_MAP_KCL = 0x076f,
     ASSET_KOOPA1_MAP_ICG_BIN = 0x0773,
     ASSET_KOOPA1_MAP_ICL_BIN = 0x0774,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The small actor blocks reserve three entry slots. Counts of one or two leave
- * the remaining slots as all-ones padding. */
 
 extern u16 sKoopa1MapMinimapScales[1];
 extern u16 sKoopa1MapMinimapTiles[2];
@@ -166,12 +154,10 @@ ViewEntry sKoopa1MapViews[5] = {
 };
 
 StandardEntry sKoopa1MapEntrances[5] = {
-    /* 0: from Castle 1F, sCastle1fExits[8] */
     {0x0000, (s16)0xe318, (s16)0xf768, 0x0ed8, 0x0000, 0x4000, 0x0000, 0x0200},
     {0x0000, (s16)0xe318, (s16)0xf768, 0x0d7a, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe318, (s16)0xf768, 0x0fa0, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe318, (s16)0xf768, 0x1068, 0x0000, 0x4000, 0x0000, 0x0000},
-    /* 4: back from Koopa1 Boss, sKoopa1MapExits[0] */
     {0x0000, 0x189a, 0x0e10, 0x0000, 0x0000, 0x4000, 0x0000, 0x0220},
 };
 

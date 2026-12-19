@@ -1,48 +1,3 @@
-//cpp
-/* The Kuppa script interpreter: the cutscene sequencer behind the intro, the
- * castle-fall scene, the star-get camera moves, the ending flight and the
- * staff roll. One TU: its .text, its static
- * initializer, the scripts in .data and the state in .bss.
- *
- * A script is a run of variable-length command records, ended by a record
- * of size 0:
- *
- *   +0  u8   size of this record in bytes
- *   +1  u8   command (KuppaScriptCommand)
- *   +2  s16  first frame the command runs on, unaligned
- *   +4  s16  last frame, unaligned; negative means "until the script ends"
- *   +6  ...  the command's arguments, unaligned
- *
- * Every frame Process walks the whole running script and runs
- * each record whose window holds gKuppaScriptFrame. A record keeps the
- * script alive while it is still to come or open-ended; once none does,
- * and no level load is pending, the script ends.
- *
- * Commands 0..3 drive a player (the command is the character) through
- * daPly_c's own command table; 4 drives the camera's; 0x12 and up drive a
- * daDemo_c cutscene actor whose param1 is the command. Process
- * handles the rest itself.
- *
- * The scripts, the camera paths their camera records name and the
- * star-camera table are this file's .data. A record that names another
- * script or a path holds its address, unaligned; an address is not a
- * constant byte, so the static initializer stores each one byte by byte at
- * boot. It also constructs gKuppaScriptFader, the fader this file drives.
- *
- * mwccarm lays out a TU's .data and .bss objects by size: a heapsort over
- * the reversed definition order. The patched scripts below are defined in
- * the order retail's initializer stores them, every script after the
- * scripts and paths it names, and the fader after all of them. That order
- * reproduces retail's .bss but not its .data, so the manifest places each
- * .data object at its retail address. The original order is not
- * recoverable. gRunningKuppaScript and gSavedKuppaScript are not here:
- * they sit in a second .bss run, apart from this file's
- * other state, and one object cannot place a definition in two runs. By
- * link order that run is d_view.cpp's.
- *
- * The file is ROM-ascending under `#pragma defer_codegen off`.
- */
-
 #pragma defer_codegen off
 #include "types.h"
 #include "sound_data.h"
@@ -62,40 +17,39 @@
 struct dCamera_c;
 
 enum KuppaScriptCommand {
-    KS_PLAYER_LAST = 3,           /* 0..3: a player, by character */
-    KS_CAMERA = 4,                /* the camera's command table */
-    KS_SKIP_ON_INPUT = 5,         /* a button press or a new touch fades the scene out */
-    KS_JUMP = 6,                  /* continue with another script */
-    KS_MUSIC = 7,                 /* start a music sequence */
-    KS_SOUND = 8,                 /* Sound::Play2D(NCS_SEQARC_VOICE, id) */
-    KS_SOUND_2 = 9,               /* Sound::Play2D(NCS_SEQARC_SYSTEM, id) */
-    KS_MESSAGE = 0xa,             /* open a message on the first frame, close it on the last */
-    KS_LOAD_LEVEL = 0xb,          /* load a level, then resume a script there */
-    KS_WHITE_FADE_FORWARD = 0xc,  /* gKuppaScriptFader from its start, 14 frames */
-    KS_WHITE_FADE_BACKWARD = 0xd, /* gKuppaScriptFader from its end, 80 frames */
-    KS_BLACK_FADE_FORWARD = 0xe,  /* gKuppaScriptFader from its start, 30 frames */
-    KS_BLACK_FADE_BACKWARD = 0xf, /* gKuppaScriptFader from its end, 80 frames */
-    KS_SCENE_FADE = 0x10,         /* gKuppaScriptFader handed to the scene's faders */
-    KS_WATERFALL_SOUNDS = 0x11,   /* re-enable the waterfall sounds */
-    KS_DEMO_FIRST = 0x12          /* 0x12 and up: a daDemo_c, by param1 */
+    KS_PLAYER_LAST = 3,
+    KS_CAMERA = 4,
+    KS_SKIP_ON_INPUT = 5,
+    KS_JUMP = 6,
+    KS_MUSIC = 7,
+    KS_SOUND = 8,
+    KS_SOUND_2 = 9,
+    KS_MESSAGE = 0xa,
+    KS_LOAD_LEVEL = 0xb,
+    KS_WHITE_FADE_FORWARD = 0xc,
+    KS_WHITE_FADE_BACKWARD = 0xd,
+    KS_BLACK_FADE_FORWARD = 0xe,
+    KS_BLACK_FADE_BACKWARD = 0xf,
+    KS_SCENE_FADE = 0x10,
+    KS_WATERFALL_SOUNDS = 0x11,
+    KS_DEMO_FIRST = 0x12
 };
 
-/* A command record: its size, type, first and last frames, then arguments. */
 #define KS_CMD_TYPE        1
 #define KS_CMD_FIRST       2
 #define KS_CMD_LAST        4
 #define KS_CMD_ARG         6
-#define KS_CMD_ENTRANCE    7 /* KS_LOAD_LEVEL: the level is KS_CMD_ARG */
-#define KS_CMD_NEXT_SCRIPT 9 /* KS_LOAD_LEVEL: the script resumed there */
+#define KS_CMD_ENTRANCE    7
+#define KS_CMD_NEXT_SCRIPT 9
 
 #define KS_NUM_SCRIPT_PLAYERS 4
 #define KS_NUM_DEMO_ACTORS    16
-#define KS_ACTOR_ID_PLAYER    0xbf  /* daPly_c */
-#define KS_ACTOR_ID_DEMO      0x160 /* daDemo_c */
+#define KS_ACTOR_ID_PLAYER    0xbf
+#define KS_ACTOR_ID_DEMO      0x160
 #define KS_CHAR_LUIGI         1
 #define KS_CHAR_WARIO         2
 #define KS_MSG_WITH_FRIENDS   0xd
-#define KS_MSG_NO_FRIENDS     0x16 /* neither Luigi nor Wario unlocked */
+#define KS_MSG_NO_FRIENDS     0x16
 #define KS_WHITE_FADE_FRAMES    14
 #define KS_BLACK_FADE_FRAMES    30
 #define KS_FADE_BACKWARD_FRAMES 80
@@ -103,7 +57,6 @@ enum KuppaScriptCommand {
 #define KS_SOUND_GROUP_CASTLE_FALL 0x26
 
 extern "C" {
-/* The camera's command dispatcher. */
 void LoadLevelNoReturn(int levelID, u32 entrance, u32 arg2, u32 arg3);
 int GetSoundMode();
 void SetSoundMode(int mode);
@@ -113,60 +66,41 @@ int RunCameraCommand(dCamera_c *camera, u8 *command, int first, int last);
 #include "GameMode.h"
 #include "Sublevel.h"
 
-#define KS_CMD_BYTE_8      8 /* KS_LOAD_LEVEL: the byte after KS_CMD_ENTRANCE, passed as the third LoadLevelNoReturn value */
-#define KS_CASTLE_FALL_FLAGS1_CLEAR 0x204 /* flags1 bits cleared when the castle-fall cutscene starts */
+#define KS_CMD_BYTE_8      8
+#define KS_CASTLE_FALL_FLAGS1_CLEAR 0x204
 void RestoreSoundPlayerLimits();
 void CollectStarInLevel(s8 levelID, s32 starID);
 void DisableSoundPlayersForCredits();
 u8 GetStarCameraSetting(s32 star);
 
-/* Script state. */
 extern u8 *gRunningKuppaScript;
-extern u8 *gSavedKuppaScript; /* resumed by ContinueIfNecessary */
+extern u8 *gSavedKuppaScript;
 u16 gKuppaScriptFrame;
 u8 gKuppaScriptNumPlayers;
 u32 gKuppaScriptPlayerIDs[KS_NUM_SCRIPT_PLAYERS];
 u32 gDemoActorIDs[KS_NUM_DEMO_ACTORS];
 
-extern u8 gNumPlayers;                 /* NUM_PLAYERS */
-extern s8 gLastCollectedStarId;               /* STAR_OBTAINED_COPY */
-extern u8 gLocalPlayerId;              /* CURR_PLAYER_ID */
-extern u8 gGameMode;                   /* CURRENT_GAMEMODE */
-extern daPly_c *gPlayers[];            /* PLAYER_ARR */
-extern u32 gNextActorUpdateMask;       /* NEXT_ACTOR_UPDATE_FLAGS */
-extern dFdBrightness_c *gTransitionFader; /* KS_FADER */
-extern dFdBrightness_c *gSceneFader;   /* SCENE_FADER */
-extern u8 gMainScreenLayers;           /* TOP_SCREEN_RELATED */
-extern u8 gMsgScriptCloseRequest;               /* set to close the open message */
-extern s8 gNextSublevel;               /* NEXT_LEVEL_ID */
-extern PadData gPadData[];        /* BUTTON_INPUT_ARR, one per player */
-extern dCamera_c *gCamera;             /* CAMERA */
+extern u8 gNumPlayers;
+extern s8 gLastCollectedStarId;
+extern u8 gLocalPlayerId;
+extern u8 gGameMode;
+extern daPly_c *gPlayers[];
+extern u32 gNextActorUpdateMask;
+extern dFdBrightness_c *gTransitionFader;
+extern dFdBrightness_c *gSceneFader;
+extern u8 gMainScreenLayers;
+extern u8 gMsgScriptCloseRequest;
+extern s8 gNextSublevel;
+extern PadData gPadData[];
+extern dCamera_c *gCamera;
 extern int gWaterfallSoundsDisabled[];
 
-/* Record fields are unaligned little-endian, so a script spells them byte by
- * byte. A pointer argument cannot be a constant byte, so each KS_PTR becomes a
- * store in this file's static initializer. */
 #define KS_S16(v) ((v) & 0xff), (((v) >> 8) & 0xff)
 #define KS_PTR(p) (u32) & (p) & 0xff, ((u32) & (p) >> 8) & 0xff, ((u32) & (p) >> 16) & 0xff, ((u32) & (p) >> 24) & 0xff
 
-/* The camera paths below are CutsceneSpline objects (CutsceneSpline.h).
- * They are ports of Super Mario 64's cutscene splines and keep their names:
- * index and speed columns are copied, and the points are the N64 ones moved
- * by a fixed offset (castle grounds z+2000, Dire, Dire Docks a constant
- * shift, the intro flyover turned 180 degrees and raised 260). A path's
- * points are its name plus Points. All but two point lists end with
- * index -1; gEndWavingFocus and gEndWavingPos lack it, as on the N64. */
-
-/* The intro's last script, run in the level sCutsceneIntroPeachMarioAppears
- * loads: a scene fade, then player command 2 for the last character. It has
- * no N64 counterpart; the name is coined. */
 u8 sCutsceneIntroEnd[] = {6,    KS_SCENE_FADE, KS_S16(0),  KS_S16(29), 7,
                           0x03, KS_S16(30),    KS_S16(30), 0x02,       0};
-/* The star-dance camera scripts. Each ports a Super Mario 64 dance cutscene
- * and keeps its cutscene_event frame ranges (9999 stands for -1):
- * sCutsceneDanceCloseup, sCutsceneDanceFlyAway and sCutsceneKeyDance.
- * sCutsceneDanceDefault and sCutsceneDanceRotate are the two branches of the
- * N64's cutscene_dance_default_rotate, made separate scripts. */
+
 u8 sCutsceneDanceDefault[] = {
     14,   KS_CAMERA, KS_S16(0), KS_S16(20), 0x12,       0x00,       0x00,      0x64,
     0x00, 0x9c,      0xff,      0x33,       16,         KS_CAMERA,  KS_S16(0), KS_S16(9999),
@@ -520,10 +454,7 @@ u8 sCutsceneKeyDance[] = {
     0xff,       0x87,         0x00,       0x9e,       0x00,      0x5f,       0xfd,       13,
     KS_CAMERA,  KS_S16(30),   KS_S16(30), 0x18,       0x80,      0x01,       0x30,       0x00,
     0x00,       0x80,         0};
-/* The star-dance scripts by camera setting, like the N64's
- * sDanceCutsceneTable. StartDanceCutscene indexes it with the setting, or
- * with the star's own setting when that is negative. Settings 2 and 4 share
- * the default dance. */
+
 u8 *sDanceCutsceneTable[6] = {sCutsceneDanceCloseup, sCutsceneDanceFlyAway, sCutsceneDanceDefault,
                               sCutsceneDanceRotate,  sCutsceneDanceDefault, sCutsceneKeyDance};
 CutsceneSplinePoint sEndingPeachDescentCamPosPoints[] = {
@@ -558,9 +489,7 @@ CutsceneSplinePoint sIntroStartToPipePositionPoints[] = {
     {0, 0, -1776, 396, 6100},   {-1, 0, -1776, 396, 6100},
 };
 CutsceneSpline sIntroStartToPipePosition = {23, sIntroStartToPipePositionPoints};
-/* The intro shot after the pipes: the brothers walk to the door and the
-   camera rises to the roof. It opens on the first points of the N64's
-   sIntroPipeToDialog paths, then leaves them; the name is ours. */
+
 CutsceneSplinePoint sIntroPipeToRoofFocusPoints[] = {
     {0, 20, -1248, 450, 6596}, {1, 60, -1258, 485, 6606}, {2, 60, -1379, 344, 6769},
     {3, 10, -1337, 364, 6814}, {3, 10, -1337, 364, 6814}, {3, 10, -1337, 364, 6814},
@@ -591,9 +520,7 @@ CutsceneSplinePoint sIntroPipeToRoofPositionPoints[] = {
     {0, 0, -846, 3572, -1596}, {-1, 0, -846, 3572, -1596},
 };
 CutsceneSpline sIntroPipeToRoofPosition = {35, sIntroPipeToRoofPositionPoints};
-/* Lakitu's own flight in the intro (daDemo_c). The N64 names are swapped
-   against their use there too: OffsetFromCamera is the point Lakitu faces,
-   and Focus is his offset from the camera. */
+
 CutsceneSplinePoint gIntroLakituStartToPipeOffsetFromCameraPoints[] = {
     {0, 0, -46, 87, -15},  {1, 0, -38, 91, -11},   {2, 0, -31, 93, -13},  {3, 0, -50, 84, -16},
     {4, 0, -52, 83, -17},  {5, 0, -10, 99, 3},     {6, 0, -54, 83, -10},  {7, 0, -31, 85, -40},
@@ -622,10 +549,7 @@ CutsceneSplinePoint gIntroLakituStartToPipeFocusPoints[] = {
     {0, 15, -227, 511, 1550},  {-1, 15, -227, 511, 1550},
 };
 CutsceneSpline gIntroLakituStartToPipeFocus = {35, gIntroLakituStartToPipeFocusPoints};
-/* The N64's cutscene_intro_peach_mario_appears, grown: the three brothers
- * come out of their pipes and walk to the door, and the camera follows
- * sIntroPipeToRoof up to the roof. Then it loads level 1 into
- * sCutsceneIntroEnd. */
+
 u8 sCutsceneIntroPeachMarioAppears[] = {15,
                                         KS_CAMERA,
                                         KS_S16(0),
@@ -1213,9 +1137,7 @@ u8 sCutsceneIntroPeachMarioAppears[] = {15,
                                         0x01,
                                         KS_PTR(sCutsceneIntroEnd),
                                         0};
-/* The N64's cutscene_intro_peach_fly_to_pipe: the Lakitu flying music (0x47)
- * and the flight along sIntroStartToPipe, 820 frames as on the US and Shindou
- * N64. */
+
 u8 sCutsceneIntroPeachFlyToPipe[] = {8,
                                      0x2f,
                                      KS_S16(0),
@@ -1302,9 +1224,7 @@ u8 sCutsceneIntroPeachFlyToPipe[] = {8,
                                      KS_S16(820),
                                      KS_PTR(sCutsceneIntroPeachMarioAppears),
                                      0};
-/* The N64's cutscene_intro_peach_letter; StartIntroCutscene runs it. The
- * letter music (0x46), the cast placed, and the camera set on
- * sIntroStartToPipe at frame 0. symbols/verified.tsv calls it INTRO_CUTSCENE. */
+
 u8 sCutsceneIntroPeachLetter[] = {7,
                                   0x2f,
                                   KS_S16(0),
@@ -1506,9 +1426,7 @@ u8 sCutsceneIntroPeachLetter[] = {7,
                                   KS_S16(400),
                                   KS_PTR(sCutsceneIntroPeachFlyToPipe),
                                   0};
-/* The N64's sCutsceneEndWaving: after the credits the camera follows
- * gEndWavingPos and gEndWavingFocus away from the cast, until a button is
- * pressed. */
+
 u8 sCutsceneEndWaving[] = {8,
                            0x2e,
                            KS_S16(0),
@@ -1685,10 +1603,7 @@ u8 sCutsceneEndWaving[] = {8,
                            KS_S16(600),
                            KS_S16(-1),
                            0};
-/* The credits shots, one per level. sCutsceneCreditsBoB runs first and they
- * go in the order of the N64's sCreditsSequence; each places Mario where that
- * entry does and follows the level's credits splines. The N64 runs them all
- * as one cutscene_credits, so these names are coined from the splines'. */
+
 u8 sCutsceneCreditsCCMOutside[] = {8,
                                    0x2e,
                                    KS_S16(0),
@@ -2354,7 +2269,6 @@ u8 sCutsceneCreditsWF[] = {8,
                            0x02,
                            KS_PTR(sCutsceneCreditsJRB),
                            0};
-/* BOB_CREDITS_CUTSCENE */
 u8 sCutsceneCreditsBoB[] = {8,
                             0x2e,
                             KS_S16(0),
@@ -2390,12 +2304,7 @@ u8 sCutsceneCreditsBoB[] = {8,
                             0x02,
                             KS_PTR(sCutsceneCreditsWF),
                             0};
-/* The N64's cutscene_ending_cake_for_mario: Peach's last lines, and the focus
- * follows sEndingLookAtSkyFocus from frames 0 and 500. The demo actors start
- * at frames 600, 608, 624 and 710, the N64's cutscene_spawn_obj(8, ...)
- * frames. Then it loads level 6 into the credits. */
-/* The bound covers the two bytes of alignment fill after the terminator;
- * see notes/mwccarm-codegen.md section 6dg. */
+
 u8 sCutsceneEndingCakeForMario[0x314] = {9,
                                          KS_CAMERA,
                                          KS_S16(0),
@@ -3031,8 +2940,7 @@ u8 sCutsceneEndingCakeForMario[0x314] = {9,
                                          0x01,
                                          KS_PTR(sCutsceneCreditsBoB),
                                          0};
-/* The N64's cutscene_ending_kiss, 245 frames: the closeup from frame 0, the
- * pull-back from frame 160 (155 on the N64). */
+
 u8 sCutsceneEndingKiss[] = {19,
                             KS_CAMERA,
                             KS_S16(0),
@@ -3198,8 +3106,7 @@ u8 sCutsceneEndingKiss[] = {19,
                             KS_S16(245),
                             KS_PTR(sCutsceneEndingCakeForMario),
                             0};
-/* The N64's cutscene_ending_dialog: a fixed side view while Peach speaks
- * messages 0x0f to 0x11. */
+
 u8 sCutsceneEndingDialog[] = {19,
                               KS_CAMERA,
                               KS_S16(0),
@@ -3295,9 +3202,7 @@ u8 sCutsceneEndingDialog[] = {19,
                               KS_S16(390),
                               KS_PTR(sCutsceneEndingKiss),
                               0};
-/* The N64's cutscene_ending_peach_wakeup: Peach wakes and speaks (messages
- * 0x0d, 0x04, 0x0e), and from frame 542 the focus follows
- * sEndingLookUpAtCastle. */
+
 u8 sCutsceneEndingPeachWakeup[] = {15,
                                    KS_CAMERA,
                                    KS_S16(542),
@@ -3862,8 +3767,7 @@ u8 sCutsceneEndingPeachWakeup[] = {15,
                                    KS_S16(750),
                                    KS_PTR(sCutsceneEndingDialog),
                                    0};
-/* The N64's cutscene_ending_mario_to_peach: the camera follows
- * sEndingMarioToPeach as Mario walks up to Peach. */
+
 u8 sCutsceneEndingMarioToPeach[] = {15,
                                     KS_CAMERA,
                                     KS_S16(0),
@@ -3969,9 +3873,7 @@ u8 sCutsceneEndingMarioToPeach[] = {15,
                                     KS_S16(145),
                                     KS_PTR(sCutsceneEndingPeachWakeup),
                                     0};
-/* The N64's cutscene_ending_peach_appears (frames 0 to 138) and
- * cutscene_ending_peach_descends (from 139) in one script of 729 frames,
- * 139 + 590 as on the US and Shindou N64. */
+
 u8 sCutsceneEndingPeachDescends[] = {8,
                                      0x2e,
                                      KS_S16(68),
@@ -4104,9 +4006,7 @@ u8 sCutsceneEndingPeachDescends[] = {8,
                                      KS_S16(729),
                                      KS_PTR(sCutsceneEndingMarioToPeach),
                                      0};
-/* The N64's cutscene_ending_stars_free_peach: the flight along
- * sEndingFlyToWindow up to the window, and a white flash. 431 frames, the
- * Shindou length. */
+
 u8 sCutsceneEndingStarsFreePeach[] = {8,
                                       0x2e,
                                       KS_S16(244),
@@ -4173,8 +4073,7 @@ u8 sCutsceneEndingStarsFreePeach[] = {8,
                                       KS_S16(431),
                                       KS_PTR(sCutsceneEndingPeachDescends),
                                       0};
-/* No N64 counterpart; the name is coined. It keeps the closeup, shows ending
- * text 0, and starts music 0x48 at frame 50. */
+
 u8 sCutsceneEndingStartMusic[] = {8,
                                   0x2e,
                                   KS_S16(0),
@@ -4195,8 +4094,7 @@ u8 sCutsceneEndingStartMusic[] = {8,
                                   KS_S16(75),
                                   KS_PTR(sCutsceneEndingStarsFreePeach),
                                   0};
-/* The N64's cutscene_ending_mario_land_closeup, framed for the cast: from
- * frame 30, a fixed camera in front of them looking back past them. */
+
 u8 sCutsceneEndingMarioLandCloseup[] = {19,
                                         KS_CAMERA,
                                         KS_S16(30),
@@ -4244,8 +4142,7 @@ u8 sCutsceneEndingMarioLandCloseup[] = {19,
                                         KS_S16(120),
                                         KS_PTR(sCutsceneEndingStartMusic),
                                         0};
-/* No N64 counterpart; the name is coined. It keeps the landing shot for 70
- * more frames while the cast change animation. */
+
 u8 sCutsceneEndingMarioLandHold[] = {8,
                                      0x00,
                                      KS_S16(0),
@@ -4270,9 +4167,7 @@ u8 sCutsceneEndingMarioLandHold[] = {8,
                                      KS_S16(70),
                                      KS_PTR(sCutsceneEndingMarioLandCloseup),
                                      0};
-/* The N64's cutscene_ending_mario_land, 70 frames: the focus 80 above
- * sEndingFlyToWindowFocus's first point, the camera 150 behind
- * sEndingFlyToWindowPos's. */
+
 u8 sCutsceneEndingMarioLand[] = {19,         KS_CAMERA,  KS_S16(0),
                                  KS_S16(-1), 0x02,       0xdf,
                                  0xff,       0xc9,       0x03,
@@ -4291,9 +4186,7 @@ u8 sCutsceneEndingMarioLand[] = {19,         KS_CAMERA,  KS_S16(0),
                                  0x05,       10,         KS_JUMP,
                                  KS_S16(70), KS_S16(70), KS_PTR(sCutsceneEndingMarioLandHold),
                                  0};
-/* The N64's cutscene_ending_mario_fall, 170 frames: the cast drop in front of
- * the castle, Mario from y 8000 as in the N64's credits entry 0.
- * symbols/verified.tsv calls it FALL_IN_FRONT_OF_CASTLE_CUTSCENE. */
+
 u8 sCutsceneEndingMarioFall[] = {
     11,        KS_CAMERA,  KS_S16(0),   KS_S16(30),  0x05,
     0x00,      0x20,       0xff,        0xaf,        8,
@@ -4397,8 +4290,7 @@ u8 sCutsceneEndingMarioFall[] = {
     7,         KS_CAMERA,  KS_S16(0),   KS_S16(-1),  0x08,
     10,        KS_JUMP,    KS_S16(170), KS_S16(170), KS_PTR(sCutsceneEndingMarioLand),
     0};
-/* The N64's cutscene_grand_star_fly, with its event frames (0, 0 to 140,
- * 141 on, 0 on). Then it loads level 1 into sCutsceneEndingMarioFall. */
+
 u8 sCutsceneGrandStarFly[] = {7,
                               KS_CAMERA,
                               KS_S16(0),
@@ -4428,9 +4320,7 @@ u8 sCutsceneGrandStarFly[] = {7,
                               0x00,
                               KS_PTR(sCutsceneEndingMarioFall),
                               0};
-/* the ending flight */
-/* The N64's cutscene_grand_star, with its event frames and its 360 frames;
- * StartEndingCutscene runs it. */
+
 u8 sCutsceneGrandStar[] = {7,
                            0x00,
                            KS_S16(0),
@@ -4488,22 +4378,14 @@ u8 sCutsceneGrandStar[] = {7,
 
 dFdColor_c gKuppaScriptFader;
 
-/* CURRENT_GAMEMODE is 2 while the castle-fall cutscene runs:
- * ContinueIfNecessary stores 2 only when it resumes
- * sCutsceneEndingMarioFall, and End clears it once no
- * script is left to resume. */
 static inline int IsCastleFallCutsceneRunning() {
     return gGameMode == GAME_MODE_CASTLE_FALL;
 }
 
-/* Stylus down this frame with its edge bit set: the touch just began. */
 static inline int IsTouchJustBegun(u32 slot) {
     return gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0;
 }
 
-/* Shaped like RunPlayerCommand, but the demo dispatcher returns nothing, so the
- * success path falls off the end: the ROM loads 0 only on the spawn-failed
- * return, and nothing reads the result. */
 int KuppaScript::RunDemoCommand(u8 *command, int first, int last) {
     dActor_c *demo = FindDemoActor(command[KS_CMD_TYPE]);
     if (demo == 0) {
@@ -4514,9 +4396,6 @@ int KuppaScript::RunDemoCommand(u8 *command, int first, int last) {
     ((daDemo_c *)demo)->RunCommand(command, first, last);
 }
 
-/* Spawns daDemo_c (actor 0x160) into the first free slot of gDemoActorIDs.
- * Spawn takes its position by reference; the ROM passes null for both
- * position and rotation. */
 dActor_c *KuppaScript::SpawnDemoActor(u32 param1) {
     u32 *slot = gDemoActorIDs;
     int i;
@@ -4552,16 +4431,12 @@ int KuppaScript::RunPlayerCommand(u8 *command, int first, int last) {
     return ((daPly_c *)player)->RunCommand(command, first, last);
 }
 
-/* Spawns a player (actor 0xbf) for a character the script needs but the game
- * has not spawned. param1 carries the character twice (bits 0..2 and 3..5),
- * the player number at bit 6, and the spawn flags at bit 8. In the castle-fall
- * scene only unlocked characters are spawned. */
 dActor_c *KuppaScript::SpawnScriptPlayer(u32 character) {
     int flags;
     dActor_c *player;
     if (gKuppaScriptPlayerIDs[character] != 0)
         return 0;
-    flags = 0x11; // the spawn parameter flags (bits 8 and up); 0 during the castle-fall cutscene
+    flags = 0x11;
     if (IsCastleFallCutsceneRunning()) {
         if (SaveData::IsCharacterUnlocked(character) == 0)
             return 0;
@@ -4577,8 +4452,6 @@ dActor_c *KuppaScript::SpawnScriptPlayer(u32 character) {
     return player;
 }
 
-/* The active player if it is that character, else the one the script
- * spawned. */
 dActor_c *KuppaScript::FindScriptPlayer(u32 character) {
     dActor_c *player = gPlayers[gLocalPlayerId];
     if (character == player->param1)
@@ -4586,7 +4459,6 @@ dActor_c *KuppaScript::FindScriptPlayer(u32 character) {
     return dActor_c::FindWithID(gKuppaScriptPlayerIDs[character]);
 }
 
-/* Script arguments are not aligned, so they are read a byte at a time. */
 s32 ReadUnalignedSignedInt(u8 *p) {
     return p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
 }
@@ -4603,10 +4475,6 @@ u16 ReadUnalignedUshort(u8 *p) {
     return (p[0] | (p[1] << 8));
 }
 
-/* Undoes what the script set up: the scene-specific sound state, every
- * player and daDemo_c it spawned, and the actor-update flag Run
- * raised. The castle-fall scene's game mode is cleared unless a script is
- * waiting to resume. */
 void KuppaScript::End() {
     u32 *id;
     int i;
@@ -4683,8 +4551,6 @@ void KuppaScript::Process() {
                 Sound_PlayBank2_2D(ReadUnalignedInt(s + KS_CMD_ARG));
             } else if (command == KS_MESSAGE) {
                 if (first == frame) {
-                    /* Message 0xd has a variant, 0x16, for a save that has
-                       unlocked neither Luigi nor Wario. */
                     first = ReadUnalignedShort(s + KS_CMD_ARG);
                     if (first == KS_MSG_WITH_FRIENDS && SaveData::IsCharacterUnlocked(KS_CHAR_LUIGI) == 0 &&
                         SaveData::IsCharacterUnlocked(KS_CHAR_WARIO) == 0)
@@ -4759,21 +4625,16 @@ void KuppaScript::Process() {
         gKuppaScriptFrame--;
 }
 
-/* daPly_c::St_NoControl_Main stops turning the player to face the camera
- * while the rotate dance runs. */
 int KuppaScript::IsDanceRotateCutsceneRunning() {
     return gRunningKuppaScript == sCutsceneDanceRotate;
 }
 
-/* A negative setting means "the collected star's own": GetStarCameraSetting
- * reads it from the level's per-star nibbles. */
 void KuppaScript::StartDanceCutscene(s32 setting) {
     if (setting < 0)
         setting = GetStarCameraSetting(gLastCollectedStarId);
     KuppaScript::Run(sDanceCutsceneTable[setting]);
 }
 
-/* daPly_c::St_EndingFly_Main starts it once the take-off animation ends. */
 void KuppaScript::StartEndingCutscene() {
     KuppaScript::Run(sCutsceneGrandStar);
 }
@@ -4783,8 +4644,6 @@ void KuppaScript::StartIntroCutscene() {
     KuppaScript::Run(sCutsceneIntroPeachLetter);
 }
 
-/* Starts a script unless one is running. Outside the castle-fall scene the
- * actor-update flag 0x20000000 is raised for its length. */
 int KuppaScript::Run(u8 *script) {
     if (gRunningKuppaScript != 0)
         return 0;
@@ -4797,7 +4656,6 @@ int KuppaScript::Run(u8 *script) {
     return 1;
 }
 
-/* Runs the script a KS_LOAD_LEVEL command saved, once the new level is up. */
 int KuppaScript::ContinueIfNecessary() {
     u8 *saved = gSavedKuppaScript;
     if (saved == 0)

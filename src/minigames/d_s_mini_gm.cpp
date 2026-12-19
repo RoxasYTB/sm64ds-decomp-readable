@@ -1,63 +1,49 @@
-//cpp
-/* *
- * Minigame-select scene.
- *
- * Four character tabs of nine icons on the top screen; the sub screen
- * scrolls by mSubBgScrollX onto the second page. InitResources loads
- * the menu art and seeds unlock state from the minigame table.
- * Behavior runs page and exit timers plus the tap handlers; Render
- * draws tabs, new-game marks, page arrows and scores.
- *
- * dScMiniGm_c_classInit is reconstructed (RTTI dScMiniGm_c, MINIGAME
- * registry). Retail does not store that spelling.
- */
-
 #define MINIGM_SOUND_GROUP      0x27
 #define MINIGM_SOUND_BANK       5
-#define MINIGM_NUM_RECORDS      5 /* records kept per game */
-#define MINIGM_FOG_SHIFT        2      /* fog is off; the shift and offset are the usual defaults */
+#define MINIGM_NUM_RECORDS      5
+#define MINIGM_FOG_SHIFT        2
 #define MINIGM_FOG_OFFSET       0x1000
 #define MINIGM_SUB_BG3_PRIORITY 3
 #define MINIGM_SUB_BG0_PRIORITY 2
-#define MINIGM_BG_SCREEN_OFFSET 4 /* the screen map of group g's background is in sMiniGmBgFiles[base + 4] */
-#define MINIGM_ICON_TILES_W     6 /* an icon is six tiles wide, MINIGM_GAMES_PER_GROUP tall */
-#define MINIGM_ICON_ROW_SKIP    0x1a /* 32 tiles per screen row minus MINIGM_ICON_TILES_W */
-#define MINIGM_ICON_ROW_BYTES   0xc0 /* one icon row's tiles in the char data: six 32-byte tiles */
-#define MINIGM_CHAR_ROW_BYTES   0x400 /* one row of 32 tiles */
-#define MINIGM_ICON_TILES_H     MINIGM_GAMES_PER_GROUP /* an icon is nine tiles tall */
+#define MINIGM_BG_SCREEN_OFFSET 4
+#define MINIGM_ICON_TILES_W     6
+#define MINIGM_ICON_ROW_SKIP    0x1a
+#define MINIGM_ICON_ROW_BYTES   0xc0
+#define MINIGM_CHAR_ROW_BYTES   0x400
+#define MINIGM_ICON_TILES_H     MINIGM_GAMES_PER_GROUP
 #define MINIGM_SCREEN_TILES_W   32
-#define MINIGM_SLOT_ROW_TILES   (MINIGM_ICON_TILES_H * MINIGM_SCREEN_TILES_W) /* tile numbers spanned by one row of icon slots */
-#define MINIGM_CHAR_SLOT_BYTES  (MINIGM_ICON_TILES_H * MINIGM_CHAR_ROW_BYTES) /* the char data of one icon slot */
-#define MINIGM_SLOT_COLUMNS     4 /* icon slots per row of the char data */
+#define MINIGM_SLOT_ROW_TILES   (MINIGM_ICON_TILES_H * MINIGM_SCREEN_TILES_W)
+#define MINIGM_CHAR_SLOT_BYTES  (MINIGM_ICON_TILES_H * MINIGM_CHAR_ROW_BYTES)
+#define MINIGM_SLOT_COLUMNS     4
 #define MINIGM_TILE_BYTES       0x20
-#define MINIGM_ICON_PLTT_BYTES  0x200 /* one icon palette file; its second 16 colours are used */
-#define MINIGM_NUM_GFX_SLOTS    10 /* icon slots in the sub screen */
-#define MINIGM_ICON_STRIDE      4  /* games of one group are 4 apart in the game numbering */
-#define MINIGM_ANY_BUTTON_MASK  0xfff /* A, B, Select, Start, the pad, L, R, X, Y */
+#define MINIGM_ICON_PLTT_BYTES  0x200
+#define MINIGM_NUM_GFX_SLOTS    10
+#define MINIGM_ICON_STRIDE      4
+#define MINIGM_ANY_BUTTON_MASK  0xfff
 #define MINIGM_PAGE1_FIRST_ROW  6
 #define MINIGM_PAGE1_LAST_ROW   8
 #define MINIGM_PAGE0_LAST_ROW   5
-#define MINIGM_RECORD_LABEL_DX  16 /* px left of the record's x for its label */
-#define MINIGM_RECORD_NUMBER_DX 4  /* px left of the record's x for its number */
-#define MINIGM_RECORD_SCORE_DX  0x14 /* the same for the mode that has no label */
-#define MINIGM_TIME_MINUTES_DX  0x10 /* px left of the time's x for its minutes */
-#define MINIGM_TIME_COLON_DY    8    /* px above the row for the colon sprite */
+#define MINIGM_RECORD_LABEL_DX  16
+#define MINIGM_RECORD_NUMBER_DX 4
+#define MINIGM_RECORD_SCORE_DX  0x14
+#define MINIGM_TIME_MINUTES_DX  0x10
+#define MINIGM_TIME_COLON_DY    8
 #define MINIGM_TIME_TENTHS_DX   8
 #define MINIGM_TIME_HUNDREDTHS_DX 0x10
 #define MINIGM_PERCENT          100u
 #define MINIGM_DIGIT_RADIX      10
-#define MINIGM_DIGIT_PITCH      8 /* px between two digits of a record */
+#define MINIGM_DIGIT_PITCH      8
 #define MINIGM_BADGE_DY         0x30
 #define MINIGM_TAB_X            24
-#define MINIGM_TAB_Y0           0x18 /* y of the first group tab, px */
+#define MINIGM_TAB_Y0           0x18
 #define MINIGM_TAB_BADGE_Y0     0x28
 #define MINIGM_TAB_PITCH        0x30
 #define MINIGM_TAB_TOUCH_W      0x30
 #define MINIGM_TAB_TOUCH_TOP    2
 #define MINIGM_TAB_TOUCH_BOTTOM 0x2e
-#define MINIGM_BUMP_START       0xa  /* page arrows swell between these timer values, then settle at the turn length */
+#define MINIGM_BUMP_START       0xa
 #define MINIGM_BUMP_PEAK        0xe
-#define MINIGM_EXIT_BUMP_START  0x14 /* the exit button swells likewise */
+#define MINIGM_EXIT_BUMP_START  0x14
 #define MINIGM_EXIT_BUMP_PEAK   0x18
 #define MINIGM_BUMP_DIV         16
 #define MINIGM_PREV_ARROW_X     80
@@ -65,22 +51,22 @@
 #define MINIGM_ARROW_Y          96
 #define MINIGM_EXIT_X           232
 #define MINIGM_EXIT_Y           160
-#define MINIGM_EXIT_HALF        16 /* the exit button's touch box is this far around its centre */
+#define MINIGM_EXIT_HALF        16
 #define MINIGM_ARROW_TOUCH_Y0   0x40
 #define MINIGM_ARROW_TOUCH_Y1   0x80
 #define MINIGM_PREV_TOUCH_X0    0x38
 #define MINIGM_PREV_TOUCH_X1    0x58
-#define MINIGM_GRID_X           0x40 /* page 0's grid of 3 x 2 game cells, px */
+#define MINIGM_GRID_X           0x40
 #define MINIGM_GRID_Y           0x18
-#define MINIGM_ROW_X            0x60 /* page 1's single row of 3 cells */
+#define MINIGM_ROW_X            0x60
 #define MINIGM_ROW_Y            0x38
 #define MINIGM_CELL_W           0x30
 #define MINIGM_CELL_H           0x48
 #define MINIGM_GRID_ROWS        2
 #define MINIGM_GRID_COLS        3
-#define MINIGM_PAGE1_FIRST_GAME 0x18 /* group-relative game number of page 1's first cell */
+#define MINIGM_PAGE1_FIRST_GAME 0x18
 #define MINIGM_BG_SCROLL_STEP   8
-#define MINIGM_NUM_FREE_GAMES   8 /* the first eight games need no unlocking; their "seen" flags come after the others' */
+#define MINIGM_NUM_FREE_GAMES   8
 #define MINIGM_SCENE_PARAM_MASK 0xff
 
 #include "dScMiniGm_c.h"
@@ -112,11 +98,10 @@
 #include "sound_data.h"
 #include "owner_language_ids.h"
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define MINIGM_NUM_GAMES        36
 #define MINIGM_NUM_GROUPS       4
 #define MINIGM_GAMES_PER_GROUP  9
-#define MINIGM_ALL_UNLOCKED_FLAG 0x80000000 /* gSaveBlock.mg.unlocked: set once every game has been unlocked */
+#define MINIGM_ALL_UNLOCKED_FLAG 0x80000000
 #define MINIGM_BG_PLTT_BYTES    0x200
 #define MINIGM_OBJ_PLTT_BYTES   0x100
 #define MINIGM_BG0_CHAR_BYTES   0x8000
@@ -128,7 +113,7 @@
 #define MINIGM_EXIT_FRAMES      28
 #define MINIGM_BLINK_PERIOD     0x40
 #define MINIGM_BLINK_HALF       0x20
-#define MINIGM_TIME_BASE        60u /* record times split into 60-unit minutes/seconds */
+#define MINIGM_TIME_BASE        60u
 #define MINIGM_CAPTION_X        128
 #define MINIGM_CAPTION_Y        164
 
@@ -144,13 +129,11 @@
 #define ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN   0x00d9
 #define ASSET_D_2D_MG_MENU_TOUCH_S_NCG_BIN 0x00da
 
-
 struct OamAttr;
 
 typedef struct Pair { int x, y; } Pair;
 struct Off9 { int v[9]; };
 
-/* ---- arm9 globals ---- */
 extern u8 gMgSaveDirty;
 extern u8 gMgMenuPage;
 extern MgEntry gMgMenuRow;
@@ -159,12 +142,11 @@ extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
 extern short gSubBg3HOffset;
 extern short gSubBg0HOffset;
-extern dFdBrightness_c *gSceneFader; /* the installed screen fader */
+extern dFdBrightness_c *gSceneFader;
 extern u8 gWipeMainScreenOnly;
 extern int gFrameStep;
 extern unsigned short gPadDataPressed[];
 
-/* ---- ov005 tables ---- */
 extern "C" {
 extern const int sMiniGmGroupBases[] = {3, 0, 1, 2};
 
@@ -189,7 +171,6 @@ extern const int sMiniGmIconChars[] = {414, 470, 464, 460, 458, 462, 482, 480, 4
 struct Off9 sMiniGmIconScreenOffsets = {
     {0x68, 0x6e, 0x74, 0x188, 0x18e, 0x194, 0x4e2, 0x4e8, 0x4ee}};
 
-/* 36 menu rows. sMiniGmSaveTable is row 0's sceneParam, at this symbol + 4. */
 MgEntry sMiniGmRows[] = {{371, 0, 0x0, 1, 9999, 0, {0, 0, 0, 0, 0}, 13, 1, 0},
                          {362, 0, 0x10100, 2, 9999, 1, {12, 0, 0, 0, 0}, 9, 2, 0},
                          {368, 0, 0xa0600, 3, 999999, 0, {0, 0, 0, 0, 0}, 11, 1, 0},
@@ -227,7 +208,6 @@ MgEntry sMiniGmRows[] = {{371, 0, 0x0, 1, 9999, 0, {0, 0, 0, 0, 0}, 13, 1, 0},
                          {377, 0, 0x82201, 5, 0, 0, {2400, 2400, 2400, 2400, 2400}, 12, 1, 0},
                          {380, 0, 0x232301, 1, 9999, 0, {0, 0, 0, 0, 0}, 7, 2, 0}};
 
-/* OAM lists. The entry with attr3 0xffff is the last one drawn. */
 OamAttr sMiniGmGroupTab6[9] = {
     {0x00f1, 0x81f1, 0x200e, 0x0000}, {0x00e8, 0x81e8, 0x401a, 0x0000},
     {0x80e8, 0x8008, 0x401e, 0x0000}, {0x4008, 0x81e8, 0x409a, 0x0000},
@@ -303,7 +283,6 @@ OamAttr sMiniGmSavingCaptionOam[8] = {
     {0x40f8, 0x81c0, 0x4148, 0x0000}, {0x40f8, 0x81e0, 0x414c, 0x0000},
     {0x40f8, 0x8000, 0x4150, 0x0000}, {0x40f8, 0x8020, 0x4154, 0x0000},
     {0x40f8, 0x8040, 0x4158, 0x0000}, {0x40f8, 0x8060, 0x415c, 0xffff}};
-/* attr3 0xffff ends the caption. The two zero sprites are this symbol's tail through the end of .data. */
 OamAttr sMiniGmCaptionOam[10] = {
     {0x40f8, 0x8180, 0x4100, 0x0000}, {0x40f8, 0x81a0, 0x4104, 0x0000},
     {0x40f8, 0x81c0, 0x4108, 0x0000}, {0x40f8, 0x81e0, 0x410c, 0x0000},
@@ -330,7 +309,6 @@ OamAttr *sMiniGmNewBadge[] = {sMiniGmNewBadgeSprite0, sMiniGmNewBadgeSprite1};
 OamAttr *sMiniGmSavingCaption = sMiniGmSavingCaptionOam;
 OamAttr *sMiniGmCaption = sMiniGmCaptionOam;
 }
-/* ---- arm9 / cross-overlay externals ---- */
 void SetMinigameRecord(int a, int b, int v);
 int  GetMinigameRecord(int a, int b);
 void MarkMinigameSeen(int x);
@@ -580,8 +558,8 @@ void dScMiniGm_c::LoadGroupIcons() {
     int pInit;
     int qInit;
     int resetVal;
-    volatile u16 valA; /* pin MIi_CpuClear16 src */
-    volatile u16 valB; /* pin MIi_CpuClear16 src */
+    volatile u16 valA;
+    volatile u16 valB;
     struct Off9 tbl;
     void *f;
     int fill;
@@ -629,7 +607,7 @@ void dScMiniGm_c::LoadGroupIcons() {
                     char *dstp;
                     scr = (char *)G2S_GetBG0ScrPtr();
                     dstp = scr + destOff;
-                    dstp = destOff ? dstp : dstp; /* register-dest pin; arms identical */
+                    dstp = destOff ? dstp : dstp;
                     valA = (u16)fill;
                     MI_CpuFill16(dstp, valA, nbytes);
                     destOff += sizeof(u16);
@@ -682,7 +660,7 @@ void dScMiniGm_c::LoadGroupIcons() {
                     idx = mGfxSlot;
                     scr = (char *)G2S_GetBG0ScrPtr();
                     dstp = scr + destOff;
-                    dstp = idx ? dstp : dstp; /* register-dest pin; arms identical */
+                    dstp = idx ? dstp : dstp;
                     valB = (u16)(q + (p + ((idx % MINIGM_SLOT_COLUMNS) * MINIGM_ICON_TILES_W + ((idx / MINIGM_SLOT_COLUMNS) * MINIGM_SLOT_ROW_TILES + (idx << 12)))));
                     MI_CpuFill16(dstp, valB, nbytes);
                     destOff += sizeof(u16);
@@ -709,7 +687,7 @@ void dScMiniGm_c::LoadIconPalette(int index) {
     void *file = LoadFile(sMiniGmIconPalettes[index]);
     DC_FlushRange(file, MINIGM_ICON_PLTT_BYTES);
     u32 slot = mGfxSlots[index / 4];
-    GXS_LoadBGPltt((u16 *)file + 16, slot << 5, MINIGM_TILE_BYTES); /* 16 colours of 2 bytes, skipping the first palette */
+    GXS_LoadBGPltt((u16 *)file + 16, slot << 5, MINIGM_TILE_BYTES);
     Deallocate(file);
 }
 
@@ -800,31 +778,31 @@ void dScMiniGm_c::DrawRecords() {
                     OAM::RenderSub(sMiniGmRecordLabels[0], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     DrawNumber(x - MINIGM_RECORD_NUMBER_DX, y, val);
-                } else if (type == 2) { // scoring mode 2: second label
+                } else if (type == 2) {
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
                     OAM::RenderSub(sMiniGmRecordLabels[1], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     DrawNumber(x - MINIGM_RECORD_NUMBER_DX, y, val);
-                } else if (type == 4) { // scoring mode 4: third label
+                } else if (type == 4) {
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
                     OAM::RenderSub(sMiniGmRecordLabels[2], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     DrawNumber(x - MINIGM_RECORD_NUMBER_DX, y, val);
-                } else if (type == 3) { // scoring mode 3: a bare number
+                } else if (type == 3) {
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     x = sMiniGmRecordPos[i].x;
                     y = sMiniGmRecordPos[i].y;
                     DrawNumber(x - MINIGM_RECORD_SCORE_DX, y, val);
-                } else if (type == 5) { // scoring mode 5: a time
+                } else if (type == 5) {
                     y = sMiniGmRecordPos[i].y;
                     x = sMiniGmRecordPos[i].x;
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
                     major = u / MINIGM_TIME_BASE;
                     DrawNumber(x - MINIGM_TIME_MINUTES_DX, y, major);
-                    OAM::RenderSub(sMiniGmRecordLabels[4], x, y - MINIGM_TIME_COLON_DY, -1, 0); // label 4: the colon between minutes and seconds
+                    OAM::RenderSub(sMiniGmRecordLabels[4], x, y - MINIGM_TIME_COLON_DY, -1, 0);
 
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;

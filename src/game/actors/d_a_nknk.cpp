@@ -1,15 +1,3 @@
-//cpp
-/* Koopa Troopa, separable from its shell (ov062/daNknk_c). Both the
- * normal and the small registry profiles construct this same class.
- * Reactions pick a state into mDeathState; the state machine does the rest.
- *
- * Source runs in reverse ROM order (highest address first). Do not reorder.
- */
-
-// leftovers:
-// - PlayBank3SoundAt is the bank-3 Sound::Play wrapper.
-// Inline definitions in Koopa.h, emitted here by the two factories.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_nknk_AssetId {
     ASSET_NOKONOKO_BMD = 0x03ba,
     ASSET_NOKONOKO_DIVE_BCA = 0x03bb,
@@ -52,45 +40,43 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
-#define NKNK_SMALL_SCALE 0x599        /* scale (fx32, about 0.35) of the small NOKONOKO_S */
-#define NKNK_TURN_RANDOM_MASK 0x1fff  /* random part of a turn, under 45 degrees (16-bit angle) */
-#define NKNK_FAR_DIST 0x7FFFFFFF      /* starting bestDist of a nearest-target search */
+#define NKNK_SMALL_SCALE 0x599
+#define NKNK_TURN_RANDOM_MASK 0x1fff
+#define NKNK_FAR_DIST 0x7FFFFFFF
 
-#define NKNK_SLIDE_DECEL 0x4cc       /* SlideToStop's argument while the shell slides */
-#define NKNK_DIVE_SLIDE_DECEL 0x800  /* SlideToStop's argument in UpdateDive */
-#define NKNK_WALK_ACCEL 0x4cc        /* ApproachLinear step of mHorzSpeed while it walks */
-#define NKNK_VERT_SPEED_DIVISOR 30          /* mSpeed.y = distance / this: the vertical speed to cover it */
-#define NKNK_RANDOM_BIT15 0x8000     /* top bit of the 16-bit random value: a coin flip */
-#define NKNK_COIN_KIND 2 /* GivePlayerCoins' last argument for the coin it pays */
-#define NKNK_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
-#define NKNK_CLIFF_ANGLE_LIMIT 0x3800 /* IsGoingOffCliff angle limit, about 79 degrees */
-#define NKNK_MATERIAL_NO_SHELL 1 /* material list index shown for the shell-less variant and hidden otherwise */
-#define NKNK_MATERIAL_SHELL 2 /* material list index shown while the shell is on */
-#define NKNK_WALK_STEP_1_FIRST 2 /* walk animation frames in which a foot lands and kicks up dust: two windows */
+#define NKNK_SLIDE_DECEL 0x4cc
+#define NKNK_DIVE_SLIDE_DECEL 0x800
+#define NKNK_WALK_ACCEL 0x4cc
+#define NKNK_VERT_SPEED_DIVISOR 30
+#define NKNK_RANDOM_BIT15 0x8000
+#define NKNK_COIN_KIND 2
+#define NKNK_KILL_MODE 3
+#define NKNK_CLIFF_ANGLE_LIMIT 0x3800
+#define NKNK_MATERIAL_NO_SHELL 1
+#define NKNK_MATERIAL_SHELL 2
+#define NKNK_WALK_STEP_1_FIRST 2
 #define NKNK_WALK_STEP_1_LAST 8
 #define NKNK_WALK_STEP_2_FIRST 0x13
 #define NKNK_WALK_STEP_2_LAST 0x19
-#define NKNK_RUN_STEP_1_FIRST 2 /* the same for the run animation */
+#define NKNK_RUN_STEP_1_FIRST 2
 #define NKNK_RUN_STEP_1_LAST 5
 #define NKNK_RUN_STEP_2_FIRST 8
 #define NKNK_RUN_STEP_2_LAST 0xb
-#define NKNK_LANDING_DUST_FRAME 0x1e /* animation frame on which the landing dust is spawned */
-#define NKNK_DIVE_BOOST_DIV 5 /* the dive speed is mHorzSpeed plus a fifth of it */
-#define NKNK_WAIT_RAND_RANGE 70 /* the timer is a random 0..69 frames */
-#define NKNK_WAIT_MIN_FRAMES 30 /* plus this */
-#define NKNK_BLUE_COIN_PARAM 2 /* spawnParam of the blue coin it drops */
-#define NKNK_DUST_OFFSET_NOKONOKO 0xf /* units the footstep dust is raised and pushed out for the big NOKONOKO */
-#define NKNK_DUST_OFFSET_SMALL 0xa /* the same for the small one */
-#define NKNK_DUST_SELF_DESTRUCT_FLAG 0xf9 /* argument of Particle::SetSelfDestructFlag for the footstep dust */
+#define NKNK_LANDING_DUST_FRAME 0x1e
+#define NKNK_DIVE_BOOST_DIV 5
+#define NKNK_WAIT_RAND_RANGE 70
+#define NKNK_WAIT_MIN_FRAMES 30
+#define NKNK_BLUE_COIN_PARAM 2
+#define NKNK_DUST_OFFSET_NOKONOKO 0xf
+#define NKNK_DUST_OFFSET_SMALL 0xa
+#define NKNK_DUST_SELF_DESTRUCT_FLAG 0xf9
 
-#define NKNK_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+#define NKNK_DIST_NONE 0x7fffffff
 
-#define NKNK_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+#define NKNK_FLAGS_BASE 0x10000000
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define NKNK_NUM_ANIM_FILES 9
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT 30
 #define NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES 20
 #define NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES 20
@@ -98,19 +84,15 @@ enum d_a_nknk_AssetId {
 #define NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES 10
 #define NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES 10
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define NKNK_POS_SHIFT 3
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define NKNK_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
 #define NKNK_HIT_MASK (DCC_DIVE | DCC_EGG | 0x20000)
 #define NKNK_HIT_MASK_2 (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EXPLOSION | DCC_FIRE)
 #define NKNK_HIT_MASK_3 (DCC_DIVE | 0x20000)
 
-/* Opacity (0..31) of the drop shadow. */
 #define NKNK_SHADOW_ALPHA 15
 
-/* Indices into sNknkAnimFiles, named after their files. */
 #define ANIM_WALK_ST 0
 #define ANIM_WALK 1
 #define ANIM_WALK_ED 2
@@ -120,20 +102,16 @@ enum d_a_nknk_AssetId {
 #define ANIM_DIVE 7
 #define ANIM_DIVE_ED 8
 
-/* daNknk_c::mKoopaVariant. NOKONOKO_S starts SMALL; DropShell turns a SHELL
- * Koopa into NO_SHELL. */
 #define KOOPA_VARIANT_SHELL 0
 #define KOOPA_VARIANT_NO_SHELL 1
 #define KOOPA_VARIANT_SMALL 2
 
-/* daNknk_c::mState for a Koopa with its shell (UpdateStateWithShell). */
 #define SHELL_STATE_WAIT_UNTIL_GROUNDED 0
 #define SHELL_STATE_WAIT 1
 #define SHELL_STATE_WALK 2
 #define SHELL_STATE_RUN 3
 #define SHELL_STATE_SHELL_SLIDE 4
 
-/* daNknk_c::mState for a shell-less Koopa (UpdateStateNoShell, mKoopaVariant 1). 2 and 3 both run UpdateDive. */
 #define NOSHELL_STATE_WAIT_UNTIL_GROUNDED 0
 #define NOSHELL_STATE_CHASE_SHELL 1
 #define NOSHELL_STATE_DIVE 2
@@ -141,30 +119,19 @@ enum d_a_nknk_AssetId {
 #define NOSHELL_STATE_WAIT 4
 #define NOSHELL_STATE_WALK 5
 
-/* daNknk_c::mWalkState: UpdateWalkStart, UpdateWalk, UpdateWalkEnd. */
 #define WALK_STATE_START 0
 #define WALK_STATE_WALK 1
 #define WALK_STATE_END 2
 
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_NOKONOKO 203
 #define ACTOR_NOKONOKO_S 204
 #define ACTOR_SHELL 285
 #define ACTOR_BLUE_COIN 290
 
-/* 25000.0: the distance kept while there is nothing to chase. */
 #define NKNK_NO_TARGET_DIST 0x61a8000
-
-/* File-scope resource handles: the two models and the nine animation
- * handles. The code reaches them through the sNknkModelFiles,
- * sNknkShellModelFiles and sNknkAnimFiles pointer tables. The model and animation initialization paths both store
- * a u16 file ID at +0, a byte reference count at +2, and a loaded-file
- * pointer at +4. */
 
 extern AnimFile *const sNknkAnimFiles[9];
 extern const int sNknkAnimFlags[9];
@@ -174,7 +141,7 @@ extern SharedFilePtr *const sNknkShellModelFiles[2];
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gShellRedModelFile;
 
-int SurfaceInfo_TestFlag0x20(int *p); /* CLPS bit 0x20: water */
+int SurfaceInfo_TestFlag0x20(int *p);
 
 daNknk_c *daNknk_c_classInit_NOKONOKO()
 {
@@ -202,7 +169,6 @@ void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
     KillAndTrackInDeathTable();
 }
 
-/* daNknk_c::OnAimedAtWithEgg - named from vtable slot identity */
 s32 daNknk_c::OnAimedAtWithEgg() {
     unsigned short v = actorID;
     int r;
@@ -232,7 +198,7 @@ int daNknk_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    isSpecial = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S */
+    isSpecial = actorID == ACTOR_NOKONOKO_S;
     if (isSpecial)
     {
         mKoopaVariant = KOOPA_VARIANT_SMALL;
@@ -405,15 +371,13 @@ int daNknk_c::Render()
     return 1;
 }
 
-/* fBase_c slot 12. Empty in the ROM: four bytes, `bx lr`.
- */
 void daNknk_c::OnPendingDestroy()
 {
 }
 
 int daNknk_c::CleanupResources()
 {
-  int b = actorID == ACTOR_NOKONOKO_S; /* NOKONOKO_S has no second model */
+  int b = actorID == ACTOR_NOKONOKO_S;
   if (b == 0)
   {
     sNknkShellModelFiles[mModelIndex]->Release();
@@ -626,7 +590,7 @@ void daNknk_c::UpdateDive() {
             found = dActor_c::FindWithID(mdCc_c.otherOwner);
             if (found != 0) {
                 int t = found->actorID;
-                t = (t == 0x11d); /* SHELL */
+                t = (t == 0x11d);
                 if (t != 0)
                     match = 1;
             }
@@ -713,7 +677,6 @@ void daNknk_c::UpdateModelMatrixAndShadow() {
     MtxStack::transS(v.x, v.y, v.z);
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;
-    /* No drop shadow while in Yoshi's mouth. */
     int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inMouth != 0)
         return;
@@ -862,10 +825,10 @@ void daNknk_c::HandleCollision() {
         }
     } else {
         daPly_c *player = (daPly_c *)found;
-        Vector3 plPos; /* copied below and never read; the copy is in the ROM */
+        Vector3 plPos;
         Vector3 hurtFrom;
         int isPlayer;
-        isPlayer = (player->actorID == ACTOR_PLAYER /* PLAYER */) ? 1 : turnAround;
+        isPlayer = (player->actorID == ACTOR_PLAYER ) ? 1 : turnAround;
         if (isPlayer != 0) {
             if (player->mIsMetal != 0) {
                 if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
@@ -933,7 +896,7 @@ void daNknk_c::DropShell() {
         v.x = mPos.x;
         v.y = y;
         v.z = z;
-        dActor_c::Spawn(ACTOR_SHELL /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
+        dActor_c::Spawn(ACTOR_SHELL , mModelIndex, v, 0, mAreaId, -1);
     }
     mInvincibleTimer = NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES;
     PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
@@ -944,7 +907,7 @@ dActor_c *daNknk_c::FindNearestShell() {
     dActor_c *best = 0;
     fx32 bestDist = NKNK_FAR_DIST;
     while (1) {
-        found = dActor_c::FindWithActorID(ACTOR_SHELL /* SHELL */, found);
+        found = dActor_c::FindWithActorID(ACTOR_SHELL , found);
         if (!found) break;
         fx32 d = Vec3_Dist(&mPos, &found->mPos);
         if (d < bestDist) {
@@ -1021,20 +984,15 @@ void daNknk_c::SpawnBlueCoin() {
     dActor_c::Spawn(ACTOR_BLUE_COIN, NKNK_BLUE_COIN_PARAM, pos, 0, mAreaId, -1);
 }
 
-/* idx indexes sNknkAnimFiles, whose nine handles are, in order:
- * 0 WALK_ST, 1 WALK, 2 WALK_ED, 3 RUN, 4 WAIT1, 5 WAIT2, 6 DIVE_ST,
- * 7 DIVE, 8 DIVE_ED. The state handlers above are named after the clip
- * each one plays. */
 void daNknk_c::SetAnimByIndex(int idx) {
     mAnmModel.SetAnim((BCA_File *)sNknkAnimFiles[idx]->filePtr, sNknkAnimFlags[idx],
                       mAnimSpeed, 0);
     mAnimIndex = (u8)idx;
 }
 
-// 6f: keep constant live / flip coloring
 void daNknk_c::SpawnFootstepDust(
     unsigned int a1, unsigned int a2, unsigned int a3,
-    unsigned short a4) /* uxth vs a1-a3: ROM compares h<=a4 after a halfword arg */
+    unsigned short a4)
 {
     unsigned int h = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
     if ((h >= a1 && h <= a2) || (h >= a3 && h <= a4)) {
@@ -1127,7 +1085,6 @@ void daNknk_c::SpawnLandingDust() {
     }
 }
 
-/* Standing on a water floor: drop a coin and die. */
 void daNknk_c::KillOnWaterFloor() {
     if (!mWithMeshClsn.IsOnGround()) return;
     dBgPi *floor = mWithMeshClsn.GetFloorResult();
@@ -1136,9 +1093,6 @@ void daNknk_c::KillOnWaterFloor() {
     KillAndTrackInDeathTable();
 }
 
-/* Two model handles (param1 & 1 selects the variant through
- * sNknkModelFiles) and nine animation handles (the shared noko-noko
- * clip set indexed by sNknkAnimFiles). */
 ModelFile gNokonokoModelFile(ASSET_NOKONOKO_BMD);
 ModelFile gNokonokoRedModelFile(ASSET_NOKONOKO_RED_BMD);
 AnimFile gNokonokoWalkStAnimationFile(ASSET_NOKONOKO_WALK_ST_BCA);

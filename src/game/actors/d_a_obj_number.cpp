@@ -1,34 +1,3 @@
-//cpp
-/* d_a_obj_number.cpp
- * Object - floating score popup (NUMBER / 330)
- *
- * ov002/daObjNumber_c, one genuine translation unit, 8 functions,
- * The class name is the cartridge's own
- * (_ZTS13daObjNumber_c). Direct base dActor_c.
- *
- * mwccarm emits ordinary text in reverse source order, so the ROM-high
- * factory is defined first. The destructor is inline in the header;
- * InitResources is the key function and this TU owns the RTTI/vtable.
- *
- * What stays:
- * - gSilverNumberModelFile with gSNumberTextureSequenceFile (param1 bit
- *   4, the silver numbers), gNumberModelFile with
- *   gNumberTextureSequenceFile (the red ones): this TU consumes the four
- *   handles; ov002_handles.cpp owns them. gNumberModelFile is named
- *   together with the player's handles, which share it.
- * - Particle::System::NewSimple(u32, const Vector3 &) is defined in this
- *   file, not in its header: Behavior's landing puff is its only user,
- *   and a body in Particle__System.h renumbers every includer's @NNN.
- *   The puff reads mPos through that reference, so it reloads mPos.y
- *   after the landing test; three scalar arguments (mPos.x, mPos.y, mPos.z)
- *   reuse the test's load and come out 4 bytes short.
- * - Render's star walk keeps the `for (;;)` with a break: a `while`
- *   on the FindWithActorID result DIFFs.
- * - SetOwner is a non-virtual member returning this: the only caller,
- *   arm9 dActor_c::SpawnNumber, tail-calls it and returns the result.
- * - g_profile_OBJ_NUMBER is the 0x1c actor descriptor for this class.
- */
-
 #include "daObjNumber_c.h"
 #include "SpawnInfo.h"
 #include "daStar_c.h"
@@ -38,11 +7,10 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
-#define OBJ_NUMBER_SILVER_PARAM 0x10 /* param1 bit: the silver number (set) or the plain one */
-#define OBJ_NUMBER_DIGIT_PARAM_MASK 15 /* param1's low nibble: the digit shown (modulo 10) */
-#define OBJ_NUMBER_DIGIT_COUNT 10 /* digits the texture sequence has */
-#define OBJ_NUMBER_STAR_CAM_SEQ_DONE 0x64 /* mCamSeq of the power star at which the popup is removed */
-/* Actor IDs, named after the ROM debug name of their profile. */
+#define OBJ_NUMBER_SILVER_PARAM 0x10
+#define OBJ_NUMBER_DIGIT_PARAM_MASK 15
+#define OBJ_NUMBER_DIGIT_COUNT 10
+#define OBJ_NUMBER_STAR_CAM_SEQ_DONE 0x64
 enum daObjNumber_c_ActorId {
     ACTOR_STAR = 178,
 };
@@ -58,32 +26,21 @@ extern ModelFile gNumberModelFile;
 
 extern u32 gNextActorUpdateMask;
 
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daObjNumber_c through RTTI,
- * allocation size, vtable identity, and the OBJ_NUMBER registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Number_Spawn / daObjNumber_c_Spawn.
- *
- * Every instruction the cartridge has here falls out of the one `new`.
- * daObjNumber_c_classInit loads 336 = 0x150 -- the class's own size -- into
- * fBase_c::operator new; dActor_c's C2, this class's vptr, dExtSimpleModel_c C1 at
- * +0xd4 and dExtAnmTexPat_c C1 at +0x124 are the implicit constructor. */
 daObjNumber_c *daObjNumber_c_classInit(void) {
     return new daObjNumber_c();
 }
 
 extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
     daObjNumber_c_classInit,
-    0x014a,     /* behavior priority */
-    0x014c,     /* render priority */
-    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK, /* actorFlags */
+    0x014a,
+    0x014c,
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK,
     0,
     0x0000a000,
     0,
     0,
 };
 
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::InitResources() {
     if (param1 & OBJ_NUMBER_SILVER_PARAM) {
         dExtAnmTexPat_c::LoadFile(gSNumberTextureSequenceFile);
@@ -119,7 +76,6 @@ s32 daObjNumber_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::Behavior() {
     Vector3 pos;
 
@@ -162,10 +118,7 @@ s32 daObjNumber_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::Render() {
-    /* While gNextActorUpdateMask bit 0x4000000 is set, a power star (0xb2) of
-       kind 6 at camera step 0x64 removes the popup. */
     if (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) {
         daStar_c *a = 0;
         for (;;) {
@@ -188,7 +141,6 @@ s32 daObjNumber_c::Render() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::CleanupResources() {
     if (param1 & OBJ_NUMBER_SILVER_PARAM) {
         gSilverNumberModelFile.Release();
@@ -200,9 +152,6 @@ s32 daObjNumber_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* dActor_c::SpawnNumber's attach step (coined name). Follows the owner by uniqueID, at this popup's
- * height above it. Returns this, which SpawnNumber hands back. */
 daObjNumber_c *daObjNumber_c::SetOwner(dActor_c *owner) {
     if (!owner)
         return this;

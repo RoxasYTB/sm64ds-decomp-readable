@@ -1,44 +1,3 @@
-//cpp
-/* Goomboss (KURI_KING). Members are named from their bodies and callers.
- * All but six take the object as arg0 and touch only daKuriKing_c state, so
- * they are declared as ordinary out-of-line members here; member form is
- * byte-identical.
- *
- * State machine (sKuriKingStateTable): ChangeState sets mState and
- * runs the entry's first handler (enter); Behavior runs the second (tick)
- * every frame for the main boss (not param1 0x1111) through
- * UpdateState. The roles below are read off the
- * tick bodies.
- *   0  intro cutscene and first talk           UpdateIntroTalk
- *   1  wait for the talk to close, boss music  UpdateIntroTalkEnd
- *   2  summon a wave of Goombas                Enter/UpdateSummonGoombas
- *   3  walk the arena ring                     Enter/UpdateWalk
- *   4  player close behind: clip 5, then 3/2   UpdatePlayerBehind
- *   5  knocked back by a hit (mSizeIndex--)    Enter/UpdateKnockback
- *   6  shrink one size step                    Enter/UpdateScaleChange
- *   7  defeat: talk, vanish wave and shrink,   Enter/UpdateDefeat
- *      burst, then spawns actor 0x11a (key)
- *   8  hit by a Mega player, slides to a stop  UpdateMegaKnockback
- * States 0, 1 and 4 enter through empty free stubs; state 8's enter is the
- * empty member EnterMegaKnockback.
- *
- * The compiler-numbered statics (the PMF descriptors and the static
- * initializer's registration nodes) are pinned by name in the TU manifest.
- * mwcc's counter for them advances on every named variable and named
- * parameter before them (prototypes included) and on some compiler
- * temporaries, so an edit here must keep that count unchanged or re-pin the
- * manifest's defined_symbol_renames.
- *
- * deslop leftovers:
- * - GoombaSpawnPos and KuriKing_GetBoneWorldPos take the object as arg1 (out
- *   param in arg0), and KuriKing_EnterPlayerBehind/IntroTalkEnd/IntroTalk are (void)
- *   stubs whose data records don't carry `this`. Those five stay free.
- * - State dispatch stays a pointer-to-member on a non-virtual stand-in:
- *   daKuriKing_c has virtuals, so its own member pointers are wider than the
- *   8-byte records the sinit copies in.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daKuriKing_c_AssetId {
     ASSET_KURIKING_ANGER_BCA = 0x038f,
     ASSET_KURIKING_ANGER_BTP = 0x0390,
@@ -80,108 +39,98 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-#define KURI_KING_NO_FLOOR_Y 0x80000000 /* clsnY of a floor probe that found no floor */
+#define KURI_KING_NO_FLOOR_Y 0x80000000
 
-/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define KURI_KING_MSG_UPDATE_DEFEAT_BASE 0xd7
 #define KURI_KING_MSG_UPDATE_INTRO_TALK_BASE 0xd3
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KURI_KING_SPAWN_VANISH_COPY_TIMER_FRAMES 2
 #define KURI_KING_UPDATE_SUMMON_GOOMBAS_TIMER_FRAMES 2
 #define KURI_KING_BEHAVIOR_VANISH_TIMER_FRAMES_LIMIT 96
 
-#define KURI_KING_NUM_MINION_ANIMS 7     /* sKurikingMinionAnimationFiles entries */
-#define KURI_KING_NUM_ANIMS 12           /* sKurikingAnimationFiles entries */
-#define KURI_KING_NUM_FEET 3             /* mShadowModels and mCylClsnPos entries, one per foot */
-#define KURI_KING_NUM_COLLIDERS 4        /* mdCc_cs entries */
-#define KURI_KING_INITIAL_SIZE_INDEX 3   /* mSizeIndex at spawn, the largest size */
-#define KURI_KING_COPY_LIFETIME_FRAMES 48 /* mTimer of a vanish copy launched by LaunchVanishCopies */
-#define KURI_KING_COPY_SPEED_RAND_MASK 0xf /* random 0..15 added to the copy's horizontal speed */
-#define KURI_KING_COPY_LAUNCH_RAND_MASK 0x1f /* random 0..31 added to the copy's upward speed */
-#define KURI_KING_COPY_SPIN_RAND_MASK 0x1000 /* a random half-turn bit added to the copy's yaw */
-#define KURI_KING_TALK_CAMERA_FLAG_3 2 /* ShowMessage's camera argument: the player calls the camera's SetFlag_3 */
-#define KURI_KING_TALK_AFTER_HELD 1 /* ShowMessage's after-talk argument: the player stays held by the actor */
-#define KURI_KING_COPY_POOF_TIMER_FRAMES 2 /* mTimer after a copy has been poofed away */
-#define KURI_KING_DEFEAT_WAIT_FRAMES 15 /* mTimer before the defeat sequence moves on to the key */
-#define KURI_KING_KEY_SPAWN_PARAM 2 /* spawnParam of the ACTOR_OBJ_KEY he drops */
-#define KURI_KING_NUM_SCALE_STEPS 3 /* mScaleSteps: frames over which a size change is blended */
-#define KURI_KING_MAX_SCALE_TEXTURE_FRAME 2 /* largest texture frame of a size change */
-#define KURI_KING_MAX_SIZE_INDEX 5 /* mSizeIndex is clamped to this after a knockback */
-#define KURI_KING_WALK_DIV 0xa /* ApproachAngle divisor for his walk speed */
-#define KURI_KING_WALK_STOP_DIV 0x1e /* ApproachAngle divisor of the walk speed when it slows down at the end of a state */
-#define KURI_KING_WALK_STEP 0x20 /* ApproachAngle maximum step of the walk speed, angle units */
-#define KURI_KING_SCALE_DIV 0x78 /* ApproachAsymptoticMinStep divisor of the size change */
-#define KURI_KING_SCALE_STEP 0x20 /* ApproachAsymptoticMinStep last argument of the size change */
-#define KURI_KING_SLOTS_SMALL 3 /* Goombas per row in the small sizes; also how often the summon animation restarts */
-#define KURI_KING_SLOTS_MEDIUM 5 /* the same at size index 1 */
-#define KURI_KING_MEDIUM_SIZE_INDEX 1 /* the size at which the Goomba ring has 5 slots */
-#define KURI_KING_RING_SLOTS 3 /* Goombas per row; the ring position is n / 3 and n % 3 */
-#define KURI_KING_SIZE_LARGEST 3 /* mSizeIndex with the widest ring (1350 units) */
-#define KURI_KING_SIZE_BIG 2 /* mSizeIndex values from here up use the big-size paths */
-#define KURI_KING_CRUSH_ARG 2 /* argument of CrushFromAbove for his stomp */
-#define KURI_KING_HURT_FRAMES 16 /* mHurtTimer after a body hit */
-#define KURI_KING_WALK_TO_ARC 0x646 /* mWalkSpeed times this / 4096 is the Goombas' arc speed */
-#define KURI_KING_FACE_TURN_DIV 0xa /* ApproachAngle divisor of his facing */
-#define KURI_KING_FACE_TURN_MIN_STEP 0x10 /* minimum step of that turn, angle units */
-#define KURI_KING_SPAWN_SOUND_FRAME 8 /* spawn animation frame that plays the generate sound */
-#define KURI_KING_COPY_DONE_SUBSTATE 3 /* a launched vanish copy is poofed once its mSubState reaches this */
+#define KURI_KING_NUM_MINION_ANIMS 7
+#define KURI_KING_NUM_ANIMS 12
+#define KURI_KING_NUM_FEET 3
+#define KURI_KING_NUM_COLLIDERS 4
+#define KURI_KING_INITIAL_SIZE_INDEX 3
+#define KURI_KING_COPY_LIFETIME_FRAMES 48
+#define KURI_KING_COPY_SPEED_RAND_MASK 0xf
+#define KURI_KING_COPY_LAUNCH_RAND_MASK 0x1f
+#define KURI_KING_COPY_SPIN_RAND_MASK 0x1000
+#define KURI_KING_TALK_CAMERA_FLAG_3 2
+#define KURI_KING_TALK_AFTER_HELD 1
+#define KURI_KING_COPY_POOF_TIMER_FRAMES 2
+#define KURI_KING_DEFEAT_WAIT_FRAMES 15
+#define KURI_KING_KEY_SPAWN_PARAM 2
+#define KURI_KING_NUM_SCALE_STEPS 3
+#define KURI_KING_MAX_SCALE_TEXTURE_FRAME 2
+#define KURI_KING_MAX_SIZE_INDEX 5
+#define KURI_KING_WALK_DIV 0xa
+#define KURI_KING_WALK_STOP_DIV 0x1e
+#define KURI_KING_WALK_STEP 0x20
+#define KURI_KING_SCALE_DIV 0x78
+#define KURI_KING_SCALE_STEP 0x20
+#define KURI_KING_SLOTS_SMALL 3
+#define KURI_KING_SLOTS_MEDIUM 5
+#define KURI_KING_MEDIUM_SIZE_INDEX 1
+#define KURI_KING_RING_SLOTS 3
+#define KURI_KING_SIZE_LARGEST 3
+#define KURI_KING_SIZE_BIG 2
+#define KURI_KING_CRUSH_ARG 2
+#define KURI_KING_HURT_FRAMES 16
+#define KURI_KING_WALK_TO_ARC 0x646
+#define KURI_KING_FACE_TURN_DIV 0xa
+#define KURI_KING_FACE_TURN_MIN_STEP 0x10
+#define KURI_KING_SPAWN_SOUND_FRAME 8
+#define KURI_KING_COPY_DONE_SUBSTATE 3
 
-/* Full music volume (of 127), SOUND_VOLUME_MAX in Sound.h. */
 #define KURI_KING_MUSIC_VOLUME_MAX 0x7f
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define KURI_KING_POS_SHIFT 3
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define KURI_KING_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
 #define KURI_KING_HIT_MASK (DCC_EGG | 0x20000)
 
-/* Opacity (0..31) of the drop shadow. */
 #define KURI_KING_SHADOW_ALPHA 15
 
-#define KURI_KING_COPY_MIN_SPEED FX32_CONST(22)  /* horizontal speed a launched vanish copy gets, plus a random 0 to 15/4096 */
-#define KURI_KING_COPY_MIN_LAUNCH FX32_CONST(96) /* upward speed of a launched vanish copy, plus a random 0 to 31/4096 */
-#define KURI_KING_OUTER_RING_LAST 6    /* mSpawnedCount of the last Goomba of the outer ring of 7 */
+#define KURI_KING_COPY_MIN_SPEED FX32_CONST(22)
+#define KURI_KING_COPY_MIN_LAUNCH FX32_CONST(96)
+#define KURI_KING_OUTER_RING_LAST 6
 #define KURI_KING_MIDDLE_RING_FIRST 7
-#define KURI_KING_MIDDLE_RING_LAST 0xb /* the middle ring holds 5 */
+#define KURI_KING_MIDDLE_RING_LAST 0xb
 #define KURI_KING_INNER_RING_FIRST 0xc
-#define KURI_KING_INNER_RING_LAST 0xe  /* the inner ring holds 3 */
-#define KURI_KING_OUTER_RING_STEP 0x2492  /* angle between Goombas of the outer ring: 1/7 turn */
-#define KURI_KING_MIDDLE_RING_STEP 0x3333 /* 1/5 turn */
-#define KURI_KING_INNER_RING_STEP 0x5555  /* 1/3 turn */
-#define KURI_KING_MUSIC_FADE FX32_CONST(21.4) /* ChangeMusicVolume's fade argument */
-#define KURI_KING_FACE_ANGLE_OFFSET 0x4500 /* mDirection times this, plus mWalkAngle, is the angle he faces */
-#define KURI_KING_SCALE_OVERSHOOT 0x11e    /* extra scale the squash-and-stretch swings over the target */
-#define KURI_KING_SCALE_PHASE_STEP 0x1230  /* angle units per frame of the squash-and-stretch phase */
-#define KURI_KING_GOOMBA_ARC_PER_SCALE 0x350 /* angle offset of the Goomba ring per unit of mScale */
+#define KURI_KING_INNER_RING_LAST 0xe
+#define KURI_KING_OUTER_RING_STEP 0x2492
+#define KURI_KING_MIDDLE_RING_STEP 0x3333
+#define KURI_KING_INNER_RING_STEP 0x5555
+#define KURI_KING_MUSIC_FADE FX32_CONST(21.4)
+#define KURI_KING_FACE_ANGLE_OFFSET 0x4500
+#define KURI_KING_SCALE_OVERSHOOT 0x11e
+#define KURI_KING_SCALE_PHASE_STEP 0x1230
+#define KURI_KING_GOOMBA_ARC_PER_SCALE 0x350
 #define KURI_KING_GOOMBA_ARC_BASE_LARGE 0x500
 #define KURI_KING_GOOMBA_ARC_BASE_SMALL 0x250
 #define KURI_KING_GOOMBA_ARC_STEP 0x600
-#define KURI_KING_ARENA_RADIUS FX32_CONST(1350) /* distance from the arena center at which he walks */
-#define KURI_KING_GOOMBA_RING_SPACING 100       /* units added per Goomba around the ring */
+#define KURI_KING_ARENA_RADIUS FX32_CONST(1350)
+#define KURI_KING_GOOMBA_RING_SPACING 100
 #define KURI_KING_GOOMBA_RING_BASE FX32_CONST(1250)
 #define KURI_KING_MEGA_KNOCKBACK_SPEED 0xc8
 #define KURI_KING_KNOCKBACK_SPEED 0x190
-#define KURI_KING_HURT_COOLDOWN_FRAMES 30 /* mHurtTimer after crushing the player */
-#define KURI_KING_NUM_KEY_MODELS 2        /* LoadKeyModels / UnloadKeyModels count */
-#define KURI_KING_CLSN_UNITS_PER_SCALE 10 /* collider radius and height, units per unit of mScale */
+#define KURI_KING_HURT_COOLDOWN_FRAMES 30
+#define KURI_KING_NUM_KEY_MODELS 2
+#define KURI_KING_CLSN_UNITS_PER_SCALE 10
 
-/* daKuriKing_c::mSubState in the defeat state. */
 #define DEFEAT_STEP_MESSAGE 0
 #define DEFEAT_STEP_CLEAR_GOOMBAS 1
 #define DEFEAT_STEP_SPAWN_COPIES 2
 #define DEFEAT_STEP_WAIT_TALK_END 3
 #define DEFEAT_STEP_SPAWN_KEY 4
 
-/* daKuriKing_c::mSubState in the scale change. */
 #define GROW_STEP_TURN 0
 #define GROW_STEP_GROW 1
 
-/* param1 of the vanishing copies SpawnVanishCopy spawns (BehaviorVanish runs them). */
 #define KURI_KING_VANISH_PARAM 0x1111
 
-/* daKuriKing_c::mState, the index into sKuriKingStateTable that ChangeState takes. */
 #define STATE_INTRO_TALK 0
 #define STATE_INTRO_TALK_END 1
 #define STATE_SUMMON_GOOMBAS 2
@@ -192,7 +141,6 @@ enum daKuriKing_c_AssetId {
 #define STATE_DEFEAT 7
 #define STATE_MEGA_KNOCKBACK 8
 
-/* Indices into sKuriKingAnims, the clips PlayAnim and IsAnimPlaying take. */
 #define ANIM_ANGER 0
 #define ANIM_DAMAGE_B 1
 #define ANIM_DAMAGE_F 2
@@ -207,12 +155,9 @@ enum daKuriKing_c_AssetId {
 #define ANIM_SPAWN 11
 #define ANIM_WAIT_ONCE 12
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_KURIKING_VANISH 199
 #define ACTOR_KURIBO 200
@@ -221,9 +166,6 @@ enum daKuriKing_c_AssetId {
 
 typedef void (daKuriKing_c::*KuriKingStateFn)();
 
-/* Three state slots target free (void) stubs, not members, so those
- * descriptors are function-pointer/PMF pairs. The first word carries the
- * code relocation; the second is zero, like every other descriptor. */
 union KuriKingFreeState {
     void (*fn)();
     KuriKingStateFn pmf;
@@ -232,7 +174,6 @@ union KuriKingFreeState {
 extern dCamera_c *gCamera;
 void PlayBank3SoundAtPosition(u32 a, const Vector3 *b);
 
-/* local extern: include/Sound.h does not declare the layer-3 pair yet. */
 namespace Sound {
 void StopLoadedMusic_Layer3();
 void LoadAndSetMusic_Layer3(unsigned int musicId);
@@ -255,9 +196,7 @@ struct KuriKingBoneIdx {
 };
 KuriKingBoneIdx sCylinderBones = {{1, 8, 10}};
 
-/* Body scales, largest first, in the order the defeat sequence walks them. */
 float sScaleBySize[4] = {12288.0f, 9557.0f, 6826.0f, 4096.0f};
-
 
 static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
@@ -276,8 +215,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 void UnloadKeyModels(int i);
 void LoadKeyModels(int idx);
-/* Goomboss resources held by the level overlay this actor bank loads with
-   (ov053, the Goomboss arena); ov074's image has no copy, so they bind there. */
+
 extern BMA_File gKurikingMaterialAnimationFile;
 extern BTA_File gKurikingWalkTexSrtAnimation;
 extern BTA_File gKurikingAngerTexSrtAnimation;
@@ -286,7 +224,6 @@ extern BTA_File gKurikingUnplayedTexSrtAnimation;
 extern BTA_File gKurikingDownTexSrtAnimation;
 extern BTA_File gKurikingDownStartTexSrtAnimation;
 extern BTA_File gKurikingSerchWaitTexSrtAnimation;
-/* The seven texture-SRT animations InitResources prepares on the king's model. */
 BTA_File *sKurikingTexSrtAnimations[7] = {
     &gKurikingAngerTexSrtAnimation, &gKurikingDamageTexSrtAnimation, &gKurikingUnplayedTexSrtAnimation, &gKurikingDownTexSrtAnimation,
     &gKurikingDownStartTexSrtAnimation, &gKurikingSerchWaitTexSrtAnimation, &gKurikingWalkTexSrtAnimation,
@@ -315,15 +252,11 @@ extern AnimFile gKurikingSpawnAnimationFile;
 extern SharedFilePtr *const sKurikingMinionAnimationFiles[7];
 extern SharedFilePtr *const sKurikingAnimationFiles[12];
 
-/* Intra-TU forward decls: calls run both ways across the file. */
 void KuriKing_GetBoneWorldPos(Vector3 *, daKuriKing_c *, int);
 void KuriKing_EnterIntroTalk(void);
 void KuriKing_EnterIntroTalkEnd(void);
 void KuriKing_EnterPlayerBehind(void);
 
-/* sKuriKingStateTable is copied as 8-byte records (__sinit_ov074). daKuriKing_c
- * has virtuals, so a daKuriKing_c::* is wider than that; the call stays on this
- * stand-in. The word it reads is mState. */
 struct KuriKingPmf;
 typedef void (KuriKingPmf::*KuriKingPMF)();
 struct KuriKingPmfEntry { KuriKingPMF pmf[2]; };
@@ -332,13 +265,6 @@ extern KuriKingFreeState sPlayerBehindEnter;
 extern KuriKingFreeState sIntroTalkEnter;
 extern KuriKingFreeState sIntroTalkEndEnter;
 
-/* The state table this TU's static initializer fills. Nine entries of two
- * PMFs, copied in slot order. The constructor is defined inline so it
- * expands directly into the initializer, like the descriptors it
- * materializes; an out-of-line copy leaves a call the ROM does not have.
- * Fifteen slots target daKuriKing_c members (named inline, the compiler
- * materializes those as temporaries); three target free stubs and stay
- * named below. */
 struct KuriKingStateTable {
     KuriKingPmfEntry entries[9];
     u8 tailFill[0x18];
@@ -437,14 +363,6 @@ void daKuriKing_c::SetOtherCopiesShouldRender(u8 value) {
     }
 }
 
-/* Release one KURIKING_VANISH copy (actor 0xc7, param 0x1111, drawn with the
-   ov084 Goomba model) on a timer during the defeat (state 7, substate 2 of
-   daKuriKing_c::UpdateDefeat), and report whether the whole wave has been released.  This is
-   not state 2's Goomba wave (daKuriKing_c::UpdateSummonGoombas, actor 0xc8).  The wave is built in
-   three tiers: the first seven copies ring the base, the next five sit higher
-   on a narrower ring, the next three higher and narrower still, and the
-   sixteenth onward spawns dead centre, highest of all.  The spawn count needed is a table lookup on mSizeIndex, with one
-   extra on size 1 unless the closest player's param1 reads 3. */
 int daKuriKing_c::SpawnVanishCopy() {
     struct Vector3 spawnPos, basePos;
     struct Vector3_16 spawnAngle;
@@ -636,9 +554,6 @@ void daKuriKing_c::EnterDefeat() {
 }
 
 void daKuriKing_c::UpdateScaleChange() {
-    /* 0x603 does not fit an ARM immediate, so the increment is an address
-     * materialized from the pool. A plain mSubState++ drops that and comes
-     * out 0x14 short. */
     int b;
     switch (this->mSubState) {
     case GROW_STEP_TURN:
@@ -771,7 +686,6 @@ void daKuriKing_c::UpdateSummonGoombas() {
     minion->SetHomePos(&v2);
 
     minion->mMinionIndex = this->mSpawnedCount;
-    /* Same pool-address increment as mSubState: 0x602 is not an ARM immediate. */
     u8* spawnedCount = (u8*)(((int)&this->mSpawnedCount));
     *spawnedCount = (u8)(*spawnedCount + 1);
     this->mTimer = KURI_KING_UPDATE_SUMMON_GOOMBAS_TIMER_FRAMES;
@@ -852,16 +766,6 @@ void daKuriKing_c::UpdateIntroTalkEnd() {
 
 void KuriKing_EnterIntroTalkEnd(void) {}
 
-/* daKuriKing_c state-0 tick -- the intro cutscene.
- *
- * Frames the boss for the opening conversation: pins the camera to a fixed
- * look-at/eye pair derived from the boss position, turns the closest player
- * around to face him (angle + 0x7fff), snaps the boss's own facing to
- * mDirection * 0x4500 + mWalkAngle, then runs the talk handshake. daPly_c::StartTalk
- * and daPly_c::ShowMessage each gate the rest of the tick, so a refused talk
- * simply retries next frame; on success the music layer flips once (guarded
- * by mMusicStarted) and the state advances to 1.
- */
 void daKuriKing_c::UpdateIntroTalk() {
     struct Vector3 look, pos;
     struct Vector3 msgpos[2];
@@ -945,18 +849,6 @@ int daKuriKing_c::AdvanceMaterialChanger() {
     return 0;
 }
 
-/* daKuriKing_c shrink/grow interpolation tick.
- *
- * Called from UpdateDefeat and UpdateScaleChange. sScaleBySize holds
- * the boss's four sizes as floats (3.0, 2.333, 1.666 and 1.0 in fx32 units);
- * mTargetScale is the next size plus the gap back to the current one,
- * divided by the steps left in mScaleSteps. ApproachAsymptoticMinStep eases
- * mCurrentScale toward that target; unless the last step has just finished,
- * the scale triple then gets a wobble from the sine and cosine of
- * mScalePhase, which advances 0x1230 per frame. In state 6, each finished
- * step except the last also spits particle 0xb1 at 400.0 * mCurrentScale
- * above the boss.
- */
 int daKuriKing_c::StepScaleTransition() {
     struct Vector3 v;
     int d, k;
@@ -1011,9 +903,6 @@ int daKuriKing_c::StopWalking() {
     return 0;
 }
 
-/* If anim 6 is current and mAnmModel has finished, flip mAngle.y by half
- * a turn and return 1. Otherwise return 0.
- */
 int daKuriKing_c::FinishTurnAround() {
     if (IsAnimPlaying(ANIM_TURN)) {
         if (this->mAnmModel.Finished()) {
@@ -1284,7 +1173,7 @@ void daKuriKing_c::HandleCylinderHits() {
                                                                KURI_KING_GOOMBA_ARC_BASE_LARGE) +
                                                          KURI_KING_GOOMBA_ARC_STEP) +
                                                     (this->mWalkAngle + this->mMaxWalkSpeed))) >>
-                                        4; /* angle to FX_SinIdx's 12-bit index */
+                                        4;
                                     v0.x = FX_MUL(FX_SinIdx(k), FX32_CONST(1350));
                                     v0.y += FX32_CONST(50);
                                     v0.z = FX_MUL(FX_CosIdx(k), FX32_CONST(1350));
@@ -1322,9 +1211,6 @@ void daKuriKing_c::HandleCylinderHits() {
     SpawnHitParticles(player, cur, 1);
 }
 
-/* World position of model bone `bone`: that bone's transform composed with
- * mBodyMatrix, translation row out, shifted back up from model
- * space (<< 3). */
 void KuriKing_GetBoneWorldPos(Vector3 *out, daKuriKing_c *self, int bone) {
     Vector3 *v = out;
     Matrix4x3 *boneMat;
@@ -1350,10 +1236,6 @@ void daKuriKing_c::UpdateBodyMatrix() {
     this->mBodyMatrix = gScratchMtx;
 }
 
-/* Sizes the four collision cylinders from the current scale and places the
- * three foot cylinders under the model's bone positions, then works out which
- * feet are touching the ground this frame: a foot counts as stepped-on only
- * on the frame its ground test first reads below the body. */
 void daKuriKing_c::UpdateCylindersAndFootsteps() {
     KuriKingBoneIdx bone = sCylinderBones;
     int yoff[3], rad[3], hgt[3];
@@ -1437,9 +1319,6 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     }
 }
 
-/* Advances mWalkAngle by mWalkSpeed while on the ground and re-derives the
- * walk velocity from the sine table, then eases mAngle.y toward the
- * direction-scaled heading. */
 void daKuriKing_c::WalkAlongRing() {
     if (this->mWithMeshClsn.IsOnGround()) {
         this->mWalkAngle += this->mWalkSpeed;
@@ -1474,8 +1353,6 @@ void daKuriKing_c::UpdateShadows() {
     }
 }
 
-/* Fills the model matrix from mAngle.y and the position (model space is
- * world >> 3). */
 void daKuriKing_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
@@ -1497,16 +1374,12 @@ void daKuriKing_c::UpdateAnimation() {
     mTextureTransformer.Advance();
 }
 
-/* The animation table behind sKuriKingAnims: one record per clip --
- * the SharedFilePtr that holds the BCA_File, the matching BTA_File for the
- * texture transformer, and SetAnim's animation index. */
 struct KuriKingAnimEntry {
     SharedFilePtr *anim;
     BTA_File *btaFile;
     int animArg;
 };
-/* One record per clip, in the order PlayAnim indexes them. The last record is
-   the null terminator. */
+
 KuriKingAnimEntry sKuriKingAnims[14] = {
     {&gKurikingAngerAnimationFile, &gKurikingAngerTexSrtAnimation, 0x40000000},
     {&gKurikingDamageBAnimationFile, &gKurikingDamageTexSrtAnimation, 0x40000000},
@@ -1524,15 +1397,11 @@ KuriKingAnimEntry sKuriKingAnims[14] = {
     {0, 0, 0},
 };
 
-/* Is clip `idx` the one currently playing: compare its file pointer with the
- * dExtAnmModel_c's. */
 int daKuriKing_c::IsAnimPlaying(int idx) {
     SharedFilePtr *anim = sKuriKingAnims[idx].anim;
     return this->mAnmModel.file == anim->filePtr;
 }
 
-/* Start clip `idx`: its BCA on the dExtAnmModel_c and its BTA on the texture
- * transformer. */
 void daKuriKing_c::PlayAnim(int idx) {
     void *file1 = sKuriKingAnims[idx].anim->filePtr;
     int flags = sKuriKingAnims[idx].animArg;
@@ -1585,8 +1454,6 @@ int daKuriKing_c::Behavior()
     u = FX_MUL(t, FX32_CONST(1350));
     mGoombaTargetSpeed = u < 0 ? -u : u;
 
-    /* The camera frames the main boss (not param1 0x1111) every frame
-       except in state 7 (defeat). */
     if (mState != STATE_DEFEAT) {
         gCamera->mFramedActor = this;
     }
@@ -1782,7 +1649,6 @@ int daKuriKing_c::InitResources()
     return 1;
 }
 
-/* The vanish variant's file teardown, from CleanupResources. */
 int daKuriKing_c::CleanupVanishResources() {
     gKuriboModelModelFile.Release();
     int i = 0;
@@ -1793,9 +1659,6 @@ int daKuriKing_c::CleanupVanishResources() {
     return 1;
 }
 
-/* The vanish variant's render: build the model matrix out of the shared
- * scratch matrix -- position, then +0x6400 up, rotate by the Euler angles,
- * then back down -- and draw the model if visible. */
 int daKuriKing_c::RenderVanish() {
     Vector3 v;
     Vec3_Asr(&v, &this->mPos, KURI_KING_POS_SHIFT);
@@ -1813,9 +1676,6 @@ int daKuriKing_c::RenderVanish() {
     return 1;
 }
 
-/* The vanish variant's tick: once mLaunched the clone is a thrown projectile --
- * it bounces on the ground (0x13a/0x13b), dies on water/toxic floor or when
- * mTimer runs out, and tumbles while airborne. */
 int daKuriKing_c::BehaviorVanish() {
     Vector3 pos;
 
@@ -1874,7 +1734,6 @@ int daKuriKing_c::BehaviorVanish() {
         this->mAngle.x += DEG(33.75);
     }
 
-    /* One drop shadow, through the first shadow matrix. */
     mShadowMatrices[0] = IDENTITY_MATRIX4X3;
 
     mShadowMatrices[0].t.x = this->mPos.x >> 3;
@@ -1886,9 +1745,6 @@ int daKuriKing_c::BehaviorVanish() {
     return 1;
 }
 
-/* The vanish variant's InitResources: loads the seven shared animation files,
- * binds the model, a single shadow cylinder, material and texture animators,
- * then seeds the rest angles and the actor-cylinder Init. */
 int daKuriKing_c::InitVanishResources() {
     int i;
 
@@ -1919,12 +1775,6 @@ int daKuriKing_c::InitVanishResources() {
     return 1;
 }
 
-/* Static-resource ownership (was the handwritten __sinit_ov074_02122978 shard,
- * 0x3f8). Definition order is the retail initializer's construction order:
- * the model handle (file 0x395), the texture-sequence handle (file 0x390),
- * then the twelve animation handles. Their registration nodes are compiler
- * temporaries, like the PMF descriptors the table initializer below
- * materializes. */
 ModelFile gKurikingModelModelFile(ASSET_KURIKING_MODEL_BMD);
 TexSeqFile gKurikingAngerTextureSequenceFile(ASSET_KURIKING_ANGER_BTP);
 AnimFile gKurikingAngerAnimationFile(ASSET_KURIKING_ANGER_BCA);
@@ -1940,24 +1790,15 @@ AnimFile gKurikingWalkEndAnimationFile(ASSET_KURIKING_WALK_END_BCA);
 AnimFile gKurikingWalkStartAnimationFile(ASSET_KURIKING_WALK_START_BCA);
 AnimFile gKurikingSpawnAnimationFile(ASSET_KURIKING_SPAWN_BCA);
 
-/* The three descriptors that target free stubs, not members, stay named
- * here in ROM address order. The fifteen member descriptors are named
- * inline in the table initializer above; the compiler materializes those
- * as temporaries (a same-TU member PMF is not a static initializer). */
 KuriKingFreeState sPlayerBehindEnter = { (void (*)())KuriKing_EnterPlayerBehind };
 KuriKingFreeState sIntroTalkEnter = { (void (*)())KuriKing_EnterIntroTalk };
 
-/* Size-indexed material parameters, in ROM order. Retail words are
- * 0x00d00000/0x00500080 here and 0x003c0059/0x0001001e below. */
 unsigned short sMaxWalkSpeedBySize[4] = {0x0000, 0x00d0, 0x0080, 0x0050};
 unsigned short sMaterialFrames[4] = {0x0059, 0x003c, 0x001e, 0x0001};
 
 KuriKingFreeState sIntroTalkEndEnter = { (void (*)())KuriKing_EnterIntroTalkEnd };
 
 KuriKingStateTable sKuriKingStateTable;
-
-/* The two registry factories close the unit, KURIKING_VANISH first. Both construct the same 0x610-byte
- * class; the registry profile selects the actor variant. */
 
 daKuriKing_c *daKuriKing_c_classInit_KURIKING_VANISH(void) {
     return new daKuriKing_c;
@@ -1987,8 +1828,6 @@ SharedFilePtr *const sKurikingAnimationFiles[12] = {
     &gKurikingWalkStartAnimationFile, &gKurikingSpawnAnimationFile,
 };
 
-/* The two registry entries share the class, with distinct factories and flags.
- * SpawnInfo field names describe the framework consumers, not original names. */
 SpawnInfo<daKuriKing_c> g_profile_KURIKING = {daKuriKing_c_classInit_KURIKING,
                                               0x00c6,
                                               0x0016,

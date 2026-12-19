@@ -1,49 +1,3 @@
-//cpp
-/* dsmt_picker_scene -- ov007 unit: 24 functions, .text only.
- *
- * The title menu's drawing-board scene. ov007 is the title and file-select
- * menu program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI
- * or vtable, so no class name is claimed; the file is named after
- * its module.
- *
- * What the code does. PickerScene_Create builds the scene: the 0x4c-byte
- * scene record sPickerScene, the 0x14-byte sprite record
- * sPickerSprites, the 0xd0-byte touch picker (Picker_Create),
- * four menu states and two tweens; PickerScene_Destroy frees all of it.
- * PickerScene_Update runs the states[0] machine: the intro
- * (PickerScene_UpdateIntro), the drawing phase (PickerScene_StartDrawing restarts it,
- * PickerScene_UpdateDrawing turns stylus input into strokes and
- * PickerScene_HandleDrawingKeys handles keys: zoom, undo and redo) and the edit phase
- * (PickerScene_UpdateEdit picks and drags points, PickerScene_HandleEditKeys turns
- * held buttons into squash, wobble and spin). PickerScene_UpdatePicker runs the
- * states[2] and states[3] animations (PickerScene_UpdateScaleAnim,
- * PickerScene_UpdateMoveAnim) and binds the picker's spring constants.
- * PickerScene_UpdateDisplay runs the states[1] display machine and draws the
- * picker; PickerScene_UpdateReplay replays a drawing; PickerScene_DrawSprites places
- * and draws the scene's sprites and the point-budget bar. The five getters
- * at the bottom hand the menu states, the awaiting-tap flag and the idle
- * timeout to the rest of the menu.
- *
- * Edges: every function here touches this scene's bss block
- * (gPickerAllSnappedFrames on) or calls one that does, and nothing below the range
- * touches it. The next function, Portrait_LoadNextDrawing, also uses the block
- * (it loads a portrait drawing into the picker), but it stays in its own
- * file, the intact object ov007/AnimationPathSets that owns the portrait
- * stroke tables. The .rodata layout does not let one TU hold both: the
- * tables these functions read lie between the
- * ones dsmt_message_window and Menu_SetupScene3D read, in text order, while
- * the stroke counts lie inside the portrait coordinate
- * block that follows the .rodata dsmt_figure_scene's functions read. The
- * previous function, MenuText_MessageIDToIndex, touches no data and is called
- * only by the module whose bss block ends.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The PickerScene_ names are coined from the
- * bodies, after the in-tree Ov007PickerScene.
- */
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -66,38 +20,26 @@
 #include "menu_pad_ids.h"
 #include "nitro/pad/pad.h"
 
-/* A sprite's or the picker's alpha runs to PICKER_ALPHA_MAX (Q12 in the sprites'
-   alpha field, FX32_CONST(PICKER_ALPHA_MAX) when full). */
 #define PICKER_ALPHA_MAX 31
-/* The frames the board waits untouched before the idle test (PickerScene_IsIdle) passes. */
 #define PICKER_IDLE_FRAMES 240
-/* A replay with no frame count of its own (PickerScene_UpdateReplay, mode 1) lasts this long. */
 #define PICKER_REPLAY_FRAMES 360
-/* PickerScene_SetDeform's modes. */
 #define PICKER_DEFORM_RESET          0
-#define PICKER_DEFORM_RESET_RECENTER 1 /* re-anchors pos first */
-#define PICKER_DEFORM_JITTER_HALF    2 /* jitters by range / 2 */
+#define PICKER_DEFORM_RESET_RECENTER 1
+#define PICKER_DEFORM_JITTER_HALF    2
 #define PICKER_DEFORM_JITTER         3
-/* A Q12 ratio (0 to FX32_ONE) as the 12-bit index FX_SinIdx takes: the turn it spans. */
 #define PICKER_SIN_IDX(ratio) ((u16)(((ratio) * 0xffff) >> 12) >> 4)
 
-/* sPickerScene->states[]: the scene's four menu-state machines. */
-#define PICKER_MACHINE_MAIN       0 /* PickerScene_Update */
-#define PICKER_MACHINE_DISPLAY    1 /* PickerScene_UpdateDisplay */
-#define PICKER_MACHINE_SCALE_ANIM 2 /* PickerScene_UpdateScaleAnim */
-#define PICKER_MACHINE_MOVE_ANIM  3 /* PickerScene_UpdateMoveAnim */
+#define PICKER_MACHINE_MAIN       0
+#define PICKER_MACHINE_DISPLAY    1
+#define PICKER_MACHINE_SCALE_ANIM 2
+#define PICKER_MACHINE_MOVE_ANIM  3
 
-/* PICKER_MACHINE_MAIN states, as PickerScene_Update dispatches them. The
-   menu moves MAIN_DRAWN on to MAIN_FADE_TO_EDIT. */
 #define MAIN_INTRO        1
 #define MAIN_DRAW         2
 #define MAIN_DRAWN        3
 #define MAIN_EDIT         4
 #define MAIN_FADE_TO_EDIT 5
 
-/* PICKER_MACHINE_DISPLAY states, as PickerScene_UpdateDisplay dispatches
-   them: replay the strokes, fade the trace in, dim or undim the trace
-   (R/L), show the board, flash the undone or redone stroke, idle. */
 #define DISPLAY_REPLAY       0
 #define DISPLAY_REPLAY_AGAIN 1
 #define DISPLAY_FADE_IN      2
@@ -108,97 +50,80 @@
 #define DISPLAY_REDO         7
 #define DISPLAY_IDLE         8
 
-/* sPickerScene->springSet: the row of gPickerSpringSets (six words, the
-   picker's spring constants) that PickerScene_UpdatePicker applies. */
 #define PICKER_SPRINGS_DEFAULT      0
-#define PICKER_SPRINGS_INTRO        1 /* the slide-in intro (variants 0 and 3) */
-#define PICKER_SPRINGS_WOBBLE       2 /* the stretching, twisting and wobbling */
-#define PICKER_SPRINGS_SNAPPED      3 /* just after a snap back to the rest shape */
-#define PICKER_SPRINGS_SWELL        4 /* the first half of the swell animation */
-#define PICKER_SPRINGS_INTRO_SETTLE 5 /* the end of the intro's swell variant */
-#define PICKER_SPRINGS_INTRO_PULL   6 /* the late part of the pulled-in intro variants */
+#define PICKER_SPRINGS_INTRO        1
+#define PICKER_SPRINGS_WOBBLE       2
+#define PICKER_SPRINGS_SNAPPED      3
+#define PICKER_SPRINGS_SWELL        4
+#define PICKER_SPRINGS_INTRO_SETTLE 5
+#define PICKER_SPRINGS_INTRO_PULL   6
 #define PICKER_SPRING_SET_SIZE      0x18
 
-/* Picker_JitterLinks' modes and its offset multiplier for the two deforms. */
-#define PICKER_JITTER_ADD        1 /* adds the offset to each link's dir */
-#define PICKER_JITTER_FROM_REST  2 /* sets dir to the offset from the rest copy */
+#define PICKER_JITTER_ADD        1
+#define PICKER_JITTER_FROM_REST  2
 #define PICKER_JITTER_SCALE_HALF 8
 #define PICKER_JITTER_SCALE      6
 
-/* Edit mode, L and R held: a jitter every EDIT_JITTER_PERIOD frames. */
 #define EDIT_JITTER_PERIOD 5
-/* Edit mode, X/up or B/down held: stretches along one axis. The pull grows
-   over STRETCH_RAMP_FRAMES, widens from STRETCH_WIDEN_START, and from
-   STRETCH_SHAKE_START to STRETCH_SHAKE_END a shake of period
-   STRETCH_SHAKE_PERIOD frames, STRETCH_SHAKE_GAIN strong, grows in. */
+
 #define STRETCH_RAMP_FRAMES  100
 #define STRETCH_WIDEN_START  80
 #define STRETCH_SHAKE_START  160
 #define STRETCH_SHAKE_END    200
 #define STRETCH_SHAKE_PERIOD 5
 #define STRETCH_SHAKE_GAIN   10
-/* Edit mode, A/right or Y/left held: twists the picker (or, at
-   TWIST_BATCHES batches of groups, shears them one batch per
-   TWIST_BATCH_PERIOD frames). The twist grows over TWIST_RAMP_FRAMES, is full
-   at TWIST_FULL_FRAME and then pulses with a period of TWIST_RAMP_FRAMES. */
+
 #define TWIST_BATCH_PERIOD 5
 #define TWIST_BATCHES      4
 #define TWIST_RAMP_FRAMES  100
 #define TWIST_FULL_FRAME   300
 
-/* tweens[0] steps this far a frame (Q12, 1/16) between its three stops, 0,
-   0.5 and 1. */
 #define TWEEN_STOP_STEP FX32_CONST(0.0625)
 
-/* PICKER_MACHINE_SCALE_ANIM states (PickerScene_UpdateScaleAnim); the
-   frame counts of their cycles are in gPickerScaleAnimPeriods. */
-#define SCALE_ANIM_RESET         0 /* back to the rest shape */
-#define SCALE_ANIM_JITTER        1 /* a growing and shrinking jitter */
-#define SCALE_ANIM_SWELL         2 /* swells once, then asks for SCALE_ANIM_RESET */
-#define SCALE_ANIM_WOBBLE        3 /* squashes and stretches */
-#define SCALE_ANIM_JITTER_BURSTS 4 /* a jitter burst every second */
+#define SCALE_ANIM_RESET         0
+#define SCALE_ANIM_JITTER        1
+#define SCALE_ANIM_SWELL         2
+#define SCALE_ANIM_WOBBLE        3
+#define SCALE_ANIM_JITTER_BURSTS 4
 #define SCALE_ANIM_NONE          5
-#define SCALE_JITTER_STEP_FRAMES 6  /* SCALE_ANIM_JITTER re-jitters this often */
-#define SCALE_JITTER_PERCENT     10 /* percent of the links it jitters */
-#define SCALE_WOBBLE_DELAY       20 /* frames before the wobble starts */
+#define SCALE_JITTER_STEP_FRAMES 6
+#define SCALE_JITTER_PERCENT     10
+#define SCALE_WOBBLE_DELAY       20
 #define SCALE_WOBBLE_CYCLES      3
-#define SCALE_WOBBLE_AMPLITUDE   0x258 /* Q12, about 0.15 */
+#define SCALE_WOBBLE_AMPLITUDE   0x258
 #define SCALE_BURST_PERIOD       60
-#define SCALE_BURST_FRAME        30 /* the frame of the period the burst hits */
-#define SCALE_BURST_PERCENT      30 /* percent of the links a burst jitters */
-#define SCALE_BURST_RANGE_SWING  0x7d0 /* Q12, about 0.49: how far the range follows the cycle */
-#define SCALE_BURST_RANGE_MIN    0xc8  /* Q12, about 0.05 */
+#define SCALE_BURST_FRAME        30
+#define SCALE_BURST_PERCENT      30
+#define SCALE_BURST_RANGE_SWING  0x7d0
+#define SCALE_BURST_RANGE_MIN    0xc8
 
-/* PICKER_MACHINE_MOVE_ANIM states (PickerScene_UpdateMoveAnim). */
 #define MOVE_ANIM_STILL       0
-#define MOVE_ANIM_SWAY_X      1 /* sways along x, trembles along y */
-#define MOVE_ANIM_SWAY_Y      2 /* sways along y, trembles along x */
+#define MOVE_ANIM_SWAY_X      1
+#define MOVE_ANIM_SWAY_Y      2
 #define MOVE_ANIM_CIRCLE      3
-#define MOVE_ANIM_CIRCLE_BACK 4 /* the circle, run backwards */
-#define MOVE_ANIM_HOME        5 /* pos back to restPos */
-#define MOVE_ANIM_SCATTER     6 /* pos to a random spot of the clamp rectangle */
-#define MOVE_ANIM_PERIOD      60 /* frames of a sway or a circle */
-#define MOVE_SWAY_TREMBLE_DIV   48 /* the x trembling is this fraction of the clamp width */
-#define MOVE_SWAY_Y_TREMBLE_DIV 32 /* the y trembling is this fraction of the clamp height */
+#define MOVE_ANIM_CIRCLE_BACK 4
+#define MOVE_ANIM_HOME        5
+#define MOVE_ANIM_SCATTER     6
+#define MOVE_ANIM_PERIOD      60
+#define MOVE_SWAY_TREMBLE_DIV   48
+#define MOVE_SWAY_Y_TREMBLE_DIV 32
 #define MOVE_SWAY_X_DIV       3
-#define MOVE_SCATTER_SCALE    0x5dc /* Q12, about 0.37 */
+#define MOVE_SCATTER_SCALE    0x5dc
 
-/* The intro (PickerScene_UpdateIntro) cycles through these variants. */
-#define PICKER_INTRO_SLIDE_X   0 /* slides in along x */
-#define PICKER_INTRO_PULL      1 /* pulled in to the corner by a point */
-#define PICKER_INTRO_SWELL     2 /* swells in place */
-#define PICKER_INTRO_SLIDE_Y   3 /* slides in along y */
-#define PICKER_INTRO_PULL_FAST 4 /* PICKER_INTRO_PULL, pulled harder at first */
+#define PICKER_INTRO_SLIDE_X   0
+#define PICKER_INTRO_PULL      1
+#define PICKER_INTRO_SWELL     2
+#define PICKER_INTRO_SLIDE_Y   3
+#define PICKER_INTRO_PULL_FAST 4
 #define PICKER_NUM_INTRO_VARIANTS 5
-#define PICKER_INTRO_FADE_FRAMES  30  /* the fade-in of a picker with no drawing */
+#define PICKER_INTRO_FADE_FRAMES  30
 #define PICKER_INTRO_SLIDE_FRAMES 40
 #define PICKER_INTRO_PULL_FRAMES  120
-#define PICKER_INTRO_LATE_FRAME   150 /* from here, PICKER_SPRINGS_INTRO_PULL */
-#define PICKER_INTRO_RAMP_START   200 /* the pull ramps up from this frame ... */
-#define PICKER_INTRO_RAMP_END     600 /* ... to this one */
-#define PICKER_INTRO_SNAPPED_FRAMES 30 /* frames everything must stay snapped */
-/* PICKER_INTRO_PULL_FAST pulls harder up to frame 300: ratio gain and
-   reach-easing per stretch of the intro. */
+#define PICKER_INTRO_LATE_FRAME   150
+#define PICKER_INTRO_RAMP_START   200
+#define PICKER_INTRO_RAMP_END     600
+#define PICKER_INTRO_SNAPPED_FRAMES 30
+
 #define PICKER_INTRO_FAST_FIRST_END    100
 #define PICKER_INTRO_FAST_FIRST_GAIN   0x258
 #define PICKER_INTRO_FAST_FIRST_EASE   0xa
@@ -206,51 +131,38 @@
 #define PICKER_INTRO_FAST_SECOND_EASE  0x32
 #define PICKER_INTRO_FAST_THIRD_END    300
 #define PICKER_INTRO_FAST_THIRD_GAIN   0xa
-/* Picker_PullToward's strength and reach per unit of ratio. */
 #define PICKER_PULL_STRENGTH 0xc8
 #define PICKER_PULL_REACH    0x12c
-/* The swell variant: PICKER_INTRO_SWELL_FRAMES of shaking in a period of
-   PICKER_INTRO_SHAKE_PERIOD frames, eased in between PICKER_INTRO_SHAKE_START
-   and PICKER_INTRO_SHAKE_END, then a shrink up to PICKER_INTRO_SWELL_END. */
+
 #define PICKER_INTRO_SWELL_FRAMES      80
 #define PICKER_INTRO_SWELL_END         100
 #define PICKER_INTRO_SHAKE_PERIOD      6
 #define PICKER_INTRO_SHAKE_START       20
 #define PICKER_INTRO_SHAKE_END         60
-#define PICKER_INTRO_SHAKE_LAST        77 /* the last frame of the shake */
-#define PICKER_INTRO_SHAKE_GAIN        0x3e8 /* Q12, about 0.24 */
-#define PICKER_INTRO_SWELL_GAIN        0x4b0 /* Q12, about 0.29 */
+#define PICKER_INTRO_SHAKE_LAST        77
+#define PICKER_INTRO_SHAKE_GAIN        0x3e8
+#define PICKER_INTRO_SWELL_GAIN        0x4b0
 #define PICKER_INTRO_SWELL_SOUND_FRAME 81
 
-/* Picker_AppendPoint and Picker_CommitStroke's "no more room" results. */
 #define PICKER_APPEND_CLIPPED 1
 #define PICKER_APPEND_FULL    2
 #define PICKER_COMMIT_FULL    2
-/* A drag that moved at least STROKE_MIN_MOVE_SQ (squared pixels) but ended
-   within STROKE_DUPLICATE_DIST_SQ of the stroke's last segment is not appended. */
+
 #define STROKE_MIN_MOVE_SQ        0x100
 #define STROKE_DUPLICATE_DIST_SQ  4
 
-/* Touch.flags (the word at index PICKER_TOUCH_FLAGS_WORD). */
 #define PICKER_TOUCH_FLAGS_WORD 11
 #define PICKER_TOUCH_FORCE_UP   1
 
-/* Edit mode, after a grab: a hold of GRAB_TAP_FRAMES or fewer is a tap that
-   rests the links; the grabbed shape then blends in until GRAB_BLEND_FULL_FRAMES.
-   Every GRAB_BOUND_EVERY-th restart plays a star-bound sound. */
 #define GRAB_TAP_FRAMES        5
 #define GRAB_BLEND_FULL_FRAMES 300
 #define GRAB_BOUND_EVERY       3
 #define GRAB_BOUND_SOUNDS      3
-/* A grab re-measures the rest links from the other strokes only when there are
-   at least this many strokes. */
+
 #define PICKER_MIN_REST_GROUPS 2
-/* AdvanceDrawLimit's result once the limit has passed the last stroke. */
 #define PICKER_LIMIT_PAST_END  2
-/* The two newest points of a stroke make its last segment. */
 #define STROKE_SEGMENT_POINTS  2
 
-/* The scene's sprites: polygon ids, textures, sizes. */
 #define PICKER_POLY_TRACE    0x17
 #define PICKER_POLY_BOARD    0x18
 #define PICKER_POLY_BAR      0x19
@@ -261,43 +173,31 @@
 #define PICKER_TEXTURE_TRACE 4
 #define PICKER_BOARD_SIZE    256
 #define PICKER_BOARD_REPEAT  8
-#define PICKER_POINT_ITEM    5 /* the itemViews entry the point-budget bar sits on */
-/* The board's brightness swings between these as tweens[0] goes 0 to 1. */
+#define PICKER_POINT_ITEM    5
 #define PICKER_BRIGHTNESS_DARK   0xc0
 #define PICKER_BRIGHTNESS_LIGHT  0x200
-#define PICKER_BAR_ALPHA_STEP    0xc /* sprites[1]'s alpha per unit of the fade-in */
+#define PICKER_BAR_ALPHA_STEP    0xc
 #define PICKER_FADE_IN_FRAMES    40
 #define PICKER_UNDO_FLASH_FRAMES 15
-#define PICKER_POINT_BUDGET      500 /* points of a full bar */
-#define PICKER_GROUP_BUDGET      200 /* strokes of a full bar */
+#define PICKER_POINT_BUDGET      500
+#define PICKER_GROUP_BUDGET      200
 #define PICKER_MAX_GROUPS        200
 #define PICKER_MAX_POINTS        500
 #define PICKER_PATH_CAPACITY     500
 
-/* sPickerSprites: the 0x14-byte sprite record. */
 typedef struct Ov007PickerSprites {
-    /* 0x00, medium confidence: Q12; while it is <= 0x1000,
-     * PickerScene_DrawSprites slides sprites[1] in along the intro's axis;
-     * PickerScene_UpdateIntro eases it up */
     s32 slideProgress;
-    /* 0x04: Sprite_Create; [0] and [1] the board, [2] and [3] the
-     * point-budget bar */
+
     Ov007Sprite *sprites[4];
 } Ov007PickerSprites;
 
-/* PickerScene_UpdateMoveAnim copies pos as three words. */
-/* Kept (#821 r72): no C++ spelling of three named ints (VecFx32, Vector3, a
-   plain or tagged struct, a temporary) copies memory to memory with ldm/stm;
-   the same copy compiled as C does (measured on Picker_ResetPoints). */
 typedef struct Vec3Words {
     fx32 w[3];
 } Vec3Words;
 
 extern Ov007PickerScene *sPickerScene;
 Ov007PickerSprites *sPickerSprites;
-/* PickerScene_UpdateIntro's settle counter, -1 until the drawing is complete */
 extern s16 gPickerAllSnappedFrames[];
-
 
 extern const u16 gPickerScaleAnimPeriods[];
 extern const Ov007PickerParams gPickerParams;
@@ -334,13 +234,6 @@ extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void MenuState_Free(void *state);
 extern "C" void *MenuState_Create(int a);
 
-/* Replays the drawing one frame: strokeTime advances so that it covers
- * totalStrokeTime in replayFrames frames (param 0) or 0x168 frames, by at
- * least 0x1000 (one frame) a frame, and AdvanceDrawLimit moves the
- * picker's draw limit to it (strokeTime restarts when the limit steps on to
- * the next stroke). For param 0, sprites[0] also fades in up to alpha
- * 0x1f000. Returns 1 once the replay has passed the last stroke (for
- * param 0, only once sprites[0] is fully opaque). */
 int PickerScene_UpdateReplay(int param) {
     int r4;
     int r5;
@@ -362,22 +255,22 @@ int PickerScene_UpdateReplay(int param) {
         *fp += r4;
     }
 
-    MenuSound_UpdateSpeedLoop(4, 4); /* the drawing loop's speed args (see MenuSound_UpdateSpeedLoop) */
+    MenuSound_UpdateSpeedLoop(4, 4);
 
     switch (param) {
     case 0: {
         int *q = (int *)(((int)&sPickerSprites->sprites[0]->alpha));
         int v = *q;
         if (v <= FX32_CONST(5)) {
-            *q = v + 0x7d0; /* alpha step while it is at most 5 */
+            *q = v + 0x7d0;
             break;
         }
         if (v <= FX32_CONST(20)) {
-            *q = v + 0x190; /* ... at most 20 */
+            *q = v + 0x190;
             break;
         }
         if (v <= FX32_CONST(31)) {
-            *q = v + 0xbb8; /* ... at most 31 */
+            *q = v + 0xbb8;
             break;
         }
         *q = FX32_CONST(PICKER_ALPHA_MAX);
@@ -389,9 +282,6 @@ int PickerScene_UpdateReplay(int param) {
     return 0;
 }
 
-/* Modes 0 and 1 put every link back on its rest shape at unit scale (1
- * re-anchors pos first); modes 2 and 3 jitter `percent` percent of the
- * links by up to `range` (Picker_JitterLinks). */
 void PickerScene_SetDeform(int mode, int percent, int range) {
     Ov007Picker *p;
 
@@ -603,10 +493,6 @@ void PickerScene_HandleEditKeys(void) {
     }
 }
 
-/* The scene's key handling (fresh presses, keys & ~prevKeys): X/up and
- * B/down step tweens[0] between its three stops, R/L request menu state 3 or
- * 4 by sprites[1]'s alpha, and Y/left and A/right undo or redo the last
- * committed stroke. */
 void PickerScene_HandleDrawingKeys(void) {
     Ov007Picker *r5 = sPickerScene->picker;
     Ov007Pad *r4 = gMenuWork->pad;
@@ -733,17 +619,6 @@ void PickerScene_HandleDrawingKeys(void) {
     }
 
     {
-        /* Kept (#821 r20). The ROM reloads the scene pointer here instead of
-           reusing the one the busy test above loaded. A plain sPickerScene read,
-           with or without the local, reading strokeCount before groupCount,
-           an `n < strokeCount` guard around the redo, or the scene held in a
-           local from the top of the function all reuse it: 0x410, -1 word.
-           Reading it through its own Ov007PickerScene * type is the
-           same reuse. */
-        /* Kept (#821 r76): a reload pin; no block-copy or type lever (r72-r75) applies to this
-           scalar pin.
-           Kept (#821 r80): getter tried -> a scene accessor, as this local or in the test, is
-           0x410 of 0x414, as plain. */
         Ov007PickerScene *b = *(Ov007PickerScene **)&sPickerScene;
         int n = r5->groupCount;
         if (n >= b->strokeCount)
@@ -869,8 +744,6 @@ void PickerScene_UpdateScaleAnim(void) {
     }
 }
 
-/* Each menu state drives the picker's per-step offset across the clamp
- * rectangle; state 5 puts pos back at its rest position. */
 void PickerScene_UpdateMoveAnim(void) {
     Ov007Picker *a;
     s16 state;
@@ -926,8 +799,6 @@ void PickerScene_UpdateMoveAnim(void) {
     }
     case MOVE_ANIM_HOME:
         if (counter == 0) {
-            /* Kept (#821 r76): the file calls Ov007Picker members, so it stays C++, where no copy
-               of a VecFx32 is one ldm/stm (r72); C struct assignment would be. */
             *(Vec3Words *)&a->pos = *(Vec3Words *)&a->restPos;
             a->posOffset.y = 0;
             a->posOffset.x = a->posOffset.y;
@@ -992,7 +863,6 @@ int PickerScene_UpdateIntro(int t) {
         v1 = *p1;
         v2 = *p2;
         d = v2 - v1;
-        /* ProgressRatio(t, PICKER_INTRO_SLIDE_FRAMES), spelled out: the inline re-colours this case. */
         if (t <= 0) {
             ratio = 0;
         } else if (t >= PICKER_INTRO_SLIDE_FRAMES) {
@@ -1085,7 +955,6 @@ int PickerScene_UpdateIntro(int t) {
             ratio = ProgressRatio(t, PICKER_INTRO_SLIDE_FRAMES);
             ease1 = (int)(((s64)ratio * (FX32_CONST(2) - ratio)) >> 0xc);
             m = FX_ModS32(t, PICKER_INTRO_SHAKE_PERIOD);
-            /* ProgressRatio(m, 6), spelled out for the same reason. */
             if (m <= 0) {
                 mc = 0;
             } else if (m >= PICKER_INTRO_SHAKE_PERIOD) {
@@ -1176,7 +1045,7 @@ int PickerScene_UpdateDrawing(void) {
                 cnt = o->pointCount;
                 x = r4->cur.x;
                 y = r4->cur.y;
-                if (cnt >= STROKE_SEGMENT_POINTS) { /* the last segment of the stroke */
+                if (cnt >= STROKE_SEGMENT_POINTS) {
                     int idx = cnt - STROKE_SEGMENT_POINTS;
                     int dy = o->yCoords[idx] >> 12;
                     int moveY = r4->deltaY;
@@ -1239,7 +1108,7 @@ int PickerScene_FadeToEdit(void) {
             *addr1 = FX32_CONST(PICKER_ALPHA_MAX);
         }
     } else {
-        *addr4 -= FX32_ONE; /* one alpha unit a frame */
+        *addr4 -= FX32_ONE;
         if (*addr4 <= 0) {
             *addr4 = 0;
         }
@@ -1250,8 +1119,6 @@ int PickerScene_FadeToEdit(void) {
     return *addr4 == 0;
 }
 
-/* Commits a stroke still being drawn, settles the picker, clears the
- * requests on states[2] and [3] and presets idleFrames to its 0xf0 limit. */
 void PickerScene_BeginEdit(void) {
     if (sPickerScene->picker->path->pointCount != 0) {
         Picker_CommitStroke(sPickerScene->picker);
@@ -1283,7 +1150,6 @@ void PickerScene_UpdateEdit(void) {
             int s;
             Picker_Grab(r5, &v, 0);
             s = MENU_SOUND_FACE_GRAB;
-            /* every third restart, the grab plays the next of the three star-bound sounds */
             if (FX_ModS32(sPickerScene->restartCount, GRAB_BOUND_EVERY) == GRAB_BOUND_EVERY - 1) {
                 switch (FX_ModS32(sPickerScene->restartCount, GRAB_BOUND_EVERY * GRAB_BOUND_SOUNDS)) {
                 case GRAB_BOUND_EVERY - 1:
@@ -1314,7 +1180,7 @@ void PickerScene_UpdateEdit(void) {
                 f = FX_DivS32((t - GRAB_TAP_FRAMES) << 12, GRAB_BLEND_FULL_FRAMES - GRAB_TAP_FRAMES);
             picker = sPickerScene->picker;
             if (picker->groupCount >= PICKER_MIN_REST_GROUPS)
-                Picker_MeasureRestLinks(picker, picker->hitGroup, 2); /* measure with the other strokes' rest */
+                Picker_MeasureRestLinks(picker, picker->hitGroup, 2);
             Picker_MeasureBlendedLinks(sPickerScene->picker, sPickerScene->picker->hitGroup, f);
         }
         r5->hitIndex = -1;
@@ -1376,7 +1242,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
 
         if (i == 0) {
             sprite->frames[0] = gMenuWork->textures[PICKER_TEXTURE_BOARD];
-            sprite->depth = 0xfffcdf01; /* the sprite's depth (negative: in front) */
+            sprite->depth = 0xfffcdf01;
             sprite->polygonId = PICKER_POLY_BOARD;
         } else {
             sprite->frames[0] = gMenuWork->textures[PICKER_TEXTURE_TRACE];
@@ -1511,7 +1377,6 @@ extern "C" void PickerScene_Update(void) {
     }
 }
 
-/* Runs the states[1] display machine and draws the picker. */
 void PickerScene_UpdateDisplay(void) {
     int r7;
     Ov007Picker *r6;
@@ -1578,7 +1443,7 @@ void PickerScene_UpdateDisplay(void) {
     case DISPLAY_SHOW: {
         int *p = &sPickerSprites->sprites[1]->alpha;
         if (st == DISPLAY_UNDIM) {
-            *p += FX32_ONE; /* fades in one alpha unit a frame */
+            *p += FX32_ONE;
             if ((*p) >= FX32_CONST(31)) {
                 *p = FX32_CONST(PICKER_ALPHA_MAX);
                 sPickerSprites->sprites[0]->alpha = FX32_CONST(31);
@@ -1588,9 +1453,9 @@ void PickerScene_UpdateDisplay(void) {
             if (r4 == 0) {
                 sPickerSprites->sprites[0]->alpha = 0;
             }
-            *p -= FX32_ONE; /* fades down one alpha unit a frame */
+            *p -= FX32_ONE;
             if ((*p) <= FX32_CONST(12)) {
-                *p = FX32_CONST(12); /* the dimmed trace's alpha */
+                *p = FX32_CONST(12);
                 sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_SHOW;
             }
         }
@@ -1625,8 +1490,7 @@ void PickerScene_UpdateDisplay(void) {
         sPickerScene->states[PICKER_MACHINE_DISPLAY]->requestedState = DISPLAY_SHOW;
         {
             Ov007Touch *o = gMenuWork->touch;
-            /* the read through a const view is load-bearing: `o->flags |= 1`
-             * builds 4 bytes longer */
+
             o->flags = ((const Ov007Touch *)o)->flags | 1;
         }
         return;
@@ -1641,7 +1505,6 @@ void PickerScene_UpdateDisplay(void) {
     }
 }
 
-/* Places and draws the scene's sprites and the point-budget bar for `camera`. */
 void PickerScene_DrawSprites(Ov007Camera *camera) {
     int v;
     int mode;
@@ -1685,14 +1548,7 @@ void PickerScene_DrawSprites(Ov007Camera *camera) {
         Ov007PickerScene *c;
         Ov007Work *g;
         f8 = (int)sPickerSprites;
-        /* Kept (#821 r21). The ROM loads the scene pointer before the work
-           pointer; the volatile reads are what hold that order. Plain sPickerScene
-           and gMenuWork reads into c and g (in any order around the sprite read),
-           direct sPickerScene->/gMenuWork->/sPickerSprites-> spellings with or without scene and
-           sprite locals, and the sprite reads first all schedule the work
-           chain ahead of the scene: 16 to 20 of 120 words wrong. */
-        /* Kept (#821 r79): inline GetScene()/GetWork() accessors, for both reads, either one,
-           or as initialisers, are 16 to 20 words off. */
+
         c = *((Ov007PickerScene *volatile *)&sPickerScene);
         g = *((Ov007Work *volatile *)&gMenuWork);
         flag = c->awaitingTap;
@@ -1735,7 +1591,6 @@ int PickerScene_IsIdle(void) {
     return p->idleFrames >= PICKER_IDLE_FRAMES;
 }
 
-/* Getters for the rest of the menu. */
 int PickerScene_IsAwaitingTap(void) {
     return sPickerScene->awaitingTap;
 }

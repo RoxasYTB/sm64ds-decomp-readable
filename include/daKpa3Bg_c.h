@@ -1,35 +1,3 @@
-/* MEASURED, from the cartridge -- this class's name is the ROM's own, not a coined one.
- *
- *   _ZTS  ov060  "10daKpa3Bg_c"
- *   _ZTI  ov060  __si_class_type_info; +8 -> _ZTI10dBgActor_c,
- *                           so the DIRECT base is dBgActor_c.
- *   _ZTV  ov060  the address point; the word before it holds &_ZTI10daKpa3Bg_c.
- *                           No 17BowserSkyPlatform string exists in the overlay.
- *   size  0x32c             daKpa3Bg_c_classInit's own literal (812).
- *
- * Overridden slots, by diffing the table against dBgActor_c's: 0
- * (InitResources), 3 (CleanupResources), 6 (Behavior), 9 (Render), 16/17
- * (D1, D0).
- * The tree used to call this class BowserSkyPlatform. That coined vtable row
- * was the same address as this one.
- *
- * The twelve bytes past dBgActor_c are this class's own:
- *
- *     mKoopaUniqueId   0x320  uniqueID of the daKpa actor (actor id 0x117)
- *     mTimer           0x324  counts while mActive is set
- *     mPhase           0x326  counts in StateFall; destruction past 0x12c
- *     mState           0x328  index into the sKpa3BgStates handler table
- *     mVariant         0x329  param1 & 0xf, index of the model/collision pair
- *     mActive          0x32a
- *     mTouchedKoopa    0x32b  set by OnStoodOn when the other actor is 0x117
- *
- * src/game/actors/d_a_kpa3_bg.cpp licenses the run from D1 up to daKirai_c's
- * D1: D1 through
- * InitResources, then OnStoodOn, its collider veneer StoodOnCallback and
- * daKpa3Bg_c_classInit. The factory
- * (historical alias BowserSkyPlatform_Spawn) installs _ZTV10daKpa3Bg_c for
- * g_profile_KOOPA3BG (historical alias BowserSkyPlatform_SpawnInfo).
- */
 #ifndef DAKPA3BG_C_H
 #define DAKPA3BG_C_H
 #include "types.h"
@@ -37,25 +5,21 @@
 #include "dBgActor_c.h"
 
 struct daKpa3Bg_c : dBgActor_c {
-    s32 mKoopaUniqueId;   /* 0x320 */
-    u16 mTimer;           /* 0x324 */
-    u16 mPhase;           /* 0x326 */
-    u8  mState;           /* 0x328 */
-    u8  mVariant;         /* 0x329 */
-    u8  mActive;          /* 0x32a */
-    u8  mTouchedKoopa;    /* 0x32b */
+    s32 mKoopaUniqueId;
+    u16 mTimer;
+    u16 mPhase;
+    u8  mState;
+    u8  mVariant;
+    u8  mActive;
+    u8  mTouchedKoopa;
 
-    /* Out of line in the cpp, under defer_codegen off: one definition emits
-       D1 then D0. The homeless D2 is deadstripped. */
-    virtual ~daKpa3Bg_c();                 /* slots 16 (D1), 17 (D0) */
+    virtual ~daKpa3Bg_c();
 
-    virtual s32 InitResources();           /* slot  0 */
-    virtual s32 CleanupResources();        /* slot  3 */
-    virtual s32 Behavior();                /* slot  6 */
-    virtual s32 Render();                  /* slot  9 */
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
 
-    /* The mState handlers, in sKpa3BgStates's pointer-to-member
-       table. N64's falling_bowser_plat_act_start, _check and _fall. */
     void StateStart();
     void StateCheck();
     void StateFall();

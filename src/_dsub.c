@@ -1,30 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _dsub (ITCM) -- double-precision subtract. The
-// compiler emits a call to this for every `-` on a double; it is the toolchain's own
-// runtime, shipped as assembly, and there is no C source for it in the game. The name is
-// the one mwccarm 2004/b56 itself emits for `double - double` (`bl _dsub`, checked by
-// compiling `double f(double a, double b) { return a - b; }`), and it agrees with the
-// `_dsub_core` label at this function's +0x10 that _dadd already branches to.
-//
-// Operands arrive in r0:r1 and r2:r3 and the difference comes back in r0:r1, already
-// outside the C ABI for doubles. This is _dadd's mirror image: the entry XORs the two
-// sign bits into `ip`; same sign here means an effective magnitude SUBTRACT, so it falls
-// straight into this function's own core (right after the header, no branch taken).
-// Differing signs mean an effective magnitude ADD, so the taken branch tail-jumps into
-// `_dadd` (four rows up) at ITS magnitude-add core, `_dadd_core`
-// (_dadd's header +0x10). `_dadd` symmetrically tail-jumps back into this function's own
-// core, `_dsub_core` (this function's header +0x10), on ITS differing-sign
-// path. A live entry into the middle of a sibling function's body -- and each function
-// is, in turn, the other's continuation -- is not something any C construct can express.
-// config/arm9/itcm/symbols.txt carries `_dadd_core` and `_dsub_core` as the two label
-// aliases this cross-linkage needs.
-//
-// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
-// matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
-// exception code -- the same helpers _dadd and _dmul use, confirming this
-// is one hand-written runtime block, not compiled C.
-
 #include "softfp_trap.h"
 
 extern unsigned int *__rt_fp_status_addr(void);

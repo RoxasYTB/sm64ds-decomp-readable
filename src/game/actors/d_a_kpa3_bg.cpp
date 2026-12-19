@@ -1,26 +1,3 @@
-//cpp
-/* daKpa3Bg_c -- Bowser's sky platform (KOOPA3BG, ov060).
- *
- * Behavior runs sKpa3BgStates[mState]: 0 finds Bowser, 1 watches
- * him, 2 drops the platform. The three handlers (StateStart, StateCheck,
- * StateFall) are members declared in the header, so the table's
- * pointer-to-member constants are real.
- *
- * __sinit at the end of this file emits compiler-numbered statics, which
- * the manifest maps to the ROM's @456..@479 and @506.
- *
- * leftovers:
- * - StateStart, StateCheck and StateFall take N64's names for the same
- *   actions (falling_bowser_plat_act_start/check/fall), in the State*
- *   spelling this tree's single-handler state tables use.
- * - dBgW::SetBeforeClsnCallback stores dBgW::UpdatePosWithTransform.
- *   dBgW::SetStoodOnCallback stores the touch veneer StoodOnCallback.
- * - sFallPieceRows is the ten-row (x, z, angle) table. Its pool
- *   words point at row 0's x, z and angle; the delinker named each of
- *   those (sFallPieceRows and two interior labels), and the struct fields' base
- *   plus addend resolve to the same three words.
- */
-
 #include "common.h"
 #include "daKpa3Bg_c.h"
 #include "SpawnInfo.h"
@@ -32,28 +9,24 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define KPA3_BG_VARIANT_PARAM_MASK 15
 
-/* Bowser (daKpa_c) values it watches; see BOWSER_STATE_* and BOWSER_COND_* in d_a_kpa.cpp. */
 #define KPA3_BG_KOOPA_STATE_PLAY_ANIM_0F 3
 #define KPA3_BG_KOOPA_STATE_JUMP 0xd
 #define KPA3_BG_KOOPA_COND_RECOVERING 0x10000
-#define KPA3_BG_STAGGER_FRAMES 20 /* frames between the drops of consecutive variants once the fight turns */
-#define KPA3_BG_POS_SHIFT 3 /* positions are shifted right by this to give the model/sound position */
-#define KPA3_BG_CRUMBLE_PHASE_B 22 /* mPhase of the second crumble sound; from here gravity is stronger */
-#define KPA3_BG_DUST_LAST_PHASE 14 /* dust rings are puffed on the even phases below this */
-#define KPA3_BG_DUST_RINGS 6 /* number of dust rings; the first ring is the farthest out */
-#define KPA3_BG_DUST_RING_STEP 290 /* units between dust rings */
-#define KPA3_BG_SOUND_RADIUS 870 /* units from the piece centre at which the crumble sound is placed */
-#define KPA3_BG_DESTROY_PHASE 300 /* mPhase after which the piece destroys itself */
+#define KPA3_BG_STAGGER_FRAMES 20
+#define KPA3_BG_POS_SHIFT 3
+#define KPA3_BG_CRUMBLE_PHASE_B 22
+#define KPA3_BG_DUST_LAST_PHASE 14
+#define KPA3_BG_DUST_RINGS 6
+#define KPA3_BG_DUST_RING_STEP 290
+#define KPA3_BG_SOUND_RADIUS 870
+#define KPA3_BG_DESTROY_PHASE 300
 
-/* sKpa3BgStates indices: the state mState holds. */
 #define STATE_START 0
 #define STATE_CHECK 1
 #define STATE_FALL 2
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_KOOPA 279
 
 struct BMD_File;
@@ -63,8 +36,6 @@ struct CLPS_Block;
 void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 extern "C" int CopyTexPalFromLevelModel(void *);
 
-/* One row per mVariant: where that platform piece sits (whole units,
- * shifted to fix12 on use) and the angle it faces. */
 typedef struct Kpa3BgPieceSpot {
     int x;
     int z;
@@ -104,15 +75,10 @@ daKpa3Bg_c *daKpa3Bg_c_classInit(void) {
 extern "C" SpawnInfo<daKpa3Bg_c> g_profile_KOOPA3BG = {
     daKpa3Bg_c_classInit, 0x00a7, 0x0092, 0, 0x00190000, 0x00190000, 0x01000000, 0x01900000};
 
-/* dBgW callback veneer, armed by dBgW::SetStoodOnCallback in InitResources. Drops the
-   collider and forwards the touching actor to the platform's OnStoodOn. */
 void daKpa3Bg_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
     static_cast<daKpa3Bg_c *>(owner)->OnStoodOn(other);
 }
 
-/* Flags the platform when the actor that touched it is Bowser
-   (actor ID 0x117); Behavior clears the flag every frame. The comparison
-   is materialised into an int before the test, as the ROM does. */
 void daKpa3Bg_c::OnStoodOn(dActor_c *other) {
     int isKoopa = other->actorID == ACTOR_KOOPA;
     if (isKoopa != 0)
@@ -166,8 +132,6 @@ s32 daKpa3Bg_c::CleanupResources()
     return 1;
 }
 
-/* mState 0: finds the daKpa actor (id 0x117), remembers its uniqueID and
-   moves to mState 1. Retries every frame until Bowser exists. */
 void daKpa3Bg_c::StateStart() {
     dActor_c *koopa = dActor_c::FindWithActorID(ACTOR_KOOPA, 0);
     if (koopa) {
@@ -176,12 +140,6 @@ void daKpa3Bg_c::StateStart() {
     }
 }
 
-/* mState 1. Destroys the platform once Bowser is gone. Drops it at once
-   (mState 2) if Bowser touched it this frame in state 0xd with condition
-   bit 0x10000 set (BOWSER_STATE_JUMP and BOWSER_COND_RECOVERING in
-   d_a_kpa.cpp). On his last hit point, in state 3 or while held or being released
-   (mHoldState != 0), mActive latches; from then on mTimer counts each frame and the
-   platform drops once it passes mVariant * 20. */
 void daKpa3Bg_c::StateCheck() {
     daKpa_c *koopa = (daKpa_c *)dActor_c::FindWithID(mKoopaUniqueId);
     if (koopa == 0) {
@@ -205,19 +163,6 @@ void daKpa3Bg_c::StateCheck() {
     mTimer++;
 }
 
-/* mState 2, N64's falling_bowser_plat_act_fall: the platform lifts, then
- * falls away. On mPhase 0 and 22 it plays sound 0xbc at a point computed
- * from this variant's (x, z, angle) row: PlayBank3SoundAtPosition takes its position
- * from mCamSpacePos, so the point is written there and the old value put
- * back afterwards. Before mPhase 22 it calls Earthquake and moves up at
- * mSpeed.y 0x8000 (8.0) with no gravity; from 22 mVertAccel is -0x4000.
- * Every even mPhase below 14 puffs dust at two points either side of the
- * row's angle, closing in as mPhase grows. Past mPhase 300 the platform
- * destroys itself.
- *
- * Earthquake and PoofDustAt are handed a Vector3 copy, as the cartridge
- * does: it stores each vector into a stack temporary of its own before the
- * call. */
 void daKpa3Bg_c::StateFall() {
     u16 phase = mPhase;
     if (phase == 0 || phase == KPA3_BG_CRUMBLE_PHASE_B) {
@@ -271,11 +216,6 @@ void daKpa3Bg_c::StateFall() {
     mPhase++;
 }
 
-/* The static-init globals -- mwcc emits __sinit_d_a_kpa3_bg.cpp from these:
- * one ctor veneer plus destructor registration per file handle, then the
- * three pointer-to-member records copied into the dispatch table. Order
- * matches the retail initializer exactly. */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daKpa3Bg_c_AssetId {
     ASSET_KB3_A_BMD = 0x0625,
     ASSET_KB3_A_KCL = 0x0626,
@@ -340,8 +280,6 @@ HandlerEntry sKpa3BgStates[3] = {
     {&daKpa3Bg_c::StateFall},
 };
 
-/* One row per mVariant: the CLPS block of the course overlay that spawns
- * this platform. The block itself is shared with that course. */
 CLPS_Block *sKpa3BgClpsBlocks[10] = {
     &sKb3AClpsBlock, &sKb3BClpsBlock, &sKb3CClpsBlock, &sKb3DClpsBlock,
     &sKb3EClpsBlock, &sKb3FClpsBlock, &sKb3GClpsBlock, &sKb3HClpsBlock,

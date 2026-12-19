@@ -1,24 +1,3 @@
-//cpp
-/* daDgr_c -- Spindel (actor 163, DONGURU), ov025.
- *
- * Rolls along Z while turning about X. mRollStage counts 0..20 and the
- * step eases in and out; height is mBasePosY plus a sine bob. Two dust
- * systems (effect 0x2d) trail the ends of the body. The last rolling
- * frame of a stage shakes the ground, then it holds 32 frames and rolls
- * back the other way. A nearby Yoshi egg wakes the mesh collider.
- *
- * Kept shapes (each alternative was measured against the ROM):
- * - Behavior: `mAngle.x = mAngle.x + mAngleXSpeed` size-DIFF 0x3ec->0x3e8;
- *   the ROM's update is `mAngle.x += mAngleXSpeed`.
- * - Behavior: `speedDivisor = -speedDivisor` and `bob = -bob` size-DIFF
- *   0x3ec->0x3e4. The ROM multiplies, `x *= -1`.
- * - Behavior: deleting the `dustPos = mPos` seed size-DIFF 0x3ec->0x3d4.
- *   dustPos and quakePos are two Vector3 locals, declared in that order
- *   (byte-identical to the old `s32 loc[6]`; the reverse order
- *   moves the frame slots).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDgr_c_AssetId { ASSET_DONGURU_BMD = 0x02da, ASSET_DONGURU_KCL = 0x02db };
 
 #include "CLPS.h"
@@ -52,7 +31,6 @@ extern ClsnFile gDonguruCollisionFile;
 
 extern CLPS_Block sDgrClps;
 
-/* local extern: arm9 C helpers with no shared header yet. */
 void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
 
 daDgr_c *daDgr_c_classInit() {
@@ -107,14 +85,14 @@ s32 daDgr_c::Behavior() {
         }
     }
 
-    speedDivisor = 10 /* the stages mirror around 10 */ - mRollStage;
+    speedDivisor = 10  - mRollStage;
     if (speedDivisor < 0)
         speedDivisor *= -1;
-    speedDivisor = speedDivisor - 6; /* the turn stages then run 0..4 */
+    speedDivisor = speedDivisor - 6;
     if (speedDivisor < 0)
         speedDivisor = 0;
 
-    if (mPhaseTimer == speedDivisor + 8 /* base phase length */) {
+    if (mPhaseTimer == speedDivisor + 8 ) {
         mPhaseTimer = 0;
         mRollStage++;
         if (mRollStage == kRollStages) {
@@ -123,10 +101,10 @@ s32 daDgr_c::Behavior() {
         }
     }
 
-    if ((u32)(speedDivisor - 3) <= 1u /* 3 or 4 */)
-        speedDivisor = 4; /* phase speed factors: 4, 2, 1 */
+    if ((u32)(speedDivisor - 3) <= 1u )
+        speedDivisor = 4;
     else if ((u32)(speedDivisor - 1) <= 1u)
-        speedDivisor = 2; /* speed factor 2 */
+        speedDivisor = 2;
     else if (speedDivisor == 0)
         speedDivisor = 1;
 
@@ -205,7 +183,6 @@ s32 daDgr_c::CleanupResources() {
     return 1;
 }
 
-/* dExtSimpleModel_c matrix: X rotation, then translation at 1/8 of the actor position. */
 void daDgr_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationX(&mModel.mat4x3, mAngle.x);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -213,7 +190,6 @@ void daDgr_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* Collision matrix: the model matrix, copied whole, then translation in full units. */
 void daDgr_c::UpdateClsnMatrix() {
     mClsnMat = mModel.mat4x3;
     mClsnMat.t.x = mPos.x;
@@ -222,9 +198,6 @@ void daDgr_c::UpdateClsnMatrix() {
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* Yoshi egg within eight clip-radii: turn the mesh collider on.
- * aimPos (the egg aim height above the actor) is computed and never read;
- * the ROM keeps its stores. */
 int daDgr_c::EnableClsnNearEgg() {
     dActor_c *egg = ClosestWithActorID(kYoshiEggActorID);
     if (egg != 0) {
@@ -240,10 +213,5 @@ int daDgr_c::EnableClsnNearEgg() {
     return 0;
 }
 
-/* Defined by `virtual ~daDgr_c() {}` in daDgr_c.h. */
-
-/* Source order is construction order: model file 730, collision file 731.
- * __sinit_d_a_dgr.cpp emits both constructions and registers the
- * destructors; the registration nodes are compiler temporaries. */
 ModelFile gDonguruModelFile(ASSET_DONGURU_BMD);
 ClsnFile gDonguruCollisionFile(ASSET_DONGURU_KCL);

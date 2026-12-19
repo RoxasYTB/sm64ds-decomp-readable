@@ -1,28 +1,3 @@
-//cpp
-/* Functions run in ROM order under `#pragma defer_codegen off`; do not
- * reorder or drop the pragma.
- *
- * The destructor is out of line and written first, so this file owns the
- * key function and emits the vtable and typeinfo; the compiler emits D1 and
- * D0 from the one body in cartridge order.
- *
- * The 62 helpers that take the scene as their first argument are members
- * (the address is the method name; no ROM spelling survives), declared in
- * dScMgPanel_c.h. The three empty handlers Shake_StateIdle, Banner_StateIdle
- * and IntroCard_StateDone are members too; the state tables point at them.
- *
- * Every helper reads the scene through plain member access: mFace[i],
- * mShake[index].timer, (this->*table[mKind[i]])(i). Earlier drafts reached
- * these through stepped scene pointers, layout views, volatile and long-long
- * launders and hand-expanded member-pointer calls; each was re-measured and
- * the member spelling is byte-identical (#821). The named locals those drafts
- * carried shifted the per-TU @NNN uniquifier, which the manifest re-keys.
- *
- * ResetRound zeroes 0x4ec2 and 0x466c and nothing else reads or writes
- * them, so they keep the neutral names mUnusedDelay and mUnusedSlideWord.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgPanel_c_AssetId {
     ASSET_D_2D_MG_BG_PAZZLE_PANEL_DOWN_NSC_BIN = 0x0069,
     ASSET_D_2D_MG_BG_PAZZLE_PANEL_NCG_BIN = 0x006a,
@@ -38,16 +13,16 @@ enum dScMgPanel_c_AssetId {
     ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN = 0x01e6
 };
 
-#define PANEL_ANSWER_BUTTON_X      0xe8 /* the on-screen reset button's centre, and its half size */
+#define PANEL_ANSWER_BUTTON_X      0xe8
 #define PANEL_ANSWER_BUTTON_Y      0x10
 #define PANEL_ANSWER_BUTTON_HALF_W 15
 #define PANEL_ANSWER_BUTTON_HALF_H 12
-#define PANEL_CELL_HIT_HALF        0x10 /* a touch this close to a cell's centre flips it */
+#define PANEL_CELL_HIT_HALF        0x10
 #define PANEL_FLIP_DELAY_FRAMES    8
 #define PANEL_RESULT_LONG_FRAMES   80
 #define PANEL_RESULT_SHORT_FRAMES  64
 
-#pragma defer_codegen off /* .text in source order */
+#pragma defer_codegen off
 
 #include "types.h"
 #include "nitro/hw/registers.h"
@@ -58,12 +33,12 @@ enum dScMgPanel_c_AssetId {
 #include "mg_limits.h"
 
 #define PANEL_NUM_PARTICLES   64
-#define PANEL_NUM_CELLS       36 /* the board is at most 6 x 6 */
-#define PANEL_PARTICLE_FRAME_TICKS 4 /* frames per particle animation frame */
+#define PANEL_NUM_CELLS       36
+#define PANEL_PARTICLE_FRAME_TICKS 4
 #define PANEL_PARTICLE_FRAMES 5
-#define PANEL_PARTICLE_COLUMNS 7 /* the side particles start in one of 7 columns, 5 px apart, from either edge */
+#define PANEL_PARTICLE_COLUMNS 7
 #define PANEL_PARTICLE_COLUMN_W 5
-#define PANEL_PARTICLE_ROW_Y  0xb0 /* the particles start in a 16 px band from this y (px) */
+#define PANEL_PARTICLE_ROW_Y  0xb0
 #define PANEL_PARTICLE_ROW_Y_ABOVE 0x20
 #define PANEL_SPAWN_DELAY_SIDES 3
 #define PANEL_SPAWN_DELAY_FALL  2
@@ -74,20 +49,20 @@ enum dScMgPanel_c_AssetId {
 #define PANEL_BANNER_SHOW_FRAMES 48
 #define PANEL_CURSOR_X        0xf0
 #define PANEL_CURSOR_Y        0x24
-#define PANEL_HUD_ICON_DX     44  /* x of the move icon relative to the move counter, px */
+#define PANEL_HUD_ICON_DX     44
 #define PANEL_INTRO_OFFSCREEN_X 0x40
-#define PANEL_INTRO_HOLD_X    0x58 /* x (px) where the sliding intro card stops */
+#define PANEL_INTRO_HOLD_X    0x58
 #define PANEL_INTRO_HOLD_FRAMES 0x80
-#define PANEL_DELAY_32        32  /* mDelay values of the scene states, in frames */
+#define PANEL_DELAY_32        32
 #define PANEL_DELAY_48        48
 #define PANEL_DELAY_64        64
 #define PANEL_CHECK_DELAY_FRAMES 40
-#define PANEL_MIN_WIDTH       4   /* boards are 4 to 5 cells wide */
+#define PANEL_MIN_WIDTH       4
 #define PANEL_MAX_WIDTH       5
-#define PANEL_NUM_PUZZLES     15  /* scramble tables of the IsAltVariant mode */
-#define PANEL_NUM_PUZZLES_ALT 25  /* scramble tables of the other mode */
+#define PANEL_NUM_PUZZLES     15
+#define PANEL_NUM_PUZZLES_ALT 25
 #define PANEL_NUM_FACE_SETS   8
-#define PANEL_HISTORY_ROWS    5   /* past pick sets remembered by HasDuplicateRows */
+#define PANEL_HISTORY_ROWS    5
 #define PANEL_HISTORY_COLS    10
 #define PANEL_FALL_END_Y      0xd0
 #define PANEL_ANIM_FRAMES     64
@@ -99,15 +74,14 @@ enum dScMgPanel_c_AssetId {
 #define PANEL_FLIP_LOG_SIZE   32
 #define PANEL_TOUCH_LOG_SIZE  16
 #define PANEL_NONE            0xff
-#define PANEL_FLIP_LARGE      3 /* a flip covers 3 x 3 cells, or 2 x 2 on the small boards */
+#define PANEL_FLIP_LARGE      3
 #define PANEL_FLIP_SMALL      2
-#define PANEL_FLIP_FRAMES     5 /* frames of a cell's flip animation */
-#define PANEL_FACE_FRAMES     3 /* sprites per goal face */
+#define PANEL_FLIP_FRAMES     5
+#define PANEL_FACE_FRAMES     3
 #define PANEL_START_CREDITS   3
 #define PANEL_MAX_LEVEL       9998
-#define PANEL_RAND_MASK       0x7fff /* RandomIntInternal gives 15 usable bits */
+#define PANEL_RAND_MASK       0x7fff
 
-/* Screen layout, px. */
 #define PANEL_SCREEN_W        0x100
 #define PANEL_SCREEN_H        0xc0
 #define PANEL_TALLY_X         0xe0
@@ -115,51 +89,39 @@ enum dScMgPanel_c_AssetId {
 #define PANEL_BANNER_X        0x80
 #define PANEL_BANNER_Y        0x40
 
-/* Resource loading. */
 #define PANEL_BG3_CHAR_OFFSET 0x4000
 #define PANEL_BG_PLTT_OFFSET  0x1a0
 #define PANEL_BG_PLTT_BYTES   0x60
-#define PANEL_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
+#define PANEL_SCREEN_BYTES    0x800
 #define PANEL_BG_FILL         0xf361
 #define PANEL_FILL_BYTES      0x1000
 #define PANEL_OBJ_PLTT_BYTES  0x100
 #define PANEL_TOP_SCREEN_Y_OFFSET 0x20
 
-/* Indices into sPanelShakeStateTable, named after the state each row runs. */
 #define SHAKE_IDLE     0
 #define SHAKE_SHAKE    1
 #define SHAKE_LOSE_TRY 2
 
-
-/* Indices into sPanelBannerStateTable, named after the state each row runs. */
 #define BANNER_POP_UP 0
 #define BANNER_SETTLE 1
 #define BANNER_IDLE   2
 
-
-/* Indices into sPanelIntroCardStateTable, named after the state each row runs. */
 #define INTRO_CARD_START     0
 #define INTRO_CARD_SLIDE_IN  1
 #define INTRO_CARD_HOLD      2
 #define INTRO_CARD_SLIDE_OUT 3
 #define INTRO_CARD_DONE      4
 
-
-/* Indices into sPanelAnswerStateTable, named after the state each row runs. */
 #define ANSWER_WAIT_BUTTON   0
 #define ANSWER_RESET_BOARD   1
 #define ANSWER_FIND_SOLUTION 2
 #define ANSWER_FLIP_SOLUTION 3
 
-
-/* Indices into sPanelPanelStateTable, named after the state each row runs. */
 #define PANEL_KIND_IDLE  0
 #define PANEL_KIND_FLIP  1
 #define PANEL_KIND_BLINK 2
 #define PANEL_KIND_FALL  3
 
-
-/* Indices into sPanelSceneStateTable, named after the state each row runs. */
 #define SCENE_INIT        0
 #define SCENE_INTRO       1
 #define SCENE_PLAY        2
@@ -168,7 +130,6 @@ enum dScMgPanel_c_AssetId {
 #define SCENE_SHOW_ANSWER 5
 #define SCENE_RESULT      6
 #define SCENE_GAME_OVER   7
-
 
 #include "Sound.h"
 #include "OamAttr.h"
@@ -181,9 +142,6 @@ enum dScMgPanel_c_AssetId {
 #include "sound_data.h"
 #include "owner_language_ids.h"
 
-/* Callees of the member helpers. Declared here, not in the bodies: a
-   declaration inside a member body gets C++ linkage and names a symbol the ROM
-   doesn't have. */
 extern "C" {
 void SetBg2Offset(int x, int y);
 void SetSubBg2Offset(int x, int y);
@@ -200,24 +158,11 @@ void Mg_RenderSubSpritePalMtx(void *a0, int a1, int a2, int a3, int a4, Matrix2x
 void Mg_DrawBigNumber(int a0, int a1, int a2, int a3, int a4, int a5, int a6);
 }
 
-/* The state tables are arrays of member-function pointers, defined at the end
-   of this file. Each dispatcher calls through one of them. */
 typedef void (dScMgPanel_c::*PanelStateFn)();
 typedef void (dScMgPanel_c::*PanelStateFnI)(int);
 
-/* The complete-object destructor (D1).  Nothing this class owns needs
-   destroying, so the whole 0x24 bytes are the compiler's own-vtable write and
-   the tail call into ~dScMgBase_c -- the same empty body dScMgCurling_c has. */
 dScMgPanel_c::~dScMgPanel_c() {}
 
-/* dScMgPanel_c::~dScMgPanel_c (D0, deleting destructor).  There is no second
-   definition to write: mwcc emits D0 from the ONE definition above, and
-   dScMgBase_c's own operator delete covers the deallocation.  Under
-   `#pragma defer_codegen off` the variants come out D1, D0, D2, which is the
-   cartridge order; the trailing D2 is homeless and is deadstripped. */
-
-/* Draw the live particles: 64 slots of 0x18 bytes, sprite chosen by the
-   slot's kind byte and positioned from its fx32 x/y. */
 void dScMgPanel_c::Particle_DrawAll() {
     extern OamAttr *sPanelParticleSprites[];
     int i;
@@ -229,8 +174,6 @@ void dScMgPanel_c::Particle_DrawAll() {
     }
 }
 
-/* Advance the 64 particles one frame: gravity on the free ones, a spin/fade
-   counter on all of them, and retire a slot once its counter runs out. */
 void dScMgPanel_c::Particle_UpdateAll() {
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
@@ -256,8 +199,6 @@ void dScMgPanel_c::Particle_UpdateAll() {
     }
 }
 
-/* Spawn one particle in the first free slot, at (x, y).  `mode` picks the
-   fixed-drift variant over the random one. */
 void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
@@ -287,7 +228,6 @@ void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
     }
 }
 
-/* Retire every particle in the 64-slot pool. */
 void dScMgPanel_c::Particle_ClearAll() {
     int i;
     for (i = 0; i < PANEL_NUM_PARTICLES; i++) {
@@ -408,7 +348,7 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         return;
     }
     mShake[index].offset = sPanelLoseShakeOffsets[mShake[index].timer >> 3];
-    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1) /* sound at the start of each half */
+    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1)
         Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
     SetSubBg0Offset(0, mShake[index].offset);
 }
@@ -424,7 +364,7 @@ void dScMgPanel_c::Shake_StateShake(int index) {
         return;
     }
     mShake[index].offset = sPanelShakeOffsets[mShake[index].timer >> 3];
-    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1) /* sound at the start of each half */
+    if (mShake[index].timer == 1 || mShake[index].timer == PANEL_SHAKE_FRAMES / 2 + 1)
         Sound::PlayBank2_2D(NCS_SE_MGS_PNLYOSI);
     SetSubBg0Offset(0, mShake[index].offset);
 }
@@ -533,8 +473,6 @@ void dScMgPanel_c::ReloadSlideDelay() {
     mSlideLeft = mFlipCount;
 }
 
-// If mSlideLeft (self+0x4677) is set, decrement it: the ROM's predicated
-// ldrbne/subne/strbne tail.
 void dScMgPanel_c::TickSlideDelay() {
     if (mSlideLeft)
         mSlideLeft -= 1;
@@ -553,7 +491,7 @@ void dScMgPanel_c::IntroCard_StateDone() {}
 void dScMgPanel_c::IntroCard_StateSlideOut() {
     mSlide += mSlideVel;
     mSlideVel -= FX32_CONST(0.25);
-    if ((mSlide >> 12) > -PANEL_INTRO_OFFSCREEN_X) /* x (px) past which the intro card has left the screen */
+    if ((mSlide >> 12) > -PANEL_INTRO_OFFSCREEN_X)
         return;
     mIntro++;
     mSlideStep = INTRO_CARD_DONE;
@@ -1014,8 +952,6 @@ void dScMgPanel_c::CheckSolved() {
     Sound::PlayBank2_2D(NCS_SE_MGS_SITAHIT);
 }
 
-/* Accept a new touch within 16 pixels of a panel centre, flip its clipped
-   3x3 neighbourhood, and record the move. */
 void dScMgPanel_c::UpdateTouch() {
     u8 playerSlot;
     int n;
@@ -1091,7 +1027,6 @@ void dScMgPanel_c::UpdateTouch() {
     } while (++i < n);
 }
 
-/* Show every panel (intro end). */
 void dScMgPanel_c::ShowAllPanels() {
     int i;
     for (i = 0; i < mCount; i++) {
@@ -1099,10 +1034,6 @@ void dScMgPanel_c::ShowAllPanels() {
     }
 }
 
-/* Flip the faces in the 3x3 neighbourhood centred on panel `idx`, clipped at
-   the board edges.  The same walk appears in Answer_StateFlipSolution,
-   UpdateMoves and UpdateTouch; only this one touches the face
-   table alone. */
 void dScMgPanel_c::FlipAt(int index) {
     int w = mWidth;
     int wq = PANEL_FLIP_LARGE;
@@ -1127,19 +1058,6 @@ void dScMgPanel_c::FlipAt(int index) {
     }
 }
 
-/* Layout pass: reads the panel layout (x and y from the layout tables,
-   face from the face table picked by IsAltVariant), draws mFlips random picks
-   through FlipAt, and retries the whole thing until
-   HasDuplicateRows accepts it, at least one panel face differs from its
-   copy, and no two picks are the same panel.
-
-   Register shape: the loop-1 counter and the loop-2 counter are DIFFERENT
-   locals (i, j); a single `i` for both loops colours out of the callee-saved
-   band (r5) no matter where it is declared. With them split, the declaration
-   order i, v, cnt2, j, cnt1, pd, pe is what puts i and j on r7, v on sb, cnt2
-   on r8, cnt1 on r6 and the ded0 table pointer on r5; every other slot for j
-   rotates loop 2 or loop 1. The pd/pe pointer locals keep the byte tables
-   hoisted above the do-loop and the [idx4] reload inside it. */
 void dScMgPanel_c::DealPuzzle() {
     extern u16 *sPanelPuzzleXPerMode[];
     extern u16 *sPanelPuzzleYPerMode[];
@@ -1200,7 +1118,6 @@ void dScMgPanel_c::DealPuzzle() {
     } while (HasDuplicateRows() == 0 || mismatch == 0);
 }
 
-/* The 15-bit random draw, used a dozen times below. */
 #define PANEL_RAND ((((u32)RandomIntInternal(&gMinigameRng.value)) >> 16) & 0x7fff)
 
 void dScMgPanel_c::ScramblePanels() {
@@ -1243,11 +1160,11 @@ void dScMgPanel_c::ScramblePanels() {
                 mDealt += 1;
             nv = (PANEL_RAND * 4) >> 15;
             if (sPanelPuzzleSizes[t] == PANEL_MAX_WIDTH) {
-                nv = ((PANEL_RAND * PANEL_MAX_WIDTH) >> 15) + PANEL_MIN_WIDTH; /* face sets 4..8 for the 5-wide boards */
+                nv = ((PANEL_RAND * PANEL_MAX_WIDTH) >> 15) + PANEL_MIN_WIDTH;
             }
             if (nv == mFaceSet) {
                 if (sPanelPuzzleSizes[t] == PANEL_MIN_WIDTH) {
-                    nv = (nv + (((PANEL_RAND * 3) >> 15) + 1)) & 3; /* adds 1..3, wraps at 4 */
+                    nv = (nv + (((PANEL_RAND * 3) >> 15) + 1)) & 3;
                 } else {
                     nv = nv + (((PANEL_RAND * 4) >> 15) + 1);
                     if (nv >= PANEL_MAX_WIDTH + PANEL_MIN_WIDTH)
@@ -1266,7 +1183,6 @@ void dScMgPanel_c::ScramblePanels() {
 int dScMgPanel_c::HasDuplicateRows() {
     int i, bad, j;
 
-    /* Refuse a pick set that repeats any of the last five. */
     for (i = 0; i < PANEL_HISTORY_ROWS; i++) {
         bad = 0;
         for (j = 0; j < PANEL_HISTORY_COLS; j++) {
@@ -1278,7 +1194,6 @@ int dScMgPanel_c::HasDuplicateRows() {
         if (bad == 0)
             return 0;
     }
-    /* Shift the history down one row, then record this pick set as row 0. */
     {
         int r, k;
         for (r = 0; r < PANEL_HISTORY_ROWS - 1; r++) {
@@ -1302,9 +1217,6 @@ void dScMgPanel_c::ClearGrid() {
     }
 }
 
-/* Clear the whole board back to its start-of-round state: the 36 parallel
-   panel arrays, the state word, the pick list (0xff = no pick) and the
-   cursor, then hand off to the three subsystem resets. */
 void dScMgPanel_c::ResetRound() {
     int i;
     for (i = 0; i < PANEL_NUM_CELLS; i++) {
@@ -1370,10 +1282,6 @@ void dScMgPanel_c::Panel_StateFall(int index) {
         mVisible[index] = 0;
     }
 
-    /* Hand the fall on to the panel directly below, unless this one is already
-       on the bottom row or the one below has not come far enough down yet.
-       The row/column split is a subtract loop, not a divide, and the nested
-       blocks are what keep it that way -- flattening them costs 18 words. */
     {
         u8 *flag = &mFastFlip[index];
         if (*flag != 0)
@@ -1417,13 +1325,6 @@ void dScMgPanel_c::Panel_StateBlink(int idx) {
     mVisible[idx] = 1;
 }
 
-/*
- * Per-panel flip tick for one panel (index).
- * Bumps mBusy.  If the panel's mFlipDelay is running, count it down and
- * clamp at zero; otherwise advance its mAnimTimer and, once it reaches
- * the limit (4 while mFastFlip is set, else 8), reset it, step mFlipFrame
- * and end the flip past 5 by clearing mKind.
- */
 void dScMgPanel_c::Panel_StateFlip(int index) {
     mBusy++;
     if (mFlipDelay[index] != 0) {
@@ -1604,32 +1505,20 @@ void dScMgPanel_c::Scene_StateInit() {
     mIntro = 0;
 }
 
-/* The four class methods can't sit in an `extern "C"` region, so a
- * declaration inside them would get C++ linkage and name a symbol the ROM
- * doesn't have. Their callees are declared here instead, below every helper,
- * so the helpers' own declarations are untouched. Data declarations are not
- * mangled, so those stay in the bodies. */
 extern "C" {
-
 extern void Deallocate(void *);
 extern int GetOwnerLanguage(void);
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
 extern void FreeGfxSlotsById(int arg);
 extern void SetSubBg0Offset(int, int);
-/* local extern: nitro/gx/gx_load.h leaves GX_LoadBG3Scr out until
- * decl_common.h's non-const spelling of it goes. */
+
 extern void GX_LoadBG3Scr(void *, u32, u32);
 extern void Mg_SubmitScore(int);
 extern void Mg_SetTopScreenYOffset(int);
 extern void Mg_ShowBanner(int, int, int, int, int, s16);
 extern void Mg_DrawScoreTally(void *a, int b, int c, int d);
-
-} /* extern "C" */
-
-/* Vtable slot 18, an override of dScMgBase_c::StartRound(int).  The
-   signature has to repeat the base declaration exactly or mwcc appends a new
-   slot instead of overriding it. */
+}
 
 void dScMgPanel_c::StartRound(int flag) {
     extern u8 gSubScreenLayers;
@@ -1664,7 +1553,6 @@ void dScMgPanel_c::StartRound(int flag) {
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
 }
 
-/* Vtable slot 9. */
 s32 dScMgPanel_c::Render() {
     DrawScoreTally(PANEL_TALLY_X, PANEL_TALLY_Y, 1);
     DrawCursor();
@@ -1675,8 +1563,6 @@ s32 dScMgPanel_c::Render() {
     return 1;
 }
 
-/* Vtable slot 6.  One frame of the current state, dispatched through the
-   descriptor pair at sPanelSceneStateTable. */
 s32 dScMgPanel_c::Behavior() {
     extern PanelStateFn sPanelSceneStateTable[];
     (this->*sPanelSceneStateTable[mState])();
@@ -1684,9 +1570,6 @@ s32 dScMgPanel_c::Behavior() {
     Particle_UpdateAll();
     return 1;
 }
-
-/* Vtable slot 0.  Brings up both screens' backgrounds, loads the panel and
-   message graphics for the owner's language, then resets the board. */
 
 s32 dScMgPanel_c::InitResources() {
     extern u8 gMainScreenLayers;
@@ -1824,10 +1707,6 @@ dScMgPanel_c *dScMgPanel_c_classInit() {
     return new dScMgPanel_c;
 }
 
-/* The state tables, in the order the static initializer fills them. Each
-   entry's {function, 0} record is a compiler temporary in .data. The two
-   sprite triples (OamAttr lists) are copied whole from sPanelFace0Sprites and
-   sPanelFace1Sprites. */
 extern "C" OamAttr *sPanelFace0Sprites[3];
 extern "C" OamAttr *sPanelFace1Sprites[3];
 
@@ -1869,19 +1748,15 @@ PanelStateFnI sPanelShakeStateTable[3] = {
     &dScMgPanel_c::Shake_StateLoseTry,
 };
 
-/* The six-column board's y coordinate per cell (mWidth - 4 == 2). It is
-   the third row of sPanelPuzzleYPerMode. */
 u16 sPanelPuzzleYMode2[36] = {
-    0x0010, 0x0010, 0x0010, 0x0010, 0x0010, 0x0010, // row 0
-    0x0030, 0x0030, 0x0030, 0x0030, 0x0030, 0x0030, // row 1
-    0x0050, 0x0050, 0x0050, 0x0050, 0x0050, 0x0050, // row 2
-    0x0070, 0x0070, 0x0070, 0x0070, 0x0070, 0x0070, // row 3
-    0x0090, 0x0090, 0x0090, 0x0090, 0x0090, 0x0090, // row 4
-    0x00b0, 0x00b0, 0x00b0, 0x00b0, 0x00b0, 0x00b0, // row 5
+    0x0010, 0x0010, 0x0010, 0x0010, 0x0010, 0x0010,
+    0x0030, 0x0030, 0x0030, 0x0030, 0x0030, 0x0030,
+    0x0050, 0x0050, 0x0050, 0x0050, 0x0050, 0x0050,
+    0x0070, 0x0070, 0x0070, 0x0070, 0x0070, 0x0070,
+    0x0090, 0x0090, 0x0090, 0x0090, 0x0090, 0x0090,
+    0x00b0, 0x00b0, 0x00b0, 0x00b0, 0x00b0, 0x00b0,
 };
 
-/* MG_PANEL's base profile: the factory, then the same priority in both
-   halfwords. */
 BaseSpawnInfo<dScMgPanel_c> g_profile_MG_PANEL = {
     dScMgPanel_c_classInit,
     0x17c,

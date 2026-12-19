@@ -1,20 +1,3 @@
-/* The file system's file and directory handles (the Nitro SDK's fs_file.c),
- * arm9 .text.
- *
- * FS_Init brings the ROM archive up once. An FSFile is opened on an archive
- * by path (FS_OpenFile, through FS_ConvertPathToFileID and FSi_FindPath), by
- * FSFileID (FS_OpenFileFast) or by a raw image range (FS_OpenFileDirect), and
- * every operation is a command queued on that archive with FSi_SendCommand
- * (src/engine/fs/FS_Archive.cpp). A synchronous call marks the handle
- * FS_FILE_STATUS_SYNC and waits in FS_WaitAsync.
- *
- * mwccarm emits the bodies in reverse, so FS_SeekFile sits lowest in the ROM
- * and FS_Init highest. The functions nothing calls (FS_IsAvailable, FS_End,
- * FSi_WriteFileCore, FS_GetPathLength, FS_CancelFile, the write and directory
- * calls) were dead-stripped. This SDK is older than pret's: FS_WaitAsync
- * decides ownership by whether the handle heads its archive's command list,
- * and FS_SeekFile compares the lower bound unsigned.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/thread.h"
@@ -28,8 +11,6 @@ typedef int BOOL;
 #define FALSE 0
 #define NULL 0
 
-/* The command an idle FSFile holds: FS_InitFile and FS_CloseFile store 12,
-   past the last command FSCommandType names (FS_COMMAND_IDLE, 10). */
 #define FS_COMMAND_INVALID 12
 
 extern FSDirPos current_dir_pos;

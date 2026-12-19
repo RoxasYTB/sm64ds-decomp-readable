@@ -1,43 +1,3 @@
-//cpp
-/* daObjKey_c (ov089): OBJ_KEY is actor 0x11a (282) and LAST_STAR is 0x11b
- * (283); both factories install this vtable. param1 & 7 picks the kind: 7 uses
- * the power-star model (gPowerStarModelFile, file 0x8015) and StateStarJump; 3
- * uses StateFlyToCenter; the other six kinds are StateDrop.
- *
- * The TU is the whole of ov089's .text: the destructor
- * (key function) first, the helpers, the three states, the virtuals, then
- * both factories. __sinit_ov089_021328d4, which fills the state table, stays
- * its own .init file.
- *
- * Known limits:
- * - StateDrop: mWithMeshClsn.UpdateContinuous() is the same size (0x2b4) but
- *   the reloc target is _ZN10dBgCh_Actr16UpdateContinuousEv. The ROM calls the
- * veneer.
- * - StartCollect: one control arm (mState != 7) size 0x110 -> 0xe8
- *   (-0x28). The ROM has both copies.
- * - LoadKeyModels / UnloadKeyModels are C by necessity: daDoor_c, daPly_c and the
- *   bosses call them by name.
- * - StateFlyToCenter / StateStarJump: mStateTimer is counted through a u16
- *   pointer; the ROM compares it unsigned.
- * - The carry sparkle reads the first bone's word at +0xc; BMD_Bone does not
- *   name it.
- * - g_profile_OBJ_KEY / LAST_STAR stay outside this TU.
- * - gCamera as dCamera_c * matches, but the plurality is void * so the
- *   cast stays.
- *
- * leftovers:
- * - SetCollectAnim, CollectLastKey and StartCollect are descriptive names;
- *   the cartridge records none for them.
- * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
- *   kind, and daDoor_c, daPly_c and the bosses call them by name.
- * - StartEndingFly stays a call into ov002.
- * - The UpdateContinuous veneer, both control arms in StartCollect,
- *   the u16* state timer, the s32* position walks, v.y = v.y + Y_LOOK, and
- *   IsOnGround() == 0 stay as written. Each spelling was already measured;
- *   the other form moves bytes.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjKey_c_AssetId {
     ASSET_KOOPA_KEY_BMD = 0x044d,
     ASSET_KOOPA_KEY_GET_BCA = 0x044e,
@@ -66,29 +26,25 @@ enum daObjKey_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_KEY_STATE_FLY_TO_CENTER_STATE_TIMER_FRAMES_LIMIT 70
 #define OBJ_KEY_STATE_STAR_JUMP_STATE_TIMER_FRAMES_LIMIT 30
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_KEY_KIND_PARAM_MASK 7
 
-#define OBJ_KEY_NUM_KINDS 8 /* kinds 0..7, one model-file entry and one state slot each */
-#define OBJ_KEY_NUM_COLLECT_ANIMS 4 /* collect animations are numbered 1..4 */
-#define OBJ_KEY_BGM_DUCK_DIVISOR 15 /* the music volume is divided by this while the camera is held */
-#define OBJ_KEY_FLY_FRAMES 80 /* the flight to the centre takes this many frames: horizontal speed = distance / this */
-#define OBJ_KEY_TRAIL_OFFSET_SHIFT 3 /* bone offset from the key is multiplied by 8 */
-#define OBJ_KEY_TRAIL_LIFT 13 /* trail particles are raised by mScale.x times this */
-#define OBJ_KEY_SAVE_FLAG_BIT_BASE 2 /* kind k is collected when flags1 bit (k + 1) is set, i.e. (2 << k) */
+#define OBJ_KEY_NUM_KINDS 8
+#define OBJ_KEY_NUM_COLLECT_ANIMS 4
+#define OBJ_KEY_BGM_DUCK_DIVISOR 15
+#define OBJ_KEY_FLY_FRAMES 80
+#define OBJ_KEY_TRAIL_OFFSET_SHIFT 3
+#define OBJ_KEY_TRAIL_LIFT 13
+#define OBJ_KEY_SAVE_FLAG_BIT_BASE 2
 #pragma defer_codegen off
 
-/* daObjKey_c::mStep in StateFlyToCenter. */
 #define FLY_STEP_TAKE_CAMERA 0
 #define FLY_STEP_FLY 1
 #define FLY_STEP_BOUNCE 2
 #define FLY_STEP_WAIT_TOUCH 3
 
-/* daObjKey_c::mStep in StateStarJump. */
 #define JUMP_STEP_TAKE_CAMERA 0
 #define JUMP_STEP_JUMP 1
 #define JUMP_STEP_LAND 2
@@ -96,7 +52,6 @@ enum daObjKey_c_AssetId {
 #define JUMP_STEP_WAIT_TOUCH 4
 #define JUMP_STEP_COLLECTED 5
 
-/* daObjKey_c::mStep in StateDrop. */
 #define DROP_STEP_TAKE_CAMERA 0
 #define DROP_STEP_FALL 1
 #define DROP_STEP_WAIT_TOUCH 2
@@ -107,9 +62,6 @@ namespace Sound {
 void LoadAndSetMusic_Layer3(unsigned int musicId);
 }
 
-/* sKeyColliderOffset is a plain VecFx32 offset. A Vector3 static would
- * register a destructor and grow __sinit, which the retail initializer
- * does not do; the zero-init here emits plain BSS. */
 enum {
     ACTOR_OBJ_KEY = 0x11a,
     KEY_KIND_STAR = 7,
@@ -164,16 +116,11 @@ enum {
     FX_TRAIL_C = 0xb6
 };
 
-/* The eight state slots, filled by __sinit_d_a_obj_key.cpp and indexed by
- * mState: three StateDrop, then StateStarJump, three more StateDrop, then
- * StateFlyToCenter. */
 typedef void (daObjKey_c::*StateFunc)();
 
 struct ObjKeyStateTable {
     StateFunc slots[8];
-    /* Section-alignment fill: retail BSS runs 0x14 bytes past the eighth
-     * slot, to the section end. The constructor never stores
-     * here. */
+
     u8 tailFill[0x14];
 
     ObjKeyStateTable()
@@ -182,21 +129,19 @@ struct ObjKeyStateTable {
         slots[1] = &daObjKey_c::StateDrop;
         slots[2] = &daObjKey_c::StateDrop;
         slots[3] = &daObjKey_c::StateStarJump;
-        slots[4] = &daObjKey_c::StateDrop; /* slots 4..6: kinds that drop like 0..2 */
-        slots[5] = &daObjKey_c::StateDrop; /* kind 5 */
-        slots[6] = &daObjKey_c::StateDrop; /* kind 6 */
-        slots[7] = &daObjKey_c::StateFlyToCenter; /* kind 7 */
+        slots[4] = &daObjKey_c::StateDrop;
+        slots[5] = &daObjKey_c::StateDrop;
+        slots[6] = &daObjKey_c::StateDrop;
+        slots[7] = &daObjKey_c::StateFlyToCenter;
     }
 };
 
 extern ObjKeyStateTable sKeyStates;
 
-/* Data and helpers that no header declares. */
 extern "C" {
 extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
 extern ModelFile *const sKeyModelFiles[];
-/* The star's idle animation. d_a_star.cpp defines it. */
 extern AnimFile gPowerStarWaitAnimationFile;
 extern AnimFile gKoopaKeyGetAnimationFile;
 extern AnimFile gKoopaKeyGetDemoAnimationFile;
@@ -208,29 +153,20 @@ extern ModelFile gMarioKeyModelFile;
 extern ModelFile gWarioKeyModelFile;
 extern Vector3 sKeyStarColliderOffset;
 extern VecFx32 sKeyColliderOffset;
-/* The power-star model file (0x8015). d_a_star.cpp defines it. */
 extern ModelFile gPowerStarModelFile;
 extern int gStageResourcesReady;
-/* The collect animations, by mAnimID. */
 extern AnimFile *const sKeyAnimationFiles[];
-/* Level-overlay BSS: ov089 relocs record the store as claimed by fourteen
-   overlays, and ov055 is the one that names unambiguous kind:bss
-   (the Player_RenderMirrorReflection precedent for its two neighbours). */
+
 extern int gMirrorLuigiRequest;
 }
 extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 extern void LoadKeyModels(int idx);
 
-/* The key function, defined first. Under defer_codegen off it emits D1, D0 and
- * a D2 the cartridge does not keep, then the vtable and RTTI chain. */
 daObjKey_c::~daObjKey_c()
 {
 }
 
-/* Aim a jump at target so it lands in 30 frames with its peak `height` above
- * the higher end. Sets gravity, the launch speed and the heading. */
 void daObjKey_c::AimArcTo(Vector3 *target, int height) {
-    /* One register each: dy becomes the frames to the peak, height the frames after it. */
     int dy = target->y - mPos.y;
     if (dy < 0)
         dy = -dy;
@@ -262,8 +198,6 @@ void daObjKey_c::AimArcTo(Vector3 *target, int height) {
     mPrevAngle.y = Vec3_HorzAngle(&mPos, target);
 }
 
-/* UnloadKeyModels. */
-/* daDoor_c, daPly_c and the bosses that drop a key call these two by name. */
 void UnloadKeyModels(int kind) {
     if (kind >= OBJ_KEY_NUM_KINDS)
         return;
@@ -273,7 +207,6 @@ void UnloadKeyModels(int kind) {
     sKeyModelFiles[kind]->Release();
 }
 
-/* LoadKeyModels. */
 void LoadKeyModels(int kind) {
     ModelFile *extra;
     if (kind >= OBJ_KEY_NUM_KINDS)
@@ -285,7 +218,6 @@ void LoadKeyModels(int kind) {
     dExtSimpleModel_c::LoadFile(*extra);
 }
 
-/* Start collect animation `anim` (1..4); 0 or anything past 4 clears it. */
 void daObjKey_c::SetCollectAnim(int anim)
 {
     if (anim == 0 || anim >= OBJ_KEY_NUM_COLLECT_ANIMS + 1) {
@@ -296,8 +228,6 @@ void daObjKey_c::SetCollectAnim(int anim)
     mAnmModel.SetAnim((BCA_File *)(sKeyAnimationFiles[anim]->filePtr), ANIM_FLAGS, ANIM_SPEED, 0);
 }
 
-/* Kind 3. Take the camera, fade the music, then fly toward the room's origin,
- * bounce once on the home height and settle 800 units above it until touched. */
 void daObjKey_c::StateFlyToCenter()
 {
     Vector3 v;
@@ -308,7 +238,6 @@ void daObjKey_c::StateFlyToCenter()
     switch (mStep) {
     case FLY_STEP_TAKE_CAMERA:
         {
-            /* Pointer copies: indexing cam directly folds the offsets into the loads. */
             Vector3 *lookAt;
             Vector3 *pos;
             Vector3 *camLookAt;
@@ -423,9 +352,6 @@ void daObjKey_c::StateFlyToCenter()
     mParticleID[2] = Particle::System::New(mParticleID[2], FX_TRAIL_C, v.x, v.y, v.z, 0, 0);
 }
 
-/* Kind 7, the power star. Take the camera, jump to a spot beside the nearest
- * player, bounce to rest, hand the camera back and wait to be collected, then
- * ride along with the player while the collect animation plays. */
 void daObjKey_c::StateStarJump()
 {
     Vector3 v;
@@ -584,7 +510,6 @@ void daObjKey_c::StateDrop()
     switch (mStep) {
     case DROP_STEP_TAKE_CAMERA:
         {
-            /* Pointer copies: indexing cam directly folds the offsets into the loads. */
             Vector3 *lookAt = &cam->lookAt;
             Vector3 *pos = &cam->pos;
             mFlags |= FLAG_CAM_TAKEOVER;
@@ -606,7 +531,6 @@ void daObjKey_c::StateDrop()
         }
 
     case DROP_STEP_FALL:
-        /* Offset after the copy: mPos.y + Y_LOOK in the copy reorders the loads. */
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
@@ -652,7 +576,6 @@ void daObjKey_c::StateDrop()
     }
 }
 
-/* Last-star path. Hands the collector to ov002 and removes the star. */
 void daObjKey_c::CollectLastKey(daPly_c &player) {
     (&player)->StartEndingFly();
     Event::SetBit(EVENT_KEY);
@@ -662,9 +585,6 @@ void daObjKey_c::CollectLastKey(daPly_c &player) {
 void daObjKey_c::StartCollect(daPly_c &p) {
     daPly_c *player = &p;
 
-    /* Word 1, bit (2 << kind): already collected. 1 asks dScStage_c/dMeter/daPly_c
-     * for the new-star fanfare; 0 suppresses it. Kind 7 takes neither arm.
-     * One arm is shorter (0x110 -> 0xe8); the ROM has both. */
     if (gSaveBlock.file.flags1 & (OBJ_KEY_SAVE_FLAG_BIT_BASE << mState))
         gNewStarCollected = 0;
     else
@@ -682,7 +602,6 @@ void daObjKey_c::StartCollect(daPly_c &p) {
     SetCollectAnim(ANIM_CARRY);
     mPlayer = player;
     {
-        /* Through a pointer: mPlayer->mPos.x folds the offset into each load. */
         s32 *pos = &mPlayer->mPos.x;
         mPos.x = pos[0];
         mPos.y = pos[1];
@@ -694,7 +613,6 @@ void daObjKey_c::StartCollect(daPly_c &p) {
 }
 
 void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
-    /* The flag keeps the ROM's moveq and movne pair. */
     unsigned isKey = (actorID == ACTOR_OBJ_KEY);
     if (isKey)
         return StartCollect(player);
@@ -721,7 +639,6 @@ void daObjKey_c::UpdateModelTransform()
     mShadowMatrix.t.x = mPos.x >> 3;
     mShadowMatrix.t.y = mPos.y >> 3;
     mShadowMatrix.t.z = mPos.z >> 3;
-    /* Shadow only while the idle anim (file 0x801b) is showing. */
     if (mAnmModel.file == gPowerStarWaitAnimationFile.filePtr)
         DropShadowRadHeight(mShadowModel, mShadowMatrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
 }
@@ -749,7 +666,6 @@ int daObjKey_c::Render()
         mAnmModel.Render(0);
     } else {
         mAnmModel.Render(&mScale);
-        /* mAnimID == 0 is already the else; the second test is in the ROM. */
         if (sKeyModelFiles[mState] != 0 && mAnimID == 0)
             mModel.Render(0);
     }
@@ -771,7 +687,6 @@ int daObjKey_c::Behavior()
         if (animID == ANIM_CARRY) {
             daPly_c *player = mPlayer;
             if (player != 0) {
-                /* Through a pointer: player->mPos.x folds the offset into each load. */
                 s32 *pos = &player->mPos.x;
                 mPos.x = pos[0];
                 mPos.y = pos[1];
@@ -800,9 +715,7 @@ int daObjKey_c::Behavior()
         mAnmModel.Advance();
         UpdateModelTransform();
         if (mAnmModel.Finished()) {
-            /* The flag keeps the ROM's moveq and movne pair. */
             if (IsActorID(this, ACTOR_OBJ_KEY)) {
-                /* Anim 3's file (gKoopaKeyGetDemoAnimationFile, id 0x44f) stays; the others die. */
                 if (mAnmModel.file != gKoopaKeyGetDemoAnimationFile.filePtr)
                     MarkForDestruction();
             }
@@ -910,9 +823,6 @@ int daObjKey_c::InitResources()
     return 1;
 }
 
-/* Both profiles build the same class. fBase_c's inline operator new forwards to
- * _ZN7fBase_cnwEm; the implicit constructor inlines dEnemyBase_c's base step,
- * the vptr store and the five member constructors. */
 daObjKey_c *daObjKey_c_classInit_LAST_STAR() {
     return new daObjKey_c();
 }
@@ -921,11 +831,6 @@ daObjKey_c *daObjKey_c_classInit_OBJ_KEY() {
     return new daObjKey_c();
 }
 
-/* Static-init globals (was the handwritten __sinit_ov089_021328d4 shard).
- * Definition order is the retail initializer's construction order: the four
- * model handles, then the four animation handles, then the state table the
- * descriptors are copied into. The offset vector between the nodes carries
- * no initializer and emits plain BSS. */
 ModelFile gKoopaKeyModelFile(ASSET_KOOPA_KEY_BMD);
 ModelFile gLuigiKeyModelFile(ASSET_LUIGI_KEY_BMD);
 ModelFile gMarioKeyModelFile(ASSET_MARIO_KEY_BMD);
@@ -939,8 +844,6 @@ VecFx32 sKeyColliderOffset;
 
 ObjKeyStateTable sKeyStates;
 
-/* Collect animations, models, and the extra-model row. Defined after the
-   static-init objects so this file's @NNN numbers stay put. */
 extern "C" ModelFile gMarioCapModelFile;
 extern "C" ModelFile gLuigiCapModelFile;
 extern "C" ModelFile gWarioCapModelFile;

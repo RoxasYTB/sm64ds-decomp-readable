@@ -5,9 +5,6 @@
 
 extern int MenuSound_Play(int a);
 
-/* Plays the sound of tapping `button`: the file buttons sound by the file
- * select's step, the backlight buttons by whether they change anything;
- * MENU_SOUND_TITLE_BUTTON for any other button. */
 int ItemView_PlayChooseSound(int button)
 {
     int sound = MENU_SOUND_TITLE_BUTTON;

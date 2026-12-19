@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Display.h"
@@ -6,16 +5,13 @@
 
 #include "nitro/os/cache.h"
 
-#define THEME_PALETTE_ROW_BYTES 0x20 /* 16 colours */
+#define THEME_PALETTE_ROW_BYTES 0x20
 
 extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
 
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void LayerSlot_UncoverSubScreen(void);
 
-/* For palette states 4..7, loads palette 2..5 into the sub BG palette, then
- * copies row 0xc..0xf (0xc by default) of palette 1 into sub OBJ palette
- * row 0xc and starts a screen fade into LayerSlot_UncoverSubScreen. */
 void LayerSlot_LoadThemePalette(void) {
     Ov007Work *work = gMenuWork;
     short st = work->paletteState->currentState;

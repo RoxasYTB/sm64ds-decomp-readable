@@ -1,31 +1,3 @@
-/* daKinopio_c, reconstructed from the ov085 RTTI record, vtable, factory,
- * destructor pair, state table, and matched methods.
- *
- * The cartridge calls this class `daKinopio_c`: its __si_class_type_info
- * (_ZTI11daKinopio_c) points directly at dActor_c, and its 31-slot vtable
- * (_ZTV11daKinopio_c) overrides only the usual fBase_c lifecycle slots. The
- * vtable's typeinfo word loads that record, and the name string it points to
- * (_ZTS11daKinopio_c) reads `11daKinopio_c`, so this spelling is the cartridge's own.
- * The tree previously coined this class `Toad`; metadata emitted by isolated
- * destructor objects is discard-only.
- *
- * SIZE 0x210 is the literal passed to fBase_c::operator new by the factory
- * daKinopio_c_classInit (historical alias Toad_Spawn).
- * Member subobjects are pinned independently by both constructor and
- * destructor calls: dCcAc_c at 0x0d4, dExtAnmModel_c at 0x108, and dExtShadowModel_c at
- * 0x16c. The two Matrix4x3 objects and state fields are addressed by the
- * class's own nonvirtual methods and pointer-to-member state table.
- *
- * SM64DS proves this class as daKinopio_c through RTTI, allocation size and
- * vtable identity. The factory and profile spellings below are reconstructed
- * source-style names -- evidence-bounded proposals, not recovered SM64DS
- * symbols.
- *
- * daKinopio_c_classInit (historical alias Toad_Spawn)
- * allocates 0x210 and installs this class's cartridge vtable. It backs the
- * KINOPIO registry profile, whose descriptor is reconstructed
- * as g_profile_KINOPIO.
- */
 #ifndef DAKINOPIO_C_H
 #define DAKINOPIO_C_H
 
@@ -48,35 +20,26 @@ struct daKinopio_c : dActor_c {
         const char *name;
     };
 
-    dCcAc_c mCollider;             /* 0x0d4 */
-    dExtAnmModel_c mAnmModel;      /* 0x108 */
-    dExtShadowModel_c mShadowModel;      /* 0x16c */
-    Matrix4x3 mCapTransform;       /* 0x194 */
-    Matrix4x3 mShadowTransform;    /* 0x1c4 */
-    u32 mCapUniqueID;              /* 0x1f4 */
-    daPly_c *mTalkPlayer;          /* 0x1f8 */
-    s32 mState;                    /* 0x1fc */
-    s16 mHeadYaw;                  /* 0x200 */
-    s16 mHeadYawTarget;            /* 0x202 */
-    s16 mHeadPitch;                /* 0x204 */
-    s16 mHeadPitchTarget;          /* 0x206 */
-    u16 mMessageID;                /* 0x208 */
-    u8 mTalkFinished;              /* 0x20a */
-    u8 mVariant;                   /* 0x20b */
-    u8 mStarID;                    /* 0x20c */
-    u8 mOpacity;                   /* 0x20d */
-    u8 mTargetOpacity;             /* 0x20e */
-    u8 mStarReqIndex;              /* 0x20f */
+    dCcAc_c mCollider;
+    dExtAnmModel_c mAnmModel;
+    dExtShadowModel_c mShadowModel;
+    Matrix4x3 mCapTransform;
+    Matrix4x3 mShadowTransform;
+    u32 mCapUniqueID;
+    daPly_c *mTalkPlayer;
+    s32 mState;
+    s16 mHeadYaw;
+    s16 mHeadYawTarget;
+    s16 mHeadPitch;
+    s16 mHeadPitchTarget;
+    u16 mMessageID;
+    u8 mTalkFinished;
+    u8 mVariant;
+    u8 mStarID;
+    u8 mOpacity;
+    u8 mTargetOpacity;
+    u8 mStarReqIndex;
 
-    /* Out of line, and the position is load-bearing. mwccarm emits D2, D0 and
-     * D1 from one definition; with deferred code generation off it emits them
-     * where that definition stands, which is what puts D1 and D0
-     * at the head of this class's text, with the homeless D2
-     * discarded. The two sibling classes in this same overlay, daMip_c and
-     * daC_Jugem_c, declare theirs the same way for the same reason. An inline
-     * definition here is instead materialized only when the vtable is, which in
-     * a merged translation unit is at the END -- measured, that costs nothing in
-     * bytes but emits both variants below the factory. */
     virtual ~daKinopio_c();
 
     virtual int InitResources();
@@ -100,4 +63,4 @@ typedef char daKinopio_c_State_size_must_be_0x14[
 typedef char daKinopio_c_size_must_be_0x210[
     sizeof(struct daKinopio_c) == 0x210 ? 1 : -1];
 
-#endif /* DAKINOPIO_C_H */
+#endif

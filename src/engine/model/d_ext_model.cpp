@@ -1,39 +1,3 @@
-//cpp
-/* The dExt model family: one translation unit.
-
-   Eleven classes, all under their cartridge RTTI names:
-     dExtModel_c          the root (pure-virtual DoSetFile)
-     dExtSimpleModel_c    dExtModel_c + an in-place ModelComponents
-     dExtAnmModel_c       dExtSimpleModel_c + dExtFrameCtrl_c at +0x50
-     dExtBlendAnmModel_c  dExtAnmModel_c that cross-fades between poses
-     dExtAnm2Model_c      dExtAnmModel_c with a second frame controller
-     dExtCommonModel_c    dExtModel_c over a pooled ModelComponents
-     dExtShadowModel_c    dExtModel_c drawing a drop shadow
-     dExtFrameCtrl_c      the frame cursor every animation drives
-     dExtAnmTexPat_c      dExtFrameCtrl_c over a BTP file
-     dExtAnmTexSRT_c      dExtFrameCtrl_c over a BTA file
-     dExtAnmMaterial_c    dExtFrameCtrl_c over a BMA file
-
-   One object, from two independent pieces of evidence. The .text run tiles
-   from dClipper's C1 to dFdDummy_c with no
-   foreign class between. And the .data block, between
-   dClipper's vtable and dFader_c's typeinfo, holds every one of these
-   classes' _ZTI, _ZTS and _ZTV records interleaved with one another, led by
-   the textures-loaded flag AddToCommonModelDataArr reads -- one compiler
-   output, not eleven.
-
-   mwccarm emits .text in reverse source order under default deferred
-   codegen, so the classes and the members inside each run ROM-descending.
-   The six _ZThn80_ destructor thunks are generated after every function, in
-   the source order of the three multiply-inheriting destructors that need
-   them (dExtAnmModel_c, dExtBlendAnmModel_c, dExtAnm2Model_c); that is the
-   block that closes the run.
-
-   RTTI is on, as the cartridge was compiled: the records above are the
-   compiler's own, and every type name the TU emits has its cartridge home
-   in that .data block. The vtables and records are compared against those
-   homes and discarded; this TU claims .text only. */
-
 #include "common.h"
 #include "math/MtxStack.h"
 #include "dExtSimpleModel_c.h"
@@ -51,69 +15,42 @@
 #include "BCA_File.h"
 #include "nitro/fx/fx_cp.h"
 
-/* BMA_ApplyFrame uses these local C-layout views in its implementation TU. */
 struct Model;
 struct MatAnimData;
 
 extern Matrix4x3 gViewMtx;
-/* local extern: the camera-space matrix the Render paths use */
-/* local extern: no header declares it; sizes the transforms buffer from the file */
 extern "C" int BMD_GetTransformBufferSize(void *file);
 #include "Dst.h"
 
-#define EXTMODEL_MATFLAG_FOG    0x8000     /* material flags are POLYGON_ATTR bits: bit 15 enables fog */
-#define EXTMODEL_MATFLAG_HIDDEN 0x80000000 /* the material is not drawn (MODEL_MATERIAL_HIDDEN) */
+#define EXTMODEL_MATFLAG_FOG    0x8000
+#define EXTMODEL_MATFLAG_HIDDEN 0x80000000
 #define EXTMODEL_POLYID_MASK    0xff
-/* defined below; dExtCommonModel_c and dExtShadowModel_c take their pooled
-   components from it */
+
 ModelComponents *GetCommonModelComponents(BMD_File *file);
 extern "C" {
-/* local extern: LoadFile.c defines int(int); the file comes back as a
-   pointer here (banked return row). */
 void *LoadFile(int ov0ID);
-/* local extern: ModelFile_GetKeptSize.c defines int(int *). The caller's shard
-   matched this spelling (banked rows). */
+
 int ModelFile_GetKeptSize(void *ptr);
 }
 
-/* local extern: no header declares it; dExtModel_c's destructor frees the file.
-   decl_common.h's copy is the same spelling; that catch-all does not count. */
 extern "C" void Deallocate(void *ptr);
-/* local extern: no header declares it; CleanCommonModelDataArr clears it.
-   int, not void *: the other readers declare int, and the store of 0 is
-   the same word. */
+
 extern int gStageResourcesReady;
 u32 TrimModelFile(void *ptr);
-/* int frame: a short parameter sign-extends PoseBoneFromOtherAnim and that function
-   no longer reproduces. C linkage matches Model4.cpp. */
-extern "C" void ModelComponents_SetBoneAnimation(int obj, int i, BCA_File *a, int b);
-/* local extern: blends verts toward the old pose in Virtual10/UpdateVerts
-   while blendWeight is still below 1.0. Definition takes char *. */
 
-/* local extern: no header declares it; sizes the mBlendBuffer blend buffer off the
-   file: numBones matrices. */
+extern "C" void ModelComponents_SetBoneAnimation(int obj, int i, BCA_File *a, int b);
+
 extern "C" int BMD_GetBlendBufferSize(void *file);
-/* local extern: no header declares it; initializes ModelComponents' side of
-   the blend buffer. Spelled (int *, int) the way Model4.cpp defines it */
+
 void Model_SetBlendBuffer(int *data, int buf);
-/* local extern: dExtShadowModel_c's live list head, and the flag RenderAll
-   sets once it has drawn the list (InitModel stops linking until CleanAll) */
-/* sShadowModelList is defined with the common-model pool below.
-   sShadowModelsRendered stays extern: the shared word gStageResourcesReady sits
-   between it and the pool, so one .bss claim cannot cover both. */
+
 extern u8 sShadowModelsRendered;
-/* The two shadow model files live in the shared overlay-0/1 region: arm9's own
- * symbols.txt rows for these two addresses sit past .bss and name nothing
- * the link defines. In overlay 0 both addresses fall inside asset path
- * strings, so the objects are overlay 1's .data. */
+
 extern BMD_File gShadowCubeModel;
 extern BMD_File gShadowCylinderModel;
 extern "C" {
-/* local extern: no header declares it; the shadow scale matrix */
 void MTX_Scale43_Veneer(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
-/* local extern: the texture-animation helpers. Each Prepare's ROM body is a
-   0xc long-call veneer (ldr ip, [pc]; bx ip); the registers pass through
-   untouched, so the helper's own two-argument signature is the call surface. */
+
 void BTP_BindToModel(BMD_File *model, BTP_File *file);
 void BTP_ApplyFrame(ModelComponents *model, BTP_File *file, unsigned int frame);
 void BTA_BindToModel(BMD_File *model, BTA_File *file);
@@ -122,17 +59,12 @@ void BMA_BindToModel(BMD_File *model, BMA_File *file);
 void BMA_ApplyFrame(ModelComponents *model, BMA_File *file, unsigned short frame);
 }
 
-/* 0xc-byte records in the common model data array sCommonModelDataArr,
-   counted by sNumCommonModelData. GetCommonModelComponents fills the two
-   owned slots; the destructors and CleanCommonModelDataArr free them. */
 struct CommonModelData {
-    BMD_File *file;              /* 0x00 */
-    ModelComponents *components; /* 0x04 */
-    void *buffer;                /* 0x08 */
+    BMD_File *file;
+    ModelComponents *components;
+    void *buffer;
 };
 
-/* Shadow-list head, pool count, and the textures-loaded flag (starts set).
-   The row array is C linkage: a C++ file-scope struct emits an empty __sinit. */
 dExtShadowModel_c *sShadowModelList;
 int sNumCommonModelData;
 int gLoadTexturesOnRegister = 1;
@@ -140,27 +72,14 @@ int gLoadTexturesOnRegister = 1;
 struct CommonModelData sCommonModelDataArr[100];
 #pragma cplusplus on
 
-/* ---------------------------------------------------------------------------
-   dExtModel_c and dExtSimpleModel_c: the
-   dExtSimpleModel_c run, the dExtModel_c edge interleaved with it, and the
-   unnamed helpers between them.
-   --------------------------------------------------------------------------- */
-
-/* One definition emits C1 and C2. The cartridge homes only C2 (nothing
-   constructs a complete dExtModel_c), so the manifest deadstrips C1. */
 dExtModel_c::dExtModel_c() : modelFile(0) {}
 
-/* One definition emits D2, D0 and D1, in that order: the vptr store is the
-   compiler's; the body releases modelFile. D0 follows with the dExtModel_c
-   operator delete. */
 dExtModel_c::~dExtModel_c() {
     if (modelFile != 0) {
         Deallocate(modelFile);
     }
 }
 
-/* Trims a set-up model file's allocation down to the size its header
-   reports (ModelFile_GetKeptSize). Coined name. */
 u32 TrimModelFile(void *ptr) {
     if (!ptr)
         return 0;
@@ -170,10 +89,6 @@ u32 TrimModelFile(void *ptr) {
     return heap->Reallocate(ptr, newSize);
 }
 
-/* Loads the file offsets, calls the object's DoSetFile through vtable slot 2,
-   and on success reallocs the file down to its reported size. Coined name:
-   SetFile for a file straight from ::LoadFile (LoadAndSetFile, its only
-   caller, runs it right after the load). */
 int dExtModel_c::SetLoadedFile(BMD_File *file, int c, int d) {
     int ret;
     if (!file)
@@ -215,8 +130,6 @@ void *dExtSimpleModel_c::AddToCommonModelDataArr(BMD_File &file) {
     return p;
 }
 
-/* Get-or-create the pooled ModelComponents entry for the pointer-holding
-   siblings (dExtCommonModel_c/dExtShadowModel_c). Coined name. */
 ModelComponents *GetCommonModelComponents(BMD_File *file) {
     CommonModelData *e;
     void *b;
@@ -257,17 +170,10 @@ extern "C" void CleanCommonModelDataArr(void) {
     gStageResourcesReady = 0;
 }
 
-/* One definition emits C1 and C2: the base-chain call to dExtModel_c::C2, the
-   _ZTV17dExtSimpleModel_c vptr store, the flat twelve-word identity copy, and the
-   transformsBuf zero. The cartridge keeps both variants. */
 dExtSimpleModel_c::dExtSimpleModel_c() : transformsBuf(0) {
     mat4x3 = IDENTITY_MATRIX4X3;
 }
 
-/* One definition emits D2, D0 and D1: the vptr store and the dExtModel_c
-   destructor call are the compiler's; the body is the class's one written
-   obligation -- handing transformsBuf back through operator delete[]. D0
-   follows with operator delete. */
 dExtSimpleModel_c::~dExtSimpleModel_c() {
     if (transformsBuf)
         ::operator delete[](transformsBuf);
@@ -374,21 +280,10 @@ void dExtSimpleModel_c::SetMaterialEmissionColor(int index, unsigned int value) 
     data.SetMaterialEmission(value, index);
 }
 
-/* ---------------------------------------------------------------------------
-   dExtAnmModel_c: the method run, then D2, D0, D1,
-   C1 and C2.
-   --------------------------------------------------------------------------- */
-
-/* One definition emits C1 and C2: dExtSimpleModel_c::C2, dExtFrameCtrl_c::C2 at +0x50,
-   both vptr stores, and file = 0. The cartridge keeps both variants. */
 dExtAnmModel_c::dExtAnmModel_c() {
     file = 0;
 }
 
-/* One definition emits D2, D0 and D1, and queues its _ZThn80_ pair for the
-   end of the object. The body is empty: both vptr restores and the base
-   destructor calls are the compiler's, and D0 finishes with
-   operator delete. The cartridge keeps all three. */
 dExtAnmModel_c::~dExtAnmModel_c() {}
 
 void dExtAnmModel_c::UpdateVerts() {
@@ -413,8 +308,6 @@ void dExtAnmModel_c::Virtual18(u32 mat, const Vector3 *scale) {
     dExtSimpleModel_c::Render(scale);
 }
 
-/* Refresh bones without touching verts -- UpdateVerts' first half kept
-   file-local; daMoray_c calls it on a dExtBlendAnmModel_c*. */
 void dExtAnmModel_c::UpdateBonesOnly() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
@@ -431,8 +324,6 @@ void dExtAnmModel_c::SetAnim(BCA_File *animFile, int flags, fx32 speed, u16 star
     }
 }
 
-/* Both this and src adjust by +0x50 for the base call: the first real
-   multiple-inheritance argument conversion in the tree. */
 void dExtAnmModel_c::Copy(const dExtAnmModel_c &src, char *newFile) {
     dExtFrameCtrl_c::Copy(src);
     if (newFile != 0)
@@ -441,19 +332,8 @@ void dExtAnmModel_c::Copy(const dExtAnmModel_c &src, char *newFile) {
         file = src.file;
 }
 
-/* ---------------------------------------------------------------------------
-   dExtBlendAnmModel_c: the method run, then D0, D1
-   and C1.
-   --------------------------------------------------------------------------- */
-
-/* One definition emits C1 and C2. C2 has no cartridge home. blendStep stays
-   uninitialised: Advance seeds it from SetAnim, and the ROM ctor never stores
-   it. Empty body; the two stores are the init list. */
 dExtBlendAnmModel_c::dExtBlendAnmModel_c() : blendWeight(0x1000), mBlendBuffer(0) {}
 
-/* One definition emits D2, D0 and D1, and queues its _ZThn80_ pair. D0 adds
-   operator delete. The written obligation is the conditional free
-   of mBlendBuffer; a bare delete would call operator delete with no test. */
 dExtBlendAnmModel_c::~dExtBlendAnmModel_c() {
     if (mBlendBuffer)
         ::operator delete[](mBlendBuffer);
@@ -467,9 +347,6 @@ int dExtBlendAnmModel_c::DoSetFile(char *file, int a, int b) {
     return InitBlendBuffer(f);
 }
 
-/* DoSetFile's tail: allocates the mBlendBuffer blend buffer sized off the file and
-   hands it plus the ModelComponents member to Model_SetBlendBuffer. It sits between
-   UpdateVerts and DoSetFile in the ROM. Coined name. */
 int dExtBlendAnmModel_c::InitBlendBuffer(char *file) {
     mBlendBuffer = ::operator new[](BMD_GetBlendBufferSize(file));
     void *p = mBlendBuffer;
@@ -534,24 +411,10 @@ void dExtBlendAnmModel_c::SetAnim(BCA_File &animFile, int numBlendFrames, int fl
     }
 }
 
-/* ---------------------------------------------------------------------------
-   dExtAnm2Model_c: the method run, then D0, D1 and
-   C1. A dExtAnmModel_c that carries a second dExtFrameCtrl_c (otherAnim) and
-   the BCA file it plays (otherFile).
-   --------------------------------------------------------------------------- */
-
-/* One definition emits C1 and C2. C2 has no cartridge home. otherFile is
-   declared before otherAnim, so the init list stores it before the member
-   constructor; a body store would land one call too late. */
 dExtAnm2Model_c::dExtAnm2Model_c() : otherFile(0) {}
 
-/* One definition emits D2, D0 and D1, and queues the last _ZThn80_ pair. D0
-   adds operator delete. The body is empty: the vptr stores and the
-   base destructor follow from the class. */
 dExtAnm2Model_c::~dExtAnm2Model_c() {}
 
-/* The second animation's SetAnim, fast path and all: the same body as
-   dExtAnmModel_c::SetAnim, run on otherFile and otherAnim. */
 void dExtAnm2Model_c::SetOtherAnim(BCA_File *animFile, int flags, fx32 speed, u16 startFrame) {
     if (animFile == otherFile) {
         otherAnim.SetFlags(flags);
@@ -562,21 +425,15 @@ void dExtAnm2Model_c::SetOtherAnim(BCA_File *animFile, int flags, fx32 speed, u1
     }
 }
 
-/* Pose bone `bone` from the second animation at its current frame. daPly_c
-   calls it on a body model with bone 8; the int `self` keeps daPly_c's
-   declaration and this definition in agreement. */
 void dExtAnm2Model_c::PoseBoneFromOtherAnim(int bone) {
     s32 frame = otherAnim.currFrame;
     ModelComponents_SetBoneAnimation((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
 }
 
-/* Release bone `bone` back to the primary animation (no file, frame 0). */
 void dExtAnm2Model_c::ReleaseBoneToMainAnim(int bone) {
     ModelComponents_SetBoneAnimation((int)&data, bone, 0, 0);
 }
 
-/* otherAnim.Copy(src) upcasts src to its dExtFrameCtrl_c BASE (+0x50): the
-   second animation is seeded from the first one's state. */
 void dExtAnm2Model_c::Copy(const dExtAnm2Model_c &src, char *newFile, BCA_File *newOtherFile) {
     dExtAnmModel_c::Copy(src, newFile);
     otherAnim.Copy(src);
@@ -586,21 +443,10 @@ void dExtAnm2Model_c::Copy(const dExtAnm2Model_c &src, char *newFile, BCA_File *
         otherFile = src.otherFile;
 }
 
-/* ---------------------------------------------------------------------------
-   dExtCommonModel_c: the dExtModel_c sibling whose
-   rendering state is a POINTER into a pooled ModelComponents block
-   (GetCommonModelComponents) rather than an in-place struct.
-   --------------------------------------------------------------------------- */
-
 dExtCommonModel_c::dExtCommonModel_c() : data(0) {
     mat4x3 = IDENTITY_MATRIX4X3;
 }
 
-/* An empty body; the vtable store at the top and the dExtModel_c subobject
- * call at the bottom are what `struct dExtCommonModel_c : dExtModel_c` and
- * `virtual ~dExtCommonModel_c()` already mean, and the compiler emits them around
- * it. Neither member has a destructor, so the ROM's 0x24 bytes are exactly
- * that. D0 is generated from the same body plus operator delete. */
 dExtCommonModel_c::~dExtCommonModel_c() {}
 
 int dExtCommonModel_c::DoSetFile(char *file, int a, int b) {
@@ -622,7 +468,6 @@ void dExtCommonModel_c::Render(const VecFx32 *scale) {
     data->Render(&modelView, scale);
 }
 
-/* ORs flags into every material. */
 void dExtCommonModel_c::SetMaterialFlags(u32 flags) {
     BMD_File *file = data->modelFile;
     u32 n = file->numMaterials;
@@ -639,26 +484,8 @@ void dExtCommonModel_c::SetPolygonID(u32 id) {
     data->SetPolygonID(id);
 }
 
-/* ---------------------------------------------------------------------------
-   dExtShadowModel_c: the dExtModel_c sibling that
-   draws an actor's ground shadow from a shared cylinder or cuboid BMD_File.
-   Every live instance sits on a global intrusive doubly-linked list (head
-   sShadowModelList): InitModel links in, the destructor unlinks, RenderAll
-   walks the list and sets sShadowModelsRendered, and CleanAll empties it and
-   clears the flag. InitModel does not link while the flag is set.
-   --------------------------------------------------------------------------- */
-
-/* An empty body; the three null stores after the vptr are exactly the member
- * init list -- mat at +0xc and the live-list links prev/next at +0x20/+0x24,
- * the same links ~dExtShadowModel_c unlinks. */
 dExtShadowModel_c::dExtShadowModel_c() : mat(0), prev(0), next(0) {}
 
-/* Only the unlink is written by hand: the vtable store at the top and the
- * dExtModel_c subobject call at the bottom are the compiler's. The list is
- * singly-headed, so removing the first node is the case that needs the head
- * compared against `this`; every other node is reached through its
- * predecessor. D0 is generated from the same body plus operator
- * delete. */
 dExtShadowModel_c::~dExtShadowModel_c() {
     if (prev)
         prev->next = next;
@@ -672,9 +499,6 @@ dExtShadowModel_c::~dExtShadowModel_c() {
     next = 0;
 }
 
-/* Overrides the base slot, so it takes (char *, int, int) like its
-   siblings; the polygon-ID argument is simply never used -- a shadow has
-   no polygon ID to set. */
 int dExtShadowModel_c::DoSetFile(char *file, int a, int b) {
     data = GetCommonModelComponents((BMD_File *)file);
     if (data == 0)
@@ -701,7 +525,6 @@ int dExtShadowModel_c::InitCylinder() {
     return SetFile(&gShadowCylinderModel, 1, -1);
 }
 
-/* The three scales are fx32 scalars. */
 void dExtShadowModel_c::InitModel(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz, u8 opacity) {
     mat = m;
     scale.x = sx;
@@ -722,8 +545,7 @@ void dExtShadowModel_c::CleanAll() {
             dExtShadowModel_c *nx = sShadowModelList->next;
             if (nx)
                 nx->prev = 0;
-            /* the ROM re-reads the head for this store instead of keeping
-               it in a register */
+
             sShadowModelList->next = 0;
             sShadowModelList = nx;
         } while (sShadowModelList);
@@ -731,8 +553,6 @@ void dExtShadowModel_c::CleanAll() {
     sShadowModelsRendered = 0;
 }
 
-/* The scratch matrix's translation y is lifted two units so the shadow sits
-   above the ground. */
 void dExtShadowModel_c::RenderAll() {
     dExtShadowModel_c *node = sShadowModelList;
     if (node) {
@@ -752,26 +572,11 @@ void dExtShadowModel_c::RenderAll() {
     sShadowModelsRendered = 1;
 }
 
-/* ---------------------------------------------------------------------------
-   dExtFrameCtrl_c: the animation-playback root, a
-   frame cursor the model and animation classes drive. LoadFile
-   and UpdateFileOffsets are statics of this class too, but they
-   link in other translation units.
-   --------------------------------------------------------------------------- */
-
-/* The vptr store is synthesized, then the body zeroes currFrame (+0x8) and
- * sets speed (+0xc) to 0x1000 = 1.0, in that order. C1 and C2 are the same
- * code (root class, nothing to chain); every ROM caller of C2 is a derived
- * base step. */
 dExtFrameCtrl_c::dExtFrameCtrl_c() {
     currFrame = 0;
     speed = FX32_ONE;
 }
 
-/* The destructor, first among the class's virtuals and so its key function.
- * The body is empty; D0 adds the call to operator delete. dExtFrameCtrl_c has no virtual bases, so D1 and D2 are
- * the same code: a vtable slot reaches D1, a derived destructor's base step
- * reaches D2. */
 dExtFrameCtrl_c::~dExtFrameCtrl_c() {}
 
 void dExtFrameCtrl_c::Advance() {
@@ -851,17 +656,11 @@ bool dExtFrameCtrl_c::WillHitFrame(int frame) const {
     return false;
 }
 
-/* Copies the three members and leaves the vptr alone. */
 void dExtFrameCtrl_c::Copy(const dExtFrameCtrl_c &anim) {
     numFramesAndFlags = anim.numFramesAndFlags;
     currFrame = anim.currFrame;
     speed = anim.speed;
 }
-
-/* ---------------------------------------------------------------------------
-   dExtAnmTexPat_c: dExtFrameCtrl_c child driving
-   BTP-file playback.
-   --------------------------------------------------------------------------- */
 
 dExtAnmTexPat_c::dExtAnmTexPat_c() {
     file = 0;
@@ -869,8 +668,6 @@ dExtAnmTexPat_c::dExtAnmTexPat_c() {
 
 dExtAnmTexPat_c::~dExtAnmTexPat_c() {}
 
-/* The header's first word is the frame count handed to SetAnimation, as in
-   the sibling BTA. */
 void dExtAnmTexPat_c::SetFile(BTP_File &animFile, int flags, fx32 speed, u16 startFrame) {
     if (&animFile == file) {
         SetFlags(flags);
@@ -885,15 +682,9 @@ void dExtAnmTexPat_c::Update(ModelComponents &model) {
     BTP_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
-/* Static: no this. */
 void dExtAnmTexPat_c::Prepare(BMD_File &model, BTP_File &animFile) {
     BTP_BindToModel(&model, &animFile);
 }
-
-/* ---------------------------------------------------------------------------
-   dExtAnmTexSRT_c: dExtFrameCtrl_c child driving
-   BTA-file playback.
-   --------------------------------------------------------------------------- */
 
 dExtAnmTexSRT_c::dExtAnmTexSRT_c() {
     file = 0;
@@ -915,15 +706,9 @@ void dExtAnmTexSRT_c::Update(ModelComponents &model) {
     BTA_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
-/* Static: no this. */
 void dExtAnmTexSRT_c::Prepare(BMD_File &model, BTA_File &animFile) {
     BTA_BindToModel(&model, &animFile);
 }
-
-/* ---------------------------------------------------------------------------
-   dExtAnmMaterial_c: dExtFrameCtrl_c child driving
-   BMA-file playback. The lowest class in the object, so the last in source.
-   --------------------------------------------------------------------------- */
 
 dExtAnmMaterial_c::dExtAnmMaterial_c() {
     file = 0;
@@ -945,7 +730,6 @@ void dExtAnmMaterial_c::Update(ModelComponents &model) {
     BMA_ApplyFrame(&model, file, (u16)((u32)currFrame >> 12));
 }
 
-/* Static: no this. */
 void dExtAnmMaterial_c::Prepare(BMD_File &model, BMA_File &animFile) {
     BMA_BindToModel(&model, &animFile);
 }

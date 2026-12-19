@@ -2,8 +2,6 @@
 #include "Ov007Picker.h"
 #include "Ov007Fixed.h"
 
-/* Sets each point's link direction to its rest offset from restPos, scaled
- * by scaleX on x and scaleY on y. */
 void Picker_ScaleLinkDirs(struct Ov007Picker *self, int scaleX, int scaleY) {
     int i;
     int j;
@@ -34,7 +32,6 @@ void Picker_ScaleLinkDirs(struct Ov007Picker *self, int scaleX, int scaleY) {
                 dx = restX - x;
                 dy = restY - y;
 
-                /* Spelled out: FX_MUL's cast changes the register use. */
                 dir[0] = ((scaleX64 * dx + FX_ROUND_HALF) >> 12);
                 dir[1] = ((scaleY64 * dy + FX_ROUND_HALF) >> 12);
                 j++;

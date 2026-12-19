@@ -1,39 +1,6 @@
-//cpp
-/* Big Boo's Haunt animated-furniture traps: the mesh-collision callback and
- * the four factories -- ov063/daTrsTrap_c_classInit.
- *
- * This file is the whole linker unit, 6 functions:
- *   daTrsTrap_c::LatchStandingActor  LatchStandingActor  latches the player into mStandingActor
- *   daTrsTrap_c::OnMeshClsnTouch  OnMeshClsnTouch     the dBgW callback, forwarding to it
- *   daTrsTrap_c_classInit_TERESAPIT  daTrsTrap_c_classInit_TERESAPIT, _MERRYGOROUND, _BOOKSHELF,
- *               _KAIDAN
- * Below it, the method TU (d_a_trs_trap.cpp) ends at daTrsTrap_c::LatchStandingActor with
- * InitResources. Above it, daObjTh_Fall_Block_c opens.
- *
- * KAIDAN, BOOKSHELF, MERRYGOROUND, and TERESAPIT all construct the ROM-proven
- * daTrsTrap_c class: each allocates 852 = 0x354, runs dActor_c's C2, stores
- * _ZTV11daTrsTrap_c, and constructs the dExtSimpleModel_c and dBgW_KcMbg members -- which
- * is what proves four spawn profiles of one class and not four classes. The
- * synthesized ctor from `return new` reproduces that sequence exactly, so the
- * hand-rolled operator-new/C2/vtable-store spelling is gone.
- *
- * InitResources installs OnMeshClsnTouch as mMovingMeshCollider's callback
- * word; it reaches the trap as its second argument and the colliding actor as
- * its third. OnMeshClsnTouch is a static member because the collider stores
- * its raw address; LatchStandingActor is an ordinary member. The ROM names
- * neither, so both names are descriptive.
- *
- * Reverse ROM order: without `#pragma defer_codegen off` mwcc emits the
- * functions last-defined first.
- *
- * NOTES:
- * - LatchStandingActor keeps its int temporary: `if (actor->actorID == 0xbf)`
- *   does not match the ROM.
- */
 #include "daTrsTrap_c.h"
 #include "dBgW.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
 daTrsTrap_c *daTrsTrap_c_classInit_KAIDAN(void) {

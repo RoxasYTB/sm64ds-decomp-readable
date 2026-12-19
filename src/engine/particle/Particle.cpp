@@ -1,15 +1,3 @@
-//cpp
-/* engine/particle/Particle.cpp -- Particle TU
- *
- * The singleton particle engine's core translation unit: dPa_c's lifecycle
- * (construct, Initialise, Update, destruct; the tree called the class
- * Particle::SysTracker until notes/particle-dpa-naming.md), the System::New front door and
- * its fixed-effect-id wrapper family, the Texture VRAM allocators, RenderAll,
- * and SetSelfDestructFlag. The constructor publishes the current dPa_c in the
- * global pointer gParticleControl; every wrapper reaches it through that.
- *
- * mwccarm emits .text in reverse source order here, so the definitions below
- * run ROM-descending; the roster above reads ROM-ascending. */
 #include "types.h"
 #include "Heap.h"
 #include "decl_common.h"
@@ -24,18 +12,17 @@
 #include "Memory.h"
 #include "private/particle_resource_header.h"
 
-#define PAL_LOW_ALIGN      8  /* low-address palette blocks are 8-byte aligned */
-#define PAL_HIGH_ALIGN     16 /* high-address palette blocks are 16-byte aligned */
-#define PARTICLE_POLYID_MIN 0x1a /* polygon IDs the particle systems cycle through */
+#define PAL_LOW_ALIGN      8
+#define PAL_HIGH_ALIGN     16
+#define PARTICLE_POLYID_MIN 0x1a
 #define PARTICLE_POLYID_MAX 0x3e
-#define PARTICLE_POLYGON_ATTR 0x8000 /* POLYGON_ATTR bit 15 */
-#define LZ77_MAGIC_SIZE    4   /* the compressed stream starts after the 4-byte magic */
-#define LZ77_SIZE_SHIFT    8   /* the size word keeps the decompressed size above the type byte */
-#define SPL_FLAG_SELF_DESTRUCT 0x4000 /* SystemDefinition::Data flags bit 14 */
+#define PARTICLE_POLYGON_ATTR 0x8000
+#define LZ77_MAGIC_SIZE    4
+#define LZ77_SIZE_SHIFT    8
+#define SPL_FLAG_SELF_DESTRUCT 0x4000
 
 void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *renderState);
 extern "C" {
-
 void DecompressLZ16(const void* src, void* dst);
 }
 
@@ -44,7 +31,6 @@ extern u32 sParticlePalVramLowCursor;
 extern u32 sParticlePalVramHighCursor;
 extern signed char gCurrentSublevel;
 
-/* Magic Initialise compares against a resource file. The last four bytes stay zero. */
 #pragma cplusplus off
 unsigned char sLz77Magic[8] = {'L', 'Z', '7', '7'};
 #pragma cplusplus on
@@ -84,7 +70,6 @@ extern "C" char *Particle_AllocFromHeap(int size) {
 }
 
 namespace Particle {
-
 u32 Texture::AllocTexVram(u32 size, bool isTexel4x4)
 {
     if (isTexel4x4) {
@@ -110,17 +95,15 @@ u32 Texture::AllocPalVram(u32 size, bool fromLowAddress)
     sParticlePalVramHighCursor = address;
     return address;
 }
-
 }
 
-/* The particle heap and SPL manager sizes; the Bowser fights get more. */
 #define PARTICLE_HEAP_SIZE          0x8c00
 #define PARTICLE_NUM_SYSTEMS        40
 #define PARTICLE_NUM_PARTICLES      256
 #define PARTICLE_HEAP_SIZE_BOSS     0xa800
 #define PARTICLE_NUM_SYSTEMS_BOSS   64
 #define PARTICLE_NUM_PARTICLES_BOSS 320
-#define PA_SUBLEVEL_KOOPA1_BOSS     0x24 /* SUBLEVEL_KOOPA1_BOSS */
+#define PA_SUBLEVEL_KOOPA1_BOSS     0x24
 #define PA_SUBLEVEL_KOOPA2_BOSS     0x26
 #define PA_SUBLEVEL_KOOPA3_BOSS     0x28
 
@@ -154,8 +137,6 @@ void dPa_c::Initialise() {
     if (memcmp((u8 *)gEmbeddedParticleResource, sLz77Magic, LZ77_MAGIC_SIZE) != 0) {
         mResourceFile = (void *)gEmbeddedParticleResource;
     } else {
-        /* The compressed stream starts at +4; its header word carries the
-           decompressed size in the upper 24 bits. */
         char *file = (char *)gEmbeddedParticleResource;
         u32 size = *(u32 *)(file + LZ77_MAGIC_SIZE) >> LZ77_SIZE_SHIFT;
         void *dst = Memory::Allocate(size);
@@ -169,9 +150,6 @@ void dPa_c::Initialise() {
     SPLManager_UploadPalettesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocPalVram);
 
     if (mResourceFile != (void *)gEmbeddedParticleResource) {
-        /* The textures are in VRAM now; keep only the resource's resident
-           part. allocSize is reused for it: a fresh local takes r4 where the
-           ROM has r5. */
         Heap *heap = Memory::defaultHeapPtr;
         allocSize = ((ParticleResourceHeader *)mResourceFile)->residentSize;
         heap->_Sizeof(mResourceFile);
@@ -185,7 +163,6 @@ void dPa_c::Update() {
 }
 
 namespace Particle {
-
 void RenderAll()
 {
     dPa_c *particle = gParticleControl;
@@ -208,9 +185,6 @@ System *System::FromUniqueID(u32 uniqueID) {
     return emitter->mEmitter;
 }
 
-/* A live uniqueID moves its system to the new position (and direction, when
- * one is given) and re-runs the callback's SpawnParticles; anything else
- * starts a fresh system of definitionID. */
 int System::New(u32 uniqueID, u32 definitionID, fx32 x, fx32 y, fx32 z, const Vector3_16f *dir,
                 dPa_c::level_c::callback_c *callback) {
     dPa_c::level_c::emitter_c *found;
@@ -247,7 +221,6 @@ int System::New(u32 uniqueID, u32 definitionID, fx32 x, fx32 y, fx32 z, const Ve
 }
 
 namespace Particle {
-
 u32 System::NewCheckWater(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
                           const Vector3_16f *dir) {
     return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckWaterCallback);
@@ -268,8 +241,6 @@ u32 System::NewFitWaterRaised(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z
     return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mFitWaterRaisedCallback);
 }
 
-/* System::New with dPa_c's checkYoganCallback_c ("yogan" is lava);
-   daObjLava_c's popping lava bubbles are its one caller. */
 u32 System::NewCheckYogan(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
                           const Vector3_16f *dir) {
     return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckYoganCallback);
@@ -277,7 +248,6 @@ u32 System::NewCheckYogan(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
 }
 
 namespace Particle {
-
 u32 System::NewWeather(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z, const Vector3_16f *dir,
                        u8 numWeatherEffectsNow) {
     dPa_c::level_c::clipCallback_c *callback = &gParticleControl->mWeatherCallback;
@@ -298,10 +268,6 @@ void RunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
 }
 
 namespace Particle {
-
-/* RunningSlidingDustAt for Mega Mario: daPly_c calls this instead whenever
-   mIsMega is set. Effect 0x61 is effect 0xda's dust (same texture, shape,
-   lifetime and animation) at twice the emitter radius. */
 void MegaRunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
     gParticleControl->mMegaRunningSlidingDustSystemID =
         System::New(gParticleControl->mMegaRunningSlidingDustSystemID, kPtclMegaRunningDust, x, y,
@@ -310,7 +276,6 @@ void MegaRunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
 }
 
 namespace Particle {
-
 void System::NewBigSplash(fx32 x, fx32 y, fx32 z) {
     gParticleControl->mBigSplashSystemID = New(gParticleControl->mBigSplashSystemID, kPtclBigSplash,
                                                x, y, z, 0, &gParticleControl->mBigSplashCallback);
@@ -318,7 +283,6 @@ void System::NewBigSplash(fx32 x, fx32 y, fx32 z) {
 }
 
 namespace Particle {
-
 u32 System::NewSplash(fx32 x, fx32 y, fx32 z) {
     dPa_c *particle = gParticleControl;
     u32 result =
@@ -337,7 +301,6 @@ u32 System::NewBubble(fx32 x, fx32 y, fx32 z) {
 }
 
 namespace Particle {
-
 u32 System::NewRipple(fx32 x, fx32 y, fx32 z) {
     dPa_c *particle = gParticleControl;
     u32 result =
@@ -348,9 +311,6 @@ u32 System::NewRipple(fx32 x, fx32 y, fx32 z) {
 }
 
 namespace Particle {
-
-/* daObjFire_c's RED_FLAME. Effect 0x118 is kPtclFlame's red-orange
-   flipbook (textures 14..21) as a continuous emitter. */
 u32 System::NewRedFlame(fx32 x, fx32 y, fx32 z) {
     dPa_c *particle = gParticleControl;
     u32 result =
@@ -359,8 +319,6 @@ u32 System::NewRedFlame(fx32 x, fx32 y, fx32 z) {
     return result;
 }
 
-/* daObjFire_c's BLUE_FLAME (actor 0x13d): effect 0x117, NewRedFlame's
-   emitter on the other flame flipbook (textures 6..13). */
 u32 System::NewBlueFlame(fx32 x, fx32 y, fx32 z) {
     dPa_c *particle = gParticleControl;
     u32 result = New(particle->mBlueFlameSystemID, kPtclObjBlueFire, x, y, z, 0,
@@ -403,10 +361,8 @@ void System::NewFlamethrowerBlueB(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocit
 }
 
 namespace Particle {
-
 void SetSelfDestructFlag(u32 definitionID)
 {
     gParticleControl->mManager->mDefinitions[definitionID].data->flags |= SPL_FLAG_SELF_DESTRUCT;
 }
-
 }

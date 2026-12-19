@@ -1,36 +1,23 @@
-//cpp
-/* Pair-match minigame scene 2: 25 functions. The board is 40 card objects
- * on an intrusive doubly-linked list.
- *
- * Functions run in REVERSE of ROM order (highest address first); do not
- * reorder. There is no opt_propagation pragma: it applies to the whole
- * file, and turning it off breaks four other functions.
- *
- * leftovers:
- *   - the ov004 helpers and the data_ov006 globals are unnamed in
- *     symbols.txt.
- */
-
 #define MCARLO2_BOARD_COLS   5
-#define MCARLO2_BOARD_CARDS  20 /* the board is 5 columns x 4 rows */
+#define MCARLO2_BOARD_CARDS  20
 #define MCARLO2_DECK_CARDS   40
-#define MCARLO2_CARD_STEP_X  32 /* column spacing of the board, in pixels */
+#define MCARLO2_CARD_STEP_X  32
 #define MCARLO2_BOARD_LEFT   0x30
 #define MCARLO2_ROW_STEP_Y   0x30
 #define MCARLO2_BOARD_ROWS   4
-#define MCARLO2_NUM_FACES    10  /* entries of sMCarlo2FaceCounts */
+#define MCARLO2_NUM_FACES    10
 #define MCARLO2_LAST_BOARD_STEP 9
-#define MC2_ROUND_INITIAL_DEAL 2 /* UpdateState: the first board is dealt row by row */
-#define MC2_ROUND_PLAY        3  /* cards are revealed and picked */
-#define MC2_ROUND_WAIT_DEALER 4  /* CanEndState: waits for the dealer to be idle */
-#define MC2_ROUND_WAIT_TOUCH  5  /* waits for a tap, then flips the dealt cards */
-#define MC2_ROUND_FLIPPED     6  /* waits MCARLO2_HALF_SECOND_FRAMES, then the round may end */
+#define MC2_ROUND_INITIAL_DEAL 2
+#define MC2_ROUND_PLAY        3
+#define MC2_ROUND_WAIT_DEALER 4
+#define MC2_ROUND_WAIT_TOUCH  5
+#define MC2_ROUND_FLIPPED     6
 #define MCARLO2_TOP_SCREEN_Y_OFFSET 0x20
 #define MCARLO2_OBJ_PLTT_BYTES 0x100
-#define MCARLO2_START_STOCK  10 /* mCredits when the minigame starts */
+#define MCARLO2_START_STOCK  10
 #define MCARLO2_HALF_SECOND_FRAMES 30
-#define MCARLO2_REVEAL_FROM  10 /* the dealer reveals the deck while 11 to 18 cards are on the board */
-#define MCARLO2_REVEAL_COUNT 2 /* cards the dealer reveals per StartReveal call */
+#define MCARLO2_REVEAL_FROM  10
+#define MCARLO2_REVEAL_COUNT 2
 #define MCARLO2_REVEAL_TO    18
 #define MCARLO2_DECK_X       232
 #define MCARLO2_DECK_NUMBER_Y 0x28
@@ -38,14 +25,14 @@
 #define MCARLO2_BLINK_X      0xe0
 #define MCARLO2_BLINK_Y      0xa0
 #define MCARLO2_DECK_PILE_X  0x70
-#define MCARLO2_DEAL_SPEED   0x124 /* the factor (20.12) mStep.Scale applies to the vector to the slot */
-#define MCARLO2_ADJACENT     2     /* cards within this many columns and rows form a pair */
-#define MCARLO2_TOUCH_X_MIN  7     /* a tap hits a card when (tap - card pos) is within (7, 0x28) in x and (0, 0x31) in y */
+#define MCARLO2_DEAL_SPEED   0x124
+#define MCARLO2_ADJACENT     2
+#define MCARLO2_TOUCH_X_MIN  7
 #define MCARLO2_TOUCH_X_END  0x28
 #define MCARLO2_TOUCH_Y_END  0x31
 #define MCARLO2_PAIR_DELAY_FRAMES 32
-#define MCARLO2_BLINK_BIT    8     /* gGlobalTimer bit that makes a selected card flash */
-#define MCARLO2_FLIP_FRAMES  5     /* sprite frames per card face */
+#define MCARLO2_BLINK_BIT    8
+#define MCARLO2_FLIP_FRAMES  5
 #define MCARLO2_SPRITE_CENTER 0x18
 
 #include "dScMgMCarlo2_c.h"
@@ -64,7 +51,6 @@
 #include "sound_data.h"
 #include "mg_limits.h"
 
-/* A card's state (mState) and the board's 5x4 slots */
 #define MC2_CARD_WAITING 0
 #define MC2_CARD_DEALING 1
 #define MC2_CARD_IDLE    2
@@ -74,21 +60,12 @@
 #define MC2_BOARD_SLOTS  0x14
 #define MC2_LAST_SLOT    0x13
 
-/* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
 extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" void Mg_CommitRecords(void);
 extern "C" s32 GetGameLanguage(void);
-
-/* sMCarlo2Cards is the head of the live card list and _02142568 its
- * tail (SetupBoard builds it); _0214256c heads the list of cleared cards,
- * which UpdateBoard deals back onto the tail. _02142570 and _02142574 are the
- * first and second card picked, and _02142578 is the card in slot 19, the
- * last one on the board, where the draw passes start. */
-
-/* Globals that decl_common.h does not already declare with these types. */
 
 extern dMgMCarlo2CardObj_c *sMCarlo2CardTail;
 
@@ -103,26 +80,18 @@ extern dMgMCarlo2CardObj_c *sMCarlo2CardsTail;
 extern dMgMCarlo2CardObj_c *sMCarlo2Cards;
 
 extern s16 sMCarlo2BoardDelay[];
-/* frames left before the pair resolves  */
 extern s16 sMCarlo2CardsMoving;
-/* pieces still animating                */
 extern s16 sMCarlo2BoardStep;
-/* difficulty row into sMCarlo2BoardRows */
 extern int sMCarlo2FaceCounts[];
-/* per-face weights the picker draws from  */
 extern OamAttr *sMgCardSprites[];
 
-/* Twenty-three sprite words. The static initializer copies them out of
- * sMgCardSprites in this order; an in-order copy does not. */
 extern OamAttr *sMCarlo2CardSprites[23];
 
 extern unsigned short sMCarlo2CardFrameSprites[];
 
 extern "C" {
-/* Starting per-face weights, copied into sMCarlo2FaceCounts. */
 extern const int sMCarlo2StartFaceCounts[10] = {8, 8, 8, 8, 8, 0, 0, 0, 0, 0};
 
-/* Weight added to each face, one row per difficulty step. */
 extern const int sMCarlo2BoardRows[10][10] = {
     {4, 4, 4, 4, 4, 0, 0, 0, 0, 0}, {2, 2, 4, 4, 4, 4, 0, 0, 0, 0}, {2, 2, 2, 2, 4, 4, 4, 0, 0, 0},
     {2, 2, 2, 2, 2, 2, 4, 4, 0, 0}, {0, 4, 2, 2, 2, 2, 2, 2, 4, 0}, {2, 0, 4, 2, 2, 2, 2, 2, 2, 2},
@@ -130,7 +99,6 @@ extern const int sMCarlo2BoardRows[10][10] = {
     {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
 };
 
-/* Card tile file ids, indexed by GetGameLanguage. */
 int sMCarlo2CardNcgByLanguage[5] = {186, 188, 183, 184, 185};
 }
 
@@ -155,21 +123,15 @@ extern "C" {
 int Dealer_Load(void *t);
 }
 
-/* C++ linkage: the reference parameters are part of the ROM names. */
-
 dMgMCarlo2CardObj_c::dMgMCarlo2CardObj_c()
     : mPrev(0), mNext(0)
 {
 }
 
-/* `new` inlines the implicit constructor: the base chain, this class's
-   vptr, then mDealer and the card array in declaration order. */
 void *dScMgMCarlo2_c_classInit() {
     return new dScMgMCarlo2_c;
 }
 
-/* Slot 0. Loads the card tiles and palette, sets up the shared table, and
- * deals the first board through the slot-18 reset. */
 s32 dScMgMCarlo2_c::InitResources()
 {
     int lang;
@@ -200,22 +162,20 @@ s32 dScMgMCarlo2_c::InitResources()
     return 1;
 }
 
-/* Resets the whole board: rebuild the 40 pieces, clear the match latch,
- * re-arm the shared table, then hand the score display a zero. */
-void dScMgMCarlo2_c::StartRound(int /* arg */)
+void dScMgMCarlo2_c::StartRound(int )
 {
     dScMgMCarlo2_c::SetupBoard(mArray);
     sMCarlo2PickAllowed = 0;
     mDealCount = 0;
     mDealer.mReserved = 1;
-    mDealer.StartShuffle(4 /* shuffle rounds */, 4 /* deal signals */, &mDealCount);
+    mDealer.StartShuffle(4 , 4 , &mDealCount);
     mDealer.mHand = 1;
     mTimer = 0;
     Mg_SubmitScore(0);
     mRoundState = 1;
 }
 
-int dScMgMCarlo2_c::CanEndState(int /* mode */)
+int dScMgMCarlo2_c::CanEndState(int )
 {
     short state = mRoundState;
     switch (state) {
@@ -226,8 +186,7 @@ int dScMgMCarlo2_c::CanEndState(int /* mode */)
         break;
     case MC2_ROUND_WAIT_TOUCH: {
         unsigned char idx = gActivePlayerSlot;
-        /* Nested on purpose: `found = A && B` lets the compiler drop the
-         * variable, and the ROM keeps it. */
+
         int found = 0;
         if (gTouchInfo[idx].held != 0) {
             found = gTouchInfo[idx].edge != 0;
@@ -256,7 +215,6 @@ static inline int HasSelectedPair() {
     return sMCarlo2FirstPick != 0 && sMCarlo2SecondPick != 0;
 }
 
-/* Slot 6. sMCarlo2DealProgress is the dealt-card count, shifted left 12. */
 s32 dScMgMCarlo2_c::Behavior()
 {
     switch (mRoundState) {
@@ -267,7 +225,6 @@ s32 dScMgMCarlo2_c::Behavior()
             mPromptBlinkCount = 1;
             mPromptBlinkTimer = 0;
         }
-        /* fall through */
     case MC2_ROUND_INITIAL_DEAL:
         sMCarlo2DealProgress = mDealCount * MCARLO2_BOARD_COLS << 12;
         if (mDealCount == MCARLO2_BOARD_ROWS) {
@@ -286,7 +243,7 @@ s32 dScMgMCarlo2_c::Behavior()
             if (sMCarlo2DeckSize != 0 && dealt > MCARLO2_REVEAL_FROM && dealt <= MCARLO2_REVEAL_TO && mDealer.IsIdle() != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
-                mDealer.StartReveal(MCARLO2_REVEAL_COUNT, &mDealCount); /* with exactly this many cards left in the deck the dealer ends on deal_end */
+                mDealer.StartReveal(MCARLO2_REVEAL_COUNT, &mDealCount);
                 if (sMCarlo2DeckSize == MCARLO2_REVEAL_COUNT)
                     mDealer.mHand = 0;
             } else {
@@ -323,8 +280,6 @@ s32 dScMgMCarlo2_c::Behavior()
     return 1;
 }
 
-/* Slot 9. Draws the score, then the cards still moving, then the settled
- * ones. Both passes walk mPrev from sMCarlo2CardsTail. */
 s32 dScMgMCarlo2_c::Render()
 {
     short score;
@@ -367,7 +322,6 @@ s32 dScMgMCarlo2_c::Render()
     return 1;
 }
 
-/* Slot 3. */
 s32 dScMgMCarlo2_c::CleanupResources()
 {
     Mg_CommitRecords();
@@ -401,12 +355,12 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
         return;
 
     if (mSlot >= MC2_BOARD_SLOTS) {
-        mPos.x = (MCARLO2_DECK_PILE_X - ((sMCarlo2DeckSize >> 2) << 1)) << 12; /* the pile shifts left 2 px per 4 cards */
+        mPos.x = (MCARLO2_DECK_PILE_X - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
         sMCarlo2CardsTail = this;
         mState = MC2_CARD_DEALING;
     } else if (mState == MC2_CARD_WAITING) {
-        mPos.x = (MCARLO2_DECK_PILE_X - ((sMCarlo2DeckSize >> 2) << 1)) << 12; /* the pile shifts left 2 px per 4 cards */
+        mPos.x = (MCARLO2_DECK_PILE_X - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
         mState = MC2_CARD_SLIDING;
         sMCarlo2CardsMoving++;
@@ -647,7 +601,6 @@ int dScMgMCarlo2_c::BoardBusy() {
     return ret;
 }
 
-/* One exit on purpose: early `return 0`s cost 8 bytes. */
 int dScMgMCarlo2_c::BoardReady() {
     int dealt = (sMCarlo2DealProgress << 4) >> 16;
     int ready = 0;
@@ -770,8 +723,8 @@ void dScMgMCarlo2_c::UpdateBoard()
 
             sMCarlo2SecondPick = 0;
             sMCarlo2FirstPick = 0;
-            ApproachLinear2(sMCarlo2Score, MG_COUNTER_MAX, 2); /* the score ticks up 2 a frame */
-            ApproachLinear2(sMCarlo2CardsWanted, 0, 2); /* the cards-wanted gauge drops 2 a frame */
+            ApproachLinear2(sMCarlo2Score, MG_COUNTER_MAX, 2);
+            ApproachLinear2(sMCarlo2CardsWanted, 0, 2);
             Mg_SubmitScore(sMCarlo2Score);
 
             if (sMCarlo2CardsWanted <= MC2_BOARD_SLOTS) {
@@ -806,8 +759,7 @@ void dScMgMCarlo2_c::UpdateBoard()
                                 dMgMCarlo2CardObj_c* save = h->mNext;
                                 h->mNext = p;
                                 p->mPrev = h;
-                                /* Splice p's chain in after the tail: walk to its
-                                   last card and hang the old successor off that. */
+
                                 dMgMCarlo2CardObj_c *last;
                                 for (last = p; last->mNext != 0; last = last->mNext) {
                                 }
@@ -858,11 +810,6 @@ dMgMCarlo2CardObj_c::~dMgMCarlo2CardObj_c()
 {
 }
 
-/* The scene's D1 and D0 are not written out: ~dScMgMCarlo2_c is inline in
- * the header, so InitResources is the key function, and the vtable emitted
- * here makes the compiler emit both out of line in cartridge order. */
-
-/* Retail copy order is not address order. mwcc emits __sinit_d_s_mg_m_carlo2.cpp. */
 OamAttr *sMCarlo2CardSprites[23] = {
     sMgCardSprites[0],  sMgCardSprites[1],  sMgCardSprites[2],  sMgCardSprites[11],
     sMgCardSprites[12], sMgCardSprites[13], sMgCardSprites[14], sMgCardSprites[3],

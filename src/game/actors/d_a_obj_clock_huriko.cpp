@@ -1,40 +1,3 @@
-//cpp
-/* daObjClockHuriko_c -- the swinging pendulum inside the clock painting.
- * ov013/daObjClockHuriko_c, one genuine translation unit, 8 functions.
- *
- * ov013 is the clock painting overlay (not TTC / ov065): CLOCK_PAINTING_PENDULUM
- * (294) is this class; CLOCK_PAINTING_HAND_SHORT (292) and
- * CLOCK_PAINTING_HAND_LONG (293) share the sibling daObjClock_c.
- *
- * THE CLASS NAME COMES OUT OF THE CARTRIDGE. The vtable header at ov013
- * is {0, _ZTI18daObjClockHuriko_c}. That _ZTI is three words --
- * {__si_class_type_info+8, &_ZTS18daObjClockHuriko_c, _ZTI8dActor_c} -- whose first word is
- * __si_class_type_info's vtable+8; whose second points at the length-prefixed
- * mangled string "18daObjClockHuriko_c"; and whose third names the DIRECT BASE,
- * = _ZTI8dActor_c.
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
- * emits one .text section per function, in the REVERSE of source order, so
- * the highest-address ROM function is written FIRST here. Do not reorder.
- * The destructor is the documented exception and is not written here at all:
- * it is inline in include/daObjClockHuriko_c.h so that D1/D0 come out in ROM
- * order with no homeless D2.
- *
- * Members, in ROM address order: the D1 and D0 destructors,
- * CleanupResources, UpdateModelTransform, Render, Behavior, InitResources,
- * daObjClockHuriko_c_classInit (factory, actor 294).
- *
- * Notes:
- * - gC2HurikoModelFile is the pendulum model's SharedFilePtr; this TU's
- *   static initializer constructs it.
- * - Matrix4x3_FromRotationZXYExt stays a local C extern; no shared header
- *   declares it.
- * - UpdateModelTransform is the same model-matrix rebuild as the sibling
- *   daObjClock_c::UpdateModelTransform.
- * - g_profile_CLOCK_HURIKO is this file's profile, next to the class typeinfo.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 
 #include "daObjClockHuriko_c.h"
@@ -44,26 +7,16 @@ enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-#define OBJ_CLOCK_HURIKO_ACCEL 8 /* mAngSpeed change per frame, toward the middle of the swing */
-#define OBJ_CLOCK_HURIKO_TICK_SPEED 0x10 /* |mAngSpeed| at which the swing sound plays */
+#define OBJ_CLOCK_HURIKO_ACCEL 8
+#define OBJ_CLOCK_HURIKO_TICK_SPEED 0x10
 
 extern signed char gNextSublevel;
 extern ModelFile gC2HurikoModelFile;
 
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daObjClockHuriko_c through RTTI,
- * allocation size, vtable identity, and the CLOCK_HURIKO registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: daObjClockHuriko_c_Spawn. */
 daObjClockHuriko_c *daObjClockHuriko_c_classInit() {
     return new daObjClockHuriko_c();
 }
 
-/* -------------------------------------------------------------------------- */
-// recovered name: daObjClockHuriko_c::InitResources
-/* daObjClockHuriko_c::InitResources -- vtable slot 0.
- * A REAL MEMBER ON PURPOSE: the destructor is inline in the header, so this
- * class's key function is its first declared non-inline virtual. */
 s32 daObjClockHuriko_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gC2HurikoModelFile);
     mModel.SetFile(f, 1, -1);
@@ -72,13 +25,6 @@ s32 daObjClockHuriko_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* daObjClockHuriko_c::Behavior -- vtable slot 6. The
- * pendulum swings while gNextSublevel is not positive: the swing
- * speed reverses at each end of the arc, the angle integrates it, and the tick
- * sound plays as the speed passes +-0x10.
- *
- * The swing angle is dActor_c::mAngle.z. */
 s32 daObjClockHuriko_c::Behavior() {
     if (gNextSublevel <= 0) {
         if (mAngle.z > 0) {
@@ -97,17 +43,11 @@ s32 daObjClockHuriko_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* daObjClockHuriko_c::Render -- vtable slot 9. */
 s32 daObjClockHuriko_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Rebuilds mModel.mat4x3 from the actor angles and from position >> 3.
- * The marker above is not decoration -- without it tools/tiers.py folds this
- * body into the preceding member's fragment. */
 void daObjClockHuriko_c::UpdateModelTransform() {
     Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -115,27 +55,11 @@ void daObjClockHuriko_c::UpdateModelTransform() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
-/* daObjClockHuriko_c::CleanupResources -- vtable slot 3.
- * Releases the one shared file the painting holds; it never touches `this`. */
 s32 daObjClockHuriko_c::CleanupResources() {
     gC2HurikoModelFile.Release();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Both destructors are emitted from the INLINE `~daObjClockHuriko_c() {}` in
- * include/daObjClockHuriko_c.h -- there is deliberately no body here.
- *
- * Defining ~daObjClockHuriko_c() out of line HERE instead would break the TU
- * two ways: mwccarm would emit D0 before D1,
- * reversing ROM order so objisolate refuses the entire TU, and
- * it would emit a third symbol, D2, which has no address anywhere in the
- * cartridge. See the vtable comment in the header.
- */
-
-/* File-scope object: the pendulum model's SharedFilePtr, the one
- * construction __sinit_d_a_obj_clock_huriko.cpp performs. */
 ModelFile gC2HurikoModelFile(ASSET_C2_HURIKO_BMD);
 
 extern "C" SpawnInfo<daObjClockHuriko_c> g_profile_CLOCK_HURIKO = {daObjClockHuriko_c_classInit,

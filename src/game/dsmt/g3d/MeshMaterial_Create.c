@@ -2,10 +2,8 @@
 #include "Ov007Mesh.h"
 #include "Ov007MenuMem.h"
 
-#define MESH_ALPHA_OPAQUE 0x1f /* POLYGON_ATTR alpha of 31 */
+#define MESH_ALPHA_OPAQUE 0x1f
 
-/* Allocates a material, copied from src when given, else the defaults:
- * opaque, white diffuse, no texture. */
 Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src) {
     Ov007MeshMaterial *mat = MenuMem_Alloc(0, sizeof(Ov007MeshMaterial));
     if (src != 0) {

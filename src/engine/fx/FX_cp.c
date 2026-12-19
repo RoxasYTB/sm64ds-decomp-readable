@@ -1,15 +1,3 @@
-/* NitroSDK libraries/fx/src/fx_cp.c: coprocessor divide and square-root
- * routines, arm9 .text.
- *
- * mwccarm emits .text in reverse source order here, so definitions run from
- * the highest address (FX_Div) down to the lowest (FX_ModS32), the
- * order pret's FX_cp.c writes them in. FX_DivFx64c, FX_InvSqrt and
- * FX_SqrtAsync are the later SDK's additions to the same file.
- *
- * These were the coined cstd:: namespace (fdiv, div, mod, ldiv, fdiv_async,
- * reciprocal_async, fdiv_result, ldiv_result) and two func_ names; the ROM
- * calls them from C, so they are C symbols under the SDK's names.
- */
 #include "types.h"
 #include "nitro/cp/divider.h"
 #include "nitro/cp/sqrt.h"
@@ -17,7 +5,7 @@
 #include "nitro/fx/fx_vec.h"
 #include "nitro/fx/fx.h"
 
-#define FX_DIV_RESULT_SHIFT  20 /* FX_GetDivResult shifts the 64-bit divider result right by this */
+#define FX_DIV_RESULT_SHIFT  20
 #define FX_DIV_ROUND         (1 << (FX_DIV_RESULT_SHIFT - 1))
 #define FX_SQRT_RESULT_SHIFT 10
 #define FX_SQRT_ROUND        (1 << (FX_SQRT_RESULT_SHIFT - 1))
@@ -54,8 +42,6 @@ fx32 FX_InvSqrt(fx32 x) {
         quotient = FX_GetDivResultFx64c();
         CP_WaitSqrt();
 
-        /* The register read, not CP_GetSqrtResultImm32(): the inline's
-           return temporary takes a different register pair. */
         return (s32)((quotient * (s32)REG_SQRT_RESULT + (s64)FX_SQRT_ROUND * (1LL << 32)) >> (32 + FX_SQRT_RESULT_SHIFT));
     }
 

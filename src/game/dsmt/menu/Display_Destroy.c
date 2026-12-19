@@ -1,9 +1,6 @@
 #include "Ov007Display.h"
 #include "Ov007MenuMem.h"
 
-/* The per-record frees (OamList_Free, BgList_Free, Transition_Destroy,
- * CharRecord_Free, Palette_Free, BgLayer_Free) all end in the menu's free
- * hook, MenuMem_Free. */
 extern void OamList_Free(void *block);
 extern void BgList_Free(void *block);
 extern void Transition_Destroy(void *block);
@@ -13,9 +10,6 @@ extern void SpriteBank_Destroy(void *bank);
 extern void OamNode_Destroy(Ov007OamNode *node);
 extern void BgLayer_Free(void *block);
 
-/* Frees the display record and everything its tables hold. One untyped
- * `arr` walks all six tables: a typed local per table compiles to different
- * register choices in six words. */
 void Display_Destroy(Ov007Display *display) {
     void **arr;
     int i;

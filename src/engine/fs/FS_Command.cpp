@@ -1,19 +1,3 @@
-//cpp
-/* The file system's command dispatch (the Nitro SDK's fs_command.c),
- * arm9 .text.
- *
- * FSi_TranslateCommand runs one command for a file. The archive's proc gets
- * the command first when proc_flag has its bit; the default table
- * fsi_default_command (src/engine/fs/FS_CommandDefault.cpp) runs it when proc
- * leaves it to the default. FSi_ReleaseCommand takes a finished file off its
- * archive's list and wakes anyone waiting on it. pret's pokediamond
- * FS_command.c defines the same two functions in the same order; mwccarm
- * emits them in reverse, so FSi_TranslateCommand sits lower in the ROM.
- *
- * This SDK is older than pret's: FSi_ReleaseCommand takes no interrupt lock
- * and clears only BUSY|CANCEL|SYNC|ASYNC (0xf; pret's mask also covers
- * its OPERATING bit), and the thread queues are 16-bit masks of thread ids.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/thread.h"
@@ -22,7 +6,6 @@
 #include "nitro/fs/archive.h"
 
 extern "C" {
-
 extern int (*const fsi_default_command[])(FSFile *p_file);
 
 void FSi_CutFromList(FSFile *elem);
@@ -43,10 +26,6 @@ int FSi_TranslateCommand(FSFile *p_file, int command) {
     OSIntrMode irq;
     int sync;
     int busy;
-
-    /* sync/sync_mode/busy stay materialized 0/1 locals: testing the bit
-       directly, != 0, or an inline predicate each shrinks the function
-       (0x188-0x19c) */
 
     stat = p_file->stat;
     sync = 1;

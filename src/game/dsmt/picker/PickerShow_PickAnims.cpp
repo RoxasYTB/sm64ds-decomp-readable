@@ -1,10 +1,8 @@
-//cpp
 #include "nitro/fx/fx_cp.h"
 
 #include "Ov007Picker.h"
 
-#define PICK_CYCLE_LENGTH 8   /* the pattern of animations repeats every 8 cycles */
-/* The eight steps of the pattern, named by the animations they pick. */
+#define PICK_CYCLE_LENGTH 8
 #define PICK_STEP_SWAY_A 0
 #define PICK_STEP_WOBBLE 1
 #define PICK_STEP_CIRCLE_A 2
@@ -14,12 +12,10 @@
 #define PICK_STEP_CIRCLE_B 6
 #define PICK_STEP_BURSTS_B 7
 #define PICK_COIN_FLIP 2
-#define PICK_MOVE_DROP_ODDS 4 /* one cycle in four drops the move animation */
+#define PICK_MOVE_DROP_ODDS 4
 
 extern "C" int Math_Random(int range);
-/* PickerShow_Update's idle show: on the first tick of each cycle, picks the
- * picker's scale and move animations from the cycle number modulo 8, some at
- * random; one time in four the move is dropped (0). */
+
 void PickerShow_PickAnims(int cycle, int cycleTick, int *scaleAnim, int *moveAnim) {
     int tick = cycleTick;
     int step = FX_ModS32(cycle, PICK_CYCLE_LENGTH);

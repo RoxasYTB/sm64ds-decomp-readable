@@ -1,21 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _u32_div_f (ITCM), also known as __aeabi_uidiv -- the unsigned 32-bit
-// integer divide the compiler emits a call to for every `/` and `%` on unsigned ints.
-// It is part of the toolchain's own runtime, shipped as assembly; there is no C for it
-// in the game's sources, and nothing in the ROM calls it by a C signature.
-//
-// Returns the quotient in r0 and the remainder in r1, which is already outside the C ABI:
-// two results in two registers is why the compiler special-cases the call site instead of
-// emitting a normal one. The routine is entirely branch-free apart from its early exits,
-// keeps no frame, and is fully self-contained (no pool words, no external branches).
-//
-// Shape: divide-by-zero and divisor-greater-than-dividend fall straight out; otherwise a
-// three-step binary search on `lsr` counts the leading-zero gap into r2, the divisor is
-// negated once so each step is an `adds`/`subcc` pair, and the quotient is shifted in one
-// bit at a time by an unrolled 4-bit block that runs `r2 >> 2` times. The `.L_01ffadf8`
-// label in config/arm9/itcm/symbols.txt is the second entry point, used by __aeabi_ulmod
-// two functions up, which is what makes this and its neighbours one assembly file.
 asm unsigned int _u32_div_f(unsigned int num, unsigned int den)
 {
     cmp r1, #0

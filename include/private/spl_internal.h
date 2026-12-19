@@ -1,9 +1,6 @@
 #ifndef PRIVATE_SPL_INTERNAL_H
 #define PRIVATE_SPL_INTERNAL_H
 
-/* Shared declarations for the libspl translation units. This mirrors the
- * library's internal header: the C views, cross-TU prototypes and utility
- * tables every implementation file sees. */
 #include "common.h"
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
@@ -19,14 +16,9 @@
 
 struct ParticleAlphaView {
     char pad0[0x40];
-    u16 visibility; /* 0x40 */
+    u16 visibility;
 };
 
-/* ---- shared types, hoisted from the merged sources ---- */
-/* SPLNode/SPLList and SPLTexture/SPLTextureParam are the library's own names
-   (pokeplatinum's spl_list.h and spl_texture.h). This older SDK's list is two
-   words -- head and count -- where the newer one adds a last pointer, and the
-   texture parameter bits are the older, smaller layout. */
 typedef struct SPLNode {
     struct SPLNode *next;
     struct SPLNode *prev;
@@ -37,12 +29,10 @@ typedef struct SPLList {
     int count;
 } SPLList;
 
-/* Particle::System (include/Particle__System.h) as the child spawn reads it:
-   the second particle list holds the children. */
 typedef struct SystemListView {
     u8 pad_00[0x10];
-    SPLList children;     /* 0x10 */
-    PtclDef *mDefinition; /* 0x18 */
+    SPLList children;
+    PtclDef *mDefinition;
 } SystemListView;
 
 struct SPLTextureParam {
@@ -64,41 +54,37 @@ struct SPLTexture {
 };
 
 extern u32 gSPLRandomState;
-/* The colour animation (pret's SPL name): a ramp from startColor through
- * the definition's base colour to endColor, with its three lifetime stops.
- * The emitter reads randomStartColor, SPLAnim_Color reads interpolate. */
+
 struct SPLColorAnim {
-    u16 startColor; /* 0x0 */
-    u16 endColor;   /* 0x2 */
-    u8 stop1;       /* 0x4 */
-    u8 stop2;       /* 0x5 */
-    u8 stop3;       /* 0x6 */
-    u8 pad7;        /* 0x7 */
+    u16 startColor;
+    u16 endColor;
+    u8 stop1;
+    u8 stop2;
+    u8 stop3;
+    u8 pad7;
     union {
         u16 all;
         struct {
-            u16 randomStartColor : 1; /* the colour is picked once, not animated */
+            u16 randomStartColor : 1;
             u16 loop : 1;
-            u16 interpolate : 1; /* lerp between the stops, else step */
+            u16 interpolate : 1;
             u16 : 13;
         };
-    } flags; /* 0x8 */
+    } flags;
 };
 
-/* The texture animation (pret's SPL name): the frames, how many there are
- * and how long each one shows. */
 struct SPLTexAnim {
-    u8 textures[8]; /* 0x0 */
+    u8 textures[8];
     union {
         u32 all;
         struct {
             u32 frameCount : 8;
             u32 step : 8;
-            u32 randomizeInit : 1; /* the texture is picked once, not animated */
+            u32 randomizeInit : 1;
             u32 loop : 1;
             u32 : 14;
         };
-    } param; /* 0x8 */
+    } param;
 };
 
 extern VecFx16 sUpVector;
@@ -138,11 +124,11 @@ void SPLEmitter_Update(void *manager, void *self);
 void SPLManager_DoDraw(void *self);
 void SPLEmitter_Emit(void *self, void *list);
 
-#define SPL_RAND_MUL  0x5eedf715u /* the particle random generator: state = state * MUL + ADD */
+#define SPL_RAND_MUL  0x5eedf715u
 #define SPL_RAND_ADD  0x1b0cb173u
-#define SPL_RGB555_CHANNEL_MASK 0x1f  /* one 5-bit channel of a BGR555 colour; red is the low five bits... */
-#define SPL_RGB555_GREEN_MASK 0x3e0 /* ...the next five */
-#define SPL_ALPHA_MAX         31    /* the 5-bit alpha of POLYGON_ATTR */
-#define SPL_LIFE_RATE_MAX     255   /* lifeRate: 255 at birth, 0 at death */
+#define SPL_RGB555_CHANNEL_MASK 0x1f
+#define SPL_RGB555_GREEN_MASK 0x3e0
+#define SPL_ALPHA_MAX         31
+#define SPL_LIFE_RATE_MAX     255
 
 #endif

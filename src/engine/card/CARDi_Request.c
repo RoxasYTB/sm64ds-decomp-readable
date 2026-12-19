@@ -4,22 +4,15 @@
 #include "nitro/card/card_common.h"
 #include "nitro/pxi/fifo.h"
 
-#define CARD_PXI_POLL_CYCLES 100 /* OS_SpinWait cycles between polls of the ARM7 callback */
+#define CARD_PXI_POLL_CYCLES 100
 
 #define TRUE 1
 
-/* The SDK's card_common.h: a request word to the ARM7's card handler. */
 static inline void CARDi_SendPxi(u32 data) {
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_FS, data, TRUE) < 0)
         ;
 }
 
-/* NitroSDK CARDi_Request (card_request.c): the first time, wait for the
- * ARM7's card handler on PXI_FIFO_TAG_FS and send it CARD_REQ_INIT; then
- * flush the command block and send req_type (CARD_REQ_INIT also sends the
- * block's address) until the result is not CARD_RESULT_TIMEOUT or the
- * retries run out, sleeping until CARDi_OnFifoRecv clears CARD_STAT_REQ.
- * This SDK does not invalidate the block after the reply. */
 int CARDi_Request(CARDiCommon *p, int req_type, int retry_count) {
     if ((p->flag & CARD_STAT_INIT_CMD) == 0) {
         p->flag |= CARD_STAT_INIT_CMD;

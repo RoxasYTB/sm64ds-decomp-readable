@@ -1,16 +1,12 @@
 #include "Ov007Display.h"
 #include "Ov007BinFile.h"
 
-/* Block 0 of a palette file: two words whose product is the colour count
- * (what each one counts is not read anywhere), then the colours. */
 typedef struct Ov007PaletteBlock {
-    int dims[2]; /* 0x00 */
+    int dims[2];
 } Ov007PaletteBlock;
 
 extern Ov007Palette *Palette_Create(const void *colors, int colorCount);
 
-/* Builds the palette record for file x: its colours follow block 0's
- * header. */
 Ov007Palette *Palette_CreateFromFile(int x) {
     Ov007BinFile buf;
     Ov007PaletteBlock *block;

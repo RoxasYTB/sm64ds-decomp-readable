@@ -1,20 +1,6 @@
 #ifndef NITRO_GX_G2_OAM_H
 #define NITRO_GX_G2_OAM_H
 
-/*
- * NitroSDK's OAM attribute setters (nitro/gx/g2_oam.h). G2_SetOBJMode rewrites
- * the OBJ mode bits of attr0 through the attr01 word and the colour parameter
- * of attr2. A caller that only changes the mode passes the record's own colour
- * parameter back. dScMg3DEsp_c reads it as oam->cParam (a word load of
- * attr2/attr3 shifted left 16 and right 28); d_s_mg_smartball.cpp's local
- * getter masks the attr2 halfword instead, and the two spellings do not
- * compile alike.
- *
- * Only the setters a source uses are declared here. Like any inline body in a
- * header, including this one can move compiler-numbered @NNN symbols in the
- * including TU, so adopting it is matching work.
- */
-
 #include "nitro/gx/gxcommon.h"
 
 typedef enum {
@@ -35,4 +21,4 @@ static inline void G2_SetOBJMode(GXOamAttr *oam, GXOamMode mode, int cParam) {
         (u16)((oam->attr2 & ~GX_OAM_ATTR2_CPARAM_MASK) | (cParam << GX_OAM_ATTR2_CPARAM_SHIFT));
 }
 
-#endif /* NITRO_GX_G2_OAM_H */
+#endif

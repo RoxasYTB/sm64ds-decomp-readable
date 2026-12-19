@@ -1,22 +1,9 @@
-//cpp
 #include "nitro/fx/fx.h"
 #include "Ov007Sprite.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/gx/g3imm_cmd.h"
 
 extern "C" {
-
-/* Fills the unit square Sprite_DrawQuad has scaled onto a sprite with one
- * quad per 8x8-texel cell, top row first. Without a tile map the texture runs
- * on from (texS, texT), each cell advancing repeatU texels across and repeatV
- * down, and every row is its own QUADS list. With one, each cell draws the
- * 8x8 tile its map entry names (counted across a texture texWidth texels
- * wide); 0xffff leaves the cell empty.
- *
- * The cell steps are `long`, which is what NitroSDK's fx32 is. This
- * tree's fx32 is an `int`, and here the difference reaches the code: with an
- * int step the compiler turns the right edge into a second running
- * sum beside the left edge's, and the cartridge multiplies it out per cell. */
 void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU, int repeatV,
                          u16 *tilemap, int texWidth) {
     int cols = width >> 3;

@@ -1,29 +1,3 @@
-/* Overlays (the Nitro SDK's FS_overlay.c), arm9 .text.
- *
- * FS_LoadOverlayInfo reads an overlay's 0x20-byte table entry, from the
- * in-memory table when one is attached (fsi_ovt9 and fsi_ovt7) and
- * otherwise from the ROM archive (fsi_arc_rom) through
- * FSi_LoadOverlayInfoCore.
- * FS_StartOverlay checks a multiboot child's image against its digest,
- * decompresses it and runs its static initializers. FS_EndOverlay runs the
- * destructors the overlay registered, and FS_UnloadOverlay reads the entry
- * and does that. FS_AttachOverlayTable attaches an in-memory table.
- *
- * The first nine are pret's pokediamond FS_overlay.c functions, in its
- * order. mwccarm emits them in reverse, so FS_UnloadOverlay, pret's last,
- * sits lowest of them and FS_ClearOverlayImage highest. The bodies follow
- * ntrtwl/NitroSDK's fs_overlay.c, but this SDK is older than that one:
- * - there is no FS_LoadOverlayImage, FS_LoadOverlayImageAsync,
- *   FS_LoadOverlay or FSi_GetOverlayBinarySize;
- * - FSi_LoadOverlayInfoCore stops after the header (no file_pos);
- * - FS_StartOverlay keeps the flag byte in a local for the size and
- *   authentication tests, and has no DC_FlushRange step;
- * - FS_EndOverlay takes a destructor in the image or an object in the bss,
- *   where the later SDK takes either anywhere in the overlay.
- * The game keeps its own copies of the loaders: FS_LoadOverlay,
- * myFS_LoadOverlayImage (FS_LoadOverlayImage) and myFS_LoadOverlayInfo
- * (FS_LoadOverlayInfo).
- */
 #include "types.h"
 #include "nitro/os/cache.h"
 #include "nitro/os/system.h"
@@ -35,14 +9,12 @@
 #include "private/fs_rom.h"
 #include "isdbglib.h"
 
-#define FS_DIGEST_KEY_SIZE 64 /* the HMAC-SHA1 key block size */
+#define FS_DIGEST_KEY_SIZE 64
 typedef int BOOL;
 #define TRUE  1
 #define FALSE 0
 #define NULL  ((void *)0)
 
-/* The __global_destructor_chain entries the runtime keeps for objects with
- * static storage. */
 typedef struct MWiDestructorChain {
     struct MWiDestructorChain *next;
     void (*dtor)(void *);
@@ -51,10 +23,8 @@ typedef struct MWiDestructorChain {
 
 #define FS_OVERLAY_FLAG_COMP   0x0001
 #define FS_OVERLAY_FLAG_AUTH   0x0002
-#define FS_OVERLAY_DIGEST_SIZE 20 /* DGT_HASH2_DIGEST_SIZE */
+#define FS_OVERLAY_DIGEST_SIZE 20
 
-/* The HMAC key the digests are made with: fsi_digest_key_ptr points at this
- * 64-byte key. */
 const u8 fsi_def_digest_key[0x40] = {
     0x21, 0x06, 0xc0, 0xde, 0xba, 0x98, 0xce, 0x3f, 0xa6, 0x92, 0xe3, 0x9d, 0x46, 0xf2, 0xed, 0x01,
     0x76, 0xe3, 0xcc, 0x08, 0x56, 0x23, 0x63, 0xfa, 0xca, 0xd4, 0xec, 0xdf, 0x9a, 0x62, 0x78, 0x34,
@@ -63,9 +33,7 @@ const u8 fsi_def_digest_key[0x40] = {
 };
 const void *fsi_digest_key_ptr = fsi_def_digest_key;
 int fsi_digest_key_len = 0x40;
-/* The linker's digests: the overlay table's, then one per overlay up to
- * SDK_OVERLAY_DIGEST_END. The three arrays sit later in .data, with other
- * objects between them and this key, so they stay extern. */
+
 extern u8 SDK_OVERLAYTABLE_DIGEST[];
 extern u8 SDK_OVERLAY_DIGEST[];
 extern u8 SDK_OVERLAY_DIGEST_END[];
@@ -75,8 +43,6 @@ void DGT_Hash2CalcHmac(u8 *out, u8 *msg, int msglen, u8 *key, int keylen);
 void MIi_UncompressBackward(void *bottom);
 int DGT_SetOverlayTableMode(int flag);
 
-/* Invalidate the I- and D-cache over the overlay's whole region (image and
- * bss), then zero the bss after the image. */
 void FS_ClearOverlayImage(FSOverlayInfo *p_ovi) {
     u8 *const addr = FS_GetOverlayAddress(p_ovi);
     const u32 image_size = FS_GetOverlayImageSize(p_ovi);
@@ -86,7 +52,6 @@ void FS_ClearOverlayImage(FSOverlayInfo *p_ovi) {
     MI_CpuFill8(addr + image_size, 0, total_size - image_size);
 }
 
-/* The overlay's FSFileID: the ROM archive and the header's file_id. */
 FSFileID FS_GetOverlayFileID(const FSOverlayInfo *p_ovi) {
     FSFileID ret;
     ret.arc = &fsi_arc_rom;
@@ -94,9 +59,6 @@ FSFileID FS_GetOverlayFileID(const FSOverlayInfo *p_ovi) {
     return ret;
 }
 
-/* Pick the ARM9 or ARM7 overlay table region, bounds-check entry `id`,
- * open the table directly in the archive, read the 0x20-byte header, and
- * set the target. */
 BOOL FSi_LoadOverlayInfoCore(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id,
                              FSArchive *p_arc, u32 offset_arm9, u32 len_arm9, u32 offset_arm7,
                              u32 len_arm7) {
@@ -127,10 +89,6 @@ BOOL FSi_LoadOverlayInfoCore(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlay
     return TRUE;
 }
 
-/* While the ARM9 or ARM7 overlay table is in memory, copy entry `id` out of
- * it and set the target. Otherwise read it from the ROM through
- * FSi_LoadOverlayInfoCore, with the ROM archive and the ROM header's ARM9
- * and ARM7 overlay table regions. */
 BOOL FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id) {
     CARDRomRegion *const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
 
@@ -152,8 +110,6 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id
     }
 }
 
-/* HMAC the image with the digest key and compare the 20-byte result with
- * spec_digest a word at a time. */
 int FSi_CompareDigest(const u8 *spec_digest, void *src, int len) {
     int i;
     u8 digest[FS_OVERLAY_DIGEST_SIZE];
@@ -171,13 +127,6 @@ int FSi_CompareDigest(const u8 *spec_digest, void *src, int len) {
     return (i == sizeof(digest));
 }
 
-/* Once an overlay's image is in RAM, a multiboot child (MB_IsMultiBootChild)
- * checks the digest of an overlay flagged authenticated
- * against its entry at SDK_OVERLAY_DIGEST. It clears the image and crashes when
- * the check fails, and also when the overlay is not flagged authenticated
- * at all. Then the image is decompressed in place when flagged compressed
- * (MIi_UncompressBackward, given the end of the compressed image), and its
- * static initializers run from sinit_init to sinit_init_end. */
 void FS_StartOverlay(FSOverlayInfo *p_ovi) {
     const u32 flag = p_ovi->header.flag;
     u32 rare_size =
@@ -217,10 +166,6 @@ void FS_StartOverlay(FSOverlayInfo *p_ovi) {
     }
 }
 
-/* With interrupts disabled, unlink every __global_destructor_chain entry
- * whose destructor lies in the overlay's image or whose object lies in its
- * bss, run the ones unlinked, and repeat until a pass finds none. Then take
- * the overlay off the IS-NITRO debugger's list. */
 void FS_EndOverlay(FSOverlayInfo *p_ovi) {
     for (;;) {
         MWiDestructorChain *head = NULL, *tail = NULL;
@@ -242,7 +187,6 @@ void FS_EndOverlay(FSOverlayInfo *p_ovi) {
 
                 if (((dtor >= region_top) && (dtor < image_bottom)) ||
                     ((obj >= image_bottom) && (obj < region_bottom))) {
-
                     if (!tail) {
                         head = p;
                     } else {
@@ -286,7 +230,6 @@ BOOL FS_UnloadOverlayImage(FSOverlayInfo *p_ovi) {
     return TRUE;
 }
 
-/* Read the overlay's FSOverlayInfo and unload its image. */
 BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id) {
     {
         FSOverlayInfo ovi;
@@ -296,11 +239,6 @@ BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id) {
     return TRUE;
 }
 
-/* Attach an in-memory overlay table for target, so FS_LoadOverlayInfo
- * reads entries from it. An ARM9 table is first checked against the
- * digest at SDK_OVERLAYTABLE_DIGEST, with DGT_SetOverlayTableMode(1) in effect
- * around the check, and a mismatch crashes. Then ptr and size go into the
- * target's region with interrupts disabled. */
 void FS_AttachOverlayTable(MIProcessor target, const void *ptr, u32 len) {
     CARDRomRegion *const pr = (target == MI_PROCESSOR_ARM9) ? &fsi_ovt9 : &fsi_ovt7;
 

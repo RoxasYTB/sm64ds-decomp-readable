@@ -1,9 +1,3 @@
-/* NitroSDK fx_atan.c (pret pokediamond arm9/lib/NitroSDK/src/FX_atan.c):
- * the angle of (x, y) from the +y axis toward +x, as a 16-bit game angle
- * (0x10000 per turn). The quadrant and octant pick a bias and a sign, and
- * the octant's ratio indexes FX_AtanTable_ (FX_AtanTable_.c). Later SDKs return fx16 radians instead.
- * FX_Atan, defined above FX_Atan2 in the SDK file, is dead-stripped here. */
-
 #include "types.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"

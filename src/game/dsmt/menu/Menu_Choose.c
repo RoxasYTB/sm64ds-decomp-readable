@@ -2,14 +2,10 @@
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 
-#define MENU_MUSIC_STOP_FADE_FRAMES 80 /* MenuSound_StopAll's fade argument */
+#define MENU_MUSIC_STOP_FADE_FRAMES 80
 
 extern void MenuSound_StopAll(int);
 
-/* Records the menu choice and leaves for it: the file select after a failed
- * save read, or the minigames after a failed minigame read, first shows the
- * save-error dialog; a save file leaves through the file select's exit, any
- * other choice through the title's. */
 void Menu_Choose(int choice) {
     Ov007Settings *settings = gMenuWork->settings;
     int filesFailed = (settings->filesFailed == 1);

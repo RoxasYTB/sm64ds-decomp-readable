@@ -6,9 +6,6 @@
 
 extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
-/* The state an item node asks for this frame: on the first frame of a new
- * button layout, by the node's layout kind and id; otherwise it keeps its
- * request. */
 int ItemNode_PickNextState(Ov007ItemNode *self) {
     Ov007Work *work = gMenuWork;
     Ov007MenuState *mode = work->states[STATES_BUTTONS];
@@ -114,7 +111,6 @@ int ItemNode_PickNextState(Ov007ItemNode *self) {
             if (entering)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
             else {
-                /* the ROM reloads the work pointer here */
                 Ov007Work *work2 = gMenuWork;
                 short menuState = work2->states[STATES_STEP]->currentState;
                 u8 nodeAnim = work2->itemNodes[ITEM_NODE_BANNER]->node->animIndex;

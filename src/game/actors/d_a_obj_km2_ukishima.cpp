@@ -1,27 +1,3 @@
-//cpp
-/**
- * daKpa_c in the Fire Sea's floating floor.
- *
- * No fields. InitResources / CleanupResources hand this overlay's
- * model and collision files to daObjUkiyuka_c's shared ov002 helpers.
- * Init also stores kBobAmplitude into mBobAmplitude.
- * InitResourcesFrom loads slot 0 with dExtSimpleModel_c::LoadFile, slot 1
- * with dBgW_Kc::LoadFile, slot 2 as CLPS into SetFile, copies
- * mPos.y to mRestY, and stores arg 3 at mBobAmplitude. ov045 sinit
- * constructs those SharedFilePtrs as file IDs 1643 / 1644.
- *
- * daObjKm2_Ukishima_c_classInit is reconstructed (RTTI
- * daObjKm2_Ukishima_c, KM2_UKISHIMA registry). Retail does not store
- * that spelling.
- *
- * Notes:
- * - The file table is still sKm2UkishimaResources.
- * - g_profile_KM2_UKISHIMA is overlay data this TU's manifest does not
- *   claim (deadstrip-data), so the definition here is a deadstripped
- *   duplicate.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_km2_ukishima_AssetId {
     ASSET_KM2_UKISHIMA_BMD = 0x066b,
     ASSET_KM2_UKISHIMA_KCL = 0x066c
@@ -31,7 +7,7 @@ enum d_a_obj_km2_ukishima_AssetId {
 #include "SpawnInfo.h"
 #include "SharedFilePtr.h"
 
-extern ModelFile gKm2UkishimaModelFile; /* BMD, file 1643 */
+extern ModelFile gKm2UkishimaModelFile;
 extern ClsnFile gKm2UkishimaCollisionFile;
 extern CLPS_Block sObjKm2UkishimaClps;
 
@@ -41,7 +17,6 @@ daObjUkiyuka_c::Resources sKm2UkishimaResources = {
     &sObjKm2UkishimaClps,
 };
 
-/* 20.12; InitResourcesFrom writes this to mBobAmplitude. */
 enum { kBobAmplitude = 0xf50 };
 
 daObjKm2_Ukishima_c *daObjKm2_Ukishima_c_classInit() {
@@ -50,7 +25,7 @@ daObjKm2_Ukishima_c *daObjKm2_Ukishima_c_classInit() {
 
 extern "C" SpawnInfo<daObjKm2_Ukishima_c> g_profile_KM2_UKISHIMA = {
     daObjKm2_Ukishima_c_classInit,
-    0x0091, /* KM2_UKISHIMA registry id 145 */
+    0x0091,
     0x00d8,
     2,
     0x00060000,
@@ -66,7 +41,5 @@ s32 daObjKm2_Ukishima_c::CleanupResources() {
     return CleanupResourcesFrom(&sKm2UkishimaResources);
 }
 
-/* Retail construction order; the compiler registers each destructor
- * beside its object. */
 ModelFile gKm2UkishimaModelFile(ASSET_KM2_UKISHIMA_BMD);
 ClsnFile gKm2UkishimaCollisionFile(ASSET_KM2_UKISHIMA_KCL);

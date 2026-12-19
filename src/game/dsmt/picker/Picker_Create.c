@@ -7,10 +7,6 @@ extern Ov007Link *Link_Create(void);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 extern Ov007StrokePath *StrokePath_Create(int unused, int capacity, int ownsPoints);
 
-/* Allocates the 0xd0-byte picker and its per-group tables for maxGroups
- * strokes, resets it (Picker_Reset), builds the pos and anchor
- * followers joined by `link`, and a stroke path of pathCapacity points;
- * Picker_Clear then clears the groups. */
 Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
                                  struct Ov007Camera *camera, void *params, void *springConstants) {
     Ov007Picker *picker = MenuMem_Alloc(0, sizeof(Ov007Picker));

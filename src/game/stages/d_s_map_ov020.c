@@ -1,23 +1,15 @@
-/* Stage data of level 12, "Teresa House" in the debug stage select (files
- * data/stage/teresa_house/: Big Boo's Haunt). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_TERESA_HOUSE_ALL_BMD = 0x07d2,
     ASSET_TERESA_HOUSE_KCL = 0x07cc,
     ASSET_TERESA_HOUSE_ICG_BIN = 0x07d3,
     ASSET_TERESA_HOUSE_ICL_BIN = 0x07d4,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sTeresaHouseArea2TexAnimRotations[1];
 extern const fx32 sTeresaHouseArea2TexAnimScales[1];
@@ -370,8 +362,7 @@ StandardEntry sTeresaHouseEntrances[5] = {
     {0x0000, 0x02bc, 0x05dc, 0x15e0, 0x0000, (s16)0x8000, 0x0000, 0x0500},
     {0x0000, 0x01f4, 0x05dc, 0x16a8, 0x0000, (s16)0x8000, 0x0000, 0x0500},
     {0x0000, 0x02bc, 0x05dc, 0x1770, 0x0000, (s16)0x8000, 0x0000, 0x0500},
-    /* 4: back from Ex Luigi Map, sTeresaHouseExits[0];
-     * after leaving Ex Luigi Map (sLevelReturnTable) */
+
     {0x0000, 0x07d0, 0x076c, 0x03b6, 0x0000, (s16)0xc000, 0x0000, 0x059c}};
 
 StandardEntry sTeresaHouseArea2Star2Objects[5] = {

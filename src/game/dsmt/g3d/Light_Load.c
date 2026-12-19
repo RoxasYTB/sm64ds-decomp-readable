@@ -2,8 +2,6 @@
 #include "Ov007Light.h"
 #include "nitro/gx/g3imm_light.h"
 
-/* Loads an enabled light into the geometry engine: its direction and its
- * color, under the light number it was built for. */
 void Light_Load(Ov007Light *light) {
     if (light->enabled == 0)
         return;

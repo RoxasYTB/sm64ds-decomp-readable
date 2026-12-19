@@ -3,55 +3,29 @@
 
 #include "types.h"
 
-/* The BMG-family message bank, as the five western msg_data_*.bin carry it.
- *
- * WHAT THE ROM PINS. Message::SetTextGlobals does all of the
- * offset arithmetic this file encodes, and only this:
- *
- *   info    = base + 0x20                 -> the header is 0x20 bytes
- *   entries = base + 0x30 = info + 0x10   -> the info section header is 0x10
- *   data    = info + *(u32 *)(info + 4)   -> sectionSize sits at info + 4
- *
- * The magics are read out of the ROM and are stored 4-byte-reversed against
- * stock BMG: the image holds "GSEM1gmb" and "1FNI" five times each, once per
- * western bank, and "MESGbmg1"/"INF1" appear nowhere. Do not "correct" them.
- *
- * The message window (src/Message.cpp) also pins the entry array's 8-byte
- * stride, MessageEntry's three fields and MessageInfoSection::messageCount;
- * each is marked where it is declared.
- *
- * EVERYTHING ELSE BELOW IS INFERRED from the BMG family, not from this game's
- * code -- no ROM function reads these fields. Marked (?) and worth confirming
- * against a bank before anything depends on it.
- */
 typedef struct MessageBankHeader {
-    char magic[8];          /* 0x00 - "GSEM1gmb", confirmed in the image */
-    u32 fileSize;           /* 0x08 - (?) */
-    u32 sectionCount;       /* 0x0c - (?) */
-    u32 encoding;             /* 0x10 - (?) BMG text encoding */
-    u8 reserved_14[0x0c];   /* 0x14 - (?) pads the header to the pinned 0x20 */
+    char magic[8];
+    u32 fileSize;
+    u32 sectionCount;
+    u32 encoding;
+    u8 reserved_14[0x0c];
 } MessageBankHeader;
 
 typedef struct MessageInfoSection {
-    char magic[4];          /* 0x00 - "1FNI", confirmed in the image */
-    u32 sectionSize;        /* 0x04 - pinned: the parser adds it to reach data */
-    u16 messageCount;       /* 0x08 - OpenMessage refuses an index at or past it */
-    u16 entrySize;             /* 0x0a - (?) bytes per entry; the window's stride is 8 */
-    u32 groupInfo;             /* 0x0c - (?) BMG group id and default colour; pads to 0x10 */
+    char magic[4];
+    u32 sectionSize;
+    u16 messageCount;
+    u16 entrySize;
+    u32 groupInfo;
 } MessageInfoSection;
 
-/* One message's entry. The message window reads it at entries + idx * 8:
-   the text starts at data + 8 + textOffset, and the window is sized from
-   width and lineCount. */
 typedef struct MessageEntry {
-    u32 textOffset; /* 0x00 - from the data section's payload */
-    u16 width;      /* 0x04 - box width in pixels: (width + 7) / 8 tile columns */
-    u8 lineCount;   /* 0x06 - text lines in the box; each is two tile rows */
-    u8 pad_07;      /* 0x07 - no reader */
+    u32 textOffset;
+    u16 width;
+    u8 lineCount;
+    u8 pad_07;
 } MessageEntry;
 
-/* (?) INFERRED apart from the magic. "1TAD" occurs three times in the image,
-   not five, so the data section is not yet understood -- treat with care. */
 typedef struct MessageDataSection {
     char magic[4];
     u32 sectionSize;

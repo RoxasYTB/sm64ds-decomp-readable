@@ -2,13 +2,6 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_trig.h"
 
-/* Places the eye on the orbit around the target: distance away, at the
- * camera's elevation and azimuth. out/base stay pointers into eye and
- * target: spelled cam->eye.x .. cam->target.z directly, the function
- * compiles 16 bytes short. The table reads stay hand-indexed: any one of
- * them through FX_SinIdx/FX_CosIdx (nitro/fx/fx_trig.h) moves the table
- * base, the cosine and indexB to other registers (13 to 26 words differ,
- * whatever the angle locals' declaration order, types or shift placement). */
 void Camera_PlaceEyeOnOrbit(Ov007Camera *cam) {
     s32 *out = &cam->eye.x;
     s32 *base = &cam->target.x;

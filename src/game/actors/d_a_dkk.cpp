@@ -1,27 +1,3 @@
-//cpp
-/* DONKAKU / Grindel, the sliding crusher leaf of daDsnBase_c (sibling
- * daDsn_c / Thwomp). Overlay actor 162. daDgr_c in this overlay is DONGURU.
- *
- * ~daDkk_c() is inline in daDkk_c.h, which emits D1 daDkk_c then D0
- * daDkk_c. InitResources is the key function. Definitions run from the
- * highest address back, which is the order this compiler emits.
- */
-// Kept shapes (each alternative was measured against the ROM):
-// - StateLandPause keeps `mTimer--`. `mTimer = mTimer - 1` and
-//   `(u8)(mTimer - 1)` shrink 0x90 to 0x84.
-// - StateFall keeps `mLandCount++` and `Vector3 v[2]`. Adding
-//   one as `mLandCount = mLandCount + 1` shrinks 0xe0 to 0xd4. Two separate
-//   Vector3 locals DIFF 8 words.
-// - The ROM plays the impact through PlayBank3SoundAt, not Sound::Play.
-// - InitResources writes the ray's far point before the near point, and
-//   calls GetClsnPos twice. The first result is unread. One call, or
-//   writing the near point first, shrinks the function.
-// - States 0..4 and the shadow/egg tail are daDsnBase_c's members
-//   (src/game/actors/d_a_dsn_base.cpp).
-// - sDonkakuFileTable is the file-table handle. g_profile_DONKAKU stays
-//   overlay data.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 
 #include "CLPS.h"
@@ -41,7 +17,6 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #define DKK_TURN_STEP 0x400
 #define DKK_TURN_WAIT 40
 
-/* daDsnBase_c::mState values, named after the function each one runs. */
 #define STATE_RISE 0
 #define STATE_HOVER 1
 #define STATE_SLAM 2
@@ -51,17 +26,12 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #define STATE_LAND_PAUSE 6
 #define STATE_TURN 7
 
-/* Grindel's file table (daDsnBase_c.h); overlay .data owns the bytes.
- * Sound.h declares PlayBank3SoundAt. */
 extern DsnBaseFileTable sDonkakuFileTable;
 
-/* DONKAKU factory. The `new` is the whole body. */
 daDkk_c *daDkk_c_classInit() {
     return new daDkk_c();
 }
 
-/* Stores the file table, then either starts already airborne or raycasts
- * up for the ceiling and lowers mRiseY, the top of the rise, under it. */
 int daDkk_c::InitResources() {
     mFileTable = &sDonkakuFileTable;
     int r = Init();
@@ -72,7 +42,6 @@ int daDkk_c::InitResources() {
         dBgCh_Lin ray;
         Vector3 va;
         Vector3 vb;
-        /* Far point first, then the near point. */
         int x = mPos.x;
         vb.x = x;
         int y = mPos.y;
@@ -85,7 +54,6 @@ int daDkk_c::InitResources() {
         vb.y = y + FX32_CONST(2000);
         ray.SetObjAndLine(va, vb, this);
         if (ray.DetectClsn()) {
-            /* The first result is unused. */
             Vector3 p1 = ray.GetClsnPos();
             Vector3 p2 = ray.GetClsnPos();
             mRiseY = p2.y - FX32_CONST(400);
@@ -94,7 +62,6 @@ int daDkk_c::InitResources() {
     return r;
 }
 
-/* Eight states, then the shared model and collision update. */
 int daDkk_c::Behavior() {
     switch (mState) {
     case STATE_RISE:
@@ -130,9 +97,6 @@ int daDkk_c::Behavior() {
     return 1;
 }
 
-/* mState 5, the fall. Integrates the drop, and on reaching the stored ground
- * height snaps to it, shakes the camera, spawns the impact particle and hands
- * over to state 6. */
 void daDkk_c::StateFall() {
     Vector3 v[2];
     UpdatePos(0);
@@ -158,9 +122,6 @@ void daDkk_c::StateFall() {
     PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
 
-/* mState 6, the pause after landing. Counts mTimer down; at zero it either
- * starts the next fall (state 5) or, on the fourth pass, turns to face the
- * opposite way (state 7). */
 void daDkk_c::StateLandPause() {
     mTimer--;
     if (mTimer != 0)
@@ -175,9 +136,6 @@ void daDkk_c::StateLandPause() {
     mTurnTargetAngle = (mAngle.y + DEG(180));
 }
 
-/* mState 7, the turn. Steps mAngle.y toward mTurnTargetAngle; once
- * ApproachLinear reports it has arrived, copies it into mPrevAngle.y, clears the
- * landing counter and goes back to state 6. */
 int daDkk_c::StateTurn() {
     int arrived = ApproachLinear(mAngle.y, mTurnTargetAngle, DKK_TURN_STEP);
     if (arrived == 0)
@@ -186,22 +144,15 @@ int daDkk_c::StateTurn() {
     mState = STATE_LAND_PAUSE;
     mLandCount = 0;
     mTimer = DKK_TURN_WAIT;
-    return 0x28; /* the 40 just stored in mTimer */
+    return 0x28;
 }
 
-/* Egg-aim height, 206 units. The return is added to the egg's Y. */
 int daDkk_c::OnAimedAtWithEgg() {
     return FX32_CONST(206);
 }
 
-/* D1 and D0 come from the inline destructor in daDkk_c.h. */
-
-/* Retail construction order: model 0x2dc, then collision 0x2dd.
- * mwcc emits __sinit_d_a_dkk.cpp. */
 ModelFile gDonkakuModelFile(ASSET_DONKAKU_BMD);
 ClsnFile gDonkakuCollisionFile(ASSET_DONKAKU_KCL);
-
-/* Grindel's collision-property block and the resource table that names it. */
 
 extern CLPS_Block sDkkClps;
 

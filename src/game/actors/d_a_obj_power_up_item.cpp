@@ -1,34 +1,3 @@
-//cpp
-/* daObjPowerUpItem_c -- the power flower: a pickup that gives the player who
- * touches it a character-specific power-up (see CheckPickup).
- *
- * ROM evidence: _ZTS18daObjPowerUpItem_c is the cartridge type name; the tree's
- * earlier coined spelling was PowerFlower (same vtable, _ZTV18daObjPowerUpItem_c).
- * 19 functions.
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
- * then a D2 the cartridge has no home for; the same pragma lays
- * .text down in source order, so this file is ROM-ascending. The last
- * function is the registry factory daObjPowerUpItem_c_classInit
- * `new daObjPowerUpItem_c()`.
- *
- * The class header precedes decl_common.h.
- *
- * The flower runs a three-state machine (mState 0..2). The per-state
- * enter/update pairs live in the pointer-to-member table
- * sPowerUpItemStates, defined at the bottom of the file; its PMF fields
- * are zero in the overlay image and filled at run time by this TU's
- * __sinit from six descriptor records.
- *
- * leftovers:
- *  - dBgCh_Actr_UpdateContinuous_Veneer is a real ROM symbol callers name
- *    directly, not a wrapper to collapse into UpdateContinuous.
- *  - StateOpening still writes mWobbleAngle through a `short*` pun:
- *    `mWobbleAngle += 0x2000` loads it zero-extended (u16) where the ROM
- *    sign-extends (s16) -- one word different.
- */
-
 #pragma defer_codegen off
 
 #include "common.h"
@@ -52,56 +21,42 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES 27
 #define OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES 100
 #define OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES 180
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_POWER_UP_ITEM_SHADOW_ALPHA 15
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* One row of the state table: enter action (pmf[0]), per-frame update
- * (pmf[1]) and a name literal. */
 typedef void (daObjPowerUpItem_c::*FlowerPMF)();
 struct FlowerEntry { FlowerPMF pmf[2]; const char *name; };
 extern FlowerEntry sPowerUpItemStates[3];
 
-/* Values of mState, by the transitions between the helpers below. */
 enum {
-    FLOWER_STATE_LAUNCHED = 0, /* falls (StateLaunched) until it lands; Render draws mCloseModel */
-    FLOWER_STATE_OPENING = 1,  /* pop animation (StateOpening); mOpenModel */
-    FLOWER_STATE_RESTING = 2   /* waits for a player (StateResting); mOpenModel */
+    FLOWER_STATE_LAUNCHED = 0,
+    FLOWER_STATE_OPENING = 1,
+    FLOWER_STATE_RESTING = 2
 };
 
-/* The life timer never runs for a flower with this param1 (see
- * StateResting). InitResources starts such a flower resting only when
- * the closest player is Luigi and SaveData::HasPlayerLostCap is false;
- * otherwise it returns 0. */
 #define FLOWER_PARAM_PERSISTENT 0xffff
 
-#define FLOWER_SCALE 0xfa0 /* resting scale on each axis (fx32, about 0.98) */
-#define FLOWER_WOBBLE_AMPLITUDE 0x332 /* the opening wobble swings the scale by this (fx32, about 0.2) times the fraction of the timer left */
-#define FLOWER_WOBBLE_CENTER 0xffa /* around this (fx32, about 1.0) */
-#define FLOWER_WOBBLE_ANGLE_STEP 0x2000 /* mWobbleAngle advance per frame while opening */
-#define FLOWER_SETTLE_STEP 0x199 /* ApproachLinear step (fx32, about 0.1) of mScale.y back to rest */
-#define FLOWER_SPIN_BASE 0x250 /* angle per frame the launched flower spins at when falling slowly */
-#define FLOWER_LAUNCH_DROP_LIMIT FX32_CONST(100) /* a launched flower more than this above the ground below a body of water is removed */
-#define FLOWER_GRAVITY -0x668 /* mVertAccel (fx32) */
-#define FLOWER_BLINK_FRAMES 45 /* mLifeTimer below this: the flower blinks */
-/* Actor IDs from symbols/actor_debug_names.tsv. */
+#define FLOWER_SCALE 0xfa0
+#define FLOWER_WOBBLE_AMPLITUDE 0x332
+#define FLOWER_WOBBLE_CENTER 0xffa
+#define FLOWER_WOBBLE_ANGLE_STEP 0x2000
+#define FLOWER_SETTLE_STEP 0x199
+#define FLOWER_SPIN_BASE 0x250
+#define FLOWER_LAUNCH_DROP_LIMIT FX32_CONST(100)
+#define FLOWER_GRAVITY -0x668
+#define FLOWER_BLINK_FRAMES 45
 enum {
     ACTOR_PLAYER = 0xbf,
     ACTOR_MONKEY_THIEF = 0x10b,
     ACTOR_MONKEY_STAR = 0x10c
 };
 
-/* A daPly_c's param1, as the Init* calls it selects in CheckPickup
- * imply (InitVanishLuigi, InitMetalWario, InitFireYoshi). */
 enum {
     CHARACTER_MARIO = 0,
     CHARACTER_LUIGI = 1,
@@ -128,11 +83,6 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-/* Update for a resting flower. Unless its param1 is FLOWER_PARAM_PERSISTENT it
- * counts mLifeTimer down and, once that reaches zero, marks itself for
- * destruction (not while the 0x20000 / 0x40000 yoshi-mouth bits are set).
- * Every frame it keeps the particle effect 0x104 following 0x82000 above the
- * flower. */
 void daObjPowerUpItem_c::StateResting()
 {
     VecFx32 pos;
@@ -154,17 +104,11 @@ void daObjPowerUpItem_c::StateResting()
     }
 }
 
-/* Forgets the particle effect handle. */
 void daObjPowerUpItem_c::BeginResting()
 {
     mEffectHandle = 0;
 }
 
-/* Pop animation: while mWobbleTimer counts down, mScale.x and mScale.y follow the
- * table pair selected by mWobbleAngle (scaled by the fraction of the timer
- * left) and the angle advances 0x2000 a frame. When the timer is spent,
- * mScale.y eases back to 0xfa0 and, once there, the flower enters
- * FLOWER_STATE_RESTING. */
 void daObjPowerUpItem_c::StateOpening()
 {
     if (DecIfAbove0_Byte(&mWobbleTimer)) {
@@ -183,8 +127,7 @@ void daObjPowerUpItem_c::StateOpening()
         int v2 = u2 + FLOWER_WOBBLE_CENTER;
         int w2 = FX_MUL(v2, FLOWER_SCALE);
         mScale.x = w2;
-        // materialized base for halfword at offset >= 0x100
-        short* p = (short*)(((int)this + 0x3c8)); /* mWobbleAngle */
+        short* p = (short*)(((int)this + 0x3c8));
         *p = *p + FLOWER_WOBBLE_ANGLE_STEP;
     } else {
         int ret = ApproachLinear(mScale.y, FLOWER_SCALE, FLOWER_SETTLE_STEP);
@@ -194,9 +137,6 @@ void daObjPowerUpItem_c::StateOpening()
     }
 }
 
-/* Enter action that starts the pop: puffs particle 0x102 above the flower,
- * plays sound 0x7d, drops the effect handle, takes mAngle.y from the camera's
- * mAngleY and starts mWobbleTimer at 0x1b. */
 void daObjPowerUpItem_c::BeginOpening()
 {
     Vector3 pos;
@@ -213,12 +153,6 @@ void daObjPowerUpItem_c::BeginOpening()
     mWobbleTimer = OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES;
 }
 
-/* Falling update: emits particle 0x103, turns the flower about Y by 0x250 plus
- * an amount that grows with its vertical speed (towards the speed's sign), and
- * moves it with the mesh collision. Touching water either dissolves it in a
- * puff (when the ground probe under it is missing or more than 0x64000 away) or
- * stops the water detection. Landing calls SpawnGroundPuffHere(1) and enters
- * FLOWER_STATE_OPENING. */
 void daObjPowerUpItem_c::StateLaunched()
 {
     Vector3 pos;
@@ -282,9 +216,6 @@ void daObjPowerUpItem_c::StateLaunched()
     SetState(FLOWER_STATE_OPENING);
 }
 
-/* Enter action for the launch: plays sound 0x7c, drops the effect handle and
- * sets gravity (-0x668), terminal velocity (-0xf000) and vertical speed
- * (0xd000). */
 void daObjPowerUpItem_c::BeginLaunched()
 {
     PlayBank3SoundAtPosition(NCS_SE_FLOWER_LAND, &mCamSpacePos);
@@ -294,14 +225,12 @@ void daObjPowerUpItem_c::BeginLaunched()
     mSpeed.y = FX32_CONST(13);
 }
 
-/* Switches to state `i` and runs that state's enter action. */
 void daObjPowerUpItem_c::SetState(int i) {
   mState = i;
   int j = mState;
   (this->*sPowerUpItemStates[j].pmf[0])();
 }
 
-/* Runs the current state's per-frame update. */
 void daObjPowerUpItem_c::UpdateState() {
   int j = mState;
   (this->*sPowerUpItemStates[j].pmf[1])();
@@ -319,14 +248,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* Pickup. Looks up the actor whose id sits in the flower's collider
- * (mdCcAc_c.otherOwner) and, if it is a daPly_c that is not collecting a cap,
- * not holding a MONKEY_THIEF and (as Yoshi) not holding a MONKEY_STAR in its
- * mouth, gives it the power-up for its character and destroys the flower:
- * Mario gets wing feathers when this flower's param1 is 1 and a balloon
- * otherwise, Luigi vanishes, Wario turns to metal, Yoshi breathes fire. With
- * the 0x20000 yoshi-mouth bit set on the flower it only resets mLifeTimer to
- * 0x64. */
 void daObjPowerUpItem_c::CheckPickup() {
     daPly_c *player;
     u32 id = mdCcAc_c.otherOwner;
@@ -378,11 +299,6 @@ void daObjPowerUpItem_c::CheckPickup() {
     }
 }
 
-/* Shadow: copies mOpenModel's matrix into mShadowMat, puts its Y at the ground
- * height (mGroundY >> 3) and drops the shadow. In state 0 the shadow radius
- * shrinks with the flower's height above the ground (0x64000 down to a floor of
- * 0x3c000); otherwise it is 0x78000. Does nothing while the 0x40000 yoshi-mouth
- * bit is set. */
 void daObjPowerUpItem_c::DropShadow() {
     int r3;
     if (IsInYoshiMouth(this))
@@ -399,8 +315,6 @@ void daObjPowerUpItem_c::DropShadow() {
     DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), OBJ_POWER_UP_ITEM_SHADOW_ALPHA);
 }
 
-/* dExtSimpleModel_c matrices: rotates mOpenModel's matrix by mAngle.y, sets its translation
- * to the position >> 3 and copies it to mCloseModel. */
 void daObjPowerUpItem_c::UpdateMatrices(){
     Matrix4x3_FromRotationY(&mOpenModel.mat4x3, mAngle.y);
     mOpenModel.mat4x3.t.x = mPos.x >> 3;
@@ -420,7 +334,6 @@ int daObjPowerUpItem_c::Render()
 {
     if (IsInYoshiMouth(this))
         return 1;
-    /* blinks while mLifeTimer is below 0x2d */
     unsigned char st = mLifeTimer;
     if (st < FLOWER_BLINK_FRAMES && (st & 1))
         return 1;
@@ -483,7 +396,6 @@ int daObjPowerUpItem_c::InitResources()
     mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     mWithMeshClsn.StartDetectingWater();
 
-    /* ground probe: a ray starting 0x14000 above the flower */
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
@@ -513,17 +425,13 @@ s32 daObjPowerUpItem_c::OnYoshiTryEat()
     return YOSHI_EAT_FIRE;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjPowerUpItem_c through
- * RTTI, allocation size, vtable identity, and the POWER_UP_ITEM registry
- * profile; later EAD lineage supplies classInit. Exact original spelling is
- * not preserved. Historical alias: PowerFlower_Spawn. */
 daObjPowerUpItem_c *daObjPowerUpItem_c_classInit() {
     return new daObjPowerUpItem_c();
 }
 
 extern "C" SpawnInfo<daObjPowerUpItem_c> g_profile_POWER_UP_ITEM = {
     daObjPowerUpItem_c_classInit,
-    0x0132, /* POWER_UP_ITEM registry id 306 */
+    0x0132,
     0x0125,
     2,
     0x00060000,
@@ -532,19 +440,10 @@ extern "C" SpawnInfo<daObjPowerUpItem_c> g_profile_POWER_UP_ITEM = {
     0x01000000,
 };
 
-/* -------------------------------------------------------------------------- */
-/* The state names sit in 8/12-byte slots ahead of the pointer-to-member
- * descriptors. */
 static char s_closeName[8] = "CLOSE";
 static char s_openName[8] = "OPEN";
 static char s_openWaitName[12] = "OPEN_WAIT";
 
-/* The state table SetState/UpdateState dispatch through, by mState: the closed
- * flower falling (LAUNCHED), the pop animation (OPENING) and the open flower
- * waiting for a player (RESTING). The definition lives at the bottom so the
- * descriptor objects mwccarm materializes for the PMF constants are numbered
- * clear of the anonymous objects earlier TUs already pinned (@NNN is a shared
- * namespace). */
 FlowerEntry sPowerUpItemStates[3] = {
     {&daObjPowerUpItem_c::BeginLaunched, &daObjPowerUpItem_c::StateLaunched, s_closeName},
     {&daObjPowerUpItem_c::BeginOpening,  &daObjPowerUpItem_c::StateOpening,  s_openName},

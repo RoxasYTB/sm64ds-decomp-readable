@@ -1,17 +1,3 @@
-//cpp
-/* cstd tail -- MSL runtime helpers.
- * __builtin_trap through __pformatter. The five CP15 coprocessor functions
- * ahead of this run live in src/engine/cp15/CP154.cpp. */
-/* leftovers: float2str..long2str stay one-function
- * sources. They match under -lang c++, but enrolling them is unresolvable:
- * float2str calls _dls and double2hex calls _deq, both inner
- * addresses of the enrolled itcm asm blob SoftFp_Compare3Way.o, which exports only
- * its outer symbol. A TU claims one contiguous .text span, so those two walls
- * stop the absorb before round_decimal/longlong2str/long2str as well.
- * parse_format is C-only under -lang c++ and stays a one-function source;
- * cstd6 sits beyond it. Whole-function asm is
- * emitted in source order; compiled bodies are too, under a
- * per-function defer_codegen off. */
 #include "types.h"
 #include "msl/string.h"
 #include "msl/critical_regions.h"
@@ -21,32 +7,26 @@
 #include "msl/stdarg.h"
 #include "softfp_trap.h"
 
-#define SIGFPE 2 /* MSL signal numbers: SIGABRT 1, SIGFPE 2 */
-#define SOFTFP_HANDLER_INEXACT 4 /* index in FpHandlerTable::handler */
-#define STD_FILE_COUNT 3 /* stdin, stdout, stderr: the entries of __files */
-#define WCTOMB_BUF_SIZE 4 /* room for one converted wide character */
+#define SIGFPE 2
+#define SOFTFP_HANDLER_INEXACT 4
+#define STD_FILE_COUNT 3
+#define WCTOMB_BUF_SIZE 4
 #define FILL_BYTE_MASK 0xff
-#define FILL_BLOCK_BYTES 0x20 /* the unrolled loop stores 8 words per pass */
+#define FILL_BLOCK_BYTES 0x20
 #define FILL_WORD_ALIGN_MASK 3
-#define FORMAT_INVALID_CHAR 0xFF /* a conversion character that ends up in the invalid branch */
+#define FORMAT_INVALID_CHAR 0xFF
 
 extern "C" {
-// HAND-ASM PRIMITIVE: `swp` atomic swap has no C equivalent under mwccarm, so asm is the source.
-// Store value to *lock and return the word it held. The isdoverlay table
-// edits (_ISDbgLib_UnregistOverlayInfo, _ISDbgLib_RegistOverlayInfo) spin on it with 0x80 to take a lock.
 asm u32 AtomicSwap(u32 value, void *lock) { swp r0, r0, [r1]; bx lr }
 }
 
 #pragma push
 #pragma defer_codegen off
-// HAND-ASM PRIMITIVE: compiler trap builtin; the asm block is the source.
 namespace cstd {
-
 void __builtin_trap(void)
 {
   asm { dcd 0xe7ffffff }
 }
-
 }
 #pragma pop
 
@@ -60,13 +40,6 @@ extern volatile int __atexit_curr_func;
 extern void (*__atexit_funcs[])(void);
 extern void (*__console_exit)(void);
 
-/* MSL __exit, statement for statement with Spirit Tracks' copy of
-   abort_exit_arm_eabi.c: run __atexit_funcs newest first inside the
-   inlined atexit_funcs_access critical region, call __console_exit once,
-   fflush(NULL), then leave through _ExitProcess (the runtime's tail call
-   to the SYS_EXIT semihosting call sys_exit). That file's five globals sit in .bss
-   in reverse declaration order: __console_exit,
-   __stdio_exit, __atexit_curr_func, __aborting, then __atexit_funcs[64]. */
 void __exit(int status)
 {
     if (OS_TryLockMutex(&__cs[atexit_funcs_access]) == 0) {
@@ -107,9 +80,6 @@ extern int __aborting;
 extern exit_proc __stdio_exit;
 void __destroy_global_chain(void);
 
-/* MSL exit: unless abort is under way (__aborting),
-   destroy the static objects (__destroy_global_chain) and call
-   __stdio_exit once; then __exit(status). */
 void exit(int status) {
     if (__aborting == 0) {
         __destroy_global_chain();
@@ -127,8 +97,6 @@ void exit(int status) {
 int raise(int sig);
 extern int __aborting;
 
-/* MSL abort: raise(SIGABRT), which is 1 here; set __aborting so exit skips
-   the static destructors and __stdio_exit; then exit(EXIT_FAILURE). */
 void abort(void) {
     raise(1);
     __aborting = 1;
@@ -198,27 +166,12 @@ float SoftFp_TrapFloatUnary(float a, int op) {
 
 #pragma push
 #pragma defer_codegen off
-/* Dispatches to one of five handlers selected by bits 26-30 of flags, then
- * forwards its own arguments unchanged.
- *
- * The two 8-byte struct parameters are load-bearing, not cosmetic. p2 straddles
- * the r3/stack boundary, so the forwarded call has to stage it contiguously
- * across that edge: the ROM writes the pair to [sp-4] and [sp], then reads the
- * register half back with `ldm r2, {r3}`. Modelling the arguments as five ints
- * read through &a0 produces plain per-slot loads instead and is 12 bytes short.
- *
- * Needs mwccarm 2004/b56. Every 1.2 and 2.0 build brackets that below-sp staging
- * with `mov sp, r2` / `add sp, r2, #4` and takes a frame pointer to do it, which
- * is the same pre-2005 codegen difference recorded in notes/mwccarm-codegen.md
- * 6ai for the fBase_c::Process wrappers.
- */
+
 extern unsigned int __ieee_status(unsigned int mask, unsigned int flags);
 extern int raise(int sig);
 
 typedef void (*DispatchFn)(int a0, Pair p1, Pair p2, unsigned int flags);
 
-/* gSoftFpHandlerTable: a head word, then one handler per exception bit 26..30
-   of flags. */
 typedef struct FpHandlerTable {
     unsigned int head;
     DispatchFn handler[5];
@@ -258,7 +211,6 @@ void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
     default:
       fn = 0;
       break;
-
   }
 
   if (fn == 0)
@@ -271,16 +223,12 @@ void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
 
 #pragma push
 #pragma defer_codegen off
-/* MSL __flush_all, statement for statement with Spirit Tracks' copy of
-   ansi_files.c: walk the three console FILEs of the __files table,
-   fflush every one that is not closed, and return -1 (EOF) if any flush
-   fails. fflush(NULL) calls it, as MSL's does. */
+
 extern int __read_console(__file_handle, unsigned char *, size_t *, __idle_proc);
 extern int __write_console(__file_handle, unsigned char *, size_t *, __idle_proc);
 extern int __close_console(__file_handle);
 extern unsigned char stdin_buff[], stdout_buff[], stderr_buff[];
 
-/* stdin, stdout, stderr. buffer_mode 1 is line-buffered; stderr is unbuffered. */
 FILE __files[3] = {
     {0, {0, __read, 1, __console_file, 0, 0}, {0, 0, 0, 0},
      0, 0, 0, {0, 0}, 0, stdin_buff, 256, stdin_buff,
@@ -313,12 +261,10 @@ int __flush_all(void) {
 #pragma push
 #pragma defer_codegen off
 extern "C" {
-
 int abs(int x)
 {
   return x<0 ? -x : x;
 }
-
 }
 #pragma pop
 
@@ -327,15 +273,7 @@ extern "C" {
 #pragma defer_codegen off
 void __convert_from_newlines(unsigned char *buffer, size_t *count);
 void __prep_buffer(FILE *file);
-/* MSL's buffer_io.c: __flush_buffer, __prep_buffer and
-   __convert_from_newlines, statement for statement with Spirit Tracks'
-   copy. In Spirit Tracks this file is its own TU between arith.c (abs) and
-   file_io.c (fflush), the same neighbours it has here; it stays inside this
-   run because a TU claims one contiguous span, and cutting it out would
-   leave a fflush..__pformatter tail with no name of its own.
-   __flush_buffer hands the buffered bytes to the FILE's write_proc and
-   advances position by what it wrote; __prep_buffer then empties the
-   buffer for the next run at position. */
+
 int __flush_buffer(FILE *file, size_t *bytes_flushed) {
     size_t buffer_len = file->buffer_ptr - file->buffer;
     if (buffer_len != 0) {
@@ -371,17 +309,12 @@ void __prep_buffer(FILE *file) {
 
 #pragma push
 #pragma defer_codegen off
-/* Text-mode newline translation; nothing to translate on this target. */
 void __convert_from_newlines(unsigned char *buffer, size_t *count) {}
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-/* MSL fflush, statement for statement with Spirit Tracks' copy of
-   file_io.c. fflush(NULL) flushes every FILE through __flush_all; a FILE
-   in error or closed fails; one open only for reading succeeds; otherwise
-   write out the buffer (__flush_buffer) and return the FILE to neutral. A
-   failed write sets the error flag (MSL's set_error). */
+
 int fflush(FILE *file) {
     if (file == 0) {
         return __flush_all();
@@ -513,8 +446,7 @@ void *memchr(const void *src, int c, unsigned int n)
 
 #pragma push
 #pragma defer_codegen off
-/* MSL memset: forwards all three args to __fill_mem and returns the
- * destination. */
+
 extern void __fill_mem(void *dst, int val, unsigned int n);
 void *memset(void *dst, int val, unsigned int n) { __fill_mem(dst, val, n); return dst; }
 #pragma pop
@@ -533,8 +465,6 @@ void *memcpy(void *dst, const void *src, unsigned int n)
 }
 #pragma pop
 
-/* MSL printf cluster shared layout: print_format is the specifier frame
- * parse_format fills and the render helpers consume by value. */
 typedef struct {
     unsigned char justification_options;
     unsigned char sign_options;
@@ -567,8 +497,6 @@ enum {
 
 extern unsigned char *parse_format(unsigned char *format_string, char **arg, print_format *format);
 
-/* MSL's __OutStrCtrl: the string vsnprintf formats into, written through
- * __StringWrite. */
 typedef struct {
     char *CharStr;
     size_t MaxCharCount;
@@ -588,9 +516,7 @@ extern char sPrintfNullString[];
 
 #pragma push
 #pragma defer_codegen off
-/* recovered: MSL memset/__fill_mem -- byte head, 32-byte unrolled block,
- * word tail, byte tail. As in MSL, one counter serves every loop and the
- * word loops run on their own `u32 *` cursor. */
+
 void __fill_mem(void *dst, int val, u32 n)
 {
     u8 *p = (u8 *)dst;
@@ -648,8 +574,7 @@ void __fill_mem(void *dst, int val, u32 n)
 
 #pragma push
 #pragma defer_codegen off
-/* MSL vsnprintf: format into s through __StringWrite, then terminate the
- * string within n bytes. Returns the length the whole text would take. */
+
 int vsnprintf(char *s, size_t n, const char *format, char *arg) {
     int end;
     __OutStrCtrl osc;
@@ -669,8 +594,7 @@ int vsnprintf(char *s, size_t n, const char *format, char *arg) {
 
 #pragma push
 #pragma defer_codegen off
-/* MSL __StringWrite: copy what still fits of Buffer to the end of the
- * __OutStrCtrl string. Never fails. */
+
 int __StringWrite(void *osc, const char *Buffer, size_t NumChars) {
     __OutStrCtrl *Oscp = (__OutStrCtrl *)osc;
     size_t CharsToBeWritten = (Oscp->CharsWritten + NumChars <= Oscp->MaxCharCount)
@@ -684,13 +608,7 @@ int __StringWrite(void *osc, const char *Buffer, size_t NumChars) {
 
 #pragma push
 #pragma defer_codegen off
-/* __pformatter
- * MSL __pformatter: the printf formatting engine. Walks the format string,
- * hands each %-specifier to parse_format, pulls the matching
- * argument off the va_list, renders it with the long/float/hex-float helpers
- * and emits the result through the caller's WriteProc, applying field width,
- * justification and fill. Returns the character count, or -1 if WriteProc fails.
- */
+
 int __pformatter(int (*WriteProc)(void *, const char *, size_t), void *WriteProcArg,
                  const unsigned char *format_str, char *arg)
 {

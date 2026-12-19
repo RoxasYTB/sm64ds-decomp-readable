@@ -5,9 +5,6 @@ extern void Oam_ClearEntries(int (*words)[2], unsigned count);
 extern Ov007OamList *OamList_Create(void);
 extern Ov007BgList *BgList_Create(int engines, int mask);
 
-/* Builds the display record: two OAM node lists, a BG layer list per
- * engine (each with its own layer mask) and two cleared 128-entry OAM
- * buffers; every table starts empty. */
 Ov007Display *Display_Create(int maskMain, int maskSub) {
     Ov007Display *display = MenuMem_Alloc(0, sizeof(Ov007Display));
     display->oamMain = MenuMem_Alloc(0, MENU_OAM_BYTES);

@@ -1,11 +1,9 @@
-//cpp
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
 #define TITLE_GROWTH_EASE_FRAMES 60
 
 extern "C" {
-/* Shrink curve: *out = 1 - (frame/60)^4 for frame in 0..60 (returns 1), else 0. */
 int Title_GetGrowthEase(int frame, int *out) {
     if (frame >= 0 && frame <= TITLE_GROWTH_EASE_FRAMES) {
         int progress;

@@ -1,42 +1,3 @@
-//cpp
-/* leftovers:
- * #pragma exceptions off stays: DetectClsn's pool word and four zero-init
- * stores change when exceptions are left on. SQRT_RESULT is a const s32*;
- * a volatile read coalesces the three hypotenuses into the spill pool.
- * DetectClsn(dBgCh_SphCrr&) keeps the `rsc = (s32)rsc;` self-assignment so the
- * radius lands at sp+0x104; spelled inline, the compiler recomputes it. The
- * cast no longer goes through `volatile`: casting a prvalue to a cv-qualified
- * scalar discards the qualifier, and the plain cast reproduces the ROM.
- * Its region dispatch keeps its gotos: the ROM shares each vertex block
- * between the two edges that meet at it and branches to the shared blocks
- * (see the comment above the dispatch). EDGE_FILTER keeps the
- * `(const dBgCh_SphCrr &)` view on the flags read; the plain read is a
- * different load.
- * DetectClsn(dBgCh_Lin&) declares its dBgPc and normal in the hit block and
- * pos in the result block, which is where the cartridge's frame puts them;
- * it declares the leaf pointer among the cell temps, and dots the edge normals
- * inline.
- */
-/* dBgW_Kc_itcm: the ITCM half of dBgW_Kc (static-mesh collider, vtable
- * _ZTV7dBgW_Kc). The cartridge keeps the hot collision-query code
- * in fast memory: six vtable slots (GetSurfaceInfo, GetNormal,
- * GetTriangleOrigin, the DetectClsn triple) and the TU's own helpers, all
- * enrolled under config/arm9/itcm/. The lifecycle and SetFile side of the same
- * class lives in src/engine/collision/d_bg_w_kc.cpp.
- *
- * Plain members land in reverse definition order, so the file defines
- * GetSurfaceInfo first and SetDepthDir, the Vector3 copy, last. The six
- * accessors from GetFile to SetDepthDir are plain members, not vtable
- * slots.
- */
-
-/* The ROM builds C++ with -Cpp_exceptions off (rombuild.CFLAGS); the verify
-   tools compile with swarm.CPP_FLAGS, which leaves exceptions ON, and this is
-   the one TU in the tree where that difference reaches codegen (DetectClsn's
-   literal-pool word and the order of four zero-init stores). The pragma pins
-   exceptions off from inside the file so BOTH regimes produce the cartridge's
-   bytes; under the build flags it is redundant and byte-neutral.  Do not
-   remove it without checking linkcheck's verdict. */
 #pragma exceptions off
 
 #include "dBgW_Kc.h"
@@ -52,67 +13,53 @@
 #include "nitro/cp/sqrt.h"
 #include "math/CalcLib.h"
 
-#define KC_LEAF_OFFSET_MASK  0x7fffffff /* a tree word with bit 31 clear: the byte offset of a leaf triangle list */
+#define KC_LEAF_OFFSET_MASK  0x7fffffff
 #define KC_LEAF_FLAG         0x80000000
-#define KC_EDGE_TOLERANCE    FX32_CONST(32) /* a triangle edge test passes up to this far outside the edge */
-#define KC_SEARCH_MARGIN     0x40     /* one grid cell (64 units) added around the sphere on each axis */
-#define KC_NO_STEP           1000000  /* the distance to the next cell boundary before any has been computed */
-#define KC_SHALLOW_DEPTH     FX32_CONST(80)  /* how far behind a face the centre may sit in shallowOnly mode */
-#define KC_DEEP_DEPTH        FX32_CONST(160) /* ...and when the face is not facing depthDir */
-#define KC_TRI_LENGTH_FLAGS  0xf0000000 /* the high nibble of a triangle's length word holds flags, not length */
+#define KC_EDGE_TOLERANCE    FX32_CONST(32)
+#define KC_SEARCH_MARGIN     0x40
+#define KC_NO_STEP           1000000
+#define KC_SHALLOW_DEPTH     FX32_CONST(80)
+#define KC_DEEP_DEPTH        FX32_CONST(160)
+#define KC_TRI_LENGTH_FLAGS  0xf0000000
 
 extern "C" {
-
-/* Shared collider helpers, defined in the arm9 TU (src/engine/collision/d_bg_w_kc.cpp).
-   local extern: they are free functions of that TU and no header declares them. */
-
-/* CLPS helpers (src/engine/collision/d_bg_ch_sph_crr_query.cpp): the entry
-   lookup and the SurfaceInfo write, which takes the entry by value into 0x0
-   and the normal into 0x8.
-   local extern: no header in include/ declares them. */
 }
-s16 dBgW_Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri); /* prism -> triangle index */
+s16 dBgW_Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri);
 void CLPS_GetEntry(void *block, int idx, void **out);
 void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal);
 
-/* The shared scratch dBgPc, defined (and constructed) by
-   d_bg_w_kc.cpp. GetSurfaceInfo fills its surface record, which
-   ShouldPassThroughImpl and the hit record read straight back.
-   local extern: no header in include/ declares it. */
+#ifdef SM64DS_MOD_OPT
+static inline bool Kc_IsNearZeroDivisor(int value) {
+    return value <= NEAR_ZERO_DIVISOR && value >= -NEAR_ZERO_DIVISOR;
+}
+static inline s16 Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri) {
+    return (s16)(((unsigned)tri - (unsigned)self->kclFile->tris) >> 4);
+}
+static inline bool Kc_IsWallNormal(fx32 normalY) {
+    return normalY < FX32_CONST(0.375) && normalY > -DBGW_KC_WALL_NORMAL_Y;
+}
+static inline int Kc_ClassifyNormalY(int normalY) {
+    if (normalY > FX32_CONST(0.375))
+        return DBGW_KC_BAND_FLOOR;
+    if (normalY > -DBGW_KC_WALL_NORMAL_Y)
+        return DBGW_KC_BAND_WALL;
+    return DBGW_KC_BAND_UNDER;
+}
+#define IsNearZeroDivisor(v) Kc_IsNearZeroDivisor(v)
+#define dBgW_Kc_GetTriIndex(s, t) Kc_GetTriIndex((s), (t))
+#define IsWallNormal(v) Kc_IsWallNormal(v)
+#define ClassifyNormalY(v) Kc_ClassifyNormalY(v)
+#endif
+
 extern dBgPc gKcScratchPc;
 
-/* The ROM issues the hardware sqrt inline at four sites, through the SDK's
-   CP_SetSqrt64 / CP_WaitSqrt -- NOT cstd::sqrt(u64), which
-   pre-shifts `x << 2` and rounds its result `(r + 1) >> 1`. */
-/* The sqrt unit's result register.  Read through a CONST pointer, not a volatile
-   one, and that is load-bearing rather than sloppy: mwccarm coalesces a local that is
-   assigned straight from a volatile lvalue into a compiler temporary, so a volatile
-   read here puts the three hypotenuses in the spill pool at 0x110/0x118/0x120.  The
-   cartridge has them at 0xac/0xb0/0xb4 -- packed inside the declaration chain, which
-   is where an ordinary local goes.  CP_WaitSqrt is the synchronisation; by the time
-   this is read the value is already settled. */
 #define SQRT_RESULT (*(const s32 *)&REG_SQRT_RESULT)
 
-/* The scale-preserving product for the normals' 1.0 == 0x400 scale. Both
-   operands stay 64-bit into the shift; letting this collapse to 32 bits is the
-   documented way this function diverges. */
 #define MUL10(a, b) ((s32)(((s64)(a) * (b)) >> 10))
 
-
-/* ---- shared SphCrr query machinery ---- */
-/* nn = cos between two edge normals, at the same 0x400 scale. */
 #define EDGENORMAL_DOT(a, b) \
     (MUL10((a)[0], (b)[0]) + MUL10((a)[1], (b)[1]) + MUL10((a)[2], (b)[2]))
 
-/* One vertex of the triangle, recovered from the KCL prism: the prism stores a
-   position, a face normal, three edge normals and a length, and the vertex is
-   `pos + cross(fn, ea) * (length / dot(cross(fn, ea), en3))`. The cross goes
-   through a 6-byte s16 scratch (sp+0x16c, reused by both rounds), so it really
-   does truncate to 16 bits. The quotient's `>> 2` and the product's `>> 14` are
-   FX_Div's fx32 result reconciled with the 0x400 normal scale.
-
-   `cr` being a Vector3s rather than an `s16[3]` is load-bearing and is why nothing
-   here needs a cast -- see its declaration. */
 #define KCL_VERTEX(out, ea, o0, o1, o2)                                                   \
     cr.x = (s16)(MUL10(fn[1], (ea)[2]) - MUL10(fn[2], (ea)[1]));             \
     cr.y = (s16)(MUL10(fn[2], (ea)[0]) - MUL10(fn[0], (ea)[2]));             \
@@ -124,22 +71,10 @@ extern dBgPc gKcScratchPc;
     (out)[1] = (o1) + (s32)(((s64)cr.y * u) >> 14);                         \
     (out)[2] = (o2) + (s32)(((s64)cr.z * u) >> 14);
 
-/* Post-subtraction form: components already relative to the centre. The wall
-   block is the one place that uses the ROUNDED fx32 multiply, FX_MUL --
-   `smull` / `adds #0x800` / `adc` / `lsr #0xc` / `orr lsl #20`: the collider's
-   axis is fx32 where the edge normals are 0x400-scale, so MUL10 is wrong here
-   and FX_MUL is wrong everywhere else. */
 #define AXIS_DOT0(v) (FX_MUL(upAxis.x, (v).x) \
                     + FX_MUL(upAxis.y, (v).y) \
                     + FX_MUL(upAxis.z, (v).z))
 
-/* A vertex region: the closest point is where edge normals `ea` and `eb` meet.
-   `nn` is their cosine, already formed by the dispatch. Solve the 2x2 for the
-   point's coefficients in that basis, then hand the offset to the vertex tail.
-
-   `IsNearZeroDivisor(den)` is the divisor guard: |den| <= 8 means the two edge
-   normals are within a hair of parallel and the 2x2 is singular. The `>> 2` on
-   the quotient is FX_Div's fx32 result brought back to the 0x400 scale. */
 #define VERTEX_BLOCK(nn, nnh, den, ea, eb, dotI, dotJ)                        \
     den = MUL10(nn, nn) - 0x400;                                              \
     den += (nnh) - (nnh);                                                     \
@@ -151,16 +86,6 @@ extern dBgPc gKcScratchPc;
     vz = MUL10(t, (ea)[2]) + MUL10(u, (eb)[2]);                               \
     goto vtail;
 
-/* The filter each edge block runs before its distance is taken, and the reason
-   dBgW_Kc::edgeToleranceShift, tolerantWallEdges and upAxis exist.
-   edgeToleranceShift is a SHIFT COUNT, not a value: the test is "is the lateral
-   distance outside this edge more than faceDot >> edgeToleranceShift", i.e. a
-   slope tolerance expressed as a fraction of the penetration. Only a floor
-   (cls 0) that fails it gets the expensive path -- a real hypotenuse through
-   the hardware sqrt, then the contact angle through FX_Div, compared
-   against upAxis. IsNearZeroDivisor guards the divisor: |x| <= 8 means near-zero,
-   so bail. sn (SurfaceInfo::CopyNormalTo fills it) and dBgW_Kc's upAxis are
-   both the game's Vector3, so the dot product takes CalcLib.h's overload. */
 #define EDGE_FILTER(d, hypv)                                                       \
     if (!(sphere.flags & 2)) {                                                     \
         if (cls == 1) {                                                            \
@@ -200,8 +125,6 @@ extern dBgPc gKcScratchPc;
         continue;                                                                  \
     }
 
-/* Widen the query's push-out range [lo, hi] on one axis to take in this
-   contact's depth along the face normal's component `nc`. */
 #define WIDEN_PUSH_OUT(lo, hi, nc)                                                 \
     v = (s32)(((s64)depth * (nc)) >> 14) >> 2;                                     \
     if (v > (hi))                                                                  \
@@ -209,7 +132,6 @@ extern dBgPc gKcScratchPc;
     else if (v < (lo))                                                             \
         (lo) = v;
 
-/* ---- defs in reverse ROM order ---- */
 void dBgW_Kc::GetSurfaceInfo(s16 triID, SurfaceInfo &res)
 {
     CLPS *entry;
@@ -243,13 +165,12 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
 {
     KCL_File *file = kclFile;
     Vector3 *pos = &ray.pos;
-    /* Declaration order below IS the ROM's stack frame -- do not reorder. */
-    s32 x, z, y;                /* octree cell coordinates */
+    s32 x, z, y;
     KCL_Tri *found;
     s32 bestY;
     u16 *leaf;
     s16 *normal;
-    s32 rawX, rawZ, rawY;       /* the probe in the file's 1/64 units */
+    s32 rawX, rawZ, rawY;
     u32 shift;
     u32 *node;
     s32 word;
@@ -272,7 +193,6 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
     rawY = pos->y >> 6;
     y = (rawY - file->origin.y) >> 6;
     if (y < 0) return 0;
-    /* Above the octree is not a miss: start at its top cell and fall. */
     if (y > (s32)~file->yMask) y = ~file->yMask;
 
     found = 0;
@@ -286,7 +206,6 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
         node = (u32 *)file->octree;
         word = node[idx];
 
-        /* Non-negative: a byte offset to the child block. One bit per axis. */
         while (word >= 0) {
             node = (u32 *)((char *)node + word);
             shift--;
@@ -295,24 +214,37 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
                       | (((u32)x >> shift) & 1)];
         }
 
-        /* Negative: bit 31 clear gives the byte offset of a zero-terminated
-           u16 triangle list, biased by -2. */
         leaf = (u16 *)((char *)node + (word & KC_LEAF_OFFSET_MASK));
         while (*++leaf) {
             tri = &file->tris[*leaf];
             normal = file->normals[tri->normalIdx];
-            if (normal[1] <= 0) continue;       /* not a floor */
+            if (normal[1] <= 0) continue;
 
             vtx = file->positions[tri->posIdx];
             dx = rawX - vtx[0];
             dz = rawZ - vtx[2];
+#ifdef SM64DS_MOD_OPT
             if (IsNearZeroDivisor(normal[1]))
-                continue; /* too steep to solve */
+                continue;
+            if ((normal[0] | normal[2]) == 0) {
+                dy = 0;
+            } else {
+                dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10),
+                              normal[1]) >> 2);
+            }
+            {
+                s32 hitY = dy + vtx[1];
+                if (hitY <= bestY || hitY >= rawY || hitY < file->origin.y)
+                    continue;
+            }
+#else
+            if (IsNearZeroDivisor(normal[1]))
+                continue;
 
-            /* Height of the plane under the probe, relative to vertex 0. */
             dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10),
                           normal[1]) >>
                    2);
+#endif
 
             en = file->normals[tri->edgeNormal1Idx];
             if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
@@ -323,7 +255,6 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             if (dot < -KC_EDGE_TOLERANCE) continue;
             if (dot > tri->length + FX32_CONST(32)) continue;
 
-            /* The probe itself has to be on the front side of the plane. */
             dyv = rawY - vtx[1];
             if ((s64)dx * normal[0] + (s64)dyv * normal[1]
               + (s64)dz * normal[2] < 0) continue;
@@ -332,19 +263,17 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, ray, false))
                 continue;
 
-            if (dy + vtx[1] < file->origin.y) continue;   /* below the octree */
-            if (bestY >= dy + vtx[1]) continue;           /* not an improvement */
-            if (rawY <= dy + vtx[1]) continue;            /* not below the probe */
+#ifndef SM64DS_MOD_OPT
+            if (dy + vtx[1] < file->origin.y) continue;
+            if (bestY >= dy + vtx[1]) continue;
+            if (rawY <= dy + vtx[1]) continue;
+#endif
 
             bestY = dy + vtx[1];
             found = tri;
-            /* through the REFERENCE: a pointer-level upcast makes mwcc emit
-               the null-checked MI adjustment (movs/addne), the ROM's is
-               unconditional */
             ((dBgPi &)ray).RecordHit(dBgW_Kc_GetTriIndex(this, tri), &gKcScratchPc.surface);
         }
 
-        /* Snap to the bottom of the node just tested and drop one cell. */
         y = (y & ~((1 << shift) - 1)) - 1;
     } while (y >= 0);
 
@@ -357,21 +286,6 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
 
 s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
 {
-    /* DECLARATION ORDER BELOW IS LOAD-BEARING -- do not tidy it.
-       Two mwccarm rules constrain it, and together they fix the whole frame:
-
-         * The six hottest locals win callee-saved registers, numbered r9 down to r4
-           in declaration order, and the SEVENTH loses and takes a stack slot.  So
-           faceDot, dot1, dot2, dot3, en1, en2 must be declared in that order and en3
-           after them, or every callee-saved register rotates.
-         * The stack slots are handed out in declaration order too, but only over the
-           locals that HAVE slots.  en1/en2 and the dot* group take none, so en3 can
-           be declared after them and still be the 34th slot -- which is where the
-           cartridge has it, at 0x94.
-
-       That is why everything from fn onwards is declared after en3: it has to follow
-       en3 in the frame, so it has to follow en3 here.  Reordering this block back into
-       a natural reading order costs 58 instructions. */
     KCL_File *f;
     s32 loX;
     s32 hiX;
@@ -437,13 +351,6 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     s32 dot1;
     s32 dot2;
     s32 dot3;
-    /* The cross product of two normals, and therefore a vector -- not a scratch
-       array.  It has to be a NON-POD type: as a plain three-element s16 array with
-       plain reads, mwccarm scalarizes it and shares the loads, which is strict 0,
-       anchored -676, and a frame of 0x1dc instead of 0x1b4.  Vector3s carries the
-       same empty destructor Vector3 does, for the same reason, and fixes it with no
-       cast anywhere -- the `(const s16 *)` view this used to need was treating the
-       symptom. */
     Vector3s cr;
     VecFx32 nrm;
     s16 *en1;
@@ -460,36 +367,19 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     s32 den12;
     s32 den23;
     s32 den31;
-    /* A plain pointer to the sphere's centre.  It used to point at a `const
-       volatile` Vector3, with the y and z prologue reads cast back to plain;
-       re-measured (#821 r18), dropping the qualifier and both casts leaves the
-       object byte-identical.  Making the POINTER volatile
-       (`const Vector3 *volatile c`) still changes the code. */
     const Vector3 *c;
     s32 rsc;
     s32 rawX;
     s32 rawY;
     s32 rawZ;
     Vector3 sn;
-    /* These three MUST be a type with a user-declared destructor.  mwccarm
-       scalarizes a plain `s32[3]` local into loose stack slots; the ROM keeps all
-       three as three-word objects, and the empty `~Vector3()` in include/types.h is
-       what blocks the scalarization.  It is the difference between a 0x1bc frame with
-       105 slots and the ROM's 0x1b4 with 102.  Do not "simplify" this to s32[3]. */
     Vector3 tp;
     Vector3 vb;
     Vector3 vc;
 
-    c = &sphere.centre;   /* the dM3dGSph base sub-object's centre, at 0x3c */
+    c = &sphere.centre;
     f = kclFile;
     {
-        /* The three reads sit ABOVE the rad6/origin declarations, in x, y, z
-           statement order, with rad6 declared before origin (from a 2,520-variant
-           positional sweep).  The ROM's y-before-x LOAD order is scheduler
-           freedom, not source order.
-
-           No re-bind here any more, and do not re-add one: a second definition
-           of `c` demotes it into the pool and undoes the slot fix below. */
         rawX = c->x >> 6;
         rawY = c->y >> 6;
         rawZ = c->z >> 6;
@@ -519,9 +409,6 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     }
 
     rsc = sphere.radius << 4;
-    /* Demotes rsc into the temp pool at sp+0x104. An inline spelling recomputes it.
-       Kept (#821 r81): re-measured; without the self-assignment DetectClsn keeps
-       0x1bc8 but the bytes differ. rsc is a local, so no accessor lever applies. */
     rsc = (s32)rsc;
 
     hiPX = loPX = 0;
@@ -535,8 +422,8 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     k0 = loPX;
     k1 = 1;
     z154 = loPX;
-    k3 = 3; // contact kind 3, kept in a register
-    k2 = 2; // contact kind 2
+    k3 = 3;
+    k2 = 2;
     z108 = loPX;
 
     z = loZ;
@@ -574,12 +461,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                 if (cz < stepZ) stepZ = cz;
                 if (cy < stepY) stepY = cy;
 
-                /* Three leaves already covered by the previous row, not one:
-                   the whole cell is skipped when it repeats any of them. */
                 if (leaf != prev1 && leaf != prev2 && leaf != prev3) {
-                    /* Keep the three widest non-empty leaves of this row, sorted
-                       descending on cy -- the generalisation of the Line
-                       overload's single rowLeaf/rowStep pair. */
                     if (leaf[1] != 0 && cy > s3) {
                         if (cy > s2) {
                             if (cy > s1) {
@@ -594,17 +476,9 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         }
                     }
 
-                    /* Same three side-plane rejects as the matched
-                       DetectClsn(dBgCh_Gnd&) twin, but the sphere's tolerance
-                       is its own radius (raw units x 0x400, matching the normals'
-                       1.0 == 0x400 scale) where the twin uses a fixed 0x20000. */
                     while (*++leaf) {
                         tri = &f->tris[*leaf];
                         vtx = f->positions[tri->posIdx];
-                        /* Three separately live edge-normal pointers, not one
-                           reused cursor: the ROM keeps en1 in r5, en2 in r4 and
-                           en3 spilled at sp+0x94, and step 5 reads all three
-                           again after the reject chain has finished with them. */
                         {
                             s32 dx = rawX - vtx[0];
                             s32 dy = rawY - vtx[1];
@@ -629,8 +503,6 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 continue;
                         }
 
-                        /* The depth policy (include/dBgW_Kc.h): how far behind
-                           the face the centre may sit. */
                         if (shallowOnly) {
                             if (faceDot < -KC_SHALLOW_DEPTH) continue;
                         } else if (depthByDir) {
@@ -648,57 +520,18 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 continue;
                         }
 
-                        /* Accepted. The overlap along the face normal is what gets
-                           accumulated; depth * normal is the pushback vector. */
                         depth = rsc - faceDot;
                         triID = dBgW_Kc_GetTriIndex(this, tri);
 
-                        /* A REAL virtual call -- slot 3. Same lever as
-                           dBgW_Kc::GetSurfaceInfo and the dBgCh_Gnd twin:
-                           mwccarm's dispatch reads `this` from r0, a hand-rolled
-                           one reads it from the callee-saved copy. */
                         GetSurfaceInfo(triID, gKcScratchPc.surface);
                         gKcScratchPc.surface.CopyNormalTo(sn);
 
-                        /* 0 = floor, 1 = wall, 2 = underside -- and those select
-                           the 0x74 / 0x9c / 0xc4 result slots and the 4 / 8 / 0x10
-                           flag bits respectively. */
                         cls = ClassifyNormalY(sn.y);
-                        /* contactKind (sp+0xa8), seeded per prism, set
-                           to 3 by the vertex tail and defaulted to 2 by the shared
-                           tail. The seed is sp+0x114, which DetectClsn+0x1e0 loads from
-                           sp+0x28 one instruction after DetectClsn+0x198 zeroed it -- so
-                           it is the hoisted constant 0, not a value from anywhere. */
                         contactKind = k0;
                         if (dBgCh::ShouldPassThroughImpl(this, gKcScratchPc.surface.clps, sphere,
                                                          cls == 1))
                             continue;
 
-                        /* Voronoi region select: whichever edge the centre is
-                           furthest outside decides whether this is a face, edge or
-                           vertex contact. All three dots <= 0 means the centre
-                           projects inside the triangle and the face distance --
-                           already in `depth` -- is the answer. Otherwise the true
-                           distance has to be computed against that edge or its
-                           endpoints, which is what the squared radius at sp+0x60/64
-                           is compared against. The edge and vertex branches are
-                           gated by edgeContacts.
-
-                           The dispatch picks the edge the centre is furthest
-                           outside, then asks -- against BOTH of that edge's
-                           neighbours -- whether the closest point is still on the
-                           edge or has passed a vertex.
-
-                           The six distance blocks are SHARED, which is the part
-                           the earlier note got wrong: each vertex block is entered
-                           from the two edges that meet at it (V12 from edge 1's
-                           en2 test and edge 2's en1 test, and so on), and the
-                           edge-3 dispatch is entered from both halves of the top
-                           test. That sharing is why the ROM branches to labels
-                           instead of falling through, and why gotos are the
-                           faithful spelling here. The labels sit in the ROM's
-                           block order: feat1-3, edge1-3, v12, v23, v31, vtail,
-                           tail, face. */
                         if (dot1 > dot2) {
                             if (dot1 > dot3)
                                 goto feat1;
@@ -821,36 +654,12 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         if (sphere.mMaxNormalY < sn.y)
                             continue;
 
-                        /* Walls only, and only once the cheap tests have accepted
-                           the prism. Rebuild the triangle's three real vertices --
-                           the stored position IS the first one, the other two come
-                           off the two crosses -- and reject the contact when all
-                           three sit inside a slab about the sphere centre measured
-                           along the collider's axis.
-
-                           The slab is NOT symmetric: the bounds are
-                           -(ext + radius) and (ext - radius), built at
-                           DetectClsn+0x1778 by `add r1,r6,r3` then `rsb r2,r1,#0` and
-                           then re-formed by `sub r1,r6,r3`. And the sense is
-                           wholly-INSIDE rejects -- the last compare is
-                           a `ble` to the reject -- so a triangle that
-                           escapes the slab in any component keeps its hit. */
                         if (sphere.mWallRejectHalfExtent > 0 && cls == 1 &&
                             !(tri->length & KC_TRI_LENGTH_FLAGS)) {
-
                             tp.x = vtx[0] << 6;
                             tp.y = vtx[1] << 6;
                             tp.z = vtx[2] << 6;
                             KCL_VERTEX(&vb.x, en2, tp.x, tp.y, tp.z)
-                            /* There used to be an `en3 = f->normals[tri->edgeNormal3Idx];`
-                               re-read here, worth +153 when `cr` was volatile.  It is
-                               deleted: the ROM reloads the POINTER from its home in one
-                               instruction (`ldr r0,[sp,#0x98]`) and the recompute costs
-                               seven.  With `cr` read through a const view instead, mwcc
-                               no longer shares the en3 loads across the two rounds and
-                               the recompute is pure cost -- +71 anchored to remove it,
-                               and gap 26 went from 60 missed instructions to 4.
-                               Do not put it back without re-measuring BOTH. */
                             KCL_VERTEX(&vc.x, en1, tp.x, tp.y, tp.z)
 
                             {
@@ -867,14 +676,6 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 vc.y -= c->y;
                                 vc.z -= c->z;
                                 dc = AXIS_DOT0(vc);
-                                /* The two loads and the add have to be spelled apart.
-                                   The cartridge loads the extent first and radius
-                                   second, then adds them in that same order; written as
-                                   one expression those two orders are welded together
-                                   and mwcc picks the operand order from the source, so
-                                   flipping the sum re-orders the LOADS instead and costs
-                                   three.  Naming the two reads makes them independent
-                                   knobs, and then both land. */
                                 s32 ext = sphere.mWallRejectHalfExtent;
                                 s32 rad = sphere.radius;
                                 if (da >= -(ext + rad) && da <= ext - rad && db >= -(ext + rad) &&
@@ -931,7 +732,6 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
         z += stepZ;
     } while (z <= hiZ);
 
-    /* Merge the accumulated push-out range into the query; return the hit flags. */
     if (hitFlags || hitFlags2) {
         sphere.ExpandPushOutBounds(loPX, loPY, loPZ, hiPX, hiPY, hiPZ);
         return hitFlags;
@@ -939,25 +739,8 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     return 0;
 }
 
-/* The crossing point's offset from vertex 0 dotted with an edge normal. A
-   macro, not a local: a named local for the normal spills the leaf pointer. */
 #define REL_DOT(n) ((n)[0] * rel.x + (n)[1] * rel.y + (n)[2] * rel.z)
 
-/* dBgW_Kc::DetectClsn(dBgCh_Lin&) (ITCM), 0x734 bytes.
- * vtable slot 7. The ray march: walk the KCL octree over the line's AABB,
- * plane-test each prism, edge-test the crossing point and keep the nearest
- * accepted hit. The leaf pointer is re-checked per cell against prevLeaf so a
- * leaf shared across row cells is walked once; rowStep/rowLeaf track the row's
- * first leaf.
- *
- * The accepted-hit record is a block-scope dBgPc, constructed and destroyed
- * once per tested prism. It and normal are declared in that block, and pos in
- * the result block. mwccarm gives function-scope locals their slots first,
- * then block-scope locals in declaration order, and that order reproduces the
- * cartridge's frame. The leaf pointer is declared among the cell temps
- * and walked with *++leaf. The edge-normal dots stay inline; a named local
- * for them spills the leaf pointer.
- */
 s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
 {
     s32 loX, hiX;
@@ -1179,11 +962,6 @@ fx32 dBgW_Kc::GetOctreeOriginY() const {
     return kclFile->origin.y << 6;
 }
 
-/* The octree origin plus the octree's Y extent, i.e. its far edge. `yMask` is
-   the KCL width mask, so `~yMask` is the extent minus one in whole world
-   units, hence the `lsl #12` against the origin's `lsl #6`. The name is the
-   ROM's own, so it is kept rather than renamed to what the arithmetic
-   suggests. */
 fx32 dBgW_Kc::GetUnkOctreeY() const {
     return (kclFile->origin.y << 6) + (~kclFile->yMask << 12);
 }
@@ -1208,7 +986,6 @@ void dBgW_Kc::ClearDepthByDir() {
     depthByDir = false;
 }
 
-/* Copies the depth direction memberwise: three separate word loads and stores. */
 void dBgW_Kc::SetDepthDir(const Vector3 *v) {
     depthDir.x = v->x;
     depthDir.y = v->y;

@@ -1,84 +1,73 @@
-/* IS-NITRO debug printf: the formatter core, its soft-double helpers, and
- * the small integer/string output helpers. Isd_AssertPrintf in cstd3.cpp is the
- * variadic entry point; isdconsole.c provides the byte sink callback. The
- * defer_codegen pragma is load-bearing: it makes the opt_common_subs brackets
- * positional and emits the functions in this source order. */
 #include "types.h"
 
 #define ISD_RADIX_BIN 2
 #define ISD_RADIX_OCT 8
 #define ISD_RADIX_DEC 10
 #define ISD_RADIX_HEX 16
-#define ISD_LETTER_OFFSET_LOWER 39 /* 'a' - '0' - 10: digit value 10 and up prints as a letter */
-#define ISD_LETTER_OFFSET_UPPER 7  /* 'A' - '0' - 10 */
+#define ISD_LETTER_OFFSET_LOWER 39
+#define ISD_LETTER_OFFSET_UPPER 7
 #define ISD_NIBBLE_MASK       0xf
 #define ISD_HALFWORD_MASK     0xffff
-#define ISD_PREFIX_0X_LEN     2   /* "0x", "0X" and "0b" */
-#define ISD_DOUBLE_ARG_WORDS  2   /* a double argument takes two argument words */
-#define ISD_EXP_MARK_LEN      2   /* the "e" and the sign of an exponent */
-#define ISD_EXP_DIGITS        3   /* an exponent is always printed with three digits */
-#define ISD_DEFAULT_PREC      6   /* the precision of %e %f %g without one */
-#define ISD_GENERAL_MIN_EXP   4   /* %g switches to the e style below 10^-this */
-#define ISD_DOUBLE_FIVE       0x4014000000000000ULL /* 5.0: the rounding addend, divided by 10 once per digit kept */
-#define ISD_DOUBLE_MANT_TOP_IMPLICIT 0x10 /* the implicit 1, set in the mantissa's top byte before the lower bytes are shifted in */
-#define ISD_DOUBLE_BYTE_MANT_NEXT 5 /* the mantissa byte below ISD_DOUBLE_BYTE_MANT_HI */
-#define ISD_X10_EXP_SHIFT     3   /* 10 = 2^3 * 1.25: the exponent change of a multiplication or division by 10 */
-#define ISD_DIV10_DIVISOR     5   /* the mantissa long division by 10 divides by 5, the factor of 2 is in the exponent */
-#define ISD_RECIP10_HI        0x1999 /* the halves of 0x19999999, 2^32 / 10 */
+#define ISD_PREFIX_0X_LEN     2
+#define ISD_DOUBLE_ARG_WORDS  2
+#define ISD_EXP_MARK_LEN      2
+#define ISD_EXP_DIGITS        3
+#define ISD_DEFAULT_PREC      6
+#define ISD_GENERAL_MIN_EXP   4
+#define ISD_DOUBLE_FIVE       0x4014000000000000ULL
+#define ISD_DOUBLE_MANT_TOP_IMPLICIT 0x10
+#define ISD_DOUBLE_BYTE_MANT_NEXT 5
+#define ISD_X10_EXP_SHIFT     3
+#define ISD_DIV10_DIVISOR     5
+#define ISD_RECIP10_HI        0x1999
 #define ISD_RECIP10_LO        0x9999
-#define ISD_PAD_CHUNK         16  /* bytes of sIsdPadSpaces written per call */
+#define ISD_PAD_CHUNK         16
 
-
-/* The format parser's per-character state (the action table's value is the state it enters) */
-#define ISD_FMT_STATE_TEXT       0 /* plain text, until a '%' */
-#define ISD_FMT_STATE_START      1 /* just after '%' */
-#define ISD_FMT_STATE_FLAGS      2 /* '+', '-', ' ', '#', '0' */
-#define ISD_FMT_STATE_WIDTH      3 /* width digits */
-#define ISD_FMT_STATE_PREC_DOT   4 /* the '.' */
-#define ISD_FMT_STATE_PREC       5 /* precision digits */
-#define ISD_FMT_STATE_LENGTH     6 /* a length modifier */
-#define ISD_FMT_STATE_CONVERSION 7 /* the conversion character */
-#define ISD_FMT_ACT_LITERAL      1 /* copy the character out */
-/* conversions (conv) */
+#define ISD_FMT_STATE_TEXT       0
+#define ISD_FMT_STATE_START      1
+#define ISD_FMT_STATE_FLAGS      2
+#define ISD_FMT_STATE_WIDTH      3
+#define ISD_FMT_STATE_PREC_DOT   4
+#define ISD_FMT_STATE_PREC       5
+#define ISD_FMT_STATE_LENGTH     6
+#define ISD_FMT_STATE_CONVERSION 7
+#define ISD_FMT_ACT_LITERAL      1
 #define ISD_CONV_STRING  0
 #define ISD_CONV_CHAR    1
-#define ISD_CONV_INT     2 /* %d, %i */
+#define ISD_CONV_INT     2
 #define ISD_CONV_UINT    3
 #define ISD_CONV_BIN     4
 #define ISD_CONV_OCT     5
 #define ISD_CONV_HEX     6
 #define ISD_CONV_HEX_UP  7
-#define ISD_CONV_EXP     8 /* %e */
-#define ISD_CONV_EXP_UP  9 /* %E */
-#define ISD_CONV_FIXED   10 /* %f */
-#define ISD_CONV_GENERAL 11 /* %g */
-#define ISD_CONV_GENERAL_UP 12 /* %G */
-/* flags */
-#define ISD_FLAG_LEFT     0x1    /* '-' */
-#define ISD_FLAG_PLUS     0x2    /* '+' */
-#define ISD_FLAG_ZERO     0x4    /* '0' */
-#define ISD_FLAG_SPACE    0x8    /* ' ' */
-#define ISD_FLAG_ALT      0x10   /* '#' */
-#define ISD_FLAG_SIGNED   0x1000 /* a %d value (set, never read back) */
-#define ISD_FLAG_MAGNITUDE 0x2000 /* the value printed is a magnitude: u, b, o, x, X and floats (set, never read back) */
-#define ISD_FLAG_NEGATIVE 0x4000 /* print a '-' */
-#define ISD_FMT_BUF_SIZE  64     /* the output chunk and the number scratch buffer */
-#define ISD_FMT_BUF_END   63     /* numbers are written backwards from buf + this */
+#define ISD_CONV_EXP     8
+#define ISD_CONV_EXP_UP  9
+#define ISD_CONV_FIXED   10
+#define ISD_CONV_GENERAL 11
+#define ISD_CONV_GENERAL_UP 12
+#define ISD_FLAG_LEFT     0x1
+#define ISD_FLAG_PLUS     0x2
+#define ISD_FLAG_ZERO     0x4
+#define ISD_FLAG_SPACE    0x8
+#define ISD_FLAG_ALT      0x10
+#define ISD_FLAG_SIGNED   0x1000
+#define ISD_FLAG_MAGNITUDE 0x2000
+#define ISD_FLAG_NEGATIVE 0x4000
+#define ISD_FMT_BUF_SIZE  64
+#define ISD_FMT_BUF_END   63
 #define ISD_FMT_MAX_WIDTH 60
 #define ISD_FMT_MAX_PREC  58
-#define ISD_CHAR_MASK     0xff   /* the byte of a halfword at an even address */
-#define ISD_CHAR_HI_MASK  0xff00 /* the byte at an odd address is the high half of the halfword before it */
-/* IEEE 754 double, as the soft-double helpers take it apart */
+#define ISD_CHAR_MASK     0xff
+#define ISD_CHAR_HI_MASK  0xff00
 #define ISD_DOUBLE_EXP_BIAS      0x3ff
 #define ISD_DOUBLE_MANT_BITS     52
-#define ISD_DOUBLE_PRECISION     53 /* the mantissa bits with the implicit 1 */
+#define ISD_DOUBLE_PRECISION     53
 #define ISD_DOUBLE_IMPLICIT_BIT  0x0010000000000000ULL
 #define ISD_DOUBLE_MANT_MASK     0x000fffffffffffffULL
-#define ISD_DOUBLE_BYTE_MANT_HI  6 /* little-endian byte: exponent low nibble | mantissa top nibble */
-#define ISD_DOUBLE_BYTE_SIGN_EXP 7 /* sign | exponent high 7 bits */
+#define ISD_DOUBLE_BYTE_MANT_HI  6
+#define ISD_DOUBLE_BYTE_SIGN_EXP 7
 #define ISD_DOUBLE_SIGN_BIT      0x80
 
-/* Load-bearing: deleting this changes the formatter and six helper bodies. */
 #pragma optimize_for_size on
 #pragma defer_codegen off
 
@@ -137,7 +126,6 @@ static inline u64 shr_n_add(u64 x, int n, int *pj) {
     return x;
 }
 
-/* Action for each parser state and class, then the class of each byte. */
 u16 sIsdFormatActionTable[8][9] = {
     0, 2, 3, 1, 4, 0, 2, 6, 7, 0, 2, 3, 0, 4, 0, 2, 6, 7, 0, 3, 3, 0, 4, 0,
     0, 6, 7, 0, 5, 5, 0, 0, 0, 0, 6, 7, 0, 5, 5, 0, 0, 0, 0, 6, 7, 0, 0, 0,
@@ -157,26 +145,16 @@ extern const char sIsdPadSpaces[20];
 extern const char sIsdNullString[12];
 
 void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap);
-/* Extract the leading decimal digit from a positive soft-double. */
 int ISDi_SoftDoubleLeadingDigit(u64 d);
-/* Divide a soft-double by ten; mode 0 is the comparison form. */
 u64 ISDi_SoftDoubleDiv10(u64 d, int mode);
 u64 ISDi_SoftDoubleMul10(u64 d);
-/* Add two non-negative soft-doubles. */
 u64 ISDi_SoftDoubleAdd(u64 a, u64 b);
-/* Read the biased exponent from a soft-double bit pattern. */
 int ISDi_SoftDoubleExponent(u64 x);
-/* Read the sign bit from a soft-double bit pattern. */
 int ISDi_SoftDoubleSign(u64 x);
-/* Divide by the small radixes used by the formatter. */
 unsigned int ISDi_DivideByRadix(unsigned int x, unsigned int base);
-/* Write field-padding spaces through the output callback. */
 void ISDi_WritePadding(struct Stream *s, unsigned int n);
-/* strlen for the formatter's byte-oriented string accesses. */
 int ISDi_StrLen(const char *s);
 
-/* Format one variadic debug message in 64-byte chunks. */
-/* Load-bearing: this body's retail instruction selection leaves common subexpressions in place. */
 #pragma opt_common_subs off
 void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap) {
     int conv;
@@ -531,7 +509,6 @@ void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap) {
             nz = 0;
             strip = 1;
             flags |= ISD_FLAG_MAGNITUDE;
-            /* Record a negative sign, then clear it in the magnitude. */
             b = (char *)&((struct Ieee754DoubleBytes *)&d)->signAndExponent;
             if (READ8(b) & ISD_DOUBLE_SIGN_BIT) {
                 flags |= ISD_FLAG_NEGATIVE;
@@ -709,7 +686,7 @@ void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap) {
                 fp++;
                 if (READ8(fp) == '.') {
                     while (nz > 0) {
-                        ctx->fn(ctx, sIsdNullString + 8, 1); // sIsdNullString + 8: eight "0" characters, written for the zeros of a fixed-point number
+                        ctx->fn(ctx, sIsdNullString + 8, 1);
                         nz--;
                     }
                 }
@@ -725,7 +702,6 @@ void ISDi_VFormat(struct Stream *ctx, const char *fmt, int **ap) {
     if (nbuf != 0)
         ctx->fn(ctx, buf, nbuf);
 }
-/* Load-bearing: restoring the default here keeps ISDi_SoftDoubleDiv10's retail body. */
 #pragma opt_common_subs on
 
 int ISDi_SoftDoubleLeadingDigit(u64 d) {
@@ -805,7 +781,7 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode) {
         m |= READ8(p);
     }
 
-    exp2 = exp - (ISD_DOUBLE_EXP_BIAS - 2); // unbiased exponent less one more bit: the quotient is built from the mantissa shifted by one
+    exp2 = exp - (ISD_DOUBLE_EXP_BIAS - 2);
     if (exp >= ISD_X10_EXP_SHIFT)
         exp -= ISD_X10_EXP_SHIFT;
     else
@@ -903,8 +879,6 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode) {
     return out;
 }
 
-/* Multiply a soft-double by ten. */
-/* Load-bearing: this body's retail instruction selection leaves common subexpressions in place; later bodies are unaffected. */
 #pragma opt_common_subs off
 u64 ISDi_SoftDoubleMul10(u64 d) {
     int sign;
@@ -1016,13 +990,8 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 b) {
     if (exp >= expb) {
         for (; i < exp - expb; i++)
             mantb >>= 1;
-        /* Kept (#821 r63): the ROM reads mantb back through memory for the
-           sum. `mantb = manta + mantb` and `mantb += manta` differ by 44
-           words; only a pointer alias of mantb matches, and a const one is
-           the same launder without the volatile. */
+
         {
-            /* Kept (#821 r79): an inline get64(&mantb) read, an inline add64(manta, mantb), and
-               get64 as the left operand are 90, 44 and 90 words off. */
             volatile u64 *pb = &mantb;
             mantb = manta + *pb;
         }
@@ -1124,12 +1093,8 @@ int ISDi_StrLen(const char *s) {
     return count;
 }
 
-/* Sixteen spaces: ISDi_WritePadding writes them through the stream callback up
-   to 16 bytes at a time to pad fields to width. */
 const char sIsdPadSpaces[20] = "                ";
 
-/* The printf %s fallback for a null argument, then the single-character
-   zero string the float conversions pad with, at +8. */
 const char sIsdNullString[12] = {
     '(', 'n', 'u', 'l', 'l', ')', 0, 0, '0', 0, 0, 0,
 };

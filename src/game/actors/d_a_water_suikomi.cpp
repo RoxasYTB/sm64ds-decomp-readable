@@ -1,20 +1,8 @@
-//cpp
-/* The out-of-line destructor is the key function, so this TU emits
- * _ZTV/_ZTI/_ZTS17daWater_Suikomi_c; the manifest's compiler_only_output rows
- * route those (and the homeless D2) to the cartridge's own copies. The
- * registry factory daWater_Suikomi_c_classInit closes the unit
- * and ov026's .text.
- *
- * Under `#pragma defer_codegen off` .text is laid down in source order, so
- * this file is ROM-ascending.
- */
 #include "SpawnInfo.h"
 #include "daWater_Suikomi_c.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx.h"
 
-/* The ROM member-function-pointer constants the state table copies from
- * (unlicensed .data). */
 extern daWater_Suikomi_c::StateFn sSuikomiInitState0Pmf;
 extern daWater_Suikomi_c::StateFn sSuikomiState0Pmf;
 
@@ -24,21 +12,13 @@ struct SuikomiStateTable {
 };
 extern SuikomiStateTable sSuikomiState;
 
-/* The collider offset. */
 extern Vector3 sSuikomiColliderOffset;
-#define WATER_SUIKOMI_UNUSED_PARAM_MASK 0xff /* the low byte of param1 is stored in mUnusedParam and never read */
+#define WATER_SUIKOMI_UNUSED_PARAM_MASK 0xff
 
 #pragma defer_codegen off
 
-/* The key function. D1 stores the vtable, destroys mWithMeshClsn (+0x150)
- * and mdCcAcPos_c (+0x110) in reverse declaration order, then runs
- * dEnemyBase_c's D2; D0 does the same and hands the object to the inline
- * operator delete. The base-object D2 mwcc also emits has no home in the
- * cartridge. */
 daWater_Suikomi_c::~daWater_Suikomi_c() {}
 
-/* Looks up the actor the collider last touched (mdCcAcPos_c.otherOwner) and
- * does nothing with it: the ROM body returns either way. */
 void daWater_Suikomi_c::CheckContact() {
     unsigned int id = mdCcAcPos_c.otherOwner;
     if (id == 0)
@@ -48,18 +28,15 @@ void daWater_Suikomi_c::CheckContact() {
         return;
 }
 
-/* The state's per-frame function (the record's second member pointer). */
 int daWater_Suikomi_c::State0() {
     CheckContact();
     return 1;
 }
 
-/* The state's entry function (the record's first member pointer). */
 int daWater_Suikomi_c::InitState0() {
     return 1;
 }
 
-/* Installs a state record at +0x30c and runs its entry function. */
 int daWater_Suikomi_c::SetState(State *state) {
     mState = state;
     State *s = mState;
@@ -68,17 +45,14 @@ int daWater_Suikomi_c::SetState(State *state) {
     return (this->*(s->mInit))();
 }
 
-/* Empty in the ROM: four bytes, `bx lr`. Behavior still calls it. */
 void daWater_Suikomi_c::EmptySuikomiStep() {}
 
 int daWater_Suikomi_c::CleanupResources() {
     return 1;
 }
 
-/* fBase_c slot 12. Empty in the ROM: four bytes, `bx lr`. */
 void daWater_Suikomi_c::OnPendingDestroy() {}
 
-/* Draws nothing: the suction has no model of its own. */
 int daWater_Suikomi_c::Render() {
     return 1;
 }
@@ -117,11 +91,6 @@ SuikomiStateTable sSuikomiState = {
     {},
 };
 
-/* The collider offset InitState passes to mdCcAcPos_c::Init. Zero-filled, so
- * it is storage only; the consumer above reads it as a Vector3, which is also
- * the symbol's 12-byte extent to the next datum.
- * Parsed as C: a C++ Vector3 declares a destructor, and a global one would add
- * its __sinit registration to .init, which the cartridge does not have. */
 #pragma cplusplus off
 Vector3 sSuikomiColliderOffset;
 #pragma cplusplus on

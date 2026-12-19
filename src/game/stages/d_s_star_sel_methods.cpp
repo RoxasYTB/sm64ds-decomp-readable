@@ -1,21 +1,3 @@
-//cpp
-/* leftovers:
- * - defer_codegen off stays, and the file stays in ROM order.
- *   Reordering moves the run.
- * - The destructor is written so D1 lands below D0.
- * The extra D2 is unreferenced and dropped at link.
- *   It is the key function, so this file emits the vtable. The
- *   native vtable, typeinfo and profile now own their complete data range.
- * - common.h stays before dScStarSel_c.h. The other order grows
- *   Render by 0x18 bytes.
- * - The seven helpers carry coined names (GetCharacterSlot through
- *   UpdateCharacterSelect). Every caller is in this class, and the
- *   bodies only touch this object's fields.
- * - gPadData is PadData[], so the 4-byte record stride is in the
- *   type. A flat u16[i*2] form costs UpdateCharacterSelect seventeen words.
- *
- * dScStarSel_c, the star-select screen. ov003 code. Base is dScene_c.
- */
 #pragma defer_codegen off
 #include "common.h"
 #include "ProfileId.h"
@@ -28,9 +10,6 @@
 #include "decl_common.h"
 #include "nitro/fx/fx.h"
 
-/* Eye, focus, and up for G3i_LookAt_. 20.12 fixed-point.
-   extern keeps the retail global binding; a plain const would be local.
-   The first two are declared out of address order: mwcc emits that pair reversed. */
 extern const VecFx32 sStarSelectCameraUp = {0, 0x1000, 0};
 extern const VecFx32 sStarSelectCameraPos = {0, 0, 0x00f60000};
 extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
@@ -55,46 +34,40 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #include "nitro/pad/pad_keys.h"
 #include "ArchiveIds.h"
 
-/* dScStarSel_c::mCharacter: the PLAYER_CHAR_* order of daPly_c.h, whose enum
-   this unit does not include. */
 #define SEL_CHAR_MARIO 0
 #define SEL_CHAR_LUIGI 1
 #define SEL_CHAR_WARIO 2
 #define SEL_CHAR_YOSHI 3
 
-/* mCursorTarget: what the pointer points at. */
 #define STAR_SEL_CURSOR_PLATES 0
-#define STAR_SEL_CURSOR_CHARS  1 /* the character strip */
+#define STAR_SEL_CURSOR_CHARS  1
 #define STAR_SEL_CURSOR_FACE   2
-/* mCursorShown. */
 #define STAR_SEL_POINTER_HIDDEN 0
-#define STAR_SEL_POINTER_WOKEN  1 /* by the d-pad */
+#define STAR_SEL_POINTER_WOKEN  1
 #define STAR_SEL_POINTER_SHOWN  2
-/* mAnimMode. */
 #define STAR_SEL_ANIM_NONE      0
-#define STAR_SEL_ANIM_FACE      1 /* the face was chosen */
-#define STAR_SEL_ANIM_CHARACTER 2 /* a character was picked */
-#define STAR_SEL_PICKED_FACE    3 /* mPickedChar after the face, past the SEL_CHAR_* */
-#define STAR_SEL_PLATE_NONE     0xFF /* mSelectedPlate */
-#define STAR_SEL_STRIP_FIXED_ORDER 4 /* mStripMode: sStarSelectCharacterOrder */
-#define STAR_SEL_EXIT_DELAY_FRAMES   16 /* from a choice to the fade out */
-#define STAR_SEL_REPEAT_FIRST_FRAMES 16 /* d-pad auto-repeat: after a press */
-#define STAR_SEL_REPEAT_HELD_FRAMES  8  /* ... and while held */
-#define STAR_SEL_BOUNCE_DELAY_FRAMES 120 /* between two bounces of the TOUCH ME! prompt */
-#define STAR_SEL_NUM_STRIP_CHARS     3 /* Mario, Luigi and Wario on the character strip */
-#define STAR_SEL_STRIP_MODE_ONE_CHAR 2 /* mStripMode - 2 is the strip's last index */
+#define STAR_SEL_ANIM_FACE      1
+#define STAR_SEL_ANIM_CHARACTER 2
+#define STAR_SEL_PICKED_FACE    3
+#define STAR_SEL_PLATE_NONE     0xFF
+#define STAR_SEL_STRIP_FIXED_ORDER 4
+#define STAR_SEL_EXIT_DELAY_FRAMES   16
+#define STAR_SEL_REPEAT_FIRST_FRAMES 16
+#define STAR_SEL_REPEAT_HELD_FRAMES  8
+#define STAR_SEL_BOUNCE_DELAY_FRAMES 120
+#define STAR_SEL_NUM_STRIP_CHARS     3
+#define STAR_SEL_STRIP_MODE_ONE_CHAR 2
 #define STAR_SEL_STRIP_MODE_TWO_CHARS 3
 #define STAR_SEL_NUM_CHARACTERS      (SEL_CHAR_YOSHI + 1)
 #define STAR_SEL_NUM_DIGITS          3
-#define STAR_SEL_DIGIT_PALETTE       8 /* the palette the digit sprites use */
+#define STAR_SEL_DIGIT_PALETTE       8
 #define STAR_SEL_LAST_LEVEL_NUMBER   0xf
 #define STAR_SEL_TWO_DIGIT_LEVEL     10
-#define STAR_SEL_FOV_IDX             0xb /* FX_SinIdx index of the half field of view */
-#define STAR_SEL_FACE_STEP_SHRINK    2 /* mFaceAnimStep: shrinks until the exit delay ends */
+#define STAR_SEL_FOV_IDX             0xb
+#define STAR_SEL_FACE_STEP_SHRINK    2
 #define STAR_SEL_FACE_STEP_SPIN      3
-#define STAR_SEL_BOUNCE_BELOW        2 /* mBouncePhase bit: below the rest line */
-#define STAR_SEL_BOUNCE_BELOW_TURNED 3 /* below the line, velocity turned positive */
-/* The language archives (en, fr, de, it, es) and the index of the palette in each. */
+#define STAR_SEL_BOUNCE_BELOW        2
+#define STAR_SEL_BOUNCE_BELOW_TURNED 3
 #define STAR_SEL_ARCHIVE_EN          0xA000
 #define STAR_SEL_ARCHIVE_FR          0xA400
 #define STAR_SEL_ARCHIVE_DE          0xA800
@@ -102,20 +75,19 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #define STAR_SEL_ARCHIVE_ES          0xB000
 #define STAR_SEL_PLTT_FILE_INDEX     0xA
 #define STAR_SEL_DIGIT_WIDTH         9
-#define STAR_SEL_PICKED_NONE         0xFF /* mPickedChar */
+#define STAR_SEL_PICKED_NONE         0xFF
 #define STAR_SEL_STARS_PER_COURSE    7
 #define STAR_SEL_LAST_COURSE_LEVEL   0xE
 #define STAR_SEL_SOUND_GROUP         3
-/* Bottom screen layout, in pixels. */
 #define STAR_SEL_FACE_X              128
 #define STAR_SEL_FACE_Y              96
 #define STAR_SEL_FACE_Y_LOW          136
 #define STAR_SEL_COIN_ROW_Y          76
 #define STAR_SEL_COIN_NUMBER_RIGHT_X 184
-#define STAR_SEL_TIMES_DY            8 /* the 'x' sign sits this far below the digits' row */
+#define STAR_SEL_TIMES_DY            8
 #define STAR_SEL_ICON_DX             16
 #define STAR_SEL_COUNTER_Y           172
-#define STAR_SEL_BOWSER_COUNTER_Y    160 /* the counters sit higher on Bowser's levels */
+#define STAR_SEL_BOWSER_COUNTER_Y    160
 #define STAR_SEL_STAR_NUMBER_RIGHT_X 244
 #define STAR_SEL_STAR_NUMBER_RIGHT_X_BOWSER 184
 #define STAR_SEL_LIFE_X              16
@@ -143,8 +115,8 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #define STAR_SEL_CHAR_TOUCH_HEIGHT   43
 #define STAR_SEL_FACE_PRESS_FRAMES   6
 #define STAR_SEL_PRESS_FRAMES        3
-#define STAR_SEL_PRESS_DEPTH         3 /* a pressed character button sinks this many pixels */
-#define STAR_SEL_PLATE_PITCH_3D      0x18000 /* the 3D plates are 24 units apart */
+#define STAR_SEL_PRESS_DEPTH         3
+#define STAR_SEL_PLATE_PITCH_3D      0x18000
 #define STAR_SEL_PULSE_MUL           10
 #define STAR_SEL_BOUNCE_LAUNCH       0x400
 #define STAR_SEL_BOUNCE_GRAVITY      0x100
@@ -161,10 +133,6 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #define STAR_SEL_SUB_OBJ_PLTT_SIZE   0x200
 #define STAR_SEL_SUB_OBJ_CHAR_OFFSET 0x4000
 
-/* The archive files this unit loads, named after their ROM file names. An id
- * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
- * language from 0xa000: English, French, German, Italian, Spanish) plus the
- * file index inside it. */
 enum StarSelFileId {
     FILE_OBJ_STAR_BMD = 0x8015,
     FILE_OBJ_STAR_KARA_BMD = 0x8017,
@@ -187,30 +155,14 @@ extern OamAttr *gStarSelPlateNumbers[];
 extern OamAttr *gStarSelCharSprites[];
 extern OamAttr gStarSelBottomBarMainCourse[];
 extern OamAttr gStarSelBottomBarSecretCourse[];
-/* SaveData::IsCharacterUnlocked was declared three ways across the legacy
- * shards -- `int (unsigned int)`, the same with the parameter named, and
- * `u32 (u32)`. u32 IS unsigned int here, so the parameter type never
- * actually differed; only the return spelling did, and every call site in
- * this file consumes it as `!= 0`. The declaration in SaveData.h is the one
- * they all already held. */
 }
 extern unsigned char NumStars(void);
 int IsStarCollectedInLevel(s8 levelID, s32 starID);
 
 void CopyToViewMat(const Matrix4x3 *);
 
-// vtable slot 16. Written first so D1 and D0 are
-// emitted first, as in the cartridge. The body is empty: tearing down the
-// dExtSimpleModel_c pair (__cxa_vec_cleanup) and the base destructors is all
-// compiler-generated.
 dScStarSel_c::~dScStarSel_c() {}
 
-// vtable slot 17. The deleting destructor has no
-// source of its own: mwccarm emits it from the definition above, directly
-// after D1, ending with dScene_c's inline operator delete.
-
-// The inverse of GetCursorCharacter: maps a
-// character index to its strip slot, or 0 when it has none.
 int dScStarSel_c::GetCharacterSlot(unsigned int chr) {
     unsigned char mode = mStripMode;
     if (mode == STAR_SEL_STRIP_FIXED_ORDER) {
@@ -237,9 +189,6 @@ int dScStarSel_c::GetCharacterSlot(unsigned int chr) {
     return 0;
 }
 
-// Maps the strip slot mCharCursor to a character
-// index: through sStarSelectCharacterOrder when mStripMode is 4, otherwise the
-// mCharCursor-th unlocked character when mStripMode is 2 or more; else 0.
 int dScStarSel_c::GetCursorCharacter() {
     unsigned char mode = mStripMode;
     if (mode == STAR_SEL_STRIP_FIXED_ORDER) {
@@ -260,9 +209,6 @@ int dScStarSel_c::GetCursorCharacter() {
     return 0;
 }
 
-// Draws the coin record of the current level
-// (SaveData::GetCoinRecord) as three digits drawn right to left, then the
-// TIMES and COIN sprites.
 void dScStarSel_c::RenderCoinScore() {
     int x = STAR_SEL_COIN_NUMBER_RIGHT_X;
     int lvl = SublevelToLevel(gNextSublevel);
@@ -280,8 +226,6 @@ void dScStarSel_c::RenderCoinScore() {
     OAM::Render(0, &OAM::COIN, x - STAR_SEL_ICON_DX, STAR_SEL_COIN_ROW_Y, -1, -1, 0);
 }
 
-// Draws the power-star count: NumStars() as three
-// digits, drawn right to left, then the TIMES and POWER_STAR sprites.
 void dScStarSel_c::RenderStarCount() {
     int x;
     int y;
@@ -308,9 +252,6 @@ void dScStarSel_c::RenderStarCount() {
     OAM::Render(0, &OAM::POWER_STAR, x - STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
 }
 
-// Splits value into three decimal digits in
-// mDigits[0..2], dividing by sStarSelectDecimalDivisors[i] in turn; leading
-// zeros are stored as -1 (blank) except the last digit.
 void dScStarSel_c::CalculateDigits(int value) {
     int found = 0;
     int i;
@@ -327,8 +268,6 @@ void dScStarSel_c::CalculateDigits(int value) {
     }
 }
 
-// Draws the life counter: the LIFE_ICONS entry for
-// mLifeIcon, the TIMES sprite, and the three digits of gNumLives.
 void dScStarSel_c::RenderLifeCount() {
     int x;
     int y;
@@ -356,34 +295,6 @@ void dScStarSel_c::RenderLifeCount() {
     }
 }
 
-// Per-frame selection handling: record hit
-// tests and the D-pad.
-//
-// gActivePlayerSlot selects the active TouchInfo in gTouchInfo. If that record is
-// held and its edge flag is set, its x and y are tested against a box around the face at
-// (0x80, mFaceY); a hit sets mCursorTarget 2, mPickedChar 3, mAnimMode 1, seeds
-// mPickPressTimer and mExitDelay and plays sound gSaveBlock.file.mCharacter + 0x3c.
-//
-// Failing that (and only with mStripMode above 1 and gSaveBlock.file.mCharacter == 3),
-// the three characters are scanned in order: for each unlocked i, x and y
-// of the same record are tested against mCharX/mCharY, and a hit sets
-// mCursorTarget 1, mCharCursor to its strip slot, and mPickedChar, gPlayerCharacters
-// and gStarSelectPickedCharacter to the character, mAnimMode 2, and plays the same sound.
-//
-// With no record active, the d-pad bits of gPadData[0].held move the
-// selection: mCharRepeatTimer counts down, and while it is zero a held left/right
-// steps mCharCursor within [0, mStripMode - 2] and reloads the timer with 0x10
-// or 8 depending on the active player's pressed word.
-//
-// Codegen note: the stride belongs in the TYPE, and the INDEX is what gets named.
-// Each gTouchInfo[idx] read refolds its own scale (`add r2, r4, r1, lsl #2`);
-// flattening the records to a bare byte array with an explicit `* 4` costs 17
-// words, and the same is true of the PadData records. The last
-// six words were a register transposition between the `c + i` and record-row
-// address temps, and what closed it was naming the INDEX (`int ri`) for the second
-// record read instead of naming the row POINTER: a named row pointer welds both
-// reads onto one address temp and inverts the r2/r3 assignment, while the named
-// index leaves each read to fold its own scale and hands the row temp r2.
 void dScStarSel_c::UpdateCharacterSelect() {
     int idx = gActivePlayerSlot;
     int valid = 0;
@@ -476,20 +387,8 @@ void dScStarSel_c::UpdateCharacterSelect() {
     mCharRepeatTimer = 0;
 }
 
-// vtable slot 12. Empty override.
 void dScStarSel_c::OnPendingDestroy() {}
 
-// vtable slot 9. Draws the whole screen: level
-// number, the star plates, the character strip, the cursor and the bottom sprite.
-//
-// The two-digit level-number block was the last residue (13 words): the cartridge
-// materialises the tens-digit x (mov r5,#0x77) right before the OAM::Render argument
-// copy, and starts the /10 magic-multiply chain one instruction earlier. Writing the
-// test in its POSITIVE sense -- `if (levelNum >= STAR_SEL_TWO_DIGIT_LEVEL) { render tens; numX += STAR_SEL_DIGIT_WIDTH; } else numX = 0x7c;`
-// instead of `if (levelNum < 10) numX = 0x7c; else { ... }` -- puts the tens branch first in the
-// linearisation and the whole 13-word argument-setup block falls into the cartridge's
-// order. The two branches are otherwise identical, so this is a source-shape fact and
-// not a code change.
 s32 dScStarSel_c::Render() {
     s32 x;
     s32 i;
@@ -523,7 +422,6 @@ s32 dScStarSel_c::Render() {
                     (MtxFx43 *)&mtx);
         CopyToViewMat(&mtx);
 
-        /* The plates are 0x18000 apart, centred on x = 0, and sit at y = 0x28000. */
         x = -((mPlateCount - 1) * STAR_SEL_PLATE_PITCH_3D / 2);
         for (i = 1; i <= mPlateCount; i++) {
             Matrix4x3_FromTranslation(&gScratchMtx, x, FX32_CONST(40), 0);
@@ -593,7 +491,7 @@ s32 dScStarSel_c::Render() {
                 mIconScaleX =
                     (FX32_ONE - FX_CosIdx((u16)(s16)(mPulseAngle - DEG(90)) >> 4)) * STAR_SEL_PULSE_MUL + FX32_ONE;
                 mIconScaleY = FX32_CONST(1.0);
-                mPulseAngle = (mPulseAngle + DEG(22.5)) & 0x7fff; // 15 bits: the angle wraps every half turn
+                mPulseAngle = (mPulseAngle + DEG(22.5)) & 0x7fff;
                 if (mPulseAngle == DEG(90)) {
                     mAnimFlip ^= 1;
                 }
@@ -637,7 +535,7 @@ s32 dScStarSel_c::Render() {
                                             mCharY[i], -1, -1, mIconScaleX, mIconScaleY, 0, -1);
                             } else {
                                 OAM::Render(
-                                    1, gStarSelCharSprites[mCharSprite[i ^ ((i != 0) ? 3 : 0)]], // swaps the Luigi and Wario slots: 1 ^ 3 = 2
+                                    1, gStarSelCharSprites[mCharSprite[i ^ ((i != 0) ? 3 : 0)]],
                                     mCharX[i], mCharY[i], -1, -1, mIconScaleX, mIconScaleY, 0, -1);
                             }
                         } else if (mIdleIconScale != 0) {
@@ -667,30 +565,11 @@ s32 dScStarSel_c::Render() {
     return 1;
 }
 
-// vtable slot 6.
-//
-// The stylus-hit loop takes the touch x through a pointer to the slot's TouchInfo.
-// The y byte is not a named local: it is read in the loop condition straight off
-// gTouchInfo, and the compiler hoists that invariant read into the preheader itself,
-// which is what gives it a fresh register (reading y through the same pointer
-// shares its base register instead: 24 words differ). The slot index is a byte; a 32-bit index
-// CSEs idx * 4 instead of refolding it for the edge read.
-//
-// Two scratch locals are shared between the character-pick branch and the stylus
-// branch: `val` carries mCursorTarget in the first and the stylus-held
-// flag in the second, `num` the picked character and then the plate count. The
-// register allocator orders webs by where their variable is first assigned, so the
-// sharing is what puts the plate count in r0 and the slot index in r2 at the loop;
-// as four fresh locals they colour the other way round (re-measured: 8 words differ;
-// splitting `val` alone still leaves 6).
-
 extern "C" {
 extern dFdBrightness_c *gSceneFader;
 extern dFdColor_c gSceneColorFader;
 }
 
-/* Per frame of the star select: the touch and button picks of the star plates and the
- * character, then the fade into the course. */
 s32 dScStarSel_c::Behavior() {
     u8 hit;
     int pressed;
@@ -754,7 +633,7 @@ s32 dScStarSel_c::Behavior() {
                     TouchInfo *touch = &gTouchInfo[idx];
                     tx = touch->x;
                     do {
-                        if ((u8)(tx - mPlateX[i] + 8) < 16 && gTouchInfo[idx].y < 40 && // a plate's touch zone: 16 px around its centre, in the top 40 px
+                        if ((u8)(tx - mPlateX[i] + 8) < 16 && gTouchInfo[idx].y < 40 &&
                             ((mPlateMask >> i) & 1)) {
                             hit = (val != 0 && gTouchInfo[idx].edge != 0);
                             if (hit != 0 || cur != i) {
@@ -919,7 +798,6 @@ s32 dScStarSel_c::Behavior() {
     return 1;
 }
 
-// vtable slot 3.
 s32 dScStarSel_c::CleanupResources() {
     CleanCommonModelDataArr();
     Sound::UnsetPlayerVoiceGroup();
@@ -927,7 +805,6 @@ s32 dScStarSel_c::CleanupResources() {
     return 1;
 }
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum ZN12dScStarSel_c13InitResourcesEv_AssetId {
     ASSET_D_2D_BTM_ICON_NCG_BIN = 0x0229,
     ASSET_D_2D_BTM_ICON_NCL_BIN = 0x022a,
@@ -962,20 +839,6 @@ enum ZN12dScStarSel_c13InitResourcesEv_AssetId {
     ASSET_D_2D_CMN_ICON_S_NCG_BIN = 0x0270
 };
 
-/* recovered: real C++ method over include/dScStarSel_c.h -- vtable slot 0.
- *
- * Loads the star-select screen: sound group, VRAM banks, the two dExtSimpleModel_c members
- * (models[0]/models[1]), the per-language BG/OBJ graphics, the per-character
- * palette set, then derives the star row (mPlateMask, mSelectedPlate,
- * mPlateCount, mPlateX) and the character row (mCharX/mCharY/mCharSprite,
- * mStripMode).
- *
- * The star x positions are a u8 running value: the row is centred, so it starts
- * at 0x80 (odd count) or 0x92 (even count) minus half the count times the 0x23
- * pitch, and each star adds one pitch. Written as one u8 with if/else constant
- * arms, which is what keeps the value in the register the ternary lands in (r3)
- * and lets the loop's +0x23 temp take a fresh r1. */
-
 extern "C" {
 void Enable3dEngines(void);
 void *LoadFile(int);
@@ -986,8 +849,6 @@ extern u8 gSubScreenLayers;
 }
 int IsStarCollected(int, int);
 
-/* Loads the star select: the course's star plates, the collected stars, the character
- * pick and the screens. */
 s32 dScStarSel_c::InitResources() {
     void *file;
     s32 starNo;
@@ -1023,7 +884,7 @@ s32 dScStarSel_c::InitResources() {
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     ::Initialise3dGraphics(0);
-    G3X_SetClearColor(GX_RGB(31, 31, 31), 0x1F, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), false); // second argument: the clear alpha, 31 = opaque
+    G3X_SetClearColor(GX_RGB(31, 31, 31), 0x1F, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), false);
     GX::DisableAllBanks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
@@ -1275,7 +1136,7 @@ s32 dScStarSel_c::InitResources() {
             placed = 0;
             nextChr = 0;
             charSprite = sStarSelectCharSpriteStart[row];
-            stepIdx = (unlocked - 2) * STAR_SEL_NUM_CHARACTERS; // unlocked is at least 2 here: the first unlock count with a step table row
+            stepIdx = (unlocked - 2) * STAR_SEL_NUM_CHARACTERS;
             if (row > 0) {
                 yStep = &sStarSelectCharYStep[stepIdx];
                 do {
@@ -1316,31 +1177,19 @@ s32 dScStarSel_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScStarSel_c through RTTI,
- * allocation size, vtable identity, and the STAR_SELECT registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: StarSelect_Spawn. */
 dScStarSel_c *dScStarSel_c_classInit(void) {
     return new dScStarSel_c;
 }
 
 extern "C" {
-/* Sub-screen BG palette entry 0, the backdrop colour (0x7fff, white):
-   InitResources loads these two bytes with GXS_LoadBGPltt(.., 0, 2). */
 u16 sStarSelectSubBackdropColor = 32767;
-/* The inverse lookup visits three entries; mode 4 bounds the cursor to 0..2. */
 u8 sStarSelectCharacterOrder[3] = {1, 0, 2};
-/* The character strip's layout, indexed by the unlocked count minus one.
-   With two or more characters unlocked, InitResources gives the first of
-   them its mCharY, mCharSprite and mCharX from these three tables. */
+
 u8 sStarSelectCharYStart[4] = {0, 72, 72, 72};
 u8 sStarSelectCharSpriteStart[4] = {0, 0, 1, 0};
 u8 sStarSelectCharXStart[4] = {0, 128, 92, 128};
-/* Divisors for the hundreds, tens and units digits. */
 u16 sStarSelectDecimalDivisors[3] = {100, 10, 1};
-/* Each later unlocked character's mCharY and mCharX step, four entries per
-   unlocked count of two, three and four. Four-slot strides are observed;
-   unused slots do not prove original bounds. */
+
 s8 sStarSelectCharYStep[12] = {0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0};
 s16 sStarSelectCharXStep[12] = {0, 0, 0, 0, 72, 0, 0, 0, -68, 136, 0, 0};
 BaseSpawnInfo<dScStarSel_c> g_profile_STAR_SELECT = {dScStarSel_c_classInit, 4, 7};

@@ -1,4 +1,3 @@
-//cpp
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "Ov007MenuState.h"
@@ -8,12 +7,8 @@
 #include "math/ProgressRatio.h"
 
 extern "C" {
+#define BANNER_WIGGLE_DEGREES_PER_FRAME 45
 
-#define BANNER_WIGGLE_DEGREES_PER_FRAME 45 /* sine phase advanced per frame of the wiggle */
-
-/* Item 1'item wiggle: while its state is idle and wiggleTimer runs, posY swings
- * about the layout'item home row on remaining sine that fades out with the remaining
- * time. */
 void ItemNode_UpdateWiggle(Ov007ItemNode *self) {
     Ov007Item *item = self->item;
     if (item->id != ITEM_NODE_BANNER)

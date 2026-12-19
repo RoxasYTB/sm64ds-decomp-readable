@@ -1,9 +1,3 @@
-/* NitroSDK wm_sync.c: the WM calls that answer at once, without a request
- * to ARM7: the indication and port callbacks, and reads of the status block
- * ARM7 shares, each invalidated from the data cache before it is read. This
- * SDK is older than pret's pokediamond: WM_SetPortCallback only stores the
- * callback and its argument, and WM_GetAllowedChannel answers 0 before
- * WM_Init. */
 #include "types.h"
 #include "nitro/os/cache.h"
 #include "nitro/os/system.h"
@@ -11,12 +5,11 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
-#define WM_CDATA_SIZE     2 /* sizeof WMMpRecvData::cdata[1] */
-#define WM_MP_ENTRY_EXTRA 2 /* bytes added to each child block in the size formula */
-#define WM_RECV_DATA_SIZE sizeof(((WMMpRecvBuf *)0)->data) /* the data[2] of WMMpRecvBuf */
+#define WM_CDATA_SIZE     2
+#define WM_MP_ENTRY_EXTRA 2
+#define WM_RECV_DATA_SIZE sizeof(((WMMpRecvBuf *)0)->data)
 
-
-#define WM_BUF_ALIGN          0x20 /* WM's MP buffers are 32-byte aligned */
+#define WM_BUF_ALIGN          0x20
 
 typedef int BOOL;
 #define TRUE 1
@@ -25,8 +18,6 @@ typedef int BOOL;
 
 #define WM_NUM_MAX_CHILD 15
 
-/* Install the callback for the indications ARM7 sends outside any request's
- * own callback. */
 WMErrCode WM_SetIndCallback(WMCallbackFunc callback) {
     WMErrCode result;
     OSIntrMode e;
@@ -45,7 +36,6 @@ WMErrCode WM_SetIndCallback(WMCallbackFunc callback) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* Install port's receive callback and the argument its record carries. */
 WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg) {
     WMErrCode result;
     OSIntrMode e;
@@ -70,7 +60,6 @@ WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void *arg) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* Copy the status block into statusBuf. */
 WMErrCode WM_ReadStatus(WMStatus *statusBuf) {
     WMErrCode result;
     WMArm9Buf *p = WM_GetSystemWork();
@@ -88,14 +77,12 @@ WMErrCode WM_ReadStatus(WMStatus *statusBuf) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* The send buffer WM_StartMPEx needs, for a parent or a child that has not
- * started MP yet; 0 otherwise. */
 int WM_GetMPSendBufferSize(void) {
     WMErrCode result;
     int maxSendSize;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD); // two states follow
+    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
@@ -109,9 +96,6 @@ int WM_GetMPSendBufferSize(void) {
     return ((maxSendSize + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1));
 }
 
-/* The receive buffer WM_StartMPEx needs: a parent's holds one block per
- * child it may take, a child's one frame from the parent. Twice that, for
- * the two buffers ARM7 alternates between. */
 int WM_GetMPReceiveBufferSize(void) {
     WMErrCode result;
     BOOL isParent;
@@ -119,7 +103,7 @@ int WM_GetMPReceiveBufferSize(void) {
     int maxEntry;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD); // two states follow
+    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
@@ -144,8 +128,6 @@ int WM_GetMPReceiveBufferSize(void) {
     }
 }
 
-/* Child aid's block in what the parent received, or NULL when that child is
- * not connected or sent nothing. */
 WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
     int i;
     WMErrCode result;
@@ -180,7 +162,6 @@ WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
     return NULL;
 }
 
-/* The channels the console may use, bit n-1 for channel n. */
 u16 WM_GetAllowedChannel(void) {
     WMErrCode result;
     WMArm9Buf *p = WM_GetSystemWork();
@@ -193,8 +174,6 @@ u16 WM_GetAllowedChannel(void) {
     return p->status->allowedChannel;
 }
 
-/* The radio link level while MP or DCF runs, as a parent with at least one
- * child or as a child; WM_LINK_LEVEL_0 otherwise. */
 WMLinkLevel WM_GetLinkLevel(void) {
     WMErrCode result;
     WMArm9Buf *p = WM_GetSystemWork();
@@ -209,7 +188,6 @@ WMLinkLevel WM_GetLinkLevel(void) {
         DC_InvalidateRange(&(p->status->child_bitmap), sizeof(u16));
         if (p->status->child_bitmap == 0)
             return WM_LINK_LEVEL_0;
-        /* fall through */
     case WM_STATE_MP_CHILD:
     case WM_STATE_DCF_CHILD:
         DC_InvalidateRange(&(p->status->linkLevel), sizeof(u16));

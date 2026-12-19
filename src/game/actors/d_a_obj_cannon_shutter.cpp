@@ -1,29 +1,3 @@
-//cpp
-/* Cannon Shutter (CANNON_SHUTTER 14) -- ov002/daObjCannonShutter_c.
- *
- * ov002 is mixed (yoshi egg / switches / stars / push block / player / ...).
- * RTTI _ZTI20daObjCannonShutter_c names this class daObjCannonShutter_c; overlay_actors
- * and the debug table name the profile CANNON_SHUTTER. Base is dBgActor_c
- * (RTTI edge _ZTI10dBgActor_c).
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S. mwccarm 2004/b56
- * emits one .text section per function in the REVERSE of source order, so the
- * highest-address ROM function is written FIRST here. Do not reorder:
- * tools/rombuild.py refuses the object outright when the emitted order and the
- * ROM's disagree. The header's inline destructor makes mwccarm emit retail's
- * D1-then-D0 pair with no D2.
- *
- * Notes:
- * - gCannonShutterClps is the CLPS block this TU passes to the mesh
- *   collider; the overlay's .data owns it.
- * - StartOpening is called from ov084 (daRedBombhei_c) once the camera has
- *   panned to the shutter.
- * - Sound_PlayBank3_2D plays sound 0x47. gCurrentSublevel / gCurrentStarId are the
- *   scene/level gates Render checks.
- * - daPly_c.h is needed for ClosestPlayer()->mIsMega.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_cannon_shutter_AssetId {
     ASSET_CANNON_SHUTTER_BMD = 0x045f,
     ASSET_CANNON_SHUTTER_KCL = 0x0460
@@ -39,10 +13,8 @@ enum d_a_obj_cannon_shutter_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CANNON_SHUTTER_CLSN_SCALE 0x199
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_cannon_shutter_ActorId {
     ACTOR_CANNON_SHUTTER = 14,
 };
@@ -52,27 +24,13 @@ extern unsigned char gCurrentStarId;
 
 extern CLPS_Block gCannonShutterClps;
 
-extern ModelFile gCannonShutterModelFile; /* the BMD model */
-extern ClsnFile gCannonShutterCollisionFile;  /* the KCL collision mesh */
+extern ModelFile gCannonShutterModelFile;
+extern ClsnFile gCannonShutterCollisionFile;
 
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daObjCannonShutter_c through
- * RTTI, allocation size, vtable identity, and the CANNON_SHUTTER registry
- * profile; later EAD lineage supplies classInit. Exact original spelling is
- * not preserved. Historical alias: daObjCannonShutter_c_Spawn.
- *
- * A natural `new daObjCannonShutter_c` calls the inherited fBase_c::operator
- * new (_ZN7fBase_cnwEm) and emits the retail allocation/base/vptr seam
- * (dBgActor_c C2, vptr). */
 daObjCannonShutter_c *daObjCannonShutter_c_classInit() {
     return new daObjCannonShutter_c();
 }
 
-/* Reconstructed source-style names: SM64DS proves the RTTI class,
- * CANNON_SHUTTER registry ID, descriptor/factory relationship, and object
- * shape; later EAD lineage supplies the classInit/g_profile spelling prior.
- * Exact original SM64DS spellings are not preserved. Historical project
- * aliases: daObjCannonShutter_c_Spawn and daObjCannonShutter_c_SpawnInfo. */
 extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     daObjCannonShutter_c_classInit,
     0x000e,
@@ -83,14 +41,12 @@ extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
     0x01000000,
     0x00000000};
 
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gCannonShutterModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gCannonShutterCollisionFile);
-        /* 0x199 is 409/4096, i.e. a collider scale of 0.1. */
         mMeshCollider.SetFile(kcl, mClsnMat, OBJ_CANNON_SHUTTER_CLSN_SCALE, mAngle.y, gCannonShutterClps);
     }
     mHomePos.x = mPos.x;
@@ -102,7 +58,6 @@ int daObjCannonShutter_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Behavior() {
     if (mCannonOpen != 0) {
         if (ClosestPlayer()->mIsMega != 0) {
@@ -131,18 +86,17 @@ int daObjCannonShutter_c::Behavior() {
         rotated.z = 0;
         if (mOpenPhase != 0) {
             if (mOpenPhase == 1)
-                slide.z = FX32_CONST(2); /* +2.0 forward */
+                slide.z = FX32_CONST(2);
         } else {
-            slide.y = -FX32_ONE; /* -1.0 down */
+            slide.y = -FX32_ONE;
         }
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43(&slide, &gScratchMtx, &rotated);
         VEC_Add(&mPos, &rotated, &mPos);
         if (Vec3_Dist(&mHomePos, &mPos) > FX32_CONST(10)) {
-            mOpenPhase = 1; /* past 10.0: go forward */
+            mOpenPhase = 1;
         }
         if (Vec3_HorzDist(&mHomePos, &mPos) > FX32_CONST(200)) {
-            /* Past 200.0 out: the cannon is clear. Tell every shutter. */
             daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, 0);
             while (other != 0) {
                 other->mCannonOpen = 1;
@@ -157,9 +111,8 @@ int daObjCannonShutter_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::Render() {
-    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 1 && (param1 & 0xff) == 1) /* param1 low byte 1: this shutter is not drawn at the Bob-omb Battlefield cannon in star 1 */
+    if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 1 && (param1 & 0xff) == 1)
         return 1;
     if (mCannonOpen != 0)
         return 1;
@@ -167,7 +120,6 @@ int daObjCannonShutter_c::Render() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
@@ -177,20 +129,10 @@ int daObjCannonShutter_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Called from ov084's daRedBombhei_c cutscene: plays sound 0x47 and sets
-   mOpening, which Behavior turns into the slide-down-then-forward motion. */
 void daObjCannonShutter_c::StartOpening() {
     Sound_PlayBank3_2D(NCS_SE_SCT_TAIHOUCAP_OPEN);
     mOpening = 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjCannonShutter_c() {}` in the
-   header is the whole source of both variants: from an inline body mwcc emits
-   D1 and then D0 -- the cartridge's own order -- and no D2. */
-
-/* Order is the retail initializer: model 0x45f, mesh-collision 0x460. mwcc
- * emits __sinit_d_a_obj_cannon_shutter.cpp from these two definitions. */
 ModelFile gCannonShutterModelFile(ASSET_CANNON_SHUTTER_BMD);
 ClsnFile gCannonShutterCollisionFile(ASSET_CANNON_SHUTTER_KCL);

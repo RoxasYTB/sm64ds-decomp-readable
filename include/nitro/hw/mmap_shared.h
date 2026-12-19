@@ -1,10 +1,6 @@
 #ifndef NITRO_HW_MMAP_SHARED_H
 #define NITRO_HW_MMAP_SHARED_H
 
-/* The main-memory block shared with the ARM7, under NitroSDK's names
- * (nitro/hw/common/mmap_shared.h). OSSystemWork (nitro/os/systemWork.h)
- * is the same 0x400 bytes at HW_MAIN_MEM_SYSTEM as a struct. */
-
 #include "nitro/hw/mmap_global.h"
 
 #define HW_RED_RESERVED                 (HW_MAIN_MEM + 0x007ff800)
@@ -100,4 +96,4 @@
 #define HW_CHECK_DEBUGGER_BUF1   0x027ff814
 #define HW_CHECK_DEBUGGER_BUF2   0x027ffc14
 
-#endif /* NITRO_HW_MMAP_SHARED_H */
+#endif

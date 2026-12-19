@@ -1,29 +1,8 @@
-//cpp
-/**
- * Waterfall mist.
- *
- * No model. InitResources succeeds with nothing to load; it only
- * picks a particle ID from the current course (gCurrentSublevel, the
- * LEVEL_ID byte): 0x71 on 0x16, 0xeb on 0x21, otherwise 0x24.
- * Behavior (re)issues that particle at this actor's position every
- * frame, feeding last frame's handle back so the emitter is recycled.
- *
- * daObjWaterfall_c_classInit is reconstructed (RTTI daObjWaterfall_c,
- * WATERFALL registry). Retail does not store that spelling.
- *
- * NOTES:
- * - gCurrentSublevel is LEVEL_ID in verified.tsv; a local
- *   `signed char &LEVEL_ID` alias size-DIFFs, so the rename belongs in
- *   symbols.txt.
- * - Behavior passes mPos.x/.y/.z as three scalars: z is the first stack
- *   argument, stored on its own rather than through an ldm of mPos.
- */
-
 #include "daObjWaterfall_c.h"
 #include "SpawnInfo.h"
 #include "Particle__System.h"
 
-extern s8 gCurrentSublevel; /* LEVEL_ID */
+extern s8 gCurrentSublevel;
 
 enum {
     kCourse16 = 0x16,
@@ -39,7 +18,7 @@ daObjWaterfall_c *daObjWaterfall_c_classInit() {
 
 extern "C" SpawnInfo<daObjWaterfall_c> g_profile_WATERFALL = {
     daObjWaterfall_c_classInit,
-    0x00c5, /* WATERFALL registry id 197 */
+    0x00c5,
     0x0015,
     0x00800003,
     0x00060000,

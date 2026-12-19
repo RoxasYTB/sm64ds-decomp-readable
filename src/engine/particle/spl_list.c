@@ -1,7 +1,5 @@
-/* libspl spl_list.c: the intrusive two-word list. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
-/* Push node onto the front of list. */
 void SPLList_PushFront(SPLList *list, SPLNode *node) {
     SPLNode *old = list->head;
     if (old == 0) {
@@ -16,9 +14,6 @@ void SPLList_PushFront(SPLList *list, SPLNode *node) {
     list->count++;
 }
 
-/* The particle engine's intrusive list; see SPLList_Erase. */
-
-/* Pop the head of list, or 0 when it is empty. */
 SPLNode *SPLList_PopFront(SPLList *list) {
     SPLNode *popped = 0;
     SPLNode *head = list->head;
@@ -33,11 +28,6 @@ SPLNode *SPLList_PopFront(SPLList *list) {
     return popped;
 }
 
-/* The particle engine's two-word intrusive list (SPLList_PopFront pops,
-   SPLList_PushFront pushes): each element starts with next/prev links, whatever
-   its type (Particle::System, ParticleNode, a free-pool node). */
-
-/* Unlink n from l and return it. */
 SPLNode *SPLList_Erase(SPLList *l, SPLNode *n) {
     if (n->next == 0) {
         if (l->head == n)

@@ -1,22 +1,15 @@
-/* Stage data of level 4, "Castle B1" in the debug stage select (files
- * data/stage/castle_b1/: the castle basement). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_CASTLE_B1_ALL_BMD = 0x0703,
     ASSET_CASTLE_B1_KCL = 0x06fd,
     ASSET_CASTLE_B1_ICG_BIN = 0x0704,
     ASSET_CASTLE_B1_ICL_BIN = 0x0705,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sObjC0WaterTexAnimRotations[1];
 extern const u16 sCastleB1Area2TexAnimRotations[1];
@@ -291,24 +284,16 @@ ExitEntry sCastleB1Exits[8] = {
      {SUBLEVEL_CASTLE_1F, 0x0012, 0x00ff, 0x0020}}};
 
 StandardEntry sCastleB1Entrances[11] = {
-    /* 0: from Castle 1F, sCastle1fExits[6] */
     {0x0000, (s16)0xfbe6, (s16)0xfbe6, 0x04e2, 0x0000, 0x0000, 0x0000, 0x0700},
     {0x0000, (s16)0xfcae, (s16)0xfbe6, 0x0514, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0000, (s16)0xfb82, (s16)0xfbe6, 0x0514, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0000, (s16)0xfa56, (s16)0xfbe6, 0x0514, 0x0000, 0x0000, 0x0000, 0x0000},
-    /* 4: back from Fire Land, sCastleB1Exits[1] */
     {0x0000, (s16)0xfaba, (s16)0xfce0, (s16)0xf0f6, 0x0000, 0x0000, 0x0000, 0x0592},
-    /* 5: from Main Castle Map, sMainCastleStar1Exits[1] */
     {0x0000, 0x1c52, (s16)0xf9f2, (s16)0xfe0c, 0x0000, (s16)0xc000, 0x0000, 0x0723},
-    /* 6: back from Desert Land, sCastleB1Exits[3] */
     {0x0000, (s16)0xf4de, (s16)0xfce0, (s16)0xfbd2, 0x0000, (s16)0x8000, 0x0000, 0x059a},
-    /* 7: back from Cave, sCastleB1Exits[4] */
     {0x0000, 0x0974, (s16)0xf9ac, (s16)0xf5d8, 0x0000, 0x4000, 0x0000, 0x042c},
-    /* 8: back from Water Land, sCastleB1Exits[5] */
     {0x0000, 0x08fc, (s16)0xfe0c, 0x079e, 0x0000, 0x4000, 0x0000, 0x0209},
-    /* 9: back from Koopa2 Map, sCastleB1Exits[6]; after leaving Koopa2 Map (sLevelReturnTable) */
     {0x0000, 0x0fd2, (s16)0xfb82, 0x079e, 0x0000, (s16)0xc000, 0x0000, 0x0409},
-    /* 10: from Castle 1F, sCastle1fExits[14] */
     {0x0000, (s16)0xfc7c, (s16)0xfbe6, 0x04e2, 0x0000, 0x0000, 0x0000, 0x0700}};
 
 StandardEntry sCastleB1Area2Objects[20] = {

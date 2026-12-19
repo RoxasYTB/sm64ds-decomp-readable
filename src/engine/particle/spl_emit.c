@@ -1,27 +1,24 @@
-/* libspl spl_emit.c: particle and child emission. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
-#define SPL_CIRCLE_AXIS_Z      0 /* def->circleAxis: the circle lies in the XY plane */
-#define SPL_CIRCLE_AXIS_Y      1 /* ...in the XZ plane */
-#define SPL_CIRCLE_AXIS_X      2 /* ...in the YZ plane */
-#define SPL_CIRCLE_AXIS_BASIS  3 /* ...in the plane of the emitter's basisU and basisV */
-#define SPL_EMIT_POINT         0 /* def->emissionType */
-#define SPL_EMIT_SPHERE        1 /* a random vector times emitRadius */
-#define SPL_EMIT_CIRCLE        2 /* a random XY vector times emitRadius, tilted by circleAxis */
-#define SPL_EMIT_RING          3 /* evenly spaced angles around a circle, tilted by circleAxis */
-#define SPL_EMIT_SPHERE_RANDOM_RADIUS 4 /* as SPL_EMIT_SPHERE, each axis scaled again by a random factor */
-#define SPL_EMIT_CIRCLE_RANDOM_RADIUS 5 /* as SPL_EMIT_CIRCLE, each axis scaled again by a random factor */
-#define SPL_ROT_FRESH          0 /* def->flags.rotationType: the angle and angular speed start from the emitter values eB */
-#define SPL_ROT_INHERIT_ANGLE  1 /* the angle follows the parent, the speed starts at eA */
-#define SPL_ROT_INHERIT_ALL    2 /* angle and angular speed follow the parent */
-#define SPL_FX_FRACTION_MASK   0xfff /* the fractional part of a 20.12 value */
-#define SPL_ALPHA_MAX          0x1f  /* animAlpha at full: 5-bit alpha */
-#define SPL_NUM_COLORS         3     /* start, definition and end color of arr[] */
+#define SPL_CIRCLE_AXIS_Z      0
+#define SPL_CIRCLE_AXIS_Y      1
+#define SPL_CIRCLE_AXIS_X      2
+#define SPL_CIRCLE_AXIS_BASIS  3
+#define SPL_EMIT_POINT         0
+#define SPL_EMIT_SPHERE        1
+#define SPL_EMIT_CIRCLE        2
+#define SPL_EMIT_RING          3
+#define SPL_EMIT_SPHERE_RANDOM_RADIUS 4
+#define SPL_EMIT_CIRCLE_RANDOM_RADIUS 5
+#define SPL_ROT_FRESH          0
+#define SPL_ROT_INHERIT_ANGLE  1
+#define SPL_ROT_INHERIT_ALL    2
+#define SPL_FX_FRACTION_MASK   0xfff
+#define SPL_ALPHA_MAX          0x1f
+#define SPL_NUM_COLORS         3
 
+#define SPL_FACTOR_ONE 0xffff
 
-#define SPL_FACTOR_ONE 0xffff     /* 1.0 in the 16-bit loop-time and life-rate factors */
-
-/* World up for SPLEmitter_ComputeOrthogonalAxes. Y is one unit in 20.12. */
 VecFx16 sUpVector = {0, 0x1000, 0};
 
 static inline u32 RandVal(void) {
@@ -31,7 +28,7 @@ static inline u32 RandVal(void) {
 }
 
 static inline int RandScale(void) {
-    return (int)(((RandVal() >> 0x17) << 12) - 0x100000) >> 8; // top 9 random bits minus 256 as a 20.12 value, divided by 256: a random fx32 in [-1, 1)
+    return (int)(((RandVal() >> 0x17) << 12) - 0x100000) >> 8;
 }
 
 static inline int FMul(int a, int b) {
@@ -167,11 +164,11 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8; // s >> 0x18 is a random byte; 0xff is the byte range
+            mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8; // s >> 0x18 is a random byte; 0xff is the byte range
+            mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
         if (p->offset.x == 0 && p->offset.y == 0 && p->offset.z == 0)
             SPLRandom_VecFx32(&nrm);
@@ -187,7 +184,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->scaleRandom;
-            p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8; // s >> 0x18 is a random byte; 0xff is the byte range
+            p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
         p->animScale = FX32_ONE;
         if (def->hasColorAnim && emitter->colorAnim->flags.randomStartColor) {
@@ -219,7 +216,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             p->angularSpeed =
                 (s16)((u32)((def->maxRotation - def->minRotation) * (int)(RandVal() >> 0x14) +
                             (def->minRotation << 12)) >>
-                      12); // the shift back from the 20.12 product
+                      12);
         } else {
             p->angularSpeed = 0;
         }
@@ -227,8 +224,8 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             p->lifetime = (u16)(((sys->particleLifetime *
-                                  (0xff - ((def->lifetimeRandom * (int)(s >> 0x18)) >> 8))) >> // 0xff is the byte range; the random byte shortens the life by up to lifetimeRandom / 256
-                                 8) + // the divisor 256 of that fraction
+                                  (0xff - ((def->lifetimeRandom * (int)(s >> 0x18)) >> 8))) >>
+                                 8) +
                                 1);
         }
         p->age = 0;
@@ -253,15 +250,6 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
     } while (i < count);
 }
 
-/* Particle::System (include/Particle__System.h) as the child spawn reads it:
-   the second particle list holds the children. */
-
-/* Spawn child->count particles from the parent particle self into sys's
-   child list. SPLEmitter_Update calls it for a live particle at the emission
-   interval (SPL's child emission). Each child takes the parent's position
-   and offset, the parent velocity scaled by velocityRatio plus a random
-   spread, and the parent's animated scale times scaleRatio. The other fields
-   come from the child record or the parent. */
 void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList *freelist) {
     ParticleElement *p;
     PtclChild *def;

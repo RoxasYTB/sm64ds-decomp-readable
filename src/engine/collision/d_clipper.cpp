@@ -1,26 +1,3 @@
-//cpp
-/* The view clipper: dClipper culls actor
- * positions against the camera frustum. The lone instance, gClipper in
- * bss, is a file-scope object of d_s_stage_methods.cpp; the camera setup path feeds it the
- * projection parameters through SetProjection, and dActor_c::BeforeBehavior
- * queries it per actor.
- *
- * The file is in ROM order under `#pragma defer_codegen off`, which emits
- * each function as it is parsed. ~dClipper is the only virtual (vtable
- * _ZTV8dClipper, slots D1/D0) and is inline in dClipper.h;
- * the cartridge stores D0 below D1 with C1
- * behind them, so two uncalled functions below ask for the
- * destructor's variants in that order before the constructor is written.
- *
- * leftovers:
- * - ClipSphere, TransformAndClip and UpdateFrustumPlanes are names inferred
- *   from their operations.
- * - ClipSphere's opt_propagation off pair, its materialized 0/1
- *   outside/insidePlane locals and its unsigned re-reads of viewPos.y/z are
- *   the matched form; dClipper_EmitDeletingDestructor/EmitDestructor
- *   are uncalled stubs that force D0 then D1 out of the inline
- *   destructor (ROM order).
- */
 #pragma defer_codegen off
 
 #include "types.h"
@@ -32,11 +9,10 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-#define DCLIPPER_SIDE_PLANE_MASK 3 /* the four side planes of the frustum are indexed 0-3 */
-#define DCLIPPER_NOT_VISIBLE     0x7FFFFFFF /* the depth returned when the sphere is outside */
-#define DCLIPPER_ASPECT_4_3      0x1555 /* 4/3 in 20.12 fixed point */
+#define DCLIPPER_SIDE_PLANE_MASK 3
+#define DCLIPPER_NOT_VISIBLE     0x7FFFFFFF
+#define DCLIPPER_ASPECT_4_3      0x1555
 
-/* Signed distance of (x, y, z) from a frustum side plane, each product rounded to fx32. */
 static inline int PlaneDistance(const VecFx32 &n, long long x, long long y, long long z) {
     return FX_MUL(z, n.z) + (FX_MUL(x, n.x) + FX_MUL(y, n.y));
 }
@@ -67,13 +43,11 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
                  (long long)viewPos.y * this->mPlaneNormals[firstPlane].y +
                  (long long)viewPos.z * this->mPlaneNormals[firstPlane].z + FX32_CONST(0.5)) >>
                 12;
-            /* outside and insidePlane stay materialized 0/1 values: testing firstPlaneDistance <= wideMargin directly
-               shrinks it (0x46c), and testing planeDistance > wideMargin in the loop shrinks it to 0x45c */
+
             outside = wideMargin < firstPlaneDistance;
             if (outside == 0) {
                 planeIndex = (firstPlane + 1) & DCLIPPER_SIDE_PLANE_MASK;
-                /* Re-read through an unsigned view: a plain `y = viewPos.y`
-                   reorders the loop's register web (57 words). */
+
                 y = (int)*(unsigned int *)&viewPos.y;
                 z = (int)*(unsigned int *)&viewPos.z;
                 zero = 0;
@@ -96,7 +70,6 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
         }
         return DCLIPPER_NOT_VISIBLE;
     } else {
-        // This path rounds each product separately; the cached path rounds the sum.
         int depth;
 
         depth = -viewPos.z;
@@ -121,16 +94,6 @@ int dClipper::TransformAndClip(Matrix4x3 &worldToView, Vector3 &worldPos, fx32 r
     return ClipSphere(viewPos, radius, 0);
 }
 
-/* Rebuild the four view-frustum side planes from the current field of view
- * and near-plane distance.
- *
- * mFovAngle is an angle; its top 12 bits index a sine/cosine pair table at
- * FX_SinCosTable_, and fdiv of that pair gives the tangent. Scaling by mNearZ
- * (the plane distance) gives the half-height, and by mAspectRatio (the
- * aspect ratio) the half-width. The four corner vectors at z = -mNearZ
- * follow, and each adjacent pair crossed and normalised is one side plane's
- * normal.
- */
 void dClipper::UpdateFrustumPlanes() {
     int tanHalfFov = FX_Div(FX_SinIdx(mFovAngle >> 4), FX_CosIdx(mFovAngle >> 4));
     fx32 halfHeight = FX_MUL(mNearZ, tanHalfFov);
@@ -158,12 +121,6 @@ void dClipper::UpdateFrustumPlanes() {
     VEC_Normalize(&mPlaneNormals[3], &mPlaneNormals[3]);
 }
 
-/* The former `Ev` spelling claimed this method took no arguments, contradicting
-   every call site and the register/stack reads in the ROM. Scalar parameter
-   types reproduce both the observed ABI and the complete function bytes. The
-   fov angle is signed: both callers pass a short camera angle unconverted
-   (Camera_UpdateMatrices loads it with ldrsh), which a u16 parameter would
-   re-narrow; the body only stores it, so s16 and u16 compile alike here. */
 void dClipper::SetProjection(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 farZ) {
     mAspectRatio = aspectRatio;
     mFovAngle = fovAngle;
@@ -172,19 +129,14 @@ void dClipper::SetProjection(fx32 aspectRatio, s16 fovAngle, fx32 nearZ, fx32 fa
     UpdateFrustumPlanes();
 }
 
-/* Not called. Forces the out-of-line copy of the deleting destructor. */
 void dClipper_EmitDeletingDestructor(dClipper *p) {
     delete p;
 }
 
-/* Not called. Forces the out-of-line copy of the inline destructor. */
 void dClipper_EmitDestructor(dClipper *p) {
     p->~dClipper();
 }
 
-/* The default projection: aspect 4:3 (0x1555), angle 0xe38 (20 degrees,
- * the half-angle UpdateFrustumPlanes takes the tangent of), near plane 1.0 and
- * far plane 5000.0. */
 dClipper::dClipper() {
     SetProjection(DCLIPPER_ASPECT_4_3, DEG(19.995), FX32_ONE, FX32_CONST(5000));
 }

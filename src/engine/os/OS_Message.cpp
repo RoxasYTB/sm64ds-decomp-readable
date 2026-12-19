@@ -1,20 +1,8 @@
-//cpp
-/* Message queues (the Nitro SDK's os_message.c), in arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_message.c has, in this order,
- * OS_InitMessageQueue, OS_SendMessage, OS_ReceiveMessage, OS_JamMessage and
- * OS_ReadMessage. mwccarm defers the bodies and emits them in reverse, so the
- * ROM runs bottom-up: OS_ReceiveMessage, OS_InitMessageQueue. Nothing calls OS_JamMessage or OS_ReadMessage, so the linker
- * dropped them.
- *
- * This SDK's thread queue is a 16-bit mask of thread ids (nitro/os/thread.h).
- */
 #include "nitro/os/system.h"
 #include "nitro/os/thread.h"
 #include "nitro/os/message.h"
 
 extern "C" {
-
 void OS_InitMessageQueue(OSMessageQueue *mq, OSMessage *msgArray, s32 msgCount) {
     mq->queueSend = 0;
     mq->queueReceive = 0;

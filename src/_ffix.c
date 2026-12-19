@@ -1,22 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _ffix (ITCM) -- float to signed 32-bit integer
-// conversion. Toolchain runtime, shipped as assembly; there is no C source for it in the
-// game. The name is the one mwccarm 2004/b56 itself emits a `bl` to for `(int)f` (checked
-// by compiling that expression). The signed reading is in the body: the 0x9e bias (127 +
-// 31) overflows at 2^31 and the result is negated on the sign bit.
-//
-// Unbiases the exponent against 0x9e (127 + 31), shifts the mantissa into place with the
-// hidden bit restored, and negates on the sign. The inexact tail is what makes it a
-// runtime primitive rather than something a compiler emits: when bits are shifted out it
-// reads the FP status word through __rt_fp_status_addr, sets the inexact flag, and consults the
-// enable and rounding-mode bits before deciding whether to round the result up -- and the
-// out-of-range and enabled-exception paths hand off to SoftFp_TrapFloatUnary with a packed
-// exception code (0x04c00048 / 0x40c00048) in r1.
-//
-// It keeps live values across those calls by pushing the argument registers themselves
-// (`stmdb sp!, {r0, r1, r3, ip, lr}`), a register set no compiler prologue saves.
-
 #include "softfp_trap.h"
 
 extern unsigned int *__rt_fp_status_addr(void);

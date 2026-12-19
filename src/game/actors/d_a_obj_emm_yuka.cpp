@@ -1,14 +1,3 @@
-//cpp
-/* Tiny-Huge Island's square path lift (actor 175, EMM_YUKA),
- * The out-of-line destructor is the key
- * function, so this TU emits _ZTV/_ZTI/_ZTS14daObjEmmYuka_c: _ZTS is
- * "14daObjEmmYuka_c" and _ZTI reads
- * [__si_class_type_info, that string, _ZTI10dBgActor_c]. The tree
- * previously called the class SquarePathLift (coined; vtable address
- * only). #pragma defer_codegen off lays .text down in source order.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjEmmYuka_c_AssetId {
     ASSET_EMM_YUKA_BMD = 0x05e5,
     ASSET_EMM_YUKA_KCL = 0x05e6
@@ -21,9 +10,8 @@ enum daObjEmmYuka_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
-#define OBJ_EMM_YUKA_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
+#define OBJ_EMM_YUKA_PARAM_PATH_ID_MASK 0xff
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_EMM_YUKA_CLSN_SCALE 0x199
 
 struct CLPS_Block;
@@ -134,16 +122,10 @@ int daObjEmmYuka_c::InitResources()
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjEmmYuka_c through
- * RTTI, allocation size, vtable identity, and the EMM_YUKA registry
- * profile; later EAD lineage supplies classInit. Exact original spelling is
- * not preserved. Historical alias: SquarePathLift_Spawn. */
 daObjEmmYuka_c *daObjEmmYuka_c_classInit() {
     return new daObjEmmYuka_c();
 }
 
-/* The lift's model and collision file handles; sEmmYukaResources.model
- * and .collision point at them. */
 ModelFile gEmmYukaModelFile(ASSET_EMM_YUKA_BMD);
 ClsnFile gEmmYukaCollisionFile(ASSET_EMM_YUKA_KCL);
 

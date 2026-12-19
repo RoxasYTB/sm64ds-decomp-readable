@@ -1,32 +1,3 @@
-//cpp
-/* daObjClock_c -- clock-painting hands (ov013, 9 functions).
- * ROM run;
- * (_ZTI/_ZTS, g_profile_CLOCK_LONG/SHORT, _ZTV).
- * CLOCK_PAINTING_HAND_SHORT (292) and _LONG (293) share this class.
- * Source order is reverse ROM order (2004/b56 emits .text back to front);
- * the destructor pair at the end is the one exception, because the
- * compiler picks the order inside a D0/D1 group.
- *
- * Notes (measured under mwccarm 2004/b56):
- * - the widened `int isLongHand` stays: folding actorID == 0x125 into the
- *   if sizes InitResources 0x70 -> 0x64; a ternary, or
- *   mHandIndex = actorID != 0x125, sizes it 0x70 -> 0x60.
- * - Behavior's quadrant chain keeps the measured shape: lower-bound-first
- *   compares stay 0x100 and 21 words differ; dropping the repeated lower
- *   bounds sizes it 0xe0; folding the two stopped quadrants into one test
- *   sizes it 0xf8; mAngle.z = mAngle.z + step sizes it 0xfc; testing
- *   mHandIndex before IsAreaShowing stays 0x100 and 5 words differ.
- * - UpdateModelTransform keeps the three translation-row stores: a
- *   Vector3 assignment there sized it 0x50 against 0x48.
- * - sClockHandSpeeds (per-hand speeds) and sClockHandModelFiles (model
- *   handles) keep linker names: this TU reads them; it does not own that
- *   .data. gNextSublevel (the pending level, -1 when none) and gLevelEntryBand
- *   (the clock setting) are arm9's. The two factories stay CLOCK_SHORT / CLOCK_LONG, because one
- *   C name cannot cover both.
- * - Matrix4x3_FromRotationZXYExt and IsAreaShowing stay local externs;
- *   no shared header owns them.
- */
-
 #include "daObjClock_c.h"
 #include "SpawnInfo.h"
 #include "SharedFilePtr.h"
@@ -34,10 +5,9 @@
 
 u8 IsAreaShowing(int areaId);
 
-extern s8 gNextSublevel; /* hands advance while it is not positive */
-extern u8 gLevelEntryBand; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
+extern s8 gNextSublevel;
+extern u8 gLevelEntryBand;
 extern ModelFile gC2HariShortModelFile;
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjClock_c_AssetId {
     ASSET_C2_HARI_LONG_BMD = 0x05b1,
     ASSET_C2_HARI_SHORT_BMD = 0x05b2
@@ -61,10 +31,6 @@ enum {
     CLOCK_SETTING_STOPPED = 3
 };
 
-/* ONE CLASS, TWO PROFILES. Both factories install the same vtable and the
- * same 0x128 allocation. They cannot share one C name: the EAD spelling
- * would be daObjClock_c_classInit for both. CLOCK_SHORT and
- * CLOCK_LONG are the ROM debug strings. */
 daObjClock_c *daObjClock_c_classInit_CLOCK_LONG() {
     return new daObjClock_c();
 }
@@ -73,8 +39,6 @@ daObjClock_c *daObjClock_c_classInit_CLOCK_SHORT() {
     return new daObjClock_c();
 }
 
-/* The two actor profiles. Source order is CLOCK_LONG then
- **/
 extern "C" SpawnInfo<daObjClock_c> g_profile_CLOCK_LONG = {
     daObjClock_c_classInit_CLOCK_LONG,
     ACTOR_CLOCK_LONG,
@@ -97,9 +61,6 @@ extern "C" SpawnInfo<daObjClock_c> g_profile_CLOCK_SHORT = {
     0x00640000,
 };
 
-/* Hand 0 is the long hand, hand 1 the short. The actorID test stays in an
- * int: folding it into the if sizes this 0x64 against 0x70, and a ternary
- * or mHandIndex = actorID != 0x125 sizes it 0x60. */
 int daObjClock_c::InitResources() {
     int isLongHand = actorID == ACTOR_CLOCK_LONG;
     if (isLongHand)
@@ -111,13 +72,6 @@ int daObjClock_c::InitResources() {
     return 1;
 }
 
-/* While the level id is not positive the hand advances by its per-hand
- * speed. Otherwise the long hand, when its area is showing, writes the
- * clock setting from the quadrant of -mAngle.z. Upper bound first is the
- * match: lower-bound-first compares are 21 words off at the same 0x100.
- * Dropping the repeated lower bounds sizes this 0xe0. Folding the two
- * stopped quadrants sizes it 0xf8. mAngle.z = mAngle.z + step sizes it 0xfc.
- * Testing mHandIndex before IsAreaShowing is 5 words off. */
 int daObjClock_c::Behavior() {
     if (gNextSublevel <= 0) {
         mAngle.z += sClockHandSpeeds[mHandIndex];
@@ -148,10 +102,6 @@ int daObjClock_c::CleanupResources() {
     return 1;
 }
 
-/* Rebuild mModel.mat4x3 from the actor angles and from position >> 3.
- * Assigning a Vector3 to the translation row sized this 0x50 against 0x48.
- * The marker above is not decoration -- without it tools/tiers.py folds this
- * body into the preceding member's fragment. */
 void daObjClock_c::UpdateModelTransform() {
     Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -159,14 +109,6 @@ void daObjClock_c::UpdateModelTransform() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* Both destructors come from the inline `~daObjClock_c() {}` in the header.
- * Out of line, mwccarm emits D0 before D1 (objisolate refuses the TU) and a
- * D2 the cartridge has no home for.
- */
-
-/* File-scope objects: the short hand's model file (0x5b2) and the long
- * hand's model file (0x5b1); the two constructions
- * __sinit_d_a_obj_clock.cpp performs, in retail order. */
 ModelFile gC2HariLongModelFile(ASSET_C2_HARI_LONG_BMD);
 ModelFile gC2HariShortModelFile(ASSET_C2_HARI_SHORT_BMD);
 

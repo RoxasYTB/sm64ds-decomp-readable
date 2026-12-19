@@ -1,13 +1,9 @@
 #include "Ov007Spring.h"
 #include "Ov007MenuMem.h"
 
-/* Follower_Free and Link_Free are long-branch veneers to
- * MenuMem_Free, the free hook. */
 extern void Follower_Free(void *block);
 extern void Link_Free(void *block);
 
-/* Frees a point list: its own followers (flags bit 0) and the items array,
- * then its links and the links array, then the list itself. */
 void PointList_Destroy(Ov007PointList *pointList) {
     int i;
     if (pointList->flags & POINTLIST_OWNS_POINTS) {

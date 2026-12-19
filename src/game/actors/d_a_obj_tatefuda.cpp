@@ -1,56 +1,3 @@
-//cpp
-/* daObjTatefuda_c: the wooden signpost (TATEFUDA profile, ov002).
- *
- * The whole unit, ov002, 29 functions: the
- * destructor pair, eight other methods (Kill, OnHitByMegaChar,
- * OnGroundPounded, OnAttacked1, Behavior, Render, CleanupResources,
- * InitResources), eighteen helpers, and last the registry factory
- * daObjTatefuda_c_classInit. Talking to it runs the
- * 0x3dc-byte talk routine (approach, face the reading spot, show the
- * sign's message). Pounding sinks it into the ground (it comes back
- * later); a bob-omb hit or a mega character kills it (Kill resets and
- * hides it); a hit flagged 0x40000 starts a 60-frame break countdown.
- *
- * The tree used to call this class SignPost (coined): the cartridge's
- * _ZTS15daObjTatefuda_c, _ZTI and _ZTV
- * name it daObjTatefuda_c, and daObjTatefuda_c_classInit
- * builds it for the TATEFUDA registry profile.
- *
- * Kill (slot 31, overriding dBgActor_c) is the key function: its real
- * body emits the vtable, the RTTI and the destructor variants, so D1/D0
- * carry no bodies here. Functions are written in descending ordinal order
- * because the compiler emits .text in reverse source order.
- *
- * State machine: the sign runs a five-state machine on mState, driven by
- * the members SetState (switch state and run its enter routine) and
- * UpdateState (run the current state's update routine) through the
- * table sTatefudaStates. The rows are
- *   IDLE    enter InitIdle   update Idle (-> TryStartTalk, CheckGrabOrBreak)
- *   TALK    enter InitTalk   update Talk
- *   CARRIED enter InitCarried update Carried
- *   THROWN  enter InitThrown  update Thrown
- *   DROPPED enter InitDropped update Dropped
- * The state names are descriptive, taken from what each routine does; the
- * ROM carries no names for them.
- *
- * deslop leftovers:
- * - Behavior's `enum Bool` casts are a measured codegen view: plain `int`
- *   spellings size-DIFF under 2004/b56.
- * - Unrecovered meanings: mFlags bits 0x100, 0x400, 0x2000, 0x4000 and
- *   0x4000000 as this class uses them, hit-flag bit 0x8000000 and bits
- *   0x2000/0x4000000 of mdCcAc_c.flags, the global words gNextActorUpdateMask,
- *   gMsgBoxOpen, gMsgState and gShowTouchScreenArrows, the daPly_c::Hurt
- *   arguments after the first two, and what the player-side calls
- *   daPly_c::IsSignAnim and daPly_c::SetSignAnim test and start.
- * - SignPost_ClsnFile / SignPost_ModelFile keep their coined BSS names
- *   (historical, like the Spawn aliases).
- * - The message/volume tables and g_profile_TATEFUDA are not this TU's data.
- */
-
-/* Includes: union of the legacy files', first-seen in ROM-ascending
- * processing order. NOT verified for header ordering constraints (e.g. a
- * common.h-before-X rule) -- watch for new compile errors after this. */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTatefuda_c_AssetId {
     ASSET_OBJ_TATEFUDA_BMD = 0x0491,
     ASSET_OBJ_TATEFUDA_KCL = 0x0492
@@ -79,67 +26,50 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* Values this file writes to the same member from several places, named after the member. */
 #define OBJ_TATEFUDA_POUNDS_LEFT 2
-#define OBJ_TATEFUDA_MEGA_KILL_ANGLE DEG(45) /* UpdateKillByMegaChar's angle (negated) */
-#define OBJ_TATEFUDA_BRAKE FX32_CONST(1.0 / 3) /* ApproachLinear step of mHorzSpeed toward 0 while sliding */
-#define OBJ_TATEFUDA_NO_MSG_PARAM 0xffff /* param1 when the sign carries no message id */
-#define OBJ_TATEFUDA_TALK_STEP_READ 2 /* the sign's talk step in which the player turns around and reads */
-#define OBJ_TATEFUDA_MSG_TOUCH_HINT 0x74a /* the sign message whose end shows the touch-screen arrows */
-#define OBJ_TATEFUDA_MSG_STATE_SCROLL 3 /* gMsgState values (Message.h MSG_STATE_*): scrolling a line up... */
-#define OBJ_TATEFUDA_MSG_STATE_CLOSED 9 /* ... and the box closed */
-#define OBJ_TATEFUDA_PTCL_POUND 0xe /* particle id spawned when the sign is pounded (not named in ParticleIds.h) */
-#define OBJ_TATEFUDA_SINK_PER_POUND 45 /* units the sign sinks per pound left when it is driven in at once */
-#define OBJ_TATEFUDA_LOST_FRAME 0xe /* last-grab animation frame before which the held sign takes the lifted pose */
-#define OBJ_TATEFUDA_HAND_BONE 14 /* the player's bone the held sign follows */
+#define OBJ_TATEFUDA_MEGA_KILL_ANGLE DEG(45)
+#define OBJ_TATEFUDA_BRAKE FX32_CONST(1.0 / 3)
+#define OBJ_TATEFUDA_NO_MSG_PARAM 0xffff
+#define OBJ_TATEFUDA_TALK_STEP_READ 2
+#define OBJ_TATEFUDA_MSG_TOUCH_HINT 0x74a
+#define OBJ_TATEFUDA_MSG_STATE_SCROLL 3
+#define OBJ_TATEFUDA_MSG_STATE_CLOSED 9
+#define OBJ_TATEFUDA_PTCL_POUND 0xe
+#define OBJ_TATEFUDA_SINK_PER_POUND 45
+#define OBJ_TATEFUDA_LOST_FRAME 0xe
+#define OBJ_TATEFUDA_HAND_BONE 14
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES 60
 #define OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES 30
 #define OBJ_TATEFUDA_ON_GROUND_POUNDED_POUND_COOLDOWN_FRAMES 15
 #define OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES 30
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_TATEFUDA_CLSN_SCALE 0x199
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_TATEFUDA_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_TATEFUDA_SHADOW_ALPHA 15
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
-/* Local shadow declarations carried from the legacy files verbatim.
- * NOT reconciled against real project headers -- check include/*.h for
- * each of these before compiling; a real header should usually win. */
-
-/* shadow typedef 's32' */
 typedef int s32;
 
-/* shadow enum 'Bool' */
 enum Bool { FALSE, TRUE };
 
-
-/* shadow struct 'BMD_File' */
 struct BMD_File;
 struct KCL_File;
 struct dActor_c;
 struct Vector3;
 union Matrix4x3;
 
-/* shadow struct 'CLPS_Block' */
 struct CLPS_Block; struct Vector3_16;
 
-/* BMD (dExtSimpleModel_c::LoadFile) and KCL (dBgW_Kc::LoadFile). Cleanup releases both. */
 extern "C" ModelFile SignPost_ModelFile;
 extern "C" ClsnFile SignPost_ClsnFile;
 
-/* Actor IDs, as symbols/actor_debug_names.tsv lists them. */
 enum {
-    ACTOR_PLAYER  = 191,   /* 0xbf */
-    ACTOR_BOMBHEI = 206    /* 0xce */
+    ACTOR_PLAYER  = 191,
+    ACTOR_BOMBHEI = 206
 };
 
 extern "C" {
@@ -154,39 +84,10 @@ extern CLPS_Block gTatefudaClps;
 }
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 
-/* -------------------------------------------------------------------------- */
-/* recovered: vtable identified, globals resolved, declarations from a shared header */
-/* Reconstructed source-style name: SM64DS proves daObjTatefuda_c through RTTI,
- * allocation size, vtable identity, and the TATEFUDA registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: SignPost_Spawn.
- *
- * `new daObjTatefuda_c` is the whole sequence the loose factory spelled by
- * hand: fBase_c::operator new(0x5a4), dBgActor_c's base constructor, the
- * vptr store, then the dCcAc_c, dExtShadowModel_c and dBgCh_Actr member
- * constructors in declaration order. */
 daObjTatefuda_c *daObjTatefuda_c_classInit(void) {
     return new daObjTatefuda_c;
 }
 
-/* recovered: named members + shared header, real C++ method, declarations from a shared header */
-/* recovered: named members + shared header, real C++ method */
-/* dExtSimpleModel_c::LoadFile and dBgW_Kc::LoadFile by their real ROM symbols, carried
-   forward from #1554. decl_common.h's ModelLoadFile / MeshColliderLoadFile are
-   phantoms -- names no module defines -- and match.py compares relocated words as
-   wildcards, so the byte gate never saw it. */
-/* THREE OF THE SHADOWS ARE GONE, because daObjTatefuda_c.h now says `daObjTatefuda_c :
-   dBgActor_c` and dBgActor_c.h brings in the real dBgActor_c, dExtSimpleModel_c/dExtModel_c and
-   dBgW_KcMbg. Each one is replaced by the thing it was standing in for:
-
-     dExtModel_c          -> mModel.SetFile, whose real declaration in
-                           include/dExtModel_c.h mangles identically
-                           (_ZN11dExtModel_c7SetFileEP8BMD_Fileii) -- only the
-                           return type differed, and that is not mangled.
-     dBgActor_c           -> the two calls are unqualified members now.
-     dBgW_KcMbg           -> mMeshCollider.SetFile, its real method. */
-/* dBgCh_Actr is the real class now, through this actor's header, and it
-   declares StartDetectingWater itself. */
 int daObjTatefuda_c::InitResources()
 {
     BMD_File *mf = dExtSimpleModel_c::LoadFile(SignPost_ModelFile);
@@ -228,41 +129,6 @@ int daObjTatefuda_c::InitResources()
     return 1;
 }
 
-/* daObjTatefuda_c::Behavior -- vtable slot 6. Real C++ method over the shared header.
- *
- * This was an extern "C" free function over a raw `char *c`, with every field
- * reached by literal offset and a local one-word Vector3. Naming the fields is
- * what proved four of them exist at all: 0x354 (mState), 0x380
- * (mShadowMat) and 0x584/0x588/0x58c (the two particle handles and the break
- * countdown) were all inside explicit `pad_` runs in include/daObjTatefuda_c.h until
- * this body was read. Byte-exact under 2004/b56 after the conversion.
- *
- * What it does, in order:
- *  1. If this sign's mFlags bit 0x4000000 and the same bit of the global word
- *     gNextActorUpdateMask are both set while a player holds it, tell that player to
- *     let go (daPly_c::DropActor).
- *  2. If there is a holder, mFlags bit 0x4000 is set and the holder's
- *     mCarryMatrix is non-zero: put the sign on the holder (AttachToHolder), clip radius
- *     0x20000 (32 units), and set mFlags bit 0x4000000. Otherwise clip radius
- *     0x10000 (16 units) and clear that bit.
- *  3. A hidden sign, or one that is fully pounded in (mPoundsLeft == 0), counts
- *     mRespawnDelay down while it is off screen (mFlags bit 8). Once the delay
- *     reads 0 and the player is more than 0x7d0000 (2000 units) away, a hidden
- *     sign unhides; a pounded-in one is stood back up at its home height with
- *     two pounds again. A hidden sign then returns from Behavior.
- *  4. dBgActor_c::UpdateKillByMegaChar; if it returns non-zero, return.
- *  5. While the break countdown (mBreakTimer) runs: switch the mesh collider
- *     off, trail two particles at 0x50000 (80 units) above the sign, and refresh
- *     the drop shadow; on the frame it reaches 0, poof at 0x28000 (40 units) up and
- *     run the reset (Reset).
- *  6. Otherwise: tick the pound cooldown, call dBgActor_c::IsClsnInRange(0, 0)
- *     unless hidden, run the current state's update, clear and relink the collider, then if the
- *     state is THROWN rebuild the model matrix (RebuildModelMatrix), else if
- *     the sign still has both pounds and the state is IDLE or TALK, refresh
- *     the drop shadow.
- *
- * Sites that take &mFlags do so as u32*: the flag word's declared type
- * changes the store shape. */
 int daObjTatefuda_c::Behavior()
 {
     struct Vector3 v;
@@ -270,8 +136,7 @@ int daObjTatefuda_c::Behavior()
 
     {
         enum Bool b = (enum Bool)((mFlags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
-        /* Bit 0x4000000 of mFlags and of the global word; neither is named
-           yet. */
+
         if (b != FALSE && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer != 0)
             mHoldingPlayer->DropActor();
     }
@@ -294,7 +159,6 @@ int daObjTatefuda_c::Behavior()
     }
 
     if (mHidden != 0) {
-        /* mFlags bit 8 is dActor_c's "off screen" bit. */
         enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
         if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > FX32_CONST(2000))
             mHidden = 0;
@@ -357,18 +221,13 @@ int daObjTatefuda_c::Behavior()
         int s = mState;
         if (s == STATE_THROWN) {
             RebuildModelMatrix();
-        } else if (mPoundsLeft == 2 && (u32)s <= 1) {  /* STATE_IDLE or STATE_TALK */
+        } else if (mPoundsLeft == 2 && (u32)s <= 1) {
             DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
         }
     }
     return 1;
 }
 
-/* recovered: named members + shared header, real C++ method, declarations from a shared header */
-/* recovered: named members + shared header, real C++ method */
-/* Draws the sign: nothing while hidden. If a player holds it (same test as
-   Behavior's step 2) the sign is put on the holder first, so the model is drawn
-   where the holder has it this frame. */
 int daObjTatefuda_c::Render() {
     if (mHidden != 0)
         return 1;
@@ -383,8 +242,6 @@ int daObjTatefuda_c::Render() {
     return 1;
 }
 
-/* recovered: named members + shared header, real C++ method, declarations from a shared header */
-/* recovered: named members + shared header, real C++ method */
 int daObjTatefuda_c::CleanupResources()
 {
     if (mMeshCollider.IsEnabled()) {
@@ -395,30 +252,18 @@ int daObjTatefuda_c::CleanupResources()
     return 1;
 }
 
-/* Runs the current state's UPDATE routine: row mState of the table, member 1.
-   The rows are copied into sTatefudaStates by this overlay's static
-   initializer. */
 typedef void (daObjTatefuda_c::*PMF)();
 struct Entry { PMF pmf[2]; };
 extern Entry sTatefudaStates[];
 void daObjTatefuda_c::UpdateState() { int j = mState; (this->*sTatefudaStates[j].pmf[1])(); }
 
-/* Switches to state `state` and runs that state's ENTER routine (row state,
-   member 0). */
 void daObjTatefuda_c::SetState(int state) { mState = state; int j = mState; (this->*sTatefudaStates[j].pmf[0])(); }
 
-/* CARRIED, enter: stop the sign's horizontal speed. */
 void daObjTatefuda_c::InitCarried()
 {
     mHorzSpeed = 0;
 }
 
-// Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov002).
-/* CARRIED, update. Leaves CARRIED according to three bits of mFlags (bits
- * this file only reads here; their meanings are not recovered): 0x400 set ->
- * THROWN; else 0x2000 set -> DROPPED; else 0x100 clear -> DROPPED. So the
- * sign stays carried only while 0x100 is set and 0x400 and 0x2000 are clear.
- * Either way the mesh collider is switched off while it is enabled. */
 void daObjTatefuda_c::Carried()
 {
     int flags = mFlags;
@@ -444,10 +289,6 @@ void daObjTatefuda_c::Carried()
     }
 }
 
-/* THROWN, enter: launch with horizontal speed 0x50000 (80 units/frame) and
- * vertical speed 0xa000 (10 units/frame), remember the holder as the last
- * holder and let go of it, and set bit 0x2000 and clear bit 0x4000000 of the
- * collider's own flags word (mdCcAc_c.flags, dCc_c offset 0x18). */
 void daObjTatefuda_c::InitThrown()
 {
     mHorzSpeed = FX32_CONST(80);
@@ -461,16 +302,6 @@ void daObjTatefuda_c::InitThrown()
     }
 }
 
-/* recovered: shared common types */
-/* THROWN, update. Each frame: tumble the sign about X by 0x2000 (one
- * eighth of a turn); move it (dActor_c::UpdatePos); if it touched the ground, a
- * wall or water, Kill it and stop. Otherwise, if the collider reports an
- * actor that is a player and is not the last holder, hurt that player
- * (daPly_c::Hurt with 1, 0xc000 -- 12.0 as fx32 -- and 1/0/1 for the rest, which
- * are not named here); slow the horizontal speed toward 0 by 0x555 (about
- * 0.33 unit) per frame; keep the mesh collider off; and once the sign is off
- * screen (mFlags bit 8) and more than 0x7d0000 (2000 units) from the player,
- * run the reset (Reset). */
 void daObjTatefuda_c::Thrown()
 {
     int b;
@@ -488,7 +319,6 @@ void daObjTatefuda_c::Thrown()
         return;
     }
 
-    /* otherOwner: the uniqueID of the actor whose collider this one touched. */
     id = mdCcAc_c.otherOwner;
     if (id != 0) {
         found = static_cast<daPly_c *>(dActor_c::FindWithID(id));
@@ -521,9 +351,6 @@ void daObjTatefuda_c::Thrown()
     }
 }
 
-/* DROPPED, enter: zero the horizontal and vertical speeds, move the sign to
- * the holder's position raised by 0x64000 (100 units), and hand the holder
- * over to mLastHolder (mHoldingPlayer becomes 0). No callees. */
 void daObjTatefuda_c::InitDropped()
 {
     daPly_c *other;
@@ -542,11 +369,6 @@ void daObjTatefuda_c::InitDropped()
     mHoldingPlayer = 0;
 }
 
-
-/* DROPPED, update: turn the X angle toward 0x4000 (a quarter turn) by at most
- * 0x1000 per frame, move, and Kill the sign if it touched the ground, a wall or
- * water. Otherwise rebuild the model matrix (RebuildModelMatrix) and keep the
- * mesh collider off. */
 void daObjTatefuda_c::Dropped(){
     ApproachLinear(mAngle.x, DEG(90), DEG(22.5));
     UpdatePos(0);
@@ -560,65 +382,22 @@ void daObjTatefuda_c::Dropped(){
     }
 }
 
-/* IDLE, enter: nothing to do. The PMF record binds a member, so this
-   receives `this` and ignores it. */
 void daObjTatefuda_c::InitIdle()
 {
 }
 
-/* IDLE, update: let a player start talking to the sign (TryStartTalk);
- * only if that did not happen, check for a grab or a break (CheckGrabOrBreak). */
 void daObjTatefuda_c::Idle(){
   if(TryStartTalk()!=0) return;
   CheckGrabOrBreak();
 }
 
-/* TALK, enter: restart the talk walk-up at step 0. */
 void daObjTatefuda_c::InitTalk()
 {
     mTalkStep = 0;
 }
 
-/* recovered: shared common types */
-/* TALK, update: daObjTatefuda_c's talk routine, daObjTatefuda_c::Talk, 0x3dc bytes.
- * Called on the signpost (`c` is a daObjTatefuda_c *, the class that owns
- * see include/daObjTatefuda_c.h) once a player has
- * started talking to it; the player is c->mTalkingPlayer.
- *
- * The message ID is the low 16 bits of the sign's param1 (param1 == 0xffff
- * leaves it 0).
- *
- * It walks the player through a three step approach (c->mTalkStep) and then
- * shows the sign's message: step 0 turns the player toward the reading spot (or
- * skips straight to step 1 if the player is closer than 0x32000, 50 units,
- * of it), step 1 walks the player onto it (Vec3_ApproachHorz with 0xa000, 10 units), step 2
- * turns the player around to face the sign (0x8000 off the sign's own angle)
- * and then either shows the message straight away or, when mPoundsLeft is
- * exactly 1, goes through a short sequence first (after calling
- * player->SetSignAnim(0, 0, 0x1000, 0)): when
- * player->IsSignAnim(n) is non-zero for n = 1 or 0 it calls
- * player->SetSignAnim(2, ...); for n = 2 it calls (3, ...); for
- * n = 3 it shows the message. The last two also wait on daPly_c::FinishedAnim. A talk state other than 0 or 1 sends the sign back to
- * IDLE through SetState.
- *
- * The reading spot is the sign's own position pushed 0x5a000 (90 units), or
- * 0x78000 (120 units) when mPoundsLeft is 1, forward along the sign's facing
- * angle, using the shared sine/cosine table at FX_SinCosTable_ (the angle is read
- * unsigned, >> 4, to index it; the products are fx32 multiplies, rounded). The
- * message is anchored 0x50000 (80 units) above the sign itself.
- *
- * The tail is a special case for message 0x74a (what it stands for is not
- * recovered): while gMsgBoxOpen is set and this sign carries that message,
- * gMsgState == 3 sets the flag word gShowTouchScreenArrows to 1 and
- * gMsgState == 9 clears it to 0. mFlagSeen holds the value this routine
- * last saw; sound 0x24 plays on a talk frame where the flag differs from it
- * and is non-zero.
- *
- * Vec3_ApproachHorz returns int (the ROM does `bl` then `cmp r0, #0`), which
- * decl_common.h now declares. */
 void daObjTatefuda_c::Talk()
 {
-    /* C89: all locals at top. */
     struct Vector3 msgPos;
     struct Vector3 tgt;
     struct Vector3 plPos;
@@ -640,11 +419,7 @@ void daObjTatefuda_c::Talk()
     if (param != OBJ_TATEFUDA_NO_MSG_PARAM) {
         msgId = param;
     }
-    /* The raised message anchor. The horizontal pair is read first and the
-       raised height last: that order is what puts the 0x60 load in the gap the
-       ROM leaves after `lslne`, which in turn hands the height r1 and the depth
-       r2 the way the ROM colours them. Folding the +0x50000 into the temp
-       rather than into the store is the other half of it. */
+
     mx = mPos.x;
     mz = mPos.z;
     my = mPos.y + FX32_CONST(80);
@@ -747,16 +522,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* recovered: shared common types, declarations from a shared header */
-/* recovered: shared common types */
-/* IDLE, update, first half: has a player started talking to the sign? Needs,
- * from the collider (mdCcAc_c): an other-owner ID (otherOwner), and hit-flag
- * bit 0x8000000 (not in dCc_c.h's bit table). The sign must not be fully pounded
- * in (mPoundsLeft != 0), the other actor must be the player, and the player must
- * lie within 0x4000 (a quarter turn) of the sign's facing: AngleDiff is the
- * absolute 16-bit difference. Then the player is remembered in mTalkingPlayer
- * (before daPly_c::StartTalk is tried, so it stays set if that refuses) and, on
- * success, the sign enters TALK. Returns 1 only in that case. */
 int daObjTatefuda_c::TryStartTalk() {
     unsigned int id = mdCcAc_c.otherOwner;
     if (id == 0)
@@ -778,17 +543,6 @@ int daObjTatefuda_c::TryStartTalk() {
     return 1;
 }
 
-/* recovered: shared common types, declarations from a shared header */
-/* recovered: shared common types */
-/* IDLE, update, second half: is a player hit flagged 0x40000 or 0x1000? The
- * collider must report an other-owner ID whose actor is the player. Then:
- * hit-flag bit 0x40000 (listed as fire in dCc_c.h's unverified table; Init
- * registers it in vulnFlags 0x41000) starts the break countdown, mBreakTimer = 0x3c (60 frames), and returns. Otherwise
- * the other actor's param1 must be 2 and it must lie MORE than 0x4000 (a
- * quarter turn) from the sign's facing (behind it, where the talk check wants
- * it in front), hit-flag bit 0x1000 (grab, in that table) must be set, and
- * daPly_c::TryGrab must accept; then the player becomes mHoldingPlayer and the
- * sign enters CARRIED. */
 void daObjTatefuda_c::CheckGrabOrBreak() {
     daPly_c *other;
     unsigned int id = mdCcAc_c.otherOwner;
@@ -820,28 +574,6 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
     SetState(STATE_CARRIED);
 }
 
-/* daObjTatefuda_c::Kill(), 0x74 bytes -- vtable slot 31.
- *
- * ATTRIBUTED BY THE VTABLE. _ZTV15daObjTatefuda_c (and the same
- * address as _ZTV15daObjTatefuda_c) carries daObjTatefuda_c::Kill at vtable + 0x7c, which
- * is slot 31, while _ZTV10dBgActor_c carries _ZN10dBgActor_c4KillEv at the same slot
- * and both tables carry dActor_c's at slot 30. So this is this class's
- * own override of the one virtual dBgActor_c adds. Read out of
- * config/arm9/overlays/ov002/relocs.txt.
- *
- * The signpost does not destroy itself. It plays its particle 0x28000 (40.0 in
- * fx32) above where it stands, poofs, plays sound bank 3 id 0x41 and then
- * tails into Reset, this class's own reset routine.
- * That is why there is no MarkForDestruction here, unlike dBgActor_c::Kill.
- *
- * The trailing call's return value is dropped: the ROM does `bl`, then the
- * epilogue and `bx lr` with nothing written to r0 in between, which is what a
- * void method calling an int function compiles to.
- *
- * The second Vector3 is memberwise on purpose: Vector3 declares a destructor
- * (types.h), so a whole-object assignment compiles to an ldm/stm pair, four
- * instructions where the ROM has six. */
-/* Reset returns void now; Kill drops the value regardless. */
 void daObjTatefuda_c::Kill()
 {
     Vector3 pos;
@@ -861,17 +593,6 @@ void daObjTatefuda_c::Kill()
     Reset();
 }
 
-/* daObjTatefuda_c::OnHitByMegaChar -- vtable slot 27.
- * reloc: _ZTV15daObjTatefuda_c+0x6c -> daObjTatefuda_c::OnHitByMegaChar, _ZTV10dBgActor_c+0x6c ->
- * (different, real override).
- *
- * SIGNATURE FROM include/dActor_c.h's OWN SLOT 27, `virtual void
- * OnHitByMegaChar(daPly_c &player)` -- `int` until daObjPile_c::OnHitByMegaChar
- * proved it wrong tree-wide (36bc6d1df). Same body shape
- * src/game/actors/d_a_obj_maruta.cpp records for its own
- * slot 27: dBgActor_c::KillByMegaChar is non-virtual, so the unqualified
- * call is already the direct `bl` the ROM has. mAngle.y = mPrevAngle.y is
- * dActor_c's own field pair (include/dActor_c.h, 0x08e/0x094). */
 void daObjTatefuda_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
@@ -879,23 +600,6 @@ void daObjTatefuda_c::OnHitByMegaChar(daPly_c &player) {
     mAngle.y = mPrevAngle.y;
 }
 
-/* daObjTatefuda_c::OnGroundPounded -- vtable slot 21.
- * reloc: _ZTV15daObjTatefuda_c+0x54 -> daObjTatefuda_c::OnGroundPounded, _ZTV10dBgActor_c+0x54 ->
- * (different, real override).
- *
- * include/dActor_c.h's own slot 21 supplies the signature -- `void`, the
- * tree-wide fix from daObjPile_c::OnGroundPounded (36bc6d1df).
- *
- * mPoundsLeft/mPoundCooldown/mRespawnDelay are this class's own fields (include/daObjTatefuda_c.h);
- * mPoundCooldown and mRespawnDelay were undescribed padding until this method's body
- * proved they are read/written. `other` is read at +0x703, past dActor_c's
- * own span -- same raw-offset reading daObjPile_c::OnGroundPounded records
- * for its own slot 21; daPly_c.h names that byte mIsMega, so the read is
- * spelt through a daPly_c & here. A param1 of 2 or a non-zero mIsMega makes
- * the pound take every pound left at once (the sign sinks mPoundsLeft * 0x2d
- * = 45 units per pound, as `<< 12` fx32, and mPoundsLeft becomes 0); otherwise
- * it takes one (0x2d000 = 45 units, mPoundsLeft - 1) and starts the 0xf-frame
- * mPoundCooldown. Both set mRespawnDelay = 0x1e (30 frames). */
 void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
 {
     if (mPoundsLeft == 0) return;
@@ -921,38 +625,12 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* daObjTatefuda_c::OnAttacked1 -- vtable slot 22.
- * reloc: _ZTV15daObjTatefuda_c+0x58 -> daObjTatefuda_c::OnAttacked1, _ZTV10dBgActor_c+0x58 ->
- * (different, real override).
- *
- * include/dActor_c.h's own slot 22 supplies the signature -- still `int`,
- * unlike slots 21/24/27 (see 36bc6d1df).
- *
- * The pre-migration recovery read `other`'s actorID (dActor_c +0xc) through
- * a shadow struct and dispatched through a bare virtual-call shape (`Base::M`
- * at the shadow's slot 31, this class's own Kill -- include/daObjTatefuda_c.h). An
- * unqualified `Kill()` here is that same virtual dispatch. */
 void daObjTatefuda_c::OnAttacked1(dActor_c &other) {
     if (IsActorID(&other, ACTOR_BOMBHEI)) {
         Kill();
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Put the sign on its holder (Behavior's step 2 and Render both call this).
- * `body` is the holder's current body dExtAnmModel_c, from the shared helper
- * daPly_c::GetBodyModel; its mat4x3 is copied out and the matrix of bone 14
- * (data.transforms[14]) is multiplied in. r4 picks a pose, 0 or 1: 1 when
- * the holder is front-sliding, or has lost its grabbed object while the body
- * animation's currFrame satisfies (frame << 4) >> 16 < 0xe. The X angle
- * approaches sTatefudaHeldPoseAnglesX[r4] by 0x1000 per call;
- * the sign copies the holder's Y angle (into mAngle.y and mPrevAngle.y); the
- * matrix is built from a translation, a pivot offset of 0x8c00 up and back, the
- * sign's rotation (Matrix4x3_ApplyInPlaceToRotationXYZExt), and a per-pose offset from the
- * two-entry Vector3 table at sTatefudaHeldPoseOffsets (the ROM's pool holds
- * its .x/.y/.z addresses 0d4/0d8/0dc). The position is that
- * matrix's translation shifted left 3 (matrix units are position >> 3) and
- * the matrix itself is stored into mModel at 0xf0. */
 void daObjTatefuda_c::AttachToHolder() {
     Vector3 v;
     Vector3 lo;
@@ -998,13 +676,6 @@ void daObjTatefuda_c::AttachToHolder() {
     mModel.mat4x3 = gScratchMtx;
 }
 
-/* -------------------------------------------------------------------------- */
-/* recovered: shared common types */
-/* Rebuild the model matrix from the sign's own position and angles: a
- * translation to position >> 3 (matrix units are position >> 3), a pivot
- * offset of 0x8c00 up, the rotation (Matrix4x3_ApplyInPlaceToRotationZXYExt), the pivot offset back
- * down, stored into mModel at 0xf0 through the scratch matrix gScratchMtx.
- * Called by DROPPED's update, and by Behavior while the state is THROWN. */
 void daObjTatefuda_c::RebuildModelMatrix() {
     struct Vector3 v;
     Vec3_Asr(&v, &mPos, OBJ_TATEFUDA_POS_SHIFT);
@@ -1015,9 +686,6 @@ void daObjTatefuda_c::RebuildModelMatrix() {
     mModel.mat4x3 = gScratchMtx;
 }
 
-/* Rebuild the drop shadow's matrix: a rotation about Y by the sign's angle,
- * with the translation set to the position >> 3 (the matrix's 0x24..0x2f is
- * its translation row; units are position >> 3). */
 void daObjTatefuda_c::UpdateShadowMatrix()
 {
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
@@ -1026,14 +694,6 @@ void daObjTatefuda_c::UpdateShadowMatrix()
     mShadowMat.t.z = mPos.z >> 3;
 }
 
-/* The reset: the sign goes back where it was spawned and hides. Sets mHidden
- * and mRespawnDelay = 0x1e (30 frames), clears the break countdown and both
- * particle handles, restores position and angles from mHomePos and mHomeAngleX/Y/Z,
- * stands it up again (mPoundsLeft = 2), refreshes the model/collision
- * matrices and the shadow matrix, returns to IDLE, re-initializes the collider
- * (same arguments as InitResources) and clears it, and switches the mesh
- * collider off while it is enabled. Called by Kill, by the break
- * countdown and by THROWN's update. */
 void daObjTatefuda_c::Reset()
 {
   mHidden = 1;
@@ -1060,15 +720,6 @@ void daObjTatefuda_c::Reset()
   mdCcAc_c.Clear();
 }
 
-/* The deleting destructor comes from the key function: Kill is defined in
- * this TU (real body, vtable slot 31), so mwcc emits the vtable, the RTTI
- * and the destructor variants alongside it. No shard tricks remain. */
-
-/* The complete-object destructor comes from the key function (see D0). */
-
-/* __sinit_d_a_obj_tatefuda.cpp constructs the two file handles in retail
- * order, then copies the ten anonymous pointer-to-member descriptors into
- * the {enter, update} state table SetState and UpdateState index by mState. */
 ModelFile SignPost_ModelFile(ASSET_OBJ_TATEFUDA_BMD);
 ClsnFile SignPost_ClsnFile(ASSET_OBJ_TATEFUDA_KCL);
 Entry sTatefudaStates[5] = {
@@ -1079,10 +730,8 @@ Entry sTatefudaStates[5] = {
     { &daObjTatefuda_c::InitDropped, &daObjTatefuda_c::Dropped },
 };
 
-/* Pose X angles for a held sign: upright, then the front-slide pose. */
 const short sTatefudaHeldPoseAnglesX[2] = {(short)0x8000, (short)0xc000};
 
-/* Initialized data this file is the only complete referrer for. */
 const VecFx32 sTatefudaHeldPoseOffsets[2] = {
     {0x6000, 0xa00, 0x0},
     {0x6000, -0xa000, -0xa000},

@@ -1,4 +1,3 @@
-//cpp
 #include "nitro/gx/gx_load.h"
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
@@ -13,12 +12,6 @@ extern "C" void FileCache_Release(int idx);
 
 typedef char Ov007Work_display_must_be_at_0x74[(int)&((Ov007Work *)0)->display == 0x74 ? 1 : -1];
 
-/* Loads character record idx into the sub engine's OBJ characters and
- * palette 1 into its OBJ palette. For language 2 and up it also builds a
- * character record from file slot idx + 0x17 + 2 * (language - 2)
- * (FileCache_Get), loads it to the sub OBJ as well, copies its first
- * 0x2000 bytes to the main OBJ characters, then frees the record and
- * releases the slot. */
 void Menu_LoadSubObjChars(int idx) {
     Ov007Display *display = gMenuWork->display;
     CharRecord_Load(display->characters[idx], CHAR_TARGET_SUB_OBJ, 0);

@@ -1,26 +1,11 @@
-//cpp
-/* Move a point toward another, in 3D and on the horizontal plane.
- *
- * Both take the game's Vector3 and call NitroSDK's VEC_Mag and VEC_Subtract
- * on it directly: a Vector3 is a VecFx32 with constructors, so its pointer
- * converts to the SDK's const VecFx32 * (issue #5207).
- */
 #include "math/Approach.h"
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 #include "Short2.h"
 
-/* The TU's two Short2 statics come first: their registration is the first user
-   of ~Short2(), so the destructor is the first function mwccarm
-   emits and the last in ROM order. gShort2Zero is defined before
-   gShort2One because the initializer stores them in that order (and the
-   .bss lays them out in reverse). */
 Short2 gShort2Zero(0, 0);
 Short2 gShort2One(1, 1);
 
-/* *this = a - b: the touch point less a menu item's position in
-   dScMgBase_c::UpdateMenu, and a stroke's end less its start in
-   unit020cd744.cpp. The 2D twin of Vec3_Sub. */
 void Short2::SetDiff(const short *a, const short *b) {
     int ax = a[0], bx = b[0], ay = a[1], by = b[1];
     x = ax - bx;

@@ -1,7 +1,3 @@
-/* daEykn_c: Mr. I, the eye that turns to watch a player and shoots at it.
- * Offsets and widths are pinned by the bytes. The names of the fields from
- * 0x1b4 on, and of the non-virtual methods, are coined from how
- * src/game/actors/d_a_eykn.cpp uses them; the ROM records none of them. */
 #ifndef DAEYKN_C_H
 #define DAEYKN_C_H
 #include "types.h"
@@ -11,67 +7,47 @@
 #include "dCcAcPos_c.h"
 #include "dExtAnmTexPat_c.h"
 
-/* The ROM's RTTI name for this class is daEykn_c: _ZTS8daEykn_c in ov071,
- * and _ZTI8daEykn_c is an __si_class_type_info whose
- * base is _ZTI8dActor_c, so the base is dActor_c. The vtable is
- * _ZTV8daEykn_c; the tree's old coined name MrI only aliased
- * _ZTV3MrI to that same address, and the alias is gone. */
 struct daEykn_c : dActor_c {
 #ifdef __cplusplus
     struct State;
 #endif
-    /* dActor_c ends at 0x0d4; the derived payload begins there. */
-    /* dExtAnmModel_c member, named by _ZN14dExtAnmModel_cD1Ev at +0xd4 -- a relocation the ROM build
-       checks. D1 and not D2, so it is this type and not an inlined base. */
-    dExtAnmModel_c mAnmModel; /* 0x0d4 */
-    /* dExtAnmTexPat_c member. The cartridge's own ~daEykn_c calls _ZN15dExtAnmTexPat_cD1Ev
-       at +0x138 (D0/D1), a relocation the ROM build checks; recovered by
-       tools/dtor_members.py. D1 and not D2, so it is this type and not an inlined base. */
-    dExtAnmTexPat_c mTextureSequence; /* 0x138 */
-    /* dExtShadowModel_c member. The cartridge's own ~daEykn_c calls _ZN17dExtShadowModel_cD1Ev at +0x14c
-       (D0/D1), a relocation the ROM build checks; recovered by tools/dtor_members.py.
-       D1 and not D2, so it is this type and not an inlined base. */
-    dExtShadowModel_c mShadowModel;            /* 0x14c */
-    /* dCcAcPos_c member. The cartridge's own ~daEykn_c calls _ZN10dCcAcPos_cD1Ev at +0x174
-       (D0/D1), a relocation the ROM build checks; recovered by tools/dtor_members.py.
-       D1 and not D2, so it is this type and not an inlined base. */
-    dCcAcPos_c mdCcAcPos_c;            /* 0x174 */
-    /* The shadow's matrix. */
-    Matrix4x3 mShadowMat;      /* 0x1b4 -- identity; [9..11] track the position */
-    const State *mState;       /* 0x1e4 -- current row of the state table */
-    s32 mStateID;              /* 0x1e8 -- 0 wait, 1 attack, 2 die; set by each init */
-    daPly_c *mTarget;          /* 0x1ec -- the player being watched, or null */
-    /* Sizes the drop shadow (mScale * 0xb4). The body is drawn at dActor_c's
-       mScale vector, except while dying, when this shrinks and is copied into
-       each axis. Runtime (EU, blinded 10/10): outside the dying state, poking this
-       changed only the shadow. */
-    s32 mScale;                /* 0x1f0 */
-    s32 mCircleAngle;          /* 0x1f4 -- yaw turned while following one direction */
-    s32 mDeathSpinAngle;       /* 0x1f8 -- yaw turned while dying, per sound cue */
-    s32 mWobbleAmp;            /* 0x1fc -- pitch wobble amplitude while dying */
-    s32 mShadowHeight;         /* 0x200 */
-    u32 mParticleID0;          /* 0x204 -- particle system 0x13a */
-    u32 mParticleID1;          /* 0x208 -- particle system 0x13b */
-    s16 mTurnRefAngleY;        /* 0x20c -- last frame's yaw */
-    s16 mDeathSpinSpeed;       /* 0x20e -- target yaw speed while dying */
-    u16 mWobblePhase;          /* 0x210 */
-    u8  mUnusedTimer;               /* 0x212 -- only ever written (0xf0) */
-    u8  mShotTimer;            /* 0x213 -- frames until the next shot */
-    u8  mSubState;             /* 0x214 -- eye blink step, or the death step */
-    u8  mSubTimer;             /* 0x215 -- death wobble frames */
-    u8  mCircleTimer;          /* 0x216 -- frames left to keep circling */
-    s8  mStarTrackID;          /* 0x217 -- TrackStar slot of the big one's star */
-#ifdef __cplusplus
-    virtual ~daEykn_c();                          /* slots 16/17 */
-    virtual s32 InitResources();             /* slot 0 */
-    virtual s32 CleanupResources();          /* slot 3 */
-    virtual s32 Behavior();                  /* slot 6 */
-    virtual s32 Render();                    /* slot 9 */
-    virtual void OnPendingDestroy();         /* slot 12 -- empty body in the ROM */
 
-    /* Coined names: the state table carries no name strings, so every name
-       below is descriptive, following daObjCasket_c's SetState, RunState and
-       St_*_Init and St_*_Main. */
+    dExtAnmModel_c mAnmModel;
+
+    dExtAnmTexPat_c mTextureSequence;
+
+    dExtShadowModel_c mShadowModel;
+
+    dCcAcPos_c mdCcAcPos_c;
+    Matrix4x3 mShadowMat;
+    const State *mState;
+    s32 mStateID;
+    daPly_c *mTarget;
+
+    s32 mScale;
+    s32 mCircleAngle;
+    s32 mDeathSpinAngle;
+    s32 mWobbleAmp;
+    s32 mShadowHeight;
+    u32 mParticleID0;
+    u32 mParticleID1;
+    s16 mTurnRefAngleY;
+    s16 mDeathSpinSpeed;
+    u16 mWobblePhase;
+    u8  mUnusedTimer;
+    u8  mShotTimer;
+    u8  mSubState;
+    u8  mSubTimer;
+    u8  mCircleTimer;
+    s8  mStarTrackID;
+#ifdef __cplusplus
+    virtual ~daEykn_c();
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual void OnPendingDestroy();
+
     int  UpdateCircling();
     int  UpdateEyeAnim();
     void ResetEyeAnim();
@@ -89,8 +65,6 @@ struct daEykn_c : dActor_c {
     void RunStateInit();
     void SetState(int state);
 
-    /* One row of the state table: entered through init, run each frame
-       through exec. */
     typedef int (daEykn_c::*StateFunc)();
     struct State {
         StateFunc init;

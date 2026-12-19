@@ -3,97 +3,33 @@
 
 #include "types.h"
 
-/* The screen-fade interpolator base.
- *
- * VTABLE NAMES. The ROM proves the three address points and their contents:
- * _ZTV8dFader_c (dFader_c), _ZTV15dFdBrightness_c (dFdBrightness_c) and _ZTV10dFdColor_c
- * (dFdColor_c). Its RTTI records (_ZTS8dFader_c, _ZTS15dFdBrightness_c,
- * _ZTS10dFdColor_c) name the classes the same way, so `_ZTV8dFader_c`,
- * `_ZTV15dFdBrightness_c` and `_ZTV10dFdColor_c` are the names mwcc emits for
- * those vtables directly, with no separate spelling to reconcile. Layout and
- * wiring claims below use the ROM-proven addresses.
- *
- * LAYOUT. dFader_c is polymorphic -- the ROM carries its vtable at _ZTV8dFader_c,
- * and dFader_c::~dFader_c stores it into [this+0x0]. So the vptr is at 0x0 and the first
- * data member starts at 0x4. dFader_c::AdvanceInterp reads an fx32 at 0x8 and
- * passes &[this+0x4] to the 20.12 approach helper, which pins
- * currInterp=0x4 and speed=0x8, both 4 bytes. dFdWipe_c::dFdWipe_c writes
- * 0x1000 to [this+0x4] and 0 to [this+0x8] on the way up the chain, which is
- * the same two fields seen from the constructor side.
- *
- * VTABLE: TEN SLOTS, AND THIS HEADER USED TO CLAIM SEVEN. The old text derived
- * 0..6 from dFdBrightness_c::IsBetweenStartAndEnd calling slots 5 and 6, and
- * stopped there because nothing it had looked at reached higher. Slots 7, 8 and
- * 9 exist, and dFdBrightness_c declared their functions as ordinary non-virtual
- * members -- three functions the ROM dispatches through the vtable that no
- * header said were virtual.
- *
- * Read the vtable at _ZTV8dFader_c and the table is unambiguous, because eight of
- * its ten words are zero:
- *
- *     slot 0      _ZN8dFader_cD1Ev
- *     slot 1      _ZN8dFader_cD0Ev
- *     slots 2..9  all null
- *
- * A null slot is a pure virtual, so dFader_c is ABSTRACT and declares eight of
- * them -- which is why nothing in the ROM ever instantiates one. The names and
- * order come from the concrete tables, where every slot resolves: _ZTV15dFdBrightness_c,
- * _ZTV10dFdColor_c and _ZTV9dFdWipe_c are each ten entries long and
- * agree slot for slot.
- *
- * THE CHAIN is dFader_c -> dFdBrightness_c -> dFdColor_c -> dFdWipe_c, and
- * _ZN9dFdWipe_cC1Ev is the single clearest statement of it: it
- * writes all four vtables into [this+0x0] in that exact order, _ZTV8dFader_c
- * then _ZTV15dFdBrightness_c then _ZTV10dFdColor_c then _ZTV9dFdWipe_c, one
- * per sub-object constructor.
- * The ROM's own type graph says the same -- tools/rtti_extract.py reads
- * __si_class_type_info records naming these classes dFader_c, dFdBrightness_c,
- * dFdColor_c and dFdWipe_c, each pointing at exactly one base, in that chain.
- * (dFdColor_c has two further children the tree has no name for at all,
- * dFdDummy_c and dWipe_c. dWipe_c is NOT dFdWipe_c; do not coin "Wipe".)
- *
- * FIXED POINT. currInterp runs 0..0x1000 -- 0.0..1.0 in 20.12. SetToEnd writes
- * 0x1000 and SetToStart writes 0; SetForwardTime derives speed as 1.0/frames
- * via FX_Div and SetBackwardTime the same with the sign flipped, which is
- * why AdvanceInterp picks its target from the sign of speed.
- *
- * Field NAMES are inferred from behaviour and cannot change codegen, so they are
- * safe to improve. Offsets, widths and vtable slots are pinned by the bytes.
- */
 #ifdef __cplusplus
 struct dFader_c {
-    fx32 currInterp; /* 0x04 -- current fade level, 0..0x1000 */
-    fx32 speed;      /* 0x08 -- per-frame delta; sign selects the target */
+    fx32 currInterp;
+    fx32 speed;
 
-    /* Declared first, making the destructor the key function. The D0/D1/D2
-       sources now define a real dFader_c::~dFader_c(); mwcc therefore emits its
-       destructor variants and vtable group, while enrollment isolates the
-       licensed variant and binds `_ZTV8dFader_c` to the ROM-proven address point. */
-    virtual ~dFader_c();                                /* slots 0 (D1), 1 (D0) */
+    virtual ~dFader_c();
 
-    /* Pure, all eight: the corresponding words in _ZTV8dFader_c are null. */
-    virtual void AdvanceFade() = 0;                  /* slot 2 */
-    virtual int SetBackwardTime(u32 frames, u32) = 0; /* slot 3 */
-    virtual int SetForwardTime(u32 frames, u32) = 0;  /* slot 4 */
-    virtual int  IsAtStart() = 0;                    /* slot 5 */
-    virtual int  IsAtEnd() = 0;                      /* slot 6 */
-    virtual int  IsBetweenStartAndEnd() = 0;         /* slot 7 */
-    virtual void SetToEnd() = 0;                     /* slot 8 */
-    virtual void SetToStart() = 0;                   /* slot 9 */
+    virtual void AdvanceFade() = 0;
+    virtual int SetBackwardTime(u32 frames, u32) = 0;
+    virtual int SetForwardTime(u32 frames, u32) = 0;
+    virtual int  IsAtStart() = 0;
+    virtual int  IsAtEnd() = 0;
+    virtual int  IsBetweenStartAndEnd() = 0;
+    virtual void SetToEnd() = 0;
+    virtual void SetToStart() = 0;
 
-    /* Steps currInterp toward 1.0 or 0.0 depending on the sign of speed. */
     void AdvanceInterp();
 };
 
 typedef char dFader_c_size_must_be_0xc[sizeof(dFader_c) == 0xc ? 1 : -1];
 #else
-/* Same object, spelled for remaining C consumers: C cannot express the virtual
-   functions, so the vptr the compiler would place is explicit. */
+
 struct dFader_c {
-    void*  vtable;      /* 0x00 */
-    fx32 currInterp;    /* 0x04 */
-    fx32 speed;         /* 0x08 */
+    void*  vtable;
+    fx32 currInterp;
+    fx32 speed;
 };
 #endif
 
-#endif /* DFADER_C_H */
+#endif

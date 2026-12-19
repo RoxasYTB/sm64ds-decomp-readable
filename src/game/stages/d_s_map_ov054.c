@@ -1,22 +1,14 @@
-/* Stage data of level 46, "Ex Luigi Map" in the debug stage select (files
- * data/stage/ex_l_map/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_EX_L_MAP_ALL_BMD = 0x0729,
     ASSET_EX_L_MAP_KCL = 0x0723,
     ASSET_EX_L_MAP_ICG_BIN = 0x072a,
     ASSET_EX_L_MAP_ICL_BIN = 0x072b,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern ObjTable sExLMapArea0ObjTable;
 extern ObjTable sExLMapArea2ObjTable;
@@ -159,36 +151,11 @@ ObjSubTable sExLMapObjSubTables[8] = {
 };
 
 StandardEntry sExLMapEntrances[4] = {
-    /* 0: from Teresa House, sTeresaHouseExits[0] */
     {0x0000, 0x0000, 0x0320, 0x02ee, 0x0000, (s16)0x8000, 0x0000, 0x0578},
-    /* 1: back from Ex Luigi Boss, sExLMapExits[0] */
     {0x0000, 0x1b58, 0x0483, (s16)0xd08a, 0x0000, 0x0000, 0x0000, 0x0434},
-    /* 2: from Ex Luigi Map, sExLMapExits[1];
-     * from Ex Luigi Map, sExLMapExits[2];
-     * from Ex Luigi Map, sExLMapExits[3];
-     * from Ex Luigi Map, sExLMapExits[4];
-     * from Ex Luigi Map, sExLMapExits[5];
-     * from Ex Luigi Map, sExLMapExits[6];
-     * from Ex Luigi Map, sExLMapExits[7];
-     * from Ex Luigi Map, sExLMapExits[8];
-     * from Ex Luigi Map, sExLMapExits[9] */
+
     {0x0000, 0x0000, 0x0000, 0x0640, 0x0000, (s16)0x8000, 0x0000, 0x0000},
-    /* 3: from Ex Luigi Map, sExLMapExits[10];
-     * from Ex Luigi Map, sExLMapExits[11];
-     * from Ex Luigi Map, sExLMapExits[12];
-     * from Ex Luigi Map, sExLMapExits[13];
-     * from Ex Luigi Map, sExLMapExits[14];
-     * from Ex Luigi Map, sExLMapExits[15];
-     * from Ex Luigi Map, sExLMapExits[16];
-     * from Ex Luigi Map, sExLMapExits[17];
-     * from Ex Luigi Map, sExLMapExits[18];
-     * from Ex Luigi Map, sExLMapExits[19];
-     * from Ex Luigi Map, sExLMapExits[20];
-     * from Ex Luigi Map, sExLMapExits[21];
-     * from Ex Luigi Map, sExLMapExits[22];
-     * from Ex Luigi Map, sExLMapExits[23];
-     * from Ex Luigi Map, sExLMapExits[24];
-     * from Ex Luigi Map, sExLMapExits[25] */
+
     {0x0000, 0x0000, 0x044c, 0x0258, 0x0000, (s16)0x8000, 0x0000, 0x0238},
 };
 

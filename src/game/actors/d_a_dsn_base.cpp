@@ -1,36 +1,3 @@
-//cpp
-/* daDsnBase_c -- shared base of the Thwomp (daDsn_c, DOSUN 161, ov091)
- * and the Grindel (daDkk_c, DONKAKU 162, ov025). `dsn` is dossun.
- *
- * This TU owns CleanupResources (slot 3, the key function, so it emits
- * _ZTV11daDsnBase_c), Render (slot 9), Init, and the seven helpers both
- * leaves' Behaviors call: rise, hover, slam, rest, recover, the drop
- * shadow, and the Yoshi-egg check that wakes the mesh collider. No
- * factory: InitResources and Behavior are pure. Grindel's states 5..7
- * and the Thwomp's trigger live on the leaves.
- *
- * The file compiles under `#pragma defer_codegen off`, so mwccarm lays .text
- * in source order, which is ROM order. Do not reorder. The destructor stays
- * inline in daDsnBase_c.h and the two forcing functions near the top pull
- * its D0 and D1 out here, in the cartridge's order.
- *
- * Notes (measured spellings that do not match):
- * - UpdateDropShadow keeps the braced mClipRadius clamp. An if-clamp in
- *   that spot is a 64-word DIFF. (the early `s32 *clipRadius`
- *   pointer is gone; `mClipRadius >>= 3` is byte-identical.)
- * - StateSlam keeps `int isDosun` and `if (isDosun != 0)`.
- *   Comparing actorID in the if size-DIFFs 0xf0 -> 0xe4. Combining
- *   dustPos.y into `mPos.y + 0x3c000` size-DIFFs 0xf0 -> 0xec.
- * - Init keeps the two-step probePos.y (combined form size-DIFFs
- *   0x1a8 -> 0x1a4). Storing beforeClsnCallback directly size-DIFFs
- *   0x1a8 -> 0x1a4; the body calls dBgW::SetBeforeClsnCallback.
- * - CleanupResources reloads mFileTable around each Release. One pointer
- *   across the three calls is a 20-word DIFF.
- * - The cycle states are StateRise (0), StateHover (1), StateSlam (2),
- *   StateRest (3) and StateRecover (4); both leaves' Behaviors dispatch on
- *   mState, a member of this class (include/daDsnBase_c.h).
- */
-
 #pragma defer_codegen off
 
 #include "daDsnBase_c.h"
@@ -48,53 +15,29 @@
 #include "sound_data.h"
 #include "dsn_state_ids.h"
 
-/* Actor IDs this TU compares. No header vocabulary exists (cleaned callers
- * pass raw hex), so they live here, cited to the ROM's own debug table. */
 enum {
-    kYoshiEggActorID = 9, /* YOSHI_EGG: WakeNearYoshiEgg's target */
-    kDosunActorID = 0xa1, /* DOSUN (161): the Thwomp leaf; Grindel takes
-                               the particle path in StateSlam */
+    kYoshiEggActorID = 9,
+    kDosunActorID = 0xa1, 
 };
 
 #define DSNBASE_RISE_TIME 40
-#define DSNBASE_REST_RANGE 10 /* a random 0..9 plus DSNBASE_REST_MIN */
+#define DSNBASE_REST_RANGE 10
 #define DSNBASE_REST_MIN 20
 #define DSNBASE_REST_TIME 10
-#define DSNBASE_HOVER_RANGE 30 /* a random 0..29 plus DSNBASE_HOVER_MIN */
+#define DSNBASE_HOVER_RANGE 30
 #define DSNBASE_HOVER_MIN 10
-#define DSNBASE_SHADOW_GROW 0x60 /* shadow growth per unit of height */
+#define DSNBASE_SHADOW_GROW 0x60
 #define DSNBASE_SHADOW_ALPHA 0xf
-#define DSNBASE_KCL_SCALE 0x199 /* SetFile's scale argument */
+#define DSNBASE_KCL_SCALE 0x199
 
-/* ROM ordinals 0 and 1 -- ov091 daDsnBase_c (D0, 0x68) and daDsnBase_c (D1,
- * 0x54). No source here: both destructor variants come from the ONE
- * inline body in include/daDsnBase_c.h, which the class's descendants need
- * visible to inline its vptr store.
- *
- * The two calls below are never executed. Under `#pragma defer_codegen off`
- * the compiler emits ordinary functions at parse time in source order, so the
- * delete-expression pulls the deleting variant out of line first and the
- * explicit destructor call pulls the complete-object variant out second --
- * the cartridge's D0-then-D1 order, which no deferred form reaches without a
- * D2 the image does not contain. A delete-expression for D0 because
- * dBgActor_c declares Kill, a key function reachable from this class. */
-
-/* Not called. Forces the out-of-line copy of the deleting destructor. */
 void daDsnBase_c_EmitDeletingDestructor(daDsnBase_c *p) {
     delete p;
 }
 
-/* Not called. Forces the out-of-line copy of the inline destructor. */
 void daDsnBase_c_EmitDestructor(daDsnBase_c *p) {
     p->~daDsnBase_c();
 }
 
-/* The egg proximity check both Behaviors run in the collision tail. When the
- * nearest Yoshi egg closes to (mClipRadius << 3) and the mesh collider is
- * still asleep, wakes it and reports 1 so the caller refreshes the collider
- * position. The aimPos block is dead by value -- the distance check reads
- * the actor origin, not it -- but it keeps the OnAimedAtWithEgg
- * call and the three stores the ROM emits. */
 int daDsnBase_c::WakeNearYoshiEgg() {
     dActor_c *egg = ClosestWithActorID(kYoshiEggActorID);
     if (egg != 0) {
@@ -113,8 +56,6 @@ int daDsnBase_c::WakeNearYoshiEgg() {
     return 0;
 }
 
-/* State 4, the recover. Spends the timer state 3 set, then closes the cycle
- * back to state 0 with a 0x28-frame hover preload. */
 void daDsnBase_c::StateRecover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0) {
@@ -123,8 +64,6 @@ void daDsnBase_c::StateRecover() {
     }
 }
 
-/* State 3, the rest. Spends the landing timer, then moves to state 4 with
- * a fresh 0x14..0x1d-frame recovery time. */
 void daDsnBase_c::StateRest() {
     if (DecIfAbove0_Byte(&mTimer) != 0)
         return;
@@ -138,10 +77,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* State 2, the slam. Integrates the fall at 0x4000 a frame; on reaching the
- * stored ground (0x394) snaps to it, stops, moves to state 3 and lands:
- * the Thwomp (DOSUN) raises its landing dust, Grindel spawns particle 0x2e,
- * and both shake the camera and play 0xc7. */
 void daDsnBase_c::StateSlam() {
     Vector3 dustPos;
     Vector3 quakePos;
@@ -169,17 +104,12 @@ void daDsnBase_c::StateSlam() {
     PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
 
-/* State 1, the hover. Spends the timer state 0 rolled, then drops to
- * state 2. */
 void daDsnBase_c::StateHover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0)
         mState = DSN_STATE_SLAM;
 }
 
-/* State 0, the rise. Climbs 0xa000 a frame toward the stored top height
- * (0x390); on arrival snaps to it, moves to state 1 and rolls the hover
- * time (0xa..0x27 frames). */
 void daDsnBase_c::StateRise() {
     mPos.y += FX32_CONST(10);
     if (mPos.y < mRiseY)
@@ -189,11 +119,6 @@ void daDsnBase_c::StateRise() {
     mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % DSNBASE_HOVER_RANGE + DSNBASE_HOVER_MIN);
 }
 
-/* The per-frame shadow refresh both Behaviors run after the state step.
- * Scales the drop shadow with the height above groundY, grows mClipRadius
- * with that height, and copies the model matrix into shadowMtx with the
- * translation shifted. mClipRadius is also WakeNearYoshiEgg's trigger
- * radius. The braced clamp is load-bearing; see the file comment. */
 void daDsnBase_c::UpdateDropShadow() {
     int shadowDrop = FX32_CONST(32);
     int heightAboveGround = mPos.y - mGroundY;
@@ -224,10 +149,6 @@ void daDsnBase_c::UpdateDropShadow() {
     DropShadowScaleXYZ(mShadowModel, mShadowMtx, scaleX, heightAboveGround + FX32_CONST(40), scaleZ, DSNBASE_SHADOW_ALPHA);
 }
 
-/* Vtable slot 3, inherited by both leaves -- and the key function, so this
- * TU emits the vtable. Releases the model, the collision mesh and, when the
- * leaf bound one, the texture animation; the CLPS block at [2] is not a
- * file and is not released. */
 int daDsnBase_c::CleanupResources() {
     DsnBaseFileTable *files;
     if (mMeshCollider.IsEnabled())
@@ -242,9 +163,6 @@ int daDsnBase_c::CleanupResources() {
     return 1;
 }
 
-/* Vtable slot 9, inherited by both leaves. The texture animation runs only
- * when the leaf bound one: Grindel's table carries null at [3], the Thwomp's
- * carries its BTP handle. */
 int daDsnBase_c::Render() {
     DsnBaseFileTable *files = mFileTable;
     if (files->texAnim != 0)
@@ -253,10 +171,6 @@ int daDsnBase_c::Render() {
     return 1;
 }
 
-/* Init is the run's highest-address definition, so it is written last.
- * Both leaves' InitResources call it with their own file table already
- * stored. `Init` is a coined name: class ownership, the two inbound calls,
- * the body and the layout are proven; the original English is not. */
 s32 daDsnBase_c::Init() {
     Vector3 probePos;
     BMD_File *bmd;

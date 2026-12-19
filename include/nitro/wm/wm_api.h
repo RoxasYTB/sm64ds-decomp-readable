@@ -1,18 +1,6 @@
 #ifndef NITRO_WM_WM_API_H
 #define NITRO_WM_WM_API_H
 
-/*
- * The Nitro SDK's nitro/wm/ARM9/wm_api.h, the calls whose bodies are folded
- * so far: wm_standard.c (src/engine/wm/WM_Standard.c), wm_sync.c
- * (src/engine/wm/WM_Sync.c), wm_mp.c (src/engine/wm/WM_Mp.c), wm_etc.c
- * (src/engine/wm/WM_Etc.c) and wm_system.c (src/engine/wm/WM_System.c).
- *
- * The asynchronous calls return WM_ERRCODE_OPERATING when the request was
- * queued; the callback then answers with the result. The SDK's BOOL
- * parameters are ints here. Parameters are unnamed: a named parameter in a
- * shared header costs every including C++ file an @NNN number.
- */
-
 #include "types.h"
 #include "nitro/wm/wm.h"
 

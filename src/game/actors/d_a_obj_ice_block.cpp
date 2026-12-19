@@ -1,32 +1,3 @@
-//cpp
-/**
- * Ice block (profile ICE_BLOCK_LL), with a Power Star frozen inside.
- *
- * Fire melts it: the block shrinks over 30 frames under a pair of recycled
- * particle systems and is gone. An explosion or a mega character shatters it
- * instead (Kill). Either way the star is let go through
- * ReleaseStar, which destroys the frozen daStar_c (actor 0xb2) and
- * respawns it free-standing, with a daStarBase_c (actor 0xb4) beside it.
- *
- * daObjIceBlock_c_classInit is reconstructed (RTTI daObjIceBlock_c,
- * ICE_BLOCK_LL registry). Retail does not store that spelling.
- * Historical alias: IceBlock_Spawn.
- *
- * The ROM carries _ZTS15daObjIceBlock_c, _ZTI15daObjIceBlock_c and
- * _ZTV15daObjIceBlock_c. InitResources is the key function (the
- * first non-inline virtual), and the destructors come out D1 then D0.
- *
- * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
- * section per function in the reverse of source order.
- *
- * Notes:
- * - gIceBlockClps is the CLPS block, in ov002 data this TU does not
- *   own.
- * - daStar_c's mInIceBlock (written when the star is let go) lives on another
- *   class's header, which has not named it yet.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOCK_LL_KCL = 0x045b };
 
 #include "daObjIceBlock_c.h"
@@ -42,24 +13,21 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 
-/* The last argument of each model's SetFile. */
-#define OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID 0x17 /* SetFile: the model's polygon ID */
-#define OBJ_ICE_BLOCK_PTCL_A 0x77 /* looping effect pair kept at the block */
+#define OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID 0x17
+#define OBJ_ICE_BLOCK_PTCL_A 0x77
 #define OBJ_ICE_BLOCK_PTCL_B 0x78
-#define OBJ_ICE_BLOCK_EMIT_RADIUS 15 /* emitRadius, units per unit of mScale */
-#define OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK 15 /* param1's low nibble: the star inside */
-#define OBJ_ICE_BLOCK_STAR_PARAM_FLAG 0x20 /* or-ed into the spawnParam of the freed star and its marker */
+#define OBJ_ICE_BLOCK_EMIT_RADIUS 15
+#define OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK 15
+#define OBJ_ICE_BLOCK_STAR_PARAM_FLAG 0x20
 
 struct KCL_File;
 struct CLPS_Block;
 
-/* Defined at the end of this file so the constructors do not enter .text. */
-extern ClsnFile gIceBlockLlCollisionFile;  /* the KCL */
-extern ModelFile gIceBlockLlModelFile; /* the BMD */
+extern ClsnFile gIceBlockLlCollisionFile;
+extern ModelFile gIceBlockLlModelFile;
 extern CLPS_Block gIceBlockClps;
 
 extern "C" {
-/* local extern: arm9 sound helper, no header declares it. */
 }
 void PlayBank3SoundAtPosition(u32 soundID, const Vector3 *pos);
 
@@ -67,7 +35,7 @@ enum {
     kStarActorID = 0xb2,
     kStarBaseActorID = 0xb4,
     kMeltFrames = 30,
-    kShardHeight = 0x96000, /* 150.0 */
+    kShardHeight = 0x96000,
 };
 
 daObjIceBlock_c *daObjIceBlock_c_classInit() {
@@ -126,12 +94,12 @@ s32 daObjIceBlock_c::Behavior() {
     }
 
     if (mCollider.otherOwner != 0) {
-        if (mCollider.hitFlags & DCC_FIRE) { /* fire: start melting */
+        if (mCollider.hitFlags & DCC_FIRE) {
             mMeltTimer = kMeltFrames;
             PlayBank3SoundAtPosition(NCS_SE_ICEBLOCK_MELT, &mCamSpacePos);
             ReleaseStar();
         }
-        if (mCollider.hitFlags & DCC_EXPLOSION) /* explosion: shatter */
+        if (mCollider.hitFlags & DCC_EXPLOSION)
             Kill();
     }
 
@@ -157,13 +125,6 @@ s32 daObjIceBlock_c::CleanupResources() {
     return 1;
 }
 
-/* vtable slot 31, dBgActor_c's own Kill overridden. Unlike the rest of the
- * family this one plays its sound FIRST, and it throws three shatter
- * particles -- 0x74, 0x75, 0x76 -- at one point 150.0 above itself.
- *
- * The second Vector3 is memberwise on purpose: Vector3 declares a destructor
- * (types.h), so a whole-object assignment compiles to an ldm/stm pair, four
- * instructions where the ROM has six. */
 void daObjIceBlock_c::Kill() {
     Vector3 pos;
     Vector3 dustPos;
@@ -190,12 +151,6 @@ void daObjIceBlock_c::OnHitByMegaChar(daPly_c &player) {
     Kill();
 }
 
-/* Let the frozen star go: destroy it and respawn it free-standing at the
- * same place and angle, with its star base beside it.
- *
- * The position is read through a Vector3 pointer (the ROM forms star + 0x5c
- * once and loads off it), and the angle is one Vector3_16 struct copy -- three
- * ldrh/strh pairs, where member-by-member s16 reads come out as ldrsh. */
 void daObjIceBlock_c::ReleaseStar() {
     dActor_c *star = mContainedActor;
     if (star == 0)
@@ -220,15 +175,7 @@ void daObjIceBlock_c::ReleaseStar() {
     mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
 }
 
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */
-
-/* Source order is construction order: model file 1114, collision file 1115.
- * __sinit_d_a_obj_ice_block.cpp emits both constructions and registers the
- * destructors; the registration nodes are compiler temporaries. */
 ModelFile gIceBlockLlModelFile(ASSET_ICE_BLOCK_LL_BMD);
 ClsnFile gIceBlockLlCollisionFile(ASSET_ICE_BLOCK_LL_KCL);
 
-/* Two words of section-tail storage no function reads; the ROM keeps them
- * inside this TU's .bss run. */
 u32 sIceBlockBssTail[2];

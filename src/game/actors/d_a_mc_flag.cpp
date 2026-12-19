@@ -1,13 +1,3 @@
-//cpp
-/* FLAG (342) -- ov009/daMcFlag_c, castle grounds flag.
- *
- * Factory is `return new daMcFlag_c()`, through the inherited fBase_c::operator
- * new (`_ZN7fBase_cnwEm`). Definitions run in reverse address
- * order for mwccarm 2004/b56. The inline destructor in the header emits the
- * required D1/D0 pair; `new` odr-uses the class so that pair is emitted here.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_mc_flag_AssetId { ASSET_MC_FLAG_BMD = 0x068d, ASSET_MC_FLAG_WAIT_BCA = 0x068e };
 
 #include "daMcFlag_c.h"
@@ -18,22 +8,16 @@ enum d_a_mc_flag_AssetId { ASSET_MC_FLAG_BMD = 0x068d, ASSET_MC_FLAG_WAIT_BCA = 
 extern ModelFile gMcFlagModelFile;
 extern AnimFile gMcFlagWaitAnimationFile;
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 daMcFlag_c *daMcFlag_c_classInit() {
     return new daMcFlag_c();
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMcFlagModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gMcFlagWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::Behavior() {
     mAnmModel.Advance();
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
@@ -43,15 +27,11 @@ s32 daMcFlag_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::Render() {
     mAnmModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::CleanupResources() {
     gMcFlagModelFile.Release();
     gMcFlagWaitAnimationFile.Release();

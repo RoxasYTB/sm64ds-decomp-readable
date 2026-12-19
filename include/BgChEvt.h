@@ -5,8 +5,6 @@
 
 class daPly_c;
 
-/* The mover's mesh checker is the receiver. The methods are the
-   checker pointer's own calls; the type has no fields and no virtuals. */
 struct BgChEvt {
     int NotifyFloorGroundPounded(dActor_c *other);
     int NotifyWallAttacked1(dActor_c *other);

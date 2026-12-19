@@ -1,93 +1,3 @@
-//cpp
-/* ov064 is mixed (treasure chest, metal net lift, LLL tilting platform, daKpa_c
- * puzzle, rotating firebar, lava bubble, bully, water ring, jet stream, clam).
- * RTTI names this class daOts_c; overlay_actors maps the three children to
- * BULLY 215 / BIG_BULLY 216 / CHILL_BULLY 217 (debug ICE_DONKETU). Ugly RTTI
- * name is final.
- *
- * One translation unit, twenty-four functions, the way the cartridge's own build
- * had it. This replaces twenty-four one-function shards; their content is
- * unchanged except where several of them carried stand-in `dExtAnmModel_c` and
- * `dActor_c` structs that cannot coexist with include/daOts_c.h in a single TU,
- * and where four different spellings of the same two ROM symbols had to be
- * collapsed into one (see the extern block below). InitResourcesCommon and
- * BehaviorCommon sat immediately after Render as leftover shards; they belong
- * here (this-pointer layout plus named daOts callees), not with daDonketu_c.
- *
- * THIS TU OWNS THE CLASS VTABLE. CleanupResources (vtable slot 3) is the first
- * virtual daOts_c declares out of line -- the destructor is inline in the class
- * body on purpose, so that the three derived classes inline its vptr store --
- * which makes CleanupResources the key function and anchors _ZTV7daOts_c
- * here, along with the D1/D0 pair the table points at.
- *
- * The shards for D1 and D0 each needed a forcing scaffold (`p->~daOts_c()` and
- * a stand-in `CleanupResources` returning 0). This file needs neither: it owns
- * the real key function, so the vtable emission drags both variants in by
- * itself.
- *
- * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm 2004/b56 emits one
- * .text section per function in reverse source order, so the highest-address
- * ROM function is written first. Do not reorder.
- *
- * No factory: the class is abstract (slots 0 and 6 are zero). Children own
- * daDonketu_c_classInit / daBDonketu_c_classInit / daIDonketu_c_classInit.
- *
- *
- * deslop leftovers:
- * - PlayBank3SoundAt: PlayStepSound / PlayHitSound / PlayDeathSound at mCamSpacePos.
- * - 0x398..0x3f9 stay children's padding (annexing them as members would move
- *   the fields the children declare from 0x3fa on); the helpers reach them
- *   through daOts_c::tail(), a cast of the whole object to the nested Tail struct
- *   (a Tail that starts at 0x398 costs an extra add per address-of).
- * - The four func_ov064_* helpers left in this TU (daOts_c::SpawnHitParticles, daOts_c::TurnTowardPlayer,
- *   daOts_c::UpdateDeathSink, daOts_c::UpdateModelAndShadow) keep cartridge addresses. daOts_c::TurnTowardPlayer and daOts_c::UpdateDeathSink are
- *   also called by the children. InitResourcesCommon / BehaviorCommon are the
- *   two that were leftover shards; names describe the children's slot-0 /
- *   slot-6 wrappers.
- * - BehaviorCommon: the mStateTimer increment stays unsigned short (ldrh).
- * - daOts_c::SpawnHitParticles keeps integer-array scratch vectors; its vector helpers receive
- *   explicit Vector3 pointer views so these locals stay POD.
- * - CheckMarioCollision / ActKnockback test the actor IDs through IsActorID /
- *   IsPlayerActor. Testing actorID directly in the if changes the code.
- * - CleanupResources and InitResourcesCommon read the config block through
- *   mFileTable every time; caching it in a local size-DIFFs.
- * - ActBackUp: `mPrevAngle.y += 0x8000` is the match form (a separate read
- *   and add of the field size-DIFFs).
- * - mStateTimer compares stay unsigned short (ldrh) in daOts_c::UpdateDeathSink /
- *   ActKnockback / ActBackUp; named s16 > / < DIFFs.
- *
- * N64 names. This class is the DS port of the N64 game's bully
- * (behaviors/bully.inc.c in n64decomp/sm64). Seven helpers take the
- * names of the N64 functions they port. Five come from bully.inc.c:
- * CheckMarioCollision (bully_check_mario_collision), Step (bully_step), and
- * ActChaseMario, ActKnockback and ActBackUp (bully_act_*). The other two are
- * the obj_behaviors.c helpers the bully calls: CheckFloorDeath
- * (obj_check_floor_death) and ReturnHomeIfSafe (obj_return_home_if_safe).
- * Each function's comment gives the match. These are the N64 decomp's names,
- * coined by that project, not recovered SM64DS identifiers.
- *
- * Leftover (what is still not recovered, or only known by what the code does):
- * - Names. State, animation-slot and sound names describe the behaviour of the
- *   handlers in this TU; the stripped image carries none of the originals. The
- *   six STATE_* names, mHomePos, mPosBeforeMove, mHopCount and the kAnim* slot
- *   names are readings of use, not recovered identifiers.
- * - mHomePos is dual-use: InitResourcesCommon seeds it with the spawn position
- *   and the death branch of CheckFloorDeath overwrites it with the death spot
- *   for the particles.
- * - mPrevAngle.y looks like the travel heading: the hit reactions set it, the
- *   walking states copy it into mAngle.y after moving, and
- *   dActor_c::UpdatePosWithHorzSpeedAndAng reads the s16 at 0x94 as the angle it
- *   moves along. Its real name is not settled here.
- * - The Tail view stands in for members: the children's pad_398 and fields from
- *   0x3fa on still sit where a real daOts_c would end. No function in this TU
- *   reads or writes byte 0x3f8.
- * - InitResourcesCommon does not write Tail::mState; where it is first set is
- *   not established here.
- * - daPly_c::Hurt's literal arguments (0, 0x14000, 1, 0, 1) are not interpreted.
- * - daPly_c::param1 == 2 in the hit reaction (the 50-unit rather than 40-unit
- *   knockback) is unexplained, as is hit flag 0x40000's identity.
- * - Surface types 1, 4, 5 and 0x13 (CheckFloorDeath) are unnamed.
- */
 #include "daOts_c.h"
 #include "common.h"
 #include "dBgCh_Gnd.h"
@@ -101,54 +11,40 @@
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OTS_ACT_BACK_UP_STATE_TIMER_FRAMES_LIMIT 15
 #define OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT 30
 
-/* Opacity (0..31) of the drop shadow. */
 #define OTS_SHADOW_ALPHA 15
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
 namespace cstd {
 s16 atan2(s32, s32);
 }
 
-
-/* Actor IDs (symbols/actor_debug_names.tsv). */
 enum {
-    kPlayerActorId = 0xbf,      /* 191 PLAYER */
-    kBigBullyActorId = 0xd8,    /* 216 BOSS_DONKETU */
-    kChillBullyActorId = 0xd9   /* 217 ICE_DONKETU */
+    kPlayerActorId = 0xbf,
+    kBigBullyActorId = 0xd8,
+    kChillBullyActorId = 0xd9
 };
 
-/* Sound IDs, as played by this class's own sound hooks. daDonketu_c overrides all
- * four hooks (0xca step, 0xcb hit, 0xc9 shell hit, 0xc8 death); daBDonketu_c and
- * daIDonketu_c override none, so they play these. */
 enum {
-    kSfxStep = 0xcc,        /* PlayStepSound: frames 4 and 7 of whichever animation is playing (the walk cycle's two footfalls) */
-    kSfxHit = 0xcd,         /* PlayHitSound: the actor enters STATE_KNOCKED_BACK or is struck */
-    kSfxDeath = 0xce        /* PlayDeathSound: the actor enters STATE_DYING */
+    kSfxStep = 0xcc,
+    kSfxHit = 0xcd,
+    kSfxDeath = 0xce
 };
 
-/* Particle effect id SpawnHitParticles spawns at the point the bully's hit
- * reaction aims at. */
 enum { kParticleHit = 0xf6 };
-#define OTS_HOME_TURN_STEP 0x140 /* per-frame turn of the move yaw toward home (320 on the N64) */
-#define OTS_CLIFF_MAX_SLOPE 0x2888 /* IsGoingOffCliff maxSlope: 57 degrees */
-#define OTS_RECOVER_FRAMES_BIG 20 /* frames the knocked-back big bully stays down after its hops... */
-#define OTS_RECOVER_FRAMES 10 /* ...and the small ones */
-#define OTS_KNOCKBACK_HOPS 2 /* hops of the knock-back before the recovery counts */
-#define OTS_STEP_FRAME_A 4 /* the two animation frames of a footstep */
+#define OTS_HOME_TURN_STEP 0x140
+#define OTS_CLIFF_MAX_SLOPE 0x2888
+#define OTS_RECOVER_FRAMES_BIG 20
+#define OTS_RECOVER_FRAMES 10
+#define OTS_KNOCKBACK_HOPS 2
+#define OTS_STEP_FRAME_A 4
 #define OTS_STEP_FRAME_B 7
-#define OTS_FLOOR_PROBE_HEIGHT FX32_CONST(150) /* the floor probe of CheckFloorDeath starts this far above the model */
-#define OTS_AIM_HEIGHT FX32_CONST(70) /* the bully aims at this height above the target's position */
+#define OTS_FLOOR_PROBE_HEIGHT FX32_CONST(150)
+#define OTS_AIM_HEIGHT FX32_CONST(70)
 
-/* Which SharedFilePtr in the resource block holds what: slot 0 is the model, the
- * other four are animation (BCA) files, named by the state that plays them. The
- * walk animation is also the one SetAnim is given after a shell hit and after the
- * bully hurts the player. */
 enum {
     kFileModel = 0,
     kAnimDeath = 1,
@@ -157,52 +53,35 @@ enum {
     kAnimWalk = 4
 };
 
-/* dExtFrameCtrl_c playback speeds, 20.12 fixed point. */
 enum { kAnimSpeedNormal = 0x1000, kAnimSpeedDouble = 0x2000 };
 
-/* dCc_c hitFlags / vulnFlags bits this class tests (the bit table in dCc_c.h,
- * whose meanings are a best-effort reading apart from the egg bit). */
 enum {
-    kHitAttackMask = 0x7c0,     /* punch, kick, breakdance, slide kick, dive */
+    kHitAttackMask = 0x7c0,
     kHitMegaChar = 0x10,
     kHitEgg = 0x2000,
-    kHitBit40000 = 0x40000      /* "fire" in that table */
+    kHitBit40000 = 0x40000
 };
 
-/* Ranges. kFarFromPlayer is 20.12 (1500 units); the other two are whole units. */
 enum {
     kFarFromPlayer = 0x5dc000,
-    kStartChaseRange = 0x320,   /* 800: player within this of mHomePos -> STATE_CHASE */
-    kKeepChaseRange = 0x3e8     /* 1000: player not within this of mHomePos -> give up the chase */
+    kStartChaseRange = 0x320,
+    kKeepChaseRange = 0x3e8
 };
 
-/* Speeds, 20.12 fixed point (0x1000 is one unit). */
 enum {
-    kWalkSpeed = 0x5000,            /* 5 units a frame: STATE_RETURN_HOME and STATE_LEDGE_TURN */
-    kHitSpeedLight = 0x28000,       /* 40 units a frame */
-    kHitSpeedHeavy = 0x32000,       /* 50 units a frame */
-    kHitSpeedBit40000 = 0x39800,    /* 57.5 units a frame */
-    kHurtRecoilSpeed = 0x14000,     /* 20 units a frame, after hurting the player */
-    kHurtRecoilSpeedBigBully = 0xa000,  /* 10 units a frame: the same, for the Big Bully */
-    kHopSpeed = 0xf000              /* 15 units a frame upward */
+    kWalkSpeed = 0x5000,
+    kHitSpeedLight = 0x28000,
+    kHitSpeedHeavy = 0x32000,
+    kHitSpeedBit40000 = 0x39800,
+    kHurtRecoilSpeed = 0x14000,
+    kHurtRecoilSpeedBigBully = 0xa000,
+    kHopSpeed = 0xf000
 };
 
 static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* -------------------------------------------------------------------------- */
-/* recovered: named members + shared header, real C++ method
- *
- * Shared InitResources body. daOts_c leaves slot 0 pure virtual; all three
- * children set mFileTable and call this. Loads the five SharedFilePtrs, inits
- * dExtAnmModel_c / dExtShadowModel_c / dCcAc_c / dBgCh_Actr, and seeds the Tail words
- * (position snapshot, home position, config copies) from the config block and
- * the spawn position. Returns 0 if the model or shadow cannot be set up, else 1.
- *
- * The English name describes those call sites; the stripped image carries no
- * original method name.
- */
 int daOts_c::InitResourcesCommon()
 {
     BMD_File *bmd;
@@ -242,24 +121,6 @@ int daOts_c::InitResourcesCommon()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* recovered: named members + shared header, real C++ method
- *
- * Shared Behavior body. daOts_c leaves slot 6 pure virtual; all three
- * daDonketu_c and daIDonketu_c fall through to this after
- * UpdateKillByInvincibleChar; daBDonketu_c after its secret-sound check once
- * mNumBulliesKilled is 4 or more. Skips the whole frame (returns 1) when
- * the actor is on the ground and IsTooFarAwayFromPlayer(1500 units) says so.
- * Otherwise it
- * snapshots mPos into Tail::mPosBeforeMove, runs the hit reaction
- * (CheckMarioCollision), then switches on Tail::mState -- see daOts_c::State --
- * calling this TU's helpers and UpdateDeathState. Every frame that is not skipped
- * it ends by advancing the animation, bumping mStateTimer (zeroed when the state changed),
- * rebuilding the model and shadow matrices, and refreshing the collider.
- *
- * The English name describes those call sites; the stripped image carries no
- * original method name.
- */
 int daOts_c::BehaviorCommon()
 {
     if (mWithMeshClsn.IsOnGround() != 0) {
@@ -267,7 +128,7 @@ int daOts_c::BehaviorCommon()
             return 1;
     }
 
-    int four = tail().mState;   /* the state this frame started in */
+    int four = tail().mState;
     tail().mPosBeforeMove.x = mPos.x;
     tail().mPosBeforeMove.y = mPos.y;
     tail().mPosBeforeMove.z = mPos.z;
@@ -319,31 +180,14 @@ int daOts_c::BehaviorCommon()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* recovered: named members + shared header, real C++ method -- vtable slot 9
- *
- * Draws the animated model.
- */
 int daOts_c::Render()
 {
     mAnmModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* recovered: named members + shared header, real C++ method -- vtable slot 3
- *
- * THE KEY FUNCTION. It is the first virtual daOts_c declares out of line, so
- * this TU emits _ZTV7daOts_c and the destructor pair the table points at.
- *
- * Releases the five SharedFilePtrs the file table points at. mFileTable is the
- * base's field, which is the other half of the same evidence: all three
- * children declare it.
- */
 int daOts_c::CleanupResources()
 {
-    /* Caching the block in a local (`cfg->files[i]->Release()`) size-DIFFs; going
-       through mFileTable each time is the MATCH form. */
     mFileTable->files[kFileModel]->Release();
     mFileTable->files[kAnimDeath]->Release();
     mFileTable->files[kAnimHit]->Release();
@@ -352,25 +196,18 @@ int daOts_c::CleanupResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Rebuilds the two matrices every frame: the model matrix (a rotation about Y
- * by mAngle.y, translated to mPos plus the model's Y offset) and the drop-shadow
- * matrix (the same rotation, translated to mPos), then drops the shadow. The
- * translation rows are positions divided by 8 (>> 3). The shadow's radius
- * shrinks by 3/32 (0x180 / 0x1000) of the actor's height above the floor, but not
- * below 10 units, and its depth is that height plus 40 units. Opacity is 0xf. */
 void daOts_c::UpdateModelAndShadow() {
     Matrix4x3_FromRotationY(&this->mAnmModel.mat4x3, this->mAngle.y);
     this->mAnmModel.mat4x3.t.x = this->mPos.x >> 3;
     this->mAnmModel.mat4x3.t.y = (this->mPos.y + tail().mModelYOffset) >> 3;
     this->mAnmModel.mat4x3.t.z = this->mPos.z >> 3;
-    int d = this->mPos.y - tail().mFloorY; /* height above the floor, at least 1 unit */
+    int d = this->mPos.y - tail().mFloorY;
     if (d <= FX32_CONST(1))
         d = FX32_CONST(1);
-    int rad = FX_MUL(d, 0x180); /* how much the shadow shrinks */
+    int rad = FX_MUL(d, 0x180);
     int h = tail().mShadowRadius - rad;
     if (h < FX32_CONST(10))
-        h = 0xa000; /* shadow radius, at least 10 units */
+        h = 0xa000;
     Matrix4x3_FromRotationY(&tail().mShadowMtx, this->mAngle.y);
     tail().mShadowMtx.t.x = this->mPos.x >> 3;
     tail().mShadowMtx.t.y = this->mPos.y >> 3;
@@ -382,33 +219,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kPlayerActorId;
 }
 
-/* -------------------------------------------------------------------------- */
-/* The hit reaction: what the actor does when its collider is touched. Does
- * nothing in STATE_KNOCKED_BACK, or unless the other collider's owner is the
- * player. The cases, in the order tried:
- *   - hit flags 0x7c0 (punch, kick, breakdance, slide kick, dive -- see the bit
- *     table in dCc_c.h) or a metal player: mPrevAngle.y takes the player's
- *     mAngle.y and mHorzSpeed becomes 50 units a frame (40 when the player's
- *     param1 is not 2);
- *   - flag 0x2000 (the egg bit): mPrevAngle.y takes the player's mPrevAngle.y,
- *     mHorzSpeed 40 units a frame;
- *   - not the Big Bully and flag 0x10: killed outright (KillByInvincibleChar);
- *   - flag 0x40000: mPrevAngle.y takes the player's mAngle.y, mHorzSpeed 57.5
- *     units a frame;
- *   - stomped (JumpedOnByPlayer): as the first case;
- *   - a player on a shell: the player's mHorzSpeed is set to minus the bully's,
- *     and the bully turns about (mPrevAngle.y = mAngle.y + half a turn) at 40 units
- *     a frame;
- *   - a player with mIsVanish set is left alone; any other player is hurt
- *     (daPly_c::Hurt) and the bully turns about at 20 units a frame (10 for the
- *     Big Bully).
- * Every case except the outright kill and the mIsVanish exit leaves the actor in
- * STATE_KNOCKED_BACK with the hop counter cleared. PlayHitSound plays in the kill
- * and in every case that reaches the knocked-back state; only the mIsVanish exit
- * is silent.
- *
- * N64: bully_check_mario_collision, called at the same point of the loop (right
- * after the position snapshot) and ending in the same knockback state. */
 void daOts_c::CheckMarioCollision() {
     daPly_c *hitPlayer;
     s32 hitFlags;
@@ -416,7 +226,7 @@ void daOts_c::CheckMarioCollision() {
 
     if (tail().mState == STATE_KNOCKED_BACK)
         return;
-    id = this->mdCcAc_c.otherOwner;     /* unique ID of the other collider's owner */
+    id = this->mdCcAc_c.otherOwner;
     if (id == 0)
         return;
 
@@ -539,15 +349,6 @@ void daOts_c::CheckMarioCollision() {
     this->PlayShellHitSound();
 }
 
-/* -------------------------------------------------------------------------- */
-/* STATE_RETURN_HOME's steering: records the angle to mHomePos in Tail::mHomeAngle
- * and turns mPrevAngle.y toward it by up to 0x140 a frame (about 1.8 degrees).
- * Returns whether the player is within 800 units of mHomePos.
- *
- * N64: obj_return_home_if_safe(o, oHomeX, oPosY, oHomeZ, 800), which the bully's
- * patrol state calls: turn the move yaw toward home by 320 (0x140) and report
- * whether Mario is within the radius. The DS turns even on the frame it reports
- * the player. */
 int daOts_c::ReturnHomeIfSafe() {
     Vector3 v;
     tail().mHomeAngle = Vec3_HorzAngle(&this->mPos, &tail().mHomePos);
@@ -558,21 +359,6 @@ int daOts_c::ReturnHomeIfSafe() {
     return this->IsPlayerInRange(v, kStartChaseRange);
 }
 
-/* -------------------------------------------------------------------------- */
-/* The movement step shared by the states that move (all but STATE_DYING and
- * STATE_REMOVE). Moves the actor (UpdatePos, no collider). If IsGoingOffCliff
- * fires (down = config->cliffDown, slope limit 0x2888 = about 57 degrees, water
- * not detected, pipe check skipped, up = 50 units) and the actor is not already in
- * STATE_KNOCKED_BACK or STATE_LEDGE_TURN, puts x and z back to
- * Tail::mPosBeforeMove, switches to STATE_LEDGE_TURN and starts the ledge-turn
- * animation. Then resolves the
- * with-mesh collision, sets mFlags bit 0 (the clip test) while the actor is on the
- * ground and IsTooFarAwayFromPlayer(1500 units) is nonzero, clears it otherwise,
- * plays the footstep sound and runs the floor probe (CheckFloorDeath).
- *
- * N64: bully_step -- object_step, then bully_backup_check (back to the saved x
- * and z, into the back-up state unless knocked back), the stomping sound and
- * obj_check_floor_death, in that order. */
 void daOts_c::Step() {
     this->UpdatePos(0);
 
@@ -599,19 +385,8 @@ void daOts_c::Step() {
     CheckFloorDeath();
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 31, called from STATE_CHASE. Empty here; every child overrides it. */
 void daOts_c::UpdateRunState() {}
 
-/* -------------------------------------------------------------------------- */
-/* STATE_CHASE's body: runs the child's UpdateRunState, then, unless the player is
- * within 1000 units of mHomePos (measured at the actor's own height), drops back
- * to STATE_RETURN_HOME and restarts the walk animation. The caller ignores the
- * result, so this is void; the ROM's tail call to SetAnim needs nothing more.
- *
- * N64: bully_act_chase_mario -- the same test, is_point_within_radius_of_mario
- * at (oHomeX, oPosY, oHomeZ) with radius 1000, back to the patrol state and
- * animation 0. */
 void daOts_c::ActChaseMario() {
     this->UpdateRunState();
     if (IsPlayerInRange(tail().mHomePos.x, this->mPos.y, tail().mHomePos.z, kKeepChaseRange))
@@ -620,18 +395,6 @@ void daOts_c::ActChaseMario() {
     mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP, kAnimSpeedNormal, 0);
 }
 
-/* -------------------------------------------------------------------------- */
-/* STATE_KNOCKED_BACK's body. While mHorzSpeed is still being slowed to zero
- * (by Tail::mHorzDecel a frame) the state timer is held at 0. Once it has
- * stopped the actor hops: while fewer than two hops are done, each frame on the
- * ground it launches upward at 15 units a frame and counts a hop. After the
- * second hop it waits for the state timer to reach 10 frames (20 for the Big
- * Bully), then goes back to STATE_CHASE with mPrevAngle.y = mAngle.y and the walk
- * animation at double speed.
- *
- * N64: bully_act_knockback, which also slows to a stop and then returns to the
- * chase state with the move yaw set from the face yaw. The DS adds the two
- * hops. */
 void daOts_c::ActKnockback() {
     if (ApproachLinear(this->mHorzSpeed, 0, tail().mHorzDecel) != 0) {
         u32 lim = IsActorID(this, kBigBullyActorId) ? OTS_RECOVER_FRAMES_BIG : OTS_RECOVER_FRAMES;
@@ -657,15 +420,6 @@ void daOts_c::ActKnockback() {
     mStateTimer = 0;
 }
 
-/* -------------------------------------------------------------------------- */
-/* STATE_LEDGE_TURN's body. On its first frame (state timer 0), if the actor is on
- * the ground, it flips mPrevAngle.y by half a turn (0x8000). Every frame it sets
- * mHorzSpeed to 5 units a frame and turns mAngle.y toward mPrevAngle.y by up to
- * 0x200 (2.8 degrees). After 15 frames it snaps mPrevAngle.y to mAngle.y, goes back
- * to STATE_RETURN_HOME and restarts the walk animation.
- *
- * N64: bully_act_back_up -- the same half-turn on the state's first frame, the
- * same 5 units a frame and the same 15 frames back to the patrol state. */
 void daOts_c::ActBackUp() {
     if (mStateTimer == 0) {
         if (mWithMeshClsn.IsOnGround()) {
@@ -683,14 +437,10 @@ void daOts_c::ActBackUp() {
     return;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 32, called from STATE_DYING. Empty here; every child overrides it. */
 void daOts_c::UpdateDeathState()
 {
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 33. Plays the footstep sound on frames 4 and 7 of the animation. */
 void daOts_c::PlayStepSound()
 {
     if (mAnmModel.WillHitFrame(OTS_STEP_FRAME_A) == 0) {
@@ -700,39 +450,20 @@ void daOts_c::PlayStepSound()
     PlayBank3SoundAt(kSfxStep, &mCamSpacePos);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 34. Called when the actor is struck or enters STATE_KNOCKED_BACK. */
 void daOts_c::PlayHitSound()
 {
     PlayBank3SoundAt(kSfxHit, &mCamSpacePos);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 35, called after the shell and player-hurt reactions. Empty here. */
 void daOts_c::PlayShellHitSound()
 {
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 36. Called when the actor enters STATE_DYING. */
 void daOts_c::PlayDeathSound()
 {
     PlayBank3SoundAt(kSfxDeath, &mCamSpacePos);
 }
 
-/* -------------------------------------------------------------------------- */
-/* The floor probe, run at the end of every movement step. Casts a ground
- * collision query from 150 units above the actor's (mPos + model Y offset), and
- * if it finds a floor records its height in Tail::mFloorY. When the actor is no
- * more than 20 units above that floor it looks at the floor's surface type
- * (CLPS::GetSurfaceType): types 4, 5 and 0x13 send it to STATE_REMOVE; type 1 sends it to
- * STATE_DYING -- death animation, clip test off, PlayDeathSound, and mHomePos
- * overwritten with the spot it died at, 5 units above the floor.
- *
- * N64: obj_check_floor_death -- a burning floor sends the object to its lava
- * death and a death-plane floor to OBJ_ACT_DEATH_PLANE_DEATH, which the bully
- * handles by deactivating. Here type 1 is the lava death (STATE_DYING) and the
- * other three are the removal. */
 void daOts_c::CheckFloorDeath() {
     dBgCh_Gnd rg;
     Vector3 v;
@@ -768,12 +499,6 @@ void daOts_c::CheckFloorDeath() {
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* The death animation's tick, called by the children's UpdateDeathState. Once the
- * state timer exceeds 30 it marks the actor for destruction and returns 1. Until
- * then it sinks mPos.y by 5 units a frame and keeps two particle systems alive
- * at mHomePos (the death spot): config->particleId and particleId + 1, their
- * handles kept in mParticle0 / mParticle1. Returns 0. */
 int daOts_c::UpdateDeathSink() {
     if (mStateTimer > OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT) {
         this->MarkForDestruction();
@@ -789,10 +514,6 @@ int daOts_c::UpdateDeathSink() {
     return 0;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Turns mPrevAngle.y toward the closest player by up to `step` a call. Returns 1
- * once it has reached that angle, else 0 (also 0 when there is no player). The
- * children's UpdateRunState use it to face the player. */
 int daOts_c::TurnTowardPlayer(short step) {
     dActor_c *p = (dActor_c *)this->ClosestPlayer();
     if(p != 0){
@@ -803,15 +524,6 @@ int daOts_c::TurnTowardPlayer(short step) {
     return 0;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Spawns particle effect kParticleHit where a hit reaction is aimed. `a1` is the
- * player. Aims from this actor's position (raised by the model Y offset) at the
- * player's position plus 70 units up, and places the effect that far along the
- * direction: config->cylinderRadius from the actor. The direction is split into
- * elevation (angV) and heading (angH) with atan2, and the sine/cosine come from
- * the SDK table through FX_SinIdx/FX_CosIdx at angle >> 4: the heading's sine
- * scales the x offset, its cosine the z offset, and the elevation's sine the
- * y offset. */
 void daOts_c::SpawnHitParticles(char *a1) {
     Vector3 scratch;
     Vector3 pos0;
@@ -873,9 +585,6 @@ void daOts_c::SpawnHitParticles(char *a1) {
     Particle::System::NewSimple(kParticleHit, pos0.x, pos0.y, pos0.z);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Slot 29. The height (an fx32 amount added to pos.y) the egg aims at:
- * config->eggAimHeight, or 20 units when there is no config block. */
 int daOts_c::OnAimedAtWithEgg()
 {
     BullyResourceConfig *config = mFileTable;
@@ -885,28 +594,3 @@ int daOts_c::OnAimedAtWithEgg()
 
     return aimHeight;
 }
-
-/* -------------------------------------------------------------------------- */
-/* recovered: real C++ deleting destructor, defined inline in the header
- *
- * ~daOts_c is defined in the class body -- the three classes derived from it
- * inline its vptr store rather than calling it, which the compiler can only do
- * from a visible body. So this file cannot define it, and the one-function
- * shard needed a stand-in CleanupResources to make the compiler emit the
- * vtable. Nothing forces D0 here: this TU defines the real CleanupResources
- * (slot 3), the class's key function, so the vtable is emitted here and drags
- * both destructor variants with it.
- *
- * D0 is the deleting half: destroy through daOts_c's four members and
- * dEnemyBase_c, then hand the object back through Memory::Deallocate.
- */
-
-/* -------------------------------------------------------------------------- */
-/* recovered: real C++ destructor, defined inline in the header
- *
- * The body the key function forces out is the class's own layout evidence: the
- * ROM destroys a dExtShadowModel_c at 0x370, a dCcAc_c at 0x33c, a dBgCh_Actr at
- * 0x174 and a dExtAnmModel_c at 0x110, then chains to _ZN12dEnemyBase_cD2Ev, and
- * every one of those offsets is where the members' asserted sizes put them.
- * Nothing forces D1 here either -- see the D0 note above.
- */

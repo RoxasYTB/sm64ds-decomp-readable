@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007MenuState.h"
 #include "Ov007Touch.h"
@@ -13,14 +12,9 @@ extern "C" void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
 extern int InputLock_IsSet(int index);
 extern "C" void Menu_Choose(int choice);
 
-/* TITLE_IDLE: the title waits for a choice. Every 70 frames one of the four
- * buttons wiggles in turn; a fresh stylus tap (transitionMode 1, with the
- * figure's tap animation) or B (transitionMode 0) zooms in on the face. If
- * nothing happens before the figure's idle animation runs out, the menu
- * replays its opening. */
-#define TITLE_IDLE_WIGGLE_FIRST_TICK 40 /* the buttons start wiggling in turn this many ticks into the idle... */
-#define TITLE_IDLE_WIGGLE_CYCLE 340     /* ...and the round repeats every this many */
-#define TITLE_IDLE_WIGGLE_VS_PHASE 70   /* ticks into the round at which each wiggles (the banner at 0) */
+#define TITLE_IDLE_WIGGLE_FIRST_TICK 40
+#define TITLE_IDLE_WIGGLE_CYCLE 340
+#define TITLE_IDLE_WIGGLE_VS_PHASE 70
 #define TITLE_IDLE_WIGGLE_FILE_SELECT_PHASE 140
 #define TITLE_IDLE_WIGGLE_MINIGAMES_PHASE 210
 #define TITLE_WIGGLE_FRAMES 60

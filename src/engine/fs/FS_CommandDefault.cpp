@@ -1,35 +1,11 @@
-//cpp
-/* The file system's default commands (the Nitro SDK's fs_command_default.c),
- * arm9 .text.
- *
- * FSi_TranslateCommand (src/engine/fs/FS_Command.cpp) falls back to the table
- * fsi_default_command when an archive's proc leaves a command to the
- * default: entry n runs FS_COMMAND n. pret/pokediamond's NitroSDK
- * FS_command_default.c has the same nine commands in the same table order.
- * mwccarm emits the bodies in reverse, so the ROM runs bottom-up from
- * FSi_CloseFileCommand to FSi_ReadTable.
- *
- * This SDK is older than pret's. FSi_ReadTable returns nothing and its
- * callers do not check a result, the read and write commands do not return
- * the archive callback's result, and the three helpers come in the order
- * FSi_ReadTable, FSi_SeekDirDirect, FSi_StrNICmp (pret has FSi_StrNICmp
- * first). Its thread queues are 16-bit masks of thread ids.
- */
 #include "types.h"
 #include "nitro/fs/file.h"
 #include "nitro/fs/archive.h"
 #include "nitro/os/thread.h"
 
 extern "C" {
-
 #define FS_INVALID_ID 0x10000
 
-/* FSDirPos as its three words. The SDK's file is C, where an FSDirPos
- * assignment is a block move (ldm/stm); in C++ the same assignment copies
- * member by member, so the copies go through this view.
- * Kept (#821 r71): built as C, every copy here is a plain struct assignment,
- * but FSi_ReadTable then matches only with the SDK's `volatile` archive
- * pointer in FSi_IsArchiveSync (0xa8/0xb0 without it, against 0xbc). */
 typedef struct FSDirPosWords {
     u32 w[3];
 } FSDirPosWords;
@@ -38,7 +14,6 @@ static inline void FSi_CopyDirPos(FSDirPos *dst, const FSDirPos *src) {
     *(FSDirPosWords *)dst = *(const FSDirPosWords *)src;
 }
 
-/* FSFileID as its two words, for the same reason. */
 typedef struct FSFileIDWords {
     u32 w[2];
 } FSFileIDWords;
@@ -51,31 +26,28 @@ typedef struct FSDirEntry {
     union {
         FSFileID file_id;
         FSDirPos dir_id;
-    }; /* 0x00 */
-    u32 is_directory; /* 0x0c */
-    u32 name_len;     /* 0x10 */
-    u8 name[128];     /* 0x14 -- FS_FILE_NAME_MAX */
+    };
+    u32 is_directory;
+    u32 name_len;
+    u8 name[128];
 } FSDirEntry;
 
 typedef char FSDirEntry_size_must_be_0x94[sizeof(FSDirEntry) == 0x94 ? 1 : -1];
 
-/* An FAT entry: the file's image range. */
 typedef struct FSArchiveFAT {
-    u32 top;    /* 0x00 */
-    u32 bottom; /* 0x04 */
+    u32 top;
+    u32 bottom;
 } FSArchiveFAT;
 
-/* An FNT directory entry. */
 typedef struct FSArchiveFNT {
-    u32 start;  /* 0x00 -- the first child's offset into the FNT */
-    u16 index;  /* 0x04 -- the first child's file id */
-    u16 parent; /* 0x06 */
+    u32 start;
+    u16 index;
+    u16 parent;
 } FSArchiveFNT;
 
-/* The archive and table position FSi_ReadTable reads next. */
 typedef struct FSiSyncReadParam {
-    FSArchive *arc; /* 0x00 */
-    u32 pos;        /* 0x04 */
+    FSArchive *arc;
+    u32 pos;
 } FSiSyncReadParam;
 
 int FSi_TranslateCommand(FSFile *p_file, int command);
@@ -89,27 +61,20 @@ int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len);
 #include "nitro/os/system.h"
 #include "nitro/mi/memory.h"
 
-#define FS_ARCHIVE_SEPARATOR_LEN 2 /* ":/" after the archive name */
+#define FS_ARCHIVE_SEPARATOR_LEN 2
 
-#define FS_DIR_ID_MASK     0xfff /* a directory id is the index in the FNT, under its 0xf000 tag */
-#define FS_NAME_LEN_MASK   0x7f  /* an FNT entry's name length; bit 7 marks a directory */
-#define FS_PACK_1_CHAR_MAX 0xff   /* an archive name packed in a word: up to this is one character... */
-#define FS_PACK_2_CHARS_MAX 0xff00 /* ...up to this two, and above it three */
+#define FS_DIR_ID_MASK     0xfff
+#define FS_NAME_LEN_MASK   0x7f
+#define FS_PACK_1_CHAR_MAX 0xff
+#define FS_PACK_2_CHARS_MAX 0xff00
 
 extern "C" {
-
-/* The archive is still busy with a synchronous table read. The if/return body
- * is measured: `return (flag & FS_ARCHIVE_FLAG_IS_SYNC) != 0;' lets the loop
- * guard get copied. */
 static inline int FSi_IsArchiveSync(FSArchive *p_arc) {
     if (p_arc->flag & FS_ARCHIVE_FLAG_IS_SYNC)
         return 1;
     return 0;
 }
 
-/* Read len bytes of the FAT or FNT at p->pos through the archive's
- * table_func and advance p->pos. A table_func that answers PROC_ASYNC
- * finishes later; sleep on sync_q until it does. */
 void FSi_ReadTable(FSiSyncReadParam *p, void *dst, u32 len) {
     FSArchive *p_arc = p->arc;
     p_arc->flag |= FS_ARCHIVE_FLAG_IS_SYNC;
@@ -130,8 +95,6 @@ void FSi_ReadTable(FSiSyncReadParam *p, void *dst, u32 len) {
     p->pos += len;
 }
 
-/* Point the directory handle at the start of directory id in its own archive
- * and seek there synchronously. */
 void FSi_SeekDirDirect(FSFile *p_dir, u32 id) {
     p_dir->stat |= FS_FILE_STATUS_SYNC;
     p_dir->arg.seekdir.pos.arc = p_dir->arc;
@@ -141,7 +104,6 @@ void FSi_SeekDirDirect(FSFile *p_dir, u32 id) {
     FSi_TranslateCommand(p_dir, FS_COMMAND_SEEKDIR);
 }
 
-/* Compare len characters, ignoring the case of A-Z. */
 int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len) {
     int i;
     for (i = 0; i < len; i++) {
@@ -175,9 +137,6 @@ void FSi_WriteFileCommand(FSFile *p_file) {
     p_arc->write_func(p_arc, src, pos, len);
 }
 
-/* Read the directory's FNT entry, copy arg.seekdir.pos to prop.dir.pos and,
- * when it names the directory's start (index and pos both 0), point it at the
- * first child instead. */
 int FSi_SeekDirCommand(FSFile *p_dir) {
     FSArchive *p_arc = p_dir->arc;
     FSDirPos *arg = &p_dir->arg.seekdir.pos;
@@ -197,17 +156,12 @@ int FSi_SeekDirCommand(FSFile *p_dir) {
     return FS_RESULT_SUCCESS;
 }
 
-/* The lead byte (name length in the low seven bits, the is-directory bit
- * above them) and a directory entry's id share one stack slot. */
 typedef struct FSiDirEntryHead {
     u8 len;
     u8 pad;
     u16 id;
 } FSiDirEntryHead;
 
-/* Read the open directory's next FNT entry into arg.readdir.p_entry. A
- * directory entry is followed by its id, of which the low 12 bits are kept;
- * a file entry takes the next file id. */
 int FSi_ReadDirCommand(FSFile *p_dir) {
     FSDirEntry *p_entry = p_dir->arg.readdir.p_entry;
     FSiDirEntryHead head;
@@ -247,8 +201,6 @@ int FSi_ReadDirCommand(FSFile *p_dir) {
     return FS_RESULT_SUCCESS;
 }
 
-/* A path component runs to a NUL, '/' or '\'. f stays a materialized 0/1:
- * if/return 1 and ?1:0 bodies grow the caller (0x220-0x228). */
 static inline int FSi_IsNameChar(int c) {
     int f = 0;
     if (c != '\0' && c != '/' && c != '\\')
@@ -256,19 +208,11 @@ static inline int FSi_IsNameChar(int c) {
     return f;
 }
 
-/* Walk arg.findpath.path one component at a time from the directory at
- * arg.findpath.pos: "." stays, ".." goes to the parent unless at the root,
- * and any other name is looked up entry by entry, matched by kind, length and
- * name (case-insensitive). A directory is entered; the final match is stored
- * through arg.findpath.result, as a file id or, with find_directory, as a
- * directory position. */
 int FSi_FindPathCommand(FSFile *p_dir) {
     int find_dir = p_dir->arg.findpath.find_directory;
-    /* Read unsigned, as the SDK's MI_ReadByte reads it: the build uses -char signed. */
     const u8 *path = (const u8 *)p_dir->arg.findpath.path;
     u8 c;
-    /* First the character that ended the component (nonzero: a separator
-     * follows, so a directory is wanted), then the 0/1 the entry must match. */
+
     int want_dir;
     int len;
 
@@ -292,11 +236,11 @@ int FSi_FindPathCommand(FSFile *p_dir) {
                 path = path + 1;
                 continue;
             }
-            if ((len == 2) & (path[1] == '.')) { /* bitwise &: && shrinks it to 0x20c */
+            if ((len == 2) & (path[1] == '.')) {
                 if (p_dir->prop.dir.pos.own_id != 0) {
                     FSi_SeekDirDirect(p_dir, p_dir->prop.dir.parent);
                 }
-                path = path + 2; // skips ".."
+                path = path + 2;
                 continue;
             }
         }
@@ -338,17 +282,11 @@ int FSi_FindPathCommand(FSFile *p_dir) {
     return FS_RESULT_SUCCESS;
 }
 
-/* Build "arc:/dir/.../name" for an open file or directory into
- * arg.getpath.buf. A file's directory is found by walking every directory's
- * entries until one names the file. The total length and directory id are
- * cached in arg.getpath, so a caller can ask for the length first (buf 0)
- * and then call again with a buffer. */
 int FSi_GetPathCommand(FSFile *p_file) {
     FSArchive *p_arc;
     FSDirEntry entry;
     FSFile tmp;
-    /* arg.getpath, held through a pointer: the ROM keeps &arg.getpath in a
-     * register for the whole function. */
+
     FSGetPathInfo *m;
     int dir_id;
     int file_id;
@@ -406,10 +344,10 @@ int FSi_GetPathCommand(FSFile *p_file) {
         if (p_arc->name.pack <= FS_PACK_1_CHAR_MAX)
             cnt += 1;
         else if (p_arc->name.pack <= FS_PACK_2_CHARS_MAX)
-            cnt += 2; // a two-character archive name
+            cnt += 2;
         else
-            cnt += 3; // a three-character archive name
-        cnt += 2; /* ":/" */
+            cnt += 3;
+        cnt += 2;
         if (file_id != FS_INVALID_ID)
             cnt += entry.name_len;
 
@@ -455,16 +393,15 @@ int FSi_GetPathCommand(FSFile *p_file) {
             if (p_arc->name.pack <= FS_PACK_1_CHAR_MAX)
                 nb = 1;
             else if (p_arc->name.pack <= FS_PACK_2_CHARS_MAX)
-                nb = 2; // a two-character archive name
+                nb = 2;
             else
-                nb = 3; // a three-character archive name
+                nb = 3;
 
             MI_CpuCopy8(p_arc->name.ptr, buf, nb);
             pos += nb;
             MI_CpuCopy8(sFsArchiveSeparator, buf + pos, FS_ARCHIVE_SEPARATOR_LEN);
         }
 
-        /* The rest is written backwards from the end of the buffer. */
         FSi_SeekDirDirect(&tmp, dir_id);
         if (file_id != FS_INVALID_ID) {
             tmp.arg.readdir.p_entry = &entry;
@@ -483,8 +420,6 @@ int FSi_GetPathCommand(FSFile *p_file) {
                 count -= n;
             }
         } else {
-            /* Measured: buf[count - 1] computes count - 1 first, where the
-             * ROM adds buf + count and stores at -1. */
             *(buf + count - 1) = '\0';
             count -= 1;
         }
@@ -515,7 +450,6 @@ int FSi_GetPathCommand(FSFile *p_file) {
     }
 }
 
-/* Look file_id up in the FAT and open its image range directly. */
 int FSi_OpenFileFastCommand(FSFile *p_file) {
     FSArchive *p_arc = p_file->arc;
     u32 index = p_file->arg.openfilefast.id.file_id;
@@ -544,9 +478,6 @@ int FSi_CloseFileCommand(FSFile *p_file) {
     return FS_RESULT_SUCCESS;
 }
 
-/* The default command handlers, indexed by FS_COMMAND. The read and write
-   handlers return nothing in this build, so those two entries are cast to the
-   table's int-returning type; the ROM never reads their results. */
 extern int (*const fsi_default_command[9])(FSFile *p_file) = {
     (int (*)(FSFile *))FSi_ReadFileCommand,
     (int (*)(FSFile *))FSi_WriteFileCommand,

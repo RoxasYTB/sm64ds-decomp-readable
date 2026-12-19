@@ -6,69 +6,38 @@
 #include "dActor_c.h"
 #include "SharedFilePtr.h"
 
-/* Castle grounds birds (SBIRD 343) -- ov009/daSBird_c.
- *
- * RTTI ov009 / _ZTS9daSBird_c names daSBird_c. The debug table names
- * SBIRD. Historical aliases: Bird, Bird_Spawn. SIZE 0x184 is the literal
- * daSBird_c_classInit passes to operator new.
- *
- * Factory constructs dExtAnmModel_c at 0xd4 and dExtShadowModel_c at 0x138; D1 tears
- * those down before ~dActor_c. dActor_c ends at 0xd4, where mAnmModel
- * starts.
- *
- * The 31-slot ROM vtable differs from dActor_c in slots 0, 3, 6, 9, 12, 16
- * and 17. Slot 12 is an empty OnPendingDestroy. All other actor virtuals
- * are inherited and must not be redeclared.
- *
- * Behavior indexes sSBirdStates, a 4-entry member-pointer table
- * filled by ov009 sinit from the four PMF records (sStateLaunchFlockPmf
- * among them): StateSpawnFlock, StateWaitForPlayer,
- * StateLaunchFlock, StateFly. The member names are descriptive (ROM has no
- * symbol names); the table order and the mState stores in the TU are
- * recovered.
- */
 struct daSBird_c : dActor_c {
-    dExtAnmModel_c mAnmModel;       /* 0x0d4 */
-    dExtShadowModel_c mShadowModel; /* 0x138 */
-    Vector3 mTargetPos;             /* 0x160 */
-    s16 mTargetPitch;               /* 0x16c */
-    s16 mTargetYaw;                 /* 0x16e */
-    s16 mBank;                      /* 0x170 */
+    dExtAnmModel_c mAnmModel;
+    dExtShadowModel_c mShadowModel;
+    Vector3 mTargetPos;
+    s16 mTargetPitch;
+    s16 mTargetYaw;
+    s16 mBank;
     u8 pad_172[0x2];
-    s32 mFlySpeed; /* 0x174 */
-    u32 mOwnerID;  /* 0x178 */
-    s32 mState;    /* 0x17c */
-    u8 mIsLeader;  /* 0x180 */
+    s32 mFlySpeed;
+    u32 mOwnerID;
+    s32 mState;
+    u8 mIsLeader;
     u8 pad_181[0x3];
 
-    /* Out of line: key function is ~daSBird_c(), the first declared
-       non-inline virtual, so d_a_s_bird.cpp emits D1/D0 and the class
-       vtable and RTTI. Empty body: mShadowModel then mAnmModel teardown,
-       the vptr store and dActor_c's teardown are synthesised. */
-    virtual ~daSBird_c(); /* slots 16 (D1), 17 (D0) */
+    virtual ~daSBird_c();
 
-    virtual s32 InitResources();     /* slot  0 */
-    virtual s32 CleanupResources();  /* slot  3 */
-    virtual s32 Behavior();          /* slot  6 */
-    virtual s32 Render();            /* slot  9 */
-    virtual void OnPendingDestroy(); /* slot 12 */
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual void OnPendingDestroy();
 
-    /* PMF-table states, in sSBirdStates order, then the follower
-       attach the spawn loops call on each child. */
-    void StateSpawnFlock();    /* state 0 -- leader spawn/setup */
-    void StateWaitForPlayer(); /* state 1 -- proximity check */
-    void StateLaunchFlock();   /* state 2 -- spawn and take off */
-    void StateFly();           /* state 3 -- fly/steer */
-    void AttachToLeader(int);  /* follower attach */
+    void StateSpawnFlock();
+    void StateWaitForPlayer();
+    void StateLaunchFlock();
+    void StateFly();
+    void AttachToLeader(int);
 };
 
-/* The bird's resource handles, which ov009's static initializer constructs
- * (src/game/actors/d_a_s_bird.cpp): the model, file 1080, and the
- * animation, file 1081. d_a_demo.cpp's cutscene birds load through the same
- * two. */
 extern ModelFile gBirdModelFile;
 extern AnimFile gBirdFlyAnimationFile;
 
 typedef char daSBird_c_size_must_be_0x184[sizeof(daSBird_c) == 0x184 ? 1 : -1];
 
-#endif /* DASBIRD_C_H */
+#endif

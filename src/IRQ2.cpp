@@ -1,24 +1,3 @@
-//cpp
-/* IRQ VBlank setup and the two VBlank waits. InstallVBlankHandler arms the
- * handler; VBlankHandler counts frames and wakes the two thread queues;
- * WaitForVBlank and WaitForNextFrame are the threads' side, sleeping on them.
- *
- * - gVBlankThreadQueue is woken on every VBlank: WaitForVBlank sleeps on it.
- * - gFrameThreadQueue is woken every gFrameStep VBlanks while gWaitingForFrame
- *   is up: WaitForNextFrame, the main loop's frame wait, sleeps on it.
- *
- * Edges: the two queues are referenced by these four functions and nothing
- * else in arm9. PutStartupNewlines before the run calls a hook on another
- * object; InstallSceneOverlayHooks after it installs the scene's actor create hooks.
- *
- * leftovers:
- * - Deferred codegen emits .text backwards, so the file is written highest
- *   address first and comes out in ROM order. Do not reorder.
- * - The queues are OSThreadQueue halfwords (nitro/os/thread.h); a word type
- *   turns the setup stores into str.
- * - The globals keep their linker names. Nothing in this file recovers one.
- */
-
 #include "types.h"
 #include "nitro/os/interrupt.h"
 #include "nitro/os/interrupt_check.h"
@@ -36,7 +15,6 @@ extern u8 gVBlankHandlerInstalled;
 extern void CommitDisplayState(void);
 
 namespace IRQ {
-
 void VBlankHandler(void) {
     u16 *waiter;
     gVBlanksThisFrame = gVBlanksThisFrame + 1;
@@ -59,13 +37,10 @@ void InstallVBlankHandler(void) {
     gVBlankHandlerInstalled = 1;
 }
 
-/* Sleep until the next VBlank. */
 extern "C" void WaitForVBlank(void) {
     OS_SleepThread(&gVBlankThreadQueue);
 }
 
-/* The main loops' frame wait (RunMainLoop and RunLinkErrorLoop raise
- * gWaitingForFrame around it). */
 extern "C" void WaitForNextFrame(void) {
     OS_SleepThread(&gFrameThreadQueue);
 }

@@ -8,17 +8,12 @@ typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->tr
                                                           ? 1
                                                           : -1];
 
-/* Load-bearing: reading view->item in place instead of through this inline
- * costs 19 mismatches at 2004/b56. */
-#define PICKER_TEX_S_OFFSET 40 /* the exit button's texture offset on the picker, unless the next figure is 1 */
+#define PICKER_TEX_S_OFFSET 40
 
 inline Ov007Item *view_item(Ov007ItemView *view) {
     return view->item;
 }
 
-/* The state a button asks for this frame: on the first frame of a new button
- * layout (and the second, for the file buttons), by the button's layout kind
- * and id; otherwise it keeps its request. */
 int ItemView_PickItemState(Ov007ItemView *view) {
     Ov007Work *work = gMenuWork;
     Ov007MenuState *buttons = gMenuWork->states[STATES_BUTTONS];

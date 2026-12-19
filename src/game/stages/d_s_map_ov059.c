@@ -1,23 +1,15 @@
-/* Stage data of level 51, "Vs Main" in the debug stage select (model and collision in
- * the vs1 archive, /ARCHIVE/vs1.narc). The level record dScStage_c loads, its object
- * tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     FILE_VS_MAIN_ALL_BMD = 0x8802,
     FILE_VS_MAIN_KCL = 0x8800,
     FILE_VS_MAIN_ICG_BIN = 0x8803,
     FILE_VS_MAIN_ICL_BIN = 0x8804,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sVsMainArea0TexAnimRotations[2];
 extern const fx32 sVsMainArea0TexAnimScales[1];

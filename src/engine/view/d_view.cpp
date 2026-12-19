@@ -1,29 +1,3 @@
-//cpp
-/* dView_c -- the shared 0x80-byte view base dCamera_c derives from.
- *
- * ROM evidence: the three enrolled members tile and
- * the class vtable (_ZTV7dView_c) names [D1, D0, Render] under the
- * canonical {0, _ZTI} header --
- * all three inside this run. _ZTS7dView_c reads "7dView_c"
- * and _ZTI7dView_c is an __si_class_type_info on dBase_c.
- * The destructor is declared inline on the header (dCamera_c's ROM dtor
- * inlines dView_c's vptr store), so the two emit-forcers below pin the
- * out-of-line D1/D0 copies the vtable slots point at.
- *
- * ClearKuppaScripts is absorbed below: it only
- * zeroes the two kuppa-script words. Defined first because this file emits
- * .text in reverse source order, so the tail body lands at the run's right
- * edge.
- *
- * leftovers:
- * - gRunningKuppaScript keeps the tree's plurality `int' spelling: no header declares
- *   the kuppa-script words; gSavedKuppaScript takes KuppaScript.cpp's `u8 *'.
- * - dView_c_EmitDestructor/dView_c_EmitDeletingDestructor are byte-required
- *   pins for the header-inline destructor; the wrappers have no cartridge
- *   home (manifest-licensed emit-forcers).
- * - CopyToViewMat is declared TU-locally: no header declares the free
- *   _Z13CopyToViewMatPK9Matrix4x3 shard, and the C++ spelling mangles to it.
- */
 #include "dView_c.h"
 
 void CopyToViewMat(const Matrix4x3 *mat);

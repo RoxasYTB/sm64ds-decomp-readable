@@ -1,16 +1,3 @@
-//cpp
-/* arm9/SaveData2 -- the save-file manager's cart I/O, .text
- * SaveData::SaveDataToCart writes a block with an
- * 8-byte magic and a 16-bit rolling checksum to a primary and a mirror copy;
- * SaveData::ReadDataFromCart reads one back with the same checks, falling
- * back to the mirror. InitSaveCard sets the backup device up and stores the
- * magic both of them use. mwccarm emits .text in reverse source order, so
- * the definitions below run ROM-descending; the roster reads ROM-ascending.
- *
- *   ReadDataFromCart
- *   SaveDataToCart
- *   InitSaveCard
- */
 #include "types.h"
 #include "decl_common.h"
 #include "SaveData.h"
@@ -19,11 +6,9 @@
 #include "nitro/mi/memory.h"
 #include "Link.h"
 
-#define SAVE_SUM_SHIFT_MASK 0xFFFE /* the checksum rotates left one bit: the shifted bits 1-15, then bit 15 goes to bit 0 */
+#define SAVE_SUM_SHIFT_MASK 0xFFFE
 #define SAVE_BYTE_MASK      0xFF
 
-/* A cart block: its checksum, the magic, then the data. Two copies, one per
- * half of the backup. */
 #define SAVE_CHECKSUM_SIZE 2
 #define SAVE_MAGIC_SIZE    8
 #define SAVE_HEADER_SIZE   10
@@ -35,26 +20,12 @@ u32 CARD_GetBackupTotalSize(void);
 int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async);
 int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
                   int is_async);
-/* local extern: no include/ header declares the CARD backup setup. */
 void CARD_Init(void);
 void CARD_IdentifyBackup(int type);
 }
 
-/* The 8-byte save-block magic this TU alone writes and reads ("ds mario",
-   zero-padded). Nothing else in arm9 or the overlays touches it. */
 u8 gSaveMagic[SAVE_MAGIC_SIZE];
 
-/* InitSaveCard(type, magic) -- the cart I/O pair's setup.
- *
- * NitroSDK CARD_Init, then CARD_IdentifyBackup(type), then keep `magic` up to
- * its NUL or 8 bytes, zero-padded, in gSaveMagic: the 8-byte magic
- * SaveDataToCart writes with each block and ReadDataFromCart checks. Nothing
- * else in arm9 or the overlays touches gSaveMagic. InitGame calls
- * it at boot with 0xd01 (CARD_BACKUP_TYPE_EEPROM_64KBITS: device 1, 2^13
- * bytes) and "ds mario". It returns at once in link mode 2
- * (Link_GetMode), the mode Link_Init gives a download-play child, but
- * never does at that call site: gLinkMode is still 0 then.
- */
 void InitSaveCard(int type, unsigned char *magic) {
     int i;
     unsigned char *d;
@@ -72,13 +43,6 @@ void InitSaveCard(int type, unsigned char *magic) {
     }
 }
 
-/* SaveData::SaveDataToCart(char* data, u32 size, u32 fileID) -- static.
- *
- * Writes one block to the cart's backup memory with an 8-byte magic and a 16-bit
- * rolling checksum, to a primary and a mirror copy. Returns 0 on success -- the
- * opposite of the 1-is-success convention its callers use, which is why every one
- * of them inverts it.
- */
 int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
 {
     int lockID;
@@ -166,13 +130,6 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     return 0;
 }
 
-/* SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot) -- static.
- *
- * Reads a block from the cart's backup memory, checking an 8-byte magic and a
- * 16-bit rolling checksum, and falling back to the mirror copy at +half if the
- * primary fails either check. Three-valued: 0 read good, 2 no valid data on the
- * cart at all, 1 read failed.
- */
 int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
 {
     u16 sum;
@@ -264,7 +221,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     pm = magic;
     for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++, pm++) {
         if (*pm != *pd)
-            return (ok == 1) ? 1 : 2; // 1 when ok == 1, otherwise 2
+            return (ok == 1) ? 1 : 2;
     }
     sum = 0;
     pm = magic;

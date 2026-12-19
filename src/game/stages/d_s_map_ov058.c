@@ -1,23 +1,15 @@
-/* Stage data of level 50, "Play Room" in the debug stage select (files
- * data/stage/playroom/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_PLAYROOM_ALL_BMD = 0x07a6,
     ASSET_PLAYROOM_KCL = 0x07a4,
     ASSET_PLAYROOM_ICG_BIN = 0x07a7,
     ASSET_PLAYROOM_ICL_BIN = 0x07a8,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sPlayroomMinimapTiles[1];
 extern struct PathDef sPlayroomPaths[1];
@@ -130,13 +122,10 @@ ExitEntry sPlayroomExits[5] = {
 };
 
 StandardEntry sPlayroomEntrances[6] = {
-    /* 0: from Castle 1F, sCastle1fExits[11]; back from Peach Slider Map, sPlayroomExits[1] */
     {0x0000, 0x03b1, 0x0258, (s16)0xf92a, 0x0000, 0x6000, 0x0000, 0x0700},
     {0x0000, 0x01ee, 0x0352, (s16)0xf76d, 0x0000, 0x4e38, 0x0000, 0x05f8},
-    /* 2: back from Vs Island, sPlayroomExits[3]; back from Vs Island, sPlayroomExits[4] */
     {0x0000, 0x09ee, 0x0352, (s16)0xeea4, 0x0000, 0x2000, 0x0000, 0x05f9},
-    /* 3: back from Ex Mario Map, sPlayroomExits[0];
-     * after leaving Ex Mario Map (sLevelReturnTable) */
+
     {0x0000, 0x1372, 0x0352, (s16)0xf002, 0x0000, (s16)0xa000, 0x0000, 0x05fa},
     {0x0000, 0x0d5c, 0x0226, (s16)0xef66, 0x0000, (s16)0xe000, 0x0000, 0x0019},
     {0x0000, 0x05d2, 0x0514, (s16)0xf6fa, 0x0000, (s16)0xe000, 0x0000, 0x0220},

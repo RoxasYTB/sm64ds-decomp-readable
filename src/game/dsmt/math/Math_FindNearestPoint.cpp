@@ -1,11 +1,7 @@
-//cpp
 #include "common.h"
 #include "nitro/cp/sqrt.h"
 #include "math/CalcLib.h"
 
-/* The index of the point nearest target and its distance in *outDistance
- * (when given); -1 when it is farther than maxDistance (a negative
- * maxDistance accepts any distance). */
 extern "C" int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDistance,
                                    int *outDistance) {
     VecFx32 diff;

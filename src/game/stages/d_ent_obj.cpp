@@ -1,30 +1,3 @@
-//cpp
-/* dEntObj_c and UnknownVsPlayer: 43 functions in ov075.
- *
- * The versus-mode entry scene's stage object: four player figures on the
- * entry stage. Each figure runs two pointer-to-member state tables, one for
- * movement (UnknownVsPlayer::mMoveState) and one for animation (mAnimState).
- * The state handlers and the scene's own bookkeeping are members of the two
- * classes; the ROM keeps no names for them, so their names are coined from
- * what each body does. The state handlers take Move/Anim plus the name of
- * the MovementState/AnimationState index the table files them under.
- *
- * The class name is the ROM's own: _ZTS9dEntObj_c, with
- * _ZTI9dEntObj_c and the vtable _ZTV9dEntObj_c.
- * UnknownVsPlayer has no vtable and no RTTI, so the cartridge gives no name
- * for it and the project's name stays.
- *
- * #pragma defer_codegen off lays .text down in source order, so the file
- * reads in ROM order: the structors, the helpers, the four vtable methods,
- * the classInit factory, then UnknownVsPlayer's constructor.
- *
- * leftovers:
- *  - G3i_PerspectiveW_ takes the SDK's fx32 scalars.
- *  - Behavior reads mFellOffThisFrame as mPlayers[i] beside the running
- *    `player`: folding it into `player->mFellOffThisFrame` drops a register and
- *    rewrites the whole function, and indexing every use changes its size.
- */
-
 #include "Particle__System.h"
 #include "dEntObj_c.h"
 #include "decl_common.h"
@@ -46,9 +19,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-#define ENT_NUM_FIGURES             4  /* one per player slot */
-#define ENT_TURN_STEP               0x800 /* the figure turns 11.25 degrees per frame */
-#define ENT_EXIT_WAIT_BASE          30 /* mWaitTimer = (random + 30) & 15: a wait of 0 to 15 frames before the figure leaves */
+#define ENT_NUM_FIGURES             4
+#define ENT_TURN_STEP               0x800
+#define ENT_EXIT_WAIT_BASE          30
 #define ENT_EXIT_WAIT_MASK          15
 #define ENT_CAMERA_RUN_OFF_Z        0x50000
 #define ENT_CAMERA_FINISH_Y         0x2bc00
@@ -56,25 +29,21 @@
 #define ENT_CAMERA_FINISH_Y_MIN_STEP 0x1c00
 #define ENT_CAMERA_FINISH_Z_STEP    0x4000
 #define ENT_CAMERA_FINISH_Z_MIN_STEP 0x100
-#define ENT_FIRST_COPIED_BONE       2 /* bones 0 and 1 are copied separately: only their translation */
-#define ENT_MARKER_SCALE_SHIFT      3 /* marker position shrunk to 1/8 for its render matrix */
-#define ENT_FOV_IDX                 261 /* FX_SinCosTable_ entry of the half field of view */
+#define ENT_FIRST_COPIED_BONE       2
+#define ENT_MARKER_SCALE_SHIFT      3
+#define ENT_FOV_IDX                 261
 #define ENT_FOG_SHIFT               2
-#define ENT_UNRANKED_COLUMN         3  /* gSessionSlotRank -1 */
+#define ENT_UNRANKED_COLUMN         3
 #define ENT_ANIM_BLEND_FRAMES       4
 #define ENT_ANIM_BLEND_FRAMES_SLOW  8
-#define ENT_STEP_FRAME_1            4  /* the gaits' footfalls */
+#define ENT_STEP_FRAME_1            4
 #define ENT_STEP_FRAME_2            34
 #define ENT_POSE_SOUND_FRAME        20
 #define ENT_POSE_PARTICLE_BONE      15
 #define ENT_PARTICLE_POSE           0x140
-#define ENT_NUM_POSE_PATTERNS       6  /* sPosePatterns */
-#define ENT_POSE_INDEX_MASK         3  /* two bits per pose, into sLosePoseAnims */
+#define ENT_NUM_POSE_PATTERNS       6
+#define ENT_POSE_INDEX_MASK         3
 
-/* The archive files this unit loads, named after their ROM file names. An id
- * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
- * language from 0xa000: English, French, German, Italian, Spanish) plus the
- * file index inside it. */
 enum EntObjFileId {
     FILE_Y_HEAD_EAT_BCA = 0x8043,
     FILE_Y_RUN_BCA = 0x8048,
@@ -108,7 +77,6 @@ void RenderAll();
 void CopyToViewMat(const Matrix4x3 *m);
 
 extern "C" {
-
 int ApproachAsymptoticMinStep(int *p, int target, int a, int b, int c);
 
 extern dClipper gClipper;
@@ -116,8 +84,6 @@ extern Matrix4x3 gViewMtx;
 extern u8 gSessionSlotPresent[];
 extern signed char gSessionSlotRank[];
 
-/* The model, animation and texture-sequence handles; the loaded file sits
-   at .filePtr. */
 extern AnimFile sEntObjYWaitAnim;
 extern AnimFile sEntObjYVsLoseCAnim;
 extern AnimFile sEntObjYVsWait1PAnim;
@@ -149,35 +115,20 @@ extern EntAnimSlot *sWaitAnimsByPlayer[];
 extern EntAnimSlot *sLosePoseAnims[];
 
 extern const unsigned char sPosePatterns[];
-/* Q12 takeoff thresholds and speed limits, indexed by the four player slots.
- * These descriptive names are inferred from the consumers. */
+
 extern const int sVsPlayerTakeoffZ[4] = {-2662400, -2703360, -2867200, -2785280};
 extern const int sVsPlayerMaxSpeeds[4] = {81920, 61440, 49152, 73728};
-/* X positions by player-count row and compacted player column. Unused
- * columns retain their stored positions. */
+
 extern const int sVsPlayerStandingX[4][4] = {{0, 1843200, 1843200, 1843200},
                                              {-409600, 409600, 1843200, 1843200},
                                              {-737280, 0, 737280, 1843200},
                                              {-983040, -327680, 327680, 983040}};
-/* Exit x by player-count row and compacted player column, stored flat. */
 extern const int sVsPlayerExitX[16] = {0,       1843200, 1843200, 1843200, -204800, 204800,
                                        1843200, 1843200, -368640, 0,       368640,  1843200,
                                        -491520, -163840, 163840,  491520};
 }
 unsigned int PlayCharVoice2D(unsigned int a, unsigned int b);
 
-/* A pointer-to-member row: the two per-figure state tables are arrays of
- * these. __sinit_ov075_0211b5e0 fills them, which fixes each index:
- *
- *   sVsPlayerMoveStates, movement (mMoveState):
- *     0 none, 1 MoveToSlot, 2 MoveWaitForExit,
- *     3 MoveTurnToExit, 4 none, 5 MoveRunOffStage, 6 none,
- *     7 MoveChoosePose, 8 MoveWaitForPoseSound, 9 MovePoseParticles
- *   sVsPlayerAnimStates, animation (mAnimState):
- *     0 none, 1 AnimWalkSounds, 2 AnimWaitForNext,
- *     3 AnimWaitForIdle, 4 AnimSlowGait, 5 AnimFastGait
- *
- * "none" rows point at the empty MoveNone / AnimNone. */
 typedef void (UnknownVsPlayer::*UnknownVsPlayerState)();
 struct UnknownVsPlayerStateRow {
     UnknownVsPlayerState state;
@@ -187,22 +138,10 @@ extern "C" UnknownVsPlayerStateRow sVsPlayerAnimStates[];
 
 #pragma defer_codegen off
 
-/* -------------------------------------------------------------------------- */
-/* _ZN9dEntObj_cD1Ev, _ZN9dEntObj_cD0Ev                 */
-/* -------------------------------------------------------------------------- */
 dEntObj_c::~dEntObj_c() {}
 
-/* The deleting destructor (D0) has no source of its own: the compiler emits
-   it from the definition above. */
-
-/* -------------------------------------------------------------------------- */
-/* _ZN15UnknownVsPlayerD1Ev                                        */
-/* -------------------------------------------------------------------------- */
 UnknownVsPlayer::~UnknownVsPlayer() {}
 
-/* Animation state 5, the fast gait. Below half speed it drops back to the
- * state-4 gait; the playback rate follows the speed, and frames 4 and 0x22
- * (the footfalls) play a step sound at the figure's screen position. */
 void UnknownVsPlayer::AnimFastGait() {
     if (mSpeed < mMaxSpeed / 2) {
         mModel.SetAnim(*(BCA_File *)sEntObjYWalkAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
@@ -218,8 +157,6 @@ void UnknownVsPlayer::AnimFastGait() {
     Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
 }
 
-/* Animation state 4, the slow gait: the mirror of state 5, switching up to
- * it at half speed. */
 void UnknownVsPlayer::AnimSlowGait() {
     if (mSpeed >= mMaxSpeed / 2) {
         mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
@@ -235,8 +172,6 @@ void UnknownVsPlayer::AnimSlowGait() {
     Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_WALK_NOCODE, &screenPos, mSpeed);
 }
 
-/* Animation state 3: once the current animation finishes, switch to the
- * one in sEntObjYVsHandupWaitAnim and drop to state 0. */
 void UnknownVsPlayer::AnimWaitForIdle() {
     if (!mModel.Finished())
         return;
@@ -244,8 +179,6 @@ void UnknownVsPlayer::AnimWaitForIdle() {
     mAnimState = ANIM_NONE;
 }
 
-/* Animation state 2: once the current one-shot finishes, start the next one
- * and hand over to state 3. */
 void UnknownVsPlayer::AnimWaitForNext() {
     if (!mModel.Finished())
         return;
@@ -253,7 +186,6 @@ void UnknownVsPlayer::AnimWaitForNext() {
     mAnimState = ANIM_WAIT_FOR_IDLE;
 }
 
-/* Animation state 1: step sounds on frames 4 and 0x22 while walking. */
 void UnknownVsPlayer::AnimWalkSounds() {
     Vector3 screenPos;
     if (!mModel.WillHitFrame(ENT_STEP_FRAME_1)) {
@@ -266,10 +198,6 @@ void UnknownVsPlayer::AnimWalkSounds() {
 
 void UnknownVsPlayer::AnimNone() {}
 
-/* Movement state 9: until the figure is past x = 0x1c2000, keep its
- * particle effect on bone 15. The bone's translation is carried into the
- * scene by the model matrix, then scaled back up by 8 (the render matrices
- * hold positions >> 3). */
 void UnknownVsPlayer::MovePoseParticles() {
     if (mPosition.x >= FX32_CONST(450))
         return;
@@ -283,9 +211,6 @@ void UnknownVsPlayer::MovePoseParticles() {
                               (dPa_c::level_c::callback_c *)0);
 }
 
-/* Movement state 8: frame 0x14 of the animation comes round twice; the
- * first pass only arms the flag, the second plays the player's sound
- * NCS_SE_VO_JOY and stops. */
 void UnknownVsPlayer::MoveWaitForPoseSound() {
     if (!mModel.WillHitFrame(ENT_POSE_SOUND_FRAME))
         return;
@@ -297,11 +222,6 @@ void UnknownVsPlayer::MoveWaitForPoseSound() {
     mMoveState = MOVE_IDLE;
 }
 
-/* Movement state 7: pick the pose. Characters flagged in gVsRoundWinners take
- * the one fixed animation and go to state 8; the rest draw two bits at a
- * time from a shared random pattern (refilled from sPosePatterns when
- * it runs out) and go to state 9. The texture sequence starts at a
- * random frame. */
 void UnknownVsPlayer::MoveChoosePose() {
     BTP_File *textureFile;
     if (sPosePattern < 0) {
@@ -327,11 +247,6 @@ void UnknownVsPlayer::MoveChoosePose() {
     }
 }
 
-/* Movement state 5: run off the front of the stage. Past the player's
- * take-off line the figure jumps; it walks along its heading, falls under
- * gravity once in the air. Crossing z = -0x30c000 sets the fell-off flags
- * and plays the fall sound; crossing z = -0x3e8000 parks it in state 6.
- * The vertical position is clamped at zero independently. */
 void UnknownVsPlayer::MoveRunOffStage() {
     if (mPosition.z < sVsPlayerTakeoffZ[mPlayerNo] && mInAir == 0) {
         mVertSpeed = FX32_CONST(42);
@@ -374,8 +289,6 @@ void UnknownVsPlayer::MoveRunOffStage() {
     }
 }
 
-/* Movement state 3: turn toward the exit at the player's turn rate, then
- * hand over to state 4. */
 void UnknownVsPlayer::MoveTurnToExit() {
     s16 angle = Vec3_HorzAngle(&mPosition, &mExitPos);
     unsigned char playerNo = mPlayerNo;
@@ -386,8 +299,6 @@ void UnknownVsPlayer::MoveTurnToExit() {
     }
 }
 
-/* Movement state 2: wait out mWaitTimer, then face forward and turn toward
- * the exit (state 3) in the slow gait. */
 void UnknownVsPlayer::MoveWaitForExit() {
     int waiting = DecIfAbove0_Byte(&mWaitTimer);
     if (waiting)
@@ -397,8 +308,6 @@ void UnknownVsPlayer::MoveWaitForExit() {
     mAnimState = ANIM_SLOW_GAIT;
 }
 
-/* Movement state 1: turn toward the target slot, walk there along x without
- * overshooting, turn back to face the camera, and go idle. */
 void UnknownVsPlayer::MoveToSlot() {
     if (mPosition.x != mTargetPos.x) {
         short angle = Vec3_HorzAngle(&mPosition, &mTargetPos);
@@ -421,7 +330,6 @@ void UnknownVsPlayer::MoveToSlot() {
 
 void UnknownVsPlayer::MoveNone() {}
 
-/* Start the run off the stage (movement state 5) from a standstill. */
 void UnknownVsPlayer::StartRunOffStage() {
     mSpeed = 0;
     mVertSpeed = 0;
@@ -431,13 +339,10 @@ void UnknownVsPlayer::StartRunOffStage() {
     mInAir = 0;
 }
 
-/* Waiting at the exit (movement state 4)? */
 int UnknownVsPlayer::IsAtExit() {
     return mMoveState == MOVE_AT_EXIT;
 }
 
-/* Send the figure toward the exit at x = exitX after a short random wait
- * (movement state 2). */
 void UnknownVsPlayer::GoToExit(int exitX) {
     mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + ENT_EXIT_WAIT_BASE) & ENT_EXIT_WAIT_MASK;
@@ -448,14 +353,12 @@ void UnknownVsPlayer::GoToExit(int exitX) {
     mAnimState = ANIM_NONE;
 }
 
-/* The selected figure's one-shot, followed by animation state 3. */
 int UnknownVsPlayer::PlaySelectAnim() {
     mModel.SetAnim(*(BCA_File *)sEntObjYVsHandUpAnim.filePtr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnimState = ANIM_WAIT_FOR_IDLE;
     return ANIM_WAIT_FOR_IDLE;
 }
 
-/* Walk to a new slot at x = targetX (movement state 1). */
 void UnknownVsPlayer::WalkToSlot(int targetX) {
     if (mTargetPos.x == targetX)
         return;
@@ -470,12 +373,10 @@ void UnknownVsPlayer::WalkToSlot(int targetX) {
     mModel.speed = FX32_ONE;
 }
 
-/* Idle (movement state 0)? */
 int UnknownVsPlayer::IsIdle() {
     return mMoveState == MOVE_IDLE;
 }
 
-/* Go idle in the player's own standing animation. */
 int UnknownVsPlayer::StartIdle() {
     unsigned char playerNo = mPlayerNo;
     mModel.SetAnim(*sWaitAnimsByPlayer[playerNo]->file, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
@@ -485,10 +386,6 @@ int UnknownVsPlayer::StartIdle() {
     return 0;
 }
 
-/* dCamera_c follow for the focused figure. While it runs off (movement state 5)
- * the eye pulls back with it; once it has dropped away (state 6) the eye
- * rises and eases toward the target's depth, and the target follows the
- * eye's height. Returns nonzero when the view needs rebuilding. */
 int UnknownVsPlayer::UpdateCamera(Vector3 *at, Vector3 *pos) {
     int state = mMoveState;
     if (state == MOVE_RUN_OFF_STAGE) {
@@ -504,8 +401,6 @@ int UnknownVsPlayer::UpdateCamera(Vector3 *at, Vector3 *pos) {
     return 1;
 }
 
-/* Put the model's bone translations back to the file's rest pose: bone 0,
- * then bones 2 onward (bone 1 keeps whatever the animation gave it). */
 void UnknownVsPlayer::RestoreBoneTranslations() {
     ModelComponents *components = &mModel.data;
     ModelBone *destination;
@@ -528,9 +423,6 @@ void UnknownVsPlayer::RestoreBoneTranslations() {
     }
 }
 
-/* Draw one figure: restore its bone translations, pose it, push the palette
- * value into every material and draw the body; then the second model takes
- * the body's matrix and is drawn with the texture sequence applied. */
 void UnknownVsPlayer::Render() {
     BMD_File *file;
     BMD_Material *mat;
@@ -570,9 +462,6 @@ void UnknownVsPlayer::Render() {
     mTextureSequence.Update(mAnimation.data);
 }
 
-/* One figure's frame: run its movement state, rebuild the model matrix from
- * position and heading, run its animation state, then advance both
- * animations and place the shadow. */
 void UnknownVsPlayer::Behavior() {
     mFellOffThisFrame = 0;
     (this->*sVsPlayerMoveStates[mMoveState].state)();
@@ -585,10 +474,6 @@ void UnknownVsPlayer::Behavior() {
     mShadow.InitModel(&mModel.mat4x3, FX32_CONST(80), FX32_CONST(500), FX32_CONST(80), ENT_POSE_PARTICLE_BONE);
 }
 
-/* Set up the figure for player slot playerNo at x: both models, the pose
- * animation for this kind of entry scene, the texture sequence at a random
- * frame, the shadow and the start position. Kinds 0 and 2 start idle; the
- * others start in movement state 7. */
 int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
     BTP_File *textureFile;
 
@@ -631,8 +516,6 @@ int UnknownVsPlayer::Init(unsigned char kind, unsigned char playerNo, int x) {
     return 1;
 }
 
-/* Send every present player's figure toward its exit, and pick the one the
- * camera follows: player 2, else 1, else 3, else 0. */
 void dEntObj_c::SendPlayersToExits() {
     int i;
     unsigned char *present = gSessionSlotPresent;
@@ -646,19 +529,18 @@ void dEntObj_c::SendPlayersToExits() {
         player++;
     }
 
-    if (gSessionSlotPresent[2] != 0) // the focus goes to slot 2 first, then 1, then 3
-        mFocusedPlayer = 2; // slot 2
+    if (gSessionSlotPresent[2] != 0)
+        mFocusedPlayer = 2;
     else if (gSessionSlotPresent[1] != 0)
         mFocusedPlayer = 1;
     else if (gSessionSlotPresent[3] != 0)
-        mFocusedPlayer = 3; // slot 3 comes last
+        mFocusedPlayer = 3;
     else
         mFocusedPlayer = 0;
     mAnimActive = 0;
     mState = STATE_WAIT_FOR_EXIT;
 }
 
-/* Stop the selection animation and return the chosen figure to idle. */
 void dEntObj_c::StopSelectAnim() {
     int localPlayer;
     if (mAnimActive == 0)
@@ -668,9 +550,6 @@ void dEntObj_c::StopSelectAnim() {
     mAnimActive = 0;
 }
 
-/* Once every figure is idle, play the selection one-shot on player
- * playerNo's figure (if it is this console's player) and put the selection
- * model over it. Returns 0 while any figure is still moving. */
 int dEntObj_c::PlaySelectAnimWhenIdle(int playerNo) {
     if (mAnimActive != 0)
         return 1;
@@ -690,8 +569,6 @@ int dEntObj_c::PlaySelectAnimWhenIdle(int playerNo) {
     return 1;
 }
 
-/* Walk every figure to its slot for the current player count, and play the
- * join or leave sound when the count changed. */
 void dEntObj_c::WalkPlayersToSlots() {
     s32 i;
     UnknownVsPlayer *player = mPlayers;
@@ -709,7 +586,6 @@ void dEntObj_c::WalkPlayersToSlots() {
     mPlayerCount = playerCount;
 }
 
-/* Put the selection model over player playerNo's figure, 0x32 units up. */
 void dEntObj_c::SetMarkerPosition(int playerNo) {
     UnknownVsPlayer *player = mPlayers + playerNo;
     Vector3 *position = &player->mPosition;
@@ -724,9 +600,6 @@ void dEntObj_c::SetMarkerPosition(int playerNo) {
     mAnmModel.mat4x3 = gScratchMtx;
 }
 
-/* The exit x for player slot playerNo, from the row for the current player
- * count. The column-map byte is widened unsigned, unlike the standing table
- * lookup below, and the negative check never fires. */
 int dEntObj_c::GetExitX(int playerNo) {
     unsigned int count = gSessionPlayerCount;
     int row;
@@ -742,8 +615,6 @@ int dEntObj_c::GetExitX(int playerNo) {
     return exitRow[playerNo];
 }
 
-/* The standing x for player slot playerNo, laid out the same way as the
- * exit table above. Here the signed column-map value -1 selects column 3. */
 int dEntObj_c::GetStandingX(int playerNo) {
     u32 count = gSessionPlayerCount;
     int row;
@@ -758,7 +629,6 @@ int dEntObj_c::GetStandingX(int playerNo) {
     return sVsPlayerStandingX[row][playerNo];
 }
 
-/* Rebuild the projection and the view from the camera eye and target. */
 void dEntObj_c::SetCamera() {
     Matrix4x3 view;
     G3i_PerspectiveW_(FX_SinCosTable_[ENT_FOV_IDX * 2], FX_SinCosTable_[ENT_FOV_IDX * 2 + 1], FX32_CONST(4.0 / 3.0), FX32_ONE, FX32_CONST(5000), FX32_ONE, true,
@@ -768,7 +638,6 @@ void dEntObj_c::SetCamera() {
     gClipper.SetProjection(FX32_CONST(4.0 / 3.0), DEG(23), FX32_ONE, FX32_CONST(5000));
 }
 
-/* Releases the models and animations InitResources loaded. */
 int dEntObj_c::CleanupResources() {
     CleanCommonModelDataArr();
     sEntObjYoshiModel.Release();
@@ -802,7 +671,6 @@ int dEntObj_c::CleanupResources() {
     return 1;
 }
 
-/* Draws the stage model, shadows, particles, the four figures and the arrow. */
 int dEntObj_c::Render() {
     mModel.Render(0);
     dExtShadowModel_c::RenderAll();
@@ -822,8 +690,6 @@ int dEntObj_c::Render() {
     return 1;
 }
 
-/* Per frame: moves the four figures, puts back those that fell off, and notes when
- * all have reached the exits. */
 int dEntObj_c::Behavior() {
     if (mSuspended == 0) {
         int i;
@@ -868,8 +734,6 @@ int dEntObj_c::Behavior() {
     return 1;
 }
 
-/* Loads the entry stage model, the arrow (not on the results screen) and the Yoshi
- * models and animations, then places the four figures. */
 int dEntObj_c::InitResources() {
     int i;
     int kind;
@@ -912,8 +776,7 @@ int dEntObj_c::InitResources() {
     mModel.SetFile((BMD_File *)sE3StartMapR00Model.filePtr, 1, -1);
 
     MTX_Scale43_Veneer(&gScratchMtx, FX32_CONST(125.0), FX32_CONST(125.0), FX32_CONST(125.0));
-    /* 0x888 is +0x1c inside the dExtSimpleModel_c at 0x86c -- its mat4x3. The cartridge's own
-       ~dEntObj_c proves the extent; see tools/dtor_members.py. */
+
     mModel.mat4x3 = gScratchMtx;
 
     if (param1 != ENT_OBJ_RESULTS) {
@@ -962,26 +825,12 @@ int dEntObj_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* dEntObj_c_classInit                                             */
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves dEntObj_c through RTTI,
- * allocation size, vtable identity, and the ENTRY_OBJECT registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. The array runtime passes each element address and ignores
- * lifecycle results; explicit function-pointer casts mark that runtime ABI
- * boundary. */
 dEntObj_c *dEntObj_c_classInit(void) {
     return new dEntObj_c;
 }
 
-/* -------------------------------------------------------------------------- */
-/* _ZN15UnknownVsPlayerC1Ev                                        */
-/* -------------------------------------------------------------------------- */
 UnknownVsPlayer::UnknownVsPlayer() {}
-/* The twenty-two file-scope resource handles, in retail initializer order:
-   four model files, sixteen animation files, then two texture-sequence
-   files. */
+
 ModelFile sE3StartMapR00Model(FILE_E3_START_MAP_R00_BMD);
 ModelFile sArrowModel(FILE_ARROW_BMD);
 AnimFile sArrowAnim(FILE_ARROW_BCA);
@@ -1005,18 +854,12 @@ AnimFile sEntObjJumpAnim(FILE_JUMP_BCA);
 TexSeqFile sEntObjYTxWaitTexSeq(FILE_Y_TX_WAIT_BTP);
 TexSeqFile sEntObjYTxSleepWaitTexSeq(FILE_Y_TX_SLEEP_WAIT_BTP);
 
-/* The entry-stage object's base profile: the factory, then the same priority
-   in both halfwords. */
 extern "C" BaseSpawnInfo<dEntObj_c> g_profile_ENTRY_OBJECT = {
     dEntObj_c_classInit,
     0x015a,
     0x015a,
 };
 
-/* The two per-figure dispatch tables: ten movement handlers for mMoveState,
-   six animation handlers for mAnimState; the unused indices point at the
-   empty handlers. mwcc cannot link-time-initialize pointer-to-member
-   records, so the initializer copies the descriptor records in. */
 extern "C" UnknownVsPlayerStateRow sVsPlayerMoveStates[10] = {
     {&UnknownVsPlayer::MoveNone},
     {&UnknownVsPlayer::MoveToSlot},
@@ -1050,8 +893,4 @@ EntAnimSlot *sLosePoseAnims[4] = {
     0,
 };
 
-/* Animation-sequence selector. -1 asks the next Update to pick a fresh pattern
- * index; otherwise StatePose uses it to choose a handle from
- * sLosePoseAnims and shifts it right by two. Zero-filled storage, so it
- * sits in .bss immediately ahead of the animation file handles. */
 int sPosePattern;

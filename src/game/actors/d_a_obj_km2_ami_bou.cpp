@@ -1,15 +1,3 @@
-//cpp
-/* What stays:
- * - sObjKm2AmiBouClps is the CLPS block, outside this TU. The KCL
- *   and BMD handles are the file-scope objects at the bottom.
- * - The destructor stays inline so D1 stays above D0.
- *
- * daObjKm2_Ami_Bou_c, the Fire Sea net pole. It bobs on the sine
- * table. param1 other than 0xffff drops the spawn Y by 300 and bobs
- * up by 7; otherwise it bobs down by 3. classInit is the KM2_AMI_BOU
- * factory. This TU owns g_profile_KM2_AMI_BOU.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_km2_ami_bou_AssetId { ASSET_KM2_AMI_BOU_BMD = 0x065d, ASSET_KM2_AMI_BOU_KCL = 0x065e };
 
 #include "daObjKm2_Ami_Bou_c.h"
@@ -20,21 +8,20 @@ enum d_a_obj_km2_ami_bou_AssetId { ASSET_KM2_AMI_BOU_BMD = 0x065d, ASSET_KM2_AMI
 
 enum {
     kUnsetParam = 0xffff,
-    kLoweredY = 0x12c000, /* 300.0 */
-    kRiseAmp = 0x7000,    /* 7.0 */
-    kFallAmp = 0x3000,    /* 3.0 */
+    kLoweredY = 0x12c000,
+    kRiseAmp = 0x7000,
+    kFallAmp = 0x3000,
     kPhaseStep = 0x100,
     kMeshScale = 0x199,
     kCylinderRadius = 0x35555,
-    kCylinderHeight = 0x258000, /* 600.0 */
+    kCylinderHeight = 0x258000,
     kClsnFlags = 0x0280000c,
-    kOnScreenRange = 0x400000 /* 1024.0 */
+    kOnScreenRange = 0x400000
 };
 
-extern ClsnFile gKm2AmiBouCollisionFile;  /* KCL */
-extern ModelFile gKm2AmiBouModelFile; /* BMD */
+extern ClsnFile gKm2AmiBouCollisionFile;
+extern ModelFile gKm2AmiBouModelFile;
 extern CLPS_Block sObjKm2AmiBouClps;
-/* local extern: the shared arm9 sine table has no header. */
 
 daObjKm2_Ami_Bou_c *daObjKm2_Ami_Bou_c_classInit() {
     return new daObjKm2_Ami_Bou_c();
@@ -42,7 +29,7 @@ daObjKm2_Ami_Bou_c *daObjKm2_Ami_Bou_c_classInit() {
 
 extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_KM2_AMI_BOU = {
     daObjKm2_Ami_Bou_c_classInit,
-    0x008e, /* KM2_AMI_BOU registry id 142 */
+    0x008e,
     0x00d5,
     2,
     0x00100000,
@@ -89,7 +76,5 @@ s32 daObjKm2_Ami_Bou_c::CleanupResources() {
     return 1;
 }
 
-/* Retail construction order; the compiler registers each destructor
- * beside its object. */
 ModelFile gKm2AmiBouModelFile(ASSET_KM2_AMI_BOU_BMD);
 ClsnFile gKm2AmiBouCollisionFile(ASSET_KM2_AMI_BOU_KCL);

@@ -1,46 +1,13 @@
-//cpp
-/* dsmt_input_lock -- ov007 unit: 3 functions, .text only.
- *
- * The menu's input locks. ov007 is the title and file-select menu program
- * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so
- * no class name is claimed and the file is named after its module.
- *
- * What the code does. sInputLocks is a table of ten int flags:
- * InputLock_Clear clears lock `index`, InputLock_Set sets it to 1
- * and InputLock_IsSet reads it. Every caller passes index 0. The message
- * window sets lock 0 while it opens and clears it when it closes, menu
- * states set it on their first tick and clear it once their transition ends,
- * and the cursor's key handling, the picker's touch handling and the item
- * views' touch selection all ignore input while it is set. Three sites load
- * InputLock_Clear or InputLock_Set as a function pointer.
- *
- * Edges: the table (the 0x28-byte bss block) is referenced by
- * these three functions and nothing else in the overlay. It sits in link
- * order between the bss words dsmt_texture's functions use
- * (gTextureNextSlot to gPaletteNextSlot) and the one dsmt_menu_mem's use. The
- * neighbours Stroke_DrawRibbon and Touch_Update (the touch-record
- * update) reference none of it.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * sInputLocks is the ten-flag table defined in this unit.
- */
-
 int sInputLocks[10];
 
-/* Nonzero while input lock `index` is set. */
 int InputLock_IsSet(int index) {
     return sInputLocks[index];
 }
 
-/* Sets input lock `index`. */
 extern "C" void InputLock_Set(int index) {
     sInputLocks[index] = 1;
 }
 
-/* Clears input lock `index`. */
 extern "C" void InputLock_Clear(int index) {
     sInputLocks[index] = 0;
 }

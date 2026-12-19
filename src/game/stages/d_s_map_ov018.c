@@ -1,26 +1,15 @@
-/* Stage data of level 10, "Snow Mt" in the debug stage select (files
- * data/stage/snow_mt/: Cool, Cool Mountain). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_SNOW_MT_ALL_BMD = 0x07bf,
     ASSET_SNOW_MT_KCL = 0x07bd,
     ASSET_SNOW_MT_ICG_BIN = 0x07c0,
     ASSET_SNOW_MT_ICL_BIN = 0x07c1,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The small actor blocks reserve three entry slots. Counts of one or two leave
- * the remaining slots as all-ones padding. */
 
 extern const u16 sSnowMtArea0TexAnimRotations[1];
 extern const fx32 sSnowMtArea0TexAnimScales[1];
@@ -368,12 +357,10 @@ StandardEntry sSnowMtArea0Star4Objects[3] = {
 };
 
 StandardEntry sSnowMtEntrances[5] = {
-    /* 0: from Castle 1F, sCastle1fExits[2] */
     {0x0000, (s16)0xf9c0, 0x1068, (s16)0xf63c, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, (s16)0xf9c0, 0x09c4, (s16)0xf704, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, (s16)0xf9c0, 0x09c4, (s16)0xf7cc, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, (s16)0xf9c0, 0x09c4, (s16)0xf894, 0x0000, 0x4000, 0x0000, 0x0008},
-    /* 4: from Snow Slider, sSnowSliderExits[0] */
     {0x0000, 0x0a28, (s16)0xee6c, 0x10cc, 0x0000, 0x2000, 0x0000, 0x0018},
 };
 

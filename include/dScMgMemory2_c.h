@@ -1,10 +1,3 @@
-/* Memory Master (MG_MEMORY_J). Twenty cards, three player markers, one cursor.
- * Deal them face-up, hide them, then touch matching pairs.
- *
- * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
- * same record the card, roulette, BSC, Monte Carlo and Memory Match scenes
- * embed there. The compiler builds and destroys it.
- */
 #ifndef DSCMGMEMORY2_C_H
 #define DSCMGMEMORY2_C_H
 #include "dScMgSingle3DBase_c.h"
@@ -31,8 +24,7 @@ struct dMgMemory2Player_c {
     s32 y;
     s32 speed;
     s16 angle;
-    /* Unsigned: PlayerDrop's `!= 0` test loads it with ldrh. The clamp
-     * after the decrement reads it as signed, `(s16)delay < 0`. */
+
     u16 delay;
     u8 active;
     u8 dropped;
@@ -43,7 +35,7 @@ struct dMgMemory2Player_c {
 struct dMgMemory2Cursor_c {
     s32 x;
     s32 y;
-    u16 blinkTimer; /* toggles the cursor frame every 20 ticks */
+    u16 blinkTimer;
     u8 pad_0a[2];
     u8 visible;
     u8 frame;
@@ -59,13 +51,12 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     virtual ~dScMgMemory2_c();
 
     s32 InitResources();
-    virtual void StartRound(int arg);  /* slot 18 */
-    virtual int CanEndState(int mode); /* slot 19 */
-    virtual void OnDealDone();         /* slot 21 */
+    virtual void StartRound(int arg);
+    virtual int CanEndState(int mode);
+    virtual void OnDealDone();
     s32 Behavior();
     s32 Render();
 
-    /* Numeric order follows the five pointer-to-member dispatch tables. */
     enum SceneState { STATE_SETUP = 0, STATE_PLAY, STATE_JUDGE_PAIRS, STATE_RESULT, STATE_EXIT };
 
     enum CardState {
@@ -145,35 +136,35 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     void StateSetup();
     void SetupDifficulty();
 
-    Dealer mDealer;                  /* 0x4f38 */
+    Dealer mDealer;
     static const int CARD_NUM = 20;
-    dMgMemory2Card_c mCards[CARD_NUM]; /* 0x51a8 */
-    dMgMemory2Player_c mPlayers[3];  /* 0x5388 */
-    dMgMemory2Cursor_c mCursor;      /* 0x53c4 */
-    s32 mState;                      /* 0x53d4 */
-    s32 mSubstate;                   /* 0x53d8 */
-    u8 pad_53dc[4];                  /* 0x53dc */
-    u16 mRoundTimer;                 /* 0x53e0 */
-    u16 mCardTimer;                  /* 0x53e2 */
-    u16 mResultTimer;                /* 0x53e4 */
-    s16 mDealSignals;                /* 0x53e6 -- incremented by the dealer animation */
-    s16 mCardsDealt;                 /* 0x53e8 -- cards activated by round-deal states */
-    u16 mTargetPairs;                /* 0x53ea */
-    u16 mPreviewTimer;               /* 0x53ec */
-    u8 mSelectedValues[2];           /* 0x53ee */
-    u8 mSelectedCards[2];            /* 0x53f0 */
+    dMgMemory2Card_c mCards[CARD_NUM];
+    dMgMemory2Player_c mPlayers[3];
+    dMgMemory2Cursor_c mCursor;
+    s32 mState;
+    s32 mSubstate;
+    u8 pad_53dc[4];
+    u16 mRoundTimer;
+    u16 mCardTimer;
+    u16 mResultTimer;
+    s16 mDealSignals;
+    s16 mCardsDealt;
+    u16 mTargetPairs;
+    u16 mPreviewTimer;
+    u8 mSelectedValues[2];
+    u8 mSelectedCards[2];
     static const int VALUE_NUM = 11;
-    u8 mValueCounts[VALUE_NUM];      /* 0x53f2 */
-    u8 mPreviewCards[8];             /* 0x53fd */
-    u8 mPairsFound;                  /* 0x5405 */
-    u8 mSelectedCount;               /* 0x5406 */
-    u8 mUnusedCount;                     /* 0x5407 */
-    u8 mMisses;                      /* 0x5408 */
-    u8 mMaxMisses;                   /* 0x5409 */
-    u8 mDifficulty;                  /* 0x540a */
-    u8 mMessageVisible;              /* 0x540b */
-    u8 mInputSeen;                   /* 0x540c */
-    u8 pad_540d[3];                  /* 0x540d */
+    u8 mValueCounts[VALUE_NUM];
+    u8 mPreviewCards[8];
+    u8 mPairsFound;
+    u8 mSelectedCount;
+    u8 mUnusedCount;
+    u8 mMisses;
+    u8 mMaxMisses;
+    u8 mDifficulty;
+    u8 mMessageVisible;
+    u8 mInputSeen;
+    u8 pad_540d[3];
 };
 
 typedef char dScMgMemory2_c_size_must_be_0x5410[sizeof(dScMgMemory2_c) == 0x5410 ? 1 : -1];

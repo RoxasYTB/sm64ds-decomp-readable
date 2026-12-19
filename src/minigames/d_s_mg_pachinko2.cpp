@@ -1,26 +1,3 @@
-//cpp
-/* The destructor is declared first in the class header, so this TU owns the
- * key function and emits dScMgPachinko2_c's vtable and RTTI; the ROM's own
- * copies live in ov006 .data, and these are discarded at link time.
- *
- * Functions run in ROM order here, lowest address first, under `#pragma
- * defer_codegen off`. Do not reorder. Each optimisation pragma sits in its
- * own push/pop bracket around the one member that needs it.
- *
- * The scene's three PMF state tables dispatch on this class: cups at
- * sPachinko2CupStateTable (5 states on the two 0x20 records at 0x5620), balls at
- * sPachinko2BallStateTable (8 states on mBalls[]), paddles at
- * sPachinko2PaddleStateTable (15 states on the three 0x40 records at 0x5260). The
- * descriptor records they are built from live at data_ov006_0213da*; the
- * runtime copies are made by __sinit_ov006_02131cd0.
- *
- * leftovers:
- * - PlotSubBg2Pixels keeps an unused receiver: every call passes the
- *   scene in r0 and the body only uses (a1, a2, a3). Memberized with the
- *   others for the uniform call shape.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgPachinko2_c_AssetId {
     ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN = 0x0005,
     ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN = 0x005c,
@@ -53,20 +30,17 @@ enum dScMgPachinko2_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
-/* Behavior's phase (mPhase) */
 #define PACHINKO2_SETUP   0
 #define PACHINKO2_PLAY    1
 #define PACHINKO2_TIME_UP 2
 #define PACHINKO2_RESULTS 3
 
-/* Table sizes: the arrays live in dScMgPachinko2_c.h. */
 #define PACHINKO2_NUM_CUPS    2
 #define PACHINKO2_NUM_PADDLES 3
 #define PACHINKO2_NUM_BALLS   48
 #define PACHINKO2_NUM_POPUPS  16
 #define PACHINKO2_NUM_SPARKS  16
 
-/* mLaneConfig picks one of six paddle layouts; these four change the pattern. */
 #define PACHINKO2_NUM_LANE_CONFIGS 6
 #define PACHINKO2_LANES_ORBIT      1
 #define PACHINKO2_LANES_BOX        3
@@ -74,63 +48,57 @@ enum dScMgPachinko2_c_AssetId {
 #define PACHINKO2_LANES_CROSS      5
 
 #define PACHINKO2_FRAMES_PER_SECOND 60
-#define PACHINKO2_ROUND_SECONDS     30 /* StartCountdown */
-#define PACHINKO2_END_DELAY         64 /* mEndTimer once the round is over */
-#define PACHINKO2_MAX_LEVEL         9998 /* mLevel clamp */
-#define PACHINKO2_FIRST_BALL_DELAY  16 /* mNextBallDelay when the round starts */
-#define PACHINKO2_COUNT_SOUND_2_ABOVE 10 /* countdown above this ticks COUNT_TIMER_2 */
-#define PACHINKO2_COUNT_SOUND_1_ABOVE 3  /* above this, COUNT_TIMER_1; else COUNT_TIMER_0 */
+#define PACHINKO2_ROUND_SECONDS     30
+#define PACHINKO2_END_DELAY         64
+#define PACHINKO2_MAX_LEVEL         9998
+#define PACHINKO2_FIRST_BALL_DELAY  16
+#define PACHINKO2_COUNT_SOUND_2_ABOVE 10
+#define PACHINKO2_COUNT_SOUND_1_ABOVE 3
 
-/* Screen layout, px. */
 #define PACHINKO2_CENTER_X 128
-#define PACHINKO2_LAUNCH_X 128   /* where balls are launched from */
+#define PACHINKO2_LAUNCH_X 128
 #define PACHINKO2_LAUNCH_Y 32
-#define PACHINKO2_LAUNCH_RADIUS 6 /* a ball this close to the launch point has not been pulled yet */
+#define PACHINKO2_LAUNCH_RADIUS 6
 
-/* Sub-screen BG2 holds the aim line: 4bpp, 8x8 tiles. */
 #define PACHINKO2_BG2_BYTES       0x6000
 #define PACHINKO2_TILE_PIXEL_MASK 7
-#define PLOT_DOT_SIZE             2 /* PlotSubBg2Pixels draws a 2x2 dot */
+#define PLOT_DOT_SIZE             2
 #define AIM_NUM_SEGMENTS          2
 #define AIM_LEFT_PIVOT_X          0x6c
 #define AIM_RIGHT_PIVOT_X         0x94
 #define AIM_PIVOT_Y               0x22
 #define AIM_LINE_OFFSET           4
-#define AIM_LINE_COLOR            2 /* pixel value written into the 4bpp tile */
+#define AIM_LINE_COLOR            2
 
-/* Resource loading in Init-time helpers. */
 #define PACHINKO2_BG_PLTT_OFFSET 0x60
 #define PACHINKO2_BG_PLTT_BYTES  0x1a0
-#define PACHINKO2_SCREEN_BYTES   0x800 /* one 32x32 BG screen */
+#define PACHINKO2_SCREEN_BYTES   0x800
 #define PACHINKO2_OBJ_PLTT_BYTES 0x100
 #define PACHINKO2_SCREEN_ROWS    24
 #define PACHINKO2_SCREEN_COLS    32
 
-/* A random 0 or 1. */
 #define PACHINKO_COIN_FLIP() PACHINKO_RAND(2)
 
-/* Cups: the two catchers at the bottom. */
 #define CUP_NO_LAST_MOVE      0xff
-#define CUP_SENSE_HALF_WIDTH  0x18 /* a ball this close (px) to a cup triggers a hop */
+#define CUP_SENSE_HALF_WIDTH  0x18
 #define CUP_SENSE_DEPTH       0x40
 #define CUP_HOP_START_VX      FX32_CONST(1.5)
 #define CUP_IDLE_FRAME        0x10
-#define CUP_LEFT_ONE_IN       4    /* the decision hops left when this roll gives 0 */
+#define CUP_LEFT_ONE_IN       4
 #define CUP_MAX_HOPS          6
-#define CUP_MAX_REPEATS       2    /* the same kind of move twice in a row forces a change */
+#define CUP_MAX_REPEATS       2
 #define CUP_ANIM_TICKS        4
 #define CUP_LAND_STEPS        3
 #define CUP_HOP_ANIM_STEPS    6
 #define CUP_WAIT_STEPS        8
 #define CUP_WAIT_ALT_STEPS    7
-#define CUP_PHASE_SETTLE      2 /* heading for the rest position */
-#define CUP_STOPS_SLOW        2 /* offsets into the Left/RightStops tables: edge, slow-down, rest */
+#define CUP_PHASE_SETTLE      2
+#define CUP_STOPS_SLOW        2
 #define CUP_STOPS_REST        4
 #define CUP_HOP_MIN_VX        FX32_CONST(0.5)
 #define CUP_HOP_ACCEL         0x80
 #define CUP_BOUNCE_VX         FX32_CONST(1)
 
-/* Score popups and sparks. */
 #define POPUP_GRAVITY      0x200
 #define POPUP_SETTLE_LIFE  0x30
 #define POPUP_Y_OFFSET     72
@@ -138,7 +106,6 @@ enum dScMgPachinko2_c_AssetId {
 #define SPARK_HOLD_TICKS   8
 #define SPARK_NUM_FRAMES   4
 
-/* Paddles (the clouds that carry the balls). */
 #define PADDLE_THIRD_BIT          2
 #define PADDLE_FLY_AWAY_DELAY     136
 #define PADDLE_GATHER_DELAY       64
@@ -173,7 +140,7 @@ enum dScMgPachinko2_c_AssetId {
 #define PADDLE_TURN_DELAY         64
 #define PADDLE_SPEED_CAP          FX32_CONST(0.75)
 #define PADDLE_LOOP_SPEED_CAP     FX32_CONST(1)
-#define PADDLE_BRAKE_FLOOR        FX32_CONST(0.25) /* braking stops below this speed */
+#define PADDLE_BRAKE_FLOOR        FX32_CONST(0.25)
 #define PADDLE_BRAKE              8
 #define PADDLE_LOOP_ACCEL         0x80
 #define PADDLE_CROSS_VACCEL       0x10
@@ -181,7 +148,7 @@ enum dScMgPachinko2_c_AssetId {
 #define PADDLE_CROSS_VRETURN      0x30
 #define PADDLE_WEAVE_VACCEL       0xc
 #define PADDLE_ORBIT_RADIUS       80
-#define PADDLE_BOX_STEP_UP        2 /* box-loop step that moves toward PADDLE_BOX_TOP_Y */
+#define PADDLE_BOX_STEP_UP        2
 #define PADDLE_BOX_BOTTOM_BRAKE_Y 0x60
 #define PADDLE_BOX_BOTTOM_Y       0x40
 #define PADDLE_BOX_TOP_BRAKE_Y    0xa0
@@ -194,9 +161,8 @@ enum dScMgPachinko2_c_AssetId {
 #define PADDLE_ENTER_VX           0x200
 #define PADDLE_ORBIT_ENTER_VX     0xf00
 
-/* Balls. */
 #define BALL_SCORED_FRAMES        64
-#define BALL_SCORED_POPUP_AT      32 /* timer value at which the +1 popup appears */
+#define BALL_SCORED_POPUP_AT      32
 #define BALL_SCORED_Y_OFFSET      0x12
 #define BALL_SCORED_SPEED         FX32_CONST(2)
 #define BALL_DRAG_MAX_X           0xf8
@@ -204,7 +170,7 @@ enum dScMgPachinko2_c_AssetId {
 #define BALL_DRAG_MAX_Y           0xb8
 #define BALL_DRAG_MIN_Y           8
 #define BALL_PULL_FAST_DELTA      10
-#define BALL_MIN_PULL             0x10 /* shorter pulls drop the ball back on the launcher */
+#define BALL_MIN_PULL             0x10
 #define BALL_STRONG_PULL          0x40
 #define BALL_GRAVITY_STEP         0x10
 #define BALL_TUMBLE_GRAVITY_STEP  0x20
@@ -224,15 +190,12 @@ enum dScMgPachinko2_c_AssetId {
 #define BALL_WALKOFF_MIN_X        16
 #define BALL_INITIAL_PREV_DIST    4
 
-/* Indices into sPachinko2CupStateTable, named after the state each row runs. */
 #define CUP_INIT      0
 #define CUP_WAIT      1
 #define CUP_HOP_LEFT  2
 #define CUP_HOP_RIGHT 3
 #define CUP_DECIDE    4
 
-
-/* Indices into sPachinko2PaddleStateTable, named after the state each row runs. */
 #define PADDLE_SPAWN          0
 #define PADDLE_DESCEND        1
 #define PADDLE_SWEEP          2
@@ -249,8 +212,6 @@ enum dScMgPachinko2_c_AssetId {
 #define PADDLE_DROP_BALLS     13
 #define PADDLE_FLY_AWAY       14
 
-
-/* Indices into sPachinko2BallStateTable, named after the state each row runs. */
 #define BALL_WAIT_GRAB 0
 #define BALL_AIM       1
 #define BALL_FLYING    2
@@ -260,25 +221,19 @@ enum dScMgPachinko2_c_AssetId {
 #define BALL_REMOVE    6
 #define BALL_SCORED    7
 
-
 namespace Sound {
 void PlayBank2_2D(unsigned int id);
 }
 
-/* The pointer-to-member tables dispatch on this class. */
 typedef void (dScMgPachinko2_c::*PMF)(int);
 
 struct Entry {
     PMF pmf;
 };
 
-/* A random integer in [0, n): the top 15 bits of the shared generator,
-   scaled. The same macro as d_s_mg_pachinko.cpp's. */
 #define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 extern "C" {
-
-/* --- shared ov004, main and library helpers --- */
 extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern int Mg_RenderSpriteBothScaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
 extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
@@ -296,15 +251,12 @@ extern void PlayBank2AtScreenX(int, int);
 extern void *LoadFile(int handle);
 extern void Deallocate(void *);
 extern void DecompressLZ16(void *src, void *dst);
-/* local extern: nitro/gx/gx_load.h leaves GX_LoadBG3Scr out until
- * decl_common.h's non-const spelling of it goes. */
+
 extern void GX_LoadBG3Scr(void *, u32, u32);
 
-/* --- ROM data this TU reads --- */
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern OamAttr *sPachinkoPipeSprites[];
-/* Sprite lists: each run ends at the entry whose attr3 is 0xffff. */
 OamAttr sPachinko2SparkSprite0[11] = {
     {0x00f0, 0x41e9, 0x501a, 0x0000}, {0x00f4, 0x41f4, 0x501c, 0x0000},
     {0x80f4, 0x0004, 0x501e, 0x0000}, {0x4004, 0x01f4, 0x505c, 0x0000},
@@ -396,15 +348,13 @@ extern const unsigned char sPachinko2CupWaitTimes[8] = {4, 2, 3, 2, 4, 2, 3, 2};
 extern const int sPachinko2CupX[2] = {0x40, 0xc0};
 extern const int sPachinko2CrossRowY[2] = {0xffffff98, 0xffffff68};
 extern const int sPachinko2PaddleFlyAwayVX[3] = {0x400, 0xfffffc00, 0x0};
-/* Per-cup wait-animation frame runs, read through
- * sPachinko2CupWaitFramesPerCup[cup][animStep]. */
+
 extern const unsigned short sPachinko2CupWaitFramesCup0[8] = {16, 19, 20, 19, 20, 19, 16, 0};
 extern const unsigned short sPachinko2CupWaitFramesCup1[8] = {16, 17, 18, 17, 18, 17, 16, 0};
 extern const unsigned short sPachinko2CupWaitTimesAlt[8] = {5, 5, 80, 8, 80, 5, 75, 0};
 extern const s32 sPachinko2CupRightStops[6] = {0x60, 0xe0, 0x58, 0xd8, 0x40, 0xc0};
 extern const s32 sPachinko2CupLeftStops[6] = {0x20, 0xa0, 0x28, 0xa8, 0x40, 0xc0};
-/* Per-lane paddle limits, indexed [lane][paddle]: descend stops the paddle at
- * a screen Y, sweep caps |vx|, gather is the Y it steers back to. */
+
 extern const int sPachinko2PaddleDescendLimitsLaneConfig5[2] = {0xffffff98, 0xffffff68};
 extern const int sPachinko2PaddleSweepLimitsLaneConfig5[2] = {0x00000c00, 0x00000c00};
 extern const int sPachinko2PaddleSweepLimitsLaneConfig2[2] = {0x00002000, 0x00000800};
@@ -435,24 +385,19 @@ const unsigned short *sPachinko2CupWaitFramesPerCup[2] = {
     sPachinko2CupWaitFramesCup0,
     sPachinko2CupWaitFramesCup1,
 };
-/* Per-lane paddle gather Y rows, indexed by mLaneConfig. */
 const int *sPachinko2PaddleGatherTargets[6] = {
     sPachinko2PaddleGatherTargetsLaneConfig0, sPachinko2PaddleGatherTargetsLaneConfig1, sPachinko2PaddleGatherTargetsLaneConfig2,
     sPachinko2PaddleGatherTargetsLaneConfig3, sPachinko2PaddleGatherTargetsLaneConfig4, sPachinko2PaddleGatherTargetsLaneConfig5,
 };
 
-/* The three pointer-to-member tables the helpers dispatch through. */
 extern Entry sPachinko2CupStateTable[];
 extern Entry sPachinko2BallStateTable[];
 extern PMF sPachinko2PaddleStateTable[];
-
-} /* extern "C" */
+}
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 extern int ScreenXToPan(int a);
 extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
-/* Both variants come from this one definition: D1 stores this class's
-   vtable and calls dScMgBase_c's D2; D0 adds dScMgBase_c::operator delete. */
 dScMgPachinko2_c::~dScMgPachinko2_c() {}
 
 void dScMgPachinko2_c::CupSlot_DrawAll() {
@@ -460,12 +405,11 @@ void dScMgPachinko2_c::CupSlot_DrawAll() {
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
         if (mCups[i].visible) {
             Mg_RenderSpriteBoth(sPachinkoPipeSprites[mCups[i].frame], mCups[i].x >> 12,
-                                mCups[i].y >> 12, -1, 2); /* OAM priority 2 */
+                                mCups[i].y >> 12, -1, 2);
         }
     }
 }
 
-/* Arm both cups and reset their movement history. */
 void dScMgPachinko2_c::CupSlot_ResetAll() {
     int i;
 
@@ -852,8 +796,6 @@ void dScMgPachinko2_c::Spark_DrawAll() {
     }
 }
 
-/* Hold the first frame until timer reaches eight, then advance each
- * update. The timer is not reset between frames. */
 void dScMgPachinko2_c::Spark_UpdateAll() {
     for (int i = 0; i < PACHINKO2_NUM_SPARKS; i++) {
         if (mHitFx[i].active == 0)
@@ -891,7 +833,7 @@ void dScMgPachinko2_c::Spark_Spawn(int x, int y) {
 void dScMgPachinko2_c::DrawScore() {
     if (mPhase < PACHINKO2_TIME_UP)
         return;
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6 /* digits */);
+    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6 );
 }
 
 void dScMgPachinko2_c::DrawTopRecord() {
@@ -902,8 +844,7 @@ void dScMgPachinko2_c::DrawTopRecord() {
 
 void dScMgPachinko2_c::StartRoundEnd(int a) {
     char *dst;
-    /* volatile: the ROM spills the fill value to the stack and reloads it;
-       a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
+
     volatile unsigned short v;
     mPhase = PACHINKO2_RESULTS;
     mEndTimer = PACHINKO2_END_DELAY;
@@ -989,7 +930,6 @@ void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
                     int dx = (mPaddles[idx].x - mBalls[i].x) >> 12;
                     int dy = (mPaddles[idx].y - mBalls[i].y) >> 12;
                     if (dx >= -PADDLE_HIT_HALF_WIDTH && dx <= PADDLE_HIT_HALF_WIDTH && dy >= 0 && dy <= PADDLE_HIT_DEPTH) {
-                        /* Catch the center; the next two bands bounce the ball. */
                         if (dx >= -PADDLE_CATCH_HALF_WIDTH && dx <= PADDLE_CATCH_HALF_WIDTH) {
                             mPaddles[idx].ballsHeld++;
                             mBalls[i].visible = 0;
@@ -1053,7 +993,6 @@ void dScMgPachinko2_c::Paddle_StateFlyAway(int i) {
 }
 
 void dScMgPachinko2_c::Paddle_StateDropBalls(int idx) {
-
     if (mPaddles[idx].timer != 0) {
         mPaddles[idx].timer -= 1;
         if ((short)mPaddles[idx].timer < 0) {
@@ -1086,11 +1025,6 @@ void dScMgPachinko2_c::Paddle_StateGather(int i) {
         int deltaX = PACHINKO2_CENTER_X - (mPaddles[i].x >> 12);
         int currentY = mPaddles[i].y;
 
-        /* Kept: the self-select orders the rsb for deltaX before the y
-           subtract. Six plain spellings (no temporaries, deltaY first or
-           last, x/y temporaries) all swap those two words. Kept (#821 r97):
-           eight declaration orders (targetY last, currentY first, a y >> 12
-           or deltaY local, none) are 2 words off as well. */
         currentY = deltaX ? currentY : currentY;
         mPaddles[i].angle = cstd::atan2(targetY - (currentY >> 12), deltaX);
 
@@ -1233,7 +1167,7 @@ void dScMgPachinko2_c::Paddle_Hit(int i) {
     mPaddles[i].savedVx = mPaddles[i].vx;
     mPaddles[i].savedVy = mPaddles[i].vy;
     mPaddles[i].vx = 0;
-    mPaddles[i].vx = 0; /* stored twice in the ROM too */
+    mPaddles[i].vx = 0;
     mPaddles[i].vy = FX32_CONST(2);
 
     if (mPaddles[i].flip != 0)
@@ -1683,7 +1617,7 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
     mPaddles[idx].vy = FX32_CONST(2);
 
     mPaddles[idx].sound =
-        Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4 /* track of the float loop */, 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
+        Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGM_JUGEM_FLOAT, 4 , 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
 }
 
 void dScMgPachinko2_c::Paddle_UpdateAll() {
@@ -1718,8 +1652,6 @@ void dScMgPachinko2_c::Paddle_ClearAll() {
 }
 
 void dScMgPachinko2_c::CheckCountdownEnd() {
-    /* volatile: the ROM spills the fill value to the stack and reloads it;
-       a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
     volatile unsigned short v;
     char *dst;
     if (mCountdown != 0)
@@ -1761,8 +1693,6 @@ void dScMgPachinko2_c::UpdateCountdown() {
 }
 
 void dScMgPachinko2_c::ClearAimLine() {
-    /* volatile: the ROM spills the fill value to the stack and reloads it;
-       a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
     volatile unsigned short fill;
     int n = mHeldBall;
     int dx, dy;
@@ -1793,12 +1723,7 @@ void dScMgPachinko2_c::ClearAimLine() {
 }
 
 #pragma push
-/* Kept: without opt_loop_invariants off the hoisted x >> 3 and x & 7 swap
- * order and the row and column take other registers (10 of 32 words).
- * Plain (x - 1 + j, y - 1 + i) bodies with it on are 31 words: the ROM
- * spills the shared 0 for j to the stack (measured #821). */
-/* Kept (#821 r79): x, lo, hi and col recomputed in the inner loop, do-while loops and an x
-   counter are 10, 10 and 34 words off of 32. */
+
 #pragma opt_loop_invariants off
 void dScMgPachinko2_c::PlotSubBg2Pixels(int a1, int a2, int a3) {
     int i, j, x, lo, hi, col, row, yb, s;
@@ -1821,14 +1746,12 @@ void dScMgPachinko2_c::PlotSubBg2Pixels(int a1, int a2, int a3) {
 }
 #pragma pop
 
-/* The same guide line as dScMgPachinko_c::DrawAimLine, its twin: two
- * segments from the fixed pivots (0x6c, 0x22) and (0x94, 0x22). */
 void dScMgPachinko2_c::DrawAimLine() {
     int k;
     int tx;
     int ty;
     int idx;
-    volatile unsigned short fill; /* fill value; see StartRoundEnd */
+    volatile unsigned short fill;
     int cx;
     int cy;
     int dx;
@@ -1975,8 +1898,6 @@ void dScMgPachinko2_c::Ball_HitAt(int x, int z, int d) {
     }
 }
 
-/* Bounce the ball at y=168: reverse and quarter vertical velocity, stop
- * horizontal motion, reset animation and play the sound at the ball's x. */
 void dScMgPachinko2_c::Ball_Bounce(int i) {
     mBalls[i].state = BALL_HOP;
     mBalls[i].vy = -mBalls[i].vy >> 2;
@@ -2052,22 +1973,6 @@ void dScMgPachinko2_c::Ball_StateWaitGrab(int i) {
     DrawAimLine();
 }
 
-/* dScMgPachinko2_c ball i under a live pen record: while the pen is down the
-   ball follows the pen (x/y = pen + held offset, clamped to the field, offset
-   re-derived); on release it aims the ball at (0x80, 0x20) and launches it.
-   Touch record reads: the pen y is gTouchInfo[idx].y at both sites, but the
-   pen x is still a volatile byte read through a flat byte view of gTouchInfo
-   strided by 4. That is a launder, kept because nothing natural reaches the
-   ROM: plain gTouchInfo[idx].x/.y at both sites is 16 words off (r3/r6
-   colouring at the first site, the literal hoisting at the second), a
-   volatile TouchInfo at both 165, a volatile &gTouchInfo[idx].x 14.
-   Re-measured (#821, 2026-11-16): typed gTouchInfo[idx].x at the first site
-   alone is 5 words off (r3/r6 swapped) with y read first, y declared first,
-   the shift operands swapped or u8 locals; read inline 9; through a
-   TouchInfo reference 0x374. Typed at the second site alone is 11.
-   (#821 r109: with y typed, x typed at the first site is 5 words off, at
-   the second 11, at both 16; the second site's y must index by idx --
-   gTouchInfo[gActivePlayerSlot].y there is 200 words off.) */
 void dScMgPachinko2_c::Ball_StateAim(int i) {
     int idx = gActivePlayerSlot;
 
@@ -2079,8 +1984,7 @@ void dScMgPachinko2_c::Ball_StateAim(int i) {
         int dist;
         int sq;
         int prev;
-        /* Kept (#821 r79): inline TouchX/TouchY(slot) accessors returning int or u8, at both
-           sites or either alone, are 16 words off. */
+
         int tx = ((volatile u8 *)&gTouchInfo->x)[idx * 4];
         int ty = gTouchInfo[idx].y;
 
@@ -2422,13 +2326,7 @@ void dScMgPachinko2_c::ResetRound() {
     Cup_HideAll();
 }
 
-/* Slot 18, overriding dScMgBase_c::StartRound(int). That name is a
-   placeholder borrowed from dActor_c by slot index. */
 void dScMgPachinko2_c::StartRound(int n) {
-    /* Reading through `ro` keeps mwcc from holding &mLevel in a register,
-       which costs a word: plain mLevel++ and mLevel = mLevel + 1 both build
-       add r2, r4, #0xbc and come out 4 bytes long. The twin
-       (d_s_mg_pachinko.cpp) keeps the same read. */
     const dScMgPachinko2_c *ro = this;
 
     mPhase = PACHINKO2_SETUP;
@@ -2438,7 +2336,6 @@ void dScMgPachinko2_c::StartRound(int n) {
             mLevel = PACHINKO2_MAX_LEVEL;
     } else {
         mLevel = 0;
-        /* dead clamp, kept: dropping it changes the code */
         if (mLevel > PACHINKO2_MAX_LEVEL)
             mLevel = PACHINKO2_MAX_LEVEL;
     }
@@ -2446,7 +2343,6 @@ void dScMgPachinko2_c::StartRound(int n) {
     ResetRound();
 }
 
-/* Slot 9. */
 s32 dScMgPachinko2_c::Render() {
     DrawTopRecord();
     DrawScore();
@@ -2459,7 +2355,6 @@ s32 dScMgPachinko2_c::Render() {
     return 1;
 }
 
-/* Slot 6. mPhase selects which helpers run this frame. */
 s32 dScMgPachinko2_c::Behavior() {
     switch (mPhase) {
     case PACHINKO2_SETUP:
@@ -2509,12 +2404,9 @@ s32 dScMgPachinko2_c::Behavior() {
     return 1;
 }
 
-/* Slot 0. Loads both screens' backgrounds and OBJ graphics, then runs the
-   three helpers and the two stores of Behavior's case 0. */
 s32 dScMgPachinko2_c::InitResources() {
     char *b;
     char *dst;
-    /* volatile: the ROM stores each fill value to the stack and reloads it */
     volatile u16 fill;
     volatile u16 tile;
     void *objChar;
@@ -2524,7 +2416,7 @@ s32 dScMgPachinko2_c::InitResources() {
     int y;
     int x;
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG3; /* main BG3 on */
+    gMainScreenLayers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(1);
     G2_BG3Mosaic(0);
     G2_SetBG3Offset(0, 0);
@@ -2571,7 +2463,7 @@ s32 dScMgPachinko2_c::InitResources() {
 
     InitBrush(0, MG_BRUSH_BG2, 0);
 
-    G2S_SetBG3Priority(2) /* BG3 priority */;
+    G2S_SetBG3Priority(2) ;
     G2S_BG3Mosaic(0);
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
@@ -2608,7 +2500,7 @@ s32 dScMgPachinko2_c::InitResources() {
     ChooseLaneConfig();
     Paddle_SpawnForLanes();
     Cup_ShowAll();
-    Mg_SetTopScreenYOffset(0x20); /* top screen y offset, px */
+    Mg_SetTopScreenYOffset(0x20);
 
     mRunDuringFade = 1;
     mNextBallDelay = PACHINKO2_FIRST_BALL_DELAY;
@@ -2622,10 +2514,6 @@ dScMgPachinko2_c *dScMgPachinko2_c_classInit(void) {
 
 BaseSpawnInfo<dScMgPachinko2_c> g_profile_MG_TAMAIRE = {dScMgPachinko2_c_classInit, 0x171, 0x171};
 
-/* The three state tables, defined in retail copy order: the 8-row ball
-   table, the 15-row paddle table, then the 5-row cup table. mwcc emits
-   __sinit_d_s_mg_pachinko2.cpp from these definitions, copying the ROM
-   .data records. */
 Entry sPachinko2BallStateTable[8] = {
     {&dScMgPachinko2_c::Ball_StateWaitGrab}, {&dScMgPachinko2_c::Ball_StateAim},
     {&dScMgPachinko2_c::Ball_StateFlying},   {&dScMgPachinko2_c::Ball_StateTumble},

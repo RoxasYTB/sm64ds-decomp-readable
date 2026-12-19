@@ -1,44 +1,3 @@
-//cpp
-/* Lethal Lava Land coin puzzle.
- *
- * Two classes, one translation unit: their methods are interleaved in the
- * ROM, so one file has to emit both. daObjFl_Coin_c is the manager
- * (FL_COIN, 0xd8). daObjFl_Puzzle_c is a piece (FL_PUZZLE, 0x33c).
- * Typeinfo: _ZTI14daObjFl_Coin_c and _ZTI16daObjFl_Puzzle_c. The run ends with the piece's touch helper
- * MarkTouchedByPlayer, its collision callback StoodOnCallback and the
- * two registry factories. g_profile_FL_PUZZLE and g_profile_FL_COIN are
- * defined with the step scripts they sit between.
- *
- * Source order is the reverse of the ROM. mwccarm 2004/b56 emits one .text
- * section per function in reverse source order, so the highest address is
- * written first. Do not reorder. The destructor pairs are the exception:
- * each class's destructor is inline, and the two forcing calls at the
- * bottom of this file pull D1 out before D0, which is the cartridge order.
- *
- * How the puzzle runs. A piece starts in PIECE_STATE_INIT, which binds it to
- * the FL_COIN manager (actor 0x4f) and then hands it to PIECE_STATE_WAIT.
- * A step ends on the tick where mStepTimer reads 0x18 (24); the timer only
- * counts while the manager is gone or has no live coins. Then the next byte
- * of the piece's per-type script becomes mState: WAIT, or one of four moves
- * that shake the piece for 20 ticks (0x14) and then slide it 120 units per
- * tick along -X, +X, -Z or +Z for 4 ticks. A script ends in -1; a piece
- * taking the last entry (the byte after it is -1) rewinds the script and ORs
- * FLCOIN_FLAG_SCRIPT_WRAPPED into the manager's flags. A piece the player has
- * touched (mHadClsn, set by the collision callback MarkTouchedByPlayer on
- * actor 0xbf, PLAYER) keeps writing FLCOIN_FLAG_PLAYER_TOUCHED over them. The
- * manager moves to phase 1 on a frame where the flags are exactly both bits and
- * the player is within 1000 units, and then each WAIT-state piece spawns one
- * coin (actor 0x120) bound back to the manager.
- */
-
-// What stays, and why:
-// - StateInit reads the manager's position through a Vector3 pointer;
-//   spelling it as a plain member changes the bytes.
-// - mUnusedWord is only zeroed in this file.
-// - The two callback helpers keep their address names and stay free
-//   extern "C" functions.
-// - The two daWater_Hakidasi_c slots past this span are not piece methods.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjFl_Coin_c_AssetId {
     ASSET_FL_14_00_BMD = 0x05ff,
     ASSET_FL_14_00_KCL = 0x0600,
@@ -71,69 +30,41 @@ enum daObjFl_Coin_c_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_FL_COIN_STATE_WAIT_STEP_TIMER_FRAMES_LIMIT 24
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_FL_COIN_TYPE_PARAM_MASK 0xf
-#define OBJ_FL_COIN_SHAKE_FRAMES 20 /* mStepTimer frames the piece shakes before it slides (the sound plays on the last) */
-#define OBJ_FL_COIN_SLIDE_TICKS 4 /* ticks of a one-square slide */
-#define OBJ_FL_COIN_PIECE_COIN_PARAM 2 /* spawnParam of the coin a piece drops */
+#define OBJ_FL_COIN_SHAKE_FRAMES 20
+#define OBJ_FL_COIN_SLIDE_TICKS 4
+#define OBJ_FL_COIN_PIECE_COIN_PARAM 2
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Coin_c_ActorId {
     ACTOR_PLAYER = 191,
 };
 
-/* State table. Each entry is a pointer-to-member that Behavior
- * calls. The targets are the piece methods below. */
 typedef void (daObjFl_Puzzle_c::*PMF)();
 struct Entry {
     PMF pmf;
 };
 
-/* Actor IDs (symbols/actor_debug_names.tsv). */
 enum {
-    ACTOR_ID_FL_COIN = 0x4f, /* the manager, daObjFl_Coin_c */
-    ACTOR_ID_COIN = 0x120    /* daCoin_c */
+    ACTOR_ID_FL_COIN = 0x4f,
+    ACTOR_ID_COIN = 0x120
 };
 
 extern Entry sFlPuzzleStates[];
 extern SharedFilePtr *const sFlCoinModelFiles[];
 extern ClsnFile gFl1400CollisionFile;
 extern CLPS_Block sFlCoinClpsBlock;
-/* Per-type step scripts, indexed by mType (ov064 .data). */
 extern const s8 *sFlPuzzleStepScripts[];
 
-/* Reconstructed source-style name: SM64DS proves daObjFl_Puzzle_c through RTTI,
- * allocation size, vtable identity, and the FL_PUZZLE registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * The implementation was earlier named BowserPuzzlePiece.
- * Historical alias: BowserPuzzlePiece_Spawn.
- *
- * `new daObjFl_Puzzle_c` is the whole sequence the loose factory spelled by
- * hand: fBase_c::operator new(0x33c), dBgActor_c's base constructor, then the
- * vptr store. */
 daObjFl_Puzzle_c *daObjFl_Puzzle_c_classInit(void) {
     return new daObjFl_Puzzle_c;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjFl_Coin_c through RTTI,
- * allocation size, vtable identity, and the FL_COIN registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * The implementation was earlier named BowserPuzzleManager.
- * Historical alias: BowserPuzzleManager_Spawn.
- *
- * `new daObjFl_Coin_c` is the whole sequence the loose factory spelled by
- * hand: fBase_c::operator new(0xd8), dActor_c's base constructor, then the
- * vptr store. */
 daObjFl_Coin_c *daObjFl_Coin_c_classInit(void) {
     return new daObjFl_Coin_c;
 }
 
-/* The collision callback piece InitResources installs in mMeshCollider's
- * slot. The slot passes three arguments; the touch helper wants the last
- * two. long_calls keeps the pooled absolute tail call. */
 #pragma push
 #pragma long_calls on
 void daObjFl_Puzzle_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
@@ -141,14 +72,12 @@ void daObjFl_Puzzle_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c
 }
 #pragma pop
 
-/* The player (actor 0xbf) touched the piece: raise mHadClsn. */
 void daObjFl_Puzzle_c::MarkTouchedByPlayer(dActor_c *other) {
     u8 isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mHadClsn = 1;
 }
 
-/* Clears the piece-flag byte, the phase and the live-coin count. */
 s32 daObjFl_Coin_c::InitResources() {
     mPhase = 0;
     mPieceFlags = 0;
@@ -156,11 +85,6 @@ s32 daObjFl_Coin_c::InitResources() {
     return 1;
 }
 
-/* Picks the model and script from param1's low nibble (mType), loads the
- * model and the shared collision file, puts both matrices at the piece's
- * position, registers StoodOnCallback with the collider through
- * dBgW::SetStoodOnCallback, and starts in PIECE_STATE_INIT with the step marked running
- * and the coin spawn still allowed. */
 int daObjFl_Puzzle_c::InitResources() {
     mType = param1 & OBJ_FL_COIN_TYPE_PARAM_MASK;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlCoinModelFiles[mType]), 1, -1);
@@ -180,13 +104,11 @@ int daObjFl_Puzzle_c::InitResources() {
     return 1;
 }
 
-/* Phase 0 waits for a frame where the flags are exactly both bits and the
- * player is within 1000 units (0x3e8000), then moves to phase 1 and stays there. */
 s32 daObjFl_Coin_c::Behavior() {
     switch (mPhase) {
     case 0:
         if (mPieceFlags == (FLCOIN_FLAG_PLAYER_TOUCHED | FLCOIN_FLAG_SCRIPT_WRAPPED)) {
-            if (DistToCPlayer() < FX32_CONST(1000)) { /* player within 1000 units */
+            if (DistToCPlayer() < FX32_CONST(1000)) {
                 mPhase++;
             }
         }
@@ -197,11 +119,6 @@ s32 daObjFl_Coin_c::Behavior() {
     return 1;
 }
 
-/* Per frame: advance the step script if no step is running, run the current
- * state's handler from the table, tick the step timer (when the
- * manager is gone or has no live coins), rebuild the model matrix, and if
- * IsClsnInRange(0, 0) returns nonzero rebuild the collision matrix and update
- * the collider. */
 int daObjFl_Puzzle_c::Behavior() {
     AdvanceStepScript();
     (this->*sFlPuzzleStates[mState].pmf)();
@@ -209,7 +126,6 @@ int daObjFl_Puzzle_c::Behavior() {
     unsigned int id = mCoinMgrId;
     if (id != 0)
         mgr = (daObjFl_Coin_c *)dActor_c::FindWithID(id);
-    /* The step timer only runs while the manager is gone or has no live coins. */
     if (mgr == 0 || mgr->mLiveCoinCount == 0) {
         mStepTimer++;
     }
@@ -219,14 +135,11 @@ int daObjFl_Puzzle_c::Behavior() {
     return 1;
 }
 
-/* Draws the model. */
 int daObjFl_Puzzle_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* Disables the collider and releases this type's model file and the shared
- * collision file. */
 int daObjFl_Puzzle_c::CleanupResources() {
     unsigned char idx;
     mMeshCollider.Disable();
@@ -236,8 +149,6 @@ int daObjFl_Puzzle_c::CleanupResources() {
     return 1;
 }
 
-/* dExtSimpleModel_c matrix translation: the position (plus the shake offset on Y), each
- * axis shifted right by 3. */
 void daObjFl_Puzzle_c::UpdateModelMatrix() {
     int x = mPos.x >> 3;
     int y = (mPos.y + mShakeOffsetY) >> 3;
@@ -245,20 +156,12 @@ void daObjFl_Puzzle_c::UpdateModelMatrix() {
     Matrix4x3_FromTranslation(&mModel.mat4x3, x, y, z);
 }
 
-/* Builds a translation at the position (shake offset added to Y) in the scratch
- * matrix, copies it into mClsnMat, and hands it to the moving
- * mesh collider along with the Y angle. */
 void daObjFl_Puzzle_c::UpdateClsnMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y + mShakeOffsetY, mPos.z);
     mClsnMat = gScratchMtx;
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* Step script driver. While mHadClsn is set, writes FLCOIN_FLAG_PLAYER_TOUCHED into the
- * manager's flags. If no step is running, takes the next script byte as mState,
- * and when the byte after it is -1 rewinds the script and ORs
- * FLCOIN_FLAG_SCRIPT_WRAPPED into the manager's flags. Then marks a step as
- * running and restarts the step timer. */
 void daObjFl_Puzzle_c::AdvanceStepScript() {
     daObjFl_Coin_c *a;
     if (mHadClsn) {
@@ -284,12 +187,6 @@ void daObjFl_Puzzle_c::AdvanceStepScript() {
     mStepTimer = 0;
 }
 
-/* Shared move handler. dx/dz are the X/Z distance per tick (fix12) and
- * slideTicks the number of sliding ticks. Ticks 0..0x13 only shake (Y offset 0 on even ticks,
- * -0x6000 = -6 units on odd). Tick 0x14 clears the offset and plays sound
- * 0xe7 at the camera-space position; the piece slides on ticks 0x14 up to but
- * not including slideTicks + 0x14, and the first tick at or past that returns to
- * PIECE_STATE_WAIT and ends the step. */
 void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
     unsigned int st = mStepTimer;
 
@@ -317,10 +214,6 @@ void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
     mPos.z += dz;
 }
 
-/* PIECE_STATE_INIT. Finds the FL_COIN manager; if there is one, remembers its
- * unique ID, sets the manager's Y to this piece's Y (X and Z are read and
- * written back unchanged), ends the step and advances mState to WAIT. With no
- * manager the piece marks itself for destruction. */
 void daObjFl_Puzzle_c::StateInit() {
     daObjFl_Coin_c *a = (daObjFl_Coin_c *)dActor_c::FindWithActorID(ACTOR_ID_FL_COIN, 0);
     if (a != 0) {
@@ -334,8 +227,6 @@ void daObjFl_Puzzle_c::StateInit() {
     MarkForDestruction();
 }
 
-/* PIECE_STATE_WAIT. Once, when the manager reaches phase 1, spawns this piece's
- * coin. Ends the step once the timer has reached 0x18 (24). */
 void daObjFl_Puzzle_c::StateWait() {
     if (mCanSpawnCoin != 0) {
         unsigned int id = mCoinMgrId;
@@ -351,30 +242,22 @@ void daObjFl_Puzzle_c::StateWait() {
         mStepActive = 0;
 }
 
-/* PIECE_STATE_MOVE_NEG_X: 120 units (0x78000) per tick toward -X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegX() {
     ShakeThenSlide(-FX32_CONST(120), 0, OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-/* PIECE_STATE_MOVE_POS_X: 120 units per tick toward +X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosX() {
     ShakeThenSlide(FX32_CONST(120), 0, OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-/* PIECE_STATE_MOVE_NEG_Z: 120 units per tick toward -Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegZ() {
     ShakeThenSlide(0, -FX32_CONST(120), OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-/* PIECE_STATE_MOVE_POS_Z: 120 units per tick toward +Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosZ() {
     ShakeThenSlide(0, FX32_CONST(120), OBJ_FL_COIN_SLIDE_TICKS);
 }
 
-/* Spawns a COIN (0x120, spawn param 2) at this piece's position with the
- * piece's mAreaId and death-table ID -1. If it spawned and this piece
- * has a manager ID, finds the manager, stores its unique ID in the coin's
- * mPuzzleManagerID and bumps the manager's live-coin count. */
 void daObjFl_Puzzle_c::SpawnCoin() {
     dActor_c *spawned = dActor_c::Spawn(ACTOR_ID_COIN, OBJ_FL_COIN_PIECE_COIN_PARAM, mPos, 0, mAreaId, -1);
     daObjFl_Coin_c *found;
@@ -389,18 +272,14 @@ void daObjFl_Puzzle_c::SpawnCoin() {
     found->mLiveCoinCount += 1;
 }
 
-/* A delete expression forces the compiler-spelled deleting destructor. */
 void daObjFl_Puzzle_c_EmitDeletingDestructor(daObjFl_Puzzle_c *piece) {
     delete piece;
 }
 
-/* Force mwccarm to emit the class-body destructor as a genuine C++ D1. */
 void daObjFl_Puzzle_c_EmitDestructor(daObjFl_Puzzle_c *piece) {
     piece->~daObjFl_Puzzle_c();
 }
 
-/* Not called. The coin destructor is inline in the header; these two calls
- * are what ask mwccarm for the out-of-line D1 and D0. */
 void daObjFl_Coin_c_EmitDeletingDestructor(daObjFl_Coin_c *coin) {
     delete coin;
 }
@@ -409,8 +288,6 @@ void daObjFl_Coin_c_EmitDestructor(daObjFl_Coin_c *coin) {
     coin->~daObjFl_Coin_c();
 }
 
-/* The retail initializer constructs the fourteen model handles in file ID
- * order, then the collision handle, then fills the six-entry state table. */
 ModelFile gFl1400ModelFile(ASSET_FL_14_00_BMD);
 ModelFile gFl1401ModelFile(ASSET_FL_14_01_BMD);
 ModelFile gFl1402ModelFile(ASSET_FL_14_02_BMD);

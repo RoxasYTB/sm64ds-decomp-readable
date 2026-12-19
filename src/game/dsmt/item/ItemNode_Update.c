@@ -9,10 +9,6 @@ extern void ItemNode_UpdateIdleEffects(Ov007ItemNode *self);
 extern void ItemNode_PlayModeAnim(Ov007ItemNode *icon);
 extern void ItemNode_UpdateWiggle(Ov007ItemNode *self);
 
-/* Steps one item node a frame: ItemNode_PickNextState picks the item's next
- * state, Item_UpdateState runs it, shown items run their idle effects, sliding-in ones their animation, and
- * the node follows the item's position and visibility, hidden once it is
- * at or above y = -0x64 (Q12). */
 void ItemNode_Update(Ov007ItemNode *self) {
     int next = ItemNode_PickNextState(self);
     self->item->state->requestedState = next;

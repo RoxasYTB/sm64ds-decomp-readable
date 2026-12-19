@@ -1,17 +1,3 @@
-//cpp
-// leftovers:
-// - The six state handlers and DetectBowlingBall carry the SM64 koopa.inc.c
-//   names (koopa_the_quick_act_*); the State enum keeps its older names.
-//   FollowPath, BeginJump and PlayFootsteps are coined.
-// - daPly_c::ReleaseFromTalk(0x5a), the 0x1f PlaySub pairs, sounds 0x4d and
-//   0xec, and DropShadowRadHeight's last argument 0xf are named only by
-//   when this TU uses them.
-// - mUnusedAngle is written and never read here.
-// - ANIM_* names each BCA by when it plays. The animation files were not
-//   opened.
-// - dCcAc_c::Init and dBgCh_Actr::Init: only the radius and height are
-//   named. The trailing flag words stay the literals InitResources passes.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daRNk_c_AssetId {
     ASSET_NOKONOKO_BMD = 0x03ba,
     ASSET_NOKONOKO_JUMP_ED_BCA = 0x03be,
@@ -42,49 +28,43 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-#define R_NK_PARAM_PATH_ID_MASK 0xf /* param1 bits holding the path id */
-#define R_NK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
-#define R_NK_MODEL_SCALE 0x14cc /* mScale on all three axes: ~1.3 */
-#define R_NK_JUMP_POINT_MASK 0x3f /* param1 bit fields: path point (minus one) at which he jumps */
-#define R_NK_NO_JUMP_POINT 0xff /* mPathPtToJumpAt1/2 when the field names point 0 or 1: never jumps */
-#define R_NK_STAR_ID_MASK 0xf /* mAngle.x's low nibble is the star id */
-#define R_NK_CHOICE_NO 2 /* gMsgChoiceResult: the player declined the race */
-#define R_NK_RELEASE_DELAY_FRAMES 90 /* ReleaseFromTalk: frames the player waits before leaving the talk */
-#define R_NK_SLOPE_GAIN 7 /* uphill speed scale is normalY * this - 6 */
-#define R_NK_SPEED_MUL_NORMAL 4 /* target speed is this times 6 units a frame */
+#define R_NK_PARAM_PATH_ID_MASK 0xf
+#define R_NK_STAR_MARKER_TYPE 2
+#define R_NK_MODEL_SCALE 0x14cc
+#define R_NK_JUMP_POINT_MASK 0x3f
+#define R_NK_NO_JUMP_POINT 0xff
+#define R_NK_STAR_ID_MASK 0xf
+#define R_NK_CHOICE_NO 2
+#define R_NK_RELEASE_DELAY_FRAMES 90
+#define R_NK_SLOPE_GAIN 7
+#define R_NK_SPEED_MUL_NORMAL 4
 #define R_NK_SPEED_MUL_ALT_LEVEL 6
 #define R_NK_SPEED_MUL_CATCH_UP 8
-#define R_NK_ACCEL_UNIT FX32_CONST(0.1) /* speed step per speedMul and frame */
-#define R_NK_STAR_SPAWN_MODE 4 /* UntrackAndSpawnStar's howToSpawnStar */
-#define R_NK_BALL_SPEED_MARGIN FX32_CONST(0.7) /* the ball ahead only matters if it is slower than this share of his speed */
-#define R_NK_FOOT_A_FIRST 2 /* run-animation frames on which the left foot comes down... */
+#define R_NK_ACCEL_UNIT FX32_CONST(0.1)
+#define R_NK_STAR_SPAWN_MODE 4
+#define R_NK_BALL_SPEED_MARGIN FX32_CONST(0.7)
+#define R_NK_FOOT_A_FIRST 2
 #define R_NK_FOOT_A_LAST 8
-#define R_NK_FOOT_B_FIRST 0x13 /* ...and the right foot */
+#define R_NK_FOOT_B_FIRST 0x13
 #define R_NK_FOOT_B_LAST 0x19
-#define R_NK_FOOTSTEP_SIDE_OFFSET 30 /* units to the side of his position that the dust appears */
+#define R_NK_FOOTSTEP_SIDE_OFFSET 30
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES 60
 #define R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES 60
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define R_NK_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define R_NK_SHADOW_ALPHA 15
 
-/* daRNk_c::mStep in StateShowInitText. */
 #define INIT_TEXT_STEP_TURN 0
 #define INIT_TEXT_STEP_START_TALK 1
 #define INIT_TEXT_STEP_TALK 2
 
-/* daRNk_c::mStep in StateRace (BeginJump sets JUMP). */
 #define RACE_STEP_RELEASE_PLAYER 0
 #define RACE_STEP_WAIT_TALK_END 1
 #define RACE_STEP_RUN 2
 #define RACE_STEP_JUMP 3
 
-/* daRNk_c::mStep in StateAfterRace: the result talk, then IDLE and the chat loop. */
 #define AFTER_RACE_STEP_WAIT 0
 #define AFTER_RACE_STEP_TURN 1
 #define AFTER_RACE_STEP_RESULT_MESSAGE 2
@@ -99,133 +79,100 @@ namespace cstd {
 s16 atan2(s32, s32);
 }
 
-/* Actor IDs (symbols/actor_debug_names.tsv). */
 enum {
-    kRaceFlagActorId = 0xcd,    /* RACE_FLAG: daRFlag_c, the finish flag */
-    kIronBallActorId = 0xdc     /* IRONBALL: daIbl_c, the rolling iron ball */
+    kRaceFlagActorId = 0xcd,
+    kIronBallActorId = 0xdc
 };
 
-/* Message IDs handed to daPly_c::ShowMessage, named by when each is shown
-   rather than by their text. LEVEL_ID 0x18 (kAltLevelID) uses different
-   message IDs for the offer and the result, and a 36-unit cruise speed. */
 enum {
-    MSG_OFFER_NOT_MARIO = 0x9e, /* offer, player is not Mario */
-    MSG_OFFER = 0x91,           /* offer to Mario */
-    MSG_OFFER_ALT_LEVEL = 0xc4, /* offer to Mario when LEVEL_ID is kAltLevelID */
-    MSG_RESULT_KOOPA_FIRST = 0x14d, /* Koopa reached the flag before the player */
-    MSG_RESULT_CANNON = 0x14c,  /* the player got there first but used a cannon */
-    MSG_RESULT_PLAYER_FIRST = 0x92, /* the player got there first */
-    MSG_RESULT_ALT_LEVEL = 0xc5,    /* ... when LEVEL_ID is kAltLevelID */
-    MSG_RESULT_NOT_MARIO = 0x9f,    /* result talk with a player who is not Mario */
-    MSG_CHAT_MARIO = 0xa0,      /* later chatter, Mario */
-    MSG_CHAT_NOT_MARIO = 0xa1   /* later chatter, anyone else */
+    MSG_OFFER_NOT_MARIO = 0x9e,
+    MSG_OFFER = 0x91,
+    MSG_OFFER_ALT_LEVEL = 0xc4,
+    MSG_RESULT_KOOPA_FIRST = 0x14d,
+    MSG_RESULT_CANNON = 0x14c,
+    MSG_RESULT_PLAYER_FIRST = 0x92,
+    MSG_RESULT_ALT_LEVEL = 0xc5,
+    MSG_RESULT_NOT_MARIO = 0x9f,
+    MSG_CHAT_MARIO = 0xa0,
+    MSG_CHAT_NOT_MARIO = 0xa1
 };
 
-enum { kAltLevelID = 0x18 };    /* LEVEL_ID with its own offer/result message IDs and cruise speed */
+enum { kAltLevelID = 0x18 };
 
-/* Ids by when they play. */
 enum {
-    kSfxFootstep = 0xe4,   /* a foot comes down in the run cycle */
-    kSfxTurnToTalk = 0xec, /* Koopa has finished turning to face the player */
-    /* Played at the race start (two positional calls) and, in 2D, when the
-     * post-race talk begins; the sound itself is unidentified. */
+    kSfxFootstep = 0xe4,
+    kSfxTurnToTalk = 0xec,
+
     kSfx4D = 0x4d,
-    kMusicRace = 0x41 /* loaded on layer 2 when the race starts, stopped when it ends */
+    kMusicRace = 0x41
 };
 
-/* Distances, in fix12 units (0x1000 = 1.0; the numbers here are the whole-unit
-   values). */
 enum {
-    kStartTalkDist = 0xc8000,   /* 200: the player must be this close before Koopa speaks first */
-    kChatDist = 0x190000,       /* 400: post-race talks start inside this */
-    kBallAheadRange = 0x190000, /* 400: ball ahead of Koopa matters inside this */
-    kBallBehindRange = 0x12c000,/* 300: ball in the rear half matters inside this */
-    kCatchUpDist = 0x7d0000,    /* 2000: once the flag is touched, farther from the player than this and he runs at his fastest */
-    kMsgAnchorHeight = 0xc8000, /* 200: ShowMessage's anchor is this far above Koopa */
-    kDustHeight = 0x28000,      /* 40: landing dust is spawned this far above his feet */
-    kStarSpawnHeight = 0x64000  /* 100: the star appears this far above him */
+    kStartTalkDist = 0xc8000,
+    kChatDist = 0x190000,
+    kBallAheadRange = 0x190000,
+    kBallBehindRange = 0x12c000,
+    kCatchUpDist = 0x7d0000,
+    kMsgAnchorHeight = 0xc8000,
+    kDustHeight = 0x28000,
+    kStarSpawnHeight = 0x64000
 };
 
-/* Turning speed: 0x800 a frame (0x10000 is a full turn). */
 enum { kTurnStep = 0x800 };
 
-/* dExtFrameCtrl_c playback flags for SetAnim, inferred rather than read from the
-   animation files (dExtFrameCtrl_c.h only says "loop flags"; 0x40000000 = play once
-   is a reading of how they are used). Most animations played with kAnimPlayOnce
-   are later waited on with Finished/WillHitFrame (RUN_START, LAND, BRAKE);
-   ANIM_JUMP is played once and never waited on. The idle, talk and run cycles
-   are played with 0. */
 enum {
     kAnimLoop = 0,
     kAnimPlayOnce = 0x40000000
 };
 
-/* Non-virtual state handlers. daRNk_c is already complete here; the
-   pointer-to-member call through mState still matches. */
 typedef void (daRNk_c::*StateFunc)();
 
-/* The animation each handle below has loaded. Names are by when SetAnim
-   plays them. */
-#define ANIM_IDLE      (gdaRNkNokonokoWait1AnimationFile.filePtr)   /* after talking, after stopping, at spawn */
-#define ANIM_TALK      (gdaRNkNokonokoWait2AnimationFile.filePtr)   /* turned to face the player and talking */
-#define ANIM_RUN_START (gRNkNokonokoWalkStAnimationFile.filePtr)   /* at the start of the race; then ANIM_RUN */
-#define ANIM_RUN       (gRNkNokonokoWalkAnimationFile.filePtr)   /* the looping run; speed follows mHorzSpeed */
-#define ANIM_JUMP      (gNokonokoJumpStAnimationFile.filePtr)   /* in the air */
-#define ANIM_LAND      (gNokonokoJumpEdAnimationFile.filePtr)   /* on landing, or when the path ends; then ANIM_RUN */
-#define ANIM_BRAKE     (gdaRNkNokonokoWalkEdAnimationFile.filePtr)   /* STATE_PULL_UP's last frame to a stop */
+#define ANIM_IDLE      (gdaRNkNokonokoWait1AnimationFile.filePtr)
+#define ANIM_TALK      (gdaRNkNokonokoWait2AnimationFile.filePtr)
+#define ANIM_RUN_START (gRNkNokonokoWalkStAnimationFile.filePtr)
+#define ANIM_RUN       (gRNkNokonokoWalkAnimationFile.filePtr)
+#define ANIM_JUMP      (gNokonokoJumpStAnimationFile.filePtr)
+#define ANIM_LAND      (gNokonokoJumpEdAnimationFile.filePtr)
+#define ANIM_BRAKE     (gdaRNkNokonokoWalkEdAnimationFile.filePtr)
 
-/* Play a BCA on Koopa's dExtAnmModel_c at normal speed (0x1000 = 1.0), from frame 0. */
 #define SET_ANIM(this, bca, flags) \
     (this)->mAnmModel.SetAnim((BCA_File *)(bca), (flags), 0x1000, 0)
 
-/* FollowPath's result. */
 enum {
-    PATH_DONE = -1,             /* reached the last node: the path is finished */
+    PATH_DONE = -1,
     PATH_TRAVELLING = 0,
-    PATH_NODE_REACHED = 1       /* reached a node and turned to the next */
+    PATH_NODE_REACHED = 1
 };
 
-/* DetectBowlingBall's result: what the rolling ball asks of Koopa. */
 enum {
-    BALL_BEHIND_STOP_AND_JUMP = -1, /* ball in the rear half and faster: stop and jump */
+    BALL_BEHIND_STOP_AND_JUMP = -1,
     BALL_NONE = 0,
-    BALL_AHEAD_JUMP = 1         /* ball ahead and slow enough to jump over */
+    BALL_AHEAD_JUMP = 1
 };
 
-/* Table of six pointers-to-member, one per State, built by
-   __sinit_d_a_r_nk.cpp. */
 extern StateFunc sRNkStates[6];
 
-/* Positional sound at the actor's camera-space position (Sound::Play(NCS_SEQARC_SCENE, id, pos)). */
-/* This scalar entry follows its C definition, including u16 startFrame.
-   dExtAnmModel_c.h instead declares u32; that shared contract is still unresolved. */
-/* Play2D(NCS_SEQARC_SCENE, id): a sound with no position. */
 extern "C" unsigned int Sound_PlayBank3_2D(unsigned int id);
-extern signed char gCurrentSublevel; /* LEVEL_ID */
-extern u8 gShowRaceTimer;            /* nonzero: dMeter_c draws the race timer */
+extern signed char gCurrentSublevel;
+extern u8 gShowRaceTimer;
 void PlayBank3SoundAtPosition(u32 a, const Vector3 *b);
-extern u8 gMsgChoiceResult;            /* MESSAGE_RESULT: which answer the player picked (1 or 2) */
-extern Timer gRaceTimer;            /* TIME_TIMER: the course timer */
-/* The existing C initializer erases pointer slots to integers. Keep the
-   evidenced actor view here; repairing the shared initializer is separate. */
-/* The files InitResources loads and CleanupResources releases; see ANIM_*. */
-extern ModelFile gdaRNkNokonokoModelFile;          /* the model (BMD) */
-extern AnimFile gRNkNokonokoWalkStAnimationFile;               /* ANIM_RUN_START */
-extern AnimFile gRNkNokonokoWalkAnimationFile;               /* ANIM_RUN */
-extern AnimFile gdaRNkNokonokoWalkEdAnimationFile; /* ANIM_BRAKE */
-extern AnimFile gdaRNkNokonokoWait1AnimationFile;  /* ANIM_IDLE */
-extern AnimFile gdaRNkNokonokoWait2AnimationFile;  /* ANIM_TALK */
-extern AnimFile gNokonokoJumpStAnimationFile;               /* ANIM_JUMP */
-extern AnimFile gNokonokoJumpEdAnimationFile;               /* ANIM_LAND */
+extern u8 gMsgChoiceResult;
+extern Timer gRaceTimer;
+
+extern ModelFile gdaRNkNokonokoModelFile;
+extern AnimFile gRNkNokonokoWalkStAnimationFile;
+extern AnimFile gRNkNokonokoWalkAnimationFile;
+extern AnimFile gdaRNkNokonokoWalkEdAnimationFile;
+extern AnimFile gdaRNkNokonokoWait1AnimationFile;
+extern AnimFile gdaRNkNokonokoWait2AnimationFile;
+extern AnimFile gNokonokoJumpStAnimationFile;
+extern AnimFile gNokonokoJumpEdAnimationFile;
 
 int *daRNk_c_classInit(void)
 {
     return (int *)new daRNk_c;
 }
 
-/* Load the model and animations, set up the collision, read the actor's
-   parameters (see the banner) and start at the first path node. Returns 0 if
-   the model or shadow cannot be set up. */
 int daRNk_c::InitResources()
 {
     dExtSimpleModel_c::LoadFile(gdaRNkNokonokoModelFile);
@@ -241,10 +188,9 @@ int daRNk_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-    mScale.x = R_NK_MODEL_SCALE; /* 0x14cc / 0x1000 = ~1.3 (1.2998) */
+    mScale.x = R_NK_MODEL_SCALE;
     mScale.y = R_NK_MODEL_SCALE;
     mScale.z = R_NK_MODEL_SCALE;
-    /* Body cylinder: radius 120 units, height 300 units. */
     mdCcAc_c.Init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mState = STATE_WAIT_FOR_PLAYER;
     mUnusedAngle = 0;
@@ -252,9 +198,8 @@ int daRNk_c::InitResources()
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mVertAccel = -FX32_CONST(2);           /* gravity: 2 units a frame squared */
-    mTerminalVelocity = -FX32_CONST(60);   /* 60 units a frame */
-    /* Mesh collision: 120 units by 120 units. */
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     mWithMeshClsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
     mPathPtr.FromID(param1 & R_NK_PARAM_PATH_ID_MASK);
     mNumPathPts = mPathPtr.NumNodes();
@@ -279,7 +224,6 @@ int daRNk_c::InitResources()
     return 1;
 }
 
-/* Release the eight shared files, and stop the race music if it is playing. */
 int daRNk_c::CleanupResources()
 {
     gdaRNkNokonokoModelFile.Release();
@@ -295,9 +239,6 @@ int daRNk_c::CleanupResources()
     return 1;
 }
 
-/* Per frame: run the handler for mState, advance the animation, put the
-   steered heading (mPrevAngle.y) into mAngle.y, move and collide, refresh the
-   body cylinder and draw the drop shadow. */
 int daRNk_c::Behavior()
 {
     StateFunc *states = sRNkStates;
@@ -312,8 +253,6 @@ int daRNk_c::Behavior()
     return 1;
 }
 
-/* dExtSimpleModel_c is the real class now, through daRNk_c.h: HideMaterial is its own
-   non-virtual and the slot-5 virtual is Render, which dExtAnmModel_c overrides. */
 int daRNk_c::Render()
 {
     mAnmModel.HideMaterial(0, 1);
@@ -321,9 +260,6 @@ int daRNk_c::Render()
     return 1;
 }
 
-/* Drop shadow: build a matrix from the position (divided by 8, as the shadow
-   matrix expects) and heading in the scratch matrix, copy it into the model's matrix,
-   and give DropShadowRadHeight a radius and height of 160 units. */
 void daRNk_c::UpdateModelAndShadow() {
     struct Vector3 v;
     Vec3_Asr(&v, &this->mPos, R_NK_POS_SHIFT);
@@ -333,12 +269,6 @@ void daRNk_c::UpdateModelAndShadow() {
     DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), R_NK_SHADOW_ALPHA);
 }
 
-/* STATE_WAIT_FOR_PLAYER. Count mStateTimer down first (a declined offer sets
-   it to 60 frames). Then look for the closest player; if there is one within
-   200 units and daPly_c::StartTalk accepts, find
-   the race flag, remember its ID, arm it (mHasTouchedFlag = 0; the flag
-   starts at 0xff, disarmed), turn
-   toward the player and go to STATE_OFFER_RACE. */
 void daRNk_c::StateWaitBeforeRace() {
     unsigned short val;
     struct Vector3 v;
@@ -377,20 +307,6 @@ void daRNk_c::StateWaitBeforeRace() {
     this->mStep = 0;
 }
 
-/* STATE_OFFER_RACE. Offer the race after the player finishes talking.
- *   step 0  turn toward the player (0x800 a frame, mAngle.y following); once
- *           facing, switch to the talk animation, play the cue, and for Mario
- *           note it in mIsTalkingToMario (Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY) is called too;
- *           its meaning is not recovered)
- *   step 1  when the player's talk state reads 0, show the offer (a different
- *           message for a player who is not Mario, and for LEVEL_ID 0x18)
- *   step 2  when the talk state reads 2 (apparently: the player has answered), read
- *           MESSAGE_RESULT: 1 starts the race (STATE_RACE, mStateTimer = 50);
- *           2, or a player who is not Mario, goes back to
- *           STATE_WAIT_FOR_PLAYER with a 60-frame pause; both of those set
- *           the idle animation. An answer other than 1 or 2 from Mario
- *           changes neither state nor animation. In every case step returns
- *           to 0, mHorzSpeed to 0, and the course timer is reset. */
 void daRNk_c::StateShowInitText() {
     switch (this->mStep) {
     case INIT_TEXT_STEP_TURN:
@@ -437,13 +353,13 @@ void daRNk_c::StateShowInitText() {
         if (this->mIsTalkingToMario != 0) {
             if (gMsgChoiceResult == 1) {
                 this->mState = daRNk_c::STATE_RACE;
-                this->mStateTimer = 50; /* 50 frames; nothing in STATE_RACE reads it */
+                this->mStateTimer = 50;
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
                 this->mUnusedAngle = 0;
                 this->mIsTalkingToMario = 0;
             } else if (gMsgChoiceResult == R_NK_CHOICE_NO) {
                 this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
-                this->mStateTimer = 60; /* 60 frames before he speaks again */
+                this->mStateTimer = 60;
                 this->mPlayer->HasFinishedTalking();
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
                 this->mIsTalkingToMario = 0;
@@ -463,22 +379,6 @@ void daRNk_c::StateShowInitText() {
     }
 }
 
-/* STATE_RACE.
- *   step 0  wait for daPly_c::ReleaseFromTalk(0x5a) to report non-zero
- *   step 1  two PlaySub calls (arguments unidentified) bracket a wait for the
- *           talk to finish (talk state -1); then the race starts: sound,
- *           race music, mIsRacing, the run-start animation, the course timer
- *           shown and started
- *   step 2  run the path (FollowPath). When it reports the end, find
- *           the flag, stop the timer and go to STATE_PULL_UP, recording in
- *           mPlayerWon whether the flag was already touched, then touch it
- *           himself. Otherwise: pick a target speed, accelerate toward it,
- *           turn toward the path, set the run animation's speed, and jump if
- *           he is at a jump node or the ball asks him to; if he walks off an
- *           edge he goes to step 3
- *   step 3  in the air: keep turning toward the path; land (back to step 2,
- *           landing dust) when the mesh collision says he is on the ground,
- *           or finish the race if the path ends mid-air */
 void daRNk_c::StateRace() {
     int progress;
     int speedMul;
@@ -523,10 +423,7 @@ void daRNk_c::StateRace() {
             return;
         }
         status = DetectBowlingBall();
-        /* Uphill slowdown: when the angle between his heading and the way the
-           floor tilts (atan2 of the floor normal's x and z) is at least 0x6000
-           (135 degrees), scale by normalY * 7 - 6 (1.0 on level ground, less
-           on a slope); otherwise full speed (1.0). */
+
         if (this->GetSubtraction(this->mPrevAngle.y,
                                  cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= FX32_CONST(6))
             speedScale = this->mFloorNormal.y * R_NK_SLOPE_GAIN - FX32_CONST(6);
@@ -534,10 +431,7 @@ void daRNk_c::StateRace() {
             speedScale = FX32_CONST(1.0);
         if (this->mHasPlayerUsedCannon == 0)
             this->mHasPlayerUsedCannon = this->mPlayer->IsBeingShotOutOfCannon();
-        /* Target speed is speedMul * 6 units a frame: 24 normally, 36 in
-           LEVEL_ID 0x18, 48 once the player has touched the flag and is
-           more than 2000 units away. The 36 and 48 only apply while mFlagID
-           is set and the flag is found; otherwise speedMul stays 4. */
+
         speedMul = R_NK_SPEED_MUL_NORMAL;
         if (this->mFlagID != 0) {
             daRFlag_c *flag = (daRFlag_c *)dActor_c::FindWithID(this->mFlagID);
@@ -550,8 +444,6 @@ void daRNk_c::StateRace() {
             }
         }
         {
-            /* target = speedMul * 6 units * speedScale (fix12 multiply, rounded);
-               the step is speedMul * 0.1 units a frame. */
             int acc = speedMul * FX32_CONST(6);
             ApproachLinear(this->mHorzSpeed, FX_MUL(acc, speedScale), speedMul * R_NK_ACCEL_UNIT);
         }
@@ -579,8 +471,7 @@ void daRNk_c::StateRace() {
         }
         if (this->mWithMeshClsn.IsOnGround() != 0)
             return;
-        /* Walked off an edge: kick up 10 units a frame, keep 0xd00/0x1000 (81%)
-           of his speed, and go to the in-the-air step. */
+
         SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
         this->mSpeed.y = FX32_CONST(10);
         this->mHorzSpeed = FX_MUL(this->mHorzSpeed, FX32_CONST(0.8125));
@@ -602,7 +493,7 @@ void daRNk_c::StateRace() {
         if (this->mWithMeshClsn.IsOnGround() == 0)
             return;
         this->mStep = RACE_STEP_RUN;
-        this->mVertAccel = -FX32_CONST(2);     /* InitResources' gravity again */
+        this->mVertAccel = -FX32_CONST(2);
         SET_ANIM(this, ANIM_LAND, kAnimPlayOnce);
         this->mAnmModel.currFrame = 0;
         {
@@ -616,9 +507,6 @@ void daRNk_c::StateRace() {
     }
 }
 
-/* STATE_PULL_UP: ease the speed toward 3 units a frame (1 unit a frame
-   step); when the current animation is about to hit its last frame, fix the
-   speed at 3 units, play ANIM_BRAKE once and go to STATE_STOP. */
 void daRNk_c::StateDecelerate() {
     ApproachLinear(this->mHorzSpeed, FX32_CONST(3), FX32_ONE);
     if (this->mAnmModel.WillHitFrame((unsigned short)(this->mAnmModel.GetFrameCount() - 1)) == 0)
@@ -629,9 +517,6 @@ void daRNk_c::StateDecelerate() {
     SET_ANIM(this, ANIM_BRAKE, kAnimPlayOnce);
 }
 
-/* STATE_STOP: brake to a standstill (4 units a frame step); when the brake
-   animation finishes, go back to the idle animation and on to
-   STATE_POST_RACE_TALK. */
 void daRNk_c::StateStop() {
     ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(4));
     if (!this->mAnmModel.Finished())
@@ -642,22 +527,6 @@ void daRNk_c::StateStop() {
     this->mStateTimer = 0;
 }
 
-/* STATE_POST_RACE_TALK: the result talk, and then chatter forever. mStateTimer
- * counts down every frame and holds back step 0.
- *   step 0  once the timer is 0 and the player is within 400 units and agrees
- *           to a talk, turn toward them; the first time through, also stop the
- *           race music, play sound 0x4d in 2D and mark the race finished
- *   step 1  turn toward the player (0x800 a frame)
- *   step 2  choose the result message (see the MSG_RESULT_* names: who got to
- *           the flag first, a cannon, a player who is not Mario) and show it
- *   step 3  when the talk ends, go to idle with a 60-frame timer. If the
- *           player won, spawn the star 100 units above Koopa. Otherwise a
- *           player who is not Mario restarts the talk (step 0); anyone else
- *           moves on to step 4
- *   step 4  later visits: when the player is within 400 units and agrees to
- *           another talk, go on
- *   steps 5-8  turn to face the player, show a chatter message, and return
- *           to step 4 when it ends */
 void daRNk_c::StateAfterRace() {
     Vector3 playerPos;
     Vector3 msgPos;
@@ -805,13 +674,6 @@ void daRNk_c::StateAfterRace() {
     }
 }
 
-/* The path follower. Aims mTargetAngleY at mPathTarget (x and z only). Koopa
-   has reached the node when he has run past it (the dot product of the vector
-   from the previous node to the target with the vector from him to the target
-   is no longer positive, in whole units) or is within half a frame's run of
-   it; he then makes the target the previous node, steps to the next index
-   (wrapping to 0 at the end of the path) and returns PATH_NODE_REACHED, or
-   PATH_DONE when the index wrapped. Returns PATH_TRAVELLING otherwise. */
 int daRNk_c::FollowPath() {
     daRNk_c *p = this;
     int dxc;
@@ -829,7 +691,7 @@ int daRNk_c::FollowPath() {
     posX = p->mPos.x;
     prevX = p->mPrevPathPt.x;
     dx = targetX - posX;
-    dxc = targetX - prevX;  /* computed here, not after dz: first-use order drives the allocator under propagation (the standalone .c used #pragma opt_propagation off instead, which is file-final in a merged TU) */
+    dxc = targetX - prevX;
     targetZ = p->mPathTarget.z;
     posZ = p->mPos.z;
     prevZ = p->mPrevPathPt.z;
@@ -854,18 +716,6 @@ int daRNk_c::FollowPath() {
     return PATH_TRAVELLING;
 }
 
-/* React to the closest rolling iron ball, if it is kind 2 (a path follower;
-   daIbl_c.h says kinds 2 and 4 follow paths, Koopa reacts to kind 2 only). With the angle from Koopa's heading to the ball (r) and
-   the ball's speed along Koopa's heading (fixed1 = ball speed times the cosine
-   of the heading difference, from SINE_TABLE):
-     ball ahead (r < 0x4000, a quarter turn) and inside 400 units:
-       BALL_AHEAD_JUMP if it is moving along his heading slower than 0.7 (0xb33
-       / 0x1000) of his own speed; otherwise he slows by 2 units and
-       carries on (BALL_NONE)
-     ball more than a quarter turn off his heading (the rear half) and
-     inside 300 units:
-       BALL_BEHIND_STOP_AND_JUMP if it is moving along his heading faster than
-       he is; else BALL_NONE */
 int daRNk_c::DetectBowlingBall() {
     daIbl_c *other;
     s16 angle;
@@ -903,8 +753,6 @@ int daRNk_c::DetectBowlingBall() {
     return BALL_NONE;
 }
 
-/* Start a jump: ANIM_JUMP, 45 units a frame up, gravity 4 units a frame
-   squared (InitResources' is 2), and the in-the-air step of STATE_RACE. */
 void daRNk_c::BeginJump() {
     SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
     this->mSpeed.y = FX32_CONST(45);
@@ -912,11 +760,6 @@ void daRNk_c::BeginJump() {
     this->mStep = RACE_STEP_JUMP;
 }
 
-/* Footsteps. The run animation's whole-frame number (currFrame >> 12) says
-   which foot is down: on frames 2..8 and 19..25 play the footstep sound and
-   a dust puff 30 units to one side (opposite sides in the two ranges) and 30
-   units above his position, once; mFootstepDone holds the latch until the
-   animation leaves both ranges. */
 void daRNk_c::PlayFootsteps() {
     unsigned int kind = ((unsigned int)(this->mAnmModel.currFrame << 4)) >> 16;
 
@@ -925,7 +768,7 @@ void daRNk_c::PlayFootsteps() {
             return;
         PlayBank3SoundAt(kSfxFootstep, &this->mCamSpacePos);
         this->mFootstepDone = 1;
-        s16 ang = this->mAngle.y + 0x4000; /* a quarter turn: the sideways direction */
+        s16 ang = this->mAngle.y + 0x4000;
         Vector3 pos = this->mPos;
         pos.y += FX32_CONST(30);
         if (kind <= R_NK_FOOT_A_LAST) {
@@ -941,18 +784,6 @@ void daRNk_c::PlayFootsteps() {
     }
 }
 
-/* D0 is the DELETING destructor: destroy through this class (dEnemyBase_c
- * chain) then return the object to its heap via an inline operator delete.
- * Both variants are emitted from the single inline destructor in
- * daRNk_c.h (class-form skill): D1 then D0 in ROM order, no leaf D2. */
-
-/* D1 is emitted from the inline destructor in daRNk_c.h alongside D0
- * alongside D0. Members are destroyed in reverse declaration
- * order, then dEnemyBase_c::~dEnemyBase_c. */
-
-/* Construction order is source order: the state table first (its six PMF
-   records land in .data and the stores copy them into .bss), then the model
-   handle, then the seven animation handles in the initializer's call order. */
 StateFunc sRNkStates[6] = {
     &daRNk_c::StateWaitBeforeRace, &daRNk_c::StateShowInitText, &daRNk_c::StateRace,
     &daRNk_c::StateDecelerate,     &daRNk_c::StateStop,         &daRNk_c::StateAfterRace,

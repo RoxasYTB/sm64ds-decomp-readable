@@ -7,23 +7,15 @@
 
 #include "daObjKaitendai_c.h"
 
-/**
- * Lethal Lava Land's spinning disc. No fields of its own:
- * sizeof(daObjFl_Koma_D_c) == 0x320 == sizeof(dBgActor_c).
- * Overrides the two slots the base leaves null.
- *
- * `daObjFl_Koma_D_c` is the RTTI name. The destructor is defined
- * out of line in the actor translation unit.
- */
 struct daObjFl_Koma_D_c : daObjKaitendai_c {
-    virtual ~daObjFl_Koma_D_c(); /* slots 16 (D1), 17 (D0) */
+    virtual ~daObjFl_Koma_D_c();
 
-    virtual int CleanupResources(); /* slot  3 */
-    virtual int InitResources();    /* slot  0 */
+    virtual int CleanupResources();
+    virtual int InitResources();
 };
 
 typedef char daObjFl_Koma_D_c_size_must_be_0x320[sizeof(daObjFl_Koma_D_c) == 0x320 ? 1 : -1];
 
-#endif /* __cplusplus */
+#endif
 
-#endif /* DAOBJFL_KOMA_D_C_H */
+#endif

@@ -1,13 +1,9 @@
-//cpp
 #include "nitro/gx/gx_load.h"
 #include "Ov007Display.h"
 
-#define CHAR_TILE_BYTES_4BPP 0x20 /* an 8x8 tile of 16 colours */
+#define CHAR_TILE_BYTES_4BPP 0x20
 #define CHAR_TILE_BYTES_8BPP 0x40
 
-/* Copies a character record's tiles to `offset` in one VRAM target: 0..4
- * the main engine's OBJ, BG0, BG1, BG2 and BG3 characters, 5..9 the sub
- * engine's. */
 void CharRecord_Load(Ov007CharRecord *rec, int target, unsigned int offset) {
     unsigned int tileSize = rec->is8bpp == 0 ? CHAR_TILE_BYTES_4BPP : CHAR_TILE_BYTES_8BPP;
     unsigned int size = (unsigned int)rec->width * rec->height * tileSize;

@@ -1,23 +1,15 @@
-/* Stage data of level 43, "Vs Island" in the debug stage select (model and collision
- * in the vs2 archive, /ARCHIVE/vs2.narc). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     FILE_VS_ISLAND_ALL_BMD = 0x8c02,
     FILE_VS_ISLAND_KCL = 0x8c00,
     FILE_VS_ISLAND_ICG_BIN = 0x8c03,
     FILE_VS_ISLAND_ICL_BIN = 0x8c04,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sVsIslandArea0TexAnimRotations[2];
 extern const fx32 sVsIslandArea0TexAnimScales[1];
@@ -132,7 +124,6 @@ ViewEntry sVsIslandViews[4] = {
 };
 
 StandardEntry sVsIslandEntrances[4] = {
-    /* 0: from Play Room, sPlayroomExits[3]; from Play Room, sPlayroomExits[4] */
     {0x0000, 0x0c80, 0x0064, 0x0320, 0x0000, (s16)0xa38f, 0x0000, 0x0000},
     {0x0000, 0x0ce4, 0x0064, 0x01a4, 0x0000, (s16)0xc000, 0x0000, 0x0008},
     {0x0000, 0x0ce4, 0x0052, (s16)0xffce, 0x0000, (s16)0xc000, 0x0000, 0x0010},

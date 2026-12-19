@@ -1,4 +1,3 @@
-//cpp
 #include "math/Matrix.h"
 #include "nitro/fx/fx_trig.h"
 
@@ -8,7 +7,6 @@ extern void MTX_RotY33_(Matrix3x3 *matrix, int sine, int cosine);
 extern void MTX_RotZ33_(Matrix3x3 *matrix, int sine, int cosine);
 extern void MTX_Concat33(const int *left, const int *right, int *dst);
 
-/* out = out * RotX(angleX) * RotY(angleY) * RotZ(angleZ), skipping zero angles. */
 void Math_RotateXYZ33(Matrix3x3 *out, int angleX, int angleY, int angleZ) {
     Matrix3x3 rot;
     int angleIndex;
