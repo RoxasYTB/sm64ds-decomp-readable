@@ -1045,6 +1045,18 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define PLAYER_TEXSEQ_VS_FIRST                 0x11 /* first tex seq anim prepared in VS mode (otherwise all from 0) */
+#define PLAYER_TEXSEQ_END                      0x19 /* tex seq anim past the last prepared; the one before it also starts on mTexSeqBody */
+
+
+#define PLY_BONE_SPINE                         8 /* body model bone posed by mSpineRot */
+#define PLY_BONE_HEAD                          15 /* body model bone posed by mHeadRot */
+#define GROUND_SOUND_WATER                     3 /* mGroundSoundType */
+#define RGB555_R_MASK                          0x1f /* BGR555 red field */
+#define RGB555_G_MASK                          0x3e0 /* BGR555 green field */
+#define RGB555_B_MASK                          0x7c00 /* BGR555 blue field */
+
+
 #define CONTROLLER_INPUT_STRIDE                0x18 /* sizeof one gControllerInputs entry */
 #define STICK_LOW_SINGLE                       0x471 /* stick magnitude threshold (fixed point), single-hand controls */
 #define STICK_LOW_DUAL                         0x555 /* same threshold, dual-hand controls */
@@ -2681,8 +2693,8 @@ void daPly_c::ReleaseVsAnimFiles() {
     for (i = PLAYER_ANIM_VS_FIRST * PLAYER_ANIM_FILES_PER_ANIM; i < PLAYER_ANIM_VS_END * PLAYER_ANIM_FILES_PER_ANIM; i += PLAYER_ANIM_FILES_PER_ANIM) {
         ((gPlayerAnimFiles[i]))->Release();
         ((gPlayerAnimFiles[i + 1]))->Release();
-        ((gPlayerAnimFiles[i + 2]))->Release();
-        ((gPlayerAnimFiles[i + 3]))->Release();
+        ((gPlayerAnimFiles[i + PLAYER_CHAR_WARIO]))->Release();
+        ((gPlayerAnimFiles[i + PLAYER_CHAR_YOSHI]))->Release();
     }
 }
 
@@ -2691,8 +2703,8 @@ void daPly_c::LoadVsAnimFiles() {
     for (i = PLAYER_ANIM_VS_FIRST * PLAYER_ANIM_FILES_PER_ANIM; i < PLAYER_ANIM_VS_END * PLAYER_ANIM_FILES_PER_ANIM; i += PLAYER_ANIM_FILES_PER_ANIM) {
         dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i]);
         dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + 1]);
-        dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + 2]);
-        dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + 3]);
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + PLAYER_CHAR_WARIO]);
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + PLAYER_CHAR_YOSHI]);
     }
 }
 
@@ -4758,7 +4770,7 @@ void daPly_c::SplineGetWeights(fx32 *out) {
  * JumboStarCutsceneFlying and JumboStarCutsceneTakingOff. */
 void daPly_c::SpawnJumboStarFlyParticles(const Vector3 *offset) {
     unsigned int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[8];
+    Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[PLY_BONE_SPINE];
     unsigned int id2 = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     Vector3 v;
     Vector3 s;
@@ -10104,7 +10116,7 @@ int daPly_c::UpdateSwimWaterSurface() {
         Matrix4x3 *base;
         u32 idx2;
         dExtAnmModel_c *m2;
-        base = &m1->data.transforms[15];
+        base = &m1->data.transforms[PLY_BONE_HEAD];
         idx2 = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         m2 = mModels.mBodyModels[idx2];
         MTX_MultVec43(&base->t, &m2->mat4x3, &pos);
@@ -15256,7 +15268,7 @@ void daPly_c::UpdateDizzyStars() {
     }
     {
         unsigned int id = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-        Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[15];
+        Matrix4x3 *bone = &mModels.mBodyModels[id]->data.transforms[PLY_BONE_HEAD];
         unsigned int id2 = this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
         Vector3 v;
         Vector3 s;
@@ -18461,7 +18473,7 @@ int daPly_c::St_Land_Init() {
         int v = mSurfaceType;
         if (v >= SURFACE_TYPE_QUICKSAND_SHALLOW && v <= SURFACE_TYPE_QUICKSAND_SINK) {
             int s = mSinkDepth;
-            if (s < 0x1e000) {
+            if (s < FX32_CONST(30)) {
                 mSinkDepth = FX32_CONST(30);
             }
         }
@@ -18471,21 +18483,21 @@ int daPly_c::St_Land_Init() {
     if (r4 == &St_Jump) {
         r1 = GetLandingAnim();
     } else if (r4 == &St_Fall) {
-        r1 = 0x55;
+        r1 = PLAYER_ANIM_LAEND;
     } else if (r4 == &St_SideFlip) {
-        r1 = 0x4e;
+        r1 = PLAYER_ANIM_TJMP2;
     } else if (r4 == &St_BackFlip) {
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = 0;
-        r1 = 0x2b;
+        r1 = PLAYER_ANIM_BACK_JUMP_END;
     } else if (r4 == &St_HeadstandJump || r4 == &St_SmallLaunchUp) {
-        r1 = 0x51;
+        r1 = PLAYER_ANIM_2JMPED;
     } else if (r4 == &St_LongJump) {
-        r1 = 0x1b;
+        r1 = PLAYER_ANIM_BROAD_JUMP_END;
     } else if (r4 == &St_Spin) {
-        r1 = 0x60;
+        r1 = PLAYER_ANIM_SPIN_JUMP_END;
     } else {
-        r1 = 0x52;
+        r1 = PLAYER_ANIM_JMPED;
     }
 
     this->SetAnim(r1, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
@@ -18512,7 +18524,7 @@ int daPly_c::GetLandingAnim() {
     if (IsAnim(PLAYER_ANIM_LAND) == 0)
         mJumpComboTimer = 8;
     if (mIsMega != 0)
-        return 0x9b;
+        return PLAYER_ANIM_SU_JUMP_END;
     return sJumpComboLandAnims[mJumpComboStage];
 }
 
@@ -18705,7 +18717,7 @@ int daPly_c::St_Spin_Main() {
         mAngle.y += DEG(45);
     } else {
         mTerminalVelocity = -FX32_CONST(12);
-        mAngle.y += 0x1800;
+        mAngle.y += DEG(33.75);
     }
     AdvanceAnims();
     return 1;
@@ -19049,7 +19061,7 @@ void daPly_c::UpdateYoshiFlutter() {
                 mSpeed.y = -FX32_CONST(32);
             }
             mLoopingSoundHandle =
-                PlayCharVoiceLong(mLoopingSoundHandle, mCharacter, 0x18, &mCamSpacePos, 0);
+                PlayCharVoiceLong(mLoopingSoundHandle, mCharacter, NCS_SE_VO_STRADDLE, &mCamSpacePos, 0);
             mHorzSpeed = FX_MUL(mHorzSpeed, FX32_CONST(0.9375));
             if ((mSpeed.y) < 0) {
                 int *p = (&mSpeed.y);
@@ -19114,7 +19126,7 @@ void Player_UpdateLuigiScuttle(daPly_c *player) {
             *player->mModels.mBodyModels[player->GetBodyModelID(player->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         anim.speed = FX32_CONST(4);
         player->mLoopingSoundHandle = PlayCharVoiceLong(player->mLoopingSoundHandle, player->mCharacter,
-                                                    0x18, &player->mCamSpacePos, 0);
+                                                    NCS_SE_VO_STRADDLE, &player->mCamSpacePos, 0);
         if ((player->mHasWings) != 0) {
             player->mVertAccel = player->ScaleGravityByCharFactor(-FX32_CONST(4.0)) >> 1;
             player->mTerminalVelocity = -FX32_CONST(37.5);
@@ -19304,7 +19316,7 @@ inline int inline_fn(int *state) {
 void daPly_c::PlayJumpSound(int jumpStage) {
     extern LevelRng sPlayerRng;
     if ((mIsMetal) == 0) {
-        Sound::PlayBank0((mGroundSoundType) + 0x30, mCamSpacePos);
+        Sound::PlayBank0((mGroundSoundType) + NCS_SE_PT_JUMP_NOCODE, mCamSpacePos);
     } else {
         Sound::PlayBank0(NCS_SE_PT_METAL_JUMP, mCamSpacePos);
     }
@@ -19689,7 +19701,7 @@ int daPly_c::ChangeState(daPly_c::State &state) {
 
     {
         int v1 = 0x4000;
-        int v2 = 0x4b000;
+        int v2 = FX32_CONST(75);
         v1 = -v1;
         v2 = -v2;
         mVertAccel = v1;
@@ -19756,8 +19768,8 @@ int daPly_c::CleanupResources() {
                 ::operator delete[]((void *)q);
         }
     }
-    if (mModels.mBodyModels[4] != 0)
-        delete mModels.mBodyModels[4];
+    if (mModels.mBodyModels[PLY_BODY_MODEL_METAL] != 0)
+        delete mModels.mBodyModels[PLY_BODY_MODEL_METAL];
     if (mModels.mSleepBubbleModel != 0)
         delete mModels.mSleepBubbleModel;
     {
@@ -19952,12 +19964,12 @@ int daPly_c::Render() {
             if (mDrawnHasWings != 0) {
                 mModels.mAnmModel2.ApplyOpacity(mOpacity, 0);
                 if (mBodyModelId == 3) {
-                    Matrix4x3_FromTranslation(&gScratchMtx, -0x1b33, -0x666, 0);
+                    Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(1.7), -FX32_CONST(0.4), 0);
                     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, DEG(90));
-                    MTX_Concat43(&gScratchMtx, &bodyMdl->data.transforms[8], &gScratchMtx);
+                    MTX_Concat43(&gScratchMtx, &bodyMdl->data.transforms[PLY_BONE_SPINE], &gScratchMtx);
                     ((VObj *)((char *)&mModels.mAnmModel2))->m18(&gScratchMtx, &mScale);
                 } else {
-                    mModels.mAnmModel2.Virtual18((u32)&bodyMdl->data.transforms[15], &mScale);
+                    mModels.mAnmModel2.Virtual18((u32)&bodyMdl->data.transforms[PLY_BONE_HEAD], &mScale);
                 }
             }
         } else {
@@ -19967,7 +19979,7 @@ int daPly_c::Render() {
         i = GetHeadModelID(mBodyModelId, 1);
         {
             dExtSimpleModel_c *mdl4 = mModels.mHeadModels[i];
-            if (mdl4 != 0 && i != 9 && i != 8) {
+            if (mdl4 != 0 && i != PLY_HEAD_MODEL_METAL && i != PLY_HEAD_MODEL_BALLOON) {
                 mdl4->ApplyOpacity(mOpacity, 0);
                 {
                     if (IsVsMode()) {
@@ -19987,7 +19999,7 @@ int daPly_c::Render() {
                     mModels.mHeadModels[i]->dExtSimpleModel_c::Render(&mScale);
                 } else {
                     Matrix4x3 *dst = mModels.mHeadModels[i]->data.transforms;
-                    Matrix4x3 *src = &bodyMdl->data.transforms[15];
+                    Matrix4x3 *src = &bodyMdl->data.transforms[PLY_BONE_HEAD];
                     *dst = *src;
                     ((VObj *)(char *)mModels.mHeadModels[i])->m14(&mScale);
                 }
@@ -20107,7 +20119,7 @@ int daPly_c::UpdateGrabbedPose() {
             tgt.y = -FX32_CONST(3);
             tgt.z = -FX32_CONST(4);
             angs.x = DEG(22.5);
-            angs.y = 0x7000;
+            angs.y = DEG(157.5);
             angs.z = 0;
         }
         ApproachLinear(mStateTarget.x, tgt.x, FX32_CONST(0.25));
@@ -20143,7 +20155,7 @@ int daPly_c::UpdateGrabbedPose() {
     ((dExtSimpleModel_c *)m)->mat4x3 = gScratchMtx;
     mModels.mAnmModel2.mat4x3 = gScratchMtx;
     n = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    if (n != 9 && n != 8) {
+    if (n != PLY_HEAD_MODEL_METAL && n != PLY_HEAD_MODEL_BALLOON) {
         m = (char *)mModels.mHeadModels[n];
         if (m != 0) {
             ((dExtSimpleModel_c *)m)->mat4x3 = gScratchMtx;
@@ -20157,18 +20169,18 @@ void daPly_c::GetShadowSize(int *p1, int *p2) {
     int m;
     *p1 = (mModelOffsetY + (mPos.y - mSinkDepth) + FX32_CONST(15)) - mGroundY;
     if (mIsBalloon != 0)
-        *p1 -= 0x70000;
+        *p1 -= FX32_CONST(112);
     if (*p1 <= FX32_CONST(1)) *p1 = FX32_CONST(1);
-    m = 0x64000;
+    m = FX32_CONST(100);
     if (mIsMega != 0) {
         m = mScale.y * 0x64;
     } else if (mIsBalloon != 0) {
-        m = 0xc8000;
+        m = FX32_CONST(200);
     }
     v = FX_MUL(*p1, FX32_CONST(0.09375));
     *p2 = m - v;
-    if (*p2 < 0xa000) *p2 = 0xa000;
-    *p1 += 0x28000;
+    if (*p2 < FX32_CONST(10)) *p2 = FX32_CONST(10);
+    *p1 += FX32_CONST(40);
 }
 
 /* Body, head and bubble matrices from mPos and the angles, then the drop shadow. */
@@ -20208,7 +20220,7 @@ void daPly_c::UpdatePlayerMatrices() {
 
         {
             int r0 = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-            if (r0 != 9 && r0 != 8) {
+            if (r0 != PLY_HEAD_MODEL_METAL && r0 != PLY_HEAD_MODEL_BALLOON) {
                 dExtSimpleModel_c *q = mModels.mHeadModels[r0];
                 if (q != 0) {
                     q->mat4x3 = gScratchMtx;
@@ -20269,7 +20281,7 @@ void daPly_c::UpdateBoneMatrices() {
 
     if (idx == 3) {
         comp = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
-        mModels.mHeadModels[idx]->Virtual10(comp->data.transforms[15]);
+        mModels.mHeadModels[idx]->Virtual10(comp->data.transforms[PLY_BONE_HEAD]);
     }
 
     {
@@ -20293,7 +20305,7 @@ void daPly_c::UpdateBoneMatrices() {
 
     mid = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
     comp = mModels.mBodyModels[mid];
-    MTX_Concat43(&comp->data.transforms[15], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&comp->data.transforms[PLY_BONE_HEAD], &gScratchMtx, &gScratchMtx);
 
     mHeadMatrix = gScratchMtx;
 }
@@ -20307,7 +20319,7 @@ dExtAnm2Model_c *daPly_c::GetBodyModel() {
 int daPly_c::UpdateCarryHandPose() {
     int id;
     id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    mModels.mBodyModels[id]->ReleaseBoneToMainAnim(8);
+    mModels.mBodyModels[id]->ReleaseBoneToMainAnim(PLY_BONE_SPINE);
     if (!IsHoldingObject(this))
         return 0;
     if (IsAnim(PLAYER_ANIM_CARRY_THROW) || IsAnim(PLAYER_ANIM_CARRY_START) || IsAnim(PLAYER_ANIM_CARRY_WAIT) || IsAnim(PLAYER_ANIM_CARRY_LOST) || IsAnim(PLAYER_ANIM_N_CARRY_PUT) ||
@@ -20317,7 +20329,7 @@ int daPly_c::UpdateCarryHandPose() {
         IsAnim(PLAYER_ANIM_PADDLE_CARRY))
         return 0;
     id = GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    mModels.mBodyModels[id]->PoseBoneFromOtherAnim(8);
+    mModels.mBodyModels[id]->PoseBoneFromOtherAnim(PLY_BONE_SPINE);
     return 1;
 }
 
@@ -20355,7 +20367,7 @@ void daPly_c::PrepareDraw() {
                 v = param1;
                 id = GetBodyModelID((u8)v, 0);
                 dst = mModels.mBodyModels[id];
-                src = mModels.mBodyModels[4];
+                src = mModels.mBodyModels[PLY_BODY_MODEL_METAL];
                 poolEntry = gPlayerAnimFiles[mCharFileBase + v];
                 p = (char *)poolEntry->filePtr;
                 dst->Copy(*src, p, 0);
@@ -20565,10 +20577,10 @@ int daPly_c::Behavior() {
             p[2] = z;
             if (IsState(*st) != 0) {
                 if (mIsMega != 0) {
-                    s32 t = 0x12c000;
+                    s32 t = FX32_CONST(300);
                     v0.y = -t;
                 } else {
-                    s32 t = 0x64000;
+                    s32 t = FX32_CONST(100);
                     v0.y = -t;
                 }
             } else if (IsState(St_Headstand) != 0) {
@@ -20583,7 +20595,7 @@ int daPly_c::Behavior() {
     UpdateGroundCollision();
 
     if (mIsInShallowWater != 0)
-        mGroundSoundType = 3;
+        mGroundSoundType = GROUND_SOUND_WATER;
 
     if (gDebugSettings.flag26c != 0) {
         gDebugSettings.flag26c = 0;
@@ -20699,14 +20711,14 @@ s32 daPly_c::InitResources() {
         StartCapChange();
     mTrailPos = daPly_AllocTrailPositions();
     mTrailFlags = (u8 *)::operator new[](0x32);
-    mHeldObjQueue = (dActor_c **)::operator new[](5 * sizeof(dActor_c *));
-    __builtin__clear((void *)mHeldObjQueue, 5 * sizeof(dActor_c *));
+    mHeldObjQueue = (dActor_c **)::operator new[](HELD_OBJ_QUEUE_SIZE * sizeof(dActor_c *));
+    __builtin__clear((void *)mHeldObjQueue, HELD_OBJ_QUEUE_SIZE * sizeof(dActor_c *));
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
     InitBodyClsn();
     mMeshClsn.Init(this, FX32_CONST(50.0), FX32_CONST(50.0), &mPrevAngle, &mAngle);
-    dBgCh_Actr_SetWallRejectionHalfExtent((int *)&mMeshClsn, 0x28000);
+    dBgCh_Actr_SetWallRejectionHalfExtent((int *)&mMeshClsn, FX32_CONST(40));
     mTerminalVelocity = -FX32_CONST(75);
     mSpawnPos = mPos;
     mSpawnAngleY = mAngle.y;
@@ -20887,7 +20899,7 @@ void daPly_c::LoadModelsAndAnims() {
     if (!IsVsMode()) {
         mCharFileBase = 0;
     } else {
-        mCharFileBase = 0x44;
+        mCharFileBase = PLAYER_ANIM_E_SHOCK * PLAYER_ANIM_FILES_PER_ANIM;
         LoadVsAnimFiles();
     }
 
@@ -20897,7 +20909,7 @@ void daPly_c::LoadModelsAndAnims() {
     do {
         mModels.mBodyModels[i] = new dExtAnm2Model_c;
         mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*sBodyModelFiles[i]), 1, 1);
-        mModels.mBodyModels[i]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[i + 0xC4]->filePtr, 0,
+        mModels.mBodyModels[i]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[i + PLAYER_ANIM_CARRY_POSE * PLAYER_ANIM_FILES_PER_ANIM]->filePtr, 0,
                                               FX32_ONE, 0);
         mModels.mBodyTexParams[i] = Player_SaveTexImageParams(mModels.mBodyModels[i]);
         i++;
@@ -20941,10 +20953,10 @@ void daPly_c::LoadModelsAndAnims() {
 
         if (gCurrentSublevel != SUBLEVEL_CASTLE_1F && gCurrentSublevel != SUBLEVEL_CASTLE_2F && gCurrentSublevel != SUBLEVEL_CASTLE_B1) {
             mLoadedResourceFlags |= PLAYER_RES_POWERUP_MODELS;
-            mModels.mBodyModels[4] = new dExtAnm2Model_c;
-            mModels.mBodyModels[4]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelFile), 1,
+            mModels.mBodyModels[PLY_BODY_MODEL_METAL] = new dExtAnm2Model_c;
+            mModels.mBodyModels[PLY_BODY_MODEL_METAL]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelFile), 1,
                                             -1);
-            mModels.mBodyModels[4]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[0xC6]->filePtr, 0,
+            mModels.mBodyModels[PLY_BODY_MODEL_METAL]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[PLAYER_ANIM_CARRY_POSE * PLAYER_ANIM_FILES_PER_ANIM + PLAYER_CHAR_WARIO]->filePtr, 0,
                                                   FX32_ONE, 0);
             mModels.mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gBMarioAllModelFile), 1, 1);
             mModels.mAnmModel1.SetAnim((BCA_File *)gBMarioStartAnimationFile.filePtr, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
@@ -20965,10 +20977,10 @@ void daPly_c::LoadModelsAndAnims() {
 
     n = 0;
     if (IsVsMode())
-        n = 0x11;
+        n = PLAYER_TEXSEQ_VS_FIRST;
 
-    if (n < 0x19) {
-        outer = n * 4;
+    if (n < PLAYER_TEXSEQ_END) {
+        outer = n * PLAYER_ANIM_FILES_PER_ANIM;
         do {
             k = 0;
             texseq = mModels.mTexSeqBody;
@@ -20976,15 +20988,15 @@ void daPly_c::LoadModelsAndAnims() {
                 entry = gPlayerTexSeqFiles[outer + k];
                 dExtAnmTexPat_c::Prepare(*(BMD_File *)sHeadCapModelFiles[k]->filePtr,
                                          *(BTP_File *)entry->filePtr);
-                if (n == 0x18) {
+                if (n == PLAYER_TEXSEQ_END - 1) {
                     texseq->SetFile(*(BTP_File *)entry->filePtr, ANIM_LOOP, FX32_ONE, 0);
                 }
                 k++;
                 texseq++;
-            } while (k < 4);
+            } while (k < PLAYER_ANIM_FILES_PER_ANIM);
             n++;
-            outer += 4;
-        } while (n < 0x19);
+            outer += PLAYER_ANIM_FILES_PER_ANIM;
+        } while (n < PLAYER_TEXSEQ_END);
     }
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelFile.filePtr,
@@ -21031,40 +21043,40 @@ void daPly_c::UpdateBoneRotations() {
     }
     r4p = mp->bones;
 
-    md[8].rotY += mSpineRot[1];
-    md[8].rotZ += mSpineRot[2];
+    md[PLY_BONE_SPINE].rotY += mSpineRot[1];
+    md[PLY_BONE_SPINE].rotZ += mSpineRot[2];
 
     {
         int b = mHeadRotMode;
         if (b == HEAD_ROT_OFF) {
         } else if (b == HEAD_ROT_ADD) {
-            md[15].rotX += (u16)mHeadRot[0];
-            md[15].rotY += (u16)mHeadRot[1];
-            md[15].rotZ += (u16)mHeadRot[2];
+            md[PLY_BONE_HEAD].rotX += (u16)mHeadRot[0];
+            md[PLY_BONE_HEAD].rotY += (u16)mHeadRot[1];
+            md[PLY_BONE_HEAD].rotZ += (u16)mHeadRot[2];
         } else if (b == HEAD_ROT_SET) {
-            md[15].rotX = *mHeadRot;
-            md[15].rotY = mHeadRot[1];
-            md[15].rotZ = mHeadRot[2];
+            md[PLY_BONE_HEAD].rotX = *mHeadRot;
+            md[PLY_BONE_HEAD].rotY = mHeadRot[1];
+            md[PLY_BONE_HEAD].rotZ = mHeadRot[2];
         } else if (b == HEAD_ROT_SET_SWIZZLED) {
-            md[15].rotZ = (s16)(*mHeadRot + DEG(90));
-            md[15].rotY = mHeadRot[1];
-            md[15].rotX = mHeadRot[2];
-            md[8].rotZ = *mSpineRot;
-            md[8].rotX = mSpineRot[1];
-            md[8].rotY = mSpineRot[2];
+            md[PLY_BONE_HEAD].rotZ = (s16)(*mHeadRot + DEG(90));
+            md[PLY_BONE_HEAD].rotY = mHeadRot[1];
+            md[PLY_BONE_HEAD].rotX = mHeadRot[2];
+            md[PLY_BONE_SPINE].rotZ = *mSpineRot;
+            md[PLY_BONE_SPINE].rotX = mSpineRot[1];
+            md[PLY_BONE_SPINE].rotY = mSpineRot[2];
         } else if (b == HEAD_ROT_EASE_BACK) {
-            ApproachLinear2(mHeadRot[0], (s16)(md[15].rotZ - DEG(90)), 0x400);
-            ApproachLinear2(mHeadRot[1], md[15].rotY, 0x400);
-            ApproachLinear2(mHeadRot[2], md[15].rotX, 0x400);
-            md[15].rotZ = (s16)(*mHeadRot + DEG(90));
-            md[15].rotY = mHeadRot[1];
-            md[15].rotX = mHeadRot[2];
+            ApproachLinear2(mHeadRot[0], (s16)(md[PLY_BONE_HEAD].rotZ - DEG(90)), 0x400);
+            ApproachLinear2(mHeadRot[1], md[PLY_BONE_HEAD].rotY, 0x400);
+            ApproachLinear2(mHeadRot[2], md[PLY_BONE_HEAD].rotX, 0x400);
+            md[PLY_BONE_HEAD].rotZ = (s16)(*mHeadRot + DEG(90));
+            md[PLY_BONE_HEAD].rotY = mHeadRot[1];
+            md[PLY_BONE_HEAD].rotX = mHeadRot[2];
         }
     }
 
-    mHeadBoneRot[0] = md[15].rotX;
-    mHeadBoneRot[1] = md[15].rotY;
-    mHeadBoneRot[2] = md[15].rotZ;
+    mHeadBoneRot[0] = md[PLY_BONE_HEAD].rotX;
+    mHeadBoneRot[1] = md[PLY_BONE_HEAD].rotY;
+    mHeadBoneRot[2] = md[PLY_BONE_HEAD].rotZ;
 
     md->transX = r4p->transX;
     md->transY = r4p->transY;
@@ -21180,12 +21192,12 @@ int Color_Interp(int unused, int from, int to, int t) {
         return from;
     }
     s = FX32_CONST(1) - t;
-    r = (from & 0x1f) * s;
-    g = (from & 0x3e0) * s;
-    b = (from & 0x7c00) * s;
-    r = Color_Lerp(to & 0x1f, t, r);
-    g = Color_Lerp(to & 0x3e0, t, g);
-    b = Color_Lerp(to & 0x7c00, t, b);
+    r = (from & RGB555_R_MASK) * s;
+    g = (from & RGB555_G_MASK) * s;
+    b = (from & RGB555_B_MASK) * s;
+    r = Color_Lerp(to & RGB555_R_MASK, t, r);
+    g = Color_Lerp(to & RGB555_G_MASK, t, g);
+    b = Color_Lerp(to & RGB555_B_MASK, t, b);
     out = ((r | g) | b) << 4;
     return out >> 0x10;
 }
