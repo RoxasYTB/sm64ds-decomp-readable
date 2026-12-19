@@ -81,6 +81,13 @@ extern "C" void *MenuMem_Alloc(const char *name, int size) {
     return gMenuAllocHook(size);
 }
 
+/* A size that is a multiple of 32 bytes can use the 32-byte block fill. */
+#define MENUMEM_BLOCK_FILL_MASK 0x1f
+
+/* AllocClear picks its fill by n modulo 4. */
+#define MENUMEM_SIZE_MOD4_HALFWORD 2 /* a halfword fill covers it */
+#define MENUMEM_SIZE_MOD4_ODD      3 /* with 1: a byte clear */
+
 extern "C" void *MenuMem_AllocClear(const char *name, int n) {
     int *r = (int *)MenuMem_Alloc(name, n);
     volatile unsigned short v16;
@@ -88,7 +95,7 @@ extern "C" void *MenuMem_AllocClear(const char *name, int n) {
     volatile int vint;
     switch (n - (n & ~3)) {
     case 0:
-        if (n - (n & ~0x1f) != 0) {
+        if (n - (n & ~MENUMEM_BLOCK_FILL_MASK) != 0) {
             v32 = 0;
             MI_CpuFillFast(r, v32, n);
         } else {
@@ -96,12 +103,12 @@ extern "C" void *MenuMem_AllocClear(const char *name, int n) {
             MI_CpuFill32(r, vint, n);
         }
         break;
-    case 2:
+    case MENUMEM_SIZE_MOD4_HALFWORD:
         v16 = 0;
         MI_CpuFill16(r, v16, n);
         break;
     case 1:
-    case 3:
+    case MENUMEM_SIZE_MOD4_ODD:
         MI_CpuClear8(r, n);
         break;
     }

@@ -42,6 +42,12 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 
 /* mOpacity of a fully opaque actor. */
 #define KIRAI_OPACITY_FULL 0xff
+#define KIRAI_ACTOR_ID 0x11c /* the spike bombs it looks for to disarm */
+#define KIRAI_HOME_HORZ_MARGIN FX32_CONST(300) /* horizontal margin around mHomeHorzDist inside which a bomb counts as home */
+#define KIRAI_SCALE_GROWTH_NUM 9 /* while swelling or exploding the scale is FX32_ONE + mTimer * 9 / 14 */
+#define KIRAI_SCALE_GROWTH_DEN 14
+#define KIRAI_FADE_STEP 10 /* mOpacity lost per frame while exploding */
+#define KIRAI_MIN_VISIBLE_OPACITY 8 /* the model is not drawn below this opacity */
 
 /* sKiraiStates indices: the state mStateIndex holds. */
 #define STATE_ARMED 0
@@ -96,7 +102,7 @@ void daKirai_c::Disarm() {
     for (i = 0; i < KIRAI_NUM_OTHER_BOMB_IDS; i++)
         mOtherBombIDs[i] = 0;
     j = 0;
-    id = 0x11c;
+    id = KIRAI_ACTOR_ID;
     while (1) {
         a = dActor_c::FindWithActorID(id, a);
         if (a == 0)
@@ -104,7 +110,7 @@ void daKirai_c::Disarm() {
         if (a != this) {
             mOtherBombIDs[j] = a->uniqueID;
             j++;
-            if (j == 8)
+            if (j == KIRAI_NUM_OTHER_BOMB_IDS)
                 break;
         }
     }
@@ -117,7 +123,7 @@ int daKirai_c::IsInTriggerRange(Vector3 *pos) {
         return 0;
     horz = Vec3_HorzLen(pos);
     homeHorz = mHomeHorzDist;
-    if (horz >= homeHorz - 0x12c000 && horz <= homeHorz + 0x12c000) {
+    if (horz >= homeHorz - KIRAI_HOME_HORZ_MARGIN && horz <= homeHorz + KIRAI_HOME_HORZ_MARGIN) {
         if (Vec3_Dist(&mHomePos, pos) < mHomeYOffset)
             return 1;
     }
@@ -211,12 +217,12 @@ void daKirai_c::StateSpent() {
 
 /* Exploding: swell, fade and rise for 0x1c frames, then disarm. */
 void daKirai_c::StateExploding() {
-    int scale = (mTimer * 9 << 12) / 14 + 0x1000;
+    int scale = (mTimer * KIRAI_SCALE_GROWTH_NUM << 12) / KIRAI_SCALE_GROWTH_DEN + FX32_ONE;
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
-    mOpacity -= 0xa;
-    if (mOpacity < 0xa)
+    mOpacity -= KIRAI_FADE_STEP;
+    if (mOpacity < KIRAI_FADE_STEP)
         mOpacity = 0;
     mPos.y += mSpeed.y;
     if (mTimer == KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT)
@@ -228,7 +234,7 @@ void daKirai_c::StateExploding() {
 void daKirai_c::StateSwelling() {
     int scale;
     mdCcAcPos_c.flags |= DCC_DISABLED;
-    scale = (mTimer * 9 << 12) / 14 + 0x1000;
+    scale = (mTimer * KIRAI_SCALE_GROWTH_NUM << 12) / KIRAI_SCALE_GROWTH_DEN + FX32_ONE;
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
@@ -276,7 +282,7 @@ int daKirai_c::CleanupResources() {
 int daKirai_c::Render() {
     if (mStateIndex != STATE_ARMED)
         return 1;
-    if (mOpacity < 8)
+    if (mOpacity < KIRAI_MIN_VISIBLE_OPACITY)
         return 1;
     mModel.Render(0);
     return 1;

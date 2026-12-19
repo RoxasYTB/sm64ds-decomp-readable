@@ -31,6 +31,15 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define PEACH_SHADOW_ALPHA 15
+#define PEACH_LOOK_HORZ_STEP 0x250 /* per-frame step of mLookHorzAngle toward the player (about 3.3 degrees) */
+#define PEACH_TURN_TO_PLAYER_STEP 0x514 /* per-frame turn of her body toward the player while the talk starts (about 7.1 degrees) */
+#define PEACH_HEAD_BONE 18 /* the transform that mLookHorzAngle / mLookVertAngle rotate */
+/* mStateValue records the pose the state set: */
+#define PEACH_POSE_TALKING 1 /* waiting anim, frozen while the dialogue runs (Behavior stops Advance) */
+#define PEACH_POSE_WALKING 2
+#define PEACH_POSE_RUNNING 3
+#define PEACH_POSE_JUMPING 4
+#define PEACH_TALK_STEP_WAIT_END 2 /* talk step: wait for the player's talk to finish */
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -126,7 +135,7 @@ void daPeach_c::UpdateLookAt() {
         mTargetLookVertAngle = 0;
         mTargetLookHorzAngle = 0;
     }
-    ApproachLinear(mLookHorzAngle, mTargetLookHorzAngle, 0x250);
+    ApproachLinear(mLookHorzAngle, mTargetLookHorzAngle, PEACH_LOOK_HORZ_STEP);
     ApproachLinear(mLookVertAngle, mTargetLookVertAngle, DEG(1.40625));
 }
 
@@ -164,7 +173,7 @@ int daPeach_c::IsTouchingPlayer() {
     if (actor == 0)
         return (int)actor;
     kind = ((dActor_c *)actor)->actorID;
-    if (kind == 0xbf)
+    if (kind == ACTOR_PLAYER)
         alive = 1;
     else
         alive = 0;
@@ -184,10 +193,10 @@ void daPeach_c::UpdateModel() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    gScratchMtx = mAnmModel.data.transforms[18];
+    gScratchMtx = mAnmModel.data.transforms[PEACH_HEAD_BONE];
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mLookHorzAngle);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mLookVertAngle);
-    mAnmModel.data.transforms[18] = gScratchMtx;
+    mAnmModel.data.transforms[PEACH_HEAD_BONE] = gScratchMtx;
     DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(140), FX32_CONST(50), PEACH_SHADOW_ALPHA);
 }
 
@@ -203,7 +212,7 @@ int daPeach_c::State0() {
     mAnmModel.SetFlags(ANIM_PLAY_ONCE);
     mHorzSpeed = FX32_CONST(4);
     mSpeed.y = FX32_CONST(10);
-    mStateValue = 4;
+    mStateValue = PEACH_POSE_JUMPING;
     return 1;
 }
 
@@ -214,7 +223,7 @@ int daPeach_c::State2() {
 int daPeach_c::InitState2() {
     mAnmModel.SetAnim((BCA_File *)gPeachRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHorzSpeed = FX32_CONST(4);
-    mStateValue = 3;
+    mStateValue = PEACH_POSE_RUNNING;
     return 1;
 }
 
@@ -230,7 +239,7 @@ int daPeach_c::InitState4() {
 int daPeach_c::State1() {
     mAnmModel.SetAnim((BCA_File *)gPeachWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHorzSpeed = FX32_CONST(1.5);
-    mStateValue = 2;
+    mStateValue = PEACH_POSE_WALKING;
     return 1;
 }
 
@@ -245,7 +254,7 @@ int daPeach_c::State3() {
             mTalkState += 1;
         break;
     case 1:
-        if (ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos), 0x514) != 0) {
+        if (ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos), PEACH_TURN_TO_PLAYER_STEP) != 0) {
             msgPos.x = mPos.x;
             msgPos.y = mPos.y;
             msgPos.z = mPos.z;
@@ -254,7 +263,7 @@ int daPeach_c::State3() {
                 mTalkState += 1;
         }
         break;
-    case 2:
+    case PEACH_TALK_STEP_WAIT_END:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
             SetState(0);
         break;
@@ -267,7 +276,7 @@ int daPeach_c::InitState1() {
     mAnmModel.currFrame = 0;
     mAnmModel.Advance();
     mTalkState = 1;
-    mStateValue = 1;
+    mStateValue = PEACH_POSE_TALKING;
     return 1;
 }
 
@@ -338,7 +347,7 @@ int daPeach_c::Render() {
 int daPeach_c::Behavior() {
     CallStateBehavior();
     UpdateLookAt();
-    if (mStateValue != 1)
+    if (mStateValue != PEACH_POSE_TALKING)
         mAnmModel.Advance();
     mAnmModel.UpdateVerts();
     mCylinder.Clear();

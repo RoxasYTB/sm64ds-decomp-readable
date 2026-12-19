@@ -46,6 +46,11 @@
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SOUND_OBJ 359
+#define SOUND_OBJ_LAST_ROW 7 /* gSoundObjRows has rows 0..7; param1 picks one */
+#define SOUND_OBJ_ROW_KEEP_ON_LOUD_MUSIC 6 /* the one row that keeps playing when the music is louder than its volume */
+#define SOUND_OBJ_MAX_QUIET_FRAMES 10 /* the object ends once mCounter passes this (with gSubVolume at or below the maximum) */
+#define SOUND_OBJ_FADE_OUT_FRAMES 15 /* the row sound fades out over the last frames of its counter */
+#define SOUND_OBJ_LOOP_FADE_DIVISOR 5 /* the looped row slows its fade-in by this divisor */
 
 /* opt_loop_invariants is set once, for the whole file. The one loop in
    the file is InitResources' FindWithActorID walk, whose 0x167 and
@@ -125,7 +130,7 @@ int daSoundObj_c::InitResources()
     dActor_c *actor;
     int current;
 
-    if (param1 > 7)
+    if (param1 > SOUND_OBJ_LAST_ROW)
         return 0;
 
     mSoundID = gSoundObjRows[param1].soundID;
@@ -138,8 +143,8 @@ int daSoundObj_c::InitResources()
 
     /* 0x21 is tested twice, first and last: both compares are in the ROM,
        and dropping the duplicate un-matches InitResources. */
-    if (current == 0x20 || current == 0x29 || current == 0x21 || current == 0x1e || current == 0x50 ||
-        (current >= 0x19 && current <= 0x1d) || current == 0x4f || current == 0x22 || current == 0x2a || current == 0x21)
+    if (current == NCS_BGM_NAZO || current == NCS_BGM_HAPPY || current == NCS_BGM_STAR || current == NCS_BGM_DROPSTAR || current == NCS_BGM_VSDROPSTAR ||
+        (current >= NCS_BGM_SLVSTAR1 && current <= NCS_BGM_SLVSTAR5) || current == NCS_BGM_VSCLEAR || current == NCS_BGM_CLEAR || current == NCS_BGM_FIRSTCAP || current == NCS_BGM_STAR)
     /* while(1)/break is the ROM's loop shape: for and
        assignment-in-condition forms both un-match InitResources. */
     while (1) {
@@ -161,13 +166,13 @@ int daSoundObj_c::Behavior()
 {
     SoundObjectCallbackOwner *owner = (SoundObjectCallbackOwner *)this;
     int done = (owner->*sSoundObjStartersByParam[param1])(&mCounter);
-    if (done != 0 || mSoundID != gSubSoundID || (mCounter > 10 && gSubVolume <= 127)) {
+    if (done != 0 || mSoundID != gSubSoundID || (mCounter > SOUND_OBJ_MAX_QUIET_FRAMES && gSubVolume <= SOUND_VOLUME_MAX)) {
         MarkForDestruction();
         if (gSubSoundID != NCS_BGM_CLEAR) {
             Sound::PlaySub(gSubSoundID, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
-    if (param1 != 6) {
+    if (param1 != SOUND_OBJ_ROW_KEEP_ON_LOUD_MUSIC) {
         if (gMusicVolume < mVolume)
             mCounter = mCounterLimit;
     }
@@ -185,11 +190,11 @@ int SoundObj_PlayRowSound(daSoundObj_c *self, u16 *counter) {
     /* The starter shape PlaySecretSound, PlaySmallSecretSound and
        PlayStarSound share: the pool fallback is an else-if, so the
        steady-state branch falls through to the one `return 0`. */
-    if (*counter < self->mCounterLimit - 15) {
+    if (*counter < self->mCounterLimit - SOUND_OBJ_FADE_OUT_FRAMES) {
         int vol = self->mVolume;
-        Sound::PlaySub(self->mSoundID, vol, 127, (127 - vol) << 12, self->mLoop);
+        Sound::PlaySub(self->mSoundID, vol, SOUND_VOLUME_MAX, (SOUND_VOLUME_MAX - vol) << 12, self->mLoop);
         *counter += 1;
-    } else if (Sound::PlaySub(self->mSoundID, 127, 0, kPoolDist, self->mLoop)) {
+    } else if (Sound::PlaySub(self->mSoundID, SOUND_VOLUME_MAX, 0, kPoolDist, self->mLoop)) {
         return 1;
     }
     return 0;
@@ -199,11 +204,11 @@ int SoundObj_PlayRowSound(daSoundObj_c *self, u16 *counter) {
 int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter) {
     if (counter[0] < self->mCounterLimit) {
         int vol = self->mVolume;
-        if (Sound::PlaySub(self->mSoundID, vol, 127, ((127 - vol) << 12) / 5, 1) != 0)
+        if (Sound::PlaySub(self->mSoundID, vol, SOUND_VOLUME_MAX, ((SOUND_VOLUME_MAX - vol) << 12) / SOUND_OBJ_LOOP_FADE_DIVISOR, 1) != 0)
             self->mCounterLimit = 1;
         counter[0]++;
     } else if (self->mCounterLimit == 0) {
-        if (Sound::PlaySub(self->mSoundID, 127, 0, FX32_CONST(12.7), 1) != 0)
+        if (Sound::PlaySub(self->mSoundID, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 1) != 0)
             return 1;
     }
     return 0;

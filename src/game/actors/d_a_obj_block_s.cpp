@@ -97,6 +97,17 @@ enum daObjBlockS_c_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BLOCK_S_CLSN_SCALE 0x199
+#define OBJ_BLOCK_S_SLIDE_DECEL 0x555 /* ApproachLinear step of mHorzSpeed toward 0 per frame, fx32 (about 0.33) */
+#define OBJ_BLOCK_S_NUM_BOUNCES 3 /* mBounceCount at the start of a bouncing drop; also scales the first throw speeds */
+#define OBJ_BLOCK_S_NUM_COINS 3 /* coins it pays out (SpawnCoins, GivePlayerCoins, egg count) */
+#define OBJ_BLOCK_S_THROW_TABLE_LAST 4 /* the player's param1 is clamped to this before it indexes the throw-speed tables */
+#define OBJ_BLOCK_S_BREAK_PTCL 0xe /* effect spawned when it breaks */
+#define OBJ_BLOCK_S_LEVEL_ANGLE 0x10 /* angle units: both mAngle.x and mAngle.z must be below this (nearly level) for the landing sound */
+#define OBJ_BLOCK_S_ROLL_TURN_DIV 4 /* UpdateAngle divisor of the tilt toward the floor */
+#define OBJ_BLOCK_S_CARRY_FRAME 0xe /* carry animation frame below which, after the player lost the grabbed object, carry row 1 is used */
+#define OBJ_BLOCK_S_CARRY_WARIO_ROWS 2 /* rows added to sWbmCarryOffsets' index when Wario carries it */
+#define OBJ_BLOCK_S_CARRY_INDEX_MASK 0xff /* the index is kept to a byte */
+#define OBJ_BLOCK_S_CARRY_MIN_STEP 4 /* ApproachAsymptoticMinStep last argument of the carry offset */
 
 /* Actor profile IDs this file compares against (symbols/actor_debug_names.tsv). */
 enum {
@@ -283,7 +294,7 @@ void daObjBlockS_c::EnterInMouth() {
 void daObjBlockS_c::UpdateBouncing() {
     UpdatePos(&mdCcAcPos_c1);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-    ApproachLinear(mHorzSpeed, 0, 0x555);
+    ApproachLinear(mHorzSpeed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
     if (mWithMeshClsn.IsOnGround() != 0) {
         Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
         DecIfAbove0_Byte(&mBounceCount);
@@ -318,7 +329,7 @@ void daObjBlockS_c::EnterBouncing() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
     mFlags &= ~ACTOR_FLAG_SPAT_OUT;
-    mBounceCount = 3;
+    mBounceCount = OBJ_BLOCK_S_NUM_BOUNCES;
     mSpeed.y = mBounceCount * FX32_CONST(10);
     mHorzSpeed = mBounceCount * FX32_CONST(5);
     mEatingPlayer = 0;
@@ -339,7 +350,7 @@ void daObjBlockS_c::UpdateSpitOut() {
         SetState(STATE_IDLE);
         return;
     }
-    ApproachLinear(mHorzSpeed, 0, 0x555);
+    ApproachLinear(mHorzSpeed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
     HandleHits();
     HandleWallHit();
     if (IsOnWaterFloor()) {
@@ -406,7 +417,7 @@ void daObjBlockS_c::UpdateThrown() {
         SetState(STATE_IDLE);
         return;
     }
-    ApproachLinear(mHorzSpeed, 0, 0x555);
+    ApproachLinear(mHorzSpeed, 0, OBJ_BLOCK_S_SLIDE_DECEL);
     HandleHits();
     HandleWallHit();
     if (IsOnWaterFloor()) {
@@ -447,7 +458,7 @@ void daObjBlockS_c::EnterThrown() {
     idx = 0;
     if (p != 0) {
         idx = p->param1;
-        if (idx > 4) idx = 4;
+        if (idx > OBJ_BLOCK_S_THROW_TABLE_LAST) idx = OBJ_BLOCK_S_THROW_TABLE_LAST;
     }
 
     mHorzSpeed = arr1.w[idx];
@@ -662,7 +673,7 @@ void daObjBlockS_c::SpawnBreakCoins() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    SpawnCoins(v, 3, FX32_CONST(15), 0);
+    SpawnCoins(v, OBJ_BLOCK_S_NUM_COINS, FX32_CONST(15), 0);
     mCoinsPaid = 1;
 }
 
@@ -712,7 +723,7 @@ void daObjBlockS_c::HandleHits() {
     if ((mdCcAcPos_c1.hitFlags & CC_HIT_FIRE) != 0) {
         u32 *pp = &mdCcAcPos_c1.flags;
         mBreakTimer = OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES;
-        *pp = *pp & ~0x8000u;
+        *pp = *pp & ~DCC_YOSHI_TONGUE;
     }
     if ((mdCcAcPos_c1.hitFlags & CC_HIT_EXPLOSION) != 0) {
         Kill();
@@ -773,7 +784,7 @@ void daObjBlockS_c::Kill()
     vec.x = x;
     vec.y = y;
     vec.z = z;
-    Particle::System::NewSimple(0xe, vec.x, vec.y, vec.z);
+    Particle::System::NewSimple(OBJ_BLOCK_S_BREAK_PTCL, vec.x, vec.y, vec.z);
     vec2.x = vec.x;
     vec2.y = vec.y;
     vec2.z = vec.z;
@@ -937,11 +948,11 @@ int daObjBlockS_c::UpdateFloorContact() {
         int q1;
         int sd;
         if (q0 < 0) q0 = ((-q0) << 16) >> 16;
-        if (q0 < 0x10) {
+        if (q0 < OBJ_BLOCK_S_LEVEL_ANGLE) {
             q1 = mAngle.z;
             if (q1 < 0) q1 = ((-q1) << 16) >> 16;
-            if (q1 < 0x10) {
-                sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa);
+            if (q1 < OBJ_BLOCK_S_LEVEL_ANGLE) {
+                sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa); /* 80 percent of the speed */
                 if (sd < 0) sd = -sd;
                 if (mSpeed.y > FX32_CONST(10))
                     Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
@@ -951,7 +962,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 &&
+    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 && /* 0xa0 is never assigned, see the note at the top */
         mHorzSpeed > FX32_CONST(10)) {
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
@@ -960,8 +971,8 @@ int daObjBlockS_c::UpdateFloorContact() {
     {
         s16 r5 = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
         s16 r4 = GetPitchAlongHeading(&mFloorNormal, (s16)(mAngle.y - DEG(90)));
-        UpdateAngle(mAngle.x, r5, 4, DEG(22.5));
-        UpdateAngle(mAngle.z, r4, 4, DEG(22.5));
+        UpdateAngle(mAngle.x, r5, OBJ_BLOCK_S_ROLL_TURN_DIV, DEG(22.5));
+        UpdateAngle(mAngle.z, r4, OBJ_BLOCK_S_ROLL_TURN_DIV, DEG(22.5));
     }
     return 1;
 }
@@ -1042,15 +1053,15 @@ void daObjBlockS_c::UpdateModelMatrix() {
             if (mHoldingPlayer->IsFrontSliding() != 0)
                 r5 = 1;
             if (mHoldingPlayer->LostGrabbedObject() != 0) {
-                if ((unsigned int)(body->currFrame << 4) >> 0x10 < 0xe)
+                if ((unsigned int)(body->currFrame << 4) >> 0x10 < OBJ_BLOCK_S_CARRY_FRAME)
                     r5 = 1;
             }
             if (mHoldingPlayer->param1 == PLAYER_CHAR_WARIO) {
-                r5 = (r5 + 2) & 0xff;
+                r5 = (r5 + OBJ_BLOCK_S_CARRY_WARIO_ROWS) & OBJ_BLOCK_S_CARRY_INDEX_MASK;
             }
-            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, FX32_CONST(0.5), FX32_CONST(1000), 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, FX32_CONST(0.5), FX32_CONST(1000), 4);
-            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, FX32_CONST(0.5), FX32_CONST(1000), 4);
+            ApproachAsymptoticMinStep(&mCarryOffset.x, sWbmCarryOffsets[r5].x, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
+            ApproachAsymptoticMinStep(&mCarryOffset.y, sWbmCarryOffsets[r5].y, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
+            ApproachAsymptoticMinStep(&mCarryOffset.z, sWbmCarryOffsets[r5].z, FX32_CONST(0.5), FX32_CONST(1000), OBJ_BLOCK_S_CARRY_MIN_STEP);
             {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;
@@ -1249,14 +1260,14 @@ int daObjBlockS_c::OnYoshiTryEat()
 void daObjBlockS_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap()) {
         if (mCoinsPaid != 1) {
-            GivePlayerCoins(player, 3, 0);
+            GivePlayerCoins(player, OBJ_BLOCK_S_NUM_COINS, 0);
             mCoinsPaid = 1;
         }
     } else {
         unsigned int count = 0;
         if (mCoinsPaid != 1) {
             mCoinsPaid = 1;
-            count = 3;
+            count = OBJ_BLOCK_S_NUM_COINS;
         }
         player.RegisterEggCoinCount(count, 0, 0);
     }

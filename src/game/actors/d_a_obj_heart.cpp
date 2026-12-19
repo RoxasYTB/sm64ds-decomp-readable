@@ -32,6 +32,11 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES 90
 #define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT 45
+#define OBJ_HEART_SPIN_NORMAL FX32_CONST(1) /* mAnimSpeed it settles at */
+#define OBJ_HEART_SPIN_FAST FX32_CONST(8) /* mAnimSpeed it speeds up to just after healing */
+#define OBJ_HEART_HEAL_BASE 0x100 /* Heal amount when the player is slow (a coin heals 0x100) */
+#define OBJ_HEART_FAST_SPEED 8 /* player's horizontal speed (whole units) from which the heal grows */
+#define OBJ_HEART_SPEED_PER_STEP 4 /* each this many extra units of speed add another 0x100 */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjHeart_c_ActorId {
@@ -69,7 +74,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 s32 daObjHeart_c::Behavior() {
-    s32 spin = 0x1000;
+    s32 spin = OBJ_HEART_SPIN_NORMAL;
     DecIfAbove0_Byte(&mHealTimer);
 
     if (mdCcAc_c.otherOwner != 0) {
@@ -82,10 +87,10 @@ s32 daObjHeart_c::Behavior() {
             if (other != 0) {
                 if (IsPlayerActor(other)) {
                     s32 scaled = other->mHorzSpeed / 0x1000;
-                    s32 amount = 0x100;
-                    if (scaled >= 8) {
-                        scaled -= 8;
-                        amount = (scaled / 4 + 1) << 8;
+                    s32 amount = OBJ_HEART_HEAL_BASE;
+                    if (scaled >= OBJ_HEART_FAST_SPEED) {
+                        scaled -= OBJ_HEART_FAST_SPEED;
+                        amount = (scaled / OBJ_HEART_SPEED_PER_STEP + 1) << 8;
                     }
                     ((daPly_c *)other)->Heal(amount);
                     Sound::PlayBank3(NCS_SE_SCT_HEART_TOUCH, mCamSpacePos);
@@ -98,7 +103,7 @@ s32 daObjHeart_c::Behavior() {
     }
 
     if (mHealTimer > OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT)
-        spin = 0x8000;
+        spin = OBJ_HEART_SPIN_FAST;
     ApproachAsymptoticMinStep(&mAnimSpeed, spin, FX32_CONST(0.25), FX32_CONST(2), FX32_CONST(0.03125));
     mAnmModel.speed = mAnimSpeed;
     mAnmModel.Advance();

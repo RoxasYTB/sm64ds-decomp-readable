@@ -77,7 +77,19 @@ enum { kMaxPitch = 0x2000 };
 enum { kMegaPoundScale = 0x2000 };
 
 /* PlayLong bank-3 id while |mAngleXSpeed| > 0xa. */
-enum { kTiltSound = 0x8b };
+enum { kTiltSound = NCS_SE_SCL_BRIDGESLOPE }; /* the sound id, 0x8b */
+#define SEESAW_WEIGHT_PARAM_MASK 3 /* param1 & 3 of a player is its character, which indexes the weights */
+#define SEESAW_SPRING_RATE 6 /* SpringAngle arguments: spring rate, damping and the step limit */
+#define SEESAW_SPRING_DAMPING 3
+#define SEESAW_SPRING_LIMIT 3
+#define SEESAW_TILT_SOUND_SPEED 0xa /* the tilt sound plays while |mAngleXSpeed| is above this */
+#define SEESAW_RISE_RATE 0xa3 /* mAngleXSpeed gain factor (Q12) when the load pushes against the current tilt... */
+#define SEESAW_FALL_RATE 0x51 /* ...and when it goes with it */
+#define SEESAW_VARIANT_KM1 2 /* mVariant of each seesaw actor, after SEESAW 0 and BOMB_SEESAW 1 */
+#define SEESAW_VARIANT_KM2_YOKO 3
+#define SEESAW_VARIANT_KM3 4
+#define SEESAW_VARIANT_KM3_YOKO 5
+#define SEESAW_VARIANT_RC 6
 
 extern const int sSeesawWeightScales[4] = {0x1000, 0x800, 0x1800, 0x1000};
 
@@ -101,7 +113,7 @@ daObjSeesaw_c::~daObjSeesaw_c() {}
  * 0x1000, 0x800, 0x1800, 0x1000). A non-player keeps that weight. Mega
  * replaces it with kMegaPoundScale. */
 int daObjSeesaw_c::GetActorWeight(dActor_c *other) {
-    int scale = sSeesawWeightScales[other->param1 & 3];
+    int scale = sSeesawWeightScales[other->param1 & SEESAW_WEIGHT_PARAM_MASK];
     unsigned isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return scale;
@@ -190,14 +202,14 @@ int daObjSeesaw_c::Behavior() {
         return 1;
     }
     if (mPoundedThisFrame == 0) {
-        SpringAngle(&mAngle.x, &mAngleXSpeed, 0, 6, 3, 3);
+        SpringAngle(&mAngle.x, &mAngleXSpeed, 0, SEESAW_SPRING_RATE, SEESAW_SPRING_DAMPING, SEESAW_SPRING_LIMIT);
     }
     {
         int s = mAngleXSpeed;
         if (s < 0)
             s = (short)-s;
-        if (s > 0xa) {
-            mTiltSound = Sound::PlayLong(mTiltSound, 3, kTiltSound, mCamSpacePos, 0);
+        if (s > SEESAW_TILT_SOUND_SPEED) {
+            mTiltSound = Sound::PlayLong(mTiltSound, NCS_SEQARC_SCENE, kTiltSound, mCamSpacePos, 0);
         }
     }
     if (mAngle.x > kMaxPitch)
@@ -221,19 +233,19 @@ int daObjSeesaw_c::InitResources() {
         mVariant = 1;
         break;
     case ACTOR_KM1_SEESAW:
-        mVariant = 2;
+        mVariant = SEESAW_VARIANT_KM1;
         break;
     case ACTOR_KM2_YOKOSEESAW:
-        mVariant = 3;
+        mVariant = SEESAW_VARIANT_KM2_YOKO;
         break;
     case ACTOR_KM3_SEESAW:
-        mVariant = 4;
+        mVariant = SEESAW_VARIANT_KM3;
         break;
     case ACTOR_KM3_YOKOSEESAW:
-        mVariant = 5;
+        mVariant = SEESAW_VARIANT_KM3_YOKO;
         break;
     case ACTOR_RC_SEESAW:
-        mVariant = 6;
+        mVariant = SEESAW_VARIANT_RC;
         break;
     }
     f = dExtSimpleModel_c::LoadFile(*sSeesawAssets[mVariant].modelFile);
@@ -275,9 +287,9 @@ void daObjSeesaw_c::OnStoodOn(dActor_c *other) {
 
     int acc;
     if (mAngleXSpeed * x < 0)
-        acc = FX_MUL(y, 0xa3LL);
+        acc = FX_MUL(y, SEESAW_RISE_RATE);
     else
-        acc = FX_MUL(y, 0x51LL);
+        acc = FX_MUL(y, SEESAW_FALL_RATE);
 
     s16 dv = acc / 0x1000;
     mAngleXSpeed += dv;

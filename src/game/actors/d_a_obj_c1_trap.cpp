@@ -34,6 +34,16 @@ enum d_a_obj_c1_trap_AssetId { ASSET_C1_TRAP_BMD = 0x05af, ASSET_C1_TRAP_KCL = 0
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+#define C1_TRAP_KIND_PARAM_MASK 0xff /* param1 low byte: the kind of trap piece */
+#define C1_TRAP_KIND_SPAWNER 0xff /* low byte of param1 of the spawner, which creates the two doors */
+#define C1_TRAP_KIND_FLIPPED 1 /* low byte of param1 of the door that is turned half a turn */
+#define C1_TRAP_DOOR_OFFSET 349 /* units from the spawner to each door, sideways */
+#define C1_TRAP_HINGE_RADIUS 5 /* units: sin of the open angle times this shifts the model off its hinge */
+#define C1_TRAP_OPEN_SPEED_START DEG(5.625) /* mOpenSpeed when it starts to open */
+#define C1_TRAP_OPEN_DECEL DEG(1.40625) /* mOpenSpeed lost per frame while opening */
+#define C1_TRAP_OPEN_LIMIT 0x3d00 /* mAngle.z stops at minus this when open, angle units (about 86 degrees) */
+#define C1_TRAP_HELD_OPEN_ANGLE DEG(84.375) /* mAngle.z, negated, while it is held open */
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_c1_trap_ActorId {
     ACTOR_C1_TRAP = 36,
@@ -138,7 +148,7 @@ int daObjC1_Trap_c::InitResources() {
     mTrapActive = 0;
     mSpawnerID = 0;
 
-    if ((param1 & 0xff) == 0xff) {
+    if ((param1 & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_SPAWNER) {
         Vector3 position;
         int sinAngle;
         int cosAngle;
@@ -152,8 +162,8 @@ int daObjC1_Trap_c::InitResources() {
 
         cosAngle = FX_CosIdx((u16)mAngle.y >> 4);
         sinAngle = FX_SinIdx((u16)mAngle.y >> 4);
-        z = mPos.z + sinAngle * 349;
-        x = mPos.x - cosAngle * 349;
+        z = mPos.z + sinAngle * C1_TRAP_DOOR_OFFSET;
+        x = mPos.x - cosAngle * C1_TRAP_DOOR_OFFSET;
         y = mPos.y;
         position.x = x;
         position.y = y;
@@ -163,8 +173,8 @@ int daObjC1_Trap_c::InitResources() {
 
         sinAngle = FX_SinIdx((u16)mAngle.y >> 4);
         cosAngle = FX_CosIdx((u16)mAngle.y >> 4);
-        z = mPos.z - sinAngle * 349;
-        x = cosAngle * 349 + mPos.x;
+        z = mPos.z - sinAngle * C1_TRAP_DOOR_OFFSET;
+        x = cosAngle * C1_TRAP_DOOR_OFFSET + mPos.x;
         y = mPos.y;
         position.x = x;
         position.y = y;
@@ -185,7 +195,7 @@ int daObjC1_Trap_c::InitResources() {
     mOpenSpeed = 0;
     mState = C1_TRAP_STATE_CLOSED;
 
-    if ((param1 & 0xff) == 1) {
+    if ((param1 & C1_TRAP_KIND_PARAM_MASK) == C1_TRAP_KIND_FLIPPED) {
         mAngle.y += DEG(180);
     }
     return 1;
@@ -213,7 +223,7 @@ int daObjC1_Trap_c::Render() {
 int daObjC1_Trap_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    if ((param1 & 0xff) != 0xff) {
+    if ((param1 & C1_TRAP_KIND_PARAM_MASK) != C1_TRAP_KIND_SPAWNER) {
         gC1TrapModelFile.Release();
         gC1TrapCollisionFile.Release();
     }
@@ -224,7 +234,7 @@ void daObjC1_Trap_c::UpdateModelTransform() {
     int sinZ = FX_SinIdx((u16)mAngle.z >> 4);
     int cosY = FX_CosIdx((u16)mAngle.y >> 4);
     int sinY = FX_SinIdx((u16)mAngle.y >> 4);
-    int radius = sinZ * 5;
+    int radius = sinZ * C1_TRAP_HINGE_RADIUS;
     int offsetX = FX_MUL(radius, cosY);
     int offsetZ = FX_MUL(radius, sinY);
     int x = (mPos.x - offsetX) >> 3;
@@ -266,7 +276,7 @@ void daObjC1_Trap_c::StateClosed() {
         return;
     }
 
-    mOpenSpeed = 0x400;
+    mOpenSpeed = C1_TRAP_OPEN_SPEED_START;
     daObjC1_Trap_c *spawner = GetSpawner();
     if (!spawner || !spawner->mTrapActive)
         return;
@@ -280,10 +290,10 @@ void daObjC1_Trap_c::StateOpening() {
         return;
 
     spawner->mTrapActive = 0;
-    mOpenSpeed -= 0x100;
+    mOpenSpeed -= C1_TRAP_OPEN_DECEL;
     mAngle.z += mOpenSpeed;
-    if (mAngle.z < -0x3d00) {
-        mAngle.z = -0x3d00;
+    if (mAngle.z < -C1_TRAP_OPEN_LIMIT) {
+        mAngle.z = -C1_TRAP_OPEN_LIMIT;
         mState = C1_TRAP_STATE_OPEN;
     }
 }
@@ -303,7 +313,7 @@ void daObjC1_Trap_c::StateClosing() {
 }
 
 void daObjC1_Trap_c::StateHeldOpen() {
-    mAngle.z = -0x3c00;
+    mAngle.z = -C1_TRAP_HELD_OPEN_ANGLE;
 }
 
 /* ROM ordinals 1 and 0 are emitted from the inline destructor and the

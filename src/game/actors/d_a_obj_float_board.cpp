@@ -37,6 +37,13 @@
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FLOAT_BOARD_CLSN_SCALE 0x199
+#define OBJ_FLOAT_BOARD_BOB_PHASE_STEP DEG(14.0625) /* mBobPhase advance per frame while it settles */
+#define OBJ_FLOAT_BOARD_BOB_AMP 10 /* bob amplitude, units per unit of the sine */
+#define OBJ_FLOAT_BOARD_TILT_DIV_X 2200 /* the rider's distance times the cosine is divided by this for the x tilt */
+#define OBJ_FLOAT_BOARD_TILT_DIV_Z 1500 /* the distance times the sine is divided by this for the z tilt */
+#define OBJ_FLOAT_BOARD_TILT_STEP 0xc0 /* ApproachLinear step of the tilt per frame, angle units (about 1 degree) */
+#define OBJ_FLOAT_BOARD_PLAYER_ACTOR 0xbf /* actorID that counts as a rider */
+#define OBJ_FLOAT_BOARD_RIDER_FRAMES 5 /* mRiderTimeout after the player stands on it */
 
 /* local extern: no shared header declares these. */
 extern "C" {
@@ -157,8 +164,8 @@ int daObjFloatBoard_c::Behavior() {
 
     if (UpdateWaterY() != 0) {
         if (ApproachLinear(mSinkOffset, mRider != 0 ? -FX32_CONST(40) : 0, FX32_CONST(5)) != 0) {
-            mBobPhase += 0xa00;
-            mBobOffset = 10 * FX_SinIdx((unsigned short)mBobPhase >> 4);
+            mBobPhase += OBJ_FLOAT_BOARD_BOB_PHASE_STEP;
+            mBobOffset = OBJ_FLOAT_BOARD_BOB_AMP * FX_SinIdx((unsigned short)mBobPhase >> 4);
         }
 
         if (mRider == 0) {
@@ -177,12 +184,12 @@ int daObjFloatBoard_c::Behavior() {
             angleDiff = atanRes - mAngle.y;
             s = FX_SinIdx((u16)angleDiff >> 4);
             co = FX_CosIdx((u16)angleDiff >> 4);
-            val1 = (short)((-dist * co) / 2200);
-            val2 = (short)((dist * s) / 1500);
+            val1 = (short)((-dist * co) / OBJ_FLOAT_BOARD_TILT_DIV_X);
+            val2 = (short)((dist * s) / OBJ_FLOAT_BOARD_TILT_DIV_Z);
         }
 
-        ApproachLinear(mAngle.x, val1, 0xc0);
-        ApproachLinear(mAngle.z, val2, 0xc0);
+        ApproachLinear(mAngle.x, val1, OBJ_FLOAT_BOARD_TILT_STEP);
+        ApproachLinear(mAngle.z, val2, OBJ_FLOAT_BOARD_TILT_STEP);
 
         mPos.y = mWaterY + mSinkOffset + mBobOffset;
     } else {
@@ -256,10 +263,10 @@ int daObjFloatBoard_c::InitResourcesFrom(daObjFloatBoard_c_Resources *fp) {
 void daObjFloatBoard_c::OnStoodOn(dActor_c *rider) {
     enum Bool { FALSE, TRUE };
     unsigned short t = rider->actorID;
-    enum Bool eq = (enum Bool)(t == 0xbf);
+    enum Bool eq = (enum Bool)(t == OBJ_FLOAT_BOARD_PLAYER_ACTOR);
     if (eq) {
         mRider = rider;
-        mRiderTimeout = 5;
+        mRiderTimeout = OBJ_FLOAT_BOARD_RIDER_FRAMES;
     }
 }
 

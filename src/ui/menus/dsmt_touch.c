@@ -83,7 +83,7 @@ void Touch_Update(Ov007Touch *a, TPData *b) {
             else
                 a->cur.touch = 0;
         }
-        if (a->cur.validity & 2) {
+        if (a->cur.validity & 2) { /* validity bit 1: y sample bad, keep the previous y */
             if (a->prev.touch != 0)
                 a->cur.y = a->prev.y;
             else

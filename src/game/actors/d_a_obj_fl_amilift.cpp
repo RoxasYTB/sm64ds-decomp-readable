@@ -44,6 +44,12 @@ enum daObjFl_Amilift_c_AssetId { ASSET_FL_AMILIFT_BMD = 0x05ef, ASSET_FL_AMILIFT
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FL_AMILIFT_CLSN_SCALE 0x199
+#define OBJ_FL_AMILIFT_PATH_ID_PARAM_MASK 15 /* param1's low nibble is the path id */
+#define OBJ_FL_AMILIFT_TURN_BACK_NODES 2 /* at the end it turns back to the second-to-last node: mNodeCount minus this */
+#define OBJ_FL_AMILIFT_START_DELAY_FRAMES 20 /* frames mStateFrames must reach before the lift moves (and before a rider sets it off) */
+#define OBJ_FL_AMILIFT_SINK_DEPTH FX32_CONST(40) /* how far it sinks under a rider */
+#define OBJ_FL_AMILIFT_BOB_PHASE_STEP DEG(14.0625) /* mBobPhase advance per frame while it settles */
+#define OBJ_FL_AMILIFT_BOB_AMP 10 /* bob amplitude, units per unit of the sine */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Amilift_c_ActorId {
@@ -108,7 +114,7 @@ int daObjFl_Amilift_c::MoveAlongPath() {
         if (mState == daObjFl_Amilift_c::STATE_FORWARD) {
             ++mNodeIndex;
             if (mNodeIndex >= mNodeCount) {
-                mNodeIndex = mNodeCount - 2;
+                mNodeIndex = mNodeCount - OBJ_FL_AMILIFT_TURN_BACK_NODES;
                 r = -1;
             }
         } else {
@@ -135,7 +141,7 @@ int daObjFl_Amilift_c::MoveAlongPath() {
  * the forward state if auto-run, else wait for the player. */
 void daObjFl_Amilift_c::StateBackward() {
     unsigned short v = mStateFrames;
-    if (v < 20)
+    if (v < OBJ_FL_AMILIFT_START_DELAY_FRAMES)
         return;
     int r = MoveAlongPath();
     if (r != -1)
@@ -154,12 +160,12 @@ int daObjFl_Amilift_c::StateForward() {
     unsigned char b = mAutoRun;
     if (b == 1) {
         unsigned short v = mStateFrames;
-        if (v < 20)
+        if (v < OBJ_FL_AMILIFT_START_DELAY_FRAMES)
             return v;
     }
     int r = MoveAlongPath();
     if (r == -1) {
-        r = 2;
+        r = daObjFl_Amilift_c::STATE_BACKWARD;
         mState = r;
     }
     return r;
@@ -172,7 +178,7 @@ int daObjFl_Amilift_c::StateForward() {
 void daObjFl_Amilift_c::StateWait() {
     if (mRiderOn != 0) {
         if (mAutoRun != 1) {
-            if (mStateFrames <= 20)
+            if (mStateFrames <= OBJ_FL_AMILIFT_START_DELAY_FRAMES)
                 return;
         }
         mState = daObjFl_Amilift_c::STATE_FORWARD;
@@ -212,10 +218,10 @@ s32 daObjFl_Amilift_c::Behavior() {
     if (idx != mState) {
         mStateFrames = 0;
     }
-    int target = mRiderOn ? -0x28000 : 0;
+    int target = mRiderOn ? -OBJ_FL_AMILIFT_SINK_DEPTH : 0;
     if (ApproachLinear(mSinkOffset, target, FX32_CONST(5))) {
-        mBobPhase += 0xa00;
-        mBobOffset = FX_SinIdx((u16)mBobPhase >> 4) * 10;
+        mBobPhase += OBJ_FL_AMILIFT_BOB_PHASE_STEP;
+        mBobOffset = FX_SinIdx((u16)mBobPhase >> 4) * OBJ_FL_AMILIFT_BOB_AMP;
     }
     int saved = mPos.y;
     mPos.y = mHome.y + mSinkOffset + mBobOffset;
@@ -254,7 +260,7 @@ s32 daObjFl_Amilift_c::InitResources() {
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
 
-    mPathPtr.FromID(param1 & 15);
+    mPathPtr.FromID(param1 & OBJ_FL_AMILIFT_PATH_ID_PARAM_MASK);
     mNodeCount = mPathPtr.NumNodes();
     mNodeIndex = 1;
 

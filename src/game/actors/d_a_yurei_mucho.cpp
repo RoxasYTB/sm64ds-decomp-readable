@@ -36,6 +36,19 @@
 #include "enemy_death_ids.h"
 
 #define YUREI_MUCHO_SHADOW_ALPHA 15
+#define YUREI_MUCHO_HIT_MASK (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
+#define YUREI_MUCHO_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define YUREI_MUCHO_TURN_DIVISOR 0xa /* ApproachAngle divisor of its yaw and of its pitch back to level */
+#define YUREI_MUCHO_HEAD_BONE 4 /* animation transform whose matrix places the shot */
+#define YUREI_MUCHO_WANDER_RANDOM_MASK 0x1f /* idle duration is 50 plus this much random */
+#define YUREI_MUCHO_IDLE_BASE_FRAMES 50
+#define YUREI_MUCHO_WANDER_MIN_FRAMES 20 /* wandering keeps at least this many frames once it turns toward home; the chase it starts also begins with this many */
+#define YUREI_MUCHO_SHOT_FRAME 0xf /* attack-animation frame from which it may shoot */
+#define YUREI_MUCHO_MAX_SHOTS 3 /* shots per attack */
+#define YUREI_MUCHO_SHOT_GAP_FRAMES 4 /* frames between two shots */
+#define YUREI_MUCHO_CHASE_FRAMES 50 /* chase duration after an attack that ended near the player */
+#define YUREI_MUCHO_BUMPED_FRAMES 10 /* frames of the bumped hop */
+#define YUREI_MUCHO_HURT_DAMAGE 2 /* Hurt's second argument when it touches a player */
 
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
@@ -122,7 +135,7 @@ int daYurei_Mucho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gYureiMuchoWaitAnimFile);
     dExtFrameCtrl_c::LoadFile(gYureiMuchoAttackAnimFile);
     mTerminalVelocity = -FX32_CONST(30);
-    mdCcAc_c.Init(this, FX32_CONST(56), FX32_CONST(126), DCC_ENEMY, 0x7eff0);
+    mdCcAc_c.Init(this, FX32_CONST(56), FX32_CONST(126), DCC_ENEMY, YUREI_MUCHO_HIT_MASK);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, FX32_CONST(70), 0, 0, 0);
     mCoinType = ENEMY_COIN_PLAIN;
@@ -153,11 +166,11 @@ int daYurei_Mucho_c::Behavior()
         ChangeState(&sYureiMuchoIdleState);
         return 1;
     }
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3) != 0) {
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, YUREI_MUCHO_KILL_MODE) != 0) {
         return 1;
     }
     if (mDeathState != ENEMY_DEATH_NONE) {
-        ApproachAngle(&mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
+        ApproachAngle(&mAngle.x, -DEG(90), YUREI_MUCHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
         return 1;
@@ -253,7 +266,7 @@ int daYurei_Mucho_c::CleanupResources()
 void daYurei_Mucho_c::UpdateModelTransform() {
     Vector3 v;
 
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, 3); /* matrix units are position >> 3 */
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
 
@@ -263,7 +276,7 @@ void daYurei_Mucho_c::UpdateModelTransform() {
     mShotPos.z = 0;
     gScratchMtx = mAnmModel.mat4x3;
 
-    MTX_Concat43(&mAnmModel.data.transforms[4], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&mAnmModel.data.transforms[YUREI_MUCHO_HEAD_BONE], &gScratchMtx, &gScratchMtx);
 
     mShotPos.x = gScratchMtx.t.x;
     mShotPos.y = gScratchMtx.t.y;
@@ -302,7 +315,7 @@ int daYurei_Mucho_c::ChangeState(State *s) {
 /* -------------------------------------------------------------------------- */
 int daYurei_Mucho_c::EnterIdle() {
     mTargetAngle = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
-    mStateTimer = ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 50);
+    mStateTimer = ((((u32)RandomIntInternal(&gActorRng.value) >> 8) & YUREI_MUCHO_WANDER_RANDOM_MASK) + YUREI_MUCHO_IDLE_BASE_FRAMES);
     mAnmModel.SetAnim((BCA_File *)gYureiMuchoWaitAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
@@ -320,11 +333,11 @@ int daYurei_Mucho_c::UpdateIdle() {
 
     if (Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(500) || mWithMeshClsn.IsOnWall() != 0) {
         mTargetAngle = Vec3_HorzAngle(&mPos, &mHomePos);
-        if (mStateTimer < 20)
-            mStateTimer = 20;
+        if (mStateTimer < YUREI_MUCHO_WANDER_MIN_FRAMES)
+            mStateTimer = YUREI_MUCHO_WANDER_MIN_FRAMES;
     }
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngle, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mTargetAngle, YUREI_MUCHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     ApproachAngle(&mPrevAngle.x, 0, 1, DEG(7.03125), DEG(7.03125));
 
     in.z = FX32_CONST(10);
@@ -344,7 +357,7 @@ int daYurei_Mucho_c::UpdateIdle() {
         dp.z = pos[2];
 
         if (Vec3_Dist(&mPos, &dp) < FX32_CONST(1000)) {
-            mStateTimer = 20;
+            mStateTimer = YUREI_MUCHO_WANDER_MIN_FRAMES;
             ChangeState(&sYureiMuchoChaseState);
         }
     }
@@ -420,7 +433,7 @@ int daYurei_Mucho_c::UpdateShoot() {
         mTargetAngle = Vec3_HorzAngle(&mPos, &target);
         ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, DEG(7.03125), DEG(7.03125));
 
-        if ((((u32)mAnmModel.currFrame << 4) >> 16) >= 0xf && mStateTimer == 0 && mShotCount < 3) {
+        if ((((u32)mAnmModel.currFrame << 4) >> 16) >= YUREI_MUCHO_SHOT_FRAME && mStateTimer == 0 && mShotCount < YUREI_MUCHO_MAX_SHOTS) {
             void *spawned = dActor_c::Spawn(ACTOR_PROPELLER_HEYHO_FIRE, 1, mShotPos, 0, mAreaId, -1);
             if (spawned != 0) {
                 dActor_c *shot = (dActor_c *)spawned;
@@ -438,7 +451,7 @@ int daYurei_Mucho_c::UpdateShoot() {
                 shot->mSpeed.y = shotVel.y;
                 shot->mSpeed.z = shotVel.z;
                 mShotCount += 1;
-                mStateTimer = 4;
+                mStateTimer = YUREI_MUCHO_SHOT_GAP_FRAMES;
             }
         }
     }
@@ -453,7 +466,7 @@ int daYurei_Mucho_c::UpdateShoot() {
                 mStateTimer = 0;
                 ChangeState(&sYureiMuchoIdleState);
             } else {
-                mStateTimer = 50;
+                mStateTimer = YUREI_MUCHO_CHASE_FRAMES;
                 mAnmModel.SetAnim((BCA_File *)gYureiMuchoWaitAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
                 ChangeState(&sYureiMuchoChaseState);
             }
@@ -472,14 +485,14 @@ int daYurei_Mucho_c::EnterBumped() {
     mSpeed.z = 0;
     mSpeed.y = FX32_CONST(50);
     mVertAccel = -FX32_CONST(5);
-    mStateTimer = 10;
+    mStateTimer = YUREI_MUCHO_BUMPED_FRAMES;
     mFlags = 0;
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 int daYurei_Mucho_c::UpdateBumped() {
-    ApproachAngle(&mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mAngle.x, -DEG(90), YUREI_MUCHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     ApproachLinear(mAngle.x, -DEG(90), DEG(2.8125));
     if (mStateTimer == 0)
         KillWithCoins();
@@ -566,7 +579,7 @@ void daYurei_Mucho_c::HandleCollision() {
     hv.x = mPos.x;
     hv.y = mPos.y;
     hv.z = mPos.z;
-    p->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
+    p->Hurt(hv, YUREI_MUCHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* -------------------------------------------------------------------------- */

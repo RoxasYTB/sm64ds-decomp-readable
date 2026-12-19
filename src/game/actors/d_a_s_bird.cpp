@@ -29,6 +29,18 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define S_BIRD_SHADOW_ALPHA 15
+#define S_BIRD_TARGET_Z -FX32_CONST(3990) /* z of the point the flock flies to (x is -20 units) */
+#define S_BIRD_TARGET_PITCH_Y -FX32_CONST(10000) /* the leader's pitch aims at a point this far below its own height */
+#define S_BIRD_FOLLOW_DIST_DIVISOR 25 /* a follower's speed is its distance to the owner divided by this... */
+#define S_BIRD_PITCH_STEP 0x8c /* ApproachLinear steps per frame: pitch, yaw and bank */
+#define S_BIRD_YAW_STEP 0x320
+#define S_BIRD_BANK_STEP 0x258
+#define S_BIRD_MAX_BANK DEG(67.5) /* the bank angle follows the yaw lag up to this */
+#define S_BIRD_FOLLOWER_PARAM 0x10 /* param1 of a follower spawned on the fly (no leader count in the low nibble) */
+#define S_BIRD_PITCH_BASE 5000 /* launch pitch: this minus a random 0..3999 */
+#define S_BIRD_PITCH_RANGE 4000
+#define S_BIRD_SCATTER_RANGE 400 /* followers spawn within a random 400-unit square... */
+#define S_BIRD_SCATTER_OFFSET 160 /* ...offset by this, around the leader */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_THINK_WHILE_INVISIBLE 0x10000
@@ -88,7 +100,7 @@ void daSBird_c::StateFly() {
         Vec3_Sub(&d1, &mTargetPos, &mPos);
         diff = d1;
         s32 hl = Vec3_HorzLen(&diff);
-        mTargetPitch = cstd::atan2(hl, mPos.y + 0xfd8f0000);
+        mTargetPitch = cstd::atan2(hl, mPos.y + S_BIRD_TARGET_PITCH_Y);
         mTargetYaw = cstd::atan2(diff.z, diff.x);
     } else {
         Vector3 d2;
@@ -97,19 +109,19 @@ void daSBird_c::StateFly() {
         s32 hl = Vec3_HorzLen(&diff);
         mTargetPitch = cstd::atan2(hl, -diff.y);
         mTargetYaw = cstd::atan2(diff.z, diff.x);
-        mFlySpeed = VEC_Mag(&diff) / 25 + FX32_CONST(20);
+        mFlySpeed = VEC_Mag(&diff) / S_BIRD_FOLLOW_DIST_DIVISOR + FX32_CONST(20);
     }
 
-    ApproachLinear(mPrevAngle.x, mTargetPitch, 0x8c);
-    ApproachLinear(mPrevAngle.y, mTargetYaw, 0x320);
+    ApproachLinear(mPrevAngle.x, mTargetPitch, S_BIRD_PITCH_STEP);
+    ApproachLinear(mPrevAngle.y, mTargetYaw, S_BIRD_YAW_STEP);
 
     s32 dd = (s16)(mPrevAngle.y - mTargetYaw);
-    if (dd < -0x3000)
-        dd = -0x3000;
-    else if (dd > 0x3000)
-        dd = 0x3000;
+    if (dd < -S_BIRD_MAX_BANK)
+        dd = -S_BIRD_MAX_BANK;
+    else if (dd > S_BIRD_MAX_BANK)
+        dd = S_BIRD_MAX_BANK;
     mBank = (s16)dd;
-    ApproachLinear(mAngle.z, mBank, 0x258);
+    ApproachLinear(mAngle.z, mBank, S_BIRD_BANK_STEP);
 
     mHorzSpeed = FX_MUL(mFlySpeed, FX_CosIdx((u16)mPrevAngle.x >> 4));
     mSpeed.y = FX_MUL(mFlySpeed, FX_SinIdx((u16)mPrevAngle.x >> 4));
@@ -141,19 +153,19 @@ void daSBird_c::StateLaunchFlock() {
             if (n > 1) {
                 for (int i = 0; i < n - 1; i++) {
                     daSBird_c *follower =
-                        (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, 0x10, mPos, 0, mAreaId, -1);
+                        (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, S_BIRD_FOLLOWER_PARAM, mPos, 0, mAreaId, -1);
                     if (follower)
                         follower->AttachToLeader(uniqueID);
                 }
             }
             mTargetPos.x = -FX32_CONST(20);
-            mTargetPos.z = 0xff06a000;
+            mTargetPos.z = S_BIRD_TARGET_Z;
         } else {
             return;
         }
         PlayBank3SoundAt(NCS_SE_SCT_BIRD_FLY, &mCamSpacePos);
     }
-    mPrevAngle.x = 5000 - Random() % 4000;
+    mPrevAngle.x = S_BIRD_PITCH_BASE - Random() % S_BIRD_PITCH_RANGE;
     mPrevAngle.y = Random() >> 16;
     mFlySpeed = FX32_CONST(40);
     mState = SBIRD_STATE_FLY;
@@ -188,7 +200,7 @@ void daSBird_c::StateWaitForPlayer() {
         if (leader->mState != SBIRD_STATE_FLY)
             return;
     }
-    mPrevAngle.x = 5000 - Random() % 4000;
+    mPrevAngle.x = S_BIRD_PITCH_BASE - Random() % S_BIRD_PITCH_RANGE;
     mFlySpeed = FX32_CONST(40);
     mState = SBIRD_STATE_FLY;
     mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
@@ -203,9 +215,9 @@ void daSBird_c::StateSpawnFlock() {
             Vector3_16 rot = mPrevAngle;
             for (int i = 0; i < n - 1; i++) {
                 Vector3 pos;
-                pos.x = mPos.x + (int)((Random() % 400) - 160) * FX32_CONST(1);
+                pos.x = mPos.x + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
                 pos.y = mPos.y;
-                pos.z = mPos.z + (int)((Random() % 400) - 160) * FX32_CONST(1);
+                pos.z = mPos.z + (int)((Random() % S_BIRD_SCATTER_RANGE) - S_BIRD_SCATTER_OFFSET) * FX32_CONST(1);
                 rot.y = (short)(rot.y + (short)(Random() >> 16));
                 daSBird_c *follower =
                     (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, 0, pos, &rot, mAreaId, -1);
@@ -214,7 +226,7 @@ void daSBird_c::StateSpawnFlock() {
             }
         }
         mTargetPos.x = -FX32_CONST(20);
-        mTargetPos.z = 0xff06a000;
+        mTargetPos.z = S_BIRD_TARGET_Z;
     }
     mState = SBIRD_STATE_WAIT_FOR_PLAYER;
 }

@@ -23,6 +23,9 @@ enum d_a_obj_mc_metalnet_AssetId { ASSET_MC_METALNET_BMD = 0x0691, ASSET_MC_META
 #include "SaveBlock.h"
 #include "SpawnInfo.h"
 
+#define OBJ_MC_METALNET_VARIANT_MASK 0xff /* param1's low byte: 0xff is the net that goes away once the basement water is drained */
+#define OBJ_MC_METALNET_WATER_VARIANT 0xff
+#define OBJ_MC_METALNET_STARS_TO_REMOVE 150 /* any other net disappears once the file holds this many stars */
 /* The net's collision properties. */
 extern CLPS_Block sObjMcMetalnetClps;
 
@@ -70,11 +73,11 @@ s32 daObjMc_Metalnet_c::InitResources() {
     KCL_File *kcl = dBgW_Kc::LoadFile(gMcMetalnetCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjMcMetalnetClps);
 
-    if ((param1 & 0xff) == 0xff) {
+    if ((param1 & OBJ_MC_METALNET_VARIANT_MASK) == OBJ_MC_METALNET_WATER_VARIANT) {
         if (!IsVsMode() && (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) != 0)
             return 0;
     } else {
-        if (!IsVsMode() && NumStars() >= 150)
+        if (!IsVsMode() && NumStars() >= OBJ_MC_METALNET_STARS_TO_REMOVE)
             return 0;
     }
     return 1;

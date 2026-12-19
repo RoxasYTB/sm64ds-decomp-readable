@@ -44,6 +44,11 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 
 /* The last argument of each model's SetFile. */
 #define OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID 0x17 /* SetFile: the model's polygon ID */
+#define OBJ_ICE_BLOCK_PTCL_A 0x77 /* looping effect pair kept at the block */
+#define OBJ_ICE_BLOCK_PTCL_B 0x78
+#define OBJ_ICE_BLOCK_EMIT_RADIUS 15 /* emitRadius, units per unit of mScale */
+#define OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK 15 /* param1's low nibble: the star inside */
+#define OBJ_ICE_BLOCK_STAR_PARAM_FLAG 0x20 /* or-ed into the spawnParam of the freed star and its marker */
 
 struct KCL_File;
 struct CLPS_Block;
@@ -100,21 +105,21 @@ s32 daObjIceBlock_c::Behavior() {
             pos.y += FX_MUL(mScale, kShardHeight);
 
             mParticleHandle1 =
-                Particle::System::New(mParticleHandle1, 0x77, pos.x, pos.y, pos.z, 0, 0);
+                Particle::System::New(mParticleHandle1, OBJ_ICE_BLOCK_PTCL_A, pos.x, pos.y, pos.z, 0, 0);
             mParticleHandle2 =
-                Particle::System::New(mParticleHandle2, 0x78, pos.x, pos.y, pos.z, 0, 0);
+                Particle::System::New(mParticleHandle2, OBJ_ICE_BLOCK_PTCL_B, pos.x, pos.y, pos.z, 0, 0);
 
             u32 handle = mParticleHandle1;
             if (handle != 0) {
                 Particle::System *sys = Particle::System::FromUniqueID(handle);
                 if (sys != 0)
-                    sys->emitRadius = mScale * 15;
+                    sys->emitRadius = mScale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
             handle = mParticleHandle2;
             if (handle != 0) {
                 Particle::System *sys = Particle::System::FromUniqueID(handle);
                 if (sys != 0)
-                    sys->emitRadius = mScale * 15;
+                    sys->emitRadius = mScale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
         }
         return 1;
@@ -209,7 +214,7 @@ void daObjIceBlock_c::ReleaseStar() {
 
     mContainedActor->MarkForDestruction();
 
-    u32 spawnParam = (u8)(param1 & 15) | 0x20;
+    u32 spawnParam = (u8)(param1 & OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK) | OBJ_ICE_BLOCK_STAR_PARAM_FLAG;
     dActor_c::Spawn(kStarBaseActorID, spawnParam, pos, &rot, mAreaId, -1);
     mContainedActor = dActor_c::Spawn(kStarActorID, spawnParam, pos, &rot, mAreaId, -1);
     mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;

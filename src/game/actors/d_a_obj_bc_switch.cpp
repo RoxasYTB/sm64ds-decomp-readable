@@ -109,6 +109,11 @@ enum d_a_obj_bc_switch_AssetId {
 #define OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK 15
 #define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT 8
 #define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK 0xff
+#define OBJ_BC_SWITCH_SEED_UNSET 0xff /* mCoinTimerSeed value (like 0) that selects the default timer */
+#define OBJ_BC_SWITCH_SEED_UNIT_FRAMES 10 /* frames per unit of mCoinTimerSeed */
+#define OBJ_BC_SWITCH_FAST_TICK_FRAMES 45 /* the fast tick sound starts when mCoinTimer is below this */
+#define OBJ_BC_SWITCH_MUSIC_FADE_RESTORE 0x64cc /* ChangeMusicVolume fade argument (fx32, about 6.3) when the music comes back */
+#define OBJ_BC_SWITCH_MUSIC_FADE_DUCK 0xc999 /* the same while the timer runs, to halve the music (fx32, about 12.8) */
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BC_SWITCH_CLSN_SCALE 0x199
@@ -222,10 +227,10 @@ int daObjBC_Switch_c::InitResources() {
     mCoinTimerSeed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT) & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
     mHomeAreaId = mAreaId;
 
-    if (mCoinTimerSeed == 0xff || mCoinTimerSeed == 0) {
+    if (mCoinTimerSeed == OBJ_BC_SWITCH_SEED_UNSET || mCoinTimerSeed == 0) {
         mCoinTimerSeed = OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES;
     } else {
-        mCoinTimerSeed *= 10;
+        mCoinTimerSeed *= OBJ_BC_SWITCH_SEED_UNIT_FRAMES;
     }
     return 1;
 }
@@ -276,17 +281,17 @@ s32 daObjBC_Switch_c::Behavior() {
         if (mCoinTimer != 0) {
             if (DecIfAbove0_Short(&mCoinTimer) == 0) {
                 mCoinTimer = 1;
-                if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x64cc) != 0)
+                if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, OBJ_BC_SWITCH_MUSIC_FADE_RESTORE) != 0)
                     KillAndTrackInDeathTable();
             } else {
                 t = mCoinTimer;
-                if (t == 45)
+                if (t == OBJ_BC_SWITCH_FAST_TICK_FRAMES)
                     mTickSound = 0;
-                else if (t < 45)
+                else if (t < OBJ_BC_SWITCH_FAST_TICK_FRAMES)
                     mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_FAST, 0);
                 else
                     mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_SLOW, 0);
-                Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, 0xc999);
+                Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, OBJ_BC_SWITCH_MUSIC_FADE_DUCK);
                 if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
                     mCoinTimer = 1;
             }

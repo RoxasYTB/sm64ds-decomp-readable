@@ -19,6 +19,8 @@
 #include "daPly_c.h"
 #include "decl_common.h"
 #include "LinkSettings.h"
+#define WARPKUN_SIZE_NIBBLE_MASK 15 /* param1 bits 0-3 give the radius, bits 4-7 the height: (n + 1) * 64 units */
+#define WARPKUN_WARP_ID_MASK 0xff /* the warp id is (param1 >> 12) + 1, kept to a byte */
 
 /* actorID 0xbf is the daPly_c: Behavior casts the hit actor to daPly_c * and
    reads mPlayerNo / CanWarp off it. No shared header names the id. */
@@ -44,9 +46,9 @@ s32 daWarpkun_c::InitResources() {
        assignment (r5/r6) and DIFFs. height reads the local because the
        SetRanges call below may clobber this->param1. */
     u32 spawnParam = param1;
-    fx32 radius = ((param1 & 15) + 1) << 18;
+    fx32 radius = ((param1 & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
     SetRanges(0, radius, radius + FX32_CONST(2000), 0);
-    fx32 height = (((spawnParam >> 4) & 15) + 1) << 18;
+    fx32 height = (((spawnParam >> 4) & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
     mdCcAc_c.Init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
@@ -64,7 +66,7 @@ s32 daWarpkun_c::Behavior() {
                     mAngle.y = 1;
                 } else if (player->CanWarp()) {
                     u32 warpParam = (param1 >> 12) + 1;
-                    WarpPlayer(player->mPlayerNo, warpParam & 0xff);
+                    WarpPlayer(player->mPlayerNo, warpParam & WARPKUN_WARP_ID_MASK);
                 }
             }
         }

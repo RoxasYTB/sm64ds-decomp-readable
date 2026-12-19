@@ -30,6 +30,36 @@ enum d_s_mg_memory_AssetId {
 #define MEMORY_MAX_MISSES        3
 #define MEMORY_COINS_PER_LIFE    6   /* payout per miss left */
 #define MEMORY_FLIP_ALL_FRAMES   32
+#define MEMORY_MESSAGE_X         0xe0 /* x, y of the score tally drawn as the on-screen message */
+#define MEMORY_MESSAGE_Y         0x14
+#define MEMORY_CURSOR_X          0xe0 /* x, y of the blinking cursor sprite */
+#define MEMORY_CURSOR_Y          0xa0
+#define MEMORY_CREDITS_X         0xc
+#define MEMORY_CREDITS_Y         0xc
+#define MEMORY_CURSOR_BLINK_FRAMES 20 /* frames per blink phase */
+#define MEMORY_DROP_STAGGER_FRAMES 16 /* delay between one miss marker dropping and the next */
+#define MEMORY_RESULT_WAIT_FRAMES  64 /* mResultTimer when a round ends (RESULT_WAIT) */
+#define MEMORY_CARD_DELAY_FRAMES   16 /* mCardTimer after the cards are set up */
+#define MEMORY_PAIR_SIZE         2   /* equal cards that make a pair */
+#define MEMORY_FLIP_FRAMES       5   /* flip animation frames per card value in sMemoryCardFrameSprites */
+#define MEMORY_LAST_FLIP_FRAME   4
+#define MEMORY_CARD_W            0x18 /* card sprite width, px */
+#define MEMORY_FLY_CATCHUP_PX    4   /* a flying card within this distance of the next one pushes it off too */
+#define MEMORY_EASY_COLUMNS      4   /* cards per row on the easy 4x3 layout */
+#define MEMORY_MEDIUM_COLUMNS    5   /* cards per row on the 5x2 layout */
+#define MEMORY_MEDIUM_FIRST_CARD 2   /* the 5x2 layout skips the first two slots */
+#define MEMORY_HARD_ROW0_LAST    6   /* the full 12-card layout's rows end at cards 6 and 11 */
+#define MEMORY_HARD_ROW1_FIRST   7
+#define MEMORY_PAIRS_EASY        4   /* mTargetPairs per difficulty (also the number of card values in play) */
+#define MEMORY_PAIRS_MEDIUM      5
+#define MEMORY_PAIRS_HARD        6
+#define MEMORY_MEDIUM_SCORE      5   /* mHudScore needed for difficulty 1 */
+#define MEMORY_HARD_SCORE        10  /* mHudScore needed for difficulty 2 */
+#define MEMORY_DEAL_SIGNALS_NORMAL 2 /* deal signals the dealer must raise before each card is placed */
+#define MEMORY_DEAL_SIGNALS_HARD   3
+#define MEMORY_SHUFFLE_ROUNDS    4
+#define MEMORY_OBJ_PLTT_BYTES    0x100
+#define MEMORY_TOP_SCREEN_Y_OFFSET 0x20
 
 #include "dScMgMemory_c.h"
 #include "nitro/hw/registers.h"
@@ -117,13 +147,13 @@ dScMgMemory_c::~dScMgMemory_c() {
 void dScMgMemory_c::DrawMessage() {
     if (mMessageVisible == 0)
         return;
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawScoreTally(MEMORY_MESSAGE_X, MEMORY_MESSAGE_Y, 1);
 }
 
 void dScMgMemory_c::DrawCursor() {
     if (mCursor.enabled == 0)
         return;
-    DrawBlinkSprite(0xe0, 0xa0);
+    DrawBlinkSprite(MEMORY_CURSOR_X, MEMORY_CURSOR_Y);
 }
 
 void dScMgMemory_c::UpdateCursor() {
@@ -135,7 +165,7 @@ void dScMgMemory_c::UpdateCursor() {
            member all lose the ROM's register-held timer address. */
         unsigned short *timer = &mCursor.blinkTimer;
         *timer = *timer + 1;
-        if (*timer < 20)
+        if (*timer < MEMORY_CURSOR_BLINK_FRAMES)
             return;
         *timer = 0;
     }
@@ -220,8 +250,8 @@ void dScMgMemory_c::InitPlayers() {
         markerCount = gMgScene->mCredits;
     else
         markerCount = 0;
-    if (markerCount >= 3)
-        markerCount = 3;
+    if (markerCount >= MEMORY_MAX_MISSES)
+        markerCount = MEMORY_MAX_MISSES;
 
     playerIndex = 0;
     mMaxMisses = (unsigned char)markerCount;
@@ -234,7 +264,7 @@ void dScMgMemory_c::InitPlayers() {
         mPlayers[playerIndex].state = PLAYER_DROP;
         mPlayers[playerIndex].delay = stagger;
         playerIndex++;
-        stagger += 0x10;
+        stagger += MEMORY_DROP_STAGGER_FRAMES;
     } while (playerIndex < markerCount);
 }
 
@@ -244,7 +274,7 @@ inline int *WordAt(char *p) {
 
 void dScMgMemory_c::CheckFinished() {
     if (mPairsFound >= mTargetPairs) {
-        mResultTimer = 64;
+        mResultTimer = MEMORY_RESULT_WAIT_FRAMES;
         mState = STATE_RESULT;
         mSubstate = RESULT_WAIT;
         /* Read mCredits through WordAt: as a plain member the multiply-add
@@ -257,7 +287,7 @@ void dScMgMemory_c::CheckFinished() {
         Mg_SaveRecordPair(*WordAt((char *)&mCredits) + (MEMORY_MAX_MISSES - mMisses) * MEMORY_COINS_PER_LIFE, mHudScore + 1);
     }
     if (mMisses >= mMaxMisses) {
-        mResultTimer = 64;
+        mResultTimer = MEMORY_RESULT_WAIT_FRAMES;
         mState = STATE_RESULT;
         mSubstate = RESULT_WAIT;
         Mg_SaveRecordPair(mCredits, mHudScore - 1);
@@ -267,7 +297,7 @@ void dScMgMemory_c::CheckFinished() {
 void dScMgMemory_c::JudgePair() {
     int first, second;
     unsigned char *firstState, *secondState;
-    if (mSelectedCount < 2)
+    if (mSelectedCount < MEMORY_PAIR_SIZE)
         return;
     first = mSelectedCards[0];
     second = mSelectedCards[1];
@@ -329,12 +359,12 @@ void dScMgMemory_c::DrawCards() {
             if (mState != STATE_JUDGE_PAIRS)
                 dimmed = 1;
             spriteIndex =
-                sMemoryCardFrameSprites[card->mCards[0].value * 5 + card->mCards[0].frame];
+                sMemoryCardFrameSprites[card->mCards[0].value * MEMORY_FLIP_FRAMES + card->mCards[0].frame];
             Hud_RenderSprite(sMemoryCardSprites[spriteIndex], card->mCards[0].x >> 12,
                              card->mCards[0].y >> 12, -1, dimmed);
         }
         cardIndex += 1;
-        cardBase += 0x18;
+        cardBase += sizeof(dMgMemoryCard_c);
     } while (cardIndex < CARD_NUM);
 }
 
@@ -353,13 +383,13 @@ void dScMgMemory_c::CardFlyAway(int cardIndex) {
     mCards[cardIndex].x -= FX32_CONST(16);
     if (mCards[cardIndex].flyAwayStarted == 0) {
         if (mDifficulty == 1) {
-            if (cardIndex == 6 || cardIndex == 0xb) {
+            if (cardIndex == MEMORY_HARD_ROW0_LAST || cardIndex == CARD_NUM - 1) {
                 mCards[cardIndex].flyAwayStarted = 1;
             }
-            int remaining = (cardIndex >= 7) ? 0xc - cardIndex : 7 - cardIndex;
+            int remaining = (cardIndex >= MEMORY_HARD_ROW1_FIRST) ? CARD_NUM - cardIndex : MEMORY_HARD_ROW1_FIRST - cardIndex;
             for (int i = 1; i < remaining; i++) {
                 if (mCards[cardIndex + i].active != 0) {
-                    if (((mCards[cardIndex].x - mCards[cardIndex + i].x) >> 12) <= 4) {
+                    if (((mCards[cardIndex].x - mCards[cardIndex + i].x) >> 12) <= MEMORY_FLY_CATCHUP_PX) {
                         mCards[cardIndex].flyAwayStarted = 1;
                         mCards[cardIndex + i].state = CARD_FLYING_AWAY;
                         break;
@@ -367,13 +397,13 @@ void dScMgMemory_c::CardFlyAway(int cardIndex) {
                 }
             }
         } else {
-            if ((cardIndex & 3) == 3) {
+            if ((cardIndex & (MEMORY_EASY_COLUMNS - 1)) == MEMORY_EASY_COLUMNS - 1) {
                 mCards[cardIndex].flyAwayStarted = 1;
             }
-            int remaining = 4 - (cardIndex & 3);
+            int remaining = MEMORY_EASY_COLUMNS - (cardIndex & (MEMORY_EASY_COLUMNS - 1));
             for (int i = 1; i < remaining; i++) {
                 if (mCards[cardIndex + i].active != 0) {
-                    if (((mCards[cardIndex].x - mCards[cardIndex + i].x) >> 12) <= 4) {
+                    if (((mCards[cardIndex].x - mCards[cardIndex + i].x) >> 12) <= MEMORY_FLY_CATCHUP_PX) {
                         mCards[cardIndex].flyAwayStarted = 1;
                         mCards[cardIndex + i].state = CARD_FLYING_AWAY;
                         break;
@@ -382,7 +412,7 @@ void dScMgMemory_c::CardFlyAway(int cardIndex) {
             }
         }
     }
-    if ((mCards[cardIndex].x >> 12) > -0x18) {
+    if ((mCards[cardIndex].x >> 12) > -MEMORY_CARD_W) {
         return;
     }
     mCards[cardIndex].active = 0;
@@ -393,7 +423,7 @@ void dScMgMemory_c::CardFlipDown(int cardIndex) {
     unsigned short timer;
     mCards[cardIndex].animTimer += 1;
     timer = mCards[cardIndex].animTimer;
-    if (timer < (sMemoryFlipFrameTimes[mCards[cardIndex].frame] & 0xff))
+    if (timer < (sMemoryFlipFrameTimes[mCards[cardIndex].frame] & 0xff) /* the table holds bytes in u16 slots */)
         return;
     mCards[cardIndex].animTimer = 0;
     mCards[cardIndex].frame -= 1;
@@ -409,8 +439,8 @@ void dScMgMemory_c::CardFlipUp(int card) {
         return;
     mCards[card].animTimer = 0;
     ++mCards[card].frame;
-    if (mCards[card].frame > 4) {
-        mCards[card].frame = 4;
+    if (mCards[card].frame > MEMORY_LAST_FLIP_FRAME) {
+        mCards[card].frame = MEMORY_LAST_FLIP_FRAME;
         mCards[card].state = CARD_WAITING;
     }
 }
@@ -421,7 +451,7 @@ void dScMgMemory_c::CardSelect(int card) {
     int touchPressed;
     int touchDeltaX;
     int touchDeltaY;
-    if (selectionIndex >= 2) {
+    if (selectionIndex >= MEMORY_PAIR_SIZE) {
         return;
     }
     playerSlot = gActivePlayerSlot;
@@ -530,18 +560,18 @@ void dScMgMemory_c::ResultFinish() {
     if (mCredits == 0) {
         if (mDifficulty == 1) {
             for (fiveCardRow = 0; fiveCardRow < 2; fiveCardRow++) {
-                for (fiveCardColumn = 0; fiveCardColumn < 5; fiveCardColumn++) {
-                    if (mCards[fiveCardRow * 5 + fiveCardColumn + 2].active != 0) {
-                        mCards[fiveCardRow * 5 + fiveCardColumn + 2].state = CARD_FLYING_AWAY;
+                for (fiveCardColumn = 0; fiveCardColumn < MEMORY_MEDIUM_COLUMNS; fiveCardColumn++) {
+                    if (mCards[fiveCardRow * MEMORY_MEDIUM_COLUMNS + fiveCardColumn + MEMORY_MEDIUM_FIRST_CARD].active != 0) {
+                        mCards[fiveCardRow * MEMORY_MEDIUM_COLUMNS + fiveCardColumn + MEMORY_MEDIUM_FIRST_CARD].state = CARD_FLYING_AWAY;
                         break;
                     }
                 }
             }
         } else {
             for (fourCardRow = 0; fourCardRow < 3; fourCardRow++) {
-                for (fourCardColumn = 0; fourCardColumn < 4; fourCardColumn++) {
-                    if (mCards[fourCardRow * 4 + fourCardColumn].active != 0) {
-                        mCards[fourCardRow * 4 + fourCardColumn].state = CARD_FLYING_AWAY;
+                for (fourCardColumn = 0; fourCardColumn < MEMORY_EASY_COLUMNS; fourCardColumn++) {
+                    if (mCards[fourCardRow * MEMORY_EASY_COLUMNS + fourCardColumn].active != 0) {
+                        mCards[fourCardRow * MEMORY_EASY_COLUMNS + fourCardColumn].state = CARD_FLYING_AWAY;
                         break;
                     }
                 }
@@ -575,7 +605,7 @@ void dScMgMemory_c::ResultTurnCards() {
             }
         }
     }
-    if (flipped <= 2)
+    if (flipped <= MEMORY_PAIR_SIZE)
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
     else
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
@@ -626,7 +656,7 @@ void dScMgMemory_c::ResultWait() {
         }
     } else {
         mPromptEnabled = 0;
-        mCardTimer = 16;
+        mCardTimer = MEMORY_CARD_DELAY_FRAMES;
     }
 }
 
@@ -671,27 +701,27 @@ void dScMgMemory_c::RoundWaitDeal() {
 }
 
 void dScMgMemory_c::RoundDealHard() {
-    if (mDealSignals < 3)
+    if (mDealSignals < MEMORY_DEAL_SIGNALS_HARD)
         return;
-    mCards[11 - mCardsDealt].active = 1;
+    mCards[CARD_NUM - 1 - mCardsDealt].active = 1;
     ++mCardsDealt;
-    if (mCardsDealt >= 12)
+    if (mCardsDealt >= CARD_NUM)
         mSubstate = ROUND_WAIT_DEAL;
 }
 
 void dScMgMemory_c::RoundDealNormal() {
     u8 difficulty;
-    if (mDealSignals < 2)
+    if (mDealSignals < MEMORY_DEAL_SIGNALS_NORMAL)
         return;
-    mCards[0xb - mCardsDealt].active = 1;
+    mCards[CARD_NUM - 1 - mCardsDealt].active = 1;
     mCardsDealt++;
     difficulty = mDifficulty;
     if (difficulty == 1) {
-        if (mCardsDealt >= 10)
+        if (mCardsDealt >= 2 * MEMORY_PAIRS_MEDIUM)
             mSubstate = ROUND_WAIT_DEAL;
         return;
     }
-    if (mCardsDealt < 8)
+    if (mCardsDealt < 2 * MEMORY_PAIRS_EASY)
         return;
     if (difficulty != 0)
         mSubstate = ROUND_DEAL_HARD;
@@ -702,13 +732,13 @@ void dScMgMemory_c::RoundDealNormal() {
 void dScMgMemory_c::RoundDealEasy() {
     if (mDealSignals < 1)
         return;
-    mCards[11 - mCardsDealt].active = 1;
+    mCards[CARD_NUM - 1 - mCardsDealt].active = 1;
     ++mCardsDealt;
     if (mDifficulty == 1) {
-        if (mCardsDealt >= 5)
+        if (mCardsDealt >= MEMORY_PAIRS_MEDIUM)
             mSubstate = ROUND_DEAL_NORMAL;
     } else {
-        if (mCardsDealt >= 4)
+        if (mCardsDealt >= MEMORY_PAIRS_EASY)
             mSubstate = ROUND_DEAL_NORMAL;
     }
 }
@@ -717,9 +747,9 @@ void dScMgMemory_c::RoundStart() {
     mDealSignals = 0;
     mCardsDealt = 0;
     if (mDifficulty >= 2)
-        mDealer.StartShuffle(4, 3, &mDealSignals);
+        mDealer.StartShuffle(MEMORY_SHUFFLE_ROUNDS, MEMORY_DEAL_SIGNALS_HARD, &mDealSignals);
     else
-        mDealer.StartShuffle(4, 2, &mDealSignals);
+        mDealer.StartShuffle(MEMORY_SHUFFLE_ROUNDS, MEMORY_DEAL_SIGNALS_NORMAL, &mDealSignals);
     mDealer.mReserved = 1;
     mSubstate = ROUND_DEAL_EASY;
     if (mPromptBlinkCount == 0) {
@@ -736,18 +766,18 @@ void dScMgMemory_c::ShuffleCards() {
         mValueCounts[i] = 0;
 
     if (mDifficulty == 0) {
-        for (int cardIndex = 4; cardIndex < CARD_NUM; cardIndex++) {
-            cardValue = MG_RAND(4) + 1;
+        for (int cardIndex = CARD_NUM - 2 * MEMORY_PAIRS_EASY; cardIndex < CARD_NUM; cardIndex++) {
+            cardValue = MG_RAND(MEMORY_PAIRS_EASY) + 1;
             for (;;) {
-                if (mValueCounts[cardValue] < 2) {
+                if (mValueCounts[cardValue] < MEMORY_PAIR_SIZE) {
                     mCards[cardIndex].value = cardValue;
                     mValueCounts[cardValue]++;
                     break;
                 }
-                cardValue = MG_RAND(4) + 1;
+                cardValue = MG_RAND(MEMORY_PAIRS_EASY) + 1;
             }
         }
-        for (int cardIndex = 4; cardIndex < CARD_NUM; cardIndex++) {
+        for (int cardIndex = CARD_NUM - 2 * MEMORY_PAIRS_EASY; cardIndex < CARD_NUM; cardIndex++) {
             mCards[cardIndex].x = FX32_CONST(128);
             mCards[cardIndex].y = -FX32_CONST(128);
             mCards[cardIndex].speed = FX32_CONST(8);
@@ -755,18 +785,18 @@ void dScMgMemory_c::ShuffleCards() {
             mCards[cardIndex].state = CARD_MOVING;
         }
     } else if (mDifficulty == 1) {
-        for (int cardIndex = 2; cardIndex < CARD_NUM; cardIndex++) {
-            cardValue = MG_RAND(5) + 1;
+        for (int cardIndex = MEMORY_MEDIUM_FIRST_CARD; cardIndex < CARD_NUM; cardIndex++) {
+            cardValue = MG_RAND(MEMORY_PAIRS_MEDIUM) + 1;
             for (;;) {
-                if (mValueCounts[cardValue] < 2) {
+                if (mValueCounts[cardValue] < MEMORY_PAIR_SIZE) {
                     mCards[cardIndex].value = cardValue;
                     mValueCounts[cardValue]++;
                     break;
                 }
-                cardValue = MG_RAND(5) + 1;
+                cardValue = MG_RAND(MEMORY_PAIRS_MEDIUM) + 1;
             }
         }
-        for (int cardIndex = 2; cardIndex < CARD_NUM; cardIndex++) {
+        for (int cardIndex = MEMORY_MEDIUM_FIRST_CARD; cardIndex < CARD_NUM; cardIndex++) {
             mCards[cardIndex].x = FX32_CONST(128);
             mCards[cardIndex].y = -FX32_CONST(128);
             mCards[cardIndex].speed = FX32_CONST(8);
@@ -775,14 +805,14 @@ void dScMgMemory_c::ShuffleCards() {
         }
     } else {
         for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
-            cardValue = MG_RAND(6) + 1;
+            cardValue = MG_RAND(MEMORY_PAIRS_HARD) + 1;
             for (;;) {
-                if (mValueCounts[cardValue] < 2) {
+                if (mValueCounts[cardValue] < MEMORY_PAIR_SIZE) {
                     mCards[cardIndex].value = cardValue;
                     mValueCounts[cardValue]++;
                     break;
                 }
-                cardValue = MG_RAND(6) + 1;
+                cardValue = MG_RAND(MEMORY_PAIRS_HARD) + 1;
             }
         }
         for (int cardIndex = 0; cardIndex < CARD_NUM; cardIndex++) {
@@ -825,7 +855,7 @@ void dScMgMemory_c::ResetGame() {
         mPlayers[j].dropped = 0;
         mPlayers[j].state = PLAYER_DROP;
         j++;
-    } while (j < 3);
+    } while (j < MEMORY_MAX_MISSES);
     mCursor.visible = 0;
     mCursor.enabled = 0;
     mCursor.frame = 0;
@@ -843,7 +873,7 @@ void dScMgMemory_c::ResetGame() {
         mSelectedValues[i] = 0;
         mSelectedCards[i] = 0;
         i++;
-    } while (i < 2);
+    } while (i < MEMORY_PAIR_SIZE);
     j = 0;
     do {
         mValueCounts[j] = 0;
@@ -884,16 +914,16 @@ void dScMgMemory_c::StateSetup() {
 
 void dScMgMemory_c::SetupDifficulty() {
     mDifficulty = 0;
-    mTargetPairs = 4;
+    mTargetPairs = MEMORY_PAIRS_EASY;
     int score = mHudScore;
-    if (score >= 0xa) {
+    if (score >= MEMORY_HARD_SCORE) {
         mDifficulty = 2;
-        mTargetPairs = 6;
+        mTargetPairs = MEMORY_PAIRS_HARD;
         return;
     }
-    if (score >= 5) {
+    if (score >= MEMORY_MEDIUM_SCORE) {
         mDifficulty = 1;
-        mTargetPairs = 5;
+        mTargetPairs = MEMORY_PAIRS_MEDIUM;
     }
 }
 
@@ -922,8 +952,8 @@ void dScMgMemory_c::StartRound(int /* arg */) {
     missLimit = 0;
     if (scene != 0)
         missLimit = scene->mCredits;
-    if (missLimit >= 3)
-        missLimit = 3;
+    if (missLimit >= MEMORY_MAX_MISSES)
+        missLimit = MEMORY_MAX_MISSES;
     ((void (*)(void *))MgCoins_Reset)(scene);
     gMgCoinsShowDelta = 1;
     mMaxMisses = (unsigned char)missLimit;
@@ -932,7 +962,7 @@ void dScMgMemory_c::StartRound(int /* arg */) {
 /* Slot 9. */
 s32 dScMgMemory_c::Render() {
     Camera_InitDealerView(&mCamera);
-    DrawCredits(0xc, 0xc, 0);
+    DrawCredits(MEMORY_CREDITS_X, MEMORY_CREDITS_Y, 0);
     MgCoins_Draw();
     DrawMessage();
     DrawCursor();
@@ -959,9 +989,9 @@ s32 dScMgMemory_c::InitResources() {
     tiles = LoadFile(sMemoryCardNcgByLanguage[GetGameLanguage()]);
     palette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(tiles, G2_GetOBJCharPtr());
-    GX_LoadOBJPltt(palette, 0, 0x100);
+    GX_LoadOBJPltt(palette, 0, MEMORY_OBJ_PLTT_BYTES);
     DecompressLZ16(tiles, G2S_GetOBJCharPtr());
-    GXS_LoadOBJPltt(palette, 0, 0x100);
+    GXS_LoadOBJPltt(palette, 0, MEMORY_OBJ_PLTT_BYTES);
     Deallocate(tiles);
     Deallocate(palette);
     gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
@@ -974,8 +1004,8 @@ s32 dScMgMemory_c::InitResources() {
     mHudScore = Mg_GetSavedRecord1();
     MgCoins_Reset();
     gMgCoinsShowDelta = 1;
-    mMaxMisses = 3;
-    Mg_SetTopScreenYOffset(0x20);
+    mMaxMisses = MEMORY_MAX_MISSES;
+    Mg_SetTopScreenYOffset(MEMORY_TOP_SCREEN_Y_OFFSET);
     Mg_PlaceBannersOnTopScreen();
     return 1;
 }

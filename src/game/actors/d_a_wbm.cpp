@@ -42,6 +42,21 @@
 #define WBM_STATE_DROP 0
 #define WBM_STATE_FALL 1
 #define WBM_STATE_BOUNCE 2
+#define WBM_VARIANT_MASK 0xf /* param1's low nibble */
+#define WBM_POLYGON_ID 0x16 /* SetFile: the model's polygon ID */
+#define WBM_DROP_HEIGHT FX32_CONST(1152) /* a dropped bomb appears this far above the player */
+#define WBM_LEAD_UNITS_PER_SPEED 0x1c /* the drop is aimed ahead of the player by 28 units per unit of speed... */
+#define WBM_LEAD_BASE 0x64 /* ...plus 100 units */
+#define WBM_DROP_COOLDOWN_FRAMES 150 /* frames before the dropper drops again */
+#define WBM_NUM_BOUNCES 3 /* the bomb bursts on the landing after this many bounces */
+#define WBM_SQUASH_BURST FX32_CONST(0.0625) /* squash scale the final landing reaches before it bursts */
+#define WBM_SQUASH_BOUNCE FX32_CONST(0.1875) /* squash scale of a landing that bounces */
+#define WBM_SQUASH_DAMPING FX32_CONST(0.6875) /* mSquashSpeed factor per frame while squashing */
+#define WBM_STRETCH_GROWTH FX32_CONST(1.25) /* ... and while stretching back */
+#define WBM_BOUNCE_BASE_SPEED FX32_CONST(48) /* hop speed: this plus 2 units per bounce so far */
+#define WBM_NUM_FRAGMENTS 5 /* fragments of a burst (entries of sBurstFragmentAngles) */
+#define WBM_SHADOW_RADIUS 0xa0 /* shadow radius per unit of scale, in units */
+#define WBM_SHADOW_ALPHA 6
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daWbm_c_AssetId {
@@ -113,19 +128,19 @@ int daWbm_c::InitResources()
 {
     BMD_File *bmd;
 
-    mVariant = param1 & 0xf;
+    mVariant = param1 & WBM_VARIANT_MASK;
 
     if (mVariant == WBM_VARIANT_FRAGMENT)
     {
         bmd = dExtSimpleModel_c::LoadFile(gAbukuModelFile);
-        if (mModel.SetFile(bmd, 1, 0x16) == 0)
+        if (mModel.SetFile(bmd, 1, WBM_POLYGON_ID) == 0)
             return 0;
     }
     else
     {
         dExtSimpleModel_c::LoadFile(gAbukuModelFile);
         bmd = dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
-        if (mModel.SetFile(bmd, 1, 0x16) == 0)
+        if (mModel.SetFile(bmd, 1, WBM_POLYGON_ID) == 0)
             return 0;
     }
 
@@ -280,21 +295,21 @@ void daWbm_c::StateDrop()
 
     angle = player->mPrevAngle.y;
     speed = player->mHorzSpeed;
-    y = playerY + 0x480000;
+    y = playerY + WBM_DROP_HEIGHT;
     uangle = (u32)(angle << 16) >> 16;
     angleIdx = (int)uangle >> 4;
     lead = speed >> 12;
-    lead = lead * 0x1c;
+    lead = lead * WBM_LEAD_UNITS_PER_SPEED;
     sine = FX_SinIdx(angleIdx);
     cosine = FX_CosIdx(angleIdx);
-    lead = lead + 0x64;
+    lead = lead + WBM_LEAD_BASE;
     x = lead * sine + spawnPos.x;
     spawnPos.y = y;
     spawnPos.x = x;
     z = lead * cosine + spawnPos.z;
     spawnPos.z = z;
     dActor_c::Spawn(ACTOR_WATERBOMB, WBM_VARIANT_BOMB, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
-    mStateTimer = 150;
+    mStateTimer = WBM_DROP_COOLDOWN_FRAMES;
     PlayBank3SoundAt(NCS_SE_SCT_WAT_FALL, &mCamSpacePos);
 }
 
@@ -306,16 +321,16 @@ void daWbm_c::StateBounce()
 {
     int state = mBouncePhase;
     if (state == 0) {
-        if (mBounceCount >= 3) {
-            if (ApproachLinear(mSquashScale, 0x100, mSquashSpeed) != 0) {
+        if (mBounceCount >= WBM_NUM_BOUNCES) {
+            if (ApproachLinear(mSquashScale, WBM_SQUASH_BURST, mSquashSpeed) != 0) {
                 Burst();
                 return;
             }
         } else {
-            if (ApproachLinear(mSquashScale, 0x300, mSquashSpeed) != 0)
+            if (ApproachLinear(mSquashScale, WBM_SQUASH_BOUNCE, mSquashSpeed) != 0)
                 mBouncePhase++;
         }
-        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, 0xb00), FX32_ONE);
+        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, WBM_SQUASH_DAMPING), FX32_ONE);
         mScale.y = mSquashScale;
         mScale.z = FX32_CONST(2) - mScale.y;
         mScale.x = mScale.z;
@@ -324,7 +339,7 @@ void daWbm_c::StateBounce()
         if (approach != 0) {
             daPly_c *player;
             mBouncePhase++;
-            mSpeed.y = (mBounceCount << 13) + 0x30000;
+            mSpeed.y = (mBounceCount << 13) + WBM_BOUNCE_BASE_SPEED;
             mHorzSpeed = FX32_CONST(6);
             player = ClosestPlayer();
             if (player != 0) {
@@ -334,7 +349,7 @@ void daWbm_c::StateBounce()
                 return;
             }
         }
-        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, 0x1400), FX32_ONE);
+        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, WBM_STRETCH_GROWTH), FX32_ONE);
         mScale.y = mSquashScale;
         mScale.z = FX32_CONST(2) - mScale.y;
         mScale.x = mScale.z;
@@ -395,7 +410,7 @@ int daWbm_c::CheckBurstHit()
 void daWbm_c::Burst()
 {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < WBM_NUM_FRAGMENTS; i++) {
         dActor_c *frag =
             dActor_c::Spawn(ACTOR_WATERBOMB, WBM_VARIANT_FRAGMENT, mPos, (const Vector3_16 *)0, mAreaId, -1);
         frag->mSpeed.x = 0;
@@ -413,12 +428,12 @@ void daWbm_c::Burst()
 /* Place the model and the drop shadow at the bomb's position. */
 void daWbm_c::UpdateModelAndShadow() {
     Vector3 shadowPos;
-    Vec3_Asr(&shadowPos, &mPos, 3);
+    Vec3_Asr(&shadowPos, &mPos, 3); /* matrix units are position >> 3 */
     Matrix4x3_FromTranslation(&gScratchMtx, shadowPos.x, shadowPos.y, shadowPos.z);
     mShadowMat = gScratchMtx;
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     mModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * 0xa0, FX32_CONST(1000), 6);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * WBM_SHADOW_RADIUS, FX32_CONST(1000), WBM_SHADOW_ALPHA);
 }
 
 /* Stop, start the squash from the current height and count the bounce. */

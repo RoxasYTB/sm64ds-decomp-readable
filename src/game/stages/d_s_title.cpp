@@ -208,7 +208,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
     t1 = ones + TITLE_DIGIT_TILE_0;
     MI_CpuFill16(d + 1, t1, sizeof(u16));
     t2 = TITLE_BLANK_TILE;
-    short *d2 = d + 2;
+    short *d2 = d + 2; // third entry of the row
     d += TITLE_NUMBER_COLUMNS;
     MI_CpuFill16(d2, t2, sizeof(u16));
     int cnt = TITLE_ROW_END_COL - col;

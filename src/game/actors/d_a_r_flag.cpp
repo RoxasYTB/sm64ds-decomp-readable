@@ -21,6 +21,10 @@ enum daRFlag_c_AssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_W
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define R_FLAG_BEHAVIOR_VICTORY_TIMER_FRAMES_LIMIT 90
+#define R_FLAG_ACTOR_PLAYER 191 /* actor id of a player */
+#define R_FLAG_GOAL_BGM_RATE 0x8777 /* Sound::PlaySub's fx32 argument for the retry of NCS_BGM_GOAL (about 8.5) */
+#define R_FLAG_CLSN_RADIUS 0x35555 /* mdCcAc_c radius: 53.33 units in fx32 */
+#define R_FLAG_TOUCH_CHECK_OFF 0xff /* initial mHasTouchedFlag; nonzero, so the touch test in Behavior stays off until something clears it */
 
 struct BMD_File;
 struct BCA_File;
@@ -69,7 +73,7 @@ int daRFlag_c::Behavior() {
             a = dActor_c::FindWithID(id);
             if (a != 0) {
                 b = a->actorID;
-                b = b == 0xBF;
+                b = b == R_FLAG_ACTOR_PLAYER;
                 if (b) {
                     mHasTouchedFlag = 1;
                     gRaceTimer.StopTimer();
@@ -83,7 +87,7 @@ int daRFlag_c::Behavior() {
     if (mVictoryTimer != 0) {
         mVictoryTimer += 1;
         if (mVictoryTimer >= R_FLAG_BEHAVIOR_VICTORY_TIMER_FRAMES_LIMIT) {
-            if (Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, 0x8777, 0) != 0) {
+            if (Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, R_FLAG_GOAL_BGM_RATE, 0) != 0) {
                 mVictoryTimer = 0;
             }
         }
@@ -99,8 +103,8 @@ int daRFlag_c::Behavior() {
 int daRFlag_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjRaceFlagModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjRaceFlagWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
-    mdCcAc_c.Init(this, 0x35555, FX32_CONST(660), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
-    mHasTouchedFlag = 0xff;
+    mdCcAc_c.Init(this, R_FLAG_CLSN_RADIUS, FX32_CONST(660), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
+    mHasTouchedFlag = R_FLAG_TOUCH_CHECK_OFF;
     mVictoryTimer = 0;
     return 1;
 }

@@ -81,6 +81,17 @@ enum daObjTatefuda_c_AssetId {
 
 /* Values this file writes to the same member from several places, named after the member. */
 #define OBJ_TATEFUDA_POUNDS_LEFT 2
+#define OBJ_TATEFUDA_MEGA_KILL_ANGLE DEG(45) /* UpdateKillByMegaChar's angle (negated) */
+#define OBJ_TATEFUDA_BRAKE FX32_CONST(1.0 / 3) /* ApproachLinear step of mHorzSpeed toward 0 while sliding */
+#define OBJ_TATEFUDA_NO_MSG_PARAM 0xffff /* param1 when the sign carries no message id */
+#define OBJ_TATEFUDA_TALK_STEP_READ 2 /* the sign's talk step in which the player turns around and reads */
+#define OBJ_TATEFUDA_MSG_TOUCH_HINT 0x74a /* the sign message whose end shows the touch-screen arrows */
+#define OBJ_TATEFUDA_MSG_STATE_SCROLL 3 /* gMsgState values (Message.h MSG_STATE_*): scrolling a line up... */
+#define OBJ_TATEFUDA_MSG_STATE_CLOSED 9 /* ... and the box closed */
+#define OBJ_TATEFUDA_PTCL_POUND 0xe /* particle id spawned when the sign is pounded (not named in ParticleIds.h) */
+#define OBJ_TATEFUDA_SINK_PER_POUND 45 /* units the sign sinks per pound left when it is driven in at once */
+#define OBJ_TATEFUDA_LOST_FRAME 0xe /* last-grab animation frame before which the held sign takes the lifted pose */
+#define OBJ_TATEFUDA_HAND_BONE 14 /* the player's bone the held sign follows */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES 60
@@ -301,7 +312,7 @@ int daObjTatefuda_c::Behavior()
         }
     }
 
-    if (UpdateKillByMegaChar(-0x2000, 0, 0, FX32_CONST(70)))
+    if (UpdateKillByMegaChar(-OBJ_TATEFUDA_MEGA_KILL_ANGLE, 0, 0, FX32_CONST(70)))
         return 1;
 
     if (mBreakTimer != 0) {
@@ -445,7 +456,7 @@ void daObjTatefuda_c::InitThrown()
     mHoldingPlayer = 0;
     {
         u32 *p = &mdCcAc_c.flags;
-        *p |= 0x2000;
+        *p |= DCC_EGG;
         *p &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
     }
 }
@@ -495,7 +506,7 @@ void daObjTatefuda_c::Thrown()
         }
     }
 
-    ApproachLinear(mHorzSpeed, 0, 0x555);
+    ApproachLinear(mHorzSpeed, 0, OBJ_TATEFUDA_BRAKE);
 
     if (mMeshCollider.IsEnabled() != 0) {
         mMeshCollider.Disable();
@@ -626,7 +637,7 @@ void daObjTatefuda_c::Talk()
     msgId = 0;
     param = param1;
     player = mTalkingPlayer;
-    if (param != 0xffff) {
+    if (param != OBJ_TATEFUDA_NO_MSG_PARAM) {
         msgId = param;
     }
     /* The raised message anchor. The horizontal pair is read first and the
@@ -690,7 +701,7 @@ void daObjTatefuda_c::Talk()
                 *talkStep = (*talkStep + 1);
             }
             break;
-        case 2:
+        case OBJ_TATEFUDA_TALK_STEP_READ:
             if (ApproachLinear(player->mAngle.y, (mAngle.y + DEG(180)), DEG(11.25)) != 0) {
                 if (mPoundsLeft == 1) {
                     if ((player)->IsSignAnim(SIGN_ANIM_WALK) != 0 || (player)->IsSignAnim(SIGN_ANIM_WAIT) != 0) {
@@ -715,12 +726,12 @@ void daObjTatefuda_c::Talk()
         break;
     }
 
-    if (gMsgBoxOpen != 0 && msgId == 0x74a) {
+    if (gMsgBoxOpen != 0 && msgId == OBJ_TATEFUDA_MSG_TOUCH_HINT) {
         switch (gMsgState) {
-        case 3:
+        case OBJ_TATEFUDA_MSG_STATE_SCROLL:
             gShowTouchScreenArrows = 1;
             break;
-        case 9:
+        case OBJ_TATEFUDA_MSG_STATE_CLOSED:
             gShowTouchScreenArrows = 0;
             break;
         }
@@ -841,7 +852,7 @@ void daObjTatefuda_c::Kill()
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::NewSimple(0xe, pos.x, pos.y, pos.z);
+    Particle::System::NewSimple(OBJ_TATEFUDA_PTCL_POUND, pos.x, pos.y, pos.z);
     dustPos.x = pos.x;
     dustPos.y = pos.y;
     dustPos.z = pos.z;
@@ -891,7 +902,7 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
     if (mPoundCooldown != 0) return;
     Sound::PlayBank3(NCS_SE_SCT_PILE_HIT, mCamSpacePos);
     if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c &)other).mIsMega != 0) {
-        mPos.y -= (mPoundsLeft * 0x2d) << 12;
+        mPos.y -= (mPoundsLeft * OBJ_TATEFUDA_SINK_PER_POUND) << 12;
         mPoundsLeft = 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
@@ -952,7 +963,7 @@ void daObjTatefuda_c::AttachToHolder() {
     if (mHoldingPlayer->IsFrontSliding())
         r4 = 1;
     if (mHoldingPlayer->LostGrabbedObject()) {
-        if ((unsigned int)(body->currFrame << 4) >> 0x10 < 0xe)
+        if ((unsigned int)(body->currFrame << 4) >> 0x10 < OBJ_TATEFUDA_LOST_FRAME)
             r4 = 1;
     }
 
@@ -962,7 +973,7 @@ void daObjTatefuda_c::AttachToHolder() {
     v.y = 0;
     v.z = 0;
     gScratchMtx = body->mat4x3;
-    MTX_Concat43(&bones[14], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&bones[OBJ_TATEFUDA_HAND_BONE], &gScratchMtx, &gScratchMtx);
     v.x = gScratchMtx.t.x;
     v.y = gScratchMtx.t.y;
     v.z = gScratchMtx.t.z;
@@ -980,7 +991,7 @@ void daObjTatefuda_c::AttachToHolder() {
     mPos.x = gScratchMtx.t.x;
     mPos.y = gScratchMtx.t.y;
     mPos.z = gScratchMtx.t.z;
-    Vec3_Lsl(&lo, &mPos, 3);
+    Vec3_Lsl(&lo, &mPos, OBJ_TATEFUDA_POS_SHIFT);
     mPos.x = lo.x;
     mPos.y = lo.y;
     mPos.z = lo.z;

@@ -59,6 +59,9 @@ enum daObjShell_c_AssetId {
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES 10
+#define OBJ_SHELL_CLOSE_SNAP_FRAME 0x19 /* frame of the close animation where the shell snaps shut (sound, puff, collider back on) */
+#define OBJ_SHELL_OPEN_FRAME_SKIP 8 /* open animation frames: the collider is switched off on frame 0xf... */
+#define OBJ_SHELL_OPEN_FRAME_CLSN_OFF 0xf /* ...unless frame 8 is the one being hit */
 #define OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 150
 
 
@@ -136,7 +139,7 @@ int daObjShell_c::InitResources() {
 int daObjShell_c::Behavior() {
     switch (mState) {
     case STATE_SHUT:
-        if (mAnmModel.WillHitFrame(0x19)) {
+        if (mAnmModel.WillHitFrame(OBJ_SHELL_CLOSE_SNAP_FRAME)) {
             PlayBank3SoundAt(NCS_SE_SCT_SHELL_CLOSE, &mCamSpacePos);
             Vector3 shutPuff = mPos;
             shutPuff.y += FX32_CONST(50);
@@ -165,8 +168,8 @@ int daObjShell_c::Behavior() {
             mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mStateTimer = 0;
         } else {
-            if (!mAnmModel.WillHitFrame(8)) {
-                if (mAnmModel.WillHitFrame(0xf))
+            if (!mAnmModel.WillHitFrame(OBJ_SHELL_OPEN_FRAME_SKIP)) {
+                if (mAnmModel.WillHitFrame(OBJ_SHELL_OPEN_FRAME_CLSN_OFF))
                     mdCcAc_c.flags |= DCC_DISABLED;
             }
         }

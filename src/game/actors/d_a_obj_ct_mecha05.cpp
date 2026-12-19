@@ -46,6 +46,15 @@ enum daObjCtMecha05_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA05_SHADOW_ALPHA 15
+#define OBJ_CT_MECHA05_WAIT_RANGE 100 /* the random wait is 0..99 frames */
+#define OBJ_CT_MECHA05_WAIT_MIN_FRAMES 20 /* plus this */
+#define OBJ_CT_MECHA05_PULL_BACK_ACCEL 0xbae /* mHorzSpeed gained per frame while it pulls back (fx32, about 0.7) */
+#define OBJ_CT_MECHA05_REST_SPEED FX32_CONST(8) /* |mHorzSpeed| below this at the end of the travel counts as stopped */
+#define OBJ_CT_MECHA05_RETURN_ACCEL 0x6666 /* mHorzSpeed change per frame toward the midpoint (fx32, about 6.4) */
+#define OBJ_CT_MECHA05_DAMP 0x2599 /* factor (fx32, about 2.3) applied to that change while the speed has the opposite sign */
+#define OBJ_CT_MECHA05_RESET_ODDS_MASK 3 /* it resets to its home when a random value masked by this is 0 */
+#define OBJ_CT_MECHA05_DELAY_MASK 3 /* index mask into sTTCMovingBarRandomDelays */
+#define OBJ_CT_MECHA05_SHADOW_Z (-FX32_CONST(325)) /* z of the shadow, relative to the bar */
 
 /* mState. */
 #define STATE_WAIT 0
@@ -154,7 +163,7 @@ int daObjCtMecha05_c::Behavior() {
         if (gLevelEntryBand == CLOCK_SETTING_RANDOM) {
             int v = (u16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
             if (v % 2 == 0) {
-                mStateTimer = v % 100 + 20;
+                mStateTimer = v % OBJ_CT_MECHA05_WAIT_RANGE + OBJ_CT_MECHA05_WAIT_MIN_FRAMES;
             }
         }
         mState++;
@@ -162,7 +171,7 @@ int daObjCtMecha05_c::Behavior() {
         break;
 
     case STATE_PULL_BACK:
-        mHorzSpeed += 0xbae;
+        mHorzSpeed += OBJ_CT_MECHA05_PULL_BACK_ACCEL;
         if (mHorzSpeed > 0) {
             if (DecIfAbove0_Short(&mStateTimer) != 0) {
                 mHorzSpeed = 0;
@@ -177,26 +186,26 @@ int daObjCtMecha05_c::Behavior() {
         int d = mTravel;
         if (d == FX32_CONST(250) || FX_MUL((FX32_CONST(250) - d), (FX32_CONST(250) - mPrevTravel)) < 0) {
             int sp = mHorzSpeed;
-            if (sp > -0x8000 && sp < 0x8000) {
+            if (sp > -OBJ_CT_MECHA05_REST_SPEED && sp < OBJ_CT_MECHA05_REST_SPEED) {
                 mState++;
                 mHorzSpeed = 0;
                 mStateTimer = OBJ_CT_MECHA05_BEHAVIOR_STATE_TIMER_FRAMES;
                 break;
             }
         }
-        int m = (mTravel < FX32_CONST(250)) ? 0x6666 : -0x6666;
+        int m = (mTravel < FX32_CONST(250)) ? OBJ_CT_MECHA05_RETURN_ACCEL : -OBJ_CT_MECHA05_RETURN_ACCEL;
         int sp = mHorzSpeed;
         int delta;
         if (FX_MUL(sp, m) >= 0)
             delta = m;
         else
-            delta = FX_MUL(m, 0x2599);
+            delta = FX_MUL(m, OBJ_CT_MECHA05_DAMP);
         mHorzSpeed += delta;
         if (gLevelEntryBand != CLOCK_SETTING_RANDOM)
             break;
         if (FX_MUL(mTravel, mPrevTravel) >= 0)
             break;
-        if ((RandomIntInternal(&gActorRng.value) & 3) != 0)
+        if ((RandomIntInternal(&gActorRng.value) & OBJ_CT_MECHA05_RESET_ODDS_MASK) != 0)
             break;
         ResetToHome();
         break;
@@ -230,11 +239,11 @@ void daObjCtMecha05_c::ResetToHome() {
 
     u8 setting = gLevelEntryBand;
     mStateTimer = sTTCMovingBarDelays[setting];
-    if (setting != 2)
+    if (setting != CLOCK_SETTING_RANDOM)
         return;
 
     mStateTimer =
-        sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&gActorRng.value) >> 16) & 3];
+        sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&gActorRng.value) >> 16) & OBJ_CT_MECHA05_DELAY_MASK];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -263,7 +272,7 @@ void daObjCtMecha05_c::UpdateShadow() {
     Vector3 offset;
     Vector3 shadowPos;
     offset.z = 0;
-    offset.z = 0xffebb000;
+    offset.z = OBJ_CT_MECHA05_SHADOW_Z;
     shadowPos.x = 0;
     shadowPos.y = 0;
     shadowPos.z = 0;

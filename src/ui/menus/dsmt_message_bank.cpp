@@ -57,6 +57,13 @@ MessageInfo *gMessageInfo; /* INF1 header */
 MessageBank *gMessageBank; /* the bound bank */
 char *gMessageData;        /* DAT1 payload */
 
+/* BMG layout: a 0x20-byte file header, then sections of an 8-byte header
+ * (tag, size) each; INF1 keeps 8 more bytes of header before its entries. */
+#define MESSAGE_FILE_HEADER_SIZE      0x20
+#define MESSAGE_INFO_ENTRIES_OFFSET   0x10 /* INF1 section start to its entry table */
+#define MESSAGE_DATA_PAYLOAD_OFFSET   8    /* DAT1 section start to its payload */
+#define MESSAGE_INDEX_MASK            0xffff
+
 /* Every section but INF1 and DAT1 is skipped. name is the bank's
  * diagnostic name (MenuText_Init loads it into r2); retail never reads
  * it. Sections the bank lacks keep their previous pointers. */
@@ -64,17 +71,17 @@ void MessageBank_Bind(int unused, MessageBank *bank, const char *name) {
     u32 sectionIndex;
     char *section = (char *)bank;
     gMessageBank = bank;
-    section += 0x20;
+    section += MESSAGE_FILE_HEADER_SIZE;
     for (sectionIndex = 0; sectionIndex < bank->sectionCount; sectionIndex++) {
         switch (((MessageSection *)section)->tag) {
         case MESSAGE_INFO:
             gMessageInfo = (MessageInfo *)section;
-            gMessageInfoEntries = section + 0x10;
+            gMessageInfoEntries = section + MESSAGE_INFO_ENTRIES_OFFSET;
             break;
         case MESSAGE_FLOW:
             break;
         case MESSAGE_DATA:
-            gMessageData = section + 8;
+            gMessageData = section + MESSAGE_DATA_PAYLOAD_OFFSET;
             break;
         case MESSAGE_STRINGS:
             break;
@@ -98,6 +105,6 @@ void MessageBank_Unbind(void) {
  * every caller passes it. */
 int MessageBank_GetText(int unused, unsigned int messageIndex) {
     unsigned short entryStrideBits = gMessageInfo->entryStrideBits;
-    unsigned int entryBitOffset = entryStrideBits * (messageIndex & 0xffff);
+    unsigned int entryBitOffset = entryStrideBits * (messageIndex & MESSAGE_INDEX_MASK);
     return (int)(gMessageData + *(int *)(gMessageInfoEntries + (entryBitOffset >> 3)));
 }

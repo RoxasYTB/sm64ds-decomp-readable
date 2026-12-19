@@ -41,6 +41,11 @@ enum d_a_propeller_heyho_AssetId {
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK 0xff
+#define PROPELLER_HEYHO_NO_FIRE_PARAM 0xff /* param1 low byte meaning "never spits fire" (mCanSpitFire becomes 0) */
+#define PROPELLER_HEYHO_TURN_DIVISOR 0xa /* ApproachAngle divisor of its smooth turns (the small-turn band is the next argument) */
+#define PROPELLER_HEYHO_WANDER_DIRECTION_MASK 0xf /* wander heading: 16 directions, DEG(22.5) apart */
+#define PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK 0x1f /* random part of the wander timer: 0..31 frames */
+#define PROPELLER_HEYHO_WANDER_TIMER_MIN 0x32 /* minimum wander timer, 50 frames */
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PROPELLER_HEYHO_POS_SHIFT 3
@@ -213,7 +218,7 @@ int daPropeller_Heyho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack04AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
     mCanSpitFire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
-    if (mCanSpitFire == 0xff) mCanSpitFire = 0;
+    if (mCanSpitFire == PROPELLER_HEYHO_NO_FIRE_PARAM) mCanSpitFire = 0;
     mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
@@ -382,9 +387,9 @@ int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
  * animation at speed 1.0. */
 int daPropeller_Heyho_c::St_Wander_Init() {
     this->mTargetAngY =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & PROPELLER_HEYHO_WANDER_DIRECTION_MASK) << 0xc);
     this->mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 0x32);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK) + PROPELLER_HEYHO_WANDER_TIMER_MIN);
     this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
@@ -424,11 +429,11 @@ int daPropeller_Heyho_c::St_Wander_Main() {
         if (this->mStateTimer < PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT)
             this->mStateTimer = PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES;
     }
-    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
     ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), DEG(1.40625));
 
-    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, DEG(1.40625),
+    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
                   DEG(0.44));
 
     in.z = FX32_CONST(10);
@@ -538,7 +543,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     vd.z = vb.z;
     ApproachAngle(&this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &vd), 1, DEG(7.03125), DEG(7.03125));
 
-    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, DEG(1.40625),
+    ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625),
                   DEG(0.44));
 
     vin.z = FX32_CONST(15);
@@ -703,7 +708,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
         aim.z = tz;
     }
     vAngle = Vec3_VertAngle(&mPos, &aim);
-    ApproachAngle(&mPrevAngle.x, vAngle, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.x, vAngle, PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
 
     v.z = FX32_CONST(17);
     if (mPos.y <= abovePlayer.y + FX32_CONST(5) || mPos.y <= player->mPos.y + FX32_CONST(5) ||
@@ -713,7 +718,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     }
 
     half = (mPrevAngle.y - mTargetAngY) / 2;
-    ApproachAngle(&mPrevAngle.z, half, 0xa, DEG(1.40625), DEG(0.44));
+    ApproachAngle(&mPrevAngle.z, half, PROPELLER_HEYHO_TURN_DIVISOR, DEG(1.40625), DEG(0.44));
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
@@ -794,7 +799,7 @@ int daPropeller_Heyho_c::St_Fire_Main() {
             target.z = posbuf.z;
             mTargetAngY = Vec3_HorzAngle(&mPos, &target);
         }
-        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(5.625), DEG(2.8125));
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, PROPELLER_HEYHO_TURN_DIVISOR, DEG(5.625), DEG(2.8125));
     }
 
     if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(kFireFrame) != 0) {
@@ -856,7 +861,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
         this->mParticle1 =
             Particle::System::NewCleanParticle(this->mParticle1, kPtclDeathB, v.x, v.y, v.z, 0);
     }
-    ApproachAngle(&this->mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&this->mAngle.x, -DEG(90), PROPELLER_HEYHO_TURN_DIVISOR, DEG(2.8125), DEG(1.40625));
     ApproachLinear(this->mAngle.x, -DEG(90), DEG(2.8125));
     if (this->mStateTimer == 0)
         this->DefeatIntoCoins();

@@ -35,6 +35,9 @@
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK 0x7f
+#define OBJ_BLOCK_ITEM_TAG_STAR_ID_UNSET 0x7f /* mStarID value read as star 0 */
+#define OBJ_BLOCK_ITEM_TAG_MARKER_PARAM 0x50 /* spawnParam of the star marker */
+#define OBJ_BLOCK_ITEM_TAG_SILVER_STAR_FLAG 0x10 /* or-ed into the silver star's spawnParam */
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SILVER_STAR 179
@@ -130,8 +133,8 @@ void daObjBlockItemTag_c::SpawnSilverStar() {
 
     UntrackStar(mTrackStarID);
     GetSpawnPos(spawnPos, *this);
-    starMarker = Spawn(ACTOR_STARBASE, 0x50, spawnPos, 0, mAreaId, -1);
-    silverStar = Spawn(ACTOR_SILVER_STAR, mStarID | 0x10, spawnPos, 0, mAreaId, -1);
+    starMarker = Spawn(ACTOR_STARBASE, OBJ_BLOCK_ITEM_TAG_MARKER_PARAM, spawnPos, 0, mAreaId, -1);
+    silverStar = Spawn(ACTOR_SILVER_STAR, mStarID | OBJ_BLOCK_ITEM_TAG_SILVER_STAR_FLAG, spawnPos, 0, mAreaId, -1);
     if (starMarker == 0)
         return;
     if (silverStar == 0)
@@ -189,7 +192,7 @@ int daObjBlockItemTag_c::Behavior() {
 
 int daObjBlockItemTag_c::InitResources() {
     mStarID = param1 & OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK;
-    if (mStarID == 0x7f)
+    if (mStarID == OBJ_BLOCK_ITEM_TAG_STAR_ID_UNSET)
         mStarID = 0;
 
     switch (actorID) {

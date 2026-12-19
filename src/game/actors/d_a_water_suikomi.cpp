@@ -26,6 +26,7 @@ extern SuikomiStateTable sSuikomiState;
 
 /* The collider offset. */
 extern Vector3 sSuikomiColliderOffset;
+#define WATER_SUIKOMI_UNUSED_PARAM_MASK 0xff /* the low byte of param1 is stored in mUnusedParam and never read */
 
 #pragma defer_codegen off
 
@@ -100,7 +101,7 @@ int daWater_Suikomi_c::Behavior() {
 
 int daWater_Suikomi_c::InitResources() {
     Vector3 vec;
-    mUnusedParam = param1 & 0xff;
+    mUnusedParam = param1 & WATER_SUIKOMI_UNUSED_PARAM_MASK;
     vec = sSuikomiColliderOffset;
     mdCcAcPos_c.Init(this, vec, FX32_CONST(100), FX32_CONST(164), DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState(&sSuikomiState.state);

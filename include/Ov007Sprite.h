@@ -4,6 +4,12 @@
 #include "types.h"
 #include "nitro/fx/fx.h"
 
+/* Ov007Sprite::drawFlags. */
+#define SPRITE_DRAW_PLAIN         0x01 /* plain quad */
+#define SPRITE_DRAW_CORNER_COLORS 0x02 /* per-vertex corner colours */
+#define SPRITE_DRAW_SHADOW        0x04 /* Sprite_Draw adds a black shadow pass */
+#define SPRITE_DRAW_TILEMAP       0x08 /* draws the tile map */
+
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x88-byte screen-space textured quad that
  * Sprite_Create allocates and initialises and Sprite_Destroy frees.

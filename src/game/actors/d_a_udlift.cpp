@@ -59,6 +59,10 @@ enum daUdlift_c_AssetId {
 
 /* daUdlift_c::mVariant, the model/collision/CLPS table index. */
 #define UDLIFT_VARIANT_TERESA 0
+#define UDLIFT_CLSN_SCALE 0x199
+#define UDLIFT_TOP_SPEED FX32_CONST(10) /* the lift accelerates up to this speed in either direction... */
+#define UDLIFT_ACCEL FX32_CONST(2) /* ...by this much per frame */
+#define UDLIFT_QUAKE_STRENGTH FX32_CONST(800) /* Earthquake's second argument when the lift lands at either end */
 #define UDLIFT_VARIANT_UDLIFT 1
 #define UDLIFT_VARIANT_RC_RIFT02 2
 
@@ -151,7 +155,7 @@ int daUdlift_c::InitResources()
 
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sUdliftModelFiles[mVariant]), 1, -1);
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sUdliftCollisionFiles[mVariant]), mClsnMat, 0x199,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sUdliftCollisionFiles[mVariant]), mClsnMat, UDLIFT_CLSN_SCALE,
                           mAngle.y, *sUdliftClpsBlocks[mVariant]);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&daUdlift_c::OnMeshClsnTouch);
@@ -276,7 +280,7 @@ void daUdlift_c::StateMoveUp()
 {
     Vector3 &camPos = mCamSpacePos;
     mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
-    ApproachLinear(mSpeed.y, (10 << 12), (2 << 12));
+    ApproachLinear(mSpeed.y, UDLIFT_TOP_SPEED, UDLIFT_ACCEL);
     mPos.y += mSpeed.y;
     if (mPos.y < mTopY)
         return;
@@ -305,7 +309,7 @@ void daUdlift_c::StateMoveDown()
     if (mStateTimer == 0 && IsActorID(this, UDLIFT))
         Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
 
-    ApproachLinear(mSpeed.y, -(10 << 12), -(2 << 12));
+    ApproachLinear(mSpeed.y, -UDLIFT_TOP_SPEED, -UDLIFT_ACCEL);
     mPos.y += mSpeed.y;
     if (mPos.y > mBottomY)
         return;
@@ -340,7 +344,7 @@ void daUdlift_c::StateStopAtBottom()
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        Earthquake(pos, (800 << 12));
+        Earthquake(pos, UDLIFT_QUAKE_STRENGTH);
     }
     if (mIsArmed == 1)
         mState = STATE_MOVE_UP;
@@ -358,7 +362,7 @@ void daUdlift_c::StateStop()
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        Earthquake(pos, (800 << 12));
+        Earthquake(pos, UDLIFT_QUAKE_STRENGTH);
     }
     if (mIsArmed == 1)
         mState = STATE_WAIT;

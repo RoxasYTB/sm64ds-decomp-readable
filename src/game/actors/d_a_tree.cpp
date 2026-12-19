@@ -36,6 +36,8 @@
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define TREE_VARIANT_PARAM_SHIFT 4
 #define TREE_VARIANT_PARAM_MASK 7
+#define TREE_POS_SHIFT 3 /* mPos is shifted down by 3 to get the clipper's node position */
+#define TREE_OPACITY_MASK 0xff
 
 /* One tree instance's list node: the billboard/clip center in
  * matrix-shifted units (>> 3, y lifted by kCanopyLift), its cylinder
@@ -105,7 +107,7 @@ int daTree_c::InitResources()
     node->pos.x = mPos.x;
     node->pos.y = mPos.y;
     node->pos.z = mPos.z;
-    Vec3_AsrInPlace(&node->pos, 3);
+    Vec3_AsrInPlace(&node->pos, TREE_POS_SHIFT);
     node->pos.y += kCanopyLift;
     node->clsn.Init(mPos, kClsnRadius, kClsnHeight, kClsnFlags, 0);
     node->next = *slot;
@@ -154,7 +156,7 @@ int daTree_c::Render()
             if (dist > kClipNear && dist < kClipFar) {
                 int opacity = kOpacityFull;
                 if (dist < kFadeDist)
-                    opacity = ((dist - kFadeBase) >> 12) & 0xff;
+                    opacity = ((dist - kFadeBase) >> 12) & TREE_OPACITY_MASK;
                 /* The second argument is the one every retail caller passes;
                    see notes/experiments/applyopacity-api-0920.md. */
                 model->ApplyOpacity(opacity, 0);

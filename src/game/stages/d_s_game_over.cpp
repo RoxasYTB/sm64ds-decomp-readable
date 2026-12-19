@@ -455,7 +455,7 @@ void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
             p[BG_SCR_WIDTH_TILES] = (p[BG_SCR_WIDTH_TILES] & BG_SCR_TILE_MASK) | v;
             p[BG_SCR_WIDTH_TILES * 2] = (p[BG_SCR_WIDTH_TILES * 2] & BG_SCR_TILE_MASK) | v;
-            p[BG_SCR_WIDTH_TILES * 3] = (p[BG_SCR_WIDTH_TILES * 3] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_WIDTH_TILES * 3] = (p[BG_SCR_WIDTH_TILES * 3] & BG_SCR_TILE_MASK) | v; // fourth row of the column
             p += 1;
         }
     }

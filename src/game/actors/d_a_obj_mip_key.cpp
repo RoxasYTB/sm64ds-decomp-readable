@@ -51,6 +51,20 @@
 #define TALK_STEP_JINGLE_AND_CHOICE 6
 #define TALK_STEP_WAIT_TALK_END 10
 
+#define OBJ_MIP_KEY_MUSIC_FADE_RESTORE 0x7444 /* Sound::PlaySub's fade argument (fx32, about 7.3) when the area music comes back */
+#define OBJ_MIP_KEY_MUSIC_FADE_DUCK 0x15ccc /* fade argument (fx32, about 21.8) when the key jingle starts */
+/* gMsgChoiceResult values of the three-way question (save and quit, save and play the minigame, go on) */
+#define OBJ_MIP_KEY_CHOICE3_SAVE_MINIGAME 2
+#define OBJ_MIP_KEY_CHOICE3_CONTINUE 3
+/* and of the two-way question (save, go on) */
+#define OBJ_MIP_KEY_CHOICE2_CONTINUE 2
+#define OBJ_MIP_KEY_KIND_SPECIAL 0x4d /* mKeyKind with its own save flag and message */
+#define OBJ_MIP_KEY_KIND_RABBIT_7 7 /* mKeyKind of rabbit 7's castle key */
+#define OBJ_MIP_KEY_FLAGS1_SPECIAL_TAKEN 0x80 /* flags1 bit set when the special key is taken */
+#define OBJ_MIP_KEY_MSG_MINIGAME_KEY 0x189 /* message ids said when the key is taken */
+#define OBJ_MIP_KEY_MSG_RABBIT_7_KEY 0x18c
+#define OBJ_MIP_KEY_MSG_SPECIAL_KEY 0x149
+#define OBJ_MIP_KEY_CARRIED_SPIN 0x500 /* mAngle.y added each frame while carried */
 void CollectMinigameKey(int t, int x);
 void StartMinigameMenu(u8 a);
 
@@ -78,7 +92,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 // End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
-    Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, 0x7444, 0);
+    Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
     Message::EndTalk();
     gCamera->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
@@ -107,7 +121,7 @@ int daObj_Mip_Key_c::StateCarried() {
 
     switch (mTalkState) {
     case TALK_STEP_START_JINGLE:
-        if (!Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0))
+        if (!Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, OBJ_MIP_KEY_MUSIC_FADE_DUCK, 0))
             break;
         mTalkState = TALK_STEP_WAIT_CHOICE;
     case TALK_STEP_WAIT_CHOICE:
@@ -116,11 +130,11 @@ int daObj_Mip_Key_c::StateCarried() {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(MSG_SAVING);
                 mTalkState = TALK_STEP_WAIT_SAVED;
-            } else if (mode == 2) {
+            } else if (mode == OBJ_MIP_KEY_CHOICE3_SAVE_MINIGAME) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(MSG_SAVING);
                 mTalkState = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
-            } else if (mode == 3) {
+            } else if (mode == OBJ_MIP_KEY_CHOICE3_CONTINUE) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 if (mWaitForTalk) {
                     mTalkState = TALK_STEP_WAIT_TALK_END;
@@ -141,7 +155,7 @@ int daObj_Mip_Key_c::StateCarried() {
         break;
     case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
         if (gMsgBoxOpen == 0) {
-            Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
             MarkForDestruction();
@@ -156,13 +170,13 @@ int daObj_Mip_Key_c::StateCarried() {
         }
     } break;
     case TALK_STEP_JINGLE_AND_CHOICE:
-        if (Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0)) {
+        if (Sound::PlaySub(NCS_BGM_KAGI, OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, OBJ_MIP_KEY_MUSIC_FADE_DUCK, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                     Message::DisplaySaving(MSG_SAVING);
                     mTalkState = TALK_STEP_WAIT_SAVED;
-                } else if (mode == 2) {
+                } else if (mode == OBJ_MIP_KEY_CHOICE2_CONTINUE) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                     FinishConversation();
                 }
@@ -187,19 +201,19 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
     mSpeed.z = 0;
     mAngle.x = 0;
     kind = mKeyKind;
-    if (kind != 0x4d) {
-        if (kind != 7) {
+    if (kind != OBJ_MIP_KEY_KIND_SPECIAL) {
+        if (kind != OBJ_MIP_KEY_KIND_RABBIT_7) {
             CollectMinigameKey(kind, mPlayer->param1);
-            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x189, 1);
+            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, OBJ_MIP_KEY_MSG_MINIGAME_KEY, 1);
             mTalkState = TALK_STEP_START_JINGLE;
         } else {
             gSaveBlock.file.flags1 |= FILE_FLAGS1_RABBIT_7_KEY_TAKEN;
-            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x18c, 1);
+            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, OBJ_MIP_KEY_MSG_RABBIT_7_KEY, 1);
             mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
         }
     } else {
-        gSaveBlock.file.flags1 |= 0x80;
-        mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x149, 1);
+        gSaveBlock.file.flags1 |= OBJ_MIP_KEY_FLAGS1_SPECIAL_TAKEN;
+        mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, OBJ_MIP_KEY_MSG_SPECIAL_KEY, 1);
         mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
     }
     return 1;
@@ -290,7 +304,7 @@ void daObj_Mip_Key_c::OnPendingDestroy() {}
 
 int daObj_Mip_Key_c::Render() {
     if (mState == &sMipKeyCarriedState) {
-        mAngle.y += 0x500;
+        mAngle.y += OBJ_MIP_KEY_CARRIED_SPIN;
     }
     UpdateModelAndShadow();
     mModel.Render(0);

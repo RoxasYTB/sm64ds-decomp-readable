@@ -45,7 +45,7 @@ int daObjFlMaruta_c::CleanupResources()
 int daObjFlMaruta_c::Behavior()
 {
     mMeshCollider.SetClipRadius(FX32_CONST(1280));
-    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff;
+    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff; /* the state handler returns a byte */
 }
 
 int daObjFlMaruta_c::InitResources()

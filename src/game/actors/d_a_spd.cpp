@@ -63,6 +63,20 @@ enum Scuttlebug_AssetId {
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
+#define SPD_PROFILE_FLAG_10000000 0x10000000 /* profile-authored mFlags bit (consumer not recovered), cleared while waiting and set once it walks */
+#define SPD_PROFILE_FLAG_80000 0x80000 /* mFlags bit cleared when it is spat out (unrecovered; the Yoshi-mouth bits are 0x20000 and 0x40000) */
+#define SPD_PERCENT 100
+#define SPD_COIN_COUNT 3 /* mCoinCount: coins it pays out when killed */
+#define SPD_DROP_BOUNCE_PERCENT 40 /* the drop bounce keeps this share of the fall speed */
+#define SPD_SPIT_BOUNCE_PERCENT 60 /* the spat-out bounce keeps this share */
+#define SPD_WALK_TURN_RATE 0x2bc /* angle units per frame it turns while walking and returning */
+#define SPD_FOOT_FRAME_B 8 /* walk-animation frames on which a foot comes down (and frame 0) */
+#define SPD_FOOT_FRAME_C 0x17
+#define SPD_FOOT_FRAME_D 0x1f
+#define SPD_STEP_WINDOW 2 /* the leap's footstep sound plays within this many frames of each foot-down frame */
+#define SPD_LEAP_FOOT_B 8 /* first frames of the leap animation's three later windows */
+#define SPD_LEAP_FOOT_C 0x18
+#define SPD_LEAP_FOOT_D 0x20
 
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
@@ -158,7 +172,7 @@ int daSpd_c::InitResources() {
         SetState(STATE_WAIT);
     else
         SetState(STATE_WALK);
-    mCoinCount = 3;
+    mCoinCount = SPD_COIN_COUNT;
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);
     mScale.x = FX32_ONE;
@@ -230,7 +244,7 @@ int daSpd_c::St_Wait_Init() {
     int z;
     short ang;
 
-    mFlags = mFlags & ~0x10000001;
+    mFlags = mFlags & ~(SPD_PROFILE_FLAG_10000000 | MFLAG_CLIP_BEHAVIOR);
     mPos.x = mHome.x;
     z = 0;
     mPos.y = mHome.y;
@@ -274,14 +288,14 @@ int daSpd_c::St_Drop_Main() {
         Vector3 v = mPos;
         v.y += FX32_CONST(40);
         Particle::System::NewSimple(kPtclLandingDust, v.x, v.y, v.z);
-        mSpeed.y = mSpeed.y * -0x28 / 100;
+        mSpeed.y = mSpeed.y * -SPD_DROP_BOUNCE_PERCENT / SPD_PERCENT;
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
         mAnchor.x = mPos.x;
         mAnchor.y = mPos.y;
         mAnchor.z = mPos.z;
-        mFlags |= 0x10000001;
+        mFlags |= SPD_PROFILE_FLAG_10000000 | MFLAG_CLIP_BEHAVIOR;
         SetState(STATE_WALK);
     }
     CheckInteractions();
@@ -305,11 +319,11 @@ int daSpd_c::St_Walk_Init() {
 }
 
 int daSpd_c::St_Walk_Main() {
-    mAngle.y = (short)(mAngle.y + 0x2bc);
+    mAngle.y = (short)(mAngle.y + SPD_WALK_TURN_RATE);
     mPrevAngle.y = mAngle.y;
     mAnmModel.Advance();
     unsigned short f = (unsigned short)(mAnmModel.currFrame >> 12);
-    if (f == 0 || f == 8 || f == 0x17 || f == 0x1f) {
+    if (f == 0 || f == SPD_FOOT_FRAME_B || f == SPD_FOOT_FRAME_C || f == SPD_FOOT_FRAME_D) {
         PlayBank3SoundAt(NCS_SE_SCT_KMO_WALK, &mCamSpacePos);
     }
     TryLeapAtPlayer();
@@ -351,7 +365,7 @@ int daSpd_c::St_Leap_Main() {
     mdCcAc_c.Update();
     if (mWithMeshClsn.IsOnGround() != 0) {
         unsigned int t = (unsigned int)(mAnmModel.currFrame << 4) >> 0x10;
-        if ((t <= 2) || (t >= 8 && t <= 0xa) || (t >= 0x18 && t <= 0x1a) || (t >= 0x20 && t <= 0x22)) {
+        if ((t <= SPD_STEP_WINDOW) || (t >= SPD_LEAP_FOOT_B && t <= SPD_LEAP_FOOT_B + SPD_STEP_WINDOW) || (t >= SPD_LEAP_FOOT_C && t <= SPD_LEAP_FOOT_C + SPD_STEP_WINDOW) || (t >= SPD_LEAP_FOOT_D && t <= SPD_LEAP_FOOT_D + SPD_STEP_WINDOW)) {
             PlayBank3SoundAt(NCS_SE_SCT_KMO_WALK, &mCamSpacePos);
         }
     }
@@ -396,7 +410,7 @@ int daSpd_c::St_Return_Init() {
 
 int daSpd_c::St_Return_Main() {
     short ang = Vec3_HorzAngle(&mPos, &mAnchor);
-    ApproachLinear(mAngle.y, ang, 0x2bc);
+    ApproachLinear(mAngle.y, ang, SPD_WALK_TURN_RATE);
     mPrevAngle.y = mAngle.y;
     mAnmModel.Advance();
     if (Vec3_Dist(&mPos, &mAnchor) < FX32_CONST(300))
@@ -408,7 +422,7 @@ int daSpd_c::St_Return_Main() {
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
     unsigned short v = (unsigned short)(mAnmModel.currFrame >> 0xc);
-    if (v == 0 || v == 8 || v == 0x17 || v == 0x1f)
+    if (v == 0 || v == SPD_FOOT_FRAME_B || v == SPD_FOOT_FRAME_C || v == SPD_FOOT_FRAME_D)
         PlayBank3SoundAt(NCS_SE_SCT_KMO_WALK, &mCamSpacePos);
     return 1;
 }
@@ -445,7 +459,7 @@ int daSpd_c::St_Eaten_Main() {
 }
 
 int daSpd_c::St_Spit_Init() {
-    mFlags &= 0xfff7fffe;
+    mFlags &= ~(SPD_PROFILE_FLAG_80000 | MFLAG_CLIP_BEHAVIOR);
     mHorzSpeed = mEatingPlayer->mHorzSpeed + FX32_CONST(7);
     mSpeed.y = 0;
     mAngle.y = mEatingPlayer->mAngle.y;
@@ -469,7 +483,7 @@ int daSpd_c::St_Spit_Main() {
         if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == SURFACE_TYPE_DEATH_PIT) {
             KillWithCoins();
         } else {
-            mSpeed.y = (mSpeed.y * -0x3c) / 0x64;
+            mSpeed.y = (mSpeed.y * -SPD_SPIT_BOUNCE_PERCENT) / SPD_PERCENT;
         }
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = 0;

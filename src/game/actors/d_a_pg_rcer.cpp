@@ -31,6 +31,23 @@
 
 #define PG_RCER_TOTAL_STARS 150 /* NumStars() once every star is collected */
 #define PG_RCER_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define PG_RCER_MODEL_SCALE 0x1999 /* mScale on x and z: ~1.6 */
+#define PG_RCER_STAR_ID_SHIFT 8 /* param1 bits 8..11 are the star id */
+#define PG_RCER_STAR_ID_MASK 0xf
+#define PG_RCER_TURN_RATE 0x514 /* ApproachLinear step of his turn toward the player, angle units per frame */
+#define PG_RCER_SHOW_MESSAGE_LAST 2 /* ShowMessage's last argument; ordinary NPC talks pass 0 */
+#define PG_RCER_CHOICE_NO 2 /* gMsgChoiceResult: the player declined the race */
+#define PG_RCER_RELEASE_DELAY_FRAMES 90 /* ReleaseFromTalk: frames the player waits before leaving the talk */
+#define PG_RCER_PATH_TURN_DIVISOR 2 /* UpdateAngle divisor of his heading along the path */
+#define PG_RCER_NODES_BEFORE_END 2 /* the path counts as finished this many nodes before its last */
+#define PG_RCER_FOOT_FRAME_A 9 /* walk-animation frames on which a foot comes down */
+#define PG_RCER_FOOT_FRAME_B 0x15
+#define PG_RCER_MSG_CHEATED 0xa9 /* final talk when the player cheated */
+#define PG_RCER_MSG_PENGUIN_WON 0xaa /* ... when the penguin won */
+#define PG_RCER_MSG_PLAYER_WON 0xa8 /* ... when the player won */
+#define PG_RCER_STAR_SPAWN_MODE 4 /* UntrackAndSpawnStar's howToSpawnStar */
+#define PG_RCER_SPEED_PER_NODE 0x54cc /* target speed gained per path node the player is ahead (~5.3 units) */
+#define PG_RCER_BASE_SPEED FX32_CONST(74.5) /* target speed with the player level with him */
 #define PG_RCER_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
 
 /* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
@@ -173,9 +190,9 @@ int daPgRcer_c::InitResources()
 
     if (NumStars() == PG_RCER_TOTAL_STARS) {
         mdCcAc_c.Init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-        mScale.x = 0x1999;
+        mScale.x = PG_RCER_MODEL_SCALE;
         mScale.y = FX32_ONE;
-        mScale.z = 0x1999;
+        mScale.z = PG_RCER_MODEL_SCALE;
         mWithMeshClsn.Init(this, FX32_CONST(208), FX32_CONST(208), 0, 0);
         SetRanges(FX32_CONST(240), FX32_CONST(240), FX32_CONST(7200), FX32_CONST(7200));
     } else {
@@ -186,7 +203,7 @@ int daPgRcer_c::InitResources()
         mWithMeshClsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     }
 
-    mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), PG_RCER_STAR_MARKER_TYPE);
+    mStarSlot = TrackStar((u8)((param1 >> PG_RCER_STAR_ID_SHIFT) & PG_RCER_STAR_ID_MASK), PG_RCER_STAR_MARKER_TYPE);
     SetState(STATE_WAIT_FOR_MARIO);
     mPath.FromID(param1 & PG_RCER_PARAM_PATH_ID_MASK);
     mPathNodeIndex = 0;
@@ -283,7 +300,7 @@ int daPgRcer_c::StateShowInitText() {
     switch (mActionStep) {
     case INIT_TEXT_STEP_TURN_TO_PLAYER: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
-        if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
+        if (ApproachLinear(mAngle.y, ang, PG_RCER_TURN_RATE) != 0) {
             Vector3 pos;
             int msg;
             int eq;
@@ -300,7 +317,7 @@ int daPgRcer_c::StateShowInitText() {
                 msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT;
             else
                 msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT_2;
-            if (mTalkPlayer->ShowMessage(*this, (short)msg, &pos, 1, 2) != 0) {
+            if (mTalkPlayer->ShowMessage(*this, (short)msg, &pos, 1, PG_RCER_SHOW_MESSAGE_LAST) != 0) {
                 ++mActionStep;
             }
         }
@@ -312,7 +329,7 @@ int daPgRcer_c::StateShowInitText() {
             if (choice == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 SetState(STATE_PREPARE_FOR_RACE);
-            } else if (choice == 2) {
+            } else if (choice == PG_RCER_CHOICE_NO) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
                 mTalkWaitTimer = PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES;
                 mTalkPlayer->HasFinishedTalking();
@@ -340,12 +357,12 @@ int daPgRcer_c::InitStatePrepareForRace() {
 int daPgRcer_c::StatePrepareForRace() {
     switch (mActionStep) {
     case PREPARE_STEP_RELEASE_TALK:
-        if (mTalkPlayer->ReleaseFromTalk(0x5a) != 0) {
+        if (mTalkPlayer->ReleaseFromTalk(PG_RCER_RELEASE_DELAY_FRAMES) != 0) {
             ++mActionStep;
         }
         break;
     case PREPARE_STEP_TURN_TO_START:
-        UpdateAngle(mPrevAngle.y, mTargetAngY, 2, DEG(11.25));
+        UpdateAngle(mPrevAngle.y, mTargetAngY, PG_RCER_PATH_TURN_DIVISOR, DEG(11.25));
         mAngle.y = mPrevAngle.y;
         UpdatePos(&mdCcAc_c);
         UpdateFloorAndWalls(&mWithMeshClsn);
@@ -421,7 +438,7 @@ int daPgRcer_c::StateRace() {
 
     case RACE_STEP_SLIDE:
         if (FollowPath()) {
-            if (mPathNodeIndex >= (int)mPath.NumNodes() - 2) {
+            if (mPathNodeIndex >= (int)mPath.NumNodes() - PG_RCER_NODES_BEFORE_END) {
                 mAnmModel.SetAnim((BCA_File *)gPenguinStandUpAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                   FX32_ONE, 0);
                 mActionStep++;
@@ -432,7 +449,7 @@ int daPgRcer_c::StateRace() {
         UpdatePos(&mdCcAc_c);
         UpdateFloorAndWalls(&mWithMeshClsn);
         if (mPlayerCheated == 0 && mPlayerFinished == 0 &&
-            mPathNodeIndex < (int)mPath.NumNodes() - 2) {
+            mPathNodeIndex < (int)mPath.NumNodes() - PG_RCER_NODES_BEFORE_END) {
             {
                 Vector3 v;
                 v.x = mPos.x;
@@ -521,7 +538,7 @@ int daPgRcer_c::StateFinishRace() {
         UpdateFloorAndWalls(&mWithMeshClsn);
         {
             unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
-            if (frame == 9 || frame == 0x15) {
+            if (frame == PG_RCER_FOOT_FRAME_A || frame == PG_RCER_FOOT_FRAME_B) {
                 PlayBank3SoundAt(NCS_SE_SCT_LPN_WALK, &mCamSpacePos);
             }
         }
@@ -529,7 +546,7 @@ int daPgRcer_c::StateFinishRace() {
     }
     case FINISH_STEP_TURN_TO_PLAYER: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
-        if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
+        if (ApproachLinear(mAngle.y, ang, PG_RCER_TURN_RATE) != 0) {
             SetState(STATE_SHOW_FINAL_TEXT);
         }
         break;
@@ -537,7 +554,7 @@ int daPgRcer_c::StateFinishRace() {
     }
     {
         unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
-        if (frame == 9 || frame == 0x15) {
+        if (frame == PG_RCER_FOOT_FRAME_A || frame == PG_RCER_FOOT_FRAME_B) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
         }
     }
@@ -567,7 +584,7 @@ int daPgRcer_c::StateShowFinalText() {
     }
     case FINAL_TEXT_STEP_TURN_TO_PLAYER: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
-        if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
+        if (ApproachLinear(mAngle.y, ang, PG_RCER_TURN_RATE) != 0) {
             unsigned int id;
             Vector3 v;
             int z = mPos.z;
@@ -577,17 +594,17 @@ int daPgRcer_c::StateShowFinalText() {
             v.y = y;
             v.z = z;
             if (mPlayerCheated != 0) {
-                id = 0xa9;
+                id = PG_RCER_MSG_CHEATED;
                 mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinAngryTextureSequenceFile.filePtr,
                                          ANIM_LOOP, FX32_ONE, 0);
                 mPenguinWon = 1;
             } else {
                 if (mPenguinWon != 0)
-                    id = 0xaa;
+                    id = PG_RCER_MSG_PENGUIN_WON;
                 else
-                    id = 0xa8;
+                    id = PG_RCER_MSG_PLAYER_WON;
             }
-            if (mTalkPlayer->ShowMessage(*this, id, &v, 1, 2) != 0) {
+            if (mTalkPlayer->ShowMessage(*this, id, &v, 1, PG_RCER_SHOW_MESSAGE_LAST) != 0) {
                 PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
                 ++mActionStep;
             }
@@ -597,7 +614,7 @@ int daPgRcer_c::StateShowFinalText() {
     case FINAL_TEXT_STEP_WAIT_ANSWER:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD) {
             if (mPenguinWon == 0) {
-                UntrackAndSpawnStar(mStarSlot, (unsigned char)((param1 >> 8) & 0xf), mPos, 4);
+                UntrackAndSpawnStar(mStarSlot, (unsigned char)((param1 >> PG_RCER_STAR_ID_SHIFT) & PG_RCER_STAR_ID_MASK), mPos, PG_RCER_STAR_SPAWN_MODE);
             }
             mTalkPlayer->HasFinishedTalking();
             mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP,
@@ -645,9 +662,9 @@ void daPgRcer_c::AdvancePathNode() {
 }
 
 int daPgRcer_c::FollowPath() {
-    UpdateAngle(mPrevAngle.y, mTargetAngY, 2, DEG(8.4375));
+    UpdateAngle(mPrevAngle.y, mTargetAngY, PG_RCER_PATH_TURN_DIVISOR, DEG(8.4375));
     int n = mPathNodeIndex;
-    if (n >= (int)mPath.NumNodes() - 2) {
+    if (n >= (int)mPath.NumNodes() - PG_RCER_NODES_BEFORE_END) {
         mAngle.y = mPrevAngle.y;
     } else {
         Vector3 node;
@@ -690,7 +707,7 @@ int daPgRcer_c::IsNearPathNode(Vector3 *pos, unsigned int nodeIndex) {
 /* The further ahead the player is, in path nodes, the faster the penguin
  * runs. Clamped to 0x30000..0x65000. */
 int daPgRcer_c::GetTargetSpeed(int playerLead) {
-    int speed = playerLead * 0x54cc + 0x4a800;
+    int speed = playerLead * PG_RCER_SPEED_PER_NODE + PG_RCER_BASE_SPEED;
 
     if (speed > FX32_CONST(101)) {
         speed = FX32_CONST(101);

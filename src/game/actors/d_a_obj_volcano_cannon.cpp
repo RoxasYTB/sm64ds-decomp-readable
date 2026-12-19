@@ -28,6 +28,12 @@
 #include "LevelRng.h"
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_VOLCANO_CANNON_DIRECTION_MASK 0xf /* flight heading: one of 16 directions, DEG(22.5) apart */
+#define OBJ_VOLCANO_CANNON_HORZ_SPEED_RANDOM_MASK 0x1f /* horizontal speed: 20 + 0..31 units per frame */
+#define OBJ_VOLCANO_CANNON_HORZ_SPEED_MIN 0x14
+#define OBJ_VOLCANO_CANNON_VERT_SPEED_RANDOM_MASK 0x3f /* vertical speed: 40 + 0..63 units per frame */
+#define OBJ_VOLCANO_CANNON_VERT_SPEED_MIN 0x28
+#define OBJ_VOLCANO_CANNON_PTCL_FLY 0x129 /* particle id of the trail of a flying shot (not named in ParticleIds.h) */
 #define OBJ_VOLCANO_CANNON_ENTER_FLY_KILL_TIMER_FRAMES 60
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
@@ -101,11 +107,11 @@ int daObj_volcanoCannon_c::ExecuteFly() {
 int daObj_volcanoCannon_c::EnterFly() {
     unsigned int r = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
     mKillTimer = OBJ_VOLCANO_CANNON_ENTER_FLY_KILL_TIMER_FRAMES;
-    mPrevAngle.y = (short)((r & 0xf) << 0xc);
-    mHorzSpeed = (r & 0x1f) + 0x14;
+    mPrevAngle.y = (short)((r & OBJ_VOLCANO_CANNON_DIRECTION_MASK) << 0xc);
+    mHorzSpeed = (r & OBJ_VOLCANO_CANNON_HORZ_SPEED_RANDOM_MASK) + OBJ_VOLCANO_CANNON_HORZ_SPEED_MIN;
     mHorzSpeed <<= 0xc;
     mVertAccel = -FX32_CONST(4);
-    mSpeed.y = (r & 0x3f) + 0x28;
+    mSpeed.y = (r & OBJ_VOLCANO_CANNON_VERT_SPEED_RANDOM_MASK) + OBJ_VOLCANO_CANNON_VERT_SPEED_MIN;
     mSpeed.y <<= 0xc;
     return 1;
 }
@@ -137,7 +143,7 @@ int daObj_volcanoCannon_c::Behavior() {
     mCylinderClsn.Update();
     if (!IsOffScreen(this)) {
         mParticleID =
-            Particle::System::NewCleanParticle(mParticleID, 0x129, mPos.x, mPos.y, mPos.z, 0);
+            Particle::System::NewCleanParticle(mParticleID, OBJ_VOLCANO_CANNON_PTCL_FLY, mPos.x, mPos.y, mPos.z, 0);
     }
     return 1;
 }

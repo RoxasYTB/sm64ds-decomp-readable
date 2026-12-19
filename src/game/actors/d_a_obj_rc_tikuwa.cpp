@@ -67,6 +67,7 @@ void daObjRc_Tikuwa_c::OnPendingDestroy() {}
 #define TIKUWA_STATE_FALL 1
 #define TIKUWA_STATE_GONE 2
 
+#define TIKUWA_GRAVITY (-0x199) /* mVertAccel (fx32, about -0.1) */
 s32 daObjRc_Tikuwa_c::Render() {
     if (mState != TIKUWA_STATE_GONE)
         mModel.Render(0);
@@ -131,7 +132,7 @@ s32 daObjRc_Tikuwa_c::InitResources() {
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(100), 0, 0);
     mTerminalVelocity = -FX32_CONST(30);
-    mVertAccel = ~0x198;
+    mVertAccel = TIKUWA_GRAVITY;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;

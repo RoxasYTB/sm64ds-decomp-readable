@@ -220,7 +220,7 @@ void daBtfly_c::State5()
         return;
     }
 
-    if (mStateTimer > BTFLY_LOOK_FRAMES && DistToCPlayer() < FX32_CONST(200) && (unsigned char)(mKind + (0x100 - BTFLY_KIND_ONE_UP)) <= 1) {
+    if (mStateTimer > BTFLY_LOOK_FRAMES && DistToCPlayer() < FX32_CONST(200) && (unsigned char)(mKind + (0x100 - BTFLY_KIND_ONE_UP)) <= 1) { /* 0x100: u8 wrap, kind ONE_UP or the next one */
         mHorzSpeed = 0;
         mStateTimer = 0;
         mState = BTFLY_STATE_TRANSFORM;

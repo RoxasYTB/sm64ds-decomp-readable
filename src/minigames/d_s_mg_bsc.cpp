@@ -10,6 +10,27 @@
 enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 
 #include "dScMgBSC_c.h"
+
+#define BSC_NUM_CARDS         2
+#define BSC_NUM_VALUES        5   /* distinct card values dealt */
+#define BSC_FLIP_FRAMES       3   /* flip frames before the value picks the face */
+#define BSC_REVEAL_TICKS      4   /* frames per flip frame while revealing */
+#define BSC_REVEAL_FRAMES     4   /* frame at which the reveal is complete */
+#define BSC_OBJ_PLTT_BYTES    0x100
+#define BSC_TOP_SCREEN_Y_OFFSET 0x20
+#define BSC_CREDITS_X         0xc
+#define BSC_CREDITS_Y         0xc
+#define BSC_TALLY_X           0xe0
+#define BSC_TALLY_Y           0x14
+#define BSC_SCORE_PER_TIER    5   /* bet tier rises every 5 points of mHudScore ... */
+#define BSC_MAX_TIER          3   /* ... up to this index */
+#define BSC_APPROACH_RATE     0x800 /* ApproachAsymptoticMinStep rate and minimum step of the card moves */
+#define BSC_APPROACH_MIN_STEP 0x200
+#define BSC_CARD_Y            FX32_CONST(96) /* resting y of the cards, 20.12 */
+#define BSC_CARD_OFF_X        FX32_CONST(64) /* cards leave to this x on the left */
+#define BSC_TOUCH_HALF_W      0x10 /* a tap within this box (px) of a card picks it */
+#define BSC_TOUCH_HALF_H      0x18
+#define BSC_HALF_SECOND_FRAMES 30
 #include "nitro/hw/registers.h"
 #include "dScMgCard_c.h"
 #include "types.h"
@@ -124,12 +145,12 @@ s32 dScMgBSC_c::InitResources() {
     LoadCard2SubBg3(this);
     LoadCompressedFileAt(sBscBigSmallNcgByLanguage[GetGameLanguage()], G2S_GetOBJCharPtr());
     paletteData = LoadFile(ASSET_D_2D_MG_BIG_SMALL_NCL_BIN);
-    GXS_LoadOBJPltt(paletteData, 0, 0x100);
+    GXS_LoadOBJPltt(paletteData, 0, BSC_OBJ_PLTT_BYTES);
     Deallocate(paletteData);
     Camera_InitDealerView(&mCamera);
     if (mDealer.Load() == 0)
         return 0;
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(BSC_TOP_SCREEN_Y_OFFSET);
     Mg_PlaceBannersOnTopScreen();
     gFrameStep = 1;
     mCredits = Mg_GetSavedRecord0();
@@ -153,8 +174,8 @@ s32 dScMgBSC_c::Render() {
 
     Camera_InitDealerView(&mCamera);
     if (mState >= STATE_WAIT_DEAL) {
-        for (cardIndex = 0; cardIndex < 2; cardIndex++) {
-            if (mCardFrame[cardIndex] < 3) {
+        for (cardIndex = 0; cardIndex < BSC_NUM_CARDS; cardIndex++) {
+            if (mCardFrame[cardIndex] < BSC_FLIP_FRAMES) {
                 Hud_RenderSprite(sBscCardSprites[mCardFrame[cardIndex]],
                                  mCardPos[cardIndex].x >> 12, mCardPos[cardIndex].y >> 12, -1, -1);
             } else {
@@ -164,8 +185,8 @@ s32 dScMgBSC_c::Render() {
         }
     }
     MgCoins_Draw();
-    DrawCredits(0xc, 0xc, 0);
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawCredits(BSC_CREDITS_X, BSC_CREDITS_Y, 0);
+    DrawScoreTally(BSC_TALLY_X, BSC_TALLY_Y, 1);
     mDealer.Draw();
     return 1;
 }
@@ -214,9 +235,9 @@ s32 dScMgBSC_c::CanEndState(int mode) {
    capped at tier 3. */
 void dScMgBSC_c::OnDealDone() {
     int score = mHudScore;
-    u32 tier = score / 5;
-    if (tier > 3) {
-        tier = 3;
+    u32 tier = score / BSC_SCORE_PER_TIER;
+    if (tier > BSC_MAX_TIER) {
+        tier = BSC_MAX_TIER;
     }
     MgCoins_RaiseBet(tier + 1);
 }
@@ -225,18 +246,18 @@ void dScMgBSC_c::OnDealDone() {
  * (valueUsed marks the values taken), starts the deal animation and the
  * prompt, and moves to StateWaitDeal. */
 void dScMgBSC_c::StateDealCards() {
-    unsigned char valueUsed[5];
+    unsigned char valueUsed[BSC_NUM_VALUES];
     int valueIndex;
     int cardIndex;
     unsigned char cardValue;
 
-    for (valueIndex = 0; valueIndex < 5; valueIndex++)
+    for (valueIndex = 0; valueIndex < BSC_NUM_VALUES; valueIndex++)
         valueUsed[valueIndex] = 0;
 
-    for (cardIndex = 0; cardIndex < 2; cardIndex++) {
+    for (cardIndex = 0; cardIndex < BSC_NUM_CARDS; cardIndex++) {
         mCardPos[cardIndex].x = FX32_CONST(128);
         mCardPos[cardIndex].y = -FX32_CONST(64);
-        cardValue = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % 5u;
+        cardValue = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) % BSC_NUM_VALUES;
         for (;;) {
             if (valueUsed[cardValue] == 0) {
                 mCardValue[cardIndex] = cardValue;
@@ -244,7 +265,7 @@ void dScMgBSC_c::StateDealCards() {
                 break;
             }
             cardValue++;
-            cardValue %= 5;
+            cardValue %= BSC_NUM_VALUES;
         }
         mCardFrame[cardIndex] = 0;
     }
@@ -252,7 +273,7 @@ void dScMgBSC_c::StateDealCards() {
     mOtherCard = 0;
     mChosenCard = 1;
     mCardsDealt = 0;
-    mDealer.StartShuffle(3, 2, &mCardsDealt);
+    mDealer.StartShuffle(3 /* shuffle rounds */, BSC_NUM_CARDS /* cards dealt */, &mCardsDealt);
 
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
@@ -274,19 +295,19 @@ void dScMgBSC_c::StateWaitDeal() {
 
     cardsArrived = 0;
     for (cardIndex = 0; cardIndex < mCardsDealt; cardIndex++) {
-        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], 0x800, FX32_CONST(16),
-                                   0x200) == 0)
+        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].x, sBscLaneX[cardIndex], BSC_APPROACH_RATE, FX32_CONST(16),
+                                   BSC_APPROACH_MIN_STEP) == 0)
             xReached = 1;
         else
             xReached = 0;
 
-        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].y, 0x60000, 0x800, FX32_CONST(16), 0x200) == 0) {
+        if (ApproachAsymptoticMinStep(&mCardPos[cardIndex].y, BSC_CARD_Y, BSC_APPROACH_RATE, FX32_CONST(16), BSC_APPROACH_MIN_STEP) == 0) {
             if (xReached != 0)
                 cardsArrived++;
         }
     }
 
-    if (cardsArrived < 2)
+    if (cardsArrived < BSC_NUM_CARDS)
         return;
     mState++;
 }
@@ -303,16 +324,16 @@ void dScMgBSC_c::StateChooseCard() {
     }
     if (touchPressed == 0)
         return;
-    for (lane = 0; lane < 2; lane++) {
+    for (lane = 0; lane < BSC_NUM_CARDS; lane++) {
         int dx = gTouchInfo[gActivePlayerSlot].x - (sBscLaneX[lane] >> 12);
-        int dy = gTouchInfo[gActivePlayerSlot].y - 0x60;
-        if (dx < -0x10)
+        int dy = gTouchInfo[gActivePlayerSlot].y - (BSC_CARD_Y >> 12);
+        if (dx < -BSC_TOUCH_HALF_W)
             continue;
-        if (dx > 0x10)
+        if (dx > BSC_TOUCH_HALF_W)
             continue;
-        if (dy < -0x18)
+        if (dy < -BSC_TOUCH_HALF_H)
             continue;
-        if (dy > 0x18)
+        if (dy > BSC_TOUCH_HALF_H)
             continue;
         mChosenCard = lane;
         mOtherCard = lane ^ 1;
@@ -334,7 +355,7 @@ void dScMgBSC_c::StateMoveCards() {
     if (otherArrived == 0)
         return;
 
-    mStateTimer = 30;
+    mStateTimer = BSC_HALF_SECOND_FRAMES;
     mState += 1;
 }
 
@@ -354,14 +375,14 @@ void dScMgBSC_c::StateWaitMove() {
 void dScMgBSC_c::StateRevealCards() {
     int cardIndex;
     mRevealTick += 1;
-    if (mRevealTick < 4)
+    if (mRevealTick < BSC_REVEAL_TICKS)
         return;
     mRevealTick = 0;
-    for (cardIndex = 0; cardIndex < 2; cardIndex++)
+    for (cardIndex = 0; cardIndex < BSC_NUM_CARDS; cardIndex++)
         mCardFrame[cardIndex] += 1;
-    if (mCardFrame[mOtherCard] < 4)
+    if (mCardFrame[mOtherCard] < BSC_REVEAL_FRAMES)
         return;
-    mStateTimer = 30;
+    mStateTimer = BSC_HALF_SECOND_FRAMES;
     mState += 1;
     mPromptEnabled = 0;
     {
@@ -455,14 +476,14 @@ void dScMgBSC_c::StateReturnCards() {
         if (mCardsDealt > 0) {
             cardPos = &mCardPos[0];
             do {
-                if (ApproachAsymptoticMinStep((int *)cardPos, -0x40000, 0x800, FX32_CONST(12), 0x200) == 0) {
+                if (ApproachAsymptoticMinStep((int *)cardPos, -BSC_CARD_OFF_X, BSC_APPROACH_RATE, FX32_CONST(12), BSC_APPROACH_MIN_STEP) == 0) {
                     cardsReturned++;
                 }
                 cardIndex++;
                 cardPos++;
             } while (cardIndex < mCardsDealt);
         }
-        if (cardsReturned < 2) {
+        if (cardsReturned < BSC_NUM_CARDS) {
             return;
         }
     }

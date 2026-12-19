@@ -69,6 +69,10 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KI_HASIRA_CLSN_SCALE 0x199
 
+#define OBJ_KI_HASIRA_FALL_ACCEL_STEP 4 /* mFallAccel grows by this each frame while toppling */
+#define OBJ_KI_HASIRA_CRASH_ANGLE 0x3900 /* mAngle.x past which the pillar hits the ground (about 80 degrees) */
+#define OBJ_KI_HASIRA_CRASH_REACH FX32_CONST(900) /* the crash point lies this far out along the facing */
+#define OBJ_KI_HASIRA_CRASH_PTCL 0x107 /* particle spawned at the crash point */
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -158,17 +162,17 @@ s32 daObjKi_Hasira_c::Behavior() {
         break;
 
     case STATE_TOPPLE: { /* topple, faster every frame, and crash */
-        mFallAccel += 4;
+        mFallAccel += OBJ_KI_HASIRA_FALL_ACCEL_STEP;
         mFallSpeed += mFallAccel;
         mAngle.x += mFallSpeed;
 
-        if (mAngle.x > 0x3900) {
+        if (mAngle.x > OBJ_KI_HASIRA_CRASH_ANGLE) {
             /* The crash point: 900 units out along the facing, 150 up. */
             crashPos = mPos;
-            crashPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), 0x384000);
-            crashPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), 0x384000);
+            crashPos.x += FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), OBJ_KI_HASIRA_CRASH_REACH);
+            crashPos.z += FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), OBJ_KI_HASIRA_CRASH_REACH);
             crashPos.y += FX32_CONST(150);
-            Particle::System::NewSimple(0x107, crashPos.x, crashPos.y, crashPos.z);
+            Particle::System::NewSimple(OBJ_KI_HASIRA_CRASH_PTCL, crashPos.x, crashPos.y, crashPos.z);
             dustPos = crashPos;
             LandingDustAt(dustPos, true);
             gCamera->ShakeFromPoint(&mPos, FX32_CONST(1500));

@@ -35,6 +35,19 @@
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define KPA3_BG_VARIANT_PARAM_MASK 15
 
+/* Bowser (daKpa_c) values it watches; see BOWSER_STATE_* and BOWSER_COND_* in d_a_kpa.cpp. */
+#define KPA3_BG_KOOPA_STATE_PLAY_ANIM_0F 3
+#define KPA3_BG_KOOPA_STATE_JUMP 0xd
+#define KPA3_BG_KOOPA_COND_RECOVERING 0x10000
+#define KPA3_BG_STAGGER_FRAMES 20 /* frames between the drops of consecutive variants once the fight turns */
+#define KPA3_BG_POS_SHIFT 3 /* positions are shifted right by this to give the model/sound position */
+#define KPA3_BG_CRUMBLE_PHASE_B 22 /* mPhase of the second crumble sound; from here gravity is stronger */
+#define KPA3_BG_DUST_LAST_PHASE 14 /* dust rings are puffed on the even phases below this */
+#define KPA3_BG_DUST_RINGS 6 /* number of dust rings; the first ring is the farthest out */
+#define KPA3_BG_DUST_RING_STEP 290 /* units between dust rings */
+#define KPA3_BG_SOUND_RADIUS 870 /* units from the piece centre at which the crumble sound is placed */
+#define KPA3_BG_DESTROY_PHASE 300 /* mPhase after which the piece destroys itself */
+
 /* sKpa3BgStates indices: the state mState holds. */
 #define STATE_START 0
 #define STATE_CHECK 1
@@ -175,19 +188,19 @@ void daKpa3Bg_c::StateCheck() {
         MarkForDestruction();
         return;
     }
-    if (mTouchedKoopa != 0 && koopa->mState == 0xd) {
-        if ((koopa->mCondFlags & 0x10000) != 0)
+    if (mTouchedKoopa != 0 && koopa->mState == KPA3_BG_KOOPA_STATE_JUMP) {
+        if ((koopa->mCondFlags & KPA3_BG_KOOPA_COND_RECOVERING) != 0)
             mState = STATE_FALL;
     }
     if (koopa->mHealth == 1) {
-        if (koopa->mState == 3 || koopa->mHoldState != 0)
+        if (koopa->mState == KPA3_BG_KOOPA_STATE_PLAY_ANIM_0F || koopa->mHoldState != 0)
             mActive = 1;
     }
     if (mActive == 0) {
         mTimer = 0;
         return;
     }
-    if (mVariant * 20 < mTimer)
+    if (mVariant * KPA3_BG_STAGGER_FRAMES < mTimer)
         mState = STATE_FALL;
     mTimer++;
 }
@@ -207,21 +220,21 @@ void daKpa3Bg_c::StateCheck() {
  * call. */
 void daKpa3Bg_c::StateFall() {
     u16 phase = mPhase;
-    if (phase == 0 || phase == 22) {
+    if (phase == 0 || phase == KPA3_BG_CRUMBLE_PHASE_B) {
         Vector3 saved = mCamSpacePos;
         Vector3 pos = mPos;
         int row = mVariant;
         u16 ang = sFallPieceRows[row].angle;
-        pos.x = FX_SinIdx(ang >> 4) * 870 + (sFallPieceRows[row].x << 12);
+        pos.x = FX_SinIdx(ang >> 4) * KPA3_BG_SOUND_RADIUS + (sFallPieceRows[row].x << 12);
         pos.y = FX32_CONST(300);
-        pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
-        Vec3_AsrInPlace(&pos, 3);
+        pos.z = FX_CosIdx(ang >> 4) * KPA3_BG_SOUND_RADIUS + (sFallPieceRows[mVariant].z << 12);
+        Vec3_AsrInPlace(&pos, KPA3_BG_POS_SHIFT);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
         PlayBank3SoundAtPosition(NCS_SE_SCT_STAGE_CRUMBLE, &mCamSpacePos);
         mCamSpacePos = saved;
     }
 
-    if (mPhase >= 22) {
+    if (mPhase >= KPA3_BG_CRUMBLE_PHASE_B) {
         mVertAccel = -FX32_CONST(4);
     } else {
         Earthquake(Vector3(mPos), FX32_CONST(2000));
@@ -230,10 +243,10 @@ void daKpa3Bg_c::StateFall() {
     }
 
     phase = mPhase;
-    if (phase % 2 == 0 && phase < 14) {
+    if (phase % 2 == 0 && phase < KPA3_BG_DUST_LAST_PHASE) {
         int row = mVariant;
         s16 ang = sFallPieceRows[row].angle;
-        int dist = (6 - (phase >> 1)) * 290;
+        int dist = (KPA3_BG_DUST_RINGS - (phase >> 1)) * KPA3_BG_DUST_RING_STEP;
         int baseX = sFallPieceRows[row].x << 12;
         int baseZ = sFallPieceRows[row].z << 12;
         Vector3 dustPos;
@@ -253,7 +266,7 @@ void daKpa3Bg_c::StateFall() {
     if (mSpeed.y <= mTerminalVelocity)
         mSpeed.y = mTerminalVelocity;
     mPos.y += mSpeed.y;
-    if (mPhase > 300)
+    if (mPhase > KPA3_BG_DESTROY_PHASE)
         MarkForDestruction();
     mPhase++;
 }

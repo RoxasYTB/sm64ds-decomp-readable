@@ -61,6 +61,30 @@
 #define MENU_REPEAT_DELAY    20
 #define MENU_REPEAT_INTERVAL 10
 
+/* Cursor_UpdateMode's sprite modes: the cursor state (a MenuButton) picks one. */
+#define CURSOR_MODE_TITLE           0 /* the title's three main buttons */
+#define CURSOR_MODE_SETTINGS_BUTTON 1 /* the settings button */
+#define CURSOR_MODE_SETTINGS        2 /* the settings panel's buttons: no cursor sprite is drawn */
+#define CURSOR_MODE_FILE_SLOT       3 /* the three file slots */
+#define CURSOR_MODE_FILE_MENU       4 /* the file select's records, copy, erase, back and menu buttons */
+#define CURSOR_MODE_CONFIRM         5 /* the yes and no buttons */
+
+/* Cursor_GetModeOffset: the sprite's offset from the item, px. */
+#define CURSOR_OFFSET_TALL  22 /* above the item: title buttons and file slots */
+#define CURSOR_OFFSET_SHORT 16 /* below the settings button, above the file menu buttons */
+#define CURSOR_OFFSET_RIGHT 32 /* right of the settings panel's buttons */
+#define CURSOR_OFFSET_LEFT  25 /* left of the yes and no buttons */
+
+/* Sprite depths, Q12 (negative: in front of the camera). */
+#define CURSOR_DEPTH_SETTINGS_BUTTON (-0x10c0)
+#define CURSOR_DEPTH_DEFAULT         (-0x10c8)
+#define CURSOR_DEPTH_INIT            (-0x10ff) /* before the first mode sets it */
+
+#define CURSOR_POLYGON_ID          0x21
+#define CURSOR_SHADOW_ALPHA_DROP   0x14
+#define CURSOR_NUDGE_FRAMES        4 /* frames the sprite eases back from the last move's nudge */
+#define CURSOR_NUDGE_PIXELS        6 /* the nudge's size at its start, px */
+
 /* sCursor: the 0x1c-byte cursor Cursor_Create allocates. */
 typedef struct Ov007Cursor {
     Ov007MenuState *state; /* 0x00: MenuState_Create(CURSOR_PARKED); Cursor_Update ticks it */
@@ -73,7 +97,7 @@ typedef struct Ov007Cursor {
     s16 nudgeX;
     s16 nudgeY;
     /* 0x10, medium confidence: Cursor_Update sets it on a fresh A or
-     * START press; states 9 and 0xc/0xd in Cursor_NextState take it as a
+     * START press; states BUTTON_SOUND_MODE and BUTTON_BACKLIGHT_ON/OFF in Cursor_NextState take it as a
      * step and clear it */
     int confirm;
     /* 0x14: Cursor_Update's key-repeat direction this frame: -1 none,
@@ -123,23 +147,23 @@ void Cursor_GetModeOffset(int mode, s16 *dx, s16 *dy) {
     *dy = 0;
     *dx = *dy;
     switch (mode) {
-    case 0:
-        *dy = *dy - 0x16;
+    case CURSOR_MODE_TITLE:
+        *dy = *dy - CURSOR_OFFSET_TALL;
         break;
-    case 1:
-        *dy = 0x10;
+    case CURSOR_MODE_SETTINGS_BUTTON:
+        *dy = CURSOR_OFFSET_SHORT;
         break;
-    case 2:
-        *dx = 0x20;
+    case CURSOR_MODE_SETTINGS:
+        *dx = CURSOR_OFFSET_RIGHT;
         break;
-    case 3:
-        *dy = -0x16;
+    case CURSOR_MODE_FILE_SLOT:
+        *dy = -CURSOR_OFFSET_TALL;
         break;
-    case 4:
-        *dy = -0x10;
+    case CURSOR_MODE_FILE_MENU:
+        *dy = -CURSOR_OFFSET_SHORT;
         break;
-    case 5:
-        *dx = -0x19;
+    case CURSOR_MODE_CONFIRM:
+        *dx = -CURSOR_OFFSET_LEFT;
         break;
     }
 }
@@ -157,10 +181,10 @@ void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx) {
     sprite->shadowPolygonId = gCursorModeShadowPolygonIds[idx];
     sprite->shadowOffset.x = gCursorModeShadowOffsets[idx * 2];
     sprite->shadowOffset.y = gCursorModeShadowOffsetsY[idx * 2];
-    if (idx == 1)
-        sprite->depth = -0x10c0;
+    if (idx == CURSOR_MODE_SETTINGS_BUTTON)
+        sprite->depth = CURSOR_DEPTH_SETTINGS_BUTTON;
     else
-        sprite->depth = 0xffffef38;
+        sprite->depth = CURSOR_DEPTH_DEFAULT;
     Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
 }
 
@@ -170,38 +194,38 @@ void Cursor_UpdateMode(void) {
     int mode;
     short st = sCursor->state->currentState;
     switch (st) {
-    case 0:
-    case 1:
-    case 2:
-        mode = 0;
+    case BUTTON_FILE_SELECT:
+    case BUTTON_VS:
+    case BUTTON_MINIGAMES:
+        mode = CURSOR_MODE_TITLE;
         break;
-    case 7:
-        mode = 1;
+    case BUTTON_SETTINGS:
+        mode = CURSOR_MODE_SETTINGS_BUTTON;
         break;
-    case 8:
-    case 9:
-    case 10:
-    case 11:
-    case 12:
-    case 13:
-        mode = 2;
+    case BUTTON_SETTINGS_OK:
+    case BUTTON_SOUND_MODE:
+    case BUTTON_SOUND_PREVIOUS:
+    case BUTTON_SOUND_NEXT:
+    case BUTTON_BACKLIGHT_ON:
+    case BUTTON_BACKLIGHT_OFF:
+        mode = CURSOR_MODE_SETTINGS;
         gMenuWork->chosenItemId = st;
         break;
-    case 14:
-    case 15:
-    case 16:
-        mode = 3;
+    case BUTTON_FILE_A:
+    case BUTTON_FILE_B:
+    case BUTTON_FILE_C:
+        mode = CURSOR_MODE_FILE_SLOT;
         break;
-    case 17:
-    case 18:
-    case 19:
-    case 20:
-    case 21:
-        mode = 4;
+    case BUTTON_RECORDS:
+    case BUTTON_COPY:
+    case BUTTON_ERASE:
+    case BUTTON_BACK:
+    case BUTTON_FILE_MENU:
+        mode = CURSOR_MODE_FILE_MENU;
         break;
-    case 22:
-    case 23:
-        mode = 5;
+    case BUTTON_YES:
+    case BUTTON_NO:
+        mode = CURSOR_MODE_CONFIRM;
         break;
     default:
         break;
@@ -211,7 +235,7 @@ void Cursor_UpdateMode(void) {
 }
 
 /* The per-state move table: returns the state dirPressed (or a confirm, in
- * states 9 and 0xc/0xd) moves the cursor to. 0xfd resolves by the boot
+ * states BUTTON_SOUND_MODE and BUTTON_BACKLIGHT_ON/OFF) moves the cursor to. 0xfd resolves by the boot
  * args' backlight flag (0xc on, 0xd off) and 0xfe by states[1]. A move
  * records its nudge and plays sound 4 (5 in mode 2) unless it came from a
  * confirm. */
@@ -231,170 +255,170 @@ int Cursor_NextState(void) {
     case CURSOR_PARKED:
         playSound = 0;
         break;
-    case 0:
+    case BUTTON_FILE_SELECT:
         if (dir == MENU_PAD_RIGHT)
-            next = 2;
+            next = BUTTON_MINIGAMES;
         else if (dir == MENU_PAD_LEFT)
-            next = 1;
+            next = BUTTON_VS;
         else if (dir == MENU_PAD_UP)
-            next = 7;
+            next = BUTTON_SETTINGS;
         break;
-    case 1:
+    case BUTTON_VS:
         if (dir == MENU_PAD_RIGHT)
-            next = 0;
+            next = BUTTON_FILE_SELECT;
         else if (dir == MENU_PAD_LEFT)
-            next = 2;
+            next = BUTTON_MINIGAMES;
         else if (dir == MENU_PAD_UP)
-            next = 7;
+            next = BUTTON_SETTINGS;
         break;
-    case 2:
+    case BUTTON_MINIGAMES:
         if (dir == MENU_PAD_RIGHT)
-            next = 1;
+            next = BUTTON_VS;
         else if (dir == MENU_PAD_LEFT)
-            next = 0;
+            next = BUTTON_FILE_SELECT;
         else if (dir == MENU_PAD_UP)
-            next = 7;
+            next = BUTTON_SETTINGS;
         break;
-    case 7:
+    case BUTTON_SETTINGS:
         if (dir == MENU_PAD_DOWN) {
             next = p->previousState;
         }
         break;
-    case 8:
+    case BUTTON_SETTINGS_OK:
         if (dir == MENU_PAD_UP) {
             next = CURSOR_TO_BACKLIGHT;
         }
         break;
-    case 9:
+    case BUTTON_SOUND_MODE:
         if (dir == MENU_PAD_DOWN) {
             next = CURSOR_TO_BACKLIGHT;
         } else if (dir == MENU_PAD_RIGHT || sCursor->confirm != 0) {
             playSound = 0;
             sCursor->confirm = 0;
-            next = 0xb;
+            next = BUTTON_SOUND_NEXT;
         } else if (dir == MENU_PAD_LEFT) {
             playSound = 0;
             sCursor->confirm = 0;
-            next = 0xa;
+            next = BUTTON_SOUND_PREVIOUS;
         }
         break;
-    case 0xa:
-    case 0xb:
+    case BUTTON_SOUND_PREVIOUS:
+    case BUTTON_SOUND_NEXT:
         if (p->stateTicks == 0) {
             sCursor->confirm = 1;
-            next = 9;
+            next = BUTTON_SOUND_MODE;
         }
         break;
-    case 0xc:
-    case 0xd:
+    case BUTTON_BACKLIGHT_ON:
+    case BUTTON_BACKLIGHT_OFF:
         if (dir == MENU_PAD_UP) {
-            next = 9;
+            next = BUTTON_SOUND_MODE;
         } else if (dir == MENU_PAD_DOWN) {
-            next = 8;
-        } else if (p->stateTicks == 0 && (u16)(s16)(p->previousState - 0xc) <= 1) {
+            next = BUTTON_SETTINGS_OK;
+        } else if (p->stateTicks == 0 && (u16)(s16)(p->previousState - BUTTON_BACKLIGHT_ON) <= BUTTON_BACKLIGHT_OFF - BUTTON_BACKLIGHT_ON) {
             sCursor->confirm = 1;
         } else {
             int t;
-            if (dir == MENU_PAD_RIGHT || ((t = sCursor->confirm) != 0 && cur == 0xc)) {
-                p->currentState = 0xc;
+            if (dir == MENU_PAD_RIGHT || ((t = sCursor->confirm) != 0 && cur == BUTTON_BACKLIGHT_ON)) {
+                p->currentState = BUTTON_BACKLIGHT_ON;
                 playSound = 0;
                 sCursor->confirm = 0;
-                next = 0xd;
-            } else if (dir == MENU_PAD_LEFT || (t != 0 && cur == 0xd)) {
-                p->currentState = 0xd;
+                next = BUTTON_BACKLIGHT_OFF;
+            } else if (dir == MENU_PAD_LEFT || (t != 0 && cur == BUTTON_BACKLIGHT_OFF)) {
+                p->currentState = BUTTON_BACKLIGHT_OFF;
                 playSound = 0;
                 sCursor->confirm = 0;
-                next = 0xc;
+                next = BUTTON_BACKLIGHT_ON;
             }
         }
         break;
-    case 0xe:
+    case BUTTON_FILE_A:
         if (dir == MENU_PAD_RIGHT)
-            next = 0xf;
+            next = BUTTON_FILE_B;
         else if (dir == MENU_PAD_LEFT)
-            next = 0x10;
+            next = BUTTON_FILE_C;
         else if (dir == MENU_PAD_DOWN)
             next = CURSOR_TO_STEP_ITEM;
         break;
-    case 0xf:
+    case BUTTON_FILE_B:
         if (dir == MENU_PAD_RIGHT)
-            next = 0x10;
+            next = BUTTON_FILE_C;
         else if (dir == MENU_PAD_LEFT)
-            next = 0xe;
+            next = BUTTON_FILE_A;
         else if (dir == MENU_PAD_DOWN)
             next = CURSOR_TO_STEP_ITEM;
         break;
-    case 0x10:
+    case BUTTON_FILE_C:
         if (dir == MENU_PAD_RIGHT)
-            next = 0xe;
+            next = BUTTON_FILE_A;
         else if (dir == MENU_PAD_LEFT)
-            next = 0xf;
+            next = BUTTON_FILE_B;
         else if (dir == MENU_PAD_DOWN)
             next = CURSOR_TO_STEP_ITEM;
         break;
-    case 0x11:
+    case BUTTON_RECORDS:
         if (dir == MENU_PAD_RIGHT)
-            next = 0x12;
+            next = BUTTON_COPY;
         else if (dir == MENU_PAD_LEFT)
-            next = 0x13;
+            next = BUTTON_ERASE;
         else if (dir == MENU_PAD_UP)
-            next = 0xe;
+            next = BUTTON_FILE_A;
         else if (dir == MENU_PAD_DOWN)
-            next = 0x14;
+            next = BUTTON_BACK;
         break;
-    case 0x12:
+    case BUTTON_COPY:
         if (dir == MENU_PAD_RIGHT)
-            next = 0x13;
+            next = BUTTON_ERASE;
         else if (dir == MENU_PAD_LEFT)
-            next = 0x11;
+            next = BUTTON_RECORDS;
         else if (dir == MENU_PAD_UP)
-            next = 0xf;
+            next = BUTTON_FILE_B;
         else if (dir == MENU_PAD_DOWN)
-            next = 0x14;
+            next = BUTTON_BACK;
         break;
-    case 0x13:
+    case BUTTON_ERASE:
         if (dir == MENU_PAD_RIGHT)
-            next = 0x11;
+            next = BUTTON_RECORDS;
         else if (dir == MENU_PAD_LEFT)
-            next = 0x12;
+            next = BUTTON_COPY;
         else if (dir == MENU_PAD_UP)
-            next = 0x10;
+            next = BUTTON_FILE_C;
         else if (dir == MENU_PAD_DOWN)
-            next = 0x14;
+            next = BUTTON_BACK;
         break;
-    case 0x14:
+    case BUTTON_BACK:
         if (dir == MENU_PAD_LEFT &&
             gMenuWork->states[STATES_STEP]->currentState == FILE_ACTION_BUTTONS) {
-            next = 0x15;
+            next = BUTTON_FILE_MENU;
         } else if (dir == MENU_PAD_UP) {
             if (gMenuWork->states[STATES_STEP]->currentState == FILE_SLOTS) {
-                next = 0x13;
+                next = BUTTON_ERASE;
             } else {
                 next = p->previousState;
-                if ((u16)(s16)(next - 0xe) > 2) {
-                    next = 0x10;
+                if ((u16)(s16)(next - BUTTON_FILE_A) > BUTTON_FILE_C - BUTTON_FILE_A) {
+                    next = BUTTON_FILE_C;
                 }
             }
         }
         break;
-    case 0x15:
+    case BUTTON_FILE_MENU:
         if (dir == MENU_PAD_UP) {
             next = p->previousState;
-            if ((u16)(s16)(next - 0xe) > 2) {
-                next = 0xf;
+            if ((u16)(s16)(next - BUTTON_FILE_A) > BUTTON_FILE_C - BUTTON_FILE_A) {
+                next = BUTTON_FILE_B;
             }
         } else if (dir == MENU_PAD_RIGHT) {
-            next = 0x14;
+            next = BUTTON_BACK;
         }
         break;
-    case 0x16:
+    case BUTTON_YES:
         if (dir == MENU_PAD_RIGHT) {
-            next = 0x17;
+            next = BUTTON_NO;
         }
         break;
-    case 0x17:
+    case BUTTON_NO:
         if (dir == MENU_PAD_LEFT) {
-            next = 0x16;
+            next = BUTTON_YES;
         }
         break;
     }
@@ -404,29 +428,29 @@ int Cursor_NextState(void) {
             int st = gMenuWork->states[STATES_STEP]->currentState;
             switch (st) {
             case FILE_ACTION_BUTTONS:
-                next = (cur == 0x10) ? 0x14 : 0x15;
+                next = (cur == BUTTON_FILE_C) ? BUTTON_BACK : BUTTON_FILE_MENU;
                 break;
             case FILE_SLOTS:
                 switch (cur) {
-                case 0xe:
-                    next = 0x11;
+                case BUTTON_FILE_A:
+                    next = BUTTON_RECORDS;
                     break;
-                case 0xf:
-                    next = 0x12;
+                case BUTTON_FILE_B:
+                    next = BUTTON_COPY;
                     break;
-                case 0x10:
-                    next = 0x13;
+                case BUTTON_FILE_C:
+                    next = BUTTON_ERASE;
                     break;
                 }
                 break;
             default:
-                next = 0x14;
+                next = BUTTON_BACK;
                 break;
             }
         }
     } else {
         u8 b = gMenuWork->settings->bootArgs->backlightOn;
-        next = (b != 0) ? 0xc : 0xd;
+        next = (b != 0) ? BUTTON_BACKLIGHT_ON : BUTTON_BACKLIGHT_OFF;
     }
 
     if (sCursor->state->requestedState != next) {
@@ -444,7 +468,7 @@ int Cursor_NextState(void) {
             sCursor->nudgeY = 1;
         }
         if (playSound != 0) {
-            MenuSound_Play((sCursor->mode != 2) ? MENU_SOUND_TITLE_CUR_MOVE
+            MenuSound_Play((sCursor->mode != CURSOR_MODE_SETTINGS) ? MENU_SOUND_TITLE_CUR_MOVE
                                                   : MENU_SOUND_TITLE_CONFIG_BUT);
         }
     }
@@ -509,14 +533,14 @@ void Cursor_UpdateState(void) {
                 case FILE_ACTION_BUTTONS: {
                     Ov007MenuState *p = sCursor->state;
                     int cur = p->currentState;
-                    if ((u16)(s16)(cur - 0x11) <= 2)
-                        p->requestedState = 0x15;
+                    if ((u16)(s16)(cur - BUTTON_RECORDS) <= BUTTON_ERASE - BUTTON_RECORDS)
+                        p->requestedState = BUTTON_FILE_MENU;
                     break;
                 }
                 case FILE_SLOTS: {
                     Ov007MenuState *p = sCursor->state;
-                    if (p->currentState == 0x15)
-                        p->requestedState = 0x11;
+                    if (p->currentState == BUTTON_FILE_MENU)
+                        p->requestedState = BUTTON_RECORDS;
                     break;
                 }
                 case FILE_RECORDS_PICK:
@@ -524,8 +548,8 @@ void Cursor_UpdateState(void) {
                 case FILE_ERASE_PICK: {
                     Ov007MenuState *p = sCursor->state;
                     int cur = p->currentState;
-                    if ((u16)(s16)(cur - 0x11) <= 2)
-                        p->requestedState = 0xe;
+                    if ((u16)(s16)(cur - BUTTON_RECORDS) <= BUTTON_ERASE - BUTTON_RECORDS)
+                        p->requestedState = BUTTON_FILE_A;
                     break;
                 }
                 case FILE_LEAVE:
@@ -546,11 +570,11 @@ void Cursor_UpdateState(void) {
                 p = sCursor->state;
                 cur = p->currentState;
                 a = 1;
-                if (cur != 0x16 && cur != 0x17)
+                if (cur != BUTTON_YES && cur != BUTTON_NO)
                     a = 0;
-                b = (gMenuWork->itemViews[0x16]->item->state->currentState == 0);
+                b = (gMenuWork->itemViews[BUTTON_YES]->item->state->currentState == 0);
                 if (a == 0 && b != 0) {
-                    p->requestedState = 0x17;
+                    p->requestedState = BUTTON_NO;
                     if (sCursor->state->currentState == CURSOR_PARKED)
                         MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
                     sCursor->returnState = sCursor->state->currentState;
@@ -575,7 +599,7 @@ void Cursor_UpdateState(void) {
     {
         Ov007MenuState *p = sCursor->state;
         int cur = p->currentState;
-        if ((u16)(s16)(cur - 0xe) <= 2)
+        if ((u16)(s16)(cur - BUTTON_FILE_A) <= BUTTON_FILE_C - BUTTON_FILE_A)
             sCursor->returnState = cur;
     }
 }
@@ -607,12 +631,12 @@ void Cursor_UpdateParked(void) {
             }
             if (accept == 0)
                 return;
-            sCursor->state->requestedState = 0;
+            sCursor->state->requestedState = BUTTON_FILE_SELECT;
             MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
             return;
         }
         case TITLE_SETTINGS:
-            sCursor->state->requestedState = 9;
+            sCursor->state->requestedState = BUTTON_SOUND_MODE;
             return;
         }
         return;
@@ -638,7 +662,7 @@ void Cursor_UpdateParked(void) {
             return;
         if (st == FILE_LEAVE)
             return;
-        sCursor->state->requestedState = 0xe;
+        sCursor->state->requestedState = BUTTON_FILE_A;
         MenuSound_Play(MENU_SOUND_TITLE_CUR_APPER);
         return;
     }
@@ -651,7 +675,7 @@ void Cursor_Create(void) {
     Ov007Sprite *sprite;
     if (sCursor != 0)
         return;
-    sCursor = (Ov007Cursor *)MenuMem_Alloc(0, 0x1c);
+    sCursor = (Ov007Cursor *)MenuMem_Alloc(0, sizeof(Ov007Cursor));
     sCursor->state = (Ov007MenuState *)MenuState_Create(CURSOR_PARKED);
     sCursor->sprite = Sprite_Create(1);
     sCursor->mode = 1;
@@ -661,11 +685,11 @@ void Cursor_Create(void) {
     sCursor->nudgeY = 0;
     sCursor->nudgeX = sCursor->nudgeY;
     sprite = sCursor->sprite;
-    sprite->polygonId = 0x21;
+    sprite->polygonId = CURSOR_POLYGON_ID;
     sprite->texColor0 = 1;
-    sprite->drawFlags |= 4;
-    sprite->shadowAlphaDrop = 0x14;
-    sprite->depth = 0xffffef01;
+    sprite->drawFlags |= SPRITE_DRAW_SHADOW;
+    sprite->shadowAlphaDrop = CURSOR_SHADOW_ALPHA_DROP;
+    sprite->depth = CURSOR_DEPTH_INIT;
 }
 
 /* Frees the cursor's state machine, its sprite and the cursor. */
@@ -759,9 +783,9 @@ void Cursor_Draw(void) {
 
     if (sCursor->state->currentState == CURSOR_PARKED)
         return;
-    if (sCursor->mode == 2)
+    if (sCursor->mode == CURSOR_MODE_SETTINGS)
         return;
-    if (sCursor->mode != 5) {
+    if (sCursor->mode != CURSOR_MODE_CONFIRM) {
         if (MessageWindow_IsOpen() != 0)
             return;
     }
@@ -775,11 +799,11 @@ void Cursor_Draw(void) {
         x = dx + (q->screenX >> 12);
         y = dy + (q->screenY >> 12);
     }
-    if (ticks <= 4) {
-        factor = ProgressRatio(ticks, 4);
-        factor = 0x1000 - factor;
-        easeX = -sCursor->nudgeX * factor * 6;
-        easeY = -sCursor->nudgeY * factor * 6;
+    if (ticks <= CURSOR_NUDGE_FRAMES) {
+        factor = ProgressRatio(ticks, CURSOR_NUDGE_FRAMES);
+        factor = FX32_CONST(1.0) - factor;
+        easeX = -sCursor->nudgeX * factor * CURSOR_NUDGE_PIXELS;
+        easeY = -sCursor->nudgeY * factor * CURSOR_NUDGE_PIXELS;
     }
     sCursor->sprite->screenX = easeX + (x << 12);
     sCursor->sprite->screenY = easeY + (y << 12);

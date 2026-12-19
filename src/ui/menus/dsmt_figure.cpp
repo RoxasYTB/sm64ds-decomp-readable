@@ -65,6 +65,35 @@
 #include "Ov007MenuMem.h"
 #include "file_cache_ids.h"
 
+/* Particle motion (Fx16 magnitude of the bone's step) and the sparkle sprites. */
+#define FIGURE_MOTION_FAST      4000 /* at or above: full particle speed */
+#define FIGURE_MOTION_SLOW      500  /* at or below: the spawn interval stays at its longest */
+#define FIGURE_MOTION_SPAWN_MAX 1000 /* at or above: the spawn interval is shortest */
+#define FIGURE_PARTICLE_MAX_VEL 0x460 /* particle velocity at full speed */
+
+#define PARTICLE_AFFINE_COUNT      16   /* OBJ affine matrices the sparkle sprites use */
+#define PARTICLE_AFFINE_UNSCALED   (PARTICLE_AFFINE_COUNT - 1) /* the last: scale 1 (a fresh particle) */
+#define PARTICLE_AFFINE_MIN_Q12    300  /* Q12 start of the blend whose inverse is matrix 0's scale */
+#define PARTICLE_LIFE_SCALE_FULL   0xfff /* life scale of a particle projected with a fresh life */
+#define PARTICLE_SPRITE_BANK       2
+#define PARTICLE_ANIM_ITEM         1
+#define PARTICLE_ANIM_EXTRA_FIRST  2
+#define PARTICLE_ANIM_EXTRA_SECOND 0
+#define PARTICLE_EXTRA_ANIMS       2    /* animation slots of the extra node */
+#define PARTICLE_ITEM_MARGIN       8    /* offscreen cull margin of each particle sprite, px */
+#define PARTICLE_EXTRA_MARGIN      0x20 /* offscreen cull margin of the extra node, px */
+#define PARTICLE_TRACK_MASK_NONE_EXTRA 4 /* tracking mask while the extra node is hidden */
+#define PARTICLE_PRIORITY_Z_POS    0    /* OAM priority of the extra node while bone 0's z is above 0 */
+#define PARTICLE_PRIORITY_Z_NEG    3    /* ... and while it is 0 or below */
+
+#define FIGURE_SPRITE_Y_OPENING    331  /* sub-screen y lift of the particle sprites under CAMERA_PRESET_OPENING, px */
+#define FIGURE_ALT_FIGURE_FRAME    124  /* Figure_GetShown: frame of the main model's animation 0 from which the second figure is shown */
+#define FIGURE_STAR_SPRITE_FRAME   550  /* the second figure's frame at which the sprite switches to animation 1 */
+#define FIGURE_YAW_SPRITE_FRAMES   18   /* animation frames of the extra node's sprite, one per yaw step */
+
+#define FIGURE_NUM_ANIM_FILES      2    /* animation files bound to a figure: its own and the shared opening star */
+
+
 /* Vector3 declares a constructor and destructor under C++, which makes its
  * assignment copy word by word. The ROM copies these with C's ldm/stm block
  * move, which C++ keeps for a struct with an array member. */
@@ -133,7 +162,7 @@ typedef struct Ov007ParticleSprites {
     TrackingRecord *tracking; /* 0x04: one per item */
     /* 0x08: sixteen OBJ affine matrices (PA, PB, PC, PD in Q12);
    * ParticleSprites_InitAffine fills each with a uniform scale */
-    int affine[16][4];
+    int affine[PARTICLE_AFFINE_COUNT][4];
 } Ov007ParticleSprites;
 
 typedef char
@@ -198,26 +227,26 @@ void Ov007Figure::AimParticles() {
         Ov007Model *m = this->model;
         if (m->visible != 0 && (unsigned)m->boneAnim->state <= 1) {
             vel = 0;
-            frames = 0x1000;
+            frames = FX32_CONST(1.0);
             if (motion.x != 0 || motion.y != 0 || motion.z != 0) {
                 int mag = (short)VEC_Fx16Mag(&motion);
                 int t;
                 if (mag <= 0)
                     speed = 0;
-                else if (mag >= 0xfa0)
+                else if (mag >= FIGURE_MOTION_FAST)
                     speed = FX32_CONST(1.0);
                 else
-                    speed = FX_Div(mag, 0xfa0);
-                if (mag <= 0x1f4)
+                    speed = FX_Div(mag, FIGURE_MOTION_FAST);
+                if (mag <= FIGURE_MOTION_SLOW)
                     t = 0;
-                else if (mag >= 0x3e8)
-                    t = 0x1000;
+                else if (mag >= FIGURE_MOTION_SPAWN_MAX)
+                    t = FX32_CONST(1.0);
                 else
-                    t = FX_Div(mag - 0x1f4, FX32_CONST(0.122));
+                    t = FX_Div(mag - FIGURE_MOTION_SLOW, FIGURE_MOTION_SPAWN_MAX - FIGURE_MOTION_SLOW);
                 frames -= t;
                 VEC_Fx16Normalize(&motion, &motion);
                 *(Vec3sWords *)&sys->direction = *(Vec3sWords *)&motion;
-                vel = (short)FX_MUL(speed, 0x460);
+                vel = (short)FX_MUL(speed, FIGURE_PARTICLE_MAX_VEL);
             }
             sys->emitInterval = (((frames << 2) >> 12) + 1);
             sys->callbackVelocity = vel;
@@ -248,13 +277,13 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
 
     file = FileCache_Get(FILE_CACHE_FACE_DEMO_MARIOSTAR_BMD);
     gFigureStarAnimFiles[index][0] = FileCache_Get(gFigureStarAnimSlots[figureIndex][index]);
-    gFigureStarAnimFiles[index][1] = FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? 0xe : 0xf);
+    gFigureStarAnimFiles[index][1] = FileCache_Get(Menu_IsFirstBootWithNoSave() != 0 ? FILE_CACHE_OPENING_STAR_BCA : FILE_CACHE_OPENING_STAR_SHORT_BCA);
 
-    flags = 2;
+    flags = OV007_MODEL_HALF_RATE_FILL;
     if (index == 1)
-        flags |= 8;
+        flags |= OV007_MODEL_SKIP_TEXPAL;
     fig->model = Model_Create(file, flags);
-    Model_BindBoneAnims(fig->model, gFigureStarAnimFiles[index], 2);
+    Model_BindBoneAnims(fig->model, gFigureStarAnimFiles[index], FIGURE_NUM_ANIM_FILES);
 
     fig->yaw = 0;
     fig->prevPos.z = 0;
@@ -286,8 +315,8 @@ void Ov007Figure::PoseFigure(Ov007Model *owner, void *viewMatrix) {
     switch (owner->boneAnim->anim) {
     case 0:
         break;
-    case 1:
-    case 2: {
+    case MENU_MODEL_ANIM_TAP:
+    case MENU_MODEL_ANIM_DIALOG: {
         Ov007Model *m = this->model;
         if (m->visible != 0)
             m->visible = 0;
@@ -326,17 +355,17 @@ int Ov007Figure::HoldAnim() {
 
 /* from + (to - from) * t, with t a Q12 weight. */
 static inline int BlendFx(int from, int to, int t) {
-    return (int)(((s64)(0x1000 - t) * from + (s64)t * to) >> 12);
+    return (int)(((s64)(FX32_CONST(1.0) - t) * from + (s64)t * to) >> 12);
 }
 
 /* Fills the sixteen affine matrices with uniform scales: matrix i scales by
  * the reciprocal of a Q12 blend from 0x12c (i = 0) to 1 (i = 15). */
 void ParticleSprites_InitAffine(void) {
     int i;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < PARTICLE_AFFINE_COUNT; i++) {
         int *m = sParticleSprites->affine[i];
-        int t = FX_DivS32(i * 0x1000, 15);
-        int scale = FX_Inv(BlendFx(0x12c, 0x1000, t));
+        int t = FX_DivS32(i * FX32_CONST(1.0), PARTICLE_AFFINE_UNSCALED);
+        int scale = FX_Inv(BlendFx(PARTICLE_AFFINE_MIN_Q12, FX32_CONST(1.0), t));
         m[0] = scale;
         m[1] = 0;
         m[2] = 0;
@@ -356,13 +385,13 @@ Ov007Figure *Figure_GetShown(void) {
         return res;
     r2 = work->model->boneAnim;
     if (r2->anim == 0) {
-        if (r2->frame >= 124) {
+        if (r2->frame >= FIGURE_ALT_FIGURE_FRAME) {
             if (work->figureIndex == 1)
                 return work->altFigure;
         }
         return work->figure;
     }
-    if (work->states[1]->currentState == 0xb)
+    if (work->states[1]->currentState == TITLE_OPENING)
         res = work->figure;
     return res;
 }
@@ -376,15 +405,15 @@ void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned s
 
     Camera_Project(gMenuWork->cameras[0], pos, &x, &y);
 
-    if (gMenuWork->cameraPreset == 4) {
-        y = y + 331;
+    if (gMenuWork->cameraPreset == CAMERA_PRESET_OPENING) {
+        y = y + FIGURE_SPRITE_Y_OPENING;
     } else {
         y = y + gFigureSubScreenYOffsets[gMenuWork->figureIndex];
     }
 
     *outX = x;
     *outY = y;
-    *outScale = 0xfff;
+    *outScale = PARTICLE_LIFE_SCALE_FULL;
 }
 
 /* Moves each item's node onto the particle it tracks: Particle_UpdateTracking updates
@@ -402,7 +431,7 @@ void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
     if (extra->visible != 0)
         priority = extra->priority;
     else
-        priority = 4;
+        priority = PARTICLE_TRACK_MASK_NONE_EXTRA;
     Particle_UpdateTracking(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
                   (void *)&ParticleSprites_ProjectParticle);
 
@@ -431,7 +460,7 @@ void ParticleSprites_Create(void) {
     banks = gMenuWork->display->spriteBanks;
 
     sParticleSprites = (Ov007ParticleSprites *)MenuMem_Alloc(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = SpriteGroup_Create(&gParticleSpriteLayout, 2);
+    sParticleSprites->group = SpriteGroup_Create(&gParticleSpriteLayout, PARTICLE_EXTRA_ANIMS);
 
     sParticleSprites->tracking = (TrackingRecord *)MenuMem_Alloc(
         gParticleSpritesHeapName, gParticleSpriteLayout * sizeof(TrackingRecord));
@@ -440,16 +469,16 @@ void ParticleSprites_Create(void) {
 
     for (i = 0; i < sParticleSprites->group->layout[0]; i++) {
         item = sParticleSprites->group->items[i];
-        item->node->anims[0] = &banks[2]->anims[1];
-        item->margin = 8;
+        item->node->anims[0] = &banks[PARTICLE_SPRITE_BANK]->anims[PARTICLE_ANIM_ITEM];
+        item->margin = PARTICLE_ITEM_MARGIN;
         Sprite_SetAnimation(item->node, 0, 1, 0, 0);
         ParticleTrack_Clear((char *)&sParticleSprites->tracking[i]);
     }
 
     item = sParticleSprites->group->extra;
-    item->node->anims[0] = &banks[2]->anims[2];
-    item->node->anims[1] = &banks[2]->anims[0];
-    item->margin = 0x20;
+    item->node->anims[0] = &banks[PARTICLE_SPRITE_BANK]->anims[PARTICLE_ANIM_EXTRA_FIRST];
+    item->node->anims[1] = &banks[PARTICLE_SPRITE_BANK]->anims[PARTICLE_ANIM_EXTRA_SECOND];
+    item->margin = PARTICLE_EXTRA_MARGIN;
 
     ParticleSprites_InitAffine();
 }
@@ -479,7 +508,7 @@ void ParticleSprites_CopyAffine(void) {
         return;
     if (MenuEffect_GetSystem(1) == 0)
         return;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < PARTICLE_AFFINE_COUNT; i++) {
         int *s = sParticleSprites->affine[i];
         GXOamAffine *d = (GXOamAffine *)(oam + i * 4);
         d->PA = (s[0] >> 4);
@@ -524,7 +553,7 @@ int ParticleSprites_Update(void) {
             break;
         case 1: {
             int frame = fig->model->boneAnim->frame;
-            if (frame >= 550) {
+            if (frame >= FIGURE_STAR_SPRITE_FRAME) {
                 if (node->animIndex != 1)
                     Sprite_SetAnimation(node, 1, 1, 0, 0);
             } else {
@@ -537,8 +566,8 @@ int ParticleSprites_Update(void) {
         pos = &Bone0(fig)->t;
         Camera_Project(gMenuWork->cameras[0], pos, &screenX, &screenY);
 
-        if (gMenuWork->cameraPreset == 4)
-            screenY += 331;
+        if (gMenuWork->cameraPreset == CAMERA_PRESET_OPENING)
+            screenY += FIGURE_SPRITE_Y_OPENING;
         else
             screenY += gFigureSubScreenYOffsets[gMenuWork->figureIndex];
 
@@ -552,23 +581,23 @@ int ParticleSprites_Update(void) {
         {
             int *row = Bone0(fig)->r.m[2];
             int yaw = FX_Atan2(row[0], row[2]);
-            int turn = FX_DivS32(yaw << 12, 0xffff);
-            unsigned int scale = ((turn * 18) >> 12) & 0xff;
-            if (scale >= 18)
-                scale = 17;
+            int turn = FX_DivS32(yaw << 12, 0xffff /* a full turn */);
+            unsigned int scale = ((turn * FIGURE_YAW_SPRITE_FRAMES) >> 12) & 0xff; /* wraps a negative turn into 0..255 */
+            if (scale >= FIGURE_YAW_SPRITE_FRAMES)
+                scale = FIGURE_YAW_SPRITE_FRAMES - 1;
             if (node->animIndex == 0)
                 Sprite_SetAnimation(node, 0, 0, 0, scale);
         }
 
         if (node->animIndex == 0)
-            node->affineIndex = 0xf;
+            node->affineIndex = PARTICLE_AFFINE_UNSCALED;
         else
             node->affineIndex = -1;
 
         if (pos->z > 0)
-            node->priority = 0;
+            node->priority = PARTICLE_PRIORITY_Z_POS;
         else
-            node->priority = 3;
+            node->priority = PARTICLE_PRIORITY_Z_NEG;
 
         modelVisible = fig->model->visible;
         particleIndex = fig->particleIndex;

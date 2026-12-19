@@ -49,6 +49,10 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define SHL_SHADOW_ALPHA 15
+#define SHL_DEATH_FLAGS_COIN_AND_TRACK 3 /* UpdateKillByWallOrGround flags: bit 0 spawns the coin, bit 1 records the kill */
+#define SHL_BLINK_FRAMES 45 /* the shell blinks (skips every other frame) over its last 45 frames of despawn timer */
+#define SHL_RIDE_BLOCK_FLAGS 0x26fe0 /* hitFlags attack bits (spin, punch, kick, slide, dive, egg, explosion...): no ride start while any is set */
+#define SHL_SLIP_SOUND_ICE_TYPE 7 /* CLPS sound type whose shell-slip sound is NCS_SE_PL_KOURA_SLIP_ICE; over lava it still plays the ripple spray */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -136,7 +140,7 @@ s32 daShl_c::InitResources()
  */
 s32 daShl_c::Behavior()
 {
-    if (this->UpdateKillByWallOrGround(&mMeshClsn, &mModel, 3) != 0)
+    if (this->UpdateKillByWallOrGround(&mMeshClsn, &mModel, SHL_DEATH_FLAGS_COIN_AND_TRACK) != 0)
         return 1;
 
     if (UpdateYoshiEat(mMeshClsn) != 0) {
@@ -220,7 +224,7 @@ s32 daShl_c::Render()
         return 1;
     {
         unsigned char v = mDespawnTimer;
-        if (v < 45) {
+        if (v < SHL_BLINK_FRAMES) {
             if (v & 1)
                 return 1;
         }
@@ -447,7 +451,7 @@ void daShl_c::HandlePlayerTouch() {
 
     if (mState != &sShellIdleState)
         return;
-    if (hit & 0x26fe0)
+    if (hit & SHL_RIDE_BLOCK_FLAGS)
         return;
     if ((player)->StartShellRide(this) != 1)
         return;
@@ -477,14 +481,14 @@ void daShl_c::UpdateRideTrail() {
                     mParticleHandle_3cc, kPtclShellRideWaterA, trail.x, trail.y, trail.z, 0);
                 mParticleHandle_3d0 = Particle::System::New(
                     mParticleHandle_3d0, kPtclShellRideWaterB, trail.x, trail.y, trail.z, 0, 0);
-                if (mSoundID != ground.surface.clps.GetSoundType() + 0xf2)
+                if (mSoundID != ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                     mSoundHandle = 0;
-                mSoundID = ground.surface.clps.GetSoundType() + 0xf2;
+                mSoundID = ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE;
                 mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
                 return;
             }
             if (ground.surface.clps.GetSurfaceType() == SURFACE_TYPE_LAVA) {
-                if (ground.surface.clps.GetSoundType() == 7) {
+                if (ground.surface.clps.GetSoundType() == SHL_SLIP_SOUND_ICE_TYPE) {
                     trail.y = ground.clsnY + FX32_CONST(60);
                     mParticleHandle_3d4 = 0;
                     mParticleHandle_3c8 = mParticleHandle_3d4;
@@ -492,9 +496,9 @@ void daShl_c::UpdateRideTrail() {
                         mParticleHandle_3cc, kPtclShellRideWaterA, trail.x, trail.y, trail.z, 0);
                     mParticleHandle_3d0 = Particle::System::New(
                         mParticleHandle_3d0, kPtclShellRideWaterB, trail.x, trail.y, trail.z, 0, 0);
-                    if (mSoundID != ground.surface.clps.GetSoundType() + 0xf2)
+                    if (mSoundID != ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                         mSoundHandle = 0;
-                    mSoundID = ground.surface.clps.GetSoundType() + 0xf2;
+                    mSoundID = ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE;
                     mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
                 } else {
                     trail.y = ground.clsnY + FX32_CONST(10);
@@ -503,16 +507,16 @@ void daShl_c::UpdateRideTrail() {
                     mParticleHandle_3d4 = mParticleHandle_3cc;
                     mParticleHandle_3c8 = Particle::System::New(
                         mParticleHandle_3c8, kPtclShellRideLava, trail.x, trail.y, trail.z, 0, 0);
-                    if (mSoundID != 0x102)
+                    if (mSoundID != NCS_SE_PL_KOURA_SLIP_MAGMA)
                         mSoundHandle = 0;
-                    mSoundID = 0x102;
+                    mSoundID = NCS_SE_PL_KOURA_SLIP_MAGMA;
                     mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
                 }
                 return;
             }
-            if (mSoundID != ground.surface.clps.GetSoundType() + 0xf2)
+            if (mSoundID != ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                 mSoundHandle = 0;
-            mSoundID = ground.surface.clps.GetSoundType() + 0xf2;
+            mSoundID = ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE;
             mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
         }
         else

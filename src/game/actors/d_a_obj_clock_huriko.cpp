@@ -44,6 +44,9 @@ enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define OBJ_CLOCK_HURIKO_ACCEL 8 /* mAngSpeed change per frame, toward the middle of the swing */
+#define OBJ_CLOCK_HURIKO_TICK_SPEED 0x10 /* |mAngSpeed| at which the swing sound plays */
+
 extern signed char gNextSublevel;
 extern ModelFile gC2HurikoModelFile;
 
@@ -79,13 +82,13 @@ s32 daObjClockHuriko_c::InitResources() {
 s32 daObjClockHuriko_c::Behavior() {
     if (gNextSublevel <= 0) {
         if (mAngle.z > 0) {
-            mAngSpeed -= 8;
+            mAngSpeed -= OBJ_CLOCK_HURIKO_ACCEL;
         } else {
-            mAngSpeed += 8;
+            mAngSpeed += OBJ_CLOCK_HURIKO_ACCEL;
         }
         mAngle.z += mAngSpeed;
         s16 speed = mAngSpeed;
-        if (speed == 0x10 || speed == -0x10) {
+        if (speed == OBJ_CLOCK_HURIKO_TICK_SPEED || speed == -OBJ_CLOCK_HURIKO_TICK_SPEED) {
             Sound::PlayBank3(NCS_SE_SCT_FURIKO_S, mCamSpacePos);
         }
     }

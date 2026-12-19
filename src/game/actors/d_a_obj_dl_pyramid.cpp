@@ -50,6 +50,9 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_DL_PYRAMID_CLSN_SCALE 0x199
+#define OBJ_DL_PYRAMID_EVENT_SUNK 0xe /* Event bit set when the pyramid has sunk (the map is updated) and cleared when it loads */
+#define OBJ_DL_PYRAMID_SWAY_AMP 0x28 /* units of sideways sway while it sinks */
+#define OBJ_DL_PYRAMID_BOB_AMP 0xa /* units of the bob that drives the dust while it sinks */
 
 /* mState. */
 #define STATE_WAIT_TAGS 0
@@ -107,7 +110,7 @@ void daObjDlPyramid_c::FinishDescent() {
     Particle::System::NewSimple(kPtclPyramidTopSunkC, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclPyramidTopSunkD, v.x, v.y, v.z);
     MarkForDestruction();
-    Event::SetBit(0xe);
+    Event::SetBit(OBJ_DL_PYRAMID_EVENT_SUNK);
     dMap_c::UpdateLevelSpecific();
 }
 
@@ -115,9 +118,9 @@ void daObjDlPyramid_c::FinishDescent() {
  * for the first two seconds, then spin up and sink. Keeps the dust
  * particle alive and moves to state 2 at frame 150. */
 void daObjDlPyramid_c::Descend() {
-    mPos.x = FX_SinIdx((u16)(s16)(mStateTimer << 14) >> 4) * 0x28 + mHomePos.x;
+    mPos.x = FX_SinIdx((u16)(s16)(mStateTimer << 14) >> 4) * OBJ_DL_PYRAMID_SWAY_AMP + mHomePos.x;
     if (mStateTimer < OBJ_DL_PYRAMID_DESCEND_STATE_TIMER_FRAMES_LIMIT) {
-        int bob = FX_SinIdx((u16)(s16)(mStateTimer << 13) >> 4) * 0xa;
+        int bob = FX_SinIdx((u16)(s16)(mStateTimer << 13) >> 4) * OBJ_DL_PYRAMID_BOB_AMP;
         if (bob < 0)
             bob = -bob;
         mPos.y = mHomePos.y + bob;
@@ -236,7 +239,7 @@ int daObjDlPyramid_c::InitResources() {
     mState = STATE_WAIT_TAGS;
     mSpinParticleID = 0;
     mSoundTimer = 0;
-    Event::ClearBit(0xe);
+    Event::ClearBit(OBJ_DL_PYRAMID_EVENT_SUNK);
     return 1;
 }
 

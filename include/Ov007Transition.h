@@ -77,6 +77,15 @@ typedef struct Ov007Transition {
 #define TRANSITION_REQUEST_STOP  2
 
 /* screens */
+/* Blend registers: the brightness fades to 16 (white) or -16 (black), and the two alpha
+ * coefficients of a crossfade add up to 16. */
+#define TRANSITION_BRIGHTNESS_FULL 16
+#define TRANSITION_ALPHA_FULL      16
+/* BLDCNT plane masks (GX_WND_PLANEMASK bits). */
+#define TRANSITION_PLANES_ALL    0x3f /* BG0-BG3, OBJ and the backdrop */
+#define TRANSITION_PLANES_NO_OBJ 0x2f
+#define TRANSITION_PLANES_NO_BG1 0x3d
+
 #define TRANSITION_SCREEN_MAIN 1
 #define TRANSITION_SCREEN_SUB  2
 

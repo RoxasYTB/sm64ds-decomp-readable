@@ -133,5 +133,8 @@ typedef char daPicGate_c_size_must_be_0x1bc[sizeof(daPicGate_c) == 0x1bc ? 1 : -
 #define PIC_GATE_PARAM_KIND_MASK 0x1f
 #define PIC_GATE_PARAM_STATE_SHIFT 13        /* param1 bits 13..14: index into sStates */
 #define PIC_GATE_PARAM_STATE_MASK 3
+#define PIC_GATE_STATE_CONTINUOUS_RIPPLE 1 /* the param1 state of the continuous, environment-mapped painting */
+#define PIC_GATE_STATE_FIRST_FLAT 2        /* states from here on are the flat, unrippled ones (a 2 x 2 grid) */
+#define PIC_GATE_FLAT_GRID_DIM 2           /* vertices per side of a flat gate */
 
 #endif /* DAPICGATE_C_H */

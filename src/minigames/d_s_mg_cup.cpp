@@ -34,6 +34,38 @@ enum dScMgCup_c_AssetId {
 #define CUP_DELAY_HALF_S     30
 #define CUP_DELAY_1S         60
 #define CUP_DELAY_2_5S       150
+#define CUPFX_KIND_SPARKLE   2  /* CupFx_Spawn kind that becomes row 1 (the rising sparkle) */
+/* mAnim: indices into sCupAnimTable */
+#define CUP_ANIM_SHOW_FILLED     3  /* a cup that holds something, shown at the start */
+#define CUP_ANIM_RAISED_EMPTY    1  /* the empty cup lifts (GOTORI sound on frame 4) */
+#define CUP_ANIM_REVEAL_EMPTY    2  /* revealing an empty cup */
+#define CUP_ANIM_RAISED_FILLED   4  /* the filled cup lifts (GOTORI sound on frame 4) */
+#define CUP_ANIM_REVEAL_FILLED   5  /* revealing a filled cup (YFALL sound on frame 6) */
+#define CUP_ANIM_WIN             6  /* the chosen cup was right (YGENKI and YKJUMP sounds) */
+/* mCupContents: 0 is empty; 1 and 2 are the two things the player may be asked to find */
+#define CUP_CONTENT_SECOND       2  /* the content drawn with the recoloured sprite parts */
+#define CUP_OAM_COLOR_FIRST      3  /* cParam of the sprite parts recoloured for CUP_CONTENT_SECOND ... */
+#define CUP_OAM_COLOR_SECOND     4  /* ... and the cParam they get */
+#define CUP_FAKEOUT_ROW          7  /* sCupRoundTable row from which a swap may be a fake-out */
+#define CUP_SWAP_GAP_RANGE       24
+#define CUP_MAX_SCRIPTED_SCORE   10 /* below this mHudScore the round row is the score; later rows are random */
+#define CUP_RANDOM_ROWS          5  /* random rows are 5..9 */
+#define CUP_RANDOM_ROW_BASE      5
+#define CUP_TWO_CONTENT_SCORE    3  /* from this mHudScore on, the second content is in play */
+#define CUP_START_STOCK          2  /* mCredits (the stock counter) at the start of a game */
+#define CUP_BANNER_X             0x80
+#define CUP_WHERE_BANNER_Y       0x38
+#define CUP_LEVEL_BANNER_Y       0xa0
+#define CUP_HINT_X               0x92 /* the "find this one" sprite */
+#define CUP_HINT_Y               0x20
+#define CUP_HINT_SECOND_FRAME    4
+#define CUP_TALLY_X              0xe0
+#define CUP_TALLY_Y              0x14
+#define CUP_BG2_PRIORITY         3
+#define CUP_BG_CHAR_OFFSET       0x4000
+#define CUP_BG_PLTT_OFFSET       0x60
+#define CUP_BG_PLTT_BYTES        0x1a0
+#define CUP_OBJ_PLTT_BYTES       0xa0
 
 #include "dScMgCup_c.h"
 #include "nitro/hw/registers.h"
@@ -227,7 +259,7 @@ void CupFx::Update() {
 }
 
 void CupFx::Init(int kind, int x, int y, s8 cup) {
-    if (kind == 2) {
+    if (kind == CUPFX_KIND_SPARKLE) {
         this->kind = 0;
         row = 1;
     } else {
@@ -248,17 +280,17 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 }
 
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
-    if (anim == 6) {
+    if (anim == CUP_ANIM_WIN) {
         if (frame == 4) {
             PlayBank2AtScreenX(NCS_SE_MGS_YGENKI, mCup[cup].x);
-        } else if (frame == 5 || frame == 0xb) {
+        } else if (frame == 5 || frame == 0xb) { /* the two jump frames of the win animation */
             PlayBank2AtScreenX(NCS_SE_MGS_YKJUMP, mCup[cup].x);
         }
     }
-    if (anim == 5 && frame == 6 && cup == mRevealCup) {
+    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6 && cup == mRevealCup) {
         PlayBank2AtScreenX(NCS_SE_MGS_YFALL, mCup[cup].x);
     }
-    if (anim != 1 && anim != 4)
+    if (anim != CUP_ANIM_RAISED_EMPTY && anim != CUP_ANIM_RAISED_FILLED)
         return;
     if (frame != 4)
         return;
@@ -281,9 +313,9 @@ void dScMgCup_c::DrawOamList(OamAttr *list, int x, int y, int scale, int cupCont
         GXOamAttr *oam =
             (GXOamAttr *)Mg_RenderSubSpriteScaled(entry, screenX, screenY, -1, -1, scale, 0);
         if (oam != 0) {
-            if (content == 2) {
-                if (entry->cParam == 3) {
-                    oam->cParam = 4;
+            if (content == CUP_CONTENT_SECOND) {
+                if (entry->cParam == CUP_OAM_COLOR_FIRST) {
+                    oam->cParam = CUP_OAM_COLOR_SECOND;
                 }
             }
         }
@@ -296,15 +328,15 @@ void dScMgCup_c::DrawOamList(OamAttr *list, int x, int y, int scale, int cupCont
 void dScMgCup_c::UpdateAnim(int cupIndex) {
     if (mRevealRequested[cupIndex] == 0) {
         if (mCupContents[cupIndex] != 0)
-            mAnim[cupIndex] = 4;
+            mAnim[cupIndex] = CUP_ANIM_RAISED_FILLED;
         else
-            mAnim[cupIndex] = 1;
+            mAnim[cupIndex] = CUP_ANIM_RAISED_EMPTY;
     } else if (mCupContents[cupIndex] != 0) {
-        mAnim[cupIndex] = 5;
+        mAnim[cupIndex] = CUP_ANIM_REVEAL_FILLED;
         if (mRevealCup == CUP_NO_REVEAL && mCorrect != 1)
             mRevealCup = cupIndex;
     } else {
-        mAnim[cupIndex] = 2;
+        mAnim[cupIndex] = CUP_ANIM_REVEAL_EMPTY;
     }
     mFrame[cupIndex] = 0;
     mTick[cupIndex] = 0;
@@ -323,12 +355,12 @@ void dScMgCup_c::SetupSwap() {
     }
 
     speedIndex = speedIndex * 2;
-    if (bits & 2)
+    if (bits & 2) /* second random bit picks the odd entry of the speed pair */
         speedIndex += 1;
 
     mShuffleSpeed = sCupShuffleSpeeds[speedIndex];
 
-    swapPair = (rnd >> 0x18) % 3;
+    swapPair = (rnd >> 24) % CUP_NUM_CUPS; /* which cup pair swaps first */
     mSwapSlotA = sCupSwapFirst[swapPair].a;
     mSwapSlotB = sCupSwapFirst[swapPair].b;
 
@@ -337,8 +369,8 @@ void dScMgCup_c::SetupSwap() {
     mHalfX = mMid.x - sCupHomePositions[mSwapSlotA].x;
     mShuffleAngle = 0;
 
-    if ((mRoundRow == 7 && mSwapsRemaining == mFakeOutAt) ||
-        (mRoundRow >= 7 && (((u32)RandomIntInternal(&gActorRng.value) >> 0x10) & 7) == 0))
+    if ((mRoundRow == CUP_FAKEOUT_ROW && mSwapsRemaining == mFakeOutAt) ||
+        (mRoundRow >= CUP_FAKEOUT_ROW && (((u32)RandomIntInternal(&gActorRng.value) >> 16) & 7) == 0)) /* later rows fake out 1 swap in 8 */
         mFakeOut = 1;
     else
         mFakeOut = 0;
@@ -429,7 +461,7 @@ void dScMgCup_c::StateSelect() {
 
         if (mTargetContent == mCupContents[cup]) {
             mCorrect = 1;
-            mAnim[cup] = 6;
+            mAnim[cup] = CUP_ANIM_WIN;
         } else {
             mCorrect = 0;
         }
@@ -459,7 +491,7 @@ void dScMgCup_c::StateWaitForInput() {
     mTimer -= 1;
     if (mTimer > 0)
         return;
-    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, MG_BANNER_STYLE_AUTO);
+    Mg_ShowBanner(MG_BANNER_WHERE, CUP_BANNER_X, CUP_WHERE_BANNER_Y, 0, -1, MG_BANNER_STYLE_AUTO);
     mState = CUP_SELECT;
 }
 
@@ -474,14 +506,14 @@ void dScMgCup_c::StateShuffle() {
         volume = (absoluteSpeed * FX32_CONST(0.1220703125)) / FX32_CONST(1);
         if (volume >= CUP_SHUFFLE_VOLUME_MAX)
             volume = CUP_SHUFFLE_VOLUME_MAX;
-        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2, 0, volume, 0, 0);
+        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2 /* track of the dragging loop */, 0, volume, 0, 0);
     }
 
     mShuffleAngle += mShuffleSpeed;
 
     {
         s16 speed = mShuffleSpeed;
-        if ((speed >= 0 && mShuffleAngle >= 0x8000u) || (speed < 0 && mShuffleAngle <= 0x8000u)) {
+        if ((speed >= 0 && mShuffleAngle >= DEG(180)) || (speed < 0 && mShuffleAngle <= DEG(180))) {
             mShuffleAngle = DEG(180);
         }
     }
@@ -539,12 +571,12 @@ void dScMgCup_c::StateShuffle() {
                 mState = CUP_WAIT_FOR_INPUT;
             } else {
                 u32 delayRoll = RandomIntInternal(&gActorRng.value);
-                mTimer = (delayRoll >> 8) % 24 + 1;
+                mTimer = (delayRoll >> 8) % CUP_SWAP_GAP_RANGE + 1; /* 1..24 frames between swaps */
                 mState = CUP_PREPARE_SHUFFLE;
             }
         } else if (mFakeOut != 0) {
             s16 speed = mShuffleSpeed;
-            if ((speed >= 0 && angle >= 0x5555u) || (speed < 0 && angle <= 0xaaabu)) {
+            if ((speed >= 0 && angle >= DEG(120)) || (speed < 0 && angle <= DEG(240))) {
                 /* Keep the angle bump as a full assignment: += changes
                    the address calculation in this path. */
                 speed = -speed;
@@ -568,12 +600,12 @@ void dScMgCup_c::StateShuffle() {
             {
                 int slot = mCupAtSlot[mSwapSlotA];
                 effectOffsetIndex = (effectTick >> 2) & 7;
-                CupFx_Spawn(mFx, 2, mCup[slot].x + (sCupShuffleOffsets[effectOffsetIndex].x << 12),
+                CupFx_Spawn(mFx, CUPFX_KIND_SPARKLE, mCup[slot].x + (sCupShuffleOffsets[effectOffsetIndex].x << 12),
                             mCup[slot].y + (sCupShuffleOffsets[effectOffsetIndex].y << 12), slot);
             }
             {
                 int slot = mCupAtSlot[mSwapSlotB];
-                CupFx_Spawn(mFx, 2, mCup[slot].x + (sCupShuffleOffsets[effectOffsetIndex].x << 12),
+                CupFx_Spawn(mFx, CUPFX_KIND_SPARKLE, mCup[slot].x + (sCupShuffleOffsets[effectOffsetIndex].x << 12),
                             mCup[slot].y + (sCupShuffleOffsets[effectOffsetIndex].y << 12), slot);
             }
         }
@@ -637,26 +669,26 @@ void dScMgCup_c::StateSetup() {
     }
 
     score = mHudScore;
-    if (score < 0xa) {
+    if (score < CUP_MAX_SCRIPTED_SCORE) {
         mRoundRow = (unsigned char)score;
     } else {
         rnd = RandomIntInternal(&gActorRng.value);
         randomUpper = rnd >> 16;
-        roundRow = (randomUpper % 5) + 5;
+        roundRow = (randomUpper % CUP_RANDOM_ROWS) + CUP_RANDOM_ROW_BASE;
         mRoundRow = (unsigned char)roundRow;
     }
 
     mSwapsRemaining = sCupRoundTable[mRoundRow].swaps;
 
-    if (score > 3) {
+    if (score > CUP_TWO_CONTENT_SCORE) {
         rnd = RandomIntInternal(&gActorRng.value);
         if (rnd & 1) {
             mTargetContent = 1;
         } else {
-            mTargetContent = 2;
+            mTargetContent = CUP_CONTENT_SECOND;
         }
-    } else if (score == 3) {
-        mTargetContent = 2;
+    } else if (score == CUP_TWO_CONTENT_SCORE) {
+        mTargetContent = CUP_CONTENT_SECOND;
     }
 
     mSparkleShuffles = 0;
@@ -668,7 +700,7 @@ void dScMgCup_c::StateSetup() {
     FreeGfxSlotsById(MG_BANNER_NONE);
 
     rnd = RandomIntInternal(&gActorRng.value);
-    fakeOutSwap = (rnd % 10) + 1;
+    fakeOutSwap = (rnd % 10) + 1; /* which of the first 10 swaps is the fake-out */
     mFakeOutAt = (unsigned char)fakeOutSwap;
 
     if (mPromptBlinkCount == 0) {
@@ -693,29 +725,29 @@ void dScMgCup_c::StartRound(int msg) {
             mHudScore = 0;
             Mg_SubmitScore(mHudScore);
         }
-        mCredits = 2;
+        mCredits = CUP_START_STOCK;
         mCreditsShown = mCredits;
         mCupContents[0] = 1;
         mCupContents[1] = 0;
-        if (mHudScore >= 3) {
-            mCupContents[2] = 2;
+        if (mHudScore >= CUP_TWO_CONTENT_SCORE) {
+            mCupContents[2] = CUP_CONTENT_SECOND;
         } else {
             mCupContents[2] = 0;
         }
         mTargetContent = 1;
     } else if (msg == MG_STATE_ROUND_CLEAR) {
-        mCredits = 2;
+        mCredits = CUP_START_STOCK;
         mCreditsShown = mCredits;
-        if (mHudScore == 3) {
+        if (mHudScore == CUP_TWO_CONTENT_SCORE) {
             mCupContents[0] = 1;
             mCupContents[1] = 0;
-            mCupContents[2] = 2;
+            mCupContents[2] = CUP_CONTENT_SECOND;
         }
     }
 
     for (i = 0; i < CUP_NUM_CUPS; i++) {
         if (mCupContents[i] != 0) {
-            mAnim[i] = 3;
+            mAnim[i] = CUP_ANIM_SHOW_FILLED;
         } else {
             mAnim[i] = 0;
         }
@@ -732,7 +764,7 @@ void dScMgCup_c::StartRound(int msg) {
     if (mLevel > FX32_CONST(2.4409179688)) {
         mLevel = FX32_CONST(2.4409179688);
     }
-    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
+    Mg_ShowBanner(MG_BANNER_LEVEL, CUP_BANNER_X, CUP_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
 /* Slot 9: submits cups in descending screen-y order. The animation frame
@@ -747,11 +779,11 @@ s32 dScMgCup_c::Render() {
     int drawIndex;
     int cup;
 
-    for (initialSlot = 0; initialSlot < 3; initialSlot++) {
+    for (initialSlot = 0; initialSlot < CUP_NUM_CUPS; initialSlot++) {
         order[initialSlot] = initialSlot;
     }
 
-    for (limit = 3; limit > 1; limit--) {
+    for (limit = CUP_NUM_CUPS; limit > 1; limit--) {
         for (sortIndex = 0; sortIndex < limit - 1; sortIndex++) {
             nextCup = order[sortIndex + 1];
             currentCup = order[sortIndex];
@@ -762,7 +794,7 @@ s32 dScMgCup_c::Render() {
         }
     }
 
-    for (drawIndex = 0; drawIndex < 3; drawIndex++) {
+    for (drawIndex = 0; drawIndex < CUP_NUM_CUPS; drawIndex++) {
         cup = order[drawIndex];
         CupFx_DrawForCup(mFx, (char)cup);
         DrawOamList(sCupAnimTable[mAnim[cup]][mFrame[drawIndex]].list, mCup[cup].x, mCup[cup].y,
@@ -770,11 +802,11 @@ s32 dScMgCup_c::Render() {
     }
 
     if (mState == CUP_SELECT || mState == CUP_RESULT) {
-        Hud_RenderSprite(sCupSelectHudSprite, 0x92, 0x20, (mTargetContent == 2) ? 4 : -1, -1);
+        Hud_RenderSprite(sCupSelectHudSprite, CUP_HINT_X, CUP_HINT_Y, (mTargetContent == CUP_CONTENT_SECOND) ? CUP_HINT_SECOND_FRAME : -1, -1);
     }
 
     Mg_DrawStockCounter(mCredits, 1);
-    DrawScoreTally(0xe0, 0x14, 1);
+    DrawScoreTally(CUP_TALLY_X, CUP_TALLY_Y, 1);
     mModel.Draw();
     return 1;
 }
@@ -821,29 +853,29 @@ s32 dScMgCup_c::InitResources() {
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG2Mosaic(false);
-    G2S_SetBG2Priority(3);
+    G2S_SetBG2Priority(CUP_BG2_PRIORITY);
     SetSubBg2Offset(0, 0);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG2;
 
-    LoadCompressedFileAt(ASSET_D_2D_MG_BG_CUP_NCG_BIN, (char *)G2S_GetBG2CharPtr() + 0x4000);
+    LoadCompressedFileAt(ASSET_D_2D_MG_BG_CUP_NCG_BIN, (char *)G2S_GetBG2CharPtr() + CUP_BG_CHAR_OFFSET);
     file = LoadFile(ASSET_D_2D_MG_BG_CUP_NCL_BIN);
-    GXS_LoadBGPltt(file, 0x60, 0x1a0);
+    GXS_LoadBGPltt(file, CUP_BG_PLTT_OFFSET, CUP_BG_PLTT_BYTES);
     Deallocate(file);
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_CUP2_2_NSC_BIN, G2S_GetBG0ScrPtr());
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_CUP2_1_NSC_BIN, G2S_GetBG2ScrPtr());
     LoadCompressedFileAt(ASSET_D_2D_MG_CUP_NCG_BIN, G2S_GetOBJCharPtr());
     file = LoadFile(ASSET_D_2D_MG_CUP_NCL_BIN);
-    GXS_LoadOBJPltt(file, 0, 0xa0);
+    GXS_LoadOBJPltt(file, 0, CUP_OBJ_PLTT_BYTES);
     Deallocate(file);
 
     gFrameStep = 1;
     Mg_ResetRecordBannerPos();
-    sMgClearBannerX = 0x80;
-    sMgClearBannerY = 0x88;
-    sMgPlayAgainX = 0x40;
+    sMgClearBannerX = CUP_BANNER_X;
+    sMgClearBannerY = 0x88; /* y of the clear banner, px */
+    sMgPlayAgainX = 0x40; /* retry button, px */
     sMgPlayAgainY = 0xa0;
-    sMgQuitX = 0xc0;
+    sMgQuitX = 0xc0; /* quit button, px */
     sMgQuitY = 0xa0;
 
     {

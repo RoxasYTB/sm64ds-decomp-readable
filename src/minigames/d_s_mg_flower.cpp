@@ -31,6 +31,22 @@
 #define FLOWER_STREAK_BONUS     3 /* this many right (or wrong) petals in a row earn the big banner */
 #define FLOWER_STREAK_SCORE     3 /* points for a petal on such a streak, 1 otherwise */
 #define FLOWER_RESULT_FRAMES    60
+#define FLOWER_TOP_SCREEN_Y_OFFSET 0x20
+#define FLOWER_LAST_HOLD        20 /* mHoldTimer counts rounds 0..20; the round at 20 deals only 1-2 petals */
+#define FLOWER_BLEND_PLANE1     4  /* G2S_SetBlendAlpha arguments of the sub screen */
+#define FLOWER_BLEND_PLANE2     8
+#define FLOWER_BLEND_EV1        6
+#define FLOWER_BLEND_EV2        0xa
+#define FLOWER_BG2_Y_SHIFT      8
+#define FLOWER_FACE_X           128
+#define FLOWER_FACE_Y           96
+#define FLOWER_HINT_FRAMES      60
+#define FLOWER_BG_PRIORITY      3
+#define FLOWER_BG_PLTT_OFFSET   0x60
+#define FLOWER_BG_PLTT_BYTES    0x1a0
+#define FLOWER_OBJ_PLTT_BYTES   0x100
+#define FLOWER_ATTR_KEEP_MASK   0xc1fffcff /* clears attr0 bits 8-9 and the attr1 rotation-group/flip bits */
+#define FLOWER_ATTR_ROTSCALE    0x100 /* attr0 bit 8: rotation/scaling on */
 
 #include "dScMgFlower_c.h"
 #include "nitro/hw/registers.h"
@@ -141,7 +157,7 @@ void dScMgFlower_c::DealPetals() {
     mCursor.y = 0;
     mPrevCursor.x = mCursor.x;
     mPrevCursor.y = mCursor.y;
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(FLOWER_TOP_SCREEN_Y_OFFSET);
     for (clearIndex = 0; clearIndex < PETAL_NUM; clearIndex++) {
         mPetals[clearIndex].active = 0;
         mPetals[clearIndex].held = 0;
@@ -154,14 +170,14 @@ void dScMgFlower_c::DealPetals() {
         mPetals[clearIndex].driftX = 0;
         mPetals[clearIndex].fallSpeed = 0;
     }
-    if (mHoldTimer == 20) {
-        mPetalsLeft = MG_RAND(2) + 1;
+    if (mHoldTimer == FLOWER_LAST_HOLD) {
+        mPetalsLeft = MG_RAND(2) + 1; /* 1 or 2 petals */
     } else if (MG_RAND(10) == 0) {
-        mPetalsLeft = MG_RAND(2) + 20;
+        mPetalsLeft = MG_RAND(2) + 20; /* 1 round in 10: 20 or 21 petals */
     } else {
-        mPetalsLeft = MG_RAND(8) + 8;
+        mPetalsLeft = MG_RAND(8) + 8; /* otherwise 8 to 15 */
     }
-    baseAngle = MG_RAND(0x10000);
+    baseAngle = MG_RAND(DEG(360)) /* a random start angle over the full turn */;
     for (petalIndex = 0; petalIndex < mPetalsLeft; petalIndex++) {
         mPetals[petalIndex].angle = baseAngle + petalIndex * 0x10000 / mPetalsLeft;
         mPetals[petalIndex].pos.x = 0;
@@ -201,13 +217,13 @@ void dScMgFlower_c::DealPetals() {
     mPetalsSettled = 0;
     mBgScrollPhase = 0;
     G2_BlendNone();
-    G2S_SetBlendAlpha(4, 8, 6, 0xa);
+    G2S_SetBlendAlpha(FLOWER_BLEND_PLANE1, FLOWER_BLEND_PLANE2, FLOWER_BLEND_EV1, FLOWER_BLEND_EV2);
 }
 
 /* Slot 18: bump mHoldTimer (reset once it passes 0x14), reset the face
  * object mFace and restart the round. */
 void dScMgFlower_c::StartRound(int /* arg */) {
-    if (mHoldTimer <= 20) {
+    if (mHoldTimer <= FLOWER_LAST_HOLD) {
         mHoldTimer++;
     } else {
         mHoldTimer = 0;
@@ -224,21 +240,21 @@ s32 dScMgFlower_c::Render() {
 
     mBgScrollPhase += DEG(1.0546875);
     {
-        int off = (FX_SinIdx(mBgScrollPhase >> 4) + 0x80) / 0x100;
-        SetSubBg2Offset(off, off + 8);
+        int off = (FX_SinIdx(mBgScrollPhase >> 4) + FX32_CONST(0.03125)) / FX32_CONST(0.0625); /* sine scaled down to a +/-16 px scroll, rounded */
+        SetSubBg2Offset(off, off + FLOWER_BG2_Y_SHIFT);
     }
     {
-        int off = (0x80 - FX_SinIdx(mBgScrollPhase >> 4)) / 0x100;
+        int off = (FX32_CONST(0.03125) - FX_SinIdx(mBgScrollPhase >> 4)) / FX32_CONST(0.0625);
         SetSubBg3Offset(off, off);
     }
-    Mg_RenderSpriteBoth(sFlowerFaceSprites[mFaceSprite], 128, 96, -1, 1);
+    Mg_RenderSpriteBoth(sFlowerFaceSprites[mFaceSprite], FLOWER_FACE_X, FLOWER_FACE_Y, -1, 1);
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (mPetals[i].active != 0) {
             SpriteAttr *spriteTemplate = sFlowerPetalSprite;
             struct SpriteAttr attr = *spriteTemplate;
             int palette = 1;
-            attr.a = (attr.a & 0xc1fffcff) | 0x100;
+            attr.a = (attr.a & FLOWER_ATTR_KEEP_MASK) | FLOWER_ATTR_ROTSCALE;
             if (mHeldPetal == i)
                 palette = 0;
             Mg_RenderSubSpriteScaled(&attr, mPetals[i].pos.x >> 12, mPetals[i].pos.y >> 12, -1,
@@ -275,7 +291,7 @@ s32 dScMgFlower_c::Behavior() {
                     mFaceSprite = FLOWER_FACE_IDLE;
             }
         } else {
-            mHintTimer = 60;
+            mHintTimer = FLOWER_HINT_FRAMES;
         }
     }
     switch (mState) {
@@ -289,7 +305,7 @@ s32 dScMgFlower_c::Behavior() {
             mCursor.x = touchX << 12;
             mCursor.y = touchY << 12;
         }
-        if (mHoldTimer > 20) {
+        if (mHoldTimer > FLOWER_LAST_HOLD) {
             if (mPetalsLeft > 0) {
                 for (releaseIndex = 0; releaseIndex < mPetalsLeft; releaseIndex++) {
                     mPetals[releaseIndex].released = 1;
@@ -386,7 +402,7 @@ s32 dScMgFlower_c::Behavior() {
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_SUKI);
                     }
                 }
-                mHintTimer = 60;
+                mHintTimer = FLOWER_HINT_FRAMES;
             }
         }
         if (mPetalsLeft <= 0 && mPetalsSettled == 1) {
@@ -404,7 +420,7 @@ s32 dScMgFlower_c::Behavior() {
                 }
             } else {
                 FreeGfxSlotsById(MG_BANNER_NONE);
-                if (mHoldTimer > 20) {
+                if (mHoldTimer > FLOWER_LAST_HOLD) {
                     if (mPetalsSettled == 1) {
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);
                         mFaceSprite = FLOWER_FACE_SAD;
@@ -477,19 +493,19 @@ s32 dScMgFlower_c::InitResources() {
                          GX_BG_CHARBASE_0x14000);
     G2_BG2Mosaic(0);
     G2_SetBG2Offset(0, 0); /* BG2OFS */
-    G2_SetBG2Priority(3);
+    G2_SetBG2Priority(FLOWER_BG_PRIORITY);
 
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0); /* DB_BG2OFS */
-    G2S_SetBG2Priority(3);
+    G2S_SetBG2Priority(FLOWER_BG_PRIORITY);
 
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG3Mosaic(0);
     G2S_SetBG3Offset(0, 0); /* DB_BG3OFS */
-    G2S_SetBG3Priority(3);
+    G2S_SetBG3Priority(FLOWER_BG_PRIORITY);
 
     fileData = Ov004_LoadFileByPath(&sFlowerBgUpNcgPath);
     DecompressLZ16(fileData, G2_GetBG2CharPtr());
@@ -509,17 +525,17 @@ s32 dScMgFlower_c::InitResources() {
     Ov004_Deallocate(fileData);
 
     fileData = Ov004_LoadFileByPath(&sFlowerBgUpNclPath);
-    DC_FlushRange(fileData, 0x1a0);
-    GX_LoadBGPltt(fileData, 0x60, 0x1a0);
+    DC_FlushRange(fileData, FLOWER_BG_PLTT_BYTES);
+    GX_LoadBGPltt(fileData, FLOWER_BG_PLTT_OFFSET, FLOWER_BG_PLTT_BYTES);
     Ov004_Deallocate(fileData);
 
     fileData = Ov004_LoadFileByPath(&sFlowerBgDownNclPath);
-    DC_FlushRange(fileData, 0x1a0);
-    GXS_LoadBGPltt(fileData, 0x60, 0x1a0);
+    DC_FlushRange(fileData, FLOWER_BG_PLTT_BYTES);
+    GXS_LoadBGPltt(fileData, FLOWER_BG_PLTT_OFFSET, FLOWER_BG_PLTT_BYTES);
     Ov004_Deallocate(fileData);
 
     G2_BlendNone();
-    G2S_SetBlendAlpha(4, 8, 6, 0xa);
+    G2S_SetBlendAlpha(FLOWER_BLEND_PLANE1, FLOWER_BLEND_PLANE2, FLOWER_BLEND_EV1, FLOWER_BLEND_EV2);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
@@ -530,14 +546,14 @@ s32 dScMgFlower_c::InitResources() {
     Ov004_Deallocate(fileData);
 
     fileData = Ov004_LoadFileByPath(&sFlowerNclPath);
-    DC_FlushRange(fileData, 0x100);
-    GX_LoadOBJPltt(fileData, 0, 0x100);
-    GXS_LoadOBJPltt(fileData, 0, 0x100);
+    DC_FlushRange(fileData, FLOWER_OBJ_PLTT_BYTES);
+    GX_LoadOBJPltt(fileData, 0, FLOWER_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(fileData, 0, FLOWER_OBJ_PLTT_BYTES);
     Ov004_Deallocate(fileData);
 
-    sMgPlayAgainX = 0x40;
+    sMgPlayAgainX = 0x40; /* retry button, px */
     sMgPlayAgainY = 0xa0;
-    sMgQuitX = 0xc0;
+    sMgQuitX = 0xc0; /* quit button, px */
     sMgQuitY = 0xa0;
 
     mWinStreak = 0;

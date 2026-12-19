@@ -65,6 +65,13 @@ enum daObjSimpleLift_c_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_SIMPLE_LIFT_CLSN_SCALE 0x199
+#define OBJ_SIMPLE_LIFT_VARIANT_KM1_DERU 0 /* mVariant (index of sSimpleLiftAssets) of each actor id, set in InitResources */
+#define OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU01 1
+#define OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU02 2
+#define OBJ_SIMPLE_LIFT_VARIANT_RC_RIFT01 3
+#define OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01 4
+#define OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02 5
+#define OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR 6
 extern const u16 sSimpleLiftMoveTimers[8] = {
     69, 80, 78, 80, 60, 150, 50, 0,
 };
@@ -172,25 +179,25 @@ int daObjSimpleLift_c::Behavior() {
 int daObjSimpleLift_c::InitResources() {
     switch (actorID) {
     case ACTOR_BK_TRANSBAR:
-        mVariant = 6;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR;
         break; /* BK_TRANSBAR */
     case ACTOR_RC_RIFT01:
-        mVariant = 3;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_RC_RIFT01;
         break; /* RC_RIFT01 */
     case ACTOR_KM2_RIFUT01:
-        mVariant = 4;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT01;
         break; /* KM2_RIFUT01 */
     case ACTOR_KM3_DERU02:
-        mVariant = 2;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU02;
         break; /* KM3_DERU02 */
     case ACTOR_KM1_DERU:
-        mVariant = 0;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM1_DERU;
         break; /* KM1_DERU */
     case ACTOR_KM3_DERU01:
-        mVariant = 1;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM3_DERU01;
         break; /* KM3_DERU01 */
     case ACTOR_KM2_RIFUT02:
-        mVariant = 5;
+        mVariant = OBJ_SIMPLE_LIFT_VARIANT_KM2_RIFUT02;
         break; /* KM2_RIFUT02 */
     }
 
@@ -212,7 +219,7 @@ int daObjSimpleLift_c::InitResources() {
     /* Variant 6 (BK_TRANSBAR) is full scale; the other six are 0x199.
      * Both arms stay duplicated so each LoadFile/SetFile pair is emitted. */
     int v = mVariant;
-    if (v == 6) {
+    if (v == OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleLiftAssets[v].clsnFile);
         mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleLiftAssets[v].clps);
     } else {

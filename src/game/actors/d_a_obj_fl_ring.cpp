@@ -52,6 +52,10 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FL_RING_CLSN_SCALE 0x199
+#define OBJ_FL_RING_SPIN_DIV 0xf /* ApproachAngle divisor of the spin speed */
+#define OBJ_FL_RING_SPIN_MAX_STEP 0x30 /* its largest step per frame, angle units */
+#define OBJ_FL_RING_SPIN_MIN_STEP 2 /* its smallest step per frame */
+#define OBJ_FL_RING_SPAWN_GUARD_FRAMES 2 /* mSpawnGuard after a spawn */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -142,7 +146,7 @@ s32 daObjFl_Ring_c::Behavior() {
             break;
         if (mTriggered == 0)
             break;
-        if (ApproachAngle(&mPrevAngle.z, 0, 0xf, 0x30, 2) != 0)
+        if (ApproachAngle(&mPrevAngle.z, 0, OBJ_FL_RING_SPIN_DIV, OBJ_FL_RING_SPIN_MAX_STEP, OBJ_FL_RING_SPIN_MIN_STEP) != 0)
             break;
         mCooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
         mState = 1;
@@ -152,7 +156,7 @@ s32 daObjFl_Ring_c::Behavior() {
     case 1:
         /* Stopped: spawn while the cooldown runs, then spin back up. */
         if (DecIfAbove0_Short(&mCooldown) == 0) {
-            if (ApproachAngle(&mPrevAngle.z, -DEG(1.40625), 0xf, 0x30, 2) != 0)
+            if (ApproachAngle(&mPrevAngle.z, -DEG(1.40625), OBJ_FL_RING_SPIN_DIV, OBJ_FL_RING_SPIN_MAX_STEP, OBJ_FL_RING_SPIN_MIN_STEP) != 0)
                 break;
             mCooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
             mState = 0;
@@ -174,7 +178,7 @@ s32 daObjFl_Ring_c::Behavior() {
             s->mSpawner = this;
             s->mKillPosY = mPos.y;
             mSpawnCount++;
-            mSpawnGuard = 2;
+            mSpawnGuard = OBJ_FL_RING_SPAWN_GUARD_FRAMES;
         }
         break;
     }

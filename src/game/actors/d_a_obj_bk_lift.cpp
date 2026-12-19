@@ -62,6 +62,9 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_BK_LIFT_KIND_PARAM_MASK 0xff
+#define OBJ_BK_LIFT_KIND_RISING 2 /* the kind that rises and falls; kind 1 turns around on a timer */
+#define OBJ_BK_LIFT_TURN_FRAMES 135 /* mMoveTimer between turns of kind 1 */
+#define OBJ_BK_LIFT_PAUSE_FRAMES 90 /* mMoveTimer after kind 2 reaches its top */
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BK_LIFT_CLSN_SCALE 0x199
@@ -142,7 +145,7 @@ int daObjBk_Lift_c::InitResources() {
     mMoveTimer = OBJ_BK_LIFT_INIT_RESOURCES_MOVE_TIMER_FRAMES;
 
     int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
-    if (kind != 2) {
+    if (kind != OBJ_BK_LIFT_KIND_RISING) {
         mHorzSpeed = FX32_CONST(3);
     } else {
         mMinPosY = mPos.y;
@@ -164,13 +167,13 @@ int daObjBk_Lift_c::Behavior() {
     if (kind == 1) {
         if (DecIfAbove0_Byte(&mMoveTimer) == 0) {
             mPrevAngle.y += DEG(180);
-            mMoveTimer = 135;
+            mMoveTimer = OBJ_BK_LIFT_TURN_FRAMES;
         }
         UpdatePos(0);
         UpdateModelPosAndRotY();
         if (IsClsnInRange(FX32_CONST(336), FX32_ONE) != 0)
             UpdateClsnPosAndRot();
-    } else if (kind == 2) {
+    } else if (kind == OBJ_BK_LIFT_KIND_RISING) {
         if (DecIfAbove0_Byte(&mMoveTimer) == 0) {
             if (mMove != 0) {
                 int flag;
@@ -192,7 +195,7 @@ int daObjBk_Lift_c::Behavior() {
                     if (flag == 0) {
                         mPos.y = (y > bound) ? bound : y;
                         mSpeed.y = -FX32_CONST(10);
-                        mMoveTimer = 90;
+                        mMoveTimer = OBJ_BK_LIFT_PAUSE_FRAMES;
                     }
                 }
             }

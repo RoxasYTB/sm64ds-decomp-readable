@@ -46,6 +46,7 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 
 /* The last argument of each model's SetFile. */
 #define OBJ_C1_HIKARI_C1_HIKARI_POLYGON_ID 0x13 /* SetFile: the model's polygon ID */
+#define OBJ_C1_HIKARI_MIN_STARS 14 /* NumStars() below which the light is not created */
 
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_C1_HIKARI_MSG_BEHAVIOR 0x192
@@ -83,7 +84,7 @@ daObjC1Hikari_c *daObjC1Hikari_c_classInit() {
 
 int daObjC1Hikari_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gC1HikariModelFile);
-    if (NumStars() < 14)
+    if (NumStars() < OBJ_C1_HIKARI_MIN_STARS)
         return 0;
     if (gSaveBlock.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED)
         return 0;

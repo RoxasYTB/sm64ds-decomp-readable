@@ -74,6 +74,32 @@
 #define ESP3D_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
 #define ESP3D_OBJ_PLTT_BYTES  0x100
 #define ESP3D_TOP_SCREEN_Y_OFFSET 0x20
+#define ESP3D_TOP_SCREEN_Y_OFFSET_ALT 0x10
+#define ESP3D_ANIM_PERIOD_FRAMES 30
+#define ESP3D_FLOAT_SOUND_FRAME_A 0x10 /* animation frames on which the float sound plays while the model waits */
+#define ESP3D_FLOAT_SOUND_FRAME_B 0x50
+#define ESP3D_WAIT_SOUND_FRAME   0x39
+#define ESP3D_INTRO_SPARK_FRAME  0x1e /* frame of the start animation at which the sparks begin (also their period) */
+#define ESP3D_INTRO_BLINK_PERIOD 0xf
+#define ESP3D_INTRO_BLINK_REPEATS 3
+#define ESP3D_SLOT_TYPE_IDLE     3
+#define ESP3D_SLOT_RAND          8
+#define ESP3D_SLOT_LAST_FRAME    7
+#define ESP3D_ROW_DECAYED        2    /* a row that has shrunk to its final size is drawn translucent */
+#define ESP3D_ROUND_RESULT       2    /* mRoundState while the answer is shown */
+#define ESP3D_RESULT_FRAMES      144
+#define ESP3D_WRONG_EXTRA_FRAMES 64
+#define ESP3D_REVEAL_FRAME       64   /* mTimer value at which the result sound and score update happen */
+#define ESP3D_TOUCH_HALF_W       0xa  /* a tap within this box (px) around a card picks it */
+#define ESP3D_TOUCH_HALF_H       0x18
+#define ESP3D_PICK_FRAMES        32
+#define ESP3D_CARD_PICKED        2    /* the card was touched and is moving to the center */
+#define ESP3D_LEVEL_DIFF1        5
+#define ESP3D_LEVEL_DIFF2        0xa
+#define ESP3D_LEVEL_DIFF3        0xf
+#define ESP3D_NO_FLASH           0xff
+#define ESP3D_ESPER_ROUNDS       2
+#define ESP3D_IDLE_FRAMES        180  /* frames without a touch before the cards clear */
 
 /* File ids of the models, animations and texture sequences loaded below. */
 #define ASSET_ESP_CARD_BMD           0x01e7
@@ -229,7 +255,7 @@ void dMg3DEspAnimSet_c::Behavior() {
 void dMg3DEspAnimSet_c::Reset()
 {
     mRepeats = 0;
-    mPeriod = 30;
+    mPeriod = ESP3D_ANIM_PERIOD_FRAMES;
     mPhase = 0;
 }
 
@@ -262,7 +288,7 @@ void dMg3DEspAnimSet_c::InitResources()
         mModels[i].SetFile(bmd, 1, -1);
         mModels[i].SetAnim(bca, ANIM_PLAY_ONCE, mSpeed, 0);
         mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, ANIM_PLAY_ONCE, mSpeed, 0);
-        mModels[i].SetPolygonID((i + 1) & 0xff);
+        mModels[i].SetPolygonID((i + 1) & 0xff) /* polygon IDs 1..3 */;
         mActive[i] = 0;
     }
     mRepeats = 0;
@@ -323,7 +349,7 @@ void dMg3DEspModel_c::Hit()
         mAnmModel.SetAnim((BCA_File *)gEspCardOpenWaitAnimFile.filePtr, ANIM_LOOP, FX32_CONST(0.5), 0);
         return;
     }
-    if (mAnmModel.WillHitFrame(0x10) == 0 && mAnmModel.WillHitFrame(0x50) == 0)
+    if (mAnmModel.WillHitFrame(ESP3D_FLOAT_SOUND_FRAME_A) == 0 && mAnmModel.WillHitFrame(ESP3D_FLOAT_SOUND_FRAME_B) == 0)
         return;
     if (mMuted != 0)
         return;
@@ -346,9 +372,9 @@ void dMg3DEspModel_c::Intro()
         StartWait();
         return;
     }
-    if (mAnmModel.WillHitFrame(0x1e) == 0)
+    if (mAnmModel.WillHitFrame(ESP3D_INTRO_SPARK_FRAME) == 0)
         return;
-    mAnimSet.SetPeriod(0x1e);
+    mAnimSet.SetPeriod(ESP3D_INTRO_SPARK_FRAME);
     mAnimSet.SetSpeed(FX32_CONST(0.5));
     mAnimSet.SetRepeats(-1);
     mShowSparks = 1;
@@ -357,9 +383,9 @@ void dMg3DEspModel_c::Intro()
 void dMg3DEspModel_c::StartIntro()
 {
     mAnmModel.SetAnim((BCA_File *)gEspCardStartAnimFile.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mAnimSet.SetPeriod(0xf);
+    mAnimSet.SetPeriod(ESP3D_INTRO_BLINK_PERIOD);
     mAnimSet.SetSpeed(FX32_CONST(1.0));
-    mAnimSet.SetRepeats(3);
+    mAnimSet.SetRepeats(ESP3D_INTRO_BLINK_REPEATS);
     if (mMuted == 0)
         Sound::PlayBank2_2D(NCS_SE_MGM_ESP_UP);
     mState = &dMg3DEspModel_c::Intro;
@@ -370,7 +396,7 @@ void dMg3DEspModel_c::Wait()
     if (mMuted)
         return;
     if (!mAnmModel.WillHitFrame(0)) {
-        if (!mAnmModel.WillHitFrame(0x39))
+        if (!mAnmModel.WillHitFrame(ESP3D_WAIT_SOUND_FRAME))
             return;
     }
     Sound::PlayBank2_2D(NCS_SE_MGM_ESP_FLOAT);
@@ -555,7 +581,7 @@ void dScMg3DEsp_c::SlotKick(int i)
         return;
     }
     mSlots[i].mDelay = (u8)(MG_RAND(16) + 16);
-    mSlots[i].mType = 3;
+    mSlots[i].mType = ESP3D_SLOT_TYPE_IDLE;
 }
 
 void dScMg3DEsp_c::SlotRise(int i)
@@ -595,19 +621,19 @@ void dScMg3DEsp_c::SlotRise(int i)
     }
 
     mSlots[i].mDelay = (u8)(MG_RAND(16) + 16);
-    mSlots[i].mType = 3;
+    mSlots[i].mType = ESP3D_SLOT_TYPE_IDLE;
 }
 
 extern const unsigned char sEsp3DSlotTypes[4] = {1, 2, 0, 0};
 
 void dScMg3DEsp_c::SlotSetup(int idx) {
     mSlots[idx].mVelX = 0;
-    mSlots[idx].mAccel = MG_RAND(8);
-    mSlots[idx].mGravity = MG_RAND(8);
+    mSlots[idx].mAccel = MG_RAND(ESP3D_SLOT_RAND);
+    mSlots[idx].mGravity = MG_RAND(ESP3D_SLOT_RAND);
     mSlots[idx].mVisible = 1;
     mSlots[idx].mDelay = (u8)(MG_RAND(16) + 8);
     mSlots[idx].mPushTime = (u8)(MG_RAND(32) + 16);
-    mSlots[idx].mType = sEsp3DSlotTypes[MG_RAND(2)];
+    mSlots[idx].mType = sEsp3DSlotTypes[MG_RAND(2) /* the first two entries are the ones in use */];
 }
 
 void dScMg3DEsp_c::SlotFall(int idx)
@@ -618,9 +644,9 @@ void dScMg3DEsp_c::SlotFall(int idx)
     unsigned char c = mSlots[idx].mGravity;
     mSlots[idx].mVelY -= (c << 3) + FX32_CONST(0.00390625);
     int sh = mSlots[idx].mLife >> 3;
-    if (sh >= 7)
-        sh = 7;
-    mSlots[idx].mFrame = 7 - sh;
+    if (sh >= ESP3D_SLOT_LAST_FRAME)
+        sh = ESP3D_SLOT_LAST_FRAME;
+    mSlots[idx].mFrame = ESP3D_SLOT_LAST_FRAME - sh; /* the sprite shrinks over the last 56 frames of life */
     if (mSlots[idx].mLife != 0) {
         mSlots[idx].mLife -= 1;
         if ((s16)mSlots[idx].mLife < 0)
@@ -637,12 +663,12 @@ void dScMg3DEsp_c::SlotWait(int idx)
         if ((s16)mSlots[idx].mWait < 0)
             mSlots[idx].mWait = 0;
     } else {
-        mSlots[idx].mLife = MG_RAND(32) + 64;
+        mSlots[idx].mLife = MG_RAND(32) + 64; /* life in frames */
         mSlots[idx].mState = 1;
         mSlots[idx].mType = 0;
         mSlots[idx].mVisible = 0;
-        mSlots[idx].mX = MG_RAND(32) << 15;
-        mSlots[idx].mY = ((MG_RAND(16) << 3) + 0x40) << 12;
+        mSlots[idx].mX = MG_RAND(32) << 15; /* x: random column of 8 px, 20.12 */
+        mSlots[idx].mY = ((MG_RAND(16) << 3) + 0x40) << 12; /* y: 64 + random row of 8 px, 20.12 */
         mSlots[idx].mVelY = -FX32_CONST(0.125);
         mSlots[idx].mFrame = 0;
     }
@@ -669,7 +695,7 @@ void dScMg3DEsp_c::ResetSlots() {
         mSlots[i].mState = 0;
         mSlots[i].mType = 0;
         mSlots[i].mLife = 0;
-        mSlots[i].mWait = ((i & 0xf) << 3) << 2;
+        mSlots[i].mWait = ((i & 0xf) << 3) << 2; /* slots start 32 frames apart, cycling every 16 */
     }
 }
 
@@ -687,7 +713,7 @@ void dScMg3DEsp_c::RenderRows()
             int scale = mRows[i].mScale;
             GXOamAttr *oam = (GXOamAttr *)Mg_RenderSubSpriteScaled(sEsp3DAnimSetRowsSprites, x, y,
                                                                    -1, priority, scale, 0);
-            if (mRows[i].mState == 2) {
+            if (mRows[i].mState == ESP3D_ROW_DECAYED) {
                 G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->cParam);
             }
         }
@@ -717,7 +743,7 @@ void dScMg3DEsp_c::RowDecay(int i)
     x = x - (x >> 6);
     mRows[i].mScale = x;
     if (mRows[i].mScale <= FX32_CONST(0.5625)) {
-        mRows[i].mState = 2;
+        mRows[i].mState = ESP3D_ROW_DECAYED;
     }
 }
 
@@ -807,7 +833,7 @@ void dScMg3DEsp_c::RenderCards() {
                 if (mFade && !mCards[i].mState) {
                     G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->cParam);
                 }
-                if (r7->f6 == 0xffff)
+                if (r7->f6 == 0xffff) /* terminator of the sprite list */
                     break;
                 r7++;
             }
@@ -861,7 +887,7 @@ void dScMg3DEsp_c::CardSeek(int i) {
         if (mTarget == mCards[i].mFace) {
             mCorrect = 1;
         } else {
-            if (MG_RAND(2) == 0) {
+            if (MG_RAND(2) == 0) { /* a wrong card is accepted half of the time */
                 mCorrect = 0;
             } else {
                 mTarget = mCards[i].mFace;
@@ -877,11 +903,11 @@ void dScMg3DEsp_c::CardSeek(int i) {
         }
     }
 
-    mRoundState = 2;
+    mRoundState = ESP3D_ROUND_RESULT;
     mPhase = ESP_PHASE_DEAL;
-    mTimer = 144;
+    mTimer = ESP3D_RESULT_FRAMES;
     if (mCorrect == 0) {
-        mTimer += 64;
+        mTimer += ESP3D_WRONG_EXTRA_FRAMES;
     }
 
     mEspModel.StartHit();
@@ -902,15 +928,15 @@ void dScMg3DEsp_c::CardTouch(int idx) {
     v = gTouchInfo[gActivePlayerSlot].x - (mCards[idx].mX >> 12);
     w = gTouchInfo[gActivePlayerSlot].y - (mCards[idx].mY >> 12);
 
-    if (v < -0xa) return;
-    if (v > 0xa) return;
-    if (w < -0x18) return;
-    if (w > 0x18) return;
+    if (v < -ESP3D_TOUCH_HALF_W) return;
+    if (v > ESP3D_TOUCH_HALF_W) return;
+    if (w < -ESP3D_TOUCH_HALF_H) return;
+    if (w > ESP3D_TOUCH_HALF_H) return;
 
     mTouched += 1;
-    mCards[idx].mTimer = 32;
+    mCards[idx].mTimer = ESP3D_PICK_FRAMES;
     mCards[idx].mSpeed = 0;
-    mCards[idx].mState = 2;
+    mCards[idx].mState = ESP3D_CARD_PICKED;
 
     int dy = ESP3D_CENTER_Y - (mCards[idx].mY >> 12);
     int dx = ESP3D_CENTER_X - (mCards[idx].mX >> 12);
@@ -1017,16 +1043,16 @@ void dScMg3DEsp_c::ClearCards() {
 void dScMg3DEsp_c::SetDifficulty()
 {
     int v = mLevel;
-    int mult = 2;
-    if (v >= 0xf) {
+    int mult = 2; /* flash modes to pick from */
+    if (v >= ESP3D_LEVEL_DIFF3) {
         mDifficulty = 3;
-    } else if (v >= 0xa) {
+    } else if (v >= ESP3D_LEVEL_DIFF2) {
         mDifficulty = 2;
-    } else if (v >= 5) {
+    } else if (v >= ESP3D_LEVEL_DIFF1) {
         mDifficulty = 1;
     } else {
         mDifficulty = 0;
-        mult = 3;
+        mult = 3; /* difficulty 0 picks one more mode */
     }
     mFlashMode = MG_RAND(mult);
 }
@@ -1045,7 +1071,7 @@ void dScMg3DEsp_c::Await() {
     mPhase = ESP_PHASE_RESOLVE;
     for (i = 0; i < ESP3D_NUM_CARDS; i++) {
         if (mCards[i].mActive != 0) {
-            if (mCards[i].mState != 2) {
+            if (mCards[i].mState != ESP3D_CARD_PICKED) {
                 mCards[i].mActive = 0;
                 mCards[i].mVisible = 0;
             }
@@ -1096,7 +1122,7 @@ void dScMg3DEsp_c::ResetRound() {
     mFade = 0;
     mTouched = 0;
     mCorrect = 0;
-    mFlashMode = 0xff;
+    mFlashMode = ESP3D_NO_FLASH;
     mFlashStep = 0;
     mIdleTimer = 0;
     mFlashBeats = 0;
@@ -1108,7 +1134,7 @@ void dScMg3DEsp_c::Results() {
     UpdateRows();
     if (mTimer != 0) {
         mTimer--;
-        if (mTimer == 64) {
+        if (mTimer == ESP3D_REVEAL_FRAME) {
             if (mCorrect != 0) {
                 int idx = gMgScene != 0 ? gMgScene->mHudScore : 0;
                 while (idx >= ESP3D_NUM_CARDS)
@@ -1138,7 +1164,7 @@ void dScMg3DEsp_c::Results() {
                 quot++;
             }
             if (rem == 0 && quot != 0) {
-                if (quot <= 2)
+                if (quot <= ESP3D_ESPER_ROUNDS) /* the first two clears are plain Esper, later ones Super */
                     Mg_SetNextBanner(MG_BANNER_ESPER);
                 else
                     Mg_SetNextBanner(MG_BANNER_SUPER_ESPER);
@@ -1172,10 +1198,10 @@ void dScMg3DEsp_c::Results() {
         if (b != 0)
             ClearCards();
         mIdleTimer++;
-        if (mIdleTimer == 180)
+        if (mIdleTimer == ESP3D_IDLE_FRAMES)
             ClearCards();
-        if (mIdleTimer >= 181)
-            mIdleTimer = 181;
+        if (mIdleTimer >= ESP3D_IDLE_FRAMES + 1)
+            mIdleTimer = ESP3D_IDLE_FRAMES + 1;
     }
 }
 
@@ -1194,7 +1220,7 @@ void dScMg3DEsp_c::Wait()
         return;
     }
     mRoundState = 1;
-    mTimer = 64;
+    mTimer = ESP3D_REVEAL_FRAME;
 }
 
 /* ---- dScMg3DEsp_c ------------------------------------------------------ */
@@ -1283,12 +1309,12 @@ s32 dScMg3DEsp_c::InitResources()
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gSubScreenLayers = DISPLAY_LAYER_OBJ;
-    G3X_SetFog(false, 0, 2, 0x1000);
+    G3X_SetFog(false, 0, 2 /* fog shift */, 0x1000 /* fog offset */);
     InitialiseVramGlobals();
 
     /* main BG0CNT: priority 1 */
     G2_SetBG0Priority(1);
-    Mg_SetTopScreenYOffset(0x10);
+    Mg_SetTopScreenYOffset(ESP3D_TOP_SCREEN_Y_OFFSET_ALT);
 
     mCamera.mLookAt.x = 0;
     mCamera.mLookAt.y = FX32_CONST(208);
@@ -1346,7 +1372,7 @@ s32 dScMg3DEsp_c::InitResources()
 
     StartRound(-1);
 
-    mTimer = 64;
+    mTimer = ESP3D_REVEAL_FRAME;
 
     mCredits = ESP3D_START_CREDITS;
     mCreditsShown = mCredits;
@@ -1359,7 +1385,7 @@ s32 dScMg3DEsp_c::InitResources()
     Mg_ShowBanner(MG_BANNER_LEVEL, ESP3D_BANNER_X, ESP3D_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 
     sMgClearBannerX = ESP3D_BANNER_X;
-    sMgClearBannerY = ~0x3f;
+    sMgClearBannerY = ~0x3f; /* -64: the clear banner starts above the screen */
 
     mHudScore = 0;
 

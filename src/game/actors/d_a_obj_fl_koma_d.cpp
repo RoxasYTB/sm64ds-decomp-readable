@@ -45,7 +45,7 @@ int daObjFl_Koma_D_c::CleanupResources() {
 }
 
 int daObjFl_Koma_D_c::InitResources() {
-    return InitResourcesFrom(&sFlKomaDResources, 0x100);
+    return InitResourcesFrom(&sFlKomaDResources, DEG(1.40625)) /* the spin speed InitResourcesFrom stores in mPrevAngle.z */;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjFl_Koma_D_c through

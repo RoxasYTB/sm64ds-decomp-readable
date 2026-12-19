@@ -31,6 +31,8 @@ enum d_a_obj_emm_log_AssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0
 
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK 0xff
+#define OBJ_EMM_LOG_AMPLITUDE_UNSET 0xff /* amplitude byte read as the default 100.0 */
+#define OBJ_EMM_LOG_BOB_PHASE_STEP DEG(2.8125) /* mBobPhase advance per frame */
 
 struct daObjEmmLog_c_Resources {
     SharedFilePtr *model;
@@ -54,7 +56,7 @@ s32 daObjEmmLog_c::InitResources() {
 
     mBasePosY = mPos.y;
     u8 amplitude = param1 & OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK;
-    if (amplitude == 0xff || param1 == 0)
+    if (amplitude == OBJ_EMM_LOG_AMPLITUDE_UNSET || param1 == 0)
         mBobAmplitude = FX32_CONST(100);
     else
         mBobAmplitude = amplitude * FX32_CONST(10);
@@ -70,7 +72,7 @@ s32 daObjEmmLog_c::Behavior() {
     int m = FX_MUL(mBobAmplitude, s);
     mPos.y = mBasePosY + m;
 
-    mBobPhase += 0x200;
+    mBobPhase += OBJ_EMM_LOG_BOB_PHASE_STEP;
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();

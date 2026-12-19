@@ -58,6 +58,35 @@
 #include "Ov007Figure.h"
 #include "private/BTA_File.h"
 
+/* The face demo's animation sets: Mario and Yoshi by figureIndex, and a third (the Mario "F"
+ * blend set) that figure 0 uses at stroke stage 0. */
+#define FACE_DEMO_SET_MARIO_F 2
+#define FACE_DEMO_NUM_ANIMS   3 /* animation files per set */
+
+#define FIGURE_AMBIENT_COLOR  GX_RGB(15, 15, 15) /* every material's ambient colour */
+#define FIGURE_POLYGON_MODE_TOON 2 /* SetPolygonMode: toon shading */
+#define FIGURE_LIGHT_MASK     3                  /* lights 0 and 1 */
+
+/* The three screen quads (screenSprites indices), centred and 256 px square. */
+#define SCREEN_QUAD_FILL  0 /* corner-colour fill */
+#define SCREEN_QUAD_TILED 1 /* textures[SCREEN_QUAD_TEXTURE] tiled */
+#define SCREEN_QUAD_WHITE 2 /* plain white, alpha-faded */
+#define SCREEN_QUAD_X          FX32_CONST(128) /* centre x, px */
+#define SCREEN_QUAD_Y          FX32_CONST(96)  /* centre y, px */
+#define SCREEN_QUAD_SIZE       256
+#define SCREEN_QUAD_FILL_POLYGON_ID  0x14
+#define SCREEN_QUAD_TEXTURE_POLYGON_ID 0x15
+#define SCREEN_QUAD_WHITE_POLYGON_ID 0x16
+#define SCREEN_QUAD_FILL_DEPTH    0x320ff /* camera distance, Q12: just past 50 */
+#define SCREEN_QUAD_WHITE_DEPTH   0x31f01 /* just short of 50 */
+#define SCREEN_QUAD_TEXTURE       9       /* index in Ov007Work::textures of the tiled texture */
+#define SCREEN_QUAD_TEX_WIDTH     0x20    /* texS of the tiled quad */
+#define SCREEN_QUAD_TEX_REPEAT_U  4
+
+/* SetScreenBlend: the quad's alpha runs from 16 up to 31 (Q12). */
+#define SCREEN_BLEND_ALPHA_MIN    FX32_CONST(16)
+#define SCREEN_BLEND_ALPHA_RANGE  15
+
 /* One sprite's corner-colour pair (BGR555): `outer` feeds cornerColors[0]
  * and [3], `inner` cornerColors[1] and [2]. */
 typedef struct Ov007CornerPair {
@@ -813,31 +842,31 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
     const int *setFiles, *figureFiles;
 
     if (figureIndex == 0 && stage == 0)
-        set = 2;
+        set = FACE_DEMO_SET_MARIO_F;
     else
         set = figureIndex;
     file = FileCache_Get(gFaceDemoModelSlots[figureIndex]);
     setFiles = (&gFaceDemoAnimSlots[2])[set];
     figureFiles = gFaceDemoAnimSlots[figureIndex];
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < FACE_DEMO_NUM_ANIMS; i++) {
         gFaceDemoBcaFiles[i] = FileCache_Get(setFiles[i]);
         gFaceDemoBtpFiles[i] = FileCache_Get(figureFiles[i]);
     }
     ((BMD_File *)file)->BuildInverseBindMatrices();
-    model = Model_Create(file, 6);
-    Model_BindBoneAnims(model, gFaceDemoBcaFiles, 3);
-    Model_BindTexPatternAnims(model, gFaceDemoBtpFiles, 3);
-    Model_BindTexSrtAnims(model, gFaceDemoBtaSets[set], 3);
-    model->model->SetAmbient(0x3def);
-    model->model->SetPolygonMode(2);
-    Model_SetLightMask(model, 3);
+    model = Model_Create(file, OV007_MODEL_HALF_RATE_FILL | OV007_MODEL_CROSSFADE);
+    Model_BindBoneAnims(model, gFaceDemoBcaFiles, FACE_DEMO_NUM_ANIMS);
+    Model_BindTexPatternAnims(model, gFaceDemoBtpFiles, FACE_DEMO_NUM_ANIMS);
+    Model_BindTexSrtAnims(model, gFaceDemoBtaSets[set], FACE_DEMO_NUM_ANIMS);
+    model->model->SetAmbient(FIGURE_AMBIENT_COLOR);
+    model->model->SetPolygonMode(FIGURE_POLYGON_MODE_TOON);
+    Model_SetLightMask(model, FIGURE_LIGHT_MASK);
     return model;
 }
 
 /* Builds the scene for the work block's figureIndex (see the banner) and
  * sets modelReady. The three quads cover the screen at 256 x 256 pixels on
  * camera 1, each a little nearer than the last: [0] a corner-colour fill,
- * [1] textures[9] tiled four times across, [2] plain white. */
+ * [1] textures[SCREEN_QUAD_TEXTURE] tiled four times across, [2] plain white. */
 extern "C" void FigureScene_Create(void) {
     int i;
     Ov007Sprite *sprite;
@@ -852,35 +881,35 @@ extern "C" void FigureScene_Create(void) {
     MenuEffect_Spawn(0, &pos);
     MenuEffect_Spawn(1, &pos);
     gMenuWork->modelGrowth = 0x1000;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
         gMenuWork->screenSprites[i] = Sprite_Create(1);
         sprite = gMenuWork->screenSprites[i];
-        sprite->screenX = 0x80000;
-        sprite->screenY = 0x60000;
-        sprite->width = sprite->height = 256;
+        sprite->screenX = SCREEN_QUAD_X;
+        sprite->screenY = SCREEN_QUAD_Y;
+        sprite->width = sprite->height = SCREEN_QUAD_SIZE;
         sprite->cornerColors[0] = sprite->cornerColors[3] = 0;
         sprite->cornerColors[1] = sprite->cornerColors[2] = 0;
         switch (i) {
-        case 0:
-            sprite->polygonId = 0x14;
-            sprite->depth = -0x320ff;
-            sprite->drawFlags |= 2;
+        case SCREEN_QUAD_FILL:
+            sprite->polygonId = SCREEN_QUAD_FILL_POLYGON_ID;
+            sprite->depth = -SCREEN_QUAD_FILL_DEPTH;
+            sprite->drawFlags |= SPRITE_DRAW_CORNER_COLORS;
             break;
-        case 1:
-            sprite->polygonId = 0x15;
+        case SCREEN_QUAD_TILED:
+            sprite->polygonId = SCREEN_QUAD_TEXTURE_POLYGON_ID;
             sprite->depth = -FX32_CONST(50);
-            *sprite->frames = gMenuWork->textures[9];
-            sprite->texS = 0x20;
-            sprite->repeatU = 4;
+            *sprite->frames = gMenuWork->textures[SCREEN_QUAD_TEXTURE];
+            sprite->texS = SCREEN_QUAD_TEX_WIDTH;
+            sprite->repeatU = SCREEN_QUAD_TEX_REPEAT_U;
             sprite->repeatV = 1;
-            sprite->drawFlags |= 2;
+            sprite->drawFlags |= SPRITE_DRAW_CORNER_COLORS;
             break;
-        case 2:
-            sprite->polygonId = 0x16;
-            sprite->depth = -0x31f01;
+        case SCREEN_QUAD_WHITE:
+            sprite->polygonId = SCREEN_QUAD_WHITE_POLYGON_ID;
+            sprite->depth = -SCREEN_QUAD_WHITE_DEPTH;
             sprite->color = GX_RGB(31, 31, 31);
-            sprite->alpha = 0x1000;
-            sprite->drawFlags |= 1;
+            sprite->alpha = FX32_CONST(1.0);
+            sprite->drawFlags |= SPRITE_DRAW_PLAIN;
             break;
         }
         Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
@@ -906,12 +935,12 @@ void FigureScene_Destroy(void) {
     stage = gMenuWork->strokeStage[figureIndex];
     set = figureIndex;
     if (figureIndex == 0 && stage == 0)
-        set = 2;
+        set = FACE_DEMO_SET_MARIO_F;
     FileCache_Release(gFaceDemoModelSlots[figureIndex]);
     {
         const int *setFiles = (&gFaceDemoAnimSlots[2])[set];
         const int *figureFiles = gFaceDemoAnimSlots[set];
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < FACE_DEMO_NUM_ANIMS; i++) {
             FileCache_Release(setFiles[i]);
             FileCache_Release(figureFiles[i]);
         }
@@ -929,7 +958,7 @@ void FigureScene_Destroy(void) {
         gMenuWork->altFigure->DestroyFigure();
         gMenuWork->altFigure = 0;
     }
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
         if (gMenuWork->screenSprites[i] != 0) {
             Sprite_Destroy(gMenuWork->screenSprites[i]);
             gMenuWork->screenSprites[i] = 0;
@@ -951,7 +980,7 @@ static inline int MulFx(int a, int b) {
 extern "C" void FigureScene_SetScreenBlend(int t) {
     int i;
     Ov007Sprite *sprite;
-    int falling = 0x1000 - (t - 0x800) * 2;
+    int falling = FX32_CONST(1.0) - (t - FX32_CONST(0.5)) * 2;
     int rising = t * 2;
     for (i = 0; i < 2; i++) {
         sprite = gMenuWork->screenSprites[i];
@@ -962,9 +991,9 @@ extern "C" void FigureScene_SetScreenBlend(int t) {
             Color_Blend(t, gScreenBlendColorsFrom[i].inner, gScreenBlendColorsTo[i].inner);
         sprite->cornerColors[1] = sprite->cornerColors[2];
         if (i == 1) {
-            int ramp = (t >= 0x800) ? falling : rising;
-            int curve = MulFx(ramp, 0x2000 - ramp);
-            sprite->alpha = (0x1000 - curve) * 0xf + 0x10000;
+            int ramp = (t >= FX32_CONST(0.5)) ? falling : rising;
+            int curve = MulFx(ramp, FX32_CONST(2.0) - ramp);
+            sprite->alpha = (FX32_CONST(1.0) - curve) * SCREEN_BLEND_ALPHA_RANGE + SCREEN_BLEND_ALPHA_MIN;
         }
     }
 }

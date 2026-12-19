@@ -53,6 +53,22 @@
 #define ASSET_SDOWN_BCA          0x8092
 #define ASSET_STRUGGLE_BCA       0x80a4
 #define ASSET_WJMP_BCA           0x80be
+#define JUMP3D_MAX_TUNING        0x3000
+#define JUMP3D_MARIO_SIZE        0xb8 /* sizeof dMgJump3DMario_c, the stride of the pool */
+#define JUMP3D_LAYOUT_SIZE       0x24 /* bytes per sJump3DRoundLayouts entry */
+#define JUMP3D_LAYOUT_SLOT_SIZE  0xc  /* bytes per slot of a layout */
+#define JUMP3D_NUM_ADAPTERS      3
+#define JUMP3D_PUFF_Y            0xc0
+#define JUMP3D_DAMP_FRAMES       40
+#define JUMP3D_RESPAWN_FRAMES    32
+#define JUMP3D_SPAWN_WAIT_FRAMES 60
+#define JUMP3D_TOUCH_DY          0x20 /* a Mario is hit by a tap within a box centred this many px above its screen y ... */
+#define JUMP3D_TOUCH_HALF_W      0x18 /* ... of this half width ... */
+#define JUMP3D_TOUCH_HALF_H      0x26 /* ... and half height */
+#define JUMP3D_SCREEN_CENTER_X   0x80
+#define JUMP3D_SPAWN_SPREAD      0xc0
+#define JUMP3D_STEP_FRAME_A      0xc  /* animation frames on which the step sound plays */
+#define JUMP3D_STEP_FRAME_B      0x18
 
 static const int kWallX = 0x6c000;   /* mPos.x clamp: the arena walls */
 static const int kScreenYMax = 0xbc; /* past this mScreenY the Mario damps out */
@@ -123,20 +139,20 @@ void Puff_ClearAll(int a, OamAttr **b);
 
 void Jump3D_SetTuning(int a) {
     int b;
-    if (a > 0x3000) a = 0x3000;
+    if (a > JUMP3D_MAX_TUNING) a = JUMP3D_MAX_TUNING;
     b = FX_Sqrt(a);
     sJump3DFallSpeed = FX_MUL(b, -FX32_CONST(2.25));
-    sJump3DGravityStep = FX_MUL(a, 0xe0);
-    sJump3DRiseVy = FX_MUL(b, 0x4c00);
+    sJump3DGravityStep = FX_MUL(a, FX32_CONST(0.0546875));
+    sJump3DRiseVy = FX_MUL(b, FX32_CONST(4.75));
     sJump3DMoveSpeed = FX_MUL(b, FX32_CONST(0.125));
-    sJump3DStartVx = FX_MUL(b, 0x180);
-    sJump3DBounceVy = FX_MUL(b, 0x5000);
+    sJump3DStartVx = FX_MUL(b, FX32_CONST(0.09375));
+    sJump3DBounceVy = FX_MUL(b, FX32_CONST(5.0));
 }
 
 void Jump3D_DrawAll(void) {
     int i;
     for (i = 0; i < sJump3DMarioCount; i++) {
-        ((dMgJump3DMario_c *)(sJump3DMarioPool + i * 0xb8))->Draw();
+        ((dMgJump3DMario_c *)(sJump3DMarioPool + i * JUMP3D_MARIO_SIZE))->Draw();
     }
     Puff_DrawAll();
 }
@@ -145,7 +161,7 @@ void Jump3D_UpdateAll(void) {
     int i;
     sJump3DSpinAngle = sJump3DSpinAngle + DEG(11.25);
     for (i = 0; i < sJump3DMarioCount; i++) {
-        ((dMgJump3DMario_c *)(sJump3DMarioPool + i * 0xb8))->Update();
+        ((dMgJump3DMario_c *)(sJump3DMarioPool + i * JUMP3D_MARIO_SIZE))->Update();
     }
     Puff_UpdateAll();
 }
@@ -157,16 +173,16 @@ extern "C" void Jump3D_Arrange(u32 a0, u32 a1)
     sJump3DArrangeLevel = a0;
     sJump3DLayout = a1;
     if (a0 < 5) {
-        x = a0 * 0x140 + 0x1000;
+        x = a0 * FX32_CONST(0.078125) + FX32_CONST(1.0);
     } else {
-        x = (a0 % 5 + a0 / 5) * 0x280 + 0x1000;
+        x = (a0 % 5 + a0 / 5) * FX32_CONST(0.15625) + FX32_CONST(1.0);
     }
     Jump3D_SetTuning(x);
     if ((u32)sJump3DArrangeLevel % 5 == 0) {
         sJump3DMariosLeft = sJump3DMarioCount;
     }
     for (i = 0; i < sJump3DMarioCount; i++) {
-        ((dMgJump3DMario_c *)(sJump3DMarioPool + i * 0xb8))->HideAndIdle();
+        ((dMgJump3DMario_c *)(sJump3DMarioPool + i * JUMP3D_MARIO_SIZE))->HideAndIdle();
     }
     Puff_ClearAll(sJump3DMarioCount - sJump3DMariosLeft, 0);
     sJump3DRisenOutCount = 0;
@@ -207,7 +223,7 @@ void Jump3D_SetLowGravity(void) {
         ((dMgJump3DMario_c *)(sJump3DMarioPool + off))->StartFallOut();
         ((dMgJump3DMario_c *)(sJump3DMarioPool + off))->UpdateModelMatrix();
         i++;
-        off += 0xb8;
+        off += JUMP3D_MARIO_SIZE;
     } while (i < sJump3DMarioCount);
 }
 
@@ -226,7 +242,7 @@ void Jump3D_StopGravity(void) {
         ((dMgJump3DMario_c *)(sJump3DMarioPool + off))->StartRiseOut();
         ((dMgJump3DMario_c *)(sJump3DMarioPool + off))->UpdateModelMatrix();
         i++;
-        off += 0xb8;
+        off += JUMP3D_MARIO_SIZE;
     } while (i < sJump3DMarioCount);
 }
 
@@ -330,7 +346,7 @@ void Jump3D_StartRoundLayout(void) {
     ooff = 0;
     do {
         Jump3DLayoutSlot *e =
-            (Jump3DLayoutSlot *)((char *)sJump3DRoundLayouts + sJump3DLayout * 0x24 + eoff);
+            (Jump3DLayoutSlot *)((char *)sJump3DRoundLayouts + sJump3DLayout * JUMP3D_LAYOUT_SIZE + eoff);
         s16 windUp = e->windUpTimer;
         ((dMgJump3DMario_c *)(sJump3DMarioPool + ooff))->StartWindUp(windUp);
         ((dMgJump3DMario_c *)(sJump3DMarioPool + ooff))->mPos.x = e->x;
@@ -341,8 +357,8 @@ void Jump3D_StartRoundLayout(void) {
         }
         ((dMgJump3DMario_c *)(sJump3DMarioPool + ooff))->UpdateModelMatrix();
         i++;
-        eoff += 0xc;
-        ooff += 0xb8;
+        eoff += JUMP3D_LAYOUT_SLOT_SIZE;
+        ooff += JUMP3D_MARIO_SIZE;
     } while (i < sJump3DMarioCount);
 }
 
@@ -363,10 +379,10 @@ extern "C" int Jump3D_InitPool(char *base, int count)
             ((dMgJump3DMario_c *)(sJump3DMarioPool + off))->HideAndIdle();
             ((dMgJump3DMario_c *)(sJump3DMarioPool + off))->UpdateModelMatrix();
             q = sJump3DMarioPool + off;
-            if (i < 3)
+            if (i < JUMP3D_NUM_ADAPTERS)
                 sJumpAdapters[i] = q;
             i++;
-            off += 0xb8;
+            off += JUMP3D_MARIO_SIZE;
         } while (i < sJump3DMarioCount);
     }
     sJump3DFallSpeed = -0x1e00;
@@ -424,10 +440,10 @@ void dMgJump3DMario_c::Draw()
         Camera_ProjectToScreen16(sMgCurCamera, &mPos, screen);
 
         wave = FX_SinIdx(sJump3DSpinAngle >> 4);
-        screen[1] = screen[1] - (((wave << 2) + 0x30000) >> 12);
-        scaleX = FX_Inv((wave >> 2) + 0x1000);
+        screen[1] = screen[1] - (((wave << 2) + FX32_CONST(48)) >> 12);
+        scaleX = FX_Inv((wave >> 2) + FX32_CONST(1.0));
 
-        scaleY = -FX_Inv((FX_CosIdx(sJump3DSpinAngle >> 4) >> 2) + 0x1000);
+        scaleY = -FX_Inv((FX_CosIdx(sJump3DSpinAngle >> 4) >> 2) + FX32_CONST(1.0));
 
         /* Zero it through `int *`: writing mtx.a..mtx.d instead costs 11 words
            (notes/experiments/jump3d-2711-mtx-intptr-zeroing.md). */
@@ -458,7 +474,7 @@ void dMgJump3DMario_c::StateDamp()
     if (mTimer == 0) {
         ApproachLinear(sJump3DMariosLeft, 0, 1);
         Sound::PlayBank2_2D(NCS_SE_MGM_HERU_MARIO);
-        Puff_Spawn(mScreenX, 0xc0);
+        Puff_Spawn(mScreenX, JUMP3D_PUFF_Y);
         EnterRespawn();
         return;
     }
@@ -479,7 +495,7 @@ void dMgJump3DMario_c::EnterDamp()
     else
         Sound::PlayBank2_2D(NCS_SE_MGS_MVFALL1);
     mAnmModel.SetAnim(sJump3DAnimStruggle, ANIM_LOOP, kAnimSpeed, 0);
-    mTimer = 40;
+    mTimer = JUMP3D_DAMP_FRAMES;
     mState = &dMgJump3DMario_c::StateDamp;
 }
 
@@ -499,18 +515,18 @@ void dMgJump3DMario_c::StateHold()
            costs 5 words (notes/experiments/jump3d-2711-statehold-flag-reuse.md). */
         flag = gTouchInfo[idx].y;
         int b = flag;
-        int x = mScreenY - 0x20;
+        int x = mScreenY - JUMP3D_TOUCH_DY;
         int dz = mScreenX - gTouchInfo[idx].x;
         if (dz < 0) {
             dz = -dz;
         }
-        if (dz < 0x18) {
+        if (dz < JUMP3D_TOUCH_HALF_W) {
             int dx = x - b;
             if (dx < 0) {
                 dx = -dx;
             }
-            if (dx < 0x26) {
-                ApproachLinear2(mTimer, 0, 8);
+            if (dx < JUMP3D_TOUCH_HALF_H) {
+                ApproachLinear2(mTimer, 0, 8 /* frames removed per held frame */);
             }
         }
     }
@@ -561,7 +577,7 @@ void dMgJump3DMario_c::EnterHold()
     mAnmModel.SetAnim(sJump3DAnimSdown, ANIM_PLAY_ONCE, kAnimSpeed, 0);
     mAnmModel.dExtFrameCtrl_c::currFrame = 0;
     Sound_PlayBank1Panned(0, NCS_SE_VO_DAMAGE_S, mPos.x);
-    mTimer = 32;
+    mTimer = JUMP3D_RESPAWN_FRAMES;
     mState = &dMgJump3DMario_c::StateHold;
 }
 
@@ -597,15 +613,15 @@ void dMgJump3DMario_c::StateMove()
             int ax = gTouchInfo[idx].x;
             int az = gTouchInfo[idx].y;
             int dx = mScreenX - ax;
-            int ym = (int)y - 0x20;
+            int ym = (int)y - JUMP3D_TOUCH_DY;
             int t = dx < 0 ? -dx : dx;
 
-            if (t < 0x18) {
+            if (t < JUMP3D_TOUCH_HALF_W) {
                 t = ym - az;
                 if (t < 0) t = -t;
-                if (t < 0x26 && (int)y < kScreenYMax) {
+                if (t < JUMP3D_TOUCH_HALF_H && (int)y < kScreenYMax) {
                     Vector3 v;
-                    v.x = (ax - 0x80) << 12;
+                    v.x = (ax - JUMP3D_SCREEN_CENTER_X) << 12;
                     v.y = (-az) << 12;
                     v.z = 0;
                     mVel.y = sJump3DRiseVy;
@@ -695,8 +711,8 @@ void dMgJump3DMario_c::StartFallOut()
 void dMgJump3DMario_c::StateRiseOut()
 {
     if (mAnmModel.file == sJump3DAnimRollJump) {
-        if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(0xc) ||
-            mAnmModel.dExtFrameCtrl_c::WillHitFrame(0x18))
+        if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(JUMP3D_STEP_FRAME_A) ||
+            mAnmModel.dExtFrameCtrl_c::WillHitFrame(JUMP3D_STEP_FRAME_B))
             D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
     }
     if (mPos.y <= FX32_CONST(384))
@@ -741,8 +757,8 @@ void dMgJump3DMario_c::StateBounce()
     }
 
     if (mAnmModel.file == sJump3DAnimRollJump) {
-        if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(0xc) != 0 ||
-            mAnmModel.dExtFrameCtrl_c::WillHitFrame(0x18) != 0)
+        if (mAnmModel.dExtFrameCtrl_c::WillHitFrame(JUMP3D_STEP_FRAME_A) != 0 ||
+            mAnmModel.dExtFrameCtrl_c::WillHitFrame(JUMP3D_STEP_FRAME_B) != 0)
             D3D_PlaySeAtX(NCS_SE_MGS_MJUMP1, mPos.x);
     }
 
@@ -833,11 +849,11 @@ void dMgJump3DMario_c::StateRespawn()
     if (mTimer == 0) {
         mPos.y = FX32_CONST(256);
         rnd = RAND_FX();
-        mPos.x = (rnd - FX32_CONST(0.5)) * 0xc0;
+        mPos.x = (rnd - FX32_CONST(0.5)) * JUMP3D_SPAWN_SPREAD; /* x: random spread of +/-96 px */
         mVel.y = 0;
         speed = sJump3DMoveSpeed;
         rnd = RAND_FX();
-        mVel.x = FX_MUL((rnd - 0x800) << 1, speed);
+        mVel.x = FX_MUL((rnd - FX32_CONST(0.5)) << 1, speed);
         mAnmModel.SetAnim(sJump3DAnimWallJump, ANIM_PLAY_ONCE, kAnimSpeed, 0);
         EnterMove();
         return;
@@ -849,7 +865,7 @@ void dMgJump3DMario_c::StateRespawn()
 
 void dMgJump3DMario_c::EnterRespawn()
 {
-    mTimer = 60;
+    mTimer = JUMP3D_SPAWN_WAIT_FRAMES;
     mPos.y = FX32_CONST(256);
     mVel.y = 0;
     mAnmModel.SetAnim(sJump3DAnimWallJump, ANIM_PLAY_ONCE, kAnimSpeed, 0);

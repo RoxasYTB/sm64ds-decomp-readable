@@ -17,6 +17,9 @@
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04a7 };
+#define OBJ_TBOX_ACTOR_PLAYER 0xbf /* actor id of a player */
+#define OBJ_TBOX_REVEAL_FRAME 0x14 /* frame of the opening animation where the content appears */
+#define OBJ_TBOX_STAR_HOW_TO_SPAWN 4 /* UntrackAndSpawnStar's howToSpawnStar */
 
 #include "daObjTbox_c.h"
 #include "daPly_c.h"
@@ -137,7 +140,7 @@ void daObjTbox_c::State0() {
         return;
 
     int isPlayer = player->actorID;
-    isPlayer = isPlayer == 0xbf;
+    isPlayer = isPlayer == OBJ_TBOX_ACTOR_PLAYER;
     if (isPlayer != false) {
         Vector3 *playerPosPtr = &player->mPos;
         Vector3 playerPos;
@@ -203,7 +206,7 @@ void daObjTbox_c::InitState1() {
 
 void daObjTbox_c::State1() {
     mAnmModel.Advance();
-    if (((u32)(mAnmModel.currFrame << 4) >> 0x10) == 0x14) {
+    if (((u32)(mAnmModel.currFrame << 4) >> 0x10) == OBJ_TBOX_REVEAL_FRAME) {
         daPly_c *player = ClosestPlayer();
 
         Vector3 spawnPos;
@@ -251,7 +254,7 @@ void daObjTbox_c::State2() {
         spawnPos.y = mPos.y;
         spawnPos.z = mPos.z;
         spawnPos.y += FX32_CONST(200);
-        UntrackAndSpawnStar(mTrackedStarID, mStarID, spawnPos, 4);
+        UntrackAndSpawnStar(mTrackedStarID, mStarID, spawnPos, OBJ_TBOX_STAR_HOW_TO_SPAWN);
     }
 
     mFlags |= MFLAG_CLIP_BEHAVIOR;

@@ -52,11 +52,36 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define NKNK_SMALL_SCALE 0x599        /* scale (fx32, about 0.35) of the small NOKONOKO_S */
+#define NKNK_TURN_RANDOM_MASK 0x1fff  /* random part of a turn, under 45 degrees (16-bit angle) */
+#define NKNK_FAR_DIST 0x7FFFFFFF      /* starting bestDist of a nearest-target search */
+
 #define NKNK_SLIDE_DECEL 0x4cc       /* SlideToStop's argument while the shell slides */
 #define NKNK_DIVE_SLIDE_DECEL 0x800  /* SlideToStop's argument in UpdateDive */
 #define NKNK_WALK_ACCEL 0x4cc        /* ApproachLinear step of mHorzSpeed while it walks */
 #define NKNK_VERT_SPEED_DIVISOR 30          /* mSpeed.y = distance / this: the vertical speed to cover it */
 #define NKNK_RANDOM_BIT15 0x8000     /* top bit of the 16-bit random value: a coin flip */
+#define NKNK_COIN_KIND 2 /* GivePlayerCoins' last argument for the coin it pays */
+#define NKNK_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define NKNK_CLIFF_ANGLE_LIMIT 0x3800 /* IsGoingOffCliff angle limit, about 79 degrees */
+#define NKNK_MATERIAL_NO_SHELL 1 /* material list index shown for the shell-less variant and hidden otherwise */
+#define NKNK_MATERIAL_SHELL 2 /* material list index shown while the shell is on */
+#define NKNK_WALK_STEP_1_FIRST 2 /* walk animation frames in which a foot lands and kicks up dust: two windows */
+#define NKNK_WALK_STEP_1_LAST 8
+#define NKNK_WALK_STEP_2_FIRST 0x13
+#define NKNK_WALK_STEP_2_LAST 0x19
+#define NKNK_RUN_STEP_1_FIRST 2 /* the same for the run animation */
+#define NKNK_RUN_STEP_1_LAST 5
+#define NKNK_RUN_STEP_2_FIRST 8
+#define NKNK_RUN_STEP_2_LAST 0xb
+#define NKNK_LANDING_DUST_FRAME 0x1e /* animation frame on which the landing dust is spawned */
+#define NKNK_DIVE_BOOST_DIV 5 /* the dive speed is mHorzSpeed plus a fifth of it */
+#define NKNK_WAIT_RAND_RANGE 70 /* the timer is a random 0..69 frames */
+#define NKNK_WAIT_MIN_FRAMES 30 /* plus this */
+#define NKNK_BLUE_COIN_PARAM 2 /* spawnParam of the blue coin it drops */
+#define NKNK_DUST_OFFSET_NOKONOKO 0xf /* units the footstep dust is raised and pushed out for the big NOKONOKO */
+#define NKNK_DUST_OFFSET_SMALL 0xa /* the same for the small one */
+#define NKNK_DUST_SELF_DESTRUCT_FLAG 0xf9 /* argument of Particle::SetSelfDestructFlag for the footstep dust */
 
 #define NKNK_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
 
@@ -171,7 +196,7 @@ void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
         if (OnYoshiTryEat() == YOSHI_EAT_HOLD && !player.IsCollectingCap()) {
             player.RegisterEggCoinCount(0, 0, 1);
         } else {
-            GivePlayerCoins(player, 1, 2);
+            GivePlayerCoins(player, 1, NKNK_COIN_KIND);
         }
     }
     KillAndTrackInDeathTable();
@@ -212,9 +237,9 @@ int daNknk_c::InitResources()
     {
         mKoopaVariant = KOOPA_VARIANT_SMALL;
         mAnimSpeed = FX32_CONST(2);
-        mScale.x = 0x599;
-        mScale.y = 0x599;
-        mScale.z = 0x599;
+        mScale.x = NKNK_SMALL_SCALE;
+        mScale.y = NKNK_SMALL_SCALE;
+        mScale.z = NKNK_SMALL_SCALE;
         r = FX32_CONST(30);
         h = FX32_CONST(50);
     }
@@ -259,7 +284,7 @@ int daNknk_c::Behavior()
     int state;
     int kind;
 
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3) != 0)
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, NKNK_KILL_MODE) != 0)
         return 1;
 
     MakeVanishLuigiWork(mdCc_c);
@@ -328,7 +353,7 @@ int daNknk_c::Behavior()
         UpdatePos(&mdCc_c);
 
         if (mDeathState == ENEMY_DEATH_NONE && mState != 0) {
-            if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), 0x3800, false, true, FX32_CONST(50)) != 0) {
+            if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), NKNK_CLIFF_ANGLE_LIMIT, false, true, FX32_CONST(50)) != 0) {
                 mPos.x = mSafePos.x;
                 mPos.y = mSafePos.y;
                 mPos.z = mSafePos.z;
@@ -363,11 +388,11 @@ int daNknk_c::Render()
     if (b)
         return 1;
     if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL) {
-        mAnmModel.ShowMaterial(0, 1);
-        mAnmModel.HideMaterial(0, 2);
+        mAnmModel.ShowMaterial(0, NKNK_MATERIAL_NO_SHELL);
+        mAnmModel.HideMaterial(0, NKNK_MATERIAL_SHELL);
     } else {
-        mAnmModel.HideMaterial(0, 1);
-        mAnmModel.ShowMaterial(0, 2);
+        mAnmModel.HideMaterial(0, NKNK_MATERIAL_NO_SHELL);
+        mAnmModel.ShowMaterial(0, NKNK_MATERIAL_SHELL);
     }
     Vector3 saved = mScale;
     if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == KOOPA_VARIANT_SMALL) {
@@ -404,7 +429,7 @@ int daNknk_c::CleanupResources()
 
 void daNknk_c::UpdateWait() {
     mHorzSpeed = 0;
-    if (mAnimIndex == 2) {
+    if (mAnimIndex == ANIM_WALK_ED) {
         if (mAnmModel.Finished() == 0)
             return;
         SetAnimByIndex(ANIM_WAIT1);
@@ -422,10 +447,10 @@ void daNknk_c::UpdateWait() {
     else
         mState = SHELL_STATE_WALK;
     if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15) {
-        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
         mTargetAngle = (s16)(mPrevAngle.y - r);
     } else {
-        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
         mTargetAngle = (s16)(mPrevAngle.y + r);
     }
     TryStartRun();
@@ -441,8 +466,8 @@ void daNknk_c::UpdateWalkWithShell() {
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
         ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
-    if (mAnimIndex == 1) {
-        SpawnFootstepDust(2, 8, 0x13, 0x19);
+    if (mAnimIndex == ANIM_WALK) {
+        SpawnFootstepDust(NKNK_WALK_STEP_1_FIRST, NKNK_WALK_STEP_1_LAST, NKNK_WALK_STEP_2_FIRST, NKNK_WALK_STEP_2_LAST);
     }
     switch (mWalkState) {
     case WALK_STATE_START:
@@ -459,8 +484,8 @@ void daNknk_c::UpdateWalkWithShell() {
 }
 
 void daNknk_c::UpdateRun() {
-    if (mAnimIndex == 3)
-        SpawnFootstepDust(2, 5, 8, 0xb);
+    if (mAnimIndex == ANIM_RUN)
+        SpawnFootstepDust(NKNK_RUN_STEP_1_FIRST, NKNK_RUN_STEP_1_LAST, NKNK_RUN_STEP_2_FIRST, NKNK_RUN_STEP_2_LAST);
 
     if (mModelIndex != 0) {
         if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && DistToClosestPlayer() > FX32_CONST(800)) {
@@ -511,7 +536,7 @@ void daNknk_c::UpdateShellSlide() {
         }
     }
 
-    if (mAnmModel.WillHitFrame(0x1e) != 0)
+    if (mAnmModel.WillHitFrame(NKNK_LANDING_DUST_FRAME) != 0)
         SpawnLandingDust();
     if (mAnmModel.Finished() == 0)
         return;
@@ -536,8 +561,8 @@ void daNknk_c::UpdateChaseShell() {
     int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
-    if (mAnimIndex == 3)
-        SpawnFootstepDust(2, 5, 8, 0xb);
+    if (mAnimIndex == ANIM_RUN)
+        SpawnFootstepDust(NKNK_RUN_STEP_1_FIRST, NKNK_RUN_STEP_1_LAST, NKNK_RUN_STEP_2_FIRST, NKNK_RUN_STEP_2_LAST);
 
     if (mTurning) {
         mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
@@ -558,10 +583,10 @@ void daNknk_c::UpdateChaseShell() {
                 } else {
                     if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15)
                         mTargetAngle -=
-                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
                     else
                         mTargetAngle +=
-                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
                     mTurnTimer = NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES;
                 }
             }
@@ -587,7 +612,7 @@ void daNknk_c::UpdateChaseShell() {
 
     mPrevAngle.y = mTargetAngle;
     mState = NOSHELL_STATE_DIVE;
-    mHorzSpeed += mHorzSpeed / 5;
+    mHorzSpeed += mHorzSpeed / NKNK_DIVE_BOOST_DIV;
     mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
     SetAnimByIndex(ANIM_DIVE_ST);
     mTimer = NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES;
@@ -629,7 +654,7 @@ void daNknk_c::UpdateDive() {
         }
     }
 
-    if (mAnmModel.WillHitFrame(0x1e) != 0)
+    if (mAnmModel.WillHitFrame(NKNK_LANDING_DUST_FRAME) != 0)
         SpawnLandingDust();
     if (mAnmModel.Finished() == 0)
         return;
@@ -725,7 +750,7 @@ void daNknk_c::UpdateWalkStart() {
     if (mAnmModel.Finished() == 0)
         return;
     mWalkState++;
-    mTimer = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 70 + 30);
+    mTimer = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % NKNK_WAIT_RAND_RANGE + NKNK_WAIT_MIN_FRAMES);
     SetAnimByIndex(ANIM_WALK);
 }
 
@@ -917,7 +942,7 @@ void daNknk_c::DropShell() {
 dActor_c *daNknk_c::FindNearestShell() {
     dActor_c *found = 0;
     dActor_c *best = 0;
-    fx32 bestDist = 0x7FFFFFFF;
+    fx32 bestDist = NKNK_FAR_DIST;
     while (1) {
         found = dActor_c::FindWithActorID(ACTOR_SHELL /* SHELL */, found);
         if (!found) break;
@@ -993,7 +1018,7 @@ void daNknk_c::SpawnBlueCoin() {
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    dActor_c::Spawn(ACTOR_BLUE_COIN, 2, pos, 0, mAreaId, -1);
+    dActor_c::Spawn(ACTOR_BLUE_COIN, NKNK_BLUE_COIN_PARAM, pos, 0, mAreaId, -1);
 }
 
 /* idx indexes sNknkAnimFiles, whose nine handles are, in order:
@@ -1026,7 +1051,7 @@ void daNknk_c::SpawnFootstepDust(
         pos.y = mPos.y;
         pos.z = mPos.z;
         iscb = actorID == ACTOR_NOKONOKO;
-        k = iscb ? 0xf : 0xa;
+        k = iscb ? NKNK_DUST_OFFSET_NOKONOKO : NKNK_DUST_OFFSET_SMALL;
         pos.y = pos.y + (k << 12);
         if (h <= a2) {
             idx = (unsigned short)ang >> 4;
@@ -1038,7 +1063,7 @@ void daNknk_c::SpawnFootstepDust(
             pos.z += k * FX_CosIdx(idx);
         }
         uid = Particle::System::New(0, kPtclFootstepDust, pos.x, pos.y, pos.z, 0, 0);
-        Particle::SetSelfDestructFlag(0xf9);
+        Particle::SetSelfDestructFlag(NKNK_DUST_SELF_DESTRUCT_FLAG);
         if (uid == 0) return;
         ps = Particle::System::FromUniqueID(uid);
         if (ps == 0) return;

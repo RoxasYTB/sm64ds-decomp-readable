@@ -41,6 +41,7 @@ enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WA
 #include "SpawnInfo.h"
 
 /* The last argument of each model's SetFile. */
+#define OBJ_TD_WATER_DRAIN_EVENT_BIT 0xe /* Event bit set when the drain lid (d_a_obj_tt_futa) is pounded off; the water and lid read it */
 #define OBJ_TD_WATER_TD_OBJ_WATER_POLYGON_ID 0x14 /* SetFile: the model's polygon ID */
 
 struct KCL_File;
@@ -82,7 +83,7 @@ s32 daObjTdWater_c::InitResources() {
 
     /* The water only survives the spawn while the level's event bit 0xe is
        clear -- returning 0 makes fBase_c drop the actor on the spot. */
-    return Event::GetBit(0xe) == 0;
+    return Event::GetBit(OBJ_TD_WATER_DRAIN_EVENT_BIT) == 0;
 }
 
 s32 daObjTdWater_c::Behavior() {

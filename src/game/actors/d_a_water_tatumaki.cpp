@@ -35,6 +35,8 @@
  *   this TU in ROM order. D2 still has no cartridge home.
  */
 
+#define WATER_TATUMAKI_POS_SHIFT 3 /* mPos shifted down by 3 for the model matrix */
+
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daWater_Tatumaki_c_AssetId {
     ASSET_WATER_TATUMAKI_BCA = 0x04a8,
@@ -248,7 +250,7 @@ int daWater_Tatumaki_c::SetState(const State *state) {
 /* Rebuild the model matrix from the position and angles. */
 void daWater_Tatumaki_c::UpdateModelMatrix() {
     Vector3 pos;
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, WATER_TATUMAKI_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;

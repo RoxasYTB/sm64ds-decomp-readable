@@ -47,6 +47,12 @@ enum daObjCtMecha04_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA04_SHADOW_ALPHA 15
+#define OBJ_CT_MECHA04_BELT_ACCEL 0xcc /* ApproachLinear step of mBeltSpeed per frame (fx32, about 0.05) */
+#define OBJ_CT_MECHA04_DIR_STEPS 7 /* the direction is held for 0..6 steps */
+#define OBJ_CT_MECHA04_DIR_STEP_FRAMES 20 /* frames per step */
+#define OBJ_CT_MECHA04_DIR_MIN_FRAMES 10 /* plus this */
+#define OBJ_CT_MECHA04_RAND_HALF 0x7fff /* a 16-bit roll at or above this picks the forward direction */
+#define OBJ_CT_MECHA04_SHADOW_Y FX32_CONST(1) /* how far above the ground its shadow is drawn */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -117,7 +123,7 @@ void daObjCtMecha04_c::MoveActorOnBelt(dActor_c &actor) {
 
     u16 angleForZ = mAngle.y;
     int beltStepForZ = mBeltSpeed << 2;
-    s32 *actorPosZ = actorPosX + 2;
+    s32 *actorPosZ = actorPosX + 2; /* x, y, z: z is the third word */
     int cosY = FX_CosIdx(angleForZ >> 4);
     int oldZ = *actorPosZ;
     int deltaZ = FX_MUL(beltStepForZ, cosY);
@@ -196,13 +202,13 @@ int daObjCtMecha04_c::Behavior() {
             }
 
             if (gLevelEntryBand == CLOCK_SETTING_RANDOM) {
-                if (ApproachLinear(mBeltSpeed, mTargetBeltSpeed, 0xcc) != 0 &&
+                if (ApproachLinear(mBeltSpeed, mTargetBeltSpeed, OBJ_CT_MECHA04_BELT_ACCEL) != 0 &&
                     DecIfAbove0_Short(&mDirectionTimer) == 0) {
                     unsigned int randomValue =
                         (u16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 16);
                     /* New direction, held for 0xa + 0x14 * (0..6) ticks. */
-                    mDirectionTimer = (s16)(((int)randomValue % 7) * 20 + 10);
-                    if (randomValue >= 0x7fff) {
+                    mDirectionTimer = (s16)(((int)randomValue % OBJ_CT_MECHA04_DIR_STEPS) * OBJ_CT_MECHA04_DIR_STEP_FRAMES + OBJ_CT_MECHA04_DIR_MIN_FRAMES);
+                    if (randomValue >= OBJ_CT_MECHA04_RAND_HALF) {
                         mTargetBeltSpeed = FX32_CONST(1.0);
                     } else {
                         mTargetBeltSpeed = -FX32_CONST(1.0);
@@ -249,7 +255,7 @@ void daObjCtMecha04_c::UpdateShadow() {
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mGroundY + 0x1000) >> 3;
+    mShadowMat.t.y = (mGroundY + OBJ_CT_MECHA04_SHADOW_Y) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
 
     if (IsLargeBelt(this)) {

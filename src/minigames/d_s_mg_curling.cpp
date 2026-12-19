@@ -48,6 +48,25 @@ enum dScMgCurling_c_AssetId {
 #define CURLING_SCORE_DELAY     192
 #define CURLING_MAX_VOLUME      0x7f
 #define CURLING_HALF_VOLUME     0x3f
+#define CURLING_BIT_TIMER_RANGE 32 /* falling/drifting snow bits: timers are CURL_RAND(range) + base frames */
+#define CURLING_BIT_TIMER_BASE  32
+#define CURLING_BIT_DRAG        8  /* vx loses this much per frame while a bit settles */
+#define CURLING_BIT_NUM_DRIFT_STATES 2 /* entries in sCurlingBitAStates / sCurlingBitBStates */
+#define CURLING_BIT_HOLD_RANGE  16
+#define CURLING_BIT_RESPAWN_Y   0xc8 /* a bit that falls past this y (px) restarts above the screen */
+#define CURLING_BIT_NUM_SPRITES 5
+#define CURLING_AIM_MARKER_ORIGIN_X 32 /* px from the aim point to the marker sprite origin */
+#define CURLING_AIM_MARKER_ORIGIN_Y 8
+#define CURLING_SWING_REVERSE_PX 10 /* stroke reversal needs a vertical move this long */
+#define CURLING_SWING_SOUND_FRAMES 6 /* mSwingTimer after the grab sound */
+#define CURLING_SHADOW_DY       8  /* the shadow sprite sits this many px below the stone */
+#define CURLING_STONE_MIN_X     0xe  /* a dragged stone is kept within x [14, 242] px */
+#define CURLING_STONE_MAX_X     0xf2
+#define CURLING_MAX_SWING_SPEED 0xc000
+#define CURLING_MIN_FRICTION    0x1c   /* the slowest speed loss per frame while sliding */
+#define CURLING_MIN_EDGE_FRICTION 0x180 /* the same near the near edge, on the sin > 0 side */
+#define CURLING_HIT_TRACK       5  /* track argument of the stone-hit sound */
+#define CURLING_BG2_PRIORITY    2
 
 /* Points by distance (px) from the house center. */
 #define CURLING_RING_BULLSEYE   8
@@ -242,14 +261,14 @@ void dScMgCurling_c::Bit_StateFallSpeedUp(int index) {
         return;
     }
     mBit[index].fallState = BIT_FALL_SLOW_DOWN;
-    mBit[index].fallTimer = (u8)(CURL_RAND(32) + 32);
+    mBit[index].fallTimer = (u8)(CURL_RAND(CURLING_BIT_TIMER_RANGE) + CURLING_BIT_TIMER_BASE);
 }
 
 void dScMgCurling_c::Bit_StateFallStart(int index) {
     mBit[index].vy = 0;
     mBit[index].fallSpeed = (CURL_RAND(16) << 4) + FX32_CONST(0.1875);
     mBit[index].fallState = BIT_FALL_SPEED_UP;
-    mBit[index].fallTimer = (u8)(CURL_RAND(32) + 32);
+    mBit[index].fallTimer = (u8)(CURL_RAND(CURLING_BIT_TIMER_RANGE) + CURLING_BIT_TIMER_BASE);
 }
 
 void dScMgCurling_c::BitA_StateDriftStop(int index) {
@@ -262,13 +281,13 @@ void dScMgCurling_c::BitA_StateDriftStop(int index) {
         return;
     }
     if (mBit[index].vx > 0) {
-        mBit[index].vx -= 8;
+        mBit[index].vx -= CURLING_BIT_DRAG;
         if ((s16)mBit[index].vx < 0)
             mBit[index].vx = 0;
         return;
     }
     if (mBit[index].vx < 0) {
-        mBit[index].vx += 8;
+        mBit[index].vx += CURLING_BIT_DRAG;
         if (mBit[index].vx > 0)
             mBit[index].vx = 0;
         return;
@@ -286,7 +305,7 @@ void dScMgCurling_c::BitA_StateDriftLeft(int index) {
         return;
     }
     if (mBit[index].vx > -FX32_CONST(0.1875)) {
-        mBit[index].vx -= 8;
+        mBit[index].vx -= CURLING_BIT_DRAG;
         if (mBit[index].vx <= -FX32_CONST(0.1875))
             mBit[index].vx = FX32_CONST(0.1875);
     }
@@ -297,7 +316,7 @@ void dScMgCurling_c::BitA_StateDriftLeft(int index) {
         return;
     }
     mBit[index].driftState = BIT_DRIFT_STOP;
-    mBit[index].driftTimer = (u8)(CURL_RAND(32) + 32);
+    mBit[index].driftTimer = (u8)(CURL_RAND(CURLING_BIT_TIMER_RANGE) + CURLING_BIT_TIMER_BASE);
 }
 
 void dScMgCurling_c::BitA_StateDriftRight(int index) {
@@ -310,7 +329,7 @@ void dScMgCurling_c::BitA_StateDriftRight(int index) {
         return;
     }
     if (mBit[index].vx < FX32_CONST(0.1875)) {
-        mBit[index].vx += 8;
+        mBit[index].vx += CURLING_BIT_DRAG;
         if (mBit[index].vx >= FX32_CONST(0.1875))
             mBit[index].vx = FX32_CONST(0.1875);
     }
@@ -321,7 +340,7 @@ void dScMgCurling_c::BitA_StateDriftRight(int index) {
         return;
     }
     mBit[index].driftState = BIT_DRIFT_STOP;
-    mBit[index].driftTimer = (u8)(CURL_RAND(32) + 32);
+    mBit[index].driftTimer = (u8)(CURL_RAND(CURLING_BIT_TIMER_RANGE) + CURLING_BIT_TIMER_BASE);
 }
 
 void dScMgCurling_c::BitA_StatePause(int index) {
@@ -332,9 +351,9 @@ void dScMgCurling_c::BitA_StatePause(int index) {
         return;
     }
     mBit[index].vx = 0;
-    mBit[index].driftState = sCurlingBitAStates[CURL_RAND(2)];
-    mBit[index].holdTimer = (u8)CURL_RAND(16);
-    mBit[index].driftTimer = (u8)(CURL_RAND(64) + 96);
+    mBit[index].driftState = sCurlingBitAStates[CURL_RAND(CURLING_BIT_NUM_DRIFT_STATES)];
+    mBit[index].holdTimer = (u8)CURL_RAND(CURLING_BIT_HOLD_RANGE);
+    mBit[index].driftTimer = (u8)(CURL_RAND(64) + 96) /* frames the paused bit drifts for */;
 }
 
 void dScMgCurling_c::Bit_RunKindA(int index) {
@@ -413,9 +432,9 @@ void dScMgCurling_c::BitB_StatePause(int idx) {
     }
     mBit[idx].vx = 0;
     mBit[idx].vy = (CURL_RAND(32) << 4) + FX32_CONST(0.375);
-    mBit[idx].driftState = sCurlingBitBStates[CURL_RAND(2)];
-    mBit[idx].holdTimer = (u8)CURL_RAND(16);
-    mBit[idx].driftTimer = (u8)(CURL_RAND(48) + 48);
+    mBit[idx].driftState = sCurlingBitBStates[CURL_RAND(CURLING_BIT_NUM_DRIFT_STATES)];
+    mBit[idx].holdTimer = (u8)CURL_RAND(CURLING_BIT_HOLD_RANGE);
+    mBit[idx].driftTimer = (u8)(CURL_RAND(48) + 48) /* frames the paused bit drifts for */;
 }
 
 void dScMgCurling_c::Bit_RunKindB(int idx) {
@@ -423,9 +442,9 @@ void dScMgCurling_c::Bit_RunKindB(int idx) {
 }
 
 void dScMgCurling_c::Bit_PickKind(int idx) {
-    unsigned pick = CURL_RAND(8);
+    unsigned pick = CURL_RAND(8); /* roll 0..7 */
     int k = 0;
-    if (pick == 5)
+    if (pick == 5) /* only a roll of 5 selects the second entry of sCurlingBitKinds */
         k = 1;
     mBit[idx].kind = sCurlingBitKinds[k];
     mBit[idx].driftState = BIT_DRIFT_PAUSE;
@@ -436,8 +455,8 @@ void dScMgCurling_c::Bit_UpdateAll() {
     for (i = 0; i < CURLING_BIT_COUNT; i++) {
         if (mBit[i].active != 0) {
             (this->*sCurlingBitKindTable[mBit[i].kind])(i);
-            if ((mBit[i].y >> 0xc) >= 0xc8) {
-                mBit[i].x = CURL_RAND(32) << 0xf;
+            if ((mBit[i].y >> 12) >= CURLING_BIT_RESPAWN_Y) {
+                mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
                 mBit[i].y = -FX32_CONST(8);
                 mBit[i].driftState = BIT_DRIFT_PAUSE;
                 mBit[i].kind = 0;
@@ -473,26 +492,26 @@ void dScMgCurling_c::Bit_InitAll() {
     }
 
     for (i = 0; i < CURLING_BIT_COUNT; i++) {
-        mBit[i].x = CURL_RAND(32) << 0xf;
+        mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
         mBit[i].y = -FX32_CONST(8);
         mBit[i].active = 1;
         mBit[i].visible = 1;
         mBit[i].kind = 0;
         mBit[i].driftState = BIT_DRIFT_PAUSE;
 
-        mBit[i].spriteA = CURL_RAND(5);
+        mBit[i].spriteA = CURL_RAND(CURLING_BIT_NUM_SPRITES);
 
-        v = mBit[i].spriteA + CURL_RAND(4) + 1;
+        v = mBit[i].spriteA + CURL_RAND(CURLING_BIT_NUM_SPRITES - 1) + 1;
         v = v & 0xff;
-        if (v >= 5)
-            v = (v - 5) & 0xff;
+        if (v >= CURLING_BIT_NUM_SPRITES)
+            v = (v - CURLING_BIT_NUM_SPRITES) & 0xff; /* a sprite different from spriteA */
         mBit[i].spriteB = (char)v;
 
         mBit[i].holdTimer = (short)(((i & 7) << 6) + CURL_RAND(48));
 
-        mBit[i].x = CURL_RAND(32) << 0xf;
+        mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
 
-        mBit[i].y = ((CURL_RAND(26) << 3) - 8) << 0xc;
+        mBit[i].y = ((CURL_RAND(26) << 3) - 8) << 0xc; /* y: random row of 8 px above the screen top, 26 rows */
         mBit[i].holdTimer = 0;
     }
 }
@@ -506,7 +525,7 @@ void dScMgCurling_c::Popup_DrawAll() {
     }
     if (mRoundOver != 0) {
         int r = Mg_GetSubmittedScore();
-        Mg_DrawNumberRotated(CURLING_COUNT_X, CURLING_COUNT_Y, r, 1, 0, 0x800, 0);
+        Mg_DrawNumberRotated(CURLING_COUNT_X, CURLING_COUNT_Y, r, 1, 0, FX32_CONST(0.5), 0);
     }
 }
 
@@ -563,7 +582,7 @@ void dScMgCurling_c::ScoreStones() {
         else
             mPopup[slot].points = 0;
         top = mPopup[slot].y >> 12;
-        if (top >= -32 && top <= 8)
+        if (top >= -32 && top <= 8) /* popup y (px) range that gets moved off to -40 */
             mPopup[slot].y = -FX32_CONST(40);
         slot++;
     }
@@ -576,7 +595,7 @@ void dScMgCurling_c::DrawAimMarker() {
         return;
     int x = mAimX;
     int y = mAimY;
-    Mg_RenderSpriteBoth(sCurlingAimMarkerSprites, (x >> 12) - 32, (y >> 12) - 8, -1, 0);
+    Mg_RenderSpriteBoth(sCurlingAimMarkerSprites, (x >> 12) - CURLING_AIM_MARKER_ORIGIN_X, (y >> 12) - CURLING_AIM_MARKER_ORIGIN_Y, -1, 0);
 }
 
 /* Stylus handler for the stone being aimed. While the stylus is down, the
@@ -639,7 +658,7 @@ void dScMgCurling_c::Aim_Swing() {
             if (mLastSwingDeltaY * diff > 0) {
                 if (diff < 0)
                     diff = -diff;
-                if (diff >= 0xa)
+                if (diff >= CURLING_SWING_REVERSE_PX)
                     mSwingState = CURLING_SWING_READY;
             } else {
                 mLastSwingDeltaY = diff;
@@ -668,8 +687,8 @@ void dScMgCurling_c::Aim_Swing() {
             mSwingAng = (u16)((mSwingAng + ang) >> 1);
             mag = cstd::sqrt((dx * dx + dy2)) * 9;
             mag = (mag << 12) >> 4;
-            if (mag >= 0xc000)
-                mag = 0xc000;
+            if (mag >= CURLING_MAX_SWING_SPEED)
+                mag = CURLING_MAX_SWING_SPEED;
             if (mag > mSwingSpeed)
                 mSwingSpeed = mag;
             {
@@ -721,7 +740,7 @@ void dScMgCurling_c::Aim_WaitTouch() {
     mSwingAng = DEG(270);
     if (mSwingTimer == 0) {
         PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mAimX);
-        mSwingTimer = 6;
+        mSwingTimer = CURLING_SWING_SOUND_FRAMES;
     }
     mUnusedDragX = 0;
     mUnusedDragY = 0;
@@ -744,7 +763,7 @@ void dScMgCurling_c::DrawStonesLeft() {
         x = mStone[i].x >> 12;
         y = mStone[i].y >> 12;
         RenderOamBothScreens(&sCurlingStoneLeftSprite, x, y, -1, 1, 0);
-        RenderOamBothScreens(&sCurlingStoneLeftShadowSprite, x, y + 8, -1, 2, 0);
+        RenderOamBothScreens(&sCurlingStoneLeftShadowSprite, x, y + CURLING_SHADOW_DY, -1, 2, 0);
     }
     remaining = CURLING_NUM_THROWS - mThrown;
     if (remaining < 0)
@@ -994,9 +1013,9 @@ void dScMgCurling_c::Stone_Drag(int stoneIndex) {
         int stoneXPixels, grabXPixels, grabYPixels;
         mStone[stoneIndex].x = mStone[stoneIndex].grabX + (gTouchInfo[playerSlot].x << 12);
         stoneXPixels = mStone[stoneIndex].x >> 12;
-        if (stoneXPixels < 0xe)
+        if (stoneXPixels < CURLING_STONE_MIN_X)
             mStone[stoneIndex].x = FX32_CONST(14);
-        if (stoneXPixels > 0xf2)
+        if (stoneXPixels > CURLING_STONE_MAX_X)
             mStone[stoneIndex].x = FX32_CONST(242);
         grabXPixels = (mStone[stoneIndex].x >> 12) - gTouchInfo[gActivePlayerSlot].x;
         grabYPixels = (mStone[stoneIndex].y >> 12) - gTouchInfo[playerSlot].y;
@@ -1078,8 +1097,8 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
 
     zi = mStone[stoneIndex].speed;
     v = zi >> 9;
-    if (v <= 0x1c)
-        v = 0x1c;
+    if (v <= CURLING_MIN_FRICTION)
+        v = CURLING_MIN_FRICTION;
     for (i2 = 0, sbv = mStone[stoneIndex].y >> 12; i2 < CURLING_NUM_THROWS; i2++) {
         if (sbv <= -(sCurlingSlideZoneEdges[i2] + 0x20)) {
             s = FX_SinIdx(mStone[stoneIndex].angle >> 4);
@@ -1100,8 +1119,8 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
         s = FX_SinIdx(mStone[stoneIndex].angle >> 4);
         if (s > 0) {
             v = zi >> 3;
-            if (v <= 0x180)
-                v = 0x180;
+            if (v <= CURLING_MIN_EDGE_FRICTION)
+                v = CURLING_MIN_EDGE_FRICTION;
         }
     }
 
@@ -1150,11 +1169,11 @@ void dScMgCurling_c::Stone_WaitRelease(int idx) {
     mStone[idx].angle = mSwingAng;
     mStone[idx].speed = mSwingSpeed;
 
-    if (mSwingAng < 0x9800u || mSwingAng > 0xe800u) {
-        if (mSwingAng >= 0x4000u && mSwingAng <= 0x9800u) {
-            mSwingAng = 0x9800;
+    if (mSwingAng < DEG(213.75) || mSwingAng > DEG(326.25)) {
+        if (mSwingAng >= DEG(90) && mSwingAng <= DEG(213.75)) {
+            mSwingAng = DEG(213.75);
         } else {
-            mSwingAng = 0xe800;
+            mSwingAng = DEG(326.25);
         }
         mStone[idx].angle = mSwingAng;
     }
@@ -1172,7 +1191,7 @@ void dScMgCurling_c::Stone_WaitRelease(int idx) {
     vol = CURLING_MAX_VOLUME;
     if (mStone[idx].fast == 0)
         vol = CURLING_HALF_VOLUME;
-    PlayBank2WithTrackParams(NCS_SE_MGS_KORAAT, 5, vol, 0, ScreenXToPan(mStone[idx].x));
+    PlayBank2WithTrackParams(NCS_SE_MGS_KORAAT, CURLING_HIT_TRACK, vol, 0, ScreenXToPan(mStone[idx].x));
 }
 
 /* Brings out the next stone once the mStoneDelay delay has run down: it starts
@@ -1354,7 +1373,7 @@ void dScMgCurling_c::PickHouse() {
         file = LoadFile(ASSET_D_2D_MG_BG_CURLING1_NSC_BIN);
     } else if (mHouse == 1) {
         file = LoadFile(ASSET_D_2D_MG_BG_CURLING1_LEFT_NSC_BIN);
-    } else if (mHouse == 2) {
+    } else if (mHouse == CURLING_NUM_HOUSES - 1) {
         file = LoadFile(ASSET_D_2D_MG_BG_CURLING1_RIGHT_NSC_BIN);
     }
     GX_LoadBG2Scr(file, 0, CURLING_SCREEN_BYTES);
@@ -1453,7 +1472,7 @@ s32 dScMgCurling_c::InitResources() {
         return 0;
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    G2_SetBG2Priority(2);
+    G2_SetBG2Priority(CURLING_BG2_PRIORITY);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x20000);
     DecompressLZ16(a, G2_GetBG2CharPtr());
@@ -1473,7 +1492,7 @@ s32 dScMgCurling_c::InitResources() {
         GX_LoadOBJPltt(c8, 0, CURLING_OBJ_PLTT_BYTES);
 
         gSubScreenLayers |= DISPLAY_LAYER_BG2;
-        G2S_SetBG2Priority(2);
+        G2S_SetBG2Priority(CURLING_BG2_PRIORITY);
         G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
                               GX_BG_CHARBASE_0x14000);
         DecompressLZ16(b, G2S_GetBG2CharPtr());

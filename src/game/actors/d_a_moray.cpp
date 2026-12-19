@@ -47,6 +47,25 @@ enum daMoray_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
+#include "Sublevel.h"
+
+#define MORAY_LAST_CYL_SEGMENT 6   /* mCylSegment cycles 0..6, one collision cylinder per frame */
+#define MORAY_HEAD_CYL_SEGMENT 5   /* mCylSegment whose cylinder is placed further out and forward than the others */
+#define MORAY_SEGMENT_TARGET 7     /* mSegmentAngle[7]: the target the other segment angles follow */
+#define MORAY_SEGMENT_TURN_STEP 0x40 /* ApproachLinear step of mSegmentAngle[6] toward the target, angle units */
+#define MORAY_TURN_STEP 0x80       /* ApproachLinear step of its yaw and pitch toward the next node, angle units (about 0.7 degrees) */
+#define MORAY_STAR_ANIM_FIRST 21   /* animation frames between which the star is carried out of the den */
+#define MORAY_STAR_ANIM_LAST 60
+#define MORAY_THROW_ANGLE 0x3300   /* angle used to throw the player out of the den, angle units (about 72 degrees) */
+#define MORAY_STAR_JOINT 4         /* joint of mBlendAnmModel the star follows */
+#define MORAY_STAR_PARAM_RELEASE 0x40 /* or-ed into the star's spawnParam to release it */
+#define MORAY_STAR_PARAM_HELD 0x50 /* the spawnParam it is spawned with, held by the eel */
+#define MORAY_VARIANT_UNSET 0xff   /* mVariant value read as variant 0 */
+#define MORAY_DEN_WAIT_NODE 8      /* mPathNodeIndex a den eel starts from */
+#define MORAY_DEN_WAIT_NODE_SHORT_PATH 4 /* the same when the path has fewer nodes */
+#define MORAY_STAR_INDEX_2 2       /* star index of the second eel's star, as gCurrentStarId and IsStarCollected number it */
+#define MORAY_VARIANT_STAR_1 2     /* the eel that guards star 1 (entrance 1 or star 1 uncollected) */
+#define MORAY_VARIANT_STAR_2 1     /* the eel that guards star 2 (entrance 2 or star 2 uncollected) */
 
 #define MORAY_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
 
@@ -189,11 +208,11 @@ void daMoray_c::UpdateHitCylinders() {
     }
 
     this->mCylSegment++;
-    if (this->mCylSegment > 6)
+    if (this->mCylSegment > MORAY_LAST_CYL_SEGMENT)
         this->mCylSegment = 0;
 
     idx = this->mCylSegment;
-    if (idx == 5)
+    if (idx == MORAY_HEAD_CYL_SEGMENT)
         r4 = FX32_CONST(184);
     vb.y = 0;
     vb.x = 0;
@@ -202,7 +221,7 @@ void daMoray_c::UpdateHitCylinders() {
     out.y = 0;
     out.z = 0;
     vb.y = -FX32_CONST(72);
-    if (this->mCylSegment == 5)
+    if (this->mCylSegment == MORAY_HEAD_CYL_SEGMENT)
         vb.z = FX32_CONST(124);
 
     Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
@@ -214,13 +233,13 @@ void daMoray_c::UpdateHitCylinders() {
         int *p44c = &this->mSegmentPos[0].y;
         int *p450 = &this->mSegmentPos[0].z;
         int idx2 = this->mCylSegment;
-        ((int *)((char *)p448 + idx2 * 0xc))[0] = ((int *)((char *)p448 + idx2 * 0xc))[0] + out.x;
+        ((int *)((char *)p448 + idx2 * sizeof(Vector3)))[0] = ((int *)((char *)p448 + idx2 * sizeof(Vector3)))[0] + out.x;
         idx2 = this->mCylSegment;
-        ((int *)((char *)p44c + idx2 * 0xc))[0] = ((int *)((char *)p44c + idx2 * 0xc))[0] + out.y;
+        ((int *)((char *)p44c + idx2 * sizeof(Vector3)))[0] = ((int *)((char *)p44c + idx2 * sizeof(Vector3)))[0] + out.y;
         idx2 = this->mCylSegment;
-        ((int *)((char *)p450 + idx2 * 0xc))[0] = ((int *)((char *)p450 + idx2 * 0xc))[0] + out.z;
+        ((int *)((char *)p450 + idx2 * sizeof(Vector3)))[0] = ((int *)((char *)p450 + idx2 * sizeof(Vector3)))[0] + out.z;
         idx2 = this->mCylSegment;
-        px = (int *)((char *)p448 + idx2 * 0xc);
+        px = (int *)((char *)p448 + idx2 * sizeof(Vector3));
         this->mdCcAcPos_c1.pos.x = px[0];
         this->mdCcAcPos_c1.pos.y = px[1];
         this->mdCcAcPos_c1.pos.z = px[2];
@@ -291,11 +310,11 @@ int daMoray_c::StatePathSwimMain() {
     headingToNode = Vec3_HorzAngle(&this->mPos, &node);
     {
         int turn = AngleDiff(headingToNode, this->mPrevAngle.y);
-        this->mSegmentAngle[7] = turn / 2;
+        this->mSegmentAngle[MORAY_SEGMENT_TARGET] = turn / 2;
     }
-    ApproachLinear(this->mPrevAngle.y, headingToNode, 0x80);
+    ApproachLinear(this->mPrevAngle.y, headingToNode, MORAY_TURN_STEP);
 
-    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &node), 0x80);
+    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &node), MORAY_TURN_STEP);
 
     Vec3_Sub(&diff, &this->mPos, &node);
     len = VEC_Mag(&diff);
@@ -333,7 +352,7 @@ int daMoray_c::StateLungeMain() {
     localOffset.x = 0; localOffset.y = 0; localOffset.z = 0;
     worldTarget.x = 0; worldTarget.y = 0; worldTarget.z = 0;
     unsigned int frame = (unsigned int)this->mBlendAnmModel.currFrame << 4 >> 16;
-    if (frame >= 21 && frame <= 60) {
+    if (frame >= MORAY_STAR_ANIM_FIRST && frame <= MORAY_STAR_ANIM_LAST) {
         if (gCurrentStarId == 1) {
             localOffset.z = FX32_CONST(700);
         } else {
@@ -435,7 +454,7 @@ int daMoray_c::StateDenWaitMain() {
         entrance = gCurrentStarId;
 
         thrHorz = FX32_CONST(1000);
-        thrAng = 0x3300;
+        thrAng = MORAY_THROW_ANGLE;
         thrVert = FX32_CONST(1048);
         thrVert += FX32_CONST(1000);
 
@@ -516,9 +535,9 @@ void daMoray_c::UpdatePose() {
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,
                                            this->mAngle.z);
     this->mBlendAnmModel.mat4x3 = gScratchMtx;
-    ApproachLinear(this->mSegmentAngle[6], this->mSegmentAngle[7], 0x40);
+    ApproachLinear(this->mSegmentAngle[6], this->mSegmentAngle[MORAY_SEGMENT_TARGET], MORAY_SEGMENT_TURN_STEP); /* [6]: the segment nearest the target */
     modelMtx = &this->mBlendAnmModel.mat4x3;
-    this->mSegmentAngle[5] = this->mSegmentAngle[6];
+    this->mSegmentAngle[5] = this->mSegmentAngle[6]; /* the last two angles are copies of the ones in front */
     for (int i = 0; i < MORAY_NUM_SEGMENT_POS; i++) {
         Matrix4x3 *dst;
         mSegmentPos[i].x = 0;
@@ -549,7 +568,7 @@ void daMoray_c::UpdatePose() {
     this->mStarPos.x = 0;
     this->mStarPos.y = 0;
     this->mStarPos.z = 0;
-    MTX_Concat43(&this->mBlendAnmModel.data.transforms[4], &this->mBlendAnmModel.mat4x3,
+    MTX_Concat43(&this->mBlendAnmModel.data.transforms[MORAY_STAR_JOINT], &this->mBlendAnmModel.mat4x3,
                  &this->mStarMtx);
     Matrix4x3_FromTranslation(&gScratchMtx, FX32_CONST(40), 0, 0);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, DEG(90), -DEG(180), this->mStarSpinAngle);
@@ -586,7 +605,7 @@ s32 daMoray_c::Render()
     mBlendAnmModel.UpdateBonesOnly();
     bone = mBlendAnmModel.data.bones + 1;
     step = sMorayRenderSteps;
-    for (i = 1; i < 7; i++) {
+    for (i = 1; i < MORAY_NUM_SEGMENT_POS; i++) {
         s16 movement = mSegmentAngle[i];
         u16 *angle = &bone->rotZ;
         *angle = *angle + (u16)(s16)(movement * step->angleScale);
@@ -621,7 +640,7 @@ s32 daMoray_c::Behavior()
                 if (player != 0 && Vec3_Dist(&mStarPos, &player->mPos) < FX32_CONST(250)) {
                     star->MarkForDestruction();
                     /* 0x40 releases the STAR; InitResources spawned it held (| 0x50). */
-                    Spawn(ACTOR_STAR, mStarParam | 0x40, mStarPos, 0, mAreaId, -1);
+                    Spawn(ACTOR_STAR, mStarParam | MORAY_STAR_PARAM_RELEASE, mStarPos, 0, mAreaId, -1);
                     mStarUniqueID = 0;
                 }
             }
@@ -665,7 +684,7 @@ s32 daMoray_c::InitResources()
     mPathID = param1 & MORAY_PATH_ID_PARAM_MASK;
     mVariant = (param1 >> MORAY_VARIANT_PARAM_SHIFT) & MORAY_VARIANT_PARAM_MASK;
     mStarParam = (param1 >> MORAY_STAR_PARAM_SHIFT) & MORAY_STAR_PARAM_MASK;
-    if (mVariant == 0xff)
+    if (mVariant == MORAY_VARIANT_UNSET)
         mVariant = 0;
     if (mPathID < 0)
         mPathID = 0;
@@ -699,23 +718,23 @@ s32 daMoray_c::InitResources()
     mStarUniqueID = 0;
     mBlendAnmModel.speed = FX32_ONE;
 
-    if (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0) {
+    if (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0) {
         /* Entrance 1, or star 1 still uncollected: only variant 2. */
-        if (mVariant == 2) {
+        if (mVariant == MORAY_VARIANT_STAR_1) {
             mHomePos.y -= FX32_CONST(128);
-            mPathNodeIndex = 8;
+            mPathNodeIndex = MORAY_DEN_WAIT_NODE;
             if (mPathNodeIndex >= mPathNodeCount)
-                mPathNodeIndex = 4;
+                mPathNodeIndex = MORAY_DEN_WAIT_NODE_SHORT_PATH;
             mPos.y = mHomePos.y;
             SetState(&sDenWaitState);
         } else {
             return 0;
         }
-    } else if (gCurrentStarId == 2 || IsStarCollected(SublevelToLevel(8), 2) == 0) {
+    } else if (gCurrentStarId == MORAY_STAR_INDEX_2 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), MORAY_STAR_INDEX_2) == 0) {
         /* Entrance 2, or star 2 still uncollected: only variant 1. */
-        if (mVariant == 1) {
+        if (mVariant == MORAY_VARIANT_STAR_2) {
             /* Held (| 0x50). Behavior releases it with | 0x40. */
-            spawned = Spawn(ACTOR_STAR, mStarParam | 0x50, mPos, 0, mAreaId, -1);
+            spawned = Spawn(ACTOR_STAR, mStarParam | MORAY_STAR_PARAM_HELD, mPos, 0, mAreaId, -1);
             if (spawned != 0) {
                 mStarUniqueID = spawned->uniqueID;
                 spawned->mFlags = 0;
@@ -746,7 +765,7 @@ s32 daMoray_c::InitResources()
     for (i = 0; i < MORAY_NUM_SEGMENT_ANGLE; i++) {
         /* array index form -> add r0,r4,ip,lsl#1 (not strength-reduced i*2) */
         mSegmentAngle[i] = 0;
-        mSegmentAngle[7] = 0;
+        mSegmentAngle[MORAY_SEGMENT_TARGET] = 0;
         mSegmentPos[i].x = mPos.x;
         mSegmentPos[i].y = mPos.y;
         mSegmentPos[i].z = mPos.z;

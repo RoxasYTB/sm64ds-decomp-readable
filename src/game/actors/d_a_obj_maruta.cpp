@@ -44,6 +44,12 @@
 #define OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES 14
 #define OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES 120
 
+#define OBJ_MARUTA_MEGA_KILL_ANGLE -0x1500 /* angle argument of UpdateKillByMegaChar */
+#define OBJ_MARUTA_ROLL_STEP 0x10 /* mRollAngVel change per frame while it speeds up or slows down */
+#define OBJ_MARUTA_ROLL_IDLE 0x100 /* mRollAngVel it settles at when nothing pushes it */
+#define OBJ_MARUTA_ROLL_MAX 0x200 /* mRollAngVel limit while the player pushes it */
+#define OBJ_MARUTA_ROLL_PHASE_MASK 0x1fff /* mAngle.x modulo one eighth of a turn */
+#define OBJ_MARUTA_ROLL_SOUND_PHASE 0x210 /* the roll sound plays while the phase is below this */
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -128,7 +134,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     s16 v;
     int horz;
 
-    if (UpdateKillByMegaChar(-0x1500, 0, 0, 0) != 0)
+    if (UpdateKillByMegaChar(OBJ_MARUTA_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
     if ((int)((mFlags & MFLAG_OFF_SCREEN) != 0) != 0)
         return 1;
@@ -136,23 +142,23 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
     if (mHitByPlayer == 0) {
         if (DecIfAbove0_Byte(&mHitTimer)) {
             if (mRollAngVel > 0) {
-                mRollAngVel -= 0x10;
+                mRollAngVel -= OBJ_MARUTA_ROLL_STEP;
             } else {
-                mRollAngVel += 0x10;
+                mRollAngVel += OBJ_MARUTA_ROLL_STEP;
             }
             v = mRollAngVel;
-            if (v <= 0x10 && v >= -0x10)
+            if (v <= OBJ_MARUTA_ROLL_STEP && v >= -OBJ_MARUTA_ROLL_STEP)
                 mRollAngVel = 0;
         } else {
             v = mRollAngVel;
-            if (v != 0x100) {
-                if (v > 0x100) {
-                    mRollAngVel -= 0x10;
+            if (v != OBJ_MARUTA_ROLL_IDLE) {
+                if (v > OBJ_MARUTA_ROLL_IDLE) {
+                    mRollAngVel -= OBJ_MARUTA_ROLL_STEP;
                 } else {
-                    mRollAngVel += 0x10;
+                    mRollAngVel += OBJ_MARUTA_ROLL_STEP;
                 }
                 v = mRollAngVel;
-                if (v < 0x110 && v > 0xf0)
+                if (v < OBJ_MARUTA_ROLL_IDLE + OBJ_MARUTA_ROLL_STEP && v > OBJ_MARUTA_ROLL_IDLE - OBJ_MARUTA_ROLL_STEP)
                     mRollAngVel = DEG(1.40625);
             }
         }
@@ -163,15 +169,15 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
         AngleDiff(horz, mAngle.y);
         ang = AngleDiff(horz, mAngle.y);
         if (ang > DEG(90)) {
-            mRollAngVel -= 0x10;
+            mRollAngVel -= OBJ_MARUTA_ROLL_STEP;
         } else {
-            mRollAngVel += 0x10;
+            mRollAngVel += OBJ_MARUTA_ROLL_STEP;
         }
         v = mRollAngVel;
-        if (v < -0x200)
-            v = -0x200;
-        else if (v > 0x200)
-            v = 0x200;
+        if (v < -OBJ_MARUTA_ROLL_MAX)
+            v = -OBJ_MARUTA_ROLL_MAX;
+        else if (v > OBJ_MARUTA_ROLL_MAX)
+            v = OBJ_MARUTA_ROLL_MAX;
         mRollAngVel = v;
     }
 
@@ -200,7 +206,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
         mHitTimer = OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES;
     }
     mAngle.x += mRollAngVel;
-    if ((mAngle.x & 0x1fff) < 0x210 && mRollAngVel != 0) {
+    if ((mAngle.x & OBJ_MARUTA_ROLL_PHASE_MASK) < OBJ_MARUTA_ROLL_SOUND_PHASE && mRollAngVel != 0) {
         if (mSoundTimer == 0) {
             Sound::PlayBank3(NCS_SE_SCT_LOGROLL, mCamSpacePos);
             mSoundTimer = OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES;

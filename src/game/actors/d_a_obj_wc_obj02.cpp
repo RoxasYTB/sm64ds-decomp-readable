@@ -32,6 +32,10 @@ enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL 
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_WC_OBJ02_CLSN_SCALE 0x199
+#define OBJ_WC_OBJ02_STATE_MOVE_OUT 1 /* travels FX32_CONST(375) one way... */
+#define OBJ_WC_OBJ02_STATE_TURN_AT_END 2 /* ...waits, turns 180 degrees and starts the way back... */
+#define OBJ_WC_OBJ02_STATE_MOVE_BACK 3
+#define OBJ_WC_OBJ02_STATE_TURN_AT_HOME 4 /* ...and turns again before going idle (state 0) */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_wc_obj02_ActorId {
@@ -106,8 +110,8 @@ int daObjWc_Obj02_c::Behavior() {
         }
         mHorzSpeed = FX32_CONST(10);
         break;
-    case 1:
-    case 3:
+    case OBJ_WC_OBJ02_STATE_MOVE_OUT:
+    case OBJ_WC_OBJ02_STATE_MOVE_BACK:
         UpdatePos(0);
         mTravelDist += mHorzSpeed;
         if (mTravelDist >= FX32_CONST(375)) {
@@ -116,11 +120,11 @@ int daObjWc_Obj02_c::Behavior() {
             mStateTimer = 0;
         }
         break;
-    case 2:
-    case 4:
+    case OBJ_WC_OBJ02_STATE_TURN_AT_END:
+    case OBJ_WC_OBJ02_STATE_TURN_AT_HOME:
         if (mStateTimer >= OBJ_WC_OBJ02_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mPrevAngle.y += DEG(180);
-            if (mState == 4) {
+            if (mState == OBJ_WC_OBJ02_STATE_TURN_AT_HOME) {
                 mState = 0;
             } else {
                 mState++;

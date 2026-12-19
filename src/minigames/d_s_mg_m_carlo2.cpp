@@ -17,6 +17,35 @@
 #define MCARLO2_CARD_STEP_X  32 /* column spacing of the board, in pixels */
 #define MCARLO2_BOARD_LEFT   0x30
 #define MCARLO2_ROW_STEP_Y   0x30
+#define MCARLO2_BOARD_ROWS   4
+#define MCARLO2_NUM_FACES    10  /* entries of sMCarlo2FaceCounts */
+#define MCARLO2_LAST_BOARD_STEP 9
+#define MC2_ROUND_INITIAL_DEAL 2 /* UpdateState: the first board is dealt row by row */
+#define MC2_ROUND_PLAY        3  /* cards are revealed and picked */
+#define MC2_ROUND_WAIT_DEALER 4  /* CanEndState: waits for the dealer to be idle */
+#define MC2_ROUND_WAIT_TOUCH  5  /* waits for a tap, then flips the dealt cards */
+#define MC2_ROUND_FLIPPED     6  /* waits MCARLO2_HALF_SECOND_FRAMES, then the round may end */
+#define MCARLO2_TOP_SCREEN_Y_OFFSET 0x20
+#define MCARLO2_OBJ_PLTT_BYTES 0x100
+#define MCARLO2_START_STOCK  10 /* mCredits when the minigame starts */
+#define MCARLO2_HALF_SECOND_FRAMES 30
+#define MCARLO2_REVEAL_FROM  10 /* the dealer reveals the deck while 11 to 18 cards are on the board */
+#define MCARLO2_REVEAL_TO    18
+#define MCARLO2_DECK_X       232
+#define MCARLO2_DECK_NUMBER_Y 0x28
+#define MCARLO2_DECK_ICON_Y  24
+#define MCARLO2_BLINK_X      0xe0
+#define MCARLO2_BLINK_Y      0xa0
+#define MCARLO2_DECK_PILE_X  0x70
+#define MCARLO2_DEAL_SPEED   0x124 /* the factor (20.12) mStep.Scale applies to the vector to the slot */
+#define MCARLO2_ADJACENT     2     /* cards within this many columns and rows form a pair */
+#define MCARLO2_TOUCH_X_MIN  7     /* a tap hits a card when (tap - card pos) is within (7, 0x28) in x and (0, 0x31) in y */
+#define MCARLO2_TOUCH_X_END  0x28
+#define MCARLO2_TOUCH_Y_END  0x31
+#define MCARLO2_PAIR_DELAY_FRAMES 32
+#define MCARLO2_BLINK_BIT    8     /* gGlobalTimer bit that makes a selected card flash */
+#define MCARLO2_FLIP_FRAMES  5     /* sprite frames per card face */
+#define MCARLO2_SPRITE_CENTER 0x18
 
 #include "dScMgMCarlo2_c.h"
 #include "nitro/hw/registers.h"
@@ -144,15 +173,15 @@ s32 dScMgMCarlo2_c::InitResources()
 {
     int lang;
     void *tiles, *palette;
-    Mg_SetTopScreenYOffset(0x20);
+    Mg_SetTopScreenYOffset(MCARLO2_TOP_SCREEN_Y_OFFSET);
     LoadCard2SubBg3(this);
     lang = GetGameLanguage();
     tiles = LoadFile(sMCarlo2CardNcgByLanguage[lang]);
     palette = LoadFile(ASSET_D_2D_MG_CARD_NCL_BIN);
     DecompressLZ16(tiles, G2_GetOBJCharPtr());
     DecompressLZ16(tiles, G2S_GetOBJCharPtr());
-    GX_LoadOBJPltt(palette, 0, 0x100);
-    GXS_LoadOBJPltt(palette, 0, 0x100);
+    GX_LoadOBJPltt(palette, 0, MCARLO2_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(palette, 0, MCARLO2_OBJ_PLTT_BYTES);
     Deallocate(tiles);
     Deallocate(palette);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
@@ -165,7 +194,7 @@ s32 dScMgMCarlo2_c::InitResources()
     Mg_PlaceBannersOnTopScreen();
     StartRound(-1);
     this->mTimer = 0;
-    this->mCredits = 0xa;
+    this->mCredits = MCARLO2_START_STOCK;
     this->mCreditsShown = this->mCredits;
     return 1;
 }
@@ -178,7 +207,7 @@ void dScMgMCarlo2_c::StartRound(int /* arg */)
     sMCarlo2PickAllowed = 0;
     mDealCount = 0;
     mDealer.mReserved = 1;
-    mDealer.StartShuffle(4, 4, &mDealCount);
+    mDealer.StartShuffle(4 /* shuffle rounds */, 4 /* deal signals */, &mDealCount);
     mDealer.mHand = 1;
     mTimer = 0;
     Mg_SubmitScore(0);
@@ -189,12 +218,12 @@ int dScMgMCarlo2_c::CanEndState(int /* mode */)
 {
     short state = mRoundState;
     switch (state) {
-    case 4:
+    case MC2_ROUND_WAIT_DEALER:
         if (mDealer.IsIdle() != 0) {
             mRoundState++;
         }
         break;
-    case 5: {
+    case MC2_ROUND_WAIT_TOUCH: {
         unsigned char idx = gActivePlayerSlot;
         /* Nested on purpose: `found = A && B` lets the compiler drop the
          * variable, and the ROM keeps it. */
@@ -205,14 +234,14 @@ int dScMgMCarlo2_c::CanEndState(int /* mode */)
         if (found != 0) {
             short *p;
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
-            mTimer = 30;
+            mTimer = MCARLO2_HALF_SECOND_FRAMES;
             dScMgMCarlo2_c::FlipDealtCards();
             p = &mRoundState;
             *p += 1;
         }
         break;
     }
-    case 6:
+    case MC2_ROUND_FLIPPED:
     default:
         if (ApproachLinear2(mTimer, 0, 1) != 0) {
             return 1;
@@ -238,29 +267,29 @@ s32 dScMgMCarlo2_c::Behavior()
             mPromptBlinkTimer = 0;
         }
         /* fall through */
-    case 2:
-        sMCarlo2DealProgress = mDealCount * 5 << 12;
-        if (mDealCount == 4) {
+    case MC2_ROUND_INITIAL_DEAL:
+        sMCarlo2DealProgress = mDealCount * MCARLO2_BOARD_COLS << 12;
+        if (mDealCount == MCARLO2_BOARD_ROWS) {
             if (dScMgMCarlo2_c::BoardBusy() == 0) {
                 mDealCount = 0;
                 mRoundState++;
             }
         }
         break;
-    case 3:
+    case MC2_ROUND_PLAY:
         if (dScMgMCarlo2_c::BoardReady() == 0) {
             int dealt;
             if (sMCarlo2PickAllowed == 1)
                 sMCarlo2PickAllowed = 0;
             dealt = sMCarlo2DealProgress >> 12;
-            if (sMCarlo2DeckSize != 0 && dealt > 10 && dealt <= 18 && mDealer.IsIdle() != 0) {
+            if (sMCarlo2DeckSize != 0 && dealt > MCARLO2_REVEAL_FROM && dealt <= MCARLO2_REVEAL_TO && mDealer.IsIdle() != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
                 mDealer.StartReveal(2, &mDealCount);
                 if (sMCarlo2DeckSize == 2)
                     mDealer.mHand = 0;
             } else {
-                int lim = mDealCount + 0x12;
+                int lim = mDealCount + MCARLO2_REVEAL_TO;
                 if (dealt >= lim) {
                     if (!HasSelectedPair())
                         sMCarlo2DealProgress = lim << 12;
@@ -308,12 +337,12 @@ s32 dScMgMCarlo2_c::Render()
     score = sMCarlo2Score;
     if (score > MG_COUNTER_MAX)
         score = MG_COUNTER_MAX;
-    Mg_DrawNumber(0xe8, 0x28, score, 1, -1, 0, 0);
+    Mg_DrawNumber(MCARLO2_DECK_X, MCARLO2_DECK_NUMBER_Y, score, 1, -1, 0, 0);
 
-    RenderOamMainScreen(sMCarloHudSprite, 232, 24, -1, -1);
+    RenderOamMainScreen(sMCarloHudSprite, MCARLO2_DECK_X, MCARLO2_DECK_ICON_Y, -1, -1);
 
-    if (this->mRoundState == 5)
-        DrawBlinkSprite(0xe0, 0xa0);
+    if (this->mRoundState == MC2_ROUND_WAIT_TOUCH)
+        DrawBlinkSprite(MCARLO2_BLINK_X, MCARLO2_BLINK_Y);
 
     lifted = sMCarlo2CardsTail;
     for (i = 0; i < MCARLO2_BOARD_CARDS; i++) {
@@ -371,12 +400,12 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
         return;
 
     if (mSlot >= MC2_BOARD_SLOTS) {
-        mPos.x = (0x70 - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
+        mPos.x = (MCARLO2_DECK_PILE_X - ((sMCarlo2DeckSize >> 2) << 1)) << 12; /* the pile shifts left 2 px per 4 cards */
         mPos.y = -FX32_CONST(48);
         sMCarlo2CardsTail = this;
         mState = MC2_CARD_DEALING;
     } else if (mState == MC2_CARD_WAITING) {
-        mPos.x = (0x70 - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
+        mPos.x = (MCARLO2_DECK_PILE_X - ((sMCarlo2DeckSize >> 2) << 1)) << 12; /* the pile shifts left 2 px per 4 cards */
         mPos.y = -FX32_CONST(48);
         mState = MC2_CARD_SLIDING;
         sMCarlo2CardsMoving++;
@@ -392,7 +421,7 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
     delta.SetDiff(&mTarget, &mPos);
 
     mStep = delta;
-    mStep.Scale(0x124);
+    mStep.Scale(MCARLO2_DEAL_SPEED);
 
     if (mStep.x < 0)
         mStep.x = -mStep.x;
@@ -415,10 +444,10 @@ int dMgMCarlo2CardObj_c::IsPairWith(dMgMCarlo2CardObj_c *other)
         dy = mine / MCARLO2_BOARD_COLS - theirs / MCARLO2_BOARD_COLS;
         if (dx < 0)
             dx = -dx;
-        if (dx < 2) {
+        if (dx < MCARLO2_ADJACENT) {
             if (dy < 0)
                 dy = -dy;
-            if (dy < 2)
+            if (dy < MCARLO2_ADJACENT)
                 return 1;
         }
     }
@@ -443,7 +472,7 @@ int dMgMCarlo2CardObj_c::HitTest()
         if (touching != 0) {
             dx = gTouchInfo[idx].x - (mPos.x >> 12);
             dy = gTouchInfo[idx].y - (mPos.y >> 12);
-            if (dx > 7 && dx < 0x28 && dy > 0 && dy < 0x31)
+            if (dx > MCARLO2_TOUCH_X_MIN && dx < MCARLO2_TOUCH_X_END && dy > 0 && dy < MCARLO2_TOUCH_Y_END)
                 return 1;
         }
     }
@@ -475,7 +504,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
         }
         if (IsPairWith(sMCarlo2FirstPick) != 0) {
             sMCarlo2SecondPick = this;
-            sMCarlo2BoardDelay[0] = 32;
+            sMCarlo2BoardDelay[0] = MCARLO2_PAIR_DELAY_FRAMES;
             mState = MC2_CARD_PICKED;
             Sound::PlayBank2_2D(NCS_SE_MGM_C_SOROU);
             return;
@@ -499,7 +528,7 @@ void dMgMCarlo2CardObj_c::Update(int slot)
     case MC2_CARD_SLIDING:
         ApproachLinear(mPos.x, mTarget.x, mStep.x);
         ApproachLinear(mPos.y, mTarget.y, mStep.y);
-        ApproachLinear(mLift, FX32_CONST(4), 0x300);
+        ApproachLinear(mLift, FX32_CONST(4), FX32_CONST(0.1875));
         if (mPos.Dist(&mTarget) != 0)
             return;
         if (mLift != FX32_CONST(4))
@@ -523,13 +552,13 @@ void dMgMCarlo2CardObj_c::Render()
     state = mState;
     if (state == MC2_CARD_WAITING) return;
     if (state == MC2_CARD_PICKED) {
-        if ((gGlobalTimer & 8) != 0)
+        if ((gGlobalTimer & MCARLO2_BLINK_BIT) != 0)
             return;
     }
     {
-        int idx = (mFace + 1) * 5 + (mLift >> 12);
+        int idx = (mFace + 1) * MCARLO2_FLIP_FRAMES + (mLift >> 12);
         unsigned short sprite = sMCarlo2CardFrameSprites[idx];
-        Hud_RenderSprite(sMCarlo2CardSprites[sprite], (mPos.x >> 12) + 0x18, (mPos.y >> 12) + 0x18,
+        Hud_RenderSprite(sMCarlo2CardSprites[sprite], (mPos.x >> 12) + MCARLO2_SPRITE_CENTER, (mPos.y >> 12) + MCARLO2_SPRITE_CENTER,
                          -1, -1);
     }
 }
@@ -542,7 +571,7 @@ void dScMgMCarlo2_c::SetupBoard(dMgMCarlo2CardObj_c* base)
             do {
                 sMCarlo2FaceCounts[i] = sMCarlo2StartFaceCounts[i];
                 i = i + 1;
-            } while (i < 10);
+            } while (i < MCARLO2_NUM_FACES);
         }
         {
             s16 j = 0;
@@ -637,10 +666,10 @@ int dScMgMCarlo2_c::DrawCardValue(){
     unsigned char pick = 0;
     int total = 0;
     int i;
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < MCARLO2_NUM_FACES; i++)
         total += sMCarlo2FaceCounts[i];
     total = RAND_FX_SCALE(total);
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < MCARLO2_NUM_FACES; i++) {
         total -= sMCarlo2FaceCounts[i];
         if(total < 0){
             pick = i;
@@ -751,7 +780,7 @@ void dScMgMCarlo2_c::UpdateBoard()
                     do {
                         sMCarlo2FaceCounts[i] += sMCarlo2BoardRows[idx][i];
                         i += 1;
-                    } while (i < 10);
+                    } while (i < MCARLO2_NUM_FACES);
                 }
                 {
                     dMgMCarlo2CardObj_c *p = sMCarlo2CardHead;
@@ -789,7 +818,7 @@ void dScMgMCarlo2_c::UpdateBoard()
                         } while (p != 0);
                     }
                 }
-                ApproachLinear2(sMCarlo2BoardStep, 9, 1);
+                ApproachLinear2(sMCarlo2BoardStep, MCARLO2_LAST_BOARD_STEP, 1);
                 sMCarlo2DeckSize += MC2_BOARD_SLOTS;
                 sMCarlo2CardsWanted += MC2_BOARD_SLOTS;
             }
@@ -809,7 +838,7 @@ void dScMgMCarlo2_c::UpdateBoard()
     } else {
         int v = sMCarlo2CardsWanted;
         if (v > MC2_BOARD_SLOTS) v = MC2_BOARD_SLOTS;
-        ApproachLinear(sMCarlo2DealProgress, v << 12, 0x800);
+        ApproachLinear(sMCarlo2DealProgress, v << 12, FX32_CONST(0.5));
         {
             s16 i = 0;
             if ((sMCarlo2DealProgress >> 12) <= 0)
