@@ -80,6 +80,13 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KURI_KING_NUM_MINION_ANIMS 7     /* sKurikingMinionAnimationFiles entries */
+#define KURI_KING_NUM_ANIMS 12           /* sKurikingAnimationFiles entries */
+#define KURI_KING_NUM_FEET 3             /* mShadowModels and mCylClsnPos entries, one per foot */
+#define KURI_KING_NUM_COLLIDERS 4        /* mdCc_cs entries */
+#define KURI_KING_INITIAL_SIZE_INDEX 3   /* mSizeIndex at spawn, the largest size */
+#define KURI_KING_COPY_LIFETIME_FRAMES 48 /* mTimer of a vanish copy launched by LaunchVanishCopies */
+
 /* Full music volume (of 127), SOUND_VOLUME_MAX in Sound.h. */
 #define KURI_KING_MUSIC_VOLUME_MAX 0x7f
 
@@ -331,7 +338,7 @@ void daKuriKing_c::LaunchVanishCopies() {
             daKuriKing_c *t = a;
             t->mVertAccel = -FX32_CONST(10);
             int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
-            t->mTimer = 48;
+            t->mTimer = KURI_KING_COPY_LIFETIME_FRAMES;
             t->mHorzSpeed = ((rv & 0xf) << 0xc) + 0x16000;
             t->mSpeed.x = 0;
             t->mSpeed.y = ((rv & 0x1f) << 0xc) + 0x60000;
@@ -1136,7 +1143,7 @@ void daKuriKing_c::HandleCylinderHits() {
             break;
         i++;
         p += 1;
-    } while (i < 4);
+    } while (i < KURI_KING_NUM_COLLIDERS);
     if (player == 0)
         return;
 
@@ -1301,7 +1308,7 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     yoff[0] = FX_MUL(this->mScale.y, FX32_CONST(20));
     rad[0] = FX_MUL(this->mScale.x, FX32_CONST(180));
     hgt[0] = FX_MUL(this->mScale.y, FX32_CONST(260));
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < KURI_KING_NUM_FEET; i++) {
         int ax, ay, az;
         KuriKing_GetBoneWorldPos(&v[2], this, bone.v[i]);
         this->mCylClsnPos[i].x = v[2].x;
@@ -1384,7 +1391,7 @@ void daKuriKing_c::UpdateShadows() {
         return;
 
     mtx = IDENTITY_MATRIX4X3;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < KURI_KING_NUM_FEET; i++) {
         height = mPos.y - mSpawnPosY;
         if (height <= FX32_CONST(1.0))
             height = FX32_CONST(1.0);
@@ -1476,10 +1483,10 @@ int daKuriKing_c::CleanupResources()
     gScaleUpKinokoModelFile.Release();
     UnloadKeyModels(2);
     gKuriboModelModelFile.Release();
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < KURI_KING_NUM_MINION_ANIMS; i++)
         sKurikingMinionAnimationFiles[i]->Release();
     gKurikingModelModelFile.Release();
-    for (i = 0; i < 12; i++)
+    for (i = 0; i < KURI_KING_NUM_ANIMS; i++)
         sKurikingAnimationFiles[i]->Release();
     gKurikingAngerTextureSequenceFile.Release();
     return 1;
@@ -1527,7 +1534,7 @@ int daKuriKing_c::Behavior()
     {
         int i;
         dCcAcPos_c *p = mdCc_cs;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < KURI_KING_NUM_COLLIDERS; i++) {
             p->Clear();
             p->Update();
             p += 1;
@@ -1612,13 +1619,13 @@ int daKuriKing_c::InitResources()
     do {
         dExtFrameCtrl_c::LoadFile(*sKurikingMinionAnimationFiles[i]);
         i++;
-    } while (i < 7);
+    } while (i < KURI_KING_NUM_MINION_ANIMS);
 
     i = 0;
     do {
         dExtFrameCtrl_c::LoadFile(*sKurikingAnimationFiles[i]);
         i++;
-    } while (i < 12);
+    } while (i < KURI_KING_NUM_ANIMS);
 
     dExtAnmTexPat_c::LoadFile(gKurikingAngerTextureSequenceFile);
     p = dExtSimpleModel_c::LoadFile(gKurikingModelModelFile);
@@ -1628,9 +1635,9 @@ int daKuriKing_c::InitResources()
     do {
         mShadowModels[j].InitCylinder();
         j++;
-    } while (j < 3);
+    } while (j < KURI_KING_NUM_FEET);
 
-    mSizeIndex = 3;
+    mSizeIndex = KURI_KING_INITIAL_SIZE_INDEX;
     p = (void *)(s32)sScaleBySize[mSizeIndex];
     mScale.x = (s32)p;
     mScale.y = (s32)p;
@@ -1646,7 +1653,7 @@ int daKuriKing_c::InitResources()
     do {
         mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, DCC_CHAR_PROJECTILE | DCC_ENEMY, KURI_KING_VULN_FLAGS);
         k++;
-    } while (k < 4);
+    } while (k < KURI_KING_NUM_COLLIDERS);
 
     mAnmModel.SetAnim((BCA_File *)gKurikingWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
@@ -1658,7 +1665,7 @@ int daKuriKing_c::InitResources()
         dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
                                  *sKurikingTexSrtAnimations[i]);
         i++;
-    } while (i < 7);
+    } while (i < KURI_KING_NUM_MINION_ANIMS);
 
     mTextureSequence.SetFile(*(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mMaterialChanger.SetFile(gKurikingMaterialAnimationFile, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -1715,7 +1722,7 @@ int daKuriKing_c::CleanupVanishResources() {
     do {
         sKurikingMinionAnimationFiles[i]->Release();
         i++;
-    } while (i < 7);
+    } while (i < KURI_KING_NUM_MINION_ANIMS);
     return 1;
 }
 
@@ -1819,7 +1826,7 @@ int daKuriKing_c::InitVanishResources() {
     int i;
 
     dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < KURI_KING_NUM_MINION_ANIMS; i++)
         dExtFrameCtrl_c::LoadFile(*sKurikingMinionAnimationFiles[i]);
 
     if (this->mAnmModel.SetFile((BMD_File *)gKuriboModelModelFile.filePtr, 1, 1) == 0)
