@@ -103,7 +103,7 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         int t;
 
         if (frames == 0) {
-            wipeSpeed = 0x200000;
+            wipeSpeed = FX32_CONST(512);
             wipeAccel = 0;
         } else {
             t = (type == 0) ? 45 : 60;
@@ -165,7 +165,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
             return dFdBrightness_c::SetForwardTime(frames, extra);
 
         if (frames == 0) {
-            wipeSpeed = -0x200000;
+            wipeSpeed = -FX32_CONST(512);
             wipeAccel = 0;
         } else {
             t = (type == 0) ? 45 : 60;

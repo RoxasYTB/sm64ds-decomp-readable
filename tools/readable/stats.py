@@ -28,9 +28,15 @@ What is counted, and how (all of it is printed again in stats.json "method"):
                declarations inside a struct/class/union body (not methods).
   lines        physical lines of .c/.cpp/.h/.inc in src/ and include/: code (any
                non-comment text; asm-block lines counted apart), comment-only, blank.
-  constants    numeric literals other than 0 and 1 inside function bodies,
-               outside asm blocks ("magic numbers"); named constants are numeric
-               #defines, enumerators and file-scope const/constexpr scalars.
+  constants    numeric literals inside function bodies, outside asm blocks
+               ("magic numbers"), except the trivial ones, counted apart in
+               trivial_literals_in_function_bodies: 0, 1 and -1; a shift count
+               (x >> 12); a power-of-two factor, divisor or modulus (x * 2,
+               n / 4); a vector or matrix component index 0..3 (v[2], m[1][2]);
+               the number inside a unit macro, a tuning value written in its unit
+               (FX32_CONST(2.5) is 2.5 units, not the encoded 0x2800). Named
+               constants are numeric #defines, enumerators and file-scope
+               const/constexpr scalars.
   addresses    tools/modbuild/srcaddr.py's own rules (src/data skipped): 7-8 digit
                hex literals that point into RAM, TCM, the shared area, I/O or VRAM,
                and address-like numbers in comments (8 hex digits in main RAM or
@@ -274,6 +280,32 @@ P_TYPE = re.compile(r"^(?:Unk|unk|Struct_|struct_|Ov\d{3}Unk|UnkStruct)\w*|_[0-9
 P_PAD = re.compile(r"(?i)^_?pad\w*$")
 
 
+# Literals in a function body that are not magic numbers (constants, section of the
+# docstring): -1, a shift count, a power-of-two factor or divisor, a vector/matrix
+# component index, and the value inside a unit macro (FX32_CONST(2.5) is 2.5 units).
+P_SHIFT = re.compile(r"(?:<<|>>)=?\s*\(?\s*$")
+P_FACTOR = re.compile(r"(?<![*/%])(?:[*/%])=?\s*$")
+P_INDEX = re.compile(r"\[\s*$")
+P_UNIT = re.compile(r"\bFX(?:32|16)_CONST\(\s*-?\s*$")
+P_NEG = re.compile(r"(?:^|[=(,?:+*/&|<>!~\[{]|\breturn|\bcase)\s*-\s*$")
+
+
+def trivial_kind(body, m, v):
+    pre = body[max(0, m.start() - 24):m.start()]
+    post = body[m.end():m.end() + 2]
+    if P_UNIT.search(pre):
+        return "unit_macro_argument"
+    if v == 1 and P_NEG.search(pre):
+        return "minus_one"
+    if P_SHIFT.search(pre):
+        return "shift_count"
+    if isinstance(v, int) and v > 1 and v & (v - 1) == 0 and P_FACTOR.search(pre):
+        return "power_of_two_factor"
+    if isinstance(v, int) and v <= 3 and P_INDEX.search(pre) and post.lstrip().startswith("]"):
+        return "component_index"
+    return None
+
+
 def addr_ident(name):
     return bool(re.search(r"[0-9a-fA-F]{7,8}", name)) and bool(re.search(r"(?:^|_)(?:0x)?(?:0?2[0-3]|01ff|ov\d{3}_0?2)[0-9a-fA-F]{4,6}", name))
 
@@ -295,6 +327,7 @@ def tree_stats(rev):
     enum_defs = enumerator_n = define_n = const_n = 0
     magic = 0
     magic_by_value = collections.Counter()
+    trivial = collections.Counter()
     func_bodies = 0
     addr = collections.Counter()
     addr_comments = 0
@@ -373,6 +406,10 @@ def tree_stats(rev):
                     continue
                 if v in (0, 1):
                     continue
+                kind = trivial_kind(body, m, v)
+                if kind:
+                    trivial[kind] += 1
+                    continue
                 magic += 1
                 magic_by_value[s.lower()] += 1
         # srcaddr's rules
@@ -407,6 +444,7 @@ def tree_stats(rev):
         "constants": {
             "function_bodies": func_bodies,
             "magic_literals_in_function_bodies": magic,
+            "trivial_literals_in_function_bodies": dict(trivial),
             "named_defines": define_n,
             "enumerators": enumerator_n,
             "const_scalars": const_n,
@@ -787,7 +825,7 @@ def readme_block(st):
         ("Unknown members (`unk_...`)", b["types"]["members_placeholder"], h["types"]["members_placeholder"]),
         ("Enums", b["types"]["enum_definitions"], h["types"]["enum_definitions"]),
         ("Named constants (numeric `#define`s, enumerators, `const`s)", b["constants"]["named_constants_total"], h["constants"]["named_constants_total"]),
-        ("Magic numbers in function bodies (literals other than 0 and 1)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
+        ("Magic numbers in function bodies (literals other than 0, 1, -1, shift counts, power-of-two factors, component indices and unit values)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
         ("Address literals in the code (RAM, TCM, I/O, VRAM)", b["addresses"]["source_literals_total_excluding_defs"], h["addresses"]["source_literals_total_excluding_defs"]),
         ("Address-like numbers in comments", b["addresses"]["address_comments"], h["addresses"]["address_comments"]),
         ("Absolute pins in the mod link's linker script", sf["pins_before"], sf["pins_after"]),

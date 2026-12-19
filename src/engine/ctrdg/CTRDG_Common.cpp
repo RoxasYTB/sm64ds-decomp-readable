@@ -28,6 +28,9 @@ extern "C" {
 
 // local extern: no header declares these yet.
 extern void SVC_CpuSet(void *src, void *dst, u32 ctrl); // SVC_CpuClear
+/* SVC_CpuSet's control word: the unit count in the low bits, then how to copy. */
+#define SVC_CPU_SET_SRC_FIX 0x01000000 /* fill: the source address does not advance */
+#define SVC_CPU_SET_32BIT   0x04000000 /* words, not halfwords */
 extern void SVC_WaitByLoop(int count);
 
 extern CTRDGWork CTRDGi_Work;
@@ -35,7 +38,7 @@ extern CTRDGWork CTRDGi_Work;
 
 void CTRDGi_InitCommon(void) {
     u32 local = 0;
-    SVC_CpuSet(&local, &CTRDGi_Work, 0x5000001);
+    SVC_CpuSet(&local, &CTRDGi_Work, SVC_CPU_SET_SRC_FIX | SVC_CPU_SET_32BIT | sizeof(CTRDGi_Work) / 4);
     CTRDGi_Work.lockID = (u16)OS_GetLockID();
 }
 

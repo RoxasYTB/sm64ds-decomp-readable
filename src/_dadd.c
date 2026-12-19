@@ -24,6 +24,8 @@
 // exception code -- the same helpers _dmul uses, confirming this is one
 // hand-written runtime block, not compiled C.
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern double SoftFp_TrapDoubleUnary(double a, int op);
 extern double SoftFp_TrapDoubleDoubleResult(double a, double b, int op);
@@ -384,7 +386,7 @@ _L4e4:
 _L510:
     add sp, sp, #0x10
     sub r1, r1, #0x60000000
-    ldr r2, =0x10000091
+    ldr r2, =SOFTFP_EXC_OVERFLOW | SOFTFP_OP_DADD
     bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr
@@ -397,13 +399,13 @@ _L528:
     ldr r2, =0x000001ff
     orr r1, r1, r2, lsl #20
     orr r1, r1, lr
-    ldr r2, =0x10000091
+    ldr r2, =SOFTFP_EXC_OVERFLOW | SOFTFP_OP_DADD
     bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr
 _L558:
     ldmia sp!, {r0, r1, r2, r3}
-    ldr ip, =0x04000091
+    ldr ip, =SOFTFP_EXC_INVALID | SOFTFP_OP_DADD
     stmdb sp!, {ip}
     bl SoftFp_TrapDoubleDoubleResult
     add sp, sp, #4
@@ -411,7 +413,7 @@ _L558:
     bx lr
 _L574:
     add sp, sp, #0x10
-    ldr r2, =0x40000091
+    ldr r2, =SOFTFP_EXC_INEXACT | SOFTFP_OP_DADD
     bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr

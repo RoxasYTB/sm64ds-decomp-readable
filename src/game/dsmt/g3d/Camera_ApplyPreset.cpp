@@ -20,26 +20,26 @@ extern "C" void Camera_ApplyPreset(int preset) {
         switch (gMenuWork->figureIndex) {
         case 0:
             cam->target.y = -0x3e8;
-            cam->distance = 0x1e000;
+            cam->distance = FX32_CONST(30);
             cam->fovy = (short)FX_DivS32(0xf0000, 360);
             break;
         case 1:
             cam->target.y = -0x7d0;
-            cam->distance = 0x28000;
+            cam->distance = FX32_CONST(40);
             cam->fovy = (short)FX_DivS32(0x120000, 360);
             break;
         }
         break;
     case 2:
-        cam->distance = 0xa000;
+        cam->distance = FX32_CONST(10);
         break;
     case 3:
-        cam->distance = 0x5000;
+        cam->distance = FX32_CONST(5);
         cam->fovy = (short)FX_DivS32(0x140000, 360);
         break;
     case 4:
         cam->target.y = -0x3e8;
-        cam->distance = 0x1e000;
+        cam->distance = FX32_CONST(30);
         cam->fovy = (short)FX_DivS32(0xf0000, 360);
         break;
     }

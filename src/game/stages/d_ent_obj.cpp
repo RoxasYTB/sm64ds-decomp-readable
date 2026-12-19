@@ -309,7 +309,7 @@ void UnknownVsPlayer::MoveChoosePose() {
  * The vertical position is clamped at zero independently. */
 void UnknownVsPlayer::MoveRunOffStage() {
     if (mPosition.z < sVsPlayerTakeoffZ[mPlayerNo] && mInAir == 0) {
-        mVertSpeed = 0x2a000;
+        mVertSpeed = FX32_CONST(42);
         mInAir = 1;
         mModel.SetAnim(*(BCA_File *)sEntObjJumpAnim.filePtr, 4, 0x40000000, FX32_ONE, 0);
         mAnimState = ANIM_NONE;
@@ -326,14 +326,14 @@ void UnknownVsPlayer::MoveRunOffStage() {
     }
 
     if (mInAir == 0) {
-        mSpeed += 0x2000;
+        mSpeed += FX32_CONST(2);
         if (mSpeed > mMaxSpeed)
             mSpeed = mMaxSpeed;
     }
 
-    mVertSpeed -= 0x4000;
-    if (mVertSpeed < -0x1e000)
-        mVertSpeed = -0x1e000;
+    mVertSpeed -= FX32_CONST(4);
+    if (mVertSpeed < -FX32_CONST(30))
+        mVertSpeed = -FX32_CONST(30);
 
     if (mPosition.z < -FX32_CONST(780)) {
         if (mFellOff == 0) {
@@ -436,9 +436,9 @@ void UnknownVsPlayer::WalkToSlot(int targetX) {
         return;
     mTargetPos.x = targetX;
     if (targetX >= mPosition.x)
-        mSpeed = 0x8000;
+        mSpeed = FX32_CONST(8);
     else
-        mSpeed = -0x8000;
+        mSpeed = -FX32_CONST(8);
     mMoveState = MOVE_TO_SLOT;
     mAnimState = ANIM_WALK_SOUNDS;
     mModel.SetAnim(*(BCA_File *)sEntObjYRunAnim.filePtr, 4, 0, FX32_ONE, 0);

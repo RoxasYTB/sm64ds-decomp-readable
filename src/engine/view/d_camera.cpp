@@ -1325,21 +1325,21 @@ int dCamera_c::ChooseModeForAreaType(int areaType, void *viewArg, Vector3 *pos, 
         signed char level = gCurrentSublevel;
         int inLevel2d = level == 0x2d;
         if (inLevel2d) {
-            if (mFocusDist < 0x100000)
-                mFocusDist = 0x100000;
-            else if (mFocusDist > 0x180000)
-                mFocusDist = 0x180000;
-        } else if (mFocusDist < 0x180000) {
-            mFocusDist = 0x180000;
+            if (mFocusDist < FX32_CONST(256))
+                mFocusDist = FX32_CONST(256);
+            else if (mFocusDist > FX32_CONST(384))
+                mFocusDist = FX32_CONST(384);
+        } else if (mFocusDist < FX32_CONST(384)) {
+            mFocusDist = FX32_CONST(384);
         }
         if (mFlags & CAM_FLAG_ZOOMED_OUT) {
             mFocusDist = FX_MUL(mFocusDist, CAM_FAR_SCALE);
         }
-        if (level == 0x2f && mFocusDist > 0xc0000) {
+        if (level == 0x2f && mFocusDist > FX32_CONST(192)) {
             Vec3_MulScalarInPlace(&toFocus, FX_Div(FX32_CONST(192), mFocusDist << 1));
             Vec3_Add(&focus, pos, &toFocus);
             mLookTargetPos = focus;
-            mFocusDist = 0xc0000;
+            mFocusDist = FX32_CONST(192);
         } else {
             VEC_Add(&mLookTargetPos, pos, &mLookTargetPos);
             Vec3_AsrInPlace(&mLookTargetPos, 1);
@@ -1436,7 +1436,7 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
     } else {
         int shrink = Vec3_HorzLen(&mLookAtOffset) - horzDist;
         if (mode->flags & 0x40) {
-            speed = 0x10000;
+            speed = FX32_CONST(16);
         } else if (shrink > 0) {
             speed += FX_MUL(shrink, 0x400);
         }
@@ -1644,7 +1644,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
     if (mFlags & CAM_FLAG_SNAP_POS) {
         pos = vout;
     }
-    ApproachAsymptoticMinStep(&pos.y, vout.y, 0x300, 0x18000, 0x100);
+    ApproachAsymptoticMinStep(&pos.y, vout.y, 0x300, FX32_CONST(24), 0x100);
     vout.y = pos.y;
     if (ApproachLinear(pos, vout, behindHeld != 0 ? 0xc0000 : 0x40000) != 0 && behindHeld == 0) {
         mFlags &= ~CAM_FLAG_TURNING;
@@ -1835,7 +1835,7 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
     dz = rotated.z - selfZ;
     selfX = lookAt.x;
     dx = rotated.x - selfX;
-    pos.y = floorY + 0x100000;
+    pos.y = floorY + FX32_CONST(256);
 
     pos.x = selfX + FX_MUL(dx, 0xb33);
     pos.z = selfZ + FX_MUL(dz, 0xb33);
@@ -1851,7 +1851,7 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
     }
     rotated.y = rotated.y + FX32_CONST(125);
     dist = Vec3_HorzDist(&this->pos, &mTargetPos);
-    rem = 0x100000 - dist;
+    rem = FX32_CONST(256) - dist;
     if (rem > 0)
         rotated.y += rem;
     if (mFlags & CAM_FLAG_SNAP_POS) {
@@ -2496,7 +2496,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                             else if ((s32)goalY > ceil)
                                 goalY = ceil;
                         }
-                        ApproachAsymptoticMinStep(&pos.y, goalY, 0x300, 0x14000, 0x100);
+                        ApproachAsymptoticMinStep(&pos.y, goalY, 0x300, FX32_CONST(20), 0x100);
                         mAngleY = Vec3_HorzAngle(&lookAt, &pos);
                     }
                 }
@@ -2798,7 +2798,7 @@ int dCamera_c::InsideCannonState_Main() {
         }
     }
 
-    SetVec(v, 0, 0, -0x280000);
+    SetVec(v, 0, 0, -FX32_CONST(640));
     Matrix4x3_FromTranslation(&gScratchMtx, this->pos.x, this->pos.y, this->pos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngleY);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngleX);
@@ -2925,7 +2925,7 @@ int Camera_EaseOutToward(void *cam, Vector3 *out, const Vector3 *target) {
     if (len == 0)
         return 1;
     remaining = len;
-    arrived = ApproachAsymptoticMinStep(&remaining, 0, 0x200, 0x40000, 0x8000);
+    arrived = ApproachAsymptoticMinStep(&remaining, 0, 0x200, FX32_CONST(64), 0x8000);
     Vec3_MulScalarInPlace(&offset, FX_Div(remaining, len));
     {
         struct Vector3 res;
@@ -2963,7 +2963,7 @@ int dCamera_c::ApproachDist(int dist) {
     int r;
     Vec3_Sub(&v, &pos, &lookAt);
     len = VEC_Mag(&v);
-    r = ApproachAsymptoticMinStep(&len, dist, 0x300, 0x60000, 0x200);
+    r = ApproachAsymptoticMinStep(&len, dist, 0x300, FX32_CONST(96), 0x200);
     SetVec(v, 0, 0, len);
     Matrix4x3_FromTranslation(&gScratchMtx, lookAt.x, lookAt.y, lookAt.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngleY);
@@ -3019,7 +3019,7 @@ int dCamera_c::KeepPosOutOfWalls() {
                     return 0;
                 }
                 Vector3 cp1 = rc1.GetClsnPos();
-                if (Vec3_Dist(&mWallPos, &cp1) < 0x80000) {
+                if (Vec3_Dist(&mWallPos, &cp1) < FX32_CONST(128)) {
                     mFlags &= ~CAM_FLAG_WALL_REVERSE;
                     return 0;
                 }
@@ -3330,7 +3330,7 @@ int dCamera_c::SetLookAtBehindScriptPlayer() {
 
     a = KuppaScript::FindScriptPlayer(0);
     diff = a->mPos.y - this->pos.y;
-    SetVec(v, 0, 0x50000, diff);
+    SetVec(v, 0, FX32_CONST(80), diff);
     absdiff = diff < 0 ? -diff : diff;
     val = FX_MUL(absdiff, -0x199);
     v.z = val;
@@ -3622,7 +3622,7 @@ int CutsceneDanceCloseupFlyAbove(dCamera_c *cam) {
     int level = SublevelToLevel(gCurrentSublevel);
     if ((level == 9 && gLastCollectedStarId == 6) || (level == 0xd && gLastCollectedStarId == 4))
         amt = 0x800;
-    Camera_ApproachOrbitAroundTarget(cam, 0x320000, 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
+    Camera_ApproachOrbitAroundTarget(cam, FX32_CONST(800), 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
     return 1;
 }
 
@@ -3683,7 +3683,7 @@ int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
 int CutsceneGrandStarFocusMario(dCamera_c *cam) {
     Vector3 *base = &cam->mTargetPlayer->mPos;
     Vector3 src;
-    SetVec(src, base->x, 0x197000 + ((base->y - FX32_CONST(307)) >> 1), base->z);
+    SetVec(src, base->x, FX32_CONST(407) + ((base->y - FX32_CONST(307)) >> 1), base->z);
     ApproachVec3fAsymptotic(&cam->lookAt, &src, 0x800, 0xccc, 0x800);
     return 1;
 }

@@ -163,7 +163,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
    the death table says already killed"), a death-table hit destroys it. */
 bool dActor_c::BeforeInitResources()
 {
-    if (!IsFlagSet(this, 0x8000000) && GetBitInDeathTable() != 0) {
+    if (!IsFlagSet(this, ACTOR_FLAG_SPAWN_IF_DEAD) && GetBitInDeathTable() != 0) {
         MarkForDestruction();
         return true;
     }

@@ -17,6 +17,8 @@
 // It keeps live values across those calls by pushing the argument registers themselves
 // (`stmdb sp!, {r0, r1, r3, ip, lr}`), a register set no compiler prologue saves.
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);
 
@@ -77,13 +79,13 @@ _L0c0:
     add r0, r0, #0x80000000
     bx lr
 _L0cc:
-    ldr r1, =0x04c00048
+    ldr r1, =SOFTFP_EXC_INVALID | SOFTFP_ROUND_TOWARD_ZERO | SOFTFP_OP_FFIX
     stmdb sp!, {lr}
     bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L0e0:
-    ldr r1, =0x40c00048
+    ldr r1, =SOFTFP_EXC_INEXACT | SOFTFP_ROUND_TOWARD_ZERO | SOFTFP_OP_FFIX
     stmdb sp!, {lr}
     bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}

@@ -334,13 +334,13 @@ void EntryMesh::InitGrid() {
             int t = 0x80000 - dv * row;
             v->texCoord = GX_ST(s, t);
             if (col == mGridDim[0] - 2)
-                x = 0x1f4000;
+                x = FX32_CONST(500);
             else
                 x += 0x1f4000 / (mGridDim[0] - 1);
         }
         x = 0;
         if (row == mGridDim[1] - 2)
-            y = 0x1f4000;
+            y = FX32_CONST(500);
         else
             y += 0x1f4000 / (mGridDim[1] - 1);
     }
