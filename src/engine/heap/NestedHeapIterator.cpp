@@ -25,6 +25,9 @@
  */
 #include "nnsys/fnd.h"
 
+#define NNS_HEAP_OPTION_MASK 0xffu /* the low byte of attribute holds the option flags */
+#define NNS_HEAP_LINK_OFFSET 4     /* offset of the NNSFndLink in a heap, for the child lists */
+
 extern "C" {
 
 /* ---- NNS_FND_heapcommon.c ---- */
@@ -66,11 +69,11 @@ void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart,
     heap->heapStart = heapStart;
     heap->heapEnd = heapEnd;
     heap->attribute = 0;
-    heap->attribute &= ~0xffu;
-    heap->attribute |= optFlag & 0xffu;
-    NNS_FndInitList(&heap->childList, 4);
+    heap->attribute &= ~NNS_HEAP_OPTION_MASK;
+    heap->attribute |= optFlag & NNS_HEAP_OPTION_MASK;
+    NNS_FndInitList(&heap->childList, NNS_HEAP_LINK_OFFSET);
     if (!sRootListInitialized) {
-        NNS_FndInitList(&sRootList, 4);
+        NNS_FndInitList(&sRootList, NNS_HEAP_LINK_OFFSET);
         sRootListInitialized = 1;
     }
     NNS_FndAppendListObject(FindListContainHeap(heap), heap);

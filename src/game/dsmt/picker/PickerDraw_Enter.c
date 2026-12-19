@@ -11,7 +11,7 @@ void PickerDraw_Enter(void) {
     Ov007MenuState *menuState = work->states[STATES_BUTTONS];
 
     if (menuState->currentState != BUTTONS_PICKER_ENTRY || work->transitionMode != 0)
-        menuState->requestedState = 4;
+        menuState->requestedState = BUTTONS_PICKER_DRAW;
 
     work = gMenuWork;
     if (work->states[STATES_SCREEN]->previousState != SCREEN_PICKER_ENTRY)

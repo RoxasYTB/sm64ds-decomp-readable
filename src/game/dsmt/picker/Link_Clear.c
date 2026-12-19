@@ -23,5 +23,5 @@ void Link_Free(void *block) {
 /* Zeroes the 0x18-byte link: no ends, no rest offset or length. */
 void Link_Clear(void *link) {
     volatile int li = 0;
-    MI_CpuFill32(link, li, 0x18);
+    MI_CpuFill32(link, li, sizeof(Ov007Link));
 }

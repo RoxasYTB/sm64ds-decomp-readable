@@ -6,6 +6,9 @@
 #include "nitro/os/alarm.h"
 #include "nitro/os/tick.h"
 
+#define HEAP_NODE_ID_INIT 2 /* root heap node ID while InitGame runs */
+#define HEAP_NODE_ID_MAIN 3 /* ...and while RunMainLoop runs */
+
 extern "C" void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg);
 extern void InitGame(void);
 extern void RunMainLoop(void);
@@ -20,8 +23,8 @@ void NitroMain(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_SetUserExceptionHandler(GameExceptionHandler, &OSi_LauncherThread);
-    Memory::rootHeapPtr->SetNodeID(2);
+    Memory::rootHeapPtr->SetNodeID(HEAP_NODE_ID_INIT);
     InitGame();
-    Memory::rootHeapPtr->SetNodeID(3);
+    Memory::rootHeapPtr->SetNodeID(HEAP_NODE_ID_MAIN);
     RunMainLoop();
 }

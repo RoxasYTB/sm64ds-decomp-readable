@@ -12,6 +12,13 @@
 #include "dBgW.h"
 #include "dBgPc.h"
 
+#define DBGW_KC_WALL_NORMAL_Y 0xccc /* a face whose normal y is between -this and 0.375 is a wall; below -this it is an underside */
+#define NEAR_ZERO_DIVISOR 8 /* IsNearZeroDivisor: |value| at most this */
+#define DBGW_KC_BAND_FLOOR 0
+#define DBGW_KC_BAND_WALL  1
+#define DBGW_KC_BAND_UNDER 2
+#define DBGW_KC_EDGE_TOLERANCE_SHIFT 2 /* the default edgeToleranceShift of SetFile */
+
 
 /* The surface record the ITCM DetectClsn overrides (d_bg_w_kc_itcm.cpp)
    fill per triangle. A namespace-scope dBgPc, so mwcc emits
@@ -28,21 +35,21 @@ dBgW_Kc::~dBgW_Kc() {}
 
 /* True when a divisor is too close to zero to divide by (|value| <= 8). */
 bool dBgW_Kc::IsNearZeroDivisor(int value) {
-    return value <= 8 && value >= -8;
+    return value <= NEAR_ZERO_DIVISOR && value >= -NEAR_ZERO_DIVISOR;
 }
 
 /* True when a face normal's y lies strictly inside the wall band. */
 bool dBgW_Kc::IsWallNormal(fx32 normalY) {
-    return normalY < FX32_CONST(0.375) && normalY > -0xccc;
+    return normalY < FX32_CONST(0.375) && normalY > -DBGW_KC_WALL_NORMAL_Y;
 }
 
 /* Slope band of a face normal's y: 0 floor, 1 wall, 2 underside. */
 int dBgW_Kc::ClassifyNormalY(int normalY) {
-    if (normalY > 0x600)
+    if (normalY > FX32_CONST(0.375))
         return 0;
-    if (normalY > -0xccc)
+    if (normalY > -DBGW_KC_WALL_NORMAL_Y)
         return 1;
-    return 2;
+    return DBGW_KC_BAND_UNDER;
 }
 
 /* The four header words of a fresh KCL file are file-relative offsets;
@@ -68,7 +75,7 @@ void dBgW_Kc::SetFile(KCL_File *file, CLPS_Block &clpsBlock) {
     depthDir.y = 0;
     depthDir.z = 0;
     depthDirMinDot = -FX32_ONE;
-    edgeToleranceShift = 2;
+    edgeToleranceShift = DBGW_KC_EDGE_TOLERANCE_SHIFT;
     edgeContacts = true;
     tolerantWallEdges = false;
 }

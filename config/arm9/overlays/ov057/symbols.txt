@@ -2,18 +2,6 @@ sExWarioArea0TexAnimTranslations kind:data(any) addr:0x021111a0
 sExWarioArea0TexAnimScales kind:data(any) addr:0x021111a4
 sExWarioArea0TexAnimMaterials kind:data(any) addr:0x021111a8
 sExWarioArea0TexAnimRotations kind:data(any) addr:0x021111c4
-data_ov057_021111ec kind:data(any) addr:0x021111ec ambiguous
-data_ov057_021111fc kind:data(any) addr:0x021111fc ambiguous
-data_ov057_02111204 kind:data(any) addr:0x02111204 ambiguous
-data_ov057_02111210 kind:data(any) addr:0x02111210 ambiguous
-data_ov057_02111218 kind:data(any) addr:0x02111218 ambiguous
-data_ov057_02111228 kind:data(any) addr:0x02111228 ambiguous
-data_ov057_02111244 kind:data(any) addr:0x02111244 ambiguous
-data_ov057_021112b0 kind:data(any) addr:0x021112b0 ambiguous
-data_ov057_021113ac kind:data(any) addr:0x021113ac ambiguous
-data_ov057_021113b0 kind:data(any) addr:0x021113b0 ambiguous
-data_ov057_021113d0 kind:data(any) addr:0x021113d0 ambiguous
-data_ov057_02111438 kind:data(any) addr:0x02111438 ambiguous
 sExWarioMinimapTiles kind:data(any) addr:0x021114a0
 sExWarioMinimapScales kind:data(any) addr:0x021114a4
 sExWarioStarCamera kind:data(any) addr:0x021114a8
@@ -26,24 +14,10 @@ sExWarioViews kind:data(any) addr:0x021114d8
 sExWarioArea0TexAnimMaterialName kind:data(any) addr:0x021114e8
 sExWarioEntrances kind:data(any) addr:0x021114f8
 sExWarioArea0TexAnim kind:data(any) addr:0x02111508
-data_ov057_0211150c kind:data(any) addr:0x0211150c ambiguous
 sExWarioLevelInfo kind:data(any) addr:0x02111520 ambiguous
 sEwbIceAClpsBlock kind:data(any) addr:0x0211153c ambiguous
-data_ov057_02111548 kind:data(any) addr:0x02111548 ambiguous
 sEwbIceBClpsBlock kind:data(any) addr:0x0211155c ambiguous
-data_ov057_02111560 kind:data(any) addr:0x02111560 ambiguous
 sExWarioClps kind:data(any) addr:0x0211157c
 sEwbIceCClpsBlock kind:data(any) addr:0x0211159c ambiguous
 sExWarioObjSubTables kind:data(any) addr:0x021115bc
-data_ov057_021115e0 kind:data(any) addr:0x021115e0 ambiguous
-data_ov057_021115e4 kind:data(any) addr:0x021115e4 ambiguous
 sExWarioArea0Objects kind:data(any) addr:0x021115ec
-data_ov057_021115f4 kind:data(any) addr:0x021115f4 ambiguous
-data_ov057_02111624 kind:data(any) addr:0x02111624 ambiguous
-data_ov057_02111640 kind:data(any) addr:0x02111640 ambiguous
-data_ov057_02111660 kind:data(any) addr:0x02111660 ambiguous
-data_ov057_02111680 kind:data(any) addr:0x02111680 ambiguous
-data_ov057_021116a0 kind:data(any) addr:0x021116a0 ambiguous
-data_ov057_021116c0 kind:data(any) addr:0x021116c0 ambiguous
-data_ov057_021116e0 kind:data(any) addr:0x021116e0 ambiguous
-data_ov057_02111700 kind:data(any) addr:0x02111700 ambiguous

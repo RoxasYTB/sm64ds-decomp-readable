@@ -11,11 +11,11 @@ void FileSelect_CountStars(void) {
     int course;
     i = 0;
     settings = gMenuWork->settings;
-    for (; i < 3; i++) {
+    for (; i < MENU_NUM_FILES; i++) {
         Ov007BootArgs *bootArgs = settings->bootArgs;
         stars = 0;
         if (bootArgs->fileUsed[i] != 0) {
-            for (course = 0; course < 15; course++) {
+            for (course = 0; course < MENU_NUM_COURSES; course++) {
                 stars += bootArgs->otherStars[i][course];
                 stars += bootArgs->firstStar[i][course];
             }

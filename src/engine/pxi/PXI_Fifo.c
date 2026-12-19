@@ -21,6 +21,11 @@
 #include "nitro/os/systemWork.h"
 #include "nitro/pxi/fifo.h"
 
+#define PXI_INTF_RECV_MASK 15   /* reg_PXI_INTF bits 0-3: the value the other CPU wrote */
+#define PXI_INTF_SEND_SHIFT 8   /* reg_PXI_INTF bits 8-11: the received value is written back here */
+#define PXI_SYNC_STABLE_READS 4 /* polling iterations after which an all-zero value ends the wait */
+#define PXI_SYNC_TIMEOUT 1000   /* polls for a change of the received value */
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -85,14 +90,14 @@ void PXI_InitFifo(void) {
             s32 c;
 
             for (i = 0;; i++) {
-                c = reg_PXI_INTF & 15;
-                reg_PXI_INTF = (c << 8);
+                c = reg_PXI_INTF & PXI_INTF_RECV_MASK;
+                reg_PXI_INTF = (c << PXI_INTF_SEND_SHIFT);
 
-                if (c == 0 && i > 4) {
+                if (c == 0 && i > PXI_SYNC_STABLE_READS) {
                     break;
                 }
 
-                for (timeout = 1000; (reg_PXI_INTF & 15) == c; timeout--) {
+                for (timeout = PXI_SYNC_TIMEOUT; (reg_PXI_INTF & PXI_INTF_RECV_MASK) == c; timeout--) {
                     if (timeout == 0) {
                         i = 0;
                         break;

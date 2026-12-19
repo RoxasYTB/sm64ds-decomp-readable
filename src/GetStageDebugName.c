@@ -5,8 +5,9 @@
  * The stage twin of GetActorDebugName. */
 extern signed char gCurrentSublevel; /* the current level id */
 extern char *STAGE_DEBUG_NAMES[];
+#define STAGE_DEBUG_NAME_COUNT 0x34 /* entries of STAGE_DEBUG_NAMES */
 char sStageDebugNameNotStage[12] = "*NOT STAGE*";
 char *GetStageDebugName(void) {
     unsigned int i = gCurrentSublevel;
-    return i < 0x34 ? STAGE_DEBUG_NAMES[i] : sStageDebugNameNotStage;
+    return i < STAGE_DEBUG_NAME_COUNT ? STAGE_DEBUG_NAMES[i] : sStageDebugNameNotStage;
 }

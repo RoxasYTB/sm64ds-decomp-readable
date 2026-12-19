@@ -10,6 +10,9 @@
 #include "CaptureEffect.h"
 #include "sound_data.h"
 
+#define SURROUND_CARRY 2  /* samples carried between calls (carry[]) */
+#define ECHO_DELAY_LINE 24 /* EchoChan echo[24] in CaptureEffect.h */
+
 
 #define CAPTURE_SAMPLE_MIN (-0x8000) /* the lowest 16-bit PCM sample */
 #define CAPTURE_SAMPLE_MAX 0x7fff    /* the highest */
@@ -85,7 +88,7 @@ extern "C" void CaptureEffect_ApplySurround(s16 *left, s16 *right, unsigned int 
     int i;
 
     for (i = 0; i < 2; i++) {
-        int idx = i + n - 2;
+        int idx = i + n - SURROUND_CARRY;
         int d = left[idx] - right[idx];
         if (d < CAPTURE_SAMPLE_MIN)
             d = CAPTURE_SAMPLE_MIN;
@@ -94,8 +97,8 @@ extern "C" void CaptureEffect_ApplySurround(s16 *left, s16 *right, unsigned int 
         carry[i] = d;
     }
 
-    for (i = n - 1; i >= 2; i--) {
-        int d = left[i - 2] - right[i - 2];
+    for (i = n - 1; i >= SURROUND_CARRY; i--) {
+        int d = left[i - SURROUND_CARRY] - right[i - SURROUND_CARRY];
         if (d >= 0) {
             int hi = d + left[i];
             left[i] = (hi < (CAPTURE_SAMPLE_MAX + 1)) ? (s16)hi : CAPTURE_SAMPLE_MAX;
@@ -199,7 +202,7 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
 
     for (i = 0; i < rem; i++) {
         int idx = i + pos;
-        int dst = i + 24 - rem;
+        int dst = i + ECHO_DELAY_LINE - rem;
         st->work.echo[dst].l = (p1[idx] + 1) >> 2;
         st->work.echo[dst].r = (p0[idx] + 1) >> 2;
     }
@@ -394,7 +397,7 @@ extern "C" void MusicTrackFades_SetMode(NNSSndHandle *a, int mode) {
 }
 
 void MusicTrackFades_Update(NNSSndHandle *c) {
-    s32 t[4];
+    s32 t[4]; // t[0] 0, t[1] MUSIC_TRACK_VOLUME_MAX, t[2] and t[3] 0
     s32 i;
     s32 a;
     s32 e;

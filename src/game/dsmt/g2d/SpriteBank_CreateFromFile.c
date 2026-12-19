@@ -93,9 +93,9 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int spriteFile) {
     for (i = 0; i < cellCount; i++) {
         Ov007Cell *cell;
         oamCount = *cursor;
-        cursor = cursor + 4;
+        cursor = cursor + OV007_CELL_COUNT_WORD_BYTES;
         cell = &spriteBank->cells[i];
-        cell->oam = MenuMem_Alloc(allocName, oamCount * 6);
+        cell->oam = MenuMem_Alloc(allocName, oamCount * sizeof(Ov007CellEntry));
         cell->count = oamCount;
         for (j = 0; j < oamCount; j++) {
             s16 x;
@@ -123,27 +123,27 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(int spriteFile) {
             priority = oamRecord->priority;
             y = oamRecord->y;
             x = oamRecord->x;
-            if (modeFlip == 0x100 || modeFlip == 0x300) {
-                if (objMode == 3) {
-                    attrs.attr01 = modeFlip | ((shapeSize | ((y & 0xff) | (affineIndex << 25) |
+            if (modeFlip == OAM_ATTR0_AFFINE || modeFlip == OAM_ATTR0_AFFINE_DOUBLE) {
+                if (objMode == OAM_OBJ_MODE_BITMAP) {
+                    attrs.attr01 = modeFlip | ((shapeSize | ((y & OAM_Y_MASK) | (affineIndex << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01) |
                                                              (objMode << 10) | (mosaic << 12))) |
-                                               ((x & 0x1ff) << 16));
+                                               ((x & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01));
                 } else {
                     attrs.attr01 =
                         modeFlip |
-                        ((shapeSize | ((y & 0xff) | ((affineIndex << 25) | (colorMode << 13)) |
+                        ((shapeSize | ((y & OAM_Y_MASK) | ((affineIndex << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01) | (colorMode << 13)) |
                                        (objMode << 10) | (mosaic << 12))) |
-                         ((x & 0x1ff) << 16));
+                         ((x & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01));
                 }
             } else {
-                if (objMode == 3) {
+                if (objMode == OAM_OBJ_MODE_BITMAP) {
                     attrs.attr01 =
-                        modeFlip | ((shapeSize | ((y & 0xff) | (objMode << 10) | (mosaic << 12))) |
-                                    ((x & 0x1ff) << 16));
+                        modeFlip | ((shapeSize | ((y & OAM_Y_MASK) | (objMode << 10) | (mosaic << 12))) |
+                                    ((x & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01));
                 } else {
-                    attrs.attr01 = modeFlip | ((shapeSize | ((y & 0xff) | (colorMode << 13) |
+                    attrs.attr01 = modeFlip | ((shapeSize | ((y & OAM_Y_MASK) | (colorMode << 13) |
                                                              (objMode << 10) | (mosaic << 12))) |
-                                               ((x & 0x1ff) << 16));
+                                               ((x & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01));
                 }
             }
             attrs.attr2 = tile | (priority << 10) | (palette << 12);

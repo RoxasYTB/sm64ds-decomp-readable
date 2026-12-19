@@ -22,6 +22,11 @@
 #include "nitro/hw/registers.h"
 #include "nitro/pxi/fifo.h"
 
+#define CTRDG_MODULE_ID_NONE 0xffff /* no cartridge module id */
+
+#define CTRDG_EXMEMCNT_ROM1ST_MASK 0xc  /* REG_EXMEMCNT bits 2-3: the cartridge ROM first-access timing; 3 is the slowest */
+#define CTRDG_EXMEMCNT_ROM2ND_MASK 0x10 /* REG_EXMEMCNT bit 4: the ROM second-access timing */
+
 #define FALSE 0
 
 extern "C" {
@@ -49,7 +54,7 @@ int CTRDG_IsExisting(void) {
     CTRDGModuleInfo *cip = CTRDGi_GetModuleInfoAddr();
     CTRDGHeader *chp = (CTRDGHeader *)HW_CTRDG_ROM;
 
-    if (cip->moduleID == 0xffff)
+    if (cip->moduleID == CTRDG_MODULE_ID_NONE)
         return 0;
     if (cip->detectPullOut == 1)
         return 0;
@@ -70,15 +75,15 @@ int CTRDG_IsExisting(void) {
 }
 
 void CTRDGi_ChangeLatestAccessCycle(int *cycle) {
-    cycle[0] = (REG_EXMEMCNT & 0xc) >> 2;
-    cycle[1] = (REG_EXMEMCNT & 0x10) >> 4;
-    REG_EXMEMCNT = (REG_EXMEMCNT & ~0xc) | 0xc;
-    REG_EXMEMCNT = REG_EXMEMCNT & ~0x10;
+    cycle[0] = (REG_EXMEMCNT & CTRDG_EXMEMCNT_ROM1ST_MASK) >> 2;
+    cycle[1] = (REG_EXMEMCNT & CTRDG_EXMEMCNT_ROM2ND_MASK) >> 4;
+    REG_EXMEMCNT = (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_ROM1ST_MASK) | CTRDG_EXMEMCNT_ROM1ST_MASK;
+    REG_EXMEMCNT = REG_EXMEMCNT & ~CTRDG_EXMEMCNT_ROM2ND_MASK;
 }
 
 void CTRDGi_RestoreAccessCycle(int *cycle) {
-    REG_EXMEMCNT = (cycle[0] << 2) | (REG_EXMEMCNT & ~0xc);
-    REG_EXMEMCNT = (cycle[1] << 4) | (REG_EXMEMCNT & ~0x10);
+    REG_EXMEMCNT = (cycle[0] << 2) | (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_ROM1ST_MASK);
+    REG_EXMEMCNT = (cycle[1] << 4) | (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_ROM2ND_MASK);
 }
 
 void CTRDGi_LockByProcessor(u16 lockID, int *info) {

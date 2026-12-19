@@ -26,6 +26,10 @@
 #include "types.h"
 #include "Decimal.h"
 
+#define MSL_BASE_DEC               10
+#define MSL_BYTE_BITS              8
+#define MSL_DECIMAL_MAX_DIGIT      9  /* the largest digit a Decimal text byte holds */
+
 
 /* fpclassify's classes, as __num2dec_internal tests them */
 #define MSL_FP_NAN       1
@@ -71,7 +75,7 @@ int __count_trailing_zerol(int w0, ...) {
         if (c == 0) {
             do {
                 ++p;
-                count += 8;
+                count += MSL_BYTE_BITS;
                 c = *p;
             } while (c == 0);
         }
@@ -85,7 +89,7 @@ int __count_trailing_zerol(int w0, ...) {
         } while (*(volatile unsigned char *)p & 1);
         return count;
     }
-    return 0x20;
+    return MSL_WORD_BITS;
 }
 
 /* MSL __must_round for __rounddec: whether cutting d to
@@ -118,7 +122,7 @@ void __dorounddecup(Decimal *d, int len) {
     unsigned char *p = base + len - 1;
     for (;;) {
         unsigned char c = *p;
-        if (c < 9) {
+        if (c < MSL_DECIMAL_MAX_DIGIT) {
             *p = c + 1;
             return;
         }
@@ -155,8 +159,8 @@ void __ull2dec(Decimal *result, unsigned long long v) {
     result->sig.length = 0;
     if (v != 0) {
         do {
-            result->sig.text[result->sig.length++] = (v % 10);
-            v /= 10;
+            result->sig.text[result->sig.length++] = (v % MSL_BASE_DEC);
+            v /= MSL_BASE_DEC;
         } while (v != 0);
     }
     {
@@ -176,7 +180,7 @@ void __ull2dec(Decimal *result, unsigned long long v) {
 
 void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
     unsigned int accumulator = 0;
-    unsigned char mantissa[2 * MSL_SIG_DIGITS_MAX];
+    unsigned char mantissa[2 * MSL_SIG_DIGITS_MAX]; // two Decimal digit strings long: the product of two significands
     int i = x->sig.length + y->sig.length - 1;
     unsigned char *ip = mantissa + i + 1;
     unsigned char *ep = ip;
@@ -209,8 +213,8 @@ void __timesdec(Decimal *result, const Decimal *x, const Decimal *y) {
             accumulator += *jp * *kp;
         }
 
-        *--ip = (accumulator % 10);
-        accumulator /= 10;
+        *--ip = (accumulator % MSL_BASE_DEC);
+        accumulator /= MSL_BASE_DEC;
     }
 
     result->exp = (x->exp + y->exp);
@@ -282,37 +286,37 @@ void __two_exp(Decimal *out, int n) {
     Decimal copy;
 
     switch (n) {
-    case -64:
-        __str2dec(out, "542101086242752217003726400434970855712890625", -20);
+    case -64: // 2^-64
+        __str2dec(out, "542101086242752217003726400434970855712890625", -20); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -53:
-        __str2dec(out, "11102230246251565404236316680908203125", -16);
+    case -53: // 2^-53
+        __str2dec(out, "11102230246251565404236316680908203125", -16); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -32:
-        __str2dec(out, "23283064365386962890625", -10);
+    case -32: // 2^-32
+        __str2dec(out, "23283064365386962890625", -10); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -16:
-        __str2dec(out, "152587890625", -5);
+    case -16: // 2^-16
+        __str2dec(out, "152587890625", -5); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -8:
-        __str2dec(out, "390625", -3);
+    case -8: // 2^-8
+        __str2dec(out, "390625", -3); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -7:
-        __str2dec(out, "78125", -3);
+    case -7: // 2^-7
+        __str2dec(out, "78125", -3); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -6:
-        __str2dec(out, "15625", -2);
+    case -6: // 2^-6
+        __str2dec(out, "15625", -2); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -5:
-        __str2dec(out, "3125", -2);
+    case -5: // 2^-5
+        __str2dec(out, "3125", -2); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -4:
-        __str2dec(out, "625", -2);
+    case -4: // 2^-4
+        __str2dec(out, "625", -2); // the Decimal exponent that turns the digit string into that power of two
         return;
-    case -3:
+    case -3: // 2^-3
         __str2dec(out, "125", -1);
         return;
-    case -2:
+    case -2: // 2^-2
         __str2dec(out, "25", -1);
         return;
     case -1:
@@ -324,26 +328,26 @@ void __two_exp(Decimal *out, int n) {
     case 1:
         __str2dec(out, "2", 0);
         return;
-    case 2:
+    case 2: // 2^2
         __str2dec(out, "4", 0);
         return;
-    case 3:
+    case 3: // 2^3
         __str2dec(out, "8", 0);
         return;
-    case 4:
+    case 4: // 2^4
         __str2dec(out, "16", 1);
         return;
-    case 5:
+    case 5: // 2^5
         __str2dec(out, "32", 1);
         return;
-    case 6:
+    case 6: // 2^6
         __str2dec(out, "64", 1);
         return;
-    case 7:
-        __str2dec(out, "128", 2);
+    case 7: // 2^7
+        __str2dec(out, "128", 2); // the Decimal exponent (digits before the point) of "128"
         return;
-    case 8:
-        __str2dec(out, "256", 2);
+    case 8: // 2^8
+        __str2dec(out, "256", 2); // the Decimal exponent (digits before the point) of "256"
         return;
     default:
         __two_exp(&half, (int)(n + ((n & MSL_DOUBLE_SIGN_BIT) >> 31)) >> 1);

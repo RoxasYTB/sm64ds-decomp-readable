@@ -14,6 +14,9 @@ extern "C" unsigned short Color_Blend(int fraction, int from, int to);
 extern "C" void ItemView_UpdateFileSlot(Ov007ItemView *view);
 extern "C" int Tween_Update(struct Ov007Tween *tween);
 
+#define TITLE_WIGGLE_DEGREES_PER_FRAME 72 /* sine phase advanced per frame of a title button's wiggle */
+#define WIGGLE_TILT_FILE_SELECT 4         /* its peak tilt, degrees, on the file select button */
+#define WIGGLE_TILT_OTHER 8               /* ... and on the other title buttons */
 #define ITEM_DIM_COLOR 0x4210   /* grey, GX_RGB(16, 16, 16) */
 #define ITEM_LIT_COLOR 0x7fff   /* white, GX_RGB(31, 31, 31) */
 #define ITEM_FULL_ALPHA (31 << FX32_SHIFT)
@@ -42,8 +45,8 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
             int progress;
             progress = ProgressRatio(elapsed, item->wiggleFrames);
             {
-                int degrees = (progress * (item->wiggleFrames * 72)) >> 0xc;
-                int angle = FX_DivS32(degrees << 0x10, 360);
+                int degrees = (progress * (item->wiggleFrames * TITLE_WIGGLE_DEGREES_PER_FRAME)) >> 0xc;
+                int angle = FX_DivS32(degrees << 0x10, DEGREES_PER_TURN);
                 fx16 sine;
                 int decay;
                 u16 id;
@@ -55,9 +58,9 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
                 decay = FX32_ONE - progress;
                 id = item->id;
                 wave = FX_MUL(sine, decay);
-                amplitude = (id == 0) ? 4 : 8;
+                amplitude = (id == BUTTON_FILE_SELECT) ? WIGGLE_TILT_FILE_SELECT : WIGGLE_TILT_OTHER;
                 tilt = (wave * amplitude) >> 0xc;
-                view->sprite->rotZ = FX_DivS32(tilt << 0x10, 360);
+                view->sprite->rotZ = FX_DivS32(tilt << 0x10, DEGREES_PER_TURN);
             }
         } else {
             view->sprite->rotZ = 0;
@@ -69,12 +72,12 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
         int level;
 
         switch (kind) {
-        case 0:
-        case 2:
-        case 6:
+        case ITEM_VIEW_KIND_TITLE:
+        case ITEM_VIEW_KIND_PICKER:
+        case ITEM_VIEW_KIND_TITLE_FADE:
             fades = 1;
             break;
-        case 4: {
+        case ITEM_VIEW_KIND_FILE_PAGE: {
             s16 itemState = view->item->state->currentState;
             if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
                 slides = 1;
@@ -83,29 +86,29 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
             }
             break;
         }
-        case 8:
+        case ITEM_VIEW_KIND_SLIDER:
             slides = 1;
             break;
-        case 7: {
+        case ITEM_VIEW_KIND_SETTINGS: {
             u16 id = item->id;
             Ov007BootArgs *bootArgs = gMenuWork->settings->bootArgs;
             s16 itemState = item->state->currentState;
 
             if ((itemState == ITEM_PRESSED &&
-                 (id == 9 || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
+                 (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
                   (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn == 0))) ||
                 (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn == 0) ||
                 (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn != 0)) {
                 Ov007Sprite *sprite = view->sprite;
                 sprite->texS = sprite->width;
             } else if (itemState != ITEM_PRESSED &&
-                       (id == 9 || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
+                       (id == BUTTON_SOUND_MODE || (id == BUTTON_BACKLIGHT_ON && bootArgs->backlightOn != 0) ||
                         (id == BUTTON_BACKLIGHT_OFF && bootArgs->backlightOn == 0))) {
                 view->sprite->texS = 0;
             }
             break;
         }
-        case 3: {
+        case ITEM_VIEW_KIND_FILE_ACTION: {
             s16 itemState = view->item->state->currentState;
             if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
                 slides = 1;
@@ -141,8 +144,8 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
         }
     }
 
-    /* the three file buttons, BUTTON_FILE_A to BUTTON_FILE_C */
-    if ((u32)(u16)(item->id + 0xfff2) <= 2u) {
+    /* the three file buttons, BUTTON_FILE_A to BUTTON_FILE_C: 0xfff2 is -BUTTON_FILE_A (-14) as a u16 */
+    if ((u32)(u16)(item->id + 0xfff2) <= MENU_NUM_FILES - 1u) { // 0xfff2 is -BUTTON_FILE_A (-14) as a u16
         ItemView_UpdateFileSlot(view);
     }
     Tween_Update(view->slideTween);

@@ -89,6 +89,8 @@ int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len);
 #include "nitro/os/system.h"
 #include "nitro/mi/memory.h"
 
+#define FS_ARCHIVE_SEPARATOR_LEN 2 /* ":/" after the archive name */
+
 #define FS_DIR_ID_MASK     0xfff /* a directory id is the index in the FNT, under its 0xf000 tag */
 #define FS_NAME_LEN_MASK   0x7f  /* an FNT entry's name length; bit 7 marks a directory */
 #define FS_PACK_1_CHAR_MAX 0xff   /* an archive name packed in a word: up to this is one character... */
@@ -294,7 +296,7 @@ int FSi_FindPathCommand(FSFile *p_dir) {
                 if (p_dir->prop.dir.pos.own_id != 0) {
                     FSi_SeekDirDirect(p_dir, p_dir->prop.dir.parent);
                 }
-                path = path + 2;
+                path = path + 2; // skips ".."
                 continue;
             }
         }
@@ -404,9 +406,9 @@ int FSi_GetPathCommand(FSFile *p_file) {
         if (p_arc->name.pack <= FS_PACK_1_CHAR_MAX)
             cnt += 1;
         else if (p_arc->name.pack <= FS_PACK_2_CHARS_MAX)
-            cnt += 2;
+            cnt += 2; // a two-character archive name
         else
-            cnt += 3;
+            cnt += 3; // a three-character archive name
         cnt += 2; /* ":/" */
         if (file_id != FS_INVALID_ID)
             cnt += entry.name_len;
@@ -453,13 +455,13 @@ int FSi_GetPathCommand(FSFile *p_file) {
             if (p_arc->name.pack <= FS_PACK_1_CHAR_MAX)
                 nb = 1;
             else if (p_arc->name.pack <= FS_PACK_2_CHARS_MAX)
-                nb = 2;
+                nb = 2; // a two-character archive name
             else
-                nb = 3;
+                nb = 3; // a three-character archive name
 
             MI_CpuCopy8(p_arc->name.ptr, buf, nb);
             pos += nb;
-            MI_CpuCopy8(sFsArchiveSeparator, buf + pos, 2);
+            MI_CpuCopy8(sFsArchiveSeparator, buf + pos, FS_ARCHIVE_SEPARATOR_LEN);
         }
 
         /* The rest is written backwards from the end of the buffer. */

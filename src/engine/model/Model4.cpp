@@ -20,6 +20,13 @@
 #include "nitro/os/tcm.h"
 #include "nitro/os/system.h"
 
+#define MAT_TEXFMT_PLTT4    2          /* the 4-colour palette format: texel data is read in 8-byte units */
+#define MAT_FLAGS_OFFSET    0x1c       /* the flags word inside a material record */
+#define MAT_RECORD_SIZE     0x30
+#define MAT_TEXGEN_SHIFT    30         /* texture coordinate generation mode, bits 30-31 */
+#define MAT_TEXGEN_MASK     0xc0000000
+#define MAT_PAL_SMALL_MAX   8          /* palettes this small are packed in 8-byte blocks */
+
 
 /* BMD_Material::flags is a POLYGON_ATTR word (bits as the hardware register) */
 #define MAT_POLYMODE_MASK   0x30       /* polygon mode, bits 4-5 */
@@ -235,7 +242,7 @@ void RuntimeModel::BuildFromBmd(Desc *h, ElemA *arr) {
         e->f1c = s->f20;
         if (c1 != -1) {
             u32 v = h->f18[c1].f10;
-            shift = (v >> 26) & 7;
+            shift = (v >> 26) & MAT_TEXFMT_MASK;
             e->f1c |= v;
         }
         idx2 = h->f28[i].f8;
@@ -244,7 +251,7 @@ void RuntimeModel::BuildFromBmd(Desc *h, ElemA *arr) {
             if (h->f20 == 0)
                 OS_Terminate();
             v2 = h->f20[idx2].fc;
-            if (shift == 2)
+            if (shift == MAT_TEXFMT_PLTT4)
                 e->f20 = v2 >> 3;
             else
                 e->f20 = v2 >> 4;
@@ -290,7 +297,7 @@ extern "C" int BMD_GetBlendBufferSize(void *p) {
 }
 
 void Model_SetBlendBuffer(int *p, int v) {
-    p[4] = v;
+    p[4] = v; // the fifth word (offset 0x10) of the object
 }
 
 void ModelComponents::SetMaterialPolygonMode(int mode, int index) {
@@ -329,7 +336,7 @@ void ModelComponents::SetShadowMask(int alpha) {
     for (i = 0; i < n; i++) {
         BMD_Material *e = &materials[i];
         e->flags &= ~(MAT_POLYMODE_MASK | MAT_RENDER_BACK | MAT_RENDER_FRONT | MAT_POLYID_MASK);
-        e->flags |= 0x40;
+        e->flags |= MAT_RENDER_BACK;
         e->flags |= MAT_POLYMODE_SHADOW;
         e->flags &= ~MAT_ALPHA_MASK;
         e->flags |= alpha << 16;
@@ -343,7 +350,7 @@ void ModelComponents::SetShadowDraw(int alpha, int polygonID) {
         BMD_Material *e = &materials[i];
         e->flags &= ~(MAT_POLYMODE_MASK | MAT_RENDER_BACK | MAT_RENDER_FRONT | MAT_POLYID_MASK);
         e->flags |= polygonID << 24;
-        e->flags |= 0x80;
+        e->flags |= MAT_RENDER_FRONT;
         e->flags |= MAT_POLYMODE_SHADOW;
         e->flags &= ~MAT_ALPHA_MASK;
         e->flags |= alpha << 16;
@@ -403,13 +410,13 @@ void ModelComponents::SetEmission(unsigned int color) {
 }
 
 void ModelComponents::SetMaterialTexCoordGen(unsigned int value, int index) {
-    struct Element { char pad[0x1c]; unsigned int flags; char pad2[0x30 - 0x1c - 4]; };
+    struct Element { char pad[MAT_FLAGS_OFFSET]; unsigned int flags; char pad2[MAT_RECORD_SIZE - MAT_FLAGS_OFFSET - sizeof(unsigned int)]; };
     struct Obj { void *pad0; struct Element *arr; };
     struct Obj *obj = (struct Obj *)this;
     struct Element *e = &obj->arr[index];
     unsigned int *flags = &e->flags;
-    *flags &= ~0xc0000000;
-    *flags |= value << 30;
+    *flags &= ~MAT_TEXGEN_MASK;
+    *flags |= value << MAT_TEXGEN_SHIFT;
 }
 
 extern "C" void ModelComponents_SetBoneAnimation(int obj, int i, BCA_File *a, short b) {
@@ -564,7 +571,7 @@ void dExtSimpleModel_c::LoadTexAndPal(BMD_File &file) {
         sz = p->size;
         if (sVramPalStart + sz > sVramPalEnd)
             OS_Terminate();
-        if (sz <= 8) {
+        if (sz <= MAT_PAL_SMALL_MAX) {
             GX_LoadTexPltt(p->data, sVramPalStart, sz);
             p->vramOffset = sVramPalStart;
             sVramPalStart = sVramPalStart + ((sz + MAT_PAL_ROUND_8) & MAT_PAL_MASK_8);

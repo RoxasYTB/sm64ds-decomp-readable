@@ -5,7 +5,7 @@
  * (Sprite_Draw). */
 void Title_DrawScreenSprites(void) {
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
         Sprite_Draw(gMenuWork->screenSprites[i]);
     }
 }

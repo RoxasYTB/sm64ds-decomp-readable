@@ -6,7 +6,7 @@
  * null) and the defaults: unit scale, white, opaque, polygon id 0x23, shadow
  * pass id 0x24 at 25 less alpha. */
 Ov007Sprite *Sprite_Create(int count) {
-    Ov007Sprite *sprite = MenuMem_Alloc(0, 0x88);
+    Ov007Sprite *sprite = MenuMem_Alloc(0, sizeof(Ov007Sprite));
     int i;
 
     sprite->frame = 0;
@@ -47,9 +47,9 @@ Ov007Sprite *Sprite_Create(int count) {
     sprite->cornerColors[1] = sprite->cornerColors[2];
     sprite->cornerColors[0] = sprite->cornerColors[1];
     sprite->color = GX_RGB(31, 31, 31);
-    sprite->polygonId = 0x23;
-    sprite->alpha = 0x1f000;
-    sprite->texRepeat = 3;
+    sprite->polygonId = SPRITE_DEFAULT_POLYGON_ID;
+    sprite->alpha = FX32_CONST(31);
+    sprite->texRepeat = SPRITE_TEX_REPEAT_BOTH;
     sprite->texFlip = 0;
     sprite->texColor0 = 0;
     sprite->texT = 0;
@@ -57,8 +57,8 @@ Ov007Sprite *Sprite_Create(int count) {
     sprite->polygonAttr = 0;
     sprite->shadowScaleY = FX32_CONST(1.0);
     sprite->shadowScaleX = sprite->shadowScaleY;
-    sprite->shadowAlphaDrop = 25;
-    sprite->shadowPolygonId = 0x24;
+    sprite->shadowAlphaDrop = SPRITE_SHADOW_ALPHA_DROP;
+    sprite->shadowPolygonId = SPRITE_SHADOW_POLYGON_ID;
 
     {
         VecFx16 zero = {0, 0, 0};

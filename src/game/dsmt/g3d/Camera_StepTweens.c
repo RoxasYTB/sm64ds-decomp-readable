@@ -8,16 +8,16 @@ extern int Tween_Update(Ov007Tween *tween);
  * flags through a const view: with `&=` mwccarm keeps the value read before
  * the call in a register and the function grows by 0xc bytes. */
 void Camera_StepTweens(Ov007Camera *cam) {
-    if (cam->tweening & 1) {
+    if (cam->tweening & CAMERA_TWEENING_EYE) {
         if (VecTween_Update(cam->eyeTween))
-            cam->tweening = ((const Ov007Camera *)cam)->tweening & ~1u;
+            cam->tweening = ((const Ov007Camera *)cam)->tweening & ~(unsigned)CAMERA_TWEENING_EYE;
     }
-    if (cam->tweening & 2) {
+    if (cam->tweening & CAMERA_TWEENING_TARGET) {
         if (VecTween_Update(cam->targetTween))
-            cam->tweening = ((const Ov007Camera *)cam)->tweening & ~2u;
+            cam->tweening = ((const Ov007Camera *)cam)->tweening & ~(unsigned)CAMERA_TWEENING_TARGET;
     }
-    if (cam->tweening & 4) {
+    if (cam->tweening & CAMERA_TWEENING_DISTANCE) {
         if (Tween_Update(cam->distanceTween))
-            cam->tweening = ((const Ov007Camera *)cam)->tweening & ~4u;
+            cam->tweening = ((const Ov007Camera *)cam)->tweening & ~(unsigned)CAMERA_TWEENING_DISTANCE;
     }
 }

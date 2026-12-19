@@ -1,5 +1,10 @@
 #include "types.h"
 
+#define SND_VOL_MIN        (-723) /* the table is indexed by x - SND_VOL_MIN */
+#define SND_VOL_HI3_BELOW  (-240) /* x below this gets high byte 3 */
+#define SND_VOL_HI2_BELOW  (-120) /* below this, high byte 2 */
+#define SND_VOL_HI1_BELOW  (-60)  /* below this, high byte 1; otherwise 0 */
+
 /* NitroSDK SND_util.c SND_CalcChannelVolume, as in pret's pokediamond: turn
  * decibels (-723..0) into a channel volume, the volume byte low and the
  * data shift (0..3) above it. */
@@ -112,16 +117,16 @@ const u8 sVolumeTable[724] = {
 u16 SND_CalcChannelVolume(s32 x) {
     u8 resultLo;
     int resultHi;
-    if (x < -723)
-        x = -723;
+    if (x < SND_VOL_MIN)
+        x = SND_VOL_MIN;
     else if (x > 0)
         x = 0;
-    resultLo = sVolumeTable[x + 723];
-    if (x < -240)
-        resultHi = 3;
-    else if (x < -120)
-        resultHi = 2;
-    else if (x < -60)
+    resultLo = sVolumeTable[x - SND_VOL_MIN];
+    if (x < SND_VOL_HI3_BELOW)
+        resultHi = 3; // high byte 3
+    else if (x < SND_VOL_HI2_BELOW)
+        resultHi = 2; // high byte 2
+    else if (x < SND_VOL_HI1_BELOW)
         resultHi = 1;
     else
         resultHi = 0;

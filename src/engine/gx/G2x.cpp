@@ -16,6 +16,11 @@
 
 #include "Matrix2x2.h"
 
+#define BLDCNT_MODE_ALPHA      0x40 /* BLDCNT effect: alpha blend (bits 6-7 = 1) */
+#define BLDCNT_MODE_WHITE      0x80 /* BLDCNT effect: brighten to white (bits 6-7 = 2) */
+#define BLDCNT_MODE_BLACK      0xc0 /* BLDCNT effect: darken to black (bits 6-7 = 3) */
+#define BLDCNT_MODE_MASK       0xc0
+
 /* The BG affine registers as this writer programs them: PA/PB and PC/PD as
    packed halfword pairs, then the X and Y reference-point words. */
 typedef struct GXBGAffineRegs {
@@ -60,7 +65,7 @@ void G2x_SetBGyAffine_(volatile unsigned short *p, Matrix2x2 *m, int a, int b, i
 void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget, int secondTarget, int firstAlpha,
                         int secondAlpha) {
     *(volatile u32 *)reg =
-        ((firstTarget | 0x40) | (secondTarget << 8)) |
+        ((firstTarget | BLDCNT_MODE_ALPHA) | (secondTarget << 8)) |
         ((firstAlpha | (secondAlpha << 8)) << 16);
 }
 
@@ -71,10 +76,10 @@ void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget, int secondTarget, in
  * "which way" and "how much". */
 void G2x_SetBlendBrightness_(volatile unsigned short *p, int val, int amt) {
     if (amt < 0) {
-        p[0] = val | 0xc0;
+        p[0] = val | BLDCNT_MODE_BLACK;
         p[2] = -amt;
     } else {
-        p[0] = val | 0x80;
+        p[0] = val | BLDCNT_MODE_WHITE;
         p[2] = amt;
     }
 }
@@ -88,13 +93,13 @@ void G2x_SetBlendBrightness_(volatile unsigned short *p, int val, int amt) {
 void G2x_ChangeBlendBrightness_(volatile unsigned short *p, int amt) {
     unsigned short h = p[0];
     if (amt < 0) {
-        if ((h & 0xc0) == 0x80) {
-            p[0] = (h & ~0xc0) | 0xc0;
+        if ((h & BLDCNT_MODE_MASK) == BLDCNT_MODE_WHITE) {
+            p[0] = (h & ~BLDCNT_MODE_MASK) | BLDCNT_MODE_BLACK;
         }
         p[2] = (short)(-amt);
     } else {
-        if ((h & 0xc0) == 0xc0) {
-            p[0] = (h & ~0xc0) | 0x80;
+        if ((h & BLDCNT_MODE_MASK) == BLDCNT_MODE_BLACK) {
+            p[0] = (h & ~BLDCNT_MODE_MASK) | BLDCNT_MODE_WHITE;
         }
         p[2] = (short)amt;
     }

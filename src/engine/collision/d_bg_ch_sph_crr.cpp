@@ -5,6 +5,9 @@
 // DetectClsn and the two registry scans live in d_bg_ch_sph_crr_query.cpp.
 #include "dBgCh_SphCrr.h"
 
+#define SPHCRR_BIT1 2 /* flags bit 1, no SPHCRR_ name */
+#define SPHCRR_CONTACT_MASK (SPHCRR_FLOOR | SPHCRR_WALL | SPHCRR_UNDERSIDE) /* 0x1c */
+
 dBgCh_SphCrr::dBgCh_SphCrr() : mWallRejectHalfExtent(0) {}
 
 dBgCh_SphCrr::~dBgCh_SphCrr()
@@ -17,7 +20,7 @@ void dBgCh_SphCrr::SetObjAndSphere(const Vector3 &pos, fx32 radius, dActor_c *ac
     ((dM3dGSph &)*this).Set(pos, radius);
     SetActor(actor);
     ResetQuery();
-    mMaxNormalY = 0x1000;
+    mMaxNormalY = FX32_ONE;
 }
 
 /* Reset the whole query state: bounds, every flag bit, the base record and
@@ -28,7 +31,7 @@ void dBgCh_SphCrr::ResetQuery() {
     flags &= ~SPHCRR_FLOOR;
     flags &= ~SPHCRR_WALL;
     flags &= ~SPHCRR_UNDERSIDE;
-    flags &= ~2;
+    flags &= ~SPHCRR_BIT1;
     flags &= ~SPHCRR_RISING;
     flags &= ~SPHCRR_WATER_TRACK;
     dBgPi::Reset();
@@ -127,7 +130,7 @@ void dBgCh_SphCrr::SetFloorNormal(const s32 *normal) {
 
 /* Set the query flag byte, dropping the floor/wall/under contact bits (0x1c). */
 void dBgCh_SphCrr::SetQueryFlags(u8 flags_) {
-    flags = flags_ & ~0x1c;
+    flags = flags_ & ~SPHCRR_CONTACT_MASK;
 }
 
 dBgPi *dBgCh_SphCrr::GetFloorResult()

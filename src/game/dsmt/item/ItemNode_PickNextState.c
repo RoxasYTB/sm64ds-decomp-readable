@@ -30,47 +30,47 @@ int ItemNode_PickNextState(Ov007ItemNode *self) {
         break;
     case BUTTONS_INITIAL:
         if (entering) {
-            if (id == 1)
+            if (id == ITEM_NODE_BANNER)
                 Sprite_SetAnimation(self->node, 0, 0, 0, 0);
         }
         break;
     case BUTTONS_TITLE:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
-            else if (id == 7)
+            else if (id == ITEM_NODE_SETTINGS_CURSOR)
                 ret = ITEM_HIDDEN;
         }
         break;
     case BUTTONS_TITLE_LEAVE:
         if (entering) {
-            if (kind == 1) {
-                if (id != 2)
+            if (kind == ITEM_NODE_KIND_SLIDES) {
+                if (id != ITEM_NODE_UNLISTED)
                     ret = ITEM_SLIDE_OUT;
             }
         }
         break;
-    case 4:
+    case BUTTONS_PICKER_DRAW:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
         }
         break;
     case BUTTONS_PICKER_SHOW:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
         }
         break;
     case BUTTONS_PICKER_ENTRY:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_IN;
         }
         break;
-    case 6:
+    case BUTTONS_PICKER_6:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_OUT;
         }
         break;
@@ -78,17 +78,17 @@ int ItemNode_PickNextState(Ov007ItemNode *self) {
         if (entering) {
             short previous = mode->previousState;
             int fromTitle = (previous == BUTTONS_INITIAL || previous == BUTTONS_TITLE);
-            if (kind == 1) {
+            if (kind == ITEM_NODE_KIND_SLIDES) {
                 if (fromTitle) {
-                    if (id != 2) {
+                    if (id != ITEM_NODE_UNLISTED) {
                         ret = ITEM_SHOWN;
-                        if (id == 1)
-                            Sprite_SetAnimation(self->node, 4, 0, 0, 0);
+                        if (id == ITEM_NODE_BANNER)
+                            Sprite_SetAnimation(self->node, BANNER_ANIM_FILE_ACTIONS, 0, 0, 0);
                     } else
                         ret = ITEM_HIDDEN;
                 } else
                     ret = ITEM_SLIDE_OUT_AND_BACK;
-            } else if (kind == 5) {
+            } else if (kind == ITEM_NODE_KIND_SHOWN) {
                 ret = ITEM_SHOWN;
                 Sprite_SetAnimation(self->node, 0, 1, 0, 0);
             } else
@@ -99,41 +99,41 @@ int ItemNode_PickNextState(Ov007ItemNode *self) {
     case BUTTONS_RECORDS_PICK:
     case BUTTONS_ERASE:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
         }
         break;
     case BUTTONS_RECORDS:
-        if (kind == 1) {
+        if (kind == ITEM_NODE_KIND_SLIDES) {
             if (entering)
                 ret = ITEM_SLIDE_OUT;
         }
         break;
     case BUTTONS_COPY:
-        if (kind == 1) {
+        if (kind == ITEM_NODE_KIND_SLIDES) {
             if (entering)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
             else {
                 /* the ROM reloads the work pointer here */
                 Ov007Work *work2 = gMenuWork;
                 short menuState = work2->states[STATES_STEP]->currentState;
-                u8 nodeAnim = work2->itemNodes[1]->node->animIndex;
+                u8 nodeAnim = work2->itemNodes[ITEM_NODE_BANNER]->node->animIndex;
                 int selected;
                 if (menuState != FILE_COPY_PICK)
                     break;
                 if (itemCurrent != ITEM_SHOWN)
                     break;
                 selected = work->selectedSlot;
-                if ((selected != -1 && nodeAnim == 7) || (selected == -1 && nodeAnim == 8))
+                if ((selected != -1 && nodeAnim == BANNER_ANIM_COPY_SOURCE) || (selected == -1 && nodeAnim == BANNER_ANIM_COPY_TARGET))
                     ret = ITEM_SLIDE_OUT_AND_BACK;
             }
         }
         break;
     case BUTTONS_SETTINGS:
         if (entering) {
-            if (kind == 1)
+            if (kind == ITEM_NODE_KIND_SLIDES)
                 ret = ITEM_SLIDE_OUT_AND_BACK;
-            else if (id == 7)
+            else if (id == ITEM_NODE_SETTINGS_CURSOR)
                 ret = ITEM_SHOWN;
         }
         break;

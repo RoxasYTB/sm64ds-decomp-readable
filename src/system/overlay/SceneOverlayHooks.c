@@ -1,5 +1,20 @@
 #include "types.h"
 
+/* ProfileId.h values, spelled here so that no enum joins this file: the scenes, then the minigame profiles. */
+#define SCENE_PROFILE_DSMT       1
+#define SCENE_PROFILE_TITLE      2
+#define SCENE_PROFILE_STAGE      3
+#define SCENE_PROFILE_STAR_SELECT 4
+#define SCENE_PROFILE_MINIGAME   5
+#define SCENE_PROFILE_ENTRY      6
+#define SCENE_PROFILE_RESULT     7
+#define SCENE_PROFILE_GAME_OVER  8
+#define SCENE_PROFILE_MULTIBOOT  0x168
+#define MG_PROFILE_FIRST         0x169 /* PROFILE_MG_CUP + 1 .. PROFILE_MG_*: the minigame scenes */
+#define MG_PROFILE_LAST          0x186
+#define SCENE_HOOK_STOP          3 /* the create hook's result that stops the create */
+#define SCENE_HOOK_CONTINUE      2 /* the create hook's result that lets it go on */
+
 extern void LoadOverlay(int id);
 extern void UnloadOverlay(int id);
 extern int OVERLAY_2_ID;
@@ -21,7 +36,7 @@ int GetSceneOverlayID(int id);
 int IsMinigameActorID(unsigned int id);
 
 int IsMinigameActorID(unsigned int id) {
-    if (id >= 0x169 && id <= 0x186)
+    if (id >= MG_PROFILE_FIRST && id <= MG_PROFILE_LAST)
         return 1;
     return 0;
 }
@@ -31,19 +46,19 @@ int GetSceneOverlayID(int id) {
         return (int)&OVERLAY_6_ID;
 
     switch (id) {
-    case 3:
-    case 6:
-    case 7:
+    case SCENE_PROFILE_STAGE:
+    case SCENE_PROFILE_ENTRY:
+    case SCENE_PROFILE_RESULT:
         return (int)&OVERLAY_2_ID;
-    case 5:
+    case SCENE_PROFILE_MINIGAME:
         return (int)&OVERLAY_5_ID;
-    case 1:
+    case SCENE_PROFILE_DSMT:
         return (int)&OVERLAY_7_ID;
-    case 2:
-    case 4:
-    case 8:
+    case SCENE_PROFILE_TITLE:
+    case SCENE_PROFILE_STAR_SELECT:
+    case SCENE_PROFILE_GAME_OVER:
         return (int)&OVERLAY_3_ID;
-    case 0x168:
+    case SCENE_PROFILE_MULTIBOOT:
         break;
     }
     return -1;
@@ -79,10 +94,10 @@ int LoadSceneOverlayBeforeCreate(int id) {
     int ov;
     int old;
 
-    if ((id == 6) && (gOverlay75Loaded == 0)) {
+    if ((id == SCENE_PROFILE_ENTRY) && (gOverlay75Loaded == 0)) {
         LoadOverlayGroup((int)&OVERLAY_75_ID);
         if (Link_HasFileReadFailed()) {
-            return 3;
+            return SCENE_HOOK_STOP;
         }
         gOverlay75Loaded = 1;
     }
@@ -98,11 +113,11 @@ int LoadSceneOverlayBeforeCreate(int id) {
             }
             LoadOverlayGroup(ov);
             if (Link_HasFileReadFailed()) {
-                return 3;
+                return SCENE_HOOK_STOP;
             }
         }
     }
-    return 2;
+    return SCENE_HOOK_CONTINUE;
 }
 
 /* The delete hook InstallSceneOverlayHooks installs (RunAfterDeleteHook, after a process
@@ -110,7 +125,7 @@ int LoadSceneOverlayBeforeCreate(int id) {
    for the next create hook, unloading the one kept before. Deleting id 1
    also unloads overlay 75. */
 void KeepSceneOverlayAfterDelete(int id) {
-    if (id == 1 && gOverlay75Loaded != 0) {
+    if (id == SCENE_PROFILE_DSMT && gOverlay75Loaded != 0) {
         UnloadOverlayGroup((int)&OVERLAY_75_ID);
         gOverlay75Loaded = 0;
     }

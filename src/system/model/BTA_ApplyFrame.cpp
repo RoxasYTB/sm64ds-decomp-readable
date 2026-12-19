@@ -3,6 +3,8 @@
 #include "private/BTA_File.h"
 #include "nitro/os/system.h"
 
+#define BTA_NO_MATERIAL 0xffff /* a record with no material ID is a fatal error */
+
 /* Texture-SRT (BTA) step: for each material record of the BTA file, write
  * the frame's scale, rotation and translation keys into the runtime material
  * the record drives. dExtAnmTexSRT_c (src/engine/model/d_ext_model.cpp) calls
@@ -28,7 +30,7 @@ extern "C" void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, in
     for (i = 0; i < file->numMaterialRecords; i++) {
         BTAMaterialRecord *rec = &file->materialRecords[i];
         struct MaterialState *mat;
-        if (rec->materialId == 0xffff)
+        if (rec->materialId == BTA_NO_MATERIAL)
             OS_Terminate();
         mat = &((struct MaterialState *)model->materials)[rec->materialId];
         model->SetMaterialTexCoordGen(1, rec->materialId);

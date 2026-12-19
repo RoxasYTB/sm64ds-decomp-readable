@@ -9,7 +9,7 @@ void Picker_MeasureAllRestLinks(Ov007Picker *self, int b) {
     for (i = 0; i < self->groupCount; i++) {
         Picker_MeasureRestLinks(self, i, b);
     }
-    if (self->mode != 2)
+    if (self->mode != PICKER_MODE_LINK)
         return;
     self->anchorPos = self->pos;
     link = self->link;

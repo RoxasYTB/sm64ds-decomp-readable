@@ -8,7 +8,7 @@ extern void MenuState_Free(void *state);
  * LayerSlot_Create allocated for them; then the state and the record. */
 void LayerSlot_Destroy(Ov007LayerSlot *slot) {
     unsigned char kind = slot->kind;
-    if (kind == 1 || kind == 5)
+    if (kind == LAYER_SLOT_MAIN_FOLLOW || kind == LAYER_SLOT_FILE_BACKDROP)
         MenuMem_Free(slot->layer->screen);
     MenuState_Free(slot->state);
     MenuMem_Free(slot);

@@ -27,6 +27,14 @@
 #include "dActor_c.h"
 #include "daPly_c.h"
 
+#define DBGCH_FLOOR_FLAT_NORMAL_Y 0xf20 /* mGroundNormal.y of 0.945 (cos 19 degrees): flatter than this counts as flat */
+#define DBGCH_NORMAL_WALL         1 /* dBgW_Kc::ClassifyNormalY: a wall */
+#define DBGCH_NORMAL_UNDERSIDE    2 /* ...a downward face: the actor hits it from underneath */
+#define DBGCH_SPHERE_FLAG_BIT1    2 /* mSphereClsn.flags bit 1 (no SPHCRR_ name), set while DBGCH_ACTR_FLAG_200 is */
+#define DBGCH_ACTR_FLAG_200       0x200 /* mFlags: SetFlag200/ClearFlag200/TestFlag200 */
+#define DBGCH_ACTR_FLAG_400       0x400 /* mFlags: SetFlag400/ClearFlag400/TestFlag400 */
+#define DBGCH_ACTR_FLAG_800       0x800 /* mFlags: while set, the ground update is skipped (IsFlag800Clear) */
+
 extern "C" {
 
 /* Checker-family helpers shared across the collision TUs, spelled as
@@ -85,7 +93,7 @@ void dBgCh_Actr::SnapToGroundOnLanding() {
         return;
     if ((mFlags & BGCH_ACTR_GROUND_NORMAL) == 0)
         return;
-    if (mGroundNormal.y >= 0xf20)
+    if (mGroundNormal.y >= DBGCH_FLOOR_FLAT_NORMAL_Y)
         return;
     if (((daPly_c *)mActor)->IsInAir())
         return;
@@ -646,7 +654,7 @@ void dBgCh_Actr::UpdateExtraContinous()
             if (band == 1) {
                 hitWall = true;
                 mRaycastLine.CopyTo(wallHit);
-            } else if (band == 2) {
+            } else if (band == DBGCH_NORMAL_UNDERSIDE) {
                 hitUnderside = true;
                 mRaycastLine.CopyTo(undersideHit);
             } else if (band == 0) {
@@ -726,7 +734,7 @@ void dBgCh_Actr::UpdateExtraContinous()
 
         mSphereClsn.mMaxNormalY = mMaxNormalY;
         if (TestFlag200())
-            mSphereClsn.flags |= 2;
+            mSphereClsn.flags |= DBGCH_SPHERE_FLAG_BIT1;
         if (pos->y - prev->y > 0)
             mSphereClsn.flags |= SPHCRR_RISING;
 
@@ -808,7 +816,7 @@ void dBgCh_Actr::UpdateExtraContinous()
                             (dBgPi &)mSphereClsn = lineHit;
                             if (!floorCommitted)
                                 CommitFloorHit(wasOnGround);
-                        } else if (band == 2 && !(mSphereClsn.flags & SPHCRR_UNDERSIDE)) {
+                        } else if (band == DBGCH_NORMAL_UNDERSIDE && !(mSphereClsn.flags & SPHCRR_UNDERSIDE)) {
                             const dBgPi &lineHit = mRaycastLine;
                             mSphereClsn.flags |= SPHCRR_UNDERSIDE;
                             mSphereClsn.SetUnderResult(lineHit);
@@ -911,15 +919,15 @@ void dBgCh_Actr_SetMaxNormalY(dBgCh_Actr *self, fx32 maxNormalY) {
 }
 
 void dBgCh_Actr::SetFlag200() {
-    mFlags |= 0x200;
+    mFlags |= DBGCH_ACTR_FLAG_200;
 }
 
 void dBgCh_Actr::ClearFlag200() {
-    mFlags &= ~0x200;
+    mFlags &= ~DBGCH_ACTR_FLAG_200;
 }
 
 int dBgCh_Actr::TestFlag200() {
-    return mFlags & 0x200;
+    return mFlags & DBGCH_ACTR_FLAG_200;
 }
 
 void dBgCh_Actr::ClearAllGroundFlags()
@@ -1032,27 +1040,27 @@ s32 dBgCh_Actr::TouchesWater() const
 }
 
 void dBgCh_Actr::SetFlag400() {
-    mFlags |= 0x400;
+    mFlags |= DBGCH_ACTR_FLAG_400;
 }
 
 void dBgCh_Actr::ClearFlag400() {
-    mFlags &= ~0x400;
+    mFlags &= ~DBGCH_ACTR_FLAG_400;
 }
 
 int dBgCh_Actr::TestFlag400() {
-    return mFlags & 0x400;
+    return mFlags & DBGCH_ACTR_FLAG_400;
 }
 
 void dBgCh_Actr::ClearFlag800() {
-    mFlags &= ~0x800;
+    mFlags &= ~DBGCH_ACTR_FLAG_800;
 }
 
 void dBgCh_Actr::SetFlag800() {
-    mFlags |= 0x800;
+    mFlags |= DBGCH_ACTR_FLAG_800;
 }
 
 int dBgCh_Actr::IsFlag800Clear() {
-    return (mFlags & 0x800) == 0;
+    return (mFlags & DBGCH_ACTR_FLAG_800) == 0;
 }
 
 void dBgCh_Actr::SetNoUpdatePosYFlag() {

@@ -34,6 +34,8 @@
 #define MGCOINS_BUTTON_BLINK_BIT 0x10 /* gGlobalTimer bit that alternates the two button sprites */
 #define MGCOINS_BUTTON_X        0x14
 #define MGCOINS_BUTTON_Y        0x30
+#define MGCOINS_LANE_WIDTH      16 /* each player's column is this wide */
+#define MGCOINS_LANE_CENTER     8
 #define MGCOINS_SPRITE_HALF     0x10 /* coins are placed this far above the screen top */
 #define MGCOINS_WAIT_LAST_RETURN 0xc
 #define MGCOINS_PAYOUT_STEP     8
@@ -43,6 +45,7 @@
 #define MGCOINS_SPRITE_DELAY    20
 
 #include "types.h"
+#include "mg_number.h"
 #include "PlayerInput.h"
 #include "dScMgBase_c.h"
 #include "OamAttr.h"
@@ -243,7 +246,7 @@ void MgCoins_DrawDelta(int arg) {
 
     Mg_DrawCreditsIcon(MGCOINS_DELTA_ICON_X, MGCOINS_DELTA_Y, 0, -1);
     Mg_RenderSubSpriteMtx(gfx, MGCOINS_DELTA_SIGN_X, MGCOINS_DELTA_Y, 0);
-    Mg_DrawBigNumber(MGCOINS_DELTA_NUMBER_X, MGCOINS_DELTA_Y, absv, 0, -1, 2, r4);
+    Mg_DrawBigNumber(MGCOINS_DELTA_NUMBER_X, MGCOINS_DELTA_Y, absv, 0, -1, MG_BIGNUM_START, r4);
 }
 
 /* Draw: the touch button at (0x14, 0x30) while MgCoins_Update would
@@ -366,7 +369,7 @@ void MgCoins_StepLaunchQuick(void) {
             return;
         {
             int v1 = (-Mg_GetTopScreenYOffset() - MGCOINS_SPRITE_HALF) << 12;
-            int v0 = (sMgCoinsIndex * 16 + 8) << 12;
+            int v0 = (sMgCoinsIndex * MGCOINS_LANE_WIDTH + MGCOINS_LANE_CENTER) << 12;
             inA.x = v0;
             inA.y = v1;
         }
@@ -384,7 +387,7 @@ void MgCoins_StepLaunchQuick(void) {
     }
     {
         int v1 = (-Mg_GetTopScreenYOffset() - MGCOINS_SPRITE_HALF) << 12;
-        int v0 = (sMgCoinsIndex * 16 + 8) << 12;
+        int v0 = (sMgCoinsIndex * MGCOINS_LANE_WIDTH + MGCOINS_LANE_CENTER) << 12;
         inB.x = v0;
         inB.y = v1;
         sMgCoins[sMgCoinsIndex].Launch(&inB);

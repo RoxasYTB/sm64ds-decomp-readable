@@ -20,25 +20,13 @@ sCastleB1Area2TexAnimScales kind:data(any) addr:0x02111774
 sObjC0WaterTexAnimMaterials kind:data(any) addr:0x02111778
 sCastleB1Area2TexAnimMaterials kind:data(any) addr:0x02111794
 sCastleB1Area2TexAnimTranslations kind:data(any) addr:0x021117b0
-data_ov012_02111834 kind:data(any) addr:0x02111834 ambiguous
-data_ov012_02111844 kind:data(any) addr:0x02111844 ambiguous
-data_ov012_0211190c kind:data(any) addr:0x0211190c ambiguous
 sObjC0WaterTexAnimTranslations kind:data(any) addr:0x0211191c
-data_ov012_02111928 kind:data(any) addr:0x02111928 ambiguous
-data_ov012_0211192c kind:data(any) addr:0x0211192c ambiguous
-data_ov012_02111944 kind:data(any) addr:0x02111944 ambiguous
-data_ov012_02111960 kind:data(any) addr:0x02111960 ambiguous
-data_ov012_02111994 kind:data(any) addr:0x02111994 ambiguous
-data_ov012_02111a4c kind:data(any) addr:0x02111a4c ambiguous
-data_ov012_02111a58 kind:data(any) addr:0x02111a58 ambiguous
-data_ov012_02111a78 kind:data(any) addr:0x02111a78 ambiguous
 __sinit_d_a_obj_c0_switch.cpp kind:function(arm,size=0x6c) addr:0x02111a88
 __sinit_d_a_obj_c0_water.cpp kind:function(arm,size=0x6c) addr:0x02111af4
 .p__sinit_d_a_obj_c0_switch.cpp kind:data(word) addr:0x02111b60
 .p__sinit_d_a_obj_c0_water.cpp kind:data(word) addr:0x02111b64
 sCastleB1StarCamera kind:data(any) addr:0x02111b80
 sCastleB1Area1ObjSubTables kind:data(any) addr:0x02111b84
-data_ov012_02111b88 kind:data(any) addr:0x02111b88 ambiguous
 sCastleB1Area2ObjSubTables kind:data(any) addr:0x02111b8c
 sCastleB1Area2ObjTable kind:data(any) addr:0x02111b94
 sCastleB1Area4ObjTable kind:data(any) addr:0x02111b9c
@@ -48,21 +36,17 @@ sCastleB1Area3ObjTable kind:data(any) addr:0x02111bb4
 sCastleB1Area1ObjTable kind:data(any) addr:0x02111bbc
 sObjC0WaterTexAnimMaterialName kind:data(any) addr:0x02111bc4
 sCastleB1MinimapScales kind:data(any) addr:0x02111bd0
-data_ov012_02111bd4 kind:data(any) addr:0x02111bd4 ambiguous
 sCastleB1MinimapTiles kind:data(any) addr:0x02111bdc
-data_ov012_02111be0 kind:data(any) addr:0x02111be0 ambiguous
 sCastleB1Area2TexAnimMaterialName kind:data(any) addr:0x02111be8
 sCastleB1Area4SimpleObjects kind:data(any) addr:0x02111bf4
 sCastleB1Area4ObjSubTables kind:data(any) addr:0x02111c04
 sCastleB1Area1Objects kind:data(any) addr:0x02111c14
-data_ov012_02111c20 kind:data(any) addr:0x02111c20 ambiguous
 sObjC0WaterTexAnim kind:data(any) addr:0x02111c24
 sCastleB1Area2TexAnim kind:data(any) addr:0x02111c3c
 sCastleB1LevelInfo kind:data(any) addr:0x02111c54 ambiguous
 sCastleB1Paths kind:data(any) addr:0x02111c70
 sObjC0WaterClps kind:data(any) addr:0x02111c90
 sCastleB1Area4Objects kind:data(any) addr:0x02111cb0
-data_ov012_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
 sObjC0SwitchClps kind:data(any) addr:0x02111cd0
 sCastleB1Areas kind:data(any) addr:0x02111cf0
 sCastleB1ObjSubTables kind:data(any) addr:0x02111d2c
@@ -72,27 +56,8 @@ sCastleB1Clps kind:data(any) addr:0x02111e18
 sCastleB1Doors kind:data(any) addr:0x02111e78
 sCastleB1Exits kind:data(any) addr:0x02111ed8
 sCastleB1Entrances kind:data(any) addr:0x02111f48
-data_ov012_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
 sCastleB1Area2Objects kind:data(any) addr:0x02111ff8
-data_ov012_0211208c kind:data(any) addr:0x0211208c ambiguous
-data_ov012_021120a4 kind:data(any) addr:0x021120a4 ambiguous
-data_ov012_021120bc kind:data(any) addr:0x021120bc ambiguous
-data_ov012_021120d8 kind:data(any) addr:0x021120d8 ambiguous
-data_ov012_021120f8 kind:data(any) addr:0x021120f8 ambiguous
-data_ov012_02112104 kind:data(any) addr:0x02112104 ambiguous
-data_ov012_02112118 kind:data(any) addr:0x02112118 ambiguous
 sCastleB1PathNodes kind:data(any) addr:0x02112138
-data_ov012_02112158 kind:data(any) addr:0x02112158 ambiguous
-data_ov012_02112178 kind:data(any) addr:0x02112178 ambiguous
-data_ov012_02112198 kind:data(any) addr:0x02112198 ambiguous
-data_ov012_021121b8 kind:data(any) addr:0x021121b8 ambiguous
-data_ov012_021121c0 kind:data(any) addr:0x021121c0 ambiguous
-data_ov012_021121dc kind:data(any) addr:0x021121dc ambiguous
-data_ov012_021121f8 kind:data(any) addr:0x021121f8 ambiguous
-data_ov012_02112258 kind:data(any) addr:0x02112258 ambiguous
-data_ov012_0211227c kind:data(any) addr:0x0211227c ambiguous
-data_ov012_02112294 kind:data(any) addr:0x02112294 ambiguous
-data_ov012_0211229c kind:data(any) addr:0x0211229c ambiguous
 _ZTI16daObjC0_Switch_c kind:data(any) addr:0x02112300
 _ZTS16daObjC0_Switch_c kind:data(any) addr:0x0211230c
 g_profile_C0_SWITCH kind:data(any) addr:0x02112320 ambiguous
@@ -121,5 +86,3 @@ gC0WaterModelFile kind:bss addr:0x021124d0
 @414 kind:bss addr:0x021124d8
 @413 kind:bss addr:0x021124e4
 sC0WaterBssTail kind:bss addr:0x021124f0
-data_ov012_021124f8 kind:bss addr:0x021124f8 ambiguous
-data_ov012_021124fc kind:bss addr:0x021124fc ambiguous

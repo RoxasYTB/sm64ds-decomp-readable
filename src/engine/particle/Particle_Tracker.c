@@ -5,6 +5,10 @@
 #include "private/spl_particle_views.h"
 #include "types.h"
 
+#define TRACK_MASK_BITS    3 /* flags bits 0-1: the caller's mask */
+#define TRACK_FLAG_UPDATED 4 /* flags bit 2: set when the record was updated this frame */
+#define TRACK_FULL_WEIGHT  0xfff /* the default projection weight */
+
 extern u32 gSPLRandomState;
 
 /* The default projection for a tracked particle (Particle_UpdateTracking): the
@@ -13,7 +17,7 @@ extern u32 gSPLRandomState;
 void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3) {
     *o1 = (short)(src[0] >> 12);
     *o2 = (short)((-src[1]) >> 12);
-    *o3 = 0xfff;
+    *o3 = TRACK_FULL_WEIGHT;
 }
 
 /* Clear one 0xc-byte particle tracking record (dPa_c's
@@ -34,8 +38,8 @@ typedef struct ParticleTrack {
 
 void ParticleTrack_Clear(char *self) {
     ParticleTrack *rec = (ParticleTrack *)self;
-    rec->flags &= ~3;
-    rec->flags &= ~4;
+    rec->flags &= ~TRACK_MASK_BITS;
+    rec->flags &= ~TRACK_FLAG_UPDATED;
     rec->fade = 0;
     rec->pad_07 = 0;
     rec->y = 0;
@@ -69,7 +73,7 @@ typedef char TrackingRecord_size_must_be_0xc[sizeof(TrackingRecord) == 0xc ? 1 :
 extern void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3);
 
 void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask, void *cb) {
-    int sp[4];
+    int sp[4]; // [0] the projection weight, [1..3] the world position
     int i;
     int j;
     ParticleElement *walk;
@@ -102,11 +106,11 @@ void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned
             }
         }
 
-        if (slot == 0 && empty != -1 && mask < 4) {
+        if (slot == 0 && empty != -1 && mask < TRACK_MASK_BITS + 1) {
             slot = &buf[empty];
             slot->particle = walk;
             fp6 = &slot->flags;
-            *fp6 = ((*fp6 & ~3u) | (mask & 3u));
+            *fp6 = ((*fp6 & ~(unsigned)TRACK_MASK_BITS) | (mask & TRACK_MASK_BITS));
         }
 
         if (slot != 0) {
@@ -122,7 +126,7 @@ void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned
 
             slot->lifeScale = FX_MUL(sp[0], scale);
             fp6 = &slot->flags;
-            *fp6 = (*fp6 | 4u);
+            *fp6 = (*fp6 | TRACK_FLAG_UPDATED);
         }
 
         walk = walk->next;
@@ -141,7 +145,7 @@ void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned
         }
 
         fp6 = &p->flags;
-        *fp6 = (*fp6 & ~4u);
+        *fp6 = (*fp6 & ~(unsigned)TRACK_FLAG_UPDATED);
         p++;
     } while (++j < count);
 }

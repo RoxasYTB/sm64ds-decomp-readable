@@ -4411,7 +4411,7 @@ void daPly_c::StartWallBonk(int dmg) {
     mAngle.x = mAngle.z;
     mStateStep = 0;
     if (mIsAirborne) {
-        mStateStep += 2;
+        mStateStep += 2; // an airborne wall hit starts at step 2
     }
     mAngle.y = (short)(dmg * 2 - mAngle.y);
     mPrevAngle.y = (short)(mAngle.y + DEG(180));

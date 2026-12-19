@@ -75,83 +75,26 @@ sRainbowCruiseArea0Star3Objects kind:data(any) addr:0x02112a44
 sRainbowCruiseArea0ObjSubTables kind:data(any) addr:0x02112a54
 sRainbowCruiseLevelInfo kind:data(any) addr:0x02112a6c ambiguous
 sObjRcDorifuClps2 kind:data(any) addr:0x02112a88
-data_ov036_02112aa4 kind:data(any) addr:0x02112aa4 ambiguous
 sRcRift02ClpsBlock kind:data(any) addr:0x02112aa8 ambiguous
-data_ov036_02112ac0 kind:data(any) addr:0x02112ac0 ambiguous
 sObjRcGuruguruClps kind:data(any) addr:0x02112ac8
-data_ov036_02112adc kind:data(any) addr:0x02112adc ambiguous
 sObjRcDorifuClps4 kind:data(any) addr:0x02112ae8
 sRcRift01ClpsBlock kind:data(any) addr:0x02112b08 ambiguous
 sObjRcCarpetClps0 kind:data(any) addr:0x02112b28
 sObjRcTikuwaClps kind:data(any) addr:0x02112b48
 sObjRcBurankoClps kind:data(any) addr:0x02112b68
-data_ov036_02112b84 kind:data(any) addr:0x02112b84 ambiguous
 sObjRcDorifuClps3 kind:data(any) addr:0x02112b88
 sObjRcCarpetClps1 kind:data(any) addr:0x02112ba8 ambiguous
 sObjRcKaitendaiClps kind:data(any) addr:0x02112bc8
-data_ov036_02112bdc kind:data(any) addr:0x02112bdc ambiguous
 sObjRcDorifuClps0 kind:data(any) addr:0x02112be8
-data_ov036_02112bec kind:data(any) addr:0x02112bec ambiguous
 sObjRcDorifuClps1 kind:data(any) addr:0x02112c08
-data_ov036_02112c18 kind:data(any) addr:0x02112c18 ambiguous
 sRainbowCruisePaths kind:data(any) addr:0x02112c28
-data_ov036_02112c44 kind:data(any) addr:0x02112c44 ambiguous
-data_ov036_02112c4c kind:data(any) addr:0x02112c4c ambiguous
 sRainbowCruiseEntrances kind:data(any) addr:0x02112c54
-data_ov036_02112c58 kind:data(any) addr:0x02112c58 ambiguous
-data_ov036_02112c68 kind:data(any) addr:0x02112c68 ambiguous
-data_ov036_02112c88 kind:data(any) addr:0x02112c88 ambiguous
 sRainbowCruiseObjSubTables kind:data(any) addr:0x02112c94
-data_ov036_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
-data_ov036_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
-data_ov036_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
 sRainbowCruiseViews kind:data(any) addr:0x02112cd4
 sRainbowCruiseClps kind:data(any) addr:0x02112d1c
-data_ov036_02112d48 kind:data(any) addr:0x02112d48 ambiguous
-data_ov036_02112d98 kind:data(any) addr:0x02112d98 ambiguous
 sRainbowCruisePathNodes kind:data(any) addr:0x02112dfc
-data_ov036_02112e5c kind:data(any) addr:0x02112e5c ambiguous
-data_ov036_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov036_02112f58 kind:data(any) addr:0x02112f58 ambiguous
-data_ov036_02112f7c kind:data(any) addr:0x02112f7c ambiguous
-data_ov036_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
-data_ov036_02112ffc kind:data(any) addr:0x02112ffc ambiguous
 sRainbowCruiseArea0SimpleObjects kind:data(any) addr:0x0211306c
-data_ov036_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov036_021130d0 kind:data(any) addr:0x021130d0 ambiguous
-data_ov036_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov036_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov036_02113344 kind:data(any) addr:0x02113344 ambiguous
 sRainbowCruiseArea0Objects kind:data(any) addr:0x02113384
-data_ov036_021133a8 kind:data(any) addr:0x021133a8 ambiguous
-data_ov036_02113434 kind:data(any) addr:0x02113434 ambiguous
-data_ov036_02113518 kind:data(any) addr:0x02113518 ambiguous
-data_ov036_02113534 kind:data(any) addr:0x02113534 ambiguous
-data_ov036_02113554 kind:data(any) addr:0x02113554 ambiguous
-data_ov036_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov036_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov036_021136d4 kind:data(any) addr:0x021136d4 ambiguous
-data_ov036_021136f4 kind:data(any) addr:0x021136f4 ambiguous
-data_ov036_0211373c kind:data(any) addr:0x0211373c ambiguous
-data_ov036_021137e4 kind:data(any) addr:0x021137e4 ambiguous
-data_ov036_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov036_02113800 kind:data(any) addr:0x02113800 ambiguous
-data_ov036_02113804 kind:data(any) addr:0x02113804 ambiguous
-data_ov036_02113820 kind:data(any) addr:0x02113820 ambiguous
-data_ov036_0211382c kind:data(any) addr:0x0211382c ambiguous
-data_ov036_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov036_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov036_021138c4 kind:data(any) addr:0x021138c4 ambiguous
-data_ov036_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov036_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov036_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov036_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov036_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov036_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov036_021139b0 kind:data(any) addr:0x021139b0 ambiguous
-data_ov036_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov036_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov036_02113a50 kind:data(any) addr:0x02113a50 ambiguous
 _ZTI16daObjRcBuranko_c kind:data(any) addr:0x02113a54
 _ZTS16daObjRcBuranko_c kind:data(any) addr:0x02113a60
 g_profile_RC_BURANKO kind:data(any) addr:0x02113a74 ambiguous
@@ -173,15 +116,12 @@ _ZTI14daObjRc_Hane_c kind:data(any) addr:0x02113bf4
 _ZTS14daObjRc_Hane_c kind:data(any) addr:0x02113c00
 data_ov036_02113c08 kind:data(any) addr:0x02113c08 ambiguous
 g_profile_RC_HANE kind:data(any) addr:0x02113c14 ambiguous
-data_ov036_02113c20 kind:data(any) addr:0x02113c20 ambiguous
-data_ov036_02113c28 kind:data(any) addr:0x02113c28 ambiguous
 _ZTV14daObjRc_Hane_c kind:data(any) addr:0x02113c38
 data_ov036_02113c48 kind:data(any) addr:0x02113c48 ambiguous
 _ZTI16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cb4
 _ZTS16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cc0
 data_ov036_02113ccc kind:data(any) addr:0x02113ccc ambiguous
 g_profile_RC_TIKUWA kind:data(any) addr:0x02113cd4 ambiguous
-data_ov036_02113cec kind:data(any) addr:0x02113cec ambiguous
 _ZTV16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cf8
 data_ov036_02113d30 kind:data(any) addr:0x02113d30 ambiguous
 sRcGuruguruAssets kind:data(any) addr:0x02113d78

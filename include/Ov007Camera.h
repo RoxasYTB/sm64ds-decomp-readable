@@ -29,6 +29,11 @@
  *
  * word00, half34, wordCC and wordD0 are written only by
  * Camera_Reset; no reader names them. */
+/* Ov007Camera::tweening bits. */
+#define CAMERA_TWEENING_EYE      1
+#define CAMERA_TWEENING_TARGET   2
+#define CAMERA_TWEENING_DISTANCE 4
+
 typedef struct Ov007Camera {
     int word00;               /* 0x00: cleared on reset; no reader found */
     unsigned int tweening;    /* 0x04: bit 0 eye, bit 1 target, bit 2 distance */

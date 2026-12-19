@@ -4,6 +4,8 @@
 #include "nitro/card/card_common.h"
 #include "nitro/pxi/fifo.h"
 
+#define CARD_PXI_POLL_CYCLES 100 /* OS_SpinWait cycles between polls of the ARM7 callback */
+
 #define TRUE 1
 
 /* The SDK's card_common.h: a request word to the ARM7's card handler. */
@@ -22,7 +24,7 @@ int CARDi_Request(CARDiCommon *p, int req_type, int retry_count) {
     if ((p->flag & CARD_STAT_INIT_CMD) == 0) {
         p->flag |= CARD_STAT_INIT_CMD;
         while (!PXI_IsCallbackReady(PXI_FIFO_TAG_FS, PXI_PROC_ARM7)) {
-            OS_SpinWait(100);
+            OS_SpinWait(CARD_PXI_POLL_CYCLES);
         }
 
         (void)CARDi_Request(p, CARD_REQ_INIT, 1);

@@ -160,7 +160,6 @@ data_ov079_02128310 kind:bss addr:0x02128310
 data_ov079_0212831c kind:bss addr:0x0212831c
 data_ov079_02128328 kind:bss addr:0x02128328
 data_ov079_02128334 kind:bss addr:0x02128334
-data_ov079_02128338 kind:bss addr:0x02128338 ambiguous
 gBkKabe01ModelFile kind:bss addr:0x02128340
 gBkKabe00CollisionFile kind:bss addr:0x02128348
 gBkKabe00ModelFile kind:bss addr:0x02128350

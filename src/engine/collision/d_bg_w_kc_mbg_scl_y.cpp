@@ -149,24 +149,24 @@ int dBgW_KcMbgSclY::DetectClsn(dBgCh_SphCrr &sphere) {
                                    scaledMax.z);
         (dBgPi &)sphere = (dBgPi &)localSphere;
         sphere.flags |= 1;
-        if (localSphere.flags & 4) {
-            if (sphere.flags & 4) {
+        if (localSphere.flags & SPHCRR_FLOOR) {
+            if (sphere.flags & SPHCRR_FLOOR) {
                 hit &= ~1;
             } else {
                 sphere.SetFloorResult(*localSphere.GetFloorResult());
             }
-            sphere.flags |= 4;
+            sphere.flags |= SPHCRR_FLOOR;
             if (sphere.mFloorNormal.y < localSphere.mFloorNormal.y) {
                 sphere.SetFloorNormal(&localSphere.mFloorNormal.x);
             }
         }
-        if (localSphere.flags & 8) {
+        if (localSphere.flags & SPHCRR_WALL) {
             sphere.SetWallResult(*localSphere.GetWallResult());
-            sphere.flags |= 8;
+            sphere.flags |= SPHCRR_WALL;
         }
-        if (localSphere.flags & 0x10) {
+        if (localSphere.flags & SPHCRR_UNDERSIDE) {
             sphere.SetUnderResult(*localSphere.GetUnderResult());
-            sphere.flags |= 0x10;
+            sphere.flags |= SPHCRR_UNDERSIDE;
         }
     }
     return hit;

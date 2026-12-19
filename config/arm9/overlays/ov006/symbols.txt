@@ -2356,7 +2356,6 @@ sCardPayoutOverlayOam kind:data(any) addr:0x0213402c
 sCardHudSprites kind:data(any) addr:0x0213406c
 sCardHudSprite0 kind:data(any) addr:0x02134074
 sCardHudSprite1 kind:data(any) addr:0x02134124
-data_ov006_02134144 kind:data(any) addr:0x02134144 ambiguous
 sCoinBlocksSprite2 kind:data(any) addr:0x021341d4
 sCoinBlocksSprite1 kind:data(any) addr:0x021341dc
 sCoinBlocksSprite0 kind:data(any) addr:0x021341e4
@@ -2372,14 +2371,12 @@ data_ov006_02134274 kind:data(any) addr:0x02134274
 sBomroomHatchPanelSprites kind:data(any) addr:0x021342bc
 sBomroomHatchPanelSprite1 kind:data(any) addr:0x021342d0
 sBomroomHatchPanelSprite2 kind:data(any) addr:0x021342f0
-data_ov006_02134300 kind:data(any) addr:0x02134300 ambiguous
 sBomroomHatchPanelSprite3 kind:data(any) addr:0x02134310
 sBomroomHatchPanelSprite0 kind:data(any) addr:0x02134340
 sBomroomHatchPanelSprite4 kind:data(any) addr:0x02134370
 sBomroomTopDoorSprite1 kind:data(any) addr:0x021343a0
 sBomroomTopDoorSprites kind:data(any) addr:0x021343b0
 sBomroomTopDoorSprite3 kind:data(any) addr:0x021343c4
-data_ov006_021343c8 kind:data(any) addr:0x021343c8 ambiguous
 sBomroomTopDoorSprite2 kind:data(any) addr:0x021343e4
 sBomroomTopDoorSprite0 kind:data(any) addr:0x02134404
 sBomroomTopDoorSprite4 kind:data(any) addr:0x02134444
@@ -2439,9 +2436,7 @@ sPuffGermanSprite2 kind:data(any) addr:0x02134ba8
 sPuffItalianSprite1 kind:data(any) addr:0x02134bc0
 sPuffFrenchSprite1 kind:data(any) addr:0x02134bd8
 sPuffEnglishSprite0 kind:data(any) addr:0x02134bf0
-data_ov006_02134bf8 kind:data(any) addr:0x02134bf8 ambiguous
 sPuffFrenchSprite0 kind:data(any) addr:0x02134c08
-data_ov006_02134c14 kind:data(any) addr:0x02134c14 ambiguous
 sPuffFrenchSprite2 kind:data(any) addr:0x02134c20
 sPuffSpanishSprite2 kind:data(any) addr:0x02134c38
 sPuffSpanishSprite1 kind:data(any) addr:0x02134c50
@@ -2472,7 +2467,6 @@ sTrmpPuffSpanishSprite1 kind:data(any) addr:0x02134e24
 sTrmpPuffEnglishSprite2 kind:data(any) addr:0x02134e3c
 sTrmpPuffSpanishSprite0 kind:data(any) addr:0x02134e54
 sTrmpPuffGermanSprite0 kind:data(any) addr:0x02134e6c
-data_ov006_02134e80 kind:data(any) addr:0x02134e80 ambiguous
 sTrmpPuffEnglishSprite1 kind:data(any) addr:0x02134e84
 sTrmpPuffItalianSprite0 kind:data(any) addr:0x02134e9c
 sTrmpPuffItalianSprite2 kind:data(any) addr:0x02134eb4
@@ -2487,11 +2481,6 @@ sTrmpRowMarkerSprite kind:data(any) addr:0x02134f24
 sTrmpRowMarkerOam kind:data(any) addr:0x02134f28
 sBomroomRoundOverSprites kind:data(any) addr:0x02134f30
 sBomroomRoundOverSprite0 kind:data(any) addr:0x02134f34
-data_ov006_02134f60 kind:data(any) addr:0x02134f60 ambiguous
-data_ov006_02134f7c kind:data(any) addr:0x02134f7c ambiguous
-data_ov006_02134f98 kind:data(any) addr:0x02134f98 ambiguous
-data_ov006_02134fb4 kind:data(any) addr:0x02134fb4 ambiguous
-data_ov006_02134fd0 kind:data(any) addr:0x02134fd0 ambiguous
 sCardPayoutHighlightRow5Sprites kind:data(any) addr:0x02134fdc
 sCardPayoutHighlightRow5Sprite1 kind:data(any) addr:0x02134fe8
 data_ov006_02134fec kind:data(any) addr:0x02134fec ambiguous
@@ -2512,11 +2501,7 @@ sLuigiCurtainSprite kind:data(any) addr:0x021350d8
 sLuigiCurtainOam kind:data(any) addr:0x021350dc
 sTeresaBigBooSprites kind:data(any) addr:0x021350fc
 sTeresaBigBooSprite4 kind:data(any) addr:0x02135128
-data_ov006_02135150 kind:data(any) addr:0x02135150 ambiguous
-data_ov006_021351fc kind:data(any) addr:0x021351fc ambiguous
 sTeresaBigBooSprite0 kind:data(any) addr:0x02135268
-data_ov006_02135298 kind:data(any) addr:0x02135298 ambiguous
-data_ov006_02135388 kind:data(any) addr:0x02135388 ambiguous
 sTeresaBigBooSprite6 kind:data(any) addr:0x021353a8
 sTeresaBigBooSprite1 kind:data(any) addr:0x021354f8
 sTeresaBigBooSprite5 kind:data(any) addr:0x02135648
@@ -3100,7 +3085,6 @@ sCupFrameSprite8 kind:data(any) addr:0x0213a064
 sCupFrameSprite9 kind:data(any) addr:0x0213a0ac
 sCupFrameSprite10 kind:data(any) addr:0x0213a0f4
 sCupFrameSprite11 kind:data(any) addr:0x0213a13c
-data_ov006_0213a17c kind:data(any) addr:0x0213a17c ambiguous
 sCupFrameSprite12 kind:data(any) addr:0x0213a18c
 sCupAnim6 kind:data(any) addr:0x0213a1ec
 sCupAnim5 kind:data(any) addr:0x0213a274
@@ -3162,7 +3146,6 @@ sTeresaRevealSprite3 kind:data(any) addr:0x0213a63c
 sTeresaRevealSprite2 kind:data(any) addr:0x0213a694
 sTeresaRevealSprite1 kind:data(any) addr:0x0213a6ec
 sTeresaRevealSprite0 kind:data(any) addr:0x0213a744
-data_ov006_0213a794 kind:data(any) addr:0x0213a794 ambiguous
 sTeresaRevealSprite4 kind:data(any) addr:0x0213a79c
 sTeresaBooFrameSprite13 kind:data(any) addr:0x0213a7f4
 sTeresaBooFrameSprite6 kind:data(any) addr:0x0213a804

@@ -12,6 +12,15 @@
 #define TRMP_SCROLL_HOLD_FRAMES     120
 #define TRMP_MARIO_INTERVAL_FRAMES  360    /* between two Marios walking in */
 #define TRMP_MARIO_INTERVAL_SPEEDUP 180    /* most the combo can shave off */
+#define TRMP_LEVELS_PER_HEIGHT_CYCLE 5 /* the scroll height climbs over 5 levels, then restarts */
+#define TRMP_STROKE_COLOUR          2
+#define TRMP_STROKE_WIDTH           0xc    /* Mg_DrawLine size of the live stroke */
+#define TRMP_STROKE_WIDTH_FINE      4
+#define TRMP_DRAG_SOUND_TRACK       2
+#define TRMP_SCROLL_SPEED           2
+#define TRMP_SIGN_PRIORITY          2      /* OAM priority of the door signs and arrows */
+#define TRMP_BRUSH_ROW_BYTES        4      /* one tile row: 8 pixels of 4 bits */
+#define TRMP_PIXEL_MASK             0xf    /* one 4-bit pixel */
 #define TRMP_MAX_LIVES              3
 #define TRMP_LIFE_ICON_X            0x6e
 #define TRMP_LIFE_ICON_STEP         0x12
@@ -359,11 +368,11 @@ s32 dScMgTrampoline_c::InitResources() {
     InitDisplay();
     gMainScreenLayers =
         DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
-    G3X_SetFog(false, 0, 2, 0x1000);
-    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
+    G3X_SetFog(false, 0, 2, 0x1000); /* fog off; slope 2, offset 0x1000 kept for when it is enabled */
+    REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8; /* set bit 3 (alpha blending), clear bits 12-13 (the RDLINES underflow and RAM overflow flags) */
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[128 * 2]); /* sine of 11.25 deg: entry 128 of the 4096-entry table, two fx32 per entry */
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
@@ -400,7 +409,7 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
     volatile unsigned short fill;
     int heightMix;
 
-    G2_SetBlendAlpha(1, 0x3e, TRMP_BLEND_EV, TRMP_BLEND_EV);
+    G2_SetBlendAlpha(1, 0x3e /* second target: BG1-BG3, OBJ and the backdrop */, TRMP_BLEND_EV, TRMP_BLEND_EV);
 
     mTouchStart = gShort2Zero;
     mTouch = gShort2Zero;
@@ -413,7 +422,7 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
        divides and takes a remainder of it, where signedness IS codegen -- it
        reads the field SIGNED, which is what this header used to declare
        locally. Cast at the use site rather than retype the shared base. */
-    heightMix = (((s32)mLevel % 5) << 12) / 4;
+    heightMix = (((s32)mLevel % TRMP_LEVELS_PER_HEIGHT_CYCLE) << 12) / (TRMP_LEVELS_PER_HEIGHT_CYCLE - 1);
     mScrollY = FX_MUL(FX32_ONE - heightMix, TRMP_START_SCROLL_Y) + FX_MUL(heightMix, TRMP_MAX_SCROLL_Y);
     mScrollTargetY = mScrollY;
     mScrollHoldTimer = 0;
@@ -438,7 +447,7 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
     {
         char *dst = (char *)G2_GetBG3CharPtr();
         fill = 0;
-        MIi_CpuClear16(fill, dst, 0x6000);
+        MIi_CpuClear16(fill, dst, TRMP_BG3_CHAR_CLEAR_BYTES);
     }
 
     BeginIntro();
@@ -511,10 +520,10 @@ void dScMgTrampoline_c::StateIntro() {
 
         mTouch.y += ((RAND_FX() - FX32_CONST(0.5)) << 2) >> 12;
 
-        Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
+        Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, TRMP_STROKE_COLOUR, TRMP_STROKE_WIDTH);
 
         mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, 2, 0, ScreenXToPan(penX), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP_DRAG_SOUND_TRACK, 0, ScreenXToPan(penX), 0, 0);
     }
 }
 
@@ -550,10 +559,10 @@ void dScMgTrampoline_c::UpdateScroll() {
                 target = TRMP_MAX_SCROLL_Y;
             mScrollTargetY = target;
         }
-        ApproachLinear(mScrollY, mScrollTargetY, 2);
+        ApproachLinear(mScrollY, mScrollTargetY, TRMP_SCROLL_SPEED);
         mScrollOffsetY = 0;
     } else {
-        mScrollOffsetY = (mScrollHoldTimer & 2) >> 1;
+        mScrollOffsetY = (mScrollHoldTimer & 2) >> 1; /* 1 px shake, toggling every 2 frames */
     }
 }
 
@@ -706,12 +715,12 @@ void dScMgTrampoline_c::UpdateTouchInput() {
 
     slot = gActivePlayerSlot;
     if (gTouchInfo[slot].held != 0) {
-        Mg_DrawLine(mTouch.x, mTouch.y, gTouchInfo[slot].x, gTouchInfo[slot].y, 2, 4);
+        Mg_DrawLine(mTouch.x, mTouch.y, gTouchInfo[slot].x, gTouchInfo[slot].y, TRMP_STROKE_COLOUR, TRMP_STROKE_WIDTH_FINE);
         slot = gActivePlayerSlot;
         mTouch.x = gTouchInfo[slot].x;
         mTouch.y = gTouchInfo[slot].y;
         mDragSoundHandle =
-            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGS_MAKETRP, TRMP_DRAG_SOUND_TRACK, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         edge = (gTouchInfo[slot].held == 0 && gTouchInfo[slot].edge != 0);
         if (edge != 0) {
@@ -777,12 +786,12 @@ s32 dScMgTrampoline_c::Render() {
     }
 
     rowY = sTrmpRowScreenY[0] - (mScrollY + mScrollOffsetY);
-    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow1X + TRMP_SIGN_X, rowY, -1, 2);
-    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door0Frame], TRMP_SIGN_X, rowY - TRMP_SIGN_ABOVE_ARROW, -1, 2);
+    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow1X + TRMP_SIGN_X, rowY, -1, TRMP_SIGN_PRIORITY);
+    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door0Frame], TRMP_SIGN_X, rowY - TRMP_SIGN_ABOVE_ARROW, -1, TRMP_SIGN_PRIORITY);
 
     rowY = sTrmpRowScreenY[1] - (mScrollY + mScrollOffsetY);
-    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow2X + TRMP_SIGN_X, rowY, -1, 2);
-    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door1Frame], TRMP_SIGN_X, rowY - TRMP_SIGN_ABOVE_ARROW, -1, 2);
+    Mg_RenderSpriteBoth(sTrmpArrowSprite, mArrow2X + TRMP_SIGN_X, rowY, -1, TRMP_SIGN_PRIORITY);
+    Mg_RenderSpriteBoth(sTrmpDoorSignSprites[door1Frame], TRMP_SIGN_X, rowY - TRMP_SIGN_ABOVE_ARROW, -1, TRMP_SIGN_PRIORITY);
 
     if (mRoundOver == 0) {
         Trmp3DMario_DrawAll();
@@ -868,7 +877,7 @@ int dScMgTrampoline_c::OnGraphCallback0() {
 void dScMgTrampoline_c::InitBrush(int layer) {
     volatile unsigned short t0;
     volatile unsigned short t1;
-    int tile = 0x7000;
+    int tile = 0x7000; /* screen entry: palette 7, tile 0 */
     char *scrPtr;
     char *charPtr;
     int i;
@@ -899,9 +908,9 @@ void dScMgTrampoline_c::InitBrush(int layer) {
 
     for (i = 0; i < TRMP_BRUSH_SCREEN_TILES; i++) {
         t0 = tile;
-        MIi_CpuClear16(t0, scrPtr, 2);
+        MIi_CpuClear16(t0, scrPtr, sizeof(u16));
         tile = (unsigned short)(tile + 1);
-        scrPtr += 2;
+        scrPtr += sizeof(u16);
     }
 
     t1 = 0;
@@ -960,11 +969,11 @@ void dScMgTrampoline_c::PaintSquare(int cx, int cy, int colour, int size) {
                         addr =
                             (int *)((char *)charBase + ((x / 8) + (y / 8) * 32) * 32 + (y & 7) * 4 /* 4bpp tile row address: 32 tiles per row, 32 bytes per tile, 4 bytes per pixel row */);
 
-                        MIi_CpuCopy32(addr, sTrmpBrushWord, 4);
+                        MIi_CpuCopy32(addr, sTrmpBrushWord, TRMP_BRUSH_ROW_BYTES);
                         /* Kept as `-1 ^`: the `~` spelling DIFFs here (measured 2026-11-08). */
-                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (0xf << ((x & 7) * 4)))) |
+                        sTrmpBrushWord[0] = (sTrmpBrushWord[0] & (-1 ^ (TRMP_PIXEL_MASK << ((x & 7) * 4)))) | /* 8 pixels of 4 bits per tile row */
                                             (colour << ((x & 7) * 4));
-                        MIi_CpuCopy32(sTrmpBrushWord, addr, 4);
+                        MIi_CpuCopy32(sTrmpBrushWord, addr, TRMP_BRUSH_ROW_BYTES);
                     }
                 }
             }
@@ -1071,7 +1080,7 @@ void TrmpScorePopup::Update() {
         active = 0;
     }
     x += speed.x;
-    ApproachLinear(y, targetY, 0x1800);
+    ApproachLinear(y, targetY, FX32_CONST(1.5));
     speed.Scale(FX32_CONST(0.9375));
 }
 

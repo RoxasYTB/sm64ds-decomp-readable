@@ -25,6 +25,9 @@
 #include "private/fs_rom.h"
 #include "nitro/fs/archive.h"
 
+#define FS_ROM_NAME_LEN 3 /* "rom" */
+#define CARD_ROM_REGION_UNSET 0xffffffff /* offset of a region the header leaves unset */
+
 extern "C" {
 
 char sFsRomArchiveName[] = "rom";
@@ -100,9 +103,9 @@ void FSi_InitRom(u32 default_dma_no) {
         const CARDRomRegion *const fat = CARD_GetRomRegionFAT();
 
         FS_InitArchive(&fsi_arc_rom);
-        FS_RegisterArchiveName(&fsi_arc_rom, sFsRomArchiveName, 3);
+        FS_RegisterArchiveName(&fsi_arc_rom, sFsRomArchiveName, FS_ROM_NAME_LEN);
 
-        if (fnt->offset == 0xffffffff || fnt->offset == 0 || fat->offset == 0xffffffff ||
+        if (fnt->offset == CARD_ROM_REGION_UNSET || fnt->offset == 0 || fat->offset == CARD_ROM_REGION_UNSET ||
             fat->offset == 0) {
             return;
         }

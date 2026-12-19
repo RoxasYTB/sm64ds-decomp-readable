@@ -3,5 +3,5 @@
    the file keeps. */
 int ModelFile_GetKeptSize(int *p)
 {
-    return p[14];
+    return p[14]; // word 14 is at +0x38
 }

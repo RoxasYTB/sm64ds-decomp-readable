@@ -28,6 +28,10 @@
 #include "nitro/gx/gx.h"
 #include "private/gxdma.h"
 
+#define GX_MAIN_REGS_SIZE 0x60 /* bytes cleared from REG_BG0CNT_ADDR (BG0CNT up to before WIN0H) */
+#define GX_SUB_REGS_SIZE  0x70 /* bytes cleared from REG_DB_DISPCNT_ADDR, the whole sub-engine block */
+#define BG_AFFINE_IDENTITY 0x100 /* 8.8 fixed point 1.0 */
+
 /* The 2D registers GX_Init clears: engine A 0x60 bytes from BG0CNT, up to
    (not including) DISP_MMEM_FIFO at 0x04000068; engine B 0x70 bytes from
    its DISPCNT, through (including) its MASTER_BRIGHT at 0x0400106c. */
@@ -75,26 +79,26 @@ void GX_Init(void) {
     REG_DISPCNT = 0;
 
     if (GXi_DmaId != GX_DMA_NOT_USE) {
-        MI_DmaClear32(GXi_DmaId, REG_BG0CNT_ADDR, 0x60);
+        MI_DmaClear32(GXi_DmaId, REG_BG0CNT_ADDR, GX_MAIN_REGS_SIZE);
         REG_MASTER_BRIGHT = 0;
-        MI_DmaClear32(GXi_DmaId, REG_DB_DISPCNT_ADDR, 0x70);
+        MI_DmaClear32(GXi_DmaId, REG_DB_DISPCNT_ADDR, GX_SUB_REGS_SIZE);
     } else {
         volatile u32 zero = 0;
-        MI_CpuFill32(REG_BG0CNT_ADDR, zero, 0x60);
+        MI_CpuFill32(REG_BG0CNT_ADDR, zero, GX_MAIN_REGS_SIZE);
         REG_MASTER_BRIGHT = 0;
         volatile u32 subZero = 0;
-        MI_CpuFill32(REG_DB_DISPCNT_ADDR, subZero, 0x70);
+        MI_CpuFill32(REG_DB_DISPCNT_ADDR, subZero, GX_SUB_REGS_SIZE);
     }
 
     // Identity scale for the affine BGs of both engines.
-    REG_BG2PA = 0x100;
-    REG_BG2PD = 0x100;
-    REG_BG3PA = 0x100;
-    REG_BG3PD = 0x100;
-    REG_DB_BG2PA = 0x100;
-    REG_DB_BG2PD = 0x100;
-    REG_DB_BG3PA = 0x100;
-    REG_DB_BG3PD = 0x100;
+    REG_BG2PA = BG_AFFINE_IDENTITY;
+    REG_BG2PD = BG_AFFINE_IDENTITY;
+    REG_BG3PA = BG_AFFINE_IDENTITY;
+    REG_BG3PD = BG_AFFINE_IDENTITY;
+    REG_DB_BG2PA = BG_AFFINE_IDENTITY;
+    REG_DB_BG2PD = BG_AFFINE_IDENTITY;
+    REG_DB_BG3PA = BG_AFFINE_IDENTITY;
+    REG_DB_BG3PD = BG_AFFINE_IDENTITY;
 }
 
 // Returns the previous H-blank IRQ enable bit.

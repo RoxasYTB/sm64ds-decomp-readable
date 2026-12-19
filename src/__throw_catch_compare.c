@@ -1,3 +1,5 @@
+#define CATCH_DECIMAL_BASE 10 /* the offset in the catch string is written in decimal */
+
 
 /* Metrowerks __throw_catch_compare: does a catch clause's type string
    catchtype accept the thrown type string throwtype? A null catchtype is
@@ -42,7 +44,7 @@ int __throw_catch_compare(const unsigned char *throwtype, const unsigned char *c
                 if (*cptr1++ == '!') {
                     int offset;
                     for (offset = 0; *cptr1 != '!';)
-                        offset = offset * 10 + *cptr1++ - '0';
+                        offset = offset * CATCH_DECIMAL_BASE + *cptr1++ - '0';
                     *offset_result = offset;
                     return 1;
                 }

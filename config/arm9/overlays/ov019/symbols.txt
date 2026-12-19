@@ -53,39 +53,21 @@ sSnowSliderArea0Star2SimpleObjects kind:data(any) addr:0x02112bc8
 sSnowSliderAreas kind:data(any) addr:0x02112bd0
 sSnowSliderDoors kind:data(any) addr:0x02112bdc
 sSnowSliderViews kind:data(any) addr:0x02112be8
-data_ov019_02112bec kind:data(any) addr:0x02112bec ambiguous
 sSnowSliderExits kind:data(any) addr:0x02112bf8
 sSnowSliderArea0Star2Objects kind:data(any) addr:0x02112c08
 sSnowSliderArea0Star3Objects kind:data(any) addr:0x02112c18
 sSnowSliderArea0Star4Objects kind:data(any) addr:0x02112c28
 sSnowSliderArea0Star5Objects kind:data(any) addr:0x02112c38
-data_ov019_02112c44 kind:data(any) addr:0x02112c44 ambiguous
 sSnowSliderArea0Star6Objects kind:data(any) addr:0x02112c48
-data_ov019_02112c4c kind:data(any) addr:0x02112c4c ambiguous
 sSnowSliderArea0Star7Objects kind:data(any) addr:0x02112c58
 sSnowSliderLevelInfo kind:data(any) addr:0x02112c68 ambiguous
 sSnowSliderObjSubTables kind:data(any) addr:0x02112c84
-data_ov019_02112c88 kind:data(any) addr:0x02112c88 ambiguous
-data_ov019_02112ca8 kind:data(any) addr:0x02112ca8 ambiguous
 sSnowSliderEntrances kind:data(any) addr:0x02112cc4
-data_ov019_02112cc8 kind:data(any) addr:0x02112cc8 ambiguous
-data_ov019_02112cd0 kind:data(any) addr:0x02112cd0 ambiguous
 sSnowSliderArea0Objects kind:data(any) addr:0x02112d04
-data_ov019_02112d48 kind:data(any) addr:0x02112d48 ambiguous
 sSnowSliderClps kind:data(any) addr:0x02112d54
-data_ov019_02112d98 kind:data(any) addr:0x02112d98 ambiguous
 sSnowSliderArea0ObjSubTables kind:data(any) addr:0x02112db4
 sSnowSliderPathNodes kind:data(any) addr:0x02112e24
-data_ov019_02112e5c kind:data(any) addr:0x02112e5c ambiguous
-data_ov019_02112f2c kind:data(any) addr:0x02112f2c ambiguous
-data_ov019_02112f58 kind:data(any) addr:0x02112f58 ambiguous
-data_ov019_02112f7c kind:data(any) addr:0x02112f7c ambiguous
-data_ov019_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
-data_ov019_02112ffc kind:data(any) addr:0x02112ffc ambiguous
 sSnowSliderArea0SimpleObjects kind:data(any) addr:0x02113028
-data_ov019_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov019_021130d0 kind:data(any) addr:0x021130d0 ambiguous
-data_ov019_02113228 kind:data(any) addr:0x02113228 ambiguous
 sInitStateShowFinalTextPmf kind:data(any) addr:0x02113270
 sInitStatePrepareForRacePmf kind:data(any) addr:0x02113278
 sStateWaitForMarioPmf kind:data(any) addr:0x02113280
@@ -130,7 +112,6 @@ sPenguinJumpStAnimationFileDtorNode kind:bss addr:0x0211350c
 sRaceTalkPosDtorNode kind:bss addr:0x02113518
 sPenguinJumpEdAnimationFileDtorNode kind:bss addr:0x02113524
 sPenguinDiveAnimationFileDtorNode kind:bss addr:0x02113530
-data_ov019_02113534 kind:bss addr:0x02113534 ambiguous
 sRaceTalkPos kind:bss addr:0x0211353c
 sPenguinSliderAnimationFileDtorNode kind:bss addr:0x02113548
 sPenguinStandUpAnimationFileDtorNode kind:bss addr:0x02113554

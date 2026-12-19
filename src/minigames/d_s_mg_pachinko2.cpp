@@ -460,7 +460,7 @@ void dScMgPachinko2_c::CupSlot_DrawAll() {
     for (i = 0; i < PACHINKO2_NUM_CUPS; i++) {
         if (mCups[i].visible) {
             Mg_RenderSpriteBoth(sPachinkoPipeSprites[mCups[i].frame], mCups[i].x >> 12,
-                                mCups[i].y >> 12, -1, 2);
+                                mCups[i].y >> 12, -1, 2); /* OAM priority 2 */
         }
     }
 }

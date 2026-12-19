@@ -28,7 +28,7 @@ int Picker_AppendPoint(Ov007Picker *picker, int x, int y, int progress) {
             added = 1;
         }
     } else {
-        added = 2;
+        added = PICKER_APPEND_FULL;
     }
     return added;
 }

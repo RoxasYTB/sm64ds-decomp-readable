@@ -47,7 +47,7 @@ dBgW::~dBgW() {}
 void dBgW::Reset() {
     owner = 0;
     ownerUniqueID = -1;
-    slotIdx = 24;
+    slotIdx = NUM_MESH_COLLIDERS;
     beforeClsnCallback = 0;
     stoodOnCallback = 0;
     clipRadius = -FX32_ONE;
@@ -100,12 +100,12 @@ bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, c
         if (query.IsCameraMode() == 0)
             return true;
     }
-    if (surfaceProperties.GetSurfaceType() == 0x11) {
+    if (surfaceProperties.GetSurfaceType() == SURFACE_TYPE_VANISH_WALL) {
         ruleApplies = true;
         if (query.IsIgnoringVanishSurfaces())
             return true;
     }
-    if (checkType14 && surfaceProperties.GetSurfaceType() == 0x14) {
+    if (checkType14 && surfaceProperties.GetSurfaceType() == 0x14) { // surface type 0x14 (unnamed; the matching query flag is IsIgnoringType14Walls)
         ruleApplies = true;
         if (query.IsIgnoringType14Walls())
             return true;
@@ -155,11 +155,11 @@ void dBgW::SetSlotIndex(int slot) {
 }
 
 void dBgW::ClearSlotIndex() {
-    slotIdx = 24;
+    slotIdx = NUM_MESH_COLLIDERS;
 }
 
 int dBgW::IsEnabled() {
-    return slotIdx != 24;
+    return slotIdx != NUM_MESH_COLLIDERS;
 }
 
 
@@ -255,20 +255,20 @@ void dBgW::UpdatePosWithVelocity(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Ve
 
 void ClearActiveMeshColliders(void) {
     int slot;
-    for (slot = 0; slot < 24; slot++)
+    for (slot = 0; slot < NUM_MESH_COLLIDERS; slot++)
         gActiveMeshColliders[slot] = 0;
 }
 
 void dScStage_c::ResetMeshColliders() {
     int slot;
-    for (slot = 0; slot < 24; slot++)
+    for (slot = 0; slot < NUM_MESH_COLLIDERS; slot++)
         gActiveMeshColliders[slot] = 0;
 }
 
 void StageRenderHookStub(void) {}
 
 int dBgW::Enable(dActor_c *actor) {
-    for (s32 slot = 0; slot < 24; slot++) {
+    for (s32 slot = 0; slot < NUM_MESH_COLLIDERS; slot++) {
         if (gActiveMeshColliders[slot] == 0) {
             SetActor(actor);
             SetSlotIndex(slot);
@@ -281,7 +281,7 @@ int dBgW::Enable(dActor_c *actor) {
 
 int dBgW::Disable() {
     int slot = GetSlotIndex();
-    if (slot != 24) {
+    if (slot != NUM_MESH_COLLIDERS) {
         ClearSlotIndex();
         gActiveMeshColliders[slot] = 0;
     }

@@ -15,6 +15,8 @@
 #include "nitro/pxi/fifo.h"
 #include "nitro/card/card_pullOut.h"
 
+#define CARD_PXI_PULLED_OUT 2 /* the word sent to the ARM7 on CARD_TerminateForPulledOut */
+
 #define FALSE 0
 
 namespace IRQ {
@@ -45,7 +47,7 @@ void CARD_SetPulledOutCallback(CARDPulledOutCallback callback) {
 
 // Tell the ARM7 the card is gone, then stop for good.
 void CARD_TerminateForPulledOut(void) {
-    while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, 2, FALSE) != PXI_FIFO_SUCCESS)
+    while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, CARD_PXI_PULLED_OUT, FALSE) != PXI_FIFO_SUCCESS)
         ;
     for (;;)
         ;

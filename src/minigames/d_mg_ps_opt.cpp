@@ -75,6 +75,8 @@ enum { kSubBgBit = 2 };
 #define PSOPT_PRESS_SHIFT        2    /* a pressed arrow moves 2 px towards its direction */
 #define PSOPT_MODE_SCREEN_OFFSET 0x19e /* byte offset in the BG1 screen of the mode caption (tile row 6, column 15) */
 #define PSOPT_MODE_FIRST_TILE    0x13
+#define PSOPT_SCREEN_ROW 0x20 /* u16 entries per 256px-wide screen row */
+#define PSOPT_TILE_ROW   0x20 /* tile numbers per row of the 4-bit tile sheet */
 #define PSOPT_MODE_TILES         13
 #define PSOPT_DIM_PALETTE_BITS   0x3000 /* screen-entry palette bits of a dimmed icon */
 #define PSOPT_TILE_MASK          0xfff
@@ -206,7 +208,7 @@ u8 dMgPsOpt_c::Update() {
                     if (mode == PSOPT_LAST_SOUND_MODE)
                         mode = 0;
                     else
-                        mode = (mode + 1) & 0xff;
+                        mode = (mode + 1) & 0xff; /* u8 wrap */
                     mIcons[kIconSoundNext].mOn = 0;
                     mIcons[kIconSoundNext].Press();
                     changed = 1;
@@ -214,7 +216,7 @@ u8 dMgPsOpt_c::Update() {
                     if (mode == 0)
                         mode = PSOPT_LAST_SOUND_MODE;
                     else
-                        mode = (mode - 1) & 0xff;
+                        mode = (mode - 1) & 0xff; /* u8 wrap */
                     mIcons[kIconSoundPrev].mOn = 0;
                     mIcons[kIconSoundPrev].Press();
                     changed = 1;
@@ -370,7 +372,7 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
         tile = ((mVariant << 6) + PSOPT_MODE_FIRST_TILE);
         for (i = 0; i < PSOPT_MODE_TILES; i++) {
             scr[0] = tile;
-            scr[0x20] = (tile + 0x20);
+            scr[PSOPT_SCREEN_ROW] = (tile + PSOPT_TILE_ROW);
             scr++;
             tile++;
         }

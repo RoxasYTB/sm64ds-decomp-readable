@@ -16,6 +16,9 @@
 #include "nitro/hw/mmap_global.h"
 #include "nitro/mi/memory.h"
 
+#define DISPCNT_BG0_3D 8 /* REG_DISPCNT bit 3: BG0 shows the 3D engine */
+#define OAM_HIDDEN_ENTRY 0xc0 /* the fill word: attr0 0x00c0, entries hidden */
+
 extern "C" void Sound_SetOutputEffect(int mode);
 extern "C" void DisplayPowerOnStub(void);
 extern "C" void FrameStartHookStub(void);
@@ -74,7 +77,7 @@ extern "C" void SetSoundMode(int mode) {
         Sound_SetOutputEffect(1);
         break;
     case 1:
-        Sound_SetOutputEffect(2);
+        Sound_SetOutputEffect(2); // effect 2 for sound mode 1
         break;
     default:
         Sound_SetOutputEffect(0);
@@ -93,7 +96,7 @@ void InitDisplayEngines(void) {
     a = 0;
     MI_CpuFillFast((void *)HW_LCDC_VRAM, a, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    b = 0xc0;
+    b = OAM_HIDDEN_ENTRY;
     MI_CpuFillFast((void *)HW_OAM, b, HW_OAM_SIZE);
     c = 0;
     MI_CpuFillFast((void *)HW_PLTT, c, HW_PLTT_SIZE);
@@ -140,7 +143,7 @@ void CommitDisplayState(void) {
     OAM::Load();
     GX_SetVisiblePlane(gMainScreenLayers);
     GXS_SetVisiblePlane(gSubScreenLayers);
-    if (!(REG_DISPCNT & 8)) {
+    if (!(REG_DISPCNT & DISPCNT_BG0_3D)) {
         G2_SetBG0Offset(gBg0HOffset, gBg0VOffset);
     } else {
         G3X_SetHOffset(gBg0HOffset);

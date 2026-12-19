@@ -1,3 +1,4 @@
+#include "nitro/fx/fx.h"
 #include "Ov007StrokePath.h"
 #include "Ov007MenuMem.h"
 
@@ -10,7 +11,7 @@ extern void StrokePath_Clear(void *path);
  * alternate one its 12-byte point storage; every path gets segment lengths,
  * and progress thresholds when flags has OV007_PATH_HAS_PROGRESS. */
 Ov007StrokePath *StrokePath_Create(int representation, int capacity, int flags) {
-    Ov007StrokePath *path = MenuMem_Alloc(0, 0x30);
+    Ov007StrokePath *path = MenuMem_Alloc(0, sizeof(Ov007StrokePath));
     StrokePath_Init(path);
     path->representation = representation;
     path->flags = flags;
@@ -22,7 +23,7 @@ Ov007StrokePath *StrokePath_Create(int representation, int capacity, int flags) 
         path->segmentAngles = MenuMem_Alloc(0, capacity << 1);
         break;
     case OV007_PATH_SPATIAL:
-        path->pointStorage = MenuMem_Alloc(0, capacity * 0xc);
+        path->pointStorage = MenuMem_Alloc(0, capacity * sizeof(VecFx32));
         break;
     }
     path->segmentLengths = MenuMem_Alloc(0, capacity << 2);

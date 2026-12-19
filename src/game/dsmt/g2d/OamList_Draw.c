@@ -11,5 +11,5 @@ int OamList_Draw(Ov007OamList *list, void *oam, int slot) {
     Ov007OamNode *head = list->head;
     if (head == 0)
         return 0;
-    return OamNode_Draw(oam, head, 0, 0, 1, 4, 0, slot);
+    return OamNode_Draw(oam, head, 0, 0, 1, OAM_PRIORITY_NONE, 0, slot);
 }

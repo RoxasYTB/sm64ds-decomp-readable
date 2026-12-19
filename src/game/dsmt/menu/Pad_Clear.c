@@ -30,7 +30,7 @@ void Pad_Clear(Ov007Pad *pad) {
     pad->dirY = pad->prevDirY;
     pad->prevShoulder = 0;
     pad->shoulder = pad->prevShoulder;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < PAD_NUM_BUTTONS; i++) {
         pad->heldFrames[i] = 0;
         pad->releasedFrames[i] = 0;
     }

@@ -23,9 +23,6 @@ sCtMecha04LTextureAnimKeyScales kind:data(any) addr:0x02111bdc
 sCtMecha04STextureAnimMaterials kind:data(any) addr:0x02111be0
 sCtMecha04LTextureAnimMaterials kind:data(any) addr:0x02111bfc
 sCtMecha04STextureAnimKeyTranslations kind:data(any) addr:0x02111c18
-data_ov035_02111c20 kind:data(any) addr:0x02111c20 ambiguous
-data_ov035_02111c54 kind:data(any) addr:0x02111c54 ambiguous
-data_ov035_02111cc8 kind:data(any) addr:0x02111cc8 ambiguous
 sCtMecha04LTextureAnimKeyTranslations kind:data(any) addr:0x02111d84
 sTTC2DRotatorSpeeds kind:data(any) addr:0x02111ef0
 sCtMecha10StepTimers kind:data(any) addr:0x02111ef4
@@ -47,57 +44,24 @@ sCtMecha04STextureAnimation kind:data(any) addr:0x021120a4 ambiguous
 sClockTowerLevelInfo kind:data(any) addr:0x021120bc ambiguous
 sCtMechaObj04lClpsBlock kind:data(any) addr:0x021120d8 ambiguous
 sCtMechaObj06ClpsBlock kind:data(any) addr:0x021120f8 ambiguous
-data_ov035_02112104 kind:data(any) addr:0x02112104 ambiguous
 sObjCtMecha09Clps kind:data(any) addr:0x02112118 ambiguous
 sCtMechaObj01ClpsBlock kind:data(any) addr:0x02112138 ambiguous
 sCtMechaObj07ClpsBlock kind:data(any) addr:0x02112158 ambiguous
 sCtMechaObj02ClpsBlock kind:data(any) addr:0x02112178 ambiguous
 sObjCtMecha03Clps kind:data(any) addr:0x02112198 ambiguous
 sObjCtMecha08Clps kind:data(any) addr:0x021121b8 ambiguous
-data_ov035_021121c0 kind:data(any) addr:0x021121c0 ambiguous
 sObjCtMecha10Clps kind:data(any) addr:0x021121d8
-data_ov035_021121dc kind:data(any) addr:0x021121dc ambiguous
 sCtMechaObj04sClpsBlock kind:data(any) addr:0x021121f8 ambiguous
 sClockTowerArea0ObjSubTables kind:data(any) addr:0x02112218
 sObjCtMecha11Clps kind:data(any) addr:0x02112238
 sObjCtMecha05Clps kind:data(any) addr:0x02112258 ambiguous
 sClockTowerObjSubTables kind:data(any) addr:0x02112278
-data_ov035_0211227c kind:data(any) addr:0x0211227c ambiguous
-data_ov035_02112294 kind:data(any) addr:0x02112294 ambiguous
-data_ov035_0211229c kind:data(any) addr:0x0211229c ambiguous
 sClockTowerArea0Star7SimpleObjects kind:data(any) addr:0x021122a8
 sClockTowerEntrances kind:data(any) addr:0x021122d8
 sClockTowerViews kind:data(any) addr:0x02112318
-data_ov035_02112320 kind:data(any) addr:0x02112320 ambiguous
-data_ov035_02112358 kind:data(any) addr:0x02112358 ambiguous
-data_ov035_02112368 kind:data(any) addr:0x02112368 ambiguous
 sClockTowerClps kind:data(any) addr:0x0211236c
-data_ov035_021123e4 kind:data(any) addr:0x021123e4 ambiguous
 sClockTowerArea0SimpleObjects kind:data(any) addr:0x021123ec
-data_ov035_021123f4 kind:data(any) addr:0x021123f4 ambiguous
-data_ov035_02112404 kind:data(any) addr:0x02112404 ambiguous
-data_ov035_0211241c kind:data(any) addr:0x0211241c ambiguous
-data_ov035_02112428 kind:data(any) addr:0x02112428 ambiguous
-data_ov035_02112434 kind:data(any) addr:0x02112434 ambiguous
-data_ov035_02112438 kind:data(any) addr:0x02112438 ambiguous
-data_ov035_0211244c kind:data(any) addr:0x0211244c ambiguous
-data_ov035_02112464 kind:data(any) addr:0x02112464 ambiguous
-data_ov035_02112494 kind:data(any) addr:0x02112494 ambiguous
-data_ov035_021124ac kind:data(any) addr:0x021124ac ambiguous
-data_ov035_021124c4 kind:data(any) addr:0x021124c4 ambiguous
-data_ov035_021124d4 kind:data(any) addr:0x021124d4 ambiguous
 sClockTowerArea0Objects kind:data(any) addr:0x021124e4
-data_ov035_021124ec kind:data(any) addr:0x021124ec ambiguous
-data_ov035_021124f8 kind:data(any) addr:0x021124f8 ambiguous
-data_ov035_021124fc kind:data(any) addr:0x021124fc ambiguous
-data_ov035_02112530 kind:data(any) addr:0x02112530 ambiguous
-data_ov035_02112570 kind:data(any) addr:0x02112570 ambiguous
-data_ov035_02112590 kind:data(any) addr:0x02112590 ambiguous
-data_ov035_021125cc kind:data(any) addr:0x021125cc ambiguous
-data_ov035_02112610 kind:data(any) addr:0x02112610 ambiguous
-data_ov035_02112968 kind:data(any) addr:0x02112968 ambiguous
-data_ov035_021129b4 kind:data(any) addr:0x021129b4 ambiguous
-data_ov035_02112a6c kind:data(any) addr:0x02112a6c ambiguous
 _ZTI16daObjCtMecha10_c kind:data(any) addr:0x02112a84
 _ZTS16daObjCtMecha10_c kind:data(any) addr:0x02112a90
 g_profile_CT_MECHA10 kind:data(any) addr:0x02112aa4 ambiguous

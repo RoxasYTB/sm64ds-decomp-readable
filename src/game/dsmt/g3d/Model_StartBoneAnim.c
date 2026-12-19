@@ -19,5 +19,5 @@ void Model_StartBoneAnim(Ov007Model *model, int i, int startFrame) {
     if (bca == 0)
         return;
     loopMode = (bca->looping == 0) ? LOOP_ONCE : LOOP_WRAP;
-    AnimPlayer_Start(model->boneAnim, i, loopMode, bca->numFrames, startFrame, 0x1000);
+    AnimPlayer_Start(model->boneAnim, i, loopMode, bca->numFrames, startFrame, ANIM_SPEED_NORMAL);
 }

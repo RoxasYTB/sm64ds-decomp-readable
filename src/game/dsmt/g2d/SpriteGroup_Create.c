@@ -1,6 +1,7 @@
 #include "types.h"
 #include "Ov007SpriteGroup.h"
 #include "Ov007MenuMem.h"
+#include "Ov007Camera.h"
 
 extern Ov007OamNode *OamNode_Create(int n);
 extern Ov007SpriteItem *SpriteItem_Create(int animCount);
@@ -27,9 +28,9 @@ void SpriteItem_CullOffscreen(Ov007SpriteItem *item) {
     negM = -margin;
     y = node->y >> 12;
 
-    if (negM <= x && x <= margin + 255)
+    if (negM <= x && x <= margin + SCREEN_WIDTH - 1)
         insideX = 1;
-    if (insideX && negM <= y && y <= margin + 191)
+    if (insideX && negM <= y && y <= margin + SCREEN_HEIGHT - 1)
         inside = 1;
 
     visible = node->visible;
@@ -44,7 +45,7 @@ Ov007SpriteGroup *SpriteGroup_Create(int *layout, int extraAnims) {
     Ov007SpriteGroup *grp = MenuMem_Alloc(0, sizeof(Ov007SpriteGroup));
     grp->layout = layout;
     grp->root = OamNode_Create(0);
-    grp->root->priority = 4;
+    grp->root->priority = OAM_PRIORITY_NONE;
     grp->root->visible = 0;
     grp->extra = SpriteItem_Create(extraAnims);
     OamNode_AddChild(grp->root, grp->extra->node);

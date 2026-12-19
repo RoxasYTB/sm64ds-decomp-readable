@@ -61,7 +61,7 @@ int SHA1Result(SHA1Context *context, unsigned char *out) {
     }
     for (i = 0; i < SHA1_HASH_SIZE; i++) {
         unsigned int idx = i >> 2;
-        int shift = (3 - (i & 3)) * 8;
+        int shift = (3 - (i & 3)) * 8; // big-endian: digest byte i is bits (3 - i % 4) * 8 of its word
         out[i] = (unsigned char)(context->Intermediate_Hash[idx] >> shift);
     }
     return 0;
@@ -85,7 +85,7 @@ int SHA1Input(SHA1Context *context, const u8 *p, int count) {
         return context->Corrupted;
     while (count-- != 0 && context->Corrupted == 0) {
         context->Message_Block[context->Message_Block_Index++] = *p;
-        context->Length_Low += 8;
+        context->Length_Low += 8; // 8 bits per message byte
         if (context->Length_Low == 0) {
             context->Length_High += 1;
             if (context->Length_High == 0)
@@ -136,61 +136,61 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     K = sSha1KTable;
     blk = context->Message_Block;
     if (sDgtOverlayTableMode != 0) {
-        save[0] = ((unsigned int *)blk)[6];
-        save[1] = ((unsigned int *)blk)[14];
-        ((unsigned int *)blk)[6] = 0;
-        ((unsigned int *)blk)[14] = 0;
+        save[0] = ((unsigned int *)blk)[6]; // words 6 and 14 of the block are zeroed while hashing in overlay-table mode, and restored after
+        save[1] = ((unsigned int *)blk)[14]; // words 6 and 14 of the block are zeroed while hashing in overlay-table mode, and restored after
+        ((unsigned int *)blk)[6] = 0; // words 6 and 14 of the block are zeroed while hashing in overlay-table mode, and restored after
+        ((unsigned int *)blk)[14] = 0; // words 6 and 14 of the block are zeroed while hashing in overlay-table mode, and restored after
     }
 
     for (t = 0; t < SHA1_BLOCK_SIZE / 4; t++) {
         W[t] = (unsigned int)context->Message_Block[t * 4] << 24;
         W[t] |= (unsigned int)context->Message_Block[t * 4 + 1] << 16;
-        W[t] |= (unsigned int)context->Message_Block[t * 4 + 2] << 8;
-        W[t] |= (unsigned int)context->Message_Block[t * 4 + 3];
+        W[t] |= (unsigned int)context->Message_Block[t * 4 + 2] << 8; // byte 2 of the big-endian word
+        W[t] |= (unsigned int)context->Message_Block[t * 4 + 3]; // byte 3 of the big-endian word
     }
 
     for (t = SHA1_BLOCK_SIZE / 4; t < SHA1_NUM_ROUNDS; t++) {
-        W[t] = SHA1CircularShift(1, W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]);
+        W[t] = SHA1CircularShift(1, W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]); // W[t] = ROTL1(W[t-3] ^ W[t-8] ^ W[t-14] ^ W[t-16]), the SHA-1 message schedule
     }
 
     A = context->Intermediate_Hash[0];
     B = context->Intermediate_Hash[1];
     C = context->Intermediate_Hash[2];
     D = context->Intermediate_Hash[3];
-    E = context->Intermediate_Hash[4];
+    E = context->Intermediate_Hash[4]; // the fifth hash word
 
     for (t = 0; t < SHA1_ROUNDS_PER_K; t++) {
-        temp = SHA1CircularShift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0];
+        temp = SHA1CircularShift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0]; // ROTL5(A) + f(B, C, D) + E + W[t] + K[stage]
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = SHA1CircularShift(30, B); // ROTL30(B)
         B = A;
         A = temp;
     }
 
-    for (t = SHA1_ROUNDS_PER_K; t < 2 * SHA1_ROUNDS_PER_K; t++) {
-        temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1];
+    for (t = SHA1_ROUNDS_PER_K; t < 2 * SHA1_ROUNDS_PER_K; t++) { // the second stage: rounds 20 to 39
+        temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1]; // ROTL5(A) + f(B, C, D) + E + W[t] + K[stage]
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = SHA1CircularShift(30, B); // ROTL30(B)
         B = A;
         A = temp;
     }
 
-    for (t = 2 * SHA1_ROUNDS_PER_K; t < 3 * SHA1_ROUNDS_PER_K; t++) {
-        temp = SHA1CircularShift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2];
+    for (t = 2 * SHA1_ROUNDS_PER_K; t < 3 * SHA1_ROUNDS_PER_K; t++) { // the third stage: rounds 40 to 59
+        temp = SHA1CircularShift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2]; // ROTL5(A) + f(B, C, D) + E + W[t] + K[stage]
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = SHA1CircularShift(30, B); // ROTL30(B)
         B = A;
         A = temp;
     }
 
-    for (t = 3 * SHA1_ROUNDS_PER_K; t < SHA1_NUM_ROUNDS; t++) {
-        temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3];
+    for (t = 3 * SHA1_ROUNDS_PER_K; t < SHA1_NUM_ROUNDS; t++) { // the fourth stage: rounds 60 to the end
+        temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3]; // ROTL5(A) + f(B, C, D) + E + W[t] + K[stage]
         E = D;
         D = C;
-        C = SHA1CircularShift(30, B);
+        C = SHA1CircularShift(30, B); // ROTL30(B)
         B = A;
         A = temp;
     }
@@ -203,8 +203,8 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     context->Message_Block_Index = 0;
 
     if (sDgtOverlayTableMode != 0) {
-        ((unsigned int *)blk)[6] = save[0];
-        ((unsigned int *)blk)[14] = save[1];
+        ((unsigned int *)blk)[6] = save[0]; // words 6 and 14 of the block are zeroed while hashing in overlay-table mode, and restored after
+        ((unsigned int *)blk)[14] = save[1]; // words 6 and 14 of the block are zeroed while hashing in overlay-table mode, and restored after
     }
 }
 
@@ -231,12 +231,12 @@ void SHA1PadMessage(SHA1Context *context) {
 
     context->Message_Block[SHA1_LENGTH_OFFSET + 0] = context->Length_High >> 24;
     context->Message_Block[SHA1_LENGTH_OFFSET + 1] = context->Length_High >> 16;
-    context->Message_Block[SHA1_LENGTH_OFFSET + 2] = context->Length_High >> 8;
-    context->Message_Block[SHA1_LENGTH_OFFSET + 3] = context->Length_High;
-    context->Message_Block[SHA1_LENGTH_OFFSET + 4] = context->Length_Low >> 24;
-    context->Message_Block[SHA1_LENGTH_OFFSET + 5] = context->Length_Low >> 16;
-    context->Message_Block[SHA1_LENGTH_OFFSET + 6] = context->Length_Low >> 8;
-    context->Message_Block[SHA1_LENGTH_OFFSET + 7] = context->Length_Low;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 2] = context->Length_High >> 8; // byte 2 of the 64-bit big-endian bit length
+    context->Message_Block[SHA1_LENGTH_OFFSET + 3] = context->Length_High; // byte 3 of the 64-bit big-endian bit length
+    context->Message_Block[SHA1_LENGTH_OFFSET + 4] = context->Length_Low >> 24; // byte 4 of the 64-bit big-endian bit length
+    context->Message_Block[SHA1_LENGTH_OFFSET + 5] = context->Length_Low >> 16; // byte 5 of the 64-bit big-endian bit length
+    context->Message_Block[SHA1_LENGTH_OFFSET + 6] = context->Length_Low >> 8; // byte 6 of the 64-bit big-endian bit length
+    context->Message_Block[SHA1_LENGTH_OFFSET + 7] = context->Length_Low; // byte 7 of the 64-bit big-endian bit length
 
     SHA1ProcessMessageBlock(context);
 }

@@ -41,20 +41,9 @@ sCaveArea2TexAnimRotations kind:data(any) addr:0x02112f14
 sCaveArea2TexAnimScales kind:data(any) addr:0x02112f18
 sCaveArea5TexAnimScales kind:data(any) addr:0x02112f1c
 sCaveArea2TexAnimMaterials kind:data(any) addr:0x02112f20
-data_ov021_02112f2c kind:data(any) addr:0x02112f2c ambiguous
 sCaveArea5TexAnimMaterials kind:data(any) addr:0x02112f3c
 sCaveArea2TexAnimTranslations kind:data(any) addr:0x02112f58
-data_ov021_02112f7c kind:data(any) addr:0x02112f7c ambiguous
-data_ov021_02112fd0 kind:data(any) addr:0x02112fd0 ambiguous
-data_ov021_02112ffc kind:data(any) addr:0x02112ffc ambiguous
-data_ov021_021130cc kind:data(any) addr:0x021130cc ambiguous
-data_ov021_021130d0 kind:data(any) addr:0x021130d0 ambiguous
-data_ov021_02113228 kind:data(any) addr:0x02113228 ambiguous
 sCaveArea5TexAnimTranslations kind:data(any) addr:0x0211322c
-data_ov021_021132ec kind:data(any) addr:0x021132ec ambiguous
-data_ov021_02113344 kind:data(any) addr:0x02113344 ambiguous
-data_ov021_021133a8 kind:data(any) addr:0x021133a8 ambiguous
-data_ov021_02113434 kind:data(any) addr:0x02113434 ambiguous
 __sinit_d_a_obj_cv_news_lift.cpp kind:function(arm,size=0x188) addr:0x02113500
 __sinit_d_a_grock.cpp kind:function(arm,size=0x40) addr:0x02113688
 __sinit_d_a_obj_cv_shutter.cpp kind:function(arm,size=0x6c) addr:0x021136c8
@@ -79,15 +68,10 @@ sCaveArea5ObjTable kind:data(any) addr:0x021137c8
 sCaveArea6ObjTable kind:data(any) addr:0x021137d0
 sCaveArea0ObjTable kind:data(any) addr:0x021137d8
 sCaveArea5TexAnimMaterialName kind:data(any) addr:0x021137e0
-data_ov021_021137e4 kind:data(any) addr:0x021137e4 ambiguous
 sCaveExits kind:data(any) addr:0x021137ec
-data_ov021_021137f8 kind:data(any) addr:0x021137f8 ambiguous
 sCaveViews kind:data(any) addr:0x021137fc
-data_ov021_02113800 kind:data(any) addr:0x02113800 ambiguous
-data_ov021_02113804 kind:data(any) addr:0x02113804 ambiguous
 sCaveArea1Star2Objects kind:data(any) addr:0x0211380c
 sCaveArea6Objects kind:data(any) addr:0x0211381c
-data_ov021_02113820 kind:data(any) addr:0x02113820 ambiguous
 sCaveArea6ObjSubTables kind:data(any) addr:0x0211382c
 sCaveArea2ObjSubTables kind:data(any) addr:0x0211383c
 sCaveArea7Objects kind:data(any) addr:0x0211384c
@@ -95,100 +79,43 @@ sCaveArea3ObjSubTables kind:data(any) addr:0x0211385c
 sCaveArea4Objects kind:data(any) addr:0x0211386c
 sCaveArea1ObjSubTables kind:data(any) addr:0x0211387c
 sCaveArea2TexAnim kind:data(any) addr:0x02113894
-data_ov021_021138a8 kind:data(any) addr:0x021138a8 ambiguous
 sCaveArea5TexAnim kind:data(any) addr:0x021138ac
-data_ov021_021138bc kind:data(any) addr:0x021138bc ambiguous
 sCaveLevelInfo kind:data(any) addr:0x021138c4 ambiguous
-data_ov021_021138d8 kind:data(any) addr:0x021138d8 ambiguous
 sCaveArea5Star3Objects kind:data(any) addr:0x021138e0
-data_ov021_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov021_021138fc kind:data(any) addr:0x021138fc ambiguous
 sCaveArea5Star4Objects kind:data(any) addr:0x02113900
 sCaveArea0Star2Objects kind:data(any) addr:0x02113920
-data_ov021_02113934 kind:data(any) addr:0x02113934 ambiguous
 sCaveArea5Star5Objects kind:data(any) addr:0x02113940
 sCaveArea0Star5Objects kind:data(any) addr:0x02113960
 sCaveArea5Star6Objects kind:data(any) addr:0x02113980
-data_ov021_02113998 kind:data(any) addr:0x02113998 ambiguous
 sCaveArea0Star4Objects kind:data(any) addr:0x021139a0
-data_ov021_021139b0 kind:data(any) addr:0x021139b0 ambiguous
 sCaveArea0Star7Objects kind:data(any) addr:0x021139c0
 sCaveArea5Star7Objects kind:data(any) addr:0x021139e0
-data_ov021_021139f4 kind:data(any) addr:0x021139f4 ambiguous
 sObjCvShutterClps kind:data(any) addr:0x02113a00
 sCaveArea0Star3Objects kind:data(any) addr:0x02113a20
 sCaveArea0Star6Objects kind:data(any) addr:0x02113a40
-data_ov021_02113a50 kind:data(any) addr:0x02113a50 ambiguous
 sObjCvNewsLiftClps0 kind:data(any) addr:0x02113a60
-data_ov021_02113a74 kind:data(any) addr:0x02113a74 ambiguous
 sObjCvNewsLiftClps1 kind:data(any) addr:0x02113a80
 sCvUdLiftClpsBlock kind:data(any) addr:0x02113aa0 ambiguous
-data_ov021_02113abc kind:data(any) addr:0x02113abc ambiguous
 sCaveArea5Star2Objects kind:data(any) addr:0x02113ac0
 sCaveArea0SimpleObjects kind:data(any) addr:0x02113ae0
 sCaveArea5Star1Objects kind:data(any) addr:0x02113b08
-data_ov021_02113b10 kind:data(any) addr:0x02113b10 ambiguous
-data_ov021_02113b2c kind:data(any) addr:0x02113b2c ambiguous
 sCaveArea0ObjSubTables kind:data(any) addr:0x02113b38
-data_ov021_02113b50 kind:data(any) addr:0x02113b50 ambiguous
 sCaveObjSubTables kind:data(any) addr:0x02113b78
-data_ov021_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov021_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov021_02113b90 kind:data(any) addr:0x02113b90 ambiguous
 sCaveArea5ObjSubTables kind:data(any) addr:0x02113bc0
 sCaveEntrances kind:data(any) addr:0x02113c08
-data_ov021_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov021_02113c20 kind:data(any) addr:0x02113c20 ambiguous
-data_ov021_02113c28 kind:data(any) addr:0x02113c28 ambiguous
-data_ov021_02113c48 kind:data(any) addr:0x02113c48 ambiguous
 sCaveArea1SimpleObjects kind:data(any) addr:0x02113c58
 sCaveAreas kind:data(any) addr:0x02113ca8
-data_ov021_02113ccc kind:data(any) addr:0x02113ccc ambiguous
-data_ov021_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
-data_ov021_02113cec kind:data(any) addr:0x02113cec ambiguous
-data_ov021_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
 sCaveArea2SimpleObjects kind:data(any) addr:0x02113d08
-data_ov021_02113d30 kind:data(any) addr:0x02113d30 ambiguous
 sCaveArea3SimpleObjects kind:data(any) addr:0x02113d70
-data_ov021_02113d90 kind:data(any) addr:0x02113d90 ambiguous
-data_ov021_02113da8 kind:data(any) addr:0x02113da8 ambiguous
-data_ov021_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
 sCaveDoors kind:data(any) addr:0x02113dd8
-data_ov021_02113e00 kind:data(any) addr:0x02113e00 ambiguous
-data_ov021_02113e50 kind:data(any) addr:0x02113e50 ambiguous
 sCaveArea0Objects kind:data(any) addr:0x02113e68
-data_ov021_02113e6c kind:data(any) addr:0x02113e6c ambiguous
-data_ov021_02113e88 kind:data(any) addr:0x02113e88 ambiguous
 sCaveArea3Objects kind:data(any) addr:0x02113f08
-data_ov021_02113f20 kind:data(any) addr:0x02113f20 ambiguous
-data_ov021_02113f4c kind:data(any) addr:0x02113f4c ambiguous
-data_ov021_02113f78 kind:data(any) addr:0x02113f78 ambiguous
 sCaveArea5SimpleObjects kind:data(any) addr:0x02113fa8
-data_ov021_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
-data_ov021_02114010 kind:data(any) addr:0x02114010 ambiguous
 sCaveClps kind:data(any) addr:0x02114068
-data_ov021_021140b8 kind:data(any) addr:0x021140b8 ambiguous
-data_ov021_021140ec kind:data(any) addr:0x021140ec ambiguous
-data_ov021_021140f8 kind:data(any) addr:0x021140f8 ambiguous
-data_ov021_02114108 kind:data(any) addr:0x02114108 ambiguous
 sCaveArea5Objects kind:data(any) addr:0x02114148
-data_ov021_0211417c kind:data(any) addr:0x0211417c ambiguous
-data_ov021_021141cc kind:data(any) addr:0x021141cc ambiguous
 sCavePathNodes kind:data(any) addr:0x02114228
-data_ov021_021142a0 kind:data(any) addr:0x021142a0 ambiguous
-data_ov021_0211433c kind:data(any) addr:0x0211433c ambiguous
 sCaveArea2Objects kind:data(any) addr:0x02114350
-data_ov021_02114380 kind:data(any) addr:0x02114380 ambiguous
-data_ov021_021143fc kind:data(any) addr:0x021143fc ambiguous
-data_ov021_02114458 kind:data(any) addr:0x02114458 ambiguous
-data_ov021_02114498 kind:data(any) addr:0x02114498 ambiguous
 sCaveArea1Objects kind:data(any) addr:0x02114530
-data_ov021_0211454c kind:data(any) addr:0x0211454c ambiguous
-data_ov021_02114568 kind:data(any) addr:0x02114568 ambiguous
-data_ov021_02114598 kind:data(any) addr:0x02114598 ambiguous
-data_ov021_021145e4 kind:data(any) addr:0x021145e4 ambiguous
-data_ov021_0211462c kind:data(any) addr:0x0211462c ambiguous
-data_ov021_021146f0 kind:data(any) addr:0x021146f0 ambiguous
 sNewsLiftPlatformYaws kind:data(any) addr:0x02114740
 _ZTI17daObjCvNewsLift_c kind:data(any) addr:0x02114748
 data_ov021_02114750 kind:data(any) addr:0x02114750 ambiguous
@@ -225,7 +152,6 @@ data_ov021_021149f0 kind:bss addr:0x021149f0
 data_ov021_021149fc kind:bss addr:0x021149fc
 data_ov021_02114a08 kind:bss addr:0x02114a08
 data_ov021_02114a14 kind:bss addr:0x02114a14
-data_ov021_02114a18 kind:bss addr:0x02114a18 ambiguous
 gNewsLiftPlatformOffsets kind:bss addr:0x02114a20
 data_ov021_02114a2c kind:bss addr:0x02114a2c
 data_ov021_02114a38 kind:bss addr:0x02114a38

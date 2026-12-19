@@ -44,20 +44,26 @@ ModelFile gKokutenModelFile(0x9c0c);
 #include "dExtSimpleModel_c.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "enemy_death_ids.h"
+
+#define OV002_DEATH_SPAWN_COIN 1 /* flags bit: SpawnCoin on landing */
+#define OV002_DEATH_KILL_TRACK 2 /* flags bit: KillAndTrackInDeathTable on landing */
+#define OV002_DEATH_ENDED     2 /* returned when the death ended this frame */
+#define OV002_POS_TO_MODEL_SHIFT 3 /* the model matrix translation is mPos >> 3 */
 
 int dEnemyBase_c::UpdateKillByWallOrGround(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
     Vector3 v;
 
-    if (mDeathState != 8)
+    if (mDeathState != ENEMY_DEATH_INVINCIBLE_CHAR)
         return 0;
 
     if (mDeathTimer == 0 || (clsn != 0 && (clsn->IsOnGround() || clsn->IsOnWall()))) {
         if (flags & 1)
             SpawnCoin();
-        if (flags & 2)
+        if (flags & OV002_DEATH_KILL_TRACK)
             KillAndTrackInDeathTable();
         mDeathState = 0;
-        return 2;
+        return OV002_DEATH_ENDED;
     }
 
     mDeathTimer -= 1;
@@ -69,7 +75,7 @@ int dEnemyBase_c::UpdateKillByWallOrGround(dBgCh_Actr *clsn, dExtSimpleModel_c *
         mAngle.x += mSpinRateX;
         mAngle.y += mSpinRateY;
         mAngle.z += mSpinRateZ;
-        Vec3_Asr(&v, &mPos, 3);
+        Vec3_Asr(&v, &mPos, OV002_POS_TO_MODEL_SHIFT);
         Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, OnAimedAtWithEgg() >> 3, 0);
         Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);

@@ -46,6 +46,8 @@
 #include "nitro/mi/memory.h"
 #include "nitro/gx/gx_load.h"
 
+#define OAM_ENTRIES_PER_AFFINE 4 /* an affine matrix group spans four OAM entries */
+
 
 #define OAM_NUM_ENTRIES 128   /* the hardware OAM holds 128 sprites... */
 #define OAM_BYTES       0x400 /* ...of 8 bytes each (attr0-2 and a rotation word) */
@@ -131,7 +133,7 @@ int OAM::LoadAffineParams(OamAttr *oam, int *count, Matrix2x2 *mtx)
     u16 pd = mtx->m11 >> 4;
     int i;
 
-    for (i = 0; i < *count; i += 4) {
+    for (i = 0; i < *count; i += OAM_ENTRIES_PER_AFFINE) {
         if (pa == (oam + i)[0].attr3 && pb == (oam + i)[1].attr3 && pc == (oam + i)[2].attr3 &&
             pd == (oam + i)[3].attr3)
             return i >> 2;
@@ -141,7 +143,7 @@ int OAM::LoadAffineParams(OamAttr *oam, int *count, Matrix2x2 *mtx)
     SetAffineParams(&oam[*count], mtx);
 
     int slot = *count >> 2;
-    *count += 4;
+    *count += OAM_ENTRIES_PER_AFFINE;
     return slot;
 }
 
@@ -705,8 +707,8 @@ void OAM::Reset() {
     } else {
         bufferMain[0].attr01 = OAM_ATTR01_OFFSCREEN;
         bufferMain[0].attr2 = 0;
-        MI_CpuCopy32(bufferMain, &bufferMain[1], 0x18);
-        MI_CpuCopyFast(bufferMain, &bufferMain[4], 0x3e0);
+        MI_CpuCopy32(bufferMain, &bufferMain[1], 0x18); // entry 0 over entries 1-3 (3 entries of 8 bytes)
+        MI_CpuCopyFast(bufferMain, &bufferMain[4], 0x3e0); // then over entries 4-127 (0x3e0 bytes)
         MI_CpuCopyFast(bufferMain, bufferSub, OAM_BYTES);
         objCountSub = 0;
         curAffineSetSub = 0;

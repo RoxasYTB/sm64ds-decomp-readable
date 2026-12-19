@@ -35,6 +35,17 @@
 #include "nitro/hw/mmap_global.h"
 #include "nitro/mi/dma.h"
 
+#define CTRDG_EXMEMCNT_BIT15      0x8000 /* REG_EXMEMCNT bit 15: saved and cleared while the header tail is read, then restored */
+#define CTRDG_HEADER_TAIL_OFFSET  0x80   /* the last 0x40 bytes of the 0xc0-byte cartridge header */
+#define CTRDG_HEADER_TAIL_SIZE    0x40
+#define CTRDG_BIOS_LOGO_ADDR      0xffff0020 /* the Nintendo logo copy in the ARM9 BIOS */
+#define CTRDG_LOGO_SIZE           0x9c
+#define CTRDG_NUM_EX_LSI_ID       3      /* bytes of exLsiID */
+#define CTRDG_PXI_COMMAND_MASK    0x3f   /* the command is the low 6 bits of the PXI word */
+#define CTRDG_PXI_CMD_INIT_MODULE_INFO 1 /* command: the module info was stored */
+#define CTRDG_PXI_CMD_PULLED_OUT  0x11   /* ARM7 to ARM9: the cartridge was pulled out */
+#define CTRDG_PXI_CMD_TERMINATE   2      /* ARM9 to ARM7: stop after a pull-out */
+
 /* NitroSDK's inline IME helpers (os/common/interrupt.h): each returns the
  * previous master enable. File-local because an inline body in a shared
  * header renumbers every includer's @NNN symbols. */
@@ -93,7 +104,7 @@ void CTRDG_Init(void) {
  * the header's last 0x40 bytes with MI_DmaCopy16, and has none of
  * pret's checks of HW_IS_CTRDG_EXIST or of CTRDG_IsExisting. */
 void CTRDGi_InitModuleInfo(void) {
-    int sp[4];
+    int sp[4]; // two lock records of two words each: sp for the lock, sp + 2 for the access cycle
     OSIrqMask lastIrq;
     int flag;
     int lastIme;
@@ -108,25 +119,25 @@ void CTRDGi_InitModuleInfo(void) {
     lastIrq = OS_SetIrqMask(OS_IE_SPFIFO_RECV);
     lastIme = OS_EnableIrq();
     CTRDGi_LockByProcessor(CTRDGi_Work.lockID, sp);
-    flag = ((int)REG_EXMEMCNT & 0x8000) >> 15;
-    CTRDGi_ChangeLatestAccessCycle(sp + 2);
-    REG_EXMEMCNT &= ~0x8000;
-    MI_DmaCopy16(0, (void *)(HW_CTRDG_ROM + 0x80), (void *)((char *)&sCtrdgHeader + 0x80), 0x40);
-    REG_EXMEMCNT = (REG_EXMEMCNT & ~0x8000) | (flag << 15);
-    CTRDGi_RestoreAccessCycle(sp + 2);
+    flag = ((int)REG_EXMEMCNT & CTRDG_EXMEMCNT_BIT15) >> 15;
+    CTRDGi_ChangeLatestAccessCycle(sp + 2); // the second record of sp
+    REG_EXMEMCNT &= ~CTRDG_EXMEMCNT_BIT15;
+    MI_DmaCopy16(0, (void *)(HW_CTRDG_ROM + CTRDG_HEADER_TAIL_OFFSET), (void *)((char *)&sCtrdgHeader + CTRDG_HEADER_TAIL_OFFSET), CTRDG_HEADER_TAIL_SIZE);
+    REG_EXMEMCNT = (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_BIT15) | (flag << 15);
+    CTRDGi_RestoreAccessCycle(sp + 2); // the second record of sp
     CTRDGi_UnlockByProcessor(CTRDGi_Work.lockID, sp);
     {
         CTRDGModuleInfo *cip = CTRDGi_GetModuleInfoAddr();
         CTRDGHeader *chd = &sCtrdgHeader;
         cip->moduleID = chd->moduleID;
-        for (i = 0; i < 3; i++)
+        for (i = 0; i < CTRDG_NUM_EX_LSI_ID; i++)
             cip->exLsiID[i] = chd->exLsiID[i];
         cip->makerCode = chd->makerCode;
         cip->gameCode = chd->gameCode;
     }
-    MI_CpuCopy32((int *)0xffff0020, sCtrdgHeader.nintendoLogo, 0x9c);
+    MI_CpuCopy32((int *)CTRDG_BIOS_LOGO_ADDR, sCtrdgHeader.nintendoLogo, CTRDG_LOGO_SIZE);
     DC_FlushAll();
-    data = (((unsigned int)&sCtrdgHeader + 0xfe000000) >> 5) << 6 | 1;
+    data = (((unsigned int)&sCtrdgHeader + 0xfe000000) >> 5) << 6 | 1; // the header copy's main-memory offset (address - 0x02000000) in 32-byte units, shifted past the 6-bit command, with command 1
     CTRDGi_SendtoPxi(data);
     if (CTRDGi_Work.subpState != 1) {
         do {
@@ -138,7 +149,7 @@ void CTRDGi_InitModuleInfo(void) {
 }
 
 void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err) {
-    if ((data & 0x3f) == 1) {
+    if ((data & CTRDG_PXI_COMMAND_MASK) == 1) {
         CTRDGi_Work.subpState = 1;
         return;
     }
@@ -149,7 +160,7 @@ void CTRDGi_CallbackForInitModuleInfo(PXIFifoTag tag, u32 data, BOOL err) {
  * (command 0x11) ask the hook CTRDG_UserCallback, and stop if it returns nonzero.
  * It has no isOnTerminate flag, so it does not remember having asked. */
 void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err) {
-    if ((data & 0x3f) == 0x11) {
+    if ((data & CTRDG_PXI_COMMAND_MASK) == CTRDG_PXI_CMD_PULLED_OUT) {
         int r = 0;
         if (CTRDG_UserCallback)
             r = CTRDG_UserCallback(0);
@@ -165,7 +176,7 @@ void CTRDGi_PulledOutCallback(PXIFifoTag tag, u32 data, BOOL err) {
  * FIFO and stop. The send is inlined here (retried until it succeeds)
  * where pret's calls CTRDGi_SendtoPxi. */
 void CTRDG_TerminateForPulledOut(void) {
-    while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, 2, FALSE) != PXI_FIFO_SUCCESS)
+    while (PXI_SendWordByFifo(PXI_FIFO_TAG_CTRDG, CTRDG_PXI_CMD_TERMINATE, FALSE) != PXI_FIFO_SUCCESS)
         ;
     OS_Terminate();
 }

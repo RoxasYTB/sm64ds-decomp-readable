@@ -1,4 +1,5 @@
 #include "Ov007Picker.h"
+#include "Ov007Fixed.h"
 #include "Ov007Camera.h"
 
 extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
@@ -13,10 +14,10 @@ void Picker_GetCenter(Ov007Picker *self, VecFx32 *out) {
     int i;
     int minX, maxX, minY, maxY;
     int minXIndex, minYIndex, maxXIndex, maxYIndex;
-    minX = 0x7fffffff;
-    maxX = 0x80000000;
-    minY = 0x7fffffff;
-    maxY = 0x80000000;
+    minX = OV007_INT_MAX;
+    maxX = OV007_INT_MIN;
+    minY = OV007_INT_MAX;
+    maxY = OV007_INT_MIN;
     Camera_Unproject(self->camera, 0, 0, -self->camera->distance, out);
     for (i = 0; i < self->groupCount; i++) {
         VecFx32 *points = self->groupPoints[i];
@@ -31,6 +32,6 @@ void Picker_GetCenter(Ov007Picker *self, VecFx32 *out) {
             maxY = points[maxYIndex].y;
     }
     /* the 64-bit sums halved with the runtime's 64-bit division */
-    out->x = _ll_sdiv((s64)minX + (s64)maxX, 2);
-    out->y = _ll_sdiv((s64)minY + (s64)maxY, 2);
+    out->x = _ll_sdiv((s64)minX + (s64)maxX, 2); // midpoint: the sum halved
+    out->y = _ll_sdiv((s64)minY + (s64)maxY, 2); // midpoint: the sum halved
 }

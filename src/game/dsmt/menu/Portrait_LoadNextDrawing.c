@@ -1286,6 +1286,9 @@ static const int *const *sPortraitStrokeProgressThresholds[6] = {
     gYoshiDrawing1StrokeProgress, gYoshiDrawing2StrokeProgress, gYoshiDrawing3StrokeProgress,
 };
 
+#define PORTRAIT_DRAWINGS_PER_FIGURE 3
+#define PORTRAIT_REPLAY_FRAMES 120 /* length of the replay of a drawing, in frames */
+
 extern Ov007PickerScene *sPickerScene;
 
 /* The per-figure stroke stages as a pointer: indexing through it, not
@@ -1298,18 +1301,18 @@ static inline u8 *StrokeStages(void) {
  * back to 0) into the picker, with a replay of 120 frames; figure 0's third
  * drawing gets 1.5 times that. */
 void Portrait_LoadNextDrawing(int idx) {
-    int drawing = idx * 3 + StrokeStages()[idx];
+    int drawing = idx * PORTRAIT_DRAWINGS_PER_FIGURE + StrokeStages()[idx];
     Picker_LoadDrawing(sPickerScene->picker, sPortraitStrokeCounts[drawing],
                         sPortraitStrokePointCounts[drawing], sPortraitStrokeXCoords[drawing],
                         sPortraitStrokeYCoords[drawing], sPortraitStrokeProgressThresholds[drawing],
                         1);
-    sPickerScene->replayFrames = 120;
-    if (idx == 0 && StrokeStages()[idx] == 2) {
-        int frames = FX_MUL(sPickerScene->replayFrames << 12, 0x1800);
+    sPickerScene->replayFrames = PORTRAIT_REPLAY_FRAMES;
+    if (idx == 0 && StrokeStages()[idx] == PORTRAIT_DRAWINGS_PER_FIGURE - 1) {
+        int frames = FX_MUL(sPickerScene->replayFrames << 12, FX32_CONST(1.5));
         sPickerScene->replayFrames = frames >> 12;
     }
     StrokeStages()[idx]++;
-    if (StrokeStages()[idx] >= 3)
+    if (StrokeStages()[idx] >= PORTRAIT_DRAWINGS_PER_FIGURE)
         StrokeStages()[idx] = 0;
 }
 

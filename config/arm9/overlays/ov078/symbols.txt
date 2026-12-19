@@ -128,7 +128,6 @@ sActivateState kind:bss addr:0x0212701c
 sGetUpState kind:bss addr:0x0212702c
 sBombkingChaseState kind:bss addr:0x0212703c
 sThrowBombState kind:bss addr:0x0212704c
-data_ov078_02127058 kind:bss addr:0x02127058 ambiguous
 sDefeatedState kind:bss addr:0x0212705c
 sGrabPlayerState kind:bss addr:0x0212706c
 sHeldByPlayerState kind:bss addr:0x0212707c
@@ -142,5 +141,4 @@ sDamagedState kind:bss addr:0x021270ec
 sWalkHomeState kind:bss addr:0x021270fc
 sInactiveState kind:bss addr:0x0212710c
 sHeldPlayerCarryOffsets kind:bss(size=0x18) addr:0x0212711c
-data_ov078_02127124 kind:bss(size=0x0) addr:0x02127124 ambiguous
 data_ov078_02127128 kind:bss(size=0x0) addr:0x02127128

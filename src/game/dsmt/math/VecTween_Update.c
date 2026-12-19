@@ -4,13 +4,13 @@
 
 extern void Tween_StepBlend(void *self);
 
-/* from at t <= 0, to at t >= 0x1000, between them the Q12 blend */
+/* from at t <= 0, to at t >= FX32_CONST(1.0), between them the Q12 blend */
 static inline int TweenLerp(int t, int from, int to) {
-    if (t < 0x1000) {
+    if (t < FX32_CONST(1.0)) {
         if (t <= 0)
             to = from;
         else
-            to = (int)(((s64)(0x1000 - t) * from + (s64)t * to) >> 12);
+            to = (int)(((s64)(FX32_CONST(1.0) - t) * from + (s64)t * to) >> 12);
     }
     return to;
 }

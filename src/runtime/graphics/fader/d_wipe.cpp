@@ -32,6 +32,9 @@
 #include "nitro/gx/gx.h"
 #include "nitro/mi/memory.h"
 
+#define WIPE_V_STEP     0x53  /* v moves by this many 1/256 pixel per scanline in the rising sections */
+#define WIPE_V_STEP_BACK 0x160 /* v moves back by this many 1/256 pixel per scanline in the second section */
+
 
 #define WIPE_SCREEN_WIDTH      256
 #define WIPE_HALF_WIDTH        0x80 /* window 0 covers the left half, window 1 the right */
@@ -391,9 +394,9 @@ void dWipe_c::BuildStarTable() {
 
     dur = wipeInterp;
     if (dur > 0) {
-        pos = (int)(-0x6000000000LL / dur) + FX32_CONST(256);
+        pos = (int)(-0x6000000000LL / dur) + FX32_CONST(256); // -0x60 * 2^32 / dur, as 64-bit fixed point
         d64 = dur;
-        step = (int)(0x100000000LL / d64);
+        step = (int)(0x100000000LL / d64); // 2^32 / dur
         while (pos < 0) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
@@ -401,11 +404,11 @@ void dWipe_c::BuildStarTable() {
             i++;
         }
 
-        v = (int)(d64 * ((s64)pos * 0x532DLL) / 0x10000000000LL);
+        v = (int)(d64 * ((s64)pos * 0x532DLL) / 0x10000000000LL); // curve constant 0x532D, result scaled by 2^40
         while (pos < FX32_CONST(176.875)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
-            v += 0x53;
+            v += WIPE_V_STEP;
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
@@ -415,11 +418,11 @@ void dWipe_c::BuildStarTable() {
             i++;
         }
 
-        v = (int)((s64)wipeInterp * 0x0F37292CLL / 0x100000000LL);
+        v = (int)((s64)wipeInterp * 0x0F37292CLL / 0x100000000LL); // curve constant 0x0F37292C, result scaled by 2^32
         while (pos < FX32_CONST(286.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
-            v -= 0x160;
+            v -= WIPE_V_STEP_BACK;
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
@@ -432,7 +435,7 @@ void dWipe_c::BuildStarTable() {
         while (pos < FX32_CONST(353.8125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
-            v += 0x53;
+            v += WIPE_V_STEP;
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             if (a < 0) a = 0;
             if (a > WIPE_HALF_WIDTH - 1) a = WIPE_HALF_WIDTH - 1;
@@ -446,8 +449,8 @@ void dWipe_c::BuildStarTable() {
         while (pos < FX32_CONST(463.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
-            v += 0x53;
-            w += 0x160;
+            v += WIPE_V_STEP;
+            w += WIPE_V_STEP_BACK;
             a = ((WIPE_HALF_WIDTH << 8) - v) / 256;
             b = ((WIPE_HALF_WIDTH << 8) - w) / 256;
             if (a < 0) a = 0;

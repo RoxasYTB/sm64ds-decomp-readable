@@ -15,7 +15,7 @@ void Model_Update(Ov007Model *self, void *other) {
     struct ModelComponents *model = self->model;
     int advance = 0;
 
-    if (self->flags & 2) {
+    if (self->flags & OV007_MODEL_HALF_RATE_FILL) {
         Ov007AnimPlayer *animPlayer = self->boneAnim;
         if (animPlayer != 0) {
             if (animPlayer->anim != -1) {
@@ -68,7 +68,7 @@ void Model_Update(Ov007Model *self, void *other) {
     {
         int flags = self->flags;
         if ((flags & 1) == 0) {
-            if ((flags & 2) == 0)
+            if ((flags & OV007_MODEL_HALF_RATE_FILL) == 0)
                 return;
         }
         self->animTick = self->animTick == 0;

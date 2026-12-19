@@ -16,6 +16,8 @@
 #define TRMP2_LINE_COLOUR_INTRO 0xc
 #define TRMP2_LINE_COLOUR       4
 #define TRMP2_DRAG_SOUND_TRACKS 2
+#define TRMP2_BRUSH_ROW_BYTES   4   /* one tile row: 8 pixels of 4 bits */
+#define TRMP2_PIXEL_MASK        0xf /* one 4-bit pixel */
 #define TRMP2_NUM_LIVES         3
 #define TRMP2_SCREEN_W         256
 #define TRMP2_LIVES_X           0x6e /* x of the first life icon, px; 4 less in Spanish and Italian */
@@ -614,7 +616,7 @@ int Trmp2_ColumnForKind(int x) {
     case 0:
     case 1:
     case 2:
-        return 0;
+        return 0; /* the kinds sharing column 0 */
     case 5:
     case 8:
         return 1;
@@ -636,27 +638,27 @@ unsigned short Trmp2_OccupancyBits(int sel, int b) {
     switch (sel) {
     case 0:
         if (b == 0)
-            r |= 4;
+            r |= 4; /* bit 2 */
         break;
     case 1:
         if (b == 0)
-            r |= 0x60;
+            r |= 0x60; /* bits 5 and 6 */
         else
-            r |= 2;
+            r |= 2; /* bit 1 */
         break;
     case 2:
         if (b == 0)
-            r |= 0x48;
+            r |= 0x48; /* bits 3 and 6 */
         break;
     case 3:
         if (b == 0)
-            r |= 0x100;
+            r |= 0x100; /* bit 8 */
         else
-            r |= 0x28;
+            r |= 0x28; /* bits 3 and 5 */
         break;
     case 4:
         if (b == 1)
-            r |= 0x80;
+            r |= 0x80; /* bit 7 */
         break;
     }
     return r;
@@ -664,7 +666,7 @@ unsigned short Trmp2_OccupancyBits(int sel, int b) {
 
 int Trmp2_PickFaceA(int x) {
     fx32 r;
-    if (x < 5) {
+    if (x < 5) { /* kinds 0-4 take faces 4 or 5, the others 6 or 7: 3 in 4 get the first */
         r = RAND_FX();
         return r < FX32_CONST(0.75) ? 4 : 5;
     }
@@ -962,7 +964,7 @@ void dScMgTrampoline2_c::InitBrush(int layer) {
         t0 = v;
         MI_CpuFill16(scrPtr, t0, sizeof(u16));
         v = (unsigned short)(v + 1);
-        scrPtr += 2;
+        scrPtr += sizeof(u16);
     }
 
     t1 = 0;
@@ -1012,10 +1014,10 @@ void dScMgTrampoline2_c::PaintSquare(int x_base, int y, int val, int n) {
 
                         addr = (int *)((char *)ret + ((x / 8) + (yy / 8) * 32) * 32 + (yy & 7) * 4);
 
-                        MI_CpuCopy32(addr, sTrmp2BrushWord, 4);
-                        sTrmp2BrushWord[0] = (sTrmp2BrushWord[0] & (-1 ^ (0xf << ((x & 7) * 4)))) |
+                        MI_CpuCopy32(addr, sTrmp2BrushWord, TRMP2_BRUSH_ROW_BYTES);
+                        sTrmp2BrushWord[0] = (sTrmp2BrushWord[0] & (-1 ^ (TRMP2_PIXEL_MASK << ((x & 7) * 4)))) |
                                              (val << ((x & 7) * 4));
-                        MI_CpuCopy32(sTrmp2BrushWord, addr, 4);
+                        MI_CpuCopy32(sTrmp2BrushWord, addr, TRMP2_BRUSH_ROW_BYTES);
                     }
                 }
             }

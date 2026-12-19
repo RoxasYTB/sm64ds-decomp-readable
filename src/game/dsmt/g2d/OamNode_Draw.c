@@ -22,7 +22,7 @@ int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
     screenX = node->x + x;
     screenY = node->y + y;
 
-    if (priority > 3)
+    if (priority > OAM_PRIORITY_MAX)
         priority = node->priority;
 
     if (node->mosaic != 0 || mosaicIn != 0)

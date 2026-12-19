@@ -59,8 +59,8 @@ void Picker_BuildGroup(Ov007Picker *self, int groupIndex) {
         flagsThenOffset |= POINTLIST_CLOSED;
 
     {
-        Ov007PointList *newList = PointList_Create(2, stroke->pointCount, params->pointMass, flagsThenOffset);
-        flagsThenOffset = count * 0xc;
+        Ov007PointList *newList = PointList_Create(SPRING_MODE_XY, stroke->pointCount, params->pointMass, flagsThenOffset);
+        flagsThenOffset = count * (int)sizeof(VecFx32);
         self->pointLists[groupIndex] = newList;
     }
     pointList = self->pointLists[groupIndex];
@@ -91,7 +91,7 @@ void Picker_BuildGroup(Ov007Picker *self, int groupIndex) {
                 int pointBase = (int)self->groupPoints[groupIndex];
                 VecFx32 *copy = (VecFx32 *)(copyBase + flagsThenOffset);
                 VecFx32 *point = (VecFx32 *)(pointBase + flagsThenOffset);
-                flagsThenOffset += 0xc;
+                flagsThenOffset += sizeof(VecFx32);
                 i++;
                 *copy = *point;
             }

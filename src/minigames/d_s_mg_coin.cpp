@@ -41,6 +41,7 @@ enum dScMgCoin_c_AssetId {
     ASSET_D_2D_MG_WRECKING_CREW_NCL_BIN = 0x010b
 };
 
+#include "mg_number.h"
 #include "types.h"
 #include "OamAttr.h"
 #include "Matrix2x2.h"
@@ -749,7 +750,7 @@ void dScMgCoin_c::DrawScorePlayer() {
     Mg_DrawCreditsIcon(COIN_SCORE_PLAYER_ICON_X, COIN_SCORE_PLAYER_ROW_Y, 1, -1);
     lang = GetGameLanguage();
     DrawOamSprite(sCoinScorePlayerSprites[lang][COIN_SCORE_LABEL_CREDITS], COIN_SCORE_PLAYER_CREDITS_X, COIN_SCORE_PLAYER_CREDITS_Y, 0);
-    Mg_DrawBigNumber(COIN_SCORE_PLAYER_NUM_X, COIN_SCORE_PLAYER_ROW_Y, mPlayerScore, 1, -1, 2, 0);
+    Mg_DrawBigNumber(COIN_SCORE_PLAYER_NUM_X, COIN_SCORE_PLAYER_ROW_Y, mPlayerScore, 1, -1, MG_BIGNUM_START, 0);
 }
 
 void dScMgCoin_c::DrawScoreRival() {
@@ -767,7 +768,7 @@ void dScMgCoin_c::DrawScoreRival() {
         count = gMgScene->mCreditsShown;
     else
         count = 0;
-    Mg_DrawBigNumber(COIN_SCORE_RIVAL_NUM_X, COIN_SCORE_RIVAL_ROW_Y, count, 1, -1, 2, 0);
+    Mg_DrawBigNumber(COIN_SCORE_RIVAL_NUM_X, COIN_SCORE_RIVAL_ROW_Y, count, 1, -1, MG_BIGNUM_START, 0);
 }
 
 void dScMgCoin_c::Score_Update() {
@@ -1542,7 +1543,7 @@ int dScMgCoin_c::InitResources() {
     this->Caption_Show();
     this->Bag_Show();
     mWins = 0;
-    mUnusedMode = 2;
+    mUnusedMode = 2; /* written once, never read */
     Mg_SetTopScreenYOffset(COIN_TOP_SCREEN_Y_OFFSET);
     mPlayerScore = Mg_GetTopRecord();
     mRunDuringFade = 1;

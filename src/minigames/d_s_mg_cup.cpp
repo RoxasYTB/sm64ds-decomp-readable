@@ -37,6 +37,7 @@ enum dScMgCup_c_AssetId {
 #define CUPFX_KIND_SPARKLE   2  /* CupFx_Spawn kind that becomes row 1 (the rising sparkle) */
 /* mAnim: indices into sCupAnimTable */
 #define CUP_ANIM_SHOW_FILLED     3  /* a cup that holds something, shown at the start */
+#define CUP_BUTTON_ROW_Y 0xa0 /* retry and quit buttons share this y, px */
 #define CUP_ANIM_RAISED_EMPTY    1  /* the empty cup lifts (GOTORI sound on frame 4) */
 #define CUP_ANIM_REVEAL_EMPTY    2  /* revealing an empty cup */
 #define CUP_ANIM_RAISED_FILLED   4  /* the filled cup lifts (GOTORI sound on frame 4) */
@@ -281,18 +282,18 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
     if (anim == CUP_ANIM_WIN) {
-        if (frame == 4) {
+        if (frame == 4) { /* win animation frame that plays YGENKI */
             PlayBank2AtScreenX(NCS_SE_MGS_YGENKI, mCup[cup].x);
         } else if (frame == 5 || frame == 0xb) { /* the two jump frames of the win animation */
             PlayBank2AtScreenX(NCS_SE_MGS_YKJUMP, mCup[cup].x);
         }
     }
-    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6 && cup == mRevealCup) {
+    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6 /* the cup lands */ && cup == mRevealCup) {
         PlayBank2AtScreenX(NCS_SE_MGS_YFALL, mCup[cup].x);
     }
     if (anim != CUP_ANIM_RAISED_EMPTY && anim != CUP_ANIM_RAISED_FILLED)
         return;
-    if (frame != 4)
+    if (frame != 4) /* the lift frame that plays GOTORI */
         return;
     Sound::PlayBank2_2D(NCS_SE_MGS_GOTORI);
 }
@@ -595,7 +596,7 @@ void dScMgCup_c::StateShuffle() {
 
     if (mSparkleShuffles != 0) {
         int effectTick = mTimer;
-        if ((effectTick & 3) == 0) {
+        if ((effectTick & 3) == 0) { /* a sparkle every 4 ticks, the offset advancing each time */
             int effectOffsetIndex;
             {
                 int slot = mCupAtSlot[mSwapSlotA];
@@ -874,9 +875,9 @@ s32 dScMgCup_c::InitResources() {
     sMgClearBannerX = CUP_BANNER_X;
     sMgClearBannerY = 0x88; /* y of the clear banner, px */
     sMgPlayAgainX = 0x40; /* retry button, px */
-    sMgPlayAgainY = 0xa0;
+    sMgPlayAgainY = CUP_BUTTON_ROW_Y;
     sMgQuitX = 0xc0; /* quit button, px */
-    sMgQuitY = 0xa0;
+    sMgQuitY = CUP_BUTTON_ROW_Y;
 
     {
         int i;

@@ -285,8 +285,8 @@ s32 dScMgMCarlo2_c::Behavior()
             if (sMCarlo2DeckSize != 0 && dealt > MCARLO2_REVEAL_FROM && dealt <= MCARLO2_REVEAL_TO && mDealer.IsIdle() != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
-                mDealer.StartReveal(2, &mDealCount);
-                if (sMCarlo2DeckSize == 2)
+                mDealer.StartReveal(2, &mDealCount); 
+                if (sMCarlo2DeckSize == 2) 
                     mDealer.mHand = 0;
             } else {
                 int lim = mDealCount + MCARLO2_REVEAL_TO;

@@ -18,13 +18,75 @@
 #define MENU_ITEM_NODE_COUNT 9   /* the OAM-drawn items */
 #define MENU_LAYER_SLOT_COUNT 8  /* one per BG layer */
 #define MENU_TEXTURE_COUNT 11
+/* Ov007Work::textures, the entries whose users name them (ItemView_Create,
+ * the picker scene, MessageWindow_Create). */
+#define MENU_TEXTURE_PICKER_BUTTONS   1
+#define MENU_TEXTURE_FILE_SELECT      2 /* replaced by the language's own file */
+#define MENU_TEXTURE_PICKER_BOARD     3
+#define MENU_TEXTURE_PICKER_TRACE     4
+#define MENU_TEXTURE_TITLE_BUTTONS    6 /* replaced by the language's own file */
+#define MENU_TEXTURE_OK_LOCALIZED     7
+#define MENU_TEXTURE_SETTINGS_BUTTONS 8
+#define MENU_TEXTURE_MESSAGE_WINDOW   10 /* the last */
 #define MENU_NUM_SCREEN_SPRITES 3 /* full-screen quads of the figure scene */
+#define MENU_NUM_FIGURES 2        /* the two figures (Ov007Work::figure, altFigure) */
+#define MENU_PALETTE_BUF_COUNT 3  /* Ov007Work::paletteBufs */
+#define MENU_CHAR_COUNT 4         /* Work_CreateDisplay's character, palette and sprite bank records */
+#define MENU_PALETTE_COUNT 6
+#define MENU_SPRITE_BANK_COUNT 6
+
+/* The display palettes that hold the file select's four backdrop themes, and the
+ * OBJ palette row each theme uses (LayerSlot_LoadThemePalette). */
+#define THEME_A_BG_PALETTE 2
+#define THEME_B_BG_PALETTE 3
+#define THEME_C_BG_PALETTE 4
+#define THEME_D_BG_PALETTE 5
+#define THEME_A_OBJ_ROW 0xc
+#define THEME_B_OBJ_ROW 0xd
+#define THEME_C_OBJ_ROW 0xe
+#define THEME_D_OBJ_ROW 0xf
+#define THEME_PALETTE_COLORS 208 /* colours Palette_Load copies for a theme palette: 13 rows of 16 */
+
+/* The camera framings Camera_ApplyPreset applies (CAMERA_PRESET_OPENING is the
+ * fourth): one per 3D scene, and the figure's own framing. */
+#define CAMERA_PRESET_FIGURE        1 /* the title face, and the short opening */
+#define CAMERA_PRESET_PICKER        2
+#define CAMERA_PRESET_MESH_BACKDROP 3
+
+/* The menu converts degrees to its 16-bit angles as FX_DivS32(degrees << 16,
+ * DEGREES_PER_TURN), which truncates where DEG() rounds. */
+#define DEGREES_PER_TURN 360
+
+/* The toon palettes (Menu_FadeToonPalette, Ov007Work::paletteState): the file
+ * select's four backdrop themes, which LayerSlot_LoadThemePalette follows. */
+#define TOON_PALETTE_THEME_A 4
+#define TOON_PALETTE_THEME_B 5
+#define TOON_PALETTE_THEME_C 6
+#define TOON_PALETTE_THEME_D 7
+
+/* The screen sets Menu_LoadScreenSet loads (0 loads nothing). */
+#define MENU_SET_TITLE       1
+#define MENU_SET_PICKER      2
+#define MENU_SET_FILE_SELECT 3
+
+/* The BG layer sets Menu_ShowBgLayerSet shows or hides. */
+#define MENU_BGSET_TITLE          0 /* the full layout */
+#define MENU_BGSET_HIDE_LAYER_1   1
+#define MENU_BGSET_SHOW_LAYER_0   2 /* the picker's */
+#define MENU_BGSET_FILE_SELECT    3
 
 /* File-cache slots (FileCache_Get): the BMD holding the menu's textures, and
  * the first of the per-language BMDs (French, then German, Spanish, Italian)
  * that replace textures 2 and 6. */
 #define FILE_SLOT_MENU_TEXTURES 0x16
 #define FILE_SLOT_FRENCH_TEXTURES 0x20
+/* The first of the per-language OBJ character files (Menu_LoadSubObjChars): two
+ * per language from French on, one for each of the OBJ character sets. */
+#define FILE_SLOT_LANGUAGE_OBJ_CHARS 0x17
+
+/* The OBJ character sets Menu_LoadSubObjChars loads (Ov007Display::characters). */
+#define MENU_OBJ_CHARS_TITLE       1
+#define MENU_OBJ_CHARS_FILE_SELECT 2
 
 /* The menu's 3D scenes (Menu_SetupScene3D). */
 enum MenuScene3D {
@@ -84,7 +146,7 @@ typedef struct Ov007Work {
     /* Work_CreatePalettes allocates them with PaletteBuf_Create and chains
      * them; Menu_FadeToonPalette blends palettes through them;
      * Work_Destroy releases them with PaletteBuf_Free */
-    struct Ov007PaletteBuf *paletteBufs[3]; /* 0x044 */
+    struct Ov007PaletteBuf *paletteBufs[MENU_PALETTE_BUF_COUNT]; /* 0x044 */
     /* Touch_Create's 0x44-byte touch-panel record, updated by
      * Touch_Update */
     struct Ov007Touch *touch; /* 0x050 */
@@ -123,7 +185,7 @@ typedef struct Ov007Work {
     int modelGrowth; /* 0x0f8 */
     /* per figureIndex: which of three portrait drawings Portrait_LoadNextDrawing
      * strokes next (it steps 0, 1, 2, 0); seeded by StartMenu */
-    u8 strokeStage[2]; /* 0x0fc */
+    u8 strokeStage[MENU_NUM_FIGURES]; /* 0x0fc */
     u8 pad_0fe[2];
     struct Ov007Figure *figure;    /* 0x100: Figure_Create */
     struct Ov007Figure *altFigure; /* 0x104 */
@@ -188,6 +250,7 @@ enum MenuButton {
     BUTTON_MINIGAMES = 2,
     BUTTON_PICKER_SHOW = 3,    /* the title's face buttons */
     BUTTON_PICKER_DRAW = 4,
+    BUTTON_PICKER_5 = 5,       /* slides in with the draw buttons, out with the show ones; role unnamed */
     BUTTON_PICKER_EXIT = 6,
     BUTTON_SETTINGS = 7,
     BUTTON_SETTINGS_OK = 8,     /* plays MENU_SOUND_OPTION_DECIDE */
@@ -223,7 +286,8 @@ enum MenuButton {
 /* The menu model's bone animations (Title_StartModelAnim). */
 #define MENU_MODEL_ANIM_IDLE   0
 #define MENU_MODEL_ANIM_TAP    1 /* Title_UpdateIdle: the title was left by a stylus tap */
-#define MENU_MODEL_ANIM_DIALOG 2 /* the save-error dialog and the settings panel */
+#define MENU_MODEL_ANIM_DIALOG 2
+#define MENU_MODEL_ANIM_FADE_FRAMES 8 /* Title_StartModelAnim's cross-fade length for the dialog, settings and tap animations */ /* the save-error dialog and the settings panel */
 
 /* What the menu hands back to its scene (Ov007Work::pendingChoice, returned
  * by Menu_Update once choiceReady is set). dScDSMT_c::Behavior starts the

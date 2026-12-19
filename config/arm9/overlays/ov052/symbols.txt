@@ -16,21 +16,6 @@ sExMMapArea0TexAnimRotations kind:data(any) addr:0x02111868
 sExMMapArea0TexAnimScales kind:data(any) addr:0x0211186c
 sExMMapArea0TexAnimMaterials kind:data(any) addr:0x02111870
 sExMMapArea0TexAnimTranslations kind:data(any) addr:0x0211188c
-data_ov052_0211190c kind:data(any) addr:0x0211190c ambiguous
-data_ov052_02111928 kind:data(any) addr:0x02111928 ambiguous
-data_ov052_0211192c kind:data(any) addr:0x0211192c ambiguous
-data_ov052_02111944 kind:data(any) addr:0x02111944 ambiguous
-data_ov052_02111960 kind:data(any) addr:0x02111960 ambiguous
-data_ov052_02111994 kind:data(any) addr:0x02111994 ambiguous
-data_ov052_02111a4c kind:data(any) addr:0x02111a4c ambiguous
-data_ov052_02111a58 kind:data(any) addr:0x02111a58 ambiguous
-data_ov052_02111a78 kind:data(any) addr:0x02111a78 ambiguous
-data_ov052_02111abc kind:data(any) addr:0x02111abc ambiguous
-data_ov052_02111ad4 kind:data(any) addr:0x02111ad4 ambiguous
-data_ov052_02111af4 kind:data(any) addr:0x02111af4 ambiguous
-data_ov052_02111b14 kind:data(any) addr:0x02111b14 ambiguous
-data_ov052_02111b34 kind:data(any) addr:0x02111b34 ambiguous
-data_ov052_02111b44 kind:data(any) addr:0x02111b44 ambiguous
 __sinit_d_a_obj_emm_log.cpp kind:function(arm,size=0x6c) addr:0x02111b64
 __sinit_d_a_obj_emm_yuka.cpp kind:function(arm,size=0x6c) addr:0x02111bd0
 .p__sinit_d_a_obj_emm_log.cpp kind:data(word) addr:0x02111c3c
@@ -53,41 +38,6 @@ sExMMapPathNodes kind:data(any) addr:0x02111da4
 sExMMapArea0SimpleObjects kind:data(any) addr:0x02111e04
 sExMMapClps kind:data(any) addr:0x02111e84
 sExMMapArea0Objects kind:data(any) addr:0x02111f44
-data_ov052_02111fc0 kind:data(any) addr:0x02111fc0 ambiguous
-data_ov052_0211208c kind:data(any) addr:0x0211208c ambiguous
-data_ov052_021120a4 kind:data(any) addr:0x021120a4 ambiguous
-data_ov052_021120bc kind:data(any) addr:0x021120bc ambiguous
-data_ov052_021120d8 kind:data(any) addr:0x021120d8 ambiguous
-data_ov052_021120f8 kind:data(any) addr:0x021120f8 ambiguous
-data_ov052_02112104 kind:data(any) addr:0x02112104 ambiguous
-data_ov052_02112118 kind:data(any) addr:0x02112118 ambiguous
-data_ov052_02112138 kind:data(any) addr:0x02112138 ambiguous
-data_ov052_02112158 kind:data(any) addr:0x02112158 ambiguous
-data_ov052_02112178 kind:data(any) addr:0x02112178 ambiguous
-data_ov052_02112198 kind:data(any) addr:0x02112198 ambiguous
-data_ov052_021121b8 kind:data(any) addr:0x021121b8 ambiguous
-data_ov052_021121c0 kind:data(any) addr:0x021121c0 ambiguous
-data_ov052_021121dc kind:data(any) addr:0x021121dc ambiguous
-data_ov052_021121f8 kind:data(any) addr:0x021121f8 ambiguous
-data_ov052_02112258 kind:data(any) addr:0x02112258 ambiguous
-data_ov052_0211227c kind:data(any) addr:0x0211227c ambiguous
-data_ov052_02112294 kind:data(any) addr:0x02112294 ambiguous
-data_ov052_0211229c kind:data(any) addr:0x0211229c ambiguous
-data_ov052_02112320 kind:data(any) addr:0x02112320 ambiguous
-data_ov052_02112358 kind:data(any) addr:0x02112358 ambiguous
-data_ov052_02112368 kind:data(any) addr:0x02112368 ambiguous
-data_ov052_021123e4 kind:data(any) addr:0x021123e4 ambiguous
-data_ov052_021123f4 kind:data(any) addr:0x021123f4 ambiguous
-data_ov052_02112404 kind:data(any) addr:0x02112404 ambiguous
-data_ov052_0211241c kind:data(any) addr:0x0211241c ambiguous
-data_ov052_02112428 kind:data(any) addr:0x02112428 ambiguous
-data_ov052_02112434 kind:data(any) addr:0x02112434 ambiguous
-data_ov052_02112438 kind:data(any) addr:0x02112438 ambiguous
-data_ov052_0211244c kind:data(any) addr:0x0211244c ambiguous
-data_ov052_02112464 kind:data(any) addr:0x02112464 ambiguous
-data_ov052_02112494 kind:data(any) addr:0x02112494 ambiguous
-data_ov052_021124ac kind:data(any) addr:0x021124ac ambiguous
-data_ov052_021124c4 kind:data(any) addr:0x021124c4 ambiguous
 sEmmLogResources kind:data(any) addr:0x021124d4
 _ZTI13daObjEmmLog_c kind:data(any) addr:0x021124e0
 _ZTS13daObjEmmLog_c kind:data(any) addr:0x021124ec

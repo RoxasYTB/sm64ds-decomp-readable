@@ -1,5 +1,8 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
+#include "Ov007Transition.h"
+
+#define FILE_LEAVE_FADE_DELAY_FRAMES 30
 
 extern void InputLock_Set(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
@@ -15,12 +18,12 @@ void FileSelect_UpdateLeave(void) {
         InputLock_Set(0);
     }
     work = gMenuWork;
-    if (work->states[STATES_STEP]->stateTicks != 30)
+    if (work->states[STATES_STEP]->stateTicks != FILE_LEAVE_FADE_DELAY_FRAMES)
         return;
     if (work->pendingChoice == MENU_CHOICE_NONE) {
-        RequestScreenFade(2, 1, Menu_ReturnToTitle);
+        RequestScreenFade(SCREEN_FADE_FROM_BLACK, SCREEN_FADE_MODEL, Menu_ReturnToTitle);
     } else {
-        RequestScreenFade(1, 0, FileSelect_OnLeaveFaded);
+        RequestScreenFade(SCREEN_FADE_FROM_WHITE, 0, FileSelect_OnLeaveFaded);
     }
     gMenuWork->callback(MENU_CMD_STOP_MUSIC);
 }

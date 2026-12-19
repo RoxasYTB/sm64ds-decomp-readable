@@ -14,6 +14,9 @@ typedef struct Ov007MenuState {
     u32 stateTicks;    /* saturates; some effect callers also seed this */
 } Ov007MenuState;
 
+/* stateTicks saturates here (MenuState_Update). */
+#define STATE_TICKS_MAX 0xffffffffU
+
 /* requestedState when no change is pending. */
 #define STATE_NONE (-1)
 
@@ -53,6 +56,13 @@ enum TitleStep {
     TITLE_OPENING = 11      /* Title_UpdateOpening: the boot opening */
 };
 
+/* The picker entry's steps (states[STATES_STEP] while SCREEN_PICKER_ENTRY runs). */
+enum PickerEntryStep {
+    PICKER_ENTRY_CAPTURE = 0, /* captures the title's frame */
+    PICKER_ENTRY_LOAD = 1,    /* loads the picker's screen set */
+    PICKER_ENTRY_RUN = 2      /* builds the picker scene and waits for its display */
+};
+
 /* The file select's steps (states[STATES_STEP] while SCREEN_FILE_SELECT
  * runs), dispatched by FileSelect_Update. */
 enum FileSelectStep {
@@ -79,7 +89,9 @@ enum ButtonLayout {
     BUTTONS_INITIAL = 1,       /* the machine's initial state (MenuState_Create) */
     BUTTONS_TITLE_LEAVE = 2,   /* Title_UpdateZoom */
     BUTTONS_TITLE = 3,         /* the title's buttons */
+    BUTTONS_PICKER_DRAW = 4,   /* PickerDraw_Enter */
     BUTTONS_PICKER_SHOW = 5,   /* PickerShow_Enter */
+    BUTTONS_PICKER_6 = 6,      /* no code requests it; its handlers slide the picker buttons and the banner out */
     BUTTONS_PICKER_ENTRY = 7,  /* PickerEntry_Update */
     BUTTONS_FILE_ACTIONS = 8,  /* FileSelect_ShowActionButtons, Menu_OpenFileSelect */
     BUTTONS_FILE_SLOTS = 9,    /* FileSelect_ShowFileSlots */

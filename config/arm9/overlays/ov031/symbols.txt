@@ -14,40 +14,18 @@ __sinit_d_a_obj_hs_billboard.cpp kind:function(arm,size=0xb8) addr:0x02111434
 sHighSliderMinimapTiles kind:data(any) addr:0x02111500
 sHighSliderStarCamera kind:data(any) addr:0x02111504
 sHighSliderArea0ObjTable kind:data(any) addr:0x02111508
-data_ov031_0211150c kind:data(any) addr:0x0211150c ambiguous
 sHighSliderObjTable kind:data(any) addr:0x02111510
 sHighSliderFog kind:data(any) addr:0x02111518
 sHighSliderAreas kind:data(any) addr:0x02111520
 sHighSliderViews kind:data(any) addr:0x0211152c
 sHighSliderExits kind:data(any) addr:0x0211153c
-data_ov031_02111548 kind:data(any) addr:0x02111548 ambiguous
 sHighSliderArea0ObjSubTables kind:data(any) addr:0x0211154c
 sHighSliderLevelInfo kind:data(any) addr:0x0211155c ambiguous
-data_ov031_02111560 kind:data(any) addr:0x02111560 ambiguous
 sHighSliderObjSubTables kind:data(any) addr:0x02111578
-data_ov031_0211159c kind:data(any) addr:0x0211159c ambiguous
 sHighSliderEntrances kind:data(any) addr:0x021115a8
-data_ov031_021115bc kind:data(any) addr:0x021115bc ambiguous
-data_ov031_021115e0 kind:data(any) addr:0x021115e0 ambiguous
-data_ov031_021115e4 kind:data(any) addr:0x021115e4 ambiguous
 sHighSliderClps kind:data(any) addr:0x021115e8
-data_ov031_021115f4 kind:data(any) addr:0x021115f4 ambiguous
-data_ov031_02111624 kind:data(any) addr:0x02111624 ambiguous
-data_ov031_02111640 kind:data(any) addr:0x02111640 ambiguous
-data_ov031_02111660 kind:data(any) addr:0x02111660 ambiguous
 sHighSliderArea0Objects kind:data(any) addr:0x02111668
-data_ov031_02111680 kind:data(any) addr:0x02111680 ambiguous
-data_ov031_021116a0 kind:data(any) addr:0x021116a0 ambiguous
-data_ov031_021116c0 kind:data(any) addr:0x021116c0 ambiguous
-data_ov031_021116e0 kind:data(any) addr:0x021116e0 ambiguous
-data_ov031_02111700 kind:data(any) addr:0x02111700 ambiguous
-data_ov031_02111720 kind:data(any) addr:0x02111720 ambiguous
-data_ov031_02111740 kind:data(any) addr:0x02111740 ambiguous
 sHighSliderArea0SimpleObjects kind:data(any) addr:0x02111758
-data_ov031_02111760 kind:data(any) addr:0x02111760 ambiguous
-data_ov031_02111768 kind:data(any) addr:0x02111768 ambiguous
-data_ov031_02111834 kind:data(any) addr:0x02111834 ambiguous
-data_ov031_02111844 kind:data(any) addr:0x02111844 ambiguous
 _ZTI18daObjHsBillboard_c kind:data(any) addr:0x021118e8
 _ZTS18daObjHsBillboard_c kind:data(any) addr:0x021118f4
 g_profile_HS_MOON kind:data(any) addr:0x0211190c ambiguous

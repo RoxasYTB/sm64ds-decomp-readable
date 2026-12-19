@@ -1,13 +1,15 @@
 /* libspl spl_draw.c: per-particle draw routines and plane/rotation utilities. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
+#define SPL_POLY_CULL_NONE   0xc0 /* polygon attribute bits 6 and 7: render both the front and the back face */
+
 /* Draw the unit quad in the XY plane (z = 0), with the texture repeated
  * 2^tileS by 2^tileT times. The particle draws pick it or SPLUtil_DrawXZPlane out of
  * sPlaneDrawingFunctions by the definition's polygon reference plane. The name is pret's SPL's
  * (that revision adds an offset). */
 void SPLUtil_DrawXYPlane(int tileS, int tileT) {
-    fx32 s = 0x1000 << tileS;
-    fx32 t = 0x1000 << tileT;
+    fx32 s = FX32_ONE << tileS;
+    fx32 t = FX32_ONE << tileT;
 
     G3_Begin(GX_BEGIN_QUADS);
     G3_TexCoord(0, 0);
@@ -26,8 +28,8 @@ void SPLUtil_DrawXYPlane(int tileS, int tileT) {
  * sPlaneDrawingFunctions by the definition's polygon reference plane. The name is pret's SPL's
  * (that revision adds an offset). */
 void SPLUtil_DrawXZPlane(int tileS, int tileT) {
-    fx32 s = 0x1000 << tileS;
-    fx32 t = 0x1000 << tileT;
+    fx32 s = FX32_ONE << tileS;
+    fx32 t = FX32_ONE << tileT;
 
     G3_Begin(GX_BEGIN_QUADS);
     G3_TexCoord(0, 0);
@@ -45,8 +47,8 @@ void SPLUtil_DrawXZPlane(int tileS, int tileT) {
  * 0x555 is 1/3 and 0x93d is sqrt(1/3) in 20.12. The particle draws pick it or
  * SPLUtil_RotateY out of sRotationFunctions. The name is pret's SPL's. */
 void SPLUtil_RotateXYZ(int sin, int cos, MtxFx43 *mat) {
-    int c = FX_MUL((FX32_CONST(1) - cos), 0x555);
-    int s = FX_MUL(sin, 0x93d);
+    int c = FX_MUL((FX32_CONST(1) - cos), FX32_CONST(1.0 / 3));
+    int s = FX_MUL(sin, FX32_CONST(0.57735));
     int diag;
     int plus = c + s;
     int minus = c - s;
@@ -102,7 +104,7 @@ void SPLDraw_Billboard(ManagerView *mgr, ParticleElement *ptcl) {
     int sy;
 
     v = sys->polygonIDs.current << 24;
-    v |= mgr->mPolygonAttr | 0xc0;
+    v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
@@ -172,7 +174,7 @@ void SPLDraw_Child_Billboard(ManagerView *mgr, ParticleElement *ptcl) {
     int sy;
 
     v = sys->polygonIDs.current << 24;
-    v |= mgr->mPolygonAttr | 0xc0;
+    v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
@@ -255,7 +257,7 @@ void SPLDraw_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl) {
     s64 sy; /* s64, not int: int does not match */
 
     v = sys->polygonIDs.current << 24;
-    v |= mgr->mPolygonAttr | 0xc0;
+    v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
@@ -302,7 +304,7 @@ void SPLDraw_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl) {
         int sy2;
         if (dot < 0)
             dot = -dot;
-        side = 0x1000 - dot;
+        side = FX32_ONE - dot;
         stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
         sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
@@ -352,7 +354,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
     s64 sy; /* s64, not int: int does not match */
 
     v = sys->polygonIDs.current << 24;
-    v |= mgr->mPolygonAttr | 0xc0;
+    v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
@@ -399,7 +401,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
         int sy2;
         if (dot < 0)
             dot = -dot;
-        side = 0x1000 - dot;
+        side = FX32_ONE - dot;
         stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
         sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
@@ -447,7 +449,7 @@ void SPLDraw_Polygon(ManagerView *mgr, ParticleElement *ptcl) {
     u32 v;
 
     v = sys->polygonIDs.current << 24;
-    v |= mgr->mPolygonAttr | 0xc0;
+    v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
@@ -504,7 +506,7 @@ void SPLDraw_Child_Polygon(ManagerView *mgr, ParticleElement *ptcl) {
     u32 v;
 
     v = sys->polygonIDs.current << 24;
-    v |= mgr->mPolygonAttr | 0xc0;
+    v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;

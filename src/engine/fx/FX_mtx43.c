@@ -6,6 +6,8 @@
 #include "math/Matrix.h"
 #include "nitro/fx/fx_mtx43.h"
 #include "nitro/fx/fx_cp.h"
+#include "units.h"
+#include "nitro/fx/fx.h"
 #include "nitro/mi/memory.h"
 
 int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
@@ -17,11 +19,11 @@ int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
 
     out = (src == dst) ? &buf : dst;
 
-    p = (int)(((s64)src->m[1][1] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][1] + 0x800) >> 12);
-    q = (int)(((s64)src->m[1][0] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][0] + 0x800) >> 12);
-    r = (int)(((s64)src->m[1][0] * src->m[2][1] - (s64)src->m[1][1] * src->m[2][0] + 0x800) >> 12);
+    p = (int)(((s64)src->m[1][1] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][1] + FX32_CONST(0.5)) >> 12);
+    q = (int)(((s64)src->m[1][0] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][0] + FX32_CONST(0.5)) >> 12);
+    r = (int)(((s64)src->m[1][0] * src->m[2][1] - (s64)src->m[1][1] * src->m[2][0] + FX32_CONST(0.5)) >> 12);
 
-    det = (int)(((s64)src->m[0][0] * p - (s64)src->m[0][1] * q + (s64)src->m[0][2] * r + 0x800) >>
+    det = (int)(((s64)src->m[0][0] * p - (s64)src->m[0][1] * q + (s64)src->m[0][2] * r + FX32_CONST(0.5)) >>
                 12);
     if (det == 0) {
         return -1;
@@ -57,13 +59,13 @@ int MTX_Inverse43(const MtxFx43 *src, MtxFx43 *dst) {
 
     out->m[3][0] = -(int)((((s64)out->m[0][0] * src->m[3][0]) + ((s64)out->m[1][0] * src->m[3][1]) +
                            ((s64)out->m[2][0] * src->m[3][2])) >>
-                          12);
+                          FX32_SHIFT);
     out->m[3][1] = -(int)((((s64)out->m[0][1] * src->m[3][0]) + ((s64)out->m[1][1] * src->m[3][1]) +
                            ((s64)out->m[2][1] * src->m[3][2])) >>
-                          12);
+                          FX32_SHIFT);
     out->m[3][2] = -(int)((((s64)out->m[0][2] * src->m[3][0]) + ((s64)out->m[1][2] * src->m[3][1]) +
                            ((s64)out->m[2][2] * src->m[3][2])) >>
-                          12);
+                          FX32_SHIFT);
 
     if (out == &buf) {
         MI_Copy48B(&buf, dst);

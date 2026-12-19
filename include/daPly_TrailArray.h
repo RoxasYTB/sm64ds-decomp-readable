@@ -2,5 +2,5 @@
    constructor and destructor are defined, so the compiler passes both.
    The same expression after those bodies passes null. */
 inline Vector3 *daPly_AllocTrailPositions() {
-    return new Vector3[50];
+    return new Vector3[50]; // 50 trail positions
 }

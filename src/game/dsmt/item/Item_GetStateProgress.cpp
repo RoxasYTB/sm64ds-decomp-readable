@@ -10,7 +10,7 @@ extern "C" {
 int Item_GetStateProgress(Ov007Item *item, int flag, int lo, int hi) {
     int r = RangeRatio(item->state->stateTicks, lo, hi);
     if (flag)
-        r = 0x1000 - r;
+        r = FX32_CONST(1.0) - r;
     return r;
 }
 }

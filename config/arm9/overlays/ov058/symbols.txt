@@ -9,32 +9,21 @@ sPlayroomPaths kind:data(any) addr:0x02111704
 sPlayroomObjTable kind:data(any) addr:0x0211170c
 sPlayroomArea1ObjTable kind:data(any) addr:0x02111714
 sPlayroomArea2ObjSubTables kind:data(any) addr:0x0211171c
-data_ov058_02111720 kind:data(any) addr:0x02111720 ambiguous
 sPlayroomArea1ObjSubTables kind:data(any) addr:0x02111724
 sPlayroomArea0ObjSubTables kind:data(any) addr:0x0211172c
 sPlayroomArea0ObjTable kind:data(any) addr:0x02111734
 sPlayroomArea2ObjTable kind:data(any) addr:0x0211173c
-data_ov058_02111740 kind:data(any) addr:0x02111740 ambiguous
 sPlayroomArea0Objects kind:data(any) addr:0x02111744
 sPlayroomPathNodes kind:data(any) addr:0x02111754
-data_ov058_02111760 kind:data(any) addr:0x02111760 ambiguous
 sPlayroomLevelInfo kind:data(any) addr:0x02111768 ambiguous
 sPlayroomArea2Objects kind:data(any) addr:0x02111784
 sPlayroomAreas kind:data(any) addr:0x021117a4
 sPlayroomArea1Objects kind:data(any) addr:0x021117c8
 sPlayroomObjSubTables kind:data(any) addr:0x021117f8
 sPlayroomViews kind:data(any) addr:0x02111830
-data_ov058_02111834 kind:data(any) addr:0x02111834 ambiguous
-data_ov058_02111844 kind:data(any) addr:0x02111844 ambiguous
 sPlayroomExits kind:data(any) addr:0x02111878
 sPlayroomEntrances kind:data(any) addr:0x021118c0
-data_ov058_0211190c kind:data(any) addr:0x0211190c ambiguous
 sPlayroomClps kind:data(any) addr:0x02111920
-data_ov058_02111928 kind:data(any) addr:0x02111928 ambiguous
-data_ov058_0211192c kind:data(any) addr:0x0211192c ambiguous
-data_ov058_02111944 kind:data(any) addr:0x02111944 ambiguous
-data_ov058_02111960 kind:data(any) addr:0x02111960 ambiguous
-data_ov058_02111994 kind:data(any) addr:0x02111994 ambiguous
 sPlayroomDoors kind:data(any) addr:0x021119a0
 _ZTI13daObjCloset_c kind:data(any) addr:0x02111a30
 _ZTS13daObjCloset_c kind:data(any) addr:0x02111a3c

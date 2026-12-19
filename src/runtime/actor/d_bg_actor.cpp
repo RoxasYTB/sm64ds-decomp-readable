@@ -81,6 +81,8 @@ static inline int IsActorID(const dActor_c *actor, int id) {
 #include "BgChEvt.h"
 #include "sound_data.h"
 
+#define MODEL_POS_SHIFT 3 /* the model matrix uses the actor position at 1/8 scale */
+
 #define BG_ACTOR_ID_PLAYER    0xbf  /* PROFILE_PLAYER */
 #define BG_ACTOR_ID_KI_HASIRA 0x3a  /* PROFILE_KI_HASIRA */
 #define BG_ACTOR_ID_SLIDE_BOX 0x139 /* PROFILE_SLIDE_BOX */
@@ -292,7 +294,7 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
                     hurtFrom.y = from->y;
                     hurtFrom.z = from->z;
                 }
-                ((daPly_c *)player)->Hurt(hurtFrom, 3, FX32_CONST(12), 1, 0, 1);
+                ((daPly_c *)player)->Hurt(hurtFrom, 3, FX32_CONST(12), 1, 0, 1); // the u32 after the source position is 3 here (0 in the other callers)
                 return 1;
             }
         }
@@ -449,7 +451,7 @@ int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, f
  * a pivot pivotY above it (translate up, rotate, translate back). */
 void dBgActor_c::UpdateModelMatrixAboutPivot(int pivotY) {
     Vector3 modelPos;
-    Vec3_Asr(&modelPos, &mPos, 3);
+    Vec3_Asr(&modelPos, &mPos, MODEL_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, modelPos.x, modelPos.y, modelPos.z);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, pivotY >> 3, 0);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);

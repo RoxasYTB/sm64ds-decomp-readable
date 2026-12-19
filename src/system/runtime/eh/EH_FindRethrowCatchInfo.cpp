@@ -51,8 +51,8 @@ CatchInfo *EH_FindRethrowCatchInfo(ThrowContext *c, struct ActionCursor *cursor)
         case EH_ACTION_CATCH_BLOCK:
         case EH_ACTION_SPECIFICATION:
         case EH_ACTION_CATCH_BLOCK_32:
-        case 17:
-        case 18:
+        case 17: // unnamed action 17
+        case 18: // unnamed action 18
             sel = EH_NextAction(&l);
             continue;
         case EH_ACTION_ACTIVE_CATCH_BLOCK:

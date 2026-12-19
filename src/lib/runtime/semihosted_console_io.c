@@ -57,7 +57,7 @@ int __read_console(__file_handle handle, unsigned char *buffer, size_t *count,
         unsigned char c;
         buffer[i] = sys_readc();
         c = buffer[i];
-        if (c == 0xd || c == 0xa) {
+        if (c == '\r' || c == '\n') {
             *count = i + 1;
             break;
         }

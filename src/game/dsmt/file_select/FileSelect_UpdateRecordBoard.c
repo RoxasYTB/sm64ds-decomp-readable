@@ -1,12 +1,13 @@
 #include "Ov007MenuState.h"
 #include "Ov007Tween.h"
 #include "Ov007Work.h"
+#include "Ov007Transition.h"
 #include "Ov007Settings.h"
 #include "Ov007LayerSlot.h"
 
-#define RECORDS_MSG_EMPTY_FILE        3 /* MessageWindow_Open kind: the picked file is empty */
-#define RECORDS_LAYER_A               6 /* the two BG layers the board's sideways scroll moves */
-#define RECORDS_LAYER_B               7
+#define RECORDS_MSG_EMPTY_FILE        MSGWIN_EMPTY_FILE
+#define RECORDS_LAYER_A               LAYER_SLOT_MAIN_TEXT /* the two BG layers the board's sideways scroll moves */
+#define RECORDS_LAYER_B               LAYER_SLOT_SUB_TEXT
 #define RECORDS_SCROLL_PX_PER_UNIT    8 /* tween 0 counts 8-pixel tiles */
 #define RECORDS_SWITCH_EMPTY_PENDING  2 /* stateWork in the switch step: the target file is empty and its message is up */
 
@@ -68,7 +69,7 @@ void FileSelect_UpdateRecordBoard(void) {
     case FILE_RECORDS_SHOW:
         if (ticks == 0) {
             InputLock_Set(0);
-            RequestScreenFade(8, 0xa, 0);
+            RequestScreenFade(SCREEN_FADE_DIM, SCREEN_FADE_FORWARD | SCREEN_FADE_SUB_ONLY, 0);
             gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS;
             MenuText_DrawRecordBoard(gMenuWork->selectedSlot, gMenuWork->settings,
                                      gMenuWork->recordBoardAlt);
@@ -133,7 +134,7 @@ void FileSelect_UpdateRecordBoard(void) {
                     if (MessageWindow_IsOpen() == 0) {
                         InputLock_Set(0);
                         if (step->stateWork == RECORDS_SWITCH_EMPTY_PENDING) {
-                            RequestScreenFade(8, 0xa, 0);
+                            RequestScreenFade(SCREEN_FADE_DIM, SCREEN_FADE_FORWARD | SCREEN_FADE_SUB_ONLY, 0);
                             gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS;
                         }
                         MenuText_DrawRecordBoard(gMenuWork->targetSlot, gMenuWork->settings,
@@ -157,7 +158,7 @@ void FileSelect_UpdateRecordBoard(void) {
                     }
                 } else {
                     int t;
-                    RequestScreenFade(8, 8, 0);
+                    RequestScreenFade(SCREEN_FADE_DIM, SCREEN_FADE_SUB_ONLY, 0);
                     gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS_PICK;
                     t = gMenuWork->selectedSlot;
                     gMenuWork->selectedSlot = gMenuWork->targetSlot;
@@ -177,7 +178,7 @@ void FileSelect_UpdateRecordBoard(void) {
             if (step->previousState == FILE_RECORDS_PICK) {
                 step->requestedState = FILE_ACTION_BUTTONS;
             } else {
-                RequestScreenFade(8, 8, 0);
+                RequestScreenFade(SCREEN_FADE_DIM, SCREEN_FADE_SUB_ONLY, 0);
                 gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS_PICK;
                 tween1->state = TWEEN_RUNNING;
                 tween1->mode = TWEEN_STEP;

@@ -52,9 +52,6 @@ sKaizokuIrieArea0TexAnimRotations kind:data(any) addr:0x0211354c
 sKaizokuIrieArea0TexAnimScales kind:data(any) addr:0x02113550
 sKaizokuIrieArea0TexAnimMaterials kind:data(any) addr:0x02113554
 sKaizokuIrieArea0TexAnimTranslations kind:data(any) addr:0x02113570
-data_ov016_021135d4 kind:data(any) addr:0x021135d4 ambiguous
-data_ov016_021135f4 kind:data(any) addr:0x021135f4 ambiguous
-data_ov016_021136d4 kind:data(any) addr:0x021136d4 ambiguous
 sKiFuneCollisionFiles kind:data(any) addr:0x021136dc
 sKiFuneModelFiles kind:data(any) addr:0x021136e4
 __sinit_d_a_moray.cpp kind:function(arm,size=0x1d0) addr:0x021136ec
@@ -74,81 +71,32 @@ sKaizokuIrieObjTable kind:data(any) addr:0x02113af0
 sKaizokuIrieArea0TexAnimMaterialName kind:data(any) addr:0x02113af8
 sKaizokuIriePaths kind:data(any) addr:0x02113b00
 sKaizokuIrieAreas kind:data(any) addr:0x02113b0c
-data_ov016_02113b10 kind:data(any) addr:0x02113b10 ambiguous
 sKaizokuIrieViews kind:data(any) addr:0x02113b18
 sKaizokuIrieExits kind:data(any) addr:0x02113b28
-data_ov016_02113b2c kind:data(any) addr:0x02113b2c ambiguous
 sKaizokuIrieArea0Star6Objects kind:data(any) addr:0x02113b38
 sKaizokuIrieArea0Star4Objects kind:data(any) addr:0x02113b48
-data_ov016_02113b50 kind:data(any) addr:0x02113b50 ambiguous
 sKaizokuIrieArea0Star7Objects kind:data(any) addr:0x02113b58
 sKaizokuIrieFog kind:data(any) addr:0x02113b68
 sKaizokuIrieArea0TexAnim kind:data(any) addr:0x02113b78
-data_ov016_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov016_02113b80 kind:data(any) addr:0x02113b80 ambiguous
 sKaizokuIrieLevelInfo kind:data(any) addr:0x02113b90 ambiguous
 sSlideBoxClps kind:data(any) addr:0x02113bac
 sKaizokuIrieArea0Star1Objects kind:data(any) addr:0x02113bcc
 sObjKiItaClps kind:data(any) addr:0x02113bec
-data_ov016_02113c08 kind:data(any) addr:0x02113c08 ambiguous
 sKaizokuIrieArea0Star3Objects kind:data(any) addr:0x02113c0c
-data_ov016_02113c14 kind:data(any) addr:0x02113c14 ambiguous
-data_ov016_02113c20 kind:data(any) addr:0x02113c20 ambiguous
-data_ov016_02113c28 kind:data(any) addr:0x02113c28 ambiguous
 sKaizokuIrieArea0Star5Objects kind:data(any) addr:0x02113c2c
-data_ov016_02113c48 kind:data(any) addr:0x02113c48 ambiguous
 sObjKiFuneClps1 kind:data(any) addr:0x02113c4c
 sObjKiFuneClps0 kind:data(any) addr:0x02113c6c
 sKaizokuIrieArea0Star2Objects kind:data(any) addr:0x02113c8c
 sObjKiHasiraClps kind:data(any) addr:0x02113cac
 sKiIwaClpsBlock kind:data(any) addr:0x02113ccc ambiguous
-data_ov016_02113cd4 kind:data(any) addr:0x02113cd4 ambiguous
 sKiHasiraDaiClpsBlock kind:data(any) addr:0x02113cec ambiguous
-data_ov016_02113cf4 kind:data(any) addr:0x02113cf4 ambiguous
 sKaizokuIrieEntrances kind:data(any) addr:0x02113d0c
-data_ov016_02113d30 kind:data(any) addr:0x02113d30 ambiguous
 sKaizokuIrieObjSubTables kind:data(any) addr:0x02113d4c
 sKaizokuIrieArea0ObjSubTables kind:data(any) addr:0x02113d8c
-data_ov016_02113d90 kind:data(any) addr:0x02113d90 ambiguous
-data_ov016_02113da8 kind:data(any) addr:0x02113da8 ambiguous
-data_ov016_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
 sKaizokuIrieClps kind:data(any) addr:0x02113dd4
-data_ov016_02113e00 kind:data(any) addr:0x02113e00 ambiguous
-data_ov016_02113e50 kind:data(any) addr:0x02113e50 ambiguous
 sKaizokuIriePathNodes kind:data(any) addr:0x02113e54
-data_ov016_02113e6c kind:data(any) addr:0x02113e6c ambiguous
-data_ov016_02113e88 kind:data(any) addr:0x02113e88 ambiguous
 sKaizokuIrieArea0SimpleObjects kind:data(any) addr:0x02113ed8
-data_ov016_02113f20 kind:data(any) addr:0x02113f20 ambiguous
-data_ov016_02113f4c kind:data(any) addr:0x02113f4c ambiguous
-data_ov016_02113f78 kind:data(any) addr:0x02113f78 ambiguous
-data_ov016_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
-data_ov016_02114010 kind:data(any) addr:0x02114010 ambiguous
-data_ov016_021140b8 kind:data(any) addr:0x021140b8 ambiguous
-data_ov016_021140ec kind:data(any) addr:0x021140ec ambiguous
-data_ov016_021140f8 kind:data(any) addr:0x021140f8 ambiguous
-data_ov016_02114108 kind:data(any) addr:0x02114108 ambiguous
-data_ov016_0211417c kind:data(any) addr:0x0211417c ambiguous
 sKaizokuIrieArea0Objects kind:data(any) addr:0x021141b8
-data_ov016_021141cc kind:data(any) addr:0x021141cc ambiguous
-data_ov016_021142a0 kind:data(any) addr:0x021142a0 ambiguous
-data_ov016_0211433c kind:data(any) addr:0x0211433c ambiguous
-data_ov016_02114350 kind:data(any) addr:0x02114350 ambiguous
-data_ov016_02114380 kind:data(any) addr:0x02114380 ambiguous
-data_ov016_021143fc kind:data(any) addr:0x021143fc ambiguous
-data_ov016_02114458 kind:data(any) addr:0x02114458 ambiguous
-data_ov016_02114498 kind:data(any) addr:0x02114498 ambiguous
-data_ov016_0211454c kind:data(any) addr:0x0211454c ambiguous
-data_ov016_02114568 kind:data(any) addr:0x02114568 ambiguous
-data_ov016_02114598 kind:data(any) addr:0x02114598 ambiguous
-data_ov016_021145e4 kind:data(any) addr:0x021145e4 ambiguous
-data_ov016_0211462c kind:data(any) addr:0x0211462c ambiguous
-data_ov016_021146f0 kind:data(any) addr:0x021146f0 ambiguous
-data_ov016_02114750 kind:data(any) addr:0x02114750 ambiguous
-data_ov016_02114768 kind:data(any) addr:0x02114768 ambiguous
-data_ov016_02114824 kind:data(any) addr:0x02114824 ambiguous
-data_ov016_02114860 kind:data(any) addr:0x02114860 ambiguous
-data_ov016_02114874 kind:data(any) addr:0x02114874 ambiguous
 @1113 kind:data(any) addr:0x02114878
 @1105 kind:data(any) addr:0x02114880
 @1103 kind:data(any) addr:0x02114888
@@ -162,7 +110,6 @@ data_ov016_02114874 kind:data(any) addr:0x02114874 ambiguous
 _ZTS9daMoray_c kind:data(any) addr:0x021148c8
 _ZTI9daMoray_c kind:data(any) addr:0x021148d4
 g_profile_MORAY kind:data(any) addr:0x021148e0 ambiguous
-data_ov016_021148f0 kind:data(any) addr:0x021148f0 ambiguous
 sMorayZeroData kind:data(word[3]) addr:0x021148fc
 sMorayRenderSteps kind:data(any) addr:0x02114908
 _ZTV9daMoray_c kind:data(any) addr:0x02114958

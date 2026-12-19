@@ -13,7 +13,7 @@ extern Ov007StrokePath *StrokePath_Create(int unused, int capacity, int ownsPoin
  * Picker_Clear then clears the groups. */
 Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
                                  struct Ov007Camera *camera, void *params, void *springConstants) {
-    Ov007Picker *picker = MenuMem_Alloc(0, 0xd0);
+    Ov007Picker *picker = MenuMem_Alloc(0, sizeof(Ov007Picker));
     int pointerTableSize = maxGroups << 2;
     int indexTableSize;
     int i;
@@ -44,19 +44,19 @@ Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
 
     for (i = 0; i < maxGroups; i++) {
         picker->groups[i] = 0;
-        picker->tailLinkGroups[i] = 0xffff;
+        picker->tailLinkGroups[i] = PICKER_LINK_UNSET;
         picker->headLinkGroups[i] = picker->tailLinkGroups[i];
-        picker->tailLinkPoints[i] = 0xffff;
+        picker->tailLinkPoints[i] = PICKER_LINK_UNSET;
         picker->headLinkPoints[i] = picker->tailLinkPoints[i];
     }
 
-    picker->posPoint = Follower_Create(&picker->pos, 10 << FX32_SHIFT);
+    picker->posPoint = Follower_Create(&picker->pos, FX32_CONST(10));
     picker->anchorPoint = Follower_Create(&picker->anchorPos, FX32_ONE);
     picker->link = Link_Create();
     Link_Connect(picker->link, picker->anchorPoint, picker->posPoint);
 
     picker->path = StrokePath_Create(OV007_PATH_PLANAR, pathCapacity, OV007_PATH_HAS_PROGRESS);
-    picker->pathPoints = MenuMem_Alloc(0, pathCapacity * 0xc);
+    picker->pathPoints = MenuMem_Alloc(0, pathCapacity * sizeof(VecFx32));
 
     Picker_Clear(picker, 1);
     return picker;

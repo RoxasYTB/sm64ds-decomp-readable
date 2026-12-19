@@ -21,6 +21,8 @@
 #include "nitro/snd/command.h"
 #include "nitro/snd/interface.h"
 
+#define SND_PARAM_SIZE_16 2 /* bytes of the parameter value */
+
 extern "C" {
 
 /* This SDK's command numbers. There is no SND_CMD_PREPARE_SEQ,
@@ -85,11 +87,11 @@ void SND_PauseSeq(s32 player, int flag) {
 }
 
 void SND_SetPlayerTempoRatio(s32 player, s32 ratio) {
-    SNDi_SetPlayerParam(player, SND_PLAYER_TEMPO_RATIO, ratio, 2);
+    SNDi_SetPlayerParam(player, SND_PLAYER_TEMPO_RATIO, ratio, SND_PARAM_SIZE_16);
 }
 
 void SND_SetPlayerVolume(s32 player, s32 volume) {
-    SNDi_SetPlayerParam(player, SND_PLAYER_EXT_FADER, volume, 2);
+    SNDi_SetPlayerParam(player, SND_PLAYER_EXT_FADER, volume, SND_PARAM_SIZE_16);
 }
 
 void SND_SetPlayerChannelPriority(s32 player, s32 prio) {
@@ -97,11 +99,11 @@ void SND_SetPlayerChannelPriority(s32 player, s32 prio) {
 }
 
 void SND_SetTrackVolume(s32 player, u32 trackBitMask, s32 volume) {
-    SNDi_SetTrackParam(player, trackBitMask, SND_TRACK_EXT_FADER, volume, 2);
+    SNDi_SetTrackParam(player, trackBitMask, SND_TRACK_EXT_FADER, volume, SND_PARAM_SIZE_16);
 }
 
 void SND_SetTrackPitch(s32 player, u32 trackBitMask, s32 pitch) {
-    SNDi_SetTrackParam(player, trackBitMask, SND_TRACK_EXT_PITCH, pitch, 2);
+    SNDi_SetTrackParam(player, trackBitMask, SND_TRACK_EXT_PITCH, pitch, SND_PARAM_SIZE_16);
 }
 
 void SND_SetTrackPan(s32 player, u32 trackBitMask, s32 pan) {

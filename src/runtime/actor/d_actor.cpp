@@ -29,6 +29,7 @@
  */
 
 /* Includes are the union of the 91 legacy sources' (header-guarded). */
+#include "GameMode.h"
 #include "types.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
@@ -56,6 +57,22 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 #include "Link.h"
+
+#define COIN_SPREAD_MIN_PERCENT   100 /* the burst spread scales by 100 to 149 percent (random) */
+#define COIN_SPREAD_RANGE_PERCENT 50
+#define NUM_COIN_KINDS            3   /* the entries of sCoinActorIDs */
+#define LANDING_FLAGS_HEAVY       0x380 /* PlayLandingSound flags that play NCS_SE_PT_HIT_H */
+#define LANDING_FLAGS_LIGHT       0x40  /* ...and NCS_SE_PT_HIT_S */
+#define STAR_MARKER_POWER_STAR    2     /* SetStarMarker type: a power star not yet collected (daStar_c::mMarkerType) */
+#define STAR_MARKER_COLLECTED     3     /* ...a power star already collected */
+#define NUM_STAR_MARKERS          12    /* the entries of STAR_MARKERS */
+#define NUM_WDW_WATER_HEIGHTS     3     /* the entries of sWdwWaterHeights */
+#define SECRET_JINGLE_FRAMES      75    /* PlaySecretSound plays NCS_BGM_NAZO this many frames before waiting for it to end */
+#define SMALL_SECRET_JINGLE_FRAMES 25   /* the same for NCS_BGM_HAPPY */
+#define STAR_JINGLE_FRAMES        105   /* the same for NCS_BGM_STAR */
+#define OBJ_NUMBER_VALUE_MASK     0xf   /* the digit shown, in the low nibble of the daObjNumber_c param */
+#define OBJ_NUMBER_SHOWN_PARAM    0x10  /* ORed into the daObjNumber_c param next to its digit */
+#define EGG_AIM_DISTANCE          FX32_CONST(20) /* what OnAimedAtWithEgg returns */
 
 
 #define ACTOR_DIST_MAX 0x7fffffff /* beyond any real distance: the start of a closest-player search, and an unset camera-space position */
@@ -149,7 +166,7 @@ dActor_c::dActor_c() : mActorListNode(this) {
         {
             int clipDistance;
             int farDistance = info->farDistance;
-            if (IsGameMode(2))
+            if (IsGameMode(GAME_MODE_CASTLE_FALL))
                 clipDistance = info->clipDistance + FX32_CONST(2000);
             else
                 clipDistance = info->clipDistance;
@@ -189,7 +206,7 @@ bool dActor_c::BeforeInitResources()
 void dActor_c::AfterInitResources(u32 vfSuccess)
 {
     dBase_c::AfterInitResources(vfSuccess);
-    mFlags |= 0x38;
+    mFlags |= ACTOR_MFLAG_NOT_VISIBLE;
 }
 
 int dActor_c::BeforeCleanupResources()
@@ -237,7 +254,7 @@ int dActor_c::BeforeBehavior()
 
     signed char areaId = mAreaId;
     if (areaId >= 0 && !IsAreaShowing(areaId)) {
-        mFlags |= 0x38;
+        mFlags |= ACTOR_MFLAG_NOT_VISIBLE;
         mCamSpacePos.x = ACTOR_DIST_MAX;
         mCamSpacePos.y = ACTOR_DIST_MAX;
         mCamSpacePos.z = ACTOR_DIST_MAX;
@@ -270,7 +287,7 @@ int dActor_c::BeforeBehavior()
         }
     }
 
-    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0 ||
+    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0 || // the three flags are bytes: the low byte of their OR
         (((mFlags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN)) == (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN) || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
          gSessionState == SESSION_NONE))
         return 0;
@@ -358,7 +375,7 @@ dActor_c *dActor_c::Spawn(u32 actorID, u32 spawnParam, const Vector3 &pos,
                     const Vector3_16 *rot, s8 areaID, s16 deathTableID)
 {
     ((SpawnArg *)&pos)->StageNextSpawn(rot, areaID, deathTableID);
-    return (dActor_c *)dBase_c::Spawn(actorID, gCurrentScene, spawnParam, 2);
+    return (dActor_c *)dBase_c::Spawn(actorID, gCurrentScene, spawnParam, 2); // the fourth argument of dBase_c::Spawn
 }
 
 /* The radius, clip distance and far distance are stored at 1/8 scale, the
@@ -599,9 +616,9 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
     ang0 = angle;
     rot = 0;
     id = ACTOR_ID_COIN;
-    param = 2;
+    param = 2; // daCoin_c behavior 2 (the low nibble of the param)
     deathId = -1;
-    prev = 0xff;
+    prev = 0xff; // no previous angle yet
 
     if (count > 1) {
         if (spread < FX32_CONST(4))
@@ -620,7 +637,7 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
             r >>= 16;
 
             actor->mPrevAngle.x = 0;
-            spread = ((u32)spread * ((r % 50) + 100)) / 100;
+            spread = ((u32)spread * ((r % COIN_SPREAD_RANGE_PERCENT) + COIN_SPREAD_MIN_PERCENT)) / COIN_SPREAD_MIN_PERCENT;
             prev = ang;
             actor->mPrevAngle.y = (s16)(ang0 + ang);
             actor->mPrevAngle.z = 0;
@@ -641,7 +658,7 @@ void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
         return;
     if (count == 0)
         return;
-    if (coinKind >= 3)
+    if (coinKind >= NUM_COIN_KINDS)
         return;
 
     if (player.mIsUnderwater)
@@ -667,18 +684,18 @@ void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
     /* A coin of the same kind (actor 0x120, 0x121 or 0x122, all daCoin_c),
        spawned above the player; it then tracks mFollowTarget every frame. */
     daCoin_c *coin =
-        static_cast<daCoin_c *>(Spawn(sCoinActorIDs[coinKind], 8, spawnPos, 0, player.mAreaId, -1));
+        static_cast<daCoin_c *>(Spawn(sCoinActorIDs[coinKind], 8, spawnPos, 0, player.mAreaId, -1)); // daCoin_c behavior 8 (the low nibble of the param)
     if (coin != 0)
         coin->mFollowTarget = &player;
 }
 
 /* The landing thump's sound: 0xa for 0x380, 9 for 0x40. */
 void dActor_c::PlayLandingSound(u32 flags) {
-    if (flags & 0x380) {
+    if (flags & LANDING_FLAGS_HEAVY) {
         Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
         return;
     }
-    if (flags & 0x40) {
+    if (flags & LANDING_FLAGS_LIGHT) {
         Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
         return;
     }
@@ -687,7 +704,7 @@ void dActor_c::PlayLandingSound(u32 flags) {
 int dActor_c::JumpedOnByPlayer(dCc_c &clsn, daPly_c &player) {
     s32 vel = player.mSpeed.y;
 
-    if (clsn.flags & 6) {
+    if (clsn.flags & (DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE)) {
         if (vel < 0 && player.mIsAirborne != 0 && mPos.y < player.mPos.y - FX32_CONST(10))
             return 1;
         return 0;
@@ -742,8 +759,8 @@ s16 dActor_c::ReflectAngle(fx32 normalX, fx32 normalZ, s16 angToReflect) {
 int dActor_c::GetSubtraction(short a, short b)
 {
     int d = (short)(b - a);
-    if (d == -0x8000)
-        d = -0x7fff;
+    if (d == -0x8000) // -0x8000 has no positive s16: use -0x7fff so the negation below fits
+        d = -0x7fff; // see above
     if (d < 0)
         d = (short)(-d);
     return d;
@@ -812,7 +829,7 @@ Matrix4x3 *dActor_c::UpdateCarry(daPly_c &player, const Vector3 &vec) {
     dExtSimpleModel_c *body = (dExtSimpleModel_c *)player.GetBodyModel();
     Matrix4x3 *bones = body->data.transforms;
     gScratchMtx = body->mat4x3;
-    MTX_Concat43(&bones[14], &gScratchMtx, &gScratchMtx);
+    MTX_Concat43(&bones[14], &gScratchMtx, &gScratchMtx); // bone 14 of the player's body model
     t.x = gScratchMtx.t.x;
     t.y = gScratchMtx.t.y;
     t.z = gScratchMtx.t.z;
@@ -822,13 +839,13 @@ Matrix4x3 *dActor_c::UpdateCarry(daPly_c &player, const Vector3 &vec) {
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     Vector3 asr;
     /* vec is a const reference; Vec3_Asr's definition is not const-qualified. */
-    Vec3_Asr(&asr, const_cast<Vector3 *>(&vec), 3);
+    Vec3_Asr(&asr, const_cast<Vector3 *>(&vec), 3); // vec is scaled down by 8 into the model matrix space
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     mPos.x = gScratchMtx.t.x;
     mPos.y = gScratchMtx.t.y;
     mPos.z = gScratchMtx.t.z;
     Vector3 lsl;
-    Vec3_Lsl(&lsl, &mPos, 3);
+    Vec3_Lsl(&lsl, &mPos, 3); // and mPos is scaled back up by 8
     mPos.x = lsl.x;
     mPos.y = lsl.y;
     mPos.z = lsl.z;
@@ -878,7 +895,7 @@ void dActor_c::OnHitFromUnderneath(dActor_c &attacker) {}
 
 int dActor_c::OnAimedAtWithEgg()
 {
-    return 0x14000;
+    return EGG_AIM_DISTANCE;
 }
 
 Vector3 dActor_c::OnAimedAtWithEggReturnVec()
@@ -898,7 +915,7 @@ dActor_c *dActor_c::SpawnNumber(const Vector3 &pos, u32 value, bool packLowNibbl
 
     if (packLowNibble)
         number =
-            static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, (value & 0xf) | 0x10, pos, 0, mAreaId, -1));
+            static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, (value & OBJ_NUMBER_VALUE_MASK) | OBJ_NUMBER_SHOWN_PARAM, pos, 0, mAreaId, -1));
     else
         number = static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, value, pos, 0, mAreaId, -1));
 
@@ -921,17 +938,17 @@ s32 dActor_c::TrackStar(u32 starIdx, u32 markerType)
 {
     s32 type = markerType;
 
-    if (markerType == 2) {
+    if (markerType == STAR_MARKER_POWER_STAR) {
         if (starIdx != gCurrentStarId) {
-            if (SublevelToLevel(gCurrentSublevel) <= 0xe)
+            if (SublevelToLevel(gCurrentSublevel) <= COURSE_RAINBOW_CRUISE)
                 return -1;
         }
         if (IsStarCollectedInCurLevel(starIdx))
-            type = 3;
+            type = STAR_MARKER_COLLECTED;
     }
 
     s8 slot;
-    for (slot = 0; slot < 12; slot++) {
+    for (slot = 0; slot < NUM_STAR_MARKERS; slot++) {
         if (STAR_MARKERS[slot] == 0) {
             SetStarMarker(slot, this, type);
             return slot;
@@ -946,7 +963,7 @@ void dActor_c::UntrackStar(s8 &starID)
     if (slot < 0)
         return;
 
-    SetStarMarker(slot, 0, 2);
+    SetStarMarker(slot, 0, STAR_MARKER_POWER_STAR);
     starID = -1;
 }
 
@@ -978,8 +995,8 @@ s32 dActor_c::GetWaterHeightWDW()
     s32 height = mPos.y;
     if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 0) {
         unsigned int level = gLevelEntryBand;
-        if (level >= 3)
-            level = 2;
+        if (level >= NUM_WDW_WATER_HEIGHTS)
+            level = NUM_WDW_WATER_HEIGHTS - 1;
         height = sWdwWaterHeights[level];
     }
     return height;
@@ -1173,7 +1190,7 @@ static const int kPoolDist = 0x8777;
 namespace Sound {
 
 int PlaySecretSound(dActor_c *actor, u16 *counter) {
-    if (*counter < 75) {
+    if (*counter < SECRET_JINGLE_FRAMES) {
         Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
     } else if (Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
@@ -1186,7 +1203,7 @@ int PlaySecretSound(dActor_c *actor, u16 *counter) {
 namespace Sound {
 
 int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
-    if (*counter < 25) {
+    if (*counter < SMALL_SECRET_JINGLE_FRAMES) {
         Sound::PlaySub(NCS_BGM_HAPPY, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
     } else if (Sound::PlaySub(NCS_BGM_HAPPY, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
@@ -1197,7 +1214,7 @@ int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
 }
 
 int PlayStarSound(dActor_c *actor, u16 *counter) {
-    if (*counter < 105) {
+    if (*counter < STAR_JINGLE_FRAMES) {
         Sound::PlaySub(NCS_BGM_STAR, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
     } else if (Sound::PlaySub(NCS_BGM_STAR, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
@@ -1210,14 +1227,14 @@ void dActor_c::MakeVanishLuigiWork(dCc_c &clsn)
 {
     daPly_c *player;
 
-    clsn.flags &= ~2;
+    clsn.flags &= ~DCC_CHAR_MOVEMENT;
 
     player = ClosestPlayer();
     if (player == 0)
         return;
 
     if (player->mIsVanish)
-        clsn.flags |= 2;
+        clsn.flags |= DCC_CHAR_MOVEMENT;
 }
 
 /* MakeVanishLuigiWork again, taking the cylinder by pointer; the ROM keeps
@@ -1225,12 +1242,12 @@ void dActor_c::MakeVanishLuigiWork(dCc_c &clsn)
 void dActor_c::MakeVanishLuigiWorkByPtr(dCc_c *clsn) {
     daPly_c *player;
 
-    clsn->flags &= ~2;
+    clsn->flags &= ~DCC_CHAR_MOVEMENT;
     player = ClosestPlayer();
     if (player == 0)
         return;
     if (player->mIsVanish)
-        clsn->flags |= 2;
+        clsn->flags |= DCC_CHAR_MOVEMENT;
 }
 
 /* True only while the actor is off screen (mFlags 0x08), nothing forces it to

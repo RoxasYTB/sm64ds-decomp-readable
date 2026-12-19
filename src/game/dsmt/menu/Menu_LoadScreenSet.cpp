@@ -10,12 +10,13 @@
 #define SCREEN_SET_BG_PLTT FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN
 #define SCREEN_SET_OBJ_CHAR FILE_CACHE_D_2D_BTM_ICON_NCG_BIN
 #define SCREEN_SET_OBJ_PLTT FILE_CACHE_D_2D_BTM_ICON_NCL_BIN
-#define SCREEN_SET_OBJ_HALF_SIZE 0x2000 /* 8 KiB per OBJ character half */
+#define SCREEN_SET_OBJ_HALF_SIZE OBJ_CHAR_HALF_BYTES
 #define SCREEN_SET_BG3_CHAR_SIZE 0x4000 /* 16 KiB */
 #define SCREEN_SET_BG_PLTT_SIZE 0x200 /* 256 colours */
-#define SCREEN_SET_OBJ_PLTT_ROW 6
+#define SCREEN_SET_OBJ_PLTT_ROW 6 /* row 6 of the file's 16-colour rows */
 #define SCREEN_SET_OBJ_PLTT_DST 0x1e0 /* OBJ palette 15 */
 #define SCREEN_SET_PLTT_ROW_SIZE 0x20 /* 16 colours */
+#define SCREEN_SET_PLTT_ROW_COLORS 16
 
 extern "C" void *FileCache_Get(int n);
 extern void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1,
@@ -38,7 +39,7 @@ extern "C" void Menu_LoadScreenSet(int idx) {
     switch (idx) {
     case 0:
         return;
-    case 1: {
+    case MENU_SET_TITLE: {
         void *sheet = FileCache_Get(SCREEN_SET_FONT_SHEET);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
@@ -50,7 +51,7 @@ extern "C" void Menu_LoadScreenSet(int idx) {
         Palette_Load(display->palettes[1], 0, 0, 0);
         GX_LoadOBJ(FileCache_Get(SCREEN_SET_OBJ_CHAR), SCREEN_SET_OBJ_HALF_SIZE, SCREEN_SET_OBJ_HALF_SIZE);
         /* file 0x2d is 16-colour rows; its row 6 becomes OBJ palette 15 */
-        GX_LoadOBJPltt(((const u16(*)[16])FileCache_Get(SCREEN_SET_OBJ_PLTT))[SCREEN_SET_OBJ_PLTT_ROW], SCREEN_SET_OBJ_PLTT_DST, SCREEN_SET_PLTT_ROW_SIZE);
+        GX_LoadOBJPltt(((const u16(*)[SCREEN_SET_PLTT_ROW_COLORS])FileCache_Get(SCREEN_SET_OBJ_PLTT))[SCREEN_SET_OBJ_PLTT_ROW], SCREEN_SET_OBJ_PLTT_DST, SCREEN_SET_PLTT_ROW_SIZE);
         FileCache_Release(SCREEN_SET_OBJ_CHAR);
         FileCache_Release(SCREEN_SET_OBJ_PLTT);
 
@@ -60,12 +61,12 @@ extern "C" void Menu_LoadScreenSet(int idx) {
         FileCache_Release(langFile);
         FileCache_Release(SCREEN_SET_BG_PLTT);
 
-        Menu_LoadSubObjChars(1);
-        CharRecord_Load(display->characters[0], 8, 0);
-        Palette_Load(display->palettes[0], 3, 0, 0);
+        Menu_LoadSubObjChars(MENU_OBJ_CHARS_TITLE);
+        CharRecord_Load(display->characters[0], CHAR_TARGET_SUB_BG2, 0);
+        Palette_Load(display->palettes[0], PALETTE_TARGET_SUB_BG, 0, 0);
         MenuText_LoadFontPalette();
     } break;
-    case 3: {
+    case MENU_SET_FILE_SELECT: {
         void *sheet = FileCache_Get(SCREEN_SET_FONT_SHEET);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
@@ -73,12 +74,12 @@ extern "C" void Menu_LoadScreenSet(int idx) {
         void *messages = work->settings->bootArgs->messages;
         MenuText_Init(0, sheet, 0, mainBg1, subBg1, mainBg3, messages);
 
-        Menu_LoadSubObjChars(2);
-        CharRecord_Load(display->characters[3], 9, 0);
-        Palette_Load(display->palettes[2], 3, 0, 0);
+        Menu_LoadSubObjChars(MENU_OBJ_CHARS_FILE_SELECT);
+        CharRecord_Load(display->characters[3], CHAR_TARGET_SUB_BG3, 0);
+        Palette_Load(display->palettes[2], PALETTE_TARGET_SUB_BG, 0, 0);
         MenuText_LoadFontPalette();
     } break;
-    case 2:
+    case MENU_SET_PICKER:
         break;
     }
 }

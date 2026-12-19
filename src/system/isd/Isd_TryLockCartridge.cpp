@@ -1,6 +1,11 @@
 #include "types.h"
 #include "nitro/os/spinLock.h"
 
+#define ISD_CARTRIDGE_LOCK_ID 0x70 /* the lock ID the debugger code locks the cartridge with */
+#define ISD_LOCK_FLAG_IRQ  1 /* set when the IRQ state was nonzero before the lock */
+#define ISD_LOCK_FLAG_FIQ  2 /* ...and the FIQ state */
+#define ISD_LOCK_FLAG_TOOK 0x20 /* this call took the lock itself */
+
 namespace IRQ {
 void SetFIQState(bool);
 void SetIRQState(bool);
@@ -21,7 +26,7 @@ int Isd_TryLockCartridge(int *out) {
     int fiq = DisableFiqGetPrevious();
     int locked = 0;
     int took = 0;
-    if (OS_TryLockCartridge(0x70) == 0) {
+    if (OS_TryLockCartridge(ISD_CARTRIDGE_LOCK_ID) == 0) {
         took = 1;
         locked = 1;
     } else if (OS_ReadOwnerOfLockCartridge() & OS_MAINP_LOCKED_FLAG) {
@@ -30,13 +35,13 @@ int Isd_TryLockCartridge(int *out) {
     if (locked) {
         int f = 0;
         if (irq) {
-            f |= 1;
+            f |= ISD_LOCK_FLAG_IRQ;
         }
         if (fiq) {
-            f |= 2;
+            f |= ISD_LOCK_FLAG_FIQ;
         }
         if (took) {
-            f |= 0x20;
+            f |= ISD_LOCK_FLAG_TOOK;
         }
         *out = f;
     } else {

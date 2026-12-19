@@ -253,10 +253,10 @@ s32 dScMgJump_c::InitResources()
     Deallocate(buf2);
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    G3X_SetFog(false, 0, 2, 0x1000);
+    G3X_SetFog(false, 0, 2, 0x1000); /* fog off; slope 2, offset 0x1000 kept for when it is enabled */
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]); /* sine of 22.5 deg: entry 256 of the 4096-entry table, two fx32 per entry */
 
     this->mCameras[0].mLookAt.x = 0;
     this->mCameras[0].mLookAt.y = -FX32_CONST(100);

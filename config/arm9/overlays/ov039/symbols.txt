@@ -20,31 +20,8 @@ sHabatakeViews kind:data(any) addr:0x02111454
 sHabatakeObjSubTables kind:data(any) addr:0x02111470
 sHabatakeEntrances kind:data(any) addr:0x02111498
 sHabatakeClps kind:data(any) addr:0x021114d8
-data_ov039_0211150c kind:data(any) addr:0x0211150c ambiguous
 sHabatakeArea0Objects kind:data(any) addr:0x02111518
-data_ov039_02111520 kind:data(any) addr:0x02111520 ambiguous
-data_ov039_0211153c kind:data(any) addr:0x0211153c ambiguous
-data_ov039_02111548 kind:data(any) addr:0x02111548 ambiguous
-data_ov039_0211155c kind:data(any) addr:0x0211155c ambiguous
-data_ov039_02111560 kind:data(any) addr:0x02111560 ambiguous
-data_ov039_0211159c kind:data(any) addr:0x0211159c ambiguous
-data_ov039_021115bc kind:data(any) addr:0x021115bc ambiguous
-data_ov039_021115e0 kind:data(any) addr:0x021115e0 ambiguous
-data_ov039_021115e4 kind:data(any) addr:0x021115e4 ambiguous
-data_ov039_021115f4 kind:data(any) addr:0x021115f4 ambiguous
-data_ov039_02111624 kind:data(any) addr:0x02111624 ambiguous
-data_ov039_02111640 kind:data(any) addr:0x02111640 ambiguous
 sHabatakeArea0SimpleObjects kind:data(any) addr:0x02111658
-data_ov039_02111660 kind:data(any) addr:0x02111660 ambiguous
-data_ov039_02111680 kind:data(any) addr:0x02111680 ambiguous
-data_ov039_021116a0 kind:data(any) addr:0x021116a0 ambiguous
-data_ov039_021116c0 kind:data(any) addr:0x021116c0 ambiguous
-data_ov039_021116e0 kind:data(any) addr:0x021116e0 ambiguous
-data_ov039_02111700 kind:data(any) addr:0x02111700 ambiguous
-data_ov039_02111720 kind:data(any) addr:0x02111720 ambiguous
-data_ov039_02111740 kind:data(any) addr:0x02111740 ambiguous
-data_ov039_02111760 kind:data(any) addr:0x02111760 ambiguous
-data_ov039_02111768 kind:data(any) addr:0x02111768 ambiguous
 _ZTI11daObjKumo_c kind:data(any) addr:0x02111818
 _ZTS11daObjKumo_c kind:data(any) addr:0x02111824
 g_profile_OBJ_KUMO kind:data(any) addr:0x02111834 ambiguous

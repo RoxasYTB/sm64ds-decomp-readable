@@ -158,7 +158,6 @@ gEyknDeathAnimationFile kind:bss addr:0x02123048
 gEyknModelFile kind:bss addr:0x02123050
 @182 kind:bss addr:0x02123058
 @183 kind:bss addr:0x02123064
-data_ov071_0212306c kind:bss addr:0x0212306c ambiguous
 @184 kind:bss addr:0x02123070
 @185 kind:bss addr:0x0212307c
 gEyknStates kind:bss addr:0x02123088

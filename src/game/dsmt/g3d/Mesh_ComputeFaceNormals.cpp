@@ -1,5 +1,7 @@
 //cpp
+#include "Ov007Mesh.h"
 #include "common.h"
+#include "Ov007Fixed.h"
 #include "nitro/fx/fx.h"
 
 extern "C" {
@@ -7,7 +9,7 @@ extern void Math_NormalizeVectors16(Vector3_16 *vectors, int count, int clamp);
 
 /* Fixed-point rounding after the cross-product multiplies. */
 static inline s16 Fx12Round(int x) {
-    return (s16)((x + 0x800) >> 12);
+    return (s16)((x + FX_ROUND_HALF) >> 12);
 }
 
 /* Kept as an inline helper: spelling the same z differences as plain subtraction
@@ -92,7 +94,7 @@ void Mesh_ComputeFaceNormals(Vector3_16 *out, int cellColumns, int cellRows, con
                     }
                     nextRow = nextRight;
                     curRow = currRight;
-                    normal += 2;
+                    normal += NORMALS_PER_CELL;
                     column = column + 1;
                 } while (column < cellColumns);
             }

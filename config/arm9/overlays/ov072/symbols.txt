@@ -161,7 +161,6 @@ sBgSnmHedModelFileDtorNode kind:bss addr:0x02122bdc
 sBigSnowmanCryTextureSequenceFileDtorNode kind:bss addr:0x02122be8
 sBigSnowmanSmileTextureSequenceFileDtorNode kind:bss addr:0x02122bf4
 gBgSnmHedStates kind:bss addr:0x02122c00
-data_ov072_02122c08 kind:bss addr:0x02122c08 ambiguous
 gdaBgSnwmnBigSnowmanBodyModelFile kind:bss addr:0x02122c40
 gdaBgSnwmnBigSnowmanHeadModelFile kind:bss addr:0x02122c48
 gdaBgSnwmnBigSnowmanSmileTextureSequenceFile kind:bss addr:0x02122c50
@@ -180,7 +179,6 @@ data_ov072_02122cc4 kind:bss addr:0x02122cc4
 data_ov072_02122cd0 kind:bss addr:0x02122cd0
 data_ov072_02122cdc kind:bss addr:0x02122cdc
 data_ov072_02122ce8 kind:bss addr:0x02122ce8
-data_ov072_02122cf0 kind:bss addr:0x02122cf0 ambiguous
 data_ov072_02122cf4 kind:bss addr:0x02122cf4
 data_ov072_02122d00 kind:bss addr:0x02122d00
 data_ov072_02122d0c kind:bss addr:0x02122d0c
@@ -192,4 +190,3 @@ data_ov072_02122d48 kind:bss addr:0x02122d48
 data_ov072_02122d54 kind:bss addr:0x02122d54
 data_ov072_02122d60 kind:bss addr:0x02122d60
 gPenguinBabyStates kind:bss(size=0x60) addr:0x02122d6c
-data_ov072_02122dc4 kind:bss(size=0x0) addr:0x02122dc4 ambiguous

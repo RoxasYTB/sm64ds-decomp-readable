@@ -10,6 +10,8 @@
 #include "nitro/os/interrupt.h"
 #include "nitro/spi/pm.h"
 
+#define MI_WRAM_ARM7_ALL 3 /* the WRAMCNT mode that gives the whole shared WRAM to the ARM7 */
+
 extern "C" {
 
 extern void OS_InitArena(void);
@@ -27,7 +29,7 @@ void OS_Init(void) {
     OS_InitArenaEx();
     OS_InitIrqTable();
     OS_InitException();
-    MI_SetWramBank(3);
+    MI_SetWramBank(MI_WRAM_ARM7_ALL);
     OS_InitVAlarm();
     OS_InitThread();
     OS_InitReset();

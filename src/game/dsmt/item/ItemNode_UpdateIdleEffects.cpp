@@ -3,9 +3,16 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
+#include "Ov007Fixed.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
+
+#define BANNER_WIGGLE_FIRST_TICK 40 /* the banner's wiggle starts this many ticks into its state... */
+#define BANNER_WIGGLE_PERIOD 270    /* ...and repeats every this many */
+#define WIGGLE_FRAMES 60            /* length of the wiggle */
+#define BOBBER_PERIOD_FRAMES 50     /* one sine period of the bobbing node */
+#define BOBBER_PIXELS 3             /* its amplitude, px */
 
 extern "C" {
 
@@ -22,7 +29,7 @@ void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
     int ticks = item->state->stateTicks;
 
     switch (id) {
-    case 1: {
+    case ITEM_NODE_BANNER: {
         Ov007Work *work = gMenuWork;
         short screen = work->states[STATES_SCREEN]->currentState;
         if (screen == SCREEN_TITLE) {
@@ -32,34 +39,34 @@ void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
         }
         if (screen == SCREEN_PICKER_SHOW)
             return;
-        if (ticks < 40)
+        if (ticks < BANNER_WIGGLE_FIRST_TICK)
             return;
-        if (FX_ModS32(ticks - 40, 270) != 0)
+        if (FX_ModS32(ticks - BANNER_WIGGLE_FIRST_TICK, BANNER_WIGGLE_PERIOD) != 0)
             return;
         {
             Ov007Item *wiggling = self->item;
-            wiggling->wiggleFrames = 60;
+            wiggling->wiggleFrames = WIGGLE_FRAMES;
             wiggling->wiggleTimer = wiggling->wiggleFrames;
         }
         return;
     }
-    case 0: {
-        int phase = FX_ModS32(ticks, 50);
+    case ITEM_NODE_BOBBER: {
+        int phase = FX_ModS32(ticks, BOBBER_PERIOD_FRAMES);
         int angle;
         short sine, base;
         Ov007Item *work;
-        phase = ProgressRatio(phase, 50);
-        angle = (-phase) * 0xffff;
+        phase = ProgressRatio(phase, BOBBER_PERIOD_FRAMES);
+        angle = (-phase) * ANGLE_TURN_MAX;
         angle = ((unsigned)(angle << 4)) >> 0x10;
         sine = FX_SinIdx(angle >> 4);
         work = self->item;
         base = work->layout->homeY;
-        work->posY = sine * 3 + (base << 12);
+        work->posY = sine * BOBBER_PIXELS + (base << 12);
         return;
     }
-    case 7: {
+    case ITEM_NODE_SETTINGS_CURSOR: {
         Ov007Work *work = gMenuWork;
-        Ov007ItemView *view = work->itemViews[8];
+        Ov007ItemView *view = work->itemViews[BUTTON_SETTINGS_OK];
         Ov007Item *viewItem = view->item;
         short viewState = viewItem->state->currentState;
         if (viewState == ITEM_SHOWN) {

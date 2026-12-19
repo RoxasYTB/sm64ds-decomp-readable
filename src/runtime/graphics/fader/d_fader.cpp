@@ -27,6 +27,10 @@
 
 // These helpers have native definitions but no shared declaration yet.
 #include "nitro/os/cache.h"
+
+#define FADER_BRIGHTNESS_MAX   16 /* master brightness runs from -16 (black) to 16 (white) */
+#define FADER_BACKDROP_BYTES   2  /* sFaderBlackBackdrop is one palette color */
+#define FADER_BLEND_ALL_PLANES (GX_PLANEMASK_ALL | GX_BLEND_PLANEMASK_BD) /* G2_SetBlendBrightness plane mask: every layer and the backdrop */
 int ApproachLinear(fx32 &value, fx32 target, fx32 step);
 
 /* Black backdrop colour AdvanceFade reloads (first halfword). The symbol
@@ -60,12 +64,12 @@ void dFdBrightness_c::AdvanceFade()
     level = -(currInterp << 4) >> 12;
     GX_SetMasterBrightness(level);
     GXS_SetMasterBrightness(level);
-    if (level > -16)
+    if (level > -FADER_BRIGHTNESS_MAX)
         return;
 
-    DC_FlushRange(sFaderBlackBackdrop, 2);
-    GX_LoadBGPltt(sFaderBlackBackdrop, 0, 2);
-    GXS_LoadBGPltt(sFaderBlackBackdrop, 0, 2);
+    DC_FlushRange(sFaderBlackBackdrop, FADER_BACKDROP_BYTES);
+    GX_LoadBGPltt(sFaderBlackBackdrop, 0, FADER_BACKDROP_BYTES);
+    GXS_LoadBGPltt(sFaderBlackBackdrop, 0, FADER_BACKDROP_BYTES);
 }
 
 /* Fade out over `frames` frames: the same rate with the sign flipped.
@@ -126,7 +130,7 @@ void dFdBrightness_c::SetToStart()
 void dFader_c::AdvanceInterp()
 {
     fx32 step = speed;
-    fx32 target = step >= 0 ? 0x1000 : 0;
+    fx32 target = step >= 0 ? FX32_ONE : 0;
     if (step < 0)
         step = -step;
     ApproachLinear(currInterp, target, step);
@@ -143,11 +147,11 @@ void dFdColor_c::AdvanceFade()
     if (currInterp == old) return;
     {
         unsigned short color = this->color;
-        int m = color ? 16 : -16;
+        int m = color ? FADER_BRIGHTNESS_MAX : -FADER_BRIGHTNESS_MAX;
         int r = (currInterp * m) >> 12;
         if (r != 0) {
-            G2_SetBlendBrightness(0x3f, r);
-            G2S_SetBlendBrightness(0x3f, r);
+            G2_SetBlendBrightness(FADER_BLEND_ALL_PLANES, r);
+            G2S_SetBlendBrightness(FADER_BLEND_ALL_PLANES, r);
         } else {
             G2_BlendNone();
             G2S_BlendNone();
@@ -179,7 +183,7 @@ void dFdWipe_c::AdvanceFade()
     cur = currInterp;
     if (cur == 0 && cur == old) return;
     if (cur == FX32_ONE) {
-        G2_SetBlendBrightness(0x3f, -16);
+        G2_SetBlendBrightness(FADER_BLEND_ALL_PLANES, -FADER_BRIGHTNESS_MAX);
     } else {
         if (speed != 0) {
             if (old != FX32_ONE)
@@ -187,7 +191,7 @@ void dFdWipe_c::AdvanceFade()
         }
         if (currInterp != 0) {
             fx32 scale = FX_MUL(FX32_CONST(1) - currInterp, FX32_CONST(32));
-            Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, -0x1000);
+            Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, -FX32_ONE);
             Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, scale, scale, scale);
             Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, DEG(90));
             model.data.Render(&gScratchMtx, 0);
@@ -197,11 +201,11 @@ void dFdWipe_c::AdvanceFade()
         return;
     {
         u16 color = this->color;
-        int m = color ? 16 : -16;
+        int m = color ? FADER_BRIGHTNESS_MAX : -FADER_BRIGHTNESS_MAX;
         int prod = currInterp * m;
         int r = prod >> 12;
         if (r != 0) {
-            G2S_SetBlendBrightness(0x3f, r);
+            G2S_SetBlendBrightness(FADER_BLEND_ALL_PLANES, r);
         } else {
             G2_BlendNone();
             G2S_BlendNone();

@@ -24,6 +24,15 @@
 #include "Memory.h"
 #include "private/particle_resource_header.h"
 
+#define PAL_LOW_ALIGN      8  /* low-address palette blocks are 8-byte aligned */
+#define PAL_HIGH_ALIGN     16 /* high-address palette blocks are 16-byte aligned */
+#define PARTICLE_POLYID_MIN 0x1a /* polygon IDs the particle systems cycle through */
+#define PARTICLE_POLYID_MAX 0x3e
+#define PARTICLE_POLYGON_ATTR 0x8000 /* POLYGON_ATTR bit 15 */
+#define LZ77_MAGIC_SIZE    4   /* the compressed stream starts after the 4-byte magic */
+#define LZ77_SIZE_SHIFT    8   /* the size word keeps the decompressed size above the type byte */
+#define SPL_FLAG_SELF_DESTRUCT 0x4000 /* SystemDefinition::Data flags bit 14 */
+
 void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *renderState);
 extern "C" {
 
@@ -90,13 +99,13 @@ u32 Texture::AllocTexVram(u32 size, bool isTexel4x4)
 u32 Texture::AllocPalVram(u32 size, bool fromLowAddress)
 {
     if (fromLowAddress) {
-        u32 alignedSize = (size + 7) & ~7;
+        u32 alignedSize = (size + PAL_LOW_ALIGN - 1) & ~(PAL_LOW_ALIGN - 1);
         u32 address = sParticlePalVramLowCursor;
         sParticlePalVramLowCursor = address + alignedSize;
         return address;
     }
 
-    u32 alignedSize = (size + 15) & ~15;
+    u32 alignedSize = (size + PAL_HIGH_ALIGN - 1) & ~(PAL_HIGH_ALIGN - 1);
     u32 address = sParticlePalVramHighCursor - alignedSize;
     sParticlePalVramHighCursor = address;
     return address;
@@ -139,18 +148,18 @@ void dPa_c::Initialise() {
     sParticlePalVramLowCursor = Vram_GetPaletteStart();
     sParticlePalVramHighCursor = Vram_GetPaletteEnd();
 
-    mManager = (Particle::Manager *)SPLManager_New(Particle_AllocFromHeap, countA, countB, 0x1a, 0x3e);
-    mManager->mPolygonAttr = 0x8000;
+    mManager = (Particle::Manager *)SPLManager_New(Particle_AllocFromHeap, countA, countB, PARTICLE_POLYID_MIN, PARTICLE_POLYID_MAX);
+    mManager->mPolygonAttr = PARTICLE_POLYGON_ATTR;
 
-    if (memcmp((u8 *)gEmbeddedParticleResource, sLz77Magic, 4) != 0) {
+    if (memcmp((u8 *)gEmbeddedParticleResource, sLz77Magic, LZ77_MAGIC_SIZE) != 0) {
         mResourceFile = (void *)gEmbeddedParticleResource;
     } else {
         /* The compressed stream starts at +4; its header word carries the
            decompressed size in the upper 24 bits. */
         char *file = (char *)gEmbeddedParticleResource;
-        u32 size = *(u32 *)(file + 4) >> 8;
+        u32 size = *(u32 *)(file + LZ77_MAGIC_SIZE) >> LZ77_SIZE_SHIFT;
         void *dst = Memory::Allocate(size);
-        DecompressLZ16(file + 4, dst);
+        DecompressLZ16(file + LZ77_MAGIC_SIZE, dst);
         DC_StoreRange(dst, size);
         mResourceFile = dst;
     }
@@ -397,7 +406,7 @@ namespace Particle {
 
 void SetSelfDestructFlag(u32 definitionID)
 {
-    gParticleControl->mManager->mDefinitions[definitionID].data->flags |= 0x4000;
+    gParticleControl->mManager->mDefinitions[definitionID].data->flags |= SPL_FLAG_SELF_DESTRUCT;
 }
 
 }

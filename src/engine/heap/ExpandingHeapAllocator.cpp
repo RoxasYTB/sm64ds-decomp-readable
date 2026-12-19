@@ -31,6 +31,14 @@
 #include "msl/stdlib.h"
 #include "nitro/mi/memory.h"
 
+#define HEAP_GROUP_ID_SHIFT   0 /* attribute bits 0-7: the group ID */
+#define HEAP_GROUP_ID_BITS    8
+#define MBLOCK_ALIGN_SHIFT    8 /* block attribute bits 8-14: the alignment */
+#define MBLOCK_ALIGN_BITS     7
+#define MBLOCK_MODE_SHIFT     15 /* block attribute bit 15: the allocation direction */
+#define MBLOCK_MODE_BITS      1
+#define MBLOCK_NO_SIZE        0xffffffff /* "nothing found yet" in the best-fit searches */
+
 /* local extern: no header declares this yet. */
 
 extern "C" {
@@ -75,7 +83,7 @@ static inline int ComparePtr(const void *a, const void *b) {
 }
 
 static inline u16 GetOptForHeap(const NNSiFndHeapHead *pHeapHd) {
-    return (u16)NNSi_FndGetBitValue(pHeapHd->attribute, 0, 8);
+    return (u16)NNSi_FndGetBitValue(pHeapHd->attribute, HEAP_GROUP_ID_SHIFT, HEAP_GROUP_ID_BITS);
 }
 
 static inline void FillAllocMemory(NNSiFndHeapHead *pHeapHd, void *address, u32 size) {
@@ -115,19 +123,19 @@ static inline void *GetMBlockEndAddr(NNSiFndExpHeapMBlockHead *pMBHead) {
 }
 
 static inline u16 GetAlignmentForMBlock(const NNSiFndExpHeapMBlockHead *pMBlkHd) {
-    return (u16)NNSi_FndGetBitValue(pMBlkHd->attribute, 8, 7);
+    return (u16)NNSi_FndGetBitValue(pMBlkHd->attribute, MBLOCK_ALIGN_SHIFT, MBLOCK_ALIGN_BITS);
 }
 
 static inline void SetAlignmentForMBlock(NNSiFndExpHeapMBlockHead *pMBlkHd, u16 alignment) {
-    NNSi_FndSetBitValue(pMBlkHd->attribute, 8, 7, alignment);
+    NNSi_FndSetBitValue(pMBlkHd->attribute, MBLOCK_ALIGN_SHIFT, MBLOCK_ALIGN_BITS, alignment);
 }
 
 static inline void SetGroupIDForMBlock(NNSiFndExpHeapMBlockHead *pMBHead, u16 id) {
-    NNSi_FndSetBitValue(pMBHead->attribute, 0, 8, id);
+    NNSi_FndSetBitValue(pMBHead->attribute, HEAP_GROUP_ID_SHIFT, HEAP_GROUP_ID_BITS, id);
 }
 
 static inline void SetAllocDirForMBlock(NNSiFndExpHeapMBlockHead *pMBHead, u16 mode) {
-    NNSi_FndSetBitValue(pMBHead->attribute, 15, 1, mode);
+    NNSi_FndSetBitValue(pMBHead->attribute, MBLOCK_MODE_SHIFT, MBLOCK_MODE_BITS, mode);
 }
 
 static inline u16 GetAllocMode(NNSiFndExpHeapHead *pEHHead) {
@@ -298,7 +306,7 @@ void *AllocFromHead(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
 
     NNSiFndExpHeapMBlockHead *pMBlkHd = 0;
     NNSiFndExpHeapMBlockHead *pMBlkHdFound = 0;
-    u32 foundSize = 0xffffffff;
+    u32 foundSize = MBLOCK_NO_SIZE;
     void *foundMBlock = 0;
 
     for (pMBlkHd = pExpHeapHd->mbFreeList.head; pMBlkHd; pMBlkHd = pMBlkHd->pMBHeadNext) {
@@ -331,7 +339,7 @@ void *AllocFromTail(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
 
     NNSiFndExpHeapMBlockHead *pMBlkHd = 0;
     NNSiFndExpHeapMBlockHead *pMBlkHdFound = 0;
-    u32 foundSize = 0xffffffff;
+    u32 foundSize = MBLOCK_NO_SIZE;
     void *foundMBlock = 0;
 
     for (pMBlkHd = pExpHeapHd->mbFreeList.tail; pMBlkHd; pMBlkHd = pMBlkHd->pMBHeadPrev) {
@@ -545,7 +553,7 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) 
     {
         NNSiFndExpHeapHead *pEHHead = GetExpHeapHeadPtrFromHandle(heap);
         u32 maxSize = 0;
-        u32 offsetMin = 0xffffffff;
+        u32 offsetMin = MBLOCK_NO_SIZE;
         NNSiFndExpHeapMBlockHead *pMBlkHd;
 
         for (pMBlkHd = pEHHead->mbFreeList.head; pMBlkHd; pMBlkHd = pMBlkHd->pMBHeadNext) {

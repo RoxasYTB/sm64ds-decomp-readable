@@ -28,6 +28,11 @@
 #include "nitro/pxi/init.h"
 #include "nitro/spi/userInfo.h"
 
+#define TP_RESULT_DATA_MASK     0x00ff /* the PXI result byte: the result code or the data byte */
+#define TP_RESULT_COMMAND_MASK  0x7f00 /* the command echoed in the PXI result */
+#define TP_RESULT_COMMAND_SHIFT 8
+#define TP_DIV_ONE 0x10000000 /* 1.0 in 4.28 fixed point: the numerator of the dot size inverse */
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -166,7 +171,7 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
     u16 command;
 
     result = (data & SPI_PXI_DATA_MASK);
-    command = ((result & 0x7f00) >> 8);
+    command = ((result & TP_RESULT_COMMAND_MASK) >> TP_RESULT_COMMAND_SHIFT);
 
     if (err) {
         TPi_ErrorAtPxi(command);
@@ -193,7 +198,7 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
         return;
     }
 
-    switch ((result & 0x00ff)) {
+    switch ((result & TP_RESULT_DATA_MASK)) {
     case SPI_PXI_RESULT_SUCCESS:
         switch (command) {
         case SPI_PXI_COMMAND_TP_SAMPLING:
@@ -228,7 +233,7 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err) {
         tpState.command_flg &= ~(1 << command);
 
         if (tpState.callback) {
-            (tpState.callback)(command, (result & 0xff), 0);
+            (tpState.callback)(command, (result & TP_RESULT_DATA_MASK), 0);
         }
         break;
 
@@ -299,13 +304,13 @@ void TP_SetCalibrateParam(const TPCalibrateParam *param) {
 
     enabled = OS_DisableInterrupts();
 
-    CP_SetDiv32_32(0x10000000, param->xDotSize);
+    CP_SetDiv32_32(TP_DIV_ONE, param->xDotSize);
 
     tpState.calibrate.x0 = param->x0;
     tpState.calibrate.xDotSize = param->xDotSize;
     tpState.calibrate.xDotSizeInv = CP_GetDivResult32();
 
-    CP_SetDiv32_32(0x10000000, param->yDotSize);
+    CP_SetDiv32_32(TP_DIV_ONE, param->yDotSize);
 
     tpState.calibrate.y0 = param->y0;
     tpState.calibrate.yDotSize = param->yDotSize;
