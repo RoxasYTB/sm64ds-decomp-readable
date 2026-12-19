@@ -52,6 +52,12 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define NKNK_SLIDE_DECEL 0x4cc       /* SlideToStop's argument while the shell slides */
+#define NKNK_DIVE_SLIDE_DECEL 0x800  /* SlideToStop's argument in UpdateDive */
+#define NKNK_WALK_ACCEL 0x4cc        /* ApproachLinear step of mHorzSpeed while it walks */
+#define NKNK_VERT_SPEED_DIVISOR 30          /* mSpeed.y = distance / this: the vertical speed to cover it */
+#define NKNK_RANDOM_BIT15 0x8000     /* top bit of the 16-bit random value: a coin flip */
+
 #define NKNK_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
 
 #define NKNK_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
@@ -175,8 +181,8 @@ void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
 s32 daNknk_c::OnAimedAtWithEgg() {
     unsigned short v = actorID;
     int r;
-    if (v == 0xcb) r = 1; else r = 0;
-    if (r != 0) r = 0x46000; else r = 0x25800;
+    if (v == ACTOR_NOKONOKO) r = 1; else r = 0;
+    if (r != 0) r = FX32_CONST(70); else r = FX32_CONST(37.5);
     return r;
 }
 
@@ -209,7 +215,7 @@ int daNknk_c::InitResources()
         mScale.x = 0x599;
         mScale.y = 0x599;
         mScale.z = 0x599;
-        r = 0x1e000;
+        r = FX32_CONST(30);
         h = FX32_CONST(50);
     }
     else
@@ -219,7 +225,7 @@ int daNknk_c::InitResources()
         mScale.x = FX32_CONST(0.65);
         mScale.y = FX32_CONST(0.65);
         mScale.z = FX32_CONST(0.65);
-        r = 0x3c000;
+        r = FX32_CONST(60);
         h = FX32_CONST(100);
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
@@ -415,7 +421,7 @@ void daNknk_c::UpdateWait() {
         mState = NOSHELL_STATE_WALK;
     else
         mState = SHELL_STATE_WALK;
-    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000) {
+    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15) {
         int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
         mTargetAngle = (s16)(mPrevAngle.y - r);
     } else {
@@ -491,7 +497,7 @@ void daNknk_c::UpdateShellSlide() {
             wall->surface.CopyNormalTo(mWallNormal);
             mPrevAngle.y = ReflectAngle(mWallNormal.x, mWallNormal.z, mPrevAngle.y);
         }
-        SlideToStop(0x4cc);
+        SlideToStop(NKNK_SLIDE_DECEL);
         return;
     }
 
@@ -550,7 +556,7 @@ void daNknk_c::UpdateChaseShell() {
                 if (mTurnTimer != 0) {
                     mTurnTimer--;
                 } else {
-                    if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000)
+                    if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15)
                         mTargetAngle -=
                             ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
                     else
@@ -582,7 +588,7 @@ void daNknk_c::UpdateChaseShell() {
     mPrevAngle.y = mTargetAngle;
     mState = NOSHELL_STATE_DIVE;
     mHorzSpeed += mHorzSpeed / 5;
-    mSpeed.y = dist / 30;
+    mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
     SetAnimByIndex(ANIM_DIVE_ST);
     mTimer = NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES;
 }
@@ -609,7 +615,7 @@ void daNknk_c::UpdateDive() {
         return;
     }
     if (mHorzSpeed != 0) {
-        SlideToStop(0x800);
+        SlideToStop(NKNK_DIVE_SLIDE_DECEL);
         return;
     }
 
@@ -662,16 +668,16 @@ void daNknk_c::UpdateWalkNoShell() {
         mPrevAngle.y = mTargetAngle;
         mState = NOSHELL_STATE_DIVE;
         mHorzSpeed = FX32_CONST(24);
-        mSpeed.y = dist / 30;
+        mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
         SetAnimByIndex(ANIM_DIVE_ST);
         mTimer = NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES;
         return;
     }
 
     if (mKoopaVariant == KOOPA_VARIANT_SMALL)
-        ApproachLinear(mHorzSpeed, FX32_CONST(2), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(2), NKNK_WALK_ACCEL);
     else
-        ApproachLinear(mHorzSpeed, FX32_CONST(3), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(3), NKNK_WALK_ACCEL);
 
     TryStartRun();
 }
@@ -712,9 +718,9 @@ void daNknk_c::UpdateClosestPlayer(int lim) {
 
 void daNknk_c::UpdateWalkStart() {
     if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        ApproachLinear(mHorzSpeed, FX32_CONST(2), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(2), NKNK_WALK_ACCEL);
     } else {
-        ApproachLinear(mHorzSpeed, FX32_CONST(3), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(3), NKNK_WALK_ACCEL);
     }
     if (mAnmModel.Finished() == 0)
         return;
@@ -1059,7 +1065,7 @@ void daNknk_c::SpawnLandingDust() {
     pos.z = mPos.z;
 
     t = actorID;
-    t = t == 0xcb;
+    t = t == ACTOR_NOKONOKO;
     {
         int zArg = pos.z;
         if (t != 0) {
@@ -1083,7 +1089,7 @@ void daNknk_c::SpawnLandingDust() {
 
     {
         int t2 = actorID;
-        t2 = t2 == 0xcb;
+        t2 = t2 == ACTOR_NOKONOKO;
         if (t2 != 0) {
             int v = particle->callbackScale;
             int r = FX_MUL(v, FX32_CONST(0.5));
