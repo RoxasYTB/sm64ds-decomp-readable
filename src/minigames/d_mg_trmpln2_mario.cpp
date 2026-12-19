@@ -6,6 +6,10 @@
 
 /* File ids of the models, animations and texture sequences loaded below. */
 #define ASSET_MARIO_MODEL_MG_BMD 0x0216
+#define TRMP2_BOUNCE_RATIO       0xb4b
+#define TRMP2_SPAWN_SPREAD       0xc0
+#define TRMP2_NUM_POINTERS       5
+#define TRMP2_POPUP_DY           0x20
 #define ASSET_2JMP1_BCA          0x801d
 #define ASSET_2JMP2_BCA          0x801e
 #define ASSET_HANG_UP_BCA        0x8071
@@ -187,7 +191,7 @@ void dMgTrmpln2Mario_c::Update() {
     if (mState != 0)
         (this->*mState)();
     ApplyGravity();
-    fx32 v = FX_MUL(mBounceVy, 0xb4b);
+    fx32 v = FX_MUL(mBounceVy, TRMP2_BOUNCE_RATIO); /* mVel.y is compared with this fraction (about 0.706) of mBounceVy */
     if (mVel.y > v) {
         if (mAnmModel.file == sTrmpAnimBounce) {
             mParticleId = Particle::System::New(mParticleId, kPtclMgTrampolineTrail, mPos.x << 3,
@@ -572,11 +576,11 @@ void dMgTrmpln2Mario_c::StateRespawnWait() {
     if (mTimer == 0) {
         mPos.y = FX32_CONST(256);
         r = RAND_FX();
-        mPos.x = (r - FX32_CONST(0.5)) * 0xc0;
+        mPos.x = (r - FX32_CONST(0.5)) * TRMP2_SPAWN_SPREAD; /* x: random spread of +/-96 px */
         mVel.y = 0;
         tbl = sTrmp2DriftScale;
         r = RAND_FX();
-        mVel.x = FX_MUL((r - 0x800) << 1, tbl);
+        mVel.x = FX_MUL((r - FX32_CONST(0.5)) << 1, tbl);
         mAnmModel.SetAnim(sTrmpAnimWallJump, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
         mPrevPos.x = mPos.x;
         mPrevPos.y = mPos.y;
@@ -970,9 +974,9 @@ int Trmp2Mario_InitPool(void *base, int n) {
             if (((dMgTrmpln2Mario_c *)(sTrmp2Marios + off))->Load() == 0)
                 return 0;
             p = sTrmp2Marios + off;
-            if (i < 5)
+            if (i < TRMP2_NUM_POINTERS)
                 sTrmpJumpers[i] = p;
-            if (i < 5)
+            if (i < TRMP2_NUM_POINTERS)
                 sTrmp2MarioPtrs[i] = p;
             off = off + TRMP2_MARIO_SIZE;
             n = sTrmp2MarioCount;
@@ -1016,7 +1020,7 @@ void dMgTrmpln3DMario_c::Update() {
     if (mState != 0)
         (this->*mState)();
     ApplyGravity();
-    fx32 v = FX_MUL(mBounceVy, 0xb4b);
+    fx32 v = FX_MUL(mBounceVy, TRMP2_BOUNCE_RATIO); /* mVel.y is compared with this fraction (about 0.706) of mBounceVy */
     if (mVel.y > v) {
         if (mAnmModel.file == sTrmpAnimBounce) {
             mParticleId = Particle::System::New(mParticleId, kPtclMgTrampolineTrail, mPos.x << 3,
@@ -1098,7 +1102,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     } else {
         Camera_ProjectToScreen(sMgMainCamera, &mPos, &va, &vb);
     }
-    vb -= 0x20;
+    vb -= TRMP2_POPUP_DY; /* the combo popup starts this many px above the Mario */
     TrmpFx_Spawn(vb << 12, (short)sTrmpComboCount);
 
     sTrmpGoalSlotCursor += 1;
@@ -1531,7 +1535,7 @@ void dMgTrmpln3DMario_c::JumpOff() {
         mVel.x = -mVel.x;
 
     p38 = &mVel.y;
-    *p38 += (int)((((long long)sTrmp3DBounceScale << 11) + 0x800) >> 12);
+    *p38 += (int)((((long long)sTrmp3DBounceScale << 11) + FX32_CONST(0.5)) >> 12);
 
     Clear();
 
@@ -1959,7 +1963,7 @@ void Trmp3DMario_UpdateAll(void) {
 
 void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight) {
     int i;
-    Trmp3DMario_SetTuning((n % 5 + n / 5) * 0x150 + 0x1000);
+    Trmp3DMario_SetTuning((n % 5 + n / 5) * FX32_CONST(0.08203125) + FX32_CONST(1.0));
     Trmp3DMario_SetSpawnHeight(spawnHeight);
     sTrmp3DLives = TRMP_START_LIVES;
     sTrmpComboCount = 0;
