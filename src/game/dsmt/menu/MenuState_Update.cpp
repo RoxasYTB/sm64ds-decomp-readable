@@ -23,7 +23,7 @@ void MenuState_Update(Ov007MenuState *state) {
         state->stateTicks = 0;
         state->previousState = state->lastTickState;
         state->stateWork = 0;
-    } else if (state->stateTicks < 0xffffffffU) {
+    } else if (state->stateTicks < STATE_TICKS_MAX) {
         ++state->stateTicks;
     }
 

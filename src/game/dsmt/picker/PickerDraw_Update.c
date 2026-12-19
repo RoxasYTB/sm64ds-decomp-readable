@@ -1,5 +1,6 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
+#include "Ov007Picker.h"
 #include "Ov007Item.h"
 
 /* Returns the picker scene's main state (dsmt_picker_scene.cpp). */
@@ -21,20 +22,20 @@ void PickerDraw_Update(void) {
     case 0:
         if (ticks == 0) {
             picker = PickerScene_GetMainState();
-            picker->requestedState = 1;
+            picker->requestedState = PICKER_MAIN_INTRO;
         }
         picker = PickerScene_GetMainState();
-        if (picker->currentState == 2)
+        if (picker->currentState == PICKER_MAIN_DRAW)
             gMenuWork->states[STATES_STEP]->requestedState = 1;
         break;
     case 1:
         if (ticks == 0) {
             picker = PickerScene_GetMainState();
-            picker->requestedState = 2;
+            picker->requestedState = PICKER_MAIN_DRAW;
             InputLock_Clear(0);
         }
         picker = PickerScene_GetMainState();
-        if (picker->currentState == 3)
+        if (picker->currentState == PICKER_MAIN_DRAWN)
             gMenuWork->itemViews[BUTTON_PICKER_SHOW]->item->state->requestedState = ITEM_PRESSED;
         break;
     }

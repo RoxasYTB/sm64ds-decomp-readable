@@ -1,4 +1,5 @@
 //cpp
+#include "Ov007Mesh.h"
 #include "types.h"
 #include "common.h"
 #include "nitro/gx/g3imm_cmd.h"
@@ -48,7 +49,7 @@ void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColumns, s3
                 SEND_VTX(topLeft);
                 SEND_VTX(bottomRight);
             }
-            normal += 2;
+            normal += NORMALS_PER_CELL;
         }
         direction = -direction;
     }

@@ -14,6 +14,8 @@ extern void OS_GetOwnerInfo(unsigned char *dst);
 /* Builds the work block's state machines, cameras, lights, touch and pad
  * records, tweens and settings, and the menu language from the owner info. */
 /* NitroSDK's OSLanguage values (nitro/os/common/ownerInfo.h). */
+#define OWNER_INFO_BYTES 0x54 /* NitroSDK's OSOwnerInfo */
+
 enum {
     OS_LANGUAGE_JAPANESE = 0,
     OS_LANGUAGE_ENGLISH = 1,
@@ -24,7 +26,7 @@ enum {
 };
 
 void Work_CreateSystems(void) {
-    unsigned char ownerInfo[0x54];
+    unsigned char ownerInfo[OWNER_INFO_BYTES];
     int language;
 
     gMenuWork->states[STATES_SCREEN] = MenuState_Create(0);

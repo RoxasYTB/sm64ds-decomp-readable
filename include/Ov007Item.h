@@ -25,6 +25,24 @@ enum ItemState {
     ITEM_SLIDE_OUT_AND_BACK = 7 /* slides out, then in again */
 };
 
+/* The nine item nodes (Ov007Work::itemNodes), those the code tells apart. */
+#define ITEM_NODE_BANNER          1 /* ItemNode_PlayModeAnim picks its animation by the button layout */
+#define ITEM_NODE_SETTINGS_CURSOR 7 /* Settings_HighlightRow moves it beside the row it highlights */
+#define ITEM_NODE_OPENING_PROMPT  8 /* slides out when the opening's figure is touched */
+
+/* The banner node's animations (Sprite_SetAnimation), by the button layout that
+ * ItemNode_PlayModeAnim shows each for. */
+#define BANNER_ANIM_TITLE          0
+#define BANNER_ANIM_PICKER_SHOW    1
+#define BANNER_ANIM_PICKER_DRAW    2
+#define BANNER_ANIM_SETTINGS       3
+#define BANNER_ANIM_FILE_ACTIONS   4
+#define BANNER_ANIM_FILE_SLOTS     5
+#define BANNER_ANIM_RECORDS_PICK   6
+#define BANNER_ANIM_COPY_SOURCE    7 /* no file picked yet */
+#define BANNER_ANIM_COPY_TARGET    8
+#define BANNER_ANIM_ERASE          9
+
 /* Ov007ItemLayout::kind of the item views (gItemLayouts), by the buttons
  * layouts they react to in ItemView_PickItemState. Other values are not
  * told apart there. */

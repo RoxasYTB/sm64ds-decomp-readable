@@ -6,15 +6,6 @@
 
 #include "nitro/os/cache.h"
 
-/* Theme A..D: the display palette that holds its BG colours, and the OBJ palette row it uses. */
-#define THEME_A_BG_PALETTE 2
-#define THEME_B_BG_PALETTE 3
-#define THEME_C_BG_PALETTE 4
-#define THEME_D_BG_PALETTE 5
-#define THEME_A_OBJ_ROW 0xc
-#define THEME_B_OBJ_ROW 0xd
-#define THEME_C_OBJ_ROW 0xe
-#define THEME_D_OBJ_ROW 0xf
 #define THEME_PALETTE_ROW_BYTES 0x20 /* 16 colours */
 
 extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);

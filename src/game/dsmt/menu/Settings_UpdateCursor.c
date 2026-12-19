@@ -1,6 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Item.h"
+#include "Ov007Settings.h"
 extern void Settings_HighlightRow(int mode);
 extern Ov007MenuState *Cursor_GetState(void);
 
@@ -10,21 +11,21 @@ extern Ov007MenuState *Cursor_GetState(void);
 void Settings_UpdateCursor(void)
 {
     Ov007Work *work = gMenuWork;
-    if (work->itemViews[8]->item->state->currentState != 0)
+    if (work->itemViews[BUTTON_SETTINGS_OK]->item->state->currentState != 0)
         return;
     switch (work->chosenItemId) {
-    case 9: case 10: case 11: Settings_HighlightRow(0); break;
-    case 12: case 13: Settings_HighlightRow(1); break;
-    case 8: Settings_HighlightRow(3); break;
+    case BUTTON_SOUND_MODE: case BUTTON_SOUND_PREVIOUS: case BUTTON_SOUND_NEXT: Settings_HighlightRow(SETTINGS_ROW_SOUND); break;
+    case BUTTON_BACKLIGHT_ON: case BUTTON_BACKLIGHT_OFF: Settings_HighlightRow(SETTINGS_ROW_BACKLIGHT); break;
+    case BUTTON_SETTINGS_OK: Settings_HighlightRow(SETTINGS_ROW_OK); break;
     }
     {
         int val = gMenuWork->chosenItemId;
         if (val == -1) return;
         /* Cursor_GetState returns the menu cursor's state
          * (Cursor_Update's Ov007Cursor::state) */
-        if ((unsigned int)(val - 0xa) <= 1) {
+        if ((unsigned int)(val - BUTTON_SOUND_PREVIOUS) <= 1) {
             Ov007MenuState *menuState = Cursor_GetState();
-            menuState->requestedState = 9;
+            menuState->requestedState = BUTTON_SOUND_MODE;
         } else {
             Ov007MenuState *menuState = Cursor_GetState();
             menuState->requestedState = val;

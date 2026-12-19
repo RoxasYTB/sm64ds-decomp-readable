@@ -2,6 +2,8 @@
 #include "Ov007Mesh.h"
 #include "Ov007MenuMem.h"
 
+#define MESH_ALPHA_OPAQUE 0x1f /* POLYGON_ATTR alpha of 31 */
+
 /* Allocates a material, copied from src when given, else the defaults:
  * opaque, white diffuse, no texture. */
 Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src) {
@@ -14,7 +16,7 @@ Ov007MeshMaterial *MeshMaterial_Create(Ov007MeshMaterial *src) {
         mat->texS = mat->texT;
         mat->warpT = 0;
         mat->warpS = mat->warpT;
-        mat->alpha = 0x1f;
+        mat->alpha = MESH_ALPHA_OPAQUE;
         mat->diffuse = GX_RGB(31, 31, 31);
         mat->ambient = 0;
         mat->polygonMode = 0;

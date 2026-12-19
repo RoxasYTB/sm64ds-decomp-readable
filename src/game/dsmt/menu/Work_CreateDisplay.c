@@ -25,24 +25,24 @@ void Work_CreateDisplay(void) {
     Ov007Display *display;
     int i;
 
-    gMenuWork->display = Display_Create(0x1f, 0x1f);
+    gMenuWork->display = Display_Create(BG_LIST_MASK_ALL, BG_LIST_MASK_ALL);
     display = gMenuWork->display;
-    Display_AllocCharsAndPalettes(display, 4, 6);
+    Display_AllocCharsAndPalettes(display, MENU_CHAR_COUNT, MENU_PALETTE_COUNT);
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < MENU_CHAR_COUNT; i++) {
         display->characters[i] = CharRecord_CreateFromFile(gMenuCharacterFiles[i]);
     }
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < MENU_PALETTE_COUNT; i++) {
         display->palettes[i] = Palette_CreateFromFile(gMenuPaletteFiles[i]);
-        if (i >= 2 && i <= 5) {
-            display->palettes[i]->colorCount = 208;
+        if (i >= THEME_A_BG_PALETTE && i <= THEME_D_BG_PALETTE) {
+            display->palettes[i]->colorCount = THEME_PALETTE_COLORS;
         }
     }
 
-    Display_AllocSpriteBanks(display, 6);
+    Display_AllocSpriteBanks(display, MENU_SPRITE_BANK_COUNT);
 
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < MENU_SPRITE_BANK_COUNT; i++) {
         display->spriteBanks[i] = SpriteBank_CreateFromFile(gMenuCellFiles[i]);
     }
 

@@ -66,6 +66,12 @@ typedef char Ov007Link_size_must_be_0x18[sizeof(Ov007Link) == 0x18 ? 1 : -1];
 typedef char Ov007PointList_size_must_be_0x14[sizeof(Ov007PointList) == 0x14 ? 1 : -1];
 typedef char Ov007Grid_size_must_be_0x10[sizeof(Ov007Grid) == 0x10 ? 1 : -1];
 
+/* Ov007PointList::springMode, which spring step PointList_StepSprings runs on every link. */
+#define SPRING_MODE_LENGTH 0 /* Link_SpringToLength */
+#define SPRING_MODE_OFFSET 1 /* Link_SpringToOffset */
+#define SPRING_MODE_XY     2 /* Link_SpringXY */
+#define SPRING_MODE_Z      3 /* Link_SpringZ */
+
 /* Ov007PointList flags. */
 enum PointListFlag {
     POINTLIST_OWNS_POINTS = 1,

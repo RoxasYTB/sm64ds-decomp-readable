@@ -1,6 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Touch.h"
 #include "Ov007Work.h"
+#include "menu_sound_ids.h"
 #include "Ov007Settings.h"
 #include "Ov007Pad.h"
 #include "nitro/os/system.h"
@@ -62,7 +63,7 @@ void FileSelect_UpdateCopy(void)
                 step->stateWork = COPY_PICK_TARGET;
                 return;
             }
-            MessageWindow_Open(3);
+            MessageWindow_Open(MSGWIN_EMPTY_FILE);
             gMenuWork->selectedSlot = -1;
             step->stateWork = COPY_EMPTY_NOTICE;
             return;
@@ -82,7 +83,7 @@ void FileSelect_UpdateCopy(void)
                     step->requestedState = FILE_COPY_RUN;
                     return;
                 }
-                Choice_Open(9);
+                Choice_Open(MSGWIN_COPY_CONFIRM);
                 step->stateWork = COPY_CONFIRM_OVERWRITE;
                 return;
             }
@@ -108,7 +109,7 @@ void FileSelect_UpdateCopy(void)
     case FILE_COPY_RUN:
         if (ticks == 0) {
             InputLock_Set(0);
-            MessageWindow_Open(4);
+            MessageWindow_Open(MSGWIN_COPYING);
         }
         switch (step->stateWork) {
         case COPY_RUN_START: {
@@ -137,7 +138,7 @@ void FileSelect_UpdateCopy(void)
             if (MessageWindow_IsOpen() != 0)
                 return;
             copied = (step->stateWork == COPY_RUN_DONE);
-            MessageWindow_Open(copied ? 5 : gMenuWork->targetSlot + 6);
+            MessageWindow_Open(copied ? MSGWIN_COPY_DONE : gMenuWork->targetSlot + MSGWIN_COPY_FAILED_FILE_A);
             gMenuWork->targetSlot = -1;
             gMenuWork->selectedSlot = gMenuWork->targetSlot;
             step->stateWork = copied ? COPY_RUN_WAIT_CLOSE : COPY_RUN_WAIT_PRESS;
@@ -159,7 +160,7 @@ void FileSelect_UpdateCopy(void)
                     if (touch->releasedFrames < 1)
                         return;
                 }
-                MenuSound_Play(0xc);
+                MenuSound_Play(MENU_SOUND_COPY_CANCEL);
                 MessageWindow_Close();
                 step->stateWork = COPY_RUN_WAIT_CLOSE;
                 return;

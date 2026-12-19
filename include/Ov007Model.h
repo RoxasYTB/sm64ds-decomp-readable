@@ -13,6 +13,15 @@ struct BCA_File;
 struct BTA_File;
 struct BTP_File;
 
+/* Ov007AnimPlayer::state, ::loopMode and the speed AnimPlayer_Start is given. */
+#define ANIM_STATE_PLAYING 0
+#define ANIM_STATE_HELD    1
+#define ANIM_STATE_STOPPED 2
+#define ANIM_LOOP_ONCE      0
+#define ANIM_LOOP_WRAP      1
+#define ANIM_LOOP_PING_PONG 2
+#define ANIM_SPEED_NORMAL   0x1000 /* one frame per tick */
+
 /* The 0x1c-byte animation player AnimPlayer_Create allocates,
  * AnimPlayer_Reset resets, AnimPlayer_Start starts and
  * AnimPlayer_Update ticks. */

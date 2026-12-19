@@ -11,6 +11,15 @@
  * Ov007Camera.h. Only a pointer is held here, so the tag stays incomplete. */
 struct Ov007Camera;
 
+/* The picker scene's states (dsmt_picker_scene.cpp), as the menu requests and tests
+ * them: its main machine, then its display machine. */
+#define PICKER_MAIN_INTRO        1
+#define PICKER_MAIN_DRAW         2
+#define PICKER_MAIN_DRAWN        3
+#define PICKER_MAIN_FADE_TO_EDIT 5
+#define PICKER_DISPLAY_SHOW      5
+#define PICKER_DISPLAY_IDLE      8
+
 /* The 0x20-byte picker parameters, gPickerParams
  * (PickerScene_Create passes it to Picker_Create). */
 typedef struct Ov007PickerParams {

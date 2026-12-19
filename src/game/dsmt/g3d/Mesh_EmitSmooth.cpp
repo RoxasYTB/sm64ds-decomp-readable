@@ -1,4 +1,5 @@
 //cpp
+#include "Ov007Fixed.h"
 #include "common.h"
 #include "nitro/fx/fx.h"
 #include "nitro/gx/g3imm_cmd.h"
@@ -83,7 +84,7 @@ void Mesh_EmitSmooth(VecFx32 *points, Vector3_16 *normals, s32 *texOffsetS, s32 
                 SEND_TEX(topTexS + (texOffsetS[stripColumn] + texStepS * stripColumn), topTexT + rowTexT);
                 SEND_NRM(topNormal);
                 SEND_VTX(top);
-                rounding = 0x800;
+                rounding = FX_ROUND_HALF;
                 normalX = bottomNormal->x;
                 texOffsetS[stripColumn] = (s32)((normalX * texScaleS64 + rounding) >> 12);
                 normalY = bottomNormal->y;

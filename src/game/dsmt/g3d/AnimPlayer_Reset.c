@@ -5,7 +5,7 @@ extern void AnimPlayer_Reset(Ov007AnimPlayer *animPlayer);
 
 /* Allocates an animation player and resets it (AnimPlayer_Reset). */
 void *AnimPlayer_Create(void) {
-    void *c = MenuMem_Alloc(0, 0x1c);
+    void *c = MenuMem_Alloc(0, sizeof(Ov007AnimPlayer));
     AnimPlayer_Reset(c);
     return c;
 }
@@ -26,7 +26,7 @@ void AnimPlayer_Free(void *animPlayer) {
 /* Resets a player: stopped (state 2), one-shot, no animation, at frame 0.
  */
 void AnimPlayer_Reset(Ov007AnimPlayer *animPlayer) {
-    animPlayer->state = 2;
+    animPlayer->state = ANIM_STATE_STOPPED;
     animPlayer->loopMode = 0;
     animPlayer->flags = 1;
     animPlayer->anim = -1;

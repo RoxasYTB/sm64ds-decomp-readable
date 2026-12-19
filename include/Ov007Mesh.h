@@ -10,6 +10,8 @@
 
 /* The 0x18-byte mesh template (gMeshTemplate) that
  * Mesh_Create copies whole into the mesh. */
+#define NORMALS_PER_CELL 2 /* two triangle normals per grid cell */
+
 typedef struct Ov007MeshParams {
     int pointMass; /* 0x00: Q12, every grid point (Grid_Create) */
     /* 0x04/0x08: the mesh's spring, for the grid's rows and columns
@@ -31,6 +33,8 @@ struct Ov007Camera;
  * Mesh_Destroy frees (sMeshScene[0]): a grid of spring
  * points with a link across each cell's diagonal, and the normals and
  * texture scratch Mesh_Draw draws it with. */
+#define NORMALS_PER_CELL 2 /* two triangle normals per grid cell */
+
 typedef struct Ov007Mesh {
     VecFx32 *verts;  /* 0x00: one per grid point; each grid point's target */
     Ov007Grid *grid; /* 0x04: Grid_Create */
@@ -58,6 +62,8 @@ struct Ov007Texture;
 /* The 0x34-byte material MeshMaterial_Create copies from a template
  * (sMeshScene[1] and [2]) and Mesh_Draw draws the mesh
  * with. */
+#define NORMALS_PER_CELL 2 /* two triangle normals per grid cell */
+
 typedef struct Ov007MeshMaterial {
     struct Ov007Texture *texture; /* 0x00: one of Ov007Work's textures, or none */
     s32 texS;                     /* 0x04: Mesh_EmitSmooth u0 */
@@ -78,6 +84,8 @@ typedef struct Ov007MeshMaterial {
 typedef char Ov007MeshMaterial_size_must_be_0x34[sizeof(Ov007MeshMaterial) == 0x34 ? 1 : -1];
 
 /* gMeshWaveTemplate, the wave template; chances are per mille. */
+#define NORMALS_PER_CELL 2 /* two triangle normals per grid cell */
+
 typedef struct Ov007MeshWaveParams {
     int speed;      /* 0x00: phase advance per tick of the wave's state */
     int spread;     /* 0x04: phase across one whole row or column */
@@ -94,6 +102,8 @@ typedef char Ov007MeshWaveParams_size_must_be_0x14[sizeof(Ov007MeshWaveParams) =
  * ticks: waves[0] runs down a mesh column and waves[1] along a row (2 and 3
  * are ticked but drive nothing). Each wave's currentState is its column or
  * row, -1 when idle, and its stateTicks the sine's time. */
+#define NORMALS_PER_CELL 2 /* two triangle normals per grid cell */
+
 typedef struct Ov007MeshWave {
     int frame;                   /* 0x00: MeshWave_Update counts it up every call */
     int delay;                   /* 0x04: no wave runs until it counts down to 0 */

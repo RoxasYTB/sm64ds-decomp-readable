@@ -40,6 +40,7 @@ typedef char Ov007BgLayer_size_must_be_0x38[sizeof(Ov007BgLayer) == 0x38 ? 1 : -
 #define OV007_BG2 2
 #define OV007_BG3 3
 #define OV007_NUM_BGS 4
+#define BG_LIST_MASK_ALL 0x1f /* Ov007BgList::mask with every bit gBgMaskBits can pick */
 #define BG_PRIORITY_MAX 3 /* BGnCNT priority runs 0..3 */
 #define BG_ENGINE_MAIN 1
 #define BG_ENGINE_SUB  2

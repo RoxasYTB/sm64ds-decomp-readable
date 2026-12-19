@@ -6,6 +6,8 @@
 void Model_SetBlendBuffer(int *model, int blendBuffer);
 extern "C" void Model_ResetPlacement(Ov007Model *model);
 
+#define MATERIAL_TEX_PARAM_OFFSET 0x1c /* a word inside BMD_Material's unnamed pad_0c */
+
 /* Binds the model's file, loads its textures and palettes unless flags & 8,
    resets the placement, snapshots each BMD material's +0x1c word (no name in
    BMD_File.h's pad) into materialTexParams, and shows the model with no
@@ -28,7 +30,7 @@ extern "C" void Model_Init(Ov007Model *self) {
         if (materialCount > 0) {
             do {
                 self->materialTexParams[i] =
-                    *(int *)((unsigned char *)self->model->materials + i * 0x30 + 0x1c);
+                    *(int *)((unsigned char *)self->model->materials + i * (int)sizeof(struct BMD_Material) + MATERIAL_TEX_PARAM_OFFSET);
                 i++;
             } while (i < materialCount);
         }

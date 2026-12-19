@@ -31,6 +31,7 @@
 /* One engine's OAM buffer: 128 entries of 8 bytes (Display_Create). */
 #define MENU_OAM_ENTRIES 128
 #define MENU_OAM_BYTES   0x400
+#define OBJ_CHAR_HALF_BYTES 0x2000 /* 8 KiB: half the OBJ characters the menu uses */
 
 /* The 8-byte palette record Palette_Create allocates and
  * Palette_CreateFromFile fills from a palette file. Palette_Load loads
