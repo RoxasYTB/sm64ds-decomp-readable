@@ -7260,19 +7260,19 @@ int daPly_c::UpdateFirstChange() {
 
     s8 = this->param1;
     if (s8 <= 1) {
-        id = this->GetBodyModelID(s8 & 0xff, 0);
+        id = this->GetBodyModelID(s8 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(sFirstChangeCapOffFrames[s8])) {
             mHasNoCap = 1;
         }
         s8 = this->param1;
-        id = this->GetBodyModelID(s8 & 0xff, 0);
+        id = this->GetBodyModelID(s8 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(sFirstChangeCapOnFrames[s8])) {
             mHasNoCap = 0;
         }
     }
     if (mStateArg == 0) {
         s8 = this->param1;
-        id = this->GetBodyModelID(s8 & 0xff, 0);
+        id = this->GetBodyModelID(s8 & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[id]->WillHitFrame(sFirstChangeMessageFrames[s8])) {
             char* o;
             mFlags |= ACTOR_UPDATE_MASK_TALK;
@@ -7581,7 +7581,7 @@ int daPly_c::UpdateBooCageRise() {
         this->mStateArg = 0;
     }
     if (this->IsAnim(PLAYER_ANIM_ROLL) != 0) {
-        mid = this->GetBodyModelID((param1) & 0xff, 0);
+        mid = this->GetBodyModelID((param1) & PLAYER_PARAM_CHAR_MASK, 0);
         if (mModels.mBodyModels[mid]->WillHitFrame(0) != 0) {
             Sound::PlayBank0(NCS_SE_PT_ROLL, mCamSpacePos);
         }
@@ -8543,8 +8543,8 @@ void daPly_c::LookAtCamera() {
         r8 = -0x2aaa;
     if (r8 > 0x2aaa)
         r8 = 0x2aaa;
-    mHeadRot[1] = (short)FX_MUL(r8, 0xc00);
-    mHeadRot[2] = (short)FX_MUL(r4, 0xc00);
+    mHeadRot[1] = (short)FX_MUL(r8, FX32_CONST(0.75));
+    mHeadRot[2] = (short)FX_MUL(r4, FX32_CONST(0.75));
     mHeadRotMode = HEAD_ROT_SET;
 }
 
@@ -8764,7 +8764,7 @@ int daPly_c::St_Climb_Main() {
         if (mClimbClsn->flags & DCC_TREE) {
             cam->SetClimbState(mPlayerNo);
         } else {
-            s32 v = FX_MUL(mClimbClsn->height, 0xb33);
+            s32 v = FX_MUL(mClimbClsn->height, FX32_CONST(0.7));
             if (v <= mAttachOffsetY) {
                 cam->SetClimbState(mPlayerNo);
             } else {
@@ -8803,7 +8803,7 @@ int daPly_c::St_Climb_Main() {
             if (v < -0x400) {
                 PlayClimbStepSound();
                 mAngleYSpeed = 0;
-                ApproachLinear(this->mAngle.y, GetAngleToCamera(mPlayerNo), 0x200);
+                ApproachLinear(this->mAngle.y, GetAngleToCamera(mPlayerNo), DEG(2.8125));
                 if (mClimbClsn->height <= mAttachOffsetY) {
                     if ((mClimbClsn->flags & DCC_HANDSTAND) && mSpeed.y == 0 &&
                         gControllerInputs[gActivePlayerSlot].ny < -0xc00 && mStateWork == 1) {
@@ -8839,9 +8839,9 @@ int daPly_c::St_Climb_Main() {
                 {
                     s32 mag;
                     if (gControllerInputs[gActivePlayerSlot].touching == 0) {
-                        mag = (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH) ? 0x1e000 : 0xfff0;
+                        mag = (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH) ? FX32_CONST(30) : 0xfff0;
                     } else {
-                        mag = 0x1e000;
+                        mag = FX32_CONST(30);
                     }
                     s16 val = gControllerInputs[gActivePlayerSlot].ny;
                     s32 fx = FX_MUL(mag, val);
@@ -8940,8 +8940,8 @@ int daPly_c::St_Climb_Init() {
     } else {
         int val = mHorzSpeed / 16;
         mAngleYSpeed = (short)val;
-        if (mAngleYSpeed >= 0x3000)
-            mAngleYSpeed = 0x3000;
+        if (mAngleYSpeed >= DEG(67.5))
+            mAngleYSpeed = DEG(67.5);
         this->SetAnim(PLAYER_ANIM_TREE_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
         mStateStep = PLAYER_CLIMB_STEP_GRAB;
     }
@@ -9228,10 +9228,10 @@ void daPly_c::UpdateShellLean(int angle) {
     delta = angle - mPrevAngle.y;
     third = mHorzSpeed / 12;
     v = (s16)FX_MUL(delta, third);
-    if (v < -0x1800)
-        v = -0x1800;
-    else if (v > 0x1800)
-        v = 0x1800;
+    if (v < -DEG(33.75))
+        v = -DEG(33.75);
+    else if (v > DEG(33.75))
+        v = DEG(33.75);
     ApproachAngle(&mSpineRot[1], v, 8, DEG(2.8125), 0x20);
     mHeadRot[0] = -mSpineRot[1];
     mAngle.z = mSpineRot[1];
@@ -9572,24 +9572,24 @@ void daPly_c::UpdateSwimTilt() {
             before = mAngle.x;
             TiltToFloor(0);
             if (before >= mAngle.x)
-                ApproachLinear2(mPrevAngle.x, mAngle.x, 0x200);
+                ApproachLinear2(mPrevAngle.x, mAngle.x, DEG(2.8125));
         } else if (fl & 2) {
             if (gControllerInputs[gActivePlayerSlot].ny == 0) {
                 if (mPrevAngle.x > 0) {
                     short *q = &mPrevAngle.x;
-                    *q += 0x200;
+                    *q += DEG(2.8125);
                     if (mPrevAngle.x > 0x3f00)
                         mPrevAngle.x = 0x3f00;
                 } else {
                     short *q = &mPrevAngle.x;
-                    *q -= 0x200;
+                    *q -= DEG(2.8125);
                     if (mPrevAngle.x < -0x3f00)
                         mPrevAngle.x = -0x3f00;
                 }
             }
         }
     }
-    ApproachLinear2(mAngleXSpeed, mAngle.z, 0x200);
+    ApproachLinear2(mAngleXSpeed, mAngle.z, DEG(2.8125));
     mAngle.z = mAngleXSpeed;
 }
 
@@ -9603,7 +9603,7 @@ void daPly_c::UpdateSwimPitch() {
     lim = (short)FX_MUL(gControllerInputsNy[gActivePlayerSlot].f0, -0x3f00);
     lim &= 0xfff0;
 
-    step = mPrevAngle.x > 0 ? 0x100 : 0x200;
+    step = mPrevAngle.x > 0 ? DEG(1.40625) : DEG(2.8125);
     if (mPrevAngle.x < lim) {
         mPrevAngle.x += step;
         if (mPrevAngle.x > lim)
@@ -10562,7 +10562,7 @@ int daPly_c::St_OnWall_Main() {
             this->St_OnWall_Init();
             return 1;
         }
-        ApproachLinear(mAngle.y, (s16)a, 0x800);
+        ApproachLinear(mAngle.y, (s16)a, DEG(11.25));
         mPrevAngle.y = a;
         mHorzSpeed = ScaleByStickMag(FX32_CONST(10), FX32_CONST(2));
         ((BgChEvt *)&mMeshClsn)->NotifyWallPushed(this);
@@ -10580,7 +10580,7 @@ int daPly_c::St_OnWall_Main() {
                 return 1;
             }
             int a2 = ang + DEG(180);
-            ApproachLinear(mAngle.y, (s16)a2, 0x800);
+            ApproachLinear(mAngle.y, (s16)a2, DEG(11.25));
             u32 anim;
             if ((s16)a2 == (s16)(mDesiredAngleY + d)) {
                 mPrevAngle.y = ang + DEG(90);
@@ -10815,7 +10815,7 @@ int daPly_c::IsLedgeUnstable() {
                 int yl2;
                 dx = tbl[t] * 60;
                 dz = tbl[t + 1] * 60;
-                yl2 = y2 - 0xa000;
+                yl2 = y2 - FX32_CONST(10);
                 pts[3].x = px + dx;
                 pts[3].y = yl2;
                 pts[3].z = pz + dz;
@@ -11045,7 +11045,7 @@ void daPly_c::DropFromLedge() {
         int *p1 = (&mPos.y);
         int *p2 = (&mPos.z);
         *p0 = FX_SinCosTable_[idx * 2] * 0x110 + *p0;
-        *p1 = *p1 - 0x12c000;
+        *p1 = *p1 - FX32_CONST(300);
         *p2 = FX_SinCosTable_[idx * 2 + 1] * 0x110 + *p2;
     } else {
         int idx = (unsigned short)base >> 4;
@@ -11053,7 +11053,7 @@ void daPly_c::DropFromLedge() {
         int *p1 = (&mPos.y);
         int *p2 = (&mPos.z);
         *p0 = *p0 + (FX_SinCosTable_[idx * 2] << 6);
-        *p1 = *p1 - 0x64000;
+        *p1 = *p1 - FX32_CONST(100);
         *p2 = *p2 + (FX_SinCosTable_[idx * 2 + 1] << 6);
     }
     mHorzSpeed = -FX32_CONST(8);
@@ -11902,7 +11902,7 @@ int daPly_c::St_Wait_Main() {
                 default:
                     break;
                 case PLAYER_CHAR_MARIO: {
-                    int idA = this->GetBodyModelID(x1 & 0xff, 0);
+                    int idA = this->GetBodyModelID(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                     dExtAnmModel_c *animA = mModels.mBodyModels[idA];
                     if (animA->WillHitFrame(ANIM_MARIO_YAWN_VOICE_FRAME)) {
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AKUBI, mCamSpacePos);
@@ -11915,7 +11915,7 @@ int daPly_c::St_Wait_Main() {
                     break;
                 }
                 case PLAYER_CHAR_LUIGI: {
-                    int idD = this->GetBodyModelID(x1 & 0xff, 0);
+                    int idD = this->GetBodyModelID(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                     dExtAnmModel_c *animD = mModels.mBodyModels[idD];
                     if (animD->WillHitFrame(ANIM_LUIGI_YAWN_VOICE_FRAME)) {
                         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AKUBI, mCamSpacePos);
@@ -11929,7 +11929,7 @@ int daPly_c::St_Wait_Main() {
                     break;
                 }
                 case PLAYER_CHAR_WARIO: {
-                    int idF = this->GetBodyModelID(x1 & 0xff, 0);
+                    int idF = this->GetBodyModelID(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                     dExtAnmModel_c *animF = mModels.mBodyModels[idF];
                     if (animF->WillHitFrame(ANIM_WARIO_NECK_FRAME)) {
                         Sound::PlayBank0(NCS_SE_PT_WARIO_NECK, mCamSpacePos);
@@ -11942,7 +11942,7 @@ int daPly_c::St_Wait_Main() {
                     break;
                 }
                 case PLAYER_CHAR_YOSHI: {
-                    int idI = this->GetBodyModelID(x1 & 0xff, 0);
+                    int idI = this->GetBodyModelID(x1 & PLAYER_PARAM_CHAR_MASK, 0);
                     dExtAnmModel_c *animI = mModels.mBodyModels[idI];
                     if (animI->WillHitFrame(ANIM_YOSHI_BOUND_FRAME)) {
                         Sound::PlayBank0(NCS_SE_PT_BOUND_NOCODE, mCamSpacePos);
@@ -12122,7 +12122,7 @@ void daPly_c::UpdateSleepBubble() {
 
     r4 = mSleepBubbleScale.x;
     {
-        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(id & 0xff, 0)];
+        dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(id & PLAYER_PARAM_CHAR_MASK, 0)];
         v = (u32)(anim.currFrame << 4) >> 0x10;
     }
 
@@ -15856,7 +15856,7 @@ int daPly_c::StartHolding(dActor_c *actor) {
         }
         {
             int player_var = param1;
-            int model_idx = GetBodyModelID(player_var & 0xff, 0);
+            int model_idx = GetBodyModelID(player_var & PLAYER_PARAM_CHAR_MASK, 0);
             dExtAnm2Model_c *model = mModels.mBodyModels[model_idx];
             BCA_File *j = (BCA_File *)gPlayerAnimFiles[offset + player_var]->filePtr;
             model->SetOtherAnim(j, 0, FX32_ONE, 0);
