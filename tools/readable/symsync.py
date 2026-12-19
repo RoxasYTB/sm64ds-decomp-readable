@@ -1,4 +1,4 @@
-"""Carry renamed linkage names from the sources into config/arm9.
+"""Carry renamed linkage names from the sources into config/rom.
 
     python3 tools/readable/symsync.py BEFORE AFTER [--apply] [--ledger symbols/renames/X.tsv]
 
@@ -7,13 +7,13 @@ before and after a rename). Renaming tokens moves nothing: each object keeps its
 sections in the same order and each symbol at the same offset, so the symbols of
 the two objects pair up by (section, offset, size, kind) and the pairs whose
 names differ are the renames. Mangled names need no parsing. The renames are
-written into every config/arm9 symbols.txt and, with --ledger, recorded as
+written into every config/rom labels.txt and, with --ledger, recorded as
 old/new rows.
 
     python3 tools/readable/symsync.py --gaps OBJECTS LEDGER... [--apply] [--ledger X]
 
 The ROM symbols no source defines (the gaps between units) are named in
-symbols.txt only. --gaps gives them the convention too: a name the sources
+labels.txt only. --gaps gives them the convention too: a name the sources
 already renamed (an extern to gap data) takes the sources' spelling, from the
 ledgers; any other name, or part of a mangled name, goes through
 tools/readable/convention.py's rules, and never onto a spelling that exists.
@@ -103,7 +103,7 @@ def gaps(objects, ledgers, apply, ledger_out):
     tokens = set()
     for p in convention.code_files():
         tokens.update(t for k, t, _, _ in convention.tokens(p.read_text(encoding="utf-8", errors="replace")) if k == "id")
-    files = sorted((REPO / "config" / "arm9").rglob("symbols.txt"))
+    files = sorted((REPO / "config" / "rom").rglob("labels.txt"))
     names = set()
     for p in files:
         names.update(line.partition(" ")[0] for line in p.read_text().splitlines())
@@ -177,7 +177,7 @@ def main():
         print("!!", e)
     files = 0
     if a.apply and not errors:
-        for p in sorted((REPO / "config" / "arm9").rglob("symbols.txt")):
+        for p in sorted((REPO / "config" / "rom").rglob("labels.txt")):
             lines = p.read_text().splitlines(keepends=True)
             out = []
             for line in lines:
@@ -188,7 +188,7 @@ def main():
                 files += 1
         if a.ledger:
             pathlib.Path(a.ledger).write_text("old\tnew\n" + "".join(f"{x}\t{y}\n" for x, y in sorted(renames.items())))
-    print(f"{len(renames)} linkage names renamed, {files} symbols.txt rewritten, {len(errors)} errors")
+    print(f"{len(renames)} linkage names renamed, {files} labels.txt rewritten, {len(errors)} errors")
     return 1 if errors else 0
 
 

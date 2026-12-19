@@ -15,11 +15,11 @@ struct daSanbo_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    Matrix4x3 m_matrix;
+    Mat4x3 m_matrix;
 
-    Vector3 m_root_pos;
+    FxVec3 m_root_pos;
 
-    Vector3 m_offset;
+    FxVec3 m_offset;
     state_func* m_state_functions;
     dActor_c* m_hit_actor;
 

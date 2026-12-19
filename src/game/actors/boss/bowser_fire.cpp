@@ -130,7 +130,7 @@ extern "C" SpawnInfo<daKpaFire_c> g_profile_koopafire = {
 
 int daKpaFire_c::init_resources()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     if (this->m_shadow_model.init_cylinder() == 0)
         return 0;
@@ -195,7 +195,7 @@ int daKpaFire_c::behavior()
     burn_player();
     update_shadow();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -232,7 +232,7 @@ void daKpaFire_c::update_ride_mouth()
     const u16* t;
     int s1;
     int s0;
-    Vector3 kpa_pos;
+    FxVec3 kpa_pos;
     int side;
     int fwd;
 
@@ -253,7 +253,7 @@ void daKpaFire_c::update_ride_mouth()
     s1 = FX_CosIdx(yaw >> 4);
     s0 = FX_SinIdx(yaw >> 4);
     {
-        const Vector3& p = koopa->m_pos;
+        const FxVec3& p = koopa->m_pos;
         kpa_pos = p;
     }
     t = s_mouth_pose_rows;
@@ -266,7 +266,7 @@ void daKpaFire_c::update_ride_mouth()
     if (this->m_sound_id != SOUND_ID_MOUTH)
         this->m_sound_handle = 0;
     this->m_sound_id = SOUND_ID_MOUTH;
-    this->m_sound_handle = Sound::play_long(
+    this->m_sound_handle = Audio::play_long(
             this->m_sound_handle, KPA_FIRE_SOUND_BANK, this->m_sound_id, this->m_cam_space_pos, 0
     );
 
@@ -293,7 +293,7 @@ void daKpaFire_c::update_ride_mouth()
 
 void daKpaFire_c::end_burn_out()
 {
-    Particle::System::new_simple(PTCL_FLAME_OUT_PUFF, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_FLAME_OUT_PUFF, m_pos.x, m_pos.y, m_pos.z);
     this->mark_for_destruction();
 
     if ((((u32)random_int_internal(&g_actor_rng.value) >> 0x10) % 10) >= KPA_FIRE_CAP_DROP_CHANCE) {
@@ -310,7 +310,7 @@ void daKpaFire_c::end_burn_out()
             int idx;
             int mask = 0;
             for (chr = 0; chr < KPA_FIRE_NUM_CHARACTERS; chr++) {
-                if (SaveData::is_character_unlocked(chr) != 0) {
+                if (SaveImage::is_character_unlocked(chr) != 0) {
                     mask = (mask | (1 << chr)) & KPA_FIRE_CAP_MASK;
                 }
             }
@@ -390,7 +390,7 @@ void daKpaFire_c::update_fall_and_burn()
         this->m_speed.y = -FX32_CONST(4);
 
     if (this->m_landed == 0) {
-        this->m_particle_handle = Particle::System::new_clean_particle(
+        this->m_particle_handle = ParticleFx::EffectSystem::new_clean_particle(
                 this->m_particle_handle,
                 PTCL_FLAME_SMALL,
                 this->m_pos.x,
@@ -641,7 +641,7 @@ void daKpaFire_c::init_no_cylinder()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daKpaFire_c::burn_player()
@@ -664,33 +664,33 @@ void daKpaFire_c::burn_player()
 
 void daKpaFire_c::keep_particle_pair(u32 kind, int resize, int y_offset)
 {
-    Particle::System* sys;
+    ParticleFx::EffectSystem* sys;
 
     if (kind == PARTICLE_FLAME_A2 || kind == PTCL_FLAME_BLUE) {
-        this->m_particle_handle = Particle::System::new_clean_particle(
+        this->m_particle_handle = ParticleFx::EffectSystem::new_clean_particle(
                 this->m_particle_handle, kind, this->m_pos.x, this->m_pos.y + y_offset, this->m_pos.z, 0
         );
     } else {
-        this->m_particle_handle = Particle::System::New(
+        this->m_particle_handle = ParticleFx::EffectSystem::New(
                 this->m_particle_handle, kind, this->m_pos.x, this->m_pos.y + y_offset, this->m_pos.z, 0, 0
         );
     }
 
     if (this->m_particle_handle != 0 && resize != 0) {
-        sys = Particle::System::from_unique_id(this->m_particle_handle);
+        sys = ParticleFx::EffectSystem::from_unique_id(this->m_particle_handle);
         if (this->m_fire_scale >= FX32_CONST(8.0)) {
-            sys->callbackScale = KPA_FIRE_CALLBACK_SCALE;
+            sys->callback_scale = KPA_FIRE_CALLBACK_SCALE;
         } else {
-            sys->callbackScale = (short)this->m_fire_scale;
+            sys->callback_scale = (short)this->m_fire_scale;
         }
 
         if (kind == PARTICLE_SCALED_9A) {
-            sys->emitRadius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
-            sys->callbackVelocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
+            sys->emit_radius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
+            sys->callback_velocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
         }
     }
 
-    this->m_particle_handle2 = Particle::System::New(
+    this->m_particle_handle2 = ParticleFx::EffectSystem::New(
             this->m_particle_handle2, kind + 1, this->m_pos.x, this->m_pos.y + y_offset, this->m_pos.z, 0, 0
     );
     if (this->m_particle_handle2 == 0)
@@ -698,18 +698,18 @@ void daKpaFire_c::keep_particle_pair(u32 kind, int resize, int y_offset)
     if (resize == 0)
         return;
 
-    sys = Particle::System::from_unique_id(this->m_particle_handle2);
+    sys = ParticleFx::EffectSystem::from_unique_id(this->m_particle_handle2);
     if (this->m_fire_scale >= FX32_CONST(8.0)) {
-        sys->callbackScale = KPA_FIRE_CALLBACK_SCALE;
+        sys->callback_scale = KPA_FIRE_CALLBACK_SCALE;
     } else {
-        sys->callbackScale = (short)this->m_fire_scale;
+        sys->callback_scale = (short)this->m_fire_scale;
     }
 
     if (kind != PARTICLE_SCALED_9A)
         return;
 
-    sys->emitRadius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
-    sys->callbackVelocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
+    sys->emit_radius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
+    sys->callback_velocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
 }
 
 extern PMF s_init_bounce_pmf;

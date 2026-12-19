@@ -28,7 +28,7 @@ enum DaDonketuCAssetId {
 #define DONKETU_STEP_FRAME_1 4
 #define DONKETU_STEP_FRAME_2 7
 
-extern BullyResourceConfig s_donketu_file_table;
+extern BullyResourceSet s_donketu_file_table;
 
 daDonketu_c* da_donketu_c_class_init()
 {
@@ -47,7 +47,7 @@ int daDonketu_c::behavior()
     int outcome = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, DONKETU_KILL_MODE);
     if (outcome != 0) {
         if (outcome == DONKETU_KILL_WITH_COINS) {
-            Vector3 pos(m_pos.x, m_pos.y + FX32_CONST(310), m_pos.z);
+            FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(310), m_pos.z);
             u32 roll = random_int_internal(&g_actor_rng.value);
             int yrot = m_prev_angle.y + DEG(180) + ((roll >> 8) & DONKETU_ROT_JITTER_MASK);
             Vector316 rot;
@@ -78,7 +78,7 @@ void daDonketu_c::update_death_state()
     int pz = m_pos.z;
     int py = m_pos.y + FX32_CONST(310);
     int px = m_pos.x;
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = px;
     pos.y = py;
     pos.z = pz;
@@ -141,8 +141,8 @@ void daDonketu_c::play_death_sound()
     play_bank3_sound_at(NCS_SE_SCT_DON_FALL, &m_cam_space_pos);
 }
 
-ModelFile g_donketu_model_file(ASSET_DONKETU_BMD);
-AnimFile g_donketu_dead_animation_file(ASSET_DONKETU_DEAD_BCA);
-AnimFile g_donketu_hit_animation_file(ASSET_DONKETU_HIT_BCA);
-AnimFile g_donketu_turn_animation_file(ASSET_DONKETU_TURN_BCA);
-AnimFile g_donketu_walk_animation_file(ASSET_DONKETU_WALK_BCA);
+ModelFileRef g_donketu_model_file(ASSET_DONKETU_BMD);
+AnimationFileRef g_donketu_dead_animation_file(ASSET_DONKETU_DEAD_BCA);
+AnimationFileRef g_donketu_hit_animation_file(ASSET_DONKETU_HIT_BCA);
+AnimationFileRef g_donketu_turn_animation_file(ASSET_DONKETU_TURN_BCA);
+AnimationFileRef g_donketu_walk_animation_file(ASSET_DONKETU_WALK_BCA);

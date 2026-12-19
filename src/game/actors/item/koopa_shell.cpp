@@ -42,9 +42,9 @@ extern ShlState s_shell_ridden_state;
 extern ShlState s_shell_held_state;
 extern ShlState s_shell_idle_state;
 extern ShlStateEnd s_shell_sliding_state;
-extern ModelFile g_shell_green_model_file;
-extern ModelFile g_shell_red_model_file;
-extern SharedFilePtr* const s_shl_model_files[2] = {
+extern ModelFileRef g_shell_green_model_file;
+extern ModelFileRef g_shell_red_model_file;
+extern SharedFileRef* const s_shl_model_files[2] = {
     &g_shell_green_model_file,
     &g_shell_red_model_file,
 };
@@ -118,12 +118,12 @@ s32 daShl_c::behavior()
     dec_if_above0_short(&m_state_timer);
 
     {
-        ShlState* st = m_state;
+        ShlState* state_value = m_state;
         int res;
-        if (st->tick == 0)
+        if (state_value->tick == 0)
             res = 1;
         else
-            res = (this->*st->tick)();
+            res = (this->*state_value->tick)();
         if (res == 0)
             return 1;
     }
@@ -157,7 +157,7 @@ s32 daShl_c::behavior()
     update_model_and_shadow();
     md_cc_c.clear();
     if (m_state != &s_shell_ridden_state)
-        md_cc_c.Update();
+        md_cc_c.refresh_frame();
     return 1;
 }
 
@@ -189,10 +189,10 @@ s32 daShl_c::cleanup_resources()
 int daShl_c::set_state(ShlState* state)
 {
     m_state = state;
-    ShlState* st = m_state;
-    if (st->enter == 0)
+    ShlState* state_value = m_state;
+    if (state_value->enter == 0)
         return 1;
-    return (this->*st->enter)();
+    return (this->*state_value->enter)();
 }
 
 int daShl_c::st_idle_init()
@@ -227,7 +227,7 @@ int daShl_c::st_sliding_main()
 {
     m_angle.y += DEG(22.5);
     md_cc_c2.clear();
-    md_cc_c2.Update();
+    md_cc_c2.refresh_frame();
     return 1;
 }
 
@@ -291,7 +291,7 @@ void daShl_c::update_model_and_shadow()
 {
     int carried_value = (m_flags & ACTOR_FLAG_CARRIED) != 0;
     if (carried_value) {
-        Vector3 offset;
+        FxVec3 offset;
         offset.x = FX32_CONST(30);
         offset.y = -FX32_CONST(30);
         offset.z = FX32_CONST(50);
@@ -310,7 +310,7 @@ void daShl_c::update_model_and_shadow()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daShl_c::handle_player_touch()
@@ -318,7 +318,7 @@ void daShl_c::handle_player_touch()
     daPly_c* player;
     s32 hit;
     u32 id;
-    Vector3 v1, v2;
+    FxVec3 v1, v2;
 
     id = md_cc_c.other_owner;
     if (id == 0)
@@ -391,28 +391,28 @@ void daShl_c::handle_player_touch()
 
 void daShl_c::update_ride_trail()
 {
-    Vector3 trail = m_pos;
+    FxVec3 trail = m_pos;
 
     if (m_state == &s_shell_ridden_state && m_carrier != 0 && m_carrier->m_is_airborne == 0) {
         dBgCh_Gnd ground;
         ground.start_detecting_water();
-        Vector3 probe(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z);
+        FxVec3 probe(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z);
         ground.set_obj_and_pos(probe, this);
         if (ground.detect_clsn()) {
             if (surface_info_test_flag0_x20((int*)&ground.surface)) {
                 trail.y = ground.clsn_y + FX32_CONST(60);
                 m_particle_handle_3d_4 = 0;
                 m_particle_handle_3c_8 = m_particle_handle_3d_4;
-                m_particle_handle_3cc = Particle::System::new_check_water_ripple(
+                m_particle_handle_3cc = ParticleFx::EffectSystem::new_check_water_ripple(
                         m_particle_handle_3cc, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0
                 );
-                m_particle_handle_3d_0 = Particle::System::New(
+                m_particle_handle_3d_0 = ParticleFx::EffectSystem::New(
                         m_particle_handle_3d_0, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0
                 );
                 if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                     m_sound_handle = 0;
                 m_sound_id = ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE;
-                m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
+                m_sound_handle = Audio::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 return;
             }
             if (ground.surface.clps.get_surface_type() == SURFACE_TYPE_LAVA) {
@@ -420,35 +420,35 @@ void daShl_c::update_ride_trail()
                     trail.y = ground.clsn_y + FX32_CONST(60);
                     m_particle_handle_3d_4 = 0;
                     m_particle_handle_3c_8 = m_particle_handle_3d_4;
-                    m_particle_handle_3cc = Particle::System::new_check_water_ripple(
+                    m_particle_handle_3cc = ParticleFx::EffectSystem::new_check_water_ripple(
                             m_particle_handle_3cc, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0
                     );
-                    m_particle_handle_3d_0 = Particle::System::New(
+                    m_particle_handle_3d_0 = ParticleFx::EffectSystem::New(
                             m_particle_handle_3d_0, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0
                     );
                     if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                         m_sound_handle = 0;
                     m_sound_id = ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE;
-                    m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
+                    m_sound_handle = Audio::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 } else {
                     trail.y = ground.clsn_y + FX32_CONST(10);
                     m_particle_handle_3d_0 = 0;
                     m_particle_handle_3cc = m_particle_handle_3d_0;
                     m_particle_handle_3d_4 = m_particle_handle_3cc;
-                    m_particle_handle_3c_8 = Particle::System::New(
+                    m_particle_handle_3c_8 = ParticleFx::EffectSystem::New(
                             m_particle_handle_3c_8, PTCL_SHELL_RIDE_LAVA, trail.x, trail.y, trail.z, 0, 0
                     );
                     if (m_sound_id != NCS_SE_PL_KOURA_SLIP_MAGMA)
                         m_sound_handle = 0;
                     m_sound_id = NCS_SE_PL_KOURA_SLIP_MAGMA;
-                    m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
+                    m_sound_handle = Audio::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 }
                 return;
             }
             if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
                 m_sound_handle = 0;
             m_sound_id = ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE;
-            m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
+            m_sound_handle = Audio::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
         } else {
             m_sound_handle = 0;
             m_sound_id = 0;
@@ -459,7 +459,7 @@ void daShl_c::update_ride_trail()
     m_particle_handle_3cc = m_particle_handle_3d_0;
     m_particle_handle_3c_8 = m_particle_handle_3cc;
     trail.y += FX32_CONST(30);
-    m_particle_handle_3d_4 = Particle::System::New(
+    m_particle_handle_3d_4 = ParticleFx::EffectSystem::New(
             m_particle_handle_3d_4, PTCL_SHELL_RIDE_TRAIL, trail.x, trail.y, trail.z, 0, 0
     );
 }

@@ -10,9 +10,9 @@ dBgCh_SphCrr::dBgCh_SphCrr()
 dBgCh_SphCrr::~dBgCh_SphCrr()
 { }
 
-void dBgCh_SphCrr::set_obj_and_sphere(const Vector3& pos, fx32 radius, dActor_c* actor)
+void dBgCh_SphCrr::set_obj_and_sphere(const FxVec3& pos, fx32 radius, dActor_c* actor)
 {
-    ((dM3dGSph&)*this).Set(pos, radius);
+    ((dM3dGSph&)*this).assign_from(pos, radius);
     set_actor(actor);
     reset_query();
     m_max_normal_y = FX32_ONE;
@@ -80,7 +80,7 @@ void dBgCh_SphCrr::update_displacement()
     disp.z = m_push_out_min.z + m_push_out_max.z;
 }
 
-void dBgCh_SphCrr::get_push_out_bounds(Vector3* out_min, Vector3* out_max)
+void dBgCh_SphCrr::get_push_out_bounds(FxVec3* out_min, FxVec3* out_max)
 {
     out_min->x = m_push_out_min.x;
     out_min->y = m_push_out_min.y;
@@ -90,7 +90,7 @@ void dBgCh_SphCrr::get_push_out_bounds(Vector3* out_min, Vector3* out_max)
     out_max->z = m_push_out_max.z;
 }
 
-void dBgCh_SphCrr::record_floor_hit(int tri_id, SurfaceInfo* src)
+void dBgCh_SphCrr::record_floor_hit(int tri_id, SurfaceProps* src)
 {
     m_clsn_result1.record_hit(tri_id, src);
 }
@@ -100,7 +100,7 @@ void dBgCh_SphCrr::set_floor_collider(int i, int clsn_id, dActor_c* owner, dBgW*
     m_clsn_result1.set_collider(i, clsn_id, owner, collider);
 }
 
-void dBgCh_SphCrr::record_wall_hit(int tri_id, SurfaceInfo* src)
+void dBgCh_SphCrr::record_wall_hit(int tri_id, SurfaceProps* src)
 {
     m_clsn_result2.record_hit(tri_id, src);
 }
@@ -110,7 +110,7 @@ void dBgCh_SphCrr::set_wall_collider(int i, int clsn_id, dActor_c* owner, dBgW* 
     m_clsn_result2.set_collider(i, clsn_id, owner, collider);
 }
 
-void dBgCh_SphCrr::record_under_hit(int tri_id, SurfaceInfo* src)
+void dBgCh_SphCrr::record_under_hit(int tri_id, SurfaceProps* src)
 {
     m_clsn_result3.record_hit(tri_id, src);
 }

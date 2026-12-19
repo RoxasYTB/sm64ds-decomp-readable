@@ -1,0 +1,119 @@
+_ZN14daObjC1_Trap_cD1Ev kind:function(arm,size=0x4c) addr:0x021111a0
+_ZN14daObjC1_Trap_cD0Ev kind:function(arm,size=0x60) addr:0x021111ec
+_ZN14daObjC1_Trap_c15state_held_openEv kind:function(arm,size=0x10) addr:0x0211124c
+_ZN14daObjC1_Trap_c13state_closingEv kind:function(arm,size=0x28) addr:0x0211125c
+_ZN14daObjC1_Trap_c10state_openEv kind:function(arm,size=0x30) addr:0x02111284
+_ZN14daObjC1_Trap_c13state_openingEv kind:function(arm,size=0x6c) addr:0x021112b4
+_ZN14daObjC1_Trap_c12state_closedEv kind:function(arm,size=0x7c) addr:0x02111320
+_ZN14daObjC1_Trap_c11get_spawnerEv kind:function(arm,size=0x54) addr:0x0211139c
+_ZN14daObjC1_Trap_c26update_collision_transformEv kind:function(arm,size=0x7c) addr:0x021113f0
+_ZN14daObjC1_Trap_c22update_model_transformEv kind:function(arm,size=0xe8) addr:0x0211146c
+_ZN14daObjC1_Trap_c17cleanup_resourcesEv kind:function(arm,size=0x54) addr:0x02111554
+_ZN14daObjC1_Trap_c6renderEv kind:function(arm,size=0x38) addr:0x021115a8
+_ZN14daObjC1_Trap_c8behaviorEv kind:function(arm,size=0x74) addr:0x021115e0
+_ZN14daObjC1_Trap_c14init_resourcesEv kind:function(arm,size=0x1f8) addr:0x02111654
+_ZN14daObjC1_Trap_c12on_collisionER8dActor_c kind:function(arm,size=0x138) addr:0x0211184c
+_ZN14daObjC1_Trap_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02111984
+_Z27da_obj_c1_trap_c_class_initv kind:function(arm,size=0x38) addr:0x02111998
+_ZN15daObjC1Hikari_cD1Ev kind:function(arm,size=0x38) addr:0x021119d0
+_ZN15daObjC1Hikari_cD0Ev kind:function(arm,size=0x4c) addr:0x02111a08
+_ZN15daObjC1Hikari_c22update_model_transformEv kind:function(arm,size=0x40) addr:0x02111a54
+_ZN15daObjC1Hikari_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x02111a94
+_ZN15daObjC1Hikari_c6renderEv kind:function(arm,size=0x28) addr:0x02111ab8
+_ZN15daObjC1Hikari_c8behaviorEv kind:function(arm,size=0x240) addr:0x02111ae0
+_ZN15daObjC1Hikari_c14init_resourcesEv kind:function(arm,size=0xb0) addr:0x02111d20
+_Z29da_obj_c1_hikari_c_class_initv kind:function(arm,size=0x40) addr:0x02111dd0
+_ZN14daObjC1Peach_cD1Ev kind:function(arm,size=0x30) addr:0x02111e10
+_ZN14daObjC1Peach_cD0Ev kind:function(arm,size=0x44) addr:0x02111e40
+_ZN14daObjC1Peach_c22update_model_transformEv kind:function(arm,size=0x40) addr:0x02111e84
+_ZN14daObjC1Peach_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x02111ec4
+_ZN14daObjC1Peach_c6renderEv kind:function(arm,size=0x40) addr:0x02111ee8
+_ZN14daObjC1Peach_c8behaviorEv kind:function(arm,size=0x98) addr:0x02111f28
+_ZN14daObjC1Peach_c14init_resourcesEv kind:function(arm,size=0x44) addr:0x02111fc0
+_Z28da_obj_c1_peach_c_class_initv kind:function(arm,size=0x38) addr:0x02112004
+__sinit_castle_trap.cpp kind:function(arm,size=0xe0) addr:0x0211203c
+__sinit_castle_light_beam.cpp kind:function(arm,size=0x40) addr:0x0211211c
+__sinit_peach_painting.cpp kind:function(arm,size=0x40) addr:0x0211215c
+.p__sinit_castle_trap.cpp kind:data(word) addr:0x0211219c
+.p__sinit_castle_light_beam.cpp kind:data(word) addr:0x021121a0
+.p__sinit_peach_painting.cpp kind:data(word) addr:0x021121a4
+s_castle1_f_star_camera kind:data(any) addr:0x021121c0
+s_castle1_f_area1_obj_table kind:data(any) addr:0x021121c4
+s_castle1_f_area0_obj_table kind:data(any) addr:0x021121cc
+s_castle1_f_area4_obj_sub_tables kind:data(any) addr:0x021121d4
+s_castle1_f_area4_obj_table kind:data(any) addr:0x021121dc
+s_castle1_f_area5_obj_sub_tables kind:data(any) addr:0x021121e4
+s_castle1_f_obj_table kind:data(any) addr:0x021121ec
+s_castle1_f_area2_obj_sub_tables kind:data(any) addr:0x021121f4
+s_castle1_f_area3_obj_table kind:data(any) addr:0x021121fc
+s_castle1_f_area5_obj_table kind:data(any) addr:0x02112204
+s_castle1_f_area7_obj_table kind:data(any) addr:0x0211220c
+s_castle1_f_area1_obj_sub_tables kind:data(any) addr:0x02112214
+s_castle1_f_area2_obj_table kind:data(any) addr:0x0211221c
+s_castle1_f_area6_obj_sub_tables kind:data(any) addr:0x02112224
+s_castle1_f_area6_obj_table kind:data(any) addr:0x0211222c
+s_castle1_f_area3_obj_sub_tables kind:data(any) addr:0x02112234
+s_castle1_f_minimap_tiles kind:data(any) addr:0x0211223c
+s_castle1_f_minimap_scales kind:data(any) addr:0x02112248
+s_castle1_f_area6_objects kind:data(any) addr:0x02112258
+s_castle1_f_area0_obj_sub_tables kind:data(any) addr:0x02112268
+s_castle1_f_area7_obj_sub_tables kind:data(any) addr:0x02112278
+s_castle1_f_paths kind:data(any) addr:0x02112288
+s_castle1_f_level_info kind:data(any) addr:0x0211229c ambiguous
+s_castle1_f_area4_objects kind:data(any) addr:0x021122b8
+s_castle1_f_area0_objects kind:data(any) addr:0x021122d8
+s_obj_c1_trap_clps kind:data(any) addr:0x021122f8
+s_castle1_f_area0_simple_objects kind:data(any) addr:0x02112318
+s_castle1_f_area2_objects kind:data(any) addr:0x02112338
+s_castle1_f_area3_objects kind:data(any) addr:0x02112358
+s_castle1_f_area5_objects kind:data(any) addr:0x02112398
+s_castle1_f_obj_sub_tables kind:data(any) addr:0x021123d8
+s_castle1_f_area1_objects kind:data(any) addr:0x02112420
+s_castle1_f_area7_simple_objects kind:data(any) addr:0x02112470
+s_castle1_f_areas kind:data(any) addr:0x021124c0
+s_castle1_f_area7_objects kind:data(any) addr:0x02112520
+s_castle1_f_views kind:data(any) addr:0x02112580
+s_castle1_f_doors kind:data(any) addr:0x0211261c
+s_castle1_f_clps kind:data(any) addr:0x021126d0
+s_castle1_f_exits kind:data(any) addr:0x02112790
+s_castle1_f_path_nodes kind:data(any) addr:0x02112864
+s_castle1_f_entrances kind:data(any) addr:0x02112948
+@996 kind:data(any) addr:0x02112a78
+@995 kind:data(any) addr:0x02112a80
+@994 kind:data(any) addr:0x02112a88
+@755 kind:data(any) addr:0x02112a90
+@753 kind:data(any) addr:0x02112a98
+_ZTI14daObjC1_Trap_c kind:data(any) addr:0x02112aa0
+type_info_da_obj_c1_trap_c_words1_to1 kind:data(any) addr:0x02112aa4 ambiguous
+type_info_da_obj_c1_trap_c_words2_to2 kind:data(any) addr:0x02112aa8 ambiguous
+_ZTS14daObjC1_Trap_c kind:data(any) addr:0x02112aac
+g_profile_c1_trap kind:data(any) addr:0x02112ac0 ambiguous
+profile_tail_c1_trap_words7_to8 kind:data(any) addr:0x02112adc ambiguous
+_ZTV14daObjC1_Trap_c kind:data(any) addr:0x02112ae4
+_ZTI15daObjC1Hikari_c kind:data(any) addr:0x02112b64
+_ZTS15daObjC1Hikari_c kind:data(any) addr:0x02112b70
+g_profile_c1_hikari kind:data(any) addr:0x02112b84 ambiguous
+_ZTV15daObjC1Hikari_c kind:data(any) addr:0x02112ba8
+v_table_da_obj_c1_hikari_c_words13_to16 kind:data(any) addr:0x02112bdc ambiguous
+v_table_da_obj_c1_hikari_c_words17_to23 kind:data(any) addr:0x02112bec ambiguous
+v_table_da_obj_c1_hikari_c_words24_to27 kind:data(any) addr:0x02112c08 ambiguous
+v_table_da_obj_c1_hikari_c_words28_to30 kind:data(any) addr:0x02112c18 ambiguous
+_ZTI14daObjC1Peach_c kind:data(any) addr:0x02112c24
+_ZTS14daObjC1Peach_c kind:data(any) addr:0x02112c30
+g_profile_c1_peach kind:data(any) addr:0x02112c44 ambiguous
+_ZTV14daObjC1Peach_c kind:data(any) addr:0x02112c68
+v_table_da_obj_c1_peach_c_words8_to15 kind:data(any) addr:0x02112c88 ambiguous
+v_table_da_obj_c1_peach_c_words16_to23 kind:data(any) addr:0x02112ca8 ambiguous
+v_table_da_obj_c1_peach_c_words24_to25 kind:data(any) addr:0x02112cc8 ambiguous
+v_table_da_obj_c1_peach_c_words26_to30 kind:data(any) addr:0x02112cd0 ambiguous
+s_c1_peach_zero_data kind:data(any) addr:0x02112ce4
+g_c1_trap_collision_file kind:bss addr:0x02112d00
+g_c1_trap_model_file kind:bss addr:0x02112d08
+@744 kind:bss addr:0x02112d10
+@993 kind:bss addr:0x02112d1c
+s_c1_trap_states kind:bss addr:0x02112d28
+g_c1_hikari_model_file kind:bss addr:0x02112d50
+@555 kind:bss addr:0x02112d58
+g_c1_peach_model_file kind:bss addr:0x02112d64
+@264 kind:bss addr:0x02112d6c
+s_c1_peach_bss_tail kind:bss addr:0x02112d78

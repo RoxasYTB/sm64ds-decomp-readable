@@ -5,7 +5,7 @@
 
 class daPly_c;
 
-struct BgChEvt {
+struct TerrainContactEvent {
     int notify_floor_ground_pounded(dActor_c* other);
     int notify_wall_attacked1(dActor_c* other);
     int notify_front_attacked2(dActor_c* mover);

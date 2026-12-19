@@ -7,9 +7,9 @@
 #define ITEM_SLIDE_FRAMES 15
 #define ITEM_FADE_FRAMES  20
 
-void Ov007Item::update_state()
+void MenuItem::update_state()
 {
-    Ov007MenuState* menu_state = state;
+    MenuMenuState* menu_state = state;
     int current;
     int ticks;
     int st;

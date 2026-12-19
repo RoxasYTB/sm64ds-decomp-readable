@@ -63,23 +63,23 @@ void GXx_SetMasterBrightness_(volatile unsigned short*, int);
 #define GX_OBJVRAMMODE_CHAR_1D_64K  0x100010
 #define GX_OBJVRAMMODE_CHAR_1D_128K 0x200010
 #define GX_OBJVRAMMODE_CHAR_1D_256K 0x300010
-#define GX_SetOBJVRamModeChar(mode) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0x300010) | (mode)))
-#define GXS_SetOBJVRamModeChar(mode) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0x300010) | (mode)))
+#define GX_SetOBJVRamModeChar(char_mode) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0x300010) | (char_mode)))
+#define GXS_SetOBJVRamModeChar(char_mode) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0x300010) | (char_mode)))
 
 #define GX_OBJVRAMMODE_BMP_2D_W128 0x000000
 #define GX_OBJVRAMMODE_BMP_2D_W256 0x000020
 #define GX_OBJVRAMMODE_BMP_1D_128K 0x000040
 #define GX_OBJVRAMMODE_BMP_1D_256K 0x400040
-#define GX_SetOBJVRamModeBmp(mode) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0x400060) | (mode)))
+#define GX_SetOBJVRamModeBmp(char_mode) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0x400060) | (char_mode)))
 
-#define GXS_SetOBJVRamModeBmp(mode) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0x400060) | (mode)))
+#define GXS_SetOBJVRamModeBmp(char_mode) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0x400060) | (char_mode)))
 
 #define GX_WNDMASK_NONE 0
 #define GX_WNDMASK_W0   1
 #define GX_WNDMASK_W1   2
 #define GX_WNDMASK_OW   4
-#define GX_SetVisibleWnd(window) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0xe000) | ((window) << 13)))
-#define GXS_SetVisibleWnd(window) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0xe000) | ((window) << 13)))
+#define GX_SetVisibleWnd(window_mask) (REG_DISPCNT = (u32)((REG_DISPCNT & ~0xe000) | ((window_mask) << 13)))
+#define GXS_SetVisibleWnd(window_mask) (REG_DISPCNT_SUB = (u32)((REG_DISPCNT_SUB & ~0xe000) | ((window_mask) << 13)))
 
 #define GX_SetBGCharOffset(offset) \
     (REG_DISPCNT = (u32)((REG_DISPCNT & ~REG_GX_DISPCNT_BGCHAROFFSET_MASK) | ((offset) << REG_GX_DISPCNT_BGCHAROFFSET_SHIFT)))
@@ -100,7 +100,7 @@ void GXx_SetMasterBrightness_(volatile unsigned short*, int);
 #define GX_POWER_2D      (GX_POWER_2D_MAIN | GX_POWER_2D_SUB)
 #define GX_POWER_3D      (GX_POWER_GE | GX_POWER_RE)
 #define GX_POWER_ALL     (GX_POWER_2D | GX_POWER_3D)
-#define GX_SetPower(power) (REG_POWCNT1 = (u16)((REG_POWCNT1 & ~GX_POWER_ALL) | (power)))
+#define GX_SetPower(power_flags) (REG_POWCNT1 = (u16)((REG_POWCNT1 & ~GX_POWER_ALL) | (power_flags)))
 
 #define GX_DISP_SELECT_SUB_MAIN 0
 #define GX_DISP_SELECT_MAIN_SUB 1

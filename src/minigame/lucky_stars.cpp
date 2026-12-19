@@ -44,21 +44,21 @@ int s_bsc_big_small_ncg_by_language[5] = { 178, 180, 175, 176, 177 };
 
 int s_bsc_lane_x[2] = { 0x58000, 0xa8000 };
 
-OamAttr s_bsc_card_sprite0[2] = { { 0x00e8, 0x81f0, 0x0000, 0x0000 }, { 0x4008, 0x81f0, 0x0080, 0xffff } };
-OamAttr s_bsc_card_sprite2[2] = { { 0x80e8, 0x41fc, 0x101e, 0x0000 }, { 0x8008, 0x01fc, 0x109e, 0xffff } };
-OamAttr s_bsc_card_sprite3[2] = { { 0x80e8, 0x81f8, 0x100a, 0x0000 }, { 0x0008, 0x41f8, 0x108a, 0xffff } };
-OamAttr s_bsc_card_sprite4[2] = { { 0x00e8, 0x81f0, 0x1006, 0x0000 }, { 0x4008, 0x81f0, 0x1086, 0xffff } };
-OamAttr s_bsc_card_sprite6[2] = { { 0x00e8, 0x81f0, 0x100c, 0x0000 }, { 0x4008, 0x81f0, 0x108c, 0xffff } };
-OamAttr s_bsc_card_sprite7[2] = { { 0x80e8, 0x81f8, 0x1016, 0x0000 }, { 0x0008, 0x41f8, 0x1096, 0xffff } };
-OamAttr s_bsc_card_sprite8[2] = { { 0x00e8, 0x81f0, 0x1012, 0x0000 }, { 0x4008, 0x81f0, 0x1092, 0xffff } };
-OamAttr s_bsc_card_sprite9[2] = { { 0x80e8, 0x81f8, 0x101c, 0x0000 }, { 0x0008, 0x41f8, 0x109c, 0xffff } };
-OamAttr s_bsc_card_sprite10[2] = { { 0x00e8, 0x81f0, 0x1018, 0x0000 }, { 0x4008, 0x81f0, 0x1098, 0xffff } };
-OamAttr s_bsc_card_sprite11[2] = { { 0x80e8, 0x81f8, 0x10c4, 0x0000 }, { 0x0008, 0x41f8, 0x1144, 0xffff } };
-OamAttr s_bsc_card_sprite5[2] = { { 0x80e8, 0x81f8, 0x1010, 0x0000 }, { 0x0008, 0x41f8, 0x1090, 0xffff } };
-OamAttr s_bsc_card_sprite12[2] = { { 0x00e8, 0x81f0, 0x10c0, 0x0000 }, { 0x4008, 0x81f0, 0x1140, 0xffff } };
-OamAttr s_bsc_card_sprite1[2] = { { 0x80e8, 0x81f8, 0x0004, 0x0000 }, { 0x0008, 0x41f8, 0x0084, 0xffff } };
+OamEntry s_bsc_card_sprite0[2] = { { 0x00e8, 0x81f0, 0x0000, 0x0000 }, { 0x4008, 0x81f0, 0x0080, 0xffff } };
+OamEntry s_bsc_card_sprite2[2] = { { 0x80e8, 0x41fc, 0x101e, 0x0000 }, { 0x8008, 0x01fc, 0x109e, 0xffff } };
+OamEntry s_bsc_card_sprite3[2] = { { 0x80e8, 0x81f8, 0x100a, 0x0000 }, { 0x0008, 0x41f8, 0x108a, 0xffff } };
+OamEntry s_bsc_card_sprite4[2] = { { 0x00e8, 0x81f0, 0x1006, 0x0000 }, { 0x4008, 0x81f0, 0x1086, 0xffff } };
+OamEntry s_bsc_card_sprite6[2] = { { 0x00e8, 0x81f0, 0x100c, 0x0000 }, { 0x4008, 0x81f0, 0x108c, 0xffff } };
+OamEntry s_bsc_card_sprite7[2] = { { 0x80e8, 0x81f8, 0x1016, 0x0000 }, { 0x0008, 0x41f8, 0x1096, 0xffff } };
+OamEntry s_bsc_card_sprite8[2] = { { 0x00e8, 0x81f0, 0x1012, 0x0000 }, { 0x4008, 0x81f0, 0x1092, 0xffff } };
+OamEntry s_bsc_card_sprite9[2] = { { 0x80e8, 0x81f8, 0x101c, 0x0000 }, { 0x0008, 0x41f8, 0x109c, 0xffff } };
+OamEntry s_bsc_card_sprite10[2] = { { 0x00e8, 0x81f0, 0x1018, 0x0000 }, { 0x4008, 0x81f0, 0x1098, 0xffff } };
+OamEntry s_bsc_card_sprite11[2] = { { 0x80e8, 0x81f8, 0x10c4, 0x0000 }, { 0x0008, 0x41f8, 0x1144, 0xffff } };
+OamEntry s_bsc_card_sprite5[2] = { { 0x80e8, 0x81f8, 0x1010, 0x0000 }, { 0x0008, 0x41f8, 0x1090, 0xffff } };
+OamEntry s_bsc_card_sprite12[2] = { { 0x00e8, 0x81f0, 0x10c0, 0x0000 }, { 0x4008, 0x81f0, 0x1140, 0xffff } };
+OamEntry s_bsc_card_sprite1[2] = { { 0x80e8, 0x81f8, 0x0004, 0x0000 }, { 0x0008, 0x41f8, 0x0084, 0xffff } };
 
-OamAttr* s_bsc_card_sprites[13] = {
+OamEntry* s_bsc_card_sprites[13] = {
     s_bsc_card_sprite0,  s_bsc_card_sprite1,  s_bsc_card_sprite2,  s_bsc_card_sprite3, s_bsc_card_sprite4,
     s_bsc_card_sprite5,  s_bsc_card_sprite6,  s_bsc_card_sprite7,  s_bsc_card_sprite8, s_bsc_card_sprite9,
     s_bsc_card_sprite10, s_bsc_card_sprite11, s_bsc_card_sprite12,
@@ -77,7 +77,7 @@ extern void mg_set_shared_state(int v);
 extern void mg_save_record_pair(int a, int b);
 extern int s_mg_coins_bet_placed;
 extern void free_gfx_slots_by_id(int arg);
-void hud_render_sprite(OamAttr* sprite, int x, int y, int a3, int a4);
+void hud_render_sprite(OamEntry* sprite, int x, int y, int a3, int a4);
 extern unsigned char g_main_screen_layers;
 extern int g_frame_step;
 extern s32 get_game_language(void);
@@ -90,7 +90,7 @@ extern void mg_coins_reset(void);
 void mg_coins_update(void);
 extern void load_card2_sub_bg3(void*);
 
-namespace Sound {
+namespace Audio {
 void play_bank2_2_d(u32 id);
 }
 
@@ -126,7 +126,7 @@ s32 dScMgBSC_c::behavior()
 {
     (this->*s_bsc_state_table[m_state])();
     mg_coins_update();
-    m_dealer.Update();
+    m_dealer.refresh_frame();
     return 1;
 }
 
@@ -135,7 +135,7 @@ s32 dScMgBSC_c::render()
     int card_index;
 
     camera_init_dealer_view(&m_camera);
-    if (m_state >= STATE_WAIT_DEAL) {
+    if (m_state >= STEP_WAIT_DEAL) {
         for (card_index = 0; card_index < BSC_NUM_CARDS; card_index++) {
             if (m_card_frame[card_index] < BSC_FLIP_FRAMES) {
                 hud_render_sprite(
@@ -159,7 +159,7 @@ s32 dScMgBSC_c::render()
     mg_coins_draw();
     draw_credits(BSC_CREDITS_X, BSC_CREDITS_Y, 0);
     draw_score_tally(BSC_TALLY_X, BSC_TALLY_Y, 1);
-    m_dealer.Draw();
+    m_dealer.draw_self();
     return 1;
 }
 
@@ -171,29 +171,29 @@ void dScMgBSC_c::start_round(int mode)
     }
     mg_coins_reset();
     g_mg_coins_show_delta = 1;
-    m_state = STATE_DEAL_CARDS;
+    m_state = STEP_DEAL_CARDS;
 }
 
 s32 dScMgBSC_c::can_end_state(int mode)
 {
     int state;
-    if (m_state == STATE_WAIT_RESULT) {
+    if (m_state == STEP_WAIT_RESULT) {
         if (m_dealer.is_idle() != 0) {
             if (mode == MG_STATE_WIN) {
                 free_gfx_slots_by_id(MG_BANNER_NONE);
-                m_state = STATE_WAIT_WIN;
+                m_state = STEP_WAIT_WIN;
             } else if (mode == MG_STATE_LOSE) {
                 free_gfx_slots_by_id(MG_BANNER_NONE);
-                m_state = STATE_WAIT_LOSE;
+                m_state = STEP_WAIT_LOSE;
             }
         } else {
             return 0;
         }
     }
     state = m_state;
-    if (state < STATE_WAIT_COINS || g_mg_coins_status != 1)
+    if (state < STEP_WAIT_COINS || g_mg_coins_status != 1)
         return 0;
-    if (state == STATE_WAIT_COINS && g_mg_coins_status == 1)
+    if (state == STEP_WAIT_COINS && g_mg_coins_status == 1)
         mg_save_record_pair(m_credits, m_hud_score);
     return 1;
 }
@@ -313,7 +313,7 @@ void dScMgBSC_c::state_choose_card()
         m_reveal_tick = 0;
         m_state += 1;
         s_mg_coins_bet_placed = 1;
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
     }
 }
 
@@ -336,7 +336,7 @@ void dScMgBSC_c::state_wait_move()
     m_state_timer = m_state_timer - 1;
     if (m_state_timer > 0)
         return;
-    Sound::play_bank2_2_d(NCS_SE_MGM_C_TURN_LS);
+    Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_LS);
     m_state = m_state + 1;
 }
 
@@ -387,7 +387,7 @@ void dScMgBSC_c::state_judge_cards()
         mg_submit_score(m_hud_score);
         mg_set_shared_state(MG_STATE_WIN);
         m_dealer.play_win();
-        m_state = STATE_WAIT_RESULT;
+        m_state = STEP_WAIT_RESULT;
     } else {
         if (m_hud_score > 0) {
             score = &m_hud_score;
@@ -395,18 +395,18 @@ void dScMgBSC_c::state_judge_cards()
         }
         mg_set_shared_state(MG_STATE_LOSE);
         m_dealer.play_lose();
-        m_state = STATE_WAIT_RESULT;
+        m_state = STEP_WAIT_RESULT;
     }
 }
 
 void dScMgBSC_c::state_table_reaction()
 {
-    if (m_state == STATE_WIN_REACTION) {
+    if (m_state == STEP_WIN_REACTION) {
         m_dealer.play_win();
-        m_state = STATE_WAIT_WIN;
+        m_state = STEP_WAIT_WIN;
     } else {
         m_dealer.play_lose();
-        m_state = STATE_WAIT_LOSE;
+        m_state = STEP_WAIT_LOSE;
     }
 }
 
@@ -414,12 +414,12 @@ void dScMgBSC_c::state_wait_table()
 {
     if (m_dealer.is_idle() == 0)
         return;
-    if (m_state == STATE_WAIT_WIN) {
+    if (m_state == STEP_WAIT_WIN) {
         mg_coins_start_payout(g_mg_coins_in_play << 1);
-        m_state = STATE_WAIT_COINS;
+        m_state = STEP_WAIT_COINS;
     } else {
         mg_coins_start_lose();
-        m_state = STATE_RETURN_CARDS;
+        m_state = STEP_RETURN_CARDS;
     }
 }
 
@@ -427,7 +427,7 @@ void dScMgBSC_c::state_return_cards()
 {
     int cards_returned;
     int card_index;
-    Vector2* card_pos;
+    FxVec2* card_pos;
 
     if (g_mg_coins_status != 1) {
         return;
@@ -457,7 +457,7 @@ void dScMgBSC_c::state_return_cards()
         }
     }
     mg_resume_shared_state();
-    m_state = STATE_WAIT_COINS;
+    m_state = STEP_WAIT_COINS;
 }
 
 void dScMgBSC_c::state_done()

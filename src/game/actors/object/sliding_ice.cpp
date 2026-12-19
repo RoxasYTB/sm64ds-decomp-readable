@@ -26,8 +26,8 @@ enum DaObjSlIceBlockCActorId {
 
 extern CLPSBlock s_obj_sl_ice_block_clps;
 
-extern ModelFile g_sl_ice_brock_model_file;
-extern ClsnFile g_sl_ice_brock_collision_file;
+extern ModelFileRef g_sl_ice_brock_model_file;
+extern CollisionFileRef g_sl_ice_brock_collision_file;
 
 #pragma defer_codegen off
 
@@ -42,7 +42,7 @@ void daObjSlIceBlock_c::on_hit_by_mega_char(daPly_c& player)
 
 int daObjSlIceBlock_c::cleanup_resources()
 {
-    unsigned char ok = (actorID == ACTOR_SL_ICEBLOCK_SHOT);
+    unsigned char ok = (actor_id_value == ACTOR_SL_ICEBLOCK_SHOT);
     if (ok) {
         m_mesh_collider.disable();
     }
@@ -53,7 +53,7 @@ int daObjSlIceBlock_c::cleanup_resources()
 
 int daObjSlIceBlock_c::render()
 {
-    int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
+    int x = actor_id_value == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
         update_model_pos_and_rot_y();
         update_clsn_pos_and_rot();
@@ -64,7 +64,7 @@ int daObjSlIceBlock_c::render()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daObjSlIceBlock_c::behavior()
@@ -77,12 +77,12 @@ int daObjSlIceBlock_c::behavior()
             }
         }
         update_pos(0);
-        m_sound_id = Sound::play_long(
+        m_sound_id = Audio::play_long(
                 m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_TRIANGLE_SLIDE, m_cam_space_pos, 0
         );
     } else {
         if (dec_if_above0_short(&m_delay_timer) == 0) {
-            Vector3 pos;
+            FxVec3 pos;
             pos.x = m_pos.x;
             pos.y = m_pos.y;
             pos.z = m_pos.z;
@@ -120,7 +120,7 @@ int daObjSlIceBlock_c::init_resources()
         );
         m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
         m_mesh_collider.edge_contacts = false;
-        m_mesh_collider.Enable(this);
+        m_mesh_collider.enable_for(this);
         m_horz_speed = FX32_CONST(45);
         m_delay_timer = OBJ_SL_ICE_BLOCK_INIT_RESOURCES_DELAY_TIMER_FRAMES;
         m_prev_angle.y = -DEG(90);
@@ -142,5 +142,5 @@ daObjSlIceBlock_c* da_obj_sl_ice_block_c_class_init_sl_iceblock()
     return new daObjSlIceBlock_c();
 }
 
-ModelFile g_sl_ice_brock_model_file(ASSET_SL_ICE_BROCK_BMD);
-ClsnFile g_sl_ice_brock_collision_file(ASSET_SL_ICE_BROCK_KCL);
+ModelFileRef g_sl_ice_brock_model_file(ASSET_SL_ICE_BROCK_BMD);
+CollisionFileRef g_sl_ice_brock_collision_file(ASSET_SL_ICE_BROCK_KCL);

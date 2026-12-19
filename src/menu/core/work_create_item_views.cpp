@@ -6,6 +6,6 @@ void work_create_item_views(void)
 {
     int i;
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        g_menu_work->item_views[i] = Ov007ItemView::create(i);
+        g_menu_work->item_views[i] = MenuItemView::create(i);
     }
 }

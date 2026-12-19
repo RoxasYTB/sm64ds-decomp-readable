@@ -4,7 +4,7 @@
 #include "engine/collision/surface_attributes.h"
 
 struct dBgPc {
-    struct SurfaceInfo surface;
+    struct SurfaceProps surface;
 
     dBgPc();
     ~dBgPc();

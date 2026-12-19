@@ -10,7 +10,7 @@ int DGT_SetOverlayTableMode(int flag)
     return prev;
 }
 
-int SHA1Reset(SHA1Context* context)
+int sha1_reset(Sha1Context* context)
 {
     if (context == 0)
         return 1;
@@ -27,19 +27,19 @@ int SHA1Reset(SHA1Context* context)
     return 0;
 }
 
-extern void SHA1PadMessage(SHA1Context* context);
+extern void sha1_pad_message(Sha1Context* context);
 
-int SHA1Result(SHA1Context* context, unsigned char* out)
+int sha1_result(Sha1Context* context, unsigned char* output)
 {
     int i;
     unsigned int r;
-    if (context == 0 || out == 0)
+    if (context == 0 || output == 0)
         return 1;
     r = context->Corrupted;
     if (r != 0)
         return r;
     if (context->Computed == 0) {
-        SHA1PadMessage(context);
+        sha1_pad_message(context);
         for (i = 0; i < SHA1_BLOCK_SIZE; i++)
             context->Message_Block[i] = 0;
         context->Length_Low = 0;
@@ -49,18 +49,18 @@ int SHA1Result(SHA1Context* context, unsigned char* out)
     for (i = 0; i < SHA1_HASH_SIZE; i++) {
         unsigned int idx = i >> 2;
         int shift = (3 - (i & 3)) * 8;
-        out[i] = (unsigned char)(context->Intermediate_Hash[idx] >> shift);
+        output[i] = (unsigned char)(context->Intermediate_Hash[idx] >> shift);
     }
     return 0;
 }
 
-extern void SHA1ProcessMessageBlock(SHA1Context* context);
+extern void sha1_process_block(Sha1Context* context);
 
-int SHA1Input(SHA1Context* context, const u8* p, int count)
+int sha1_input(Sha1Context* context, const u8* cursor, int total)
 {
-    if (count == 0)
+    if (total == 0)
         return 0;
-    if (context == 0 || p == 0)
+    if (context == 0 || cursor == 0)
         return 1;
     if (context->Computed != 0) {
         context->Corrupted = SHA1_STATE_ERROR;
@@ -68,8 +68,8 @@ int SHA1Input(SHA1Context* context, const u8* p, int count)
     }
     if (context->Corrupted != 0)
         return context->Corrupted;
-    while (count-- != 0 && context->Corrupted == 0) {
-        context->Message_Block[context->Message_Block_Index++] = *p;
+    while (total-- != 0 && context->Corrupted == 0) {
+        context->Message_Block[context->Message_Block_Index++] = *cursor;
         context->Length_Low += 8;
         if (context->Length_Low == 0) {
             context->Length_High += 1;
@@ -77,8 +77,8 @@ int SHA1Input(SHA1Context* context, const u8* p, int count)
                 context->Corrupted = 1;
         }
         if (context->Message_Block_Index == SHA1_BLOCK_SIZE)
-            SHA1ProcessMessageBlock(context);
-        p++;
+            sha1_process_block(context);
+        cursor++;
     }
     return 0;
 }
@@ -91,7 +91,7 @@ T4 sSha1KTable = { { 0x5a827999, 0x6ed9eba1, 0x8f1bbcdc, 0xca62c1d6 } };
 
 #define sha1_circular_shift(bits, word) (((word) << (bits)) | ((word) >> (32 - (bits))))
 
-void SHA1ProcessMessageBlock(SHA1Context* context)
+void sha1_process_block(Sha1Context* context)
 {
     T4 K;
     int t;
@@ -176,14 +176,14 @@ void SHA1ProcessMessageBlock(SHA1Context* context)
     }
 }
 
-void SHA1PadMessage(SHA1Context* context)
+void sha1_pad_message(Sha1Context* context)
 {
     if (context->Message_Block_Index > SHA1_LENGTH_OFFSET - 1) {
         context->Message_Block[context->Message_Block_Index++] = SHA1_PAD_BYTE;
         while (context->Message_Block_Index < SHA1_BLOCK_SIZE) {
             context->Message_Block[context->Message_Block_Index++] = 0;
         }
-        SHA1ProcessMessageBlock(context);
+        sha1_process_block(context);
         while (context->Message_Block_Index < SHA1_LENGTH_OFFSET) {
             context->Message_Block[context->Message_Block_Index++] = 0;
         }
@@ -203,5 +203,5 @@ void SHA1PadMessage(SHA1Context* context)
     context->Message_Block[SHA1_LENGTH_OFFSET + 6] = context->Length_Low >> 8;
     context->Message_Block[SHA1_LENGTH_OFFSET + 7] = context->Length_Low;
 
-    SHA1ProcessMessageBlock(context);
+    sha1_process_block(context);
 }

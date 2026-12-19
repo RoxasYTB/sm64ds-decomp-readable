@@ -184,7 +184,7 @@ int G3X_GetMtxStackLevelPJ(int* level)
     return 0;
 }
 
-void G3X_SetHOffset(int hOffset)
+void G3X_SetHOffset(int h_offset)
 {
-    REG_BG0OFS = hOffset;
+    REG_BG0OFS = h_offset;
 }

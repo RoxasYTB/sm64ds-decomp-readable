@@ -69,7 +69,7 @@ address in code or comments. Addresses are resolved by the linker.
 
 ### Inventory (tools/readable/inventory.py, comments stripped)
 
-Symbols (`config/arm9/**/symbols.txt`, 106 modules):
+Symbols (`config/rom/*/labels.txt`, 106 modules):
 
 | kind | named | placeholder (`func_`/`data_`/`Unk`, mangled too) |
 |---|---:|---:|
@@ -114,7 +114,7 @@ Uses in code (occurrences / unique names):
 **Hard-coded addresses.** The "~20,000 hard-coded addresses" are almost all
 *names that are addresses*: the 21.5k `data_0209f498`-style and 7k
 `func_…` uses above. Those are already resolved at link time (dsd turns
-`symbols.txt` into linker definitions), but they read like raw RAM. Real
+`labels.txt` into linker definitions), but they read like raw RAM. Real
 numeric address literals in code are few:
 
 | class | count | what to do |
@@ -146,11 +146,11 @@ have names.
 
 **What the existing metadata gives us**
 
-- `config/arm9/**/symbols.txt`: name, kind, size, address for every symbol
+- `config/rom/*/labels.txt`: name, kind, size, address for every symbol
   (the single source of truth; dsd writes the linker definitions from it).
-- `config/arm9/**/delinks.txt`: which source file owns which address range.
+- `config/rom/*/units.txt`: which source file owns which address range.
   This is how a symbol gets an owner and a chunk.
-- `config/arm9/**/relocs.txt`: every pointer in the ROM, keyed by address.
+- `config/rom/*/pointers.txt`: every pointer in the ROM, keyed by address.
   Renames do not touch it.
 - `config/tu_manifest.d/**.json`: per-TU symbol lists and proofs. They **name
   symbols**, so a rename has to update them.
@@ -195,7 +195,7 @@ co-op already knows what a thing is.
 Evidence for a name, best first: ROM strings (RTTI, debug names, actor
 debug table), NitroSDK/pret, the co-op's comments and code
 (`~/Projets/sm64ds-coop/mods`, `include/coop.h`), callers and behavior,
-community references (CREDITS.md). Each rename records its evidence in one
+community references (ACKNOWLEDGEMENTS.md). Each rename records its evidence in one
 line of its brief's ledger, `symbols/renames/Nk.tsv` (`module addr old new evidence`).
 
 **Hazard: overlays share addresses.** `0x020ad660` is a different function
@@ -223,7 +223,7 @@ Each phase ends with the same verification unless it says otherwise:
 2. `build/objcache` does not key on the launcher: `build.sh` wipes `build/` when the
    launcher changes, and only ever uses Wine.
 3. `tools/readable/rename.py`: a symbol by MODULE and ADDRESS, everywhere it is spelled
-   (`symbols.txt`, every config file, `src/`, `include/`, comments), C++ mangling
+   (`labels.txt`, every config file, `src/`, `include/`, comments), C++ mangling
    handled, RTTI class names and ROM-filled placeholders refused; `--ident` for types
    and fields, `--move` for files (`git mv` + every path), `--batch` (all rows or none),
    `--replay` (re-apply a ledger to a file after a merge conflict), `--owner Nk`.
@@ -285,7 +285,7 @@ user's ROM (`cartridge_resources.py`), never committed.
    actor spawn table), and the ITCM/arena checks. The boot-word patching goes
    away after phase 4. The two false relocations the co-op found (texture
    bytes in the SPA particle file at `from:0x0207c834`/`0x0207c888`) get
-   removed from `relocs.txt`. That changes no matching bytes, so it can go
+   removed from `pointers.txt`. That changes no matching bytes, so it can go
    upstream-style into the shared config.
 2. **Thumb for cold code.** mwccarm takes `-thumb` per file (the co-op's
    `COOP_THUMB` already builds 525 of 1,142 objects as Thumb). The policy
@@ -465,5 +465,5 @@ delink + lcf 11 s, compile 3 s (all prepared-cache hits), link preparation ~55 s
 faster.
 
 Round trip: `rename.py` there and back leaves an identical tree (git diff empty),
-including through `--replay` on a source file and on a `symbols.txt`.
+including through `--replay` on a source file and on a `labels.txt`.
 

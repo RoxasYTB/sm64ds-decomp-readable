@@ -7,7 +7,7 @@ enum DAObjKb1BillboardAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/math/matrix_stack.h"
 
-ModelFile g_kb1_ball_model_file(ASSET_KB1_BALL_BMD);
+ModelFileRef g_kb1_ball_model_file(ASSET_KB1_BALL_BMD);
 
 daObjKb1Billboard_c* da_obj_kb1_billboard_c_class_init()
 {

@@ -23,13 +23,13 @@ struct TrampolineObjectCallbacks;
 #define TRMP_ITEM_RING_B          1
 #define TRMP_ITEM_RING_C          2
 
-struct TrmpItem {
-    typedef void (TrmpItem::*state_fn)();
+struct TrampolineItem {
+    typedef void (TrampolineItem::*state_fn)();
 
-    TrmpItem();
-    ~TrmpItem();
+    TrampolineItem();
+    ~TrampolineItem();
 
-    void GrowScale();
+    void grow_scale_step();
     void project_to_screen(unsigned short score_value);
     void motion_spin_hover();
     void set_motion_spin_hover();
@@ -54,10 +54,10 @@ struct TrmpItem {
 
     void reflect_off_line(TrampolineObjectCallbacks* jumper);
     int hit_test2_d(TrampolineObjectCallbacks* jumper, int arg);
-    void project_on_line(TrampolineObjectCallbacks* jumper, Vector2* current, Vector2* previous);
+    void project_on_line(TrampolineObjectCallbacks* jumper, FxVec2* current, FxVec2* previous);
     void update_matrix();
-    void Update();
-    void init(const VecFx32* pos, const Vector3* normal, int item_type, short motion);
+    void refresh_frame();
+    void init(const VecFx32* pos, const FxVec3* normal, int item_type, short motion);
     void hide();
     void load();
 
@@ -67,18 +67,18 @@ struct TrmpItem {
     static void hide_all(u32);
     static void release_files();
     static void load_all(char* items, int count);
-    static TrmpItem* spawn(const VecFx32* pos, const Vector3* normal, int item_type, short motion);
+    static TrampolineItem* spawn(const VecFx32* pos, const FxVec3* normal, int item_type, short motion);
 
-    void (TrmpItem::*m_state)();
-    Vector3 m_pos;
-    Vector3 m_prev_pos;
-    Vector3 m_spawn_pos;
-    Vector3 m_vel;
-    Vector3 m_forward;
-    Vector3 m_side;
-    Vector3 m_prev_forward;
-    Vector3 m_prev_side;
-    Vector3 m_scale;
+    void (TrampolineItem::*m_state)();
+    FxVec3 m_pos;
+    FxVec3 m_prev_pos;
+    FxVec3 m_spawn_pos;
+    FxVec3 m_vel;
+    FxVec3 m_forward;
+    FxVec3 m_side;
+    FxVec3 m_prev_forward;
+    FxVec3 m_prev_side;
+    FxVec3 m_scale;
     s32 m_rotation[4];
     s32 m_active;
     s32 m_appear_scale;
@@ -97,9 +97,9 @@ struct TrmpItem {
     dExtSimpleModel_c* m_model;
     dExtAnmTexSRT_c m_tex_anim;
 
-    Vector2 m_unused_vec[5];
+    FxVec2 m_unused_vec[5];
 };
 
-typedef char TrmpItemSizeMustBe0x1d0[sizeof(TrmpItem) == 0x1d0 ? 1 : -1];
+typedef char TrmpItemSizeMustBe0x1d0[sizeof(TrampolineItem) == 0x1d0 ? 1 : -1];
 
 #endif

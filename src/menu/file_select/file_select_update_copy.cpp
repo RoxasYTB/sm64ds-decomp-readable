@@ -28,8 +28,8 @@ enum CopyRunPhase {
 
 void file_select_update_copy(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007MenuState* step = work->states[STATES_STEP];
+    MenuWork* work = g_menu_work;
+    MenuMenuState* step = work->states[STATES_STEP];
     int step_id = step->current_state;
     int ticks = step->state_ticks;
     unsigned char* file_used = work->settings->boot_args->file_used;
@@ -137,11 +137,11 @@ void file_select_update_copy(void)
                     if (message_window_is_shown() == 0)
                         return;
                     {
-                        Ov007Pad* pad = g_menu_work->pad;
+                        MenuPad* pad = g_menu_work->pad;
                         unsigned short prev_keys = pad->prev_keys;
                         unsigned short keys = pad->keys;
                         if ((keys & ~prev_keys) == 0) {
-                            Ov007Touch* touch = g_menu_work->touch;
+                            MenuTouch* touch = g_menu_work->touch;
                             if (touch->cur.touch == 0)
                                 return;
                             if (touch->prev.touch != 0)

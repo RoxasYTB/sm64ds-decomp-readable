@@ -18,10 +18,10 @@ enum DaBgSnwmnCAssetId {
 
 int is_star_collected_in_level(s8 level_id, int star_id);
 
-extern ModelFile gda_bg_snwmn_big_snowman_body_model_file;
-extern ModelFile gda_bg_snwmn_big_snowman_head_model_file;
-extern TexSeqFile gda_bg_snwmn_big_snowman_smile_texture_sequence_file;
-extern Vector3 s_big_snowman_body_offset;
+extern ModelFileRef gda_bg_snwmn_big_snowman_body_model_file;
+extern ModelFileRef gda_bg_snwmn_big_snowman_head_model_file;
+extern TexPatternFileRef gda_bg_snwmn_big_snowman_smile_texture_sequence_file;
+extern FxVec3 s_big_snowman_body_offset;
 
 daBgSnwmn_c* da_bg_snwmn_c_class_init()
 {
@@ -33,7 +33,7 @@ extern "C" SpawnInfo<daBgSnwmn_c> g_profile_big_snowman
 
 s32 daBgSnwmn_c::init_resources()
 {
-    Vector3 pos;
+    FxVec3 pos;
     void* model;
 
     if (is_star_collected_in_level(SUBLEVEL_SNOW_MT, 5) == 0) {
@@ -92,13 +92,13 @@ s32 daBgSnwmn_c::behavior()
     m_tex_seq.advance();
     m_cyl_clsn.set_pos_relative_to_actor(s_big_snowman_body_offset);
     m_cyl_clsn.clear();
-    m_cyl_clsn.Update();
+    m_cyl_clsn.refresh_frame();
     return 1;
 }
 
 s32 daBgSnwmn_c::render()
 {
-    m_tex_seq.Update(m_model1.data);
+    m_tex_seq.refresh_frame(m_model1.data);
     m_model1.render(&m_scale);
     m_model2.render(&m_scale);
     return 1;
@@ -130,7 +130,7 @@ void daBgSnwmn_c::update_model_transform()
     drop_shadow_rad_height(m_shadow, m_model2.mat4x3, FX32_CONST(230), FX32_CONST(300), BGSNWMN_SHADOW_ALPHA);
 }
 
-ModelFile gda_bg_snwmn_big_snowman_body_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
-ModelFile gda_bg_snwmn_big_snowman_head_model_file(ASSET_BIG_SNOWMAN_HEAD_BMD);
-TexSeqFile gda_bg_snwmn_big_snowman_smile_texture_sequence_file(ASSET_BIG_SNOWMAN_SMILE_BTP);
-Vector3 s_big_snowman_body_offset(0, -0x50000, 0);
+ModelFileRef gda_bg_snwmn_big_snowman_body_model_file(ASSET_BIG_SNOWMAN_BODY_BMD);
+ModelFileRef gda_bg_snwmn_big_snowman_head_model_file(ASSET_BIG_SNOWMAN_HEAD_BMD);
+TexPatternFileRef gda_bg_snwmn_big_snowman_smile_texture_sequence_file(ASSET_BIG_SNOWMAN_SMILE_BTP);
+FxVec3 s_big_snowman_body_offset(0, -0x50000, 0);

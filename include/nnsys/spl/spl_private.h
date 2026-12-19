@@ -14,54 +14,54 @@
 #include "nnsys/spl/spl_particle_layout.h"
 #include "base_types.h"
 
-struct ParticleAlphaView {
+struct SplAlphaView {
     char pad0[0x40];
     u16 visibility;
 };
 
-typedef struct SPLNode {
-    struct SPLNode* next;
-    struct SPLNode* prev;
-} SPLNode;
+typedef struct SplNode {
+    struct SplNode* next;
+    struct SplNode* prev;
+} SplNode;
 
-typedef struct SPLList {
-    SPLNode* head;
+typedef struct SplList {
+    SplNode* head;
     int count;
-} SPLList;
+} SplList;
 
-typedef struct SystemListView {
+typedef struct SplSystemListView {
     u8 pad_00[0x10];
-    SPLList children;
-    PtclDef* mDefinition;
-} SystemListView;
+    SplList children;
+    SplParticleDef* m_definition;
+} SplSystemListView;
 
-struct SPLTextureParam {
+struct SplTextureParam {
     u32 fmt : 4;
-    u32 sizeS : 4;
-    u32 sizeT : 4;
+    u32 tex_size_s : 4;
+    u32 tex_size_t : 4;
     u32 repeat : 2;
     u32 flip : 2;
     u32 color0 : 1;
 };
 
-struct SPLTexture {
+struct SplTexture {
     int f0;
     u32 texAddr;
     u32 pltAddr;
-    struct SPLTextureParam param;
+    struct SplTextureParam param;
     u16 width;
     u16 height;
 };
 
 extern u32 gSPLRandomState;
 
-struct SPLColorAnim {
-    u16 startColor;
+struct SplColorAnim {
+    u16 start_color;
     u16 endColor;
     u8 stop1;
     u8 stop2;
     u8 stop3;
-    u8 pad7;
+    u8 pad_byte_07;
     union {
         u16 all;
         struct {
@@ -73,7 +73,7 @@ struct SPLColorAnim {
     } flags;
 };
 
-struct SPLTexAnim {
+struct SplTexAnim {
     u8 textures[8];
     union {
         u32 all;
@@ -87,41 +87,41 @@ struct SPLTexAnim {
     } param;
 };
 
-extern VecFx16 sUpVector;
-extern void (*sRotationFunctions[])(int, int, void*);
-extern void (*sPlaneDrawingFunctions[])(u8, u8);
-extern SPLNode* SPLList_PopFront(SPLList* list);
-extern void SPLList_PushFront(SPLList* list, SPLNode* node);
-extern SPLNode* SPLList_Erase(SPLList* listHead, SPLNode* node);
-extern void SPLRandom_VecFx32(VecFx32* out);
-extern void SPLRandom_VecFx32_XY(VecFx32* out);
+extern VecFx16 s_up_vector;
+extern void (*s_rotation_funcs[])(int, int, void*);
+extern void (*s_plane_draw_funcs[])(u8, u8);
+extern SplNode* spl_list_pop_front(SplList* list);
+extern void spl_list_push_front(SplList* list, SplNode* node);
+extern SplNode* spl_list_erase(SplList* s_list_head, SplNode* node);
+extern void spl_random_vec_fx32(VecFx32* out);
+extern void spl_random_vec_fx32_xy(VecFx32* out);
 extern void G3_LoadMtx43(void* m);
 extern void G3_MultMtx43(void* m);
 
-void SPLAnim_Scale(ParticleElement* ptcl, PtclDef* def, int lifeRate);
-void SPLAnim_Color(ParticleElement* ptcl, PtclDef* data, int age);
-void SPLAnim_Alpha(struct ParticleAlphaView* ptcl, PtclDef* def, int lifeRate);
-void SPLAnim_Texture(ParticleElement* ptcl, PtclDef* def, int lifeRate);
-void SPLAnim_ChildScale(ParticleElement* ptcl, PtclDef* def, int lifeRate);
-void SPLAnim_ChildAlpha(struct ParticleAlphaView* ptcl, void* def, int lifeRate);
-void SPLEmitter_EmitParticles(ParticleSystem* sys, SPLList* list);
-void SPLEmitter_EmitChildren(ParticleElement* self, SystemListView* sys, SPLList* freelist);
-void SPLUtil_DrawXYPlane(int tileS, int tileT);
-void SPLUtil_DrawXZPlane(int tileS, int tileT);
-void SPLUtil_RotateXYZ(int sin, int cos, MtxFx43* mat);
-void SPLUtil_RotateY(int sin, int cos, MtxFx43* mat);
-void SPLDraw_Billboard(ManagerView* mgr, ParticleElement* ptcl);
-void SPLDraw_Child_Billboard(ManagerView* mgr, ParticleElement* ptcl);
-void SPLDraw_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl);
-void SPLDraw_Child_DirectionalBillboard(ManagerView* mgr, ParticleElement* ptcl);
-void SPLDraw_Polygon(ManagerView* mgr, ParticleElement* ptcl);
-void SPLDraw_Child_Polygon(ManagerView* mgr, ParticleElement* ptcl);
-void SPLUtil_SetTexture(struct SPLTexture* self);
-void SPLUtil_SetTexture_Stub(struct SPLTexture* texture);
-void SPLEmitter_Init(ParticleSystem* o, void* p18, struct Vector3* src3);
-void SPLEmitter_Update(void* manager, void* self);
-void SPLManager_DoDraw(void* self);
-void SPLEmitter_Emit(void* self, void* list);
+void spl_anim_scale(SplElement* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_color(SplElement* ptcl, SplParticleDef* data, int age);
+void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_texture(SplElement* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_child_scale(SplElement* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_child_alpha(struct SplAlphaView* ptcl, void* def, int life_rate);
+void spl_emitter_emit_particles(SplSystem* sys, SplList* list);
+void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList* freelist);
+void spl_util_draw_xy_plane(int tileS, int tileT);
+void spl_util_draw_xz_plane(int tileS, int tileT);
+void spl_util_rotate_xyz(int sin, int cos, MtxFx43* mat);
+void spl_util_rotate_y(int sin, int cos, MtxFx43* mat);
+void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl);
+void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl);
+void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl);
+void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl);
+void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl);
+void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl);
+void spl_util_set_texture(struct SplTexture* self);
+void spl_util_set_texture_stub(struct SplTexture* texture);
+void spl_emitter_init(SplSystem* o, void* p18, struct FxVec3* src3);
+void spl_emitter_update(void* manager, void* self);
+void spl_manager_do_draw(void* self);
+void spl_emitter_emit(void* self, void* list);
 
 #define SPL_RAND_MUL  0x5eedf715u
 #define SPL_RAND_ADD  0x1b0cb173u

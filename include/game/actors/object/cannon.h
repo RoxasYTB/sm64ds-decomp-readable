@@ -12,8 +12,8 @@ struct daCnn_c : dActor_c {
     dExtSimpleModel_c m_model;
     dCcAc_c md_cc_ac_c;
     daPly_c* m_player;
-    Vector3 m_spawn_pos;
-    Vector3 m_muzzle_pos;
+    FxVec3 m_spawn_pos;
+    FxVec3 m_muzzle_pos;
     s32 m_timer;
     s16 m_target_pitch;
     s16 m_target_angle_y;

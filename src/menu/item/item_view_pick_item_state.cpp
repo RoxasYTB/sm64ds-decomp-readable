@@ -5,25 +5,25 @@
 #include "menu/item/item_state.h"
 #include "menu/item/menu_item.h"
 
-typedef char Ov007WorkTransitionModeMustBeAt0x20[(int)&((Ov007Work*)0)->transition_mode == 0x20 ? 1 : -1];
+typedef char Ov007WorkTransitionModeMustBeAt0x20[(int)&((MenuWork*)0)->transition_mode == 0x20 ? 1 : -1];
 
 #define PICKER_TEX_S_OFFSET 40
 
-inline Ov007Item* view_item(Ov007ItemView* view)
+inline MenuItem* view_item(MenuItemView* view)
 {
     return view->item;
 }
 
-int Ov007ItemView::pick_item_state()
+int MenuItemView::pick_item_state()
 {
-    Ov007Work* work = g_menu_work;
-    Ov007MenuState* buttons = g_menu_work->states[STATES_BUTTONS];
+    MenuWork* work = g_menu_work;
+    MenuMenuState* buttons = g_menu_work->states[STATES_BUTTONS];
     int button_ticks = buttons->state_ticks;
-    Ov007Item* item = view_item(this);
+    MenuItem* item = view_item(this);
     int layout = buttons->current_state;
-    Ov007ItemLayout* item_layout = item->layout;
+    MenuItemLayout* item_layout = item->layout;
     int entering = button_ticks == 0;
-    Ov007MenuState* item_state = item->state;
+    MenuMenuState* item_state = item->state;
     int kind = item_layout->kind;
     int id = item->id;
     int next_state = item_state->requested_state;

@@ -1,0 +1,151 @@
+_ZN14daObjSm_Lift_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
+_ZN14daObjSm_Lift_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
+_ZN14daObjSm_Lift_c19on_hit_by_mega_charER7daPly_c kind:function(arm,size=0x3c) addr:0x0211123c
+_ZN14daObjSm_Lift_c22update_model_transformEv kind:function(arm,size=0x84) addr:0x02111278
+_ZN14daObjSm_Lift_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x021112fc
+_ZN14daObjSm_Lift_c6renderEv kind:function(arm,size=0x28) addr:0x02111340
+_ZN14daObjSm_Lift_c8behaviorEv kind:function(arm,size=0x34c) addr:0x02111368
+_ZN14daObjSm_Lift_c14init_resourcesEv kind:function(arm,size=0x134) addr:0x021116b4
+_ZN14daObjSm_Lift_c21handle_player_contactEP8dActor_c kind:function(arm,size=0x1c) addr:0x021117e8
+_ZN14daObjSm_Lift_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x02111804
+_Z27da_obj_sm_lift_c_class_initv kind:function(arm,size=0x30) addr:0x02111818
+_ZN10daPgMthr_cD1Ev kind:function(arm,size=0x50) addr:0x02111848
+_ZN10daPgMthr_cD0Ev kind:function(arm,size=0x64) addr:0x02111898
+_ZN10daPgMthr_c16find_new_toucherEv kind:function(arm,size=0x6c) addr:0x021118fc
+_ZN10daPgMthr_c10begin_talkEP7daPly_cP8dActor_c kind:function(arm,size=0xe0) addr:0x02111968
+_ZN10daPgMthr_c16turn_head_towardEPc kind:function(arm,size=0xf4) addr:0x02111a48
+_ZN10daPgMthr_c12check_followEv kind:function(arm,size=0xb4) addr:0x02111b3c
+_ZN10daPgMthr_c22update_floor_and_wallsEP10dBgCh_Actr kind:function(arm,size=0x138) addr:0x02111bf0
+_ZN10daPgMthr_c23update_model_and_shadowEv kind:function(arm,size=0x100) addr:0x02111d28
+_ZN10daPgMthr_c19state_follow_updateEv kind:function(arm,size=0xf4) addr:0x02111e28
+_ZN10daPgMthr_c18state_follow_enterEv kind:function(arm,size=0x90) addr:0x02111f1c
+_ZN10daPgMthr_c17state_talk_updateEv kind:function(arm,size=0x230) addr:0x02111fac
+_ZN10daPgMthr_c16state_talk_enterEv kind:function(arm,size=0x58) addr:0x021121dc
+_ZN10daPgMthr_c18state_stand_updateEv kind:function(arm,size=0xb8) addr:0x02112234
+_ZN10daPgMthr_c17state_stand_enterEv kind:function(arm,size=0x70) addr:0x021122ec
+_ZN10daPgMthr_c17call_state_updateEv kind:function(arm,size=0x3c) addr:0x0211235c
+_ZN10daPgMthr_c16call_state_enterEv kind:function(arm,size=0x38) addr:0x02112398
+_ZN10daPgMthr_c12change_stateEi kind:function(arm,size=0x1c) addr:0x021123d0
+_ZN10daPgMthr_c17cleanup_resourcesEv kind:function(arm,size=0x64) addr:0x021123ec
+_ZN10daPgMthr_c18on_pending_destroyEv kind:function(arm,size=0x4) addr:0x02112450
+_ZN10daPgMthr_c6renderEv kind:function(arm,size=0x2c) addr:0x02112454
+_ZN10daPgMthr_c8behaviorEv kind:function(arm,size=0x50) addr:0x02112480
+_ZN10daPgMthr_c14init_resourcesEv kind:function(arm,size=0x1ac) addr:0x021124d0
+_Z23da_pg_mthr_c_class_initv kind:function(arm,size=0x58) addr:0x0211267c
+_ZN8daSCre_cD1Ev kind:function(arm,size=0x24) addr:0x021126d4
+_ZN8daSCre_cD0Ev kind:function(arm,size=0x38) addr:0x021126f8
+_ZN8daSCre_c8behaviorEv kind:function(arm,size=0x5c) addr:0x02112730
+_Z21da_s_cre_c_class_initv kind:function(arm,size=0x30) addr:0x0211278c
+_ZN15daObjIceBoard_cD1Ev kind:function(arm,size=0x44) addr:0x021127bc
+_ZN15daObjIceBoard_cD0Ev kind:function(arm,size=0x58) addr:0x02112800
+_ZN15daObjIceBoard_c19on_hit_by_mega_charER7daPly_c kind:function(arm,size=0x28) addr:0x02112858
+_ZN15daObjIceBoard_c4killEv kind:function(arm,size=0x60) addr:0x02112880
+_ZN15daObjIceBoard_c17on_ground_poundedER8dActor_c kind:function(arm,size=0x44) addr:0x021128e0
+_ZN15daObjIceBoard_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x02112924
+_ZN15daObjIceBoard_c6renderEv kind:function(arm,size=0x28) addr:0x02112968
+_ZN15daObjIceBoard_c8behaviorEv kind:function(arm,size=0x30) addr:0x02112990
+_ZN15daObjIceBoard_c14init_resourcesEv kind:function(arm,size=0x84) addr:0x021129c0
+_Z29da_obj_ice_board_c_class_initv kind:function(arm,size=0x30) addr:0x02112a44
+s_snow_mt_area0_tex_anim_rotations kind:data(any) addr:0x02112a74
+s_snow_mt_area0_tex_anim_scales kind:data(any) addr:0x02112a78
+s_snow_mt_area0_tex_anim_materials kind:data(any) addr:0x02112a7c
+s_snow_mt_area0_tex_anim_translations kind:data(any) addr:0x02112a98
+s_pg_mthr_tex_pat_files kind:data(any) addr:0x02112c04
+s_pg_mthr_tex_pat_files1 kind:data(any) addr:0x02112c08 ambiguous
+s_pg_mthr_anim_files kind:data(any) addr:0x02112c0c
+__sinit_ski_lift.cpp kind:function(arm,size=0x6c) addr:0x02112c14
+__sinit_mother_penguin.cpp kind:function(arm,size=0x180) addr:0x02112c80
+__sinit_ice_sheet.cpp kind:function(arm,size=0x6c) addr:0x02112e00
+.p__sinit_ski_lift.cpp kind:data(word) addr:0x02112e6c
+.p__sinit_mother_penguin.cpp kind:data(word) addr:0x02112e70
+.p__sinit_ice_sheet.cpp kind:data(word) addr:0x02112e74
+s_snow_mt_minimap_tiles kind:data(any) addr:0x02112e80
+s_snow_mt_star_camera kind:data(any) addr:0x02112e84
+s_snow_mt_area0_star1_simple_objects kind:data(any) addr:0x02112e88
+s_snow_mt_obj_table kind:data(any) addr:0x02112e90
+s_snow_mt_area0_star5_simple_objects kind:data(any) addr:0x02112e98
+s_snow_mt_area0_obj_table kind:data(any) addr:0x02112ea0
+s_snow_mt_area0_tex_anim_material_name kind:data(any) addr:0x02112ea8
+s_snow_mt_areas kind:data(any) addr:0x02112eb4
+s_snow_mt_doors kind:data(any) addr:0x02112ec0
+s_snow_mt_exits kind:data(any) addr:0x02112ecc
+s_snow_mt_teleport_sources kind:data(any) addr:0x02112edc
+s_snow_mt_teleport_dests kind:data(any) addr:0x02112eec
+s_snow_mt_area0_tex_anim kind:data(any) addr:0x02112efc
+s_snow_mt_paths kind:data(any) addr:0x02112f14
+s_snow_mt_level_info kind:data(any) addr:0x02112f2c ambiguous
+s_obj_sm_lift_clps kind:data(any) addr:0x02112f48
+s_snow_mt_area0_star3_objects kind:data(any) addr:0x02112f68
+s_snow_mt_area0_star6_objects kind:data(any) addr:0x02112f88
+s_snow_mt_area0_star7_objects kind:data(any) addr:0x02112fa8
+s_snow_mt_area0_star1_objects kind:data(any) addr:0x02112fc8
+s_snow_mt_area0_star4_objects kind:data(any) addr:0x02112ff8
+s_snow_mt_area0_star5_objects kind:data(any) addr:0x02113028
+s_snow_mt_views kind:data(any) addr:0x02113058
+s_snow_mt_area0_star2_objects kind:data(any) addr:0x02113090
+s_snow_mt_entrances kind:data(any) addr:0x021130d0
+s_snow_mt_obj_sub_tables kind:data(any) addr:0x02113120
+s_snow_mt_area0_obj_sub_tables kind:data(any) addr:0x02113170
+s_snow_mt_path_nodes kind:data(any) addr:0x021131c8
+s_snow_mt_clps kind:data(any) addr:0x02113270
+s_snow_mt_area0_simple_objects kind:data(any) addr:0x02113390
+s_snow_mt_area0_objects kind:data(any) addr:0x02113588
+_ZTI14daObjSm_Lift_c kind:data(any) addr:0x02113888
+_ZTS14daObjSm_Lift_c kind:data(any) addr:0x02113894
+g_profile_sm_lift kind:data(any) addr:0x021138a8 ambiguous
+profile_tail_sm_lift_words5_to6 kind:data(any) addr:0x021138bc ambiguous
+profile_tail_sm_lift_words7_to8 kind:data(any) addr:0x021138c4 ambiguous
+_ZTV14daObjSm_Lift_c kind:data(any) addr:0x021138cc
+v_table_da_obj_sm_lift_c_words3_to8 kind:data(any) addr:0x021138d8 ambiguous
+v_table_da_obj_sm_lift_c_words9_to11 kind:data(any) addr:0x021138f0 ambiguous
+v_table_da_obj_sm_lift_c_words12_to25 kind:data(any) addr:0x021138fc ambiguous
+v_table_da_obj_sm_lift_c_words26_to31 kind:data(any) addr:0x02113934 ambiguous
+@832 kind:data(any) addr:0x0211394c
+@729 kind:data(any) addr:0x02113954
+@731 kind:data(any) addr:0x0211395c
+@730 kind:data(any) addr:0x02113964
+@732 kind:data(any) addr:0x0211396c
+@728 kind:data(any) addr:0x02113974
+_ZTI10daPgMthr_c kind:data(any) addr:0x0211397c
+type_info_da_pg_mthr_c_words1_to2 kind:data(any) addr:0x02113980 ambiguous
+_ZTS10daPgMthr_c kind:data(any) addr:0x02113988
+g_profile_penguin_mother kind:data(any) addr:0x02113998 ambiguous
+profile_tail_penguin_mother_words6_to8 kind:data(any) addr:0x021139b0 ambiguous
+_ZTV10daPgMthr_c kind:data(any) addr:0x021139bc
+v_table_da_pg_mthr_c_words14_to16 kind:data(any) addr:0x021139f4 ambiguous
+bridge_penguin_spawn_info kind:data(any) addr:0x02113a00 ambiguous
+_ZTS8daSCre_c kind:data(any) addr:0x02113a38
+_ZTI8daSCre_c kind:data(any) addr:0x02113a44
+g_profile_star_create kind:data(any) addr:0x02113a50 ambiguous
+_ZTV8daSCre_c kind:data(any) addr:0x02113a74
+v_table_da_s_cre_c_words11_to17 kind:data(any) addr:0x02113aa0 ambiguous
+v_table_da_s_cre_c_words18_to30 kind:data(any) addr:0x02113abc ambiguous
+_ZTI15daObjIceBoard_c kind:data(any) addr:0x02113af0
+_ZTS15daObjIceBoard_c kind:data(any) addr:0x02113afc
+g_profile_ice_board kind:data(any) addr:0x02113b10 ambiguous
+profile_tail_ice_board_words7_to8 kind:data(any) addr:0x02113b2c ambiguous
+_ZTV15daObjIceBoard_c kind:data(any) addr:0x02113b34
+v_table_da_obj_ice_board_c_words7_to17 kind:data(any) addr:0x02113b50 ambiguous
+v_table_da_obj_ice_board_c_words18_to18 kind:data(any) addr:0x02113b7c ambiguous
+v_table_da_obj_ice_board_c_words19_to22 kind:data(any) addr:0x02113b80 ambiguous
+v_table_da_obj_ice_board_c_words23_to34 kind:data(any) addr:0x02113b90 ambiguous
+g_sm_lift_collision_file kind:bss addr:0x02113bc0
+g_sm_lift_model_file kind:bss addr:0x02113bc8
+@773 kind:bss addr:0x02113bd0
+@772 kind:bss addr:0x02113bdc
+g_penguin_wait1_texture_sequence_file kind:bss addr:0x02113be8
+g_penguin_wait1_animation_file kind:bss addr:0x02113bf0
+g_penguin_angry_texture_sequence_file kind:bss addr:0x02113bf8
+g_pg_mthr_penguin_model_file kind:bss addr:0x02113c00
+g_penguin_walk_animation_file kind:bss addr:0x02113c08
+@733 kind:bss addr:0x02113c10
+@828 kind:bss addr:0x02113c1c
+@826 kind:bss addr:0x02113c28
+@734 kind:bss addr:0x02113c34
+@830 kind:bss addr:0x02113c40
+s_pg_mthr_states kind:bss addr:0x02113c4c
+da_obj_ice_board_c_clsn_file kind:bss addr:0x02113c7c
+da_obj_ice_board_c_model_file kind:bss addr:0x02113c84
+@165 kind:bss addr:0x02113c8c
+@622 kind:bss addr:0x02113c98
+s_bss_tail_after_ice_board kind:bss addr:0x02113ca4

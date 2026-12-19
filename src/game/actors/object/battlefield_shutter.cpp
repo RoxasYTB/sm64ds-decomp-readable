@@ -8,7 +8,7 @@ enum DAObjBSwdoorAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ResourceDescriptor s_switch_door_resources;
+extern ResourceSpec s_switch_door_resources;
 
 daObjBSwdoor_c* da_obj_b_swdoor_c_class_init()
 {
@@ -18,7 +18,7 @@ daObjBSwdoor_c* da_obj_b_swdoor_c_class_init()
 s32 daObjBSwdoor_c::init_resources()
 {
     s32 r = init_resources_from(&s_switch_door_resources);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     return r;
 }
 
@@ -36,5 +36,5 @@ s32 daObjBSwdoor_c::cleanup_resources()
 }
 #pragma long_calls off
 
-ModelFile g_b_ana_shutter_model_file(ASSET_B_ANA_SHUTTER_BMD);
-ClsnFile g_b_ana_shutter_collision_file(ASSET_B_ANA_SHUTTER_KCL);
+ModelFileRef g_b_ana_shutter_model_file(ASSET_B_ANA_SHUTTER_BMD);
+CollisionFileRef g_b_ana_shutter_collision_file(ASSET_B_ANA_SHUTTER_KCL);

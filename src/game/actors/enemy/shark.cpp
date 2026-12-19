@@ -27,7 +27,7 @@ enum DaSharkCAssetId {
 
 #define ACTOR_PLAYER 191
 
-void play_bank3_sound_at_position(unsigned int, const Vector3*);
+void play_bank3_sound_at_position(unsigned int, const FxVec3*);
 
 typedef daShark_c::state_fn SharkFn;
 
@@ -55,8 +55,8 @@ struct SharkStateTable {
     }
 };
 
-extern ModelFile g_hojiro_model_file;
-extern AnimFile g_hojiro_swim_animation_file;
+extern ModelFileRef g_hojiro_model_file;
+extern AnimationFileRef g_hojiro_swim_animation_file;
 extern SharkStateTable s_shark_states;
 
 daShark_c::~daShark_c()
@@ -64,13 +64,13 @@ daShark_c::~daShark_c()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daShark_c::check_player_hit()
 {
-    Vector3 offset;
-    Vector3 pos;
+    FxVec3 offset;
+    FxVec3 pos;
     m_swing_phase += 1;
     if (m_swing_phase > SHARK_LAST_SWING_PHASE)
         m_swing_phase = 0;
@@ -128,7 +128,7 @@ int daShark_c::set_state(state_fn* state)
 
 void daShark_c::update_model_matrix()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     vec3_asr(&pos, &m_pos, SHARK_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
@@ -148,7 +148,7 @@ void daShark_c::on_pending_destroy()
 
 int daShark_c::render()
 {
-    m_anm_model.render((const Vector3*)0);
+    m_anm_model.render((const FxVec3*)0);
     return 1;
 }
 
@@ -161,10 +161,10 @@ int daShark_c::behavior()
             (this->*(state->update))();
     }
     {
-        PathPtr path;
-        Vector3 node;
-        Vector3 difference;
-        Vector3 velocity;
+        PathRef path;
+        FxVec3 node;
+        FxVec3 difference;
+        FxVec3 velocity;
         int distance;
 
         path.from_id(mPathID);
@@ -202,7 +202,7 @@ int daShark_c::behavior()
     {
         daPly_c* player = closest_player();
         if (player != 0 && player->m_is_vanish == 0)
-            md_cc_ac_pos_c.Update();
+            md_cc_ac_pos_c.refresh_frame();
     }
     return 1;
 }
@@ -215,9 +215,9 @@ int daShark_c::init_resources()
     if (mPathID < 0)
         mPathID = 0;
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
-        m_path_node_count = path.NumNodes();
+        m_path_node_count = path.count_points();
     }
     m_terminal_velocity = -FX32_CONST(60);
     m_clsn_offset.x = 0;
@@ -227,7 +227,7 @@ int daShark_c::init_resources()
             this, m_clsn_offset, FX32_CONST(66), FX32_CONST(110), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0
     );
     {
-        PathPtr path;
+        PathRef path;
         path.from_id(mPathID);
         m_path_node_idx = 1;
         path.get_node(m_pos, m_path_node_idx);
@@ -241,8 +241,8 @@ daShark_c* da_shark_c_class_init()
     return new daShark_c();
 }
 
-ModelFile g_hojiro_model_file(ASSET_HOJIRO_BMD);
-AnimFile g_hojiro_swim_animation_file(ASSET_HOJIRO_SWIM_BCA);
+ModelFileRef g_hojiro_model_file(ASSET_HOJIRO_BMD);
+AnimationFileRef g_hojiro_swim_animation_file(ASSET_HOJIRO_SWIM_BCA);
 
 SharkFreeState s_init_state_swim_pmf = { &daShark_c::init_state_swim };
 SharkFreeState s_state_swim_pmf = { &daShark_c::state_swim };

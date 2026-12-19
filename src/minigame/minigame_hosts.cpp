@@ -104,26 +104,26 @@
 #define ASSET_YOSHI_WAIT_BCA            0x0224
 #define ASSET_FACE_DEMO_MARIO_BMD       0x0286
 
-struct Sound {
+struct Audio {
     static void play_bank2_2_d(unsigned int);
 };
 
-void copy_to_view_mat(const Matrix4x3*);
+void copy_to_view_mat(const Mat4x3*);
 
 struct WalkPath {
     int count;
-    Vector3* points;
+    FxVec3* points;
 };
 
 unsigned int play_char_voice2_d(unsigned int, unsigned int);
-Matrix4x3 s_flower_face_initial_matrix
+Mat4x3 s_flower_face_initial_matrix
         = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0 };
-extern Vector3 g_zero_vector3;
+extern FxVec3 g_zero_vector3;
 extern Vector316 gZeroRotation;
-extern Vector3 s_petal_up_axis;
+extern FxVec3 s_petal_up_axis;
 extern "C" const VecFx32 s_mascot_walker_offset = { 0, 0x8000, 0x100000 };
-extern Vector3 s_presenter_scale;
-Matrix4x3 s_dealer_identity_mtx = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0 };
+extern FxVec3 s_presenter_scale;
+Mat4x3 s_dealer_identity_mtx = { 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0 };
 extern "C" const short s_dealer_lamp_times[8] = { 120, 30, 30, 120, 30, 30, 180, 120 };
 
 extern "C" VecFx32 s_mascot_walker_path0_points[4];
@@ -131,10 +131,10 @@ extern "C" VecFx32 s_mascot_walker_path1_points[4];
 extern "C" VecFx32 s_mascot_walker_path2_points[3];
 extern "C" VecFx32 s_mascot_walker_path3_points[3];
 WalkPath s_mascot_walker_paths[] = {
-    { 4, (Vector3*)s_mascot_walker_path0_points },
-    { 4, (Vector3*)s_mascot_walker_path1_points },
-    { 3, (Vector3*)s_mascot_walker_path2_points },
-    { 3, (Vector3*)s_mascot_walker_path3_points },
+    { 4, (FxVec3*)s_mascot_walker_path0_points },
+    { 4, (FxVec3*)s_mascot_walker_path1_points },
+    { 3, (FxVec3*)s_mascot_walker_path2_points },
+    { 3, (FxVec3*)s_mascot_walker_path3_points },
 };
 
 VecFx32 s_mascot_walker_path0_points[4] = {
@@ -159,7 +159,7 @@ VecFx32 s_mascot_walker_path3_points[3] = {
     { 0xc000, 0, -0x11000 },
     { 0x27000, 0, -0x11000 },
 };
-extern Quaternion g_identity_quaternion;
+extern QuatFx g_identity_quaternion;
 extern dClipper g_clipper;
 extern dFdBrightness_c* g_scene_fader;
 extern BTAFile s_presenter_lose_loop_tex_anim;
@@ -171,10 +171,10 @@ extern BTAFile s_presenter_texture_anim;
 extern BTAFile s_presenter_cheer_tex_anim;
 extern BTAFile s_presenter_match_tex_anim;
 
-FallingPetal::FallingPetal()
+DriftingPetal::DriftingPetal()
 { }
 
-FlowerFace::FlowerFace()
+GardenFlowerFace::GardenFlowerFace()
     : m_model_file(ASSET_YOSHI_MODEL_BMD)
     , m_petal_file(ASSET_F_PARTS_BMD)
     , m_wait_anim(ASSET_YOSHI_WAIT_BCA)
@@ -183,7 +183,7 @@ FlowerFace::FlowerFace()
     , m_hate_anim(ASSET_YOSHI_HATE_BCA)
 { }
 
-FlowerFace::~FlowerFace()
+GardenFlowerFace::~GardenFlowerFace()
 {
     m_model_file.release();
     m_petal_file.release();
@@ -193,10 +193,10 @@ FlowerFace::~FlowerFace()
     m_hate_anim.release();
 }
 
-FallingPetal::~FallingPetal()
+DriftingPetal::~DriftingPetal()
 { }
 
-int FlowerFace::load()
+int GardenFlowerFace::load()
 {
     BMDFile* bmd = dExtSimpleModel_c::load_file(m_model_file);
     m_model.set_file(bmd, 1, -1);
@@ -213,21 +213,21 @@ int FlowerFace::load()
     return 1;
 }
 
-void FlowerFace::Update()
+void GardenFlowerFace::refresh_frame()
 {
     (this->*m_state)();
     m_model.advance();
     int i = 0;
     do {
         if (m_petals[i].m_active != 0)
-            m_petals[i].Update();
+            m_petals[i].refresh_frame();
         i++;
     } while (i < PETAL_NUM);
 }
 
-void FlowerFace::Draw()
+void GardenFlowerFace::draw_self()
 {
-    Vector3 light;
+    FxVec3 light;
     int i;
 
     light.x = 0;
@@ -247,23 +247,23 @@ void FlowerFace::Draw()
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (m_petals[i].m_active != 0)
-            m_petals[i].Draw();
+            m_petals[i].draw_self();
     }
 }
 
-void FlowerFace::reset()
+void GardenFlowerFace::reset()
 {
     for (int i = 0; i < PETAL_NUM; i++)
         m_petals[i].m_active = 0;
     play_idle();
 }
 
-int FlowerFace::is_idle()
+int GardenFlowerFace::is_idle()
 {
-    return m_state == &FlowerFace::StateIdle;
+    return m_state == &GardenFlowerFace::run_idle;
 }
 
-void camera_init_flower_view(MgCamera* camera)
+void camera_init_flower_view(MinigameCamera* camera)
 {
     camera->m_look_at.x = FX32_CONST(27);
     camera->m_look_at.y = FX32_CONST(23.375);
@@ -275,22 +275,22 @@ void camera_init_flower_view(MgCamera* camera)
     camera_update_matrices(camera);
 }
 
-void FlowerFace::play_idle()
+void GardenFlowerFace::play_idle()
 {
     m_model.set_anim((BCAFile*)m_wait_anim.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
-    m_state = &FlowerFace::StateIdle;
+    m_state = &GardenFlowerFace::run_idle;
 }
 
-void FlowerFace::StateIdle()
+void GardenFlowerFace::run_idle()
 { }
 
-void FlowerFace::play_petal_pulled()
+void GardenFlowerFace::play_petal_pulled()
 {
     int i;
     struct PetalSpawn {
         VecFx32 pos, vel;
         VecFx32 pos2, vel2;
-    } b;
+    } ball;
 
     m_model.set_anim((BCAFile*)m_pick_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
@@ -298,63 +298,63 @@ void FlowerFace::play_petal_pulled()
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (m_petals[i].m_active == 0) {
-            b.pos.x = FX32_CONST(2);
-            b.pos.y = FX32_CONST(10);
-            b.pos.z = FX32_ONE;
-            b.vel.x = FX32_CONST(0.375);
-            b.vel.y = FX32_CONST(0.625);
-            b.vel.z = FX32_CONST(0.625);
-            b.vel.x += RAND_FX() >> 2;
-            b.vel.y += RAND_FX() >> 2;
-            b.vel.z += RAND_FX() >> 2;
-            b.pos2.x = b.pos.x;
-            b.pos2.y = b.pos.y;
-            b.pos2.z = b.pos.z;
-            b.vel2.x = b.vel.x;
-            b.vel2.y = b.vel.y;
-            b.vel2.z = b.vel.z;
-            m_petals[i].spawn(&b.pos2, &b.vel2);
+            ball.pos.x = FX32_CONST(2);
+            ball.pos.y = FX32_CONST(10);
+            ball.pos.z = FX32_ONE;
+            ball.vel.x = FX32_CONST(0.375);
+            ball.vel.y = FX32_CONST(0.625);
+            ball.vel.z = FX32_CONST(0.625);
+            ball.vel.x += RAND_FX() >> 2;
+            ball.vel.y += RAND_FX() >> 2;
+            ball.vel.z += RAND_FX() >> 2;
+            ball.pos2.x = ball.pos.x;
+            ball.pos2.y = ball.pos.y;
+            ball.pos2.z = ball.pos.z;
+            ball.vel2.x = ball.vel.x;
+            ball.vel2.y = ball.vel.y;
+            ball.vel2.z = ball.vel.z;
+            m_petals[i].spawn(&ball.pos2, &ball.vel2);
             break;
         }
     }
 
-    m_state = &FlowerFace::state_pick;
+    m_state = &GardenFlowerFace::state_pick;
 }
 
-void FlowerFace::state_pick()
+void GardenFlowerFace::state_pick()
 {
     if (m_model.finished() == 0)
         return;
     play_idle();
 }
 
-void FlowerFace::play_like()
+void GardenFlowerFace::play_like()
 {
     m_model.set_anim((BCAFile*)m_like_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &FlowerFace::state_like;
+    m_state = &GardenFlowerFace::state_like;
 }
 
-void FlowerFace::state_like()
+void GardenFlowerFace::state_like()
 { }
 
-void FlowerFace::play_hate()
+void GardenFlowerFace::play_hate()
 {
     m_model.set_anim((BCAFile*)m_hate_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &FlowerFace::state_hate;
+    m_state = &GardenFlowerFace::state_hate;
 }
 
-void FlowerFace::state_hate()
+void GardenFlowerFace::state_hate()
 { }
 
-void FallingPetal::set_model(BMDFile* model)
+void DriftingPetal::set_model(BMDFile* model)
 {
     m_model.set_file(model, 1, -1);
     m_active = 0;
 }
 
-void FallingPetal::spawn(const VecFx32* pos, const VecFx32* vel)
+void DriftingPetal::spawn(const VecFx32* pos, const VecFx32* vel)
 {
-    static Vector3 s_axis(0, FX32_ONE, 0);
+    static FxVec3 s_axis(0, FX32_ONE, 0);
 
     m_pos.x = pos->x;
     m_pos.y = pos->y;
@@ -378,13 +378,13 @@ void FallingPetal::spawn(const VecFx32* pos, const VecFx32* vel)
     m_active = 1;
 }
 
-void FallingPetal::Update()
+void DriftingPetal::refresh_frame()
 {
-    Vector3 sway;
-    Vector3 flow;
-    Vector3 drag;
-    Vector3 dir;
-    Quaternion target;
+    FxVec3 sway;
+    FxVec3 flow;
+    FxVec3 drag;
+    FxVec3 dir;
+    QuatFx target;
     int phase;
     int wave;
     int dot;
@@ -412,34 +412,34 @@ void FallingPetal::Update()
     dir.z = flow.z;
     if (normalize_vec3_if_non_zero(&dir) == 0)
         return;
-    Quaternion turn = g_identity_quaternion;
+    QuatFx turn = g_identity_quaternion;
     quaternion_from_vector3(&target, &m_axis, &dir);
     quaternion_s_lerp((int*)&turn, (int*)&target, FX32_CONST(0.125), (int*)&turn);
     quaternion_normalize((int*)&turn);
-    quaternion_multiply(reinterpret_cast<Quaternion*>(m_rot), &turn, reinterpret_cast<Quaternion*>(m_rot));
+    quaternion_multiply(reinterpret_cast<QuatFx*>(m_rot), &turn, reinterpret_cast<QuatFx*>(m_rot));
 }
 
-void FallingPetal::Draw()
+void DriftingPetal::draw_self()
 {
     update_matrix();
-    Vector3 scale;
+    FxVec3 scale;
     scale.z = FX32_ONE;
     scale.y = FX32_ONE;
     scale.x = FX32_ONE;
     m_model.render(&scale);
 }
 
-void FallingPetal::update_matrix()
+void DriftingPetal::update_matrix()
 {
-    Matrix4x3 rot;
-    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion*>(m_rot), &rot);
+    Mat4x3 rot;
+    matrix4_x3_from_quaternion(reinterpret_cast<const QuatFx*>(m_rot), &rot);
     MTX_MultVec33(&s_petal_up_axis, &rot.r, &m_axis);
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     MTX_Concat43(&rot, &g_scratch_mtx, &g_scratch_mtx);
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-Presenter::Presenter()
+MinigamePresenter::MinigamePresenter()
     : m_face_model(ASSET_FACE_DEMO_MARIO_BMD)
     , m_back_model(ASSET_F_DEMO_BACK_BMD)
     , m_wait_anim(ASSET_FACE_WAIT_BCA)
@@ -463,7 +463,7 @@ Presenter::Presenter()
     m_quiet = 0;
 }
 
-Presenter::~Presenter()
+MinigamePresenter::~MinigamePresenter()
 {
     m_face_model.release();
     m_back_model.release();
@@ -485,7 +485,7 @@ Presenter::~Presenter()
     m_surprised_tex_seq.release();
 }
 
-int Presenter::load()
+int MinigamePresenter::load()
 {
     BMDFile* face_file;
     BMDFile* back_file;
@@ -578,7 +578,7 @@ int Presenter::load()
         } \
     }
 
-void Presenter::track_stylus()
+void MinigamePresenter::track_stylus()
 {
     if (m_touch_locked != 0) {
         int x = m_touch_x;
@@ -601,7 +601,7 @@ void Presenter::track_stylus()
     m_sway[3] = FX_MUL(m_sway[3], HOST_SWAY_DAMPING);
 }
 
-void Presenter::Update()
+void MinigamePresenter::refresh_frame()
 {
     track_stylus();
     if (m_state)
@@ -612,12 +612,12 @@ void Presenter::Update()
     update_matrix();
 }
 
-void Presenter::Draw()
+void MinigamePresenter::draw_self()
 {
-    Vector3 key_light;
-    Vector3 fill_light;
+    FxVec3 key_light;
+    FxVec3 fill_light;
     int* materials;
-    ModelComponents* components;
+    ModelParts* components;
 
     key_light.x = 0;
     key_light.y = 0;
@@ -638,8 +638,8 @@ void Presenter::Draw()
     G3_LightVector(GX_LIGHTID_1, fill_light.x, fill_light.y, fill_light.z);
 
     materials = (int*)components->materials;
-    m_tex_seq.Update(*components);
-    m_tex_anim.Update(*components);
+    m_tex_seq.refresh_frame(*components);
+    m_tex_anim.refresh_frame(*components);
     materials[0x41] -= m_sway[2];
     materials[0x42] += m_sway[3];
     materials[0x4d] += m_sway[0];
@@ -648,17 +648,17 @@ void Presenter::Draw()
     m_back.render(&s_presenter_scale);
 }
 
-int Presenter::is_idle()
+int MinigamePresenter::is_idle()
 {
-    return m_state == &Presenter::StateIdle;
+    return m_state == &MinigamePresenter::run_idle;
 }
 
-int Presenter::is_anim_done()
+int MinigamePresenter::is_anim_done()
 {
     return m_face.finished();
 }
 
-void Presenter::reset_pose()
+void MinigamePresenter::reset_pose()
 {
     play_idle();
     if (g_scene_fader->is_at_end() == 0)
@@ -672,7 +672,7 @@ void Presenter::reset_pose()
     m_tex_anim.curr_frame = 0;
 }
 
-void Presenter::play_idle()
+void MinigamePresenter::play_idle()
 {
     if (m_face.file != m_wait_anim.file_ptr) {
         int blend_frames = 0;
@@ -685,10 +685,10 @@ void Presenter::play_idle()
         m_tex_seq.set_file(*(BTPFile*)m_wait_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
         m_tex_anim.set_file(s_presenter_idle_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
     }
-    m_state = &Presenter::StateIdle;
+    m_state = &MinigamePresenter::run_idle;
 }
 
-void Presenter::StateIdle()
+void MinigamePresenter::run_idle()
 {
     if (!m_face.finished())
         return;
@@ -697,7 +697,7 @@ void Presenter::StateIdle()
     m_tex_anim.set_file(s_presenter_idle_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
 
-void Presenter::play_match()
+void MinigamePresenter::play_match()
 {
     if (m_quiet == 0) {
         play_char_voice2_d(0, 0x1c);
@@ -707,10 +707,10 @@ void Presenter::play_match()
     );
     m_tex_seq.set_file(*(BTPFile*)m_win_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_tex_anim.set_file(s_presenter_match_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &Presenter::state_win;
+    m_state = &MinigamePresenter::state_win;
 }
 
-void Presenter::state_win()
+void MinigamePresenter::state_win()
 {
     int r = is_anim_done();
     if (r == 0)
@@ -718,17 +718,17 @@ void Presenter::state_win()
     play_idle();
 }
 
-void Presenter::play_miss()
+void MinigamePresenter::play_miss()
 {
     m_face.set_anim(
             *(BCAFile*)m_mistake_anim.file_ptr, HOST_BLEND_FRAMES_QUICK, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0
     );
     m_tex_seq.set_file(*(BTPFile*)m_mistake_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_tex_anim.set_file(s_presenter_miss_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &Presenter::state_mistake;
+    m_state = &MinigamePresenter::state_mistake;
 }
 
-void Presenter::state_mistake()
+void MinigamePresenter::state_mistake()
 {
     int r = is_anim_done();
     if (r == 0)
@@ -736,7 +736,7 @@ void Presenter::state_mistake()
     play_idle();
 }
 
-void Presenter::play_cheer()
+void MinigamePresenter::play_cheer()
 {
     if ((m_quiet) == 0) {
         play_char_voice2_d(0, HOST_CHEER_VOICE);
@@ -746,33 +746,33 @@ void Presenter::play_cheer()
     );
     m_tex_seq.set_file(*(BTPFile*)m_surprised_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_tex_anim.set_file(s_presenter_cheer_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &Presenter::state_surprised_then_smile;
+    m_state = &MinigamePresenter::state_surprised_then_smile;
 }
 
-void Presenter::state_surprised_then_smile()
+void MinigamePresenter::state_surprised_then_smile()
 {
     if (!is_anim_done())
         return;
     if (m_face.file != m_surprised_anim.file_ptr)
         return;
     if (m_quiet == 0)
-        Sound::play_bank2_2_d(NCS_SE_MGS_MVKANKI);
+        Audio::play_bank2_2_d(NCS_SE_MGS_MVKANKI);
     m_face.set_anim(*(BCAFile*)m_smile_anim.file_ptr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_tex_seq.set_file(*(BTPFile*)m_smile_tex_seq.file_ptr, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_tex_anim.set_file(s_presenter_smile_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
 
-void Presenter::play_lose()
+void MinigamePresenter::play_lose()
 {
     if (m_quiet == 0)
-        Sound::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
+        Audio::play_bank2_2_d(NCS_SE_MGS_MVFALL1);
     m_face.set_anim(*(BCAFile*)m_lose_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_tex_seq.set_file(*(BTPFile*)m_lose_start_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_tex_anim.set_file(s_presenter_lose_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &Presenter::state_lose_start;
+    m_state = &MinigamePresenter::state_lose_start;
 }
 
-void Presenter::state_lose_start()
+void MinigamePresenter::state_lose_start()
 {
     if (!is_anim_done())
         return;
@@ -783,7 +783,7 @@ void Presenter::state_lose_start()
     m_tex_anim.set_file(s_presenter_lose_loop_tex_anim, ANIM_LOOP, FX32_CONST(0.5), 0);
 }
 
-void Presenter::play_cheer_loop()
+void MinigamePresenter::play_cheer_loop()
 {
     if (m_quiet == 0) {
         play_char_voice2_d(0, HOST_CHEER_VOICE);
@@ -793,10 +793,10 @@ void Presenter::play_cheer_loop()
     );
     m_tex_seq.set_file(*(BTPFile*)m_surprised_tex_seq.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_tex_anim.set_file(s_presenter_cheer_tex_anim, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &Presenter::state_surprised_then_idle;
+    m_state = &MinigamePresenter::state_surprised_then_idle;
 }
 
-void Presenter::state_surprised_then_idle()
+void MinigamePresenter::state_surprised_then_idle()
 {
     int r = is_anim_done();
     if (r == 0)
@@ -804,13 +804,13 @@ void Presenter::state_surprised_then_idle()
     play_idle();
 }
 
-void Presenter::update_matrix()
+void MinigamePresenter::update_matrix()
 {
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     m_face.mat4x3 = g_scratch_mtx;
 }
 
-void camera_init_presenter_view(MgCamera* camera)
+void camera_init_presenter_view(MinigameCamera* camera)
 {
     camera->m_look_at.x = 0;
     camera->m_look_at.y = 0;
@@ -822,20 +822,20 @@ void camera_init_presenter_view(MgCamera* camera)
     camera_update_matrices(camera);
 }
 
-Mascot::Mascot()
+MinigameMascot::MinigameMascot()
     : m_model_file(ASSET_KINO_D_BMD)
     , m_wait_anim_file(ASSET_KINO_WAIT_BCA)
 {
     m_looking = 0;
 }
 
-Mascot::~Mascot()
+MinigameMascot::~MinigameMascot()
 {
     m_model_file.release();
     m_wait_anim_file.release();
 }
 
-void Mascot::load()
+void MinigameMascot::load()
 {
     BMDFile* f;
     f = dExtSimpleModel_c::load_file(m_model_file);
@@ -851,12 +851,12 @@ void Mascot::load()
     m_rot[2] = 0;
 }
 
-void Mascot::Update()
+void MinigameMascot::refresh_frame()
 {
     m_model.advance();
 }
 
-void Mascot::Draw()
+void MinigameMascot::draw_self()
 {
     if (m_looking != 0) {
         s16 horz_angle = vec3_horz_angle(&m_pos, &m_look_target);
@@ -883,7 +883,7 @@ void Mascot::Draw()
     m_model.dExtSimpleModel_c::render(0);
 }
 
-void Mascot::update_matrix()
+void MinigameMascot::update_matrix()
 {
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_rot[1]);
@@ -895,7 +895,7 @@ void Mascot::update_matrix()
     m_model.data.transforms[HOST_HEAD_BONE] = g_scratch_mtx;
 }
 
-void Mascot::LookAt(int* src)
+void MinigameMascot::turn_to_face(int* src)
 {
     if (src != 0) {
         m_look_target.x = src[0];
@@ -909,12 +909,12 @@ void Mascot::LookAt(int* src)
     m_looking = 1;
 }
 
-void Mascot::stop_looking()
+void MinigameMascot::stop_looking()
 {
     m_looking = 0;
 }
 
-void camera_init_slots_view(MgCamera* camera)
+void camera_init_slots_view(MinigameCamera* camera)
 {
     camera->m_look_at.x = 0;
     camera->m_look_at.y = FX32_CONST(14);
@@ -926,7 +926,7 @@ void camera_init_slots_view(MgCamera* camera)
     camera_update_matrices(camera);
 }
 
-Dealer::Dealer()
+CardDealer::CardDealer()
     : m_hand(0)
     , m_shuffle_round(0)
     , m_reserved(0)
@@ -952,7 +952,7 @@ Dealer::Dealer()
     m_deal_sound_played = 0;
 }
 
-Dealer::~Dealer()
+CardDealer::~CardDealer()
 {
     m_model_file.release();
     m_table_file.release();
@@ -971,7 +971,7 @@ Dealer::~Dealer()
     m_lose_anim.release();
 }
 
-int Dealer::load()
+int CardDealer::load()
 {
     void* file;
     BMDMaterial* materials;
@@ -1022,7 +1022,7 @@ int Dealer::load()
     return 1;
 }
 
-void Dealer::Update()
+void CardDealer::refresh_frame()
 {
     if (m_state)
         (this->*m_state)();
@@ -1034,12 +1034,12 @@ void Dealer::Update()
         m_lamp_timer = s_dealer_lamp_times[m_lamp_pattern];
     }
     m_light_angle += DEG(5.625);
-    m_walker.Update();
+    m_walker.refresh_frame();
 }
 
-void Dealer::Draw()
+void CardDealer::draw_self()
 {
-    Vector3 key_light, spin_light;
+    FxVec3 key_light, spin_light;
     short angle;
     unsigned char lamp[3];
     int i;
@@ -1080,40 +1080,40 @@ void Dealer::Draw()
     m_table.set_material_emission_color(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
     m_model.render(0);
-    m_walker.Draw();
+    m_walker.draw_self();
     m_table.render(0);
 
     dExtShadowModel_c::render_all();
 }
 
-void Dealer::play_idle()
+void CardDealer::play_idle()
 {
     if (m_hand == DEALER_HAND_LOSE_FIRST) {
         m_model.set_anim(*(BCAFile*)m_deal_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         if (m_deal_sound_played == 0) {
-            Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+            Audio::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
             m_deal_sound_played = 1;
         }
     } else {
         m_model.set_anim(*(BCAFile*)m_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
     }
-    m_state = &Dealer::StateIdle;
+    m_state = &CardDealer::run_idle;
 }
 
-void Dealer::StateIdle()
+void CardDealer::run_idle()
 { }
 
-int Dealer::is_idle()
+int CardDealer::is_idle()
 {
-    return m_state == &Dealer::StateIdle;
+    return m_state == &CardDealer::run_idle;
 }
 
-int Dealer::is_idle_at_rest()
+int CardDealer::is_idle_at_rest()
 {
-    return m_state == &Dealer::StateIdle && m_model.file == m_wait_anim.file_ptr;
+    return m_state == &CardDealer::run_idle && m_model.file == m_wait_anim.file_ptr;
 }
 
-void Dealer::start_shuffle(int, short count, s16* counter)
+void CardDealer::start_shuffle(int, short count, s16* counter)
 {
     if (m_shuffle_round == 0) {
         m_shuffle_left = HOST_SHUFFLE_FIRST_LEFT;
@@ -1129,13 +1129,13 @@ void Dealer::start_shuffle(int, short count, s16* counter)
     m_deal_left = count;
     m_deal_counter = counter;
     m_model.set_anim(*(BCAFile*)m_shuffle_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    m_state = &Dealer::state_shuffle;
+    m_state = &CardDealer::state_shuffle;
 }
 
-void Dealer::state_shuffle()
+void CardDealer::state_shuffle()
 {
     if (m_shuffle_sound_played == 0) {
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_START);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_START);
         m_shuffle_sound_played = 1;
     }
 
@@ -1155,7 +1155,7 @@ void Dealer::state_shuffle()
     if (!m_model.will_hit_frame(HOST_SHUFFLE_SOUND_FRAME))
         return;
 
-    Sound::play_bank2_2_d(NCS_SE_MGM_C_SHUFFLE);
+    Audio::play_bank2_2_d(NCS_SE_MGM_C_SHUFFLE);
     if (m_shuffle_left == m_deal_done_at) {
         dScMgBase_c* scene = g_mg_scene;
         if (scene)
@@ -1163,7 +1163,7 @@ void Dealer::state_shuffle()
     }
 }
 
-void Dealer::start_deal(short count, s16* counter)
+void CardDealer::start_deal(short count, s16* counter)
 {
     m_deal_left = count;
     m_deal_counter = counter;
@@ -1172,10 +1172,10 @@ void Dealer::start_deal(short count, s16* counter)
     } else {
         m_model.set_anim(*(BCAFile*)m_deal_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     }
-    m_state = &Dealer::state_deal;
+    m_state = &CardDealer::state_deal;
 }
 
-void Dealer::state_deal()
+void CardDealer::state_deal()
 {
     BCAFile* anim = m_model.file;
 
@@ -1204,7 +1204,7 @@ void Dealer::state_deal()
                     );
                     if (m_deal_sound_played != 0)
                         return;
-                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    Audio::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
                     m_deal_sound_played = 1;
                     return;
                 } else if (state == DEALER_HAND_DEAL_END2) {
@@ -1213,7 +1213,7 @@ void Dealer::state_deal()
                     );
                     if (m_deal_sound_played != 0)
                         return;
-                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    Audio::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
                     m_deal_sound_played = 1;
                     return;
                 } else {
@@ -1227,7 +1227,7 @@ void Dealer::state_deal()
             return;
         if (!m_model.will_hit_frame(HOST_DEAL_SOUND_FRAME))
             return;
-        Sound::play_bank2_2_d(NCS_SE_MGM_C_KUBARU);
+        Audio::play_bank2_2_d(NCS_SE_MGM_C_KUBARU);
         *m_deal_counter += 1;
         return;
     }
@@ -1239,15 +1239,15 @@ void Dealer::state_deal()
     }
 }
 
-void Dealer::start_reveal(int count, s16* counter)
+void CardDealer::start_reveal(int count, s16* counter)
 {
     m_deal_left = count;
     m_deal_counter = counter;
     m_model.set_anim(*(BCAFile*)m_deal_anim.file_ptr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
-    m_state = &Dealer::state_reveal;
+    m_state = &CardDealer::state_reveal;
 }
 
-void Dealer::state_reveal()
+void CardDealer::state_reveal()
 {
     if (m_model.file == m_deal_anim.file_ptr) {
         if (m_model.will_hit_frame(0)) {
@@ -1261,7 +1261,7 @@ void Dealer::state_reveal()
                     );
                     if (m_deal_sound_played != 0)
                         return;
-                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    Audio::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
                     m_deal_sound_played = 1;
                     return;
                 } else if (hand == DEALER_HAND_DEAL_END2) {
@@ -1270,7 +1270,7 @@ void Dealer::state_reveal()
                     );
                     if (m_deal_sound_played != 0)
                         return;
-                    Sound::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
+                    Audio::play_bank2_2_d(NCS_SE_MGM_L_PROMPT);
                     m_deal_sound_played = 1;
                     return;
                 } else {
@@ -1281,7 +1281,7 @@ void Dealer::state_reveal()
         }
 
         if (m_deal_counter != 0 && m_model.will_hit_frame(HOST_DEAL_SOUND_FRAME)) {
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_KUBARU);
+            Audio::play_bank2_2_d(NCS_SE_MGM_C_KUBARU);
             *m_deal_counter += 1;
         }
         return;
@@ -1293,28 +1293,28 @@ void Dealer::state_reveal()
     }
 }
 
-int Dealer::m_is_busy()
+int CardDealer::m_is_busy()
 {
-    return m_state == &Dealer::state_deal || m_state == &Dealer::state_reveal;
+    return m_state == &CardDealer::state_deal || m_state == &CardDealer::state_reveal;
 }
 
-int Dealer::is_anim_done()
+int CardDealer::is_anim_done()
 {
     return m_model.finished();
 }
 
-void Dealer::start_swap()
+void CardDealer::start_swap()
 {
     m_model.set_anim(*(BCAFile*)m_throw_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_model.hide_material(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
     m_model.show_material(HOST_DEALER_MAT_DURING_THROW, 0);
-    m_state = &Dealer::state_swap;
+    m_state = &CardDealer::state_swap;
 }
 
-void Dealer::state_swap()
+void CardDealer::state_swap()
 {
     if (m_shuffle_sound_played == 0) {
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_START);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_START);
         m_shuffle_sound_played = 1;
     }
     if (m_model.file == (BCAFile*)m_throw_anim.file_ptr && m_model.finished()) {
@@ -1323,21 +1323,21 @@ void Dealer::state_swap()
         return;
     }
     if (m_model.will_hit_frame(HOST_THROW_SOUND_FRAME))
-        Sound::play_bank2_2_d(NCS_SE_MGM_RL_THROW);
+        Audio::play_bank2_2_d(NCS_SE_MGM_RL_THROW);
 }
 
-void Dealer::play_lose()
+void CardDealer::play_lose()
 {
     if (m_hand == DEALER_HAND_LOSE_FIRST) {
         m_model.set_anim(*(BCAFile*)m_deal_end_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     } else {
-        Sound::play_bank2_2_d(NCS_SE_MGM_L_LOSE);
+        Audio::play_bank2_2_d(NCS_SE_MGM_L_LOSE);
         m_model.set_anim(*(BCAFile*)m_lose_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     }
-    m_state = &Dealer::state_lose;
+    m_state = &CardDealer::state_lose;
 }
 
-void Dealer::state_lose()
+void CardDealer::state_lose()
 {
     if (!m_model.finished())
         return;
@@ -1345,20 +1345,20 @@ void Dealer::state_lose()
         play_idle();
         return;
     }
-    Sound::play_bank2_2_d(NCS_SE_MGM_L_LOSE);
+    Audio::play_bank2_2_d(NCS_SE_MGM_L_LOSE);
     m_hand = 0;
     m_model.set_anim(*(BCAFile*)m_lose_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 }
 
-void Dealer::play_win()
+void CardDealer::play_win()
 {
-    Sound::play_bank2_2_d(NCS_SE_MGM_L_CLAP);
+    Audio::play_bank2_2_d(NCS_SE_MGM_L_CLAP);
     m_model.set_anim(*(BCAFile*)m_win_start_anim.file_ptr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     m_shuffle_left = HOST_WIN_CLAPS;
-    m_state = &Dealer::state_win;
+    m_state = &CardDealer::state_win;
 }
 
-void Dealer::state_win()
+void CardDealer::state_win()
 {
     if (m_model.file == (BCAFile*)m_win_start_anim.file_ptr && m_model.finished()) {
         m_model.set_anim(*(BCAFile*)m_win_anim.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
@@ -1376,14 +1376,14 @@ void Dealer::state_win()
     }
 }
 
-void Dealer::reset_matrices()
+void CardDealer::reset_matrices()
 {
-    Matrix4x3 identity = s_dealer_identity_mtx;
+    Mat4x3 identity = s_dealer_identity_mtx;
     m_model.mat4x3 = s_dealer_identity_mtx;
     m_table.mat4x3 = identity;
 }
 
-void camera_init_dealer_view(MgCamera* camera)
+void camera_init_dealer_view(MinigameCamera* camera)
 {
     camera->m_look_at.x = FX32_CONST(0.125);
     camera->m_look_at.y = FX32_CONST(9.375);
@@ -1395,7 +1395,7 @@ void camera_init_dealer_view(MgCamera* camera)
     camera_update_matrices(camera);
 }
 
-MascotWalker::MascotWalker()
+MinigameMascotWalker::MinigameMascotWalker()
     : m_model_file(ASSET_KINO_D_BMD)
     , m_pause_anim_file(ASSET_KINO_WAIT_BCA)
     , m_walk_anim_file(ASSET_KINO_WALK_BCA)
@@ -1405,14 +1405,14 @@ MascotWalker::MascotWalker()
     m_paused = 0;
 }
 
-MascotWalker::~MascotWalker()
+MinigameMascotWalker::~MinigameMascotWalker()
 {
     m_model_file.release();
     m_walk_anim_file.release();
     m_pause_anim_file.release();
 }
 
-void MascotWalker::load()
+void MinigameMascotWalker::load()
 {
     {
         BMDFile* bmd = dExtSimpleModel_c::load_file(m_model_file);
@@ -1435,14 +1435,14 @@ void MascotWalker::load()
     start_next_path();
 }
 
-void MascotWalker::Update()
+void MinigameMascotWalker::refresh_frame()
 {
     (this->*m_state)();
 
     m_model.advance();
 
     if (m_paused != 0) {
-        Vector3 target;
+        FxVec3 target;
         target.x = s_mascot_walker_offset.x;
         target.y = s_mascot_walker_offset.y;
         target.z = s_mascot_walker_offset.z;
@@ -1456,7 +1456,7 @@ void MascotWalker::Update()
             turn = DEG(67.5);
         update_angle(m_head_angle, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
 
-        if (m_state == &MascotWalker::state_walk)
+        if (m_state == &MinigameMascotWalker::state_walk)
             return;
         turn = (angle - turn);
         update_angle(m_angle_y, turn, HOST_TURN_DIVISOR, HOST_TURN_MAX_STEP);
@@ -1465,14 +1465,14 @@ void MascotWalker::Update()
     }
 }
 
-void MascotWalker::Draw()
+void MinigameMascotWalker::draw_self()
 {
     update_matrix();
     m_shadow.init_model(&m_model.mat4x3, FX32_CONST(60), FX32_CONST(20), FX32_CONST(60), 0xc);
     m_model.dExtSimpleModel_c::render(0);
 }
 
-void MascotWalker::update_matrix()
+void MinigameMascotWalker::update_matrix()
 {
     m_model.update_verts();
     g_scratch_mtx = m_model.data.transforms[HOST_HEAD_BONE];
@@ -1483,10 +1483,10 @@ void MascotWalker::update_matrix()
     m_model.mat4x3 = g_scratch_mtx;
 }
 
-void MascotWalker::start_next_path()
+void MinigameMascotWalker::start_next_path()
 {
-    Vector3 to_next;
-    Vector3 target;
+    FxVec3 to_next;
+    FxVec3 target;
     m_model.set_anim(*(BCAFile*)m_walk_anim_file.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
     if (m_path_index < HOST_PATH_LAST) {
         m_path_index += 1;
@@ -1496,7 +1496,7 @@ void MascotWalker::start_next_path()
     m_path = &s_mascot_walker_paths[m_path_index];
     m_path_point = 0;
     {
-        Vector3* point = &m_path->points[m_path_point];
+        FxVec3* point = &m_path->points[m_path_point];
         m_pos.x = point->x;
         m_pos.y = point->y;
         m_pos.z = point->z;
@@ -1512,16 +1512,16 @@ void MascotWalker::start_next_path()
         m_dir.z = 0;
     }
     {
-        Vector3* point = &m_path->points[m_path_point];
+        FxVec3* point = &m_path->points[m_path_point];
         target.x = point->x;
         target.y = point->y;
         target.z = point->z;
     }
     m_target_angle = vec3_horz_angle(&m_pos, &target);
-    m_state = &MascotWalker::state_walk;
+    m_state = &MinigameMascotWalker::state_walk;
 }
 
-void MascotWalker::state_walk()
+void MinigameMascotWalker::state_walk()
 {
     int dx, dz;
     int step_x, step_z;
@@ -1546,8 +1546,8 @@ void MascotWalker::state_walk()
 
     if (done_x != 0 && done_z != 0) {
         if (m_path_point < m_path->count - 1) {
-            Vector3 dir;
-            Vector3 next;
+            FxVec3 dir;
+            FxVec3 next;
 
             m_path_point++;
 
@@ -1564,7 +1564,7 @@ void MascotWalker::state_walk()
             }
 
             {
-                Vector3* point = &m_path->points[m_path_point];
+                FxVec3* point = &m_path->points[m_path_point];
                 next.x = point->x;
                 next.y = point->y;
                 next.z = point->z;
@@ -1587,31 +1587,31 @@ void MascotWalker::state_walk()
     start_pause();
 }
 
-void MascotWalker::start_pause()
+void MinigameMascotWalker::start_pause()
 {
     m_model.set_anim(*(BCAFile*)m_pause_anim_file.file_ptr, HOST_BLEND_FRAMES, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_state_timer = HOST_PAUSE_FRAMES;
     m_paused = 1;
-    m_state = &MascotWalker::state_pause;
+    m_state = &MinigameMascotWalker::state_pause;
 }
 
-void MascotWalker::state_pause()
+void MinigameMascotWalker::state_pause()
 {
     if (approach_linear2(m_state_timer, 0, 1) == 0)
         return;
     m_model.set_anim(*(BCAFile*)m_walk_anim_file.file_ptr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_state_timer = RAND_FX_SCALE(HOST_WALK_FRAMES_MIN) + HOST_WALK_FRAMES_MIN;
     m_paused = 0;
-    m_state = &MascotWalker::state_walk;
+    m_state = &MinigameMascotWalker::state_walk;
 }
 
-void camera_update_matrices(MgCamera* camera)
+void camera_update_matrices(MinigameCamera* camera)
 {
     VecFx32 up;
-    Vector3 forward;
-    Vector3 right;
-    Vector3 scratch0;
-    Vector3 scratch1;
+    FxVec3 forward;
+    FxVec3 right;
+    FxVec3 scratch0;
+    FxVec3 scratch1;
 
     up.x = 0;
     up.y = FX32_ONE;
@@ -1637,17 +1637,17 @@ void camera_update_matrices(MgCamera* camera)
             FX32_CONST(5000),
             FX32_ONE,
             1,
-            (Matrix4x3*)camera->m_proj_mtx
+            (Mat4x3*)camera->m_proj_mtx
     );
 
     G3i_LookAt_(&camera->m_pos, &up, &camera->m_look_at, true, &camera->m_view_mtx);
 
-    copy_to_view_mat((Matrix4x3*)&camera->m_view_mtx);
+    copy_to_view_mat((Mat4x3*)&camera->m_view_mtx);
 
     g_clipper.set_projection(HOST_ASPECT, camera->m_fov_angle, FX32_ONE, FX32_CONST(5000));
 }
 
-void camera_project_to_screen(MgCamera* camera, void* pos, int* screen_x, int* screen_y)
+void camera_project_to_screen(MinigameCamera* camera, void* pos, int* screen_x, int* screen_y)
 {
     VecFx32 view;
     MTX_MultVec43((const VecFx32*)pos, &camera->m_view_mtx, &view);
@@ -1663,7 +1663,7 @@ void camera_project_to_screen(MgCamera* camera, void* pos, int* screen_x, int* s
     screen_x[0] = (pixel_x + HOST_SCREEN_HALF_W) >> 12;
 }
 
-void camera_project_to_screen16(MgCamera* camera, void* pos, short* screen)
+void camera_project_to_screen16(MinigameCamera* camera, void* pos, short* screen)
 {
     VecFx32 view;
     MTX_MultVec43((const VecFx32*)pos, &camera->m_view_mtx, &view);

@@ -5,7 +5,7 @@
 void bma_bind_to_model(struct BMDFile* model, BMAFile* file)
 {
     int i = 0;
-    BMAMaterialRecord* rec = file->material_records;
+    BmaMaterialRecord* rec = file->material_records;
     while (i < file->num_material_records) {
         rec->material_id = bmd_find_material(model, rec->name);
         i++;

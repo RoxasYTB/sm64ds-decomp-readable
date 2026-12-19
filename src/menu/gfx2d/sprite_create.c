@@ -2,9 +2,9 @@
 #include "menu/gfx2d/menu_sprite.h"
 #include "menu/core/menu_memory.h"
 
-Ov007Sprite* sprite_create(int count)
+MenuSprite* sprite_create(int count)
 {
-    Ov007Sprite* sprite = (Ov007Sprite*)menu_mem_alloc(0, sizeof(Ov007Sprite));
+    MenuSprite* sprite = (MenuSprite*)menu_mem_alloc(0, sizeof(MenuSprite));
     int i;
 
     sprite->frame = 0;

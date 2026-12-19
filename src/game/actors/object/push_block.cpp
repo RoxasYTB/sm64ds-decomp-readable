@@ -23,8 +23,8 @@ enum DaObjPushblockCActorId {
     ACTOR_SECRET_COIN = 329,
 };
 
-extern ModelFile g_obj_pushblock_model_file;
-extern ClsnFile g_obj_pushblock_collision_file;
+extern ModelFileRef g_obj_pushblock_model_file;
+extern CollisionFileRef g_obj_pushblock_collision_file;
 
 daObjPushblock_c* da_obj_pushblock_c_class_init()
 {
@@ -37,7 +37,7 @@ extern "C" SpawnInfo<daObjPushblock_c> g_profile_pushblock = {
 
 int daObjPushblock_c::init_resources()
 {
-    Vector3 v;
+    FxVec3 v;
     BMDFile* bmd;
     KCLFile* kcl;
 
@@ -69,9 +69,9 @@ int daObjPushblock_c::init_resources()
 
 int daObjPushblock_c::behavior()
 {
-    Vector3 v;
-    Vector3 dst;
-    Vector3 pos;
+    FxVec3 v;
+    FxVec3 dst;
+    FxVec3 pos;
     dActor_c* q;
 
     if (update_kill_by_mega_char(OBJ_PUSHBLOCK_MEGA_KILL_ANGLE, 0, 0, FX32_CONST(150)) != 0) {
@@ -108,14 +108,14 @@ int daObjPushblock_c::behavior()
     is_clsn_in_range_on_screen(FX32_CONST(1000), FX32_CONST(150));
 
     if (m_horz_speed != 0 && vec3_dist(&m_pos, &m_prev_pos) != 0) {
-        m_slide_sound = Sound::play_long(
+        m_slide_sound = Audio::play_long(
                 m_slide_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, m_cam_space_pos, 0
         );
     }
 
     if (vec3_horz_dist(&m_home_pos, &m_pos) >= FX32_CONST(300)) {
         if (m_linked_actor != 0) {
-            if (m_linked_actor->actorID == ACTOR_SECRET_COIN) {
+            if (m_linked_actor->actor_id_value == ACTOR_SECRET_COIN) {
                 const int home_x = m_home_pos.x;
                 pos.x = home_x;
                 const int home_y = m_home_pos.y;
@@ -173,20 +173,20 @@ void daObjPushblock_c::on_hit_by_mega_char(daPly_c& player)
 
 void daObjPushblock_c::kill()
 {
-    Vector3 vec;
-    Vector3 vec2;
+    FxVec3 vec;
+    FxVec3 vec2;
     vec.x = m_pos.x;
     vec.y = m_pos.y;
     vec.z = m_pos.z;
     vec.y += FX32_CONST(150);
-    Particle::System::new_simple(PTCL_STONE_BLOCK_BREAK, vec.x, vec.y, vec.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_STONE_BLOCK_BREAK, vec.x, vec.y, vec.z);
     vec2.x = vec.x;
     vec2.y = vec.y;
     vec2.z = vec.z;
     poof_dust_at(vec2);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     mark_for_destruction();
 }
 
-ModelFile g_obj_pushblock_model_file(ASSET_OBJ_PUSHBLOCK_BMD);
-ClsnFile g_obj_pushblock_collision_file(ASSET_OBJ_PUSHBLOCK_KCL);
+ModelFileRef g_obj_pushblock_model_file(ASSET_OBJ_PUSHBLOCK_BMD);
+CollisionFileRef g_obj_pushblock_collision_file(ASSET_OBJ_PUSHBLOCK_KCL);

@@ -18,7 +18,7 @@ enum DaObjFireCActorId {
 
 static inline int is_blue_flame(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_OBJ_BLUE_FIRE;
+    return actor->actor_id_value == ACTOR_OBJ_BLUE_FIRE;
 }
 
 static inline int is_being_eaten(dActor_c* actor)
@@ -28,7 +28,7 @@ static inline int is_being_eaten(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daObjFire_c* da_obj_fire_c_class_init_obj_red_fire()
@@ -82,9 +82,9 @@ int daObjFire_c::init_resources()
 
 int daObjFire_c::behavior()
 {
-    Vector3 pos;
-    Vector3 particle_pos;
-    Vector3 dust;
+    FxVec3 pos;
+    FxVec3 particle_pos;
+    FxVec3 dust;
 
     pos.x = m_flame_pos.x;
     pos.y = m_flame_pos.y;
@@ -108,9 +108,9 @@ int daObjFire_c::behavior()
     m_flags &= ~(MFLAG_YOSHI_MOUTH_B | MFLAG_SPAT_OUT);
 
     if (is_blue_flame(this))
-        Particle::System::new_blue_flame(pos.x, pos.y, pos.z);
+        ParticleFx::EffectSystem::new_blue_flame(pos.x, pos.y, pos.z);
     else
-        Particle::System::new_red_flame(pos.x, pos.y, pos.z);
+        ParticleFx::EffectSystem::new_red_flame(pos.x, pos.y, pos.z);
 
     if (is_being_eaten(this)) {
         m_disappear_timer = OBJ_FIRE_BEHAVIOR_DISAPPEAR_TIMER_FRAMES;
@@ -118,7 +118,7 @@ int daObjFire_c::behavior()
         particle_pos.y = m_flame_pos.y;
         particle_pos.z = m_flame_pos.z;
         particle_pos.y -= FX32_CONST(27);
-        Particle::System::new_simple(PTCL_FLAME_OUT_PUFF, particle_pos.x, particle_pos.y, particle_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_FLAME_OUT_PUFF, particle_pos.x, particle_pos.y, particle_pos.z);
     }
 
     {
@@ -136,6 +136,6 @@ int daObjFire_c::behavior()
     }
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }

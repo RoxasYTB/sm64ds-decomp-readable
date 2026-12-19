@@ -29,15 +29,15 @@ enum DaObjBkBotaosiCAssetId {
 #define STATE_FALL 2
 #define STATE_FALLEN 3
 
-extern ClsnFile g_bk_botaosi_collision_file;
-extern ModelFile g_bk_botaosi_model_file;
+extern CollisionFileRef g_bk_botaosi_collision_file;
+extern ModelFileRef g_bk_botaosi_model_file;
 extern struct CLPSBlock s_obj_bk_botaosi_clps;
 
 extern s8 g_current_sublevel;
 extern u8 g_current_star_id;
 
 extern "C" {
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 }
 int is_star_collected_in_cur_level(int star_id);
 
@@ -78,7 +78,7 @@ void daObjBk_Botaosi_c::handle_hit(dActor_c* other)
         m_state++;
 
     angle = vec3_horz_angle(&m_pos, &other->m_pos);
-    diff = AngleDiff(angle, m_angle.y);
+    diff = angle_delta(angle, m_angle.y);
     if (diff < DEG(45)) {
         m_knock_dir = -1;
     } else {
@@ -185,12 +185,12 @@ int daObjBk_Botaosi_c::behavior()
                     m_fall_ang_vel = 0;
                     m_state++;
 
-                    Vector3 pos;
+                    FxVec3 pos;
                     pos.x = m_pos.x;
                     pos.y = m_pos.y;
                     pos.z = m_pos.z;
                     earthquake(pos, FX32_CONST(8192));
-                    Sound::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
+                    Audio::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
                 }
             } else {
                 m_jump_speed += FX32_CONST(2);
@@ -204,12 +204,12 @@ int daObjBk_Botaosi_c::behavior()
                     m_fall_ang_vel = 0;
                     m_state++;
 
-                    Vector3 pos;
+                    FxVec3 pos;
                     pos.x = m_pos.x;
                     pos.y = m_pos.y;
                     pos.z = m_pos.z;
                     earthquake(pos, FX32_CONST(8192));
-                    Sound::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
+                    Audio::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
                 }
             }
             break;
@@ -229,7 +229,7 @@ int daObjBk_Botaosi_c::behavior()
 
 int daObjBk_Botaosi_c::init_resources()
 {
-    Vector3 a, b, c, d;
+    FxVec3 a, b, c, d;
     int one;
 
     m_model.set_file(dExtSimpleModel_c::load_file(g_bk_botaosi_model_file), 1, -1);
@@ -294,5 +294,5 @@ daObjBk_Botaosi_c* da_obj_bk_botaosi_c_class_init()
     return new daObjBk_Botaosi_c();
 }
 
-ModelFile g_bk_botaosi_model_file(ASSET_BK_BOTAOSI_BMD);
-ClsnFile g_bk_botaosi_collision_file(ASSET_BK_BOTAOSI_KCL);
+ModelFileRef g_bk_botaosi_model_file(ASSET_BK_BOTAOSI_BMD);
+CollisionFileRef g_bk_botaosi_collision_file(ASSET_BK_BOTAOSI_KCL);

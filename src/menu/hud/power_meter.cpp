@@ -129,20 +129,20 @@ enum DMeterCAssetId {
 #define ASSET_D_2D_CMN_ICON_S_NCL_BIN        0xb00a
 #define ASSET_D_2D_UPR_ICON_S_NCG_BIN        0xb00e
 
-struct OamAttr;
-struct Matrix2x2;
+struct OamEntry;
+struct Mat2x2;
 
 extern "C" {
 extern unsigned char g_show_race_timer;
-extern Timer g_race_timer;
+extern CourseTimer g_race_timer;
 extern unsigned char g_local_player_id;
 extern unsigned char g_meter_counter_slide_state;
 extern signed char g_num_lives;
-struct OamAttr;
+struct OamEntry;
 extern daPly_c* g_players[];
 extern u8 g_zoom_button_active_timer;
 extern dCamera_c* g_camera;
-extern ControllerInput g_controller_inputs[];
+extern PadInputState g_controller_inputs[];
 extern int g_frame_step;
 extern u32 g_next_actor_update_mask;
 extern u8 g_msg_box_open;
@@ -171,7 +171,7 @@ void* load_file(int handle);
 void decompress_lz16(void* src, void* dst);
 void deallocate(void* handle);
 }
-extern unsigned char NumStars(void);
+extern unsigned char count_stars(void);
 
 static inline int IsVsMode(void)
 {
@@ -201,39 +201,39 @@ extern "C" BaseSpawnInfo<dMeter_c> g_profile_meter = {
 
 extern "C" volatile unsigned short g_meter_decimal_divisors[4] = { 100, 10, 1, 0 };
 
-OamAttr* g_oam::g_health_meters[9] = {
+OamEntry* g_oam::g_health_meters[9] = {
     &g_oam::g_health_meter_0, &g_oam::g_health_meter_1, &g_oam::g_health_meter_2,
     &g_oam::g_health_meter_3, &g_oam::g_health_meter_4, &g_oam::g_health_meter_5,
     &g_oam::g_health_meter_6, &g_oam::g_health_meter_7, &g_oam::g_health_meter_8,
 };
 
 extern "C" {
-extern OamAttr g_health_meter_es0;
-extern OamAttr g_health_meter_es1;
-extern OamAttr g_health_meter_es2;
-extern OamAttr g_health_meter_es3;
-extern OamAttr g_health_meter_es4;
-extern OamAttr g_health_meter_es5;
-extern OamAttr g_health_meter_es6;
-extern OamAttr g_health_meter_es7;
-extern OamAttr g_health_meter_es8;
-extern OamAttr g_health_meter_fr_it0;
-extern OamAttr g_health_meter_fr_it1;
-extern OamAttr g_health_meter_fr_it2;
-extern OamAttr g_health_meter_fr_it3;
-extern OamAttr g_health_meter_fr_it4;
-extern OamAttr g_health_meter_fr_it5;
-extern OamAttr g_health_meter_fr_it6;
-extern OamAttr g_health_meter_fr_it7;
-extern OamAttr g_health_meter_fr_it8;
+extern OamEntry g_health_meter_es0;
+extern OamEntry g_health_meter_es1;
+extern OamEntry g_health_meter_es2;
+extern OamEntry g_health_meter_es3;
+extern OamEntry g_health_meter_es4;
+extern OamEntry g_health_meter_es5;
+extern OamEntry g_health_meter_es6;
+extern OamEntry g_health_meter_es7;
+extern OamEntry g_health_meter_es8;
+extern OamEntry g_health_meter_fr_it0;
+extern OamEntry g_health_meter_fr_it1;
+extern OamEntry g_health_meter_fr_it2;
+extern OamEntry g_health_meter_fr_it3;
+extern OamEntry g_health_meter_fr_it4;
+extern OamEntry g_health_meter_fr_it5;
+extern OamEntry g_health_meter_fr_it6;
+extern OamEntry g_health_meter_fr_it7;
+extern OamEntry g_health_meter_fr_it8;
 }
 
-OamAttr* g_oam::g_health_meters_es[9] = {
+OamEntry* g_oam::g_health_meters_es[9] = {
     &g_health_meter_es0, &g_health_meter_es1, &g_health_meter_es2, &g_health_meter_es3, &g_health_meter_es4,
     &g_health_meter_es5, &g_health_meter_es6, &g_health_meter_es7, &g_health_meter_es8,
 };
 
-OamAttr* g_oam::g_health_meters_fr_it[9] = {
+OamEntry* g_oam::g_health_meters_fr_it[9] = {
     &g_health_meter_fr_it0, &g_health_meter_fr_it1, &g_health_meter_fr_it2,
     &g_health_meter_fr_it3, &g_health_meter_fr_it4, &g_health_meter_fr_it5,
     &g_health_meter_fr_it6, &g_health_meter_fr_it7, &g_health_meter_fr_it8,
@@ -389,7 +389,7 @@ int dMeter_c::init_resources()
 
     int star_digits_width = 0;
     if (!IsVsMode()) {
-        int n = NumStars();
+        int n = count_stars();
         if (n > METER_TWO_DIGITS_MAX)
             star_digits_width = METER_DIGIT_WIDTH * METER_NUM_DIGITS;
         else if (n > METER_ONE_DIGIT_MAX)
@@ -443,7 +443,7 @@ int dMeter_c::behavior()
         int n;
 
         update_health_meter();
-        n = NumStars();
+        n = count_stars();
         flags = 0;
         if (n > METER_TWO_DIGITS_MAX)
             n = METER_DIGIT_WIDTH * METER_NUM_DIGITS;
@@ -1061,7 +1061,7 @@ void dMeter_c::render_star_count()
         return;
     }
 
-    calculate_digits(NumStars());
+    calculate_digits(count_stars());
 
     {
         unsigned char mode = g_prev_return_state;
@@ -1244,7 +1244,7 @@ void dMeter_c::calculate_digits(unsigned short value)
 void dMeter_c::render_time_timer()
 {
     unsigned long long t;
-    unsigned long long min;
+    unsigned long long minimum;
     unsigned long long sec;
     unsigned long long centi;
 
@@ -1254,23 +1254,23 @@ void dMeter_c::render_time_timer()
     t = g_race_timer.get_time() << 6;
     sec = t / METER_CLOCK_TICKS_PER_SECOND;
     centi = t / METER_CLOCK_TICKS_PER_MS % 1000 / 10;
-    min = sec / 60;
+    minimum = sec / 60;
     sec = sec % 60;
 
-    if (min >= 100) {
-        min = 99;
+    if (minimum >= 100) {
+        minimum = 99;
         sec = 59;
         centi = 99;
     }
 
-    if (min / 10 != 0) {
+    if (minimum / 10 != 0) {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN
             || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             g_oam::render(0, &g_oam::g_time_fr_it_es, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             g_oam::render(0, &g_oam::g_time, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         }
-        g_oam::render(false, g_oam::g_numbers[min / 10], 0xb8, 0x16, -1, 1, 0);
+        g_oam::render(false, g_oam::g_numbers[minimum / 10], 0xb8, 0x16, -1, 1, 0);
     } else {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN
             || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
@@ -1280,7 +1280,7 @@ void dMeter_c::render_time_timer()
         }
     }
 
-    g_oam::render(false, g_oam::g_numbers[min % 10], 0xc0, 0x16, -1, 1, 0);
+    g_oam::render(false, g_oam::g_numbers[minimum % 10], 0xc0, 0x16, -1, 1, 0);
     g_oam::render(false, &g_oam::g_minutes, 0xc4, 0x1e, -1, 1, 0);
     g_oam::render(false, g_oam::g_numbers[sec / 10], 0xcf, 0x16, -1, 1, 0);
     g_oam::render(false, g_oam::g_numbers[sec % 10], 0xd7, 0x16, -1, 1, 0);

@@ -27,9 +27,9 @@
 
 #define ACTOR_PLAYER 191
 
-extern ModelFile s_piano_model_file;
-extern ClsnFile s_piano_collision_file;
-extern AnimFile s_piano_attack_animation_file;
+extern ModelFileRef s_piano_model_file;
+extern CollisionFileRef s_piano_collision_file;
+extern AnimationFileRef s_piano_attack_animation_file;
 CLPSBlock s_piano_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
@@ -159,8 +159,8 @@ void daPiano_c::state_search()
     extern unsigned char g_num_players;
     extern daPly_c* g_players[];
 
-    Vector3 tip;
-    Vector3 v;
+    FxVec3 tip;
+    FxVec3 v;
     int best_dist;
     int i;
     daPly_c* cand;
@@ -202,16 +202,16 @@ void daPiano_c::init_state_attack()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daPiano_c::state_attack()
 {
     daPly_c* victim;
     int i;
-    Vector3 tip;
-    Vector3 hurt_pos;
-    Vector3 diff;
+    FxVec3 tip;
+    FxVec3 hurt_pos;
+    FxVec3 diff;
     int dist;
     dActor_c* target;
     int k;
@@ -273,7 +273,7 @@ void daPiano_c::state_attack()
         this->m_cylinder_clsn[k].radius = FX32_CONST(155);
         this->m_cylinder_clsn[k].clear();
         if (this->closest_player()->m_is_vanish == 0)
-            this->m_cylinder_clsn[k].Update();
+            this->m_cylinder_clsn[k].refresh_frame();
     }
 }
 
@@ -296,7 +296,7 @@ void daPiano_c::update_clsn_matrix()
 
 void daPiano_c::update_shadows()
 {
-    Vector3 in, out;
+    FxVec3 in, out;
 
     in.x = FX32_CONST(64);
     in.y = 0;
@@ -361,9 +361,9 @@ void daPiano_c::update_shadows()
     );
 }
 
-ModelFile s_piano_model_file(MAD_PIANO_MODEL_ASSET);
-ClsnFile s_piano_collision_file(MAD_PIANO_COLLISION_ASSET);
-AnimFile s_piano_attack_animation_file(MAD_PIANO_ATTACK_ANIMATION_ASSET);
+ModelFileRef s_piano_model_file(MAD_PIANO_MODEL_ASSET);
+CollisionFileRef s_piano_collision_file(MAD_PIANO_COLLISION_ASSET);
+AnimationFileRef s_piano_attack_animation_file(MAD_PIANO_ATTACK_ANIMATION_ASSET);
 
 PianoStateEntry s_piano_states[2] = {
     { &daPiano_c::init_state_search, &daPiano_c::state_search },

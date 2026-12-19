@@ -6,6 +6,6 @@ void title_draw_screen_sprites(void)
 {
     int i;
     for (i = 0; i < MENU_NUM_SCREEN_SPRITES; i++) {
-        g_menu_work->screen_sprites[i]->Draw();
+        g_menu_work->screen_sprites[i]->draw_self();
     }
 }

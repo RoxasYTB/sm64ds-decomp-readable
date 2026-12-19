@@ -127,7 +127,7 @@ struct dScMgPanel_c : dScMgBase_c {
     void particle_spawn(int x, int y, int mode);
     void particle_clear_all();
     void scroll_update();
-    void Scroll_Start();
+    void begin_scroll();
     void scroll_stop();
     void enable_overlay_layer();
     void shake_state_lose_try(int index);

@@ -2,14 +2,14 @@
 #include "menu/util/menu_math.h"
 #include "menu/doodle/doodle.h"
 
-void picker_tie_group_ends(Ov007Picker* picker)
+void picker_tie_group_ends(MenuPicker* picker)
 {
     int i;
-    Ov007StrokePath* stroke;
+    MenuStrokePath* stroke;
     int j;
     int head_point;
     int tail_point;
-    Ov007StrokePath* other;
+    MenuStrokePath* other;
     int head_group;
     int tail_group;
     int head_distance;

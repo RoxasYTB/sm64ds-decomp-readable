@@ -32,7 +32,7 @@
 struct dCc_c {
     fx32 radius;
     fx32 height;
-    Vector3 pushback;
+    FxVec3 pushback;
     u32 flags;
     u32 vuln_flags;
     u32 hit_flags;
@@ -41,7 +41,7 @@ struct dCc_c {
     dCc_c* next;
 
     virtual ~dCc_c();
-    virtual Vector3& get_pos() = 0;
+    virtual FxVec3& get_pos() = 0;
     virtual u32 get_owner_id() = 0;
 
     dCc_c();
@@ -50,11 +50,11 @@ struct dCc_c {
     void clear();
 
     void unlink();
-    void Update();
+    void refresh_frame();
     void start_player_climb(u32);
     static void process();
 
-    static dCc_c* listHead;
+    static dCc_c* s_list_head;
 };
 
 typedef char DCcCSizeMustBe0x30[sizeof(dCc_c) == 0x30 ? 1 : -1];

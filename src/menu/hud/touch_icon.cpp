@@ -7,7 +7,7 @@ extern int g_frame_step;
 #define DTHICON_TOUCH_ON_BEGIN 1
 #define DTHICON_TOUCH_ON_ENTER 2
 
-void dThIcon_c::Place(int kind, s16 x, s16 y, s16 half_w, s16 half_h)
+void dThIcon_c::place_at(int kind, s16 x, s16 y, s16 half_w, s16 half_h)
 {
     m_touch_kind = kind;
     m_x = x;

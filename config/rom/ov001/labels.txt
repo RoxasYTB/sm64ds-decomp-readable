@@ -1,0 +1,156 @@
+cap_icon_mgr_dispatch_vs kind:function(arm,size=0x290) addr:0x020aa420
+_Z31cap_icon_mgr_set_map_icon_shownP10dCapIcon_ci kind:function(arm,size=0x1c) addr:0x020aa6b0
+_Z29cap_icon_mgr_clear_dispatchedi kind:function(arm,size=0x18) addr:0x020aa6cc
+_Z19cap_icon_mgr_commitijP10dCapIcon_c kind:function(arm,size=0xb8) addr:0x020aa6e4
+_Z26cap_icon_mgr_is_dispatchedi kind:function(arm,size=0x1c) addr:0x020aa79c
+_Z29cap_icon_mgr_should_commit_vsiP10dCapIcon_c kind:function(arm,size=0xa0) addr:0x020aa7b8
+_Z26cap_icon_mgr_should_commitiP10dCapIcon_ciii kind:function(arm,size=0x108) addr:0x020aa858
+_Z28cap_icon_mgr_should_dispatchiP7daPly_c kind:function(arm,size=0xf4) addr:0x020aa960
+_Z21cap_icon_mgr_dispatchv kind:function(arm,size=0x358) addr:0x020aaa54
+_Z28cap_icon_mgr_dispatch_no_capv kind:function(arm,size=0x194) addr:0x020aadac
+_Z19cap_icon_mgr_updatev kind:function(arm,size=0x1d0) addr:0x020aaf40
+_ZN10dCapIcon_c6unlinkEv kind:function(arm,size=0x118) addr:0x020ab110
+_ZN10dCapIcon_c9attach_toEP8dActor_ciih kind:function(arm,size=0xbc) addr:0x020ab228
+_Z24cap_icon_mgr_reset_listsv kind:function(arm,size=0x90) addr:0x020ab2e4
+_ZN10dCapIcon_cD0Ev kind:function(arm,size=0x2c) addr:0x020ab374
+_ZN10dCapIcon_cD1Ev kind:function(arm,size=0x24) addr:0x020ab3a0
+_ZN10dCapIcon_cC1Ev kind:function(arm,size=0x2c) addr:0x020ab3c4
+_ZN9dThIcon_c5pressEv kind:function(arm,size=0x2c) addr:0x020ab3f0
+_ZN9dThIcon_c6selectEv kind:function(arm,size=0x34) addr:0x020ab41c
+_ZN9dThIcon_c17touch_area_updateEi kind:function(arm,size=0xfc) addr:0x020ab450
+_ZN9dThIcon_c6renderEv kind:function(arm,size=0x4) addr:0x020ab54c
+_ZN9dThIcon_c8behaviorEv kind:function(arm,size=0x60) addr:0x020ab550
+_ZN9dThIcon_c8place_atEissss kind:function(arm,size=0x48) addr:0x020ab5b0
+g_shadow_cube_display_list_ids kind:data(any) addr:0x020ab5f8
+g_shadow_cube_material_ids kind:data(any) addr:0x020ab5fc
+g_shadow_cylinder_transform_ids kind:data(any) addr:0x020ab600
+g_shadow_cube_transform_ids kind:data(any) addr:0x020ab604
+g_shadow_cylinder_material_ids kind:data(any) addr:0x020ab608
+g_shadow_cylinder_display_list_ids kind:data(any) addr:0x020ab60c
+g_shadow_cylinder_display_list_group kind:data(any) addr:0x020ab610
+g_shadow_cube_display_list_group kind:data(any) addr:0x020ab618
+g_shadow_cube_display_list kind:data(any) addr:0x020ab620
+g_shadow_cylinder_display_list kind:data(any) addr:0x020ab630
+g_shadow_cube_gx_commands kind:data(any) addr:0x020ab640
+g_shadow_cylinder_gx_commands kind:data(any) addr:0x020ab6b0
+_ZN5g_oam15g_mm_mario_iconE kind:data(any) addr:0x020ab800 ambiguous
+_ZN5g_oam21g_mm_mario_w_cap_iconE kind:data(any) addr:0x020ab808 ambiguous
+_ZN5g_oam21g_mm_mario_l_cap_iconE kind:data(any) addr:0x020ab820 ambiguous
+_ZN5g_oam22g_mm_mario_no_cap_iconE kind:data(any) addr:0x020ab838 ambiguous
+_ZN5g_oam15g_mm_luigi_iconE kind:data(any) addr:0x020ab850 ambiguous
+_ZN5g_oam21g_mm_luigi_w_cap_iconE kind:data(any) addr:0x020ab858 ambiguous
+_ZN5g_oam21g_mm_luigi_m_cap_iconE kind:data(any) addr:0x020ab870 ambiguous
+_ZN5g_oam22g_mm_luigi_no_cap_iconE kind:data(any) addr:0x020ab888 ambiguous
+_ZN5g_oam15g_mm_wario_iconE kind:data(any) addr:0x020ab8a0 ambiguous
+_ZN5g_oam22g_mm_wario_no_cap_iconE kind:data(any) addr:0x020ab8a8 ambiguous
+_ZN5g_oam21g_mm_wario_l_cap_iconE kind:data(any) addr:0x020ab8b8 ambiguous
+_ZN5g_oam21g_mm_wario_m_cap_iconE kind:data(any) addr:0x020ab8d0 ambiguous
+_ZN5g_oam15g_mm_yoshi_iconE kind:data(any) addr:0x020ab8e8 ambiguous
+_ZN5g_oam21g_mm_yoshi_l_cap_iconE kind:data(any) addr:0x020ab8f0 ambiguous
+_ZN5g_oam21g_mm_yoshi_m_cap_iconE kind:data(any) addr:0x020ab908 ambiguous
+_ZN5g_oam21g_mm_yoshi_w_cap_iconE kind:data(any) addr:0x020ab920 ambiguous
+g_star_sel_plate_mark_selected kind:data(any) addr:0x020ab938 ambiguous
+g_star_sel_plate_mark_unselected kind:data(any) addr:0x020ab940 ambiguous
+_ZN5g_oam12g_life_iconsE kind:data(any) addr:0x020ab948 ambiguous
+g_life_icon_yoshi kind:data(any) addr:0x020ab958
+g_life_icon_wario kind:data(any) addr:0x020ab968
+g_life_icon_mario kind:data(any) addr:0x020ab988
+g_life_icon_luigi kind:data(any) addr:0x020ab9a8
+_ZN5g_oam7g_timesE kind:data(any) addr:0x020ab9c8 ambiguous
+g_number_sprite9_pal8 kind:data(any) addr:0x020ab9d0
+g_number_sprite8_pal8 kind:data(any) addr:0x020ab9d8
+g_number_sprite7_pal8 kind:data(any) addr:0x020ab9e0
+g_number_sprite6_pal8 kind:data(any) addr:0x020ab9e8
+g_number_sprite5_pal8 kind:data(any) addr:0x020ab9f0
+g_number_sprite4_pal8 kind:data(any) addr:0x020ab9f8
+g_number_sprite3_pal8 kind:data(any) addr:0x020aba00
+g_number_sprite2_pal8 kind:data(any) addr:0x020aba08
+g_number_sprite1_pal8 kind:data(any) addr:0x020aba10
+g_number_sprite0_pal8 kind:data(any) addr:0x020aba18
+g_number_sprite9 kind:data(any) addr:0x020aba20
+g_number_sprite8 kind:data(any) addr:0x020aba28
+g_number_sprite7 kind:data(any) addr:0x020aba30
+g_number_sprite6 kind:data(any) addr:0x020aba38
+g_number_sprite5 kind:data(any) addr:0x020aba40
+g_number_sprite4 kind:data(any) addr:0x020aba48
+g_number_sprite3 kind:data(any) addr:0x020aba50
+g_number_sprite2 kind:data(any) addr:0x020aba58
+g_number_sprite1 kind:data(any) addr:0x020aba60
+g_number_sprite0 kind:data(any) addr:0x020aba68
+_ZN5g_oam9g_numbersE kind:data(any) addr:0x020aba70 ambiguous
+_ZN5g_oam18g_small_star_emptyE kind:data(any) addr:0x020abac0 ambiguous
+_ZN5g_oam11SILVER_STARE kind:data(any) addr:0x020abac8 ambiguous
+_ZN5g_oam12g_power_starE kind:data(any) addr:0x020abad0 ambiguous
+_ZN5g_oam4COINE kind:data(any) addr:0x020abad8 ambiguous
+g_star_sel_plate_number7 kind:data(any) addr:0x020abae0
+g_star_sel_plate_number6 kind:data(any) addr:0x020abae8
+g_star_sel_plate_number5 kind:data(any) addr:0x020abaf0
+g_star_sel_plate_number4 kind:data(any) addr:0x020abaf8
+g_star_sel_plate_number3 kind:data(any) addr:0x020abb00
+g_star_sel_plate_number2 kind:data(any) addr:0x020abb08
+g_star_sel_plate_number1 kind:data(any) addr:0x020abb10
+g_star_sel_plate_numbers kind:data(any) addr:0x020abb18 ambiguous
+_ZN5g_oam21g_player_select_marioE kind:data(any) addr:0x020abb34 ambiguous
+_ZN5g_oam21g_player_select_luigiE kind:data(any) addr:0x020abb54 ambiguous
+_ZN5g_oam21g_player_select_warioE kind:data(any) addr:0x020abb74 ambiguous
+_ZN5g_oam21g_player_select_yoshiE kind:data(any) addr:0x020abb94 ambiguous
+g_star_sel_bottom_bar_main_course kind:data(any) addr:0x020abbb4 ambiguous
+g_star_sel_bottom_bar_secret_course kind:data(any) addr:0x020abbf4 ambiguous
+g_star_sel_char_luigi kind:data(any) addr:0x020abc34
+g_star_sel_char_wario kind:data(any) addr:0x020abc3c
+g_star_sel_char_mario kind:data(any) addr:0x020abc44
+g_star_sel_char_slot0 kind:data(any) addr:0x020abc4c
+g_star_sel_char_slot1 kind:data(any) addr:0x020abc64
+g_star_sel_char_slot2 kind:data(any) addr:0x020abc7c
+g_star_sel_char_strip1 kind:data(any) addr:0x020abc94
+g_star_sel_char_sprites kind:data(any) addr:0x020abcb4 ambiguous
+g_star_sel_char_strip2 kind:data(any) addr:0x020abcd8
+g_star_sel_char_strip3 kind:data(any) addr:0x020abd18
+_ZN5g_oam14g_pointer_downE kind:data(any) addr:0x020abd78 ambiguous
+_ZN5g_oam15g_pointer_rightE kind:data(any) addr:0x020abd80 ambiguous
+_ZN5g_oam16g_bouncing_arrowE kind:data(any) addr:0x020abd88 ambiguous
+g_controller_mode_texts_es kind:data(any) addr:0x020abd98 ambiguous
+g_controller_mode_panel_es kind:data(any) addr:0x020abda8
+g_touch_mode_text_es kind:data(any) addr:0x020abdd8
+g_standard_mode_text_es kind:data(any) addr:0x020abf20
+g_dual_hand_mode_text_es kind:data(any) addr:0x020ac078
+g_controller_mode_texts_it kind:data(any) addr:0x020ac218 ambiguous
+g_touch_mode_text_it kind:data(any) addr:0x020ac224
+g_standard_mode_text_it kind:data(any) addr:0x020ac35c
+g_dual_hand_mode_text_it kind:data(any) addr:0x020ac4ac
+g_controller_mode_texts_de kind:data(any) addr:0x020ac64c ambiguous
+g_standard_mode_text_de kind:data(any) addr:0x020ac658
+g_touch_mode_text_de kind:data(any) addr:0x020ac7e0
+g_dual_hand_mode_text_de kind:data(any) addr:0x020ac980
+g_controller_mode_texts_fr kind:data(any) addr:0x020acb68 ambiguous
+g_touch_mode_text_fr kind:data(any) addr:0x020acb74
+g_standard_mode_text_fr kind:data(any) addr:0x020accfc
+g_dual_hand_mode_text_fr kind:data(any) addr:0x020ace84
+_ZN5g_oam23g_controller_mode_textsE kind:data(any) addr:0x020ad04c ambiguous
+_ZN5g_oam17g_touch_mode_textE kind:data(any) addr:0x020ad058
+_ZN5g_oam20g_standard_mode_textE kind:data(any) addr:0x020ad188
+_ZN5g_oam21g_dual_hand_mode_textE kind:data(any) addr:0x020ad2d0
+_ZTI10dCapIcon_c kind:data(any) addr:0x020ad450
+_ZTS10dCapIcon_c kind:data(any) addr:0x020ad458
+_ZTV10dCapIcon_c kind:data(any) addr:0x020ad470
+v_table_d_cap_icon_c kind:data(any) addr:0x020ad470
+_ZTI9dThIcon_c kind:data(any) addr:0x020ad478
+_ZTS9dThIcon_c kind:data(any) addr:0x020ad480
+_ZTV9dThIcon_c kind:data(any) addr:0x020ad494
+g_shadow_material_name kind:data(any) addr:0x020ad49c
+g_shadow_cube_bone_name kind:data(any) addr:0x020ad4a8
+g_shadow_cylinder_bone_name kind:data(any) addr:0x020ad4b4
+g_shadow_cylinder_material kind:data(any) addr:0x020ad4c4
+g_shadow_cube_material kind:data(any) addr:0x020ad4f4
+g_shadow_cube_model kind:data(any) addr:0x020ad524 ambiguous
+g_shadow_cylinder_model kind:data(any) addr:0x020ad560 ambiguous
+g_shadow_cube_bone kind:data(any) addr:0x020ad59c
+g_shadow_cylinder_bone kind:data(any) addr:0x020ad5dc
+g_cap_icon_flash_timer kind:bss addr:0x020ad620
+g_cap_icon_dispatch_locked kind:bss addr:0x020ad624
+g_cap_icon_request_flags kind:bss addr:0x020ad628
+g_cap_icon_dispatch_flags kind:bss addr:0x020ad62c
+g_cap_icon_counts kind:bss addr:0x020ad630
+g_cap_icon_list_heads kind:bss addr:0x020ad634
+g_shadow_cylinder_transform_bone_map kind:bss addr:0x020ad640
+g_shadow_cube_transform_bone_map kind:bss addr:0x020ad644

@@ -7,7 +7,7 @@
 
 #ifdef __cplusplus
 
-struct ModelComponents;
+struct ModelParts;
 struct BMDFile;
 struct dExtAnmMaterial_c : dExtFrameCtrl_c {
     BMAFile* file;
@@ -16,7 +16,7 @@ struct dExtAnmMaterial_c : dExtFrameCtrl_c {
 
     dExtAnmMaterial_c();
 
-    void Update(ModelComponents& model);
+    void refresh_frame(ModelParts& model);
     void set_file(BMAFile& anim_file, int flags, fx32 speed, u16 start_frame);
 
     static void prepare(BMDFile& model, BMAFile& anim_file);

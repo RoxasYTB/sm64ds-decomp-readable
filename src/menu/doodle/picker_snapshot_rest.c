@@ -2,7 +2,7 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/doodle/doodle.h"
 
-void picker_snapshot_rest(Ov007Picker* picker)
+void picker_snapshot_rest(MenuPicker* picker)
 {
     int i;
     for (i = 0; i < picker->group_count; i++) {

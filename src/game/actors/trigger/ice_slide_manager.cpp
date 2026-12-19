@@ -5,7 +5,7 @@
 
 #define SLD_MNG_INIT_RESOURCES_KILL_TIMER_FRAMES 120
 
-struct SldMngVec3 : Vector3 {
+struct SldMngVec3 : FxVec3 {
     SldMngVec3(fx32 a, fx32 b, fx32 c)
     {
         x = a;
@@ -36,13 +36,13 @@ int daSldMng_c::behavior()
     switch (m_state) {
         case 0:
             if (dist_to_c_player() < FX32_CONST(384)) {
-                Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), false);
+                Audio::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), false);
                 ++m_state;
             }
             break;
         case 1:
             if (dec_if_above0_short(&m_kill_timer) == 0) {
-                Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), false);
+                Audio::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), false);
                 kill_and_track_in_death_table();
             }
             break;

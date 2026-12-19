@@ -13,21 +13,21 @@ enum {
 extern s16 s_horisoko_minimap_scales[1];
 extern u16 s_horisoko_minimap_tiles[1];
 extern u32 s_horisoko_star_camera[1];
-extern struct PathDef s_horisoko_paths[1];
-extern ObjTable s_horisoko_area0_obj_table;
-extern ObjTable s_horisoko_obj_table;
-extern Area s_horisoko_areas[1];
-extern ExitEntry s_horisoko_exits[1];
-extern ObjSubTable s_horisoko_area0_obj_sub_tables[2];
-extern PathNode s_horisoko_path_nodes[4];
-extern LevelRec s_horisoko_level_info;
+extern struct PathInfo s_horisoko_paths[1];
+extern CourseObjectList s_horisoko_area0_obj_table;
+extern CourseObjectList s_horisoko_obj_table;
+extern CourseArea s_horisoko_areas[1];
+extern CourseExitEntry s_horisoko_exits[1];
+extern CourseObjectSubList s_horisoko_area0_obj_sub_tables[2];
+extern PathPoint s_horisoko_path_nodes[4];
+extern CourseRecord s_horisoko_level_info;
 extern CLPSBlock s_hs_updown_lift_clps_block;
-extern ViewEntry s_horisoko_views[3];
-extern StandardEntry s_horisoko_entrances[4];
-extern ObjSubTable s_horisoko_obj_sub_tables[8];
+extern CourseViewEntry s_horisoko_views[3];
+extern CourseObject s_horisoko_entrances[4];
+extern CourseObjectSubList s_horisoko_obj_sub_tables[8];
 extern CLPSBlock96 s_horisoko_clps;
-extern SimpleEntry s_horisoko_area0_simple_objects[46];
-extern StandardEntry s_horisoko_area0_objects[35];
+extern CourseSimpleObject s_horisoko_area0_simple_objects[46];
+extern CourseObject s_horisoko_area0_objects[35];
 
 s16 s_horisoko_minimap_scales[1] = { 0x0c1c };
 
@@ -35,38 +35,38 @@ u16 s_horisoko_minimap_tiles[1] = { 0x075b };
 
 u32 s_horisoko_star_camera[1] = { 0x00000004 };
 
-struct PathDef s_horisoko_paths[1] = { { 0x0000, 0x04, 0xff, 0x32, 0x48 } };
+struct PathInfo s_horisoko_paths[1] = { { 0x0000, 0x04, 0xff, 0x32, 0x48 } };
 
-ObjTable s_horisoko_obj_table = { 0x0008, { 0x00, 0x00 }, &s_horisoko_obj_sub_tables[0] };
+CourseObjectList s_horisoko_obj_table = { 0x0008, { 0x00, 0x00 }, &s_horisoko_obj_sub_tables[0] };
 
-ObjTable s_horisoko_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_horisoko_area0_obj_sub_tables[0] };
+CourseObjectList s_horisoko_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_horisoko_area0_obj_sub_tables[0] };
 
-Area s_horisoko_areas[1]
-        = { { (struct ObjTable*)&s_horisoko_area0_obj_table, 0, 0x00, { 0x00, 0xe0, 0x1a } } };
+CourseArea s_horisoko_areas[1]
+        = { { (struct CourseObjectList*)&s_horisoko_area0_obj_table, 0, 0x00, { 0x00, 0xe0, 0x1a } } };
 
-ExitEntry s_horisoko_exits[1] = {
+CourseExitEntry s_horisoko_exits[1] = {
     { (s16)0xfce0, (s16)0xe890, 0x1900, (s16)0xc000, 0x0000, { SUBLEVEL_MAIN_CASTLE, 0x06, 0xff, 0x00 } }
 };
 
-ObjSubTable s_horisoko_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_horisoko_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 35, { 0, 0 }, &s_horisoko_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 46, { 0, 0 }, &s_horisoko_area0_simple_objects[0] },
 };
 
-PathNode s_horisoko_path_nodes[4] = {
+PathPoint s_horisoko_path_nodes[4] = {
     { (s16)0xee6c, (s16)0xf5d8, 0x0c80 },
     { (s16)0xee6c, (s16)0xf5d8, 0x1644 },
     { (s16)0xee6c, 0x0af0, 0x1644 },
     { (s16)0xee6c, 0x0af0, 0x0c80 },
 };
 
-LevelRec s_horisoko_level_info = { (struct CLPSBlock*)&s_horisoko_clps,
-                                   (struct ObjTable*)&s_horisoko_obj_table,
+CourseRecord s_horisoko_level_info = { (struct CLPSBlock*)&s_horisoko_clps,
+                                   (struct CourseObjectList*)&s_horisoko_obj_table,
                                    ASSET_HORISOKO_ALL_BMD,
                                    ASSET_HORISOKO_KCL,
                                    ASSET_HORISOKO_ICG_BIN,
                                    ASSET_HORISOKO_ICL_BIN,
-                                   (struct Area*)&s_horisoko_areas[0],
+                                   (struct CourseArea*)&s_horisoko_areas[0],
                                    0x01,
                                    0x01,
                                    0x0578,
@@ -79,20 +79,20 @@ CLPSBlock s_hs_updown_lift_clps_block = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-ViewEntry s_horisoko_views[3] = {
+CourseViewEntry s_horisoko_views[3] = {
     { 0x02, 0xff, (s16)0xe822, 0x17c8, (s16)0xece0, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x02, 0xff, (s16)0xef34, 0x0438, 0x0a8c, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x06, 0x00, (s16)0xeb4c, (s16)0xf5d8, 0x07d0, { 0x00, 0x00 }, (s16)0xc000, 0x0000 },
 };
 
-StandardEntry s_horisoko_entrances[4] = {
+CourseObject s_horisoko_entrances[4] = {
     { 0x0000, (s16)0xe890, 0x1770, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200 },
     { 0x0000, (s16)0xe958, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200 },
     { 0x0000, (s16)0xea84, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200 },
     { 0x0000, (s16)0xebb0, 0x15df, (s16)0xe890, 0x0000, 0x0000, 0x0000, 0x0200 },
 };
 
-ObjSubTable s_horisoko_obj_sub_tables[8] = {
+CourseObjectSubList s_horisoko_obj_sub_tables[8] = {
     { LVL_OBJ_PATH_NODE, 4, { 0, 0 }, &s_horisoko_path_nodes[0] },
     { LVL_OBJ_PATH, 1, { 0, 0 }, &s_horisoko_paths[0] },
     { LVL_OBJ_VIEW, 3, { 0, 0 }, &s_horisoko_views[0] },
@@ -120,7 +120,7 @@ CLPSBlock96 s_horisoko_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-SimpleEntry s_horisoko_area0_simple_objects[46] = {
+CourseSimpleObject s_horisoko_area0_simple_objects[46] = {
     { 0x2226, (s16)0xe958, 0x1173, (s16)0xee2d },      { 0x2226, (s16)0xee08, 0x0da9, (s16)0xf0ee },
     { 0x2226, (s16)0xee08, (s16)0xff22, (s16)0xfb80 }, { 0x2226, (s16)0xf2b8, (s16)0xfdde, (s16)0xfc6b },
     { 0x2226, (s16)0xfe0c, (s16)0xf9fc, (s16)0xe822 }, { 0x2226, 0x0320, (s16)0xf9fc, (s16)0xe822 },
@@ -146,7 +146,7 @@ SimpleEntry s_horisoko_area0_simple_objects[46] = {
     { 0xe225, (s16)0xe7c8, 0x0834, 0x0dde },           { 0xe225, (s16)0xe7c8, 0x06a4, 0x0dde },
 };
 
-StandardEntry s_horisoko_area0_objects[35] = {
+CourseObject s_horisoko_area0_objects[35] = {
     { 0x000c, (s16)0xf830, (s16)0xf31c, (s16)0xf830, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000c, 0x0096, (s16)0xf8b2, (s16)0xe822, 0x0000, 0x4000, 0x0000, 0xffff },
     { 0x0008, (s16)0xfb9b, (s16)0xf60a, (s16)0xe822, 0x0000, (s16)0xc000, 0x0000, 0x0002 },

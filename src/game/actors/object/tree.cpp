@@ -13,7 +13,7 @@
 #define TREE_OPACITY_MASK 0xff
 
 struct TreeNode {
-    Vector3 pos;
+    FxVec3 pos;
     dCcPos_c clsn;
     TreeNode* next;
 };
@@ -39,7 +39,7 @@ enum {
 TreeNode* s_tree_list_by_variant[NUM_VARIANTS];
 u16 s_tree_model_file_ids[] = { 0x4a2, 0x4a3, 0x4a5, 0x4a4, 0x9c10 };
 extern dClipper g_clipper;
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 extern dCamera_c* g_camera;
 
 daTree_c* da_tree_c_class_init()
@@ -55,23 +55,23 @@ int daTree_c::init_resources()
 {
     int variant = (param1 >> TREE_VARIANT_PARAM_SHIFT) & TREE_VARIANT_PARAM_MASK;
     TreeNode** slot;
-    TreeNode* node;
+    TreeNode* item;
 
     if (variant >= MAX_VARIANT)
         variant = MAX_VARIANT;
     slot = &s_tree_list_by_variant[variant];
     if (*slot == 0)
         m_model[variant].load_and_set_file(s_tree_model_file_ids[variant], 1, 1);
-    node = new TreeNode;
-    node->pos.x = m_pos.x;
-    node->pos.y = m_pos.y;
-    node->pos.z = m_pos.z;
-    vec3_asr_in_place(&node->pos, TREE_POS_SHIFT);
-    node->pos.y += CANOPY_LIFT;
-    node->clsn.init(m_pos, CLSN_RADIUS, CLSN_HEIGHT, CLSN_FLAGS, 0);
-    node->next = *slot;
-    *slot = node;
-    if (node->next != 0) {
+    item = new TreeNode;
+    item->pos.x = m_pos.x;
+    item->pos.y = m_pos.y;
+    item->pos.z = m_pos.z;
+    vec3_asr_in_place(&item->pos, TREE_POS_SHIFT);
+    item->pos.y += CANOPY_LIFT;
+    item->clsn.init(m_pos, CLSN_RADIUS, CLSN_HEIGHT, CLSN_FLAGS, 0);
+    item->next = *slot;
+    *slot = item;
+    if (item->next != 0) {
         return 0;
     } else {
         return 1;
@@ -84,11 +84,11 @@ int daTree_c::behavior()
     int i;
 
     for (i = 0; i < NUM_VARIANTS; i++) {
-        TreeNode* node = *slot;
-        while (node != 0) {
-            node->clsn.clear();
-            node->clsn.Update();
-            node = node->next;
+        TreeNode* item = *slot;
+        while (item != 0) {
+            item->clsn.clear();
+            item->clsn.refresh_frame();
+            item = item->next;
         }
         slot++;
     }
@@ -103,26 +103,26 @@ int daTree_c::render()
     int i;
 
     for (i = 0; i < NUM_VARIANTS; i++) {
-        TreeNode* node;
-        Matrix4x3* mat = &model->mat4x3;
+        TreeNode* item;
+        Mat4x3* mat = &model->mat4x3;
 
         matrix4_x3_from_rotation_y(mat, cam->m_angle_y);
-        node = *slot;
-        while (node != 0) {
-            Vector3 out;
-            int dist = g_clipper.transform_and_clip(g_view_mtx, node->pos, CANOPY_LIFT, out);
+        item = *slot;
+        while (item != 0) {
+            FxVec3 out;
+            int dist = g_clipper.transform_and_clip(g_view_mtx, item->pos, CANOPY_LIFT, out);
             if (dist > CLIP_NEAR && dist < CLIP_FAR) {
                 int opacity = OPACITY_FULL;
                 if (dist < FADE_DIST)
                     opacity = ((dist - FADE_BASE) >> 12) & TREE_OPACITY_MASK;
 
                 model->apply_opacity(opacity, 0);
-                mat->t.x = node->pos.x;
-                mat->t.y = node->pos.y - CANOPY_LIFT;
-                mat->t.z = node->pos.z;
+                mat->t.x = item->pos.x;
+                mat->t.y = item->pos.y - CANOPY_LIFT;
+                mat->t.z = item->pos.z;
                 model->render(0);
             }
-            node = node->next;
+            item = item->next;
         }
         model++;
         slot++;
@@ -142,12 +142,12 @@ int daTree_c::cleanup_resources()
     for (i = 0; i < NUM_VARIANTS; i++) {
         if (model->transforms_buf != 0) {
             while (*slot != 0) {
-                TreeNode* node = *slot;
-                *slot = node->next;
+                TreeNode* item = *slot;
+                *slot = item->next;
 
-                if (node != 0) {
-                    node->clsn.dCcPos_c::~dCcPos_c();
-                    ::operator delete(node);
+                if (item != 0) {
+                    item->clsn.dCcPos_c::~dCcPos_c();
+                    ::operator delete(item);
                 }
             }
         }

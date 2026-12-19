@@ -11,15 +11,15 @@ enum DaObjBkKabeCAssetId {
 #include "engine/particle/particle_engine.h"
 
 struct KabeFiles {
-    SharedFilePtr* model;
-    SharedFilePtr* kcl;
+    SharedFileRef* model;
+    SharedFileRef* kcl;
     CLPSBlock* clps;
 };
 
-extern ModelFile g_bk_kabe00_model_file;
-extern ClsnFile g_bk_kabe00_collision_file;
-extern ModelFile g_bk_kabe01_model_file;
-extern ClsnFile g_bk_kabe01_collision_file;
+extern ModelFileRef g_bk_kabe00_model_file;
+extern CollisionFileRef g_bk_kabe00_collision_file;
+extern ModelFileRef g_bk_kabe01_model_file;
+extern CollisionFileRef g_bk_kabe01_collision_file;
 extern char s_bk_kabe00_clps_block;
 extern char s_bk_kabe01_clps_block;
 KabeFiles s_bk_kabe_files[2] = {
@@ -45,13 +45,13 @@ daObjBk_Kabe_c::~daObjBk_Kabe_c()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daObjBk_Kabe_c::kill()
 {
-    Sound::play_bank3(BREAK_SOUND, m_cam_space_pos);
-    Particle::System::new_simple(BREAK_PARTICLE, m_pos.x, m_pos.y, m_pos.z);
+    Audio::play_bank3(BREAK_SOUND, m_cam_space_pos);
+    ParticleFx::EffectSystem::new_simple(BREAK_PARTICLE, m_pos.x, m_pos.y, m_pos.z);
     if (is_actor_id(this, BREAKABLE_ACTOR)) {
         m_broken = 1;
         return;
@@ -86,8 +86,8 @@ int daObjBk_Kabe_c::behavior()
     if (is_actor_id(this, BREAKABLE_ACTOR) && m_broken) {
         if (m_mesh_collider.is_enabled())
             m_mesh_collider.disable();
-        if (Sound::play_secret_sound(this, &m_break_sound_state)) {
-            Vector3 pos;
+        if (Audio::play_secret_sound(this, &m_break_sound_state)) {
+            FxVec3 pos;
             pos.x = m_pos.x;
             pos.y = m_pos.y;
             pos.z = m_pos.z;
@@ -104,7 +104,7 @@ int daObjBk_Kabe_c::behavior()
 
 int daObjBk_Kabe_c::init_resources()
 {
-    int is_breakable = actorID == BREAKABLE_ACTOR;
+    int is_breakable = actor_id_value == BREAKABLE_ACTOR;
     if (is_breakable) {
         m_variant = 0;
         mStarId = param1;
@@ -134,9 +134,9 @@ daObjBk_Kabe_c* da_obj_bk_kabe_c_class_init_bk_kabe00()
     return new daObjBk_Kabe_c();
 }
 
-ModelFile g_bk_kabe00_model_file(ASSET_BK_KABE00_BMD);
-ClsnFile g_bk_kabe00_collision_file(ASSET_BK_KABE00_KCL);
-ModelFile g_bk_kabe01_model_file(ASSET_BK_KABE01_BMD);
-ClsnFile g_bk_kabe01_collision_file(ASSET_BK_KABE01_KCL);
+ModelFileRef g_bk_kabe00_model_file(ASSET_BK_KABE00_BMD);
+CollisionFileRef g_bk_kabe00_collision_file(ASSET_BK_KABE00_KCL);
+ModelFileRef g_bk_kabe01_model_file(ASSET_BK_KABE01_BMD);
+CollisionFileRef g_bk_kabe01_collision_file(ASSET_BK_KABE01_KCL);
 
 u8 s_bk_kabe_bss_tail[0x10];

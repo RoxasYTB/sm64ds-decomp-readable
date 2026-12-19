@@ -139,7 +139,7 @@ dScMgTrampoline2_c* d_sc_mg_trampoline2_c_class_init(void);
 
 extern "C" {
 extern void trmp2_spinner_update_matrix(char* c);
-extern ModelFileA s_trmp2_star_model_file;
+extern ModelFileRefA s_trmp2_star_model_file;
 extern int s_trmp2_spinner_count;
 extern char* s_trmp2_spinners;
 extern int s_trmp2_brush_word[];
@@ -166,16 +166,16 @@ extern void* load_file(int handle);
 extern void decompress_lz16(void* src, void* dst);
 extern void deallocate(void* ptr);
 extern int s_trmp2_ncg_by_language[];
-extern OamAttr* s_trmp_puff_english[];
-extern OamAttr* s_trmp_puff_spanish[];
-extern OamAttr* s_trmp_puff_french[];
-extern OamAttr* s_trmp_puff_german[];
-extern OamAttr* s_trmp_puff_italian[];
-extern OamAttr* s_mg_text_sprites_english[];
-extern OamAttr* s_mg_text_sprites_spanish[];
-extern OamAttr* s_mg_text_sprites_french[];
-extern OamAttr* s_mg_text_sprites_german[];
-extern OamAttr* s_mg_text_sprites_italian[];
+extern OamEntry* s_trmp_puff_english[];
+extern OamEntry* s_trmp_puff_spanish[];
+extern OamEntry* s_trmp_puff_french[];
+extern OamEntry* s_trmp_puff_german[];
+extern OamEntry* s_trmp_puff_italian[];
+extern OamEntry* s_mg_text_sprites_english[];
+extern OamEntry* s_mg_text_sprites_spanish[];
+extern OamEntry* s_mg_text_sprites_french[];
+extern OamEntry* s_mg_text_sprites_german[];
+extern OamEntry* s_mg_text_sprites_italian[];
 
 int s_trmp2_touch_blocked = 1;
 BaseSpawnInfo<dScMgTrampoline2_c> g_profile_mg_trampoline2 = {
@@ -186,11 +186,11 @@ BaseSpawnInfo<dScMgTrampoline2_c> g_profile_mg_trampoline2 = {
 Tbl s_trmp2_spinner_speeds = { 0x600, 0xc00, 0xe00 };
 
 int s_trmp2_score_gates[] = { 1000, 5000, 10000, 20000 };
-OamAttr** s_trmp2_puff_x_by_language[] = {
+OamEntry** s_trmp2_puff_x_by_language[] = {
     s_trmp_puff_english, s_trmp_puff_spanish, s_trmp_puff_french, s_trmp_puff_german, s_trmp_puff_italian
 };
 int s_trmp2_ncg_by_language[] = { 0x107, 0x109, 0x104, 0x105, 0x106 };
-OamAttr** s_trmp2_text_sprites_by_language[] = { s_mg_text_sprites_english,
+OamEntry** s_trmp2_text_sprites_by_language[] = { s_mg_text_sprites_english,
                                                  s_mg_text_sprites_spanish,
                                                  s_mg_text_sprites_french,
                                                  s_mg_text_sprites_german,
@@ -199,12 +199,12 @@ OamAttr** s_trmp2_text_sprites_by_language[] = { s_mg_text_sprites_english,
 
 extern "C" void mg_commit_records(void);
 extern "C" int get_game_language(void);
-extern "C" void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
-extern "C" void render_oam_main_screen(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern "C" void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
+extern "C" void render_oam_main_screen(OamEntry* a0, int a1, int a2, int a3, int a4);
 int screen_x_to_pan(int a);
 int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
-TrmpItem::TrmpItem()
+TrampolineItem::TrampolineItem()
 { }
 
 dScMgTrampoline2_c* d_sc_mg_trampoline2_c_class_init(void)
@@ -286,8 +286,8 @@ s32 dScMgTrampoline2_c::init_resources()
     if (trmp2_mario_init_pool(m_marios, TRMP2_POOL_MARIOS) == 0)
         return 0;
     m_score_popups->trmp_fx_init_pool(TRMP2_POOL_MARIOS);
-    TrmpLine::load_textures();
-    TrmpItem::load_all((char*)m_items, TRMP2_POOL_ITEMS);
+    TrampolineLine::load_textures();
+    TrampolineItem::load_all((char*)m_items, TRMP2_POOL_ITEMS);
     jump2_popup_init_pool((int)m_popups, TRMP2_POOL_POPUPS);
     s_jump2_popup_digit_base = 0;
     trmp2_spinner_load_all((int)m_spinners, TRMP2_POOL_SPINNERS);
@@ -310,8 +310,8 @@ void dScMgTrampoline2_c::start_round(int)
     trmp2_mario_set_tuning(FX32_CONST(1));
     trmp2_mario_reset_all(m_level);
     s_trmp2_mario_count = 1;
-    TrmpLine::clear_all(m_level);
-    TrmpItem::hide_all(m_level);
+    TrampolineLine::clear_all(m_level);
+    TrampolineItem::hide_all(m_level);
     jump2_popup_clear_all();
     trmp2_spinner_hide_all();
     trmp_fx_clear_all();
@@ -352,14 +352,14 @@ void dScMgTrampoline2_c::begin_intro()
     m_touch.y = b;
     m_drag_sound_handle = 0;
     m_score_gate = TRMP2_FIRST_SCORE_GATE;
-    m_state = &dScMgTrampoline2_c::StateIntro;
+    m_state = &dScMgTrampoline2_c::run_intro;
 }
 
-void dScMgTrampoline2_c::StateIntro()
+void dScMgTrampoline2_c::run_intro()
 {
     int counter;
 
-    TrmpLine::update_all();
+    TrampolineLine::update_all();
     m_timer -= 1;
     counter = m_timer;
 
@@ -376,7 +376,7 @@ void dScMgTrampoline2_c::StateIntro()
             MI_CpuFill16((void*)dst, fill, TRMP2_BG2_BYTES);
         }
 
-        TrmpLine::create_start_line_t2();
+        TrampolineLine::create_start_line_t2();
         play_bank2_at_screen_x(NCS_SE_MGS_TRPOL2, FX32_CONST(8));
         begin_play();
         return;
@@ -413,16 +413,16 @@ void dScMgTrampoline2_c::begin_play()
     m_timer = TRMP2_EXIT_FRAMES;
     m_input_enabled = 1;
     trmp2_mario_place_at_start();
-    m_state = &dScMgTrampoline2_c::StatePlay;
+    m_state = &dScMgTrampoline2_c::run_play;
 }
 
-void dScMgTrampoline2_c::StatePlay()
+void dScMgTrampoline2_c::run_play()
 {
     int old;
 
     old = s_trmp_items_hit;
-    TrmpLine::update_all();
-    TrmpItem::update_all();
+    TrampolineLine::update_all();
+    TrampolineItem::update_all();
     trmp2_mario_update_all();
     if (old < s_trmp_items_hit) {
         int n = s_trmp_items_hit - old;
@@ -458,13 +458,13 @@ void dScMgTrampoline2_c::StatePlay()
     if (m_script_done == 0) {
         const Trampoline2WaveDef* d = &s_trmp2_spawn_defs[m_pattern];
         int i;
-        Vector3 vec_a;
+        FxVec3 vec_a;
         for (i = 0; i < d->count; i++) {
             vec_a.x = 0;
             vec_a.y = FX32_ONE;
             vec_a.z = 0;
             vec3_rotate_z(&vec_a, d->angles[i]);
-            TrmpItem::spawn(&d->positions[i], &vec_a, d->item_types[i], d->motion_types[i]);
+            TrampolineItem::spawn(&d->positions[i], &vec_a, d->item_types[i], d->motion_types[i]);
         }
         if (approach_linear(m_pattern, TRMP2_NUM_PATTERNS, 1)) {
             m_script_done = 1;
@@ -475,13 +475,13 @@ void dScMgTrampoline2_c::StatePlay()
             unsigned int rnd = random_int_internal(&g_actor_rng.value) & TRMP2_RAND_MASK;
             const Trampoline2WaveDef* d = &s_trmp2_spawn_defs[(int)((rnd >> 19) * TRMP2_NUM_PATTERNS) >> 12];
             int i;
-            Vector3 vec_b;
+            FxVec3 vec_b;
             for (i = 0; i < d->count; i++) {
                 vec_b.x = 0;
                 vec_b.y = FX32_ONE;
                 vec_b.z = 0;
                 vec3_rotate_z(&vec_b, d->angles[i]);
-                TrmpItem::spawn(&d->positions[i], &vec_b, d->item_types[i], d->motion_types[i]);
+                TrampolineItem::spawn(&d->positions[i], &vec_b, d->item_types[i], d->motion_types[i]);
             }
             m_wave_step = 0;
         } else {
@@ -500,7 +500,7 @@ void dScMgTrampoline2_c::begin_results()
 
 void dScMgTrampoline2_c::state_results()
 {
-    TrmpItem::update_all();
+    TrampolineItem::update_all();
     trmp2_mario_update_all();
     if (approach_linear(m_timer, 0, 1) == 0)
         return;
@@ -514,12 +514,12 @@ void dScMgTrampoline2_c::state_results()
 
 void dScMgTrampoline2_c::state_wait_exit()
 {
-    int idx, b;
+    int index, b;
     m_timer -= 1;
     if (m_timer != 0) {
-        idx = ACTIVE_SLOT;
+        index = ACTIVE_SLOT;
         b = 0;
-        if (g_touch_info[idx].held != 0 && g_touch_info[idx].edge != 0)
+        if (g_touch_info[index].held != 0 && g_touch_info[index].edge != 0)
             b = 1;
         if (b == 0)
             return;
@@ -616,32 +616,32 @@ int trmp2_column_for_kind(int x)
     return 0;
 }
 
-unsigned short trmp2_occupancy_bits(int sel, int b)
+unsigned short trmp2_occupancy_bits(int sel_index, int slot_b)
 {
     unsigned short r = 0;
-    switch (sel) {
+    switch (sel_index) {
         case 0:
-            if (b == 0)
+            if (slot_b == 0)
                 r |= 4;
             break;
         case 1:
-            if (b == 0)
+            if (slot_b == 0)
                 r |= 0x60;
             else
                 r |= 2;
             break;
         case 2:
-            if (b == 0)
+            if (slot_b == 0)
                 r |= 0x48;
             break;
         case 3:
-            if (b == 0)
+            if (slot_b == 0)
                 r |= 0x100;
             else
                 r |= 0x28;
             break;
         case 4:
-            if (b == 1)
+            if (slot_b == 1)
                 r |= 0x80;
             break;
     }
@@ -685,7 +685,7 @@ void dScMgTrampoline2_c::spawn_wave()
     int kind;
     int kinds[TRMP2_MAX_WAVE_ITEMS];
     short faces[TRMP2_MAX_WAVE_ITEMS];
-    Vector3 up;
+    FxVec3 up;
     int i;
     int j;
     int variant;
@@ -760,7 +760,7 @@ void dScMgTrampoline2_c::spawn_wave()
         variant = TRMP_ITEM_RING_B;
         if (faces[i] == TRMP_MOTION_HOVER)
             variant = TRMP_ITEM_RING_C;
-        TrmpItem::spawn(&s_trmp2_random_spawn_positions[kinds[i]], &up, variant, faces[i]);
+        TrampolineItem::spawn(&s_trmp2_random_spawn_positions[kinds[i]], &up, variant, faces[i]);
     }
 }
 
@@ -771,12 +771,12 @@ s32 dScMgTrampoline2_c::behavior()
     trmp_fx_update_all();
     jump2_popup_update_all();
     trmp2_spinner_update_all();
-    mParticleID = Particle::System::new_clean_particle(
+    mParticleID = ParticleFx::EffectSystem::new_clean_particle(
             mParticleID, TRMP2_EMIT_PARTICLE_LIFE, FX32_CONST(640), FX32_CONST(1792), -FX32_CONST(1408), 0
     );
-    Particle::System* trail = Particle::System::from_unique_id(mParticleID);
+    ParticleFx::EffectSystem* trail = ParticleFx::EffectSystem::from_unique_id(mParticleID);
     if (trail != 0) {
-        trail->emitInterval = m_ramp >> 12;
+        trail->emit_interval = m_ramp >> 12;
         approach_linear(m_ramp, FX32_CONST(20), FX32_CONST(0.125));
     }
     (this->*m_state)();
@@ -789,7 +789,7 @@ s32 dScMgTrampoline2_c::behavior()
 
 s32 dScMgTrampoline2_c::render()
 {
-    Vector3 m;
+    FxVec3 m;
     int count;
     int a1v;
     int i;
@@ -813,8 +813,8 @@ s32 dScMgTrampoline2_c::render()
             a1v -= TRMP2_LIVES_X_SHIFT;
         for (i = 0; i < TRMP2_NUM_LIVES; i++) {
             if (i >= count) {
-                int idx = get_game_language();
-                draw_oam_sprite(s_trmp2_text_sprites_by_language[idx][1], a1v, TRMP2_LIVES_Y, 0);
+                int index = get_game_language();
+                draw_oam_sprite(s_trmp2_text_sprites_by_language[index][1], a1v, TRMP2_LIVES_Y, 0);
             } else {
                 render_oam_main_screen(s_trmp_life_icon_sprite, a1v, TRMP2_LIVES_Y, -1, -1);
             }
@@ -826,8 +826,8 @@ s32 dScMgTrampoline2_c::render()
 
     if (m_round_over == 0) {
         trmp2_mario_draw_all();
-        TrmpLine::draw_all();
-        TrmpItem::update_matrices_all();
+        TrampolineLine::draw_all();
+        TrampolineItem::update_matrices_all();
     }
     trmp2_spinner_update_matrices_all();
     return 1;
@@ -835,7 +835,7 @@ s32 dScMgTrampoline2_c::render()
 
 s32 dScMgTrampoline2_c::cleanup_resources()
 {
-    TrmpItem::release_files();
+    TrampolineItem::release_files();
     mg_commit_records();
     return 1;
 }
@@ -897,7 +897,7 @@ int dScMgTrampoline2_c::on_graph_callback0()
             buf[2] = m_touch_start.y;
             buf[3] = m_touch.x;
             buf[4] = m_touch.y;
-            if (TrmpLine::create(&buf[1], &buf[3])) {
+            if (TrampolineLine::create(&buf[1], &buf[3])) {
                 play_bank2_at_screen_x(NCS_SE_MGS_TRPOL2, (m_touch_start.x + m_touch.x) << 11);
             } else {
                 sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
@@ -1016,14 +1016,14 @@ void dScMgTrampoline2_c::paint_square(int x_base_value, int y, int val, int n)
     }
 }
 
-#define SPINNER(p) ((Trmp2Spinner *)(p))
+#define SPINNER(p) ((TrampolineSpinner *)(p))
 
-Trmp2Spinner::Trmp2Spinner()
+TrampolineSpinner::TrampolineSpinner()
 {
     m_life_timer = 0;
 }
 
-Trmp2Spinner::~Trmp2Spinner()
+TrampolineSpinner::~TrampolineSpinner()
 {
     s_trmp2_star_model_file.release();
 }
@@ -1053,7 +1053,7 @@ void trmp2_spinner_init_all(int hit_count)
     base = s_trmp2_spinners;
     p = base;
     do {
-        if (((Trmp2Spinner*)p)->m_life_timer == 0) {
+        if (((TrampolineSpinner*)p)->m_life_timer == 0) {
             trmp2_spinner_init(base + (i * TRMP2_SPINNER_SIZE), hit_count);
             return;
         }
@@ -1070,7 +1070,7 @@ void trmp2_spinner_hide_all(void)
     if (s_trmp2_spinner_count > 0) {
         int off = 0;
         do {
-            ((Trmp2Spinner*)(s_trmp2_spinners + off))->m_life_timer = 0;
+            ((TrampolineSpinner*)(s_trmp2_spinners + off))->m_life_timer = 0;
             i++;
             off += TRMP2_SPINNER_SIZE;
         } while (i < s_trmp2_spinner_count);
@@ -1084,7 +1084,7 @@ void trmp2_spinner_update_all(void)
     int i;
     for (i = 0; i < s_trmp2_spinner_count; i++) {
         char* obj = s_trmp2_spinners + i * TRMP2_SPINNER_SIZE;
-        if (((Trmp2Spinner*)obj)->m_life_timer != 0) {
+        if (((TrampolineSpinner*)obj)->m_life_timer != 0) {
             trmp2_spinner_update(obj);
         }
     }
@@ -1097,7 +1097,7 @@ void trmp2_spinner_update_matrices_all(void)
     int i;
     for (i = 0; i < s_trmp2_spinner_count; i++) {
         char* obj = s_trmp2_spinners + i * TRMP2_SPINNER_SIZE;
-        if (((Trmp2Spinner*)obj)->m_life_timer != 0) {
+        if (((TrampolineSpinner*)obj)->m_life_timer != 0) {
             trmp2_spinner_update_matrix(obj);
         }
     }
@@ -1117,20 +1117,20 @@ extern const u16 s_trmp2_spinner_colors[];
 
 void trmp2_spinner_init(void* r0, int value)
 {
-    Trmp2Spinner* spinner = (Trmp2Spinner*)r0;
+    TrampolineSpinner* spinner = (TrampolineSpinner*)r0;
     struct Tbl t = s_trmp2_spinner_speeds;
     fx32 rnd = RAND_FX();
-    int idx;
+    int index;
     if (rnd < t.a) {
-        idx = 0;
+        index = 0;
     } else if (rnd < t.b) {
-        idx = 1;
+        index = 1;
     } else if (rnd < t.c) {
-        idx = 2;
+        index = 2;
     } else {
-        idx = 3;
+        index = 3;
     }
-    spinner->m_model.set_emission_color(s_trmp2_spinner_colors[idx]);
+    spinner->m_model.set_emission_color(s_trmp2_spinner_colors[index]);
     int scale = value * TRMP2_ARROW_SCALE;
     spinner->m_life_timer = TRMP2_SPINNER_LIFE_FRAMES;
     if (scale > FX32_CONST(4.0)) {
@@ -1170,10 +1170,10 @@ extern "C" void trmp2_spinner_update_matrix(char* raw)
     SPINNER(raw)->m_model.render(&SPINNER(raw)->m_scale);
 }
 
-TrmpItem::~TrmpItem()
+TrampolineItem::~TrampolineItem()
 { }
 
-ModelFileA s_trmp2_star_model_file(ASSET_MINI_STAR_BMD);
+ModelFileRefA s_trmp2_star_model_file(ASSET_MINI_STAR_BMD);
 
 extern const short s_trmp2_wave3_motion_types[2] = { 2, 2 };
 extern const short s_trmp2_wave3_angles[2] = { 0x4000, 0x4000 };

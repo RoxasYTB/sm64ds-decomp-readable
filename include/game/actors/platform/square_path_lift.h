@@ -10,7 +10,7 @@
 
 struct daObjEmmYuka_c : dBgActor_c {
     u8 pad_31e[2];
-    PathPtr m_path;
+    PathRef m_path;
     s32 m_node_index;
     s32 m_path_dir;
 

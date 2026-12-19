@@ -14,8 +14,8 @@ enum DaObjFlBlockCActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile g_fl_block_model_file;
-extern ClsnFile g_fl_block_collision_file;
+extern ModelFileRef g_fl_block_model_file;
+extern CollisionFileRef g_fl_block_collision_file;
 extern CLPSBlock s_fl_block_clps_block;
 
 extern "C" { }
@@ -27,7 +27,7 @@ daObjFl_Block_c* da_obj_fl_block_c_class_init(void)
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Block_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* other)
+void daObjFl_Block_c::on_stood_upon(dBgW* collider, dActor_c* self, dActor_c* other)
 {
     static_cast<daObjFl_Block_c*>(self)->on_stood_on(other);
 }
@@ -35,7 +35,7 @@ void daObjFl_Block_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* 
 
 void daObjFl_Block_c::on_stood_on(dActor_c* other)
 {
-    u8 isPlayer = other->actorID == ACTOR_PLAYER;
+    u8 isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_had_clsn = 1;
 }
@@ -50,7 +50,7 @@ s32 daObjFl_Block_c::init_resources()
     m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_FL_BLOCK_CLSN_SCALE, m_angle.y, s_fl_block_clps_block);
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
     m_max_pos_y = m_pos.y;
     return 1;
@@ -93,8 +93,8 @@ s32 daObjFl_Block_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_fl_block_model_file(ASSET_FL_BLOCK_BMD);
-ClsnFile g_fl_block_collision_file(ASSET_FL_BLOCK_KCL);
+ModelFileRef g_fl_block_model_file(ASSET_FL_BLOCK_BMD);
+CollisionFileRef g_fl_block_collision_file(ASSET_FL_BLOCK_KCL);
 
 extern "C" SpawnInfo<daObjFl_Block_c> g_profile_fl_block = {
     da_obj_fl_block_c_class_init, 74, 282, 0x00000002, 0x00080000, 0x00150000, 0x02000000, 0x02000000

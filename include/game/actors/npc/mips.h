@@ -16,9 +16,9 @@ struct daMip_c : dEnemyBase_c {
 
     s32 m_state;
     dExtShadowModel_c m_shadow_model1;
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     dExtShadowModel_c m_shadow_model2;
-    Matrix4x3 m_mirror_mtx;
+    Mat4x3 m_mirror_mtx;
     u8 pad_418[4];
 
     s32 m_action_step;
@@ -35,7 +35,7 @@ struct daMip_c : dEnemyBase_c {
 
     u8 m_eaten_timer;
     u8 pad_42b[0x1];
-    Vector3 m_idle_pos;
+    FxVec3 m_idle_pos;
     s32 mPathId;
     s32 m_rabbit_id;
     s32 m_character_id;

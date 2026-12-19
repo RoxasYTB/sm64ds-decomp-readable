@@ -28,10 +28,10 @@ struct daPgRcer_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    PathPtr m_path;
+    PathRef m_path;
     s32 m_path_node_index;
     DaPgRcerState* m_state_desc;
-    s32 mAction;
+    s32 m_action;
     daPly_c* m_talk_player;
     s32 m_fall_accum;
     s32 m_path_dist;
@@ -58,7 +58,7 @@ struct daPgRcer_c : dActor_c {
     virtual void on_pending_destroy();
 
     int get_target_speed(int player_lead);
-    int is_near_path_node(Vector3* pos, unsigned int node_index);
+    int is_near_path_node(FxVec3* pos, unsigned int node_index);
     void check_fall_cheat();
     int follow_path();
     void advance_path_node();

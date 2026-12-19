@@ -31,7 +31,7 @@ struct daBombking_c : dEnemyBase_c {
     u8 m_spawned_thrown[2];
     u8 pad_42e[0x2];
     daPly_c* m_talking_player;
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     u8 pad_464[0x30];
     daPly_c* m_held_actor;
     u8 m_unused_alpha;
@@ -39,11 +39,11 @@ struct daBombking_c : dEnemyBase_c {
     u8 pad_49a[0x2];
     s32 m_spawn_slot;
     s32 m_phase;
-    Matrix4x3 m_hold_mtx;
-    Vector3 m_arena_pos;
-    Vector3 m_home_pos;
+    Mat4x3 m_hold_mtx;
+    FxVec3 m_arena_pos;
+    FxVec3 m_home_pos;
 
-    Vector3 m_throw_pos;
+    FxVec3 m_throw_pos;
     s16 m_init_angle_y;
     s16 m_target_ang_y;
     s32 m_anim_speed;

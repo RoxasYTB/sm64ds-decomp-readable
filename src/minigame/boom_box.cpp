@@ -65,7 +65,7 @@ enum DScMgSoundCAssetId {
 #define POP_FLY    1
 #define POP_FINISH 2
 
-#define ROUND_START      0
+#define ROUND_STEP_START      0
 #define ROUND_PLAY       1
 #define ROUND_RESULT     2
 #define ROUND_LOSS_DELAY 3
@@ -84,16 +84,16 @@ struct PmfEntry {
 #define RND (((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff)
 
 extern "C" {
-extern void hud_render_sprite(OamAttr* a, int b, int c, int d, int e);
-extern OamAttr* s_sound_win_sprite_b_sprites[];
+extern void hud_render_sprite(OamEntry* a, int b, int c, int d, int e);
+extern OamEntry* s_sound_win_sprite_b_sprites[];
 extern const u16 s_sound_win_sprite_b_times[4] = { 50, 3, 3, 50 };
-extern OamAttr* s_sound_win_sprite_a_sprites[];
+extern OamEntry* s_sound_win_sprite_a_sprites[];
 extern const u16 s_sound_win_sprite_a_times[4] = { 50, 4, 50, 0 };
 extern void mg_draw_stock_counter(int a, int b);
-OamAttr s_sound_pops_sprite1 = { 0x8000, 0x8000, 0x002e, 0x0000 };
-OamAttr s_sound_pops_sprite0 = { 0x8000, 0x8000, 0x2028, 0x0000 };
-OamAttr s_sound_pops_sprite2 = { 0x8000, 0x8000, 0x0028, 0x0000 };
-OamAttr* s_sound_pops_sprites[3] = { &s_sound_pops_sprite0, &s_sound_pops_sprite1, &s_sound_pops_sprite2 };
+OamEntry s_sound_pops_sprite1 = { 0x8000, 0x8000, 0x002e, 0x0000 };
+OamEntry s_sound_pops_sprite0 = { 0x8000, 0x8000, 0x2028, 0x0000 };
+OamEntry s_sound_pops_sprite2 = { 0x8000, 0x8000, 0x0028, 0x0000 };
+OamEntry* s_sound_pops_sprites[3] = { &s_sound_pops_sprite0, &s_sound_pops_sprite1, &s_sound_pops_sprite2 };
 extern const int s_sound_pop12_x_offsets[3] = { 0, 32768, -32768 };
 extern const int s_sound_pop12_vx[3] = { 0, 2560, -2560 };
 extern const int s_sound_pop11_x_offsets[3] = { 0, 32768, -32768 };
@@ -296,7 +296,7 @@ s32 dScMgSound_c::init_resources()
 s32 dScMgSound_c::behavior()
 {
     switch (m_state) {
-        case ROUND_START:
+        case ROUND_STEP_START:
             m_state = ROUND_PLAY;
             break;
         case ROUND_PLAY:
@@ -368,7 +368,7 @@ s32 dScMgSound_c::behavior()
             break;
     }
 
-    m_table.Update();
+    m_table.refresh_frame();
     return 1;
 }
 
@@ -380,7 +380,7 @@ s32 dScMgSound_c::render()
     draw_tries();
     draw_win_sprite_b();
     draw_win_sprite_a();
-    m_table.Draw();
+    m_table.draw_self();
     return 1;
 }
 
@@ -389,7 +389,7 @@ void dScMgSound_c::start_round(int mode)
     dScMgBase_c* active;
     int total;
 
-    m_state = ROUND_START;
+    m_state = ROUND_STEP_START;
 
     if (mode == MG_STATE_ROUND_CLEAR) {
         m_level = m_level + 1;
@@ -421,7 +421,7 @@ void dScMgSound_c::start_round(int mode)
     m_intro_timer = SOUND_INTRO_FRAMES;
     mg_show_banner(MG_BANNER_LEVEL, SOUND_BANNER_X, SOUND_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 
-    Sound::load_and_set_music_layer1(NCS_BGM_OTOATE);
+    Audio::load_and_set_music_layer1(NCS_BGM_OTOATE);
 }
 
 void dScMgSound_c::on_new_record()
@@ -624,7 +624,7 @@ void dScMgSound_c::note_state_wait(int slot)
     m_notes[slot].timer = 0;
     m_notes[slot].frame = 0;
     m_touch_count++;
-    Sound::play_bank2_2_d(NCS_SE_MGS_SSOPEN);
+    Audio::play_bank2_2_d(NCS_SE_MGS_SSOPEN);
 }
 
 void dScMgSound_c::note_state_opening(int idx)
@@ -669,7 +669,7 @@ void dScMgSound_c::note_state_opening(int idx)
                     bank_index, s_sound_note_sfx[SOUND_VOICE_NOTE_BASE + sound_group * SOUND_BANKS]
             );
         } else {
-            Sound::play_bank2_2_d(s_sound_note_sfx[note]);
+            Audio::play_bank2_2_d(s_sound_note_sfx[note]);
         }
     } else {
         pattern = m_pattern;
@@ -679,12 +679,12 @@ void dScMgSound_c::note_state_opening(int idx)
             play_char_voice2_d(m_bank, s_sound_note_sfx[note]);
         } else if (pattern == SOUND_PATTERN_MIXED) {
             if (s_sound_note_playback_kinds[note] == SOUND_PLAYBACK_SFX) {
-                Sound::play_bank2_2_d(s_sound_note_sfx[note]);
+                Audio::play_bank2_2_d(s_sound_note_sfx[note]);
             } else {
                 play_char_voice2_d(m_bank, s_sound_note_sfx[note]);
             }
         } else {
-            Sound::play_bank2_2_d(s_sound_note_sfx[note]);
+            Audio::play_bank2_2_d(s_sound_note_sfx[note]);
         }
     }
 
@@ -1446,7 +1446,7 @@ void dScMgSound_c::pop12_finish(int slot)
     }
 }
 
-extern "C" void mg_render_sprite_both_pal_mtx(OamAttr* a0, int a1, int a2, int a3, Matrix2x2* a4);
+extern "C" void mg_render_sprite_both_pal_mtx(OamEntry* a0, int a1, int a2, int a3, Mat2x2* a4);
 
 void dScMgSound_c::draw_pops()
 {
@@ -1457,7 +1457,7 @@ void dScMgSound_c::draw_pops()
 
     for (slot = 0; slot < POP_NUM; slot++) {
         if (m_pops[slot].visible) {
-            Matrix2x2 matrix;
+            Mat2x2 matrix;
             long long scale = m_pops[slot].scale;
             int x = m_pops[slot].x;
             int y = m_pops[slot].y;
@@ -1479,39 +1479,39 @@ void dScMgSound_c::draw_pops()
     }
 }
 
-OamAttr s_sound_notes_sprite5[2] = {
+OamEntry s_sound_notes_sprite5[2] = {
     { 0x4000, 0xc1e8, 0x3017, 0x0000 },
     { 0x00e0, 0x8000, 0x4012, 0xffff },
 };
-OamAttr s_sound_notes_sprite4[2] = {
+OamEntry s_sound_notes_sprite4[2] = {
     { 0x4000, 0xc1e0, 0x3016, 0x0000 },
     { 0x40e0, 0xc1e0, 0x4097, 0xffff },
 };
-OamAttr s_sound_notes_sprite6[2] = {
+OamEntry s_sound_notes_sprite6[2] = {
     { 0x4000, 0xc1e8, 0x3017, 0x0000 },
     { 0x40e0, 0xc1e8, 0x408f, 0xffff },
 };
-OamAttr s_sound_notes_sprite2[3] = {
+OamEntry s_sound_notes_sprite2[3] = {
     { 0x4000, 0xc1e0, 0x3016, 0x0000 },
     { 0x00e0, 0x81e8, 0x4081, 0x0000 },
     { 0x80e0, 0x8008, 0x4085, 0xffff },
 };
-OamAttr s_sound_notes_sprite3[3] = {
+OamEntry s_sound_notes_sprite3[3] = {
     { 0x4000, 0xc1e0, 0x3016, 0x0000 },
     { 0x00e0, 0x81e8, 0x4101, 0x0000 },
     { 0x80e0, 0x8008, 0x4105, 0xffff },
 };
-OamAttr s_sound_notes_sprite1[3] = {
+OamEntry s_sound_notes_sprite1[3] = {
     { 0x40f0, 0x81e0, 0x4040, 0x0000 },
     { 0x40f0, 0x8000, 0x4044, 0x0000 },
     { 0x4000, 0xc1e0, 0x3016, 0xffff },
 };
-OamAttr s_sound_notes_sprite0[3] = {
+OamEntry s_sound_notes_sprite0[3] = {
     { 0x40f0, 0x81e0, 0x4000, 0x0000 },
     { 0x40f0, 0x8000, 0x4004, 0x0000 },
     { 0x4000, 0xc1e0, 0x3016, 0xffff },
 };
-OamAttr* s_sound_notes_sprites[7]
+OamEntry* s_sound_notes_sprites[7]
         = { s_sound_notes_sprite0, s_sound_notes_sprite1, s_sound_notes_sprite2, s_sound_notes_sprite3,
             s_sound_notes_sprite4, s_sound_notes_sprite5, s_sound_notes_sprite6 };
 void dScMgSound_c::draw_notes()

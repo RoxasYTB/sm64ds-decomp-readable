@@ -14,14 +14,14 @@ enum DaObjEwmIceBlockCAssetId {
 #define OBJ_EWM_ICE_BLOCK_CLSN_SCALE 0x199
 
 struct EwmIceFileTable {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 extern EwmIceFileTable s_ewm_ice_block_files;
 extern "C" {
 extern void hold_d_a_obj_ewm_ice_block(
-        dBgW_KcMbg* self, void* kcl, const Matrix4x3* mtx, int scale, short angle, void* clps
+        dBgW_KcMbg* self, void* kcl, const Mat4x3* mtx, int scale, short angle, void* clps
 );
 }
 
@@ -41,17 +41,17 @@ int daObjEwmIceBlock_c::cleanup_resources()
 
 int daObjEwmIceBlock_c::render()
 {
-    m_model.render((const Vector3*)0);
+    m_model.render((const FxVec3*)0);
     return 1;
 }
 
 int daObjEwmIceBlock_c::behavior()
 {
-    Vector3 prev;
-    Vector3 node;
-    Vector3 diff;
-    Vector3 scaled1;
-    Vector3 scaled2;
+    FxVec3 prev;
+    FxVec3 node;
+    FxVec3 diff;
+    FxVec3 scaled1;
+    FxVec3 scaled2;
     int looped;
     int delta;
     int len;
@@ -60,17 +60,17 @@ int daObjEwmIceBlock_c::behavior()
     delta = m_path_node_idx - m_path_dir;
     looped = 0;
 
-    if (m_path.Loops()) {
+    if (m_path.is_looping()) {
         if (m_path_dir > 0) {
             if (delta < 0)
-                delta = (int)m_path.NumNodes() - 1;
+                delta = (int)m_path.count_points() - 1;
         } else {
-            if (delta >= (int)m_path.NumNodes())
+            if (delta >= (int)m_path.count_points())
                 delta = 0;
         }
         m_path.get_node(node, delta);
     } else {
-        if (delta < 0 || delta >= (int)m_path.NumNodes()) {
+        if (delta < 0 || delta >= (int)m_path.count_points()) {
             node.x = m_pos.x;
             node.y = m_pos.y;
             node.z = m_pos.z;
@@ -96,15 +96,15 @@ int daObjEwmIceBlock_c::behavior()
     if (looped) {
         m_path_node_idx += m_path_dir;
         if (m_path_node_idx < 0) {
-            if (m_path.Loops())
-                m_path_node_idx = (int)m_path.NumNodes() - 1;
+            if (m_path.is_looping())
+                m_path_node_idx = (int)m_path.count_points() - 1;
             else {
                 m_path_dir = 1;
                 m_path_node_idx += m_path_dir * 2;
             }
         }
-        if (m_path_node_idx >= (int)m_path.NumNodes()) {
-            if (m_path.Loops())
+        if (m_path_node_idx >= (int)m_path.count_points()) {
+            if (m_path.is_looping())
                 m_path_node_idx = 0;
             else {
                 m_path_dir = -1;
@@ -143,8 +143,8 @@ daObjEwmIceBlock_c* da_obj_ewm_ice_block_c_class_init()
     return new daObjEwmIceBlock_c();
 }
 
-ModelFile g_ewm_ice_brock_model_file(ASSET_EWM_ICE_BROCK_BMD);
-ClsnFile g_ewm_ice_brock_collision_file(ASSET_EWM_ICE_BROCK_KCL);
+ModelFileRef g_ewm_ice_brock_model_file(ASSET_EWM_ICE_BROCK_BMD);
+CollisionFileRef g_ewm_ice_brock_collision_file(ASSET_EWM_ICE_BROCK_KCL);
 
 extern CLPSBlock s_ewm_ice_block_clps_block;
 

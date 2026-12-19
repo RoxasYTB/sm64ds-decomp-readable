@@ -7,7 +7,7 @@
 
 void title_update_leave(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     if (work->states[STATES_STEP]->state_ticks != 0)
         return;
     {

@@ -61,9 +61,9 @@ int alloc_asset_handle_table(int n)
     return 1;
 }
 
-void set_asset_handle_file_id(unsigned int i, int fileId)
+void set_asset_handle_file_id(unsigned int i, int sound_file_id)
 {
-    g_asset_handle_table[i] = fileId;
+    g_asset_handle_table[i] = sound_file_id;
 }
 
 unsigned int get_asset_file_id(unsigned int i)
@@ -86,7 +86,7 @@ struct S82* mount_archive_from_path(char* name, char* path, void* heap)
 {
     FSFile file;
     struct S82* result = 0;
-    struct S82* ptr;
+    struct S82* pointer;
     char* p60;
     int diff, aligned;
 
@@ -94,13 +94,13 @@ struct S82* mount_archive_from_path(char* name, char* path, void* heap)
     myFS_OpenFile(&file, path);
     diff = FS_GetLength(&file);
     aligned = (diff + ARCHIVE_ALIGN - 1) & ~(ARCHIVE_ALIGN - 1);
-    ptr = (struct S82*)((mHeap::Heap_t*)heap)->_Allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
-    p60 = (char*)ptr + ARCHIVE_HEAD_SIZE;
+    pointer = (struct S82*)((mHeap::Heap_t*)heap)->do_allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
+    p60 = (char*)pointer + ARCHIVE_HEAD_SIZE;
     DC_FlushRange(p60, aligned);
-    if (myFS_ReadFile(&file, p60, diff) == diff && NNS_FndMountArchive(ptr, name, p60)) {
-        result = ptr;
+    if (myFS_ReadFile(&file, p60, diff) == diff && NNS_FndMountArchive(pointer, name, p60)) {
+        result = pointer;
     } else {
-        ((mHeap::Heap_t*)heap)->_Deallocate(ptr);
+        ((mHeap::Heap_t*)heap)->do_deallocate(pointer);
     }
     FS_CloseFile(&file);
     return result;
@@ -109,12 +109,12 @@ struct S82* mount_archive_from_path(char* name, char* path, void* heap)
 void unmount_archive(struct S82* archive, void* heap)
 {
     NNS_FndUnmountArchive(archive);
-    ((mHeap::Heap_t*)heap)->_Deallocate(archive);
+    ((mHeap::Heap_t*)heap)->do_deallocate(archive);
 }
 
 int load_archive(int idx)
 {
-    ArchiveTableEntry* e = &g_archive_table[idx];
+    ArchiveListEntry* e = &g_archive_table[idx];
     if (e->archive == 0) {
         e->heap = Memory::default_heap_ptr;
         e->archive = mount_archive_from_path(e->name, e->path, e->heap);
@@ -124,7 +124,7 @@ int load_archive(int idx)
 
 void unload_archive(int i)
 {
-    ArchiveTableEntry* p = &g_archive_table[i];
+    ArchiveListEntry* p = &g_archive_table[i];
     struct S82* a = p->archive;
     if (a == 0)
         return;
@@ -165,7 +165,7 @@ void load_text_narcs(void)
 void unload_archives(void)
 {
     unsigned int i;
-    ArchiveTableEntry* p = g_archive_table;
+    ArchiveListEntry* p = g_archive_table;
     for (i = 0; i < ARCHIVE_TABLE_COUNT; i++) {
         if (p->archive != 0) {
             unmount_archive(p->archive, p->heap);
@@ -187,7 +187,7 @@ void unload_auto_mounted_archive(void)
 unsigned char* get_archived_file_data(unsigned int val)
 {
     unsigned int i;
-    ArchiveTableEntry* e;
+    ArchiveListEntry* e;
     if (val < ARCHIVED_FILE_ID_FIRST)
         return 0;
     e = g_archive_table;
@@ -221,7 +221,7 @@ int open_game_file(FSFile* file, unsigned int id)
         result = myFS_OpenFileFast(file, arg);
     } else {
         unsigned int i = 0;
-        ArchiveTableEntry* e = g_archive_table;
+        ArchiveListEntry* e = g_archive_table;
         do {
             if (e->first_file_id <= id && id < e->end_file_id) {
                 if (e->archive == 0) {
@@ -258,28 +258,28 @@ int is_lz77_tagged(const void* a)
     return memcmp(a, s_lz77_tag, LZ77_TAG_SIZE) == 0;
 }
 
-int read_open_file(FSFile* self, void* buf, unsigned int n)
+int read_open_file(FSFile* self, void* buffer, unsigned int n)
 {
     int r;
-    unsigned int len = FS_GetLength(self);
-    if (len > n)
-        len = n;
-    DC_FlushRange(buf, len);
-    r = myFS_ReadFile(self, buf, len);
+    unsigned int length = FS_GetLength(self);
+    if (length > n)
+        length = n;
+    DC_FlushRange(buffer, length);
+    r = myFS_ReadFile(self, buffer, length);
     FS_CloseFile(self);
     unload_auto_mounted_archive();
-    if (len != r)
+    if (length != r)
         return 0;
-    is_lz77_tagged(buf);
-    DC_StoreRange(buf, len);
-    return len;
+    is_lz77_tagged(buffer);
+    DC_StoreRange(buffer, length);
+    return length;
 }
 
-int read_file_by_id(FSFileID fileId, void* dst, int size)
+int read_file_by_id(FSFileID sound_file_id, void* dst, int size)
 {
     FSFile file;
     FS_InitFile(&file);
-    if (myFS_OpenFileFast(&file, fileId) == 0) {
+    if (myFS_OpenFileFast(&file, sound_file_id) == 0) {
         OS_Terminate();
         return 0;
     }
@@ -288,46 +288,46 @@ int read_file_by_id(FSFileID fileId, void* dst, int size)
 
 void read_file_by_path(const char* path, void* dst, int size)
 {
-    FSFileID fileId;
-    myFS_ConvertPathToFileID(&fileId, path);
-    read_file_by_id(fileId, dst, size);
+    FSFileID sound_file_id;
+    myFS_ConvertPathToFileID(&sound_file_id, path);
+    read_file_by_id(sound_file_id, dst, size);
 }
 
 void* read_open_file_to_new_block(FSFile* file, int flush)
 {
     void* result = 0;
-    unsigned int len = FS_GetLength(file);
-    if (len > MIN_FILE_LENGTH) {
-        u32* buf = (u32*)Memory::allocate(len, -FILE_ALLOC_ALIGN);
-        DC_FlushRange(buf, len);
-        int read_len = myFS_ReadFile(file, buf, len);
-        if (read_len != len)
+    unsigned int length = FS_GetLength(file);
+    if (length > MIN_FILE_LENGTH) {
+        u32* buffer = (u32*)Memory::allocate(length, -FILE_ALLOC_ALIGN);
+        DC_FlushRange(buffer, length);
+        int read_len = myFS_ReadFile(file, buffer, length);
+        if (read_len != length)
             return result;
-        if (is_lz77_tagged(buf) != 0) {
-            len = get_lz_decompressed_size(buf + 1);
-            result = Memory::allocate(len);
-            decompress_lz16(buf + 1, result);
+        if (is_lz77_tagged(buffer) != 0) {
+            length = get_lz_decompressed_size(buffer + 1);
+            result = Memory::allocate(length);
+            decompress_lz16(buffer + 1, result);
         } else {
-            result = Memory::allocate(len);
-            MI_CpuCopy8(buf, result, len);
+            result = Memory::allocate(length);
+            MI_CpuCopy8(buffer, result, length);
         }
-        Memory::deallocate(buf);
+        Memory::deallocate(buffer);
     } else {
         OS_Terminate();
     }
     FS_CloseFile(file);
     unload_auto_mounted_archive();
     if (flush != 0)
-        DC_StoreRange(result, len);
+        DC_StoreRange(result, length);
     return result;
 }
 
-void* load_file_by_id(FSFileID fileId, int flush)
+void* load_file_by_id(FSFileID sound_file_id, int flush)
 {
     FSFile file;
     void* result = 0;
     FS_InitFile(&file);
-    if (myFS_OpenFileFast(&file, fileId) == 0)
+    if (myFS_OpenFileFast(&file, sound_file_id) == 0)
         OS_Terminate();
     else
         result = read_open_file_to_new_block(&file, flush);
@@ -336,9 +336,9 @@ void* load_file_by_id(FSFileID fileId, int flush)
 
 void* load_file_by_path(const char* path)
 {
-    FSFileID fileId;
-    myFS_ConvertPathToFileID(&fileId, path);
-    return load_file_by_id(fileId, 1);
+    FSFileID sound_file_id;
+    myFS_ConvertPathToFileID(&sound_file_id, path);
+    return load_file_by_id(sound_file_id, 1);
 }
 
 int load_file_at(int handle, void* dest)
@@ -393,10 +393,10 @@ void* load_file(int handle)
     return load_file_to_new_block(handle, 1);
 }
 
-void deallocate(void* ptr)
+void deallocate(void* pointer)
 {
-    if (ptr)
-        Memory::deallocate(ptr);
+    if (pointer)
+        Memory::deallocate(pointer);
 }
 
 u32 load_compressed_file_at(int fileID, void* target)
@@ -417,105 +417,105 @@ u32 load_compressed_file_at(int fileID, void* target)
 void load_overlay(int id)
 {
     u32 start;
-    struct OverlaySlot* slot;
+    struct OverlaySlot* free_slot;
     u32 i;
     u32 total;
     FSFileID pair;
-    FSOverlayInfo info;
+    FSOverlayInfo details;
     struct OverlaySlot* r;
     u32 end;
-    myFS_LoadOverlayInfo(&info, MI_PROCESSOR_ARM9, id);
+    myFS_LoadOverlayInfo(&details, MI_PROCESSOR_ARM9, id);
     if (link_has_file_read_failed() != 0) {
         return;
     }
-    pair = FS_GetOverlayFileID(&info);
-    slot = 0;
-    total = info.header.ram_size + info.header.bss_size;
-    start = (u32)info.header.ram_address;
+    pair = FS_GetOverlayFileID(&details);
+    free_slot = 0;
+    total = details.header.ram_size + details.header.bss_size;
+    start = (u32)details.header.ram_address;
     end = start + total;
     for (r = g_loaded_overlays, i = 0; i < NUM_OVERLAY_SLOTS; r++, i++) {
         if (r->id == OVERLAY_SLOT_FREE) {
-            if (slot == 0) {
-                slot = r;
+            if (free_slot == 0) {
+                free_slot = r;
             }
         } else if (((r->start + r->size) > start) && (end > r->start)) {
             OS_Terminate();
         }
     }
 
-    if (slot != 0) {
-        slot->id = id;
-        slot->start = start;
-        slot->size = total;
+    if (free_slot != 0) {
+        free_slot->id = id;
+        free_slot->start = start;
+        free_slot->size = total;
     }
     FS_LoadOverlay(MI_PROCESSOR_ARM9, id);
     link_has_file_read_failed();
 }
 
-void PoisonOverlayMemory(FSOverlayInfo* info)
+void PoisonOverlayMemory(FSOverlayInfo* details)
 {
     u32 ramSize;
     u32 bssSize;
-    void* ptr;
-    u32 len;
+    void* pointer;
+    u32 length;
     volatile u32 fill_val;
 
-    ramSize = info->header.ram_size;
-    bssSize = info->header.bss_size;
-    ptr = info->header.ram_address;
-    len = ramSize + bssSize;
+    ramSize = details->header.ram_size;
+    bssSize = details->header.bss_size;
+    pointer = details->header.ram_address;
+    length = ramSize + bssSize;
 
-    IC_InvalidateRange(ptr, len);
-    DC_InvalidateRange(ptr, len);
+    IC_InvalidateRange(pointer, length);
+    DC_InvalidateRange(pointer, length);
 
     fill_val = OVERLAY_POISON_INSN;
-    MI_CpuFill32(ptr, fill_val, len);
+    MI_CpuFill32(pointer, fill_val, length);
 }
 
 void unload_overlay(int id)
 {
-    FSOverlayInfo info;
-    struct OverlaySlot* found = 0;
+    FSOverlayInfo details;
+    struct OverlaySlot* found_slot = 0;
     unsigned int i;
     struct OverlaySlot* r = g_loaded_overlays;
     for (i = 0; i < NUM_OVERLAY_SLOTS; i++, r++) {
         if (r->id == id) {
             r->id = -1;
             r->start = 0;
-            found = r;
+            found_slot = r;
             r->size = 0;
         }
     }
-    if (found == 0)
+    if (found_slot == 0)
         OS_Terminate();
     FS_UnloadOverlay(MI_PROCESSOR_ARM9, id);
-    myFS_LoadOverlayInfo(&info, 0, id);
+    myFS_LoadOverlayInfo(&details, 0, id);
     if (link_has_file_read_failed() != 0)
         return;
-    PoisonOverlayMemory(&info);
+    PoisonOverlayMemory(&details);
 }
 
-void unload_overlay_if_loaded(int key)
+void unload_overlay_if_loaded(int overlay_id)
 {
-    FSOverlayInfo info;
-    struct OverlaySlot* found = 0;
+    FSOverlayInfo details;
+    struct OverlaySlot* found_slot = 0;
     unsigned int i;
     for (i = 0; i < NUM_OVERLAY_SLOTS; i++) {
         struct OverlaySlot* e = &g_loaded_overlays[i];
-        if (e->id == key) {
+        if (e->id == overlay_id) {
             e->id = -1;
             e->start = 0;
-            found = e;
+            found_slot = e;
             e->size = 0;
         }
     }
-    if (found == 0)
+    if (found_slot == 0)
         return;
-    FS_UnloadOverlay(MI_PROCESSOR_ARM9, key);
-    myFS_LoadOverlayInfo(&info, 0, key);
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, overlay_id);
+    myFS_LoadOverlayInfo(&details, 0, overlay_id);
     if (link_has_file_read_failed() != 0)
         return;
-    PoisonOverlayMemory(&info);
+    PoisonOverlayMemory(&details);
 }
 
 void reset_overlay_slots(void)

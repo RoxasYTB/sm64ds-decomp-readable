@@ -64,9 +64,9 @@ u16 s_decimal_place_values[4] = { 100, 10, 1, 0 };
 u8 s_star_glyph_pairs[8] = { 242, 244, 246, 248, 250, 252, 254, 0 };
 
 void (*g_msg_gen_text_funcs[3])(void) = {
-    (void (*)(void))&Message::add_number,
-    (void (*)(void))&Message::add_choice,
-    (void (*)(void))&Message::add_char_pair,
+    (void (*)(void))&DialogMessage::add_number,
+    (void (*)(void))&DialogMessage::add_choice,
+    (void (*)(void))&DialogMessage::add_char_pair,
 };
 u8 s_digit_glyphs[12] __attribute__((aligned(4))) = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0 };
 
@@ -83,19 +83,19 @@ extern u8 s_small_font_glyph_widths[];
 extern u8 s_large_font_glyph_widths[];
 extern u32 g_next_actor_update_mask;
 extern u8 g_game_mode;
-extern ControllerInput g_controller_inputs[];
+extern PadInputState g_controller_inputs[];
 extern u16 g_pad_data_pressed[];
 extern s32 g_global_timer;
-extern struct OamAttr g_message_wait_marker_tinted;
-extern struct OamAttr g_message_wait_marker;
-extern struct OamAttr g_message_choice_cursor;
-extern struct OamAttr g_message_choice_cursor_blink;
+extern struct OamEntry g_message_wait_marker_tinted;
+extern struct OamEntry g_message_wait_marker;
+extern struct OamEntry g_message_choice_cursor;
+extern struct OamEntry g_message_choice_cursor_blink;
 extern int is_button_input_valid(void);
 }
-extern u8 NumStars(void);
+extern u8 count_stars(void);
 extern int num_rabbits_caught(void);
 
-struct OamAttr;
+struct OamEntry;
 #include "engine/render/sprite_oam.h"
 #include "nitro/gx/gx_background_control.h"
 #include "nitro/mi/mi_memory_ops.h"
@@ -108,19 +108,19 @@ static inline int is_castle_fall_cutscene_running(void)
     return g_game_mode == GAME_MODE_CASTLE_FALL;
 }
 
-void Message::end_talk()
+void DialogMessage::end_talk()
 {
-    Sound::change_music_volume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
+    Audio::change_music_volume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
     g_msg_dialogue_active = 0;
 }
 
-void Message::prepare_talk()
+void DialogMessage::prepare_talk()
 {
-    Sound::change_music_volume(MSG_TALK_MUSIC_VOLUME, MSG_MUSIC_DUCK_RATE);
+    Audio::change_music_volume(MSG_TALK_MUSIC_VOLUME, MSG_MUSIC_DUCK_RATE);
     g_msg_dialogue_active = 1;
 }
 
-void Message::add_choice()
+void DialogMessage::add_choice()
 {
     struct S {
         u8 b[8];
@@ -156,7 +156,7 @@ void Message::add_choice()
     }
 }
 
-void Message::add_number(void)
+void DialogMessage::add_number(void)
 {
     struct MsgTextChar {
         u8 escape;
@@ -173,28 +173,28 @@ void Message::add_number(void)
     switch (idx) {
         case 0: {
             u8 mode = state->mode;
-            u8 num = 0;
+            u8 number = 0;
             int leading = 0;
             u8 base = state->base;
             int i;
             switch (mode) {
                 case MSG_NUMBER_STARS_LEFT:
-                    num = base - NumStars();
+                    number = base - count_stars();
                     break;
                 case MSG_NUMBER_RABBITS_CAUGHT:
-                    num = num_rabbits_caught();
+                    number = num_rabbits_caught();
                     break;
                 case MSG_NUMBER_GLOWING_RABBITS_LEFT:
-                    num = base - SaveData::num_glowing_rabbits_found();
+                    number = base - SaveImage::num_glowing_rabbits_found();
                     break;
             }
             for (i = 0; i < MSG_NUMBER_DIGITS; i++) {
-                int q = num / s_decimal_place_values[i];
+                int q = number / s_decimal_place_values[i];
                 if (q != 0 || leading != 0 || i == MSG_NUMBER_DIGITS - 1) {
-                    Message::add_char(s_digit_glyphs[q]);
+                    DialogMessage::add_char(s_digit_glyphs[q]);
                     leading = 1;
                 }
-                num = num % s_decimal_place_values[i];
+                number = number % s_decimal_place_values[i];
             }
             break;
         }
@@ -203,7 +203,7 @@ void Message::add_number(void)
     }
 }
 
-void Message::add_char_pair()
+void DialogMessage::add_char_pair()
 {
     struct MsgTextChar {
         u8 escape;
@@ -218,7 +218,7 @@ void Message::add_char_pair()
     add_char((u8)(s_star_glyph_pairs[idx] + 1));
 }
 
-void Message::scroll_text(void)
+void DialogMessage::scroll_text(void)
 {
     int n;
     int i;
@@ -231,10 +231,10 @@ void Message::scroll_text(void)
         p = (u32*)((int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET);
     }
 
-    for (i = 0; i < ((MessageEntry*)g_current_msg_entry)->line_count * 2; i++) {
+    for (i = 0; i < ((TextEntry*)g_current_msg_entry)->line_count * 2; i++) {
         for (j = 0; j < g_msg_line_tiles; j++) {
             MI_CpuCopy32(p + MSG_SCROLL_ROWS, p, MSG_SCROLL_ROWS * sizeof(u32));
-            if (i == ((MessageEntry*)g_current_msg_entry)->line_count * 2 - 1) {
+            if (i == ((TextEntry*)g_current_msg_entry)->line_count * 2 - 1) {
                 p[MSG_SCROLL_ROWS + 0] = 0;
                 p[MSG_SCROLL_ROWS + 1] = 0;
                 p[MSG_SCROLL_ROWS + 2] = 0;
@@ -250,7 +250,7 @@ void Message::scroll_text(void)
         }
     }
 
-    n = ((MessageEntry*)g_current_msg_entry)->line_count * 2;
+    n = ((TextEntry*)g_current_msg_entry)->line_count * 2;
     if (g_loaded_font_kind != MSG_FONT_KIND_MAIN_BG3) {
         p = (u32*)((u32)G2S_GetBG1CharPtr() + ((g_msg_line_tiles * (n - 1) + MSG_GLYPH_FIRST_TILE) << 5)
                    + MSG_SCROLL_ROWS * sizeof(u32));
@@ -300,7 +300,7 @@ void Message::scroll_text(void)
     g_msg_scroll_step += MSG_SCROLL_ROWS - 1;
 }
 
-void Message::draw_glyph_run(int mode)
+void DialogMessage::draw_glyph_run(int mode)
 {
     int base;
     int opcode;
@@ -352,7 +352,7 @@ void Message::draw_glyph_run(int mode)
             int i;
             int row;
             short rem;
-            short val;
+            short value;
             int w8;
             int inv;
             int lshift;
@@ -361,7 +361,7 @@ void Message::draw_glyph_run(int mode)
             hi = opcode & MSG_LARGE_FONT_ROW_MASK;
             r8addr = base + (((lo << 1) + (hi << 2)) << 5);
             sh = acc & MSG_TILE_PX_MASK;
-            val = (short)(int)s_large_font_glyph_widths[opcode];
+            value = (short)(int)s_large_font_glyph_widths[opcode];
             row = start_row;
             w8 = (MSG_PX_TO_TILES(g_msg_line_width)) << 3;
             r7addr = r8addr + MSG_TILE_BYTES;
@@ -371,7 +371,7 @@ void Message::draw_glyph_run(int mode)
             for (; row < MSG_GLYPH_HEIGHT; row++) {
                 i = (row >> 3) * w8 + (row & MSG_TILE_PX_MASK);
                 ((int*)r4addr)[i] |= *(int*)r8addr << lshift;
-                rem = val;
+                rem = value;
                 rem -= inv;
                 if (rem > 0) {
                     (((int*)r4addr) + i)[MSG_TILE_WORDS]
@@ -397,7 +397,7 @@ void Message::draw_glyph_run(int mode)
 #pragma push
 
 #pragma opt_common_subs off
-void Message::draw_line(int a0)
+void DialogMessage::draw_line(int a0)
 {
     int start;
     int* sl;
@@ -452,7 +452,7 @@ void Message::draw_line(int a0)
 }
 #pragma pop
 
-void Message::add_char(u8 c)
+void DialogMessage::add_char(u8 c)
 {
     int i;
     int* ip;
@@ -498,7 +498,7 @@ void Message::add_char(u8 c)
     }
 }
 
-void Message::measure_line(int mode)
+void DialogMessage::measure_line(int mode)
 {
     int i;
     u8* p = g_msg_text_cursor;
@@ -528,7 +528,7 @@ void Message::measure_line(int mode)
     }
 }
 
-void Message::layout_line()
+void DialogMessage::layout_line()
 {
     int added = 0;
 
@@ -560,7 +560,7 @@ void Message::layout_line()
                     if (g_msg_page_scrolls != 0) {
                         u8* p = g_current_msg_entry;
                         u8 v = g_msg_line_index;
-                        if (v < ((MessageEntry*)p)->line_count) {
+                        if (v < ((TextEntry*)p)->line_count) {
                             g_msg_line_index = v + 1;
                             g_msg_scroll_step = 0;
                             g_msg_state = MSG_STATE_SCROLL;
@@ -609,11 +609,11 @@ void Message::layout_line()
                 if (g_msg_page_scrolls != 0) {
                     u8* p = g_current_msg_entry;
                     u8 v = g_msg_line_index;
-                    if (v != ((MessageEntry*)p)->line_count) {
+                    if (v != ((TextEntry*)p)->line_count) {
                         g_msg_line_index = v + 1;
                         g_msg_state = MSG_STATE_SCROLL;
                         g_msg_scroll_step = 0;
-                        if (g_msg_line_index != ((MessageEntry*)p)->line_count) {
+                        if (g_msg_line_index != ((TextEntry*)p)->line_count) {
                             g_msg_text_cursor = cur + 1;
                         }
                         return;
@@ -623,9 +623,9 @@ void Message::layout_line()
                 } else {
                     u8* p = g_current_msg_entry;
                     u8 v = g_msg_line_index;
-                    if (v != ((MessageEntry*)p)->line_count) {
+                    if (v != ((TextEntry*)p)->line_count) {
                         g_msg_line_index = v + 1;
-                        if (g_msg_line_index != ((MessageEntry*)p)->line_count) {
+                        if (g_msg_line_index != ((TextEntry*)p)->line_count) {
                             g_msg_text_cursor = cur + 1;
                         }
                         g_msg_state = MSG_STATE_DRAW_LINE;
@@ -643,7 +643,7 @@ void Message::layout_line()
     }
 }
 
-int Message::update_window()
+int DialogMessage::update_window()
 {
     if (g_msg_closing == 0) {
         if (g_msg_box_win_left > g_msg_box_left || g_msg_box_win_top > g_msg_box_top) {
@@ -729,7 +729,7 @@ int Message::update_window()
 
     g_next_actor_update_mask &= ~0x80000000u;
     if (should_lower_music() != 0) {
-        Sound::change_music_volume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
+        Audio::change_music_volume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
     }
     g_msg_box_open = 0;
     g_msg_closing = 0;
@@ -751,7 +751,7 @@ int Message::update_window()
     return 0;
 }
 
-void Message::Update()
+void DialogMessage::refresh_frame()
 {
     switch (g_msg_state) {
         case MSG_STATE_LAYOUT: {
@@ -760,7 +760,7 @@ void Message::Update()
             } else {
                 measure_line(0);
                 g_msg_line_indent
-                        = (u8)((((MessageEntry*)g_current_msg_entry)->width - g_msg_line_width) >> 1);
+                        = (u8)((((TextEntry*)g_current_msg_entry)->width - g_msg_line_width) >> 1);
             }
             layout_line();
             return;

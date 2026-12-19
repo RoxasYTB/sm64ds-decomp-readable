@@ -18,43 +18,43 @@
 #define CARD_THREAD_PRIORITY_HIGHER 0x20
 #define CARD_THREAD_PRIORITY_LOWER 0x21
 
-CARDiCommandArg cardi_arg;
-CARDiCommon cardi_common;
-u32 cardi_thread_stack[0x100];
-struct CardBackupSpec;
-extern struct CardBackupSpec* gCurrentBackupSpec;
+CARDiCommandArg s_card_arg;
+CARDiCommon g_card_common;
+u32 s_card_thread_stack[0x100];
+struct CardBackupDesc;
+extern struct CardBackupDesc* gCurrentBackupSpec;
 
 typedef int BOOL;
 
 void CARDi_OnFifoRecv(PXIFifoTag tag, u32 data, BOOL err)
 {
     if ((tag == PXI_FIFO_TAG_FS) && err) {
-        CARDiCommon* const p = &cardi_common;
-        p->flag &= ~CARD_STAT_REQ;
-        OS_WakeupThreadDirect(p->cur_th);
+        CARDiCommon* const cursor = &g_card_common;
+        cursor->flag &= ~CARD_STAT_REQ;
+        OS_WakeupThreadDirect(cursor->cur_th);
     }
 }
 
 void CARDi_TaskThread(void* arg)
 {
-    CARDiCommon* const p = &cardi_common;
+    CARDiCommon* const cursor = &g_card_common;
     for (;;) {
-        OSIntrMode bak_psr = OS_DisableInterrupts();
+        OSIntrMode saved_psr = OS_DisableInterrupts();
         for (;;) {
-            if (p->flag & CARD_STAT_TASK)
+            if (cursor->flag & CARD_STAT_TASK)
                 break;
-            p->cur_th = &p->thread;
+            cursor->cur_th = &cursor->thread;
             OS_SleepThread(0);
         }
-        OS_RestoreInterrupts(bak_psr);
-        (*p->task_func)(p);
+        OS_RestoreInterrupts(saved_psr);
+        (*cursor->task_func)(cursor);
     }
 }
 
 void CARDi_SetTask(void (*task)(CARDiCommon*))
 {
-    CARDiCommon* const p = &cardi_common;
-    u32 priority = p->priority;
+    CARDiCommon* const cursor = &g_card_common;
+    u32 priority = cursor->priority;
     switch (priority) {
         case CARD_THREAD_PRIORITY_HIGHER:
             priority = OS_GetThreadPriority(OSi_ThreadInfo.current);
@@ -67,78 +67,78 @@ void CARDi_SetTask(void (*task)(CARDiCommon*))
                 priority += 1;
             break;
     }
-    OS_SetThreadPriority(&p->thread, priority);
-    p->cur_th = &p->thread;
-    p->task_func = task;
-    p->flag |= CARD_STAT_TASK;
-    OS_WakeupThreadDirect(&p->thread);
+    OS_SetThreadPriority(&cursor->thread, priority);
+    cursor->cur_th = &cursor->thread;
+    cursor->task_func = task;
+    cursor->flag |= CARD_STAT_TASK;
+    OS_WakeupThreadDirect(&cursor->thread);
 }
 
-void CARDi_LockResource(int owner, int target)
+void CARDi_LockResource(int owner, int goal)
 {
-    CARDiCommon* const p = &cardi_common;
+    CARDiCommon* const cursor = &g_card_common;
     OSIntrMode saved = OS_DisableInterrupts();
-    if (p->lock_owner == owner) {
-        if (p->lock_target != target)
+    if (cursor->lock_owner == owner) {
+        if (cursor->lock_target != goal)
             OS_Terminate();
     } else {
-        while (p->lock_owner != OS_LOCK_ID_ERROR)
-            OS_SleepThread(&p->lock_queue);
-        p->lock_owner = owner;
-        p->lock_target = target;
+        while (cursor->lock_owner != OS_LOCK_ID_ERROR)
+            OS_SleepThread(&cursor->lock_queue);
+        cursor->lock_owner = owner;
+        cursor->lock_target = goal;
     }
-    ++p->lock_ref;
-    p->cmd->result = CARD_RESULT_SUCCESS;
+    ++cursor->lock_ref;
+    cursor->cmd->result = CARD_RESULT_SUCCESS;
     OS_RestoreInterrupts(saved);
 }
 
-void CARDi_UnlockResource(int owner, int target)
+void CARDi_UnlockResource(int owner, int goal)
 {
-    CARDiCommon* p = &cardi_common;
+    CARDiCommon* cursor = &g_card_common;
     OSIntrMode saved = OS_DisableInterrupts();
-    if (p->lock_owner != owner || !p->lock_ref) {
+    if (cursor->lock_owner != owner || !cursor->lock_ref) {
         OS_Terminate();
     } else {
-        if (p->lock_target != target)
+        if (cursor->lock_target != goal)
             OS_Terminate();
-        if (!--p->lock_ref) {
-            p->lock_owner = OS_LOCK_ID_ERROR;
-            p->lock_target = CARD_TARGET_NONE;
-            OS_WakeupThread(&p->lock_queue);
+        if (!--cursor->lock_ref) {
+            cursor->lock_owner = OS_LOCK_ID_ERROR;
+            cursor->lock_target = CARD_TARGET_NONE;
+            OS_WakeupThread(&cursor->lock_queue);
         }
     }
-    p->cmd->result = CARD_RESULT_SUCCESS;
+    cursor->cmd->result = CARD_RESULT_SUCCESS;
     OS_RestoreInterrupts(saved);
 }
 
 void CARDi_InitCommon(void)
 {
-    CARDiCommon* p = &cardi_common;
-    p->lock_owner = OS_LOCK_ID_ERROR;
-    p->lock_ref = 0;
-    p->lock_target = CARD_TARGET_NONE;
-    p->cmd = &cardi_arg;
+    CARDiCommon* cursor = &g_card_common;
+    cursor->lock_owner = OS_LOCK_ID_ERROR;
+    cursor->lock_ref = 0;
+    cursor->lock_target = CARD_TARGET_NONE;
+    cursor->cmd = &s_card_arg;
     {
         volatile u32 fill = 0;
-        MI_CpuFillFast(&cardi_arg, fill, sizeof(cardi_arg));
+        MI_CpuFillFast(&s_card_arg, fill, sizeof(s_card_arg));
     }
-    DC_FlushRange(&cardi_arg, sizeof(cardi_arg));
-    p->lock_queue = 0;
-    p->busy_q = 0;
-    p->priority = CARD_THREAD_PRIORITY_DEFAULT;
-    OS_CreateThread(&p->thread, CARDi_TaskThread, 0, &gCurrentBackupSpec, CARD_TASK_STACK_SIZE, p->priority);
-    OS_WakeupThreadDirect(&p->thread);
+    DC_FlushRange(&s_card_arg, sizeof(s_card_arg));
+    cursor->lock_queue = 0;
+    cursor->busy_q = 0;
+    cursor->priority = CARD_THREAD_PRIORITY_DEFAULT;
+    OS_CreateThread(&cursor->thread, CARDi_TaskThread, 0, &gCurrentBackupSpec, CARD_TASK_STACK_SIZE, cursor->priority);
+    OS_WakeupThreadDirect(&cursor->thread);
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_FS, CARDi_OnFifoRecv);
 }
 
 int CARDi_WaitAsync(void)
 {
-    CARDiCommon* const p = &cardi_common;
+    CARDiCommon* const cursor = &g_card_common;
     OSIntrMode saved = OS_DisableInterrupts();
-    while (p->flag & CARD_STAT_BUSY)
-        OS_SleepThread(&p->busy_q);
+    while (cursor->flag & CARD_STAT_BUSY)
+        OS_SleepThread(&cursor->busy_q);
     OS_RestoreInterrupts(saved);
-    return p->cmd->result == CARD_RESULT_SUCCESS;
+    return cursor->cmd->result == CARD_RESULT_SUCCESS;
 }
 
 void CARD_LockRom(u16 lockID)

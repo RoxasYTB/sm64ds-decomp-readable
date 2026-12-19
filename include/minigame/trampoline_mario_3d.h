@@ -9,14 +9,14 @@ struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     dMgTrmpln3DMario_c();
     ~dMgTrmpln3DMario_c();
 
-    virtual Vector3* get_pos();
-    virtual Vector3* get_prev_pos();
-    virtual Vector3* get_velocity();
+    virtual FxVec3* get_pos();
+    virtual FxVec3* get_prev_pos();
+    virtual FxVec3* get_velocity();
     virtual int is_active();
 
     void render();
     void update_matrix();
-    void Update();
+    void refresh_frame();
     void apply_gravity();
     void state_knocked_out();
     void enter_by_kind();
@@ -47,9 +47,9 @@ struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     void enter_offstage();
     int load();
 
-    Vector3 m_pos;
-    Vector3 m_prev_pos;
-    Vector3 m_vel;
+    FxVec3 m_pos;
+    FxVec3 m_prev_pos;
+    FxVec3 m_vel;
     s32 m_gravity_step;
     s32 m_bounce_vy;
     u8 pad_48[0x2];

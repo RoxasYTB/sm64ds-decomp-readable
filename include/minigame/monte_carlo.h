@@ -9,7 +9,7 @@ struct dMgMCarloCardObj_c {
     ~dMgMCarloCardObj_c();
 
     virtual void render();
-    virtual void Update(int event);
+    virtual void refresh_frame(int event);
 
     int hit_test();
     int is_pair_with(dMgMCarloCardObj_c* other);
@@ -19,9 +19,9 @@ struct dMgMCarloCardObj_c {
 
     dMgMCarloCardObj_c* m_prev;
     dMgMCarloCardObj_c* m_next;
-    Vector2 m_pos;
-    Vector2 m_target;
-    Vector2 m_step;
+    FxVec2 m_pos;
+    FxVec2 m_target;
+    FxVec2 m_step;
     s32 m_lift;
     s16 m_deal_delay;
     s16 m_slot;
@@ -34,15 +34,15 @@ struct dMgMCarloCardObj_c {
 typedef char DMgMCarloCardObjCSizeMustBe0x30[sizeof(dMgMCarloCardObj_c) == 0x30 ? 1 : -1];
 
 struct dScMgMCarlo_c : dScMgSingle3DBase_c {
-    enum RoundState {
-        STATE_START_PROMPT = 1,
-        STATE_INITIAL_DEAL,
-        STATE_PLAY,
-        STATE_FREE_GFX,
-        STATE_WAIT_DEALER,
-        STATE_HIDE_CARDS,
-        STATE_FLIP_CARDS,
-        STATE_EXIT_DELAY
+    enum MatchRoundState {
+        STEP_START_PROMPT = 1,
+        STEP_INITIAL_DEAL,
+        STEP_PLAY_ROUND,
+        STEP_FREE_GFX,
+        STEP_WAIT_DEALER,
+        STEP_HIDE_CARDS,
+        STEP_FLIP_CARDS,
+        STEP_EXIT_DELAY
     };
 
     virtual ~dScMgMCarlo_c()
@@ -63,7 +63,7 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
     static void setup_board(dMgMCarloCardObj_c* cards);
     void render_hud();
 
-    Dealer m_dealer;
+    CardDealer m_dealer;
     dMgMCarloCardObj_c m_array[0x50];
     s16 m_round_state;
     s16 m_round_timer;

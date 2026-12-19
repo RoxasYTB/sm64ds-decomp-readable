@@ -19,7 +19,7 @@ struct daObjKm2_Agaru_c : dBgActor_c {
     virtual s32 render();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
 };
 
 typedef char DaObjKm2AgaruCSizeMustBe0x328[sizeof(daObjKm2_Agaru_c) == 0x328 ? 1 : -1];

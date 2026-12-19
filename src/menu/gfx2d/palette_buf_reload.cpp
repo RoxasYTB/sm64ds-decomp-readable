@@ -3,7 +3,7 @@
 #include "nitro/mi/mi_memory_ops.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007PaletteBuf::reload()
+void MenuPaletteBuf::reload()
 {
     if (source != 0) {
         MI_CpuCopy16(source, colors, sizeof(colors));

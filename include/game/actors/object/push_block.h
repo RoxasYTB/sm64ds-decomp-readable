@@ -10,7 +10,7 @@ struct daPly_c;
 
 struct daObjPushblock_c : dBgActor_c {
     dBgCh_Actr m_with_mesh_clsn;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s32 m_ground_y;
     u32 m_slide_sound;
     dActor_c* m_linked_actor;

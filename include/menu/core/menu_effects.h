@@ -25,6 +25,6 @@ void menu_effect_create(void);
 void menu_effect_destroy(void);
 void menu_effect_remove(int c);
 void menu_effect_spawn(int idx, void* pos);
-void menu_effect_update_and_draw(Matrix4x3* view_matrix, int update);
+void menu_effect_update_and_draw(Mat4x3* view_matrix, int update);
 
 #endif

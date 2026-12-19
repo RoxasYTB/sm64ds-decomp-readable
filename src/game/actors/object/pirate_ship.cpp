@@ -24,12 +24,12 @@ extern "C" {
 extern unsigned char g_current_star_id;
 }
 extern int is_star_collected(int a, int b);
-extern SharedFilePtr* const s_ki_fune_model_files[2];
-extern SharedFilePtr* const s_ki_fune_collision_files[2];
+extern SharedFileRef* const s_ki_fune_model_files[2];
+extern SharedFileRef* const s_ki_fune_collision_files[2];
 
 static inline int is_rocking_hull(daObjKi_Fune_c* ship)
 {
-    return ship->actorID == ACTOR_KI_FUNE_UP;
+    return ship->actor_id_value == ACTOR_KI_FUNE_UP;
 }
 
 daObjKi_Fune_c* da_obj_ki_fune_c_class_init_ki_fune()
@@ -53,20 +53,20 @@ int daObjKi_Fune_c::init_resources()
     else
         m_model_index = 1;
     idx = m_model_index;
-    SharedFilePtr* model_file = s_ki_fune_model_files[idx];
+    SharedFileRef* model_file = s_ki_fune_model_files[idx];
     BMDFile* model = dExtSimpleModel_c::load_file(*model_file);
     m_model.set_file(model, 1, -1);
     update_model_matrix();
     update_clsn_pos_and_rot();
     idx = m_model_index;
-    SharedFilePtr* collision_file = s_ki_fune_collision_files[idx];
+    SharedFileRef* collision_file = s_ki_fune_collision_files[idx];
     KCLFile* collision = dBgW_Kc::load_file(*collision_file);
     CLPSBlock* clps = (CLPSBlock*)clps_blocks[idx];
     m_mesh_collider.set_file(collision, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *clps);
     if (m_model_index == 0) {
         m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     }
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     m_sound_handle = 0;
     m_unused_timer = 0;
     if (g_current_star_id > 1
@@ -82,14 +82,14 @@ int daObjKi_Fune_c::init_resources()
 int daObjKi_Fune_c::behavior()
 {
     if (m_mesh_collider.is_enabled() == 0) {
-        m_mesh_collider.Enable(this);
+        m_mesh_collider.enable_for(this);
     }
     m_mesh_collider.set_clip_radius(FX32_CONST(8192));
     if (m_model_index == 0) {
         m_bob_angle += DEG(1.198);
         m_angle.x = (s16)((FX_SinIdx((u16)m_bob_angle >> 4) << 10) >> 12);
         if (dist_to_c_player() < FX32_CONST(3000)) {
-            m_sound_handle = Sound::play_long(
+            m_sound_handle = Audio::play_long(
                     m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRIDGESLOPE, m_cam_space_pos, 0
             );
         }
@@ -122,10 +122,10 @@ void daObjKi_Fune_c::update_model_matrix()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_ki_fune_up_model_file(ASSET_KI_FUNE_UP_BMD);
-ModelFile g_ki_fune_down_a_model_file(ASSET_KI_FUNE_DOWN_A_BMD);
-ClsnFile g_ki_fune_up_collision_file(ASSET_KI_FUNE_UP_KCL);
-ClsnFile g_ki_fune_down_a_collision_file(ASSET_KI_FUNE_DOWN_A_KCL);
+ModelFileRef g_ki_fune_up_model_file(ASSET_KI_FUNE_UP_BMD);
+ModelFileRef g_ki_fune_down_a_model_file(ASSET_KI_FUNE_DOWN_A_BMD);
+CollisionFileRef g_ki_fune_up_collision_file(ASSET_KI_FUNE_UP_KCL);
+CollisionFileRef g_ki_fune_down_a_collision_file(ASSET_KI_FUNE_DOWN_A_KCL);
 
 extern struct CLPSBlock s_obj_ki_fune_clps1;
 extern struct CLPSBlock s_obj_ki_fune_clps0;
@@ -134,11 +134,11 @@ void* s_ki_fune_clps_blocks[2] = {
     &s_obj_ki_fune_clps0,
     &s_obj_ki_fune_clps1,
 };
-extern SharedFilePtr* const s_ki_fune_model_files[2] = {
+extern SharedFileRef* const s_ki_fune_model_files[2] = {
     &g_ki_fune_up_model_file,
     &g_ki_fune_down_a_model_file,
 };
-extern SharedFilePtr* const s_ki_fune_collision_files[2] = {
+extern SharedFileRef* const s_ki_fune_collision_files[2] = {
     &g_ki_fune_up_collision_file,
     &g_ki_fune_down_a_collision_file,
 };

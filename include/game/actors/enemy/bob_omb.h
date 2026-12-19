@@ -22,8 +22,8 @@ struct daBmb_c : dEnemyBase_c {
 
     daPly_c* m_carrier;
 
-    Matrix4x3 m_matrix;
-    Vector3 m_home_pos;
+    Mat4x3 m_matrix;
+    FxVec3 m_home_pos;
     s32 m_carry_off[3];
 
     s32 m_state;
@@ -72,7 +72,7 @@ struct daBmb_c : dEnemyBase_c {
     void begin_walk();
 
     int update_fuse();
-    void Throw();
+    void toss_bomb();
     void pick_up(int);
 
     void update_shadow();

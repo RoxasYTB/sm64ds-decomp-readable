@@ -18,12 +18,12 @@ struct DaKrpaState {
 typedef char DaKrpaStateSizeMustBe0x10[sizeof(DaKrpaState) == 0x10 ? 1 : -1];
 
 struct DaKrpaFrameController {
-    u32 mode;
-    const u32* frames;
-    u32 count;
-    u32 cursor;
+    u32 loop_mode;
+    const u32* frame_table;
+    u32 frame_count;
+    u32 frame_index;
 
-    void set_frames(const u32* frames, u32 count, u32 mode);
+    void set_frames(const u32* frame_table, u32 frame_count, u32 loop_mode);
     u32 next_frame();
 };
 
@@ -34,7 +34,7 @@ struct daKrpa_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
-    Matrix4x3 m_matrix;
+    Mat4x3 m_matrix;
     DaKrpaFrameController m_frame_controller;
     DaKrpaState* m_state_methods;
     s32 m_state_index;

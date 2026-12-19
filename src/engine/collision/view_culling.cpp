@@ -18,7 +18,7 @@ static inline int PlaneDistance(const VecFx32& n, long long x, long long y, long
     return FX_MUL(z, n.z) + (FX_MUL(x, n.x) + FX_MUL(y, n.y));
 }
 
-int dClipper::clip_sphere(Vector3& view_pos, fx32 radius, u8* cached_plane)
+int dClipper::clip_sphere(FxVec3& view_pos, fx32 radius, u8* cached_plane)
 {
     if (cached_plane != 0) {
         unsigned int first_plane;
@@ -90,7 +90,7 @@ int dClipper::clip_sphere(Vector3& view_pos, fx32 radius, u8* cached_plane)
     }
 }
 
-int dClipper::transform_and_clip(Matrix4x3& world_to_view, Vector3& world_pos, fx32 radius, Vector3& view_pos)
+int dClipper::transform_and_clip(Mat4x3& world_to_view, FxVec3& world_pos, fx32 radius, FxVec3& view_pos)
 {
     MTX_MultVec43(&world_pos, &world_to_view, &view_pos);
     return clip_sphere(view_pos, radius, 0);
@@ -124,9 +124,9 @@ void dClipper::update_frustum_planes()
     VEC_Normalize(&m_plane_normals[3], &m_plane_normals[3]);
 }
 
-void dClipper::set_projection(fx32 aspectRatio, s16 fov_angle, fx32 near_z, fx32 far_z)
+void dClipper::set_projection(fx32 aspect_ratio, s16 fov_angle, fx32 near_z, fx32 far_z)
 {
-    m_aspect_ratio = aspectRatio;
+    m_aspect_ratio = aspect_ratio;
     m_fov_angle = fov_angle;
     m_near_z = near_z;
     m_far_z = far_z;

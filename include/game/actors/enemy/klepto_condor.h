@@ -18,13 +18,13 @@ struct daJango_c : dEnemyBase_c {
     dExtBlendAnmModel_c m_blend_anm_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
-    Matrix4x3 m_held_mat;
+    Mat4x3 m_held_mat;
 
     void* m_state;
 
-    Vector3 m_path_node_pos;
+    FxVec3 m_path_node_pos;
 
     s32 m_state_param;
 
@@ -42,7 +42,7 @@ struct daJango_c : dEnemyBase_c {
     s16 m_target_angle_y;
     s32 m_held_actor_id;
 
-    Vector3 m_held_pos;
+    FxVec3 m_held_pos;
     u8 pad_45c[0x4];
 
     s32 m_path_pick_tick;
@@ -55,7 +55,7 @@ struct daJango_c : dEnemyBase_c {
     s32 m_path_node_count;
     s32 m_path_node_index;
     u8 pad_478[0xc];
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
     virtual ~daJango_c()
     { }

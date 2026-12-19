@@ -6,7 +6,7 @@
 #include "game/game_decls.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgLayer::upload(int engines)
+void MenuBgLayer::upload(int engines)
 {
     int x = (scroll_x + fine_scroll_x) >> 12;
     int y = (scroll_y + fine_scroll_y) >> 12;

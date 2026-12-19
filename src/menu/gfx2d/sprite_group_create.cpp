@@ -4,7 +4,7 @@
 #include "menu/gfx3d/menu_camera.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007SpriteItem::cull_offscreen()
+void MenuSpriteItem::cull_offscreen()
 {
     s32 y;
     s32 margin;
@@ -12,7 +12,7 @@ void Ov007SpriteItem::cull_offscreen()
     s32 inside;
     s32 inside_x;
     s32 neg_m;
-    Ov007OamNode* node;
+    MenuOamNode* node;
     s32 visible;
 
     node = this->node;
@@ -33,20 +33,20 @@ void Ov007SpriteItem::cull_offscreen()
         node->visible = (visible == 0);
 }
 
-Ov007SpriteGroup* Ov007SpriteGroup::create(int* layout, int extra_anims)
+MenuSpriteGroup* MenuSpriteGroup::create(int* layout, int extra_anims)
 {
-    Ov007SpriteGroup* grp = (Ov007SpriteGroup*)menu_mem_alloc(0, sizeof(Ov007SpriteGroup));
+    MenuSpriteGroup* grp = (MenuSpriteGroup*)menu_mem_alloc(0, sizeof(MenuSpriteGroup));
     grp->layout = layout;
-    grp->root = Ov007OamNode::create(0);
+    grp->root = MenuOamNode::create(0);
     grp->root->priority = OAM_PRIORITY_NONE;
     grp->root->visible = 0;
-    grp->extra = Ov007SpriteItem::create(extra_anims);
+    grp->extra = MenuSpriteItem::create(extra_anims);
     oam_node_add_child(grp->root, grp->extra->node);
-    grp->items = (Ov007SpriteItem**)menu_mem_alloc(0, *layout << 2);
+    grp->items = (MenuSpriteItem**)menu_mem_alloc(0, *layout << 2);
     int i = 0;
     while (i < *layout) {
-        grp->items[i] = Ov007SpriteItem::create(layout[2]);
-        Ov007SpriteItem* item = grp->items[i];
+        grp->items[i] = MenuSpriteItem::create(layout[2]);
+        MenuSpriteItem* item = grp->items[i];
         item->reset();
         oam_node_add_child(grp->root, item->node);
         i++;

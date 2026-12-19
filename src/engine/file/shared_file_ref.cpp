@@ -35,24 +35,24 @@ int myFS_ReadFile(void* a, void* b, int c);
 
 unsigned int trim_model_file(void* file);
 
-SharedFilePtr::SharedFilePtr(unsigned int id)
+SharedFileRef::SharedFileRef(unsigned int id)
 {
     init_handle(id);
 }
 
-SharedFilePtr::~SharedFilePtr()
+SharedFileRef::~SharedFileRef()
 {
     g_last_used_file_id = fileID;
 }
 
-void SharedFilePtr::init_handle(unsigned int id)
+void SharedFileRef::init_handle(unsigned int id)
 {
     file_ptr = 0;
     num_refs = 0;
     fileID = get_asset_file_id(id);
 }
 
-void* SharedFilePtr::load()
+void* SharedFileRef::load()
 {
     g_last_used_file_id = fileID;
     unsigned char* p = get_archived_file_data(fileID);
@@ -113,14 +113,14 @@ void* SharedFilePtr::load()
     return file_ptr;
 }
 
-void SharedFilePtr::free_file()
+void SharedFileRef::free_file()
 {
     g_last_used_file_id = fileID;
     Memory::deallocate(file_ptr);
     file_ptr = 0;
 }
 
-void* SharedFilePtr::load_file()
+void* SharedFileRef::load_file()
 {
     g_last_used_file_id = fileID;
 
@@ -137,7 +137,7 @@ void* SharedFilePtr::load_file()
     return file_ptr;
 }
 
-void SharedFilePtr::release()
+void SharedFileRef::release()
 {
     g_last_used_file_id = fileID;
 
@@ -152,14 +152,14 @@ void SharedFilePtr::release()
     free_file();
 }
 
-ClsnFile::ClsnFile(unsigned int id)
-    : SharedFilePtr(id)
+CollisionFileRef::CollisionFileRef(unsigned int id)
+    : SharedFileRef(id)
 { }
 
-ClsnFile::~ClsnFile()
+CollisionFileRef::~CollisionFileRef()
 { }
 
-KCLFile* dBgW_Kc::load_file(SharedFilePtr& ptr)
+KCLFile* dBgW_Kc::load_file(SharedFileRef& ptr)
 {
     u8 refs;
     KCLFile* file;
@@ -173,19 +173,19 @@ KCLFile* dBgW_Kc::load_file(SharedFilePtr& ptr)
     return file;
 }
 
-ModelFile::ModelFile(unsigned int id)
-    : SharedFilePtr(id)
+ModelFileRef::ModelFileRef(unsigned int id)
+    : SharedFileRef(id)
 { }
 
-ModelFile::~ModelFile()
+ModelFileRef::~ModelFileRef()
 { }
 
-void SharedFilePtr::reallocate_model_file()
+void SharedFileRef::reallocate_model_file()
 {
     trim_model_file(file_ptr);
 }
 
-BMDFile* dExtSimpleModel_c::load_file(SharedFilePtr& ptr)
+BMDFile* dExtSimpleModel_c::load_file(SharedFileRef& ptr)
 {
     BMDFile* file_ptr;
     ptr.load_file();
@@ -198,14 +198,14 @@ BMDFile* dExtSimpleModel_c::load_file(SharedFilePtr& ptr)
     return file_ptr;
 }
 
-ModelFileA::ModelFileA(unsigned int id)
-    : ModelFile(id)
+ModelFileRefA::ModelFileRefA(unsigned int id)
+    : ModelFileRef(id)
 { }
 
-ModelFileA::~ModelFileA()
+ModelFileRefA::~ModelFileRefA()
 { }
 
-int SharedFilePtr::set_model_file_of(dExtModel_c* model, int arg)
+int SharedFileRef::set_model_file_of(dExtModel_c* model, int arg)
 {
     int result = 0;
     if (model) {
@@ -220,14 +220,14 @@ int SharedFilePtr::set_model_file_of(dExtModel_c* model, int arg)
     return result;
 }
 
-AnimFile::AnimFile(unsigned int id)
-    : SharedFilePtr(id)
+AnimationFileRef::AnimationFileRef(unsigned int id)
+    : SharedFileRef(id)
 { }
 
-AnimFile::~AnimFile()
+AnimationFileRef::~AnimationFileRef()
 { }
 
-BCAFile* dExtFrameCtrl_c::load_file(SharedFilePtr& ptr)
+BCAFile* dExtFrameCtrl_c::load_file(SharedFileRef& ptr)
 {
     u8 refs;
     BCAFile* file;
@@ -241,14 +241,14 @@ BCAFile* dExtFrameCtrl_c::load_file(SharedFilePtr& ptr)
     return file;
 }
 
-TexSeqFile::TexSeqFile(unsigned int id)
-    : SharedFilePtr(id)
+TexPatternFileRef::TexPatternFileRef(unsigned int id)
+    : SharedFileRef(id)
 { }
 
-TexSeqFile::~TexSeqFile()
+TexPatternFileRef::~TexPatternFileRef()
 { }
 
-BTPFile* dExtAnmTexPat_c::load_file(SharedFilePtr& ptr)
+BTPFile* dExtAnmTexPat_c::load_file(SharedFileRef& ptr)
 {
     BTPFile* file_ptr;
     ptr.load_file();
@@ -259,14 +259,14 @@ BTPFile* dExtAnmTexPat_c::load_file(SharedFilePtr& ptr)
     return file_ptr;
 }
 
-ModelFileB::ModelFileB(unsigned int id)
-    : ModelFile(id)
+ModelFileRefB::ModelFileRefB(unsigned int id)
+    : ModelFileRef(id)
 { }
 
-ModelFileB::~ModelFileB()
+ModelFileRefB::~ModelFileRefB()
 { }
 
-void* SharedFilePtr::load_bmd_rebased()
+void* SharedFileRef::load_bmd_rebased()
 {
     BMDFile* loaded;
     load_file();

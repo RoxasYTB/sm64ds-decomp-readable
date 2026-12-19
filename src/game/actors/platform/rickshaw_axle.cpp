@@ -12,13 +12,13 @@
 
 #define MFLAG_OFF_SCREEN 0x8
 
-typedef char AxleResourcesSizeMustBe0x0c[sizeof(daObjKurumajiku_c::Resources) == 0x0c ? 1 : -1];
+typedef char AxleResourcesSizeMustBe0x0c[sizeof(daObjKurumajiku_c::ResourceSet) == 0x0c ? 1 : -1];
 
-Vector3 s_kurumajiku_cart_mount_offsets[4] = {
-    Vector3(0, 0x190000, 0x12c000),
-    Vector3(0, -0x190000, 0x12c000),
-    Vector3(0x190000, 0, 0x12c000),
-    Vector3(-0x190000, 0, 0x12c000),
+FxVec3 s_kurumajiku_cart_mount_offsets[4] = {
+    FxVec3(0, 0x190000, 0x12c000),
+    FxVec3(0, -0x190000, 0x12c000),
+    FxVec3(0x190000, 0, 0x12c000),
+    FxVec3(-0x190000, 0, 0x12c000),
 };
 
 void da_obj_kurumajiku_c_emit_deleting_destructor(daObjKurumajiku_c* p)
@@ -41,7 +41,7 @@ int daObjKurumajiku_c::update_model_transform()
     return z;
 }
 
-int daObjKurumajiku_c::cleanup_resources_from(Resources* resources)
+int daObjKurumajiku_c::cleanup_resources_from(ResourceSet* resources)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -59,8 +59,8 @@ s32 daObjKurumajiku_c::render()
 s32 daObjKurumajiku_c::behavior()
 {
     int i;
-    Vector3 mid;
-    Vector3 res;
+    FxVec3 mid;
+    FxVec3 res;
     m_angle.z += DEG(1.40625);
     int suppressed = (m_flags & MFLAG_OFF_SCREEN) != 0;
     if (suppressed)
@@ -87,7 +87,7 @@ s32 daObjKurumajiku_c::behavior()
     return 1;
 }
 
-int daObjKurumajiku_c::init_resources_from(Resources* resources, unsigned int rider_actor_id)
+int daObjKurumajiku_c::init_resources_from(ResourceSet* resources, unsigned int rider_actor_id)
 {
     int i;
     void* file;

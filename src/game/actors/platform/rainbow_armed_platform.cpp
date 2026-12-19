@@ -14,8 +14,8 @@ enum DAObjRcGuruguruAssetId {
 #define OBJ_RC_GURUGURU_DEFAULT_SPIN -0x80
 
 struct RcGuruguruAssets {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 extern RcGuruguruAssets s_rc_guruguru_assets;
@@ -79,8 +79,8 @@ s32 daObjRc_Guruguru_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_rc_guruguru_model_file(ASSET_RC_GURUGURU_BMD);
-ClsnFile g_rc_guruguru_collision_file(ASSET_RC_GURUGURU_KCL);
+ModelFileRef g_rc_guruguru_model_file(ASSET_RC_GURUGURU_BMD);
+CollisionFileRef g_rc_guruguru_collision_file(ASSET_RC_GURUGURU_KCL);
 
 extern CLPSBlock s_obj_rc_guruguru_clps;
 

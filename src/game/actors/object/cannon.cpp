@@ -30,27 +30,27 @@ enum DACnnAssetId {
 
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-typedef void (daCnn_c::*State)();
+typedef void (daCnn_c::*MachineState)();
 
-extern ModelFile g_water_bomb_model_file;
-extern ModelFile g_abuku_model_file;
+extern ModelFileRef g_water_bomb_model_file;
+extern ModelFileRef g_abuku_model_file;
 extern u16 s_cnn_up_axis[3];
 
 extern "C" {
-int AngleDiff(int a, int b);
-short get_angle_to_camera(int playerNo);
+int angle_delta(int a, int b);
+short get_angle_to_camera(int player_no);
 
 int player_start_cannon_aim(daPly_c* player);
 }
 
-ModelFile g_houdai_model_file(ASSET_HOUDAI_BMD);
+ModelFileRef g_houdai_model_file(ASSET_HOUDAI_BMD);
 
-extern State s_cnn_state_aim_pmf;
-extern State s_cnn_state_fire_pmf;
-extern State s_cnn_state_wait_for_rider_pmf;
-extern State s_cnn_state_load_pmf;
+extern MachineState s_cnn_state_aim_pmf;
+extern MachineState s_cnn_state_fire_pmf;
+extern MachineState s_cnn_state_wait_for_rider_pmf;
+extern MachineState s_cnn_state_load_pmf;
 
-State s_cnn_states[4] = {
+MachineState s_cnn_states[4] = {
     s_cnn_state_aim_pmf,
     s_cnn_state_fire_pmf,
     s_cnn_state_wait_for_rider_pmf,
@@ -123,7 +123,7 @@ int daCnn_c::behavior()
 
     update_model();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -156,7 +156,7 @@ void daCnn_c::pick_next_aim()
         m_target_angle_y
                 = (m_home_angle_y + DEG(315)
                    + ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16 & CNN_YAW_RANGE_MASK));
-    } while (AngleDiff(angle_y, m_target_angle_y) < DEG(11.25));
+    } while (angle_delta(angle_y, m_target_angle_y) < DEG(11.25));
 }
 
 void daCnn_c::state_aim()
@@ -169,7 +169,7 @@ void daCnn_c::state_aim()
     {
         short target = m_target_angle_y;
         if (prev_angle_y != target && m_prev_angle.y == target)
-            Sound::play_bank3(NCS_SE_SCT_THO_SET1_1, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_THO_SET1_1, m_cam_space_pos);
     }
     if (m_prev_angle.x != m_target_pitch)
         return;
@@ -182,7 +182,7 @@ void daCnn_c::state_aim()
 void daCnn_c::state_fire()
 {
     Vector316 rot;
-    Vector3 pos;
+    FxVec3 position;
 
     volatile int vel[3];
     daPly_c* closest;
@@ -199,7 +199,7 @@ void daCnn_c::state_fire()
     if (timer == 0) {
         m_state = STATE_AIM;
         pick_next_aim();
-        Sound::play_bank3(NCS_SE_SCT_THO_SET1, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_THO_SET1, m_cam_space_pos);
         return;
     }
 
@@ -209,12 +209,12 @@ void daCnn_c::state_fire()
         s16 elevation;
         int idx;
 
-        pos = m_pos;
-        pos.y += FX32_CONST(128);
+        position = m_pos;
+        position.y += FX32_CONST(128);
 
         {
             dActor_c* spawned
-                    = dActor_c::spawn(WATER_BOMB_ACTOR_ID, CNN_BALL_SPAWN_PARAM, pos, 0, m_area_id, -1);
+                    = dActor_c::spawn(WATER_BOMB_ACTOR_ID, CNN_BALL_SPAWN_PARAM, position, 0, m_area_id, -1);
             const s16* table = FX_SinCosTable_;
             s16 pitch = m_prev_angle.x;
             int up = (s16)(DEG(90) - pitch);
@@ -241,21 +241,21 @@ void daCnn_c::state_fire()
         ball->update_pos(0);
 
         {
-            const Vector3* vp = &ball->m_speed;
-            int vx = vp->x;
-            int px = pos.x;
-            vel[0] = vx;
-            int vy = vp->y;
-            int py = pos.y;
-            vel[1] = vy;
-            int vz = vp->z;
-            int x = px + (vx << 1);
-            int pz = pos.z;
-            vel[2] = vz;
-            int y = py + (vy << 1);
+            const FxVec3* vp = &ball->m_speed;
+            int vel_x = vp->x;
+            int px = position.x;
+            vel[0] = vel_x;
+            int vel_y = vp->y;
+            int py = position.y;
+            vel[1] = vel_y;
+            int vel_z = vp->z;
+            int x = px + (vel_x << 1);
+            int pz = position.z;
+            vel[2] = vel_z;
+            int y = py + (vel_y << 1);
             m_muzzle_pos.x = x;
             m_muzzle_pos.y = y;
-            m_muzzle_pos.z = pz + (vz << 1);
+            m_muzzle_pos.z = pz + (vel_z << 1);
         }
 
         rot.x = s_cnn_up_axis[0];
@@ -264,7 +264,7 @@ void daCnn_c::state_fire()
         rot.x = FX_SinIdx((u16)m_prev_angle.y >> 4);
         rot.z = FX_CosIdx((u16)m_prev_angle.y >> 4);
 
-        Particle::System::New(
+        ParticleFx::EffectSystem::New(
                 0,
                 PTCL_CANNON_SHOT_A,
                 m_muzzle_pos.x,
@@ -273,7 +273,7 @@ void daCnn_c::state_fire()
                 (const Vector316f*)(&rot),
                 0
         );
-        Particle::System::New(
+        ParticleFx::EffectSystem::New(
                 0,
                 PTCL_CANNON_SHOT_B,
                 m_muzzle_pos.x,
@@ -283,7 +283,7 @@ void daCnn_c::state_fire()
                 0
         );
 
-        Sound::play_bank3(NCS_SE_SCT_TAIHOU, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_TAIHOU, m_cam_space_pos);
         m_recoil_speed = -FX32_CONST(1.5);
         return;
     }
@@ -307,12 +307,12 @@ void daCnn_c::state_wait_for_rider()
     other = dActor_c::find_with_id(id);
     if (other == 0)
         return;
-    int isPlayer = other->actorID == kPlayerActorID;
+    int isPlayer = other->actor_id_value == kPlayerActorID;
     if (isPlayer) {
         daPly_c* player = (daPly_c*)other;
         dActor_c* held = (dActor_c*)player->m_held_obj;
         if (held != 0) {
-            int is_bob_omb = held->actorID == kBobOmbActorID;
+            int is_bob_omb = held->actor_id_value == kBobOmbActorID;
             if (is_bob_omb) {
                 ((daBmb_c*)held)->explode();
                 return;
@@ -324,14 +324,14 @@ void daCnn_c::state_wait_for_rider()
         m_load_step = LOAD_STEP_RISE;
         m_player = player;
         md_cc_ac_c.flags |= DCC_DISABLED;
-        Sound::play_bank3(NCS_SE_SCT_THO_SET0, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_THO_SET0, m_cam_space_pos);
     }
 }
 
 void daCnn_c::state_load()
 {
-    Vector3 pos;
-    Vector3 quake_pos;
+    FxVec3 position;
+    FxVec3 quake_pos;
 
     if (m_load_step < LOAD_STEP_LOWER) {
         daPly_c* rider;
@@ -371,7 +371,7 @@ void daCnn_c::state_load()
             quake_pos.y = m_pos.y;
             quake_pos.z = m_pos.z;
             earthquake(quake_pos, FX32_CONST(500));
-            Sound::play_bank3(NCS_SE_SCT_THO_SET1, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_THO_SET1, m_cam_space_pos);
             break;
 
         case LOAD_STEP_TURN:
@@ -381,7 +381,7 @@ void daCnn_c::state_load()
                 break;
             m_load_step++;
             m_timer = 0;
-            Sound::play_bank3(NCS_SE_SCT_THO_SET1_1, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_THO_SET1_1, m_cam_space_pos);
             break;
 
         case LOAD_STEP_TILT_UP:
@@ -391,7 +391,7 @@ void daCnn_c::state_load()
                 break;
             if (!player_start_cannon_aim(m_player))
                 break;
-            Sound::play_bank3(NCS_SE_SCT_THO_SET2, m_cam_space_pos);
+            Audio::play_bank3(NCS_SE_SCT_THO_SET2, m_cam_space_pos);
             m_timer = 0;
             m_load_step++;
             break;
@@ -432,7 +432,7 @@ void daCnn_c::update_model()
 {
     u16 pitch = m_angle.x;
     s16 yaw = m_angle.y;
-    ModelBone* bones;
+    ModelJoint* bones;
 
     matrix4_x3_from_translation(&m_model.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
 

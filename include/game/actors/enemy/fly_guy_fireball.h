@@ -13,7 +13,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daPropeller_Heyho_Fire_c::*m_init)();
         int (daPropeller_Heyho_Fire_c::*m_main)();
     };
@@ -21,7 +21,7 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
     dExtSimpleModel_c m_model;
-    State* m_current_state;
+    MachineState* m_current_state;
     s32 m_deflected;
     s32 m_fire_variant;
 
@@ -35,7 +35,7 @@ struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     void check_player_hit();
     int state0();
     int init_state0();
-    int set_state(State*);
+    int set_state(MachineState*);
     void update_model_matrix();
 };
 

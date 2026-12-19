@@ -2,7 +2,7 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void grid_destroy(Ov007Grid* grid)
+void grid_destroy(MenuGrid* grid)
 {
     int i;
     for (i = 0; i < grid->rows; i++)

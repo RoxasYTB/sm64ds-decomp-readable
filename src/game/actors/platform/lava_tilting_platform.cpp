@@ -10,7 +10,7 @@ enum DAObjFlGuraAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern const ResourceDescriptor s_fl_gura_resources;
+extern const ResourceSpec s_fl_gura_resources;
 
 daObjFl_Gura_c* da_obj_fl_gura_c_class_init()
 {
@@ -23,16 +23,16 @@ extern "C" SpawnInfo<daObjFl_Gura_c> g_profile_fl_gura = {
 
 s32 daObjFl_Gura_c::init_resources()
 {
-    return init_resources_from((ResourceDescriptor*)&s_fl_gura_resources);
+    return init_resources_from((ResourceSpec*)&s_fl_gura_resources);
 }
 
 s32 daObjFl_Gura_c::cleanup_resources()
 {
-    return cleanup_resources_from((ResourceDescriptor*)&s_fl_gura_resources);
+    return cleanup_resources_from((ResourceSpec*)&s_fl_gura_resources);
 }
 
-ModelFile g_fl_gura_model_file(ASSET_FL_GURA_BMD);
-ClsnFile g_fl_gura_collision_file(ASSET_FL_GURA_KCL);
+ModelFileRef g_fl_gura_model_file(ASSET_FL_GURA_BMD);
+CollisionFileRef g_fl_gura_collision_file(ASSET_FL_GURA_KCL);
 
 CLPSBlock s_fl_gura_clps_block = {
     CLPS_TAG,
@@ -43,5 +43,5 @@ CLPSBlock s_fl_gura_clps_block = {
       CLPS_UNUSED_ENTRY },
 };
 
-extern const ResourceDescriptor s_fl_gura_resources
+extern const ResourceSpec s_fl_gura_resources
         = { &g_fl_gura_model_file, &g_fl_gura_collision_file, &s_fl_gura_clps_block };

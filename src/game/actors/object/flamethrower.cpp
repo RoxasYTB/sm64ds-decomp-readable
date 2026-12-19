@@ -47,39 +47,39 @@ daObjFlamethrower_c* da_obj_flamethrower_c_class_init()
 
 int daObjFlamethrower_c::init_resources()
 {
-    int count;
-    int i;
+    int total;
+    int index;
     int im1;
-    Vector3 offset;
-    Vector3 dst;
-    Vector3 first_pos;
-    Vector3 next_pos;
+    FxVec3 offset;
+    FxVec3 dst;
+    FxVec3 first_pos;
+    FxVec3 next_pos;
 
-    count = SEGMENTS;
+    total = SEGMENTS;
     if (g_current_sublevel == BIG_BOOS_HAUNT)
-        count = BBH_SEGMENTS;
+        total = BBH_SEGMENTS;
     matrix4_x3_from_rotation_xyz_ext(&m_transform, m_angle.x, m_angle.y, m_angle.z);
-    for (i = 0; i < count; i++) {
-        im1 = i - 1;
+    for (index = 0; index < total; index++) {
+        im1 = index - 1;
         offset.x = 0;
         offset.y = 0;
         offset.z = 0;
         dst.x = 0;
         dst.y = 0;
         dst.z = 0;
-        offset.z = s_flamethrower_segment_offsets_z[i];
+        offset.z = s_flamethrower_segment_offsets_z[index];
         MTX_MultVec43(&offset, &m_transform, &dst);
         if (im1 < 0) {
             vec3_add(&first_pos, &m_pos, &dst);
-            m_flame_positions[i] = first_pos;
+            m_flame_positions[index] = first_pos;
         } else {
             vec3_add(&next_pos, &m_flame_positions[im1], &dst);
-            m_flame_positions[i] = next_pos;
+            m_flame_positions[index] = next_pos;
         }
         {
-            short segment_size = s_flamethrower_segment_scales[i];
-            m_colliders[i].init(
-                    m_flame_positions[i], segment_size * RADIUS_MUL, segment_size * HEIGHT_MUL, CLSN_FLAGS, 0
+            short segment_size = s_flamethrower_segment_scales[index];
+            m_colliders[index].init(
+                    m_flame_positions[index], segment_size * RADIUS_MUL, segment_size * HEIGHT_MUL, CLSN_FLAGS, 0
             );
         }
     }
@@ -88,15 +88,15 @@ int daObjFlamethrower_c::init_resources()
 
 int daObjFlamethrower_c::behavior()
 {
-    int count;
-    int i;
+    int total;
+    int index;
     int im1;
     int j;
-    Vector3 in;
-    Vector3 dst;
-    Vector3 part;
-    Vector3 first_pos;
-    Vector3 next_pos;
+    FxVec3 input;
+    FxVec3 dst;
+    FxVec3 part;
+    FxVec3 first_pos;
+    FxVec3 next_pos;
     int hidden;
     u32 id;
     dActor_c* other;
@@ -104,13 +104,13 @@ int daObjFlamethrower_c::behavior()
     s16 ang;
     u8* active;
 
-    count = SEGMENTS;
+    total = SEGMENTS;
     if (g_current_sublevel == BIG_BOOS_HAUNT)
-        count = BBH_SEGMENTS;
-    if (count <= 1)
-        count = 1;
-    if (count >= SEGMENTS)
-        count = SEGMENTS;
+        total = BBH_SEGMENTS;
+    if (total <= 1)
+        total = 1;
+    if (total >= SEGMENTS)
+        total = SEGMENTS;
 
     switch (m_state) {
         case 0:
@@ -124,7 +124,7 @@ int daObjFlamethrower_c::behavior()
             }
             break;
         case 1:
-            if (m_active_flames < (count - 1)) {
+            if (m_active_flames < (total - 1)) {
                 active = &m_active_flames;
                 *active = (*active + 1);
             }
@@ -136,7 +136,7 @@ int daObjFlamethrower_c::behavior()
     }
 
     if (m_active_flames != 0) {
-        m_sound_handle = Sound::play_long(m_sound_handle, SOUND_BANK, FLAME_SOUND, m_cam_space_pos, 0);
+        m_sound_handle = Audio::play_long(m_sound_handle, SOUND_BANK, FLAME_SOUND, m_cam_space_pos, 0);
     }
 
     if ((m_flags & OFF_SCREEN) != 0)
@@ -150,37 +150,37 @@ int daObjFlamethrower_c::behavior()
         matrix4_x3_from_rotation_xyz_ext(&m_transform, m_angle.x, m_angle.y, m_angle.z);
 
     if (m_active_flames != 0) {
-        for (i = 0; i < count; i++) {
-            if (i == m_active_flames)
+        for (index = 0; index < total; index++) {
+            if (index == m_active_flames)
                 break;
             if (((param1 & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT)) {
-                im1 = i - 1;
-                in.x = 0;
-                in.y = 0;
-                in.z = 0;
+                im1 = index - 1;
+                input.x = 0;
+                input.y = 0;
+                input.z = 0;
                 dst.x = 0;
                 dst.y = 0;
                 dst.z = 0;
-                in.z = s_flamethrower_segment_offsets_z[i];
-                MTX_MultVec43(&in, &m_transform, &dst);
+                input.z = s_flamethrower_segment_offsets_z[index];
+                MTX_MultVec43(&input, &m_transform, &dst);
                 if (im1 < 0) {
                     vec3_add(&first_pos, &m_pos, &dst);
-                    m_flame_positions[i] = first_pos;
+                    m_flame_positions[index] = first_pos;
                 } else {
                     vec3_add(&next_pos, &m_flame_positions[im1], &dst);
-                    m_flame_positions[i] = next_pos;
+                    m_flame_positions[index] = next_pos;
                 }
                 if (g_current_sublevel == BIG_BOOS_HAUNT) {
-                    s16 wave = FX_SinIdx(((u16)(s16)(i * 0x1000)) >> 4);
-                    m_flame_positions[i].y = m_pos.y + FX_MUL(wave, -FX32_CONST(170));
+                    s16 wave = FX_SinIdx(((u16)(s16)(index * 0x1000)) >> 4);
+                    m_flame_positions[index].y = m_pos.y + FX_MUL(wave, -FX32_CONST(170));
                 }
-                m_colliders[i].pos = m_flame_positions[i];
+                m_colliders[index].pos = m_flame_positions[index];
             }
-            id = m_colliders[i].other_owner;
+            id = m_colliders[index].other_owner;
             if (id != 0) {
                 other = dActor_c::find_with_id(id);
                 if (other != 0) {
-                    if (other->actorID == kPlayerActorId)
+                    if (other->actor_id_value == kPlayerActorId)
                         isPlayer = 1;
                     else
                         isPlayer = 0;
@@ -188,28 +188,28 @@ int daObjFlamethrower_c::behavior()
                         ((daPly_c*)other)->burn();
                 }
             }
-            part = m_flame_positions[i];
+            part = m_flame_positions[index];
             part.y += PARTICLE_LIFT;
             if ((param1 & KIND_MASK) != ALT_PARAM) {
-                ang = s_flamethrower_segment_scales[i];
-                Particle::System::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
-                Particle::System::new_flamethrower_blue_b(
-                        part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[i]
+                ang = s_flamethrower_segment_scales[index];
+                ParticleFx::EffectSystem::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
+                ParticleFx::EffectSystem::new_flamethrower_blue_b(
+                        part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[index]
                 );
             } else {
-                ang = s_flamethrower_segment_scales[i];
-                Particle::System::new_flamethrower_red_a(part.x, part.y, part.z, ang, 0);
-                Particle::System::new_flamethrower_red_b(
-                        part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[i]
+                ang = s_flamethrower_segment_scales[index];
+                ParticleFx::EffectSystem::new_flamethrower_red_a(part.x, part.y, part.z, ang, 0);
+                ParticleFx::EffectSystem::new_flamethrower_red_b(
+                        part.x, part.y, part.z, ang, s_flamethrower_segment_scales_b[index]
                 );
             }
         }
     }
 
-    for (j = 0; j < count; j++) {
+    for (j = 0; j < total; j++) {
         m_colliders[j].clear();
         if (j < m_active_flames)
-            m_colliders[j].dCc_c::Update();
+            m_colliders[j].dCc_c::refresh_frame();
     }
     return 1;
 }

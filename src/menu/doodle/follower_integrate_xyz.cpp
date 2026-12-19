@@ -2,7 +2,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void follower_integrate_xyz(Ov007Follower* follower, int damping, int shift)
+void follower_integrate_xyz(MenuFollower* follower, int damping, int shift)
 {
     if ((follower->flags & 1) == 0) {
         VEC_MultAdd(-damping, &follower->velocity, &follower->force, &follower->force);

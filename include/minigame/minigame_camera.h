@@ -3,8 +3,8 @@
 #include "base_types.h"
 #include "nitro/fx/fx_types.h"
 
-struct MgCamera {
-    MgCamera()
+struct MinigameCamera {
+    MinigameCamera()
     { }
 
     MtxFx43 m_view_mtx;
@@ -16,17 +16,17 @@ struct MgCamera {
     u8 pad_ba[0x2];
 };
 
-typedef char fx32_size_must_be_0x4[sizeof(fx32) == 0x4 ? 1 : -1];
+typedef char Fx32SizeMustBe0x4[sizeof(fx32) == 0x4 ? 1 : -1];
 typedef char VecFx32SizeMustBe0xc[sizeof(VecFx32) == 0xc ? 1 : -1];
 typedef char MtxFx43SizeMustBe0x30[sizeof(MtxFx43) == 0x30 ? 1 : -1];
-typedef char MgCameraSizeMustBe0xbc[sizeof(MgCamera) == 0xbc ? 1 : -1];
+typedef char MgCameraSizeMustBe0xbc[sizeof(MinigameCamera) == 0xbc ? 1 : -1];
 
-void camera_project_to_screen(MgCamera*, void*, int*, int*);
-void camera_project_to_screen16(MgCamera*, void*, short*);
-void camera_update_matrices(MgCamera*);
-void camera_init_dealer_view(MgCamera*);
-void camera_init_presenter_view(MgCamera*);
-void camera_init_slots_view(MgCamera*);
-void camera_init_flower_view(MgCamera*);
+void camera_project_to_screen(MinigameCamera*, void*, int*, int*);
+void camera_project_to_screen16(MinigameCamera*, void*, short*);
+void camera_update_matrices(MinigameCamera*);
+void camera_init_dealer_view(MinigameCamera*);
+void camera_init_presenter_view(MinigameCamera*);
+void camera_init_slots_view(MinigameCamera*);
+void camera_init_flower_view(MinigameCamera*);
 
 #endif

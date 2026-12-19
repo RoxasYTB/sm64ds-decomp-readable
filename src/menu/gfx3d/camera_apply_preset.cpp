@@ -13,7 +13,7 @@
 
 void camera_apply_preset(int preset)
 {
-    Ov007Camera* cam = g_menu_work->cameras[0];
+    MenuCamera* cam = g_menu_work->cameras[0];
     camera_reset(cam);
     switch (preset) {
         case CAMERA_PRESET_FIGURE:

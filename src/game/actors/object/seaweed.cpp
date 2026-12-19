@@ -8,8 +8,8 @@ enum DAObjWakameAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "engine/math/matrix_stack.h"
 
-extern ModelFile g_obj_wakame_model_file;
-extern AnimFile g_obj_wakame_wait_animation_file;
+extern ModelFileRef g_obj_wakame_model_file;
+extern AnimationFileRef g_obj_wakame_wait_animation_file;
 
 daObjWakame_c* da_obj_wakame_c_class_init(void)
 {
@@ -57,5 +57,5 @@ void daObjWakame_c::update_model_transform()
     m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_obj_wakame_model_file(ASSET_OBJ_WAKAME_BMD);
-AnimFile g_obj_wakame_wait_animation_file(ASSET_OBJ_WAKAME_WAIT_BCA);
+ModelFileRef g_obj_wakame_model_file(ASSET_OBJ_WAKAME_BMD);
+AnimationFileRef g_obj_wakame_wait_animation_file(ASSET_OBJ_WAKAME_WAIT_BCA);

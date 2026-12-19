@@ -16,28 +16,28 @@
 
 static inline void copy_vec3(VecFx32* dst, const VecFx32* src)
 {
-    *(Vector3Bits*)dst = *(const Vector3Bits*)src;
+    *(PackedVec3*)dst = *(const PackedVec3*)src;
 }
 
 struct SwingSideRows {
     u8 pad[0x20];
-    Vector3Bits x[2];
-    Vector3Bits y[2];
+    PackedVec3 x[2];
+    PackedVec3 y[2];
 };
 
-Ov007Swing* Ov007SwingParams::create_swing()
+MenuSwing* MenuSwingParams::create_swing()
 {
-    Ov007Swing* swing;
+    MenuSwing* swing;
     int chain_length;
     int i;
     int j;
-    Ov007PointList* chain;
+    MenuPointList* chain;
 
-    swing = (Ov007Swing*)menu_mem_alloc(0, sizeof(Ov007Swing));
+    swing = (MenuSwing*)menu_mem_alloc(0, sizeof(MenuSwing));
     swing->mesh = 0;
     swing->params = this;
     chain_length = this->chain_length;
-    (Vector3Bits&)swing->anchor = Vector3Bits();
+    (PackedVec3&)swing->anchor = PackedVec3();
     swing->chain_positions = (VecFx32*)menu_mem_alloc(0, chain_length * sizeof(VecFx32));
     swing->chain = point_list_create(SWING_CHAIN_SPRING_MODE, this->chain_length, this->chain_point_mass, 1);
     chain = swing->chain;
@@ -53,12 +53,12 @@ Ov007Swing* Ov007SwingParams::create_swing()
         {
             VecFx32 a = { 0, 0, 0 };
             a.x = j << 12;
-            ((SwingSideRows*)swing)->x[j] = (Vector3Bits&)a;
+            ((SwingSideRows*)swing)->x[j] = (PackedVec3&)a;
         }
         {
             VecFx32 b = { 0, 0, 0 };
             b.y = j << 12;
-            ((SwingSideRows*)swing)->y[j] = (Vector3Bits&)b;
+            ((SwingSideRows*)swing)->y[j] = (PackedVec3&)b;
         }
         swing->x_points[j] = follower_create(&swing->x_point_pos[j], this->side_point_mass);
         swing->y_points[j] = follower_create(&swing->y_point_pos[j], this->side_point_mass);
@@ -68,7 +68,7 @@ Ov007Swing* Ov007SwingParams::create_swing()
     return swing;
 }
 
-void Ov007Swing::free_swing()
+void MenuSwing::free_swing()
 {
     int i;
     for (i = 0; i < SWING_NUM_SIDE_POINTS; i++) {
@@ -82,7 +82,7 @@ void Ov007Swing::free_swing()
     menu_mem_free(this);
 }
 
-void Ov007Swing::place_swing(VecFx32* pos, int w, int h)
+void MenuSwing::place_swing(VecFx32* pos, int w, int h)
 {
     copy_vec3(&this->y_point_pos[1], pos);
     copy_vec3(&this->y_point_pos[0], &this->y_point_pos[1]);
@@ -95,7 +95,7 @@ void Ov007Swing::place_swing(VecFx32* pos, int w, int h)
     this->y_point_pos[1].y += h / 2;
 }
 
-void Ov007Swing::bind_to_mesh(Ov007Mesh* mesh)
+void MenuSwing::bind_to_mesh(MenuMesh* mesh)
 {
     int count;
     int i;
@@ -103,8 +103,8 @@ void Ov007Swing::bind_to_mesh(Ov007Mesh* mesh)
     int nearest_y;
     int column;
     int row;
-    Ov007Grid* grid;
-    Ov007Follower* point;
+    MenuGrid* grid;
+    MenuFollower* point;
     int old_z;
 
     count = mesh->grid->columns * mesh->grid->rows;
@@ -135,7 +135,7 @@ void Ov007Swing::bind_to_mesh(Ov007Mesh* mesh)
     }
 }
 
-void Ov007Swing::step_swing(int shift)
+void MenuSwing::step_swing(int shift)
 {
     int i;
     Vector316* normal;
@@ -177,7 +177,7 @@ static inline int Sign(int v)
     return (v >= 0) ? 1 : -1;
 }
 
-void Ov007Swing::get_sprite_offset(VecFx32* offset, u16* rot_x, u16* rot_y)
+void MenuSwing::get_sprite_offset(VecFx32* offset, u16* rot_x, u16* rot_y)
 {
     VecFx32 span;
     int angle_x, angle_y;

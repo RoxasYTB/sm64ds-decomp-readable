@@ -27,8 +27,8 @@ enum DAObjFmBattanAssetId {
 
 extern CLPSBlock s_fm_battan_clps_block;
 
-ModelFile g_fm_battan_model_file(ASSET_FM_BATTAN_BMD);
-ClsnFile g_fm_battan_collision_file(ASSET_FM_BATTAN_KCL);
+ModelFileRef g_fm_battan_model_file(ASSET_FM_BATTAN_BMD);
+CollisionFileRef g_fm_battan_collision_file(ASSET_FM_BATTAN_KCL);
 
 daObjFm_Battan_c* da_obj_fm_battan_c_class_init()
 {
@@ -49,7 +49,7 @@ int daObjFm_Battan_c::init_resources()
     KCLFile* file = dBgW_Kc::load_file(g_fm_battan_collision_file);
     m_mesh_collider.set_file(file, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_fm_battan_clps_block);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
 
     m_ang_vel_x = 0;
     m_state_timer = 0;
@@ -63,7 +63,7 @@ int daObjFm_Battan_c::behavior()
         case BATTAN_STATE_WAIT_PLAYER:
             if (dist_to_c_player() < FX32_CONST(1000)) {
                 m_state++;
-                Sound::play_bank3(NCS_SE_SCT_WALL_DOWN, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_WALL_DOWN, m_cam_space_pos);
             }
             break;
 
@@ -73,9 +73,9 @@ int daObjFm_Battan_c::behavior()
                 m_ang_vel_x = -DEG(22.5);
             m_angle.x += m_ang_vel_x;
             if (m_angle.x <= -DEG(90)) {
-                Vector3 offset;
-                Vector3 pos;
-                Vector3 dust_pos;
+                FxVec3 offset;
+                FxVec3 pos;
+                FxVec3 dust_pos;
 
                 m_angle.x = -DEG(90);
                 m_ang_vel_x = 0;
@@ -83,7 +83,7 @@ int daObjFm_Battan_c::behavior()
 
                 pos = m_pos;
                 earthquake(pos, FX32_CONST(16384));
-                Sound::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
 
                 offset.x = FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
                 offset.z = FX_MUL(FX_CosIdx((u16)m_angle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
@@ -101,7 +101,7 @@ int daObjFm_Battan_c::behavior()
             if (m_state_timer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
                 m_ang_vel_x = OBJ_FM_BATTAN_RISE_SPEED;
                 m_state++;
-                Sound::play_bank3(NCS_SE_SCT_WALL_UP, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_WALL_UP, m_cam_space_pos);
             } else {
                 m_state_timer++;
             }

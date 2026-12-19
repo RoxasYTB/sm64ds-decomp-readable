@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-typedef struct Ov007MenuState {
+typedef struct MenuMenuState {
     s16 current_state;
     s16 requested_state;
     s32 state_work;
@@ -11,10 +11,10 @@ typedef struct Ov007MenuState {
     s16 previous_state;
     u32 state_ticks;
 #ifdef __cplusplus
-    static Ov007MenuState* create(int initial_state);
+    static MenuMenuState* create(int initial_state);
     void init(int initial_state);
 #endif
-} Ov007MenuState;
+} MenuMenuState;
 
 #define STATE_TICKS_MAX 0xffffffffU
 
@@ -91,6 +91,6 @@ enum ButtonLayout {
     BUTTONS_SETTINGS = 14
 };
 
-typedef char Ov007MenuStateSizeMustBe16[sizeof(Ov007MenuState) == 16 ? 1 : -1];
+typedef char Ov007MenuStateSizeMustBe16[sizeof(MenuMenuState) == 16 ? 1 : -1];
 
 #endif

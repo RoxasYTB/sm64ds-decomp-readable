@@ -3,7 +3,7 @@
 
 #define OAM_ATTR3_LAST 0xffff
 
-struct OamAttr {
+struct OamEntry {
     unsigned short attr0;
     unsigned short attr1;
     unsigned short attr2;

@@ -23,8 +23,8 @@ enum DaObjCtMecha11CAssetId {
 #define OBJ_CT_MECHA11_PHASE_FRAME_STEP 30
 #define OBJ_CT_MECHA11_STOP_FRAMES 5
 
-extern ClsnFile rotating_clock_hand_clsn_file;
-extern ModelFile rotating_clock_hand_model_file;
+extern CollisionFileRef rotating_clock_hand_clsn_file;
+extern ModelFileRef rotating_clock_hand_model_file;
 extern unsigned char g_level_entry_band;
 extern CLPSBlock s_obj_ct_mecha11_clps;
 
@@ -133,7 +133,7 @@ int daObjCtMecha11_c::init_resources()
     m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_ct_mecha11_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     m_mesh_collider.set_edge_tolerance_shift(0);
-    Vector3 v;
+    FxVec3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
@@ -151,5 +151,5 @@ daObjCtMecha11_c* da_obj_ct_mecha11_c_class_init()
     return new daObjCtMecha11_c();
 }
 
-ModelFile rotating_clock_hand_model_file(ASSET_CT_MECHA_OBJ11_BMD);
-ClsnFile rotating_clock_hand_clsn_file(ASSET_CT_MECHA_OBJ11_KCL);
+ModelFileRef rotating_clock_hand_model_file(ASSET_CT_MECHA_OBJ11_BMD);
+CollisionFileRef rotating_clock_hand_clsn_file(ASSET_CT_MECHA_OBJ11_KCL);

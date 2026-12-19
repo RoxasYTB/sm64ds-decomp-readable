@@ -10,11 +10,11 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daSnowman_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daSnowman_c::*enter)();
         int (daSnowman_c::*execute)();
 
-        State(int (daSnowman_c::*enter_fn)(), int (daSnowman_c::*execute_fn)())
+        MachineState(int (daSnowman_c::*enter_fn)(), int (daSnowman_c::*execute_fn)())
             : enter(enter_fn)
             , execute(execute_fn)
         { }
@@ -24,10 +24,10 @@ struct daSnowman_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_matrix;
+    Mat4x3 m_shadow_matrix;
 
-    Matrix4x3 m_cap_matrix;
-    State* m_state;
+    Mat4x3 m_cap_matrix;
+    MachineState* m_state;
 
     u32 m_snowball_id;
     s32 m_cap_unique_id;
@@ -43,9 +43,9 @@ struct daSnowman_c : dEnemyBase_c {
     s32 m_path_node_count;
     s32 m_path_node_index;
     u8 pad_428[0xc];
-    Vector3 m_hand_pos;
-    Vector3 m_cap_pos;
-    Vector3 m_home_pos;
+    FxVec3 m_hand_pos;
+    FxVec3 m_cap_pos;
+    FxVec3 m_home_pos;
     s32 m_hop_step;
     s32 m_sink_offset_y;
     u32 mParticleID1;
@@ -90,7 +90,7 @@ struct daSnowman_c : dEnemyBase_c {
     int state_hop_enter();
     int state_walk_execute();
     int state_walk_enter();
-    int set_state(State* state);
+    int set_state(MachineState* state);
     void update_model_matrices();
 };
 

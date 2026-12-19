@@ -43,7 +43,7 @@ typedef union {
         u32 dummy : 5;
     } e;
     u32 raw;
-    u16 halfs[2];
+    u16 half_words[2];
 } spi_tp_data;
 
 #define GX_LCD_SIZE_X 256
@@ -54,7 +54,7 @@ typedef union {
 #define TP_CALIBRATE_ORIGIN_SCALE_SHIFT 2
 #define TP_CALIBRATE_DOT_INV_SCALE_SHIFT (28 - TP_CALIBRATE_DOT_SCALE_SHIFT)
 
-static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err);
+static void TPi_TpCallback(PXIFifoTag tag, u32 payload, BOOL err);
 
 typedef struct {
     s32 x0;
@@ -77,7 +77,7 @@ static struct {
     vu16 state;
     vu16 err_flg;
     vu16 command_flg;
-} tpState;
+} s_tp_state;
 
 static inline BOOL TPi_SamplingNow(void)
 {
@@ -133,37 +133,37 @@ static inline BOOL TPi_SetupStability(u8 retry, u16 range)
     return TRUE;
 }
 
-static inline void TPi_CopyTpFromSystemWork(TPData* result)
+static inline void TPi_CopyTpFromSystemWork(TPData* outcome)
 {
     spi_tp_data spi_tp;
 
-    spi_tp.halfs[0] = *(u16*)(&(OS_GetSystemWork()->touch_panel[0]));
-    spi_tp.halfs[1] = *(u16*)(&(OS_GetSystemWork()->touch_panel[2]));
+    spi_tp.half_words[0] = *(u16*)(&(OS_GetSystemWork()->touch_panel[0]));
+    spi_tp.half_words[1] = *(u16*)(&(OS_GetSystemWork()->touch_panel[2]));
 
-    result->x = spi_tp.e.x;
-    result->y = spi_tp.e.y;
-    result->touch = (u8)spi_tp.e.touch;
-    result->validity = (u8)spi_tp.e.validity;
+    outcome->x = spi_tp.e.x;
+    outcome->y = spi_tp.e.y;
+    outcome->touch = (u8)spi_tp.e.touch;
+    outcome->validity = (u8)spi_tp.e.validity;
 }
 
 static inline void TPi_ErrorAtPxi(TPRequestCommand command)
 {
-    tpState.err_flg |= (1 << command);
+    s_tp_state.err_flg |= (1 << command);
 
-    if (tpState.callback) {
-        (tpState.callback)(command, TP_RESULT_PXI_BUSY, 0);
+    if (s_tp_state.callback) {
+        (s_tp_state.callback)(command, TP_RESULT_PXI_BUSY, 0);
     }
 }
 
-static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err)
+static void TPi_TpCallback(PXIFifoTag tag, u32 payload, BOOL err)
 {
 #pragma unused(tag)
 
-    u16 result;
+    u16 outcome;
     u16 command;
 
-    result = (data & SPI_PXI_DATA_MASK);
-    command = ((result & TP_RESULT_COMMAND_MASK) >> TP_RESULT_COMMAND_SHIFT);
+    outcome = (payload & SPI_PXI_DATA_MASK);
+    command = ((outcome & TP_RESULT_COMMAND_MASK) >> TP_RESULT_COMMAND_SHIFT);
 
     if (err) {
         TPi_ErrorAtPxi(command);
@@ -171,61 +171,61 @@ static void TPi_TpCallback(PXIFifoTag tag, u32 data, BOOL err)
     }
 
     if (command == SPI_PXI_COMMAND_TP_AUTO_SAMPLING) {
-        tpState.index++;
+        s_tp_state.index++;
 
-        if (tpState.index >= tpState.bufSize) {
-            tpState.index = 0;
+        if (s_tp_state.index >= s_tp_state.bufSize) {
+            s_tp_state.index = 0;
         }
 
-        TPi_CopyTpFromSystemWork(&tpState.samplingBufs[tpState.index]);
+        TPi_CopyTpFromSystemWork(&s_tp_state.samplingBufs[s_tp_state.index]);
 
-        if (tpState.callback) {
-            (tpState.callback)(command, TP_RESULT_SUCCESS, (u8)tpState.index);
+        if (s_tp_state.callback) {
+            (s_tp_state.callback)(command, TP_RESULT_SUCCESS, (u8)s_tp_state.index);
         }
 
         return;
     }
 
-    if (!(data & SPI_PXI_END_BIT)) {
+    if (!(payload & SPI_PXI_END_BIT)) {
         return;
     }
 
-    switch ((result & TP_RESULT_DATA_MASK)) {
+    switch ((outcome & TP_RESULT_DATA_MASK)) {
         case SPI_PXI_RESULT_SUCCESS:
             switch (command) {
                 case SPI_PXI_COMMAND_TP_SAMPLING:
-                    TPi_CopyTpFromSystemWork(&tpState.buf);
-                    tpState.state = TP_STATE_READY;
+                    TPi_CopyTpFromSystemWork(&s_tp_state.buf);
+                    s_tp_state.state = TP_STATE_READY;
                     break;
                 case SPI_PXI_COMMAND_TP_AUTO_ON:
-                    tpState.state = TP_STATE_AUTO_SAMPLING;
+                    s_tp_state.state = TP_STATE_AUTO_SAMPLING;
                     break;
                 case SPI_PXI_COMMAND_TP_AUTO_OFF:
-                    tpState.state = TP_STATE_READY;
+                    s_tp_state.state = TP_STATE_READY;
                     break;
             }
 
-            tpState.command_flg &= ~(1 << command);
+            s_tp_state.command_flg &= ~(1 << command);
 
-            if (tpState.callback) {
-                (tpState.callback)(command, TP_RESULT_SUCCESS, 0);
+            if (s_tp_state.callback) {
+                (s_tp_state.callback)(command, TP_RESULT_SUCCESS, 0);
             }
 
             break;
         case SPI_PXI_RESULT_EXCLUSIVE:
-            result = TP_RESULT_EXCLUSIVE;
+            outcome = TP_RESULT_EXCLUSIVE;
             goto common;
         case SPI_PXI_RESULT_INVALID_PARAMETER:
-            result = TP_RESULT_INVALID_PARAMETER;
+            outcome = TP_RESULT_INVALID_PARAMETER;
             goto common;
         case SPI_PXI_RESULT_ILLEGAL_STATUS:
-            result = TP_RESULT_ILLEGAL_STATUS;
+            outcome = TP_RESULT_ILLEGAL_STATUS;
         common:
-            tpState.err_flg |= (1 << command);
-            tpState.command_flg &= ~(1 << command);
+            s_tp_state.err_flg |= (1 << command);
+            s_tp_state.command_flg &= ~(1 << command);
 
-            if (tpState.callback) {
-                (tpState.callback)(command, (result & TP_RESULT_DATA_MASK), 0);
+            if (s_tp_state.callback) {
+                (s_tp_state.callback)(command, (outcome & TP_RESULT_DATA_MASK), 0);
             }
             break;
 
@@ -248,13 +248,13 @@ void TP_Init(void)
 
     PXI_Init();
 
-    tpState.index = 0;
-    tpState.callback = NULL;
-    tpState.samplingBufs = NULL;
-    tpState.state = TP_STATE_READY;
-    tpState.calibrate_flg = FALSE;
-    tpState.command_flg = 0;
-    tpState.err_flg = 0;
+    s_tp_state.index = 0;
+    s_tp_state.callback = NULL;
+    s_tp_state.samplingBufs = NULL;
+    s_tp_state.state = TP_STATE_READY;
+    s_tp_state.calibrate_flg = FALSE;
+    s_tp_state.command_flg = 0;
+    s_tp_state.err_flg = 0;
 
     while (!PXI_IsCallbackReady(PXI_FIFO_TAG_TOUCHPANEL, PXI_PROC_ARM7)) {
     }
@@ -264,24 +264,24 @@ void TP_Init(void)
 
 BOOL TP_GetUserInfo(TPCalibrateParam* calibrate)
 {
-    NVRAMConfig* info = (NVRAMConfig*)(OS_GetSystemWork()->nvramUserInfo);
+    NVRAMConfig* details = (NVRAMConfig*)(OS_GetSystemWork()->nvramUserInfo);
 
-    u16 x1, y1, x2, y2, dx1, dy1, dx2, dy2;
+    u16 x_end, y_end, x2, y2, dx1, dy1, dx2, dy2;
 
-    x1 = info->ncd.tp.raw_x1;
-    y1 = info->ncd.tp.raw_y1;
-    dx1 = (info->ncd.tp.dx1);
-    dy1 = (info->ncd.tp.dy1);
-    x2 = info->ncd.tp.raw_x2;
-    y2 = info->ncd.tp.raw_y2;
-    dx2 = (info->ncd.tp.dx2);
-    dy2 = (info->ncd.tp.dy2);
+    x_end = details->ncd.tp.raw_x1;
+    y_end = details->ncd.tp.raw_y1;
+    dx1 = (details->ncd.tp.dx1);
+    dy1 = (details->ncd.tp.dy1);
+    x2 = details->ncd.tp.raw_x2;
+    y2 = details->ncd.tp.raw_y2;
+    dx2 = (details->ncd.tp.dx2);
+    dy2 = (details->ncd.tp.dy2);
 
-    if (x1 == 0 && x2 == 0 && y1 == 0 && y2 == 0) {
+    if (x_end == 0 && x2 == 0 && y_end == 0 && y2 == 0) {
         return FALSE;
     }
 
-    if (TP_CalcCalibrateParam(calibrate, x1, y1, dx1, dy1, x2, y2, dx2, dy2) != 0) {
+    if (TP_CalcCalibrateParam(calibrate, x_end, y_end, dx1, dy1, x2, y2, dx2, dy2) != 0) {
         return FALSE;
     }
 
@@ -290,116 +290,116 @@ BOOL TP_GetUserInfo(TPCalibrateParam* calibrate)
 
 void TP_SetCalibrateParam(const TPCalibrateParam* param)
 {
-    OSIntrMode enabled;
+    OSIntrMode saved_irq;
 
     if (param == NULL) {
-        tpState.calibrate_flg = FALSE;
+        s_tp_state.calibrate_flg = FALSE;
         return;
     }
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
     CP_SetDiv32_32(TP_DIV_ONE, param->xDotSize);
 
-    tpState.calibrate.x0 = param->x0;
-    tpState.calibrate.xDotSize = param->xDotSize;
-    tpState.calibrate.x_dot_size_inv = CP_GetDivResult32();
+    s_tp_state.calibrate.x0 = param->x0;
+    s_tp_state.calibrate.xDotSize = param->xDotSize;
+    s_tp_state.calibrate.x_dot_size_inv = CP_GetDivResult32();
 
     CP_SetDiv32_32(TP_DIV_ONE, param->yDotSize);
 
-    tpState.calibrate.y0 = param->y0;
-    tpState.calibrate.yDotSize = param->yDotSize;
-    tpState.calibrate.y_dot_size_inv = CP_GetDivResult32();
+    s_tp_state.calibrate.y0 = param->y0;
+    s_tp_state.calibrate.yDotSize = param->yDotSize;
+    s_tp_state.calibrate.y_dot_size_inv = CP_GetDivResult32();
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 
-    tpState.calibrate_flg = TRUE;
+    s_tp_state.calibrate_flg = TRUE;
 }
 
 void TP_RequestSamplingAsync(void)
 {
-    OSIntrMode enabled;
+    OSIntrMode saved_irq;
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
     if (TPi_SamplingNow() == FALSE) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         TPi_ErrorAtPxi(TP_REQUEST_COMMAND_SAMPLING);
         return;
     }
 
-    tpState.command_flg |= TP_REQUEST_COMMAND_FLAG_SAMPLING;
-    tpState.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SAMPLING;
+    s_tp_state.command_flg |= TP_REQUEST_COMMAND_FLAG_SAMPLING;
+    s_tp_state.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SAMPLING;
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
-u32 TP_GetCalibratedResult(TPData* result)
+u32 TP_GetCalibratedResult(TPData* outcome)
 {
-    if (tpState.err_flg & TP_REQUEST_COMMAND_FLAG_SAMPLING) {
+    if (s_tp_state.err_flg & TP_REQUEST_COMMAND_FLAG_SAMPLING) {
         return 1;
     }
 
-    *result = tpState.buf;
-    TP_GetCalibratedPoint(result, result);
+    *outcome = s_tp_state.buf;
+    TP_GetCalibratedPoint(outcome, outcome);
     return 0;
 }
 
-u32 TP_WaitCalibratedResult(TPData* result)
+u32 TP_WaitCalibratedResult(TPData* outcome)
 {
     TP_WaitBusy(TP_REQUEST_COMMAND_FLAG_SAMPLING);
-    return TP_GetCalibratedResult(result);
+    return TP_GetCalibratedResult(outcome);
 }
 
 void TP_RequestAutoSamplingStartAsync(u16 vcount, u16 frequence, TPData samplingBufs[], u16 bufSize)
 {
     u32 i;
-    OSIntrMode enabled;
+    OSIntrMode saved_irq;
 
-    tpState.samplingBufs = samplingBufs;
-    tpState.index = 0;
-    tpState.frequence = frequence;
-    tpState.bufSize = bufSize;
+    s_tp_state.samplingBufs = samplingBufs;
+    s_tp_state.index = 0;
+    s_tp_state.frequence = frequence;
+    s_tp_state.bufSize = bufSize;
 
     for (i = 0; i < bufSize; i++) {
-        tpState.samplingBufs[i].touch = TP_TOUCH_OFF;
+        s_tp_state.samplingBufs[i].touch = TP_TOUCH_OFF;
     }
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
     if ((u8)TPi_AutoSamplingOn(vcount, frequence) == FALSE) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         TPi_ErrorAtPxi(TP_REQUEST_COMMAND_AUTO_ON);
         return;
     }
 
-    tpState.command_flg |= TP_REQUEST_COMMAND_FLAG_AUTO_ON;
-    tpState.err_flg &= ~TP_REQUEST_COMMAND_FLAG_AUTO_ON;
+    s_tp_state.command_flg |= TP_REQUEST_COMMAND_FLAG_AUTO_ON;
+    s_tp_state.err_flg &= ~TP_REQUEST_COMMAND_FLAG_AUTO_ON;
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 void TP_RequestSetStabilityAsync(u8 retry, u16 range)
 {
-    OSIntrMode enabled;
+    OSIntrMode saved_irq;
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
     if (TPi_SetupStability(retry, range) == FALSE) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         TPi_ErrorAtPxi(TP_REQUEST_COMMAND_SET_STABILITY);
         return;
     }
 
-    tpState.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
-    tpState.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
+    s_tp_state.command_flg |= TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
+    s_tp_state.err_flg &= ~TP_REQUEST_COMMAND_FLAG_SET_STABILITY;
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 u16 TP_GetLatestIndexInAuto(void)
 {
-    return tpState.index;
+    return s_tp_state.index;
 }
 
 #define IN_S16_RANGE(x) ((x) < 0x8000 && (x) >= -0x8000)
@@ -416,9 +416,9 @@ u32 TP_CalcCalibrateParam(
         u16 dy2
 )
 {
-    s32 rx_width, dx_width, ry_width, dy_width;
-    s32 tmp32;
-    OSIntrMode enabled;
+    s32 rx_span, dx_width, ry_span, dy_span;
+    s32 div_tmp;
+    OSIntrMode saved_irq;
 
     if (raw_x1 >= TP_RAW_MAX || raw_y1 >= TP_RAW_MAX || raw_x2 >= TP_RAW_MAX || raw_y2 >= TP_RAW_MAX) {
         return 1;
@@ -430,47 +430,47 @@ u32 TP_CalcCalibrateParam(
         return 1;
     }
 
-    rx_width = raw_x1 - raw_x2;
+    rx_span = raw_x1 - raw_x2;
     dx_width = dx1 - dx2;
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
-    CP_SetDiv32_32((rx_width) << TP_CALIBRATE_DOT_SCALE_SHIFT, dx_width);
+    CP_SetDiv32_32((rx_span) << TP_CALIBRATE_DOT_SCALE_SHIFT, dx_width);
 
-    ry_width = raw_y1 - raw_y2;
-    dy_width = dy1 - dy2;
+    ry_span = raw_y1 - raw_y2;
+    dy_span = dy1 - dy2;
 
-    tmp32 = CP_GetDivResult32();
-    CP_SetDiv32_32((ry_width) << TP_CALIBRATE_DOT_SCALE_SHIFT, dy_width);
+    div_tmp = CP_GetDivResult32();
+    CP_SetDiv32_32((ry_span) << TP_CALIBRATE_DOT_SCALE_SHIFT, dy_span);
 
-    if (!IN_S16_RANGE(tmp32)) {
-        OS_RestoreInterrupts(enabled);
+    if (!IN_S16_RANGE(div_tmp)) {
+        OS_RestoreInterrupts(saved_irq);
         return 1;
     }
-    calibrate->xDotSize = tmp32;
-    tmp32 = (s16)((((raw_x1 + raw_x2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dx1 + dx2) * calibrate->xDotSize))
+    calibrate->xDotSize = div_tmp;
+    div_tmp = (s16)((((raw_x1 + raw_x2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dx1 + dx2) * calibrate->xDotSize))
                   >> (TP_CALIBRATE_DOT_SCALE_SHIFT - TP_CALIBRATE_ORIGIN_SCALE_SHIFT + 1));
-    if (!IN_S16_RANGE(tmp32)) {
-        OS_RestoreInterrupts(enabled);
+    if (!IN_S16_RANGE(div_tmp)) {
+        OS_RestoreInterrupts(saved_irq);
         return 1;
     }
-    calibrate->x0 = tmp32;
+    calibrate->x0 = div_tmp;
 
-    tmp32 = CP_GetDivResult32();
-    OS_RestoreInterrupts(enabled);
+    div_tmp = CP_GetDivResult32();
+    OS_RestoreInterrupts(saved_irq);
 
-    if (!IN_S16_RANGE(tmp32)) {
+    if (!IN_S16_RANGE(div_tmp)) {
         return 1;
     }
 
-    calibrate->yDotSize = tmp32;
-    tmp32 = (s16)((((raw_y1 + raw_y2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dy1 + dy2) * calibrate->yDotSize))
+    calibrate->yDotSize = div_tmp;
+    div_tmp = (s16)((((raw_y1 + raw_y2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dy1 + dy2) * calibrate->yDotSize))
                   >> (TP_CALIBRATE_DOT_SCALE_SHIFT - TP_CALIBRATE_ORIGIN_SCALE_SHIFT + 1));
-    if (!IN_S16_RANGE(tmp32)) {
+    if (!IN_S16_RANGE(div_tmp)) {
         return 1;
     }
 
-    calibrate->y0 = tmp32;
+    calibrate->y0 = div_tmp;
 
     return 0;
 }
@@ -484,12 +484,12 @@ void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
         MAX_Y = GX_LCD_SIZE_Y - 1
     };
 
-    if (!tpState.calibrate_flg) {
+    if (!s_tp_state.calibrate_flg) {
         *disp = *raw;
         return;
     }
 
-    cal = &tpState.calibrate;
+    cal = &s_tp_state.calibrate;
 
     disp->touch = raw->touch;
     disp->validity = raw->validity;
@@ -523,11 +523,11 @@ void TP_GetCalibratedPoint(TPData* disp, const TPData* raw)
 
 void TP_WaitBusy(TPRequestCommandFlag command_flgs)
 {
-    while (tpState.command_flg & command_flgs) {
+    while (s_tp_state.command_flg & command_flgs) {
     }
 }
 
 u32 TP_CheckError(TPRequestCommandFlag command_flgs)
 {
-    return (tpState.err_flg & command_flgs);
+    return (s_tp_state.err_flg & command_flgs);
 }

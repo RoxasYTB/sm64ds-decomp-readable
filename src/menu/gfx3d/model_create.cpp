@@ -5,14 +5,14 @@
 #include "engine/model/model_simple.h"
 #include "menu/gfx3d/gfx3d.h"
 
-Ov007Model* model_create(struct BMDFile* file, int flags)
+MenuModel* model_create(struct BMDFile* file, int flags)
 {
-    Ov007Model* model;
-    struct ModelComponents* mc;
+    MenuModel* model;
+    struct ModelParts* mc;
     int n;
 
-    model = (Ov007Model*)menu_mem_alloc(0, sizeof(Ov007Model));
-    model->model = (ModelComponents*)menu_mem_alloc(0, sizeof(struct ModelComponents));
+    model = (MenuModel*)menu_mem_alloc(0, sizeof(MenuModel));
+    model->model = (ModelParts*)menu_mem_alloc(0, sizeof(struct ModelParts));
     mc = model->model;
     model->material_tex_params = (int*)menu_mem_alloc(0, file->num_materials << 2);
     model->flags = flags;
@@ -26,14 +26,14 @@ Ov007Model* model_create(struct BMDFile* file, int flags)
     model->tex_seq_anims = 0;
     model->tex_seq_anim = 0;
     n = bmd_get_transform_buffer_size(file);
-    model->transforms = (Matrix4x3*)menu_mem_alloc(0, n);
+    model->transforms = (Mat4x3*)menu_mem_alloc(0, n);
     if (model->flags & OV007_MODEL_HALF_RATE_FILL)
-        model->next_transforms = (Matrix4x3*)menu_mem_alloc(0, n);
+        model->next_transforms = (Mat4x3*)menu_mem_alloc(0, n);
     else
         model->next_transforms = 0;
     if (model->flags & OV007_MODEL_CROSSFADE) {
         model->blend_buffer = menu_mem_alloc(0, bmd_get_blend_buffer_size(file));
-        model->blend_anim = Ov007AnimPlayer::create();
+        model->blend_anim = MenuAnimPlayer::create();
     } else {
         model->blend_buffer = 0;
         model->blend_anim = 0;

@@ -1,15 +1,15 @@
 #ifndef SM64DS_LEVEL_RNG_H
 #define SM64DS_LEVEL_RNG_H
 
-struct LevelRng {
+struct CourseRandom {
     int value;
-    LevelRng();
-    LevelRng(int);
-    ~LevelRng();
+    CourseRandom();
+    CourseRandom(int);
+    ~CourseRandom();
 };
 
-extern LevelRng g_actor_rng;
-extern LevelRng g_minigame_rng;
+extern CourseRandom g_actor_rng;
+extern CourseRandom g_minigame_rng;
 
 #define MG_RAND(n) ((((unsigned int)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff) * (n) >> 15)
 

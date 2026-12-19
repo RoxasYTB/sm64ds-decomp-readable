@@ -1,28 +1,28 @@
 #include "engine/file/file_system.h"
 #include "nitro/isd/isd_debugger.h"
 
-static inline u32 FS_GetFileImageTop(volatile const FSFile* p_file)
+static inline u32 FS_GetFileImageTop(volatile const FSFile* file_ptr)
 {
-    return p_file->prop.file.top;
+    return file_ptr->prop.file.top;
 }
 
-int myFS_LoadOverlayImage(FSOverlayInfo* p_ovi)
+int myFS_LoadOverlayImage(FSOverlayInfo* ovi)
 {
-    FSFile p_file[1];
-    FS_InitFile(p_file);
+    FSFile file_ptr[1];
+    FS_InitFile(file_ptr);
 
-    if (!myFS_OpenFileFast(p_file, FS_GetOverlayFileID(p_ovi))) {
+    if (!myFS_OpenFileFast(file_ptr, FS_GetOverlayFileID(ovi))) {
         return 0;
     }
 
-    FS_ClearOverlayImage(p_ovi);
-    myFS_ReadFile(p_file, FS_GetOverlayAddress(p_ovi), FS_GetLength(p_file));
+    FS_ClearOverlayImage(ovi);
+    myFS_ReadFile(file_ptr, FS_GetOverlayAddress(ovi), FS_GetLength(file_ptr));
     _ISDbgLib_RegistOverlayInfo(
-            (p_ovi->target == MI_PROCESSOR_ARM9) ? OVERLAYPROC_ARM9 : OVERLAYPROC_ARM7,
-            (u32)FS_GetOverlayAddress(p_ovi),
-            FS_GetFileImageTop(p_file),
-            FS_GetOverlayImageSize(p_ovi)
+            (ovi->target == MI_PROCESSOR_ARM9) ? OVERLAYPROC_ARM9 : OVERLAYPROC_ARM7,
+            (u32)FS_GetOverlayAddress(ovi),
+            FS_GetFileImageTop(file_ptr),
+            FS_GetOverlayImageSize(ovi)
     );
-    FS_CloseFile(p_file);
+    FS_CloseFile(file_ptr);
     return 1;
 }

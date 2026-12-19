@@ -6,12 +6,12 @@ void level_rng_destroy(void)
 { }
 
 extern "C" {
-struct LevelRng;
+struct CourseRandom;
 
 extern void random_state_seed(int* p, int v);
 extern void set_sound_mode(int mode);
 extern unsigned char g_backlight_enabled;
-extern struct LevelRng g_minigame_rng;
+extern struct CourseRandom g_minigame_rng;
 extern unsigned char g_sound_mode;
 
 void init_backlight_and_random(void)

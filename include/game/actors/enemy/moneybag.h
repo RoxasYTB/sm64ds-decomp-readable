@@ -16,9 +16,9 @@ struct daGmch_c : dActor_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 m_matrix;
+    Mat4x3 m_matrix;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
     void* m_state_pmf_pair;
 

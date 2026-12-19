@@ -5,35 +5,35 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "engine/math/matrix_types.h"
 
-void camera_reset(Ov007Camera* cam)
+void camera_reset(MenuCamera* menu_camera)
 {
-    cam->eye.y = 0;
-    cam->eye.x = cam->eye.y;
-    cam->eye.z = FX32_ONE;
-    cam->target.z = 0;
-    cam->target.y = cam->target.z;
-    cam->target.x = cam->target.y;
-    cam->distance = 0;
-    cam->half34 = 0;
-    cam->azimuth = cam->half34;
-    cam->elevation = cam->azimuth;
-    cam->up.z = 0;
-    cam->up.x = cam->up.z;
-    cam->up.y = FX32_ONE;
-    cam->near_z = 0x1000;
-    cam->far_z = 0x190000;
-    cam->fovy = (short)FX_DivS32(0x1e0000, 360);
+    menu_camera->eye.y = 0;
+    menu_camera->eye.x = menu_camera->eye.y;
+    menu_camera->eye.z = FX32_ONE;
+    menu_camera->target.z = 0;
+    menu_camera->target.y = menu_camera->target.z;
+    menu_camera->target.x = menu_camera->target.y;
+    menu_camera->distance = 0;
+    menu_camera->half34 = 0;
+    menu_camera->azimuth = menu_camera->half34;
+    menu_camera->elevation = menu_camera->azimuth;
+    menu_camera->up.z = 0;
+    menu_camera->up.x = menu_camera->up.z;
+    menu_camera->up.y = FX32_ONE;
+    menu_camera->near_z = 0x1000;
+    menu_camera->far_z = 0x190000;
+    menu_camera->fovy = (short)FX_DivS32(0x1e0000, 360);
     long long l = FX_DivFx64c(FX32_CONST(4), FX32_CONST(3));
-    cam->aspect = l;
-    cam->viewport_min_x = 0;
-    cam->viewport_max_x = 0xff;
-    cam->viewport_min_y = 0;
-    cam->viewport_max_y = 0xbf;
-    cam->word_cc = 0x1000;
-    cam->word_d0 = 0xc00;
-    MTX_Identity43_(&cam->view_matrix);
-    MTX_Identity44_(cam->proj_matrix);
-    cam->scale_w = 0x1000;
-    cam->word00 = 0;
-    cam->tweening = 0;
+    menu_camera->aspect = l;
+    menu_camera->viewport_min_x = 0;
+    menu_camera->viewport_max_x = 0xff;
+    menu_camera->viewport_min_y = 0;
+    menu_camera->viewport_max_y = 0xbf;
+    menu_camera->word_cc = 0x1000;
+    menu_camera->word_d0 = 0xc00;
+    MTX_Identity43_(&menu_camera->view_matrix);
+    MTX_Identity44_(menu_camera->proj_matrix);
+    menu_camera->scale_w = 0x1000;
+    menu_camera->word00 = 0;
+    menu_camera->tweening = 0;
 }

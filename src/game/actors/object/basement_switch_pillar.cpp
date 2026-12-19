@@ -14,8 +14,8 @@ enum DAObjC0SwitchActorId {
     ACTOR_C0_SWITCH = 34,
 };
 
-extern ModelFile g_c0_switch_model_file;
-extern ClsnFile g_c0_switch_collision_file;
+extern ModelFileRef g_c0_switch_model_file;
+extern CollisionFileRef g_c0_switch_collision_file;
 
 extern CLPSBlock s_obj_c0_switch_clps;
 
@@ -78,5 +78,5 @@ void daObjC0_Switch_c::on_ground_pounded(dActor_c& other)
     }
 }
 
-ModelFile g_c0_switch_model_file(ASSET_C0_SWITCH_BMD);
-ClsnFile g_c0_switch_collision_file(ASSET_C0_SWITCH_KCL);
+ModelFileRef g_c0_switch_model_file(ASSET_C0_SWITCH_BMD);
+CollisionFileRef g_c0_switch_collision_file(ASSET_C0_SWITCH_KCL);

@@ -18,42 +18,42 @@ typedef int BOOL;
 
 #define WM_NUM_MAX_CHILD 15
 
-WMErrCode WM_SetIndCallback(WMCallbackFunc callback)
+WMErrCode WM_SetIndCallback(WMCallbackFunc handler)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     OSIntrMode e;
 
     e = OS_DisableInterrupts();
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS) {
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS) {
         OS_RestoreInterrupts(e);
-        return result;
+        return outcome;
     }
 
-    WM_GetSystemWork()->indCallback = callback;
+    WM_GetSystemWork()->indCallback = handler;
     OS_RestoreInterrupts(e);
 
     return WM_ERRCODE_SUCCESS;
 }
 
-WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void* arg)
+WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc handler, void* arg)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     OSIntrMode e;
 
     e = OS_DisableInterrupts();
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS) {
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS) {
         OS_RestoreInterrupts(e);
-        return result;
+        return outcome;
     }
 
     {
         WMArm9Buf* p = WM_GetSystemWork();
 
-        p->portCallbackTable[port] = callback;
+        p->portCallbackTable[port] = handler;
         p->portCallbackArgument[port] = arg;
     }
 
@@ -64,12 +64,12 @@ WMErrCode WM_SetPortCallback(u16 port, WMCallbackFunc callback, void* arg)
 
 WMErrCode WM_ReadStatus(WMStatus* status_buf)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS)
-        return result;
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS)
+        return outcome;
 
     if (status_buf == NULL)
         return WM_ERRCODE_INVALID_PARAM;
@@ -82,12 +82,12 @@ WMErrCode WM_ReadStatus(WMStatus* status_buf)
 
 int WM_GetMPSendBufferSize(void)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     int max_send_size;
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
-    if (result != WM_ERRCODE_SUCCESS)
+    outcome = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    if (outcome != WM_ERRCODE_SUCCESS)
         return 0;
 
     DC_InvalidateRange(&(p->status->mp_flag), sizeof(u32));
@@ -102,14 +102,14 @@ int WM_GetMPSendBufferSize(void)
 
 int WM_GetMPReceiveBufferSize(void)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     BOOL is_parent;
     int max_receive_size;
     int maxEntry;
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
-    if (result != WM_ERRCODE_SUCCESS)
+    outcome = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    if (outcome != WM_ERRCODE_SUCCESS)
         return 0;
 
     DC_InvalidateRange(&(p->status->mp_flag), sizeof(u32));
@@ -140,12 +140,12 @@ int WM_GetMPReceiveBufferSize(void)
 WMMpRecvData* WM_ReadMPData(const WMMpRecvHeader* header, u16 aid)
 {
     int i;
-    WMErrCode result;
+    WMErrCode outcome;
     WMMpRecvData* recvdata_p[WM_NUM_MAX_CHILD];
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS)
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS)
         return NULL;
 
     if ((aid < 1) || (aid > WM_NUM_MAX_CHILD))
@@ -174,11 +174,11 @@ WMMpRecvData* WM_ReadMPData(const WMMpRecvHeader* header, u16 aid)
 
 u16 WM_GetAllowedChannel(void)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WMi_CheckIdle();
-    if (result != WM_ERRCODE_SUCCESS)
+    outcome = WMi_CheckIdle();
+    if (outcome != WM_ERRCODE_SUCCESS)
         return 0;
 
     DC_InvalidateRange(&(p->status->allowedChannel), sizeof(u16));
@@ -187,11 +187,11 @@ u16 WM_GetAllowedChannel(void)
 
 WMLinkLevel WM_GetLinkLevel(void)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS)
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS)
         return WM_LINK_LEVEL_0;
 
     DC_InvalidateRange(&(p->status->state), sizeof(u16));

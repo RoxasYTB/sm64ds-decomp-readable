@@ -9,7 +9,7 @@
 
 void title_update_return(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     int from_restart = (work->states[STATES_SCREEN]->previous_state == SCREEN_TITLE_RESTART);
     if (work->states[STATES_STEP]->state_ticks != 0)
         return;

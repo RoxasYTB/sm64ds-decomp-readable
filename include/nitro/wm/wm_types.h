@@ -174,19 +174,19 @@ typedef struct WMBssDesc {
     unsigned char pad_50[0xc0 - 0x50];
 } WMBssDesc;
 
-typedef char WMBssDesc_size_must_be_0xc0[sizeof(WMBssDesc) == 0xc0 ? 1 : -1];
+typedef char WMBssDescSizeMustBe0xc0[sizeof(WMBssDesc) == 0xc0 ? 1 : -1];
 
 typedef struct WMParentParam {
     unsigned short* userGameInfo;
     unsigned short userGameInfoLength;
     unsigned short ggid[2];
     unsigned short tgid;
-    unsigned short entryFlag;
+    unsigned short entry_flag;
     unsigned short maxEntry;
-    unsigned short multiBootFlag;
+    unsigned short multi_boot_flag;
     unsigned short KS_Flag;
     unsigned short CS_Flag;
-    unsigned short beaconPeriod;
+    unsigned short beacon_period;
     unsigned short rsv[12];
     unsigned short channel;
     unsigned short parentMaxSize;
@@ -194,17 +194,17 @@ typedef struct WMParentParam {
     unsigned short rsv2[5];
 } WMParentParam;
 
-typedef char WMParentParam_size_must_be_0x40[sizeof(WMParentParam) == 0x40 ? 1 : -1];
+typedef char WMParentParamSizeMustBe0x40[sizeof(WMParentParam) == 0x40 ? 1 : -1];
 
 typedef struct WMScanParam {
-    WMBssDesc* scanBuf;
+    WMBssDesc* scan_buf;
     unsigned short channel;
-    unsigned short maxChannelTime;
+    unsigned short max_channel_time;
     unsigned short bssid[3];
     unsigned char pad_0e[0x20 - 0xe];
 } WMScanParam;
 
-typedef char WMScanParam_size_must_be_0x20[sizeof(WMScanParam) == 0x20 ? 1 : -1];
+typedef char WMScanParamSizeMustBe0x20[sizeof(WMScanParam) == 0x20 ? 1 : -1];
 
 typedef struct WMMpRecvBuf {
     unsigned short rsv1[3];
@@ -243,16 +243,16 @@ typedef struct WMMpRecvHeader {
     WMMpRecvData data[1];
 } WMMpRecvHeader;
 
-typedef char WMMpRecvBuf_size_must_be_0x36[sizeof(WMMpRecvBuf) == 0x36 ? 1 : -1];
-typedef char WMMpRecvData_size_must_be_0xc[sizeof(WMMpRecvData) == 0xc ? 1 : -1];
-typedef char WMMpRecvHeader_size_must_be_0x16[sizeof(WMMpRecvHeader) == 0x16 ? 1 : -1];
+typedef char WMMpRecvBufSizeMustBe0x36[sizeof(WMMpRecvBuf) == 0x36 ? 1 : -1];
+typedef char WMMpRecvDataSizeMustBe0xc[sizeof(WMMpRecvData) == 0xc ? 1 : -1];
+typedef char WMMpRecvHeaderSizeMustBe0x16[sizeof(WMMpRecvHeader) == 0x16 ? 1 : -1];
 
 typedef struct WMStartMPCallback {
     unsigned short apiid;
     unsigned short errcode;
     unsigned short state;
     unsigned char reserved[2];
-    WMMpRecvBuf* recvBuf;
+    WMMpRecvBuf* recv_buf;
     unsigned short timeStamp;
     unsigned short rate_rssi;
     unsigned char destAdrs[6];
@@ -306,7 +306,7 @@ typedef struct WMStatus {
     char pad_1f4[0x930 - 0x1f4];
 } WMStatus;
 
-typedef char WMStatus_size_must_be_0x930[sizeof(WMStatus) == 0x930 ? 1 : -1];
+typedef char WMStatusSizeMustBe0x930[sizeof(WMStatus) == 0x930 ? 1 : -1];
 
 #ifdef __cplusplus
 }

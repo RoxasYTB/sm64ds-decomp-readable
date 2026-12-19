@@ -2,7 +2,7 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void model_destroy(Ov007Model* model)
+void model_destroy(MenuModel* model)
 {
     if (model->bone_anim) {
         anim_player_free(model->bone_anim);

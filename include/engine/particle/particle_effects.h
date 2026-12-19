@@ -3,9 +3,9 @@
 
 #include "base_types.h"
 
-namespace Particle {
-struct System;
-struct Manager;
+namespace ParticleFx {
+struct EffectSystem;
+struct Coordinator;
 }
 struct Vector316f;
 
@@ -13,8 +13,8 @@ struct dPa_c {
     struct level_c {
         class callback_c {
         public:
-            virtual void SpawnParticles(Particle::System& system);
-            virtual int on_update(Particle::System& system, bool active);
+            virtual void emit_particles(ParticleFx::EffectSystem& system);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class simpleCallback_c : public callback_c {
@@ -22,8 +22,8 @@ struct dPa_c {
             s16 value;
             simpleCallback_c();
 
-            virtual void SpawnParticles(Particle::System& system);
-            virtual int on_update(Particle::System& system, bool active);
+            virtual void emit_particles(ParticleFx::EffectSystem& system);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class scaleCallback_c : public simpleCallback_c {
@@ -33,8 +33,8 @@ struct dPa_c {
             u8 timer;
             scaleCallback_c();
 
-            virtual void SpawnParticles(Particle::System& system);
-            virtual int on_update(Particle::System& system, bool active);
+            virtual void emit_particles(ParticleFx::EffectSystem& system);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class edStarKiraCallback_c : public simpleCallback_c {
@@ -49,19 +49,19 @@ struct dPa_c {
 
             edStarKiraCallback_c();
 
-            virtual void SpawnParticles(Particle::System& system);
-            virtual int on_update(Particle::System& system, bool active);
+            virtual void emit_particles(ParticleFx::EffectSystem& system);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class checkYoganCallback_c : public simpleCallback_c {
         public:
-            virtual void SpawnParticles(Particle::System& system);
-            virtual int on_update(Particle::System& system, bool active);
+            virtual void emit_particles(ParticleFx::EffectSystem& system);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class fitWaterSimpleCallback_c : public simpleCallback_c {
         public:
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class fitWaterCallback_c : public callback_c {
@@ -72,22 +72,22 @@ struct dPa_c {
                 : water_offset(0x3000)
             { }
 
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class checkWaterCallback_c : public callback_c {
         public:
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class bubbleCallback_c : public simpleCallback_c {
         public:
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class splashCallback_c : public simpleCallback_c {
         public:
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class clipCallback_c : public callback_c {
@@ -98,52 +98,52 @@ struct dPa_c {
                 : enabled(1)
             { }
 
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
         class cleanParticleCallback_c : public callback_c {
         public:
-            virtual int on_update(Particle::System& system, bool done);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool done);
         };
 
         class checkWaterRippleCallback_c : public callback_c {
         public:
-            virtual int on_update(Particle::System& system, bool active);
+            virtual int on_update(ParticleFx::EffectSystem& system, bool active);
         };
 
-        struct emitter_c {
+        struct LevelEmitter {
             u32 m_id;
             u32 m_name_id;
             u16 m_saved_callback_value;
             u8 m_status;
             u8 pad_00b;
-            Particle::System* m_emitter;
+            ParticleFx::EffectSystem* m_emitter;
             callback_c* m_callback;
-            emitter_c* m_pre;
-            emitter_c* m_next;
+            LevelEmitter* m_pre;
+            LevelEmitter* m_next;
 
-            void cleanup();
+            void release_all();
             bool
-            entry(u32 id, u32 name_id, Vector3& position, const Vector316f* direction, callback_c* callback);
+            entry(u32 id, u32 name_id, FxVec3& position, const Vector316f* direction, callback_c* callback);
         };
 
         u32 m_last_id;
         u8 m_free_no;
         u8 pad_005[0x3];
-        emitter_c m_emitter[0x40];
-        emitter_c* m_table[16];
+        LevelEmitter m_emitter[0x40];
+        LevelEmitter* m_table[16];
 
         level_c();
-        emitter_c* get(u32 id);
-        void cut_table(emitter_c* emitter);
-        void add_table(emitter_c* emitter);
-        u32 entry(u32 name_id, Vector3& position, const Vector316f* direction, callback_c* callback);
-        void cleanup();
-        void execute();
+        LevelEmitter* find_emitter(u32 id);
+        void cut_table(LevelEmitter* emitter);
+        void add_table(LevelEmitter* emitter);
+        u32 entry(u32 name_id, FxVec3& position, const Vector316f* direction, callback_c* callback);
+        void release_all();
+        void tick_emitters();
     };
 
     void* m_resource_file;
-    Particle::Manager* m_manager;
+    ParticleFx::Coordinator* m_manager;
     level_c m_level;
 
     s32 m_running_sliding_dust_system_id;
@@ -181,7 +181,7 @@ struct dPa_c {
     dPa_c();
     ~dPa_c();
     void initialise();
-    void Update();
+    void refresh_frame();
 };
 
 typedef char DPaCallbackCSizeMustBe0x4[sizeof(dPa_c::level_c::callback_c) == 0x4 ? 1 : -1];
@@ -200,7 +200,7 @@ typedef char DPaBubbleCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::bubbleCallba
 typedef char DPaSplashCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::splashCallback_c) == 0x8 ? 1 : -1];
 typedef char DPaClipCallbackCSizeMustBe0x8[sizeof(dPa_c::level_c::clipCallback_c) == 0x8 ? 1 : -1];
 typedef char DPaLevelCSizeMustBe0x748[sizeof(dPa_c::level_c) == 0x748 ? 1 : -1];
-typedef char DPaLevelCEmitterCSizeMustBe0x1c[sizeof(dPa_c::level_c::emitter_c) == 0x1c ? 1 : -1];
+typedef char DPaLevelCEmitterCSizeMustBe0x1c[sizeof(dPa_c::level_c::LevelEmitter) == 0x1c ? 1 : -1];
 typedef char DPaCleanParticleCallbackCSizeMustBe0x4
         [sizeof(dPa_c::level_c::cleanParticleCallback_c) == 0x4 ? 1 : -1];
 typedef char DPaCheckWaterRippleCallbackCSizeMustBe0x4

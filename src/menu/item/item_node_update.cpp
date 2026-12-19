@@ -4,7 +4,7 @@
 #include "menu/item/item_state.h"
 #include "menu/item/menu_item.h"
 
-void Ov007ItemNode::Update()
+void MenuItemNode::refresh_frame()
 {
     int next = pick_next_state();
     item->state->requested_state = next;

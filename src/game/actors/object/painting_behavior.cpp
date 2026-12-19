@@ -49,16 +49,16 @@ enum {
 };
 
 extern "C" {
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 extern const u8 s_grid_rows[8] = { 13, 14, 16, 20, 20, 25, 30, 0 };
 extern void G3_LoadMtx43(void* mtx);
-extern const daPicGate_c::WaveParams s_default_wave = { 0x3a000, 0x1111, 0x16c000, 0x384000, 0x64 };
+extern const daPicGate_c::RippleParams s_default_wave = { 0x3a000, 0x1111, 0x16c000, 0x384000, 0x64 };
 }
 extern int is_star_collected_in_level(signed char level_id, int star_id);
 
 #define load_mtx43 G3_LoadMtx43
 
-extern daPicGate_c::State s_states[];
+extern daPicGate_c::MachineState s_states[];
 
 void daPicGate_c::update_continuous_ripple()
 {
@@ -71,7 +71,7 @@ void daPicGate_c::update_continuous_ripple()
     this->hit_test();
     int i;
     for (i = 0; i < this->m_num_cells; i++) {
-        daPicGate_c::Vertex* v = &this->m_cells[i];
+        daPicGate_c::PaintingVertex* v = &this->m_cells[i];
         v->pos.z = this->ripple_height(v->dist);
     }
     this->build_normals();
@@ -87,7 +87,7 @@ void daPicGate_c::init_continuous_ripple()
     int col;
     for (row = 0; row < this->m_rows; row++) {
         for (col = 0; col < this->m_cols; col++) {
-            daPicGate_c::Vertex* v = &this->m_cells[row * this->m_rows + col];
+            daPicGate_c::PaintingVertex* v = &this->m_cells[row * this->m_rows + col];
             v->pos.x = x;
             v->pos.y = y;
             v->pos.z = 0;
@@ -115,7 +115,7 @@ void daPicGate_c::init_continuous_ripple()
 
 void daPicGate_c::draw_ripple_image()
 {
-    Matrix4x3 model_view;
+    Mat4x3 model_view;
     int i, j;
 
     if (this->m_wave_timer == 0) {
@@ -139,8 +139,8 @@ void daPicGate_c::draw_ripple_image()
     for (i = 0; i < this->m_cols - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (j = 0; j < this->m_rows; j++) {
-            daPicGate_c::Vertex* v1 = &this->m_cells[i + j * this->m_rows];
-            daPicGate_c::Vertex* v2 = &this->m_cells[(i + 1) + j * this->m_rows];
+            daPicGate_c::PaintingVertex* v1 = &this->m_cells[i + j * this->m_rows];
+            daPicGate_c::PaintingVertex* v2 = &this->m_cells[(i + 1) + j * this->m_rows];
 
             REG_TEXCOORD = v1->tex_coord;
             REG_NORMAL = v1->normal;
@@ -157,7 +157,7 @@ void daPicGate_c::draw_ripple_image()
 void daPicGate_c::update_proximity_ripple()
 {
     int i;
-    daPicGate_c::Vertex* v;
+    daPicGate_c::PaintingVertex* v;
 
     this->hit_test();
     if (dec_if_above0_short(&this->m_wave_timer) == 0)
@@ -182,7 +182,7 @@ void daPicGate_c::init_proximity_ripple()
     int col;
     for (row = 0; row < this->m_rows; row++) {
         for (col = 0; col < this->m_cols; col++) {
-            daPicGate_c::Vertex* v = &this->m_cells[row * this->m_rows + col];
+            daPicGate_c::PaintingVertex* v = &this->m_cells[row * this->m_rows + col];
             v->pos.x = x;
             v->pos.y = y;
             v->pos.z = 0;
@@ -285,7 +285,7 @@ s32 daPicGate_c::init_resources()
         m_num_cells = (u16)(m_cols * m_rows);
     }
 
-    m_cells = (Vertex*)::operator new[]((unsigned)m_num_cells * sizeof(Vertex));
+    m_cells = (PaintingVertex*)::operator new[]((unsigned)m_num_cells * sizeof(PaintingVertex));
     m_tex_record = (s32
     )this->load_texture((unsigned char)((param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK));
     m_wave_params = &s_default_wave;
@@ -319,27 +319,27 @@ daPicGate_c* da_pic_gate_c_class_init()
     return new daPicGate_c;
 }
 
-ModelFileB g_for_bh_model_file(ASSET_FOR_BH_BMD);
-ModelFileB g_for_bk_model_file(ASSET_FOR_BK_BMD);
-ModelFileB g_for_ki_model_file(ASSET_FOR_KI_BMD);
-ModelFileB g_for_sm_model_file(ASSET_FOR_SM_BMD);
-ModelFileB g_for_cv_ex5_model_file(ASSET_FOR_CV_EX5_BMD);
-ModelFileB g_for_fl_model_file(ASSET_FOR_FL_BMD);
-ModelFileB g_for_dl_model_file(ASSET_FOR_DL_BMD);
-ModelFileB g_for_wl_model_file(ASSET_FOR_WL_BMD);
-ModelFileB g_for_sl_model_file(ASSET_FOR_SL_BMD);
-ModelFileB g_for_wc_model_file(ASSET_FOR_WC_BMD);
-ModelFileB g_for_hm_model_file(ASSET_FOR_HM_BMD);
-ModelFileB g_for_hs_model_file(ASSET_FOR_HS_BMD);
-ModelFileB g_for_td_tt_model_file(ASSET_FOR_TD_TT_BMD);
-ModelFileB g_for_ct_model_file(ASSET_FOR_CT_BMD);
-ModelFileB g_for_ex_mario_model_file(ASSET_FOR_EX_MARIO_BMD);
-ModelFileB g_for_ex_luigi_model_file(ASSET_FOR_EX_LUIGI_BMD);
-ModelFileB g_for_ex_wario_model_file(ASSET_FOR_EX_WARIO_BMD);
-ModelFileB g_for_vs_cross_model_file(ASSET_FOR_VS_CROSS_BMD);
-ModelFileB g_for_vs_island_model_file(ASSET_FOR_VS_ISLAND_BMD);
+ModelFileRefB g_for_bh_model_file(ASSET_FOR_BH_BMD);
+ModelFileRefB g_for_bk_model_file(ASSET_FOR_BK_BMD);
+ModelFileRefB g_for_ki_model_file(ASSET_FOR_KI_BMD);
+ModelFileRefB g_for_sm_model_file(ASSET_FOR_SM_BMD);
+ModelFileRefB g_for_cv_ex5_model_file(ASSET_FOR_CV_EX5_BMD);
+ModelFileRefB g_for_fl_model_file(ASSET_FOR_FL_BMD);
+ModelFileRefB g_for_dl_model_file(ASSET_FOR_DL_BMD);
+ModelFileRefB g_for_wl_model_file(ASSET_FOR_WL_BMD);
+ModelFileRefB g_for_sl_model_file(ASSET_FOR_SL_BMD);
+ModelFileRefB g_for_wc_model_file(ASSET_FOR_WC_BMD);
+ModelFileRefB g_for_hm_model_file(ASSET_FOR_HM_BMD);
+ModelFileRefB g_for_hs_model_file(ASSET_FOR_HS_BMD);
+ModelFileRefB g_for_td_tt_model_file(ASSET_FOR_TD_TT_BMD);
+ModelFileRefB g_for_ct_model_file(ASSET_FOR_CT_BMD);
+ModelFileRefB g_for_ex_mario_model_file(ASSET_FOR_EX_MARIO_BMD);
+ModelFileRefB g_for_ex_luigi_model_file(ASSET_FOR_EX_LUIGI_BMD);
+ModelFileRefB g_for_ex_wario_model_file(ASSET_FOR_EX_WARIO_BMD);
+ModelFileRefB g_for_vs_cross_model_file(ASSET_FOR_VS_CROSS_BMD);
+ModelFileRefB g_for_vs_island_model_file(ASSET_FOR_VS_ISLAND_BMD);
 
-extern SharedFilePtr* const s_picture_model_files[19] = {
+extern SharedFileRef* const s_picture_model_files[19] = {
     &g_for_bh_model_file,        &g_for_bk_model_file,       &g_for_ki_model_file,
     &g_for_sm_model_file,        &g_for_cv_ex5_model_file,   &g_for_fl_model_file,
     &g_for_dl_model_file,        &g_for_wl_model_file,       &g_for_sl_model_file,
@@ -353,14 +353,14 @@ extern const int s_gate_tex_coord_matrix[16] = {
     0x00040000, 0, 0, 0, 0, 0xfffc0000, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0x1000,
 };
 
-extern const daPicGate_c::WaveParams s_wave_params_by_shape[7] = {
+extern const daPicGate_c::RippleParams s_wave_params_by_shape[7] = {
     { 0x3a000, 0x3333, 0x16c000, 0x1f4000, 60 },  { 0x3a000, 0x3333, 0x16c000, 0x384000, 60 },
     { 0x3a000, 0x3333, 0x16c000, 0x384000, 60 },  { 0x3a000, 0x3333, 0x16c000, 0x384000, 60 },
     { 0x3a000, 0x3333, 0x16c000, 0x384000, 60 },  { 0x3a000, 0x3333, 0x16c000, 0x5dc000, 60 },
     { 0x3a000, 0x1111, 0x16c000, 0x1f4000, 100 },
 };
 
-extern const daPicGate_c::WaveParams s_wave_params_by_shape_rest[6] = {
+extern const daPicGate_c::RippleParams s_wave_params_by_shape_rest[6] = {
     { 0x3a000, 0x1111, 0x16c000, 0x384000, 100 }, { 0x3a000, 0x1111, 0x16c000, 0x384000, 100 },
     { 0x3a000, 0x1111, 0x16c000, 0x384000, 100 }, { 0x3a000, 0x1111, 0x16c000, 0x5dc000, 100 },
     { 0x10000, 0xe38, 0x12c000, 0x384000, 100 },  { 0x20000, 0xd79, 0x12c000, 0x384000, 100 },
@@ -370,7 +370,7 @@ unsigned char s_picture_texture_records[0x14];
 unsigned char s_picture_texture_loaded[0x1bc];
 u32 s_pic_gate_bss_tail[2];
 
-daPicGate_c::State s_states[4] = {
+daPicGate_c::MachineState s_states[4] = {
     { &daPicGate_c::init_proximity_ripple,
       &daPicGate_c::update_proximity_ripple,
       &daPicGate_c::draw_ripple_image },

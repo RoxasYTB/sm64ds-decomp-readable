@@ -380,7 +380,7 @@ enum PlayerClimbStep {
 };
 
 struct daPly_c : dActor_c {
-    struct State {
+    struct MachineState {
         int (daPly_c::*m_init)();
         int (daPly_c::*m_main)();
         int (daPly_c::*m_cleanup)();
@@ -388,7 +388,7 @@ struct daPly_c : dActor_c {
 
     u8 pad_0d4[0x8];
 
-    struct Models {
+    struct BodyModels {
         dExtAnm2Model_c* m_body_models[5];
 
         dExtAnmModel_c m_anm_model1;
@@ -422,37 +422,37 @@ struct daPly_c : dActor_c {
 
     dActor_c* m_line_clsn_actor;
 
-    State* m_state;
+    MachineState* m_state;
 
-    State* m_prev_state;
+    MachineState* m_prev_state;
 
-    State* m_requested_state;
+    MachineState* m_requested_state;
 
     dCc_c* m_climb_clsn;
 
     dBgCh_Actr m_mesh_clsn;
 
-    Vector3 m_spawn_pos;
-    Vector3 m_pre_clsn_pos;
+    FxVec3 m_spawn_pos;
+    FxVec3 m_pre_clsn_pos;
 
-    Vector3 m_floor_normal;
+    FxVec3 m_floor_normal;
 
-    Vector3 m_wall_normal;
+    FxVec3 m_wall_normal;
 
-    Vector3 m_sleep_bubble_scale;
+    FxVec3 m_sleep_bubble_scale;
 
-    Vector3* m_trail_pos;
+    FxVec3* m_trail_pos;
     u8* m_trail_flags;
 
     u16 m_head_bone_rot[3];
     u8 pad_586[0x2];
     dActor_c** m_held_obj_queue;
 
-    union Matrix4x3 m_held_obj_matrix;
+    union Mat4x3 m_held_obj_matrix;
 
-    union Matrix4x3 m_shadow_matrix;
+    union Mat4x3 m_shadow_matrix;
 
-    union Matrix4x3 m_head_matrix;
+    union Mat4x3 m_head_matrix;
 
     s32 m_vs_yoshi_material_param;
     s32 m_looping_sound_handle;
@@ -663,16 +663,16 @@ struct daPly_c : dActor_c {
 
     u8 m_root_motion_mode;
 
-    Vector3 m_state_target;
+    FxVec3 m_state_target;
 
-    Vector3 m_state_anchor;
+    FxVec3 m_state_anchor;
 
     s16 m_spine_rot[3];
 
     s16 m_head_rot[3];
 
-    static State ST_WAIT;
-    static State ST_OWL;
+    static MachineState s_state_wait;
+    static MachineState s_state_owl;
 
     daPly_c();
     virtual ~daPly_c();
@@ -695,7 +695,7 @@ struct daPly_c : dActor_c {
     int has_finished_talking();
     int has_no_cap();
     int heal(const int amt);
-    int hurt(const Vector3&, const u32, const fx32, const u8, const u8, const u8);
+    int hurt(const FxVec3&, const u32, const fx32, const u8, const u8, const u8);
     int is_anim(const u32 a);
     int is_being_shot_out_of_cannon();
     int is_collecting_cap();
@@ -707,16 +707,16 @@ struct daPly_c : dActor_c {
     int is_on_shell();
     int is_opening_door_with_star();
 
-    int change_state(State& state);
-    bool is_state(State& state);
+    int change_state(MachineState& state);
+    bool is_state(MachineState& state);
     int is_state_entering_level();
-    int jump_into_boo_cage(Vector3& v_);
+    int jump_into_boo_cage(FxVec3& v_);
     int lost_grabbed_object();
     int set_no_control_state(const u8 a_, const int b, const u8 c_);
     int shock(const u32 j);
 
-    int show_message(fBase_c& a_, const u32 b, const Vector3* v, const u8 d_, const u8 e_);
-    int show_message2(fBase_c& actor_, const u32 msg, const Vector3* pos, const u8 d_, const u8 e_);
+    int show_message(fBase_c& a_, const u32 b, const FxVec3* v, const u8 d_, const u8 e_);
+    int show_message2(fBase_c& actor_, const u32 msg, const FxVec3* pos, const u8 d_, const u8 e_);
     int st_back_flip_init();
     int st_balloon_cleanup();
     int st_balloon_init();
@@ -896,7 +896,7 @@ struct daPly_c : dActor_c {
     int st_yoshi_power_init();
     int st_yoshi_power_main();
     int start_talk(fBase_c& actor_, const bool b_);
-    int try_enter_star_door(Vector3& pos_, const s16 kind);
+    int try_enter_star_door(FxVec3& pos_, const s16 kind);
     int try_exit_white_door_with_star();
     int try_grab(dActor_c& actor_);
     int try_talk_to_door(const u8 a);
@@ -909,7 +909,7 @@ struct daPly_c : dActor_c {
     int get_camera_zoom_state();
     u32 get_body_model_id(u32 a, bool b_) const;
     void blow_away(const s16 v);
-    void Bounce(const fx32);
+    void bounce_off(const fx32);
     void spin_bounce(const fx32);
     void enter_whirlpool();
     int enter_tornado(dActor_c*);
@@ -979,7 +979,7 @@ struct daPly_c : dActor_c {
     int tongue_wall_probe();
     void start_hurt_fall_anim();
     int drop_held_obj();
-    void UpdateScaleAnim();
+    void refresh_scale_anim();
     int try_enter_cannon_state();
     int try_enter_big_fall_landing();
     void play_character_sound();
@@ -1028,7 +1028,7 @@ struct daPly_c : dActor_c {
     void start_wall_bonk(const int);
     int try_wall_bonk(const int);
     int check_wall_hit();
-    int SnapToFloor();
+    int snap_to_ground();
     void update_mesh_collision(const int);
     void arm_quicksand_run_timer();
     void arm_water_run_timer();
@@ -1037,7 +1037,7 @@ struct daPly_c : dActor_c {
     void play_landing_sound_once();
     int anim_spline_poll(int*);
     void anim_spline_init();
-    void spawn_jumbo_star_fly_particles(const Vector3*);
+    void spawn_jumbo_star_fly_particles(const FxVec3*);
     void jumbo_star_cutscene_flying();
     int jumbo_star_cutscene_taking_off();
     void jumbo_star_cutscene_falling();
@@ -1110,7 +1110,7 @@ struct daPly_c : dActor_c {
     int is_water_below_surface();
     void play_balloon_bounce_sound();
     int release_owl();
-    int grab_owl(dActor_c*, Vector3*);
+    int grab_owl(dActor_c*, FxVec3*);
 
     int has_control();
     void apply_pending_hat_character();
@@ -1126,7 +1126,7 @@ struct daPly_c : dActor_c {
     void spawn_current_flow_particle(const Vector316f);
     int get_slope_angle(const int);
     void tilt_to_floor(const int);
-    int snap_to_floor_along_line(Vector3*, Vector3*);
+    int snap_to_floor_along_line(FxVec3*, FxVec3*);
     int try_unused_cancel();
     int show_star_count_message();
     void disable_interaction();
@@ -1163,7 +1163,7 @@ struct daPly_c : dActor_c {
     void stop_moving();
     int has_ledge_wall();
     int check_ledge_hang_fall();
-    int line_hits_actor_collider(Vector3*, Vector3*);
+    int line_hits_actor_collider(FxVec3*, FxVec3*);
     int is_ledge_unstable();
     int find_ledge(const int, const int);
     int try_grab_ledge();
@@ -1180,7 +1180,7 @@ struct daPly_c : dActor_c {
     int check_wake_up_input();
     void update_sleep_bubble();
     int update_wait_anim();
-    void TurnAround();
+    void reverse_heading();
     int check_ground_cancels(const int);
     int update_walking_speed();
     void tilt_body_walking(const int);
@@ -1206,7 +1206,7 @@ struct daPly_c : dActor_c {
     void handle_attack_hit();
     int clash_attacks(daPly_c*, daPly_c*);
     void update_punch_kick_attack(const int);
-    void spawn_attack_hit_effect(Vector3*);
+    void spawn_attack_hit_effect(FxVec3*);
     void play_hurt_voice(const int);
     int take_damage(const int, const int);
     void check_hurt_land_frame();
@@ -1225,7 +1225,7 @@ struct daPly_c : dActor_c {
     void set_second_punch_attack_clsn();
     void set_first_punch_attack_clsn();
     void set_punch_attack_clsn();
-    void set_attack_clsn(const Vector3*, const fx32, const fx32, const u32, const u32);
+    void set_attack_clsn(const FxVec3*, const fx32, const fx32, const u32, const u32);
     void update_slide_steering();
     void tilt_body_butt_slide();
     int deflect_slide_off_wall();
@@ -1271,7 +1271,7 @@ struct daPly_c : dActor_c {
     void start_ending_fly();
     void start_walk();
     void start_opening_wake_up();
-    int set_talk_look_target(Vector3*);
+    int set_talk_look_target(FxVec3*);
     int hit_by_bowser_landing(unsigned char);
     int is_state_no_control();
     int try_start_character_intro();
@@ -1298,8 +1298,8 @@ struct daPly_c : dActor_c {
 };
 
 typedef char PlayerSizeMustBe0x768[sizeof(struct daPly_c) == 0x768 ? 1 : -1];
-typedef char PlayerModelsSizeMustBe0x1d0[sizeof(daPly_c::Models) == 0x1d0 ? 1 : -1];
-typedef char PlayerStateSizeMustBe0x18[sizeof(daPly_c::State) == 0x18 ? 1 : -1];
+typedef char PlayerModelsSizeMustBe0x1d0[sizeof(daPly_c::BodyModels) == 0x1d0 ? 1 : -1];
+typedef char PlayerStateSizeMustBe0x18[sizeof(daPly_c::MachineState) == 0x18 ? 1 : -1];
 
 extern "C" daPly_c* da_ply_c_class_init();
 

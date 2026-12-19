@@ -7,11 +7,11 @@ enum DAObjKm2UkishimaAssetId {
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 
-extern ModelFile g_km2_ukishima_model_file;
-extern ClsnFile g_km2_ukishima_collision_file;
+extern ModelFileRef g_km2_ukishima_model_file;
+extern CollisionFileRef g_km2_ukishima_collision_file;
 extern CLPSBlock s_obj_km2_ukishima_clps;
 
-daObjUkiyuka_c::Resources s_km2_ukishima_resources = {
+daObjUkiyuka_c::ResourceSet s_km2_ukishima_resources = {
     &g_km2_ukishima_model_file,
     &g_km2_ukishima_collision_file,
     &s_obj_km2_ukishima_clps,
@@ -39,5 +39,5 @@ s32 daObjKm2_Ukishima_c::cleanup_resources()
     return cleanup_resources_from(&s_km2_ukishima_resources);
 }
 
-ModelFile g_km2_ukishima_model_file(ASSET_KM2_UKISHIMA_BMD);
-ClsnFile g_km2_ukishima_collision_file(ASSET_KM2_UKISHIMA_KCL);
+ModelFileRef g_km2_ukishima_model_file(ASSET_KM2_UKISHIMA_BMD);
+CollisionFileRef g_km2_ukishima_collision_file(ASSET_KM2_UKISHIMA_KCL);

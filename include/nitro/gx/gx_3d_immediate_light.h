@@ -14,21 +14,21 @@ typedef enum {
 
 #define GX_RGB(r, g, b) ((u16)(((r) << 0) | ((g) << 5) | ((b) << 10)))
 
-#define GX_PACK_LIGHTVECTOR_PARAM(lightID, x, y, z) \
+#define GX_PACK_LIGHTVECTOR_PARAM(light_id, x, y, z) \
     ((u32)(((((x) >> 3) & 0x3ff) << 0) |            \
            ((((y) >> 3) & 0x3ff) << 10) |           \
            ((((z) >> 3) & 0x3ff) << 20) |           \
-           ((lightID) << 30)))
-#define GX_PACK_LIGHTCOLOR_PARAM(lightID, rgb) ((u32)(((lightID) << 30) | (rgb)))
+           ((light_id) << 30)))
+#define GX_PACK_LIGHTCOLOR_PARAM(light_id, rgb) ((u32)(((light_id) << 30) | (rgb)))
 
-static inline void G3_LightVector(GXLightId lightID, fx16 x, fx16 y, fx16 z)
+static inline void G3_LightVector(GXLightId light_id, fx16 x, fx16 y, fx16 z)
 {
-    REG_LIGHT_VECTOR = GX_PACK_LIGHTVECTOR_PARAM(lightID, x, y, z);
+    REG_LIGHT_VECTOR = GX_PACK_LIGHTVECTOR_PARAM(light_id, x, y, z);
 }
 
-static inline void G3_LightColor(GXLightId lightID, u16 rgb)
+static inline void G3_LightColor(GXLightId light_id, u16 rgb)
 {
-    REG_LIGHT_COLOR = GX_PACK_LIGHTCOLOR_PARAM(lightID, rgb);
+    REG_LIGHT_COLOR = GX_PACK_LIGHTCOLOR_PARAM(light_id, rgb);
 }
 
 #endif

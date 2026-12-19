@@ -10,7 +10,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daYurei_Mucho_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daYurei_Mucho_c::*m_enter)();
         int (daYurei_Mucho_c::*m_main)();
     };
@@ -20,12 +20,12 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
-    State* m_current_state;
+    Mat4x3 m_shadow_mat;
+    MachineState* m_current_state;
 
-    Vector3 m_shot_pos;
+    FxVec3 m_shot_pos;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
     s32 m_bob_angle;
     s32 m_shot_count;
@@ -46,7 +46,7 @@ struct daYurei_Mucho_c : dEnemyBase_c {
     int render();
 
     void update_model_transform();
-    int change_state(State* s);
+    int change_state(MachineState* s);
     int enter_idle();
     int update_idle();
     int enter_chase();

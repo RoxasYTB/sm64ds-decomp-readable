@@ -3,7 +3,7 @@
 #include "menu/item/menu_item.h"
 #include "menu/core/menu.h"
 
-void Ov007Item::destroy()
+void MenuItem::destroy()
 {
     menu_state_free(state);
     menu_mem_free(this);

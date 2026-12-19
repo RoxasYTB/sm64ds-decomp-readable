@@ -15,7 +15,7 @@ struct daKpa_c : dActor_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
 
     dCcAcPos_c md_cc_ac_pos_c;
 
@@ -25,14 +25,14 @@ struct daKpa_c : dActor_c {
 
     u32 m_arena_bg_unique_id;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
-    Vector3 m_ground_normal;
+    FxVec3 m_ground_normal;
 
-    Vector3 m_last_ground_pos;
+    FxVec3 m_last_ground_pos;
 
-    Vector3 m_foot_pos_a;
-    Vector3 m_foot_pos_b;
+    FxVec3 m_foot_pos_a;
+    FxVec3 m_foot_pos_b;
     s32 m_dist_to_target;
 
     s32 m_swing_speed;
@@ -69,8 +69,8 @@ struct daKpa_c : dActor_c {
     u8 m_vanish_chance;
     u8 m_cap_actor_alive;
 
-    Vector3 m_cam_look_at;
-    Vector3 m_cam_pos;
+    FxVec3 m_cam_look_at;
+    FxVec3 m_cam_pos;
     u8 m_cutscene_step;
     u8 m_cutscene_timer;
     u8 m_footfall_latch;

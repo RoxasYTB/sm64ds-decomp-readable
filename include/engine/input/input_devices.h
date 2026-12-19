@@ -23,7 +23,7 @@ typedef struct TouchPointSlots {
 extern "C" {
 #endif
 
-extern PadData g_pad_data[PAD_PLAYERS];
+extern PadSample g_pad_data[PAD_PLAYERS];
 extern u16 g_previous_keys[PAD_PLAYERS];
 extern u16 g_released_keys[PAD_PLAYERS];
 extern u8 g_soft_reset_combo_pressed;

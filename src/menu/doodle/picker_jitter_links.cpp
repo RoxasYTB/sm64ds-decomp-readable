@@ -5,7 +5,7 @@
 #define JITTER_CHANCE_RANGE 1000
 #define JITTER_CHANCE_PER_PERCENT 10
 
-void picker_jitter_links(Ov007Picker* self, int mode, int percent, int range_x, int range_y, int scale)
+void picker_jitter_links(MenuPicker* self, int mode, int percent, int range_x, int range_y, int scale)
 {
     int i, j;
     int threshold, min_x, span_x, min_y, span_y;

@@ -92,7 +92,7 @@ struct dScMgCurling_c : dScMgBase_c {
     void set_stone_spin(int i);
     void stone_drag(int i);
     void stone_collide(int idx);
-    void Stone_Slide(int idx);
+    void stone_slide_step(int idx);
     void stone_wait_release(int idx);
     void bring_out_next_stone();
     void scene_idle();

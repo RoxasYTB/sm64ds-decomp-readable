@@ -67,26 +67,26 @@ struct dScEntry_c : dScene_c {
         virtual void behavior();
         virtual void render();
 
-        void Place(int, int, s16, s16);
+        void place_at(int, int, s16, s16);
     };
 
     struct graphCallback_c;
 
-    typedef void (dScEntry_c::*Step)();
-    struct StepSet {
-        Step enter;
-        Step m_behavior_slot;
-        Step m_render_slot;
+    typedef void (dScEntry_c::*StepProc)();
+    struct VsStepSet {
+        StepProc enter;
+        StepProc m_behavior_slot;
+        StepProc m_render_slot;
     };
 
     dEntObj_c* m_ent_obj;
-    Step m_enter_step;
-    Step m_behavior_step;
-    Step m_render_step;
-    const StepSet* m_pending_steps;
+    StepProc m_enter_step;
+    StepProc m_behavior_step;
+    StepProc m_render_step;
+    const VsStepSet* m_pending_steps;
     icon_c m_icons[9];
-    OamAnimation m_oam_animations[4];
-    struct WaitingWork {
+    SpriteAnimation m_oam_animations[4];
+    struct VsWaitWork {
         s32 player_wait_ticks;
         s32 wavePhase;
         s32 wave_delay;
@@ -95,7 +95,7 @@ struct dScEntry_c : dScene_c {
     s32 m_step_delay;
     union {
         s32 m_step_work[4];
-        WaitingWork m_waiting;
+        VsWaitWork m_waiting;
         s32 m_saw_load_signal;
         s32 m_player_select_ready;
     };
@@ -138,14 +138,14 @@ struct dScEntry_c : dScene_c {
     void update_results();
     void enter_results();
     void arm_link_handshake();
-    void set_steps(const StepSet* steps);
-    void change_steps_after_delay(const StepSet* steps, s32 delay);
-    void change_steps_with_fade(const StepSet* steps);
+    void set_steps(const VsStepSet* steps);
+    void change_steps_after_delay(const VsStepSet* steps, s32 delay);
+    void change_steps_with_fade(const VsStepSet* steps);
     void update_step_delay();
     void enter_step_fade_out();
     void update_step_fade_out();
-    void handle_player_disconnect(const StepSet* resume_steps);
-    enum MatchLoadPhase {
+    void handle_player_disconnect(const VsStepSet* resume_steps);
+    enum VsLoadPhase {
         MATCH_LOAD_RESOURCES,
         MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR,
         MATCH_LOAD_READY
@@ -195,26 +195,26 @@ inline dScEntry_c::dScEntry_c()
     , m_render_step(0)
 { }
 
-extern dScEntry_c::StepSet entry_player_select_intro_steps;
-extern dScEntry_c::StepSet entry_course_select_steps;
-extern dScEntry_c::StepSet entry_match_loading_steps;
-extern dScEntry_c::StepSet entry_delay_steps;
-extern dScEntry_c::StepSet entry_fade_out_steps;
-extern dScEntry_c::StepSet s_entry_quit_message_steps;
+extern dScEntry_c::VsStepSet entry_player_select_intro_steps;
+extern dScEntry_c::VsStepSet entry_course_select_steps;
+extern dScEntry_c::VsStepSet entry_match_loading_steps;
+extern dScEntry_c::VsStepSet entry_delay_steps;
+extern dScEntry_c::VsStepSet entry_fade_out_steps;
+extern dScEntry_c::VsStepSet s_entry_quit_message_steps;
 
-struct EntryPair {
+struct VsEntryPair {
     short w;
     short h;
-    EntryPair(int pw, int ph)
+    VsEntryPair(int pw, int ph)
         : w((short)pw)
         , h((short)ph)
     { }
-    ~EntryPair();
+    ~VsEntryPair();
 };
-extern "C" EntryPair s_icon_half_extents[];
-extern "C" EntryPair s_sound_caption_half_extents_by_language[];
-extern "C" EntryPair s_backlight_caption_half_extents_by_language[];
-extern "C" EntryPair s_center_button_half_extents_by_language[];
+extern "C" VsEntryPair s_icon_half_extents[];
+extern "C" VsEntryPair s_sound_caption_half_extents_by_language[];
+extern "C" VsEntryPair s_backlight_caption_half_extents_by_language[];
+extern "C" VsEntryPair s_center_button_half_extents_by_language[];
 
 struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
     void* compressed_bg2_screen;
@@ -232,10 +232,10 @@ struct dScEntry_c::graphCallback_c : dGraph_c::callback_c {
 extern dScEntry_c::graphCallback_c s_entry_graph_callback;
 
 typedef char DScEntryCSizeMustBe0x288[sizeof(dScEntry_c) == 0x288 ? 1 : -1];
-typedef char DScEntryCStepSizeMustBe0x8[sizeof(dScEntry_c::Step) == 0x8 ? 1 : -1];
-typedef char DScEntryCStepSetSizeMustBe0x18[sizeof(dScEntry_c::StepSet) == 0x18 ? 1 : -1];
-typedef char icon_c_size_must_be_0x24[sizeof(dScEntry_c::icon_c) == 0x24 ? 1 : -1];
-typedef char DScEntryOamAnimationSizeMustBe0x2c[sizeof(OamAnimation) == 0x2c ? 1 : -1];
+typedef char DScEntryCStepSizeMustBe0x8[sizeof(dScEntry_c::StepProc) == 0x8 ? 1 : -1];
+typedef char DScEntryCStepSetSizeMustBe0x18[sizeof(dScEntry_c::VsStepSet) == 0x18 ? 1 : -1];
+typedef char IconCSizeMustBe0x24[sizeof(dScEntry_c::icon_c) == 0x24 ? 1 : -1];
+typedef char DScEntryOamAnimationSizeMustBe0x2c[sizeof(SpriteAnimation) == 0x2c ? 1 : -1];
 typedef char DScEntryGraphCallbackCSizeMustBe0x10[sizeof(dScEntry_c::graphCallback_c) == 0x10 ? 1 : -1];
 
 #endif

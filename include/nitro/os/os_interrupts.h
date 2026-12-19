@@ -45,7 +45,7 @@ typedef u32 OSIrqMask;
 typedef void (*OSIrqFunction)(void);
 
 typedef struct OSIrqCallbackInfo {
-    void (*func)(void*);
+    void (*irq_handler)(void*);
     u32 enable;
     void* arg;
 } OSIrqCallbackInfo;

@@ -41,8 +41,8 @@ enum DaTorCAssetId {
 
 extern BTAFile s_tor_tex_anim;
 
-ModelFile g_sand_tornado_model_file(ASSET_SAND_TORNADO_BMD);
-AnimFile g_sand_tornado_animation_file(ASSET_SAND_TORNADO_BCA);
+ModelFileRef g_sand_tornado_model_file(ASSET_SAND_TORNADO_BMD);
+AnimationFileRef g_sand_tornado_animation_file(ASSET_SAND_TORNADO_BCA);
 
 daTor_c::~daTor_c()
 { }
@@ -101,7 +101,7 @@ void daTor_c::state2()
 
 void daTor_c::state1()
 {
-    Vector3 player_pos;
+    FxVec3 player_pos;
     s16 angle;
     ++m_chase_timer;
 
@@ -109,7 +109,7 @@ void daTor_c::state1()
     m_angle_to_home = angle;
 
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0);
     m_horz_speed = FX32_CONST(20);
 
     daPly_c* player = closest_player();
@@ -145,18 +145,18 @@ void daTor_c::state1()
     update_pos(0);
     d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
     if (m_with_mesh_clsn.is_on_wall() != 0) {
-        Vector3 normal;
+        FxVec3 normal;
         dBgPi* wall = m_with_mesh_clsn.get_wall_result();
         wall->surface.copy_normal_to(normal);
-        m_prev_angle.y = cstd::atan2(normal.x, normal.z);
+        m_prev_angle.y = CoreLib::atan2(normal.x, normal.z);
     }
 
     update_spin(DEG(22.5));
 
     m_particle_handle0
-            = Particle::System::New(m_particle_handle0, PTCL_TORNADO_A, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+            = ParticleFx::EffectSystem::New(m_particle_handle0, PTCL_TORNADO_A, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     m_particle_handle1
-            = Particle::System::New(m_particle_handle1, PTCL_TORNADO_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+            = ParticleFx::EffectSystem::New(m_particle_handle1, PTCL_TORNADO_B, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 }
 
 void daTor_c::state0()
@@ -180,7 +180,7 @@ void daTor_c::state0()
         md_cc_ac_c.flags &= ~DCC_DISABLED;
         m_chase_timer = 0;
     } else {
-        m_sound_handle = Sound::play_long(
+        m_sound_handle = Audio::play_long(
                 m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, m_cam_space_pos, 0
         );
         update_spin((m_state_timer << 12) / TOR_GROW_FRAMES);
@@ -198,7 +198,7 @@ int daTor_c::cleanup_resources()
 
 int daTor_c::render()
 {
-    m_texture_transformer.Update(m_anm_model.data);
+    m_texture_transformer.refresh_frame(m_anm_model.data);
     m_anm_model.render(&m_scale);
     return 1;
 }
@@ -234,7 +234,7 @@ int daTor_c::behavior()
         }
     }
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     matrix4_x3_from_translation(&m_anm_model.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
     m_anm_model.dExtFrameCtrl_c::advance();
     m_texture_transformer.advance();

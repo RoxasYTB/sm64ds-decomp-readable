@@ -16,7 +16,7 @@ enum TweenMode {
     TWEEN_STEP = 1
 };
 
-typedef struct Ov007Tween {
+typedef struct MenuTween {
     s32 state;
     s32 mode;
     s32 step;
@@ -24,11 +24,11 @@ typedef struct Ov007Tween {
     s32* out;
     s32 from;
     s32 to;
-} Ov007Tween;
+} MenuTween;
 
-typedef char Ov007TweenSizeMustBe0x1c[sizeof(Ov007Tween) == 0x1c ? 1 : -1];
+typedef char Ov007TweenSizeMustBe0x1c[sizeof(MenuTween) == 0x1c ? 1 : -1];
 
-typedef struct Ov007VecTween {
+typedef struct MenuVecTween {
     s32 state;
     s32 mode;
     s32 step;
@@ -36,8 +36,8 @@ typedef struct Ov007VecTween {
     VecFx32* out;
     VecFx32 from;
     VecFx32 to;
-} Ov007VecTween;
+} MenuVecTween;
 
-typedef char Ov007VecTweenSizeMustBe0x2c[sizeof(Ov007VecTween) == 0x2c ? 1 : -1];
+typedef char Ov007VecTweenSizeMustBe0x2c[sizeof(MenuVecTween) == 0x2c ? 1 : -1];
 
 #endif

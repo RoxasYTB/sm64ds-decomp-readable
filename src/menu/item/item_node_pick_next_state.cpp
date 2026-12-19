@@ -6,16 +6,16 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/item/menu_item.h"
 
-int Ov007ItemNode::pick_next_state()
+int MenuItemNode::pick_next_state()
 {
-    Ov007Work* work = g_menu_work;
-    Ov007MenuState* mode = work->states[STATES_BUTTONS];
+    MenuWork* work = g_menu_work;
+    MenuMenuState* mode = work->states[STATES_BUTTONS];
     int mode_ticks = mode->state_ticks;
-    Ov007Item* item = this->item;
+    MenuItem* item = this->item;
     int mode_state = mode->current_state;
-    Ov007ItemLayout* layout = item->layout;
+    MenuItemLayout* layout = item->layout;
     int entering = (mode_ticks == 0);
-    Ov007MenuState* item_state = item->state;
+    MenuMenuState* item_state = item->state;
     int kind = layout->kind;
     int id = item->id;
     int item_current = item_state->current_state;
@@ -114,7 +114,7 @@ int Ov007ItemNode::pick_next_state()
                 if (entering)
                     ret = ITEM_SLIDE_OUT_AND_BACK;
                 else {
-                    Ov007Work* work2 = g_menu_work;
+                    MenuWork* work2 = g_menu_work;
                     short menu_state = work2->states[STATES_STEP]->current_state;
                     u8 node_anim = work2->item_nodes[ITEM_NODE_BANNER]->node->anim_index;
                     int selected;

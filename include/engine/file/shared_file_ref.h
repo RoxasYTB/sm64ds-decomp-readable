@@ -5,13 +5,13 @@
 
 struct dExtModel_c;
 
-struct SharedFilePtr {
+struct SharedFileRef {
     u16 fileID;
     u8 num_refs;
     void* file_ptr;
 
-    SharedFilePtr(unsigned int fileID);
-    ~SharedFilePtr();
+    SharedFileRef(unsigned int fileID);
+    ~SharedFileRef();
 
     void reallocate_model_file();
     void release();
@@ -24,43 +24,43 @@ struct SharedFilePtr {
     void* load_bmd_rebased();
 };
 
-typedef char SharedFilePtrSizeMustBe0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -1];
+typedef char SharedFilePtrSizeMustBe0x8[sizeof(SharedFileRef) == 0x8 ? 1 : -1];
 
-struct ClsnFile : SharedFilePtr {
-    ClsnFile(unsigned int);
-    ~ClsnFile();
+struct CollisionFileRef : SharedFileRef {
+    CollisionFileRef(unsigned int);
+    ~CollisionFileRef();
 };
 
-struct ModelFile : SharedFilePtr {
-    ModelFile(unsigned int);
-    ~ModelFile();
+struct ModelFileRef : SharedFileRef {
+    ModelFileRef(unsigned int);
+    ~ModelFileRef();
 };
 
-struct ModelFileA : ModelFile {
-    ModelFileA(unsigned int);
-    ~ModelFileA();
+struct ModelFileRefA : ModelFileRef {
+    ModelFileRefA(unsigned int);
+    ~ModelFileRefA();
 };
 
-struct AnimFile : SharedFilePtr {
-    AnimFile(unsigned int);
-    ~AnimFile();
+struct AnimationFileRef : SharedFileRef {
+    AnimationFileRef(unsigned int);
+    ~AnimationFileRef();
 };
 
-struct TexSeqFile : SharedFilePtr {
-    TexSeqFile(unsigned int);
-    ~TexSeqFile();
+struct TexPatternFileRef : SharedFileRef {
+    TexPatternFileRef(unsigned int);
+    ~TexPatternFileRef();
 };
 
-struct ModelFileB : ModelFile {
-    ModelFileB(unsigned int);
-    ~ModelFileB();
+struct ModelFileRefB : ModelFileRef {
+    ModelFileRefB(unsigned int);
+    ~ModelFileRefB();
 };
 
-typedef char ClsnFileSizeMustBe0x8[sizeof(ClsnFile) == 0x8 ? 1 : -1];
-typedef char ModelFileSizeMustBe0x8[sizeof(ModelFile) == 0x8 ? 1 : -1];
-typedef char ModelFileASizeMustBe0x8[sizeof(ModelFileA) == 0x8 ? 1 : -1];
-typedef char AnimFileSizeMustBe0x8[sizeof(AnimFile) == 0x8 ? 1 : -1];
-typedef char TexSeqFileSizeMustBe0x8[sizeof(TexSeqFile) == 0x8 ? 1 : -1];
-typedef char ModelFileBSizeMustBe0x8[sizeof(ModelFileB) == 0x8 ? 1 : -1];
+typedef char ClsnFileSizeMustBe0x8[sizeof(CollisionFileRef) == 0x8 ? 1 : -1];
+typedef char ModelFileSizeMustBe0x8[sizeof(ModelFileRef) == 0x8 ? 1 : -1];
+typedef char ModelFileASizeMustBe0x8[sizeof(ModelFileRefA) == 0x8 ? 1 : -1];
+typedef char AnimFileSizeMustBe0x8[sizeof(AnimationFileRef) == 0x8 ? 1 : -1];
+typedef char TexSeqFileSizeMustBe0x8[sizeof(TexPatternFileRef) == 0x8 ? 1 : -1];
+typedef char ModelFileBSizeMustBe0x8[sizeof(ModelFileRefB) == 0x8 ? 1 : -1];
 
 #endif

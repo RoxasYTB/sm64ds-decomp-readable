@@ -5,12 +5,12 @@
 
 typedef char FBaseCProcessFunctionSizeMustBe0x8[sizeof(fBase_c::process_function) == 0x8 ? 1 : -1];
 
-struct ProcessList {
+struct ProcessChain {
     FLiNdBaPrC* head;
     FLiNdBaPrC* tail;
     fBase_c::process_function callback;
 
-    ProcessList(fBase_c::process_function& p)
+    ProcessChain(fBase_c::process_function& p)
     {
         head = 0;
         tail = 0;

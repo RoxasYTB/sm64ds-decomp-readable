@@ -20,10 +20,10 @@ enum DaRFlagCAssetId {
 struct BMDFile;
 struct BCAFile;
 
-extern Timer g_race_timer;
+extern CourseTimer g_race_timer;
 
-extern ModelFile g_obj_race_flag_model_file;
-extern AnimFile g_obj_race_flag_wait_animation_file;
+extern ModelFileRef g_obj_race_flag_model_file;
+extern AnimationFileRef g_obj_race_flag_wait_animation_file;
 
 #pragma defer_codegen off
 
@@ -62,13 +62,13 @@ int daRFlag_c::behavior()
         if (id != 0) {
             a = dActor_c::find_with_id(id);
             if (a != 0) {
-                b = a->actorID;
+                b = a->actor_id_value;
                 b = b == R_FLAG_ACTOR_PLAYER;
                 if (b) {
                     m_has_touched_flag = 1;
                     g_race_timer.stop_timer();
                     m_victory_timer = 1;
-                    Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
+                    Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
                 }
             }
         }
@@ -77,7 +77,7 @@ int daRFlag_c::behavior()
     if (m_victory_timer != 0) {
         m_victory_timer += 1;
         if (m_victory_timer >= R_FLAG_BEHAVIOR_VICTORY_TIMER_FRAMES_LIMIT) {
-            if (Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, R_FLAG_GOAL_BGM_RATE, 0) != 0) {
+            if (Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, R_FLAG_GOAL_BGM_RATE, 0) != 0) {
                 m_victory_timer = 0;
             }
         }
@@ -86,7 +86,7 @@ int daRFlag_c::behavior()
     m_anm_model.advance();
     update_model_matrix();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -113,5 +113,5 @@ daRFlag_c* da_r_flag_c_class_init(void)
     return new daRFlag_c();
 }
 
-ModelFile g_obj_race_flag_model_file(ASSET_OBJ_RACE_FLAG_BMD);
-AnimFile g_obj_race_flag_wait_animation_file(ASSET_OBJ_RACE_FLAG_WAIT_BCA);
+ModelFileRef g_obj_race_flag_model_file(ASSET_OBJ_RACE_FLAG_BMD);
+AnimationFileRef g_obj_race_flag_wait_animation_file(ASSET_OBJ_RACE_FLAG_WAIT_BCA);

@@ -9,7 +9,7 @@
 #define ANIM_FRAME_COUNT_MASK 0x3fffffff
 
 struct BCAFile;
-struct SharedFilePtr;
+struct SharedFileRef;
 
 struct dExtFrameCtrl_c {
     u32 num_frames_and_flags;
@@ -21,7 +21,7 @@ struct dExtFrameCtrl_c {
     dExtFrameCtrl_c();
 
     void set_animation(u16 num_frames, int flags, fx32 speed, u16 start_frame);
-    void Copy(const dExtFrameCtrl_c& anim);
+    void copy_state_from(const dExtFrameCtrl_c& anim);
     void advance();
     int finished();
     int get_flags();
@@ -29,7 +29,7 @@ struct dExtFrameCtrl_c {
     u32 get_frame_count() const;
     bool will_hit_frame(int frame) const;
 
-    static BCAFile* load_file(SharedFilePtr& ptr);
+    static BCAFile* load_file(SharedFileRef& ptr);
     static void update_file_offsets(BCAFile& file);
 };
 

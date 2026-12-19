@@ -61,16 +61,16 @@
 struct BMDFile;
 struct BCAFile;
 
-extern "C" void vec3_lsl(Vector3* out, const Vector3* in, int n);
+extern "C" void vec3_lsl(FxVec3* output, const FxVec3* input, int n);
 extern "C" void vec3_asr(void* dst, void* src, int n);
 extern "C" int vec3_dist(const VecFx32* a, const VecFx32* b);
-extern "C" int vec3_horz_dist(const Vector3* a, const Vector3* b);
-extern "C" s16 vec3_horz_angle(const Vector3* v0, const Vector3* v1);
-extern "C" int AngleDiff(int a, int b);
+extern "C" int vec3_horz_dist(const FxVec3* a, const FxVec3* b);
+extern "C" s16 vec3_horz_angle(const FxVec3* v0, const FxVec3* v1);
+extern "C" int angle_delta(int a, int b);
 extern "C" int approach_angle(s16* cur, s16 target, int divisor, int band, int max_step);
 extern "C" u16 dec_if_above0_short(u16* p);
 extern "C" int random_int_internal(int* seed);
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 int surface_info_test_flag0_x20(int* p);
 extern "C" int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr* clsn);
@@ -84,11 +84,11 @@ struct MenboCylinderOffset {
     fx32 x, y, z;
 };
 extern MenboCylinderOffset s_menbo_cylinder_offset;
-extern AnimFile g_menbo_move2_animation_file;
-extern AnimFile g_menbo_move1_animation_file;
-extern AnimFile g_menbo_wait1_animation_file;
-extern AnimFile g_menbo_wait2_animation_file;
-extern ModelFile g_menbo_model_file;
+extern AnimationFileRef g_menbo_move2_animation_file;
+extern AnimationFileRef g_menbo_move1_animation_file;
+extern AnimationFileRef g_menbo_wait1_animation_file;
+extern AnimationFileRef g_menbo_wait2_animation_file;
+extern ModelFileRef g_menbo_model_file;
 
 extern daMenbo_c::state_fn s_idle_state[2];
 extern daMenbo_c::state_fn s_water_chase_state[2];
@@ -102,7 +102,7 @@ static inline int is_off_screen(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_in_yoshi_mouth(dActor_c* actor)
@@ -123,7 +123,7 @@ void daMenbo_c::update_leg_ripples()
     int zero;
     int sh;
     int i;
-    Matrix4x3* src;
+    Mat4x3* src;
     unsigned int id;
 
     if (is_off_screen(this))
@@ -134,12 +134,12 @@ void daMenbo_c::update_leg_ripples()
     sh = MENBO_POS_SHIFT;
     id = MENBO_RIPPLE_PARTICLE;
     for (i = 0; i < MENBO_NUM_LEGS; ++i) {
-        Vector3 v;
-        Vector3 r;
+        FxVec3 v;
+        FxVec3 r;
 
         g_scratch_mtx = *src;
         MTX_Concat43(
-                (const Matrix4x3*)m_anm_model.data.transforms
+                (const Mat4x3*)m_anm_model.data.transforms
                         + (MENBO_LEG_FIRST_JOINT + i * MENBO_LEG_JOINT_STRIDE),
                 &g_scratch_mtx,
                 &g_scratch_mtx
@@ -152,7 +152,7 @@ void daMenbo_c::update_leg_ripples()
         v.y = r.y;
         v.z = r.z;
         v.y = m_surface_y;
-        m_ripple_particles[i] = Particle::System::New(
+        m_ripple_particles[i] = ParticleFx::EffectSystem::New(
                 m_ripple_particles[i],
                 id,
                 v.x,
@@ -167,9 +167,9 @@ void daMenbo_c::update_leg_ripples()
 void daMenbo_c::handle_contact()
 {
     Vector316 hv;
-    Vector3 sv;
-    Vector3 cv;
-    Vector3 hurt_value;
+    FxVec3 sv;
+    FxVec3 cv;
+    FxVec3 hurt_value;
     sv.x = s_menbo_cylinder_offset.x;
     sv.y = s_menbo_cylinder_offset.y;
     sv.z = s_menbo_cylinder_offset.z;
@@ -199,7 +199,7 @@ void daMenbo_c::handle_contact()
         return;
     }
     if (jumped_on_by_player(md_cc_ac_pos_c, *(daPly_c*)p)) {
-        ((daPly_c*)p)->Bounce(FX32_CONST(40));
+        ((daPly_c*)p)->bounce_off(FX32_CONST(40));
         m_death_state = ENEMY_DEATH_STOMP;
         kill_by_attack(p, 0);
         return;
@@ -251,7 +251,7 @@ void daMenbo_c::update_surface_y()
         return;
     }
     dBgCh_Gnd rg;
-    Vector3 v;
+    FxVec3 v;
     int vz = m_pos.z;
     int vy = m_pos.y + FX32_CONST(50);
     v.x = m_pos.x;
@@ -281,14 +281,14 @@ void daMenbo_c::update_surface_y()
 int daMenbo_c::update_chase_target()
 {
     daPly_c* p = this->closest_non_vanish_player();
-    if (p != 0 && AngleDiff(this->m_prev_angle.y, this->horz_angle_to_c_player()) < DEG(45)) {
+    if (p != 0 && angle_delta(this->m_prev_angle.y, this->horz_angle_to_c_player()) < DEG(45)) {
         int* sv = &p->m_pos.x;
-        Vector3 v;
+        FxVec3 v;
         v.x = sv[0];
         v.y = sv[1];
         v.z = sv[2];
         if (vec3_dist(&this->m_pos, &v) < FX32_CONST(940)) {
-            Vector3 w;
+            FxVec3 w;
             w.x = v.x;
             w.y = v.y;
             w.z = v.z;
@@ -332,7 +332,7 @@ int daMenbo_c::st_patrol_main()
     int dist;
     u32 rnd;
     int self_y;
-    Vector3 a, b, in, out;
+    FxVec3 a, b, input, output;
     int angle_set;
     s16* p39a;
     int sh;
@@ -355,31 +355,31 @@ int daMenbo_c::st_patrol_main()
     b.x = 0;
     b.y = 0;
     b.z = 0;
-    in.x = 0;
-    in.y = 0;
-    in.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.x = 0;
+    input.y = 0;
+    input.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
 
     a.x = m_pos.x;
     self_y = m_pos.y;
     a.y = self_y;
     a.z = m_pos.z;
     a.y = self_y + FX32_CONST(100);
-    in.y = FX32_CONST(100);
-    in.z = FX32_CONST(500);
+    input.y = FX32_CONST(100);
+    input.z = FX32_CONST(500);
 
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, DEG(45));
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
     b.x = a.x;
-    b.x = a.x + out.x;
+    b.x = a.x + output.x;
     b.y = a.y;
     b.z = a.z;
-    b.y = a.y + out.y;
-    b.z = a.z + out.z;
+    b.y = a.y + output.y;
+    b.z = a.z + output.z;
 
     line.set_obj_and_line(a, b, this);
 
@@ -528,7 +528,7 @@ int daMenbo_c::st_water_chase_main()
         play_bank3_sound_at_position(NCS_SE_SCT_AME_WALK_W, &m_cam_space_pos);
 
     if (m_turn_timer == 0 && m_with_mesh_clsn.is_on_wall()
-        && AngleDiff(m_prev_angle.y, m_target_angle_y) < DEG(2.8125)) {
+        && angle_delta(m_prev_angle.y, m_target_angle_y) < DEG(2.8125)) {
         m_target_angle_y += DEG(90);
         m_turn_timer = MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES;
     }
@@ -609,7 +609,7 @@ int daMenbo_c::behavior()
     if (update_yoshi_eat(m_with_mesh_clsn)) {
         md_cc_ac_pos_c.clear();
         if (m_eaten_by_yoshi != 0 && m_spit_out_timer == 0)
-            md_cc_ac_pos_c.Update();
+            md_cc_ac_pos_c.refresh_frame();
         update_model_matrix();
         return 1;
     }
@@ -628,12 +628,12 @@ int daMenbo_c::behavior()
             poof_dust();
         if (m_death_tumble == MENBO_TUMBLE_KICKED) {
             approach_linear(m_angle.x, -32767, DEG(7.03125));
-            if (AngleDiff(m_angle.x, -DEG(179.995)) < DEG(22.5)) {
+            if (angle_delta(m_angle.x, -DEG(179.995)) < DEG(22.5)) {
                 m_angle.y += DEG(22.5);
             }
         }
         if (m_death_state != ENEMY_DEATH_STOMP && m_pos.y <= m_surface_y) {
-            Vector3 v;
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -697,7 +697,7 @@ int daMenbo_c::behavior()
     {
         daPly_c* p = closest_player();
         if (p != 0 && p->m_is_vanish == 0)
-            md_cc_ac_pos_c.Update();
+            md_cc_ac_pos_c.refresh_frame();
     }
     return 1;
 }
@@ -706,8 +706,8 @@ int daMenbo_c::init_resources()
 {
     BMDFile* f;
     u32 r;
-    Vector3 pos;
-    Vector3 v;
+    FxVec3 pos;
+    FxVec3 v;
 
     f = dExtSimpleModel_c::load_file(g_menbo_model_file);
     m_anm_model.set_file(f, 1, -1);
@@ -816,11 +816,11 @@ enum DaMenboCAssetId {
     ASSET_MENBO_WAIT2_BCA = 0x03a3
 };
 
-ModelFile g_menbo_model_file(ASSET_MENBO_BMD);
-AnimFile g_menbo_move1_animation_file(ASSET_MENBO_MOVE1_BCA);
-AnimFile g_menbo_move2_animation_file(ASSET_MENBO_MOVE2_BCA);
-AnimFile g_menbo_wait1_animation_file(ASSET_MENBO_WAIT1_BCA);
-AnimFile g_menbo_wait2_animation_file(ASSET_MENBO_WAIT2_BCA);
+ModelFileRef g_menbo_model_file(ASSET_MENBO_BMD);
+AnimationFileRef g_menbo_move1_animation_file(ASSET_MENBO_MOVE1_BCA);
+AnimationFileRef g_menbo_move2_animation_file(ASSET_MENBO_MOVE2_BCA);
+AnimationFileRef g_menbo_wait1_animation_file(ASSET_MENBO_WAIT1_BCA);
+AnimationFileRef g_menbo_wait2_animation_file(ASSET_MENBO_WAIT2_BCA);
 daMenbo_c::state_fn s_water_chase_state[2] = {
     &daMenbo_c::st_water_chase_init,
     &daMenbo_c::st_water_chase_main,

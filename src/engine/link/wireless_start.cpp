@@ -58,7 +58,7 @@ extern const char s_download_play_text_en[];
 typedef struct OwnerInfo {
     u32 head;
     const char* slot;
-    const char* text;
+    const char* digits_text;
     const char* next;
     const char* tail;
     u32 flag;
@@ -154,9 +154,9 @@ void start_link(void)
 extern "C" void random_state_seed(int* p, int v);
 #include "engine/math/course_random.h"
 
-inline LevelRng::LevelRng()
+inline CourseRandom::CourseRandom()
 {
     random_state_seed(&value, 1);
 }
 
-LevelRng g_actor_rng;
+CourseRandom g_actor_rng;

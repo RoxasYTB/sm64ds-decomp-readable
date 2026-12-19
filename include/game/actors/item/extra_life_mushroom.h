@@ -32,7 +32,7 @@ struct da1up_c : dEnemyBase_c {
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
     s32 m_mushroom_type;
 
     s32 m_state;
@@ -85,6 +85,6 @@ struct da1up_c : dEnemyBase_c {
     void update_pop_out_drift();
 };
 
-typedef char da1up_c_size_must_be_0x398[sizeof(da1up_c) == 0x398 ? 1 : -1];
+typedef char Da1UpCSizeMustBe0x398[sizeof(da1up_c) == 0x398 ? 1 : -1];
 
 #endif

@@ -13,7 +13,7 @@ struct dBgCh_Lin : dBgCh, dBgPi, dM3dGLin {
     u8 has_clsn;
     u8 pad_051[0x3];
 
-    Vector3 line_end;
+    FxVec3 line_end;
 
     fx32 clsn_dist;
 
@@ -23,10 +23,10 @@ struct dBgCh_Lin : dBgCh, dBgPi, dM3dGLin {
 
     dBgCh_Lin();
 
-    Vector3 get_clsn_pos();
-    void set_clsn_pos(const Vector3& pos);
+    FxVec3 get_clsn_pos();
+    void set_clsn_pos(const FxVec3& pos);
     void reset_result();
-    void set_obj_and_line(const Vector3& start, const Vector3& end, dActor_c* actor);
+    void set_obj_and_line(const FxVec3& start, const FxVec3& end, dActor_c* actor);
     bool detect_clsn();
     int detect_clsn_except_slot0();
     int detect_clsn_slot0();

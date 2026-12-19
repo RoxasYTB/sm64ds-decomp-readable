@@ -2,7 +2,7 @@
 #include "game/game_common.h"
 #include "nitro/gx/gx_3d_immediate_commands.h"
 
-void Ov007Sprite::Draw()
+void MenuSprite::draw_self()
 {
     Vector316 v;
     int shadow_alpha;

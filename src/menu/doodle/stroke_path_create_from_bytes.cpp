@@ -1,10 +1,10 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-Ov007StrokePath* stroke_path_create_planar(int point_count, const int* progress_thresholds)
+MenuStrokePath* stroke_path_create_planar(int point_count, const int* progress_thresholds)
 {
     int flags = 0;
-    Ov007StrokePath* path;
+    MenuStrokePath* path;
     if (progress_thresholds != 0)
         flags |= OV007_PATH_HAS_PROGRESS;
     path = stroke_path_create(OV007_PATH_PLANAR, point_count, flags);
@@ -18,11 +18,11 @@ Ov007StrokePath* stroke_path_create_planar(int point_count, const int* progress_
     return path;
 }
 
-Ov007StrokePath* stroke_path_create_from_ints(
+MenuStrokePath* stroke_path_create_from_ints(
         int point_count, const int* x_coords, const int* y_coords, const int* progress_thresholds
 )
 {
-    Ov007StrokePath* path = stroke_path_create_planar(point_count, progress_thresholds);
+    MenuStrokePath* path = stroke_path_create_planar(point_count, progress_thresholds);
     int i;
     for (i = 0; i < point_count; i++) {
         path->x_coords[i] = x_coords[i];
@@ -32,14 +32,14 @@ Ov007StrokePath* stroke_path_create_from_ints(
     return path;
 }
 
-Ov007StrokePath* stroke_path_create_from_bytes(
+MenuStrokePath* stroke_path_create_from_bytes(
         int point_count,
         const unsigned char* x_coords,
         const unsigned char* y_coords,
         const int* progress_thresholds
 )
 {
-    Ov007StrokePath* path = stroke_path_create_planar(point_count, progress_thresholds);
+    MenuStrokePath* path = stroke_path_create_planar(point_count, progress_thresholds);
     int i;
     for (i = 0; i < point_count; i++) {
         path->x_coords[i] = x_coords[i] << 12;

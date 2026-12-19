@@ -59,10 +59,10 @@ enum DaTgzCAssetId {
     ASSET_TOGEZO_WALK_BCA = 0x042b
 };
 
-AnimFile g_tgz_walk_anim_file(ASSET_TOGEZO_WALK_BCA);
+AnimationFileRef g_tgz_walk_anim_file(ASSET_TOGEZO_WALK_BCA);
 
 typedef daTgz_c::state_func TgzState;
-typedef daTgz_c::State TgzStateRecord;
+typedef daTgz_c::MachineState TgzStateRecord;
 
 TgzStateRecord g_tgz_states[6] = {
     { &daTgz_c::st_spin_init, &daTgz_c::st_spin_main },
@@ -74,14 +74,14 @@ TgzStateRecord g_tgz_states[6] = {
 };
 
 extern "C" {
-extern ModelFile g_paipo_model_file;
-extern ModelFile g_togezo_model_file;
+extern ModelFileRef g_paipo_model_file;
+extern ModelFileRef g_togezo_model_file;
 
 extern int g_water_height;
 extern signed char g_current_sublevel;
 }
 int surface_info_test_flag0_x20(int* p);
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 daTgz_c::~daTgz_c()
 { }
@@ -100,7 +100,7 @@ int daTgz_c::get_height_above_water()
 {
     if (this->m_water_y == 0) {
         dBgCh_Gnd rg;
-        Vector3 pos;
+        FxVec3 pos;
         {
             int y = this->m_pos.y;
             int z = this->m_pos.z;
@@ -131,9 +131,9 @@ int daTgz_c::is_underwater()
 
 void daTgz_c::update_ground_collision(dBgCh_Actr* clsn)
 {
-    Vector3 pos;
-    Vector3 normal;
-    Vector3 wallnormal;
+    FxVec3 pos;
+    FxVec3 normal;
+    FxVec3 wallnormal;
 
     d_bg_ch_actr_update_discrete_no_lava_veneer(clsn);
     if (clsn->is_on_ground()) {
@@ -181,7 +181,7 @@ void daTgz_c::handle_player_collision()
     int b;
 
     if (this->find_egg(this->md_cc_ac_c) != 0) {
-        Vector3 v;
+        FxVec3 v;
         v.x = this->m_pos.x;
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
@@ -201,7 +201,7 @@ void daTgz_c::handle_player_collision()
     if (player == 0)
         return;
 
-    b = (player->actorID == ACTOR_PLAYER);
+    b = (player->actor_id_value == ACTOR_PLAYER);
     if (b == 0)
         return;
 
@@ -215,7 +215,7 @@ void daTgz_c::handle_player_collision()
         || player->is_on_shell() != 0 || player->m_is_metal != 0) {
         if (this->m_state != STATE_WALK)
             return;
-        Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, this->m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_ENEMY_HIT, this->m_cam_space_pos);
         this->m_chase_player = player;
         this->set_state(STATE_KNOCKBACK);
         return;
@@ -232,7 +232,7 @@ void daTgz_c::handle_player_collision()
         return;
 
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = this->m_pos.x;
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
@@ -242,7 +242,7 @@ void daTgz_c::handle_player_collision()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_being_eaten(dActor_c* actor)
@@ -274,7 +274,7 @@ void daTgz_c::handle_player_collision_spinning()
     }
     if ((flags & DCC_FIRE) != 0)
         return;
-    Vector3 v;
+    FxVec3 v;
     v.x = this->m_pos.x;
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
@@ -284,7 +284,7 @@ void daTgz_c::handle_player_collision_spinning()
 void daTgz_c::update_tumble_matrix()
 {
     int v[3];
-    vec3_asr(reinterpret_cast<Vector3*>(v), &this->m_pos, TGZ_POS_SHIFT);
+    vec3_asr(reinterpret_cast<FxVec3*>(v), &this->m_pos, TGZ_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v[0], v[1], v[2]);
     int aim_height = this->on_aimed_at_with_egg();
     matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, aim_height >> 3, 0);
@@ -300,7 +300,7 @@ void daTgz_c::update_model_matrix()
 {
     int v = this->m_state;
     int b = 1;
-    Matrix4x3* m;
+    Mat4x3* m;
     if (v != 0)
         b = (v == STATE_SPIT);
     if (b)
@@ -346,7 +346,7 @@ int daTgz_c::st_knocked_away_main()
         d_bg_ch_actr_update_discrete_no_lava_veneer(&m_with_mesh_clsn);
 
     if (m_with_mesh_clsn.just_hit_ground() || dec_if_above0_byte(&m_action_timer) == 0) {
-        Vector3 v;
+        FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -360,7 +360,7 @@ int daTgz_c::st_knocked_away_main()
 
 int daTgz_c::st_knocked_away_init()
 {
-    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
     m_horz_speed = FX32_CONST(10);
     m_speed.y = FX32_CONST(40);
     m_angle.x = 0;
@@ -369,16 +369,16 @@ int daTgz_c::st_knocked_away_init()
     m_anm_model.set_anim((BCAFile*)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_CONST(4);
     int aim_height = on_aimed_at_with_egg();
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + aim_height, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + aim_height, m_pos.z);
     int aim_height_again = on_aimed_at_with_egg();
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + aim_height_again, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + aim_height_again, m_pos.z);
     m_state = STATE_KNOCKED_AWAY;
     return 1;
 }
 
 int daTgz_c::st_spit_main()
 {
-    Vector3 vec;
+    FxVec3 vec;
     int x, y, z;
     int d;
 
@@ -398,7 +398,7 @@ int daTgz_c::st_spit_main()
             vec.x = x;
             vec.y = y;
             vec.z = z;
-            Particle::System::new_simple(PTCL_LANDING_DUST, vec.x, vec.y, vec.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_LANDING_DUST, vec.x, vec.y, vec.z);
             play_bank3_sound_at(NCS_SE_SCT_TGZ_BOUND, &m_cam_space_pos);
         } else {
             m_speed.y = 0;
@@ -418,7 +418,7 @@ int daTgz_c::st_spit_main()
     update_pos(&md_cc_ac_c);
     this->handle_player_collision();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -428,7 +428,7 @@ int daTgz_c::st_spit_init()
     s16 sinv;
     s16 cosv;
     s16 carrier_yaw;
-    Vector3 v;
+    FxVec3 v;
     int one;
 
     m_flags &= ~ACTOR_FLAG_SPAT_OUT;
@@ -538,7 +538,7 @@ int daTgz_c::st_knockback_main()
     update_pos(&md_cc_ac_c);
     this->handle_player_collision();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -572,7 +572,7 @@ int daTgz_c::st_walk_main()
     update_pos(&md_cc_ac_c);
     this->update_ground_collision(&m_with_mesh_clsn);
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     if (dec_if_above0_byte(&m_action_timer) == 0)
         this->set_state(STATE_WALK);
     return 1;
@@ -596,7 +596,7 @@ int daTgz_c::st_spin_main()
     int underwater;
     int d;
     int x, y, z;
-    Vector3 vec;
+    FxVec3 vec;
 
     m_angle.x = m_angle.x + TGZ_TUMBLE_SPEED;
     update_pos(&md_cc_ac_c);
@@ -608,9 +608,9 @@ int daTgz_c::st_spin_main()
     if (underwater) {
         if (m_in_water == 0) {
             play_bank3_sound_at_position(NCS_SE_SCT_DIVE, &m_cam_space_pos);
-            Particle::System::new_big_splash(m_pos.x, g_water_height, m_pos.z);
+            ParticleFx::EffectSystem::new_big_splash(m_pos.x, g_water_height, m_pos.z);
             m_ripple_id
-                    = Particle::System::New(m_ripple_id, PTCL_RIPPLE, m_pos.x, g_water_height, m_pos.z, 0, 0);
+                    = ParticleFx::EffectSystem::New(m_ripple_id, PTCL_RIPPLE, m_pos.x, g_water_height, m_pos.z, 0, 0);
         }
         m_vert_accel = -FX32_CONST(0.25);
         m_terminal_velocity = -FX32_CONST(5);
@@ -644,13 +644,13 @@ int daTgz_c::st_spin_main()
             vec.x = x;
             vec.y = y;
             vec.z = z;
-            Particle::System::new_simple(PTCL_LANDING_DUST, vec.x, vec.y, vec.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_LANDING_DUST, vec.x, vec.y, vec.z);
             play_bank3_sound_at(NCS_SE_SCT_TGZ_BOUND, &m_cam_space_pos);
         }
     }
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 

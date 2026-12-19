@@ -14,8 +14,8 @@
 void title_get_zoom_target(VecFx32* out, fx32* distance)
 {
     int weight;
-    struct Ov007Work* work;
-    Matrix4x3* head;
+    struct MenuWork* work;
+    Mat4x3* head;
     VecFx32* base;
     VecFx32 below;
     VecFx32 offset;

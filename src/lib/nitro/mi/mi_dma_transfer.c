@@ -16,12 +16,12 @@
 
 extern void MIi_DmaSetParams_wait(u32 dmaNo, u32 src, u32 dest, u32 ctrl);
 
-void MI_DmaFill32(u32 dmaNo, void* dest, u32 data, u32 size)
+void MI_DmaFill32(u32 dmaNo, void* dest, u32 data, u32 byte_size)
 {
     vu32* dma_cntp;
     vu32* fill_reg;
 
-    if (size == 0)
+    if (byte_size == 0)
         return;
 
     dma_cntp = REG_DMA_CNT_PTR(dmaNo);
@@ -31,89 +31,89 @@ void MI_DmaFill32(u32 dmaNo, void* dest, u32 data, u32 size)
     fill_reg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
     *fill_reg = data;
     MIi_DmaSetParams_wait(
-            dmaNo, (u32)fill_reg, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
+            dmaNo, (u32)fill_reg, (u32)dest, (byte_size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
     );
 
     while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
-void MI_DmaCopy32(u32 dmaNo, const void* src, void* dest, u32 size)
+void MI_DmaCopy32(u32 dmaNo, const void* src, void* dest, u32 byte_size)
 {
     vu32* dma_cntp;
 
-    if (size == 0)
+    if (byte_size == 0)
         return;
 
     dma_cntp = REG_DMA_CNT_PTR(dmaNo);
     while (*dma_cntp & MI_CNT_ENABLE)
         ;
 
-    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT);
+    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, (byte_size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT);
 
     while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
-void MI_DmaCopy16(u32 dmaNo, const void* src, void* dest, u32 size)
+void MI_DmaCopy16(u32 dmaNo, const void* src, void* dest, u32 byte_size)
 {
     vu32* dma_cntp;
 
-    if (size == 0)
+    if (byte_size == 0)
         return;
 
     dma_cntp = REG_DMA_CNT_PTR(dmaNo);
     while (*dma_cntp & MI_CNT_ENABLE)
         ;
 
-    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, (size >> 1) | MI_CNT_ENABLE);
+    MIi_DmaSetParams_wait(dmaNo, (u32)src, (u32)dest, (byte_size >> 1) | MI_CNT_ENABLE);
 
     while (*dma_cntp & MI_CNT_ENABLE)
         ;
 }
 
-void MI_DmaFill32Async(u32 dmaNo, void* dest, u32 data, u32 size, MIDmaCallback callback, void* arg)
+void MI_DmaFill32Async(u32 dmaNo, void* dest, u32 data, u32 byte_size, MIDmaCallback callback, void* argument)
 {
-    if (size == 0) {
+    if (byte_size == 0) {
         if (callback)
-            callback(arg);
+            callback(argument);
         return;
     }
 
     MI_WaitDma(dmaNo);
     if (callback) {
-        OSi_EnterDmaCallback(dmaNo, callback, arg);
+        OSi_EnterDmaCallback(dmaNo, callback, argument);
         vu32* fill_reg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
         *fill_reg = data;
         MIi_DmaSetParams(
                 dmaNo,
                 (u32)fill_reg,
                 (u32)dest,
-                (size >> 2) | MI_CNT_ENABLE | MI_CNT_IRQ | MI_CNT_32BIT | MI_CNT_SRC_FIX
+                (byte_size >> 2) | MI_CNT_ENABLE | MI_CNT_IRQ | MI_CNT_32BIT | MI_CNT_SRC_FIX
         );
     } else {
         vu32* fill_reg = (vu32*)REG_DMA_FILL_ADDR(dmaNo);
         *fill_reg = data;
         MIi_DmaSetParams(
-                dmaNo, (u32)fill_reg, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
+                dmaNo, (u32)fill_reg, (u32)dest, (byte_size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT | MI_CNT_SRC_FIX
         );
     }
 }
 
-void MI_DmaCopy32Async(u32 dmaNo, const void* src, void* dest, u32 size, MIDmaCallback callback, void* arg)
+void MI_DmaCopy32Async(u32 dmaNo, const void* src, void* dest, u32 byte_size, MIDmaCallback callback, void* argument)
 {
-    if (size == 0) {
+    if (byte_size == 0) {
         if (callback)
-            callback(arg);
+            callback(argument);
         return;
     }
 
     MI_WaitDma(dmaNo);
     if (callback) {
-        OSi_EnterDmaCallback(dmaNo, callback, arg);
-        MIi_DmaSetParams(dmaNo, (u32)src, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_IRQ | MI_CNT_32BIT);
+        OSi_EnterDmaCallback(dmaNo, callback, argument);
+        MIi_DmaSetParams(dmaNo, (u32)src, (u32)dest, (byte_size >> 2) | MI_CNT_ENABLE | MI_CNT_IRQ | MI_CNT_32BIT);
     } else {
-        MIi_DmaSetParams(dmaNo, (u32)src, (u32)dest, (size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT);
+        MIi_DmaSetParams(dmaNo, (u32)src, (u32)dest, (byte_size >> 2) | MI_CNT_ENABLE | MI_CNT_32BIT);
     }
 }
 

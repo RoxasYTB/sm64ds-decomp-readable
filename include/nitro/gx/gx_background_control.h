@@ -4,23 +4,23 @@
 #include "nitro/hw/io_registers.h"
 #include "nitro/hw/memory_map.h"
 
-#define G2_SetBG0Priority(priority) (REG_BG0CNT = (u16)((REG_BG0CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2_SetBG1Priority(priority) (REG_BG1CNT = (u16)((REG_BG1CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2_SetBG2Priority(priority) (REG_BG2CNT = (u16)((REG_BG2CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2_SetBG3Priority(priority) (REG_BG3CNT = (u16)((REG_BG3CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2S_SetBG0Priority(priority) (REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2S_SetBG1Priority(priority) (REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2S_SetBG2Priority(priority) (REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
-#define G2S_SetBG3Priority(priority) (REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & ~BG_CONTROL_PRIORITY_MASK) | (priority)))
+#define G2_SetBG0Priority(priority) (REG_BG0CNT = (u16)((REG_BG0CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2_SetBG1Priority(priority) (REG_BG1CNT = (u16)((REG_BG1CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2_SetBG2Priority(priority) (REG_BG2CNT = (u16)((REG_BG2CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2_SetBG3Priority(priority) (REG_BG3CNT = (u16)((REG_BG3CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2S_SetBG0Priority(priority) (REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2S_SetBG1Priority(priority) (REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2S_SetBG2Priority(priority) (REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
+#define G2S_SetBG3Priority(priority) (REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & ~BGCNT_PRIORITY_MASK) | (priority)))
 
-#define G2_BG0Mosaic(enable) ((enable) ? (void)(REG_BG0CNT |= BG_CONTROL_MOSAIC) : (void)(REG_BG0CNT &= ~BG_CONTROL_MOSAIC))
-#define G2_BG1Mosaic(enable) ((enable) ? (void)(REG_BG1CNT |= BG_CONTROL_MOSAIC) : (void)(REG_BG1CNT &= ~BG_CONTROL_MOSAIC))
-#define G2_BG2Mosaic(enable) ((enable) ? (void)(REG_BG2CNT |= BG_CONTROL_MOSAIC) : (void)(REG_BG2CNT &= ~BG_CONTROL_MOSAIC))
-#define G2_BG3Mosaic(enable) ((enable) ? (void)(REG_BG3CNT |= BG_CONTROL_MOSAIC) : (void)(REG_BG3CNT &= ~BG_CONTROL_MOSAIC))
-#define G2S_BG0Mosaic(enable) ((enable) ? (void)(REG_DB_BG0CNT |= BG_CONTROL_MOSAIC) : (void)(REG_DB_BG0CNT &= ~BG_CONTROL_MOSAIC))
-#define G2S_BG1Mosaic(enable) ((enable) ? (void)(REG_DB_BG1CNT |= BG_CONTROL_MOSAIC) : (void)(REG_DB_BG1CNT &= ~BG_CONTROL_MOSAIC))
-#define G2S_BG2Mosaic(enable) ((enable) ? (void)(REG_DB_BG2CNT |= BG_CONTROL_MOSAIC) : (void)(REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC))
-#define G2S_BG3Mosaic(enable) ((enable) ? (void)(REG_DB_BG3CNT |= BG_CONTROL_MOSAIC) : (void)(REG_DB_BG3CNT &= ~BG_CONTROL_MOSAIC))
+#define G2_BG0Mosaic(enable) ((enable) ? (void)(REG_BG0CNT |= BGCNT_MOSAIC) : (void)(REG_BG0CNT &= ~BGCNT_MOSAIC))
+#define G2_BG1Mosaic(enable) ((enable) ? (void)(REG_BG1CNT |= BGCNT_MOSAIC) : (void)(REG_BG1CNT &= ~BGCNT_MOSAIC))
+#define G2_BG2Mosaic(enable) ((enable) ? (void)(REG_BG2CNT |= BGCNT_MOSAIC) : (void)(REG_BG2CNT &= ~BGCNT_MOSAIC))
+#define G2_BG3Mosaic(enable) ((enable) ? (void)(REG_BG3CNT |= BGCNT_MOSAIC) : (void)(REG_BG3CNT &= ~BGCNT_MOSAIC))
+#define G2S_BG0Mosaic(enable) ((enable) ? (void)(REG_DB_BG0CNT |= BGCNT_MOSAIC) : (void)(REG_DB_BG0CNT &= ~BGCNT_MOSAIC))
+#define G2S_BG1Mosaic(enable) ((enable) ? (void)(REG_DB_BG1CNT |= BGCNT_MOSAIC) : (void)(REG_DB_BG1CNT &= ~BGCNT_MOSAIC))
+#define G2S_BG2Mosaic(enable) ((enable) ? (void)(REG_DB_BG2CNT |= BGCNT_MOSAIC) : (void)(REG_DB_BG2CNT &= ~BGCNT_MOSAIC))
+#define G2S_BG3Mosaic(enable) ((enable) ? (void)(REG_DB_BG3CNT |= BGCNT_MOSAIC) : (void)(REG_DB_BG3CNT &= ~BGCNT_MOSAIC))
 
 #define GX_BG_SCRSIZE_TEXT_256x256 0
 #define GX_BG_SCRSIZE_TEXT_512x256 1
@@ -117,42 +117,42 @@
 #define GX_BG_BMPSCRBASE_0x78000 30
 #define GX_BG_BMPSCRBASE_0x7c000 31
 
-#define G2_SetBG0Control(screenSize, colorMode, screenBase, charBase, bgExtPltt) \
-    (REG_BG0CNT = (u16)((REG_BG0CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2) | ((bgExtPltt) << 13)))
-#define G2_SetBG1Control(screenSize, colorMode, screenBase, charBase, bgExtPltt) \
-    (REG_BG1CNT = (u16)((REG_BG1CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2) | ((bgExtPltt) << 13)))
-#define G2_SetBG2ControlText(screenSize, colorMode, screenBase, charBase) \
-    (REG_BG2CNT = (u16)((REG_BG2CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2)))
-#define G2_SetBG3ControlText(screenSize, colorMode, screenBase, charBase) \
-    (REG_BG3CNT = (u16)((REG_BG3CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2)))
-#define G2_SetBG2ControlDCBmp(screenSize, areaOver, screenBase) \
-    (REG_BG2CNT = (u16)((REG_BG2CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((areaOver) << 13) | \
-                ((screenBase) << 8) | 0x84))
-#define G2_SetBG3ControlDCBmp(screenSize, areaOver, screenBase) \
-    (REG_BG3CNT = (u16)((REG_BG3CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((areaOver) << 13) | \
-                ((screenBase) << 8) | 0x84))
-#define G2S_SetBG0Control(screenSize, colorMode, screenBase, charBase, bgExtPltt) \
-    (REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2) | ((bgExtPltt) << 13)))
-#define G2S_SetBG1Control(screenSize, colorMode, screenBase, charBase, bgExtPltt) \
-    (REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2) | ((bgExtPltt) << 13)))
-#define G2S_SetBG2ControlText(screenSize, colorMode, screenBase, charBase) \
-    (REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2)))
-#define G2S_SetBG3ControlText(screenSize, colorMode, screenBase, charBase) \
-    (REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((colorMode) << 7) | \
-                ((screenBase) << 8) | ((charBase) << 2)))
-#define G2S_SetBG2ControlDCBmp(screenSize, areaOver, screenBase) \
-    (REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((areaOver) << 13) | \
-                ((screenBase) << 8) | 0x84))
-#define G2S_SetBG3ControlDCBmp(screenSize, areaOver, screenBase) \
-    (REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & (BG_CONTROL_PRIORITY_MASK | BG_CONTROL_MOSAIC)) | ((screenSize) << 14) | ((areaOver) << 13) | \
-                ((screenBase) << 8) | 0x84))
+#define G2_SetBG0Control(screen_size, color_mode, screen_base, char_base, bg_ext_pltt) \
+    (REG_BG0CNT = (u16)((REG_BG0CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2) | ((bg_ext_pltt) << 13)))
+#define G2_SetBG1Control(screen_size, color_mode, screen_base, char_base, bg_ext_pltt) \
+    (REG_BG1CNT = (u16)((REG_BG1CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2) | ((bg_ext_pltt) << 13)))
+#define G2_SetBG2ControlText(screen_size, color_mode, screen_base, char_base) \
+    (REG_BG2CNT = (u16)((REG_BG2CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2)))
+#define G2_SetBG3ControlText(screen_size, color_mode, screen_base, char_base) \
+    (REG_BG3CNT = (u16)((REG_BG3CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2)))
+#define G2_SetBG2ControlDCBmp(screen_size, area_over, screen_base) \
+    (REG_BG2CNT = (u16)((REG_BG2CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((area_over) << 13) | \
+                ((screen_base) << 8) | 0x84))
+#define G2_SetBG3ControlDCBmp(screen_size, area_over, screen_base) \
+    (REG_BG3CNT = (u16)((REG_BG3CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((area_over) << 13) | \
+                ((screen_base) << 8) | 0x84))
+#define G2S_SetBG0Control(screen_size, color_mode, screen_base, char_base, bg_ext_pltt) \
+    (REG_DB_BG0CNT = (u16)((REG_DB_BG0CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2) | ((bg_ext_pltt) << 13)))
+#define G2S_SetBG1Control(screen_size, color_mode, screen_base, char_base, bg_ext_pltt) \
+    (REG_DB_BG1CNT = (u16)((REG_DB_BG1CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2) | ((bg_ext_pltt) << 13)))
+#define G2S_SetBG2ControlText(screen_size, color_mode, screen_base, char_base) \
+    (REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2)))
+#define G2S_SetBG3ControlText(screen_size, color_mode, screen_base, char_base) \
+    (REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((color_mode) << 7) | \
+                ((screen_base) << 8) | ((char_base) << 2)))
+#define G2S_SetBG2ControlDCBmp(screen_size, area_over, screen_base) \
+    (REG_DB_BG2CNT = (u16)((REG_DB_BG2CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((area_over) << 13) | \
+                ((screen_base) << 8) | 0x84))
+#define G2S_SetBG3ControlDCBmp(screen_size, area_over, screen_base) \
+    (REG_DB_BG3CNT = (u16)((REG_DB_BG3CNT & (BGCNT_PRIORITY_MASK | BGCNT_MOSAIC)) | ((screen_size) << 14) | ((area_over) << 13) | \
+                ((screen_base) << 8) | 0x84))
 
 #ifdef __cplusplus
 extern "C" {

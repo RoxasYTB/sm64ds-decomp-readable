@@ -17,7 +17,7 @@
 unsigned int random_next = 1;
 extern void exit(int status);
 typedef void (*sig_func)(int);
-extern sig_func signal_funcs[];
+extern sig_func s_signal_handlers[];
 
 unsigned int strlen(const char* s)
 {
@@ -97,30 +97,30 @@ char* strncpy(char* dst, const char* src, unsigned int n)
 
 int strcmp(const char* a, const char* b)
 {
-    unsigned int wb, wa, t;
-    unsigned int cnt;
+    unsigned int word_b, wa, t;
+    unsigned int count;
     unsigned int align_a, align_b;
-    int diff;
-    unsigned char c3, cb, ca;
+    int difference;
+    unsigned char c3, ch_b, ch_a;
 
-    ca = *a;
-    cb = *b;
-    diff = ca - cb;
-    if (diff != 0)
-        return diff;
+    ch_a = *a;
+    ch_b = *b;
+    difference = ch_a - ch_b;
+    if (difference != 0)
+        return difference;
 
     align_a = (unsigned int)a & STR_ALIGN_MASK;
     align_b = (unsigned int)b & STR_ALIGN_MASK;
     if (align_b == align_a) {
         if (align_a != 0) {
-            if (ca == 0)
+            if (ch_a == 0)
                 return 0;
-            for (cnt = STR_ALIGN_MASK - align_a; cnt != 0; cnt--) {
+            for (count = STR_ALIGN_MASK - align_a; count != 0; count--) {
                 c3 = *(++a);
-                cb = *(++b);
-                diff = c3 - cb;
-                if (diff != 0)
-                    return diff;
+                ch_b = *(++b);
+                difference = c3 - ch_b;
+                if (difference != 0)
+                    return difference;
                 if (c3 == 0)
                     return 0;
             }
@@ -130,33 +130,33 @@ int strcmp(const char* a, const char* b)
 
         wa = *(unsigned int*)a;
         t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
-        wb = *(unsigned int*)b;
+        word_b = *(unsigned int*)b;
         if (t != 0)
-            goto scalar_reload;
-        while (wa == wb) {
+            goto reload_scalar;
+        while (wa == word_b) {
             wa = *(unsigned int*)(a += STR_WORD_BYTES);
-            wb = *(unsigned int*)(b += STR_WORD_BYTES);
+            word_b = *(unsigned int*)(b += STR_WORD_BYTES);
             t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
             if (t != 0)
-                goto scalar_reload;
+                goto reload_scalar;
         }
-        return (wa > wb) ? 1 : -1;
+        return (wa > word_b) ? 1 : -1;
 
-    scalar_reload:
-        ca = *a;
-        cb = *b;
-        diff = ca - cb;
-        if (diff != 0)
-            return diff;
+    reload_scalar:
+        ch_a = *a;
+        ch_b = *b;
+        difference = ch_a - ch_b;
+        if (difference != 0)
+            return difference;
     }
-    if (ca == 0)
+    if (ch_a == 0)
         return 0;
     for (;;) {
         c3 = *(++a);
-        cb = *(++b);
-        diff = c3 - cb;
-        if (diff != 0)
-            return diff;
+        ch_b = *(++b);
+        difference = c3 - ch_b;
+        if (difference != 0)
+            return difference;
         if (c3 == 0)
             return 0;
     }
@@ -179,32 +179,32 @@ char* strchr(const char* s, int ch_in)
     return (char*)(p - 1);
 }
 
-int raise(int sig)
+int raise(int significand)
 {
     sig_func signal_func;
-    if (sig < 1 || sig > RAISE_MAX_SIGNAL)
+    if (significand < 1 || significand > RAISE_MAX_SIGNAL)
         return -1;
-    if (OS_TryLockMutex(&__cs[signal_funcs_access]) == 0) {
-        __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
-        __cs_ref[signal_funcs_access] = 1;
-    } else if (__cs_id[signal_funcs_access] == OSi_ThreadInfo.current->id) {
-        __cs_ref[signal_funcs_access] += 1;
+    if (OS_TryLockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]) == 0) {
+        __cs_id[MSL_LOCK_SIGNAL_FUNCS] = OSi_ThreadInfo.current->id;
+        __cs_ref[MSL_LOCK_SIGNAL_FUNCS] = 1;
+    } else if (__cs_id[MSL_LOCK_SIGNAL_FUNCS] == OSi_ThreadInfo.current->id) {
+        __cs_ref[MSL_LOCK_SIGNAL_FUNCS] += 1;
     } else {
-        OS_LockMutex(&__cs[signal_funcs_access]);
-        __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
-        __cs_ref[signal_funcs_access] = 1;
+        OS_LockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]);
+        __cs_id[MSL_LOCK_SIGNAL_FUNCS] = OSi_ThreadInfo.current->id;
+        __cs_ref[MSL_LOCK_SIGNAL_FUNCS] = 1;
     }
-    signal_func = signal_funcs[sig - 1];
+    signal_func = s_signal_handlers[significand - 1];
     if ((unsigned int)signal_func != 1)
-        signal_funcs[sig - 1] = 0;
-    __cs_ref[signal_funcs_access] -= 1;
-    if (__cs_ref[signal_funcs_access] == 0)
-        OS_UnlockMutex(&__cs[signal_funcs_access]);
-    if ((unsigned int)signal_func == 1 || (signal_func == 0 && sig == 1))
+        s_signal_handlers[significand - 1] = 0;
+    __cs_ref[MSL_LOCK_SIGNAL_FUNCS] -= 1;
+    if (__cs_ref[MSL_LOCK_SIGNAL_FUNCS] == 0)
+        OS_UnlockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]);
+    if ((u32)signal_func == 1 || (signal_func == 0 && significand == 1))
         return 0;
     if (signal_func == 0)
         exit(0);
-    signal_func(sig);
+    signal_func(significand);
     return 0;
 }
 

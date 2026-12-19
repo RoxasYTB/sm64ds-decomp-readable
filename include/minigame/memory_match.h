@@ -57,30 +57,30 @@ struct dScMgMemory_c : dScMgSingle3DBase_c {
     virtual int can_end_state(int mode);
     virtual void on_deal_done();
 
-    enum SceneState {
+    enum SceneMode {
         STATE_SETUP = 0,
-        STATE_PLAY,
+        STEP_PLAY_ROUND,
         STATE_JUDGE_PAIRS,
         STATE_RESULT,
         STATE_EXIT
     };
 
-    enum PlayerState {
+    enum MatchPlayerState {
         PLAYER_DROP = 0,
         PLAYER_MOVE,
         PLAYER_WAIT
     };
 
-    enum RoundState {
-        ROUND_START = 0,
-        ROUND_DEAL_EASY,
-        ROUND_DEAL_NORMAL,
-        ROUND_DEAL_HARD,
-        ROUND_WAIT_DEAL,
-        ROUND_REVEAL
+    enum MatchRoundState {
+        ROUND_STEP_START = 0,
+        ROUND_STEP_DEAL_EASY,
+        ROUND_STEP_DEAL_NORMAL,
+        ROUND_STEP_DEAL_HARD,
+        ROUND_STEP_WAIT_DEAL,
+        ROUND_STEP_REVEAL
     };
 
-    enum ResultState {
+    enum MatchResultState {
         RESULT_WAIT = 0,
         RESULT_REWARD,
         RESULT_TURN_CARDS,
@@ -126,13 +126,13 @@ struct dScMgMemory_c : dScMgSingle3DBase_c {
     void shuffle_cards();
     void reset_game();
     void state_exit();
-    void StateResult();
+    void run_result();
     void state_judge();
-    void StatePlay();
+    void run_play();
     void state_setup();
     void setup_difficulty();
 
-    Dealer m_dealer;
+    CardDealer m_dealer;
     static const int CARD_NUM = 12;
     DMgMemoryCardC m_cards[CARD_NUM];
     DMgMemoryPlayerC m_players[3];

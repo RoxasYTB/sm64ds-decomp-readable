@@ -22,6 +22,6 @@ void CPi_RestoreContext(const CPContext*);
 }
 #endif
 
-typedef char CPContext_size_must_be_0x1c[sizeof(CPContext) == 0x1c ? 1 : -1];
+typedef char CPContextSizeMustBe0x1c[sizeof(CPContext) == 0x1c ? 1 : -1];
 
 #endif

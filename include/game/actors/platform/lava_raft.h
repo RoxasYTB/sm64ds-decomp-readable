@@ -19,7 +19,7 @@ struct daObjFl_Block_c : dBgActor_c {
     virtual s32 render();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
 };
 
 typedef char DaObjFlBlockCSizeMustBe0x328[sizeof(daObjFl_Block_c) == 0x328 ? 1 : -1];

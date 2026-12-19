@@ -1,4 +1,4 @@
-inline Vector3* da_ply_alloc_trail_positions()
+inline FxVec3* da_ply_alloc_trail_positions()
 {
-    return new Vector3[50];
+    return new FxVec3[50];
 }

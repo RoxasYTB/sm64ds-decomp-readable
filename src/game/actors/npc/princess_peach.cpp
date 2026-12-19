@@ -35,7 +35,7 @@ struct BMDFile;
 struct Vector316;
 
 extern "C" {
-int AngleDiff(int, int);
+int angle_delta(int, int);
 }
 
 enum DaPeachCAssetId {
@@ -49,21 +49,21 @@ enum DaPeachCAssetId {
     ASSET_PEACH_WALK_BCA = 0x03f9
 };
 
-ModelFile g_peach_model_file(ASSET_PEACH_LOW_BMD);
-AnimFile g_peach_wait_animation_file(ASSET_PEACH_WAIT_BCA);
-AnimFile g_peach_walk_animation_file(ASSET_PEACH_WALK_BCA);
-AnimFile g_peach_run_animation_file(ASSET_PEACH_RUN_BCA);
-AnimFile g_peach_jump_animation_file(ASSET_PEACH_JUMP_BCA);
-AnimFile g_peach_jump_end_animation_file(ASSET_PEACH_JUMP_END_BCA);
-AnimFile g_peach_jump_loop_animation_file(ASSET_PEACH_JUMP_LOOP_BCA);
-AnimFile g_peach_op_wait_animation_file(ASSET_PEACH_OP_WAIT_BCA);
-extern SharedFilePtr* const s_peach_animation_files[7] = {
+ModelFileRef g_peach_model_file(ASSET_PEACH_LOW_BMD);
+AnimationFileRef g_peach_wait_animation_file(ASSET_PEACH_WAIT_BCA);
+AnimationFileRef g_peach_walk_animation_file(ASSET_PEACH_WALK_BCA);
+AnimationFileRef g_peach_run_animation_file(ASSET_PEACH_RUN_BCA);
+AnimationFileRef g_peach_jump_animation_file(ASSET_PEACH_JUMP_BCA);
+AnimationFileRef g_peach_jump_end_animation_file(ASSET_PEACH_JUMP_END_BCA);
+AnimationFileRef g_peach_jump_loop_animation_file(ASSET_PEACH_JUMP_LOOP_BCA);
+AnimationFileRef g_peach_op_wait_animation_file(ASSET_PEACH_OP_WAIT_BCA);
+extern SharedFileRef* const s_peach_animation_files[7] = {
     &g_peach_wait_animation_file,    &g_peach_walk_animation_file,     &g_peach_run_animation_file,
     &g_peach_jump_animation_file,    &g_peach_jump_end_animation_file, &g_peach_jump_loop_animation_file,
     &g_peach_op_wait_animation_file,
 };
 
-daPeach_c::StateEntry s_peach_states[5] = {
+daPeach_c::StateStep s_peach_states[5] = {
     { &daPeach_c::state4, &daPeach_c::init_state3 }, { &daPeach_c::init_state1, &daPeach_c::state3 },
     { &daPeach_c::state1, &daPeach_c::init_state4 }, { &daPeach_c::init_state2, &daPeach_c::state2 },
     { &daPeach_c::state0, &daPeach_c::init_state0 },
@@ -86,14 +86,14 @@ void daPeach_c::update_look_at()
     daPly_c* player = closest_player();
     if (player == 0)
         return;
-    Vector3 target;
-    Vector3* player_pos = &player->m_pos;
+    FxVec3 target;
+    FxVec3* player_pos = &player->m_pos;
     target = *player_pos;
     int dist = vec3_horz_dist(&m_pos, &target);
     target.y = target.y - FX32_CONST(30);
     short yaw = vec3_horz_angle(&m_pos, &target);
     short pitch = vec3_vert_angle(&m_pos, &target);
-    if (dist < FX32_CONST(350.0) && AngleDiff(yaw, m_angle.y) < DEG(67.5)) {
+    if (dist < FX32_CONST(350.0) && angle_delta(yaw, m_angle.y) < DEG(67.5)) {
         m_target_look_vert_angle = pitch;
         m_target_look_horz_angle = m_angle.y - yaw;
     } else {
@@ -106,8 +106,8 @@ void daPeach_c::update_look_at()
 
 void daPeach_c::update_ground_collision(dBgCh_Actr* clsn)
 {
-    Vector3 floorN;
-    Vector3 wall_n;
+    FxVec3 floorN;
+    FxVec3 wall_n;
     d_bg_ch_actr_update_continuous_veneer(clsn);
     if (clsn->is_on_ground()) {
         clsn->get_floor_result()->surface.copy_normal_to(floorN);
@@ -133,7 +133,7 @@ int daPeach_c::is_touching_player()
     actor = dActor_c::find_with_id(id);
     if (actor == 0)
         return (int)actor;
-    kind = ((dActor_c*)actor)->actorID;
+    kind = ((dActor_c*)actor)->actor_id_value;
     if (kind == ACTOR_PLAYER)
         alive = 1;
     else
@@ -212,7 +212,7 @@ int daPeach_c::state1()
 
 int daPeach_c::state3()
 {
-    Vector3 msg_pos;
+    FxVec3 msg_pos;
     switch (m_talk_state) {
         case 0:
             if (m_talk_player->start_talk(*this, 1) != 0)
@@ -251,7 +251,7 @@ int daPeach_c::init_state1()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 int daPeach_c::init_state3()
@@ -321,7 +321,7 @@ int daPeach_c::behavior()
         m_anm_model.advance();
     m_anm_model.update_verts();
     m_cylinder.clear();
-    m_cylinder.Update();
+    m_cylinder.refresh_frame();
     update_model();
     return 1;
 }

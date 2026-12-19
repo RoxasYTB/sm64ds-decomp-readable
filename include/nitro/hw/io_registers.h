@@ -29,8 +29,8 @@
 #define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 
-#define BG_CONTROL_PRIORITY_MASK 3u
-#define BG_CONTROL_MOSAIC (1u << 6)
+#define BGCNT_PRIORITY_MASK 3u
+#define BGCNT_MOSAIC (1u << 6)
 
 #define REG_BLDCNT    (*(volatile u16 *)0x04000050)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)
@@ -187,7 +187,7 @@
 
 #define REG_POWCNT1 (*(volatile u16 *)0x04000304)
 
-#define POWER_CONTROL_ENABLE (1u << 0)
+#define LCD_POWER_ON (1u << 0)
 
 #define REG_DMA_BASE ((volatile u32 *)0x040000b0)
 #define REG_DMA0SAD_ADDR 0x040000b0

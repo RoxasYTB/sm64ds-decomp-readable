@@ -5,7 +5,7 @@
 #include "menu/gfx3d/menu_camera.h"
 #include "nitro/fx/fx_coprocessor.h"
 
-void Ov007Sprite::size_for_camera(Ov007Camera* camera)
+void MenuSprite::size_for_camera(MenuCamera* camera)
 {
     {
         int x = depth;

@@ -269,14 +269,14 @@ enum BowserTailFlag {
 };
 
 enum BowserActorID {
-    BOWSER_ACTOR_KOOPA2BG = 0xa6,
-    BOWSER_ACTOR_PLAYER = 0xbf,
-    BOWSER_ACTOR_OBJ_MARIO_CAP = 0x10d,
-    BOWSER_ACTOR_KOOPATAIL = 0x116,
-    BOWSER_ACTOR_KOOPAFIRE = 0x118,
-    BOWSER_ACTOR_FIRERING = 0x119,
-    BOWSER_ACTOR_OBJ_KEY = 0x11a,
-    BOWSER_ACTOR_LAST_STAR = 0x11b,
+    BOWSER_SPAWN_KOOPA2BG = 0xa6,
+    BOWSER_SPAWN_PLAYER = 0xbf,
+    BOWSER_SPAWN_MARIO_CAP = 0x10d,
+    BOWSER_SPAWN_KOOPATAIL = 0x116,
+    BOWSER_SPAWN_KOOPAFIRE = 0x118,
+    BOWSER_SPAWN_FIRERING = 0x119,
+    BOWSER_SPAWN_OBJ_KEY = 0x11a,
+    BOWSER_SPAWN_LAST_STAR = 0x11b,
     BOWSER_ACTOR_KIRAI = 0x11c
 };
 
@@ -315,47 +315,47 @@ extern kpa_tail_state s_bowser_tail_state_table[];
 extern "C" {
 extern dCamera_c* g_camera;
 extern int camera_ease_out_toward(void*, void*, void*);
-extern AnimFile g_koopa_dead_st_animation_file;
+extern AnimationFileRef g_koopa_dead_st_animation_file;
 extern const unsigned char s_health_by_variant[];
 extern PmfEnt s_bowser_hold_state_table[];
 
 extern PmfEnt s_bowser_state_table[];
-extern AnimFile g_koopa_damage_animation_file;
-extern AnimFile g_koopa_dead_animation_file;
-extern AnimFile g_koopa_fire2_animation_file;
-extern AnimFile g_koopa_fire3_animation_file;
-extern AnimFile g_koopa_fire3_st_animation_file;
-extern AnimFile g_koopa_fire_st_animation_file;
-extern AnimFile g_koopa_fire_animation_file;
-extern AnimFile g_koopa_fire_ed_animation_file;
+extern AnimationFileRef g_koopa_damage_animation_file;
+extern AnimationFileRef g_koopa_dead_animation_file;
+extern AnimationFileRef g_koopa_fire2_animation_file;
+extern AnimationFileRef g_koopa_fire3_animation_file;
+extern AnimationFileRef g_koopa_fire3_st_animation_file;
+extern AnimationFileRef g_koopa_fire_st_animation_file;
+extern AnimationFileRef g_koopa_fire_animation_file;
+extern AnimationFileRef g_koopa_fire_ed_animation_file;
 extern s16 s_intro_talk_messages[];
 extern void sound_set_range0(void);
 
-extern SharedFilePtr* const s_koopa_animation_files[];
-extern SharedFilePtr* const s_koopa_texture_sequence_files[];
-extern ModelFile g_koopa_key_model_file;
-extern ModelFile g_kpa_shwave_model_file;
-extern ModelFile s_koopa_model_file;
-extern TexSeqFile g_koopa_wait_texture_sequence_file;
-extern TexSeqFile g_koopa_damage2_st_texture_sequence_file;
-extern TexSeqFile g_koopa_damage2_ed_texture_sequence_file;
-extern TexSeqFile g_koopa_dead_texture_sequence_file;
-extern TexSeqFile g_koopa_throw_texture_sequence_file;
-extern TexSeqFile g_koopa_hold_texture_sequence_file;
+extern SharedFileRef* const s_koopa_animation_files[];
+extern SharedFileRef* const s_koopa_texture_sequence_files[];
+extern ModelFileRef g_koopa_key_model_file;
+extern ModelFileRef g_kpa_shwave_model_file;
+extern ModelFileRef s_koopa_model_file;
+extern TexPatternFileRef g_koopa_wait_texture_sequence_file;
+extern TexPatternFileRef g_koopa_damage2_st_texture_sequence_file;
+extern TexPatternFileRef g_koopa_damage2_ed_texture_sequence_file;
+extern TexPatternFileRef g_koopa_dead_texture_sequence_file;
+extern TexPatternFileRef g_koopa_throw_texture_sequence_file;
+extern TexPatternFileRef g_koopa_hold_texture_sequence_file;
 
-extern AnimFile g_koopa_walk_animation_file;
-extern AnimFile g_koopa_walk_ed_animation_file;
-extern AnimFile g_koopa_dush_st_animation_file;
-extern AnimFile g_koopa_dush_animation_file;
-extern AnimFile g_koopa_vexing_animation_file;
-extern AnimFile g_koopa_stand_up_animation_file;
+extern AnimationFileRef g_koopa_walk_animation_file;
+extern AnimationFileRef g_koopa_walk_ed_animation_file;
+extern AnimationFileRef g_koopa_dush_st_animation_file;
+extern AnimationFileRef g_koopa_dush_animation_file;
+extern AnimationFileRef g_koopa_vexing_animation_file;
+extern AnimationFileRef g_koopa_stand_up_animation_file;
 
 extern const short s_bowsertilt_platform_data[][3];
 extern const unsigned char s_state_keeps_on_stage[];
 }
-extern void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
+extern void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
 void d_bg_ch_actr_update_continuous_except_slot0_veneer(dBgCh_Actr* self);
-extern unsigned char NumStars(void);
+extern unsigned char count_stars(void);
 
 #pragma defer_codegen off
 
@@ -393,7 +393,7 @@ int daKpaTail_c::init_resources()
 int daKpa_c::init_resources()
 {
     int i;
-    Vector3 pos;
+    FxVec3 pos;
     daKpaFire_c* fire;
     daKpaTail_c* tail;
 
@@ -454,10 +454,10 @@ int daKpa_c::init_resources()
     this->m_talk_step = 0;
     this->m_cutscene_step = INTRO_CAM_STEP_START;
 
-    fire = (daKpaFire_c*)dActor_c::spawn(BOWSER_ACTOR_KOOPAFIRE, 0, this->m_pos, 0, this->m_area_id, -1);
+    fire = (daKpaFire_c*)dActor_c::spawn(BOWSER_SPAWN_KOOPAFIRE, 0, this->m_pos, 0, this->m_area_id, -1);
     fire->m_kpa_unique_id = this->unique_id;
 
-    tail = (daKpaTail_c*)dActor_c::spawn(BOWSER_ACTOR_KOOPATAIL, 0, this->m_pos, 0, this->m_area_id, -1);
+    tail = (daKpaTail_c*)dActor_c::spawn(BOWSER_SPAWN_KOOPATAIL, 0, this->m_pos, 0, this->m_area_id, -1);
     this->m_tail_unique_id = tail->unique_id;
     tail->m_bowser_unique_id = this->unique_id;
     this->m_vanish_chance = KPA_VANISH_CHANCE_START;
@@ -477,8 +477,8 @@ int daKpaTail_c::behavior()
         return 1;
 
     s16 ang = a->m_prev_angle.y + DEG(180);
-    Vector3 pos;
-    const Vector3& p = a->m_pos;
+    FxVec3 pos;
+    const FxVec3& p = a->m_pos;
     pos = p;
     m_pos.x = pos.x + FX_SinIdx((u16)ang >> 4) * KPA_TAIL_SPAWN_OFFSET;
     m_pos.y = pos.y;
@@ -507,14 +507,14 @@ int daKpa_c::behavior()
     update_model_matrix();
     g_camera->m_framed_actor = this;
     md_cc_ac_pos_c.clear();
-    Vector3 v;
+    FxVec3 v;
     v.z = FX32_CONST(80);
     v.x = 0;
     v.y = 0;
     md_cc_ac_pos_c.set_pos_relative_to_actor(v);
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     if (m_cap_actor_alive != 0) {
-        dActor_c* cap = dActor_c::find_with_actor_id(BOWSER_ACTOR_OBJ_MARIO_CAP, 0);
+        dActor_c* cap = dActor_c::find_with_actor_id(BOWSER_SPAWN_MARIO_CAP, 0);
         if (cap == 0)
             m_cap_actor_alive = 0;
     }
@@ -531,7 +531,7 @@ int daKpa_c::render()
     if (m_opacity < KPA_FAINT_OPACITY)
         return 1;
     m_texture_sequence.advance();
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
 
     m_anm_model.render(&m_scale);
     return 1;
@@ -675,19 +675,19 @@ void daKpaTail_c::tail_loop()
         this->m_timer = 0;
     }
     this->md_cc_ac_c.clear();
-    this->md_cc_ac_c.Update();
+    this->md_cc_ac_c.refresh_frame();
 }
 
 void daKpa_c::spawn_shockwave()
 {
-    struct Vector3 v;
+    struct FxVec3 v;
     if (this->m_variant_id != BOWSER_FIGHT_SKY)
         return;
     v.x = this->m_pos.x;
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
     earthquake(v, FX32_CONST(2000));
-    dActor_c::spawn(BOWSER_ACTOR_FIRERING, 0, m_pos, 0, this->m_area_id, -1);
+    dActor_c::spawn(BOWSER_SPAWN_FIRERING, 0, m_pos, 0, this->m_area_id, -1);
 }
 
 void daKpa_c::bounce_effects(u16* counter)
@@ -697,7 +697,7 @@ void daKpa_c::bounce_effects(u16* counter)
     *counter = *counter + 1;
     if (*counter >= KPA_MAX_BOUNCE_EFFECTS)
         return;
-    struct Vector3 v;
+    struct FxVec3 v;
     v.x = this->m_pos.x;
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
@@ -713,10 +713,10 @@ bool daKpa_c::bowser_is_anim_at_last_frame()
 
 void daKpa_c::update_model_matrix()
 {
-    Matrix4x3 saved;
-    Vector3 pos;
-    Vector3 v;
-    Vector3 v2;
+    Mat4x3 saved;
+    FxVec3 pos;
+    FxVec3 v;
+    FxVec3 v2;
 
     if (this->m_with_mesh_clsn.is_on_ground() != 0 && this->m_hold_state == BOWSER_HOLD_NONE) {
         this->m_angle.x = get_pitch_along_heading(&this->m_ground_normal, this->m_angle.y);
@@ -846,7 +846,7 @@ void daKpa_c::run_intro_talk()
                 pos[2] = sz * scale + z;
                 msg = msgs[this->m_variant_id];
                 if (this->m_target_player->show_message(
-                            *this, msg, reinterpret_cast<const Vector3*>(pos), 0, 0
+                            *this, msg, reinterpret_cast<const FxVec3*>(pos), 0, 0
                     )
                     == 0) {
                     return;
@@ -1198,15 +1198,15 @@ void daKpa_c::act_spit_fire_into_sky()
         if (m_sound_id != BOWSER_SND_FIRE_LOOP)
             m_sound_handle = 0;
         m_sound_id = BOWSER_SND_FIRE_LOOP;
-        m_sound_handle = Sound::play_long(m_sound_handle, KPA_SOUND_BANK, m_sound_id, m_cam_space_pos, 0);
+        m_sound_handle = Audio::play_long(m_sound_handle, KPA_SOUND_BANK, m_sound_id, m_cam_space_pos, 0);
         if (m_fire_timer % KPA_FIRE_PERIOD == 0) {
-            Vector3 pos = m_pos;
+            FxVec3 pos = m_pos;
             pos.x += FX_SinIdx((u16)m_prev_angle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
             pos.y += FX32_CONST(180);
             pos.z += FX_CosIdx((u16)m_prev_angle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
             if (frame >= KPA_SKY_FIRE_START_FRAME && frame < KPA_SKY_FIRE_END_FRAME) {
                 dActor_c::spawn(
-                        BOWSER_ACTOR_KOOPAFIRE,
+                        BOWSER_SPAWN_KOOPAFIRE,
                         ((u32)random_int_internal(&g_actor_rng.value) >> 16) % KPA_CHANCE_DIVISOR
                                         << KPA_FIRE_ROW_SHIFT
                                 | KPA_FIRE_PARAM_AIMED,
@@ -1217,7 +1217,7 @@ void daKpa_c::act_spit_fire_into_sky()
                 );
             } else {
                 dActor_c::spawn(
-                        BOWSER_ACTOR_KOOPAFIRE,
+                        BOWSER_SPAWN_KOOPAFIRE,
                         ((u32)random_int_internal(&g_actor_rng.value) >> 16) % KPA_CHANCE_DIVISOR
                                         << KPA_FIRE_ROW_SHIFT
                                 | 1,
@@ -1316,7 +1316,7 @@ int daKpa_c::set_anim_jump()
 
 int daKpa_c::bowser_land()
 {
-    struct Vector3 v;
+    struct FxVec3 v;
     bool b;
     if (this->m_with_mesh_clsn.is_on_ground()) {
         this->m_horz_speed = 0;
@@ -1351,7 +1351,7 @@ void daKpa_c::short_second_hop()
 void daKpa_c::act_big_jump()
 {
     unsigned char st = this->m_step;
-    Vector3 vec;
+    FxVec3 vec;
 
     if (st == 0) {
         if (set_anim_jump() == 0)
@@ -1395,7 +1395,7 @@ void daKpa_c::act_big_jump()
         if (this->m_variant_id == BOWSER_FIGHT_FIRE_SEA) {
             void* a;
             this->m_state = BOWSER_STATE_ARENA_TILT;
-            a = dActor_c::find_with_actor_id(BOWSER_ACTOR_KOOPA2BG, 0);
+            a = dActor_c::find_with_actor_id(BOWSER_SPAWN_KOOPA2BG, 0);
             if (a != 0) {
                 this->m_arena_bg_unique_id = ((dActor_c*)a)->unique_id;
             }
@@ -1456,7 +1456,7 @@ void daKpa_c::act_spit_fire_onto_floor()
     }
     if ((int)this->m_anm_model.file == (int)g_koopa_fire2_animation_file.file_ptr) {
         if (this->m_anm_model.will_hit_frame(KPA_FLOOR_FIRE_FRAME)) {
-            Vector3 pos = m_pos;
+            FxVec3 pos = m_pos;
             Vector316 dir = m_angle;
             pos.x += FX_SinIdx((u16)dir.y >> 4) * KPA_FLOOR_FIRE_MOUTH_OFFSET;
             pos.y += FX32_CONST(88);
@@ -1543,7 +1543,7 @@ void daKpa_c::act_charge_mario()
         case CHARGE_STEP_BRAKE:
             this->m_step_counter = 0;
             init_animation(ANIM_DUSH_ED, ANIM_PLAY_ONCE);
-            this->m_particle_handle = Particle::System::New(
+            this->m_particle_handle = ParticleFx::EffectSystem::New(
                     this->m_particle_handle,
                     PTCL_SLIDE_DUST,
                     this->m_pos.x,
@@ -1582,7 +1582,7 @@ void daKpa_c::act_charge_mario()
 
 int daKpa_c::check_hit_mine()
 {
-    Vector3 v;
+    FxVec3 v;
     dActor_c* closest = this->closest_with_actor_id(BOWSER_ACTOR_KIRAI);
     if (closest) {
         v.x = this->m_pos.x;
@@ -1604,7 +1604,7 @@ void daKpa_c::act_thrown()
 
     int reference_y = this->m_pos.y;
     if (this->m_pos.y > this->m_home_pos.y) {
-        Vector3 v;
+        FxVec3 v;
         dBgCh_Gnd rg;
         int base = this->m_home_pos.y;
         int zz = this->m_pos.z;
@@ -1668,7 +1668,7 @@ void daKpa_c::set_goal_invisible()
     if (vec3_horz_len(&m_pos) < FX32_CONST(3800))
         return;
     {
-        Vector3 zero;
+        FxVec3 zero;
         int a;
         zero.x = 0;
         zero.y = 0;
@@ -1681,7 +1681,7 @@ void daKpa_c::set_goal_invisible()
 
 void daKpa_c::act_jump_onto_stage()
 {
-    Vector3 pos;
+    FxVec3 pos;
     int hit;
     int ground;
 
@@ -1769,7 +1769,7 @@ void daKpa_c::act_jump_onto_stage()
                 if (this->m_variant_id == BOWSER_FIGHT_FIRE_SEA) {
                     dActor_c* r;
                     this->m_state = BOWSER_STATE_ARENA_TILT;
-                    r = dActor_c::find_with_actor_id(BOWSER_ACTOR_KOOPA2BG, 0);
+                    r = dActor_c::find_with_actor_id(BOWSER_SPAWN_KOOPA2BG, 0);
                     if (r)
                         this->m_arena_bg_unique_id = r->unique_id;
                     this->m_vert_accel = -FX32_CONST(2);
@@ -1798,20 +1798,20 @@ void daKpa_c::act_dance()
 
 void daKpa_c::spawn_collectable()
 {
-    Vector3 base = m_pos;
+    FxVec3 base = m_pos;
     base.y += FX32_CONST(50);
 
     md_cc_ac_pos_c.flags |= BOWSER_CC_DISABLED;
 
     if (m_variant_id == BOWSER_FIGHT_SKY) {
-        Vector3 pos = m_pos;
+        FxVec3 pos = m_pos;
         pos.y += FX32_CONST(160);
-        dActor_c::spawn(BOWSER_ACTOR_LAST_STAR, 7, pos, 0, m_area_id, -1);
+        dActor_c::spawn(BOWSER_SPAWN_LAST_STAR, 7, pos, 0, m_area_id, -1);
     } else {
-        Particle::System::new_simple(PTCL_BOWSER_DEFEAT_A, base.x, base.y, base.z);
-        Particle::System::new_simple(PTCL_BOWSER_DEFEAT_B, base.x, base.y, base.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_BOWSER_DEFEAT_A, base.x, base.y, base.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_BOWSER_DEFEAT_B, base.x, base.y, base.z);
         daObjKey_c* key
-                = (daObjKey_c*)dActor_c::spawn(BOWSER_ACTOR_OBJ_KEY, m_variant_id, m_pos, 0, m_area_id, -1);
+                = (daObjKey_c*)dActor_c::spawn(BOWSER_SPAWN_OBJ_KEY, m_variant_id, m_pos, 0, m_area_id, -1);
         key->m_spin_speed = m_spin_speed;
         play_bank3_sound_at_position(BOWSER_SND_DEFEATED, &m_cam_space_pos);
     }
@@ -1859,7 +1859,7 @@ int daKpa_c::dead_wait_for_mario()
     if ((int)this->m_anm_model.file == (int)g_koopa_dead_animation_file.file_ptr) {
         if (this->m_target_player != 0) {
             int* target_pos = &this->m_target_player->m_pos.x;
-            struct Vector3 v;
+            struct FxVec3 v;
             s16 ang;
             v.x = target_pos[0];
             v.y = target_pos[1];
@@ -1878,11 +1878,11 @@ int daKpa_c::dead_wait_for_mario()
 int daKpa_c::dead_twirl_up()
 {
     int done = 0;
-    Vector3 pos = m_pos;
+    FxVec3 pos = m_pos;
     pos.y += FX32_CONST(50);
 
     m_particle_handle
-            = Particle::System::New(m_particle_handle, KPA_PTCL_DEFEAT_TWIRL, pos.x, pos.y, pos.z, 0, 0);
+            = ParticleFx::EffectSystem::New(m_particle_handle, KPA_PTCL_DEFEAT_TWIRL, pos.x, pos.y, pos.z, 0, 0);
 
     if (this->m_scale.x < 0xccc) {
         this->m_spin_speed += 0x80;
@@ -1910,7 +1910,7 @@ int daKpa_c::dead_twirl_up()
         if (this->m_sound_id != BOWSER_SND_SHRINK_LOOP)
             this->m_sound_handle = 0;
         this->m_sound_id = BOWSER_SND_SHRINK_LOOP;
-        this->m_sound_handle = Sound::play_long(
+        this->m_sound_handle = Audio::play_long(
                 this->m_sound_handle, KPA_SOUND_BANK, this->m_sound_id, this->m_cam_space_pos, 0
         );
     }
@@ -1951,7 +1951,7 @@ int daKpa_c::dead_default_stage_ending()
         switch (inner) {
             case BOWSER_TALK_STEP_START:
                 if (this->m_target_player->start_talk(*this, 1)) {
-                    Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+                    Audio::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
                     this->m_talk_step++;
                 }
                 break;
@@ -1970,8 +1970,8 @@ int daKpa_c::dead_default_stage_ending()
                     this->m_step_counter++;
                     this->m_talk_step++;
                     init_animation(ANIM_DEAD_ED, ANIM_PLAY_ONCE);
-                    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
-                    Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(7.1333));
+                    Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                    Audio::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(7.1333));
                 }
                 break;
         }
@@ -1990,7 +1990,7 @@ int daKpa_c::dead_final_stage_ending()
 {
     int ret = 0;
     unsigned short mode = this->m_step_counter;
-    Vector3 pos;
+    FxVec3 pos;
 
     if (mode <= 1) {
         if (mode == 0) {
@@ -2006,18 +2006,18 @@ int daKpa_c::dead_final_stage_ending()
 
             case BOWSER_TALK_STEP_MESSAGE:
                 if (this->m_target_player->get_talk_state() == PLAYER_TALK_STARTING) {
-                    unsigned m = (NumStars() != KPA_TOTAL_STARS) ? KPA_MSG_LAST_STAR
+                    unsigned m = (count_stars() != KPA_TOTAL_STARS) ? KPA_MSG_LAST_STAR
                                                                  : KPA_MSG_LAST_STAR_ALL_STARS;
                     if (this->m_target_player->show_message(*this, m, &m_pos, 0, KPA_TALK_CAMERA_FLAG_3)) {
                         this->m_talk_step++;
-                        Message::prepare_talk();
+                        DialogMessage::prepare_talk();
                     }
                 }
                 break;
 
             case BOWSER_TALK_STEP_WAIT_END:
                 if (this->m_target_player->get_talk_state() == PLAYER_TALK_NONE) {
-                    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                    Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                     spawn_collectable();
                     this->m_step_counter++;
                     this->m_talk_step++;
@@ -2030,7 +2030,7 @@ int daKpa_c::dead_final_stage_ending()
             this->m_opacity -= KPA_ENDING_FADE_STEP;
             pos = m_pos;
             pos.y += FX32_CONST(50);
-            m_particle_handle = Particle::System::New(
+            m_particle_handle = ParticleFx::EffectSystem::New(
                     m_particle_handle, KPA_PTCL_DEFEAT_TWIRL, pos.x, pos.y, pos.z, 0, 0
             );
         } else {
@@ -2148,7 +2148,7 @@ int daKpa_c::check_fallen_off_stage()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == BOWSER_ACTOR_PLAYER;
+    return actor->actor_id_value == BOWSER_SPAWN_PLAYER;
 }
 
 void daKpa_c::free_update()
@@ -2159,7 +2159,7 @@ void daKpa_c::free_update()
         daPly_c* f = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (f != 0) {
             if (is_player_actor(f)) {
-                Vector3 v;
+                FxVec3 v;
                 v.x = this->m_pos.x;
                 v.y = this->m_pos.y;
                 v.z = this->m_pos.z;
@@ -2293,7 +2293,7 @@ void daKpa_c::thrown_dropped_update()
 
 void daKpa_c::bowser_loop()
 {
-    Vector3 zero;
+    FxVec3 zero;
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;
@@ -2383,8 +2383,8 @@ int daKpa_c::update_intro_camera()
 {
     dCamera_c* cam = g_camera;
     daPly_c* player = this->closest_player();
-    struct Vector3 sp;
-    struct Vector3* pv;
+    struct FxVec3 sp;
+    struct FxVec3* pv;
     int dist;
     int v;
     int k;
@@ -2589,15 +2589,15 @@ void daKpa_c::update_footfalls()
         return;
 
     if (foot == 1) {
-        Vector3 dust = this->m_foot_pos_a;
+        FxVec3 dust = this->m_foot_pos_a;
         this->huge_landing_dust_at(dust, 0);
     } else {
-        Vector3 dust = this->m_foot_pos_b;
+        FxVec3 dust = this->m_foot_pos_b;
         this->huge_landing_dust_at(dust, 0);
     }
-    Sound::Play(NCS_SEQARC_SCENE, BOWSER_SND_FOOTFALL, this->m_cam_space_pos);
+    Audio::Play(NCS_SEQARC_SCENE, BOWSER_SND_FOOTFALL, this->m_cam_space_pos);
     {
-        Vector3 quake;
+        FxVec3 quake;
         quake.x = this->m_pos.x;
         quake.y = this->m_pos.y;
         quake.z = this->m_pos.z;
@@ -2605,48 +2605,48 @@ void daKpa_c::update_footfalls()
     }
 }
 
-ModelFile s_koopa_model_file(ASSET_KOOPA_MODEL_BMD);
-AnimFile g_koopa_damage_animation_file(ASSET_KOOPA_DAMAGE_BCA);
-AnimFile g_koopa_damage2_st_animation_file(ASSET_KOOPA_DAMAGE2_ST_BCA);
-AnimFile g_koopa_damage2_ed_animation_file(ASSET_KOOPA_DAMAGE2_ED_BCA);
-AnimFile g_koopa_dead_animation_file(ASSET_KOOPA_DEAD_BCA);
-AnimFile g_koopa_dead_ed_animation_file(ASSET_KOOPA_DEAD_ED_BCA);
-AnimFile g_koopa_dead_st_animation_file(ASSET_KOOPA_DEAD_ST_BCA);
-AnimFile g_koopa_fire_animation_file(ASSET_KOOPA_FIRE_BCA);
-AnimFile g_koopa_fire_ed_animation_file(ASSET_KOOPA_FIRE_ED_BCA);
-AnimFile g_koopa_fire_st_animation_file(ASSET_KOOPA_FIRE_ST_BCA);
-AnimFile g_koopa_hold_animation_file(ASSET_KOOPA_HOLD_BCA);
-AnimFile g_koopa_hold_st_animation_file(ASSET_KOOPA_HOLD_ST_BCA);
-AnimFile g_koopa_jump1_animation_file(ASSET_KOOPA_JUMP1_BCA);
-AnimFile g_koopa_jump2_animation_file(ASSET_KOOPA_JUMP2_BCA);
-AnimFile g_koopa_stand_up_animation_file(ASSET_KOOPA_STAND_UP_BCA);
-AnimFile g_koopa_throw_animation_file(ASSET_KOOPA_THROW_BCA);
-AnimFile g_koopa_vexing_animation_file(ASSET_KOOPA_VEXING_BCA);
-AnimFile g_koopa_wait1_animation_file(ASSET_KOOPA_WAIT1_BCA);
-AnimFile g_koopa_walk_animation_file(ASSET_KOOPA_WALK_BCA);
-AnimFile g_koopa_walk_ed_animation_file(ASSET_KOOPA_WALK_ED_BCA);
-AnimFile g_koopa_walk_st_animation_file(ASSET_KOOPA_WALK_ST_BCA);
-AnimFile g_koopa_fire2_animation_file(ASSET_KOOPA_FIRE2_BCA);
-AnimFile g_koopa_fire3_animation_file(ASSET_KOOPA_FIRE3_BCA);
-AnimFile g_koopa_fire3_st_animation_file(ASSET_KOOPA_FIRE3_ST_BCA);
-AnimFile g_koopa_fire3_ed_animation_file(ASSET_KOOPA_FIRE3_ED_BCA);
-AnimFile g_koopa_dush_st_animation_file(ASSET_KOOPA_DUSH_ST_BCA);
-AnimFile g_koopa_dush_animation_file(ASSET_KOOPA_DUSH_BCA);
-AnimFile g_koopa_dush_ed_animation_file(ASSET_KOOPA_DUSH_ED_BCA);
-AnimFile g_koopa_stretch_animation_file(ASSET_KOOPA_STRETCH_BCA);
-TexSeqFile g_koopa_damage2_st_texture_sequence_file(ASSET_KOOPA_DAMAGE2_ST_BTP);
-TexSeqFile g_koopa_damage2_ed_texture_sequence_file(ASSET_KOOPA_DAMAGE2_ED_BTP);
-TexSeqFile g_koopa_dead_texture_sequence_file(ASSET_KOOPA_DEAD_BTP);
-TexSeqFile g_koopa_throw_texture_sequence_file(ASSET_KOOPA_THROW_BTP);
-TexSeqFile g_koopa_wait_texture_sequence_file(ASSET_KOOPA_WAIT_BTP);
-TexSeqFile g_koopa_hold_texture_sequence_file(ASSET_KOOPA_HOLD_BTP);
+ModelFileRef s_koopa_model_file(ASSET_KOOPA_MODEL_BMD);
+AnimationFileRef g_koopa_damage_animation_file(ASSET_KOOPA_DAMAGE_BCA);
+AnimationFileRef g_koopa_damage2_st_animation_file(ASSET_KOOPA_DAMAGE2_ST_BCA);
+AnimationFileRef g_koopa_damage2_ed_animation_file(ASSET_KOOPA_DAMAGE2_ED_BCA);
+AnimationFileRef g_koopa_dead_animation_file(ASSET_KOOPA_DEAD_BCA);
+AnimationFileRef g_koopa_dead_ed_animation_file(ASSET_KOOPA_DEAD_ED_BCA);
+AnimationFileRef g_koopa_dead_st_animation_file(ASSET_KOOPA_DEAD_ST_BCA);
+AnimationFileRef g_koopa_fire_animation_file(ASSET_KOOPA_FIRE_BCA);
+AnimationFileRef g_koopa_fire_ed_animation_file(ASSET_KOOPA_FIRE_ED_BCA);
+AnimationFileRef g_koopa_fire_st_animation_file(ASSET_KOOPA_FIRE_ST_BCA);
+AnimationFileRef g_koopa_hold_animation_file(ASSET_KOOPA_HOLD_BCA);
+AnimationFileRef g_koopa_hold_st_animation_file(ASSET_KOOPA_HOLD_ST_BCA);
+AnimationFileRef g_koopa_jump1_animation_file(ASSET_KOOPA_JUMP1_BCA);
+AnimationFileRef g_koopa_jump2_animation_file(ASSET_KOOPA_JUMP2_BCA);
+AnimationFileRef g_koopa_stand_up_animation_file(ASSET_KOOPA_STAND_UP_BCA);
+AnimationFileRef g_koopa_throw_animation_file(ASSET_KOOPA_THROW_BCA);
+AnimationFileRef g_koopa_vexing_animation_file(ASSET_KOOPA_VEXING_BCA);
+AnimationFileRef g_koopa_wait1_animation_file(ASSET_KOOPA_WAIT1_BCA);
+AnimationFileRef g_koopa_walk_animation_file(ASSET_KOOPA_WALK_BCA);
+AnimationFileRef g_koopa_walk_ed_animation_file(ASSET_KOOPA_WALK_ED_BCA);
+AnimationFileRef g_koopa_walk_st_animation_file(ASSET_KOOPA_WALK_ST_BCA);
+AnimationFileRef g_koopa_fire2_animation_file(ASSET_KOOPA_FIRE2_BCA);
+AnimationFileRef g_koopa_fire3_animation_file(ASSET_KOOPA_FIRE3_BCA);
+AnimationFileRef g_koopa_fire3_st_animation_file(ASSET_KOOPA_FIRE3_ST_BCA);
+AnimationFileRef g_koopa_fire3_ed_animation_file(ASSET_KOOPA_FIRE3_ED_BCA);
+AnimationFileRef g_koopa_dush_st_animation_file(ASSET_KOOPA_DUSH_ST_BCA);
+AnimationFileRef g_koopa_dush_animation_file(ASSET_KOOPA_DUSH_BCA);
+AnimationFileRef g_koopa_dush_ed_animation_file(ASSET_KOOPA_DUSH_ED_BCA);
+AnimationFileRef g_koopa_stretch_animation_file(ASSET_KOOPA_STRETCH_BCA);
+TexPatternFileRef g_koopa_damage2_st_texture_sequence_file(ASSET_KOOPA_DAMAGE2_ST_BTP);
+TexPatternFileRef g_koopa_damage2_ed_texture_sequence_file(ASSET_KOOPA_DAMAGE2_ED_BTP);
+TexPatternFileRef g_koopa_dead_texture_sequence_file(ASSET_KOOPA_DEAD_BTP);
+TexPatternFileRef g_koopa_throw_texture_sequence_file(ASSET_KOOPA_THROW_BTP);
+TexPatternFileRef g_koopa_wait_texture_sequence_file(ASSET_KOOPA_WAIT_BTP);
+TexPatternFileRef g_koopa_hold_texture_sequence_file(ASSET_KOOPA_HOLD_BTP);
 
 extern "C" {
 extern const unsigned char s_health_by_variant[] = { 1, 1, 3, 0 };
 
 extern const unsigned char s_state_keeps_on_stage[]
         = { 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1 };
-extern SharedFilePtr* const s_koopa_texture_sequence_files[]
+extern SharedFileRef* const s_koopa_texture_sequence_files[]
         = { &g_koopa_damage2_st_texture_sequence_file, &g_koopa_damage2_ed_texture_sequence_file,
             &g_koopa_dead_texture_sequence_file,       &g_koopa_throw_texture_sequence_file,
             &g_koopa_wait_texture_sequence_file,       &g_koopa_hold_texture_sequence_file };
@@ -2655,7 +2655,7 @@ extern const short s_bowsertilt_platform_data[][3] = {
     { 1, 10, 40 },    { 0, 0, 74 },    { -1, -10, 114 }, { 1, -20, 134 }, { -1, 20, 154 },   { 1, 40, 164 },
     { -1, -40, 174 }, { 1, -80, 179 }, { -1, 80, 184 },  { 1, 160, 186 }, { -1, -160, 186 }, { 1, 0, 0 },
 };
-extern SharedFilePtr* const s_koopa_animation_files[] = {
+extern SharedFileRef* const s_koopa_animation_files[] = {
     &g_koopa_damage_animation_file,  &g_koopa_damage2_st_animation_file, &g_koopa_damage2_ed_animation_file,
     &g_koopa_dead_animation_file,    &g_koopa_dead_ed_animation_file,    &g_koopa_dead_st_animation_file,
     &g_koopa_fire_animation_file,    &g_koopa_fire_ed_animation_file,    &g_koopa_fire_st_animation_file,

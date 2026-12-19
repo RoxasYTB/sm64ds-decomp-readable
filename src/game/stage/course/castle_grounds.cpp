@@ -15,39 +15,39 @@ extern const u16 s_main_castle_area0_tex_anim_rotations[1];
 extern const u16 s_obj_mc_water_tex_anim_rotations[1];
 extern const fx32 s_main_castle_area0_tex_anim_scales[1];
 extern const fx32 s_obj_mc_water_tex_anim_scales[1];
-extern const BTAMaterialRecord s_obj_mc_water_tex_anim_materials[1];
-extern const BTAMaterialRecord s_main_castle_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_obj_mc_water_tex_anim_materials[1];
+extern const BtaMaterialRecord s_main_castle_area0_tex_anim_materials[1];
 extern const fx32 s_main_castle_area0_tex_anim_translations[31];
 extern const fx32 s_obj_mc_water_tex_anim_translations[91];
 extern u16 s_main_castle_minimap_scales[1];
 extern u16 s_main_castle_minimap_tiles[1];
 extern u32 s_main_castle_star_camera[1];
-extern ObjTable s_main_castle_area0_obj_table;
-extern ObjTable s_main_castle_obj_table;
+extern CourseObjectList s_main_castle_area0_obj_table;
+extern CourseObjectList s_main_castle_obj_table;
 extern char s_obj_mc_water_tex_anim_material_name[];
-extern Area s_main_castle_areas[1];
-extern SimpleEntry s_main_castle_area0_star1_simple_objects[3];
+extern CourseArea s_main_castle_areas[1];
+extern CourseSimpleObject s_main_castle_area0_star1_simple_objects[3];
 extern BTAFile s_main_castle_area0_tex_anim;
 extern BTAFile s_obj_mc_water_tex_anim;
-extern LevelRec s_main_castle_level_info;
+extern CourseRecord s_main_castle_level_info;
 extern CLPSBlock s_obj_mc_metalnet_clps;
 extern CLPSBlock s_mc_dodai_clps_block;
 extern CLPSBlock s_obj_mc_water_clps;
 extern CLPSBlock s_mc_hazad_clps_block;
-extern DoorEntry s_main_castle_doors[3];
-extern ObjSubTable s_main_castle_area0_obj_sub_tables[6];
-extern ExitEntry s_main_castle_star1_exits[4];
-extern StandardEntry s_main_castle_area0_objects[4];
-extern SimpleEntry s_main_castle_area0_star2_simple_objects[8];
-extern ViewEntry s_main_castle_views[5];
-extern ObjSubTable s_main_castle_obj_sub_tables[9];
-extern struct PathDef s_main_castle_paths[17];
+extern CourseDoorEntry s_main_castle_doors[3];
+extern CourseObjectSubList s_main_castle_area0_obj_sub_tables[6];
+extern CourseExitEntry s_main_castle_star1_exits[4];
+extern CourseObject s_main_castle_area0_objects[4];
+extern CourseSimpleObject s_main_castle_area0_star2_simple_objects[8];
+extern CourseViewEntry s_main_castle_views[5];
+extern CourseObjectSubList s_main_castle_obj_sub_tables[9];
+extern struct PathInfo s_main_castle_paths[17];
 extern CLPSBlock192 s_main_castle_clps;
-extern StandardEntry s_main_castle_entrances[14];
-extern SimpleEntry s_main_castle_area0_simple_objects[29];
-extern StandardEntry s_main_castle_area0_star2_objects[17];
-extern StandardEntry s_main_castle_area0_star1_objects[28];
-extern PathNode s_main_castle_path_nodes[220];
+extern CourseObject s_main_castle_entrances[14];
+extern CourseSimpleObject s_main_castle_area0_simple_objects[29];
+extern CourseObject s_main_castle_area0_star2_objects[17];
+extern CourseObject s_main_castle_area0_star1_objects[28];
+extern PathPoint s_main_castle_path_nodes[220];
 
 const u16 s_obj_mc_water_tex_anim_rotations[1] = { 0x0000 };
 
@@ -57,7 +57,7 @@ const fx32 s_obj_mc_water_tex_anim_scales[1] = { 0x00001000 };
 
 const fx32 s_main_castle_area0_tex_anim_scales[1] = { 0x00001000 };
 
-const BTAMaterialRecord s_obj_mc_water_tex_anim_materials[1] = { { 0xffff,
+const BtaMaterialRecord s_obj_mc_water_tex_anim_materials[1] = { { 0xffff,
                                                                    0x0000,
                                                                    &s_obj_mc_water_tex_anim_material_name[0],
                                                                    { 0x0001, 0x0000 },
@@ -66,7 +66,7 @@ const BTAMaterialRecord s_obj_mc_water_tex_anim_materials[1] = { { 0xffff,
                                                                    { 0x005b, 0x0000 },
                                                                    { 0x005b, 0x0000 } } };
 
-const BTAMaterialRecord s_main_castle_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_main_castle_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               &s_obj_mc_water_tex_anim_material_name[0],
@@ -102,17 +102,17 @@ u16 s_main_castle_minimap_scales[1] = { 0x0bea };
 
 u32 s_main_castle_star_camera[1] = { 0x00000004 };
 
-ObjTable s_main_castle_obj_table = { 0x0009, { 0x00, 0x00 }, &s_main_castle_obj_sub_tables[0] };
+CourseObjectList s_main_castle_obj_table = { 0x0009, { 0x00, 0x00 }, &s_main_castle_obj_sub_tables[0] };
 
-ObjTable s_main_castle_area0_obj_table = { 0x0006, { 0x00, 0x00 }, &s_main_castle_area0_obj_sub_tables[0] };
+CourseObjectList s_main_castle_area0_obj_table = { 0x0006, { 0x00, 0x00 }, &s_main_castle_area0_obj_sub_tables[0] };
 
-Area s_main_castle_areas[1] = {
+CourseArea s_main_castle_areas[1] = {
     { &s_main_castle_area0_obj_table, &s_main_castle_area0_tex_anim, 0x0000, { 0x0000, 0x0098, 0x003a } }
 };
 
 char s_obj_mc_water_tex_anim_material_name[] = "water_mat";
 
-SimpleEntry s_main_castle_area0_star1_simple_objects[3] = { { 0xea36, 0x17a8, (s16)0xfb50, 0x181c },
+CourseSimpleObject s_main_castle_area0_star1_simple_objects[3] = { { 0xea36, 0x17a8, (s16)0xfb50, 0x181c },
                                                             { 0xe636, (s16)0xf09c, (s16)0xfc73, (s16)0xf604 },
                                                             { 0x3e37, 0x158a, 0x02d0, (s16)0xf3a8 } };
 
@@ -123,7 +123,7 @@ BTAFile s_main_castle_area0_tex_anim = { 0x001f,
                                          (fx32*)&s_main_castle_area0_tex_anim_translations[0],
                                          0x0001,
                                          0,
-                                         (BTAMaterialRecord*)&s_main_castle_area0_tex_anim_materials[0] };
+                                         (BtaMaterialRecord*)&s_main_castle_area0_tex_anim_materials[0] };
 
 BTAFile s_obj_mc_water_tex_anim = { 0x005b,
                                     0,
@@ -132,15 +132,15 @@ BTAFile s_obj_mc_water_tex_anim = { 0x005b,
                                     (fx32*)&s_obj_mc_water_tex_anim_translations[0],
                                     0x0001,
                                     0,
-                                    (BTAMaterialRecord*)&s_obj_mc_water_tex_anim_materials[0] };
+                                    (BtaMaterialRecord*)&s_obj_mc_water_tex_anim_materials[0] };
 
-LevelRec s_main_castle_level_info = { (struct CLPSBlock*)&s_main_castle_clps,
-                                      (struct ObjTable*)&s_main_castle_obj_table,
+CourseRecord s_main_castle_level_info = { (struct CLPSBlock*)&s_main_castle_clps,
+                                      (struct CourseObjectList*)&s_main_castle_obj_table,
                                       ASSET_MAIN_CASTLE_ALL_BMD,
                                       ASSET_MAIN_CASTLE_KCL,
                                       ASSET_MAIN_CASTLE_ICG_BIN,
                                       ASSET_MAIN_CASTLE_ICL_BIN,
-                                      (struct Area*)&s_main_castle_areas[0],
+                                      (struct CourseArea*)&s_main_castle_areas[0],
                                       0x0001,
                                       0x0000,
                                       0x0640,
@@ -174,11 +174,11 @@ CLPSBlock s_obj_mc_metalnet_clps = {
     { { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH }, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY },
 };
 
-DoorEntry s_main_castle_doors[3] = { { 0x0c34, (s16)0xfe0d, (s16)0xfca5, 0x2000, 0x0000, 0x0010 },
+CourseDoorEntry s_main_castle_doors[3] = { { 0x0c34, (s16)0xfe0d, (s16)0xfca5, 0x2000, 0x0000, 0x0010 },
                                      { (s16)0xff6a, 0x0310, (s16)0xfbe6, 0x0000, 0x0000, 0x0016 },
                                      { 0x0096, 0x0310, (s16)0xfbe6, (s16)0x8000, 0x0000, 0x0016 } };
 
-ObjSubTable s_main_castle_area0_obj_sub_tables[6] = {
+CourseObjectSubList s_main_castle_area0_obj_sub_tables[6] = {
     { LVL_OBJ_STANDARD, 4, { 0, 0 }, &s_main_castle_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 29, { 0, 0 }, &s_main_castle_area0_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 28, { 0, 0 }, &s_main_castle_area0_star1_objects[0] },
@@ -187,33 +187,33 @@ ObjSubTable s_main_castle_area0_obj_sub_tables[6] = {
     { LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 8, { 0, 0 }, &s_main_castle_area0_star2_simple_objects[0] },
 };
 
-ExitEntry s_main_castle_star1_exits[4] = {
+CourseExitEntry s_main_castle_star1_exits[4] = {
     { (s16)0xff9c, 0x030c, (s16)0xfb82, 0x0000, 0x0000, { SUBLEVEL_CASTLE_1F, 0x0004, 0x00ff, 0x0010 } },
     { 0x0c6e, (s16)0xfe0d, (s16)0xfc77, 0x0000, 0x2000, { SUBLEVEL_CASTLE_B1, 0x0005, 0x00ff, 0x0021 } },
     { (s16)0xf31c, (s16)0xfda8, 0x00ac, (s16)0xc000, 0x0000, { SUBLEVEL_HORISOKO, 0x0000, 0x000b, 0x0022 } },
     { 0x0064, 0x030c, (s16)0xfb82, 0x0000, 0x0000, { SUBLEVEL_CASTLE_1F, 0x0011, 0x00ff, 0x0010 } }
 };
 
-StandardEntry s_main_castle_area0_objects[4]
+CourseObject s_main_castle_area0_objects[4]
         = { { 0x012a, (s16)0xf42a, 0x0c17, (s16)0xfc77, 0x0000, (s16)0xc000, 0x0000, 0xffff },
             { 0x012a, 0x0be7, 0x0c17, (s16)0xfc77, 0x0000, (s16)0xc000, 0x0000, 0xffff },
             { 0x012a, (s16)0xf1f7, 0x0e4e, (s16)0xeaaa, 0x0000, (s16)0xc000, 0x0000, 0xffff },
             { 0x012a, 0x0e09, 0x0e4e, (s16)0xeaaa, 0x0000, (s16)0xc000, 0x0000, 0xffff } };
 
-SimpleEntry s_main_castle_area0_star2_simple_objects[8]
+CourseSimpleObject s_main_castle_area0_star2_simple_objects[8]
         = { { 0x263f, 0x0dba, 0x0190, 0x1659 },      { 0x663d, 0x0dba, 0x0190, 0x1659 },
             { 0x243f, (s16)0xe993, 0x027d, 0x1307 }, { 0x643d, (s16)0xe993, 0x027d, 0x1307 },
             { 0x223f, 0x15e3, 0x0514, 0x02d1 },      { 0x623d, 0x15e3, 0x0514, 0x02d1 },
             { 0x203f, 0x0000, 0x0409, 0x0c1c },      { 0x603d, 0x0000, 0x0409, 0x0c1c } };
 
-ViewEntry s_main_castle_views[5]
+CourseViewEntry s_main_castle_views[5]
         = { { 0x0002, 0x00ff, (s16)0xfb50, 0x028a, 0x1d4c, { 0x0000, 0x0000 }, (s16)0x8000, 0x0000 },
             { 0x0002, 0x00ff, (s16)0xeae8, 0x02bc, (s16)0xf380, { 0x0000, 0x0000 }, (s16)0xaaab, 0x0000 },
             { 0x0007, 0x00ff, (s16)0xfffa, 0x1697, (s16)0xdf3b, { 0x0000, 0x0000 }, 0x0000, 0x0000 },
             { 0x0002, 0x00ff, 0x0bb8, (s16)0xff9c, 0x0000, { 0x0000, 0x0000 }, 0x638e, 0x0000 },
             { 0x0002, 0x00ff, (s16)0xf830, (s16)0xff60, 0x0000, { 0x0000, 0x0000 }, (s16)0xc000, 0x0000 } };
 
-ObjSubTable s_main_castle_obj_sub_tables[9] = {
+CourseObjectSubList s_main_castle_obj_sub_tables[9] = {
     { LVL_OBJ_PATH_NODE, 220, { 0, 0 }, &s_main_castle_path_nodes[0] },
     { LVL_OBJ_PATH, 17, { 0, 0 }, &s_main_castle_paths[0] },
     { LVL_OBJ_VIEW, 5, { 0, 0 }, &s_main_castle_views[0] },
@@ -225,7 +225,7 @@ ObjSubTable s_main_castle_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(1) | LVL_OBJ_EXIT, 4, { 0, 0 }, &s_main_castle_star1_exits[0] },
 };
 
-struct PathDef s_main_castle_paths[17]
+struct PathInfo s_main_castle_paths[17]
         = { { 0x0000, 0x0007, 0x00ff, 0x00ff, 0x00ff }, { 0x0007, 0x0012, 0x00ff, 0x00ff, 0x00ff },
             { 0x0019, 0x0011, 0x00ff, 0x00ff, 0x00ff }, { 0x002a, 0x0002, 0x00ff, 0x0001, 0x007f },
             { 0x002c, 0x0002, 0x00ff, 0x0000, 0x007f }, { 0x002e, 0x0002, 0x00ff, 0x0003, 0x007f },
@@ -265,7 +265,7 @@ CLPSBlock192 s_main_castle_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_main_castle_entrances[14]
+CourseObject s_main_castle_entrances[14]
         = { { 0x0000, (s16)0xfb50, 0x00fe, 0x1a90, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
             { 0x0000, (s16)0xfa95, 0x00fe, 0x1a0b, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
             { 0x0000, (s16)0xfc25, 0x00fe, 0x19a7, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
@@ -282,7 +282,7 @@ StandardEntry s_main_castle_entrances[14]
             { 0x0000, 0x0032, 0x030c, (s16)0xfc7c, 0x0000, 0x0000, 0x0000, 0x0778 },
             { 0x0000, 0x0000, 0x03cb, 0x0320, 0x0000, (s16)0x8000, 0x0000, 0x0278 } };
 
-SimpleEntry s_main_castle_area0_simple_objects[29] = { { 0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27 },
+CourseSimpleObject s_main_castle_area0_simple_objects[29] = { { 0xfe29, (s16)0xe882, 0x016d, (s16)0xfd27 },
                                                        { 0xfe29, (s16)0xea70, 0x0177, (s16)0xff7f },
                                                        { 0xfe29, (s16)0xea08, 0x015c, 0x02e5 },
                                                        { 0xfe29, (s16)0xeec9, 0x0164, 0x087c },
@@ -312,7 +312,7 @@ SimpleEntry s_main_castle_area0_simple_objects[29] = { { 0xfe29, (s16)0xe882, 0x
                                                        { 0xea37, (s16)0xed8b, 0x017f, 0x0ab7 },
                                                        { 0xeb43, (s16)0xeb0c, (s16)0xfd6a, (s16)0xf22e } };
 
-StandardEntry s_main_castle_area0_star2_objects[17]
+CourseObject s_main_castle_area0_star2_objects[17]
         = { { 0x0125, 0x2042, (s16)0xfb82, 0x1b39, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x0009, 0x0ad2, 0x00af, 0x14ac, 0x0000, 0x2aaa, 0x0000, 0x3f06 },
             { 0x0127, 0x091a, 0x008c, 0x0f50, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -331,7 +331,7 @@ StandardEntry s_main_castle_area0_star2_objects[17]
             { 0x00fe, (s16)0xe7a5, 0x016a, (s16)0xff39, 0x0000, 0x0000, 0x0000, 0x0104 },
             { 0x0020, 0x189e, 0x043e, (s16)0xf290, 0x0000, 0x0000, 0x0000, 0xffff } };
 
-StandardEntry s_main_castle_area0_star1_objects[28]
+CourseObject s_main_castle_area0_star1_objects[28]
         = { { 0x0032, 0x0910, 0x009b, 0x0f50, 0x0000, 0x4000, (s16)0x8000, 0x0002 },
             { 0x0127, 0x091a, 0x008c, 0x0f50, 0x0000, 0x0000, 0x0000, 0xff01 },
             { 0x0127, (s16)0xf31c, (s16)0xfdf8, 0x0014, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -361,7 +361,7 @@ StandardEntry s_main_castle_area0_star1_objects[28]
             { 0x00ed, 0x1770, 0x018d, 0x06a4, 0x0000, (s16)0xc000, 0x0000, 0x330f },
             { 0x00ed, (s16)0xe82c, 0x061f, 0x0c80, 0x0000, (s16)0x8000, 0x0000, 0x3410 } };
 
-PathNode s_main_castle_path_nodes[220] = { { (s16)0xff38, 0x030f, 0x0c1c },
+PathPoint s_main_castle_path_nodes[220] = { { (s16)0xff38, 0x030f, 0x0c1c },
                                            { 0x0000, 0x0315, 0x0834 },
                                            { 0x00c8, 0x0308, 0x0c1c },
                                            { 0x0190, 0x02e5, 0x1324 },

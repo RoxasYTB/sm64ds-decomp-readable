@@ -17,10 +17,10 @@ struct daKrb_c : dCapEnemy_c {
     dExtShadowModel_c m_shadow_model;
     dExtAnmMaterial_c m_material_changer;
 
-    Vector3 m_safe_pos;
+    FxVec3 m_safe_pos;
 
-    Vector3 m_home_pos;
-    Vector3 m_stuck_check_pos;
+    FxVec3 m_home_pos;
+    FxVec3 m_stuck_check_pos;
     s32 m_state;
     daPly_c* m_closest_player;
     s32 m_target_unique_id;
@@ -78,7 +78,7 @@ struct daKrb_c : dCapEnemy_c {
     void play_footstep_sound();
     void remove_self();
     void check_ground_surface();
-    void set_home_pos(Vector3* pos);
+    void set_home_pos(FxVec3* pos);
     void pay_out_reward();
     void track_silver_star();
     int update_death_state();
@@ -96,14 +96,14 @@ struct daKrb_c : dCapEnemy_c {
     void update_pose();
     void act_jump();
 
-    enum GoombaType {
+    enum GoombaVariant {
         GOOMBA_SMALL = 0,
         GOOMBA_NORMAL = 1,
         GOOMBA_LARGE = 2,
         GOOMBA_KING_MINION = 3
     };
 
-    enum State {
+    enum MachineState {
         STATE_WALK = 0,
 
         STATE_ATTACKED_MARIO = 1,
@@ -114,14 +114,14 @@ struct daKrb_c : dCapEnemy_c {
         STATE_PAUSE = 4
     };
 
-    enum RewardType {
+    enum DropReward {
         REWARD_NONE = 0,
         REWARD_SILVER_STAR = 1,
         REWARD_SILVER_STAR_IF_CURRENT = 2,
         REWARD_SPENT = 3
     };
 
-    enum DeathState {
+    enum DefeatState {
         DEATH_NONE = 0,
         DEATH_STOMPED = 1,
         DEATH_PUNCHED = 2,
@@ -132,14 +132,14 @@ struct daKrb_c : dCapEnemy_c {
         DEATH_HIT_20000 = 7
     };
 
-    enum CoinKind {
+    enum DropCoinKind {
         COIN_NONE = 0,
         COIN_PLAIN = 1,
         COIN_RED = 2,
         COIN_BLUE = 3
     };
 
-    enum MoveFlags {
+    enum MotionFlags {
         MOVE_AVOIDING = 1,
         MOVE_STEP_SOUND_LATCH = 2
     };

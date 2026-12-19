@@ -1,19 +1,19 @@
 #include "engine/list/linked_list.h"
 
-int linked_list_insert_after(LinkedList* l, LinkedListNode* p, LinkedListNode* n)
+int linked_list_insert_after(LinkedList* l, LinkedListNode* cursor, LinkedListNode* count)
 {
     LinkedListNode* t;
-    if (n == 0)
-        return linked_list_push_front(l, p);
-    if (p != 0) {
-        p->next = n->next;
-        p->prev = n;
-        n->next = p;
-        t = p->next;
+    if (count == 0)
+        return linked_list_push_front(l, cursor);
+    if (cursor != 0) {
+        cursor->next = count->next;
+        cursor->prev = count;
+        count->next = cursor;
+        t = cursor->next;
         if (t != 0)
-            t->prev = p;
+            t->prev = cursor;
         else
-            l->tail = p;
+            l->tail = cursor;
     } else {
         return 0;
     }

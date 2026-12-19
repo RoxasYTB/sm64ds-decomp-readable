@@ -6,12 +6,12 @@
 
 #ifdef __cplusplus
 
-struct ResourceDescriptor;
+struct ResourceSpec;
 
 struct daObjMaruta_c : dBgActor_c {
     u8 pad_31e[0x2];
-    Vector3 m_rest_pos;
-    Vector3 m_hit_pos;
+    FxVec3 m_rest_pos;
+    FxVec3 m_hit_pos;
     s32 m_path_ang_diff;
     s16 m_roll_ang_vel;
     u8 m_hit_timer;
@@ -30,10 +30,10 @@ struct daObjMaruta_c : dBgActor_c {
     void update_model_transform();
 
     void handle_player_contact(dActor_c*);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
-    int cleanup_resources_from(ResourceDescriptor* arg);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
+    int cleanup_resources_from(ResourceSpec* arg);
     int update_rolling(const int* max_dist);
-    int init_resources_from(ResourceDescriptor* arg);
+    int init_resources_from(ResourceSpec* arg);
 
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;

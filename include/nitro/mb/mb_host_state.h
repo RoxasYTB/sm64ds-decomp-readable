@@ -4,20 +4,20 @@
 #include "nitro/mb/mb_internal_views.h"
 #include "nitro/mb/mb_api.h"
 
-typedef struct MbSegmentInfo {
+typedef struct MbSegmentDesc {
     u32 recv_addr;
     u32 load_addr;
     u32 size;
     u32 target : 1;
     u32 rsv : 31;
-} MbSegmentInfo;
+} MbSegmentDesc;
 
-typedef struct MbDownloadFileInfoHeader {
+typedef struct MbDownloadInfoHeader {
     u32 arm9EntryAddr;
     u32 arm7EntryAddr;
     u32 padding;
-    MbSegmentInfo seg[3];
-} MbDownloadFileInfoHeader;
+    MbSegmentDesc seg[3];
+} MbDownloadInfoHeader;
 
 typedef struct MB_BlockInfoTable {
     u32 seg_head_offset[3];
@@ -34,12 +34,12 @@ typedef struct MB_BlockInfo {
 } MB_BlockInfo;
 
 typedef struct MBDownloadFileInfo {
-    MbDownloadFileInfoHeader header;
+    MbDownloadInfoHeader header;
     u8 auth_code[136];
     u8 reserved[0x20];
 } MBDownloadFileInfo;
 
-typedef struct MbParentFile {
+typedef struct MbParentImage {
     MBDownloadFileInfo dl_fileinfo;
     MBGameInfo game_info;
     MB_BlockInfoTable blockinfo_table;
@@ -56,9 +56,9 @@ typedef struct MbParentFile {
     u16 gameinfo_changed_bmp;
     u8 active;
     u8 update;
-} MbParentFile;
+} MbParentImage;
 
-typedef char MbParentFile_size_must_be_0x5c4[sizeof(MbParentFile) == 0x5c4 ? 1 : -1];
+typedef char MbParentImageSizeMustBe0x5c4[sizeof(MbParentImage) == 0x5c4 ? 1 : -1];
 
 typedef struct MBCommRequestData {
     u32 ggid;
@@ -68,12 +68,12 @@ typedef struct MBCommRequestData {
     u8 pad[3];
 } MBCommRequestData;
 
-typedef char MBCommRequestData_size_must_be_0x20[sizeof(MBCommRequestData) == 0x20 ? 1 : -1];
+typedef char MBCommRequestDataSizeMustBe0x20[sizeof(MBCommRequestData) == 0x20 ? 1 : -1];
 
-typedef struct MbRequestPieceBuf {
+typedef struct MbPieceRequestBuffer {
     u32 data_buf[15][0x20 / sizeof(u32)];
     u32 data_bmp[15];
-} MbRequestPieceBuf;
+} MbPieceRequestBuffer;
 
 typedef struct MB_CommCommonWork {
     u32 sendbuf[0x400 / sizeof(u32)] __attribute__((aligned(32)));
@@ -111,26 +111,26 @@ typedef struct MB_CommPWork {
 
     u8 child_num;
     u16 child_entry_bmp;
-    MbRequestPieceBuf req_data_buf;
+    MbPieceRequestBuffer req_data_buf;
 
     u16 req2child[15];
     MBUserInfo childUserBuf;
-    MbParentFile fileinfo[16];
+    MbParentImage fileinfo[16];
 } MB_CommPWork;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern MB_CommCommonWork* mbc;
+extern MB_CommCommonWork* s_mb_context;
 
-int MBi_get_blockinfo(MB_BlockInfo*, MB_BlockInfoTable*, u32, MbDownloadFileInfoHeader*);
+int MBi_get_blockinfo(MB_BlockInfo*, MB_BlockInfoTable*, u32, MbDownloadInfoHeader*);
 
 void MBi_CommParentCallback(u16, void*);
 
 #ifdef __cplusplus
 }
 #endif
-#define pPwork ((MB_CommPWork *)mbc)
+#define pPwork ((MB_CommPWork *)s_mb_context)
 
 #endif

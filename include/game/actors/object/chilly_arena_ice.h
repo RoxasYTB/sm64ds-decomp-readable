@@ -39,7 +39,7 @@ struct daObjEwbIce_c : dBgActor_c {
     int state_report_enter();
     int set_state(DaObjEwbIceState*);
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(dBgW*, daObjEwbIce_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, daObjEwbIce_c*, dActor_c*);
 };
 
 typedef char DaObjEwbIceCSizeMustBe0x33c[sizeof(daObjEwbIce_c) == 0x33c ? 1 : -1];

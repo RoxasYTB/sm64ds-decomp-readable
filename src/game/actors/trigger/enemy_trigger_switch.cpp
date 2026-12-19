@@ -10,7 +10,7 @@
 #define ESWITCH_ACTOR_BOMBHEI 0xce
 #define ESWITCH_SPAWN_PARAM 4
 
-extern ModelFile g_bombhei_model_file;
+extern ModelFileRef g_bombhei_model_file;
 
 daESwitch_c* da_e_switch_c_class_init()
 {
@@ -71,7 +71,7 @@ int daESwitch_c::behavior()
             mark_for_destruction();
     }
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 

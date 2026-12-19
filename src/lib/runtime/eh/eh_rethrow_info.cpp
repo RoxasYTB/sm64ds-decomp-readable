@@ -4,17 +4,17 @@ namespace std {
 void terminate();
 }
 
-extern unsigned char EH_NextAction(struct ActionWalk* c);
+extern unsigned char EH_NextAction(struct EhActionWalk* c);
 extern "C" {
-extern unsigned char* ReadSignedVarInt(unsigned char* p, int* out);
+extern unsigned char* read_sleb128(unsigned char* p, int* out);
 }
 
-CatchInfo* EH_FindRethrowCatchInfo(ThrowContext* c, struct ActionCursor* cursor)
+EhCatchInfo* EH_FindRethrowCatchInfo(EhThrowContext* c, struct EhActionCursor* cursor)
 {
-    struct ActionWalk l;
+    struct EhActionWalk l;
     unsigned char sel;
     int tmp;
-    CatchInfo* info;
+    EhCatchInfo* info;
 
     l.iterator = cursor->iterator;
     l.unknown_14 = cursor->unknown_14;
@@ -51,11 +51,11 @@ CatchInfo* EH_FindRethrowCatchInfo(ThrowContext* c, struct ActionCursor* cursor)
         }
         break;
     }
-    ReadSignedVarInt(l.iterator.mAction + 1, &tmp);
-    info = (CatchInfo*)(l.m_throw.mFP + tmp);
+    read_sleb128(l.iterator.m_action + 1, &tmp);
+    info = (EhCatchInfo*)(l.m_throw.m_fp + tmp);
     c->mThrowType = info->mTypeInfo;
-    c->mLocation = info->mLocation;
-    c->mDtor = 0;
+    c->m_location = info->m_location;
+    c->m_dtor = 0;
     c->mCatchInfo = info;
     return info;
 }

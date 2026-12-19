@@ -4,7 +4,7 @@
 #include "base_types.h"
 
 #ifdef __cplusplus
-inline Vector3s::Vector3s()
+inline ShortVec3::ShortVec3()
 { }
 #endif
 

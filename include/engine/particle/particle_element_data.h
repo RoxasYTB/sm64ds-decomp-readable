@@ -3,18 +3,18 @@
 
 #include "base_types.h"
 
-namespace Particle {
-struct Element {
-    Element* next;
-    Element* prev;
-    Vector3 basePosition;
-    Vector3 offset;
-    Vector3 velocity;
+namespace ParticleFx {
+struct ElementData {
+    ElementData* next;
+    ElementData* prev;
+    FxVec3 base_position;
+    FxVec3 offset;
+    FxVec3 velocity;
     u16 lifetime;
     u16 age;
 };
 
-typedef char ElementSizeMustBe0x30[sizeof(Element) == 0x30 ? 1 : -1];
+typedef char ElementSizeMustBe0x30[sizeof(ElementData) == 0x30 ? 1 : -1];
 }
 
 #endif

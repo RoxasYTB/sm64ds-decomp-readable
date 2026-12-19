@@ -1,7 +1,7 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void grid_integrate_z(Ov007Grid* grid, int damping, int shift)
+void grid_integrate_z(MenuGrid* grid, int damping, int shift)
 {
     int j, i;
     for (i = 0; i < grid->rows; i++)

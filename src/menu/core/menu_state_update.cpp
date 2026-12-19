@@ -1,7 +1,7 @@
 #include "menu/core/menu_state.h"
 #include "menu/core/menu.h"
 
-void menu_state_update(Ov007MenuState* state)
+void menu_state_update(MenuMenuState* state)
 {
     s16 pending = state->requested_state;
 

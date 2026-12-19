@@ -14,8 +14,8 @@ enum DAObjKm2AgaruAssetId {
 
 struct KCLFile;
 
-extern ClsnFile g_km2_agaru_collision_file;
-extern ModelFile g_km2_agaru_model_file;
+extern CollisionFileRef g_km2_agaru_collision_file;
+extern ModelFileRef g_km2_agaru_model_file;
 extern CLPSBlock s_obj_km2_agaru_clps;
 
 enum {
@@ -30,14 +30,14 @@ daObjKm2_Agaru_c* da_obj_km2_agaru_c_class_init()
     return new daObjKm2_Agaru_c();
 }
 
-void daObjKm2_Agaru_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* other)
+void daObjKm2_Agaru_c::on_stood_upon(dBgW* collider, dActor_c* self, dActor_c* other)
 {
     static_cast<daObjKm2_Agaru_c*>(self)->on_stood_on(other);
 }
 
 void daObjKm2_Agaru_c::on_stood_on(dActor_c* other)
 {
-    int isPlayer = other->actorID == kPlayerActorID;
+    int isPlayer = other->actor_id_value == kPlayerActorID;
     if (isPlayer)
         m_stood_on = true;
 }
@@ -51,7 +51,7 @@ s32 daObjKm2_Agaru_c::init_resources()
     KCLFile* kcl = dBgW_Kc::load_file(g_km2_agaru_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_KM2_AGARU_CLSN_SCALE, m_angle.y, s_obj_km2_agaru_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
     m_wait_timer = 0;
     m_state = STATE_WAIT_RIDER;
@@ -114,5 +114,5 @@ s32 daObjKm2_Agaru_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_km2_agaru_model_file(ASSET_KM2_AGARU_BMD);
-ClsnFile g_km2_agaru_collision_file(ASSET_KM2_AGARU_KCL);
+ModelFileRef g_km2_agaru_model_file(ASSET_KM2_AGARU_BMD);
+CollisionFileRef g_km2_agaru_collision_file(ASSET_KM2_AGARU_KCL);

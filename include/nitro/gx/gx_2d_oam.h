@@ -15,10 +15,10 @@ typedef enum {
 #define GX_OAM_ATTR2_CPARAM_SHIFT 12
 #define GX_OAM_ATTR2_CPARAM_MASK 0xf000
 
-static inline void G2_SetOBJMode(GXOamAttr* oam, GXOamMode mode, int cParam)
+static inline void G2_SetOBJMode(GXOamAttr* oam, GXOamMode mode, int c_param)
 {
     oam->attr01 = (oam->attr01 & ~GX_OAM_ATTR01_MODE_MASK) | (mode << GX_OAM_ATTR01_MODE_SHIFT);
-    oam->attr2 = (u16)((oam->attr2 & ~GX_OAM_ATTR2_CPARAM_MASK) | (cParam << GX_OAM_ATTR2_CPARAM_SHIFT));
+    oam->attr2 = (u16)((oam->attr2 & ~GX_OAM_ATTR2_CPARAM_MASK) | (c_param << GX_OAM_ATTR2_CPARAM_SHIFT));
 }
 
 #endif

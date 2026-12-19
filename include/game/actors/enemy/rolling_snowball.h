@@ -27,7 +27,7 @@ struct daSnowball_c : dEnemyBase_c {
     dExtShadowModel_c m_shadow_model;
     DaSnowballStateRec* m_state_rec;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
     s32 m_reached_spawn_y;
 

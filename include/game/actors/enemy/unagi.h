@@ -9,7 +9,7 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daMoray_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daMoray_c::*m_init_slot)();
         int (daMoray_c::*execute)();
     };
@@ -17,11 +17,11 @@ struct daMoray_c : dEnemyBase_c {
     dCcAcPos_c md_cc_ac_pos_c1;
     dCcAcPos_c md_cc_ac_pos_c2;
     dBgCh_Actr m_with_mesh_clsn;
-    const State* m_state;
+    const MachineState* m_state;
     dExtBlendAnmModel_c m_blend_anm_model;
 
-    Matrix4x3 m_star_mtx;
-    Vector3 m_home_pos;
+    Mat4x3 m_star_mtx;
+    FxVec3 m_home_pos;
 
     s32 m_cyl_segment;
     s32 m_unused_idle_word;
@@ -37,8 +37,8 @@ struct daMoray_c : dEnemyBase_c {
     s16 m_init_angle_y;
     s16 m_init_angle_z;
     u8 pad_42e[0xe];
-    Vector3 m_star_pos;
-    Vector3 m_segment_pos[7];
+    FxVec3 m_star_pos;
+    FxVec3 m_segment_pos[7];
     s32 m_star_unique_id;
     u8 pad_4a0[0x10];
 
@@ -61,7 +61,7 @@ struct daMoray_c : dEnemyBase_c {
     int state_swim_out_init();
     int state_den_wait_main();
     int state_den_wait_init();
-    int set_state(State* state);
+    int set_state(MachineState* state);
     void update_pose();
 };
 

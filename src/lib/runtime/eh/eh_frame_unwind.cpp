@@ -5,21 +5,21 @@
 #define ARM_REG_LR 14
 #define ARM_LAST_REG 15
 
-void* ThrowContext::UnwindFrame(void*)
+void* EhThrowContext::UnwindFrame(void*)
 {
-    int off = (mFrame.mArgsPushed != 0) ? EH_FRAME_ARG_BYTES : 0;
-    int frame_size = mFrame.mFrameSize;
-    int* save = (int*)((int)mFP + frame_size - off);
+    int off = (m_frame.mArgsPushed != 0) ? EH_FRAME_ARG_BYTES : 0;
+    int frame_size = m_frame.mFrameSize;
+    int* save = (int*)((int)m_fp + frame_size - off);
     int i;
 
     for (i = ARM_LAST_REG; i >= 0; i--) {
-        u16 flags = mFrame.mSavedRegMask;
+        u16 flags = m_frame.mSavedRegMask;
         if (flags & (1 << i)) {
             save -= 1;
-            mFrame.mGPR[i] = *save;
+            m_frame.m_gpr[i] = *save;
         }
     }
 
-    mSP = mFP + frame_size;
-    return (void*)mFrame.mGPR[ARM_REG_LR];
+    mSP = m_fp + frame_size;
+    return (void*)m_frame.m_gpr[ARM_REG_LR];
 }

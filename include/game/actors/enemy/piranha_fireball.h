@@ -16,7 +16,7 @@ struct daFPknBall_c : dEnemyBase_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     struct daPly_c* m_target_player;
     s32 m_target_speed;
     s32 m_distance_flown;

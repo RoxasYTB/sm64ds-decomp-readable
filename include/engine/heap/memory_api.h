@@ -5,20 +5,20 @@
 namespace mHeap {
 struct Heap_t;
 }
-typedef mHeap::Heap_t Heap;
+typedef mHeap::Heap_t HeapBase;
 
 namespace Memory {
-extern Heap* default_heap_ptr;
-extern Heap* root_heap_ptr;
+extern HeapBase* default_heap_ptr;
+extern HeapBase* root_heap_ptr;
 
-extern Heap* tmp_heap_ptr;
+extern HeapBase* tmp_heap_ptr;
 
 extern u8 heap_damaged;
 
-void* allocate(u32, int, Heap*);
+void* allocate(u32, int, HeapBase*);
 void* allocate(u32, int);
 void* allocate(u32);
-void deallocate(void*, Heap*);
+void deallocate(void*, HeapBase*);
 void deallocate(void*);
 }
 

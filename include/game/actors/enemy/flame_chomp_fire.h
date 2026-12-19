@@ -21,7 +21,7 @@ struct daKpFr_c : dActor_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 m_matrix;
+    Mat4x3 m_matrix;
     DaKpFrState* m_state_methods;
     s32 m_state_result;
 

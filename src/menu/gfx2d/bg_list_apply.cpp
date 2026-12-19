@@ -2,19 +2,19 @@
 #include "nitro/gx/gx_background_control.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgList::apply()
+void MenuBgList::apply()
 {
-    Ov007BgLayer* layers[OV007_NUM_BGS];
+    MenuBgLayer* layers[OV007_NUM_BGS];
     int shown[OV007_NUM_BGS];
-    Ov007BgLayer** pa;
+    MenuBgLayer** pa;
     int* pb;
-    Ov007BgLayer* node;
+    MenuBgLayer* node;
     int mask;
     int bg, pri;
     int to_main, to_sub;
     int engines;
 
-    pa = (Ov007BgLayer**)(layers);
+    pa = (MenuBgLayer**)(layers);
     pa[0] = 0;
     pa[1] = 0;
     pa[2] = 0;

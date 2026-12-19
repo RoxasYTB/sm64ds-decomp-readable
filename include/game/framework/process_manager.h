@@ -4,8 +4,8 @@
 #include "game/framework/process_queue.h"
 
 extern "C" {
-extern int (*g_before_create_hook)(int actorID);
-extern void (*g_after_delete_hook)(int actorID);
+extern int (*g_before_create_hook)(int actor_id_value);
+extern void (*g_after_delete_hook)(int actor_id_value);
 }
 namespace ProcessTree {
 struct Thing;
@@ -25,10 +25,10 @@ public:
     static void main_loop();
 
     static ProcessTree::Thing m_connect_manage;
-    static ProcessList m_create_manage;
-    static ProcessList m_execute_manage;
-    static ProcessList m_draw_manage;
-    static ProcessList m_delete_manage;
+    static ProcessChain m_create_manage;
+    static ProcessChain m_execute_manage;
+    static ProcessChain m_draw_manage;
+    static ProcessChain m_delete_manage;
     static LOOPPROCE m_now_loop_proc;
 };
 

@@ -6,14 +6,14 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/item/menu_item.h"
 
-typedef char Ov007WorkSelectedSlotMustBeAt0x58[(int)&((Ov007Work*)0)->selected_slot == 0x58 ? 1 : -1];
+typedef char Ov007WorkSelectedSlotMustBeAt0x58[(int)&((MenuWork*)0)->selected_slot == 0x58 ? 1 : -1];
 
-void Ov007ItemNode::play_mode_anim()
+void MenuItemNode::play_mode_anim()
 {
-    Ov007Item* item = this->item;
+    MenuItem* item = this->item;
     u16 id = item->id;
     int ticks = item->state->state_ticks;
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     short mode = work->states[STATES_BUTTONS]->current_state;
 
     if (id != ITEM_NODE_BANNER)

@@ -62,11 +62,11 @@ extern u8 g_camera_press_state[];
 extern s8 g_next_sublevel;
 extern u8 g_game_over_screen_active;
 extern u8 g_vs_exiting_course;
-extern ControllerInput g_controller_inputs[];
+extern PadInputState g_controller_inputs[];
 extern u8 g_sub_screen_layers;
 extern u8 g_map_intro_rotating;
 extern u8 g_map_intro_zooming;
-extern dActor_c* STAR_MARKERS[12];
+extern dActor_c* g_star_markers[12];
 extern int g_map_cap_icon_owners[];
 extern dActor_c* g_spike_bombs[];
 extern dActor_c* g_castle_key_rabbit;
@@ -82,9 +82,9 @@ extern s32 get_minimap_id(dActor_c* actor, s32 arg);
 extern s32 get_minimap_scale(s32 idx);
 struct MinimapDesc;
 extern void update_minimap(MinimapDesc* a, u32 b, u32 c, u32 d, u32 e);
-Vector3* vec3_div_scalar_in_place(Vector3* v, int s);
+FxVec3* vec3_div_scalar_in_place(FxVec3* v, int s);
 
-static Vector3 s_map_screen_center(0x80000, 0, 0x60000);
+static FxVec3 s_map_screen_center(0x80000, 0, 0x60000);
 
 #define DMAP_SMALL_BOX_LEFT   96
 #define DMAP_SMALL_BOX_RIGHT  160
@@ -175,10 +175,10 @@ static Vector3 s_map_screen_center(0x80000, 0, 0x60000);
 dMap_c::~dMap_c()
 { }
 
-void dMap_c::fix_thi_painting_room_pos(Vector3& v_)
+void dMap_c::fix_thi_painting_room_pos(FxVec3& v_)
 {
-    struct Vector3* v = &v_;
-    struct Vector3 p0, p1, out, out2;
+    struct FxVec3* v = &v_;
+    struct FxVec3 p0, p1, out, out2;
 
     p0.x = DMAP_THI_FAR_ANCHOR_X;
     p0.y = 0;
@@ -533,7 +533,7 @@ int dMap_c::render()
         {
             u8* p1 = g_map_cap_icon_shown;
             u8* p2 = g_map_cap_icon_characters;
-            OamAttr** tbl = IsVsMode() ? g_oam::g_mm_vs_cap_icons : g_oam::g_mm_cap_icons;
+            OamEntry** tbl = IsVsMode() ? g_oam::g_mm_vs_cap_icons : g_oam::g_mm_cap_icons;
             for (i = 0; i < DMAP_CAP_ICONS; i++, p1++, p2++) {
                 if (*p1 != 0) {
                     if (g_current_minimap_id == this->m_cap_map_i_ds[i]) {
@@ -589,8 +589,8 @@ int dMap_c::render()
 s32 dMap_c::behavior()
 {
     dActor_c* focus;
-    Vector3 mini_pos, focus_pos, clamped_world, player_pos, scroll_delta;
-    Vector3* focus_pos_src;
+    FxVec3 mini_pos, focus_pos, clamped_world, player_pos, scroll_delta;
+    FxVec3* focus_pos_src;
     daPly_c* player;
     dCamera_c* cam;
     u32 flags_or;
@@ -775,7 +775,7 @@ s32 dMap_c::behavior()
         for (i = 0; i < DMAP_PLAYERS; i++) {
             daPly_c* o = g_players[i];
             if (o != 0) {
-                player_pos = *(Vector3*)((int)&o->m_pos);
+                player_pos = *(FxVec3*)((int)&o->m_pos);
                 fix_thi_painting_room_pos(player_pos);
                 get_pos_on_minimap(
                         &player_pos,
@@ -796,7 +796,7 @@ s32 dMap_c::behavior()
         }
 
         for (i = 0; i < DMAP_STARS_SHOWN; i++) {
-            dActor_c* o = STAR_MARKERS[i];
+            dActor_c* o = g_star_markers[i];
             if (o != 0) {
                 get_pos_on_minimap(
                         &o->m_pos, &this->m_map_center_world, this->m_current_scale, this->m_angle, &mini_pos
@@ -1052,18 +1052,18 @@ int dMap_c::init_resources()
 }
 
 void dMap_c::get_pos_from_minimap_pos(
-        Vector3& minimap_pos, Vector3& center, fx32 scale, short angle, Vector3& out
+        FxVec3& minimap_pos, FxVec3& center, fx32 scale, short angle, FxVec3& out
 )
 {
-    Vector3 offset;
+    FxVec3 offset;
     vec3_sub(&offset, &minimap_pos, &s_map_screen_center);
     vec3_div_scalar_in_place(&offset, scale);
     vec3_rotate_y_and_translate(&out, &center, angle, &offset);
 }
 
-void dMap_c::get_pos_on_minimap(Vector3* pos, Vector3* center, fx32 scale, short angle, Vector3* out)
+void dMap_c::get_pos_on_minimap(FxVec3* pos, FxVec3* center, fx32 scale, short angle, FxVec3* out)
 {
-    Vector3 offset;
+    FxVec3 offset;
     vec3_sub(&offset, pos, center);
     vec3_mul_scalar_in_place(&offset, scale);
     vec3_rotate_y_and_translate(out, &s_map_screen_center, -angle, &offset);
@@ -1080,7 +1080,7 @@ extern "C" BaseSpawnInfo<dMap_c> g_profile_map = {
     0x014f,
 };
 
-OamAttr* g_oam::g_mm_player_icons[17] = {
+OamEntry* g_oam::g_mm_player_icons[17] = {
     &g_oam::g_mm_mario_icon,       g_oam::g_mm_mario_l_cap_icon,  g_oam::g_mm_mario_w_cap_icon,
     g_oam::g_mm_mario_no_cap_icon, g_oam::g_mm_luigi_m_cap_icon,  &g_oam::g_mm_luigi_icon,
     g_oam::g_mm_luigi_w_cap_icon,  g_oam::g_mm_luigi_no_cap_icon, g_oam::g_mm_wario_m_cap_icon,

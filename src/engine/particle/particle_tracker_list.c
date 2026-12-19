@@ -38,7 +38,7 @@ void ParticleTrack_Clear(char* self)
     rec->particle = 0;
 }
 
-typedef struct ParticleElement ParticleElement;
+typedef struct SplElement SplElement;
 typedef struct TrackingRecord TrackingRecord;
 
 struct TrackingRecord {
@@ -48,22 +48,22 @@ struct TrackingRecord {
 
     unsigned char flags;
     unsigned char pad_07;
-    ParticleElement* particle;
+    SplElement* particle;
 };
 
-typedef char ParticleElementSizeMustBe0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
+typedef char ParticleElementSizeMustBe0x44[sizeof(SplElement) == 0x44 ? 1 : -1];
 typedef char TrackingRecordSizeMustBe0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
 extern void particle_track_default_projection(int* src, short* o1, short* o2, int* o3);
 
-void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned int mask, void* cb)
+void Particle_UpdateTracking(void* sys, TrackingRecord* buffer, int total, unsigned int mask, void* cb)
 {
     int sp[4];
     int i;
     int j;
-    ParticleElement* walk;
+    SplElement* walk;
     TrackingRecord* slot;
-    TrackingRecord* p;
+    TrackingRecord* cursor;
     int empty;
     unsigned char* fp6;
     void (*fn)(int*, short*, short*, int*);
@@ -73,17 +73,17 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned
     else
         fn = (void (*)(int*, short*, short*, int*))cb;
 
-    walk = ((ParticleSystem*)sys)->particles.head;
+    walk = ((SplSystem*)sys)->particles.head;
     while (walk != 0) {
         slot = 0;
         empty = -1;
 
-        for (i = 0; i < count; i++) {
-            ParticleElement* n = buf[i].particle;
+        for (i = 0; i < total; i++) {
+            SplElement* n = buffer[i].particle;
 
             if (n != 0) {
                 if (walk == n) {
-                    slot = &buf[i];
+                    slot = &buffer[i];
                     break;
                 }
             } else if (empty == -1) {
@@ -92,7 +92,7 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned
         }
 
         if (slot == 0 && empty != -1 && mask < TRACK_MASK_BITS + 1) {
-            slot = &buf[empty];
+            slot = &buffer[empty];
             slot->particle = walk;
             fp6 = &slot->flags;
             *fp6 = ((*fp6 & ~(unsigned)TRACK_MASK_BITS) | (mask & TRACK_MASK_BITS));
@@ -103,9 +103,9 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned
 
             scale = FX32_CONST(1) - FX_DivS32(walk->age << 12, walk->lifetime);
 
-            sp[1] = walk->offset.x + walk->basePosition.x;
-            sp[2] = walk->offset.y + walk->basePosition.y;
-            sp[3] = walk->offset.z + walk->basePosition.z;
+            sp[1] = walk->offset.x + walk->base_position.x;
+            sp[2] = walk->offset.y + walk->base_position.y;
+            sp[3] = walk->offset.z + walk->base_position.z;
 
             fn(&sp[1], &slot->screen_x, &slot->screen_y, &sp[0]);
 
@@ -118,19 +118,19 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buf, int count, unsigned
     }
 
     j = 0;
-    p = buf;
+    cursor = buffer;
 
-    if (count <= 0)
+    if (total <= 0)
         return;
 
     do {
-        if ((((unsigned int)p->flags << 29) >> 31) == 0) {
-            if (p->particle != 0)
-                p->particle = 0;
+        if ((((unsigned int)cursor->flags << 29) >> 31) == 0) {
+            if (cursor->particle != 0)
+                cursor->particle = 0;
         }
 
-        fp6 = &p->flags;
+        fp6 = &cursor->flags;
         *fp6 = (*fp6 & ~(unsigned)TRACK_FLAG_UPDATED);
-        p++;
-    } while (++j < count);
+        cursor++;
+    } while (++j < total);
 }

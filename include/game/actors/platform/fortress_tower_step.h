@@ -11,7 +11,7 @@ struct daObjBk_Lift_c : dBgActor_c {
     u8 pad_31e[0x2];
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     s32 m_floor_pos_y;
     s32 m_min_pos_y;
     s32 m_max_pos_y;
@@ -30,7 +30,7 @@ struct daObjBk_Lift_c : dBgActor_c {
     int behavior();
     int render();
     void update_shadow();
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
     void on_stood_on(dActor_c*);
     virtual void on_hit_by_mega_char(daPly_c& player);
 

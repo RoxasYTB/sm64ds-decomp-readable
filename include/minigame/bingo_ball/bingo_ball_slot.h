@@ -6,9 +6,9 @@
 
 struct cMgSmartball_slot_c : cMgSmartball_object_c {
     virtual void save_snapshot();
-    virtual void Update();
+    virtual void refresh_frame();
     virtual void restore_initial();
-    cMgSmartball_slot_c(dScMgSmartball_c* manager, int index, Vector2 pos);
+    cMgSmartball_slot_c(dScMgSmartball_c* manager, int index, FxVec2 pos);
     ~cMgSmartball_slot_c()
     { }
 
@@ -17,9 +17,9 @@ struct cMgSmartball_slot_c : cMgSmartball_object_c {
     void start_spin();
     void update_spin();
 
-    Vector2 m_reel_offset[3];
+    FxVec2 m_reel_offset[3];
 
-    Vector2 m_reel_vel[3];
+    FxVec2 m_reel_vel[3];
 
     s32 m_reel_stop_count[3];
 

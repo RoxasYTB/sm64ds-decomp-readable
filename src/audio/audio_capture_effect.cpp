@@ -32,7 +32,7 @@ u16 s_track_fade_tracks[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_steps[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_targets[NUM_MUSIC_TRACK_FADES];
 int s_track_fade_volumes[NUM_MUSIC_TRACK_FADES];
-CaptureEffect g_capture_effect;
+AudioCaptureEffect g_capture_effect;
 
 extern "C" void capture_effect_start(void* buffer, int size, int mode)
 {
@@ -67,7 +67,7 @@ void capture_effect_set_kind(int kind)
 }
 
 extern "C" void
-capture_effect_callback(s16* left, s16* right, unsigned int len, int format, CaptureEffect* ctx)
+capture_effect_callback(s16* left, s16* right, unsigned int len, int format, AudioCaptureEffect* ctx)
 {
     if (ctx->fn)
         ctx->fn(left, right, len, format, ctx->arg);
@@ -83,7 +83,7 @@ capture_effect_callback(s16* left, s16* right, unsigned int len, int format, Cap
     }
 }
 
-extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned int len, CaptureEffect* ctx)
+extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned int len, AudioCaptureEffect* ctx)
 {
     s16 carry[2];
     int n = len >> 1;
@@ -143,7 +143,7 @@ extern "C" void capture_effect_apply_surround(s16* left, s16* right, unsigned in
     DC_FlushRange(right, len);
 }
 
-extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffect* st)
+extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, AudioCaptureEffect* state_value)
 {
     int n = len >> 1;
     int j;
@@ -155,8 +155,8 @@ extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffe
     while (n > pos + CAPTURE_ECHO_LENGTH) {
         for (j = 0; j < CAPTURE_ECHO_LENGTH; j++) {
             int idx = j + pos;
-            int v0 = p0[idx] + st->work.echo[j].l;
-            int v1 = p1[idx] + st->work.echo[j].r;
+            int v0 = p0[idx] + state_value->work.echo[j].l;
+            int v1 = p1[idx] + state_value->work.echo[j].r;
             int s0 = v0;
             int s1;
             if (v0 < CAPTURE_SAMPLE_MIN) {
@@ -172,8 +172,8 @@ extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffe
                 s1 = CAPTURE_SAMPLE_MAX;
             }
             p1[idx] = s1;
-            st->work.echo[j].l = (v1 + 1) >> 2;
-            st->work.echo[j].r = (v0 + 1) >> 2;
+            state_value->work.echo[j].l = (v1 + 1) >> 2;
+            state_value->work.echo[j].r = (v0 + 1) >> 2;
         }
         pos += CAPTURE_ECHO_LENGTH;
     }
@@ -181,8 +181,8 @@ extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffe
     rem = n - pos;
     for (n = 0; n < rem; n++) {
         int idx = n + pos;
-        int v0 = p0[idx] + st->work.echo[n].l;
-        int v1 = p1[idx] + st->work.echo[n].r;
+        int v0 = p0[idx] + state_value->work.echo[n].l;
+        int v1 = p1[idx] + state_value->work.echo[n].r;
         if (v0 < CAPTURE_SAMPLE_MIN) {
             v0 = CAPTURE_SAMPLE_MIN;
         } else if (v0 >= (CAPTURE_SAMPLE_MAX + 1)) {
@@ -199,15 +199,15 @@ extern "C" void capture_effect_apply_echo(s16* p0, s16* p1, u32 len, CaptureEffe
 
     shift = 24 - rem;
     for (i = 0; i < shift; i++) {
-        st->work.echo[i].l = st->work.echo[i + rem].l;
-        st->work.echo[i].r = st->work.echo[i + rem].r;
+        state_value->work.echo[i].l = state_value->work.echo[i + rem].l;
+        state_value->work.echo[i].r = state_value->work.echo[i + rem].r;
     }
 
     for (i = 0; i < rem; i++) {
         int idx = i + pos;
         int dst = i + ECHO_DELAY_LINE - rem;
-        st->work.echo[dst].l = (p1[idx] + 1) >> 2;
-        st->work.echo[dst].r = (p0[idx] + 1) >> 2;
+        state_value->work.echo[dst].l = (p1[idx] + 1) >> 2;
+        state_value->work.echo[dst].r = (p0[idx] + 1) >> 2;
     }
 
     DC_FlushRange(p0, len);

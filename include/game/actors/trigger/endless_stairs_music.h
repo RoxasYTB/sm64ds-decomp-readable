@@ -3,7 +3,7 @@
 
 #include "game/actor/game_actor.h"
 
-struct Fog;
+struct DistanceFog;
 
 struct daMugenBGM_c : dActor_c {
     virtual ~daMugenBGM_c()
@@ -15,7 +15,7 @@ struct daMugenBGM_c : dActor_c {
     virtual s32 render();
     virtual void on_pending_destroy();
 
-    static Fog* get_active_fog();
+    static DistanceFog* get_active_fog();
 };
 
 typedef char DaMugenBGMCSizeMustBe0xd4[sizeof(daMugenBGM_c) == 0xd4 ? 1 : -1];

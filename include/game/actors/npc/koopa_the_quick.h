@@ -25,7 +25,7 @@ struct daRNk_c : dEnemyBase_c {
     s32 m_flag_id;
     daPly_c* m_player;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
     s16 m_target_angle_y;
     s16 m_unused_angle;
@@ -51,9 +51,9 @@ struct daRNk_c : dEnemyBase_c {
 
     s32 m_cur_path_pt;
 
-    Vector3 m_prev_path_pt;
-    Vector3 m_path_target;
-    PathPtr m_path_ptr;
+    FxVec3 m_prev_path_pt;
+    FxVec3 m_path_target;
+    PathRef m_path_ptr;
 
     virtual ~daRNk_c()
     { }
@@ -75,7 +75,7 @@ struct daRNk_c : dEnemyBase_c {
     void state_wait_before_race();
     void update_model_and_shadow();
 
-    enum State {
+    enum MachineState {
         STATE_WAIT_FOR_PLAYER = 0,
         STATE_OFFER_RACE = 1,
         STATE_RACE = 2,

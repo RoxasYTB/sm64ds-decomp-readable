@@ -19,7 +19,7 @@ dBgW_KcMbgSclY::dBgW_KcMbgSclY()
 dBgW_KcMbgSclY::~dBgW_KcMbgSclY()
 { }
 
-void dBgW_KcMbgSclY::set_file(KCLFile* file, const Matrix4x3& mat, fx32 scale, s16 ang_y, CLPSBlock& clps)
+void dBgW_KcMbgSclY::set_file(KCLFile* file, const Mat4x3& mat, fx32 scale, s16 ang_y, CLPSBlock& clps)
 {
     dBgW_KcMbg::set_file(file, mat, scale, ang_y, clps);
     scale_y = FX32_ONE;
@@ -39,7 +39,7 @@ s32 dBgW_KcMbgSclY::get_scale_y()
     return scale_y;
 }
 
-void dBgW_KcMbgSclY::to_collider_space(Vector3* world_pos, Vector3* local_pos)
+void dBgW_KcMbgSclY::to_collider_space(FxVec3* world_pos, FxVec3* local_pos)
 {
     MTX_MultVec43(world_pos, &inv_scaled_mat, local_pos);
     fx32 inverse_vertical_scale = inv_scale_y;
@@ -48,9 +48,9 @@ void dBgW_KcMbgSclY::to_collider_space(Vector3* world_pos, Vector3* local_pos)
     local_pos->y = FX_MUL(local_pos->y, inverse_vertical_scale);
 }
 
-void dBgW_KcMbgSclY::to_world_space(Vector3* local_pos, Vector3* world_pos)
+void dBgW_KcMbgSclY::to_world_space(FxVec3* local_pos, FxVec3* world_pos)
 {
-    Vector3 scaled_pos;
+    FxVec3 scaled_pos;
     scaled_pos.x = local_pos->x;
     scaled_pos.y = local_pos->y;
     scaled_pos.z = local_pos->z;
@@ -66,10 +66,10 @@ void dBgW_KcMbgSclY::virtual08()
 
 int dBgW_KcMbgSclY::detect_clsn(dBgCh_Gnd& ground)
 {
-    Vector3 local_start;
-    Vector3 probe_pos;
-    Vector3 local_end;
-    Vector3 line_end;
+    FxVec3 local_start;
+    FxVec3 probe_pos;
+    FxVec3 local_end;
+    FxVec3 line_end;
 
     ground.get_clsn_pos(probe_pos);
     line_end = probe_pos;
@@ -91,8 +91,8 @@ int dBgW_KcMbgSclY::detect_clsn(dBgCh_Gnd& ground)
 
     int hit = dBgW_Kc::detect_clsn(ray);
     if (hit != 0) {
-        Vector3 clsn_pos = ray.get_clsn_pos();
-        Vector3 world_pos;
+        FxVec3 clsn_pos = ray.get_clsn_pos();
+        FxVec3 world_pos;
         to_world_space(&clsn_pos, &world_pos);
         (dBgPi&)ground = (dBgPi&)ray;
         ground.clsn_y = world_pos.y;
@@ -103,10 +103,10 @@ int dBgW_KcMbgSclY::detect_clsn(dBgCh_Gnd& ground)
 
 int dBgW_KcMbgSclY::detect_clsn(dBgCh_SphCrr& sphere)
 {
-    Vector3 centre;
-    Vector3 local_centre;
-    Vector3 local_min, local_max;
-    Vector3 scaled_min, scaled_max;
+    FxVec3 centre;
+    FxVec3 local_centre;
+    FxVec3 local_min, local_max;
+    FxVec3 scaled_min, scaled_max;
     int inverse_scale;
     int local_radius;
     int local_extra_extent;
@@ -163,7 +163,7 @@ int dBgW_KcMbgSclY::detect_clsn(dBgCh_SphCrr& sphere)
 
 int dBgW_KcMbgSclY::detect_clsn(dBgCh_Lin& ray)
 {
-    Vector3 start, end, world_pos;
+    FxVec3 start, end, world_pos;
 
     to_collider_space(&ray.start, &start);
     to_collider_space(&ray.line_end, &end);
@@ -186,12 +186,12 @@ int dBgW_KcMbgSclY::detect_clsn(dBgCh_Lin& ray)
     return hit;
 }
 
-void dBgW_KcMbgSclY::get_normal(s16 tri_id, Vector3& res)
+void dBgW_KcMbgSclY::get_normal(s16 tri_id, FxVec3& res)
 {
     KCLFile* mesh = kcl_file;
     u16 normal_index = mesh->tris[tri_id].normal_idx;
     s16* packed_normal = mesh->normals[normal_index];
-    Vector3 normal;
+    FxVec3 normal;
     fx32 vertical_scale;
     normal.x = packed_normal[0] << 2;
     normal.y = packed_normal[1] << 2;

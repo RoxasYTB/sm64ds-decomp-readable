@@ -14,8 +14,8 @@ typedef unsigned long size_t;
 
 typedef signed int intptr_t;
 
-#ifndef NITRO_FX_SCALAR_TYPES
-#define NITRO_FX_SCALAR_TYPES
+#ifndef FIXED_POINT_SCALARS_DEFINED
+#define FIXED_POINT_SCALARS_DEFINED
 typedef signed int fx32;
 typedef signed long long fx64;
 typedef signed long long fx64c;
@@ -26,14 +26,14 @@ typedef signed short fx16;
 
 #ifdef __cplusplus
 #include "nitro/fx/fx_types.h"
-typedef struct Vector3 : VecFx32 {
+typedef struct FxVec3 : VecFx32 {
 #else
-typedef struct Vector3 {
+typedef struct FxVec3 {
     fx32 x, y, z;
 #endif
 #ifdef __cplusplus
 
-    Vector3(const Vector3& o)
+    FxVec3(const FxVec3& o)
     {
         x = o.x;
         y = o.y;
@@ -41,16 +41,16 @@ typedef struct Vector3 {
     }
 
 #ifdef VECTOR3_DECLARE_STRUCTORS
-    ~Vector3();
-    Vector3();
-    Vector3(fx32, fx32, fx32);
+    ~FxVec3();
+    FxVec3();
+    FxVec3(fx32, fx32, fx32);
 #else
-    ~Vector3()
+    ~FxVec3()
     { }
 
-    Vector3()
+    FxVec3()
     { }
-    Vector3(fx32 x_, fx32 y_, fx32 z_)
+    FxVec3(fx32 x_, fx32 y_, fx32 z_)
     {
         x = x_;
         y = y_;
@@ -58,15 +58,15 @@ typedef struct Vector3 {
     }
 #endif
 #endif
-} Vector3;
+} FxVec3;
 
 #ifdef VECTOR3_DECLARE_STRUCTORS
 #include "game/player/player_trail.h"
-inline Vector3::Vector3()
+inline FxVec3::FxVec3()
 { }
-inline Vector3::~Vector3()
+inline FxVec3::~FxVec3()
 { }
-inline Vector3::Vector3(fx32 x_, fx32 y_, fx32 z_)
+inline FxVec3::FxVec3(fx32 x_, fx32 y_, fx32 z_)
 {
     x = x_;
     y = y_;
@@ -76,22 +76,22 @@ inline Vector3::Vector3(fx32 x_, fx32 y_, fx32 z_)
 
 #ifdef __cplusplus
 
-typedef char Vector3SizeMustBe0xc[sizeof(Vector3) == 0xc ? 1 : -1];
+typedef char Vector3SizeMustBe0xc[sizeof(FxVec3) == 0xc ? 1 : -1];
 #endif
 
-typedef struct Vector3s {
+typedef struct ShortVec3 {
     s16 x, y, z;
 #ifdef __cplusplus
 
-    ~Vector3s()
+    ~ShortVec3()
     { }
 
-    inline Vector3s();
+    inline ShortVec3();
 #endif
-} Vector3s;
+} ShortVec3;
 
 #ifdef __cplusplus
-typedef char Vector3SSizeMustBe0x6[sizeof(Vector3s) == 6 ? 1 : -1];
+typedef char Vector3SSizeMustBe0x6[sizeof(ShortVec3) == 6 ? 1 : -1];
 #endif
 
 typedef float f32;
@@ -104,7 +104,7 @@ typedef volatile signed short vs16;
 typedef volatile unsigned int vu32;
 typedef volatile signed int vs32;
 
-typedef int OnYoshiEatReturnVal;
+typedef int YoshiEatResult;
 
 #ifndef __cplusplus
 typedef int bool;

@@ -12,133 +12,133 @@ enum {
 
 extern u16 s_test_map_minimap_tiles[1];
 extern u32 s_test_map_star_camera;
-extern SimpleEntry s_test_map_area0_star1_simple_objects[1];
-extern ObjTable s_test_map_obj_table;
-extern ObjTable s_test_map_area0_obj_table;
-extern Area s_test_map_areas;
-extern ViewEntry s_test_map_views[1];
-extern struct PathDef s_test_map_paths[3];
-extern LevelRec s_test_map_level_info;
-extern TeleportSourceEntry s_test_map_teleport_sources[4];
-extern TeleportDest s_test_map_teleport_dests[4];
-extern SimpleEntry s_test_map_area0_star3_simple_objects[4];
-extern SimpleEntry s_test_map_area0_star4_simple_objects[4];
-extern PathNode s_test_map_path_nodes[6];
-extern SimpleEntry s_test_map_area0_simple_objects[5];
-extern SimpleEntry s_test_map_area0_star5_simple_objects[5];
-extern StandardEntry s_test_map_area0_star1_objects[3];
-extern SimpleEntry s_test_map_area0_star6_simple_objects[6];
-extern ObjSubTable s_test_map_obj_sub_tables[8];
-extern StandardEntry s_test_map_entrances[4];
-extern StandardEntry s_test_map_area0_star3_objects[5];
-extern ObjSubTable s_test_map_area0_obj_sub_tables[11];
-extern SimpleEntry s_test_map_area0_star2_simple_objects[12];
+extern CourseSimpleObject s_test_map_area0_star1_simple_objects[1];
+extern CourseObjectList s_test_map_obj_table;
+extern CourseObjectList s_test_map_area0_obj_table;
+extern CourseArea s_test_map_areas;
+extern CourseViewEntry s_test_map_views[1];
+extern struct PathInfo s_test_map_paths[3];
+extern CourseRecord s_test_map_level_info;
+extern WarpSource s_test_map_teleport_sources[4];
+extern WarpTarget s_test_map_teleport_dests[4];
+extern CourseSimpleObject s_test_map_area0_star3_simple_objects[4];
+extern CourseSimpleObject s_test_map_area0_star4_simple_objects[4];
+extern PathPoint s_test_map_path_nodes[6];
+extern CourseSimpleObject s_test_map_area0_simple_objects[5];
+extern CourseSimpleObject s_test_map_area0_star5_simple_objects[5];
+extern CourseObject s_test_map_area0_star1_objects[3];
+extern CourseSimpleObject s_test_map_area0_star6_simple_objects[6];
+extern CourseObjectSubList s_test_map_obj_sub_tables[8];
+extern CourseObject s_test_map_entrances[4];
+extern CourseObject s_test_map_area0_star3_objects[5];
+extern CourseObjectSubList s_test_map_area0_obj_sub_tables[11];
+extern CourseSimpleObject s_test_map_area0_star2_simple_objects[12];
 extern CLPSBlock192 s_test_map_clps;
-extern StandardEntry s_test_map_area0_objects[47];
-extern SimpleEntry s_test_map_area0_star7_simple_objects[107];
+extern CourseObject s_test_map_area0_objects[47];
+extern CourseSimpleObject s_test_map_area0_star7_simple_objects[107];
 
 u16 s_test_map_minimap_tiles[1] = { 0x07d6 };
 
 u32 s_test_map_star_camera = 0x00000004;
 
-ObjTable s_test_map_area0_obj_table = { 0x000b, { 0x00, 0x00 }, &s_test_map_area0_obj_sub_tables[0] };
+CourseObjectList s_test_map_area0_obj_table = { 0x000b, { 0x00, 0x00 }, &s_test_map_area0_obj_sub_tables[0] };
 
-SimpleEntry s_test_map_area0_star1_simple_objects[1] = {
+CourseSimpleObject s_test_map_area0_star1_simple_objects[1] = {
     { 0xe225, 0x092e, 0x0000, 0x0578 },
 };
 
-ObjTable s_test_map_obj_table = { 0x0008, { 0x00, 0x00 }, &s_test_map_obj_sub_tables[0] };
+CourseObjectList s_test_map_obj_table = { 0x0008, { 0x00, 0x00 }, &s_test_map_obj_sub_tables[0] };
 
-Area s_test_map_areas = { &s_test_map_area0_obj_table, 0, 0x00, { 0x00, 0x40, 0x1f } };
+CourseArea s_test_map_areas = { &s_test_map_area0_obj_table, 0, 0x00, { 0x00, 0x40, 0x1f } };
 
-ViewEntry s_test_map_views[1] = {
+CourseViewEntry s_test_map_views[1] = {
     { 0x02, 0xff, 0x073a, 0x0258, 0x173e, { 0x00, 0x00 }, (s16)0x871d, 0x0000 },
 };
 
-struct PathDef s_test_map_paths[3] = {
+struct PathInfo s_test_map_paths[3] = {
     { 0x0000, 0x02, 0xff, 0xff, 0x7f },
     { 0x0002, 0x02, 0xff, 0xff, 0x7f },
     { 0x0004, 0x02, 0xff, 0xff, 0x7f },
 };
 
-LevelRec s_test_map_level_info = { (struct CLPSBlock*)&s_test_map_clps,
-                                   (struct ObjTable*)&s_test_map_obj_table,
+CourseRecord s_test_map_level_info = { (struct CLPSBlock*)&s_test_map_clps,
+                                   (struct CourseObjectList*)&s_test_map_obj_table,
                                    ASSET_TEST_MAP_ALL_BMD,
                                    ASSET_TEST_MAP_KCL,
                                    ASSET_TEST_MAP_ICG_BIN,
                                    ASSET_TEST_MAP_ICL_BIN,
-                                   (struct Area*)&s_test_map_areas,
+                                   (struct CourseArea*)&s_test_map_areas,
                                    0x01,
                                    0x01,
                                    0x0640,
                                    0x0000002f };
 
-SimpleEntry s_test_map_area0_star3_simple_objects[4] = {
+CourseSimpleObject s_test_map_area0_star3_simple_objects[4] = {
     { 0xc63d, 0x044c, 0x0032, (s16)0xef02 },
     { 0xe225, 0x0866, 0x0000, 0x0578 },
     { 0xe225, 0x0866, 0x0000, 0x0514 },
     { 0xe225, 0x0866, 0x0000, 0x04b0 },
 };
 
-SimpleEntry s_test_map_area0_star4_simple_objects[4] = {
+CourseSimpleObject s_test_map_area0_star4_simple_objects[4] = {
     { 0xe225, 0x0802, 0x0000, 0x0578 },
     { 0xe225, 0x0802, 0x0000, 0x0514 },
     { 0xe225, 0x0802, 0x0000, 0x04b0 },
     { 0xe225, 0x0802, 0x0000, 0x044c },
 };
 
-TeleportDest s_test_map_teleport_dests[4] = {
+WarpTarget s_test_map_teleport_dests[4] = {
     { 0x1a5e, 0x0000, 0x1a5e, 0x0000 },
     { (s16)0xe5a2, 0x0000, (s16)0xe5a2, 0x0000 },
     { (s16)0xe5a2, 0x0000, 0x1a5e, 0x0000 },
     { 0x1a5e, 0x0000, (s16)0xe5a2, 0x0000 },
 };
 
-TeleportSourceEntry s_test_map_teleport_sources[4] = {
+WarpSource s_test_map_teleport_sources[4] = {
     { (s16)0xe5a2, 0x0000, (s16)0xe5a2, 0x0000 },
     { 0x1a5e, 0x0000, 0x1a5e, 0x1000 },
     { 0x1a5e, 0x0000, (s16)0xe5a2, 0x2000 },
     { (s16)0xe5a2, 0x0000, 0x1a5e, 0x3000 },
 };
 
-PathNode s_test_map_path_nodes[6] = {
+PathPoint s_test_map_path_nodes[6] = {
     { (s16)0xec78, 0x0000, 0x12f2 },      { (s16)0xec78, 0x0000, (s16)0xfce0 },
     { (s16)0xe890, 0x0000, 0x12f2 },      { (s16)0xe890, 0x0000, (s16)0xfce0 },
     { (s16)0xe4a8, (s16)0xffe7, 0x12f2 }, { (s16)0xe4a8, (s16)0xffe7, (s16)0xfce0 },
 };
 
-SimpleEntry s_test_map_area0_simple_objects[5] = {
+CourseSimpleObject s_test_map_area0_simple_objects[5] = {
     { 0x0c3f, (s16)0xfd43, 0x0064, 0x0cde }, { 0xff0d, 0x0a28, 0x0000, 0x0fa0 },
     { 0xff0e, 0x0b54, 0x0000, 0x0fa0 },      { 0xff0f, 0x0c80, 0x0000, 0x0fa0 },
     { 0xff10, 0x0dac, 0x0000, 0x0fa0 },
 };
 
-SimpleEntry s_test_map_area0_star5_simple_objects[5] = {
+CourseSimpleObject s_test_map_area0_star5_simple_objects[5] = {
     { 0xe225, 0x079e, 0x0000, 0x0578 }, { 0xe225, 0x079e, 0x0000, 0x0514 },
     { 0xe225, 0x079e, 0x0000, 0x04b0 }, { 0xe225, 0x079e, 0x0000, 0x044c },
     { 0xe225, 0x079e, 0x0000, 0x03e8 },
 };
 
-StandardEntry s_test_map_area0_star1_objects[3] = {
+CourseObject s_test_map_area0_star1_objects[3] = {
     { 0x000f, 0x161a, 0x0000, 0x1969, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x000f, (s16)0xfa36, 0x0000, 0x0aa4, 0x0000, 0x0000, 0x0000, 0xf12f },
     { 0x004c, (s16)0xfce0, 0x0000, 0x15ae, (s16)0xffff, 0x4000, 0x0000, 0xffff },
 };
 
-SimpleEntry s_test_map_area0_star6_simple_objects[6] = {
+CourseSimpleObject s_test_map_area0_star6_simple_objects[6] = {
     { 0xe225, 0x073a, 0x0000, 0x0578 }, { 0xe225, 0x073a, 0x0000, 0x0514 },
     { 0xe225, 0x073a, 0x0000, 0x04b0 }, { 0xe225, 0x073a, 0x0000, 0x044c },
     { 0xe225, 0x073a, 0x0000, 0x03e8 }, { 0xe225, 0x073a, 0x0000, 0x0384 },
 };
 
-StandardEntry s_test_map_entrances[4] = {
+CourseObject s_test_map_entrances[4] = {
     { 0x0000, 0x04e2, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, 0x0640, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, 0x0384, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, 0x07d0, 0x0000, 0x11f8, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
 };
 
-ObjSubTable s_test_map_obj_sub_tables[8] = {
+CourseObjectSubList s_test_map_obj_sub_tables[8] = {
     { LVL_OBJ_PATH_NODE, 6, { 0, 0 }, &s_test_map_path_nodes[0] },
     { LVL_OBJ_PATH, 3, { 0, 0 }, &s_test_map_paths },
     { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_test_map_views },
@@ -149,7 +149,7 @@ ObjSubTable s_test_map_obj_sub_tables[8] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_test_map_star_camera },
 };
 
-StandardEntry s_test_map_area0_star3_objects[5] = {
+CourseObject s_test_map_area0_star3_objects[5] = {
     { 0x000f, 0x09c4, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f },
     { 0x000f, 0x07d0, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f },
     { 0x000f, 0x05dc, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f },
@@ -157,7 +157,7 @@ StandardEntry s_test_map_area0_star3_objects[5] = {
     { 0x000f, 0x0190, 0x0000, 0x154a, 0x0000, 0x0000, 0x0000, 0xff1f },
 };
 
-ObjSubTable s_test_map_area0_obj_sub_tables[11] = {
+CourseObjectSubList s_test_map_area0_obj_sub_tables[11] = {
     { LVL_OBJ_STANDARD, 47, { 0, 0 }, &s_test_map_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 5, { 0, 0 }, &s_test_map_area0_simple_objects[0] },
     { LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, { 0, 0 }, &s_test_map_area0_star1_objects[0] },
@@ -171,7 +171,7 @@ ObjSubTable s_test_map_area0_obj_sub_tables[11] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 107, { 0, 0 }, &s_test_map_area0_star7_simple_objects },
 };
 
-SimpleEntry s_test_map_area0_star2_simple_objects[12] = {
+CourseSimpleObject s_test_map_area0_star2_simple_objects[12] = {
     { 0x423f, 0x028a, 0x00fa, 0x0dac },      { 0xc43d, 0x044c, 0x0032, (s16)0xef02 },
     { 0x603e, 0x028a, 0x0064, (s16)0xec14 }, { 0x643e, 0x044c, 0x0064, (s16)0xe926 },
     { 0x663e, 0x0640, 0x0064, (s16)0xec14 }, { 0x683e, 0x0834, 0x0064, (s16)0xe926 },
@@ -209,7 +209,7 @@ CLPSBlock192 s_test_map_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-StandardEntry s_test_map_area0_objects[47] = {
+CourseObject s_test_map_area0_objects[47] = {
     { 0x00f3, (s16)0xf5a6, 0x0000, 0x09f6, 0x0000, 0x0000, 0x0000, 0x0131 },
     { 0x0017, (s16)0xfc7c, 0x0000, 0x08fc, 0x0000, 0x0000, 0x0000, 0xffff },
     { 0x0017, (s16)0xfe0c, 0x0000, 0x08fc, 0x0000, 0x0000, 0x0000, 0xffff },
@@ -259,7 +259,7 @@ StandardEntry s_test_map_area0_objects[47] = {
     { 0x0017, 0x0dac, 0x0000, 0x0fa0, 0x0000, 0x0000, 0x0000, 0xffff },
 };
 
-SimpleEntry s_test_map_area0_star7_simple_objects[107] = {
+CourseSimpleObject s_test_map_area0_star7_simple_objects[107] = {
     { 0xe225, 0x0d48, 0x0000, 0x136a }, { 0xe225, 0x0d48, 0x0000, 0x1306 },
     { 0xe225, 0x0d48, 0x0000, 0x12a2 }, { 0xe225, 0x0d48, 0x0000, 0x123e },
     { 0xe225, 0x0d48, 0x0000, 0x11da }, { 0xe225, 0x0d48, 0x0000, 0x155e },

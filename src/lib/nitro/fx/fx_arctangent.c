@@ -4,34 +4,34 @@
 
 u16 FX_Atan2(fx32 x, fx32 y)
 {
-    u32 positive, bias, denominator, numerator;
+    u32 is_positive, rounding, denom_value, numer_value;
     if (x > 0) {
         if (y > 0) {
             if (y > x) {
-                numerator = x;
-                denominator = y;
-                bias = 0;
-                positive = 1;
+                numer_value = x;
+                denom_value = y;
+                rounding = 0;
+                is_positive = 1;
             } else if (y < x) {
-                numerator = y;
-                denominator = x;
-                bias = DEG(90);
-                positive = 0;
+                numer_value = y;
+                denom_value = x;
+                rounding = DEG(90);
+                is_positive = 0;
             } else {
                 return DEG(45);
             }
         } else if (y < 0) {
             y = -y;
             if (y < x) {
-                numerator = y;
-                denominator = x;
-                bias = DEG(90);
-                positive = 1;
+                numer_value = y;
+                denom_value = x;
+                rounding = DEG(90);
+                is_positive = 1;
             } else if (y > x) {
-                numerator = x;
-                denominator = y;
-                bias = DEG(180);
-                positive = 0;
+                numer_value = x;
+                denom_value = y;
+                rounding = DEG(180);
+                is_positive = 0;
             } else {
                 return DEG(135);
             }
@@ -43,29 +43,29 @@ u16 FX_Atan2(fx32 x, fx32 y)
         if (y < 0) {
             y = -y;
             if (y > x) {
-                numerator = x;
-                denominator = y;
-                bias = -DEG(180);
-                positive = 1;
+                numer_value = x;
+                denom_value = y;
+                rounding = -DEG(180);
+                is_positive = 1;
             } else if (y < x) {
-                numerator = y;
-                denominator = x;
-                bias = -DEG(90);
-                positive = 0;
+                numer_value = y;
+                denom_value = x;
+                rounding = -DEG(90);
+                is_positive = 0;
             } else {
                 return DEG(225);
             }
         } else if (y > 0) {
             if (y < x) {
-                numerator = y;
-                denominator = x;
-                bias = -DEG(90);
-                positive = 1;
+                numer_value = y;
+                denom_value = x;
+                rounding = -DEG(90);
+                is_positive = 1;
             } else if (y > x) {
-                numerator = x;
-                denominator = y;
-                bias = 0x0;
-                positive = 0;
+                numer_value = x;
+                denom_value = y;
+                rounding = 0x0;
+                is_positive = 0;
             } else {
                 return DEG(315);
             }
@@ -78,10 +78,10 @@ u16 FX_Atan2(fx32 x, fx32 y)
         else
             return DEG(180);
     }
-    if (denominator == 0x0)
+    if (denom_value == 0x0)
         return 0x0;
-    if (positive)
-        return (bias + FX_AtanTable_[FX_Div(numerator, denominator) >> 5]);
+    if (is_positive)
+        return (rounding + FX_AtanTable_[FX_Div(numer_value, denom_value) >> 5]);
     else
-        return (bias - FX_AtanTable_[FX_Div(numerator, denominator) >> 5]);
+        return (rounding - FX_AtanTable_[FX_Div(numer_value, denom_value) >> 5]);
 }

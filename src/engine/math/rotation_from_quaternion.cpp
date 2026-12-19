@@ -2,7 +2,7 @@
 #include "engine/math/matrix_types.h"
 #include "engine/math/quaternion_ops.h"
 
-void matrix3_x3_from_quaternion(const struct Quaternion* q, struct Matrix3x3* m_f)
+void matrix3_x3_from_quaternion(const struct QuatFx* q, struct Mat3x3* m_f)
 {
     m_f->m[0][0] = FX32_ONE - ((FX_MUL(q->y, q->y) + FX_MUL(q->z, q->z)) << 1);
     m_f->m[0][1] = (FX_MUL(q->x, q->y) + FX_MUL(q->w, q->z)) << 1;

@@ -14,7 +14,7 @@ struct daObjPowerUpItem_c : dActor_c {
     dExtSimpleModel_c m_open_model;
 
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     dCcAc_c md_cc_ac_c;
 

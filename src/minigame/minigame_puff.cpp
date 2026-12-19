@@ -8,9 +8,9 @@
 #include "engine/math/approach_helpers.h"
 #include "engine/render/sprite_attributes.h"
 
-struct Puff {
-    Puff();
-    ~Puff();
+struct MinigamePuff {
+    MinigamePuff();
+    ~MinigamePuff();
 
     int x;
     int y;
@@ -23,45 +23,45 @@ struct Puff {
     short m_angle;
     short m_timer;
 
-    void Draw();
-    void Update();
+    void draw_self();
+    void refresh_frame();
     void clear();
 };
 
 extern "C" {
 int get_game_language(void);
-void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
 }
 
-extern "C" OamAttr s_puff_german_sprite1[3];
-extern "C" OamAttr s_puff_german_sprite2[3];
-extern "C" OamAttr s_puff_italian_sprite1[3];
-extern "C" OamAttr s_puff_french_sprite1[3];
-extern "C" OamAttr s_puff_english_sprite0[3];
-extern "C" OamAttr s_puff_french_sprite0[3];
-extern "C" OamAttr s_puff_french_sprite2[3];
-extern "C" OamAttr s_puff_spanish_sprite2[3];
-extern "C" OamAttr s_puff_spanish_sprite1[3];
-extern "C" OamAttr s_puff_english_sprite2[3];
-extern "C" OamAttr s_puff_spanish_sprite0[3];
-extern "C" OamAttr s_puff_german_sprite0[3];
-extern "C" OamAttr s_puff_english_sprite1[3];
-extern "C" OamAttr s_puff_italian_sprite0[3];
-extern "C" OamAttr s_puff_italian_sprite2[3];
-extern "C" OamAttr* s_puff_sprites_italian[3];
-extern "C" OamAttr* s_puff_sprites_german[3];
-extern "C" OamAttr* s_puff_sprites_english[3];
-extern "C" OamAttr* s_puff_sprites_spanish[3];
-extern "C" OamAttr* s_puff_sprites_french[3];
+extern "C" OamEntry s_puff_german_sprite1[3];
+extern "C" OamEntry s_puff_german_sprite2[3];
+extern "C" OamEntry s_puff_italian_sprite1[3];
+extern "C" OamEntry s_puff_french_sprite1[3];
+extern "C" OamEntry s_puff_english_sprite0[3];
+extern "C" OamEntry s_puff_french_sprite0[3];
+extern "C" OamEntry s_puff_french_sprite2[3];
+extern "C" OamEntry s_puff_spanish_sprite2[3];
+extern "C" OamEntry s_puff_spanish_sprite1[3];
+extern "C" OamEntry s_puff_english_sprite2[3];
+extern "C" OamEntry s_puff_spanish_sprite0[3];
+extern "C" OamEntry s_puff_german_sprite0[3];
+extern "C" OamEntry s_puff_english_sprite1[3];
+extern "C" OamEntry s_puff_italian_sprite0[3];
+extern "C" OamEntry s_puff_italian_sprite2[3];
+extern "C" OamEntry* s_puff_sprites_italian[3];
+extern "C" OamEntry* s_puff_sprites_german[3];
+extern "C" OamEntry* s_puff_sprites_english[3];
+extern "C" OamEntry* s_puff_sprites_spanish[3];
+extern "C" OamEntry* s_puff_sprites_french[3];
 
-OamAttr** s_puff_sprites[5] = {
+OamEntry** s_puff_sprites[5] = {
     s_puff_sprites_english, s_puff_sprites_spanish, s_puff_sprites_french,
     s_puff_sprites_german,  s_puff_sprites_italian,
 };
 
 int s_puff_next_index;
-OamAttr** s_puff_x_table;
-Puff s_puffs[PUFF_COUNT];
+OamEntry** s_puff_x_table;
+MinigamePuff s_puffs[PUFF_COUNT];
 
 void puff_spawn(int x, int y)
 {
@@ -97,12 +97,12 @@ void puff_spawn(int x, int y)
     }
 }
 
-void Puff::clear()
+void MinigamePuff::clear()
 {
     m_active = 0;
 }
 
-void Puff::Update()
+void MinigamePuff::refresh_frame()
 {
     if (m_active == 0)
         return;
@@ -119,9 +119,9 @@ void Puff::Update()
     }
 }
 
-void Puff::Draw()
+void MinigamePuff::draw_self()
 {
-    OamAttr* sprite;
+    OamEntry* sprite;
     int sine;
     int offset_x;
     int draw_x;
@@ -139,7 +139,7 @@ void Puff::Draw()
     hud_render_sprite(sprite, draw_x >> 12, y >> 12, -1, -1);
 }
 
-void puff_clear_all(int next_index, OamAttr** x_table)
+void puff_clear_all(int next_index, OamEntry** x_table)
 {
     int i;
     for (i = 0; i < PUFF_COUNT; i++) {
@@ -153,7 +153,7 @@ void puff_update_all(void)
 {
     int i;
     for (i = 0; i < PUFF_COUNT; i++) {
-        s_puffs[i].Update();
+        s_puffs[i].refresh_frame();
     }
 }
 
@@ -161,113 +161,113 @@ void puff_draw_all(void)
 {
     int i;
     for (i = PUFF_COUNT - 1; i >= 0; i--) {
-        s_puffs[i].Draw();
+        s_puffs[i].draw_self();
     }
 }
 
-inline Puff::~Puff()
+inline MinigamePuff::~MinigamePuff()
 { }
 
-inline Puff::Puff()
+inline MinigamePuff::MinigamePuff()
 { }
 
-OamAttr s_puff_german_sprite1[3] = {
+OamEntry s_puff_german_sprite1[3] = {
     { 0x00f8, 0x4018, 0x001a, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_german_sprite2[3] = {
+OamEntry s_puff_german_sprite2[3] = {
     { 0x00f8, 0x4018, 0x001c, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_italian_sprite1[3] = {
+OamEntry s_puff_italian_sprite1[3] = {
     { 0x00f8, 0x4018, 0x001a, 0x0000 },
     { 0x40f8, 0x81d8, 0x0040, 0x0000 },
     { 0x40f8, 0x81f8, 0x0044, 0xffff },
 };
-OamAttr s_puff_french_sprite1[3] = {
+OamEntry s_puff_french_sprite1[3] = {
     { 0x00f8, 0x4018, 0x001a, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_english_sprite0[3] = {
+OamEntry s_puff_english_sprite0[3] = {
     { 0x00f8, 0x4018, 0x0018, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_french_sprite0[3] = {
+OamEntry s_puff_french_sprite0[3] = {
     { 0x00f8, 0x4018, 0x0018, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_french_sprite2[3] = {
+OamEntry s_puff_french_sprite2[3] = {
     { 0x00f8, 0x4018, 0x001c, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_spanish_sprite2[3] = {
+OamEntry s_puff_spanish_sprite2[3] = {
     { 0x00f8, 0x41d8, 0x001c, 0x0000 },
     { 0x40f8, 0x81e8, 0x0040, 0x0000 },
     { 0x40f8, 0x8008, 0x0044, 0xffff },
 };
-OamAttr s_puff_spanish_sprite1[3] = {
+OamEntry s_puff_spanish_sprite1[3] = {
     { 0x00f8, 0x41d8, 0x001a, 0x0000 },
     { 0x40f8, 0x81e8, 0x0040, 0x0000 },
     { 0x40f8, 0x8008, 0x0044, 0xffff },
 };
-OamAttr s_puff_english_sprite2[3] = {
+OamEntry s_puff_english_sprite2[3] = {
     { 0x00f8, 0x4018, 0x001c, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_spanish_sprite0[3] = {
+OamEntry s_puff_spanish_sprite0[3] = {
     { 0x00f8, 0x41d8, 0x0018, 0x0000 },
     { 0x40f8, 0x81e8, 0x0000, 0x0000 },
     { 0x40f8, 0x8008, 0x0004, 0xffff },
 };
-OamAttr s_puff_german_sprite0[3] = {
+OamEntry s_puff_german_sprite0[3] = {
     { 0x00f8, 0x4018, 0x0018, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_english_sprite1[3] = {
+OamEntry s_puff_english_sprite1[3] = {
     { 0x00f8, 0x4018, 0x001a, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_italian_sprite0[3] = {
+OamEntry s_puff_italian_sprite0[3] = {
     { 0x00f8, 0x4018, 0x0018, 0x0000 },
     { 0x40f8, 0x81d8, 0x0000, 0x0000 },
     { 0x40f8, 0x81f8, 0x0004, 0xffff },
 };
-OamAttr s_puff_italian_sprite2[3] = {
+OamEntry s_puff_italian_sprite2[3] = {
     { 0x00f8, 0x4018, 0x001c, 0x0000 },
     { 0x40f8, 0x81d8, 0x0040, 0x0000 },
     { 0x40f8, 0x81f8, 0x0044, 0xffff },
 };
 
-OamAttr* s_puff_sprites_italian[3] = {
+OamEntry* s_puff_sprites_italian[3] = {
     s_puff_italian_sprite0,
     s_puff_italian_sprite1,
     s_puff_italian_sprite2,
 };
-OamAttr* s_puff_sprites_german[3] = {
+OamEntry* s_puff_sprites_german[3] = {
     s_puff_german_sprite0,
     s_puff_german_sprite1,
     s_puff_german_sprite2,
 };
-OamAttr* s_puff_sprites_english[3] = {
+OamEntry* s_puff_sprites_english[3] = {
     s_puff_english_sprite0,
     s_puff_english_sprite1,
     s_puff_english_sprite2,
 };
-OamAttr* s_puff_sprites_spanish[3] = {
+OamEntry* s_puff_sprites_spanish[3] = {
     s_puff_spanish_sprite0,
     s_puff_spanish_sprite1,
     s_puff_spanish_sprite2,
 };
-OamAttr* s_puff_sprites_french[3] = {
+OamEntry* s_puff_sprites_french[3] = {
     s_puff_french_sprite0,
     s_puff_french_sprite1,
     s_puff_french_sprite2,

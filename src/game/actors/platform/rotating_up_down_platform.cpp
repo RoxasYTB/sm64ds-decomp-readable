@@ -54,7 +54,7 @@ struct UpdownPath {
 };
 
 struct UpdownFileSlot {
-    SharedFilePtr* file;
+    SharedFileRef* file;
     u32 pad4;
     u32 pad8;
 };
@@ -72,23 +72,23 @@ extern const s32 s_rotate_updown_lift_step_lengths[3] = {
     0x5000,
 };
 
-VariantWords s_rotate_updown_lift_clip_heights = { { 0x200000, 0x200000, 0x500000 } };
-VariantWords s_rotate_updown_lift_shadow_base_y = { { 0x3c000, 0x3c000, 0x78000 } };
-VariantWords s_rotate_updown_lift_shadow_size_z = { { 0x32000, 0x32000, 0x78000 } };
-extern VariantWords s_rotate_updown_lift_shadow_size_x;
+PlatformVariant s_rotate_updown_lift_clip_heights = { { 0x200000, 0x200000, 0x500000 } };
+PlatformVariant s_rotate_updown_lift_shadow_base_y = { { 0x3c000, 0x3c000, 0x78000 } };
+PlatformVariant s_rotate_updown_lift_shadow_size_z = { { 0x32000, 0x32000, 0x78000 } };
+extern PlatformVariant s_rotate_updown_lift_shadow_size_x;
 extern UpdownFileSlot s_rotate_updown_lift_collision_column[];
 extern UpdownClpsSlot s_rotate_updown_lift_clps_column[];
 
 struct UpdownFileRow {
-    SharedFilePtr* file;
-    SharedFilePtr* collision;
+    SharedFileRef* file;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
-extern ModelFile g_obj_updnlift_model_file;
-extern ClsnFile g_obj_updnlift_collision_file;
-extern ModelFile g_hs_updown_lift_model_file;
-extern ClsnFile g_hs_updown_lift_collision_file;
+extern ModelFileRef g_obj_updnlift_model_file;
+extern CollisionFileRef g_obj_updnlift_collision_file;
+extern ModelFileRef g_hs_updown_lift_model_file;
+extern CollisionFileRef g_hs_updown_lift_collision_file;
 extern CLPSBlock g_rotate_updown_lift_clps;
 extern CLPSBlock s_hs_updown_lift_clps_block;
 
@@ -140,10 +140,10 @@ extern s8 g_current_sublevel;
 
 extern "C" {
 extern void hold_d_a_obj_rotate_updown_lift(
-        dBgW_KcMbg* self, KCLFile* file, const Matrix4x3* mat, int scale, s16 ang_y, CLPSBlock* clps
+        dBgW_KcMbg* self, KCLFile* file, const Mat4x3* mat, int scale, s16 ang_y, CLPSBlock* clps
 );
 }
-void play_bank3_sound_at_position(unsigned int id, const Vector3* pos);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 daObjRotateUpdownLift_c::~daObjRotateUpdownLift_c()
 { }
@@ -155,8 +155,8 @@ static inline int is_off_screen(dActor_c* actor)
 
 void daObjRotateUpdownLift_c::reset_to_home()
 {
-    Vector3 offset;
-    Vector3 pos;
+    FxVec3 offset;
+    FxVec3 pos;
 
     m_is_dead = 0;
     m_angle.x = m_spawn_angle_x;
@@ -176,13 +176,13 @@ void daObjRotateUpdownLift_c::reset_to_home()
 
 void daObjRotateUpdownLift_c::kill()
 {
-    Particle::System::new_simple(PTCL_UPDOWN_LIFT_BREAK, m_pos.x, m_pos.y, m_pos.z);
-    Vector3 v;
+    ParticleFx::EffectSystem::new_simple(PTCL_UPDOWN_LIFT_BREAK, m_pos.x, m_pos.y, m_pos.z);
+    FxVec3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
     poof_dust_at(v);
-    Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
     m_is_dead = 1;
     m_mega_knockback = 0;
     if (m_mesh_collider.is_enabled())
@@ -191,7 +191,7 @@ void daObjRotateUpdownLift_c::kill()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daObjRotateUpdownLift_c::on_hit_by_mega_char(daPly_c& player)
@@ -206,10 +206,10 @@ void daObjRotateUpdownLift_c::on_hit_by_mega_char(daPly_c& player)
 
 void daObjRotateUpdownLift_c::update_shadow_and_clip()
 {
-    VariantWords shadow_base_y = s_rotate_updown_lift_shadow_base_y;
-    VariantWords shadow_size_x = s_rotate_updown_lift_shadow_size_x;
-    VariantWords shadow_size_z = s_rotate_updown_lift_shadow_size_z;
-    VariantWords clip_cap = s_rotate_updown_lift_clip_heights;
+    PlatformVariant shadow_base_y = s_rotate_updown_lift_shadow_base_y;
+    PlatformVariant shadow_size_x = s_rotate_updown_lift_shadow_size_x;
+    PlatformVariant shadow_size_z = s_rotate_updown_lift_shadow_size_z;
+    PlatformVariant clip_cap = s_rotate_updown_lift_clip_heights;
 
     matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
     m_shadow_mat.t.x = m_pos.x >> 3;
@@ -282,14 +282,14 @@ int daObjRotateUpdownLift_c::render()
 
 int daObjRotateUpdownLift_c::behavior()
 {
-    Vector3 pos;
-    Vector3 cur;
-    Vector3 prev;
-    Vector3 remain;
-    Vector3 target;
-    Vector3 edge;
-    Vector3 snapped;
-    Vector3 step_vec;
+    FxVec3 pos;
+    FxVec3 cur;
+    FxVec3 prev;
+    FxVec3 remain;
+    FxVec3 target;
+    FxVec3 edge;
+    FxVec3 snapped;
+    FxVec3 step_vec;
     int keep_sound;
     int arrived;
     int prev_index;
@@ -304,7 +304,7 @@ int daObjRotateUpdownLift_c::behavior()
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         int is_parent;
         keep_sound = 1;
-        is_parent = actorID;
+        is_parent = actor_id_value;
         is_parent = (is_parent == ACTOR_UPDOWN_LIFT);
         if (is_parent != 0) {
             daObjRotateUpdownLift_c* platform0;
@@ -344,7 +344,7 @@ int daObjRotateUpdownLift_c::behavior()
             }
         }
         if (keep_sound != 0) {
-            m_sound_handle = Sound::play_long(
+            m_sound_handle = Audio::play_long(
                     m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, m_cam_space_pos, 0
             );
         }
@@ -410,7 +410,7 @@ int daObjRotateUpdownLift_c::behavior()
     write_model_matrix();
 
     {
-        int is_hs = actorID;
+        int is_hs = actor_id_value;
         is_hs = (is_hs == ACTOR_HS_UPDOWN_LIFT);
         if (is_hs == 0) {
             update_shadow_and_clip();
@@ -429,10 +429,10 @@ int daObjRotateUpdownLift_c::behavior()
 
 int daObjRotateUpdownLift_c::init_resources()
 {
-    Vector3 spawn_at;
-    Vector3 rotated;
-    Vector3 probe;
-    Vector3 placed;
+    FxVec3 spawn_at;
+    FxVec3 rotated;
+    FxVec3 probe;
+    FxVec3 placed;
     unsigned char variant;
     void* bmd;
     void* kcl;
@@ -519,7 +519,7 @@ daObjRotateUpdownLift_c* da_obj_rotate_updown_lift_c_class_init_updown_lift()
     return new daObjRotateUpdownLift_c();
 }
 
-ModelFile g_obj_updnlift_model_file(ASSET_OBJ_UPDNLIFT_BMD);
-ClsnFile g_obj_updnlift_collision_file(ASSET_OBJ_UPDNLIFT_KCL);
-ModelFile g_hs_updown_lift_model_file(ASSET_HS_UPDOWN_LIFT_BMD);
-ClsnFile g_hs_updown_lift_collision_file(ASSET_HS_UPDOWN_LIFT_KCL);
+ModelFileRef g_obj_updnlift_model_file(ASSET_OBJ_UPDNLIFT_BMD);
+CollisionFileRef g_obj_updnlift_collision_file(ASSET_OBJ_UPDNLIFT_KCL);
+ModelFileRef g_hs_updown_lift_model_file(ASSET_HS_UPDOWN_LIFT_BMD);
+CollisionFileRef g_hs_updown_lift_collision_file(ASSET_HS_UPDOWN_LIFT_KCL);

@@ -7,11 +7,11 @@ void terminate();
 }
 
 extern u8* ReadUnsignedVarInt(u8* p, int* out);
-extern int EH_IsTypeInSpecification(void* a, ExSpecification* spec);
-extern "C" u8* ReadSignedVarInt(u8* p, int* out);
+extern int EH_IsTypeInSpecification(void* a, EhExceptionSpec* spec);
+extern "C" u8* read_sleb128(u8* p, int* out);
 extern "C" int __throw_catch_compare(const u8* throwtype, const u8* catchtype, int* offset_result);
 
-extern unsigned char EH_NextAction(struct ActionWalk* c);
+extern unsigned char EH_NextAction(struct EhActionWalk* c);
 
 struct ExCatchBlock {
     int m_catch_type;
@@ -19,9 +19,9 @@ struct ExCatchBlock {
     int mCatchInfoRef;
 };
 
-u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
+u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
 {
-    struct ActionWalk buf;
+    struct EhActionWalk buf;
     int state;
 
     buf.iterator = src->iterator;
@@ -34,10 +34,10 @@ u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
         switch (state) {
             case EH_ACTION_CATCH_BLOCK: {
                 ExCatchBlock catch_block;
-                u8* cur = buf.iterator.mAction;
+                u8* cur = buf.iterator.m_action;
                 catch_block.m_catch_type = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
                 u8* p = ReadUnsignedVarInt(cur + 5, &catch_block.mPCOffset);
-                p = ReadSignedVarInt(p, &catch_block.mCatchInfoRef);
+                p = read_sleb128(p, &catch_block.mCatchInfoRef);
                 if (!__throw_catch_compare((u8*)this->mThrowType, (u8*)catch_block.m_catch_type, flag)) {
                     continue;
                 }
@@ -45,14 +45,14 @@ u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
             }
 
             case EH_ACTION_SPECIFICATION: {
-                ExSpecification spec;
-                u8* cur = buf.iterator.mAction;
-                u8* p = ReadUnsignedVarInt(cur + 1, &spec.mSpecCount);
+                EhExceptionSpec spec;
+                u8* cur = buf.iterator.m_action;
+                u8* p = ReadUnsignedVarInt(cur + 1, &spec.m_spec_count);
                 p = ReadUnsignedVarInt(p, &spec.mPCOffset);
-                p = ReadSignedVarInt(p, &spec.mCatchInfoRef);
-                spec.mSpecs = p;
+                p = read_sleb128(p, &spec.mCatchInfoRef);
+                spec.m_specs = p;
                 if (EH_IsTypeInSpecification((void*)this->mThrowType, &spec) == 0) {
-                    HandleUnexpected(&src->iterator, &spec, buf.iterator.mAction);
+                    HandleUnexpected(&src->iterator, &spec, buf.iterator.m_action);
                 }
                 continue;
             }
@@ -84,5 +84,5 @@ u8* ThrowContext::FindHandler(struct ActionCursor* src, int* flag)
         break;
     }
 
-    return buf.iterator.mAction;
+    return buf.iterator.m_action;
 }

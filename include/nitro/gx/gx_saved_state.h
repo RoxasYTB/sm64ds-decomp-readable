@@ -11,7 +11,7 @@ typedef struct GXVRamCnt {
     u16 tex;
     u16 texPltt;
     u16 clrImg;
-    u16 bgExtPltt;
+    u16 bg_ext_pltt;
     u16 objExtPltt;
     u16 sub_bg;
     u16 sub_obj;
@@ -19,12 +19,12 @@ typedef struct GXVRamCnt {
     u16 sub_objExtPltt;
 } GXVRamCnt;
 
-typedef char GXVRamCnt_size_must_be_0x1a[sizeof(GXVRamCnt) == 0x1a ? 1 : -1];
+typedef char GXVRamCntSizeMustBe0x1a[sizeof(GXVRamCnt) == 0x1a ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern GXVRamCnt gGXState;
+extern GXVRamCnt g_gx_state;
 #ifdef __cplusplus
 }
 #endif

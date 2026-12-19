@@ -25,110 +25,110 @@ fx32 VEC_DotProduct(const VecFx32* a, const VecFx32* b)
     return (fx32)((sum + FX32_CONST(0.5)) >> FX32_SHIFT);
 }
 
-void VEC_CrossProduct(const VecFx32* a, const VecFx32* b, VecFx32* out)
+void VEC_CrossProduct(const VecFx32* a, const VecFx32* b, VecFx32* output)
 {
     long long cx = (long long)a->y * b->z - (long long)a->z * b->y;
     long long cy = (long long)a->z * b->x - (long long)a->x * b->z;
     long long cz = (long long)a->x * b->y - (long long)a->y * b->x;
-    out->x = (int)((cx + FX32_CONST(0.5)) >> FX32_SHIFT);
-    out->y = (int)((cy + FX32_CONST(0.5)) >> FX32_SHIFT);
-    out->z = (int)((cz + FX32_CONST(0.5)) >> FX32_SHIFT);
+    output->x = (int)((cx + FX32_CONST(0.5)) >> FX32_SHIFT);
+    output->y = (int)((cy + FX32_CONST(0.5)) >> FX32_SHIFT);
+    output->z = (int)((cz + FX32_CONST(0.5)) >> FX32_SHIFT);
 }
 
 fx32 VEC_Mag(const VecFx32* v)
 {
-    s64 sq = (s64)v->x * v->x;
-    sq += (s64)v->y * v->y;
-    sq += (s64)v->z * v->z;
-    sq <<= 2;
-    CP_SetSqrt64((u64)sq);
+    s64 square = (s64)v->x * v->x;
+    square += (s64)v->y * v->y;
+    square += (s64)v->z * v->z;
+    square <<= 2;
+    CP_SetSqrt64((u64)square);
     return ((s32)CP_GetSqrtResult32() + 1) >> 1;
 }
 
 fx32 VEC_Fx16Mag(const VecFx16* v)
 {
-    s64 sq = v->x * v->x;
-    sq += v->y * v->y;
-    sq += v->z * v->z;
-    sq <<= 2;
-    CP_SetSqrt64(sq);
+    s64 square = v->x * v->x;
+    square += v->y * v->y;
+    square += v->z * v->z;
+    square <<= 2;
+    CP_SetSqrt64(square);
     return ((s32)CP_GetSqrtResult32() + 1) >> 1;
 }
 
-void VEC_Normalize(const VecFx32* v, VecFx32* out)
+void VEC_Normalize(const VecFx32* v, VecFx32* output)
 {
-    s64 sq;
-    int len;
-    s64 recip;
+    s64 square;
+    int length;
+    s64 reciprocal;
     s64 scale;
-    s64 prod;
+    s64 product;
 
-    sq = (s64)v->x * v->x;
-    sq += (s64)v->y * v->y;
-    sq += (s64)v->z * v->z;
+    square = (s64)v->x * v->x;
+    square += (s64)v->y * v->y;
+    square += (s64)v->z * v->z;
 
-    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, sq);
-    sq <<= 2;
-    CP_SetSqrt64(sq);
+    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, square);
+    square <<= 2;
+    CP_SetSqrt64(square);
 
-    len = CP_GetSqrtResult32();
-    recip = CP_GetDivResult64();
+    length = CP_GetSqrtResult32();
+    reciprocal = CP_GetDivResult64();
 
-    scale = recip * len;
+    scale = reciprocal * length;
 
-    prod = scale * v->x;
-    out->x = ((prod + (1LL << 44)) >> 45);
-    prod = scale * v->y;
-    out->y = ((prod + (1LL << 44)) >> 45);
-    prod = scale * v->z;
-    out->z = ((prod + (1LL << 44)) >> 45);
+    product = scale * v->x;
+    output->x = ((product + (1LL << 44)) >> 45);
+    product = scale * v->y;
+    output->y = ((product + (1LL << 44)) >> 45);
+    product = scale * v->z;
+    output->z = ((product + (1LL << 44)) >> 45);
 }
 
-void VEC_Fx16Normalize(const VecFx16* in, VecFx16* out)
+void VEC_Fx16Normalize(const VecFx16* input, VecFx16* output)
 {
-    u64 sq;
+    u64 square;
     int sqrtResult;
     s64 div_result;
     s64 scale;
-    s64 prod;
+    s64 product;
 
-    sq = (in->x * in->x);
-    sq += (in->y * in->y);
-    sq += (in->z * in->z);
+    square = (input->x * input->x);
+    square += (input->y * input->y);
+    square += (input->z * input->z);
 
-    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, sq);
-    CP_SetSqrt64(sq << 2);
+    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, square);
+    CP_SetSqrt64(square << 2);
 
     sqrtResult = CP_GetSqrtResult32();
     div_result = CP_GetDivResult64();
 
     scale = div_result * (s64)sqrtResult;
 
-    prod = scale * (s64)in->x;
-    out->x = ((prod + (1LL << 44)) >> 45);
-    prod = scale * (s64)in->y;
-    out->y = ((prod + (1LL << 44)) >> 45);
-    prod = scale * (s64)in->z;
-    out->z = ((prod + (1LL << 44)) >> 45);
+    product = scale * (s64)input->x;
+    output->x = ((product + (1LL << 44)) >> 45);
+    product = scale * (s64)input->y;
+    output->y = ((product + (1LL << 44)) >> 45);
+    product = scale * (s64)input->z;
+    output->z = ((product + (1LL << 44)) >> 45);
 }
 
-void VEC_MultAdd(fx32 s, const VecFx32* a, const VecFx32* b, VecFx32* out)
+void VEC_MultAdd(fx32 s, const VecFx32* a, const VecFx32* b, VecFx32* output)
 {
-    out->x = b->x + (fx32)(((fx64)s * a->x) >> FX32_SHIFT);
-    out->y = b->y + (fx32)(((fx64)s * a->y) >> FX32_SHIFT);
-    out->z = b->z + (fx32)(((fx64)s * a->z) >> FX32_SHIFT);
+    output->x = b->x + (fx32)(((fx64)s * a->x) >> FX32_SHIFT);
+    output->y = b->y + (fx32)(((fx64)s * a->y) >> FX32_SHIFT);
+    output->z = b->z + (fx32)(((fx64)s * a->z) >> FX32_SHIFT);
 }
 
 fx32 VEC_Distance(const VecFx32* a, const VecFx32* b)
 {
-    fx32 dx = a->x - b->x;
-    long long sq = (long long)dx * dx;
-    fx32 dy = a->y - b->y;
-    fx32 dz;
-    sq += (long long)dy * dy;
-    dz = a->z - b->z;
-    sq += (long long)dz * dz;
-    sq <<= 2;
-    CP_SetSqrt64((u64)sq);
+    fx32 delta_x = a->x - b->x;
+    long long square = (long long)delta_x * delta_x;
+    fx32 delta_y = a->y - b->y;
+    fx32 delta_z;
+    square += (long long)delta_y * delta_y;
+    delta_z = a->z - b->z;
+    square += (long long)delta_z * delta_z;
+    square <<= 2;
+    CP_SetSqrt64((u64)square);
     return ((s32)CP_GetSqrtResult32() + 1) >> 1;
 }

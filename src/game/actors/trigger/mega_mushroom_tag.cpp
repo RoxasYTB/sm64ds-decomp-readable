@@ -13,7 +13,7 @@ enum DaObjKinokoTagCActorId {
     ACTOR_KINOKO_TAG = 320,
 };
 
-extern ModelFile g_scale_up_kinoko_model_file;
+extern ModelFileRef g_scale_up_kinoko_model_file;
 
 daObjKinokoTag_c* da_obj_kinoko_tag_c_class_init_kinoko_tag()
 {
@@ -49,7 +49,7 @@ s32 daObjKinokoTag_c::init_resources()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 s32 daObjKinokoTag_c::behavior()
@@ -92,7 +92,7 @@ s32 daObjKinokoTag_c::behavior()
     }
 
     m_moving_cylinder_clsn.clear();
-    m_moving_cylinder_clsn.Update();
+    m_moving_cylinder_clsn.refresh_frame();
     return 1;
 }
 
@@ -116,8 +116,8 @@ void daObjKinokoTag_c::spawn_mega_mushroom()
     daObjKinokoTag_c* tag = (daObjKinokoTag_c*)find_with_actor_id(ACTOR_KINOKO_CREATE_TAG, 0);
     while (tag != 0) {
         if (m_group_id == tag->m_group_id) {
-            Vector3* tag_pos = &tag->m_pos;
-            Vector3 spawn_pos;
+            FxVec3* tag_pos = &tag->m_pos;
+            FxVec3 spawn_pos;
             spawn_pos.x = tag_pos->x;
             spawn_pos.y = tag_pos->y;
             spawn_pos.z = tag_pos->z;

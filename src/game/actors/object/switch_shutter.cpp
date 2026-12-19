@@ -32,7 +32,7 @@ void da_obj_swdoor_c_emit_destructor(daObjSwdoor_c* p)
     p->~daObjSwdoor_c();
 }
 
-s32 daObjSwdoor_c::cleanup_resources_from(ResourceDescriptor* descriptor)
+s32 daObjSwdoor_c::cleanup_resources_from(ResourceSpec* descriptor)
 {
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
@@ -56,7 +56,7 @@ s32 daObjSwdoor_c::update_shutter()
                     m_timer = OBJ_SWDOOR_UPDATE_SHUTTER_TIMER_FRAMES;
                     m_state++;
                     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
-                    Sound::play_bank3(NCS_SE_SCT_METALGATE, m_cam_space_pos);
+                    Audio::play_bank3(NCS_SE_SCT_METALGATE, m_cam_space_pos);
                 }
             }
             break;
@@ -80,7 +80,7 @@ s32 daObjSwdoor_c::update_shutter()
     return 1;
 }
 
-s32 daObjSwdoor_c::init_resources_from(ResourceDescriptor* descriptor)
+s32 daObjSwdoor_c::init_resources_from(ResourceSpec* descriptor)
 {
     m_model.set_file(dExtSimpleModel_c::load_file(*descriptor->model), 1, -1);
     update_model_pos_and_rot_y();
@@ -93,7 +93,7 @@ s32 daObjSwdoor_c::init_resources_from(ResourceDescriptor* descriptor)
             *descriptor->clps
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     m_turn_dir = param1 & 1;
     m_event_bit = (param1 >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
     m_state = STATE_WAIT_EVENT;

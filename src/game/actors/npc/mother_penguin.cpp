@@ -52,14 +52,14 @@ enum DAPgMthrAssetId {
 
 enum {
     ACTOR_PLAYER = 0xbf,
-    ACTOR_BABY_PENGUIN = 0x100,
-    ACTOR_POWER_STAR = 0xb2,
-    CHAR_YOSHI = 3,
-    MSG_NO_BABY = 0xac,
-    MSG_OWN_BABY = 0xad,
-    MSG_OTHER_BABY = 0xae,
-    BABY_OWN = 0,
-    BABY_OTHER = 1,
+    ACTOR_BABY_PENGUIN_ID = 0x100,
+    ACTOR_POWER_STAR_ID = 0xb2,
+    YOSHI_CHARACTER = 3,
+    MESSAGE_NO_BABY = 0xac,
+    MESSAGE_OWN_BABY = 0xad,
+    MESSAGE_OTHER_BABY = 0xae,
+    BABY_IS_OWN = 0,
+    BABY_IS_OTHER = 1,
 
     HOME_RANGE = 0x5dc000,
     LOOK_RANGE = 0x1c2000,
@@ -68,17 +68,17 @@ enum {
     HIT_TOUCH = 0x8000000
 };
 
-typedef daPgMthr_c::State PgMthrState;
+typedef daPgMthr_c::MachineState PgMthrState;
 extern "C" {
-extern int AngleDiff(int a, int b);
-extern AnimFile g_penguin_walk_animation_file;
-extern TexSeqFile g_penguin_angry_texture_sequence_file;
-extern TexSeqFile g_penguin_wait1_texture_sequence_file;
-extern AnimFile g_penguin_wait1_animation_file;
+extern int angle_delta(int a, int b);
+extern AnimationFileRef g_penguin_walk_animation_file;
+extern TexPatternFileRef g_penguin_angry_texture_sequence_file;
+extern TexPatternFileRef g_penguin_wait1_texture_sequence_file;
+extern AnimationFileRef g_penguin_wait1_animation_file;
 extern PgMthrState s_pg_mthr_states[3];
-extern ModelFile g_pg_mthr_penguin_model_file;
-extern SharedFilePtr* s_pg_mthr_tex_pat_files[2];
-extern SharedFilePtr* s_pg_mthr_anim_files[2];
+extern ModelFileRef g_pg_mthr_penguin_model_file;
+extern SharedFileRef* s_pg_mthr_tex_pat_files[2];
+extern SharedFileRef* s_pg_mthr_anim_files[2];
 }
 
 daPgMthr_c* da_pg_mthr_c_class_init()
@@ -93,7 +93,7 @@ int daPgMthr_c::init_resources()
     for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::load_file(*s_pg_mthr_anim_files[i]);
     for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++) {
-        SharedFilePtr* t = s_pg_mthr_tex_pat_files[i];
+        SharedFileRef* t = s_pg_mthr_tex_pat_files[i];
         dExtAnmTexPat_c::load_file(*t);
         dExtAnmTexPat_c::prepare(*(BMDFile*)g_pg_mthr_penguin_model_file.file_ptr, *(BTPFile*)t->file_ptr);
     }
@@ -113,7 +113,7 @@ int daPgMthr_c::init_resources()
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
     m_with_mesh_clsn.init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -136,7 +136,7 @@ int daPgMthr_c::behavior()
     m_anm_model.dExtFrameCtrl_c::advance();
     m_texture_sequence.advance();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     m_anm_model.update_verts();
     update_model_and_shadow();
     return 1;
@@ -144,7 +144,7 @@ int daPgMthr_c::behavior()
 
 int daPgMthr_c::render()
 {
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
     m_anm_model.dExtSimpleModel_c::render(0);
     return 1;
 }
@@ -204,7 +204,7 @@ int daPgMthr_c::state_stand_update()
     toucher = find_new_toucher();
     held = 0;
     if (toucher != 0) {
-        if (toucher->param1 != CHAR_YOSHI)
+        if (toucher->param1 != YOSHI_CHARACTER)
             held = toucher->m_held_obj;
         begin_talk(toucher, held);
     }
@@ -250,7 +250,7 @@ int daPgMthr_c::state_talk_update()
                         &g_scratch_mtx, 0, FX32_CONST(768), -FX32_CONST(1152)
                 );
                 {
-                    Vector3 mouth;
+                    FxVec3 mouth;
                     mouth.x = g_scratch_mtx.t.x;
                     mouth.y = g_scratch_mtx.t.y;
                     mouth.z = g_scratch_mtx.t.z;
@@ -263,13 +263,13 @@ int daPgMthr_c::state_talk_update()
             break;
         case TALK_STEP_WAIT_END:
             if (m_player->get_talk_state() == PLAYER_TALK_NONE) {
-                if (mMessageId == MSG_OWN_BABY) {
+                if (mMessageId == MESSAGE_OWN_BABY) {
                     unsigned star_param;
                     unsigned char slot;
                     m_gave_star = 1;
                     slot = (unsigned char)(param1 & PG_MTHR_SLOT_PARAM_MASK);
                     star_param = slot | PG_MTHR_STAR_PARAM_NO_MARKER;
-                    dActor_c::spawn(ACTOR_POWER_STAR, star_param, m_pos, 0, m_area_id, -1);
+                    dActor_c::spawn(ACTOR_POWER_STAR_ID, star_param, m_pos, 0, m_area_id, -1);
                 }
                 m_player->drop_actor();
                 m_talk_step++;
@@ -314,7 +314,7 @@ int daPgMthr_c::state_follow_update()
     if (frame == PG_MTHR_FOOT_FRAME_A || frame == PG_MTHR_FOOT_FRAME_B)
         play_bank3_sound_at(NCS_SE_SCT_LPN_WALK, &m_cam_space_pos);
     int holding;
-    if (m_player->param1 == CHAR_YOSHI)
+    if (m_player->param1 == YOSHI_CHARACTER)
         holding = (m_player->m_obj_in_mouth != 0);
     else
         holding = (m_player->m_held_obj != 0);
@@ -335,7 +335,7 @@ void daPgMthr_c::update_model_and_shadow()
             m_shadow_model, m_anm_model.mat4x3, FX32_CONST(320), FX32_CONST(80), PG_MTHR_SHADOW_ALPHA
     );
     if (m_look_ang_x != 0 || m_look_ang_y != 0) {
-        Matrix4x3* bone = &m_anm_model.data.transforms[LOOK_BONE];
+        Mat4x3* bone = &m_anm_model.data.transforms[LOOK_BONE];
         g_scratch_mtx = *bone;
         matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_look_ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_look_ang_x);
@@ -347,7 +347,7 @@ void daPgMthr_c::update_floor_and_walls(dBgCh_Actr* w)
 {
     d_bg_ch_actr_update_discrete_no_lava_veneer(w);
     if (w->is_on_ground() != 0) {
-        Vector3 n;
+        FxVec3 n;
         dBgPi* floor = w->get_floor_result();
         floor->surface.copy_normal_to(n);
         if (n.y != 0) {
@@ -357,14 +357,14 @@ void daPgMthr_c::update_floor_and_walls(dBgCh_Actr* w)
     }
     if (w->is_on_wall() != 0) {
         dBgPi wall(*w->get_wall_result());
-        Vector3 wn;
+        FxVec3 wn;
         wall.surface.copy_normal_to(wn);
     }
 }
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daPgMthr_c::check_follow()
@@ -376,17 +376,17 @@ void daPgMthr_c::check_follow()
         return;
     if (vec3_dist(&m_home_pos, &p->m_pos) > HOME_RANGE)
         return;
-    if (p->param1 == CHAR_YOSHI)
+    if (p->param1 == YOSHI_CHARACTER)
         held = (dActor_c*)p->m_obj_in_mouth;
     else
         held = (dActor_c*)p->m_held_obj;
     if (held == 0)
         return;
     {
-        if (!is_actor_id(held, ACTOR_BABY_PENGUIN))
+        if (!is_actor_id(held, ACTOR_BABY_PENGUIN_ID))
             return;
     }
-    if (held->param1 != BABY_OWN)
+    if (held->param1 != BABY_IS_OWN)
         return;
     m_player = p;
     change_state(STATE_FOLLOW);
@@ -398,9 +398,9 @@ void daPgMthr_c::turn_head_toward(char* b)
     fx32 dist;
     s16 horz_angle;
     s16 delta, vert;
-    Vector3 look_target;
-    Vector3 node_pos;
-    Matrix4x3* bone;
+    FxVec3 look_target;
+    FxVec3 node_pos;
+    Mat4x3* bone;
     fx32 tx, ty, tz;
 
     if (b == 0)
@@ -410,7 +410,7 @@ void daPgMthr_c::turn_head_toward(char* b)
     dist = vec3_horz_dist(&m_pos, &who->m_pos);
     horz_angle = vec3_horz_angle(&m_pos, &who->m_pos);
 
-    if (dist < LOOK_RANGE && AngleDiff(horz_angle, m_angle.y) < DEG(28.125)) {
+    if (dist < LOOK_RANGE && angle_delta(horz_angle, m_angle.y) < DEG(28.125)) {
         tz = who->m_pos.z;
         ty = who->m_pos.y + FX32_CONST(1600);
         tx = who->m_pos.x;
@@ -434,21 +434,21 @@ void daPgMthr_c::turn_head_toward(char* b)
 
 void daPgMthr_c::begin_talk(daPly_c* who, dActor_c* held)
 {
-    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN) && held->param1 == BABY_OTHER) {
+    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN_ID) && held->param1 == BABY_IS_OTHER) {
         m_player = who;
-        mMessageId = MSG_OTHER_BABY;
+        mMessageId = MESSAGE_OTHER_BABY;
         m_holding_baby = 1;
         change_state(STATE_TALK);
         return;
     }
     if (m_gave_star)
         return;
-    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN) && held->param1 == BABY_OWN) {
-        mMessageId = MSG_OWN_BABY;
+    if (held && is_actor_id(held, ACTOR_BABY_PENGUIN_ID) && held->param1 == BABY_IS_OWN) {
+        mMessageId = MESSAGE_OWN_BABY;
     } else {
         if (m_holding_baby)
             return;
-        mMessageId = MSG_NO_BABY;
+        mMessageId = MESSAGE_NO_BABY;
     }
     m_player = who;
     change_state(STATE_TALK);
@@ -472,11 +472,11 @@ daPly_c* daPgMthr_c::find_new_toucher()
     return new_toucher;
 }
 
-ModelFile g_pg_mthr_penguin_model_file(ASSET_PENGUIN_BMD);
-AnimFile g_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
-AnimFile g_penguin_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
-TexSeqFile g_penguin_angry_texture_sequence_file(ASSET_PENGUIN_ANGRY_BTP);
-TexSeqFile g_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
+ModelFileRef g_pg_mthr_penguin_model_file(ASSET_PENGUIN_BMD);
+AnimationFileRef g_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
+AnimationFileRef g_penguin_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
+TexPatternFileRef g_penguin_angry_texture_sequence_file(ASSET_PENGUIN_ANGRY_BTP);
+TexPatternFileRef g_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
 
 PgMthrState s_pg_mthr_states[3] = {
     { &daPgMthr_c::state_stand_enter, &daPgMthr_c::state_stand_update },

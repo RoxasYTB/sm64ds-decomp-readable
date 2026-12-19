@@ -35,7 +35,7 @@ struct Heap_t {
     void* allocate(u32 size, int align);
     void deallocate(void* ptr);
     u32 reallocate(void* ptr, u32 size);
-    int Sizeof(void* ptr);
+    int size_of_block(void* ptr);
     void destroy();
     bool intact();
     void rescue();
@@ -44,10 +44,10 @@ struct Heap_t {
     u32 resize_to_fit();
     Heap_t* set_default();
 
-    void _Destroy();
-    void* _Allocate(u32 size, int align);
-    void _Deallocate(void* ptr);
-    int _Sizeof(void* ptr);
+    void do_destroy();
+    void* do_allocate(u32 size, int align);
+    void do_deallocate(void* ptr);
+    int do_size_of(void* ptr);
 
     static Heap_t* setup_root_heap();
     static void initialize_root_heap();
@@ -61,7 +61,7 @@ struct Heap_t {
 };
 }
 
-typedef mHeap::Heap_t Heap;
+typedef mHeap::Heap_t HeapBase;
 
 extern "C" mHeap::Heap_t* g_overlay_gap_heap;
 

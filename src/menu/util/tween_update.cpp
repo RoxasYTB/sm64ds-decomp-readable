@@ -1,7 +1,7 @@
 #include "menu/util/tween.h"
 #include "menu/util/menu_math.h"
 
-int tween_update(Ov007Tween* tween)
+int tween_update(MenuTween* tween)
 {
     s16 fraction;
     int value;

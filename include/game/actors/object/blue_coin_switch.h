@@ -23,7 +23,7 @@ struct daObjBC_Switch_c : dBgActor_c {
     int init_resources();
     int render();
 
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
     void on_stood_on(dActor_c*);
 };
 

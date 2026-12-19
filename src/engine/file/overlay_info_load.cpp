@@ -41,7 +41,7 @@ int my_fs_load_overlay_info_from_card(
 
 int myFS_LoadOverlayInfo(FSOverlayInfo* info, int flag, int index)
 {
-    struct CARDRomRegion* base = (flag == 0) ? &fsi_ovt9 : &fsi_ovt7;
+    struct CARDRomRegion* base = (flag == 0) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
     u32 ptr = base->offset;
     if (ptr != 0) {
         u32 off = index << 5;
@@ -58,7 +58,7 @@ int myFS_LoadOverlayInfo(FSOverlayInfo* info, int flag, int index)
                 info,
                 flag,
                 index,
-                &fsi_arc_rom,
+                &g_fs_rom_archive,
                 p_ovt9->offset,
                 p_ovt9->length,
                 p_ovt7->offset,

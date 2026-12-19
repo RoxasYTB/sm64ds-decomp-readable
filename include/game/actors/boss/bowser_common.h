@@ -21,8 +21,8 @@ struct daNknk_c : dEnemyBase_c {
     s32 m_model_index;
     u8 m_anim_index;
     u8 pad_399[3];
-    Vector3 m_home_pos;
-    Vector3 m_safe_pos;
+    FxVec3 m_home_pos;
+    FxVec3 m_safe_pos;
     daPly_c* m_closest_player;
     s32 m_player_dist;
     s32 m_anim_speed;
@@ -79,8 +79,8 @@ struct daNknk_c : dEnemyBase_c {
     void update_wait();
 };
 
-typedef daNknk_c Koopa;
+typedef daNknk_c BowserBoss;
 
-typedef char KoopaSizeMustBe0x3d0[sizeof(Koopa) == 0x3d0 ? 1 : -1];
+typedef char KoopaSizeMustBe0x3d0[sizeof(BowserBoss) == 0x3d0 ? 1 : -1];
 
 #endif

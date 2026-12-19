@@ -6,18 +6,18 @@
 
 struct CLPSBlock;
 
-typedef struct ObjTable {
+typedef struct CourseObjectList {
     u16 count;
     u8 pad[2];
     void* entries;
-} ObjTable;
+} CourseObjectList;
 
-typedef struct ObjSubTable {
+typedef struct CourseObjectSubList {
     u8 category_and_star;
     u8 count;
     u8 pad[2];
     void* entries;
-} ObjSubTable;
+} CourseObjectSubList;
 
 enum LevelObjCategory {
     LVL_OBJ_STANDARD = 0,
@@ -39,14 +39,14 @@ enum LevelObjCategory {
 
 #define LVL_OBJ_STAR(star) ((star) << 5)
 
-typedef struct SimpleEntry {
+typedef struct CourseSimpleObject {
     u16 raw;
     s16 x;
     s16 y;
     s16 z;
-} SimpleEntry;
+} CourseSimpleObject;
 
-typedef struct StandardEntry {
+typedef struct CourseObject {
     u16 raw;
     s16 x;
     s16 y;
@@ -55,24 +55,24 @@ typedef struct StandardEntry {
     s16 rot_y;
     s16 rot_z;
     u16 param;
-} StandardEntry;
+} CourseObject;
 
-typedef struct PathNode {
+typedef struct PathPoint {
     s16 x;
     s16 y;
     s16 z;
-} PathNode;
+} PathPoint;
 
-typedef struct DoorEntry {
+typedef struct CourseDoorEntry {
     s16 x;
     s16 y;
     s16 z;
     s16 angle;
     u16 param;
     u16 type;
-} DoorEntry;
+} CourseDoorEntry;
 
-typedef struct ExitEntry {
+typedef struct CourseExitEntry {
     s16 x;
     s16 y;
     s16 z;
@@ -80,30 +80,30 @@ typedef struct ExitEntry {
     s16 rot_y;
 
     u8 param[4];
-} ExitEntry;
+} CourseExitEntry;
 
-typedef struct TeleportSourceEntry {
+typedef struct WarpSource {
     s16 x;
     s16 y;
     s16 z;
     u16 param;
-} TeleportSourceEntry;
+} WarpSource;
 
-typedef struct TeleportDest {
+typedef struct WarpTarget {
     s16 x;
     s16 y;
     s16 z;
     u16 param;
-} TeleportDest;
+} WarpTarget;
 
-typedef struct FogEntry {
+typedef struct CourseFogEntry {
     u8 enabled;
     u8 color[3];
     u16 near;
     u16 far;
-} FogEntry;
+} CourseFogEntry;
 
-typedef struct ViewEntry {
+typedef struct CourseViewEntry {
     u8 type;
     u8 p1;
     s16 x;
@@ -112,41 +112,41 @@ typedef struct ViewEntry {
     u8 pad[2];
     s16 angle_y;
     u16 pad_c;
-} ViewEntry;
+} CourseViewEntry;
 
-typedef struct Area {
-    struct ObjTable* obj_table;
+typedef struct CourseArea {
+    struct CourseObjectList* obj_table;
     void* bta;
     s8 minimap_id;
     u8 pad[3];
-} Area;
+} CourseArea;
 
-typedef struct LevelRec {
+typedef struct CourseRecord {
     struct CLPSBlock* clps;
-    struct ObjTable* obj_table;
+    struct CourseObjectList* obj_table;
     u16 model_file_id;
     u16 kcl_file_id;
     u16 minimap_tiles_file;
     u16 minimap_palette_file;
-    struct Area* areas;
+    struct CourseArea* areas;
     u8 area_count;
     u8 camera_flags;
     s16 minimap_scale;
     u32 skybox;
-} LevelRec;
+} CourseRecord;
 
-typedef char ObjTableSizeMustBe8[sizeof(ObjTable) == 8 ? 1 : -1];
-typedef char ObjSubTableSizeMustBe8[sizeof(ObjSubTable) == 8 ? 1 : -1];
-typedef char SimpleEntrySizeMustBe8[sizeof(SimpleEntry) == 8 ? 1 : -1];
-typedef char StandardEntrySizeMustBe0x10[sizeof(StandardEntry) == 0x10 ? 1 : -1];
-typedef char DoorEntrySizeMustBe0xc[sizeof(DoorEntry) == 0xc ? 1 : -1];
-typedef char ExitEntrySizeMustBe0xe[sizeof(ExitEntry) == 0xe ? 1 : -1];
-typedef char TeleportSourceEntrySizeMustBe8[sizeof(TeleportSourceEntry) == 8 ? 1 : -1];
-typedef char TeleportDestSizeMustBe8[sizeof(TeleportDest) == 8 ? 1 : -1];
-typedef char FogEntrySizeMustBe8[sizeof(FogEntry) == 8 ? 1 : -1];
-typedef char PathNodeSizeMustBe6[sizeof(PathNode) == 6 ? 1 : -1];
-typedef char ViewEntrySizeMustBe0xe[sizeof(ViewEntry) == 0xe ? 1 : -1];
-typedef char AreaSizeMustBe0xc[sizeof(Area) == 0xc ? 1 : -1];
-typedef char LevelRecSizeMustBe0x1c[sizeof(LevelRec) == 0x1c ? 1 : -1];
+typedef char ObjTableSizeMustBe8[sizeof(CourseObjectList) == 8 ? 1 : -1];
+typedef char ObjSubTableSizeMustBe8[sizeof(CourseObjectSubList) == 8 ? 1 : -1];
+typedef char SimpleEntrySizeMustBe8[sizeof(CourseSimpleObject) == 8 ? 1 : -1];
+typedef char StandardEntrySizeMustBe0x10[sizeof(CourseObject) == 0x10 ? 1 : -1];
+typedef char DoorEntrySizeMustBe0xc[sizeof(CourseDoorEntry) == 0xc ? 1 : -1];
+typedef char ExitEntrySizeMustBe0xe[sizeof(CourseExitEntry) == 0xe ? 1 : -1];
+typedef char TeleportSourceEntrySizeMustBe8[sizeof(WarpSource) == 8 ? 1 : -1];
+typedef char TeleportDestSizeMustBe8[sizeof(WarpTarget) == 8 ? 1 : -1];
+typedef char FogEntrySizeMustBe8[sizeof(CourseFogEntry) == 8 ? 1 : -1];
+typedef char PathNodeSizeMustBe6[sizeof(PathPoint) == 6 ? 1 : -1];
+typedef char ViewEntrySizeMustBe0xe[sizeof(CourseViewEntry) == 0xe ? 1 : -1];
+typedef char AreaSizeMustBe0xc[sizeof(CourseArea) == 0xc ? 1 : -1];
+typedef char LevelRecSizeMustBe0x1c[sizeof(CourseRecord) == 0x1c ? 1 : -1];
 
 #endif

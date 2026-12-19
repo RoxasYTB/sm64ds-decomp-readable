@@ -17,8 +17,8 @@
 
 void menu_draw3_d(void)
 {
-    Ov007MenuState* screen;
-    Ov007MenuState* step;
+    MenuMenuState* screen;
+    MenuMenuState* step;
     int i;
     int j;
     int draw_model = 1;
@@ -63,7 +63,7 @@ void menu_draw3_d(void)
         message_window_draw();
     }
     for (j = 0; j < MENU_ITEM_VIEW_COUNT; j++) {
-        g_menu_work->item_views[j]->Draw(g_menu_work->cameras[1]);
+        g_menu_work->item_views[j]->draw_self(g_menu_work->cameras[1]);
     }
 
     cursor_draw();

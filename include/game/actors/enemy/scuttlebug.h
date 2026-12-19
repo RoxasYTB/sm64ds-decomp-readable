@@ -13,10 +13,10 @@ struct daSpd_c : dActor_c {
     dExtShadowModel_c m_shadow_model;
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     void* m_state_row;
-    Vector3 m_home;
-    Vector3 m_anchor;
+    FxVec3 m_home;
+    FxVec3 m_anchor;
     s32 m_state;
     s32 m_leap_dist;
     s16 m_leap_angle;

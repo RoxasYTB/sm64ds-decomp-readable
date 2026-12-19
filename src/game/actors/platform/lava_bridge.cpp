@@ -19,8 +19,8 @@ enum DaObjFlLondonCAssetId {
     ASSET_FL_LONDON_KCL = 0x05fe
 };
 
-extern ModelFile g_fl_london_model_file;
-extern ClsnFile g_fl_london_collision_file;
+extern ModelFileRef g_fl_london_model_file;
+extern CollisionFileRef g_fl_london_collision_file;
 extern CLPSBlock s_fl_london_clps_block;
 
 daObjFl_London_c* da_obj_fl_london_c_class_init()
@@ -67,9 +67,9 @@ s32 daObjFl_London_c::behavior()
     } else {
         if (m_cooldown == 1) {
             if (m_flag == 0)
-                Sound::play_bank3(NCS_SE_SCT_OPENBRIDGE, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_OPENBRIDGE, m_cam_space_pos);
             else
-                Sound::play_bank3(NCS_SE_SCT_CLOSEBRIDGE, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_CLOSEBRIDGE, m_cam_space_pos);
         }
     }
     m_angle.z = m_prev_angle.z;
@@ -103,5 +103,5 @@ void daObjFl_London_c::update_model_matrix()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_fl_london_model_file(ASSET_FL_LONDON_BMD);
-ClsnFile g_fl_london_collision_file(ASSET_FL_LONDON_KCL);
+ModelFileRef g_fl_london_model_file(ASSET_FL_LONDON_BMD);
+CollisionFileRef g_fl_london_collision_file(ASSET_FL_LONDON_KCL);

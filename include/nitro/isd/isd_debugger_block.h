@@ -1,7 +1,7 @@
 #ifndef PRIVATE_DEBUGGER_BLOCK_H
 #define PRIVATE_DEBUGGER_BLOCK_H
 
-struct DebuggerBlock {
+struct DebuggerArea {
     char pad_00[0x12];
     volatile unsigned short busMirror;
     int flags;

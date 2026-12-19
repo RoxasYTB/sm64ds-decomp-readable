@@ -14,7 +14,7 @@ static inline int tween_lerp(int t, int from, int to)
     return to;
 }
 
-int vec_tween_update(Ov007VecTween* vec_tween)
+int vec_tween_update(MenuVecTween* vec_tween)
 {
     VecFx32 diff;
     if (vec_tween->state == TWEEN_ARRIVED) {
@@ -26,7 +26,7 @@ int vec_tween_update(Ov007VecTween* vec_tween)
                 vec_tween->out->x = tween_lerp(vec_tween->t, vec_tween->from.x, vec_tween->to.x);
                 vec_tween->out->y = tween_lerp(vec_tween->t, vec_tween->from.y, vec_tween->to.y);
                 vec_tween->out->z = tween_lerp(vec_tween->t, vec_tween->from.z, vec_tween->to.z);
-                tween_step_blend((Ov007Tween*)vec_tween);
+                tween_step_blend((MenuTween*)vec_tween);
                 break;
 
             case TWEEN_STEP: {

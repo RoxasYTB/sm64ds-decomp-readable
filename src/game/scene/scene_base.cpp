@@ -13,12 +13,12 @@
 
 #include "engine/math/matrix_2d.h"
 
-namespace GX {
+namespace Gfx {
 void disable_all_banks();
 }
 
 extern "C" {
-extern Matrix2x2 s_identity_matrix2_x2;
+extern Mat2x2 s_identity_matrix2_x2;
 
 extern void initialise3_d_graphics(int arg);
 
@@ -57,13 +57,13 @@ dFdBrightness_c g_soft_reset_brightness_fader;
 
 void dScene_c::reset_hardware_registers()
 {
-    Matrix2x2 m = s_identity_matrix2_x2;
+    Mat2x2 m = s_identity_matrix2_x2;
 
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     GX_SetPower(GX_POWER_ALL);
     REG_POWCNT1 |= 1;
 
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_HBlankIntr(0);
     GX_VBlankIntr(1);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_2D);
@@ -183,7 +183,7 @@ void dScene_c::reset_hardware_registers()
     GXS_SetMasterBrightness(0);
 }
 
-namespace GX {
+namespace Gfx {
 void disable_all_banks()
 {
     GX_DisableBankForLCDC();
@@ -204,7 +204,7 @@ void disable_all_banks()
 
 void dScStage_c::set_vram_banks()
 {
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
     GX_SetBankForBG(GX_VRAM_BG_128_D);
@@ -267,7 +267,7 @@ void dScene_c::after_cleanup_resources(u32 vf_success)
 
 static inline int is_actor_id(fBase_c* base, int id)
 {
-    return base->actorID == id;
+    return base->actor_id_value == id;
 }
 
 int dScene_c::before_behavior()

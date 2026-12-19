@@ -33,7 +33,7 @@ typedef struct OSThread {
     struct OSMutex* mutex;
     OSMutexQueue mutexQueue;
     u32 stackTop;
-    u32 stackBottom;
+    u32 stack_bottom;
     u32 stackWarningOffset;
     u16 joinQueue;
 } OSThread;

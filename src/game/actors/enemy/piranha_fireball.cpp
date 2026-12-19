@@ -60,7 +60,7 @@ const s32 s_trail_particle_by_variant[5] = { 0xa0, 0x105, 0x7f, 0xa0, 0xaf };
 const s32 s_trail_height_by_variant[5] = { 0x78000, 0x46000, 0x82000, 0x78000, 0x6e000 };
 const s32 s_spark_particle_by_variant[5] = { 0xa1, 0x106, 0x80, 0xa1, 0xb0 };
 
-void play_bank3_sound_at_position(unsigned int, const Vector3*);
+void play_bank3_sound_at_position(unsigned int, const FxVec3*);
 
 daFPknBall_c::~daFPknBall_c()
 { }
@@ -96,7 +96,7 @@ void daFPknBall_c::try_drop_item()
             int idx;
             int unlocked = 0;
             for (c = 0; c < FPKN_NUM_CAP_CHARS; c++) {
-                if (SaveData::is_character_unlocked(c) != 0) {
+                if (SaveImage::is_character_unlocked(c) != 0) {
                     unlocked = (unlocked | (1 << c)) & 0xff;
                 }
             }
@@ -126,19 +126,19 @@ void daFPknBall_c::try_drop_item()
 
 void daFPknBall_c::update_visuals()
 {
-    Vector3 pos;
-    Vector3 shadow_pos;
+    FxVec3 pos;
+    FxVec3 shadow_pos;
 
     pos = m_pos;
     if (m_mirrored != 0)
         pos.x *= -1;
     pos.y += s_trail_height_by_variant[m_variant];
 
-    m_trail_effect = Particle::System::new_clean_particle(
+    m_trail_effect = ParticleFx::EffectSystem::new_clean_particle(
             m_trail_effect, s_trail_particle_by_variant[m_variant], pos.x, pos.y, pos.z, 0
     );
 
-    m_spark_effect = (void*)Particle::System::New(
+    m_spark_effect = (void*)ParticleFx::EffectSystem::New(
             (u32)m_spark_effect, s_spark_particle_by_variant[m_variant], pos.x, pos.y, pos.z, 0, 0
     );
 
@@ -158,9 +158,9 @@ int daFPknBall_c::render()
 
 int daFPknBall_c::behavior()
 {
-    Vector3 dust_pos1;
-    Vector3 spark_pos;
-    Vector3 dust_pos2, dust_pos3, dust_arg1, dust_arg2, dust_arg3;
+    FxVec3 dust_pos1;
+    FxVec3 spark_pos;
+    FxVec3 dust_pos2, dust_pos3, dust_arg1, dust_arg2, dust_arg3;
     int flags;
     int clsn_result;
     void* hit_actor;
@@ -220,17 +220,17 @@ int daFPknBall_c::behavior()
                     m_death_state = ENEMY_DEATH_INVINCIBLE_CHAR;
                     m_vert_accel = -FX32_CONST(2);
                     m_terminal_velocity = -FX32_CONST(50);
-                    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+                    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
                     spark_pos = m_pos;
                     spark_pos.y += on_aimed_at_with_egg();
-                    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, spark_pos.x, spark_pos.y, spark_pos.z);
-                    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, spark_pos.x, spark_pos.y, spark_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, spark_pos.x, spark_pos.y, spark_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, spark_pos.x, spark_pos.y, spark_pos.z);
                     update_visuals();
                     md_cc_ac_c.clear();
                     return 1;
                 }
                 {
-                    int hitPlayer = ((daPly_c*)hit_actor)->actorID == ACTOR_PLAYER;
+                    int hitPlayer = ((daPly_c*)hit_actor)->actor_id_value == ACTOR_PLAYER;
                     if (hitPlayer && ((daPly_c*)hit_actor)->m_is_metal == 0
                         && ((daPly_c*)hit_actor)->m_is_vanish == 0) {
                         ((daPly_c*)hit_actor)->burn();
@@ -267,7 +267,7 @@ int daFPknBall_c::behavior()
     m_pos.z += m_speed.z;
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     m_distance_flown += m_horz_speed;
 
     if (m_distance_flown > m_max_distance || m_with_mesh_clsn.is_on_wall() != 0

@@ -37,12 +37,12 @@
 #define OV007_FIGURE_TOUCHED 2
 #define OV007_FIGURE_RISE 4
 
-void title_opening_figure_hook(Ov007Figure* figure)
+void title_opening_figure_hook(MenuFigure* figure)
 {
-    Ov007Model* model = figure->model;
-    Ov007MenuState* step = g_menu_work->states[STATES_STEP];
+    MenuModel* model = figure->model;
+    MenuMenuState* step = g_menu_work->states[STATES_STEP];
     int ticks = step->state_ticks;
-    Matrix4x3* bone = model->model->transforms;
+    Mat4x3* bone = model->model->transforms;
     int no_save_files = menu_is_first_boot_with_no_save();
 
     if (ticks == 1) {
@@ -62,7 +62,7 @@ void title_opening_figure_hook(Ov007Figure* figure)
         offset.z = 0;
 
         if (!(step->state_work & OV007_FIGURE_TOUCHED) && ticks >= OPENING_TOUCH_FIRST_TICK) {
-            Ov007Touch* touch = g_menu_work->touch;
+            MenuTouch* touch = g_menu_work->touch;
             if (touch->cur.touch != 0) {
                 int x = touch->cur.x;
                 if (x >= OPENING_TOUCH_X_MIN && x <= OPENING_TOUCH_X_MAX) {

@@ -20,7 +20,7 @@ extern void OSi_SendToPxi(u16 data);
 extern void OSi_ReloadRomData(void);
 extern void OSi_DoBoot(void);
 extern vu16 OSi_IsResetOccurred;
-extern void OSReadROMArea(u32 src, void* dst, int len);
+extern void read_rom_area(u32 src, void* dst, int len);
 
 void OS_ResetSystem(u32 reset_arg)
 {
@@ -55,13 +55,13 @@ void OSi_ReloadRomData(void)
         len_arm9 -= diff;
     }
 
-    OSReadROMArea(src_arm9, (void*)dst_arm9, (int)len_arm9);
+    read_rom_area(src_arm9, (void*)dst_arm9, (int)len_arm9);
 
     {
         u32 src_arm7 = *(u32*)(p + ROMHDR_ARM7_ROM_OFFSET);
         u32 dst_arm7 = *(u32*)(p + ROMHDR_ARM7_RAM_ADDR);
         u32 len_arm7 = *(u32*)(p + ROMHDR_ARM7_SIZE);
 
-        OSReadROMArea(src_arm7, (void*)dst_arm7, (int)len_arm7);
+        read_rom_area(src_arm7, (void*)dst_arm7, (int)len_arm7);
     }
 }

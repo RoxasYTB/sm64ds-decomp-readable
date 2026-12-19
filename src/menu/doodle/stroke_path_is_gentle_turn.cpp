@@ -5,7 +5,7 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "menu/doodle/doodle.h"
 
-int stroke_path_is_gentle_turn(Ov007StrokePath* path, int point_index, int max_degrees)
+int stroke_path_is_gentle_turn(MenuStrokePath* path, int point_index, int max_degrees)
 {
     int max_angle;
     unsigned short* angles;

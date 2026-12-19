@@ -21,9 +21,9 @@ struct dMgPsOpt_c {
     dMgPsOpt_c();
     ~dMgPsOpt_c();
     void open();
-    void Close();
-    u8 Update();
-    int Draw();
+    void close_panel();
+    u8 refresh_frame();
+    int draw_self();
     int is_idle();
 };
 

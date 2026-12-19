@@ -6,9 +6,9 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjUkiyuka_c : dBgActor_c {
-    struct Resources {
-        SharedFilePtr* model;
-        SharedFilePtr* collision;
+    struct ResourceSet {
+        SharedFileRef* model;
+        SharedFileRef* collision;
         CLPSBlock* clps;
     };
 
@@ -26,8 +26,8 @@ struct daObjUkiyuka_c : dBgActor_c {
     virtual s32 init_resources() = 0;
     virtual s32 cleanup_resources() = 0;
 
-    int cleanup_resources_from(Resources*);
-    int init_resources_from(Resources*, int);
+    int cleanup_resources_from(ResourceSet*);
+    int init_resources_from(ResourceSet*, int);
 };
 
 typedef char DaObjUkiyukaCSizeMustBe0x32c[sizeof(daObjUkiyuka_c) == 0x32c ? 1 : -1];

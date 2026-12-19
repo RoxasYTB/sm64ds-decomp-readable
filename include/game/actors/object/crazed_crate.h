@@ -9,7 +9,7 @@
 
 struct daBttBk_c : dActor_c {
     typedef int (daBttBk_c::*state_func)();
-    struct StateRow {
+    struct StateTableRow {
         state_func enter;
         state_func update;
     };
@@ -21,8 +21,8 @@ struct daBttBk_c : dActor_c {
     dCcAc_c md_cc_ac_c;
 
     dBgCh_Actr m_with_mesh_clsn;
-    Matrix4x3 m_shadow_mtx;
-    StateRow* m_state_row;
+    Mat4x3 m_shadow_mtx;
+    StateTableRow* m_state_row;
     s32 m_state;
     dActor_c* m_carrier;
 

@@ -79,7 +79,7 @@ void run_scene_overlay_hooks(int t);
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
-extern struct OamAttr* g_language_obj_sprites[];
+extern struct OamEntry* g_language_obj_sprites[];
 
 extern u8 g_main_screen_layers;
 extern u8 g_sub_screen_layers;
@@ -118,7 +118,7 @@ int dScMB_c::graphCallback_c::graph_callback3()
 
     if (m_enabled != 0) {
         int language = get_language_index();
-        OamAttr* sprite = g_language_obj_sprites[language];
+        OamEntry* sprite = g_language_obj_sprites[language];
 
         if (m_still_timer == 0) {
             int sprite_angle = m_spin_angle;

@@ -10,7 +10,7 @@
 extern void OS_InitArena(void);
 extern void OS_InitArenaEx(void);
 extern void OS_InitException(void);
-extern void MI_SetWramBank(int cnt);
+extern void MI_SetWramBank(int count);
 extern void OS_InitVAlarm(void);
 extern void CTRDG_Init(void);
 extern void CARD_Init(void);

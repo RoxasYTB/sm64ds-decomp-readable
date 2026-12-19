@@ -11,7 +11,7 @@
 #include "engine/math/calc.h"
 
 extern "C" {
-extern CLPS g_default_clps;
+extern SurfaceParams g_default_clps;
 }
 int d_bg_s_chk_poly_safe(dBgPi* hit);
 
@@ -34,7 +34,7 @@ int dBgCh_Gnd::detect_clsn()
         dBgPi::set_collider(0, o->get_actor_unique_id(), o->get_actor(), o);
         ret = 1;
     }
-    Vector3 owner_pos;
+    FxVec3 owner_pos;
     for (int i = 1; i < NUM_MESH_COLLIDERS; i++) {
         dBgW* obj = g_active_mesh_colliders[i];
         if (obj == 0)
@@ -43,7 +43,7 @@ int dBgCh_Gnd::detect_clsn()
         if (is_owned_by(owner))
             continue;
         if (owner != 0 && is_flag_set(owner, ACTOR_FLAG_CLIP_RENDER)) {
-            const Vector3* position = &owner->m_pos;
+            const FxVec3* position = &owner->m_pos;
             owner_pos.x = position->x;
             owner_pos.y = position->y;
             owner_pos.z = position->z;
@@ -55,7 +55,7 @@ int dBgCh_Gnd::detect_clsn()
             } else {
                 owner_pos.y = owner_pos.y + obj->get_clip_offset_y();
             }
-            Vector3* selfpos = (Vector3*)((int)&this->pos);
+            FxVec3* selfpos = (FxVec3*)((int)&this->pos);
             if (selfpos->y < owner_pos.y - clip_dist)
                 continue;
             if (vec3_horz_dist(selfpos, &owner_pos) > clip_dist)
@@ -127,8 +127,8 @@ int dBgCh_SphCrr::detect_clsn()
             continue;
         if (owner != 0) {
             if (is_flag_set(owner, ACTOR_FLAG_CLIP_RENDER)) {
-                Vector3 owner_pos;
-                Vector3* src = &owner->m_pos;
+                FxVec3 owner_pos;
+                FxVec3* src = &owner->m_pos;
                 owner_pos.x = src->x;
                 owner_pos.y = src->y;
                 owner_pos.z = src->z;
@@ -141,7 +141,7 @@ int dBgCh_SphCrr::detect_clsn()
                 } else {
                     owner_pos.y += o->get_clip_offset_y();
                 }
-                if (vec3_dist((const Vector3*)e, &owner_pos) > hits + reach)
+                if (vec3_dist((const FxVec3*)e, &owner_pos) > hits + reach)
                     continue;
             }
         }
@@ -197,8 +197,8 @@ int dBgCh_SphCrr::detect_clsn_except_slot0()
             continue;
         if (owner != 0 && is_flag_set(owner, ACTOR_FLAG_CLIP_RENDER)) {
             int pos = (int)&((dM3dGSph&)*this).centre;
-            Vector3 owner_pos;
-            Vector3* src = &owner->m_pos;
+            FxVec3 owner_pos;
+            FxVec3* src = &owner->m_pos;
             int clip_dist;
             owner_pos.x = src->x;
             owner_pos.y = src->y;
@@ -211,7 +211,7 @@ int dBgCh_SphCrr::detect_clsn_except_slot0()
             } else {
                 owner_pos.y = owner_pos.y + o->get_clip_offset_y();
             }
-            if (vec3_dist((const Vector3*)pos, &owner_pos) > clip_dist + reach)
+            if (vec3_dist((const FxVec3*)pos, &owner_pos) > clip_dist + reach)
                 continue;
         }
         int hits = o->detect_clsn(*this);
@@ -238,7 +238,7 @@ bool dBgCh_Lin::detect_clsn()
     dActor_c* owner;
     int clip_dist;
     dBgW* e;
-    Vector3* base;
+    FxVec3* base;
     int reach;
     e = g_active_mesh_colliders[0];
     if (e != 0) {
@@ -263,8 +263,8 @@ bool dBgCh_Lin::detect_clsn()
             continue;
         if (owner != 0) {
             if (is_flag_set(owner, ACTOR_FLAG_CLIP_RENDER)) {
-                Vector3 owner_pos;
-                const Vector3* position = &owner->m_pos;
+                FxVec3 owner_pos;
+                const FxVec3* position = &owner->m_pos;
                 owner_pos.x = position->x;
                 owner_pos.y = position->y;
                 owner_pos.z = position->z;
@@ -316,7 +316,7 @@ int dBgCh_Lin::detect_clsn_except_slot0()
     dBgW* o;
     dActor_c* owner;
     int clip_dist;
-    Vector3* base;
+    FxVec3* base;
     int reach;
 
     dM3dGSph& sphere = m_bound_sphere;
@@ -331,8 +331,8 @@ int dBgCh_Lin::detect_clsn_except_slot0()
             continue;
         if (owner != 0) {
             if (is_flag_set(owner, ACTOR_FLAG_CLIP_RENDER)) {
-                Vector3 owner_pos;
-                const Vector3* position = &owner->m_pos;
+                FxVec3 owner_pos;
+                const FxVec3* position = &owner->m_pos;
                 owner_pos.x = position->x;
                 owner_pos.y = position->y;
                 owner_pos.z = position->z;
@@ -390,7 +390,7 @@ extern "C" void d_bg_ch_actr_update_extra_continous_veneer(dBgCh_Actr* self)
     self->update_extra_continous();
 }
 
-void d_bg_s_move_bg_crr_pos(dBgPi* hit, Vector3* pos, Vector316* motion_ang, Vector316* ang)
+void d_bg_s_move_bg_crr_pos(dBgPi* hit, FxVec3* pos, Vector316* motion_ang, Vector316* ang)
 {
     int idx;
     dBgW* obj;
@@ -430,7 +430,7 @@ void d_bg_s_ride_call_back(dBgPi* hit, dActor_c* rider)
 {
     int idx;
     dBgW* entry;
-    StoodOnCallback fn;
+    on_stood_upon fn;
     if (d_bg_s_chk_poly_safe(hit) == 0)
         return;
     idx = hit->get_collider_index();
@@ -517,7 +517,7 @@ void dBgPi::set_collider(int idx, int uid, dActor_c* actor, dBgW* clsn)
     collider = clsn;
 }
 
-void dBgPi::record_hit(int tri_id, SurfaceInfo* src)
+void dBgPi::record_hit(int tri_id, SurfaceProps* src)
 {
     triangle_id = tri_id;
     surface.copy_from(*src);
@@ -570,7 +570,7 @@ dBgPc::dBgPc()
 dBgPc::~dBgPc()
 { }
 
-void surface_info_set(SurfaceInfo* info, CLPS clps, Vector3* normal)
+void surface_info_set(SurfaceProps* info, SurfaceParams clps, FxVec3* normal)
 {
     info->clps.w0 = clps.w0;
     info->clps.w1 = clps.w1;
@@ -579,18 +579,18 @@ void surface_info_set(SurfaceInfo* info, CLPS clps, Vector3* normal)
     info->normal.z = normal->z;
 }
 
-void CLPS::set_default()
+void SurfaceParams::set_default()
 {
     w0 = CLPS_DEFAULT_W0;
     w1 = CLPS_DEFAULT_W1;
 }
 
-int CLPS::get_path_id() const
+int SurfaceParams::get_path_id() const
 {
     return w1 & CLPS_PATH_MASK;
 }
 
-int CLPS::get_sound_type() const
+int SurfaceParams::get_sound_type() const
 {
     return w0 & CLPS_SOUND_TYPE_MASK;
 }
@@ -600,27 +600,27 @@ int surface_info_test_flag0_x20(int* p)
     return p[0] & CLPS_WATER;
 }
 
-int CLPS::get_view_id() const
+int SurfaceParams::get_view_id() const
 {
     return (w0 >> CLPS_VIEW_SHIFT) & CLPS_VIEW_MASK;
 }
 
-int CLPS::get_floor_class() const
+int SurfaceParams::get_floor_class() const
 {
     return (w0 >> CLPS_FLOOR_CLASS_SHIFT) & CLPS_FLOOR_CLASS_MASK;
 }
 
-int CLPS::get_camera_behavior() const
+int SurfaceParams::get_camera_behavior() const
 {
     return (w0 >> CLPS_CAMERA_BEHAVIOR_SHIFT) & CLPS_CAMERA_BEHAVIOR_MASK;
 }
 
-int CLPS::get_surface_type() const
+int SurfaceParams::get_surface_type() const
 {
     return (w0 >> CLPS_SURFACE_TYPE_SHIFT) & CLPS_SURFACE_TYPE_MASK;
 }
 
-int CLPS::is_camera_pass_through() const
+int SurfaceParams::is_camera_pass_through() const
 {
     return w0 & CLPS_CAMERA_PASS_THROUGH;
 }
@@ -630,12 +630,12 @@ extern "C" int clps_is_toxic(int* p)
     return p[0] & CLPS_TOXIC;
 }
 
-int CLPS::is_camera_only() const
+int SurfaceParams::is_camera_only() const
 {
     return w0 & CLPS_CAMERA_ONLY;
 }
 
-void SurfaceInfo::copy_from(const SurfaceInfo& src)
+void SurfaceProps::copy_from(const SurfaceProps& src)
 {
     *reinterpret_cast<u64*>(&clps) = *reinterpret_cast<const u64*>(&src.clps);
     normal.x = src.normal.x;
@@ -643,7 +643,7 @@ void SurfaceInfo::copy_from(const SurfaceInfo& src)
     normal.z = src.normal.z;
 }
 
-void SurfaceInfo::copy_normal_to(Vector3& out) const
+void SurfaceProps::copy_normal_to(FxVec3& out) const
 {
     out.x = normal.x;
     out.y = normal.y;

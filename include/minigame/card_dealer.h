@@ -10,15 +10,15 @@
 #define DEALER_HAND_LOSE_FIRST     1
 #define DEALER_HAND_DEAL_END2      2
 
-struct Dealer {
-    typedef void (Dealer::*state_fn)();
+struct CardDealer {
+    typedef void (CardDealer::*state_fn)();
 
-    Dealer();
-    ~Dealer();
+    CardDealer();
+    ~CardDealer();
 
     int load();
-    void Update();
-    void Draw();
+    void refresh_frame();
+    void draw_self();
     void play_idle();
     int is_idle();
     int is_idle_at_rest();
@@ -37,17 +37,17 @@ struct Dealer {
     void play_win();
     void state_win();
     void reset_matrices();
-    void StateIdle();
+    void run_idle();
 
-    void (Dealer::*m_state)();
-    Vector3 m_pos;
+    void (CardDealer::*m_state)();
+    FxVec3 m_pos;
     s16 m_rot[3];
     s16 m_hand;
 
     dExtBlendAnmModel_c m_model;
 
     dExtSimpleModel_c m_table;
-    MascotWalker m_walker;
+    MinigameMascotWalker m_walker;
     s16* m_deal_counter;
     s16 m_shuffle_left;
     s16 m_deal_done_at;
@@ -58,27 +58,27 @@ struct Dealer {
     s16 m_light_angle;
     s16 m_reserved;
 
-    ModelFile m_model_file;
-    ModelFile m_table_file;
-    AnimFile m_wait_anim;
-    AnimFile m_shuffle_start_anim;
-    AnimFile m_shuffle_anim;
-    AnimFile m_deal_start_anim;
-    AnimFile m_deal_anim;
-    AnimFile m_deal_end_anim;
-    AnimFile m_deal_end2_anim;
-    AnimFile m_deal_wait_anim;
-    AnimFile m_throw_anim;
-    AnimFile m_win_start_anim;
-    AnimFile m_win_anim;
-    AnimFile m_win_end_anim;
-    AnimFile m_lose_anim;
+    ModelFileRef m_model_file;
+    ModelFileRef m_table_file;
+    AnimationFileRef m_wait_anim;
+    AnimationFileRef m_shuffle_start_anim;
+    AnimationFileRef m_shuffle_anim;
+    AnimationFileRef m_deal_start_anim;
+    AnimationFileRef m_deal_anim;
+    AnimationFileRef m_deal_end_anim;
+    AnimationFileRef m_deal_end2_anim;
+    AnimationFileRef m_deal_wait_anim;
+    AnimationFileRef m_throw_anim;
+    AnimationFileRef m_win_start_anim;
+    AnimationFileRef m_win_anim;
+    AnimationFileRef m_win_end_anim;
+    AnimationFileRef m_lose_anim;
     void* m_model_data;
     void* m_table_data;
     s32 m_shuffle_sound_played;
     s32 m_deal_sound_played;
 };
 
-typedef char DealerSizeMustBe0x270[sizeof(Dealer) == 0x270 ? 1 : -1];
+typedef char DealerSizeMustBe0x270[sizeof(CardDealer) == 0x270 ? 1 : -1];
 
 #endif

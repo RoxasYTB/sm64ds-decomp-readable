@@ -9,7 +9,7 @@
 struct daSBird_c : dActor_c {
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
-    Vector3 m_target_pos;
+    FxVec3 m_target_pos;
     s16 m_target_pitch;
     s16 m_target_yaw;
     s16 m_bank;
@@ -35,8 +35,8 @@ struct daSBird_c : dActor_c {
     void attach_to_leader(int);
 };
 
-extern ModelFile g_bird_model_file;
-extern AnimFile g_bird_fly_animation_file;
+extern ModelFileRef g_bird_model_file;
+extern AnimationFileRef g_bird_fly_animation_file;
 
 typedef char DaSBirdCSizeMustBe0x184[sizeof(daSBird_c) == 0x184 ? 1 : -1];
 

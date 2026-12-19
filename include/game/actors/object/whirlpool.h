@@ -13,12 +13,12 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daWater_Tatumaki_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daWater_Tatumaki_c::*enter)();
         int (daWater_Tatumaki_c::*execute)();
     };
 
-    const State* m_state;
+    const MachineState* m_state;
     dExtAnmModel_c m_anm_model;
     dExtAnmTexSRT_c m_texture_transformer;
 
@@ -27,8 +27,8 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
 
     s32 m_pull_height;
     s32 m_pull_radius;
-    Vector3 m_pull_pos;
-    Vector3 m_center;
+    FxVec3 m_pull_pos;
+    FxVec3 m_center;
     s16 m_pull_angle;
     s16 m_pull_spin;
     u32 mParticleID;
@@ -39,7 +39,7 @@ struct daWater_Tatumaki_c : dEnemyBase_c {
     int init_state_drag();
     int state_spin();
     int init_state_spin();
-    int set_state(const State*);
+    int set_state(const MachineState*);
     void update_model_matrix();
 
     int behavior();

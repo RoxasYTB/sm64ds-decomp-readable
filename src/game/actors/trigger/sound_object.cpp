@@ -35,23 +35,23 @@ extern int play_star_sound(dActor_c* actor, u16* counter);
 int sound_obj_play_row_sound(daSoundObj_c* self, u16* counter);
 int sound_obj_play_row_sound_looped(daSoundObj_c* self, u16* counter);
 
-namespace Sound {
+namespace Audio {
 int play_secret_sound(dActor_c* actor, u16* counter);
 int play_small_secret_sound(dActor_c* actor, u16* counter);
 }
 
 struct SoundObjStarter {
-    int func;
+    int irq_handler;
     int this_adjust;
 };
 
-SoundObjStarter s_play_small_secret_sound_starter = { (int)&Sound::play_small_secret_sound, 0 };
+SoundObjStarter s_play_small_secret_sound_starter = { (int)&Audio::play_small_secret_sound, 0 };
 SoundObjStarter s_sound_obj_param5_starter = { (int)&sound_obj_play_row_sound, 0 };
 SoundObjStarter s_play_star_sound_starter = { (int)&play_star_sound, 0 };
 SoundObjStarter s_sound_obj_param6_starter = { (int)&sound_obj_play_row_sound, 0 };
 SoundObjStarter s_sound_obj_param4_starter = { (int)&sound_obj_play_row_sound_looped, 0 };
 SoundObjStarter s_sound_obj_param3_starter = { (int)&sound_obj_play_row_sound, 0 };
-SoundObjStarter s_play_secret_sound_starter = { (int)&Sound::play_secret_sound, 0 };
+SoundObjStarter s_play_secret_sound_starter = { (int)&Audio::play_secret_sound, 0 };
 
 sound_object_callback s_sound_obj_starters_by_param[7] = {
     *(sound_object_callback*)&s_play_secret_sound_starter,
@@ -95,7 +95,7 @@ int daSoundObj_c::init_resources()
                 break;
             if (actor != this) {
                 actor->mark_for_destruction();
-                Sound::play_sub(current, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
+                Audio::play_sub(current, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
             }
         }
 
@@ -112,7 +112,7 @@ int daSoundObj_c::behavior()
         || (m_counter > SOUND_OBJ_MAX_QUIET_FRAMES && g_sub_volume <= SOUND_VOLUME_MAX)) {
         mark_for_destruction();
         if (g_sub_sound_id != NCS_BGM_CLEAR) {
-            Sound::play_sub(g_sub_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
+            Audio::play_sub(g_sub_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
     if (param1 != SOUND_OBJ_ROW_KEEP_ON_LOUD_MUSIC) {
@@ -128,11 +128,11 @@ int sound_obj_play_row_sound(daSoundObj_c* self, u16* counter)
 {
     if (*counter < self->m_counter_limit - SOUND_OBJ_FADE_OUT_FRAMES) {
         int vol = self->m_volume;
-        Sound::play_sub(
+        Audio::play_sub(
                 self->m_sound_id, vol, SOUND_VOLUME_MAX, (SOUND_VOLUME_MAX - vol) << 12, self->m_loop
         );
         *counter += 1;
-    } else if (Sound::play_sub(self->m_sound_id, SOUND_VOLUME_MAX, 0, POOL_DIST, self->m_loop)) {
+    } else if (Audio::play_sub(self->m_sound_id, SOUND_VOLUME_MAX, 0, POOL_DIST, self->m_loop)) {
         return 1;
     }
     return 0;
@@ -142,7 +142,7 @@ int sound_obj_play_row_sound_looped(daSoundObj_c* self, u16* counter)
 {
     if (counter[0] < self->m_counter_limit) {
         int vol = self->m_volume;
-        if (Sound::play_sub(
+        if (Audio::play_sub(
                     self->m_sound_id,
                     vol,
                     SOUND_VOLUME_MAX,
@@ -153,7 +153,7 @@ int sound_obj_play_row_sound_looped(daSoundObj_c* self, u16* counter)
             self->m_counter_limit = 1;
         counter[0]++;
     } else if (self->m_counter_limit == 0) {
-        if (Sound::play_sub(self->m_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 1) != 0)
+        if (Audio::play_sub(self->m_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 1) != 0)
             return 1;
     }
     return 0;

@@ -24,8 +24,8 @@ typedef struct NNSSndSeqPlayer {
     u16 seqType;
     u16 pad2;
     u16 seqNo;
-    u16 seqArcIndex;
-    u8 playerNo;
+    u16 seq_arc_index;
+    u8 player_no;
     u8 prio;
     s16 volume;
     u8 initVolume;
@@ -33,7 +33,7 @@ typedef struct NNSSndSeqPlayer {
     u16 pad3_;
 } NNSSndSeqPlayer;
 
-typedef char NNSSndSeqPlayer_size_must_be_0x44[sizeof(NNSSndSeqPlayer) == 0x44 ? 1 : -1];
+typedef char NNSSndSeqPlayerSizeMustBe0x44[sizeof(NNSSndSeqPlayer) == 0x44 ? 1 : -1];
 
 typedef struct NNSSndHandle {
     NNSSndSeqPlayer* player;
@@ -43,12 +43,12 @@ void NNS_SndPlayerSetVolume(NNSSndHandle* handle, int volume);
 void NNS_SndPlayerSetInitialVolume(NNSSndHandle* handle, int volume);
 void NNS_SndPlayerMoveVolume(NNSSndHandle* handle, int targetVolume, int frames);
 void NNS_SndPlayerSetChannelPriority(NNSSndHandle* handle, int priority);
-void NNS_SndPlayerSetTrackMute(NNSSndHandle* handle, int trackBitMask, int flag);
-void NNS_SndPlayerSetTrackVolume(NNSSndHandle* handle, int trackBitMask, int volume);
-void NNS_SndPlayerSetTrackPitch(NNSSndHandle* handle, int trackBitMask, int pitch);
-void NNS_SndPlayerSetTrackPan(NNSSndHandle* handle, int trackBitMask, int pan);
-void NNS_SndPlayerSetTrackModDepth(NNSSndHandle* handle, int trackBitMask, int depth);
-void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle* handle, int trackBitMask, int speed);
+void NNS_SndPlayerSetTrackMute(NNSSndHandle* handle, int track_bit_mask, int flag);
+void NNS_SndPlayerSetTrackVolume(NNSSndHandle* handle, int track_bit_mask, int volume);
+void NNS_SndPlayerSetTrackPitch(NNSSndHandle* handle, int track_bit_mask, int pitch);
+void NNS_SndPlayerSetTrackPan(NNSSndHandle* handle, int track_bit_mask, int pan);
+void NNS_SndPlayerSetTrackModDepth(NNSSndHandle* handle, int track_bit_mask, int depth);
+void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle* handle, int track_bit_mask, int speed);
 void NNS_SndPlayerSetTempoRatio(NNSSndHandle* handle, int ratio);
 
 #ifdef __cplusplus

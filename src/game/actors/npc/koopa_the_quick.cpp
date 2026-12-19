@@ -75,7 +75,7 @@ enum DaRNkCAssetId {
 #define AFTER_RACE_STEP_CHAT_MESSAGE 7
 #define AFTER_RACE_STEP_WAIT_CHAT_END 8
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -159,18 +159,18 @@ extern state_func s_r_nk_states[6];
 extern "C" unsigned int sound_play_bank3_2_d(unsigned int id);
 extern signed char g_current_sublevel;
 extern u8 g_show_race_timer;
-void play_bank3_sound_at_position(u32 a, const Vector3* b);
+void play_bank3_sound_at_position(u32 a, const FxVec3* b);
 extern u8 g_msg_choice_result;
-extern Timer g_race_timer;
+extern CourseTimer g_race_timer;
 
-extern ModelFile gda_r_nk_nokonoko_model_file;
-extern AnimFile g_r_nk_nokonoko_walk_st_animation_file;
-extern AnimFile g_r_nk_nokonoko_walk_animation_file;
-extern AnimFile gda_r_nk_nokonoko_walk_ed_animation_file;
-extern AnimFile gda_r_nk_nokonoko_wait1_animation_file;
-extern AnimFile gda_r_nk_nokonoko_wait2_animation_file;
-extern AnimFile g_nokonoko_jump_st_animation_file;
-extern AnimFile g_nokonoko_jump_ed_animation_file;
+extern ModelFileRef gda_r_nk_nokonoko_model_file;
+extern AnimationFileRef g_r_nk_nokonoko_walk_st_animation_file;
+extern AnimationFileRef g_r_nk_nokonoko_walk_animation_file;
+extern AnimationFileRef gda_r_nk_nokonoko_walk_ed_animation_file;
+extern AnimationFileRef gda_r_nk_nokonoko_wait1_animation_file;
+extern AnimationFileRef gda_r_nk_nokonoko_wait2_animation_file;
+extern AnimationFileRef g_nokonoko_jump_st_animation_file;
+extern AnimationFileRef g_nokonoko_jump_ed_animation_file;
 
 int* da_r_nk_c_class_init(void)
 {
@@ -206,7 +206,7 @@ int daRNk_c::init_resources()
     m_terminal_velocity = -FX32_CONST(60);
     m_with_mesh_clsn.init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
     m_path_ptr.from_id(param1 & R_NK_PARAM_PATH_ID_MASK);
-    m_num_path_pts = m_path_ptr.NumNodes();
+    m_num_path_pts = m_path_ptr.count_points();
     m_cur_path_pt = 0;
     m_prev_path_pt.x = m_pos.x;
     m_prev_path_pt.y = m_pos.y;
@@ -239,7 +239,7 @@ int daRNk_c::cleanup_resources()
     g_nokonoko_jump_st_animation_file.release();
     g_nokonoko_jump_ed_animation_file.release();
     if (m_is_racing)
-        Sound::stop_loaded_music_layer2();
+        Audio::stop_loaded_music_layer2();
     return 1;
 }
 
@@ -252,7 +252,7 @@ int daRNk_c::behavior()
     update_pos(&md_cc_ac_c);
     update_wm_clsn(m_with_mesh_clsn, 0);
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     update_model_and_shadow();
     return 1;
 }
@@ -266,7 +266,7 @@ int daRNk_c::render()
 
 void daRNk_c::update_model_and_shadow()
 {
-    struct Vector3 v;
+    struct FxVec3 v;
     vec3_asr(&v, &this->m_pos, R_NK_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, this->m_angle.y);
@@ -283,9 +283,9 @@ void daRNk_c::update_model_and_shadow()
 void daRNk_c::state_wait_before_race()
 {
     unsigned short val;
-    struct Vector3 v;
+    struct FxVec3 v;
     daRFlag_c* flag;
-    struct Vector3* sp;
+    struct FxVec3* sp;
 
     val = this->m_state_timer;
     if (val != 0) {
@@ -339,7 +339,7 @@ void daRNk_c::state_show_init_text()
                 return;
             {
                 unsigned int msg;
-                Vector3 v;
+                FxVec3 v;
                 if (this->m_is_talking_to_mario == 0) {
                     msg = MSG_OFFER_NOT_MARIO;
                 } else if (g_current_sublevel == ALT_LEVEL_ID) {
@@ -405,12 +405,12 @@ void daRNk_c::state_race()
                 this->m_step++;
             return;
         case RACE_STEP_WAIT_TALK_END:
-            Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
+            Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
             if (this->m_player->get_talk_state() != PLAYER_TALK_NONE)
                 return;
-            Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
+            Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
             play_bank3_sound_at_position(SFX4_D, &this->m_cam_space_pos);
-            Sound::load_and_set_music_layer2(MUSIC_RACE);
+            Audio::load_and_set_music_layer2(MUSIC_RACE);
             this->m_is_racing = 1;
             this->m_step++;
             SET_ANIM(this, ANIM_RUN_START, kAnimPlayOnce);
@@ -439,7 +439,7 @@ void daRNk_c::state_race()
             status = detect_bowling_ball();
 
             if (this->get_subtraction(
-                        this->m_prev_angle.y, cstd::atan2(this->m_floor_normal.x, this->m_floor_normal.z)
+                        this->m_prev_angle.y, CoreLib::atan2(this->m_floor_normal.x, this->m_floor_normal.z)
                 )
                 >= FX32_CONST(6))
                 speed_scale = this->m_floor_normal.y * R_NK_SLOPE_GAIN - FX32_CONST(6);
@@ -515,9 +515,9 @@ void daRNk_c::state_race()
             SET_ANIM(this, ANIM_LAND, kAnimPlayOnce);
             this->m_anm_model.curr_frame = 0;
             {
-                Vector3 dust_pos = this->m_pos;
+                FxVec3 dust_pos = this->m_pos;
                 dust_pos.y += DUST_HEIGHT;
-                Particle::System::new_simple(PTCL_LANDING_DUST, dust_pos.x, dust_pos.y, dust_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_LANDING_DUST, dust_pos.x, dust_pos.y, dust_pos.z);
             }
             return;
         default:
@@ -549,9 +549,9 @@ void daRNk_c::state_stop()
 
 void daRNk_c::state_after_race()
 {
-    Vector3 player_pos;
-    Vector3 msg_pos;
-    Vector3 star_pos;
+    FxVec3 player_pos;
+    FxVec3 msg_pos;
+    FxVec3 star_pos;
     unsigned int msg;
     unsigned short t;
     unsigned short* tp;
@@ -571,7 +571,7 @@ void daRNk_c::state_after_race()
             if (this->m_state_timer != 0)
                 return;
             {
-                Vector3* pp = &this->m_player->m_pos;
+                FxVec3* pp = &this->m_player->m_pos;
                 player_pos.x = pp->x;
                 player_pos.y = pp->y;
                 player_pos.z = pp->z;
@@ -584,7 +584,7 @@ void daRNk_c::state_after_race()
             this->m_step++;
             SET_ANIM(this, ANIM_TALK, kAnimLoop);
             if (this->m_has_finished == 0) {
-                Sound::stop_loaded_music_layer2();
+                Audio::stop_loaded_music_layer2();
                 sound_play_bank3_2_d(SFX4_D);
                 this->m_is_racing = 0;
                 this->m_has_finished = 1;
@@ -647,7 +647,7 @@ void daRNk_c::state_after_race()
             }
             return;
         case AFTER_RACE_STEP_IDLE: {
-            Vector3* pp = &this->m_player->m_pos;
+            FxVec3* pp = &this->m_player->m_pos;
             player_pos.x = pp->x;
             player_pos.y = pp->y;
             player_pos.z = pp->z;
@@ -721,7 +721,7 @@ int daRNk_c::follow_path()
     prev_z = p->m_prev_path_pt.z;
     dz = target_z - pos_z;
     dzc = target_z - prev_z;
-    p->m_target_angle_y = cstd::atan2(dx, dz);
+    p->m_target_angle_y = CoreLib::atan2(dx, dz);
     int dot = (dxc >> 0xc) * (dx >> 0xc) + (dzc >> 0xc) * (dz >> 0xc);
     if (dot <= 0 || vec3_dist(&p->m_pos, &p->m_path_target) < (p->m_horz_speed >> 1)) {
         int v = p->m_path_target.x;
@@ -798,7 +798,7 @@ void daRNk_c::play_footsteps()
         play_bank3_sound_at(SFX_FOOTSTEP, &this->m_cam_space_pos);
         this->m_footstep_done = 1;
         s16 ang = this->m_angle.y + 0x4000;
-        Vector3 pos = this->m_pos;
+        FxVec3 pos = this->m_pos;
         pos.y += FX32_CONST(30);
         if (kind <= R_NK_FOOT_A_LAST) {
             pos.x -= FX_SinIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
@@ -807,7 +807,7 @@ void daRNk_c::play_footsteps()
             pos.x += FX_SinIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
             pos.z += FX_CosIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
         }
-        Particle::System::new_simple(PTCL_FOOTSTEP_DUST, pos.x, pos.y, pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_FOOTSTEP_DUST, pos.x, pos.y, pos.z);
     } else {
         this->m_footstep_done = 0;
     }
@@ -817,11 +817,11 @@ state_func s_r_nk_states[6] = {
     &daRNk_c::state_wait_before_race, &daRNk_c::state_show_init_text, &daRNk_c::state_race,
     &daRNk_c::state_decelerate,       &daRNk_c::state_stop,           &daRNk_c::state_after_race,
 };
-ModelFile gda_r_nk_nokonoko_model_file(ASSET_NOKONOKO_BMD);
-AnimFile g_r_nk_nokonoko_walk_st_animation_file(ASSET_NOKONOKO_WALK_ST_BCA);
-AnimFile g_r_nk_nokonoko_walk_animation_file(ASSET_NOKONOKO_WALK_BCA);
-AnimFile gda_r_nk_nokonoko_walk_ed_animation_file(ASSET_NOKONOKO_WALK_ED_BCA);
-AnimFile gda_r_nk_nokonoko_wait1_animation_file(ASSET_NOKONOKO_WAIT1_BCA);
-AnimFile gda_r_nk_nokonoko_wait2_animation_file(ASSET_NOKONOKO_WAIT2_BCA);
-AnimFile g_nokonoko_jump_st_animation_file(ASSET_NOKONOKO_JUMP_ST_BCA);
-AnimFile g_nokonoko_jump_ed_animation_file(ASSET_NOKONOKO_JUMP_ED_BCA);
+ModelFileRef gda_r_nk_nokonoko_model_file(ASSET_NOKONOKO_BMD);
+AnimationFileRef g_r_nk_nokonoko_walk_st_animation_file(ASSET_NOKONOKO_WALK_ST_BCA);
+AnimationFileRef g_r_nk_nokonoko_walk_animation_file(ASSET_NOKONOKO_WALK_BCA);
+AnimationFileRef gda_r_nk_nokonoko_walk_ed_animation_file(ASSET_NOKONOKO_WALK_ED_BCA);
+AnimationFileRef gda_r_nk_nokonoko_wait1_animation_file(ASSET_NOKONOKO_WAIT1_BCA);
+AnimationFileRef gda_r_nk_nokonoko_wait2_animation_file(ASSET_NOKONOKO_WAIT2_BCA);
+AnimationFileRef g_nokonoko_jump_st_animation_file(ASSET_NOKONOKO_JUMP_ST_BCA);
+AnimationFileRef g_nokonoko_jump_ed_animation_file(ASSET_NOKONOKO_JUMP_ED_BCA);

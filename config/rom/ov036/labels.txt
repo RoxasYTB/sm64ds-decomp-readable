@@ -1,0 +1,189 @@
+_ZN16daObjRcBuranko_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
+_ZN16daObjRcBuranko_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
+_ZN16daObjRcBuranko_c19update_model_matrixEv kind:function(arm,size=0x48) addr:0x0211123c
+_ZN16daObjRcBuranko_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x02111284
+_ZN16daObjRcBuranko_c6renderEv kind:function(arm,size=0x28) addr:0x021112c8
+_ZN16daObjRcBuranko_c8behaviorEv kind:function(arm,size=0x8c) addr:0x021112f0
+_ZN16daObjRcBuranko_c14init_resourcesEv kind:function(arm,size=0x98) addr:0x0211137c
+_Z30da_obj_rc_buranko_c_class_initv kind:function(arm,size=0x30) addr:0x02111414
+_ZN19daObjRc_Kaitendai_cD1Ev kind:function(arm,size=0x50) addr:0x02111444
+_ZN19daObjRc_Kaitendai_cD0Ev kind:function(arm,size=0x64) addr:0x02111494
+_ZN19daObjRc_Kaitendai_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x021114f8
+_ZN19daObjRc_Kaitendai_c14init_resourcesEv kind:function(arm,size=0x38) addr:0x0211150c
+_Z32da_obj_rc_kaitendai_c_class_initv kind:function(arm,size=0x3c) addr:0x02111544
+_ZN14daObjRc_Hane_cD1Ev kind:function(arm,size=0x30) addr:0x02111580
+_ZN14daObjRc_Hane_cD0Ev kind:function(arm,size=0x44) addr:0x021115b0
+_ZN14daObjRc_Hane_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x021115f4
+_ZN14daObjRc_Hane_c22update_model_transformEv kind:function(arm,size=0x84) addr:0x02111618
+_ZN14daObjRc_Hane_c6renderEv kind:function(arm,size=0x24) addr:0x0211169c
+_ZN14daObjRc_Hane_c8behaviorEv kind:function(arm,size=0x194) addr:0x021116c0
+_ZN14daObjRc_Hane_c14init_resourcesEv kind:function(arm,size=0xb0) addr:0x02111854
+_Z27da_obj_rc_hane_c_class_initv kind:function(arm,size=0x38) addr:0x02111904
+_ZN16daObjRc_Tikuwa_cD1Ev kind:function(arm,size=0x4c) addr:0x0211193c
+_ZN16daObjRc_Tikuwa_cD0Ev kind:function(arm,size=0x60) addr:0x02111988
+_ZN16daObjRc_Tikuwa_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x021119e8
+_ZN16daObjRc_Tikuwa_c18on_pending_destroyEv kind:function(arm,size=0x4) addr:0x02111a2c
+_ZN16daObjRc_Tikuwa_c6renderEv kind:function(arm,size=0x34) addr:0x02111a30
+_ZN16daObjRc_Tikuwa_c8behaviorEv kind:function(arm,size=0x154) addr:0x02111a64
+_ZN16daObjRc_Tikuwa_c14init_resourcesEv kind:function(arm,size=0xec) addr:0x02111bb8
+_ZN16daObjRc_Tikuwa_c11on_stood_onEP8dActor_c kind:function(arm,size=0x20) addr:0x02111ca4
+_ZN16daObjRc_Tikuwa_c13on_stood_uponEPvPS_P8dActor_c kind:function(arm,size=0x14) addr:0x02111cc4
+_Z29da_obj_rc_tikuwa_c_class_initv kind:function(arm,size=0x3c) addr:0x02111cd8
+_ZN18daObjRc_Guruguru_cD1Ev kind:function(arm,size=0x44) addr:0x02111d14
+_ZN18daObjRc_Guruguru_cD0Ev kind:function(arm,size=0x58) addr:0x02111d58
+_ZN18daObjRc_Guruguru_c17cleanup_resourcesEv kind:function(arm,size=0x48) addr:0x02111db0
+_ZN18daObjRc_Guruguru_c6renderEv kind:function(arm,size=0x28) addr:0x02111df8
+_ZN18daObjRc_Guruguru_c8behaviorEv kind:function(arm,size=0x90) addr:0x02111e20
+_ZN18daObjRc_Guruguru_c14init_resourcesEv kind:function(arm,size=0xac) addr:0x02111eb0
+_Z31da_obj_rc_guruguru_c_class_initv kind:function(arm,size=0x30) addr:0x02111f5c
+_ZN16daObjRc_Dorifu_cD1Ev kind:function(arm,size=0x80) addr:0x02111f8c
+_ZN16daObjRc_Dorifu_cD0Ev kind:function(arm,size=0x94) addr:0x0211200c
+_ZN16daObjRc_Dorifu_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x021120a0
+_ZN16daObjRc_Dorifu_c14init_resourcesEv kind:function(arm,size=0x14) addr:0x021120b4
+_Z29da_obj_rc_dorifu_c_class_initv kind:function(arm,size=0x90) addr:0x021120c8
+_ZN15daObjRcCarpet_cD1Ev kind:function(arm,size=0x70) addr:0x02112158
+_ZN15daObjRcCarpet_cD0Ev kind:function(arm,size=0x84) addr:0x021121c8
+_ZN15daObjRcCarpet_c21update_clsn_transformEv kind:function(arm,size=0x74) addr:0x0211224c
+_ZN15daObjRcCarpet_c22update_model_transformEv kind:function(arm,size=0x58) addr:0x021122c0
+_ZN15daObjRcCarpet_c17cleanup_resourcesEv kind:function(arm,size=0x60) addr:0x02112318
+_ZN15daObjRcCarpet_c6renderEv kind:function(arm,size=0x50) addr:0x02112378
+_ZN15daObjRcCarpet_c8behaviorEv kind:function(arm,size=0x84) addr:0x021123c8
+_ZN15daObjRcCarpet_c14init_resourcesEv kind:function(arm,size=0xec) addr:0x0211244c
+_Z29da_obj_rc_carpet_c_class_initv kind:function(arm,size=0x78) addr:0x02112538
+__sinit_rainbow_swing.cpp kind:function(arm,size=0x6c) addr:0x021125b0
+__sinit_rainbow_rotating_platform.cpp kind:function(arm,size=0x6c) addr:0x0211261c
+__sinit_ship_wing.cpp kind:function(arm,size=0x40) addr:0x02112688
+__sinit_donut_block.cpp kind:function(arm,size=0x68) addr:0x021126c8
+__sinit_rainbow_armed_platform.cpp kind:function(arm,size=0x6c) addr:0x02112730
+__sinit_tricky_triangles.cpp kind:function(arm,size=0x1a8) addr:0x0211279c
+__sinit_flying_carpet.cpp kind:function(arm,size=0x98) addr:0x02112944
+.p__sinit_rainbow_swing.cpp kind:data(word) addr:0x021129dc
+.p__sinit_rainbow_rotating_platform.cpp kind:data(word) addr:0x021129e0
+.p__sinit_ship_wing.cpp kind:data(word) addr:0x021129e4
+.p__sinit_donut_block.cpp kind:data(word) addr:0x021129e8
+.p__sinit_rainbow_armed_platform.cpp kind:data(word) addr:0x021129ec
+.p__sinit_tricky_triangles.cpp kind:data(word) addr:0x021129f0
+.p__sinit_flying_carpet.cpp kind:data(word) addr:0x021129f4
+s_rainbow_cruise_minimap_tiles kind:data(any) addr:0x02112a00
+s_rainbow_cruise_star_camera kind:data(any) addr:0x02112a04
+s_rainbow_cruise_area0_obj_table kind:data(any) addr:0x02112a08
+s_rainbow_cruise_obj_table kind:data(any) addr:0x02112a10
+s_rainbow_cruise_areas kind:data(any) addr:0x02112a18
+s_rainbow_cruise_teleport_sources kind:data(any) addr:0x02112a24
+s_rainbow_cruise_teleport_dests kind:data(any) addr:0x02112a34
+s_rainbow_cruise_area0_star3_objects kind:data(any) addr:0x02112a44
+s_rainbow_cruise_area0_obj_sub_tables kind:data(any) addr:0x02112a54
+s_rainbow_cruise_level_info kind:data(any) addr:0x02112a6c ambiguous
+s_obj_rc_dorifu_clps2 kind:data(any) addr:0x02112a88
+s_rc_rift02_clps_block kind:data(any) addr:0x02112aa8 ambiguous
+s_obj_rc_guruguru_clps kind:data(any) addr:0x02112ac8
+s_obj_rc_dorifu_clps4 kind:data(any) addr:0x02112ae8
+s_rc_rift01_clps_block kind:data(any) addr:0x02112b08 ambiguous
+s_obj_rc_carpet_clps0 kind:data(any) addr:0x02112b28
+s_obj_rc_tikuwa_clps kind:data(any) addr:0x02112b48
+s_obj_rc_buranko_clps kind:data(any) addr:0x02112b68
+s_obj_rc_dorifu_clps3 kind:data(any) addr:0x02112b88
+s_obj_rc_carpet_clps1 kind:data(any) addr:0x02112ba8 ambiguous
+s_obj_rc_kaitendai_clps kind:data(any) addr:0x02112bc8
+s_obj_rc_dorifu_clps0 kind:data(any) addr:0x02112be8
+s_obj_rc_dorifu_clps1 kind:data(any) addr:0x02112c08
+s_rainbow_cruise_paths kind:data(any) addr:0x02112c28
+s_rainbow_cruise_entrances kind:data(any) addr:0x02112c54
+s_rainbow_cruise_obj_sub_tables kind:data(any) addr:0x02112c94
+s_rainbow_cruise_views kind:data(any) addr:0x02112cd4
+s_rainbow_cruise_clps kind:data(any) addr:0x02112d1c
+s_rainbow_cruise_path_nodes kind:data(any) addr:0x02112dfc
+s_rainbow_cruise_area0_simple_objects kind:data(any) addr:0x0211306c
+s_rainbow_cruise_area0_objects kind:data(any) addr:0x02113384
+_ZTI16daObjRcBuranko_c kind:data(any) addr:0x02113a54
+_ZTS16daObjRcBuranko_c kind:data(any) addr:0x02113a60
+g_profile_rc_buranko kind:data(any) addr:0x02113a74 ambiguous
+_ZTV16daObjRcBuranko_c kind:data(any) addr:0x02113a98
+da_obj_rc_buranko_c_vtbl_slot2 kind:data(any) addr:0x02113aa0 ambiguous
+da_obj_rc_buranko_c_vtbl_slot9 kind:data(any) addr:0x02113abc ambiguous
+da_obj_rc_buranko_c_vtbl_slot30 kind:data(any) addr:0x02113b10 ambiguous
+s_rc_kaitendai_spin_step kind:data(any) addr:0x02113b18
+s_rc_kaitendai_reverse_spin_step kind:data(any) addr:0x02113b1c
+_ZTI19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b20
+s_rc_kaitendai_resources kind:data(any) addr:0x02113b2c
+_ZTS19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b38
+g_profile_rc_kaiten kind:data(any) addr:0x02113b50 ambiguous
+_ZTV19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b74
+da_obj_rc_kaitendai_c_vtbl_slot2 kind:data(any) addr:0x02113b7c ambiguous
+da_obj_rc_kaitendai_c_vtbl_slot3 kind:data(any) addr:0x02113b80 ambiguous
+da_obj_rc_kaitendai_c_vtbl_slot7 kind:data(any) addr:0x02113b90 ambiguous
+_ZTI14daObjRc_Hane_c kind:data(any) addr:0x02113bf4
+_ZTS14daObjRc_Hane_c kind:data(any) addr:0x02113c00
+da_obj_rc_hane_c_type_name_tail0_x8 kind:data(any) addr:0x02113c08 ambiguous
+g_profile_rc_hane kind:data(any) addr:0x02113c14 ambiguous
+_ZTV14daObjRc_Hane_c kind:data(any) addr:0x02113c38
+da_obj_rc_hane_c_vtbl_slot4 kind:data(any) addr:0x02113c48 ambiguous
+_ZTI16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cb4
+_ZTS16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cc0
+da_obj_rc_tikuwa_c_type_name_tail0_xc kind:data(any) addr:0x02113ccc ambiguous
+g_profile_rc_tikuwa kind:data(any) addr:0x02113cd4 ambiguous
+_ZTV16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cf8
+da_obj_rc_tikuwa_c_vtbl_slot14 kind:data(any) addr:0x02113d30 ambiguous
+s_rc_guruguru_assets kind:data(any) addr:0x02113d78
+_ZTI18daObjRc_Guruguru_c kind:data(any) addr:0x02113d84
+_ZTS18daObjRc_Guruguru_c kind:data(any) addr:0x02113d90
+g_profile_rc_guruguru kind:data(any) addr:0x02113da8 ambiguous
+g_profile_rc_guruguru_vtbl_header kind:data(any) addr:0x02113dc4 ambiguous
+_ZTV18daObjRc_Guruguru_c kind:data(any) addr:0x02113dcc
+_ZTI16daObjRc_Dorifu_c kind:data(any) addr:0x02113e4c
+_ZTS16daObjRc_Dorifu_c kind:data(any) addr:0x02113e58
+g_profile_rc_dorifu kind:data(any) addr:0x02113e6c ambiguous
+s_rc_dorifu_resources kind:data(any) addr:0x02113e88
+_ZTV16daObjRc_Dorifu_c kind:data(any) addr:0x02113ecc
+_ZTI15daObjRcCarpet_c kind:data(any) addr:0x02113f4c
+s_rc_carpet_resources kind:data(any) addr:0x02113f58
+_ZTS15daObjRcCarpet_c kind:data(any) addr:0x02113f64
+g_profile_rc_carpet kind:data(any) addr:0x02113f78 ambiguous
+_ZTV15daObjRcCarpet_c kind:data(any) addr:0x02113f9c
+da_obj_rc_carpet_c_vtbl_slot22 kind:data(any) addr:0x02113ff4 ambiguous
+da_obj_rc_carpet_c_vtbl_slot29 kind:data(any) addr:0x02114010 ambiguous
+g_rc_buranko_collision_file kind:bss addr:0x02114020
+g_rc_buranko_model_file kind:bss addr:0x02114028
+@387 kind:bss addr:0x02114030
+@386 kind:bss addr:0x0211403c
+g_rc_kaiten_collision_file kind:bss addr:0x02114048
+g_rc_kaiten_model_file kind:bss addr:0x02114050
+@624 kind:bss addr:0x02114058
+@162 kind:bss addr:0x02114064
+g_rc_hane_model_file kind:bss addr:0x02114070
+@307 kind:bss addr:0x02114078
+g_rc_tikuwa_collision_file kind:bss addr:0x02114084
+g_rc_tikuwa_model_file kind:bss addr:0x0211408c
+@151 kind:bss addr:0x02114094
+@150 kind:bss addr:0x021140a0
+g_rc_guruguru_model_file kind:bss addr:0x021140ac
+g_rc_guruguru_collision_file kind:bss addr:0x021140b4
+@67 kind:bss addr:0x021140bc
+@68 kind:bss addr:0x021140c8
+g_rc_dorifu1_collision_file kind:bss addr:0x021140d4
+g_rc_dorifu4_collision_file kind:bss addr:0x021140dc
+g_rc_dorifu2_model_file kind:bss addr:0x021140e4
+g_rc_dorifu2_collision_file kind:bss addr:0x021140ec
+g_rc_dorifu0_collision_file kind:bss addr:0x021140f4
+g_rc_dorifu1_model_file kind:bss addr:0x021140fc
+g_rc_dorifu3_model_file kind:bss addr:0x02114104
+g_rc_dorifu4_model_file kind:bss addr:0x0211410c
+g_rc_dorifu3_collision_file kind:bss addr:0x02114114
+g_rc_dorifu0_model_file kind:bss addr:0x0211411c
+@362 kind:bss addr:0x02114124
+@363 kind:bss addr:0x02114130
+@364 kind:bss addr:0x0211413c
+@365 kind:bss addr:0x02114148
+@366 kind:bss addr:0x02114154
+@367 kind:bss addr:0x02114160
+@368 kind:bss addr:0x0211416c
+@370 kind:bss addr:0x02114178
+@361 kind:bss addr:0x02114184
+@369 kind:bss addr:0x02114190
+g_rc_carpet_wait_animation_file kind:bss addr:0x0211419c
+g_rc_carpet_model_file kind:bss addr:0x021141a4
+g_rc_carpet_collision_file kind:bss addr:0x021141ac
+@453 kind:bss addr:0x021141b4
+@455 kind:bss addr:0x021141c0
+@454 kind:bss addr:0x021141cc
+s_rc_carpet_bss_tail kind:bss addr:0x021141d8

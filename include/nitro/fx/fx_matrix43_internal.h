@@ -3,9 +3,9 @@
 
 #include "nitro/fx/fx_types.h"
 
-typedef union Mtx43 {
+typedef union MtxFx43Raw {
     int a[12];
     VecFx32 r[4];
-} Mtx43;
+} MtxFx43Raw;
 
 #endif

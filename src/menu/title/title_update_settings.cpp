@@ -5,7 +5,7 @@
 
 void title_update_settings(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     int ticks = work->states[STATES_STEP]->state_ticks;
     if (ticks == 0) {
         work->states[STATES_BUTTONS]->requested_state = BUTTONS_SETTINGS;

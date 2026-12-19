@@ -41,21 +41,21 @@ enum DAFishAssetId {
 #define FISH_WANDER_MIN_FRAMES 60
 
 struct DaFishState {
-    void (daFish_c::*func)();
+    void (daFish_c::*irq_handler)();
 };
 
-extern AnimFile g_fish_wait_animation_file;
-extern ModelFile g_fish_model_file;
-extern ModelFile g_fish_a_model_file;
-extern ModelFile g_fish_b_model_file;
-extern AnimFile g_fish_swim_animation_file;
-extern AnimFile g_fish_ab_swim_animation_file;
-extern SharedFilePtr* const s_fish_model_files[3] = {
+extern AnimationFileRef g_fish_wait_animation_file;
+extern ModelFileRef g_fish_model_file;
+extern ModelFileRef g_fish_a_model_file;
+extern ModelFileRef g_fish_b_model_file;
+extern AnimationFileRef g_fish_swim_animation_file;
+extern AnimationFileRef g_fish_ab_swim_animation_file;
+extern SharedFileRef* const s_fish_model_files[3] = {
     &g_fish_model_file,
     &g_fish_a_model_file,
     &g_fish_b_model_file,
 };
-extern SharedFilePtr* const s_fish_swim_animation_files[3] = {
+extern SharedFileRef* const s_fish_swim_animation_files[3] = {
     &g_fish_swim_animation_file,
     &g_fish_ab_swim_animation_file,
     &g_fish_ab_swim_animation_file,
@@ -72,7 +72,7 @@ enum {
     FLEE_SOUND = 0xc2,
 };
 
-static inline BCAFile* loaded_bca(SharedFilePtr* ptr)
+static inline BCAFile* loaded_bca(SharedFileRef* ptr)
 {
     return (BCAFile*)ptr->file_ptr;
 }
@@ -112,16 +112,16 @@ s32 daFish_c::init_resources()
 
 s32 daFish_c::behavior()
 {
-    Vector3 shifted_pos;
+    FxVec3 shifted_pos;
     daFish_c* spawner;
     if (m_is_spawner != 0) {
-        (this->*s_fish_states[m_state].func)();
+        (this->*s_fish_states[m_state].irq_handler)();
     } else {
         spawner = (daFish_c*)dActor_c::find_with_id(m_spawner_id);
         if (spawner == 0 || spawner->is_spawner_idle() != 0) {
             mark_for_destruction();
         } else {
-            (this->*s_fish_states[m_state].func)();
+            (this->*s_fish_states[m_state].irq_handler)();
             update_pos(0);
             m_state_timer++;
         }
@@ -158,8 +158,8 @@ s32 daFish_c::cleanup_resources()
 
 void daFish_c::state_wait_for_player()
 {
-    Vector3 diff;
-    Vector3 pos;
+    FxVec3 diff;
+    FxVec3 pos;
     int n;
     int i;
     unsigned int kind;
@@ -240,9 +240,9 @@ void daFish_c::state_wait_school_gone()
         this->m_state = STATE_WAIT_FOR_PLAYER;
 }
 
-void daFish_c::StateIdle()
+void daFish_c::run_idle()
 {
-    Vector3 d;
+    FxVec3 d;
     int st = this->m_state_timer;
     if (st == 0) {
         unsigned r = random_int_internal(&g_actor_rng.value);
@@ -282,7 +282,7 @@ void daFish_c::StateIdle()
 void daFish_c::state_flee()
 {
     daPly_c* pl;
-    Vector3 v;
+    FxVec3 v;
     if (this->m_state_timer == 0) {
         this->m_max_speed = (random_int_internal(&g_actor_rng.value) & 0x3fff) + FX32_CONST(13);
         this->m_trigger_dist = (((unsigned int)random_int_internal(&g_actor_rng.value) % 300) + 500) << 12;
@@ -308,7 +308,7 @@ void daFish_c::state_flee()
 
 void daFish_c::state_wander()
 {
-    Vector3 v;
+    FxVec3 v;
     dActor_c* spawner = dActor_c::find_with_id(this->m_spawner_id);
     vec3_sub(&v, &this->m_pos, &spawner->m_pos);
     if (dec_if_above0_byte(&this->m_wander_timer) != 0) {
@@ -323,7 +323,7 @@ void daFish_c::state_wander()
 
 void daFish_c::state_turn_about()
 {
-    Vector3 v;
+    FxVec3 v;
     if (!approach_linear(this->m_prev_angle.y, this->m_target_angle, this->m_turn_speed))
         return;
     {
@@ -381,17 +381,17 @@ void daFish_c::on_fish_gone()
     }
 }
 
-ModelFile g_fish_model_file(ASSET_FISH_BMD);
-ModelFile g_fish_a_model_file(ASSET_FISH_A_BMD);
-ModelFile g_fish_b_model_file(ASSET_FISH_B_BMD);
-AnimFile g_fish_swim_animation_file(ASSET_FISH_SWIM_BCA);
-AnimFile g_fish_wait_animation_file(ASSET_FISH_WAIT_BCA);
-AnimFile g_fish_ab_swim_animation_file(ASSET_FISH_AB_SWIM_BCA);
+ModelFileRef g_fish_model_file(ASSET_FISH_BMD);
+ModelFileRef g_fish_a_model_file(ASSET_FISH_A_BMD);
+ModelFileRef g_fish_b_model_file(ASSET_FISH_B_BMD);
+AnimationFileRef g_fish_swim_animation_file(ASSET_FISH_SWIM_BCA);
+AnimationFileRef g_fish_wait_animation_file(ASSET_FISH_WAIT_BCA);
+AnimationFileRef g_fish_ab_swim_animation_file(ASSET_FISH_AB_SWIM_BCA);
 DaFishState s_fish_states[7] = {
     { &daFish_c::state_wait_for_player },
     { (void(daFish_c::*)()) & daFish_c::state_wait_player_away },
     { &daFish_c::state_wait_school_gone },
-    { &daFish_c::StateIdle },
+    { &daFish_c::run_idle },
     { &daFish_c::state_flee },
     { &daFish_c::state_wander },
     { &daFish_c::state_turn_about },

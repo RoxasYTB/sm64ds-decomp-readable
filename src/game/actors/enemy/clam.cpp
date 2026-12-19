@@ -31,9 +31,9 @@ enum {
     STATE_LUNGE = 1
 };
 
-extern AnimFile g_obj_shell_close_animation_file;
-extern ModelFile g_obj_shell_model_file;
-extern AnimFile g_obj_shell_open_animation_file;
+extern AnimationFileRef g_obj_shell_close_animation_file;
+extern ModelFileRef g_obj_shell_model_file;
+extern AnimationFileRef g_obj_shell_open_animation_file;
 
 daObjShell_c* da_obj_shell_c_class_init()
 {
@@ -59,9 +59,9 @@ int daObjShell_c::behavior()
         case STATE_SHUT:
             if (m_anm_model.will_hit_frame(OBJ_SHELL_CLOSE_SNAP_FRAME)) {
                 play_bank3_sound_at(NCS_SE_SCT_SHELL_CLOSE, &m_cam_space_pos);
-                Vector3 shut_puff = m_pos;
+                FxVec3 shut_puff = m_pos;
                 shut_puff.y += FX32_CONST(50);
-                Particle::System::new_simple(PTCL_CLAM_SHUT, shut_puff.x, shut_puff.y, shut_puff.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_CLAM_SHUT, shut_puff.x, shut_puff.y, shut_puff.z);
                 m_shut_timer = OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES;
                 m_state_timer = 0;
                 md_cc_ac_c.flags &= ~DCC_DISABLED;
@@ -69,9 +69,9 @@ int daObjShell_c::behavior()
                 if (m_state_timer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT
                     && dist_to_c_player() < FX32_CONST(500)) {
                     play_bank3_sound_at(NCS_SE_SCT_SHELL_OPEN, &m_cam_space_pos);
-                    Vector3 lunge_puff = m_pos;
+                    FxVec3 lunge_puff = m_pos;
                     lunge_puff.y += FX32_CONST(50);
-                    Particle::System::new_simple(PTCL_CLAM_LUNGE, lunge_puff.x, lunge_puff.y, lunge_puff.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_CLAM_LUNGE, lunge_puff.x, lunge_puff.y, lunge_puff.z);
                     m_state_timer = 0;
                     m_state = STATE_LUNGE;
                     m_anm_model.set_anim(
@@ -104,9 +104,9 @@ int daObjShell_c::behavior()
     if (md_cc_ac_c.other_owner != 0) {
         daPly_c* touched = static_cast<daPly_c*>(dActor_c::find_with_id(md_cc_ac_c.other_owner));
         if (touched != 0) {
-            int isPlayer = touched->actorID == ACTOR_PLAYER;
+            int isPlayer = touched->actor_id_value == ACTOR_PLAYER;
             if (isPlayer != 0) {
-                Vector3 hurt_from = m_pos;
+                FxVec3 hurt_from = m_pos;
                 touched->hurt(hurt_from, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
             }
         }
@@ -114,7 +114,7 @@ int daObjShell_c::behavior()
 
     m_anm_model.advance();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -140,6 +140,6 @@ void daObjShell_c::update_model_transform()
     m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_obj_shell_model_file(ASSET_OBJ_SHELL_BMD);
-AnimFile g_obj_shell_open_animation_file(ASSET_OBJ_SHELL_OPEN_BCA);
-AnimFile g_obj_shell_close_animation_file(ASSET_OBJ_SHELL_CLOSE_BCA);
+ModelFileRef g_obj_shell_model_file(ASSET_OBJ_SHELL_BMD);
+AnimationFileRef g_obj_shell_open_animation_file(ASSET_OBJ_SHELL_OPEN_BCA);
+AnimationFileRef g_obj_shell_close_animation_file(ASSET_OBJ_SHELL_CLOSE_BCA);

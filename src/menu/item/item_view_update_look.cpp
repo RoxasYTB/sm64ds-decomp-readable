@@ -19,9 +19,9 @@
 #define ITEM_LIT_COLOR 0x7fff
 #define ITEM_FULL_ALPHA (31 << FX32_SHIFT)
 
-void Ov007ItemView::update_look()
+void MenuItemView::update_look()
 {
-    Ov007Item* item = this->item;
+    MenuItem* item = this->item;
     int dims = 0;
     int fades = 0;
     int slides = 0;
@@ -36,11 +36,11 @@ void Ov007ItemView::update_look()
                 int degrees = (progress * (item->wiggle_frames * TITLE_WIGGLE_DEGREES_PER_FRAME)) >> 0xc;
                 int angle = FX_DivS32(degrees << 0x10, DEGREES_PER_TURN);
                 fx16 sine;
-                int decay;
+                s32 decay;
                 u16 id;
-                int wave;
-                int amplitude;
-                int tilt;
+                s32 wave;
+                s32 amplitude;
+                s32 tilt;
 
                 sine = FX_SinIdx((u16)angle >> 4);
                 decay = FX32_ONE - progress;
@@ -79,7 +79,7 @@ void Ov007ItemView::update_look()
                 break;
             case ITEM_VIEW_KIND_SETTINGS: {
                 u16 id = item->id;
-                Ov007BootArgs* boot_args = g_menu_work->settings->boot_args;
+                MenuBootArgs* boot_args = g_menu_work->settings->boot_args;
                 s16 item_state = item->state->current_state;
 
                 if ((item_state == ITEM_PRESSED
@@ -88,7 +88,7 @@ void Ov007ItemView::update_look()
                          || (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on == 0)))
                     || (id == BUTTON_BACKLIGHT_ON && boot_args->backlight_on == 0)
                     || (id == BUTTON_BACKLIGHT_OFF && boot_args->backlight_on != 0)) {
-                    Ov007Sprite* sprite = this->sprite;
+                    MenuSprite* sprite = this->sprite;
                     sprite->tex_s = sprite->width;
                 } else if (item_state != ITEM_PRESSED
                            && (id == BUTTON_SOUND_MODE

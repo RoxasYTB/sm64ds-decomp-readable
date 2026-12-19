@@ -8,7 +8,7 @@ enum DAObjBkFallBlockAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ResourceDescriptor s_bk_fall_block_resources;
+extern ResourceSpec s_bk_fall_block_resources;
 
 daObjBk_Fall_Block_c* da_obj_bk_fall_block_c_class_init()
 {
@@ -25,12 +25,12 @@ s32 daObjBk_Fall_Block_c::cleanup_resources()
     return cleanup_resources_from(&s_bk_fall_block_resources);
 }
 
-ModelFile g_bk_down_b_model_file(ASSET_BK_DOWN_B_BMD);
-ClsnFile g_bk_down_b_collision_file(ASSET_BK_DOWN_B_KCL);
+ModelFileRef g_bk_down_b_model_file(ASSET_BK_DOWN_B_BMD);
+CollisionFileRef g_bk_down_b_collision_file(ASSET_BK_DOWN_B_KCL);
 
 extern struct CLPSBlock s_obj_bk_fall_block_clps;
 
-ResourceDescriptor s_bk_fall_block_resources = {
+ResourceSpec s_bk_fall_block_resources = {
     &g_bk_down_b_model_file,
     &g_bk_down_b_collision_file,
     &s_obj_bk_fall_block_clps,

@@ -13,8 +13,8 @@ enum DAObjIceBoardAssetId {
 
 #define OBJ_ICE_BOARD_CLSN_SCALE 0x199
 
-extern ModelFile da_obj_ice_board_c_model_file;
-extern ClsnFile da_obj_ice_board_c_clsn_file;
+extern ModelFileRef da_obj_ice_board_c_model_file;
+extern CollisionFileRef da_obj_ice_board_c_clsn_file;
 
 extern CLPSBlock g_ice_board_clps;
 
@@ -38,7 +38,7 @@ int daObjIceBoard_c::init_resources()
 int daObjIceBoard_c::behavior()
 {
     if (!m_mesh_collider.is_enabled())
-        m_mesh_collider.Enable(this);
+        m_mesh_collider.enable_for(this);
     return 1;
 }
 
@@ -69,10 +69,10 @@ void daObjIceBoard_c::on_ground_pounded(dActor_c& other)
 
 void daObjIceBoard_c::kill()
 {
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
-    Particle::System::new_simple(PTCL_ICE_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_ICE_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_ICE_BREAK_C, m_pos.x, m_pos.y, m_pos.z);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    ParticleFx::EffectSystem::new_simple(PTCL_ICE_BREAK_A, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_ICE_BREAK_B, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_ICE_BREAK_C, m_pos.x, m_pos.y, m_pos.z);
     mark_for_destruction();
 }
 
@@ -82,5 +82,5 @@ void daObjIceBoard_c::on_hit_by_mega_char(daPly_c& player)
     kill();
 }
 
-ModelFile da_obj_ice_board_c_model_file(ASSET_OBJ_ICE_BOARD_BMD);
-ClsnFile da_obj_ice_board_c_clsn_file(ASSET_OBJ_ICE_BOARD_KCL);
+ModelFileRef da_obj_ice_board_c_model_file(ASSET_OBJ_ICE_BOARD_BMD);
+CollisionFileRef da_obj_ice_board_c_clsn_file(ASSET_OBJ_ICE_BOARD_KCL);

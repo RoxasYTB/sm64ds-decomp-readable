@@ -39,15 +39,15 @@ fx32 FX_Sqrt(fx32 a)
 
 fx32 FX_InvSqrt(fx32 x)
 {
-    s64 quotient;
+    s64 quot;
 
     if (x > 0) {
         FX_InvAsync(x);
         FX_SqrtAsync(x);
-        quotient = FX_GetDivResultFx64c();
+        quot = FX_GetDivResultFx64c();
         CP_WaitSqrt();
 
-        return (s32)((quotient * (s32)REG_SQRT_RESULT + (s64)FX_SQRT_ROUND * (1LL << 32))
+        return (s32)((quot * (s32)REG_SQRT_RESULT + (s64)FX_SQRT_ROUND * (1LL << 32))
                      >> (32 + FX_SQRT_RESULT_SHIFT));
     }
 

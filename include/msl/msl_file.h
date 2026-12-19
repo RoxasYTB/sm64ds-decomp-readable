@@ -33,18 +33,18 @@ enum __io_states {
 };
 
 typedef struct {
-    unsigned int open_mode : 2;
-    unsigned int io_mode : 3;
-    unsigned int buffer_mode : 2;
-    unsigned int file_kind : 3;
-    unsigned int file_orientation : 2;
-    unsigned int binary_io : 1;
+    unsigned int open_flags : 2;
+    unsigned int io_direction : 3;
+    unsigned int buffering : 2;
+    unsigned int file_type : 3;
+    unsigned int file_orient : 2;
+    unsigned int binary_mode : 1;
 } __file_modes;
 
 typedef struct {
-    unsigned int io_state : 3;
-    unsigned int free_buffer : 1;
-    unsigned char eof;
+    unsigned int io_status : 3;
+    unsigned int owns_buffer : 1;
+    unsigned char at_eof;
     unsigned char error;
 } __file_state;
 
@@ -72,6 +72,6 @@ struct _FILE {
 };
 typedef struct _FILE FILE;
 
-typedef char FILE_size_must_be_0x4c[sizeof(FILE) == 0x4c ? 1 : -1];
+typedef char FILESizeMustBe0x4c[sizeof(FILE) == 0x4c ? 1 : -1];
 
 #endif

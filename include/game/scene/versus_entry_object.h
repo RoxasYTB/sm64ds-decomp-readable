@@ -17,27 +17,27 @@
 #include "engine/model/model_shadow.h"
 #include "game/scene/versus_entry_mesh.h"
 
-struct UnknownVsPlayer {
-    enum MovementState {
-        MOVE_IDLE = 0,
-        MOVE_TO_SLOT,
-        MOVE_WAIT_FOR_EXIT,
-        MOVE_TURN_TO_EXIT,
-        MOVE_AT_EXIT,
-        MOVE_RUN_OFF_STAGE,
-        MOVE_FINISHED,
-        MOVE_CHOOSE_POSE,
-        MOVE_WAIT_FOR_POSE_SOUND,
-        MOVE_POSE_PARTICLES
+struct VsEntryPlayer {
+    enum EntryMoveState {
+        MOTION_IDLE = 0,
+        MOTION_TO_SLOT,
+        MOTION_WAIT_FOR_EXIT,
+        MOTION_TURN_TO_EXIT,
+        MOTION_AT_EXIT,
+        MOTION_RUN_OFF_STAGE,
+        MOTION_FINISHED,
+        MOTION_CHOOSE_POSE,
+        MOTION_WAIT_POSE_SOUND,
+        MOTION_POSE_PARTICLES
     };
 
-    enum AnimationState {
-        ANIM_NONE = 0,
-        ANIM_WALK_SOUNDS,
-        ANIM_WAIT_FOR_NEXT,
-        ANIM_WAIT_FOR_IDLE,
-        ANIM_SLOW_GAIT,
-        ANIM_FAST_GAIT
+    enum EntryAnimPhase {
+        ANIMATION_NONE = 0,
+        ANIMATION_WALK_SOUNDS,
+        ANIMATION_WAIT_NEXT,
+        ANIMATION_WAIT_IDLE,
+        ANIMATION_SLOW_GAIT,
+        ANIMATION_FAST_GAIT
     };
 
     dExtBlendAnmModel_c m_model;
@@ -46,9 +46,9 @@ struct UnknownVsPlayer {
     dExtShadowModel_c m_shadow;
     s32 m_move_state;
     s32 m_anim_state;
-    Vector3 m_position;
-    Vector3 m_target_pos;
-    Vector3 m_exit_pos;
+    FxVec3 m_position;
+    FxVec3 m_target_pos;
+    FxVec3 m_exit_pos;
     s32 m_speed;
     s32 m_max_speed;
     s32 m_vert_speed;
@@ -62,8 +62,8 @@ struct UnknownVsPlayer {
     u8 m_wait_timer;
     u8 pad_157;
 
-    UnknownVsPlayer();
-    ~UnknownVsPlayer();
+    VsEntryPlayer();
+    ~VsEntryPlayer();
 
     void move_to_slot();
     void move_wait_for_exit();
@@ -86,20 +86,20 @@ struct UnknownVsPlayer {
     int is_idle();
     int start_idle();
 
-    int update_camera(Vector3* at, Vector3* pos);
+    int update_camera(FxVec3* at, FxVec3* pos);
     void start_run_off_stage();
     int is_at_exit();
     void restore_bone_translations();
     void render();
 
     void behavior();
-    int init(unsigned char kind, unsigned char playerNo, int x);
+    int init(unsigned char kind, unsigned char player_no, int x);
 };
 
-typedef char UnknownVsPlayerSizeMustBe0x158[sizeof(UnknownVsPlayer) == 0x158 ? 1 : -1];
+typedef char UnknownVsPlayerSizeMustBe0x158[sizeof(VsEntryPlayer) == 0x158 ? 1 : -1];
 
 struct dEntObj_c : dBase_c {
-    enum SceneState {
+    enum SceneMode {
         STATE_IDLE = 0,
         STATE_WAIT_FOR_EXIT,
         STATE_RUN_OFF_STAGE
@@ -108,10 +108,10 @@ struct dEntObj_c : dBase_c {
     dPa_c m_particle;
     dExtSimpleModel_c m_model;
     dExtAnmModel_c m_anm_model;
-    UnknownVsPlayer m_players[4];
-    EntryMesh m_mesh;
-    Vector3 m_cam_pos;
-    Vector3 m_cam_target;
+    VsEntryPlayer m_players[4];
+    VsEntryMesh m_mesh;
+    FxVec3 m_cam_pos;
+    FxVec3 m_cam_target;
     u8 m_anim_active;
     u8 m_state;
     u8 m_focused_player;
@@ -127,11 +127,11 @@ struct dEntObj_c : dBase_c {
     void send_players_to_exits();
     void stop_select_anim();
 
-    int play_select_anim_when_idle(int playerNo);
+    int play_select_anim_when_idle(int player_no);
     void walk_players_to_slots();
-    void set_marker_position(int playerNo);
-    int get_exit_x(int playerNo);
-    int get_standing_x(int playerNo);
+    void set_marker_position(int player_no);
+    int get_exit_x(int player_no);
+    int get_standing_x(int player_no);
     void set_camera();
 };
 

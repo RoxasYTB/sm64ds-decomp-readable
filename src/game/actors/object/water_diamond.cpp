@@ -15,11 +15,11 @@ enum DAObjWcObj03ActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile g_wc_obj03_model_file;
+extern ModelFileRef g_wc_obj03_model_file;
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daObjWc_Obj03_c* da_obj_wc_obj03_c_class_init()
@@ -60,7 +60,7 @@ int daObjWc_Obj03_c::behavior()
     }
     update_model_transform();
     m_cylinder.clear();
-    m_cylinder.Update();
+    m_cylinder.refresh_frame();
     return 1;
 }
 
@@ -124,10 +124,10 @@ void daObjWc_Obj03_c::check_clsn_with_player()
         return;
     m_active = 1;
     water->m_target_pos_y = m_pos.y;
-    Sound::play_bank3(NCS_SE_SCT_WATERLEVEL_SWITCH, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_WATERLEVEL_SWITCH, m_cam_space_pos);
 }
 
-ModelFile g_wc_obj03_model_file(ASSET_WC_OBJ03_BMD);
+ModelFileRef g_wc_obj03_model_file(ASSET_WC_OBJ03_BMD);
 
 extern "C" SpawnInfo<daObjWc_Obj03_c> g_profile_wc_obj03 = {
     da_obj_wc_obj03_c_class_init, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000

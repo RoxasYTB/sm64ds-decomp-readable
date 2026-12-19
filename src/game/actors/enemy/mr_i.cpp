@@ -58,25 +58,25 @@
 #define EYKN_TURN_SPEED 0xc8
 #define EYKN_NUM_TEXTURE_SEQUENCES 2
 
-ModelFile g_eykn_model_file(0x02f7);
-TexSeqFile g_eykn_close_texture_sequence_file(0x02f8);
-TexSeqFile g_eykn_open_texture_sequence_file(0x02fb);
-AnimFile g_eykn_death_animation_file(0x02f9);
+ModelFileRef g_eykn_model_file(0x02f7);
+TexPatternFileRef g_eykn_close_texture_sequence_file(0x02f8);
+TexPatternFileRef g_eykn_open_texture_sequence_file(0x02fb);
+AnimationFileRef g_eykn_death_animation_file(0x02f9);
 
-daEykn_c::State g_eykn_states[3] = {
+daEykn_c::MachineState g_eykn_states[3] = {
     { &daEykn_c::st_wait_init, &daEykn_c::st_wait_main },
     { &daEykn_c::st_attack_init, &daEykn_c::st_attack_main },
     { &daEykn_c::st_die_init, &daEykn_c::st_die_main },
 };
 
 extern "C" {
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 
 extern s8 g_current_sublevel;
-extern ModelFile g_abuku_model_file;
-extern SharedFilePtr* const g_eykn_texture_sequence_files[2]
+extern ModelFileRef g_abuku_model_file;
+extern SharedFileRef* const g_eykn_texture_sequence_files[2]
         = { &g_eykn_close_texture_sequence_file, &g_eykn_open_texture_sequence_file };
-extern SharedFilePtr* const g_eykn_death_animation_file_ptr = &g_eykn_death_animation_file;
+extern SharedFileRef* const g_eykn_death_animation_file_ptr = &g_eykn_death_animation_file;
 }
 
 enum {
@@ -102,7 +102,7 @@ daEykn_c::~daEykn_c()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daEykn_c::update_circling()
@@ -217,12 +217,12 @@ void daEykn_c::look_for_player()
         return;
     if (vec3_dist(&m_pos, &p->m_pos) > WATCH_RANGE)
         return;
-    if (AngleDiff(vec3_horz_angle(&m_pos, &p->m_pos), m_angle.y) > WATCH_FOV)
+    if (angle_delta(vec3_horz_angle(&m_pos, &p->m_pos), m_angle.y) > WATCH_FOV)
         return;
     int px = p->m_pos.x;
     int pz = p->m_pos.z;
     int py = p->m_pos.y + FX32_CONST(140);
-    Vector3 v;
+    FxVec3 v;
     v.x = px;
     v.y = py;
     v.z = pz;
@@ -235,14 +235,14 @@ void daEykn_c::look_for_player()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == PLAYER;
+    return actor->actor_id_value == PLAYER;
 }
 
 void daEykn_c::check_attacks()
 {
     dActor_c* egg = find_egg(md_cc_ac_pos_c);
     if ((egg != 0 && is_actor_id(egg, YOSHI_EGG)) || find_explosion_actor(md_cc_ac_pos_c) != 0) {
-        Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         set_state(STATE_DIE);
         return;
     }
@@ -258,15 +258,15 @@ void daEykn_c::check_attacks()
         return;
 
     if (md_cc_ac_pos_c.hit_flags & KILL_HIT) {
-        mParticleID0 = Particle::System::New(mParticleID0, DEATH_PTCL0, m_pos.x, m_pos.y, m_pos.z, 0, 0);
-        mParticleID1 = Particle::System::new_clean_particle(
+        mParticleID0 = ParticleFx::EffectSystem::New(mParticleID0, DEATH_PTCL0, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+        mParticleID1 = ParticleFx::EffectSystem::new_clean_particle(
                 mParticleID1, DEATH_PTCL1, m_pos.x, m_pos.y, m_pos.z, 0
         );
         set_state(STATE_DIE);
         return;
     }
 
-    Vector3 hv;
+    FxVec3 hv;
     hv.x = m_pos.x;
     hv.y = m_pos.y;
     hv.z = m_pos.z;
@@ -301,19 +301,19 @@ int daEykn_c::st_die_main()
 
     id0 = mParticleID0;
     if (id0 != 0 && mParticleID1 != 0) {
-        Particle::System* p0;
-        Particle::System* p1;
-        mParticleID0 = Particle::System::New(id0, DEATH_PTCL0, m_pos.x, m_pos.y, m_pos.z, 0, 0);
-        mParticleID1 = Particle::System::new_clean_particle(
+        ParticleFx::EffectSystem* p0;
+        ParticleFx::EffectSystem* p1;
+        mParticleID0 = ParticleFx::EffectSystem::New(id0, DEATH_PTCL0, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+        mParticleID1 = ParticleFx::EffectSystem::new_clean_particle(
                 mParticleID1, DEATH_PTCL1, m_pos.x, m_pos.y, m_pos.z, 0
         );
-        p0 = Particle::System::from_unique_id(mParticleID0);
-        p1 = Particle::System::from_unique_id(mParticleID1);
+        p0 = ParticleFx::EffectSystem::from_unique_id(mParticleID0);
+        p1 = ParticleFx::EffectSystem::from_unique_id(mParticleID1);
         if (p0 != 0) {
-            p0->callbackScale = EYKN_DEATH_PTCL_SCALE;
+            p0->callback_scale = EYKN_DEATH_PTCL_SCALE;
         }
         if (p1 != 0) {
-            p1->callbackScale = EYKN_DEATH_PTCL_SCALE;
+            p1->callback_scale = EYKN_DEATH_PTCL_SCALE;
         }
     }
 
@@ -355,7 +355,7 @@ int daEykn_c::st_die_main()
         case DIE_STEP_DESPAWN: {
             if (is_actor_id(this, SMALL_MR_I)) {
                 int yadj, zcopy, y, z, x;
-                Vector3 pos;
+                FxVec3 pos;
                 y = m_pos.y;
                 z = m_pos.z;
                 yadj = FX32_CONST(120);
@@ -371,9 +371,9 @@ int daEykn_c::st_die_main()
                 if (is_actor_id(this, BIG_MR_I)) {
                     unsigned char star = (param1 & EYKN_PARAM_MASK);
                     untrack_and_spawn_star(m_star_track_id, star, m_pos, EYKN_STAR_SPAWN_KIND);
-                    Particle::System::new_simple(PTCL_TRIPLE_POOF_A, m_pos.x, m_pos.y, m_pos.z);
-                    Particle::System::new_simple(PTCL_TRIPLE_POOF_B, m_pos.x, m_pos.y, m_pos.z);
-                    Particle::System::new_simple(PTCL_TRIPLE_POOF_C, m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_TRIPLE_POOF_A, m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_TRIPLE_POOF_B, m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_TRIPLE_POOF_C, m_pos.x, m_pos.y, m_pos.z);
                 }
             }
             play_bank3_sound_at(NCS_SE_SCT_ENEMYDOWN, &m_cam_space_pos);
@@ -413,10 +413,10 @@ int daEykn_c::st_die_init()
 int daEykn_c::st_attack_main()
 {
     Vector316 rot;
-    Vector3 target1;
-    Vector3 target2;
-    Vector3 pos;
-    Vector3 target3;
+    FxVec3 target1;
+    FxVec3 target2;
+    FxVec3 pos;
+    FxVec3 target3;
     s16 ang;
 
     {
@@ -603,7 +603,7 @@ void daEykn_c::on_pending_destroy()
 
 int daEykn_c::render()
 {
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
     m_anm_model.render(&this->dActor_c::m_scale);
     return 1;
 }
@@ -614,7 +614,7 @@ int daEykn_c::behavior()
     make_vanish_luigi_work_by_ptr(&md_cc_ac_pos_c);
     m_turn_ref_angle_y = m_angle.y;
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     update_model_transform();
     return 1;
 }
@@ -630,7 +630,7 @@ s32 daEykn_c::init_resources()
 
     int i;
     for (i = 0; i < EYKN_NUM_TEXTURE_SEQUENCES; i++) {
-        SharedFilePtr* seq = g_eykn_texture_sequence_files[i];
+        SharedFileRef* seq = g_eykn_texture_sequence_files[i];
         dExtAnmTexPat_c::load_file(*seq);
         BMDFile* bmd2 = (BMDFile*)g_eykn_model_file.file_ptr;
         BTPFile* btp = (BTPFile*)seq->file_ptr;
@@ -643,7 +643,7 @@ s32 daEykn_c::init_resources()
         return 0;
 
     if (is_actor_id(this, SMALL_MR_I)) {
-        Vector3 v;
+        FxVec3 v;
         v.x = 0;
         v.y = -FX32_CONST(75);
         v.z = 0;
@@ -656,7 +656,7 @@ s32 daEykn_c::init_resources()
         m_scale = FX32_CONST(1.0);
     } else {
         if (is_actor_id(this, BIG_MR_I)) {
-            Vector3 v;
+            FxVec3 v;
             v.x = 0;
             v.y = -FX32_CONST(150);
             v.z = 0;

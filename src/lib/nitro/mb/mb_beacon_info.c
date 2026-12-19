@@ -81,7 +81,7 @@ extern MbBeacon bsendBuf;
 void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent);
 int MBi_ReadIconInfo(const char* file_pathp, char* iconp, int char_flag);
 void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s);
-int mystrlen(const u16* str);
+int mb_strlen(const u16* str);
 void MB_AddGameInfo(MBGameInfo* n);
 void MB_InitSendGameInfoStatus(void);
 void MBi_ClearSendStatus(void);
@@ -111,11 +111,11 @@ void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent)
         MI_CpuCopy16(parent, &info->fixed.parent, sizeof(MBUserInfo));
     }
     info->fixed.maxPlayerNum = src->maxPlayerNum;
-    MI_CpuCopy16(src->gameNamep, info->fixed.gameName, (unsigned)(mystrlen(src->gameNamep) << 17) >> 16);
+    MI_CpuCopy16(src->gameNamep, info->fixed.gameName, (unsigned)(mb_strlen(src->gameNamep) << 17) >> 16);
     MI_CpuCopy16(
             src->gameIntroductionp,
             info->fixed.gameIntroduction,
-            (unsigned)(mystrlen(src->gameIntroductionp) << 17) >> 16
+            (unsigned)(mb_strlen(src->gameIntroductionp) << 17) >> 16
     );
     info->volat.nowPlayerNum = 1;
     info->volat.nowPlayerFlag = 1;
@@ -124,30 +124,30 @@ void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent)
 
 int MBi_ReadIconInfo(const char* file_pathp, char* iconp, int char_flag)
 {
-    FSFile file;
-    int sz;
-    int param;
+    FSFile file_ptr;
+    int size_value;
+    int parameter;
 
-    sz = char_flag ? MB_ICON_CHAR_SIZE : MB_ICON_PLTT_SIZE;
+    size_value = char_flag ? MB_ICON_CHAR_SIZE : MB_ICON_PLTT_SIZE;
     if (char_flag)
         iconp += MB_ICON_PLTT_SIZE;
 
     if (file_pathp == 0)
         return 0;
 
-    FS_InitFile(&file);
+    FS_InitFile(&file_ptr);
 
-    if (FS_OpenFile(&file, file_pathp) == 0)
+    if (FS_OpenFile(&file_ptr, file_pathp) == 0)
         return 0;
 
-    param = FS_GetLength(&file);
-    if (sz != param) {
-        FS_CloseFile(&file);
+    parameter = FS_GetLength(&file_ptr);
+    if (size_value != parameter) {
+        FS_CloseFile(&file_ptr);
         return 0;
     }
 
-    FS_ReadFile(&file, iconp, sz);
-    FS_CloseFile(&file);
+    FS_ReadFile(&file_ptr, iconp, size_value);
+    FS_CloseFile(&file_ptr);
     return 1;
 }
 
@@ -168,7 +168,7 @@ void MB_UpdateGameInfoMember(char* self, void* src, unsigned int flags, int s)
     gameInfo->seqNoVolat += 1;
 }
 
-int mystrlen(const u16* str)
+int mb_strlen(const u16* str)
 {
     int count = 0;
 

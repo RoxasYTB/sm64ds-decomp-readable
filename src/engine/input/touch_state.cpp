@@ -1,6 +1,6 @@
 #include "game/player/player_controls.h"
 
-TouchInfo g_touch_info[4];
+TouchSample g_touch_info[4];
 
 void touch_boot_stub(void)
 { }

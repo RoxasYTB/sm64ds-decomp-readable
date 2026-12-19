@@ -3,14 +3,14 @@
 #include "base_types.h"
 
 struct dM3dGLin {
-    Vector3 start;
-    Vector3 end;
+    FxVec3 start;
+    FxVec3 end;
 
 #ifdef __cplusplus
     ~dM3dGLin();
-    Vector3 get_start() const;
-    Vector3 get_end() const;
-    void Set(const Vector3& start, const Vector3& end);
+    FxVec3 get_start() const;
+    FxVec3 get_end() const;
+    void assign_from(const FxVec3& start, const FxVec3& end);
 #endif
 };
 

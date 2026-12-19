@@ -48,8 +48,8 @@
 #define SCREEN_FADE_COS_FACTOR     96
 
 typedef struct Ov007Fade {
-    Ov007Transition* transition;
-    Ov007Model* model;
+    MenuTransition* transition;
+    MenuModel* model;
     int flags;
     void (*on_end)(void);
 
@@ -65,7 +65,7 @@ void screen_fade_create(void)
     BMDFile* file;
 
     s_screen_fade = (Ov007Fade*)menu_mem_alloc(0, sizeof(Ov007Fade));
-    s_screen_fade->transition = Ov007Transition::create();
+    s_screen_fade->transition = MenuTransition::create();
     initialise_vram_globals();
     file = (BMDFile*)file_cache_get(FILE_CACHE_WIPE_STAR_BMD);
     s_screen_fade->model = model_create(file, 0);
@@ -96,11 +96,11 @@ void screen_fade_destroy(void)
     s_screen_fade = 0;
 }
 
-void Ov007Camera::place_screen_fade_model()
+void MenuCamera::place_screen_fade_model()
 {
-    Ov007Model* model = s_screen_fade->model;
-    Vector3 vec;
-    Matrix4x3 mat;
+    MenuModel* model = s_screen_fade->model;
+    FxVec3 vec;
+    Mat4x3 mat;
 
     model_init(model);
     model->rot_x = FX_DivS32(0x5a0000, 360);
@@ -113,9 +113,9 @@ void Ov007Camera::place_screen_fade_model()
     MTX_MultVec43(&vec, &mat, &model->pos);
 }
 
-void screen_fade_draw(Ov007Camera* cam)
+void screen_fade_draw(MenuCamera* cam)
 {
-    Ov007Model* model = s_screen_fade->model;
+    MenuModel* model = s_screen_fade->model;
     if (model->visible == 0)
         return;
     int fovy_idx = cam->fovy >> 4;
@@ -140,7 +140,7 @@ void request_screen_fade(int kind, int flags, void (*on_end)(void))
 void screen_fade_start(void)
 {
     Ov007Fade* fade = s_screen_fade;
-    Ov007Transition* tr = fade->transition;
+    MenuTransition* tr = fade->transition;
     int flags = fade->flags;
     int kind = fade->request;
     int screens = TRANSITION_SCREEN_SUB;
@@ -236,7 +236,7 @@ void screen_fade_start(void)
 
     if (flags & SCREEN_FADE_MODEL) {
         int color;
-        ModelComponents* parts = s_screen_fade->model->model;
+        ModelParts* parts = s_screen_fade->model->model;
         if (kind == SCREEN_FADE_FROM_WHITE) {
             color = GX_RGB(31, 31, 31);
         } else {
@@ -276,7 +276,7 @@ void screen_fade_start(void)
 void screen_fade_update(void)
 {
     Ov007Fade* fade = s_screen_fade;
-    Ov007Transition* tr = fade->transition;
+    MenuTransition* tr = fade->transition;
     int flags = fade->flags;
     int started = 0;
     if (fade->request != 0) {
@@ -284,7 +284,7 @@ void screen_fade_update(void)
         s_screen_fade->request = 0;
         started = 1;
     }
-    tr->Update();
+    tr->refresh_frame();
     if ((flags & SCREEN_FADE_MODEL) == 0)
         return;
     int progress = tr->t;

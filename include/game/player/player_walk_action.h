@@ -6,20 +6,20 @@
 #include "runtime/eh_throw_context.h"
 #include "runtime/eh_actions.h"
 
-struct ActionCursor {
-    ActionIterator iterator;
+struct EhActionCursor {
+    EhActionIterator iterator;
     int unknown_14;
 };
 
-struct ActionWalk {
-    ActionIterator iterator;
+struct EhActionWalk {
+    EhActionIterator iterator;
     int unknown_14;
-    ThrowContext m_throw;
+    EhThrowContext m_throw;
 #ifdef __cplusplus
     unsigned char CurrentAction();
 #endif
 };
 
-typedef char ActionWalkThrowStateMustStartAt0x18[(int)&((struct ActionWalk*)0)->m_throw == 0x18 ? 1 : -1];
+typedef char ActionWalkThrowStateMustStartAt0x18[(int)&((struct EhActionWalk*)0)->m_throw == 0x18 ? 1 : -1];
 
 #endif

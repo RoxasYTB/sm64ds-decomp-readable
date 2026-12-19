@@ -13,27 +13,27 @@ enum {
 
 extern const u16 s_main_garden_area0_tex_anim_rotations[2];
 extern const fx32 s_main_garden_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_main_garden_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_main_garden_area0_tex_anim_materials[1];
 extern const fx32 s_main_garden_area0_tex_anim_translations[91];
 extern u16 s_main_garden_minimap_tiles[1];
 extern u32 s_main_garden_star_camera[1];
 extern char s_main_garden_area0_tex_anim_material_name[6];
-extern ObjTable s_main_garden_area0_obj_table;
-extern ObjTable s_main_garden_obj_table;
-extern Area s_main_garden_areas[1];
-extern struct PathDef s_main_garden_paths[2];
-extern DoorEntry s_main_garden_doors[1];
-extern ObjSubTable s_main_garden_area0_obj_sub_tables[2];
+extern CourseObjectList s_main_garden_area0_obj_table;
+extern CourseObjectList s_main_garden_obj_table;
+extern CourseArea s_main_garden_areas[1];
+extern struct PathInfo s_main_garden_paths[2];
+extern CourseDoorEntry s_main_garden_doors[1];
+extern CourseObjectSubList s_main_garden_area0_obj_sub_tables[2];
 extern BTAFile s_main_garden_area0_tex_anim;
-extern LevelRec s_main_garden_level_info;
-extern ExitEntry s_main_garden_exits[2];
-extern ViewEntry s_main_garden_views[3];
-extern ObjSubTable s_main_garden_obj_sub_tables[8];
+extern CourseRecord s_main_garden_level_info;
+extern CourseExitEntry s_main_garden_exits[2];
+extern CourseViewEntry s_main_garden_views[3];
+extern CourseObjectSubList s_main_garden_obj_sub_tables[8];
 extern CLPSBlock64 s_main_garden_clps;
-extern PathNode s_main_garden_path_nodes[12];
-extern StandardEntry s_main_garden_entrances[7];
-extern SimpleEntry s_main_garden_area0_simple_objects[27];
-extern StandardEntry s_main_garden_area0_objects[19];
+extern PathPoint s_main_garden_path_nodes[12];
+extern CourseObject s_main_garden_entrances[7];
+extern CourseSimpleObject s_main_garden_area0_simple_objects[27];
+extern CourseObject s_main_garden_area0_objects[19];
 
 u16 s_main_garden_minimap_tiles[1] = { 0x079b };
 
@@ -48,23 +48,23 @@ const u16 s_main_garden_area0_tex_anim_rotations[2] = {
 
 char s_main_garden_area0_tex_anim_material_name[] = "water";
 
-ObjTable s_main_garden_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_main_garden_area0_obj_sub_tables[0] };
+CourseObjectList s_main_garden_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_main_garden_area0_obj_sub_tables[0] };
 
-ObjTable s_main_garden_obj_table = { 0x0008, { 0x00, 0x00 }, &s_main_garden_obj_sub_tables[0] };
+CourseObjectList s_main_garden_obj_table = { 0x0008, { 0x00, 0x00 }, &s_main_garden_obj_sub_tables[0] };
 
-DoorEntry s_main_garden_doors[1] = { { 0x004b, 0x0000, 0x01c2, (s16)0x8000, 0x0000, 0x000f } };
+CourseDoorEntry s_main_garden_doors[1] = { { 0x004b, 0x0000, 0x01c2, (s16)0x8000, 0x0000, 0x000f } };
 
-struct PathDef s_main_garden_paths[2] = {
+struct PathInfo s_main_garden_paths[2] = {
     { 0x0000, 0x08, 0xff, 0xff, 0xff },
     { 0x0008, 0x04, 0xff, 0xff, 0xff },
 };
 
-Area s_main_garden_areas[1] = { { (struct ObjTable*)&s_main_garden_area0_obj_table,
+CourseArea s_main_garden_areas[1] = { { (struct CourseObjectList*)&s_main_garden_area0_obj_table,
                                   &s_main_garden_area0_tex_anim,
                                   0x00,
                                   { 0x00, 0x28, 0x0a } } };
 
-ObjSubTable s_main_garden_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_main_garden_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 19, { 0, 0 }, &s_main_garden_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 27, { 0, 0 }, &s_main_garden_area0_simple_objects[0] },
 };
@@ -76,9 +76,9 @@ BTAFile s_main_garden_area0_tex_anim = { 0x005b,
                                          (fx32*)&s_main_garden_area0_tex_anim_translations[0],
                                          0x0001,
                                          0,
-                                         (BTAMaterialRecord*)&s_main_garden_area0_tex_anim_materials[0] };
+                                         (BtaMaterialRecord*)&s_main_garden_area0_tex_anim_materials[0] };
 
-const BTAMaterialRecord s_main_garden_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_main_garden_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               (char*)&s_main_garden_area0_tex_anim_material_name[0],
@@ -88,30 +88,30 @@ const BTAMaterialRecord s_main_garden_area0_tex_anim_materials[1]
               { 0x005b, 0x0000 },
               { 0x005b, 0x0000 } } };
 
-LevelRec s_main_garden_level_info = { (struct CLPSBlock*)&s_main_garden_clps,
-                                      (struct ObjTable*)&s_main_garden_obj_table,
+CourseRecord s_main_garden_level_info = { (struct CLPSBlock*)&s_main_garden_clps,
+                                      (struct CourseObjectList*)&s_main_garden_obj_table,
                                       ASSET_MAIN_GARDEN_ALL_BMD,
                                       ASSET_MAIN_GARDEN_KCL,
                                       ASSET_MAIN_GARDEN_ICG_BIN,
                                       ASSET_MAIN_GARDEN_ICL_BIN,
-                                      (struct Area*)&s_main_garden_areas[0],
+                                      (struct CourseArea*)&s_main_garden_areas[0],
                                       0x01,
                                       0x00,
                                       0x03e8,
                                       0x0000001f };
 
-ExitEntry s_main_garden_exits[2] = {
+CourseExitEntry s_main_garden_exits[2] = {
     { 0x0000, 0x0000, 0x01c2, 0x0000, (s16)0x8000, { SUBLEVEL_CASTLE_1F, 0x05, 0xff, 0x10 } },
     { 0x0cb2, (s16)0xff38, (s16)0xf60a, (s16)0xc000, 0x0000, { SUBLEVEL_VS_CROSS, 0x00, 0x06, 0x22 } },
 };
 
-ViewEntry s_main_garden_views[3] = {
+CourseViewEntry s_main_garden_views[3] = {
     { 0x02, 0xff, 0x0000, 0x0185, (s16)0xfe0c, { 0x00, 0x00 }, 0x0000, 0x0000 },
     { 0x02, 0xff, (s16)0xffa6, 0x0096, (s16)0xffe7, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
     { 0x02, 0xff, 0x0af0, 0x00c8, (s16)0xf95c, { 0x00, 0x00 }, (s16)0x8000, 0x0000 },
 };
 
-ObjSubTable s_main_garden_obj_sub_tables[8] = {
+CourseObjectSubList s_main_garden_obj_sub_tables[8] = {
     { LVL_OBJ_PATH_NODE, 12, { 0, 0 }, &s_main_garden_path_nodes[0] },
     { LVL_OBJ_PATH, 2, { 0, 0 }, &s_main_garden_paths[0] },
     { LVL_OBJ_VIEW, 3, { 0, 0 }, &s_main_garden_views[0] },
@@ -135,7 +135,7 @@ CLPSBlock64 s_main_garden_clps = {
       { CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH } },
 };
 
-PathNode s_main_garden_path_nodes[12] = {
+PathPoint s_main_garden_path_nodes[12] = {
     { 0x037f, 0x0000, (s16)0xf5d9 },      { 0x0000, 0x0000, (s16)0xf25a },
     { (s16)0xfc7b, 0x0000, (s16)0xf5d4 }, { (s16)0xfa88, 0x0000, (s16)0xf962 },
     { (s16)0xfcd9, 0x0000, (s16)0xfd4e }, { (s16)0xfffd, 0x0000, (s16)0xfe6d },
@@ -144,7 +144,7 @@ PathNode s_main_garden_path_nodes[12] = {
     { (s16)0xff38, 0x03e8, 0x0320 },      { 0x00c8, 0x03e8, 0x0320 },
 };
 
-StandardEntry s_main_garden_entrances[7] = {
+CourseObject s_main_garden_entrances[7] = {
     { 0x0000, 0x0000, 0x0096, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0408 },
     { 0x0000, (s16)0xff9c, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
     { 0x0000, 0x0064, 0x0000, 0x00c8, 0x0000, (s16)0x8000, 0x0000, 0x0000 },
@@ -154,7 +154,7 @@ StandardEntry s_main_garden_entrances[7] = {
     { 0x0000, 0x0cb2, 0x01a4, (s16)0xf574, 0x0000, 0x0000, 0x0000, 0x0410 },
 };
 
-SimpleEntry s_main_garden_area0_simple_objects[27] = {
+CourseSimpleObject s_main_garden_area0_simple_objects[27] = {
     { 0x3e29, 0x0320, 0x0001, 0x00c8 },
     { 0x3e29, (s16)0xfce0, 0x0001, 0x00c8 },
     { 0x3e29, 0x0320, 0x0001, (s16)0xf254 },
@@ -184,7 +184,7 @@ SimpleEntry s_main_garden_area0_simple_objects[27] = {
     { 0xe225, (s16)0xf31c, 0x0064, 0x00c8 },
 };
 
-StandardEntry s_main_garden_area0_objects[19] = {
+CourseObject s_main_garden_area0_objects[19] = {
     { 0x004c, (s16)0xfe70, 0x0000, (s16)0xf254, (s16)0xffff, 0x0000, 0x0000, 0x0746 },
     { 0x004c, 0x0190, 0x0000, (s16)0xf254, (s16)0xffff, 0x0000, 0x0000, 0x073a },
     { 0x004c, 0x0bcc, 0x0014, 0x00dc, (s16)0xffff, (s16)0xa000, 0x0000, 0x0744 },

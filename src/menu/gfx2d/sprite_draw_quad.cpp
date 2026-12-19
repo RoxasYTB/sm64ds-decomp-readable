@@ -6,7 +6,7 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/gfx2d/menu_texture_loader.h"
 
-void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16* offset)
+void MenuSprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16* offset)
 {
     int texel_width = 0;
     u16* tilemap;
@@ -15,7 +15,7 @@ void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16
     int tex_s = this->tex_s << 12;
     int texel_height = 0;
     int tex_t = this->tex_t << 12;
-    Ov007Texture* texture;
+    MenuTexture* texture;
     int texture_width;
     int quad_width;
     int quad_height;
@@ -29,11 +29,11 @@ void Ov007Sprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16
     if (alpha == 0) {
         return;
     }
-    texture = (Ov007Texture*)frames[frame];
+    texture = (MenuTexture*)frames[frame];
     G3_Color(color);
     if (texture != 0) {
-        texel_width = 8 << texture->sizeS;
-        texel_height = 8 << texture->sizeT;
+        texel_width = 8 << texture->tex_size_s;
+        texel_height = 8 << texture->tex_size_t;
     }
     texture->bind_tex_image_param(1, tex_repeat, tex_flip, tex_color0);
     texture->bind_palette();

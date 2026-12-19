@@ -16,7 +16,7 @@ struct daObjWanwanShutter_c : dBgActor_c {
     virtual s32 behavior();
     virtual s32 render();
 
-    void Break();
+    void smash_apart();
 };
 
 typedef char DaObjWanwanShutterCSizeMustBe0x320[sizeof(daObjWanwanShutter_c) == 0x320 ? 1 : -1];

@@ -16,7 +16,7 @@ struct daBtn_c : dEnemyBase_c {
     dExtAnmTexPat_c m_texture_sequence;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_matrix;
+    Mat4x3 m_shadow_matrix;
 
     daPly_c* m_players[4];
 
@@ -27,13 +27,13 @@ struct daBtn_c : dEnemyBase_c {
     s32 m_resume_state;
     s16 m_target_angle;
     u8 pad_3ba[0x2];
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
     s32 m_pitch_speed;
     s32 m_unused_pitch_word_a;
     s32 m_unused_pitch_word_b;
 
-    Vector3 m_safe_pos;
+    FxVec3 m_safe_pos;
 
     s16 m_body_pitch;
     s16 m_body_yaw;
@@ -73,13 +73,13 @@ struct daBtn_c : dEnemyBase_c {
     u8 pad_415[0x3];
     dBgW_KcMbg m_moving_mesh_collider;
 
-    Matrix4x3 m_mesh_matrix;
+    Mat4x3 m_mesh_matrix;
 
     virtual ~daBtn_c()
     { }
 
     virtual s32 on_aimed_at_with_egg();
-    virtual Vector3 on_aimed_at_with_egg_return_vec();
+    virtual FxVec3 on_aimed_at_with_egg_return_vec();
 
     virtual void on_hit_by_mega_char(daPly_c& player);
 
@@ -117,8 +117,8 @@ struct daBtn_c : dEnemyBase_c {
     int is_clsn_out_of_range(int range);
 
     void on_stood_on(dActor_c* other);
-    static void StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other);
-    void OnGround();
+    static void on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other);
+    void touch_ground();
     void king_on_ground();
     void play_sfx_from_pound_animation();
 };

@@ -51,9 +51,9 @@ extern dCamera_c* g_camera;
 extern u8 g_msg_box_open;
 extern u8 g_msg_choice_result;
 
-extern ModelFile g_mip_key_model_file;
-extern MipKeyState s_mip_key_loose_state;
-extern MipKeyState s_mip_key_carried_state;
+extern ModelFileRef g_mip_key_model_file;
+extern RabbitKeyState s_mip_key_loose_state;
+extern RabbitKeyState s_mip_key_carried_state;
 
 extern mip_key_pmf s_state_loose_enter_pmf;
 extern mip_key_pmf s_state_loose_pmf;
@@ -67,8 +67,8 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c()
 
 void daObj_Mip_Key_c::finish_conversation()
 {
-    Sound::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
-    Message::end_talk();
+    Audio::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
+    DialogMessage::end_talk();
     g_camera->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
     m_player->m_state_flags &= ~PLAYER_SF_HELD_BY_MESSAGE;
     mark_for_destruction();
@@ -78,13 +78,13 @@ int daObj_Mip_Key_c::state_carried()
 {
     daPly_c* other = m_player;
     unsigned char mode;
-    Vector3* player_pos;
+    FxVec3* player_pos;
 
     if (other == 0)
         return 1;
 
     player_pos = (&other->m_pos);
-    Vector3 v;
+    FxVec3 v;
     v = *player_pos;
     v.y += FX32_CONST(200);
     approach_linear(m_pos.y, v.y, FX32_CONST(10));
@@ -95,7 +95,7 @@ int daObj_Mip_Key_c::state_carried()
 
     switch (m_talk_state) {
         case TALK_STEP_START_JINGLE:
-            if (!Sound::play_sub(
+            if (!Audio::play_sub(
                         NCS_BGM_KAGI,
                         OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE,
                         SOUND_VOLUME_MAX,
@@ -108,11 +108,11 @@ int daObj_Mip_Key_c::state_carried()
             if (g_msg_box_open == 0) {
                 if (mode == 1) {
                     sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                    Message::display_saving(MSG_SAVING);
+                    DialogMessage::display_saving(MSG_SAVING);
                     m_talk_state = TALK_STEP_WAIT_SAVED;
                 } else if (mode == OBJ_MIP_KEY_CHOICE3_SAVE_MINIGAME) {
                     sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                    Message::display_saving(MSG_SAVING);
+                    DialogMessage::display_saving(MSG_SAVING);
                     m_talk_state = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
                 } else if (mode == OBJ_MIP_KEY_CHOICE3_CONTINUE) {
                     sound_play_bank2_2_d(NCS_SE_SYS_MENU_DECIDE);
@@ -135,9 +135,9 @@ int daObj_Mip_Key_c::state_carried()
             break;
         case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
             if (g_msg_box_open == 0) {
-                Sound::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
+                Audio::play_sub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
                 start_minigame_menu(1);
-                Message::end_talk();
+                DialogMessage::end_talk();
                 mark_for_destruction();
             }
             break;
@@ -150,7 +150,7 @@ int daObj_Mip_Key_c::state_carried()
             }
         } break;
         case TALK_STEP_JINGLE_AND_CHOICE:
-            if (Sound::play_sub(
+            if (Audio::play_sub(
                         NCS_BGM_KAGI,
                         OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE,
                         SOUND_VOLUME_MAX,
@@ -160,7 +160,7 @@ int daObj_Mip_Key_c::state_carried()
                 if (g_msg_box_open == 0) {
                     if (mode == 1) {
                         sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
-                        Message::display_saving(MSG_SAVING);
+                        DialogMessage::display_saving(MSG_SAVING);
                         m_talk_state = TALK_STEP_WAIT_SAVED;
                     } else if (mode == OBJ_MIP_KEY_CHOICE2_CONTINUE) {
                         sound_play_bank2_2_d(NCS_SE_SYS_MENU_DECIDE);
@@ -206,11 +206,11 @@ int daObj_Mip_Key_c::state_carried_enter()
 
 int daObj_Mip_Key_c::state_loose()
 {
-    Vector3 v;
-    Vector3 out;
-    Vector3 pp;
+    FxVec3 v;
+    FxVec3 output;
+    FxVec3 pp;
     daPly_c* player;
-    Vector3* ppos;
+    FxVec3* ppos;
 
     m_angle.x += DEG(22.5);
     if (m_state_timer != 0) {
@@ -225,9 +225,9 @@ int daObj_Mip_Key_c::state_loose()
     v.x = 0;
     v.y = 0;
     v.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
     pp.x = ppos->x;
     pp.y = ppos->y;
     pp.z = ppos->z;
@@ -236,10 +236,10 @@ int daObj_Mip_Key_c::state_loose()
     v.z = FX32_CONST(20);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_prev_angle.x);
-    MTX_MultVec43(&v, &g_scratch_mtx, &out);
-    approach_linear(m_speed.x, out.x, FX32_ONE);
-    approach_linear(m_speed.y, out.y, FX32_ONE);
-    approach_linear(m_speed.z, out.z, FX32_ONE);
+    MTX_MultVec43(&v, &g_scratch_mtx, &output);
+    approach_linear(m_speed.x, output.x, FX32_ONE);
+    approach_linear(m_speed.y, output.y, FX32_ONE);
+    approach_linear(m_speed.z, output.z, FX32_ONE);
     if (pp.y + FX32_CONST(100) > m_pos.y) {
         m_player = player;
         change_state(&s_mip_key_carried_state);
@@ -254,7 +254,7 @@ int daObj_Mip_Key_c::state_loose_enter()
     return 1;
 }
 
-int daObj_Mip_Key_c::change_state(MipKeyState* p)
+int daObj_Mip_Key_c::change_state(RabbitKeyState* p)
 {
     m_state = p;
     if (m_state->enter == 0)
@@ -264,7 +264,7 @@ int daObj_Mip_Key_c::change_state(MipKeyState* p)
 
 void daObj_Mip_Key_c::update_model_and_shadow()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, OBJ_MIP_KEY_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -332,5 +332,5 @@ extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_obj_mip_key = {
     da_obj_mip_key_c_class_init, 0x00e5, 0x0054, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000
 };
 
-MipKeyState s_mip_key_loose_state = { s_state_loose_enter_pmf, s_state_loose_pmf };
-MipKeyState s_mip_key_carried_state = { s_state_carried_enter_pmf, s_state_carried_pmf };
+RabbitKeyState s_mip_key_loose_state = { s_state_loose_enter_pmf, s_state_loose_pmf };
+RabbitKeyState s_mip_key_carried_state = { s_state_carried_enter_pmf, s_state_carried_pmf };

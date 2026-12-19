@@ -14,7 +14,7 @@ struct DaStarGateInfo {
 };
 
 struct daStarGate_c : dActor_c {
-    struct State {
+    struct MachineState {
         typedef bool (daStarGate_c::*state_func)(daPly_c* player);
 
         state_func m_init_slot;
@@ -22,7 +22,7 @@ struct daStarGate_c : dActor_c {
     };
 
     dExtCommonModel_c m_model;
-    State* m_state;
+    MachineState* m_state;
     u8 m_close_door_timer;
     u8 pad_115[0x3];
 
@@ -37,7 +37,7 @@ struct daStarGate_c : dActor_c {
 
     u32 get_param1() const;
 
-    bool change_state(State* next_state, daPly_c* player);
+    bool change_state(MachineState* next_state, daPly_c* player);
     daPly_c* calculate_relative_player_pos();
     bool is_in_front_of_player(daPly_c* player);
     void try_open_door(daPly_c* player);
@@ -51,14 +51,14 @@ struct daStarGate_c : dActor_c {
     bool st_unlocking_init(daPly_c* player);
     bool st_unlocking_main(daPly_c* player);
 
-    static State ST_OPEN_CLOSE;
-    static State ST_STAY_CLOSED;
-    static State ST_WAIT;
-    static State ST_TALKING_TO_PLAYER;
-    static State ST_UNLOCKING;
+    static MachineState s_state_open_close;
+    static MachineState s_state_stay_closed;
+    static MachineState s_state_wait;
+    static MachineState s_state_talking_to_player;
+    static MachineState s_state_unlocking;
 };
 
-typedef char DaStarGateCStateSizeMustBe0x10[sizeof(daStarGate_c::State) == 0x10 ? 1 : -1];
+typedef char DaStarGateCStateSizeMustBe0x10[sizeof(daStarGate_c::MachineState) == 0x10 ? 1 : -1];
 typedef char DaStarGateCSizeMustBe0x118[sizeof(daStarGate_c) == 0x118 ? 1 : -1];
 typedef char DaStarGateInfoSizeMustBe0x6[sizeof(DaStarGateInfo) == 0x6 ? 1 : -1];
 

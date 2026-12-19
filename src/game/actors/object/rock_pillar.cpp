@@ -31,8 +31,8 @@ enum DaObjKiHasiraCAssetId {
 #define STATE_TURN 1
 #define STATE_TOPPLE 2
 
-extern ModelFile rock_pillar_model_file;
-extern ClsnFile rock_pillar_clsn_file;
+extern ModelFileRef rock_pillar_model_file;
+extern CollisionFileRef rock_pillar_clsn_file;
 
 extern struct CLPSBlock s_obj_ki_hasira_clps;
 
@@ -61,9 +61,9 @@ s32 daObjKi_Hasira_c::init_resources()
 
 s32 daObjKi_Hasira_c::behavior()
 {
-    Vector3 target_pos;
-    Vector3 crash_pos;
-    Vector3 dust_pos;
+    FxVec3 target_pos;
+    FxVec3 crash_pos;
+    FxVec3 dust_pos;
 
     int off_screen = (m_flags & MFLAG_OFF_SCREEN) != 0;
     if (off_screen)
@@ -71,7 +71,7 @@ s32 daObjKi_Hasira_c::behavior()
 
     daPly_c* target = m_target;
     if (target != 0) {
-        const Vector3& p = target->m_pos;
+        const FxVec3& p = target->m_pos;
         target_pos = p;
     }
 
@@ -82,7 +82,7 @@ s32 daObjKi_Hasira_c::behavior()
                 if (vec3_dist(&m_pos, &target_pos) < FX32_CONST(1300)) {
                     m_state++;
                     m_turn_timer = OBJ_KI_HASIRA_BEHAVIOR_TURN_TIMER_FRAMES;
-                    Sound::play_bank3(NCS_SE_SCT_PILLAR_MOVE, m_cam_space_pos);
+                    Audio::play_bank3(NCS_SE_SCT_PILLAR_MOVE, m_cam_space_pos);
                 }
             }
             break;
@@ -106,11 +106,11 @@ s32 daObjKi_Hasira_c::behavior()
                 crash_pos.x += FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), OBJ_KI_HASIRA_CRASH_REACH);
                 crash_pos.z += FX_MUL(FX_CosIdx((u16)m_angle.y >> 4), OBJ_KI_HASIRA_CRASH_REACH);
                 crash_pos.y += FX32_CONST(150);
-                Particle::System::new_simple(OBJ_KI_HASIRA_CRASH_PTCL, crash_pos.x, crash_pos.y, crash_pos.z);
+                ParticleFx::EffectSystem::new_simple(OBJ_KI_HASIRA_CRASH_PTCL, crash_pos.x, crash_pos.y, crash_pos.z);
                 dust_pos = crash_pos;
                 landing_dust_at(dust_pos, true);
                 g_camera->shake_from_point(&m_pos, FX32_CONST(1500));
-                Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
                 mark_for_destruction();
             }
             break;
@@ -147,5 +147,5 @@ void daObjKi_Hasira_c::update_model_matrix()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile rock_pillar_model_file(ASSET_KI_HASIRA_BMD);
-ClsnFile rock_pillar_clsn_file(ASSET_KI_HASIRA_KCL);
+ModelFileRef rock_pillar_model_file(ASSET_KI_HASIRA_BMD);
+CollisionFileRef rock_pillar_clsn_file(ASSET_KI_HASIRA_KCL);

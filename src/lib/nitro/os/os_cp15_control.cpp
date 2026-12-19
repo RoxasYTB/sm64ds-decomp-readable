@@ -26,11 +26,11 @@ asm void CP15_MrcInvalidateDCacheLine(void) { mrc p15, 0, r0, c7, c6, 1; bx lr }
 #pragma defer_codegen off
 
 namespace CP15 {
-unsigned int MPUGetDataRegion7(void)
+unsigned int get_mpu_data_region7(void)
 {
-    unsigned int v;
-    asm { mrc p15,0,v,c6,c7,0 }
-    return v;
+    unsigned int reg_value;
+    asm { mrc p15,0,reg_value,c6,c7,0 }
+    return reg_value;
 }
 }
 #pragma pop
@@ -39,7 +39,7 @@ unsigned int MPUGetDataRegion7(void)
 #pragma defer_codegen off
 
 namespace CP15 {
-void MPUDataRegion7(unsigned int x)
+void set_mpu_data_region7(unsigned int x)
 {
     asm { mcr p15,0,x,c6,c7,0 }
 }

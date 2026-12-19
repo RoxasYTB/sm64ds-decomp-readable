@@ -22,8 +22,8 @@ struct daObjTatefuda_c : dBgActor_c {
     s32 m_state;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
-    Vector3 m_home_pos;
+    Mat4x3 m_shadow_mat;
+    FxVec3 m_home_pos;
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
@@ -69,13 +69,13 @@ struct daObjTatefuda_c : dBgActor_c {
     void init_idle();
     void idle();
     void init_talk();
-    void Talk();
+    void on_talk();
     void init_carried();
     void carried();
     void init_thrown();
-    void Thrown();
+    void on_thrown();
     void init_dropped();
-    void Dropped();
+    void on_dropped();
     int try_start_talk();
     void check_grab_or_break();
     void reset();
@@ -83,7 +83,7 @@ struct daObjTatefuda_c : dBgActor_c {
     void rebuild_model_matrix();
     void attach_to_holder();
 
-    enum State {
+    enum MachineState {
         STATE_IDLE = 0,
         STATE_TALK = 1,
         STATE_CARRIED = 2,

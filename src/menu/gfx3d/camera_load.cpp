@@ -19,7 +19,7 @@ void camera_load(int mode)
                     g_menu_work->cameras[1]->far_z,
                     g_menu_work->cameras[1]->scale_w,
                     1,
-                    (Matrix4x3*)g_menu_work->cameras[1]->proj_matrix
+                    (Mat4x3*)g_menu_work->cameras[1]->proj_matrix
             );
             G3i_LookAt_(
                     &g_menu_work->cameras[1]->eye,
@@ -39,7 +39,7 @@ void camera_load(int mode)
                     g_menu_work->cameras[0]->far_z,
                     FX32_ONE,
                     1,
-                    (Matrix4x3*)0
+                    (Mat4x3*)0
             );
             camera_step_tweens(g_menu_work->cameras[0]);
             camera_place_eye_on_orbit(g_menu_work->cameras[0]);

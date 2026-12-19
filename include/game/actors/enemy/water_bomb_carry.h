@@ -3,7 +3,7 @@
 
 #include "nitro/fx/fx_types.h"
 
-struct WbmCarryOffset {
+struct WaterBombCarryOffset {
     fx32 x;
     fx32 y;
     fx32 z;

@@ -11,10 +11,10 @@ extern "C" {
 
 extern char g_touch_heap_name[];
 
-Ov007Touch* touch_create(void);
+MenuTouch* touch_create(void);
 void touch_destroy(void* p);
-void touch_reset(Ov007Touch* t);
-void touch_update(Ov007Touch* a, TPData* b);
+void touch_reset(MenuTouch* t);
+void touch_update(MenuTouch* a, TPData* b);
 
 #ifdef __cplusplus
 }

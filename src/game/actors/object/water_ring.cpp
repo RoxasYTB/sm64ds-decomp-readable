@@ -32,24 +32,24 @@
 #define WATER_RING_SPIN_PHASE_STEP 0x800
 #define WATER_RING_SPIN_AMPLITUDE 0x100
 
-extern daWater_Ring_c::State s_passed_state;
-extern daWater_Ring_c::State s_active_state;
-extern Vector3 s_water_ring_collider_offset;
+extern daWater_Ring_c::MachineState s_passed_state;
+extern daWater_Ring_c::MachineState s_active_state;
+extern FxVec3 s_water_ring_collider_offset;
 extern BTAFile g_w_ring_bta;
 
 extern "C" {
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 }
 
-extern ModelFile g_w_ring_model_file;
+extern ModelFileRef g_w_ring_model_file;
 
 daWater_Ring_c::~daWater_Ring_c()
 { }
 
 void daWater_Ring_c::check_player_pass()
 {
-    Vector3 other_pos;
-    Vector3 offset;
+    FxVec3 other_pos;
+    FxVec3 offset;
     dActor_c* other;
     int isPlayer;
     u32 id;
@@ -63,17 +63,17 @@ void daWater_Ring_c::check_player_pass()
     other = dActor_c::find_with_id(id);
     if (other == 0)
         return;
-    isPlayer = (other->actorID == ACTOR_PLAYER);
+    isPlayer = (other->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
 
     {
-        const Vector3& pos = other->m_pos;
+        const FxVec3& pos = other->m_pos;
         other_pos.x = pos.x;
         other_pos.y = pos.y;
         other_pos.z = pos.z;
     }
-    if (AngleDiff(m_angle.x, vec3_vert_angle(&m_pos, &other_pos)) >= DEG(67.5))
+    if (angle_delta(m_angle.x, vec3_vert_angle(&m_pos, &other_pos)) >= DEG(67.5))
         return;
     if ((m_ring_type == 1 && ((m_prev_player_angle >> 16) & 1) != ((horz_angle_to_c_player() >> 16) & 1))
         || m_ring_type != 1) {
@@ -154,7 +154,7 @@ s32 daWater_Ring_c::init_state_active()
     return 1;
 }
 
-int daWater_Ring_c::set_state(const State* state)
+int daWater_Ring_c::set_state(const MachineState* state)
 {
     m_state = state;
     if (m_state->m_init_slot == 0)
@@ -164,7 +164,7 @@ int daWater_Ring_c::set_state(const State* state)
 
 void daWater_Ring_c::update_model()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, 3);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -183,7 +183,7 @@ void daWater_Ring_c::on_pending_destroy()
 
 int daWater_Ring_c::render()
 {
-    m_texture_transformer.Update(m_model.data);
+    m_texture_transformer.refresh_frame(m_model.data);
     m_model.render(&m_scale);
     return 1;
 }
@@ -199,7 +199,7 @@ int daWater_Ring_c::behavior()
     m_angle.z = m_prev_angle.z;
     update_model();
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     m_texture_transformer.advance();
     return 1;
 }
@@ -223,7 +223,7 @@ int daWater_Ring_c::init_resources()
     m_scale.y = FX32_ONE;
     m_scale.z = FX32_ONE;
 
-    Vector3 v = s_water_ring_collider_offset;
+    FxVec3 v = s_water_ring_collider_offset;
     md_cc_ac_pos_c.init(
             this,
             v,
@@ -243,11 +243,11 @@ daWater_Ring_c* da_water_ring_c_class_init()
     return new daWater_Ring_c();
 }
 
-daWater_Ring_c::State s_active_state = {
+daWater_Ring_c::MachineState s_active_state = {
     &daWater_Ring_c::init_state_active,
     &daWater_Ring_c::state_active,
 };
-daWater_Ring_c::State s_passed_state = {
+daWater_Ring_c::MachineState s_passed_state = {
     &daWater_Ring_c::init_state_passed,
     &daWater_Ring_c::state_passed,
 };

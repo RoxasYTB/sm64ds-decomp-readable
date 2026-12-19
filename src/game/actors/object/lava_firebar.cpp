@@ -29,8 +29,8 @@ enum DaObjFlKomaUCActorId {
 #pragma defer_codegen off
 
 struct FileTable {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
@@ -61,7 +61,7 @@ static inline int is_off_screen(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 s32 daObjFl_KomaU_c::behavior()
@@ -78,26 +78,26 @@ s32 daObjFl_KomaU_c::behavior()
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
 
     for (int i = 0; i < OBJ_FL_KOMA_U_NUM_COLLIDERS; i++) {
-        Vector3 in;
-        Vector3 out;
+        FxVec3 input;
+        FxVec3 output;
 
-        in.z = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
-        in.x = 0;
-        in.y = 0;
+        input.z = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
+        input.x = 0;
+        input.y = 0;
 
-        in.z = i < OBJ_FL_KOMA_U_FLAMES_PER_SIDE
+        input.z = i < OBJ_FL_KOMA_U_FLAMES_PER_SIDE
                 ? (i - OBJ_FL_KOMA_U_FLAMES_PER_SIDE) * OBJ_FL_KOMA_U_FLAME_SPACING
                         - OBJ_FL_KOMA_U_FLAME_INNER
                 : (i - (OBJ_FL_KOMA_U_FLAMES_PER_SIDE - 1)) * OBJ_FL_KOMA_U_FLAME_SPACING
                         + OBJ_FL_KOMA_U_FLAME_INNER;
 
-        MTX_MultVec43(&in, &g_scratch_mtx, &out);
-        VEC_Add(&out, &m_pos, &out);
+        MTX_MultVec43(&input, &g_scratch_mtx, &output);
+        VEC_Add(&output, &m_pos, &output);
 
-        m_colliders[i].pos = out;
+        m_colliders[i].pos = output;
 
         u32 id = m_colliders[i].other_owner;
         if (id != 0) {
@@ -106,14 +106,14 @@ s32 daObjFl_KomaU_c::behavior()
                 ((daPly_c*)actor)->burn();
         }
 
-        out.y += FX32_CONST(100);
+        output.y += FX32_CONST(100);
         mParticleID[0][i]
-                = Particle::System::New(mParticleID[0][i], PTCL_FIRE_BAR_A, out.x, out.y, out.z, 0, 0);
+                = ParticleFx::EffectSystem::New(mParticleID[0][i], PTCL_FIRE_BAR_A, output.x, output.y, output.z, 0, 0);
         mParticleID[1][i]
-                = Particle::System::New(mParticleID[1][i], PTCL_FIRE_BAR_B, out.x, out.y, out.z, 0, 0);
+                = ParticleFx::EffectSystem::New(mParticleID[1][i], PTCL_FIRE_BAR_B, output.x, output.y, output.z, 0, 0);
 
         m_colliders[i].clear();
-        m_colliders[i].Update();
+        m_colliders[i].refresh_frame();
     }
 
     if (is_clsn_in_range(0, 0) != 0)
@@ -146,8 +146,8 @@ daObjFl_KomaU_c* da_obj_fl_koma_u_c_class_init()
     return new daObjFl_KomaU_c();
 }
 
-ModelFile g_fl_koma_u_model_file(ASSET_FL_KOMA_U_BMD);
-ClsnFile g_fl_koma_u_collision_file(ASSET_FL_KOMA_U_KCL);
+ModelFileRef g_fl_koma_u_model_file(ASSET_FL_KOMA_U_BMD);
+CollisionFileRef g_fl_koma_u_collision_file(ASSET_FL_KOMA_U_KCL);
 
 CLPSBlock s_fl_koma_u_clps_block = {
     CLPS_TAG,

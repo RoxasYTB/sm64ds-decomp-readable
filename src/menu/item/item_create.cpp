@@ -5,10 +5,10 @@
 #include "menu/item/menu_item.h"
 #include "menu/core/menu.h"
 
-Ov007Item* Ov007Item::create(int id, Ov007ItemLayout* layout, Ov007HitBox* hit_box)
+MenuItem* MenuItem::create(int id, MenuItemLayout* layout, MenuHitBox* hit_box)
 {
-    Ov007Item* item = (Ov007Item*)menu_mem_alloc(0, sizeof(Ov007Item));
-    item->state = Ov007MenuState::create(1);
+    MenuItem* item = (MenuItem*)menu_mem_alloc(0, sizeof(MenuItem));
+    item->state = MenuMenuState::create(1);
     item->id = id;
     item->half02 = 0;
     item->layout = layout;

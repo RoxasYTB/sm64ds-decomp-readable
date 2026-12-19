@@ -2,13 +2,13 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-Ov007CharRecord* Ov007CharRecord::create(const void* tiles, int width, int height, int is8bpp)
+MenuCharRecord* MenuCharRecord::create(const void* tiles, int width, int height, int is8bpp)
 {
-    Ov007CharRecord* rec = (Ov007CharRecord*)menu_mem_alloc(0, sizeof(Ov007CharRecord));
-    rec->tiles = tiles;
-    rec->width = width;
-    rec->height = height;
-    rec->is8bpp = is8bpp;
-    rec->reserved = 0;
-    return rec;
+    MenuCharRecord* char_record = (MenuCharRecord*)menu_mem_alloc(0, sizeof(MenuCharRecord));
+    char_record->tiles = tiles;
+    char_record->width = width;
+    char_record->height = height;
+    char_record->is8bpp = is8bpp;
+    char_record->reserved = 0;
+    return char_record;
 }

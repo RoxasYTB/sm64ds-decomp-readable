@@ -35,8 +35,8 @@ extern const s16 s_ttc_pendulum_initial_accels[4] = {
     13,
     0,
 };
-extern ModelFile g_ct_mecha_obj03_model_file;
-extern ClsnFile g_ct_mecha_obj03_collision_file;
+extern ModelFileRef g_ct_mecha_obj03_model_file;
+extern CollisionFileRef g_ct_mecha_obj03_collision_file;
 extern CLPSBlock s_obj_ct_mecha03_clps;
 
 daObjCtMecha03_c* da_obj_ct_mecha03_c_class_init()
@@ -78,7 +78,7 @@ int daObjCtMecha03_c::behavior()
     if (g_level_entry_band != CLOCK_SETTING_STOPPED) {
         if (m_sound_timer != 0) {
             if (dec_if_above0_short(&m_sound_timer) == 0) {
-                Sound::play_bank3(NCS_SE_SCT_FURIKO, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_FURIKO, m_cam_space_pos);
             }
         }
         if (dec_if_above0_short(&m_pause_timer) == 0) {
@@ -143,9 +143,9 @@ int daObjCtMecha03_c::update_model_matrix()
 
 void daObjCtMecha03_c::update_shadow()
 {
-    Vector3 arm_offset;
-    Vector3 bob_pos;
-    Vector3 pos;
+    FxVec3 arm_offset;
+    FxVec3 bob_pos;
+    FxVec3 pos;
     arm_offset.y = 0;
     arm_offset.y = -FX32_CONST(800);
     bob_pos.x = 0;
@@ -182,5 +182,5 @@ void daObjCtMecha03_c::update_shadow()
     );
 }
 
-ModelFile g_ct_mecha_obj03_model_file(ASSET_CT_MECHA_OBJ03_BMD);
-ClsnFile g_ct_mecha_obj03_collision_file(ASSET_CT_MECHA_OBJ03_KCL);
+ModelFileRef g_ct_mecha_obj03_model_file(ASSET_CT_MECHA_OBJ03_BMD);
+CollisionFileRef g_ct_mecha_obj03_collision_file(ASSET_CT_MECHA_OBJ03_KCL);

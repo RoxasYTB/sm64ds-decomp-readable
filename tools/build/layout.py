@@ -1,18 +1,18 @@
 """The module map of the ROM: which source owns which address ranges, and the
-symbol and relocation tables every module carries under config/arm9/."""
+symbol and relocation tables every module carries under config/rom/<module>/."""
 import functools
 import pathlib
 import re
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
-CONFIG = REPO / "config" / "arm9"
+CONFIG = REPO / "config" / "rom"
+UNITS, LABELS, POINTERS = "units.txt", "labels.txt", "pointers.txt"
 
 
 def module_dirs():
-    yield "main", CONFIG
-    for name in ("itcm", "dtcm"):
+    for name in ("main", "itcm", "dtcm"):
         yield name, CONFIG / name
-    for d in sorted((CONFIG / "overlays").iterdir()):
+    for d in sorted(CONFIG.glob("ov*")):
         if d.is_dir():
             yield d.name, d
 
@@ -38,7 +38,7 @@ def units():
     out = []
     for mod, d in module_dirs():
         cur = None
-        f = d / "delinks.txt"
+        f = d / UNITS
         if not f.is_file():
             continue
         for line in f.read_text(encoding="utf-8").splitlines():
@@ -58,7 +58,7 @@ def units():
 def module_sections(mod):
     d = dict(module_dirs())[mod]
     out = {}
-    for line in (d / "delinks.txt").read_text(encoding="utf-8").splitlines():
+    for line in (d / UNITS).read_text(encoding="utf-8").splitlines():
         if line and not line[0].isspace():
             break
         m = RANGE.match(line)
@@ -82,7 +82,7 @@ SYM = re.compile(r"^(\S+)\s+kind:(\w+)(?:\(([^)]*)\))?\s+addr:0x([0-9a-fA-F]+)(.
 def symbols(mod):
     d = dict(module_dirs())[mod]
     by_name, by_addr = {}, {}
-    for line in (d / "symbols.txt").read_text(encoding="utf-8").splitlines():
+    for line in (d / LABELS).read_text(encoding="utf-8").splitlines():
         m = SYM.match(line)
         if not m:
             continue
@@ -100,7 +100,7 @@ def symbols(mod):
 def all_symbol_names():
     out = {}
     for mod, _ in module_dirs():
-        if (dict(module_dirs())[mod] / "symbols.txt").is_file():
+        if (dict(module_dirs())[mod] / LABELS).is_file():
             for name, s in symbols(mod)[0].items():
                 out.setdefault(name, []).append((mod, s))
     return out
@@ -150,7 +150,7 @@ RELOC = re.compile(r"^from:0x([0-9a-fA-F]+)\s+kind:(\S+)\s+to:0x([0-9a-fA-F]+)(?
 def relocs(mod):
     d = dict(module_dirs())[mod]
     out = {}
-    f = d / "relocs.txt"
+    f = d / POINTERS
     if not f.is_file():
         return out
     for line in f.read_text(encoding="utf-8").splitlines():

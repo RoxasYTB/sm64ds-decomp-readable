@@ -18,7 +18,7 @@ extern CLPSBlock s_obj_km3_dorifu_clps1;
 extern CLPSBlock s_obj_km3_dorifu_clps2;
 extern CLPSBlock s_obj_km3_dorifu_clps0;
 
-extern SharedFilePtr* s_km3_dorifu_resources[10];
+extern SharedFileRef* s_km3_dorifu_resources[10];
 
 daObjKm3_Dorifu_c* da_obj_km3_dorifu_c_class_init()
 {
@@ -35,20 +35,20 @@ s32 daObjKm3_Dorifu_c::cleanup_resources()
     return daObjDorifu_c::cleanup_resources((DaObjDorifuResources*)s_km3_dorifu_resources);
 }
 
-ModelFile g_km3_dan0_model_file(ASSET_KM3_DAN0_BMD);
-ModelFile g_km3_dan1_model_file(ASSET_KM3_DAN1_BMD);
-ModelFile g_km3_dan2_model_file(ASSET_KM3_DAN2_BMD);
-ModelFile g_km3_dan3_model_file(ASSET_KM3_DAN3_BMD);
-ModelFile g_km3_dan4_model_file(ASSET_KM3_DAN4_BMD);
-ClsnFile g_km3_dan0_collision_file(ASSET_KM3_DAN0_KCL);
-ClsnFile g_km3_dan1_collision_file(ASSET_KM3_DAN1_KCL);
-ClsnFile g_km3_dan2_collision_file(ASSET_KM3_DAN2_KCL);
-ClsnFile g_km3_dan3_collision_file(ASSET_KM3_DAN3_KCL);
-ClsnFile g_km3_dan4_collision_file(ASSET_KM3_DAN4_KCL);
+ModelFileRef g_km3_dan0_model_file(ASSET_KM3_DAN0_BMD);
+ModelFileRef g_km3_dan1_model_file(ASSET_KM3_DAN1_BMD);
+ModelFileRef g_km3_dan2_model_file(ASSET_KM3_DAN2_BMD);
+ModelFileRef g_km3_dan3_model_file(ASSET_KM3_DAN3_BMD);
+ModelFileRef g_km3_dan4_model_file(ASSET_KM3_DAN4_BMD);
+CollisionFileRef g_km3_dan0_collision_file(ASSET_KM3_DAN0_KCL);
+CollisionFileRef g_km3_dan1_collision_file(ASSET_KM3_DAN1_KCL);
+CollisionFileRef g_km3_dan2_collision_file(ASSET_KM3_DAN2_KCL);
+CollisionFileRef g_km3_dan3_collision_file(ASSET_KM3_DAN3_KCL);
+CollisionFileRef g_km3_dan4_collision_file(ASSET_KM3_DAN4_KCL);
 
-SharedFilePtr* s_km3_dorifu_resources[10] = {
-    &g_km3_dan0_model_file, &g_km3_dan0_collision_file, (SharedFilePtr*)&s_obj_km3_dorifu_clps0,
-    &g_km3_dan1_model_file, &g_km3_dan1_collision_file, (SharedFilePtr*)&s_obj_km3_dorifu_clps1,
-    &g_km3_dan2_model_file, &g_km3_dan2_collision_file, (SharedFilePtr*)&s_obj_km3_dorifu_clps2,
+SharedFileRef* s_km3_dorifu_resources[10] = {
+    &g_km3_dan0_model_file, &g_km3_dan0_collision_file, (SharedFileRef*)&s_obj_km3_dorifu_clps0,
+    &g_km3_dan1_model_file, &g_km3_dan1_collision_file, (SharedFileRef*)&s_obj_km3_dorifu_clps1,
+    &g_km3_dan2_model_file, &g_km3_dan2_collision_file, (SharedFileRef*)&s_obj_km3_dorifu_clps2,
     &g_km3_dan3_model_file,
 };

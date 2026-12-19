@@ -47,33 +47,33 @@ enum ItemState {
 #define ITEM_VIEW_KIND_SETTINGS    7
 #define ITEM_VIEW_KIND_SLIDER      8
 
-typedef struct Ov007ItemLayout {
+typedef struct MenuItemLayout {
     u16 kind;
     s16 home_x;
     s16 home_y;
     s16 slide_x;
     s16 slide_y;
-} Ov007ItemLayout;
+} MenuItemLayout;
 
-typedef struct Ov007NodeSprites {
+typedef struct MenuNodeSprites {
     u8 bank;
     u8 anim_count;
     char pad_02[2];
     const u8* anim_indices;
-} Ov007NodeSprites;
+} MenuNodeSprites;
 
-typedef struct Ov007HitBox {
+typedef struct MenuHitBox {
     char pad_00[4];
     s32 min_x;
     s32 min_y;
     s32 max_x;
     s32 max_y;
-} Ov007HitBox;
+} MenuHitBox;
 
-typedef struct Ov007Item {
+typedef struct MenuItem {
     u16 id;
     s16 half02;
-    Ov007MenuState* state;
+    MenuMenuState* state;
     s32 pos_x;
     s32 pos_y;
 
@@ -84,43 +84,43 @@ typedef struct Ov007Item {
     s32 wiggle_frames;
 
     s32 visible;
-    Ov007ItemLayout* layout;
-    Ov007HitBox* hit_box;
+    MenuItemLayout* layout;
+    MenuHitBox* hit_box;
 #ifdef __cplusplus
-    static Ov007Item* create(int id, Ov007ItemLayout* layout, Ov007HitBox* hit_box);
+    static MenuItem* create(int id, MenuItemLayout* layout, MenuHitBox* hit_box);
     void destroy();
     int get_state_progress(int flag, int lo, int hi);
     void reset_position();
     void set_slide_position(int t);
     void update_state();
 #endif
-} Ov007Item;
+} MenuItem;
 
-typedef struct Ov007ItemNode {
-    Ov007Item* item;
-    Ov007OamNode* node;
+typedef struct MenuItemNode {
+    MenuItem* item;
+    MenuOamNode* node;
 #ifdef __cplusplus
-    static Ov007ItemNode* create(int index);
+    static MenuItemNode* create(int index);
     void destroy();
     int pick_next_state();
     void play_mode_anim();
-    void Update();
+    void refresh_frame();
     void update_idle_effects();
     void update_wiggle();
 #endif
-} Ov007ItemNode;
+} MenuItemNode;
 
-struct Ov007Sprite;
-struct Ov007Tween;
+struct MenuSprite;
+struct MenuTween;
 
-struct Ov007Camera;
+struct MenuCamera;
 
-typedef struct Ov007ItemView {
-    Ov007Item* item;
-    struct Ov007Sprite* sprite;
+typedef struct MenuItemView {
+    MenuItem* item;
+    struct MenuSprite* sprite;
     s32 pad_08;
     s32 slide_t;
-    struct Ov007Tween* slide_tween;
+    struct MenuTween* slide_tween;
     s16 slide_from_x;
     s16 slide_from_y;
     s16 slide_to_x;
@@ -128,26 +128,26 @@ typedef struct Ov007ItemView {
 #ifdef __cplusplus
     void item_view_handle_touch(void* touch);
     void choose();
-    static Ov007ItemView* create(int id);
+    static MenuItemView* create(int id);
     void destroy();
-    void Draw(Ov007Camera* camera);
+    void draw_self(MenuCamera* camera);
     void draw_number(int number);
     int pick_item_state();
-    void reset_sprite(Ov007Camera* camera);
+    void reset_sprite(MenuCamera* camera);
     void try_choose();
-    void Update();
+    void refresh_frame();
     void update_chosen();
     void update_file_slot();
     void update_idle();
     void update_look();
 #endif
-} Ov007ItemView;
+} MenuItemView;
 
-typedef char Ov007ItemLayoutSizeMustBe0xa[sizeof(Ov007ItemLayout) == 0xa ? 1 : -1];
-typedef char Ov007NodeSpritesSizeMustBe0x8[sizeof(Ov007NodeSprites) == 0x8 ? 1 : -1];
-typedef char Ov007HitBoxSizeMustBe0x14[sizeof(Ov007HitBox) == 0x14 ? 1 : -1];
-typedef char Ov007ItemSizeMustBe0x2c[sizeof(Ov007Item) == 0x2c ? 1 : -1];
-typedef char Ov007ItemNodeSizeMustBe0x8[sizeof(Ov007ItemNode) == 0x8 ? 1 : -1];
-typedef char Ov007ItemViewSizeMustBe0x1c[sizeof(Ov007ItemView) == 0x1c ? 1 : -1];
+typedef char Ov007ItemLayoutSizeMustBe0xa[sizeof(MenuItemLayout) == 0xa ? 1 : -1];
+typedef char Ov007NodeSpritesSizeMustBe0x8[sizeof(MenuNodeSprites) == 0x8 ? 1 : -1];
+typedef char Ov007HitBoxSizeMustBe0x14[sizeof(MenuHitBox) == 0x14 ? 1 : -1];
+typedef char Ov007ItemSizeMustBe0x2c[sizeof(MenuItem) == 0x2c ? 1 : -1];
+typedef char Ov007ItemNodeSizeMustBe0x8[sizeof(MenuItemNode) == 0x8 ? 1 : -1];
+typedef char Ov007ItemViewSizeMustBe0x1c[sizeof(MenuItemView) == 0x1c ? 1 : -1];
 
 #endif

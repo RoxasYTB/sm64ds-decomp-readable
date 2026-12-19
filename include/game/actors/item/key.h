@@ -15,19 +15,19 @@ struct daObjKey_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_matrix;
+    Mat4x3 m_shadow_matrix;
     dCcAcPos_c md_cc_ac_pos_c;
     dBgCh_Actr m_with_mesh_clsn;
-    Vector3 m_home_pos;
-    Vector3 m_jump_target;
-    Vector3 m_cam_look_at;
+    FxVec3 m_home_pos;
+    FxVec3 m_jump_target;
+    FxVec3 m_cam_look_at;
     s16 m_spin_speed;
     u8 m_step;
     u8 m_bounce_count;
     s32 m_state;
     s32 m_anim_id;
-    Vector3 m_saved_cam_look_at;
-    Vector3 m_saved_cam_pos;
+    FxVec3 m_saved_cam_look_at;
+    FxVec3 m_saved_cam_pos;
     u32 mParticleID[3];
 
     virtual ~daObjKey_c();
@@ -45,7 +45,7 @@ struct daObjKey_c : dEnemyBase_c {
     void state_drop();
     void update_model_transform();
 
-    void aim_arc_to(Vector3* target, int height);
+    void aim_arc_to(FxVec3* target, int height);
     void set_collect_anim(int anim);
     void collect_last_key(daPly_c& player);
     void start_collect(daPly_c& player);

@@ -23,7 +23,7 @@ struct daObjFl_Ring_c : dBgActor_c {
     virtual s32 render();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(dBgW*, daObjFl_Ring_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, daObjFl_Ring_c*, dActor_c*);
 };
 
 typedef char DaObjFlRingCSizeMustBe0x328[sizeof(daObjFl_Ring_c) == 0x328 ? 1 : -1];

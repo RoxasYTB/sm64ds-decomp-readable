@@ -59,7 +59,7 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     virtual void start_round(int arg);
     virtual void on_new_record();
 
-    Presenter m_table;
+    MinigamePresenter m_table;
     u8 pad_50e4[4];
     DMgSoundNoteC m_notes[10];
     static const int POP_NUM = 30;

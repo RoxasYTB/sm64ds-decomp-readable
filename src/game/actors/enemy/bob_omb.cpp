@@ -14,25 +14,25 @@
 #include "engine/math/matrix_stack.h"
 #include "nitro/fx/fx_trigonometry.h"
 
-extern ModelFile g_bombhei_model_file;
+extern ModelFileRef g_bombhei_model_file;
 
 enum DaBmbCAssetId {
     ASSET_BOMBHEI_CARRY_BCA = 0x02b7,
     ASSET_BOMBHEI_WALK_BCA = 0x02b8
 };
 
-AnimFile g_bmb_walk_anim_file(ASSET_BOMBHEI_WALK_BCA);
-AnimFile g_bmb_carry_anim_file(ASSET_BOMBHEI_CARRY_BCA);
+AnimationFileRef g_bmb_walk_anim_file(ASSET_BOMBHEI_WALK_BCA);
+AnimationFileRef g_bmb_carry_anim_file(ASSET_BOMBHEI_CARRY_BCA);
 
-Vector3 g_bmb_carry_offsets[4] = {
-    Vector3(0x1c000, -0x14000, 0x28000),
-    Vector3(0x1c000, -0x14000, 0x3c000),
-    Vector3(0x2b000, -0xa000, -0x14000),
-    Vector3(0x30000, -0x1e000, 0x3c000),
+FxVec3 g_bmb_carry_offsets[4] = {
+    FxVec3(0x1c000, -0x14000, 0x28000),
+    FxVec3(0x1c000, -0x14000, 0x3c000),
+    FxVec3(0x2b000, -0xa000, -0x14000),
+    FxVec3(0x30000, -0x1e000, 0x3c000),
 };
 
 extern "C" {
-int AngleDiff(int, int);
+int angle_delta(int, int);
 
 int approach_asymptotic_min_step(int* out, int a1, int a2, int a3, int a4);
 
@@ -200,7 +200,7 @@ int daBmb_c::behavior()
         } else if (m_death_state != ENEMY_DEATH_NONE) {
             update_attached_pose();
             md_cc_c.clear();
-            md_cc_c.Update();
+            md_cc_c.refresh_frame();
             return 1;
         }
     }
@@ -257,7 +257,7 @@ int daBmb_c::behavior()
                 if (b == BMB_VARIANT_INERT || b == BMB_VARIANT_ACTIVATED) {
                     other = dActor_c::find_with_id(md_cc_c.other_owner);
                     if (other != 0) {
-                        int flag2 = ((dActor_c*)other)->actorID;
+                        int flag2 = ((dActor_c*)other)->actor_id_value;
                         flag2 = flag2 == BMB_ACTOR_BOMBKING;
                         if (flag2 != false) {
                             light_fuse(BMB_FUSE_CHAIN_FRAMES);
@@ -270,7 +270,7 @@ int daBmb_c::behavior()
 
         update_attached_pose();
         md_cc_c.clear();
-        md_cc_c.Update();
+        md_cc_c.refresh_frame();
         explode_when_fallen_below_home();
     }
     return 1;
@@ -392,7 +392,7 @@ void daBmb_c::state1()
 void daBmb_c::state2()
 {
     if (m_with_mesh_clsn.just_hit_ground()) {
-        struct Vector3 v;
+        struct FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -427,7 +427,7 @@ static inline int is_flag_set(dActor_c* actor, u32 bit)
 void daBmb_c::state3()
 {
     if (is_flag_set(this, ACTOR_FLAG_THROWN)) {
-        Throw();
+        toss_bomb();
     } else if (is_flag_set(this, ACTOR_FLAG_HELD)) {
     } else {
         begin_walk();
@@ -545,7 +545,7 @@ void daBmb_c::state5()
 void daBmb_c::notice_player()
 {
     daPly_c* pl;
-    struct Vector3 v;
+    struct FxVec3 v;
 
     m_chase_player = 0;
     pl = closest_player();
@@ -554,10 +554,10 @@ void daBmb_c::notice_player()
     if (vec3_dist(&m_pos, &pl->m_pos) > FX32_CONST(400))
         return;
     {
-        const Vector3& p = pl->m_pos;
+        const FxVec3& p = pl->m_pos;
         v = p;
     }
-    if (AngleDiff(vec3_horz_angle(&m_pos, &v), m_angle.y) >= m_notice_angle)
+    if (angle_delta(vec3_horz_angle(&m_pos, &v), m_angle.y) >= m_notice_angle)
         return;
     m_chase_player = pl;
     light_fuse(BMB_FUSE_FRAMES);
@@ -570,12 +570,12 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
 
 void daBmb_c::update_attached_pose()
 {
-    extern Matrix4x3 g_scratch_mtx;
+    extern Mat4x3 g_scratch_mtx;
 
-    Vector3 p;
-    Vector3 eater_pos;
-    Vector3 d;
-    Matrix4x3* src;
+    FxVec3 p;
+    FxVec3 eater_pos;
+    FxVec3 d;
+    Mat4x3* src;
 
     if ((m_variant == BMB_VARIANT_INERT) && ((src = m_carry_matrix) != 0)) {
         m_anm_model.mat4x3 = *src;
@@ -616,7 +616,7 @@ void daBmb_c::update_attached_pose()
                     FX32_CONST(1000),
                     FX32_CONST(0.0010)
             );
-            Matrix4x3* rmtx = update_carry(*m_carrier, *(Vector3*)m_carry_off);
+            Mat4x3* rmtx = update_carry(*m_carrier, *(FxVec3*)m_carry_off);
             m_anm_model.mat4x3 = *rmtx;
         } else {
             m_carry_off[0] = 0;
@@ -641,7 +641,7 @@ void daBmb_c::update_attached_pose()
         p = d;
         if (is_flag_set(this, ACTOR_FLAG_CARRIED)) {
             m_carry_particle
-                    = Particle::System::New(m_carry_particle, PTCL_BOB_OMB_CARRIED, p.x, p.y, p.z, 0, 0);
+                    = ParticleFx::EffectSystem::New(m_carry_particle, PTCL_BOB_OMB_CARRIED, p.x, p.y, p.z, 0, 0);
         }
         if (m_fuse != 0) {
             if (is_in_yoshi_mouth(this)) {
@@ -662,7 +662,7 @@ void daBmb_c::update_attached_pose()
                     p.z += FX_CosIdx((u16)rot.y >> 4) * BMB_EAT_HEAD_DIST;
                 }
             }
-            m_fuse_particle = Particle::System::New(m_fuse_particle, PTCL_BOB_OMB_FUSE, p.x, p.y, p.z, 0, 0);
+            m_fuse_particle = ParticleFx::EffectSystem::New(m_fuse_particle, PTCL_BOB_OMB_FUSE, p.x, p.y, p.z, 0, 0);
         }
     }
     update_shadow();
@@ -716,7 +716,7 @@ void daBmb_c::pick_up(int a1)
 }
 
 extern "C" {
-void daBmb_c::Throw()
+void daBmb_c::toss_bomb()
 {
     if (m_state != STATE_CARRIED)
         return;
@@ -739,7 +739,7 @@ int daBmb_c::update_fuse()
 {
     if (dec_if_above0_short(&m_fuse)) {
         m_fuse_sound
-                = Sound::play_long(m_fuse_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_BMH_STEAM, m_cam_space_pos, 0);
+                = Audio::play_long(m_fuse_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_BMH_STEAM, m_cam_space_pos, 0);
     }
 
     {
@@ -759,7 +759,7 @@ int daBmb_c::update_fuse()
                 md_cc_c.height = v * BMB_HEIGHT;
                 m_with_mesh_clsn.set_radius(v * BMB_RADIUS);
                 m_with_mesh_clsn.set_height(v * BMB_RADIUS);
-                ((BgChEvt*)&m_with_mesh_clsn)->notify_wall_attacked1(this);
+                ((TerrainContactEvent*)&m_with_mesh_clsn)->notify_wall_attacked1(this);
             }
             {
                 md_cc_c.flags &= ~DCC_CHAR_PROJECTILE;
@@ -842,7 +842,7 @@ void daBmb_c::update_state()
 
 void daBmb_c::explode()
 {
-    Vector3 v;
+    FxVec3 v;
     int y, z, w;
     md_cc_c.flags &= ~DCC_YOSHI_TONGUE;
     y = m_pos.y;
@@ -857,14 +857,14 @@ void daBmb_c::explode()
     }
     play_bank3_sound_at(NCS_SE_SCT_BMH_EXPLOSION, &m_cam_space_pos);
     v.y = m_pos.y + FX32_CONST(100);
-    Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_A, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_B, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_C, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_D, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_BOB_OMB_EXPLODE_E, v.x, v.y, v.z);
-    ((BgChEvt*)&m_with_mesh_clsn)->notify_wall_attacked1(this);
+    ParticleFx::EffectSystem::new_simple(PTCL_BOB_OMB_EXPLODE_A, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BOB_OMB_EXPLODE_B, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BOB_OMB_EXPLODE_C, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BOB_OMB_EXPLODE_D, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BOB_OMB_EXPLODE_E, v.x, v.y, v.z);
+    ((TerrainContactEvent*)&m_with_mesh_clsn)->notify_wall_attacked1(this);
     if (m_carrier) {
-        Vector3 w;
+        FxVec3 w;
         m_carrier->drop_actor();
         w.x = m_pos.x;
         w.y = m_pos.y;
@@ -875,7 +875,7 @@ void daBmb_c::explode()
         dActor_c* a = dActor_c::find_with_id(md_cc_c.other_owner);
         if (a) {
             if (md_cc_c.hit_flags & DCC_PLAYER) {
-                Vector3 w;
+                FxVec3 w;
                 w.x = m_pos.x;
                 w.y = m_pos.y;
                 w.z = m_pos.z;
@@ -884,7 +884,7 @@ void daBmb_c::explode()
         }
     }
     if (m_eating_player) {
-        Vector3 w;
+        FxVec3 w;
         w.x = m_pos.x;
         w.y = m_pos.y;
         w.z = m_pos.z;
@@ -898,7 +898,7 @@ void daBmb_c::explode()
 void daBmb_c::on_turn_into_egg(daPly_c& player)
 {
     if (m_coin_type == ENEMY_COIN_PLAIN) {
-        Sound::play_bank3(NCS_SE_SCT_COIN_OUTDOOR, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_COIN_OUTDOOR, m_cam_space_pos);
         give_coins(player.m_player_no, 1);
         player.heal(BMB_HEAL_AMOUNT);
     }
@@ -987,7 +987,7 @@ int daBmb_c::update_eaten_by_yoshi()
         md_cc_c.clear();
         if (m_eaten_by_yoshi != 0) {
             if (m_spit_out_timer == 0) {
-                md_cc_c.dCc_c::Update();
+                md_cc_c.dCc_c::refresh_frame();
             }
         }
         update_attached_pose();
@@ -1008,9 +1008,9 @@ int daBmb_c::update_inert_variant()
         update_attached_pose();
         explode_when_fallen_below_home();
         md_cc_c.clear();
-        md_cc_c.dCc_c::Update();
+        md_cc_c.dCc_c::refresh_frame();
         if (m_with_mesh_clsn.just_hit_ground()) {
-            Vector3 v;
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;

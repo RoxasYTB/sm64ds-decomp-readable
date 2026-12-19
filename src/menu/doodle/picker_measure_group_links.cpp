@@ -2,9 +2,9 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void picker_measure_group_links(Ov007Picker* self, int group_index, int flag)
+void picker_measure_group_links(MenuPicker* self, int group_index, int flag)
 {
-    Ov007Link* link;
+    MenuLink* link;
     if (flag) {
         point_list_set_rest_from_points(
                 self->point_lists[group_index], self->group_point_copies[group_index]

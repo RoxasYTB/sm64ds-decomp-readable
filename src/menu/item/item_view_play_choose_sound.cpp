@@ -22,7 +22,7 @@ int item_view_play_choose_sound(int button)
         case BUTTON_FILE_A:
         case BUTTON_FILE_B:
         case BUTTON_FILE_C: {
-            Ov007Work* work = g_menu_work;
+            MenuWork* work = g_menu_work;
             int slot = button - BUTTON_FILE_A;
             switch (work->states[STATES_STEP]->current_state) {
                 case FILE_ACTION_BUTTONS:
@@ -62,7 +62,7 @@ int item_view_play_choose_sound(int button)
             sound = MENU_SOUND_OPTION_SOUNDMODE;
             break;
         case BUTTON_BACKLIGHT_ON: {
-            Ov007Work* work = g_menu_work;
+            MenuWork* work = g_menu_work;
             if (work->settings->boot_args->backlight_on != 0)
                 sound = MENU_SOUND_OPTION_BL_NOCHG;
             else
@@ -70,7 +70,7 @@ int item_view_play_choose_sound(int button)
             break;
         }
         case BUTTON_BACKLIGHT_OFF: {
-            Ov007Work* work = g_menu_work;
+            MenuWork* work = g_menu_work;
             if (work->settings->boot_args->backlight_on == 0)
                 sound = MENU_SOUND_OPTION_BL_NOCHG;
             else
@@ -82,7 +82,7 @@ int item_view_play_choose_sound(int button)
             break;
         case BUTTON_YES:
         case BUTTON_NO: {
-            Ov007Work* work = g_menu_work;
+            MenuWork* work = g_menu_work;
             switch (work->states[STATES_STEP]->current_state) {
                 case FILE_COPY_PICK:
                     sound = (button == BUTTON_YES) ? MENU_SOUND_OW_YES : MENU_SOUND_OW_NO;

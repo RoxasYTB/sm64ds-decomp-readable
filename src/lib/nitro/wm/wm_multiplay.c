@@ -17,7 +17,7 @@ typedef int BOOL;
 
 WMErrCode WM_StartMPEx(
         WMCallbackFunc callback,
-        u16* recvBuf,
+        u16* recv_buf,
         u16 recvBufSize,
         u16* sendBuf,
         u16 sendBufSize,
@@ -51,7 +51,7 @@ WMErrCode WM_StartMPEx(
     result = WM_SendCommand(
             WM_APIID_START_MP,
             10,
-            (u32)recvBuf,
+            (u32)recv_buf,
             (u32)recvBufSize / 2,
             (u32)sendBuf,
             (u32)sendBufSize,

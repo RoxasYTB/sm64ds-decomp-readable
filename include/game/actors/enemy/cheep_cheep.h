@@ -17,7 +17,7 @@ struct daPukupuku_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
 
     puku_state_pmf* m_state;
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
     virtual ~daPukupuku_c()
     { }

@@ -15,7 +15,7 @@ struct dBgActor_c : dActor_c {
     dExtSimpleModel_c m_model;
     dBgW_KcMbg m_mesh_collider;
 
-    Matrix4x3 m_clsn_mat;
+    Mat4x3 m_clsn_mat;
 
     u8 m_mega_knockback;
     u8 m_mega_knockback_timer;

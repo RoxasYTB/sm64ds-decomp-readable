@@ -2,9 +2,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-Ov007BgList* Ov007BgList::create(int engines, int mask)
+MenuBgList* MenuBgList::create(int engines, int mask)
 {
-    Ov007BgList* list = (Ov007BgList*)menu_mem_alloc(0, sizeof(Ov007BgList));
+    MenuBgList* list = (MenuBgList*)menu_mem_alloc(0, sizeof(MenuBgList));
     list->clear();
     list->engines = engines;
     list->mask = mask;

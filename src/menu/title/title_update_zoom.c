@@ -27,7 +27,7 @@
 
 void title_update_zoom(void)
 {
-    Ov007Model* model = g_menu_work->model;
+    MenuModel* model = g_menu_work->model;
     int palette_fade_frame;
     int ticks;
     int done = 0;
@@ -47,9 +47,9 @@ void title_update_zoom(void)
     mode = g_menu_work->transition_mode;
     switch (mode) {
         case 1: {
-            Ov007AnimPlayer* bone_anim = model->bone_anim;
+            MenuAnimPlayer* bone_anim = model->bone_anim;
             int progress, curve, bounce;
-            Ov007AnimPlayer* tap_anim;
+            MenuAnimPlayer* tap_anim;
 
             blend_frames = TITLE_ZOOM_TAP_BLEND_FRAMES;
             palette_fade_frame = bone_anim->frame - (bone_anim->frameCount - TITLE_ZOOM_PALETTE_LEAD_FRAMES);
@@ -82,12 +82,12 @@ void title_update_zoom(void)
             break;
         }
         case 0: {
-            Ov007Camera* camera = g_menu_work->cameras[0];
+            MenuCamera* camera = g_menu_work->cameras[0];
             int progress, ease, glide_squared, curve, glide;
 
             if (ticks == 0) {
-                Ov007VecTween* target_tween;
-                Ov007Tween* distance_tween;
+                MenuVecTween* target_tween;
+                MenuTween* distance_tween;
                 title_hold_anims();
                 target_tween = camera->target_tween;
                 target_tween->to = camera->target;
@@ -116,7 +116,7 @@ void title_update_zoom(void)
                                           + (s64)eased * camera->target_tween->to.x)
                                          >> FX32_SHIFT);
                 {
-                    Ov007VecTween* tween = camera->target_tween;
+                    MenuVecTween* tween = camera->target_tween;
                     curve = glide - (int)(((s64)curve * (FX32_CONST(2.0) - curve)) >> 12);
                     camera->target.y = (int)(((s64)(FX32_CONST(1.0) - curve) * tween->from.y
                                               + (s64)curve * tween->to.y)

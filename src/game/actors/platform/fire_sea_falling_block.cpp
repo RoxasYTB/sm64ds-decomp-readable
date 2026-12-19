@@ -8,11 +8,11 @@ enum DAObjKm2FallBlockAssetId {
 
 #include "engine/file/resource_spec.h"
 
-extern ModelFile g_km2_kuzure_model_file;
-extern ClsnFile g_km2_kuzure_collision_file;
+extern ModelFileRef g_km2_kuzure_model_file;
+extern CollisionFileRef g_km2_kuzure_collision_file;
 extern CLPSBlock s_obj_km2_fall_block_clps;
 
-ResourceDescriptor s_km2_fall_block_resources = {
+ResourceSpec s_km2_fall_block_resources = {
     &g_km2_kuzure_model_file,
     &g_km2_kuzure_collision_file,
     &s_obj_km2_fall_block_clps,
@@ -33,7 +33,7 @@ s32 daObjKm2_Fall_Block_c::cleanup_resources()
     return cleanup_resources_from(&s_km2_fall_block_resources);
 }
 
-ModelFile g_km2_kuzure_model_file(ASSET_KM2_KUZURE_BMD);
-ClsnFile g_km2_kuzure_collision_file(ASSET_KM2_KUZURE_KCL);
+ModelFileRef g_km2_kuzure_model_file(ASSET_KM2_KUZURE_BMD);
+CollisionFileRef g_km2_kuzure_collision_file(ASSET_KM2_KUZURE_KCL);
 
 u8 s_km2_fall_block_bss_tail[0x10];

@@ -29,10 +29,10 @@
 #define LAYER_SHAKE_MIN_AMPLITUDE  0x50
 #define LAYER_SHAKE_PIXELS         25
 
-void Ov007LayerSlot::Update()
+void MenuLayerSlot::refresh_frame()
 {
-    Ov007MenuState* main_state;
-    Ov007MenuState* menu_state;
+    MenuMenuState* main_state;
+    MenuMenuState* menu_state;
     int ticks;
 
     main_state = g_menu_work->states[STATES_SCREEN];
@@ -49,7 +49,7 @@ void Ov007LayerSlot::Update()
     switch (kind) {
         case LAYER_SLOT_FOLLOW_A:
         case LAYER_SLOT_FOLLOW_B: {
-            Ov007Item* item = g_menu_work->item_views[LAYER_FOLLOWED_ITEM_VIEW]->item;
+            MenuItem* item = g_menu_work->item_views[LAYER_FOLLOWED_ITEM_VIEW]->item;
             s16 item_state = item->state->current_state;
             if (item_state == ITEM_SLIDE_IN || item_state == ITEM_SLIDE_OUT) {
                 layer->scroll(0, (item->pos_y >> 12) - item->layout->home_y, 0);

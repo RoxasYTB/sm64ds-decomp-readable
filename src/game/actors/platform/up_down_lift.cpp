@@ -34,7 +34,7 @@ enum DaUdliftCAssetId {
 
 #define ACTOR_PLAYER 191
 
-typedef void (daUdlift_c::*State)();
+typedef void (daUdlift_c::*MachineState)();
 
 enum {
     UDLIFT_TERESA = 0x20,
@@ -44,28 +44,28 @@ enum {
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
-extern ModelFile g_th_lift_model_file;
-extern ModelFile g_cv_ud_lift_model_file;
-extern ModelFile g_rc_rift02_model_file;
-extern ClsnFile g_th_lift_collision_file;
-extern ClsnFile g_cv_ud_lift_collision_file;
-extern ClsnFile g_rc_rift02_collision_file;
+extern ModelFileRef g_th_lift_model_file;
+extern ModelFileRef g_cv_ud_lift_model_file;
+extern ModelFileRef g_rc_rift02_model_file;
+extern CollisionFileRef g_th_lift_collision_file;
+extern CollisionFileRef g_cv_ud_lift_collision_file;
+extern CollisionFileRef g_rc_rift02_collision_file;
 
-extern SharedFilePtr* const s_udlift_model_files[3] = {
+extern SharedFileRef* const s_udlift_model_files[3] = {
     &g_th_lift_model_file,
     &g_cv_ud_lift_model_file,
     &g_rc_rift02_model_file,
 };
-extern SharedFilePtr* const s_udlift_collision_files[3] = {
+extern SharedFileRef* const s_udlift_collision_files[3] = {
     &g_th_lift_collision_file,
     &g_cv_ud_lift_collision_file,
     &g_rc_rift02_collision_file,
 };
 extern CLPSBlock* s_udlift_clps_blocks[];
-extern State s_udlift_states[];
+extern MachineState s_udlift_states[];
 
 daUdlift_c* da_udlift_c_class_init_udlift_teresa()
 {
@@ -89,7 +89,7 @@ void daUdlift_c::on_mesh_clsn_touch(void* collider, daUdlift_c* self, daPly_c* p
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daUdlift_c::latch_rider(daPly_c* player)
@@ -124,7 +124,7 @@ int daUdlift_c::init_resources()
             *s_udlift_clps_blocks[m_variant]
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&daUdlift_c::on_mesh_clsn_touch);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&daUdlift_c::on_mesh_clsn_touch);
     m_rider = 0;
     m_state = STATE_WAIT;
 
@@ -233,8 +233,8 @@ void daUdlift_c::state_wait()
 
 void daUdlift_c::state_move_up()
 {
-    Vector3& camPos = m_cam_space_pos;
-    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
+    FxVec3& camPos = m_cam_space_pos;
+    m_sound_handle = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
     approach_linear(m_speed.y, UDLIFT_TOP_SPEED, UDLIFT_ACCEL);
     m_pos.y += m_speed.y;
     if (m_pos.y < m_top_y)
@@ -255,10 +255,10 @@ void daUdlift_c::state_move_up()
 
 void daUdlift_c::state_move_down()
 {
-    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
+    m_sound_handle = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
 
     if (m_state_timer == 0 && is_actor_id(this, UDLIFT))
-        Sound::play_bank3(NCS_SE_SCT_METALBALL_BOUND, m_cam_space_pos);
+        Audio::play_bank3(NCS_SE_SCT_METALBALL_BOUND, m_cam_space_pos);
 
     approach_linear(m_speed.y, -UDLIFT_TOP_SPEED, -UDLIFT_ACCEL);
     m_pos.y += m_speed.y;
@@ -286,9 +286,9 @@ void daUdlift_c::state_stop_at_bottom()
 {
     m_speed.y = 0;
     if (m_state_timer == 0) {
-        Vector3& camPos = m_cam_space_pos;
-        Sound::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
-        Vector3 pos;
+        FxVec3& camPos = m_cam_space_pos;
+        Audio::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
+        FxVec3 pos;
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
@@ -302,9 +302,9 @@ void daUdlift_c::state_stop()
 {
     m_speed.y = 0;
     if (m_state_timer == 0) {
-        Vector3& camPos = m_cam_space_pos;
-        Sound::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
-        Vector3 pos;
+        FxVec3& camPos = m_cam_space_pos;
+        Audio::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
+        FxVec3 pos;
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
@@ -314,13 +314,13 @@ void daUdlift_c::state_stop()
         m_state = STATE_WAIT;
 }
 
-ModelFile g_th_lift_model_file(ASSET_TH_LIFT_BMD);
-ModelFile g_cv_ud_lift_model_file(ASSET_CV_UD_LIFT_BMD);
-ModelFile g_rc_rift02_model_file(ASSET_RC_RIFT02_BMD);
-ClsnFile g_th_lift_collision_file(ASSET_TH_LIFT_KCL);
-ClsnFile g_cv_ud_lift_collision_file(ASSET_CV_UD_LIFT_KCL);
-ClsnFile g_rc_rift02_collision_file(ASSET_RC_RIFT02_KCL);
-State s_udlift_states[6] = {
+ModelFileRef g_th_lift_model_file(ASSET_TH_LIFT_BMD);
+ModelFileRef g_cv_ud_lift_model_file(ASSET_CV_UD_LIFT_BMD);
+ModelFileRef g_rc_rift02_model_file(ASSET_RC_RIFT02_BMD);
+CollisionFileRef g_th_lift_collision_file(ASSET_TH_LIFT_KCL);
+CollisionFileRef g_cv_ud_lift_collision_file(ASSET_CV_UD_LIFT_KCL);
+CollisionFileRef g_rc_rift02_collision_file(ASSET_RC_RIFT02_KCL);
+MachineState s_udlift_states[6] = {
     &daUdlift_c::state_wait, &daUdlift_c::state_move_up,        &daUdlift_c::state_move_down,
     &daUdlift_c::state_stop, &daUdlift_c::state_stop_at_bottom,
 };

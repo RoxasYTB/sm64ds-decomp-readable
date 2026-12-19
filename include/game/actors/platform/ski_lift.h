@@ -6,7 +6,7 @@
 
 struct daObjSm_Lift_c : dBgActor_c {
     dActor_c* m_touching_player;
-    Vector3 m_base_pos;
+    FxVec3 m_base_pos;
     u8 m_moving;
     u8 m_pause_timer;
     u8 pad_332[2];
@@ -28,7 +28,7 @@ struct daObjSm_Lift_c : dBgActor_c {
     void update_model_transform();
 
     void handle_player_contact(dActor_c*);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
 };
 
 typedef char DaObjSmLiftCSizeMustBe0x354[sizeof(daObjSm_Lift_c) == 0x354 ? 1 : -1];

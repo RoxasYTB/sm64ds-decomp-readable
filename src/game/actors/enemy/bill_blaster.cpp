@@ -27,10 +27,10 @@ enum DaObjBkKillerdaiCAssetId {
     ASSET_BK_KILLER_DAI_KCL = 0x0598
 };
 
-ModelFile g_killer_face_model_file(ASSET_KILLER_FACE_BMD);
-ModelFile g_killer_body_model_file(ASSET_KILLER_BODY_BMD);
-ModelFile g_bk_killer_dai_model_file(ASSET_BK_KILLER_DAI_BMD);
-ClsnFile g_bk_killer_dai_collision_file(ASSET_BK_KILLER_DAI_KCL);
+ModelFileRef g_killer_face_model_file(ASSET_KILLER_FACE_BMD);
+ModelFileRef g_killer_body_model_file(ASSET_KILLER_BODY_BMD);
+ModelFileRef g_bk_killer_dai_model_file(ASSET_BK_KILLER_DAI_BMD);
+CollisionFileRef g_bk_killer_dai_collision_file(ASSET_BK_KILLER_DAI_KCL);
 
 CLPSBlock s_bk_killer_dai_clps_block = {
     CLPS_TAG,
@@ -42,8 +42,8 @@ CLPSBlock s_bk_killer_dai_clps_block = {
 };
 
 struct BkKillerFiles {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 BkKillerFiles s_bk_killer_dai_files = {
@@ -64,20 +64,20 @@ daObjBkKillerdai_c::~daObjBkKillerdai_c()
 
 void daObjBkKillerdai_c::kill()
 {
-    Vector3 pos;
-    Vector3 dust_pos;
+    FxVec3 pos;
+    FxVec3 dust_pos;
     fx32 x = m_pos.x;
     fx32 y = m_pos.y + FX32_CONST(150);
     fx32 z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::new_simple(PTCL_KILLER_DAI_BREAK, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KILLER_DAI_BREAK, pos.x, pos.y, pos.z);
     dust_pos.x = pos.x;
     dust_pos.y = pos.y;
     dust_pos.z = pos.z;
     poof_dust_at(dust_pos);
-    Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
     mark_for_destruction();
 }
 
@@ -113,12 +113,12 @@ s32 daObjBkKillerdai_c::behavior()
         daPly_c* player = closest_player();
         int dist = vec3_horz_dist(&m_pos, &player->m_pos);
         s16 ang = vec3_horz_angle(&m_pos, &player->m_pos);
-        if (AngleDiff(ang, m_angle.y) < DEG(45) && dist > FX32_CONST(800.0) && dist < FX32_CONST(1500)) {
+        if (angle_delta(ang, m_angle.y) < DEG(45) && dist > FX32_CONST(800.0) && dist < FX32_CONST(1500)) {
             long long yll = m_pos.y;
             int z = m_pos.z;
             int x = m_pos.x;
             int y = (int)yll + OBJ_BK_KILLERDAI_SPAWN_HEIGHT;
-            Vector3 pos;
+            FxVec3 pos;
             pos.x = x;
             pos.z = z;
             pos.y = y;

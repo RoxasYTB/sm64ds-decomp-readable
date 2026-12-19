@@ -38,13 +38,13 @@
 #pragma defer_codegen off
 
 extern "C" void G3_LoadMtx43(void* m);
-void play_bank3_sound_at_position(u32 id, const Vector3* pos);
+void play_bank3_sound_at_position(u32 id, const FxVec3* pos);
 u32 vram_alloc_palette(const void* src, u32 size);
 unsigned int vram_alloc_palette_from_end(const void* src, unsigned int size);
 
-extern Matrix4x3 g_view_mtx;
-extern const daPicGate_c::WaveParams s_wave_params_by_shape[7];
-extern SharedFilePtr* const s_picture_model_files[19];
+extern Mat4x3 g_view_mtx;
+extern const daPicGate_c::RippleParams s_wave_params_by_shape[7];
+extern SharedFileRef* const s_picture_model_files[19];
 extern unsigned char s_picture_texture_records[];
 extern unsigned char s_picture_texture_loaded[];
 
@@ -53,15 +53,15 @@ daPicGate_c::~daPicGate_c()
 
 void daPicGate_c::load_material()
 {
-    Ov080Mat* mat = (Ov080Mat*)m_tex_record;
+    MontyMoleMatrix* mat = (MontyMoleMatrix*)m_tex_record;
     unsigned char mode = (param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK;
     u32 dif_amb = mat->dif_amb;
     if (mode >= PIC_GATE_STATE_FIRST_FLAT || m_wave_timer == PIC_GATE_LOAD_MATERIAL_WAVE_TIMER_FRAMES_LIMIT)
         dif_amb |= PIC_GATE_AMBIENT_WHITE;
     REG_DIF_AMB = dif_amb;
-    REG_SPE_EMI = ((Ov080Mat*)m_tex_record)->spe_emi;
+    REG_SPE_EMI = ((MontyMoleMatrix*)m_tex_record)->spe_emi;
     {
-        Ov080Mat* m2 = (Ov080Mat*)m_tex_record;
+        MontyMoleMatrix* m2 = (MontyMoleMatrix*)m_tex_record;
         G3_TexImageParam(
                 (GXTexFmt)PIC_GATE_TEX_FORMAT(m2->param),
                 GX_TEXGEN_NONE,
@@ -74,7 +74,7 @@ void daPicGate_c::load_material()
         );
     }
     {
-        Ov080Mat* m3 = (Ov080Mat*)m_tex_record;
+        MontyMoleMatrix* m3 = (MontyMoleMatrix*)m_tex_record;
         G3_TexPlttBase(m3->pltAddr, (GXTexFmt)PIC_GATE_TEX_FORMAT(m3->param));
     }
     REG_POLYGON_ATTR = PIC_GATE_POLYGON_ATTR_FLAT;
@@ -82,7 +82,7 @@ void daPicGate_c::load_material()
 
 void daPicGate_c::build_gate_matrix()
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_asr(&v, &m_pos, PIC_GATE_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -100,13 +100,13 @@ void daPicGate_c::build_gate_matrix()
 u8* daPicGate_c::load_texture(s32 i)
 {
     int off = PIC_GATE_TEXTURE_RECORD_SIZE * i;
-    Ov080Mat* e = (Ov080Mat*)&s_picture_texture_records[off];
+    MontyMoleMatrix* e = (MontyMoleMatrix*)&s_picture_texture_records[off];
     unsigned char* fl = &s_picture_texture_loaded[off];
     if (s_picture_texture_loaded[off] == 0) {
         BMDTexture* a;
         BMDMaterial* b;
         BMDPalette* c;
-        SharedFilePtr* sfp = s_picture_model_files[i];
+        SharedFileRef* sfp = s_picture_model_files[i];
         BMDFile* o = (BMDFile*)sfp->load_bmd_rebased();
         a = o->textures;
         b = o->materials;
@@ -129,10 +129,10 @@ u8* daPicGate_c::load_texture(s32 i)
 
 void daPicGate_c::hit_test()
 {
-    Vector3 a;
-    Vector3 b;
-    Vector3 ob;
-    Vector3 oa;
+    FxVec3 a;
+    FxVec3 b;
+    FxVec3 end_b;
+    FxVec3 oa;
     daPly_c* r5;
     int x, y;
     int lim;
@@ -147,13 +147,13 @@ void daPicGate_c::hit_test()
     vec3_asr(&b, &r5->m_pos, PIC_GATE_POS_SHIFT);
     g_scratch_mtx = m_inv_mtx;
     MTX_MultVec43(&a, &g_scratch_mtx, &oa);
-    MTX_MultVec43(&b, &g_scratch_mtx, &ob);
+    MTX_MultVec43(&b, &g_scratch_mtx, &end_b);
 
-    if ((oa.z > 0 && ob.z <= 0) || (oa.z < 0 && ob.z >= 0)) {
-        x = ob.x << 3;
-        y = ob.y << 3;
-        ob.x = x;
-        ob.y = y;
+    if ((oa.z > 0 && end_b.z <= 0) || (oa.z < 0 && end_b.z >= 0)) {
+        x = end_b.x << 3;
+        y = end_b.y << 3;
+        end_b.x = x;
+        end_b.y = y;
         if (x < 0)
             return;
         raw = param1;
@@ -173,14 +173,14 @@ void daPicGate_c::hit_test()
 
     if (oa.z <= FX32_CONST(10))
         return;
-    if (ob.z > FX32_CONST(10))
+    if (end_b.z > FX32_CONST(10))
         return;
     if (m_wave_timer != 0)
         return;
-    x = ob.x << 3;
-    y = ob.y << 3;
-    ob.x = x;
-    ob.y = y;
+    x = end_b.x << 3;
+    y = end_b.y << 3;
+    end_b.x = x;
+    end_b.y = y;
     if (x < -FX32_CONST(70))
         return;
     raw = param1;
@@ -203,7 +203,7 @@ void daPicGate_c::build_normals()
     VecFx32 ej;
     VecFx32 ei;
     VecFx32 n;
-    Vertex* p;
+    PaintingVertex* p;
     int i;
     int j;
 
@@ -254,7 +254,7 @@ void daPicGate_c::build_normals()
 void daPicGate_c::flatten_frame()
 {
     for (int i = 0; i < m_num_cells; i++) {
-        Vertex* e = m_cells + i;
+        PaintingVertex* e = m_cells + i;
         if (e->pos.x == 0
             || e->pos.x == ((unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * FX32_CONST(100)
             || e->pos.y == 0
@@ -270,7 +270,7 @@ void daPicGate_c::flatten_frame()
 s32 daPicGate_c::ripple_height(s32 r6)
 {
     unsigned short r4 = m_wave_timer;
-    const WaveParams* wave;
+    const RippleParams* wave;
     int r5res, r4res, sum;
     fx32 f;
     fx16 tv;
@@ -288,7 +288,7 @@ s32 daPicGate_c::ripple_height(s32 r6)
         }
     }
 
-    r5res = WavePhase(r6);
+    r5res = advance_wave(r6);
     r4res = wave_amplitude(m_wave_params->duration - m_wave_timer);
 
     f = FX_Div(r4res, m_wave_params->radius);
@@ -302,14 +302,14 @@ s32 daPicGate_c::ripple_height(s32 r6)
 
 s32 daPicGate_c::wave_amplitude(s32 n)
 {
-    const WaveParams* p = m_wave_params;
+    const RippleParams* p = m_wave_params;
     int r4 = p->amplitude;
     int r1 = p->duration;
     int r = r4 / r1;
     return r4 - r * n;
 }
 
-s32 daPicGate_c::WavePhase(s32 dist)
+s32 daPicGate_c::advance_wave(s32 dist)
 {
     fx32 speed = FX_Div(PIC_GATE_PHASE_CYCLE, m_wave_params->wavelength);
     int result = FX_MUL(dist, speed);
@@ -322,7 +322,7 @@ void daPicGate_c::update_cell_distances()
     int i;
 
     for (i = 0; i < m_num_cells; i++) {
-        Vertex* e = &m_cells[i];
+        PaintingVertex* e = &m_cells[i];
         VecFx32 flat = e->pos;
         flat.z = 0;
         e->dist = vec3_dist(&m_wave_origin, &flat);
@@ -405,9 +405,9 @@ void daPicGate_c::place_corners_mirrored()
 
 void daPicGate_c::draw_flat()
 {
-    Matrix4x3 model_view;
+    Mat4x3 model_view;
     int i;
-    Vertex* p;
+    PaintingVertex* p;
 
     G3_PushMtx();
     MTX_Concat43(&m_mtx, &g_view_mtx, &model_view);
@@ -466,7 +466,7 @@ extern int s_gate_tex_coord_matrix[];
 
 void daPicGate_c::draw_ripple_env_mapped()
 {
-    Matrix4x3 model_view;
+    Mat4x3 model_view;
     int i, j;
 
     MTX_Concat43(&m_mtx, &g_view_mtx, &model_view);
@@ -479,12 +479,12 @@ void daPicGate_c::draw_ripple_env_mapped()
     G3_LightVector(GX_LIGHTID_3, 0, 0, -FX16_CONST(1.0));
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     {
-        struct Ov080Mat* m2 = (struct Ov080Mat*)m_tex_record;
+        struct MontyMoleMatrix* m2 = (struct MontyMoleMatrix*)m_tex_record;
         REG_DIF_AMB = m2->dif_amb | PIC_GATE_AMBIENT_WHITE;
     }
-    REG_SPE_EMI = ((struct Ov080Mat*)m_tex_record)->spe_emi;
+    REG_SPE_EMI = ((struct MontyMoleMatrix*)m_tex_record)->spe_emi;
     {
-        Ov080Mat* m2 = (Ov080Mat*)m_tex_record;
+        MontyMoleMatrix* m2 = (MontyMoleMatrix*)m_tex_record;
         G3_TexImageParam(
                 (GXTexFmt)PIC_GATE_TEX_FORMAT(m2->param),
                 GX_TEXGEN_NORMAL,
@@ -497,7 +497,7 @@ void daPicGate_c::draw_ripple_env_mapped()
         );
     }
     {
-        struct Ov080Mat* m3 = (struct Ov080Mat*)m_tex_record;
+        struct MontyMoleMatrix* m3 = (struct MontyMoleMatrix*)m_tex_record;
         G3_TexPlttBase(m3->pltAddr, (GXTexFmt)PIC_GATE_TEX_FORMAT(m3->param));
     }
     REG_POLYGON_ATTR = PIC_GATE_POLYGON_ATTR_RIPPLE
@@ -511,13 +511,13 @@ void daPicGate_c::draw_ripple_env_mapped()
     for (i = 0; i < m_cols - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (j = 0; j < m_rows; j++) {
-            Vertex* v1 = &m_cells[i + j * m_rows];
-            Vertex* v2 = &m_cells[(i + 1) + j * m_rows];
+            PaintingVertex* vert_1 = &m_cells[i + j * m_rows];
+            PaintingVertex* vert_2 = &m_cells[(i + 1) + j * m_rows];
 
-            REG_NORMAL = v1->normal;
-            G3_Vtx(v1->pos.x >> 7, v1->pos.y >> 7, v1->pos.z >> 7);
-            REG_NORMAL = v2->normal;
-            G3_Vtx(v2->pos.x >> 7, v2->pos.y >> 7, v2->pos.z >> 7);
+            REG_NORMAL = vert_1->normal;
+            G3_Vtx(vert_1->pos.x >> 7, vert_1->pos.y >> 7, vert_1->pos.z >> 7);
+            REG_NORMAL = vert_2->normal;
+            G3_Vtx(vert_2->pos.x >> 7, vert_2->pos.y >> 7, vert_2->pos.z >> 7);
         }
         G3_End();
     }

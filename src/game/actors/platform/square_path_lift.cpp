@@ -17,15 +17,15 @@ enum DaObjEmmYukaCAssetId {
 struct CLPSBlock;
 
 struct EmmYukaFiles {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
 };
 
 extern "C" {
 extern EmmYukaFiles s_emm_yuka_resources;
 extern void hold_d_a_obj_emm_yuka(
-        dBgW_KcMbg* self, KCLFile* kcl, const Matrix4x3* mtx, int scale, s16 angle_y, CLPSBlock* clps
+        dBgW_KcMbg* self, KCLFile* kcl, const Mat4x3* mtx, int scale, s16 angle_y, CLPSBlock* clps
 );
 }
 
@@ -51,7 +51,7 @@ int daObjEmmYuka_c::render()
 
 int daObjEmmYuka_c::behavior()
 {
-    Vector3 prev, node, diff, scaled1, scaled2;
+    FxVec3 prev, node, diff, scaled1, scaled2;
     int looped;
     int delta;
     int len;
@@ -59,15 +59,15 @@ int daObjEmmYuka_c::behavior()
     m_horz_speed = FX32_CONST(10);
     delta = m_node_index - m_path_dir;
     looped = 0;
-    if (m_path.Loops()) {
+    if (m_path.is_looping()) {
         if (m_path_dir > 0) {
             if (delta < 0)
-                delta = m_path.NumNodes() - 1;
-        } else if (delta >= (int)m_path.NumNodes()) {
+                delta = m_path.count_points() - 1;
+        } else if (delta >= (int)m_path.count_points()) {
             delta = 0;
         }
         m_path.get_node(node, delta);
-    } else if (delta < 0 || delta >= (int)m_path.NumNodes()) {
+    } else if (delta < 0 || delta >= (int)m_path.count_points()) {
         node = m_pos;
     } else {
         m_path.get_node(node, delta);
@@ -86,15 +86,15 @@ int daObjEmmYuka_c::behavior()
     if (looped) {
         m_node_index += m_path_dir;
         if (m_node_index < 0) {
-            if (m_path.Loops())
-                m_node_index = (int)m_path.NumNodes() - 1;
+            if (m_path.is_looping())
+                m_node_index = (int)m_path.count_points() - 1;
             else {
                 m_path_dir = 1;
                 m_node_index += m_path_dir * 2;
             }
         }
-        if (m_node_index >= (int)m_path.NumNodes()) {
-            if (m_path.Loops())
+        if (m_node_index >= (int)m_path.count_points()) {
+            if (m_path.is_looping())
                 m_node_index = 0;
             else {
                 m_path_dir = -1;
@@ -132,8 +132,8 @@ daObjEmmYuka_c* da_obj_emm_yuka_c_class_init()
     return new daObjEmmYuka_c();
 }
 
-ModelFile g_emm_yuka_model_file(ASSET_EMM_YUKA_BMD);
-ClsnFile g_emm_yuka_collision_file(ASSET_EMM_YUKA_KCL);
+ModelFileRef g_emm_yuka_model_file(ASSET_EMM_YUKA_BMD);
+CollisionFileRef g_emm_yuka_collision_file(ASSET_EMM_YUKA_KCL);
 
 extern CLPSBlock s_emm_yuka_clps_block;
 

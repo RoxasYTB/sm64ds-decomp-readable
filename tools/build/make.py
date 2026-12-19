@@ -8,7 +8,7 @@
   build/arm9.lcf, build/objects.txt, build/final_link.o
   build/build/     the linked modules; build/sm64ds.nds
 
-Every unit of config/arm9/**/delinks.txt must have its source and must fit: a
+Every unit of config/rom/**/units.txt must have its source and must fit: a
 missing file or a range the compiled code does not fill stops the build.
 """
 import argparse
@@ -58,8 +58,10 @@ def fit_all(obj_root, mod_opt):
     return errors, published
 
 
-def package(rom_out, config_yaml=layout.CONFIG / "config.yaml", build_dir=BUILD / "build"):
+def package(rom_out, config_yaml=None, build_dir=BUILD / "build"):
+    import dsd_config
     import romfix
+    config_yaml = config_yaml or dsd_config.write(BUILD / "dsd" / "config.yaml")
     link.dsd("rom", "config", "--elf", str(pathlib.Path(build_dir).parent / "final_link.o"),
              "--config", str(config_yaml))
     romfix.restore_overlay_signing(build_dir)

@@ -5,10 +5,10 @@
 #include "engine/math/matrix_stack.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void camera_unproject(Ov007Camera* camera, int screen_x, int screen_y, int depth, VecFx32* out)
+void camera_unproject(MenuCamera* camera, int screen_x, int screen_y, int depth, VecFx32* out)
 {
     VecFx32 local;
-    Matrix4x3 inverse_view;
+    Mat4x3 inverse_view;
     int angle_index, sine, cosine, absDepth, half_extent;
     local.x = screen_x - (SCREEN_CENTER_X << FX32_SHIFT);
     local.y = -(screen_y - (SCREEN_CENTER_Y << FX32_SHIFT));

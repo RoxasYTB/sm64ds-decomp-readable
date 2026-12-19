@@ -5,12 +5,12 @@
 #include "nitro/fx/fx_types.h"
 
 struct ScaleAnim;
-struct SPLColorAnim;
+struct SplColorAnim;
 struct AlphaAnim;
-struct SPLTexAnim;
-struct SPLTexture;
+struct SplTexAnim;
+struct SplTexture;
 
-typedef struct PtclData {
+typedef struct SplParticleData {
     u32 emissionType : 4;
     u32 drawType : 2;
     u32 circleAxis : 2;
@@ -26,24 +26,24 @@ typedef struct PtclData {
     u32 polygonReferencePlane : 1;
     u32 : 12;
     int rate;
-    int emitRadius;
+    int emit_radius;
     u16 axis[3];
     u16 color;
-    int callbackParam;
-    int callbackVelocity;
-    int callbackScale;
-    s16 aspectRatio;
+    int callback_param;
+    int callback_velocity;
+    int callback_scale;
+    s16 aspect_ratio;
     char pad_22[2];
     s16 minRotation;
     s16 maxRotation;
     char pad_28[2];
-    u16 particleLifetime;
+    u16 particle_lifetime;
     u8 scaleRandom;
     u8 lifetimeRandom;
     u8 velocityRandom;
     char pad_2f[1];
-    u8 emitInterval;
-    u8 baseAlpha;
+    u8 emit_interval;
+    u8 base_alpha;
     char pad_32[1];
     u8 texture;
     u32 loopFrames : 8;
@@ -51,9 +51,9 @@ typedef struct PtclData {
     u32 textureTileCountS : 2;
     u32 textureTileCountT : 2;
     u32 : 4;
-} PtclData;
+} SplParticleData;
 
-typedef struct PtclChildFlags {
+typedef struct SplChildFlags {
     u16 : 3;
     u16 rotationType : 2;
     u16 : 1;
@@ -62,10 +62,10 @@ typedef struct PtclChildFlags {
     u16 polygonRotAxis : 2;
     u16 polygonReferencePlane : 1;
     u16 : 4;
-} PtclChildFlags;
+} SplChildFlags;
 
-typedef struct PtclChild {
-    PtclChildFlags flags;
+typedef struct SplChildDef {
+    SplChildFlags flags;
     s16 spread;
     s16 endScale;
     u16 lifetime;
@@ -78,93 +78,93 @@ typedef struct PtclChild {
     u32 textureTileCountS : 2;
     u32 textureTileCountT : 2;
     u32 : 28;
-} PtclChild;
+} SplChildDef;
 
-typedef struct PtclDef {
-    PtclData* data;
+typedef struct SplParticleDef {
+    SplParticleData* data;
     struct ScaleAnim* scaleAnim;
-    struct SPLColorAnim* colorAnim;
+    struct SplColorAnim* colorAnim;
     struct AlphaAnim* alphaAnim;
-    struct SPLTexAnim* texAnim;
-    PtclChild* child;
-} PtclDef;
+    struct SplTexAnim* texAnim;
+    SplChildDef* child;
+} SplParticleDef;
 
-typedef struct PolygonIDs {
+typedef struct SplPolygonIds {
     u32 min : 6;
     u32 max : 6;
     u32 current : 6;
     u32 : 14;
-} PolygonIDs;
+} SplPolygonIds;
 
-typedef struct ParticleList {
-    struct ParticleElement* head;
+typedef struct SplParticleList {
+    struct SplElement* head;
     int count;
-} ParticleList;
+} SplParticleList;
 
-typedef struct ParticleSystem {
+typedef struct SplSystem {
     void* next;
     void* previous;
-    ParticleList particles;
-    ParticleList particles2;
-    PtclDef* mDefinition;
-    int callbackFlags;
+    SplParticleList particles;
+    SplParticleList particles2;
+    SplParticleDef* m_definition;
+    int callback_flags;
 
-    Vector3 position;
+    FxVec3 position;
     VecFx32 velocity;
     u16 age;
-    s16 callbackValue;
+    s16 callback_value;
     VecFx16 direction;
     char pad_42[2];
-    int emitRadius;
-    int callbackParam;
-    int callbackVelocity;
-    int callbackScale;
-    u16 particleLifetime;
+    int emit_radius;
+    int callback_param;
+    int callback_velocity;
+    int callback_scale;
+    u16 particle_lifetime;
     char pad_56[2];
-    u8 emitInterval;
-    u8 baseAlpha;
+    u8 emit_interval;
+    u8 base_alpha;
     char pad_5a[2];
-    Vector3s basisU;
-    Vector3s basisV;
+    ShortVec3 basisU;
+    ShortVec3 basisV;
     void* callback;
     int m6c;
     int m70;
-    PolygonIDs polygonIDs;
-} ParticleSystem;
+    SplPolygonIds polygon_ids;
+} SplSystem;
 
-typedef struct Visibility {
-    u16 baseAlpha : 5;
+typedef struct SplVisibility {
+    u16 base_alpha : 5;
     u16 animAlpha : 5;
     u16 : 6;
-} Visibility;
+} SplVisibility;
 
-typedef struct ParticleElement {
-    struct ParticleElement* next;
-    struct ParticleElement* previous;
-    Vector3 basePosition;
+typedef struct SplElement {
+    struct SplElement* next;
+    struct SplElement* previous;
+    FxVec3 base_position;
     VecFx32 offset;
     VecFx32 velocity;
     u16 lifetime;
     u16 age;
     int scale;
-    s16 animScale;
+    s16 anim_scale;
     u16 angle;
-    s16 angularSpeed;
+    s16 angular_speed;
     u16 color;
     u16 loopTimeFactor;
     u16 lifeRateFactor;
-    Visibility visibility;
+    SplVisibility visibility;
     u8 texture;
-} ParticleElement;
+} SplElement;
 
-typedef struct ManagerView {
+typedef struct SplManagerView {
     char pad_00[0x20];
-    struct SPLTexture* mTextures;
+    struct SplTexture* mTextures;
     char pad_24[0x30 - 0x24];
     u32 mPolygonAttr;
-    ParticleSystem* mCurrentSystem;
+    SplSystem* mCurrentSystem;
     MtxFx43* mDrawMatrix;
-} ManagerView;
+} SplManagerView;
 
 struct TrackingRecord;
 

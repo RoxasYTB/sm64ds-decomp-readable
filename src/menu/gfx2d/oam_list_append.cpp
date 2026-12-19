@@ -1,7 +1,7 @@
 #include "menu/gfx2d/oam_node.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007OamList::append(Ov007OamNode* node)
+void MenuOamList::append(MenuOamNode* node)
 {
     if (head == 0) {
         tail = node;

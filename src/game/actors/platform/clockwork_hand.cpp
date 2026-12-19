@@ -29,10 +29,10 @@ enum {
     CLOCK_SETTING_STOPPED = 3
 };
 
-extern ModelFile g_ct_mecha_obj12_s_model_file;
-extern ClsnFile g_ct_mecha_obj10_collision_file;
-extern ModelFile g_ct_mecha_obj12_l_model_file;
-extern ModelFile g_ct_mecha_obj10_model_file;
+extern ModelFileRef g_ct_mecha_obj12_s_model_file;
+extern CollisionFileRef g_ct_mecha_obj10_collision_file;
+extern ModelFileRef g_ct_mecha_obj12_l_model_file;
+extern ModelFileRef g_ct_mecha_obj10_model_file;
 extern CLPSBlock s_obj_ct_mecha10_clps;
 
 extern const s16 s_ttc2_d_rotator_speeds[2] = { 0xfbbc, 0xf334 };
@@ -60,7 +60,7 @@ daObjCtMecha10_c* da_obj_ct_mecha10_c_class_init_ct_mecha12_s()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daObjCtMecha10_c::init_resources()
@@ -156,7 +156,7 @@ int daObjCtMecha10_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_ct_mecha_obj10_model_file(ASSET_CT_MECHA_OBJ10_BMD);
-ClsnFile g_ct_mecha_obj10_collision_file(ASSET_CT_MECHA_OBJ10_KCL);
-ModelFile g_ct_mecha_obj12_s_model_file(ASSET_CT_MECHA_OBJ12S_BMD);
-ModelFile g_ct_mecha_obj12_l_model_file(ASSET_CT_MECHA_OBJ12L_BMD);
+ModelFileRef g_ct_mecha_obj10_model_file(ASSET_CT_MECHA_OBJ10_BMD);
+CollisionFileRef g_ct_mecha_obj10_collision_file(ASSET_CT_MECHA_OBJ10_KCL);
+ModelFileRef g_ct_mecha_obj12_s_model_file(ASSET_CT_MECHA_OBJ12S_BMD);
+ModelFileRef g_ct_mecha_obj12_l_model_file(ASSET_CT_MECHA_OBJ12L_BMD);

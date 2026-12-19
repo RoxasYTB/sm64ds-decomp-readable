@@ -2,7 +2,7 @@
 #include "menu/util/menu_math.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_update_extrema(Ov007StrokePath* path)
+void stroke_path_update_extrema(MenuStrokePath* path)
 {
     int mn0 = 0, mn1 = 0, mx0 = 0, mx1 = 0;
     path->min_point_indices[0] = path->min_point_indices[1] = path->min_point_indices[2] = 0;

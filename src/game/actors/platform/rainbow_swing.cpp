@@ -11,8 +11,8 @@ enum DAObjRcBurankoAssetId {
 
 #define OBJ_RC_BURANKO_SWING_ACCEL 4
 struct KCLFile;
-extern ClsnFile g_rc_buranko_collision_file;
-extern ModelFile g_rc_buranko_model_file;
+extern CollisionFileRef g_rc_buranko_collision_file;
+extern ModelFileRef g_rc_buranko_model_file;
 extern CLPSBlock s_obj_rc_buranko_clps;
 
 daObjRcBuranko_c* da_obj_rc_buranko_c_class_init()
@@ -77,5 +77,5 @@ void daObjRcBuranko_c::update_model_matrix()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_rc_buranko_model_file(ASSET_RC_BURANKO_BMD);
-ClsnFile g_rc_buranko_collision_file(ASSET_RC_BURANKO_KCL);
+ModelFileRef g_rc_buranko_model_file(ASSET_RC_BURANKO_BMD);
+CollisionFileRef g_rc_buranko_collision_file(ASSET_RC_BURANKO_KCL);

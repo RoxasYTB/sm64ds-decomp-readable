@@ -14,7 +14,7 @@
 
 #include "engine/heap/memory_api.h"
 
-struct CLPS;
+struct SurfaceParams;
 struct dActor_c;
 
 struct dBgCh {
@@ -27,7 +27,7 @@ struct dBgCh {
 
     dBgCh();
 
-    static bool should_pass_through_impl(void* p, const CLPS& clps, const dBgCh& bg, bool flag);
+    static bool should_pass_through_impl(void* p, const SurfaceParams& clps, const dBgCh& bg, bool flag);
 
     void set_actor(dActor_c*);
 

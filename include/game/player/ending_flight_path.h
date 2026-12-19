@@ -1,7 +1,7 @@
 #ifndef ENDINGFLYPOINT_H
 #define ENDINGFLYPOINT_H
 
-struct EndingFlyPoint {
+struct EndingFlightPoint {
     short speed;
     short x;
     short y;

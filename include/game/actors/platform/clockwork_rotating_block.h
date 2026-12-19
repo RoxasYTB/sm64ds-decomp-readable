@@ -15,7 +15,7 @@ struct daObjCtRotateBlock_c : dBgActor_c {
     u8 m_pad37_b;
     s32 m_floor_y;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
     virtual ~daObjCtRotateBlock_c();
 

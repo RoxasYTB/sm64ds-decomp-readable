@@ -6,7 +6,7 @@ inline long long mul_add(long long base, int factor, long long addend)
     return base * factor + addend;
 }
 
-int picker_pull_toward(Ov007Picker* self, VecFx32* target, int pull, int snap_radius, int reach, int scale)
+int picker_pull_toward(MenuPicker* self, VecFx32* target, int pull, int snap_radius, int reach, int scale)
 {
     long long eased;
     int group_index, point_index, snapped = 0;

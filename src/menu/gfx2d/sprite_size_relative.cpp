@@ -1,6 +1,6 @@
 #include "menu/gfx2d/menu_sprite.h"
 
-void Ov007Sprite::size_relative(Ov007Sprite* sprite, struct Ov007Camera* camera)
+void MenuSprite::size_relative(MenuSprite* sprite, struct MenuCamera* camera)
 {
     int* slot = &sprite->depth;
     int addend = depth;

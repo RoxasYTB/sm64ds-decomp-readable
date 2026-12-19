@@ -17,10 +17,10 @@ struct daPkn_c : dEnemyBase_c {
     dCcAc_c md_cc_ac_c1;
     dCcAc_c md_cc_ac_c2;
     dCcAcPos_c md_cc_ac_pos_c;
-    Vector3 m_bubble_scale;
-    Vector3 m_bubble_pos;
-    Vector3 m_head_clsn_offset;
-    Vector3 m_home_pos;
+    FxVec3 m_bubble_scale;
+    FxVec3 m_bubble_pos;
+    FxVec3 m_head_clsn_offset;
+    FxVec3 m_home_pos;
     s32 m_state;
     u8 m_clsn_enabled;
     u8 m_sub_sound_faded_out;

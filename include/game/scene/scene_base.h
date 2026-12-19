@@ -5,7 +5,7 @@
 
 struct dFdBrightness_c;
 
-extern "C" mHeap::Heap_t* GAME_HEAP_PTR;
+extern "C" mHeap::Heap_t* g_game_heap;
 
 #define FADE_COLOR_BLACK 0x0000
 #define FADE_COLOR_WHITE 0x7fff
@@ -22,7 +22,7 @@ struct dScene_c : dBase_c {
 
     void operator delete(void* ptr)
     {
-        Memory::deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, g_game_heap);
     }
 
     virtual bool before_init_resources();

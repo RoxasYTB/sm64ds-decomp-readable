@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-typedef struct Ov007Transition {
+typedef struct MenuTransition {
     s32 effect;
     u32 screens;
     s32 state;
@@ -39,14 +39,14 @@ typedef struct Ov007Transition {
     void apply_mosaic(int t);
     void Begin();
     void clear();
-    static Ov007Transition* create(void);
+    static MenuTransition* create(void);
     void finish();
     void start_backward(int v);
     void start_forward(int v);
     void stop();
-    void Update();
+    void refresh_frame();
 #endif
-} Ov007Transition;
+} MenuTransition;
 
 #define TRANSITION_EFFECT_NONE       0
 #define TRANSITION_EFFECT_MOSAIC     1
@@ -95,6 +95,6 @@ typedef struct Ov007Transition {
 #define SCREEN_FADE_SUB_ONLY          0x08
 #define SCREEN_FADE_CLEAR_FIRST       0x10
 
-typedef char Ov007TransitionSizeMustBe0x34[sizeof(Ov007Transition) == 0x34 ? 1 : -1];
+typedef char Ov007TransitionSizeMustBe0x34[sizeof(MenuTransition) == 0x34 ? 1 : -1];
 
 #endif

@@ -3,17 +3,17 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu.h"
 
-Ov007Display* Ov007Display::create(int mask_main, int mask_sub)
+MenuDisplay* MenuDisplay::create(int mask_main, int mask_sub)
 {
-    Ov007Display* display = (Ov007Display*)menu_mem_alloc(0, sizeof(Ov007Display));
+    MenuDisplay* display = (MenuDisplay*)menu_mem_alloc(0, sizeof(MenuDisplay));
     display->oam_main = menu_mem_alloc(0, MENU_OAM_BYTES);
     display->oam_sub = menu_mem_alloc(0, MENU_OAM_BYTES);
     oam_clear_entries((int(*)[2])display->oam_main, MENU_OAM_ENTRIES);
     oam_clear_entries((int(*)[2])display->oam_sub, MENU_OAM_ENTRIES);
-    display->oam_list_main = Ov007OamList::create();
-    display->oam_list_sub = Ov007OamList::create();
-    display->bg_list_main = Ov007BgList::create(BG_ENGINE_MAIN, mask_main);
-    display->bg_list_sub = Ov007BgList::create(BG_ENGINE_SUB, mask_sub);
+    display->oam_list_main = MenuOamList::create();
+    display->oam_list_sub = MenuOamList::create();
+    display->bg_list_main = MenuBgList::create(BG_ENGINE_MAIN, mask_main);
+    display->bg_list_sub = MenuBgList::create(BG_ENGINE_SUB, mask_sub);
     display->transition_count = 0;
     display->transitions = 0;
     display->character_count = 0;

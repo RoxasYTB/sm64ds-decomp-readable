@@ -74,9 +74,9 @@
 extern "C" {
 extern unsigned char g_msg_choice_result;
 }
-extern unsigned char NumStars(void);
+extern unsigned char count_stars(void);
 
-enum PgRcerAssetId {
+enum RacingPenguinAsset {
     ASSET_PENGUIN_BMD = 0x03fb,
     ASSET_PENGUIN_ANGRY_BTP = 0x03fd,
     ASSET_PENGUIN_DIVE_BCA = 0x0400,
@@ -90,25 +90,25 @@ enum PgRcerAssetId {
     ASSET_PENGUIN_WALK_BCA = 0x0408
 };
 
-ModelFile g_ov019_penguin_model_file(ASSET_PENGUIN_BMD);
-AnimFile g_ov019_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
-AnimFile g_ov019_penguin_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
-AnimFile g_penguin_jump_st_animation_file(ASSET_PENGUIN_JUMP_ST_BCA);
-AnimFile g_penguin_jump_ed_animation_file(ASSET_PENGUIN_JUMP_ED_BCA);
-AnimFile g_penguin_dive_animation_file(ASSET_PENGUIN_DIVE_BCA);
-AnimFile g_penguin_slider_animation_file(ASSET_PENGUIN_SLIDER_BCA);
-AnimFile g_penguin_stand_up_animation_file(ASSET_PENGUIN_STAND_UP_BCA);
-TexSeqFile g_ov019_penguin_angry_texture_sequence_file(ASSET_PENGUIN_ANGRY_BTP);
-TexSeqFile g_penguin_slider_texture_sequence_file(ASSET_PENGUIN_SLIDER_BTP);
-TexSeqFile g_ov019_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
+ModelFileRef g_ov019_penguin_model_file(ASSET_PENGUIN_BMD);
+AnimationFileRef g_ov019_penguin_wait1_animation_file(ASSET_PENGUIN_WAIT1_BCA);
+AnimationFileRef g_ov019_penguin_walk_animation_file(ASSET_PENGUIN_WALK_BCA);
+AnimationFileRef g_penguin_jump_st_animation_file(ASSET_PENGUIN_JUMP_ST_BCA);
+AnimationFileRef g_penguin_jump_ed_animation_file(ASSET_PENGUIN_JUMP_ED_BCA);
+AnimationFileRef g_penguin_dive_animation_file(ASSET_PENGUIN_DIVE_BCA);
+AnimationFileRef g_penguin_slider_animation_file(ASSET_PENGUIN_SLIDER_BCA);
+AnimationFileRef g_penguin_stand_up_animation_file(ASSET_PENGUIN_STAND_UP_BCA);
+TexPatternFileRef g_ov019_penguin_angry_texture_sequence_file(ASSET_PENGUIN_ANGRY_BTP);
+TexPatternFileRef g_penguin_slider_texture_sequence_file(ASSET_PENGUIN_SLIDER_BTP);
+TexPatternFileRef g_ov019_penguin_wait1_texture_sequence_file(ASSET_PENGUIN_WAIT1_BTP);
 
-extern SharedFilePtr* const s_pg_rcer_model_files[3] = {
+extern SharedFileRef* const s_pg_rcer_model_files[3] = {
     &g_ov019_penguin_angry_texture_sequence_file,
     &g_penguin_slider_texture_sequence_file,
     &g_ov019_penguin_wait1_texture_sequence_file,
 };
 
-extern SharedFilePtr* const s_pg_rcer_anim_files[7] = {
+extern SharedFileRef* const s_pg_rcer_anim_files[7] = {
     &g_ov019_penguin_wait1_animation_file, &g_ov019_penguin_walk_animation_file,
     &g_penguin_jump_st_animation_file,     &g_penguin_jump_ed_animation_file,
     &g_penguin_dive_animation_file,        &g_penguin_slider_animation_file,
@@ -123,8 +123,8 @@ DaPgRcerState s_pg_rcer_states[6]
             { &daPgRcer_c::init_state_finish_race, &daPgRcer_c::state_finish_race },
             { &daPgRcer_c::init_state_show_final_text, &daPgRcer_c::state_show_final_text } };
 
-Vector3 s_race_goal_pos(-0x18c28a1, -0x164c644, -0x18f1a11);
-Vector3 s_race_talk_pos(-0x1290000, 0x600000, 0);
+FxVec3 s_race_goal_pos(-0x18c28a1, -0x164c644, -0x18f1a11);
+FxVec3 s_race_talk_pos(-0x1290000, 0x600000, 0);
 
 daPgRcer_c* da_pg_rcer_c_class_init()
 {
@@ -144,7 +144,7 @@ int daPgRcer_c::init_resources()
         dExtFrameCtrl_c::load_file(*s_pg_rcer_anim_files[i]);
 
     for (int j = 0; j < PG_RCER_NUM_MODEL_FILES; j++) {
-        SharedFilePtr* t = s_pg_rcer_model_files[j];
+        SharedFileRef* t = s_pg_rcer_model_files[j];
         dExtAnmTexPat_c::load_file(*t);
         dExtAnmTexPat_c::prepare(*(BMDFile*)g_ov019_penguin_model_file.file_ptr, *(BTPFile*)t->file_ptr);
     }
@@ -152,7 +152,7 @@ int daPgRcer_c::init_resources()
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    if (NumStars() == PG_RCER_TOTAL_STARS) {
+    if (count_stars() == PG_RCER_TOTAL_STARS) {
         md_cc_ac_c.init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         m_scale.x = PG_RCER_MODEL_SCALE;
         m_scale.y = FX32_ONE;
@@ -185,14 +185,14 @@ int daPgRcer_c::behavior()
     m_anm_model.dExtFrameCtrl_c::advance();
     m_texture_sequence.advance();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     update_model_matrix();
     return 1;
 }
 
 int daPgRcer_c::render()
 {
-    m_texture_sequence.Update(m_anm_model.data);
+    m_texture_sequence.refresh_frame(m_anm_model.data);
     m_anm_model.render(&m_scale);
     return 1;
 }
@@ -237,7 +237,7 @@ int daPgRcer_c::init_state_wait_for_mario()
     m_texture_sequence.set_file(
             *(BTPFile*)g_ov019_penguin_wait1_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
     );
-    mAction = STATE_WAIT_FOR_MARIO;
+    m_action = STATE_WAIT_FOR_MARIO;
     return 1;
 }
 
@@ -262,7 +262,7 @@ int daPgRcer_c::init_state_show_init_text()
 {
     m_action_step = INIT_TEXT_STEP_TURN_TO_PLAYER;
     play_bank3_sound_at(NCS_SE_SCT_LPN_VOICE, &m_cam_space_pos);
-    mAction = STATE_SHOW_INIT_TEXT;
+    m_action = STATE_SHOW_INIT_TEXT;
     return 1;
 }
 
@@ -272,7 +272,7 @@ int daPgRcer_c::state_show_init_text()
         case INIT_TEXT_STEP_TURN_TO_PLAYER: {
             short ang = vec3_horz_angle(&m_pos, &m_talk_player->m_pos);
             if (approach_linear(m_angle.y, ang, PG_RCER_TURN_RATE) != 0) {
-                Vector3 pos;
+                FxVec3 pos;
                 int msg;
                 int eq;
                 int y;
@@ -283,7 +283,7 @@ int daPgRcer_c::state_show_init_text()
                 z = m_pos.z;
                 pos.z = z;
                 pos.y = y + FX32_CONST(400);
-                eq = (NumStars() == PG_RCER_TOTAL_STARS);
+                eq = (count_stars() == PG_RCER_TOTAL_STARS);
                 if (eq != 0)
                     msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT;
                 else
@@ -319,9 +319,9 @@ int daPgRcer_c::init_state_prepare_for_race()
     m_terminal_velocity = -FX32_CONST(60);
     m_speed.y = FX32_CONST(22);
     m_action_step = PREPARE_STEP_RELEASE_TALK;
-    Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+    Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
     play_bank3_sound_at(NCS_SE_SCT_SPN_JUMP, &m_cam_space_pos);
-    mAction = STATE_PREPARE_FOR_RACE;
+    m_action = STATE_PREPARE_FOR_RACE;
     return 1;
 }
 
@@ -352,7 +352,7 @@ int daPgRcer_c::state_prepare_for_race()
                 );
             }
             if (m_talk_player->get_talk_state() == PLAYER_TALK_NONE) {
-                Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+                Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
                 play_bank3_sound_at(NCS_SE_SCT_READY_GO_SHOT, &m_cam_space_pos);
                 set_state(STATE_RACE);
             }
@@ -372,7 +372,7 @@ int daPgRcer_c::init_state_race()
     m_horz_speed = FX32_CONST(48);
     m_action_step = RACE_STEP_START_SLIDE;
     m_player_finished = 0;
-    mAction = STATE_RACE;
+    m_action = STATE_RACE;
     return 1;
 }
 
@@ -394,7 +394,7 @@ int daPgRcer_c::state_race()
             update_floor_and_walls(&m_with_mesh_clsn);
             if (m_player_cheated == 0 && m_player_finished == 0) {
                 {
-                    Vector3 v;
+                    FxVec3 v;
                     v.x = m_pos.x;
                     v.y = m_pos.y;
                     v.z = m_pos.z;
@@ -404,8 +404,8 @@ int daPgRcer_c::state_race()
                 }
                 {
                     daPly_c* o = m_talk_player;
-                    const Vector3* p = &o->m_pos;
-                    Vector3 v;
+                    const FxVec3* p = &o->m_pos;
+                    FxVec3 v;
                     v.x = p->x;
                     v.y = p->y;
                     v.z = p->z;
@@ -418,7 +418,7 @@ int daPgRcer_c::state_race()
 
         case RACE_STEP_SLIDE:
             if (follow_path()) {
-                if (m_path_node_index >= (int)m_path.NumNodes() - PG_RCER_NODES_BEFORE_END) {
+                if (m_path_node_index >= (int)m_path.count_points() - PG_RCER_NODES_BEFORE_END) {
                     m_anm_model.set_anim(
                             (BCAFile*)g_penguin_stand_up_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
                     );
@@ -430,9 +430,9 @@ int daPgRcer_c::state_race()
             update_pos(&md_cc_ac_c);
             update_floor_and_walls(&m_with_mesh_clsn);
             if (m_player_cheated == 0 && m_player_finished == 0
-                && m_path_node_index < (int)m_path.NumNodes() - PG_RCER_NODES_BEFORE_END) {
+                && m_path_node_index < (int)m_path.count_points() - PG_RCER_NODES_BEFORE_END) {
                 {
-                    Vector3 v;
+                    FxVec3 v;
                     v.x = m_pos.x;
                     v.y = m_pos.y;
                     v.z = m_pos.z;
@@ -442,8 +442,8 @@ int daPgRcer_c::state_race()
                 }
                 {
                     daPly_c* o = m_talk_player;
-                    const Vector3* p = &o->m_pos;
-                    Vector3 v;
+                    const FxVec3* p = &o->m_pos;
+                    FxVec3 v;
                     v.x = p->x;
                     v.y = p->y;
                     v.z = p->z;
@@ -467,10 +467,10 @@ int daPgRcer_c::state_race()
                 }
                 m_penguin_finished = 1;
             }
-            m_slide_sound = Sound::play_long(
+            m_slide_sound = Audio::play_long(
                     m_slide_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_LPN_SLIDE, m_cam_space_pos, 0
             );
-            m_dust_particle = Particle::System::New(
+            m_dust_particle = ParticleFx::EffectSystem::New(
                     m_dust_particle, PTCL_SLIDE_DUST, m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z, 0, 0
             );
             break;
@@ -501,16 +501,16 @@ int daPgRcer_c::init_state_finish_race()
     );
     m_action_step = FINISH_STEP_WALK_TO_END;
     m_horz_speed = FX32_CONST(5);
-    mAction = STATE_FINISH_RACE;
+    m_action = STATE_FINISH_RACE;
     return 1;
 }
 
 int daPgRcer_c::state_finish_race()
 {
-    Vector3 node;
+    FxVec3 node;
     switch (m_action_step) {
         case FINISH_STEP_WALK_TO_END: {
-            int n = m_path.NumNodes();
+            int n = m_path.count_points();
             m_path.get_node(node, n - 1);
             m_path_dist = vec3_dist(&m_pos, &node);
             m_target_ang_y = vec3_horz_angle(&m_pos, &node);
@@ -552,7 +552,7 @@ int daPgRcer_c::init_state_show_final_text()
     m_anm_model.set_anim((BCAFile*)g_ov019_penguin_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_action_step = FINAL_TEXT_STEP_WAIT_PLAYER_NEAR;
-    mAction = STATE_SHOW_FINAL_TEXT;
+    m_action = STATE_SHOW_FINAL_TEXT;
     return 1;
 }
 
@@ -573,7 +573,7 @@ int daPgRcer_c::state_show_final_text()
             short ang = vec3_horz_angle(&m_pos, &m_talk_player->m_pos);
             if (approach_linear(m_angle.y, ang, PG_RCER_TURN_RATE) != 0) {
                 unsigned int id;
-                Vector3 v;
+                FxVec3 v;
                 int z = m_pos.z;
                 int y = m_pos.y + FX32_CONST(400);
                 int x = m_pos.x;
@@ -639,15 +639,15 @@ void daPgRcer_c::update_model_matrix()
 
 void daPgRcer_c::update_floor_and_walls(dBgCh_Actr* clsn)
 {
-    Vector3 floorNormal;
-    Vector3 wall_normal;
+    FxVec3 floor_normal;
+    FxVec3 wall_normal;
     clsn->update_discrete_no_lava2_veneer();
     if (clsn->is_on_ground()) {
-        clsn->get_floor_result()->surface.copy_normal_to(floorNormal);
-        if (floorNormal.y != 0) {
-            int x = FX_MUL(floorNormal.x, m_speed.x);
-            int y = FX_MUL(floorNormal.z, m_speed.z);
-            m_speed.y = -(FX_Div(x + y, floorNormal.y) + FX32_CONST(8));
+        clsn->get_floor_result()->surface.copy_normal_to(floor_normal);
+        if (floor_normal.y != 0) {
+            int x = FX_MUL(floor_normal.x, m_speed.x);
+            int y = FX_MUL(floor_normal.z, m_speed.z);
+            m_speed.y = -(FX_Div(x + y, floor_normal.y) + FX32_CONST(8));
             if (m_speed.y > 0)
                 m_speed.y = 0;
         }
@@ -659,7 +659,7 @@ void daPgRcer_c::update_floor_and_walls(dBgCh_Actr* clsn)
 
 void daPgRcer_c::advance_path_node()
 {
-    Vector3 node;
+    FxVec3 node;
     m_path_node_index = m_path_node_index + 1;
     m_path.get_node(node, m_path_node_index);
     m_path_dist = vec3_dist(&m_pos, &node);
@@ -670,10 +670,10 @@ int daPgRcer_c::follow_path()
 {
     update_angle(m_prev_angle.y, m_target_ang_y, PG_RCER_PATH_TURN_DIVISOR, DEG(8.4375));
     int n = m_path_node_index;
-    if (n >= (int)m_path.NumNodes() - PG_RCER_NODES_BEFORE_END) {
+    if (n >= (int)m_path.count_points() - PG_RCER_NODES_BEFORE_END) {
         m_angle.y = m_prev_angle.y;
     } else {
-        Vector3 node;
+        FxVec3 node;
         m_path.get_node(node, n + 1);
         m_angle.y = vec3_horz_angle(&m_pos, &node);
     }
@@ -704,9 +704,9 @@ void daPgRcer_c::check_fall_cheat()
     m_fall_accum = 0;
 }
 
-int daPgRcer_c::is_near_path_node(Vector3* pos, unsigned int node_index)
+int daPgRcer_c::is_near_path_node(FxVec3* pos, unsigned int node_index)
 {
-    Vector3 node;
+    FxVec3 node;
     m_path.get_node(node, node_index);
     fx32 dist = vec3_horz_dist(&node, pos);
     return dist <= FX32_CONST(800);

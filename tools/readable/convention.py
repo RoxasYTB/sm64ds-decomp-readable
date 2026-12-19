@@ -23,7 +23,7 @@ registers stay as they are. Strings, character constants, #include and #pragma l
 The mapping is a renaming of tokens: it is applied the same way everywhere, it
 is injective, and no target spelling exists anywhere in the tree beforehand, so
 the program means exactly what it meant before. Linkage names change with it;
-tools/readable/symsync.py carries the new names into config/arm9.
+tools/readable/symsync.py carries the new names into config/rom.
 """
 import argparse
 import collections
@@ -183,7 +183,7 @@ def linkage_names():
     """(names of every ROM symbol and of the parts of the mangled ones, the data subset)."""
     from rewrite_audit import ident_parts
     every, data = set(), set()
-    for p in (REPO / "config" / "arm9").rglob("symbols.txt"):
+    for p in (REPO / "config" / "rom").rglob("labels.txt"):
         for line in p.read_text().splitlines():
             name, _, rest = line.partition(" ")
             parts = ident_parts(name)

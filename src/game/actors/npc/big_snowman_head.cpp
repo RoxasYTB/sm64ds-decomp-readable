@@ -44,16 +44,16 @@ enum BgSnmHedAssetId {
     ASSET_BIG_SNOWMAN_SMILE_BTP = 0x02b0
 };
 
-ModelFile g_bg_snm_hed_model_file(ASSET_BIG_SNOWMAN_HEAD_BMD);
-TexSeqFile g_big_snowman_cry_texture_sequence_file(ASSET_BIG_SNOWMAN_CRY_BTP);
-TexSeqFile g_big_snowman_smile_texture_sequence_file(ASSET_BIG_SNOWMAN_SMILE_BTP);
+ModelFileRef g_bg_snm_hed_model_file(ASSET_BIG_SNOWMAN_HEAD_BMD);
+TexPatternFileRef g_big_snowman_cry_texture_sequence_file(ASSET_BIG_SNOWMAN_CRY_BTP);
+TexPatternFileRef g_big_snowman_smile_texture_sequence_file(ASSET_BIG_SNOWMAN_SMILE_BTP);
 
-extern SharedFilePtr* const s_big_snowman_texture_sequence_files[2] = {
+extern SharedFileRef* const s_big_snowman_texture_sequence_files[2] = {
     &g_big_snowman_cry_texture_sequence_file,
     &g_big_snowman_smile_texture_sequence_file,
 };
 
-daBgSnmHed_c::StateEntry g_bg_snm_hed_states[4] = {
+daBgSnmHed_c::StateStep g_bg_snm_hed_states[4] = {
     { &daBgSnmHed_c::init_state0, &daBgSnmHed_c::state0 },
     { &daBgSnmHed_c::init_state1, &daBgSnmHed_c::state1 },
     { &daBgSnmHed_c::init_state2, &daBgSnmHed_c::state2 },
@@ -73,7 +73,7 @@ void daBgSnmHed_c::update_model()
 
 int daBgSnmHed_c::state3()
 {
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -119,7 +119,7 @@ int daBgSnmHed_c::init_state3()
 
 int daBgSnmHed_c::state2()
 {
-    Vector3 pos;
+    FxVec3 pos;
     switch (m_substate) {
         case 0:
             update_pos(&m_cylinder);
@@ -129,15 +129,15 @@ int daBgSnmHed_c::state2()
                 pos.z = m_pos.z;
                 earthquake(pos, FX32_CONST(1500));
                 play_bank3_sound_at(NCS_SE_SCT_GYK_LAND, &m_cam_space_pos);
-                Particle::System::new_simple(PTCL_BIG_SNOWMAN_HEAD_LAND_A, m_pos.x, m_pos.y, m_pos.z);
-                Particle::System::new_simple(PTCL_BIG_SNOWMAN_HEAD_LAND_B, m_pos.x, m_pos.y, m_pos.z);
-                Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                ParticleFx::EffectSystem::new_simple(PTCL_BIG_SNOWMAN_HEAD_LAND_A, m_pos.x, m_pos.y, m_pos.z);
+                ParticleFx::EffectSystem::new_simple(PTCL_BIG_SNOWMAN_HEAD_LAND_B, m_pos.x, m_pos.y, m_pos.z);
+                Audio::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
                 m_substate++;
             }
             break;
         case 1:
             if (dec_if_above0_byte(&m_state_timer) == 0) {
-                Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+                Audio::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
                 set_state(SNM_HED_STATE_GIVE_STAR);
             }
             break;
@@ -163,7 +163,7 @@ int daBgSnmHed_c::state1()
         case 0: {
             short angle = vec3_horz_angle(&m_pos, &m_talk_player->m_pos);
             if (approach_linear(m_angle.y, angle, SNM_HED_TURN_STEP)) {
-                Vector3 pos;
+                FxVec3 pos;
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
                 pos.z = m_pos.z;
@@ -251,7 +251,7 @@ void daBgSnmHed_c::on_pending_destroy()
 
 int daBgSnmHed_c::render()
 {
-    m_texture_sequence.Update(m_model.data);
+    m_texture_sequence.refresh_frame(m_model.data);
     m_model.render(&m_scale);
     return 1;
 }
@@ -260,20 +260,20 @@ int daBgSnmHed_c::behavior()
 {
     call_state_behavior();
     m_cylinder.clear();
-    m_cylinder.Update();
+    m_cylinder.refresh_frame();
     update_model();
     return 1;
 }
 
 int daBgSnmHed_c::init_resources()
 {
-    struct Vector3 pos;
+    struct FxVec3 pos;
     int i;
 
     m_model.set_file(dExtSimpleModel_c::load_file(g_bg_snm_hed_model_file), 1, -1);
 
     for (i = 0; i < SNM_HED_NUM_TEXTURE_SEQUENCES; i++) {
-        SharedFilePtr* tex = s_big_snowman_texture_sequence_files[i];
+        SharedFileRef* tex = s_big_snowman_texture_sequence_files[i];
         dExtAnmTexPat_c::load_file(*tex);
         dExtAnmTexPat_c::prepare(*(BMDFile*)g_bg_snm_hed_model_file.file_ptr, *(BTPFile*)tex->file_ptr);
     }

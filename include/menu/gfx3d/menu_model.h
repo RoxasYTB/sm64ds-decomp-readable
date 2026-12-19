@@ -4,7 +4,7 @@
 #include "base_types.h"
 #include "engine/math/matrix_types.h"
 
-struct ModelComponents;
+struct ModelParts;
 struct BCAFile;
 struct BTAFile;
 struct BTPFile;
@@ -17,7 +17,7 @@ struct BTPFile;
 #define ANIM_LOOP_PING_PONG 2
 #define ANIM_SPEED_NORMAL   0x1000
 
-typedef struct Ov007AnimPlayer {
+typedef struct MenuAnimPlayer {
     s32 state;
 
     s32 loop_mode;
@@ -33,44 +33,44 @@ typedef struct Ov007AnimPlayer {
     s32 frame_pos;
     s32 speed;
 #ifdef __cplusplus
-    static Ov007AnimPlayer* create(void);
+    static MenuAnimPlayer* create(void);
     void reset();
-    void Start(int anim, int loop_mode, int frameCount, int start_frame, int speed);
-    void Update();
+    void kick_off(int anim, int loop_mode, int frameCount, int start_frame, int speed);
+    void refresh_frame();
 #endif
-} Ov007AnimPlayer;
+} MenuAnimPlayer;
 
 #define OV007_MODEL_HALF_RATE_FILL 0x02
 #define OV007_MODEL_CROSSFADE      0x04
 #define OV007_MODEL_SKIP_TEXPAL    0x08
 
-typedef struct Ov007Model {
-    struct ModelComponents* model;
+typedef struct MenuModel {
+    struct ModelParts* model;
 
-    union Matrix4x3* transforms;
+    union Mat4x3* transforms;
 
-    union Matrix4x3* next_transforms;
+    union Mat4x3* next_transforms;
     void* blend_buffer;
     s32 num_bone_anims;
     struct BCAFile** bone_anims;
-    Ov007AnimPlayer* bone_anim;
+    MenuAnimPlayer* bone_anim;
     s32 num_tex_srt_anims;
     struct BTAFile** tex_srt_anims;
-    Ov007AnimPlayer* tex_srt_anim;
+    MenuAnimPlayer* tex_srt_anim;
     s32 num_tex_seq_anims;
     struct BTPFile** tex_seq_anims;
-    Ov007AnimPlayer* tex_seq_anim;
-    Vector3 pos;
-    Vector3 scale;
+    MenuAnimPlayer* tex_seq_anim;
+    FxVec3 pos;
+    FxVec3 scale;
     u16 rot_x;
     u16 rot_y;
     u16 rot_z;
     char pad_52[2];
 
-    union Matrix4x3 matrix;
+    union Mat4x3 matrix;
 
     s32* material_tex_params;
-    Ov007AnimPlayer* blend_anim;
+    MenuAnimPlayer* blend_anim;
 
     s16 blend_frames;
     s16 blend_frame_count;
@@ -81,9 +81,9 @@ typedef struct Ov007Model {
     s32 anim_tick;
 
     s32 flags;
-} Ov007Model;
+} MenuModel;
 
-typedef char Ov007AnimPlayerSizeMustBe0x1c[sizeof(Ov007AnimPlayer) == 0x1c ? 1 : -1];
-typedef char Ov007ModelSizeMustBe0xa0[sizeof(Ov007Model) == 0xa0 ? 1 : -1];
+typedef char Ov007AnimPlayerSizeMustBe0x1c[sizeof(MenuAnimPlayer) == 0x1c ? 1 : -1];
+typedef char Ov007ModelSizeMustBe0xa0[sizeof(MenuModel) == 0xa0 ? 1 : -1];
 
 #endif

@@ -5,20 +5,20 @@
 #include "engine/file/shared_file_ref.h"
 #include "engine/model/model_animated.h"
 
-struct FallingPetal {
-    FallingPetal();
-    ~FallingPetal();
+struct DriftingPetal {
+    DriftingPetal();
+    ~DriftingPetal();
 
     void set_model(BMDFile* model);
     void spawn(const VecFx32* pos, const VecFx32* vel);
-    void Update();
-    void Draw();
+    void refresh_frame();
+    void draw_self();
     void update_matrix();
 
-    Vector3 m_pos;
-    Vector3 m_vel;
-    Vector3 m_accel;
-    Vector3 m_axis;
+    FxVec3 m_pos;
+    FxVec3 m_vel;
+    FxVec3 m_accel;
+    FxVec3 m_axis;
     s32 m_rot[4];
     s32 m_active;
     dExtSimpleModel_c m_model;
@@ -26,15 +26,15 @@ struct FallingPetal {
     u8 pad_96[0x2];
 };
 
-struct FlowerFace {
-    typedef void (FlowerFace::*state_fn)();
+struct GardenFlowerFace {
+    typedef void (GardenFlowerFace::*state_fn)();
 
-    FlowerFace();
-    ~FlowerFace();
+    GardenFlowerFace();
+    ~GardenFlowerFace();
 
     int load();
-    void Update();
-    void Draw();
+    void refresh_frame();
+    void draw_self();
     void reset();
     int is_idle();
     void play_idle();
@@ -42,25 +42,25 @@ struct FlowerFace {
     void state_pick();
     void play_like();
     void play_hate();
-    void StateIdle();
+    void run_idle();
     void state_like();
     void state_hate();
 
-    void (FlowerFace::*m_state)();
+    void (GardenFlowerFace::*m_state)();
     static const int PETAL_NUM = 22;
-    FallingPetal m_petals[PETAL_NUM];
+    DriftingPetal m_petals[PETAL_NUM];
 
     dExtAnmModel_c m_model;
-    ModelFile m_model_file;
-    ModelFile m_petal_file;
-    AnimFile m_wait_anim;
+    ModelFileRef m_model_file;
+    ModelFileRef m_petal_file;
+    AnimationFileRef m_wait_anim;
 
-    AnimFile m_pick_anim;
-    AnimFile m_like_anim;
-    AnimFile m_hate_anim;
+    AnimationFileRef m_pick_anim;
+    AnimationFileRef m_like_anim;
+    AnimationFileRef m_hate_anim;
 };
 
-typedef char FallingPetalSizeMustBe0x98[sizeof(FallingPetal) == 0x98 ? 1 : -1];
-typedef char FlowerFaceSizeMustBe0xdac[sizeof(FlowerFace) == 0xdac ? 1 : -1];
+typedef char FallingPetalSizeMustBe0x98[sizeof(DriftingPetal) == 0x98 ? 1 : -1];
+typedef char FlowerFaceSizeMustBe0xdac[sizeof(GardenFlowerFace) == 0xdac ? 1 : -1];
 
 #endif

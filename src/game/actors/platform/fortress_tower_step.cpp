@@ -30,8 +30,8 @@ enum DaObjBkLiftCAssetId {
 
 #define OBJ_BK_LIFT_SHADOW_ALPHA 15
 
-extern ClsnFile g_bk_lift01_collision_file;
-extern ModelFile g_bk_lift01_model_file;
+extern CollisionFileRef g_bk_lift01_collision_file;
+extern ModelFileRef g_bk_lift01_model_file;
 extern struct CLPSBlock s_obj_bk_lift_clps;
 
 extern s8 g_current_sublevel;
@@ -45,7 +45,7 @@ daObjBk_Lift_c* da_obj_bk_lift_c_class_init()
 }
 
 #pragma long_calls on
-void daObjBk_Lift_c::StoodOnCallback(dBgW* collider, dActor_c* lift, dActor_c* rider)
+void daObjBk_Lift_c::on_stood_upon(dBgW* collider, dActor_c* lift, dActor_c* rider)
 {
     static_cast<daObjBk_Lift_c*>(lift)->on_stood_on(rider);
 }
@@ -72,9 +72,9 @@ int daObjBk_Lift_c::init_resources()
             s_obj_bk_lift_clps
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
-    Vector3 probe_pos;
+    FxVec3 probe_pos;
     probe_pos.x = m_pos.x;
     probe_pos.y = m_pos.y;
     probe_pos.z = m_pos.z;
@@ -159,7 +159,7 @@ int daObjBk_Lift_c::behavior()
         if (is_clsn_in_range(FX32_CONST(336), FX32_ONE) != 0)
             update_clsn_pos_and_rot();
         if (vec3_dist(&m_pos, &m_prev_pos) != 0) {
-            m_sound_id = Sound::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
+            m_sound_id = Audio::play_long(m_sound_id, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
         }
         m_just_stepped_on = 0;
     } else {
@@ -212,15 +212,15 @@ void daObjBk_Lift_c::on_hit_by_mega_char(daPly_c& player)
 
 void daObjBk_Lift_c::kill()
 {
-    Vector3 dust_pos;
-    Particle::System::new_simple(PTCL_STONE_BLOCK_BREAK, m_pos.x, m_pos.y, m_pos.z);
+    FxVec3 dust_pos;
+    ParticleFx::EffectSystem::new_simple(PTCL_STONE_BLOCK_BREAK, m_pos.x, m_pos.y, m_pos.z);
     dust_pos.x = m_pos.x;
     dust_pos.y = m_pos.y;
     dust_pos.z = m_pos.z;
     poof_dust_at(dust_pos);
-    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     mark_for_destruction();
 }
 
-ModelFile g_bk_lift01_model_file(ASSET_BK_LIFT01_BMD);
-ClsnFile g_bk_lift01_collision_file(ASSET_BK_LIFT01_KCL);
+ModelFileRef g_bk_lift01_model_file(ASSET_BK_LIFT01_BMD);
+CollisionFileRef g_bk_lift01_collision_file(ASSET_BK_LIFT01_KCL);

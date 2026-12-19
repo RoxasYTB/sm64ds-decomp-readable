@@ -1,6 +1,6 @@
 #include "engine/render/sprite_animation.h"
 
-int oam_animation_set_frame(struct OamAnimation* anim, int idx)
+int oam_animation_set_frame(struct SpriteAnimation* anim, int idx)
 {
     if (idx >= anim->frameCount)
         return 0;

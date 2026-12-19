@@ -2,9 +2,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx3d/gfx3d.h"
 
-Ov007AnimPlayer* Ov007AnimPlayer::create(void)
+MenuAnimPlayer* MenuAnimPlayer::create(void)
 {
-    Ov007AnimPlayer* c = (Ov007AnimPlayer*)menu_mem_alloc(0, sizeof(Ov007AnimPlayer));
+    MenuAnimPlayer* c = (MenuAnimPlayer*)menu_mem_alloc(0, sizeof(MenuAnimPlayer));
     c->reset();
     return c;
 }
@@ -16,7 +16,7 @@ void anim_player_free(void* anim_player)
 }
 #pragma long_calls off
 
-void Ov007AnimPlayer::reset()
+void MenuAnimPlayer::reset()
 {
     state = ANIM_STATE_STOPPED;
     loop_mode = 0;

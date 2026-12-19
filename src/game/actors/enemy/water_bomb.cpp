@@ -41,7 +41,7 @@ enum DaWbmCAssetId {
 #include "nitro/fx/fx_coprocessor.h"
 #include "audio/sound_ids.h"
 
-typedef void (daWbm_c::*State)();
+typedef void (daWbm_c::*MachineState)();
 
 enum {
     ACTOR_PLAYER = 191,
@@ -49,7 +49,7 @@ enum {
     ACTOR_WATERBOMB = 208
 };
 
-extern const WbmCarryOffset s_wbm_carry_offsets[4] = {
+extern const WaterBombCarryOffset s_wbm_carry_offsets[4] = {
     { 0x00028000, 0x00000000, 0x0002d000 },
     { 0x00028000, 0x00000000, 0x00046000 },
     { 0x00030000, 0x00010000, 0x00000000 },
@@ -57,17 +57,17 @@ extern const WbmCarryOffset s_wbm_carry_offsets[4] = {
 };
 
 extern "C" {
-extern ModelFile g_abuku_model_file;
+extern ModelFileRef g_abuku_model_file;
 extern const u16 s_burst_fragment_angles[6] = { 0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000 };
 }
 
-ModelFile g_water_bomb_model_file(ASSET_WATER_BOMB_BMD);
+ModelFileRef g_water_bomb_model_file(ASSET_WATER_BOMB_BMD);
 
-extern State s_wbm_state_drop_pmf;
-extern State s_wbm_state_fall_pmf;
-extern State s_wbm_state_bounce_pmf;
+extern MachineState s_wbm_state_drop_pmf;
+extern MachineState s_wbm_state_fall_pmf;
+extern MachineState s_wbm_state_bounce_pmf;
 
-State s_wbm_states[3] = {
+MachineState s_wbm_states[3] = {
     s_wbm_state_drop_pmf,
     s_wbm_state_fall_pmf,
     s_wbm_state_bounce_pmf,
@@ -158,7 +158,7 @@ int daWbm_c::behavior()
         }
         update_model_and_shadow();
         md_cc_ac_c.clear();
-        md_cc_ac_c.Update();
+        md_cc_ac_c.refresh_frame();
     } else {
         dec_if_above0_short(&m_state_timer);
     }
@@ -205,7 +205,7 @@ void daWbm_c::state_fall()
 
 void daWbm_c::state_drop()
 {
-    Vector3 spawn_pos;
+    FxVec3 spawn_pos;
     daPly_c* player;
     s32 angle;
     s32 speed;
@@ -222,7 +222,7 @@ void daWbm_c::state_drop()
     if (player == 0)
         return;
     {
-        const Vector3& pos = player->m_pos;
+        const FxVec3& pos = player->m_pos;
         spawn_pos.x = pos.x;
         spawn_pos.y = pos.y;
         spawn_pos.z = pos.z;
@@ -306,27 +306,27 @@ void daWbm_c::state_bounce()
 
 int daWbm_c::check_burst_hit()
 {
-    Vector3 pos;
+    FxVec3 pos;
     u32 otherID = md_cc_ac_c.other_owner;
     if (otherID != 0) {
         daPly_c* other = static_cast<daPly_c*>(dActor_c::find_with_id(otherID));
         if (other != 0) {
-            u16 actorID = other->actorID;
+            u16 actor_id_value = other->actor_id_value;
 
-            int cmp = actorID == ACTOR_PLAYER;
+            int cmp = actor_id_value == ACTOR_PLAYER;
             if (cmp) {
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
                 pos.z = m_pos.z;
                 other->hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                 if (m_variant == WBM_VARIANT_BOMB) {
-                    Particle::System::new_simple(PTCL_WATER_BOMB_BURST_A, m_pos.x, m_pos.y, m_pos.z);
-                    Particle::System::new_simple(PTCL_WATER_BOMB_BURST_B, m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_WATER_BOMB_BURST_A, m_pos.x, m_pos.y, m_pos.z);
+                    ParticleFx::EffectSystem::new_simple(PTCL_WATER_BOMB_BURST_B, m_pos.x, m_pos.y, m_pos.z);
                     burst();
                     return 1;
                 }
             } else {
-                cmp = actorID == ACTOR_BOMBHEI;
+                cmp = actor_id_value == ACTOR_BOMBHEI;
                 if (cmp) {
                     if (m_variant == WBM_VARIANT_BOMB) {
                         burst();
@@ -360,7 +360,7 @@ void daWbm_c::burst()
 
 void daWbm_c::update_model_and_shadow()
 {
-    Vector3 shadow_pos;
+    FxVec3 shadow_pos;
     vec3_asr(&shadow_pos, &m_pos, 3);
     matrix4_x3_from_translation(&g_scratch_mtx, shadow_pos.x, shadow_pos.y, shadow_pos.z);
     m_shadow_mat = g_scratch_mtx;

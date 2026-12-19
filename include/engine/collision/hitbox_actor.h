@@ -12,7 +12,7 @@ struct dCcAc_c : dCc_c {
     dActor_c* owner;
 
     virtual ~dCcAc_c();
-    virtual Vector3& get_pos();
+    virtual FxVec3& get_pos();
     virtual u32 get_owner_id();
 
     dCcAc_c();

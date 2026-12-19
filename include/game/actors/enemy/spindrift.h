@@ -15,7 +15,7 @@ struct daHuwa_c : dEnemyBase_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s16 m_target_ang_y;
     u8 m_state;
     u8 pad_39b[0x1];

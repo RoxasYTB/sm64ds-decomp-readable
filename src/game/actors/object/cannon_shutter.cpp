@@ -24,8 +24,8 @@ extern unsigned char g_current_star_id;
 
 extern CLPSBlock g_cannon_shutter_clps;
 
-extern ModelFile g_cannon_shutter_model_file;
-extern ClsnFile g_cannon_shutter_collision_file;
+extern ModelFileRef g_cannon_shutter_model_file;
+extern CollisionFileRef g_cannon_shutter_collision_file;
 
 daObjCannonShutter_c* da_obj_cannon_shutter_c_class_init()
 {
@@ -80,23 +80,23 @@ int daObjCannonShutter_c::behavior()
         return 1;
     }
     if (m_opening != 0) {
-        Vector3 slide;
-        Vector3 rotated;
-        slide.x = 0;
-        slide.y = 0;
-        slide.z = 0;
-        rotated.x = 0;
-        rotated.y = 0;
-        rotated.z = 0;
+        FxVec3 slide_vec;
+        FxVec3 turned;
+        slide_vec.x = 0;
+        slide_vec.y = 0;
+        slide_vec.z = 0;
+        turned.x = 0;
+        turned.y = 0;
+        turned.z = 0;
         if (m_open_phase != 0) {
             if (m_open_phase == 1)
-                slide.z = FX32_CONST(2);
+                slide_vec.z = FX32_CONST(2);
         } else {
-            slide.y = -FX32_ONE;
+            slide_vec.y = -FX32_ONE;
         }
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-        MTX_MultVec43(&slide, &g_scratch_mtx, &rotated);
-        VEC_Add(&m_pos, &rotated, &m_pos);
+        MTX_MultVec43(&slide_vec, &g_scratch_mtx, &turned);
+        VEC_Add(&m_pos, &turned, &m_pos);
         if (vec3_dist(&m_home_pos, &m_pos) > FX32_CONST(10)) {
             m_open_phase = 1;
         }
@@ -142,5 +142,5 @@ void daObjCannonShutter_c::start_opening()
     m_opening = 1;
 }
 
-ModelFile g_cannon_shutter_model_file(ASSET_CANNON_SHUTTER_BMD);
-ClsnFile g_cannon_shutter_collision_file(ASSET_CANNON_SHUTTER_KCL);
+ModelFileRef g_cannon_shutter_model_file(ASSET_CANNON_SHUTTER_BMD);
+CollisionFileRef g_cannon_shutter_collision_file(ASSET_CANNON_SHUTTER_KCL);

@@ -66,19 +66,19 @@
 
 int g_choice_state;
 
-void Ov007ItemView::update_chosen()
+void MenuItemView::update_chosen()
 {
-    Ov007Item* item;
+    MenuItem* item;
     u16 id;
     int t;
     int scale;
     int pops;
     int thresh;
-    Ov007MenuState* pv;
-    Ov007BootArgs* boot_args;
+    MenuMenuState* pv;
+    MenuBootArgs* boot_args;
     int kind;
     int pos_x;
-    Ov007ItemLayout* layout;
+    MenuItemLayout* layout;
 
     item = this->item;
     id = item->id;
@@ -199,7 +199,7 @@ void Ov007ItemView::update_chosen()
             }
         }
     } else {
-        Ov007Sprite* p;
+        MenuSprite* p;
         int next;
         u16 s;
         p = sprite;
@@ -268,7 +268,7 @@ void Ov007ItemView::update_chosen()
                         pv->requested_state = FILE_SLOTS;
                         break;
                     case FILE_COPY_PICK: {
-                        Ov007Work* d;
+                        MenuWork* d;
                         d = g_menu_work;
                         if (d->selected_slot != -1) {
                             d->selected_slot = -1;
@@ -302,10 +302,10 @@ void Ov007ItemView::update_chosen()
     this->item->pos_x = pos_x;
 }
 
-void Ov007ItemView::update_idle()
+void MenuItemView::update_idle()
 {
     u16 id = item->id;
-    Ov007Pad* pad;
+    MenuPad* pad;
 
     if (id != BUTTON_SETTINGS_OK && id != BUTTON_BACK && id != BUTTON_NO)
         return;
@@ -320,17 +320,17 @@ void Ov007ItemView::update_idle()
     try_choose();
 }
 
-Ov007ItemView* Ov007ItemView::create(int id)
+MenuItemView* MenuItemView::create(int id)
 {
-    Ov007ItemView* view;
-    Ov007Sprite* sprite;
+    MenuItemView* view;
+    MenuSprite* sprite;
     s32 hit_box_index;
     u8 t;
 
-    view = (Ov007ItemView*)menu_mem_alloc(0, sizeof(Ov007ItemView));
+    view = (MenuItemView*)menu_mem_alloc(0, sizeof(MenuItemView));
     hit_box_index = g_item_rows[id].hit_box_index;
-    view->item = Ov007Item::create(
-            id, (Ov007ItemLayout*)&g_item_layouts[id], (Ov007HitBox*)&g_item_hit_boxes[hit_box_index]
+    view->item = MenuItem::create(
+            id, (MenuItemLayout*)&g_item_layouts[id], (MenuHitBox*)&g_item_hit_boxes[hit_box_index]
     );
     view->sprite = sprite_create(g_item_rows[view->item->id].sprite_mode);
     sprite = view->sprite;
@@ -358,8 +358,8 @@ Ov007ItemView* Ov007ItemView::create(int id)
         sprite->tex_s = g_item_tex_s_files[id];
         sprite->tex_t = g_item_tex_t_files[id];
         if (g_menu_work->settings->language == MENU_LANGUAGE_ITALIAN) {
-            view->item->hit_box = (Ov007HitBox*)&g_item_hit_boxes_es[hit_box_index - 1];
-            view->item->layout = (Ov007ItemLayout*)&g_item_layouts_es[id];
+            view->item->hit_box = (MenuHitBox*)&g_item_hit_boxes_es[hit_box_index - 1];
+            view->item->layout = (MenuItemLayout*)&g_item_layouts_es[id];
             if (id != 0) {
                 sprite->width = ITEMVIEW_ALT_LANG_WIDTH;
             } else {
@@ -390,14 +390,14 @@ Ov007ItemView* Ov007ItemView::create(int id)
                         sprite->tex_s = 0;
                         sprite->tex_t = 0;
                         sprite->width = 80;
-                        view->item->hit_box = (Ov007HitBox*)&g_item8_hit_box_de;
+                        view->item->hit_box = (MenuHitBox*)&g_item8_hit_box_de;
                         break;
                     case MENU_LANGUAGE_SPANISH:
                         sprite->frames[0] = g_menu_work->textures[ITEM_TEXTURE_OK_LOCALIZED];
                         sprite->tex_s = 0x50;
                         sprite->tex_t = 0;
                         sprite->width = 96;
-                        view->item->hit_box = (Ov007HitBox*)&g_item8_hit_box_it;
+                        view->item->hit_box = (MenuHitBox*)&g_item8_hit_box_it;
                         break;
                 }
                 break;
@@ -427,7 +427,7 @@ Ov007ItemView* Ov007ItemView::create(int id)
     return view;
 }
 
-void Ov007ItemView::destroy()
+void MenuItemView::destroy()
 {
     tween_free(slide_tween);
     item->destroy();
@@ -435,9 +435,9 @@ void Ov007ItemView::destroy()
     menu_mem_free(this);
 }
 
-void Ov007ItemView::reset_sprite(Ov007Camera* camera)
+void MenuItemView::reset_sprite(MenuCamera* camera)
 {
-    Ov007Sprite* o = sprite;
+    MenuSprite* o = sprite;
     o->scale_y = FX32_CONST(1.0);
     o->scale_x = o->scale_y;
     o->size_for_camera(camera);
@@ -448,9 +448,9 @@ void Ov007ItemView::reset_sprite(Ov007Camera* camera)
     o->place_in_world(camera);
 }
 
-static inline int elem_selectable(Ov007ItemView* elem)
+static inline int elem_selectable(MenuItemView* elem)
 {
-    Ov007Item* obj = elem->item;
+    MenuItem* obj = elem->item;
     int sel = 0;
     int gate2 = 0;
     int gate1 = 0;
@@ -484,10 +484,10 @@ static inline int elem_selectable(Ov007ItemView* elem)
     return sel;
 }
 
-static inline int is_fresh_tap(Ov007Touch* tp)
+static inline int is_fresh_tap(MenuTouch* tp)
 {
-    int armed = 0;
-    int fresh = 0;
+    s32 armed = 0;
+    s32 fresh = 0;
     if (tp->cur.touch != 0) {
         if (tp->prev.touch == 0)
             fresh = 1;
@@ -499,11 +499,11 @@ static inline int is_fresh_tap(Ov007Touch* tp)
     return armed;
 }
 
-void Ov007ItemView::item_view_handle_touch(void* touch)
+void MenuItemView::item_view_handle_touch(void* touch)
 {
     void* self = this;
-    Ov007ItemView* elem = (Ov007ItemView*)self;
-    Ov007Touch* tp = (Ov007Touch*)touch;
+    MenuItemView* elem = (MenuItemView*)self;
+    MenuTouch* tp = (MenuTouch*)touch;
     int held = 0;
 
     if (elem_selectable(elem) && input_lock_is_set(0) == 0 && is_fresh_tap(tp)) {
@@ -516,7 +516,7 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
         int min_x_value = elem->item->hit_box->min_x + pos_x_value;
         if (touching != 0 && tp->cur.x >= min_x_value && tp->cur.x <= max_x_value && tp->cur.y >= min_y_value
             && tp->cur.y <= max_y_value) {
-            ((Ov007ItemView*)self)->choose();
+            ((MenuItemView*)self)->choose();
         } else {
             u16 t = elem->item->id;
             if ((t == BUTTON_BACKLIGHT_ON && g_menu_work->settings->boot_args->backlight_on == 0)
@@ -526,7 +526,7 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
                     if (x >= ITEMVIEW_BACKLIGHT_X_MIN && x <= ITEMVIEW_BACKLIGHT_X_MAX) {
                         s32 y = tp->cur.y;
                         if (y >= ITEMVIEW_BACKLIGHT_Y_MIN && y <= ITEMVIEW_BACKLIGHT_Y_MAX)
-                            ((Ov007ItemView*)self)->choose();
+                            ((MenuItemView*)self)->choose();
                     }
                 }
             } else if (t == BUTTON_SOUND_MODE) {
@@ -535,13 +535,13 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
                     if (x >= ITEMVIEW_SOUND_X_MIN && x <= ITEMVIEW_SOUND_X_MAX) {
                         s32 y = tp->cur.y;
                         if (y >= ITEMVIEW_SOUND_Y_MIN && y <= ITEMVIEW_SOUND_Y_MAX)
-                            ((Ov007ItemView*)self)->choose();
+                            ((MenuItemView*)self)->choose();
                     }
                 }
             }
         }
     } else if (g_menu_work->states[STATES_SCREEN]->current_state == SCREEN_PICKER_DRAW) {
-        u16 t0 = ((Ov007ItemView*)self)->item->id;
+        u16 t0 = ((MenuItemView*)self)->item->id;
         if (t0 == BUTTON_PICKER_SHOW || t0 == BUTTON_PICKER_EXIT) {
             if (elem_selectable(elem) && input_lock_is_set(0) == 0 && tp->cur.touch != 0
                 && picker_scene_get_display_state()->current_state == ITEMVIEW_PICKER_DISPLAY_SHOW
@@ -554,12 +554,12 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
                 int min_x_value = elem->item->hit_box->min_x + pos_x_value;
                 if (tp->cur.touch != 0 && tp->cur.x >= min_x_value && tp->cur.x <= max_x_value
                     && tp->cur.y >= min_y_value && tp->cur.y <= max_y_value) {
-                    Ov007MenuState* state = elem->item->state;
+                    MenuMenuState* state = elem->item->state;
                     held = 1;
                     state->state_work += 1;
 
                     if (elem->item->state->state_work > ITEMVIEW_HOLD_CHOOSE_FRAMES)
-                        ((Ov007ItemView*)self)->choose();
+                        ((MenuItemView*)self)->choose();
                 }
             }
         }
@@ -568,7 +568,7 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
     if (held == 0)
         elem->item->state->state_work = 0;
     {
-        Ov007MenuState* st = elem->item->state;
+        MenuMenuState* st = elem->item->state;
         if (st->current_state != ITEM_PRESSED)
             return;
         if (st->requested_state == -1)
@@ -577,9 +577,9 @@ void Ov007ItemView::item_view_handle_touch(void* touch)
     input_lock_clear(0);
 }
 
-void Ov007ItemView::try_choose()
+void MenuItemView::try_choose()
 {
-    Ov007Item* p = item;
+    MenuItem* p = item;
     int call_it = 0;
     int t0 = 0;
     int b6 = 0;
@@ -615,13 +615,13 @@ void Ov007ItemView::try_choose()
     choose();
 }
 
-void Ov007ItemView::Update()
+void MenuItemView::refresh_frame()
 {
-    Ov007Item* o = item;
-    Ov007ItemLayout* p24 = o->layout;
+    MenuItem* o = item;
+    MenuItemLayout* p24 = o->layout;
     if (p24->kind == ITEM_VIEW_KIND_NONE)
         return;
-    Ov007MenuState* menu = o->state;
+    MenuMenuState* menu = o->state;
     if (menu->state_work == ITEMVIEW_STATE_WORK_LOCKED)
         return;
     short r = (short)pick_item_state();
@@ -649,7 +649,7 @@ void Ov007ItemView::Update()
     update_look();
 }
 
-void Ov007ItemView::Draw(Ov007Camera* camera)
+void MenuItemView::draw_self(MenuCamera* camera)
 {
     int changed;
     if (item->visible == 0) {
@@ -664,7 +664,7 @@ void Ov007ItemView::Draw(Ov007Camera* camera)
     if (changed) {
         sprite->place_in_world(camera);
     }
-    sprite->Draw();
+    sprite->draw_self();
 }
 
 int choice_get_result(void)
@@ -682,10 +682,10 @@ void choice_open(int kind)
     message_window_open(kind);
 }
 
-Ov007Sprite* number_sprite_create(int index)
+MenuSprite* number_sprite_create(int index)
 {
-    Ov007Sprite* parent = g_menu_work->item_views[BUTTON_FILE_A]->sprite;
-    Ov007Sprite* obj;
+    MenuSprite* parent = g_menu_work->item_views[BUTTON_FILE_A]->sprite;
+    MenuSprite* obj;
     g_menu_work->number_sprites[index] = sprite_create(1);
     obj = g_menu_work->number_sprites[index];
     obj->screen_x = g_number_sprite_positions[index][0] << 12;
@@ -703,15 +703,15 @@ Ov007Sprite* number_sprite_create(int index)
     return obj;
 }
 
-void Ov007ItemView::draw_number(int number)
+void MenuItemView::draw_number(int number)
 {
-    Ov007Sprite* lead;
-    Ov007Sprite* digit;
+    MenuSprite* lead;
+    MenuSprite* digit;
     s16 base_s;
     int width;
     int i;
     int x;
-    char digits[ITEMVIEW_NUM_DIGITS + 1];
+    char n_digits[ITEMVIEW_NUM_DIGITS + 1];
 
     G3_PushMtx();
     sprite->load_transform();
@@ -725,16 +725,16 @@ void Ov007ItemView::draw_number(int number)
         x = lead->screen_x;
         base_s = digit->tex_s;
         width = 0;
-        math_split_digits(number, ITEMVIEW_NUM_DIGITS, digits, ITEMVIEW_DIGIT_BASE);
+        math_split_digits(number, ITEMVIEW_NUM_DIGITS, n_digits, ITEMVIEW_DIGIT_BASE);
         for (i = 0; i < ITEMVIEW_NUM_DIGITS; i++) {
-            if (digits[i] >= 0)
-                width += g_digit_widths[digits[i]];
+            if (n_digits[i] >= 0)
+                width += g_digit_widths[n_digits[i]];
         }
 
         widths = (unsigned char*)g_digit_widths;
         x = x + ((-width / 2) << 12);
         digit->screen_x = x + FX32_CONST(10);
-        d = &digits[ITEMVIEW_NUM_DIGITS - 1];
+        d = &n_digits[ITEMVIEW_NUM_DIGITS - 1];
         for (j = ITEMVIEW_NUM_DIGITS - 1; j >= 0; j--) {
             if (*d >= 0) {
                 digit->screen_x += ((unsigned)widths[*d] >> 1) << 12;
@@ -812,20 +812,20 @@ extern const s32 g_item_depths[4] = {
     -0x21fe,
     -0x22fd,
 };
-extern const Ov007HitBox g_item8_hit_box_de = { { 0, 0, 0, 0 }, -0x28, -0x10, 0x28, 0x10 };
-extern const Ov007HitBox g_item8_hit_box_it = { { 0, 0, 0, 0 }, -0x30, -0x10, 0x30, 0x10 };
-extern const Ov007ItemLayout g_item_layouts_es[3] = {
+extern const MenuHitBox g_item8_hit_box_de = { { 0, 0, 0, 0 }, -0x28, -0x10, 0x28, 0x10 };
+extern const MenuHitBox g_item8_hit_box_it = { { 0, 0, 0, 0 }, -0x30, -0x10, 0x30, 0x10 };
+extern const MenuItemLayout g_item_layouts_es[3] = {
     0x0, 0x80, 0xa8, 0x0, 0x30, 0x0, 0x26, 0xa8, -0x50, 0x0, 0x0, 0xdb, 0xa8, 0x50, 0x0,
 };
 extern const u8 g_item_sprite_sizes[16][2] = {
     0,  0,  128, 40, 64,  40, 40, 40, 80, 16, 40,  40, 32, 32, 64, 32,
     16, 16, 56,  32, 120, 32, 72, 48, 72, 40, 128, 40, 72, 40, 0,  0,
 };
-extern const Ov007HitBox g_item_hit_boxes_es[2] = {
+extern const MenuHitBox g_item_hit_boxes_es[2] = {
     { { 0, 0, 0, 0 }, -0x34, -0x14, 0x34, 0x14 },
     { { 0, 0, 0, 0 }, -0x24, -0x14, 0x24, 0x14 },
 };
-extern const Ov007ItemLayout g_item_layouts[24] = {
+extern const MenuItemLayout g_item_layouts[24] = {
     0x0, 0x80, 0xa8, 0x0, 0x30,   0x0, 0x22, 0xa8, -0x48, 0x0,    0x0, 0xde, 0xa8, 0x48, 0x0,
     0x2, 0xe8, 0xa8, 0x0, 0x30,   0x2, 0xe8, 0xa8, 0x0,   0x30,   0x2, 0x80, 0xb4, 0x0,  0x30,
     0x2, 0x18, 0xa8, 0x0, 0x30,   0x6, 0xec, 0x14, 0x0,   -0x28,  0x7, 0x80, 0xa4, 0x0,  -0x100,
@@ -845,7 +845,7 @@ extern const Ov007ItemRow g_item_rows[24] = {
     { 0xc, 0x0, 0x1, 0x0, { 0, 0 } }, { 0xc, 0x0, 0x1, 0x0, { 0, 0 } }, { 0xc, 0x0, 0x1, 0x1, { 0, 0 } },
     { 0xd, 0x0, 0x1, 0x1, { 0, 0 } }, { 0xe, 0x0, 0x1, 0x0, { 0, 0 } }, { 0xe, 0x0, 0x1, 0x0, { 0, 0 } },
 };
-extern const Ov007HitBox g_item_hit_boxes[15] = {
+extern const MenuHitBox g_item_hit_boxes[15] = {
     { { 0, 0, 0, 0 }, 0x0, 0x0, 0x0, 0x0 },       { { 0, 0, 0, 0 }, -0x38, -0x14, 0x38, 0x14 },
     { { 0, 0, 0, 0 }, -0x20, -0x14, 0x20, 0x14 }, { { 0, 0, 0, 0 }, -0x14, -0x14, 0x14, 0x14 },
     { { 0, 0, 0, 0 }, -0x28, -0x8, 0x28, 0x8 },   { { 0, 0, 0, 0 }, -0x14, -0x14, 0x14, 0x14 },

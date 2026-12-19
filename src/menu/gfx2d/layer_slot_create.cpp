@@ -6,13 +6,13 @@
 #include "menu/core/menu.h"
 #include "menu/core/menu_message_window.h"
 
-Ov007LayerSlot* Ov007LayerSlot::create(int type, Ov007BgLayer* layer)
+MenuLayerSlot* MenuLayerSlot::create(int type, MenuBgLayer* layer)
 {
-    Ov007LayerSlot* slot = (Ov007LayerSlot*)menu_mem_alloc(0, sizeof(Ov007LayerSlot));
-    Ov007Display* display = g_menu_work->display;
+    MenuLayerSlot* slot = (MenuLayerSlot*)menu_mem_alloc(0, sizeof(MenuLayerSlot));
+    MenuDisplay* display = g_menu_work->display;
     slot->kind = type;
     slot->layer = layer;
-    slot->state = Ov007MenuState::create(0);
+    slot->state = MenuMenuState::create(0);
     switch (type) {
         case LAYER_SLOT_MAIN_TEXT:
             layer->screen = menu_text_get_main_screen();

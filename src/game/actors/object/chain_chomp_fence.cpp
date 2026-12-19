@@ -10,8 +10,8 @@ enum DAObjWanwanShutterAssetId {
 #include "engine/file/shared_file_ref.h"
 #include "audio/sound_ids.h"
 
-extern ModelFile g_b_wan_shutter_model_file;
-extern ClsnFile g_b_wan_shutter_collision_file;
+extern ModelFileRef g_b_wan_shutter_model_file;
+extern CollisionFileRef g_b_wan_shutter_collision_file;
 extern CLPSBlock s_wanwan_shutter_clps_block;
 
 daObjWanwanShutter_c* da_obj_wanwan_shutter_c_class_init(void)
@@ -56,10 +56,10 @@ int daObjWanwanShutter_c::cleanup_resources()
     return 1;
 }
 
-void daObjWanwanShutter_c::Break()
+void daObjWanwanShutter_c::smash_apart()
 {
-    Vector3 v[2];
-    Sound::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
+    FxVec3 v[2];
+    Audio::play_bank3(NCS_SE_SCT_WALLCRASH, m_cam_space_pos);
     {
         int ty = m_pos.y;
         int tz = m_pos.z;
@@ -68,7 +68,7 @@ void daObjWanwanShutter_c::Break()
         v[0].y = ty + FX32_CONST(300);
         v[0].z = tz;
     }
-    Particle::System::new_simple(PTCL_CHOMP_GATE_BREAK, v[0].x, v[0].y, v[0].z);
+    ParticleFx::EffectSystem::new_simple(PTCL_CHOMP_GATE_BREAK, v[0].x, v[0].y, v[0].z);
     v[1].x = v[0].x;
     v[1].y = v[0].y;
     v[1].z = v[0].z;
@@ -78,5 +78,5 @@ void daObjWanwanShutter_c::Break()
         m_mesh_collider.disable();
 }
 
-ModelFile g_b_wan_shutter_model_file(ASSET_B_WAN_SHUTTER_BMD);
-ClsnFile g_b_wan_shutter_collision_file(ASSET_B_WAN_SHUTTER_KCL);
+ModelFileRef g_b_wan_shutter_model_file(ASSET_B_WAN_SHUTTER_BMD);
+CollisionFileRef g_b_wan_shutter_collision_file(ASSET_B_WAN_SHUTTER_KCL);

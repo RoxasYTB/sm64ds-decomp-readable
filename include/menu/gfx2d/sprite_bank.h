@@ -20,22 +20,22 @@
 #define OAM_KEEP_ALL_BUT_AFFINE   0xc1fffcff
 #define OAM_KEEP_ALL_BUT_POSITION 0xfe00ff00
 
-typedef struct Ov007CellEntry {
+typedef struct MenuCellEntry {
     u16 attr0;
     u16 attr1;
     u16 attr2;
-} Ov007CellEntry;
+} MenuCellEntry;
 
-typedef struct Ov007Cell {
-    Ov007CellEntry* oam;
+typedef struct MenuCell {
+    MenuCellEntry* oam;
     int count;
 #ifdef __cplusplus
     void Free();
 #endif
-} Ov007Cell;
+} MenuCell;
 
-typedef struct Ov007CellAnim {
-    Ov007Cell** frames;
+typedef struct MenuCellAnim {
+    MenuCell** frames;
     u16* durations;
 
     u16 offset_x;
@@ -45,23 +45,23 @@ typedef struct Ov007CellAnim {
     void Alloc(int frameCount, u16 offset_x, u16 offset_y);
     void Free();
 #endif
-} Ov007CellAnim;
+} MenuCellAnim;
 
-typedef struct Ov007SpriteBank {
+typedef struct MenuSpriteBank {
     int cell_count;
-    Ov007Cell* cells;
+    MenuCell* cells;
     int anim_count;
-    Ov007CellAnim* anims;
+    MenuCellAnim* anims;
 #ifdef __cplusplus
-    static Ov007SpriteBank* create(int cell_count, int anim_count);
-    static Ov007SpriteBank* create_from_file(int sprite_file);
+    static MenuSpriteBank* create(int cell_count, int anim_count);
+    static MenuSpriteBank* create_from_file(int sprite_file);
     void destroy();
 #endif
-} Ov007SpriteBank;
+} MenuSpriteBank;
 
-typedef char Ov007CellEntrySizeMustBe0x6[sizeof(Ov007CellEntry) == 0x6 ? 1 : -1];
-typedef char Ov007CellSizeMustBe0x8[sizeof(Ov007Cell) == 0x8 ? 1 : -1];
-typedef char Ov007CellAnimSizeMustBe0x10[sizeof(Ov007CellAnim) == 0x10 ? 1 : -1];
-typedef char Ov007SpriteBankSizeMustBe0x10[sizeof(Ov007SpriteBank) == 0x10 ? 1 : -1];
+typedef char Ov007CellEntrySizeMustBe0x6[sizeof(MenuCellEntry) == 0x6 ? 1 : -1];
+typedef char Ov007CellSizeMustBe0x8[sizeof(MenuCell) == 0x8 ? 1 : -1];
+typedef char Ov007CellAnimSizeMustBe0x10[sizeof(MenuCellAnim) == 0x10 ? 1 : -1];
+typedef char Ov007SpriteBankSizeMustBe0x10[sizeof(MenuSpriteBank) == 0x10 ? 1 : -1];
 
 #endif

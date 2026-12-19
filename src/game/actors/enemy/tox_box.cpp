@@ -76,13 +76,13 @@ struct DaOnmsCStateEntry {
 #define ActorPos(actor) (&(actor)->m_pos)
 #define cam_pos(actor)   (&(actor)->m_cam_space_pos)
 
-extern ModelFile g_onimasu_model_file;
-extern ClsnFile g_onimasu_collision_file;
+extern ModelFileRef g_onimasu_model_file;
+extern CollisionFileRef g_onimasu_collision_file;
 extern DaOnmsCStateEntry s_onms_states[9];
 
-void play_bank3_sound_at_position(unsigned int id, const Vector3* v);
+void play_bank3_sound_at_position(unsigned int id, const FxVec3* v);
 extern "C" void
-hold_d_a_onms(dBgW_KcMbg* self, KCLFile* file, const Matrix4x3* mat, int scale, short ang_y, void* clps);
+hold_d_a_onms(dBgW_KcMbg* self, KCLFile* file, const Mat4x3* mat, int scale, short ang_y, void* clps);
 char s_onimasu_clps_block[16] = {
     0x43, 0x4c, 0x50, 0x53, 0x08, 0x00, 0x01, 0x00, 0xc4, 0x0f, 0x00, 0x01, 0xff, 0x00, 0x00, 0x00,
 };
@@ -103,7 +103,7 @@ s32* s_move_sequences[3] = {
     s_move_sequence1,
     s_move_sequence2,
 };
-extern union Matrix4x3 g_scratch_mtx;
+extern union Mat4x3 g_scratch_mtx;
 
 daOnms_c::~daOnms_c()
 { }
@@ -117,9 +117,9 @@ void daOnms_c::state_sink()
 
 int daOnms_c::state_bounce()
 {
-    Vector3 dust_pos;
-    Vector3 eq;
-    Vector3 dust;
+    FxVec3 dust_pos;
+    FxVec3 eq;
+    FxVec3 dust;
 
     daPly_c* player = closest_player();
     if (player != 0) {
@@ -169,9 +169,9 @@ int daOnms_c::state_bounce()
 
 void daOnms_c::state_knocked()
 {
-    Vector3 saved;
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 saved;
+    FxVec3 v1;
+    FxVec3 v2;
 
     m_angle.x += m_tumble_vel_x;
     m_angle.y += m_tumble_vel_y;
@@ -187,7 +187,7 @@ void daOnms_c::state_knocked()
     if (m_with_mesh_clsn.is_on_wall() != 0) {
         triple_poof_dust();
         mark_for_destruction();
-        Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, *cam_pos(this));
+        Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, *cam_pos(this));
         return;
     }
 
@@ -222,7 +222,7 @@ void daOnms_c::state_knocked()
         dActor_c* o;
         int* p;
         triple_poof_dust();
-        Particle::System::new_simple(PTCL_TUMBLE_BOX_BREAK, m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_TUMBLE_BOX_BREAK, m_pos.x, m_pos.y, m_pos.z);
         mark_for_destruction();
         o = m_player_actor;
         p = &o->m_pos.x;
@@ -230,14 +230,14 @@ void daOnms_c::state_knocked()
         v2.y = p[1];
         v2.z = p[2];
         earthquake(v2, FX32_CONST(4088));
-        Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, *cam_pos(this));
+        Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, *cam_pos(this));
     }
     m_player_actor = 0;
 }
 
 void daOnms_c::next_path_node()
 {
-    Vector3 old;
+    FxVec3 old;
 
     old = m_path_node;
     m_path_node_index++;
@@ -291,7 +291,7 @@ void daOnms_c::state_land()
 {
     m_horz_speed = 0;
     if (!m_state_timer) {
-        Vector3 v;
+        FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -304,25 +304,25 @@ void daOnms_c::state_land()
 
 void daOnms_c::state_roll_pos_x()
 {
-    Roll(0, FX32_CONST(62.5), 0, -DEG(11.25));
+    roll_over(0, FX32_CONST(62.5), 0, -DEG(11.25));
 }
 
 void daOnms_c::state_roll_neg_x()
 {
-    Roll(0, -FX32_CONST(62.5), 0, DEG(11.25));
+    roll_over(0, -FX32_CONST(62.5), 0, DEG(11.25));
 }
 
 void daOnms_c::state_roll_neg_z()
 {
-    Roll(-FX32_CONST(62.5), 0, -DEG(11.25), 0);
+    roll_over(-FX32_CONST(62.5), 0, -DEG(11.25), 0);
 }
 
 void daOnms_c::state_roll_pos_z()
 {
-    Roll(FX32_CONST(62.5), 0, DEG(11.25), 0);
+    roll_over(FX32_CONST(62.5), 0, DEG(11.25), 0);
 }
 
-void daOnms_c::Roll(s32 step_z, s32 step_x, s32 pitch, s16 bank)
+void daOnms_c::roll_over(s32 step_z, s32 step_x, s32 pitch, s16 bank)
 {
     int idx;
     int y;
@@ -411,7 +411,7 @@ void daOnms_c::launch(dActor_c* player, u32 how)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daOnms_c::check_player_hit()
@@ -503,19 +503,19 @@ int daOnms_c::behavior()
     }
 
     md_cc_ac_pos_c.clear();
-    Vector3 offset;
+    FxVec3 offset;
     offset.x = 0;
     offset.y = -FX32_CONST(250);
     offset.z = 0;
     md_cc_ac_pos_c.set_pos_relative_to_actor(offset);
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
 int daOnms_c::init_resources()
 {
     void* f;
-    Vector3 scaled_pos;
+    FxVec3 scaled_pos;
 
     f = dExtSimpleModel_c::load_file(g_onimasu_model_file);
     m_model.set_file((BMDFile*)f, 1, -1);
@@ -530,7 +530,7 @@ int daOnms_c::init_resources()
         m_move_dir = *m_move_seq;
     } else {
         m_path_ptr.from_id((param1 >> 8) & ONMS_PARAM_PATH_ID_MASK);
-        m_path_node_count = m_path_ptr.NumNodes();
+        m_path_node_count = m_path_ptr.count_points();
         m_path_node_index = 0;
         m_path_ptr.get_node(m_path_node, m_path_node_index);
         next_path_node();
@@ -559,7 +559,7 @@ int daOnms_c::init_resources()
     m_orient_bits |= (m_angle.z >> 0xa) & ONMS_ORIENT_Z_MASK;
 
     {
-        Vector3 offset;
+        FxVec3 offset;
         offset.x = 0;
         offset.y = -FX32_CONST(250);
         offset.z = 0;
@@ -577,8 +577,8 @@ daOnms_c* da_onms_c_class_init()
     return new daOnms_c();
 }
 
-ModelFile g_onimasu_model_file(ASSET_ONIMASU_BMD);
-ClsnFile g_onimasu_collision_file(ASSET_ONIMASU_KCL);
+ModelFileRef g_onimasu_model_file(ASSET_ONIMASU_BMD);
+CollisionFileRef g_onimasu_collision_file(ASSET_ONIMASU_KCL);
 DaOnmsCStateEntry s_onms_states[9] = {
     &daOnms_c::state_land,       &daOnms_c::state_sit_still,
     &daOnms_c::state_roll_pos_z, &daOnms_c::state_roll_neg_z,

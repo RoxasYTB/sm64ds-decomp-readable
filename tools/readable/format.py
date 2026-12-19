@@ -3,7 +3,7 @@
     python3 tools/readable/format.py [--check] [PATH ...]
 
 asm bodies are left exactly as written: only the lines outside them are passed
-to clang-format (--lines). The formatter comes from tools/requirements-style.txt;
+to clang-format (--lines). The formatter comes from tools/python-packages-style.txt;
 CLANG_FORMAT overrides its path.
 """
 import argparse
@@ -61,7 +61,7 @@ def main():
     a = ap.parse_args()
     exe = os.environ.get("CLANG_FORMAT") or shutil.which("clang-format")
     if not exe:
-        sys.exit("clang-format not found: pip install -r tools/requirements-style.txt, or set CLANG_FORMAT")
+        sys.exit("clang-format not found: pip install -r tools/python-packages-style.txt, or set CLANG_FORMAT")
     files = [REPO / p for p in a.paths] if a.paths else list(code_files())
     changed = 0
     for p in files:

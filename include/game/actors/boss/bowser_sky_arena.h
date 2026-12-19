@@ -25,7 +25,7 @@ struct daKpa3Bg_c : dBgActor_c {
     void state_fall();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
 };
 
 typedef char DaKpa3BgCSizeMustBe0x32c[sizeof(daKpa3Bg_c) == 0x32c ? 1 : -1];

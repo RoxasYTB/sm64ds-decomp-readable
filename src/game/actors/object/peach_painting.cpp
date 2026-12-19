@@ -12,7 +12,7 @@ enum DaObjC1PeachCAssetId {
 #define OBJ_C1_PEACH_OPACITY_FULL 0xff
 
 extern "C" {
-extern ModelFile g_c1_peach_model_file;
+extern ModelFileRef g_c1_peach_model_file;
 }
 
 daObjC1Peach_c* da_obj_c1_peach_c_class_init()
@@ -68,7 +68,7 @@ void daObjC1Peach_c::update_model_transform()
     m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_c1_peach_model_file(ASSET_C1_PEACH_BMD);
+ModelFileRef g_c1_peach_model_file(ASSET_C1_PEACH_BMD);
 
 extern "C" SpawnInfo<daObjC1Peach_c> g_profile_c1_peach = {
     da_obj_c1_peach_c_class_init, 38, 325, 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000

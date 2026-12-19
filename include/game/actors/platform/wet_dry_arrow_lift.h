@@ -21,7 +21,7 @@ struct daObjWc_Obj02_c : dBgActor_c {
     int render();
 
     void on_stood_on(dActor_c*);
-    static void StoodOnCallback(void*, daObjWc_Obj02_c*, dActor_c*);
+    static void on_stood_upon(void*, daObjWc_Obj02_c*, dActor_c*);
 };
 
 typedef char DaObjWcObj02CSizeMustBe0x328[sizeof(daObjWc_Obj02_c) == 0x328 ? 1 : -1];

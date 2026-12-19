@@ -29,13 +29,13 @@ struct daYegg_c : dEnemyBase_c {
 
     daPly_c* m_player;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
-    Vector3 m_last_pos;
+    FxVec3 m_last_pos;
 
-    Vector3 m_hold_target;
+    FxVec3 m_hold_target;
 
     s16 m_goal_angle_x;
     s16 m_goal_angle_y;
@@ -77,7 +77,7 @@ struct daYegg_c : dEnemyBase_c {
     int is_even_param_variant();
     void handle_wall_hit(int arg);
     void pay_out();
-    void spawn_blue_coins(const Vector3* b, int count, int sl, short heading);
+    void spawn_blue_coins(const FxVec3* b, int count, int sl, short heading);
     void execute_drop();
     void enter_drop();
     void execute_wobble();

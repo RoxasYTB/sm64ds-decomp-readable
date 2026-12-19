@@ -160,57 +160,57 @@ extern "C" {
 extern const int s_coin_bag_row_top_y[];
 extern const int s_coin_bag_row_height[];
 extern const int s_coin_bag_hop_vx[];
-OamAttr s_coin_caption_sprite0 = { 0x00f0, 0x81f0, 0x40a5, 0xffff };
-OamAttr s_coin_caption_sprite1[3] = {
+OamEntry s_coin_caption_sprite0 = { 0x00f0, 0x81f0, 0x40a5, 0xffff };
+OamEntry s_coin_caption_sprite1[3] = {
     { 0x00f0, 0x81f0, 0x40ae, 0x0000 },
     { 0x40e8, 0x01f8, 0x408f, 0x0000 },
     { 0x8000, 0x0010, 0x40f2, 0xffff },
 };
-OamAttr s_coin_caption_sprite2[3] = {
+OamEntry s_coin_caption_sprite2[3] = {
     { 0x00f0, 0x81f0, 0x40a9, 0x0000 },
     { 0x40e8, 0x01f8, 0x408a, 0x0000 },
     { 0x8000, 0x0010, 0x40ed, 0xffff },
 };
-OamAttr s_coin_caption_sprite3 = { 0x00f0, 0x81f0, 0x40b3, 0xffff };
-OamAttr s_coin_caption_sprite4[10] = {
+OamEntry s_coin_caption_sprite3 = { 0x00f0, 0x81f0, 0x40b3, 0xffff };
+OamEntry s_coin_caption_sprite4[10] = {
     { 0x00f0, 0x01f9, 0x40b4, 0x0000 }, { 0x00f8, 0x01f9, 0x40d4, 0x0000 },
     { 0x0000, 0x01f9, 0x40f4, 0x0000 }, { 0x0008, 0x01f9, 0x4118, 0x0000 },
     { 0x00ee, 0x4001, 0x40b5, 0x0000 }, { 0x40fe, 0x0001, 0x40f5, 0x0000 },
     { 0x4006, 0x0001, 0x4119, 0x0000 }, { 0x0006, 0x0011, 0x411b, 0x0000 },
     { 0x8000, 0x01f1, 0x40f7, 0x0000 }, { 0x00f0, 0x01f1, 0x40b7, 0xffff },
 };
-OamAttr s_coin_caption_sprite5[9] = {
+OamEntry s_coin_caption_sprite5[9] = {
     { 0x80e8, 0x800c, 0x40bc, 0x0000 }, { 0x80e8, 0x81f9, 0x4098, 0x0000 },
     { 0x80e8, 0x4009, 0x409a, 0x0000 }, { 0x4008, 0x01f9, 0x4118, 0x0000 },
     { 0x0008, 0x0009, 0x411a, 0x0000 }, { 0x80f0, 0x4011, 0x40bb, 0x0000 },
     { 0x80f8, 0x01f1, 0x40d7, 0x0000 }, { 0x0008, 0x01f1, 0x4117, 0x0000 },
     { 0x00f0, 0x01f1, 0x40b7, 0xffff },
 };
-OamAttr s_coin_caption_sprite6[8] = {
+OamEntry s_coin_caption_sprite6[8] = {
     { 0x80e8, 0x81f9, 0x4098, 0x0000 }, { 0x80e8, 0x4009, 0x409a, 0x0000 },
     { 0x4008, 0x01f9, 0x4118, 0x0000 }, { 0x0008, 0x0009, 0x411a, 0x0000 },
     { 0x80f0, 0x4011, 0x40bb, 0x0000 }, { 0x80f8, 0x01f1, 0x40d7, 0x0000 },
     { 0x0008, 0x01f1, 0x4117, 0x0000 }, { 0x00f0, 0x01f1, 0x40b7, 0xffff },
 };
-OamAttr s_coin_caption_sprite7[7] = {
+OamEntry s_coin_caption_sprite7[7] = {
     { 0x80e5, 0x81f9, 0x4121, 0x0000 }, { 0x80e5, 0x4009, 0x4123, 0x0000 },
     { 0x4005, 0x01f9, 0x41a1, 0x0000 }, { 0x0005, 0x0009, 0x41a3, 0x0000 },
     { 0x80e5, 0x41f1, 0x4120, 0x0000 }, { 0x80ed, 0x0011, 0x4144, 0x0000 },
     { 0x00fd, 0x0011, 0x4184, 0xffff },
 };
-OamAttr s_coin_caption_sprite8[4] = {
+OamEntry s_coin_caption_sprite8[4] = {
     { 0x40f8, 0x81fa, 0x4166, 0x0000 },
     { 0x4008, 0x41fa, 0x41a6, 0x0000 },
     { 0x0008, 0x001a, 0x41aa, 0x0000 },
     { 0x8000, 0x01f2, 0x4185, 0xffff },
 };
-OamAttr s_coin_caption_sprite9[7] = {
+OamEntry s_coin_caption_sprite9[7] = {
     { 0x00f8, 0x400a, 0x4168, 0x0000 }, { 0x4008, 0x000a, 0x41a8, 0x0000 },
     { 0x0008, 0x001a, 0x41aa, 0x0000 }, { 0x00f8, 0x41fa, 0x4126, 0x0000 },
     { 0x4008, 0x01f2, 0x41a5, 0x0000 }, { 0x0008, 0x0002, 0x41a7, 0x0000 },
     { 0x0000, 0x01f2, 0x4185, 0xffff },
 };
-OamAttr* s_coin_caption_sprites[] = {
+OamEntry* s_coin_caption_sprites[] = {
     &s_coin_caption_sprite0, s_coin_caption_sprite1, s_coin_caption_sprite2, &s_coin_caption_sprite3,
     s_coin_caption_sprite4,  s_coin_caption_sprite5, s_coin_caption_sprite6, s_coin_caption_sprite7,
     s_coin_caption_sprite8,  s_coin_caption_sprite9,
@@ -224,42 +224,42 @@ extern const u8 s_coin_caption_count_in_sprites[];
 extern void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx);
 extern const int s_coin_sparkle_spawn_offsets[];
 extern const u16 s_coin_sparkle_angles[];
-OamAttr s_coin_popup_sprite0 = { 0x40f8, 0x81f0, 0x100a, 0xffff };
-OamAttr* s_coin_popup_sprites = &s_coin_popup_sprite0;
+OamEntry s_coin_popup_sprite0 = { 0x40f8, 0x81f0, 0x100a, 0xffff };
+OamEntry* s_coin_popup_sprites = &s_coin_popup_sprite0;
 extern const int s_coin_popup_y[];
-extern "C" OamAttr* s_mg_text_sprites_english[];
-extern "C" OamAttr* s_mg_text_sprites_spanish[];
-extern "C" OamAttr* s_mg_text_sprites_french[];
-extern "C" OamAttr* s_mg_text_sprites_german[];
-extern "C" OamAttr* s_mg_text_sprites_italian[];
-OamAttr** s_coin_score_player_sprites[] = {
+extern "C" OamEntry* s_mg_text_sprites_english[];
+extern "C" OamEntry* s_mg_text_sprites_spanish[];
+extern "C" OamEntry* s_mg_text_sprites_french[];
+extern "C" OamEntry* s_mg_text_sprites_german[];
+extern "C" OamEntry* s_mg_text_sprites_italian[];
+OamEntry** s_coin_score_player_sprites[] = {
     s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
 extern int get_game_language(void);
 extern void mg_draw_credits_icon(int r0, int r1, int r2, int r3);
-struct OamAttr;
-extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
-extern void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
-OamAttr s_coin_values_sprite1 = { 0x00f0, 0x81f0, 0x10a0, 0xffff };
-OamAttr s_coin_values_sprite0 = { 0x00f0, 0x81f0, 0x1004, 0xffff };
-OamAttr* s_coin_values_sprites[] = { &s_coin_values_sprite0, &s_coin_values_sprite1 };
-OamAttr s_coin_sparkle_sprite1 = { 0x00fc, 0x01fc, 0x1031, 0xffff };
-OamAttr s_coin_sparkle_sprite0 = { 0x00fc, 0x01fc, 0x1030, 0xffff };
-OamAttr* s_coin_sparkle_sprites[] = { &s_coin_sparkle_sprite0, &s_coin_sparkle_sprite1 };
-OamAttr s_coin_bag_sprite1 = { 0x00f0, 0x81f0, 0x512b, 0xffff };
-OamAttr s_coin_bag_sprite0 = { 0x00f0, 0x81f0, 0x512f, 0xffff };
-OamAttr* s_coin_bag_sprites[] = { &s_coin_bag_sprite0, &s_coin_bag_sprite1 };
-extern void mg_render_sprite_both_pal_mtx(OamAttr* obj, int x, int y, int w, Matrix2x2* mtx);
+struct OamEntry;
+extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
+extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
+OamEntry s_coin_values_sprite1 = { 0x00f0, 0x81f0, 0x10a0, 0xffff };
+OamEntry s_coin_values_sprite0 = { 0x00f0, 0x81f0, 0x1004, 0xffff };
+OamEntry* s_coin_values_sprites[] = { &s_coin_values_sprite0, &s_coin_values_sprite1 };
+OamEntry s_coin_sparkle_sprite1 = { 0x00fc, 0x01fc, 0x1031, 0xffff };
+OamEntry s_coin_sparkle_sprite0 = { 0x00fc, 0x01fc, 0x1030, 0xffff };
+OamEntry* s_coin_sparkle_sprites[] = { &s_coin_sparkle_sprite0, &s_coin_sparkle_sprite1 };
+OamEntry s_coin_bag_sprite1 = { 0x00f0, 0x81f0, 0x512b, 0xffff };
+OamEntry s_coin_bag_sprite0 = { 0x00f0, 0x81f0, 0x512f, 0xffff };
+OamEntry* s_coin_bag_sprites[] = { &s_coin_bag_sprite0, &s_coin_bag_sprite1 };
+extern void mg_render_sprite_both_pal_mtx(OamEntry* obj, int x, int y, int w, Mat2x2* mtx);
 extern const int s_coin_row_y[];
-extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Matrix2x2* a5);
-extern void render_oam_main_screen(OamAttr* a, int b, int c, int d, int e);
+extern void render_oam_both_screens(void* a0, int a1, int a2, int a3, int a4, Mat2x2* a5);
+extern void render_oam_main_screen(OamEntry* a, int b, int c, int d, int e);
 extern const u16 s_coin_block_frame_sprites[];
 
-extern OamAttr s_coin_blocks_sprite2[];
-extern OamAttr s_coin_blocks_sprite1[];
-extern OamAttr s_coin_blocks_sprite0[];
-OamAttr* s_coin_blocks_sprites[] = { s_coin_blocks_sprite0, s_coin_blocks_sprite1, s_coin_blocks_sprite2 };
+extern OamEntry s_coin_blocks_sprite2[];
+extern OamEntry s_coin_blocks_sprite1[];
+extern OamEntry s_coin_blocks_sprite0[];
+OamEntry* s_coin_blocks_sprites[] = { s_coin_blocks_sprite0, s_coin_blocks_sprite1, s_coin_blocks_sprite2 };
 extern const int s_coin_block_fall_row_y[];
 extern const int s_coin_block_drop_row_y[];
 extern const int s_coin_block_wander_row_y[];
@@ -327,7 +327,7 @@ void dScMgCoin_c::bag_draw()
         s32 yr = m_bouncer[0].y;
 
         int i = (idx_h_value >> 4) * 2;
-        Matrix2x2 mtx;
+        Mat2x2 mtx;
         u8 idx_l = m_bouncer[0].sprite;
 
         mtx.m00 = FX_MUL(FX_SinCosTable_[i + 1], FX32_CONST(1.0));
@@ -523,7 +523,7 @@ void dScMgCoin_c::caption_state_count_in(int index)
     m_caption[index].frame++;
     if (m_caption[index].frame == COIN_CAPTION_RELEASE_FRAME) {
         bag_release();
-        Sound::play_bank2_2_d(SND_READY);
+        Audio::play_bank2_2_d(SND_READY);
     }
     if (m_caption[index].frame >= COIN_CAPTION_COUNT_IN_FRAMES) {
         m_caption[index].delay = COUNT_IN_DELAY;
@@ -541,7 +541,7 @@ void dScMgCoin_c::caption_state_delay(int index)
     if (m_caption[index].delay != 0) {
         m_caption[index].delay--;
         if (m_caption[index].delay == CHIME_AT)
-            Sound::play_bank2_2_d(SND_CHIME);
+            Audio::play_bank2_2_d(SND_CHIME);
         return;
     }
     m_caption[index].state = CAPTION_COUNT_IN;
@@ -853,7 +853,7 @@ void dScMgCoin_c::coin_state_wait_touch(int idx)
     if (pan <= -COIN_PAN_RANGE)
         pan = -COIN_PAN_RANGE;
     play_sound_with_track_pan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_BLOCK, COIN_ALL_TRACKS, pan);
-    Sound::play_bank2_2_d(NCS_SE_MGT_COIN_WARIO_VO_1);
+    Audio::play_bank2_2_d(NCS_SE_MGT_COIN_WARIO_VO_1);
 
     m_coins[idx].state = COIN_STATE_SETTLED;
     if (((g_mg_scene != 0) ? g_mg_scene->m_credits : 0) > m_player_score)
@@ -954,13 +954,13 @@ void dScMgCoin_c::draw_blocks()
     }
 }
 
-extern "C" void mg_spawn_fx(short state, short timer, Vector2* pos, Vector2* vec_a, Vector2* vec_b);
+extern "C" void mg_spawn_fx(short state, short timer, FxVec2* pos, FxVec2* vec_a, FxVec2* vec_b);
 
 void dScMgCoin_c::block_state_fall_in(int i)
 {
     int old_vy;
-    Vector2 pa;
-    Vector2 pb;
+    FxVec2 pa;
+    FxVec2 pb;
 
     old_vy = m_blocks[i].vy;
     m_blocks[i].y += old_vy;
@@ -1156,7 +1156,7 @@ void dScMgCoin_c::block_update_all()
         return;
     m_phase = PHASE_PLAY;
     m_score.running = 1;
-    Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
+    Audio::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
 }
 
 void dScMgCoin_c::block_animate(int index)
@@ -1257,7 +1257,7 @@ void dScMgCoin_c::phase_state_result()
         touched = 1;
     if (touched != 0 && m_countdown <= COIN_COUNT_IN_FRAMES) {
         m_countdown = 0;
-        Sound::play_bank2_2_d(NCS_SE_SYS_TITLE_BUTTON);
+        Audio::play_bank2_2_d(NCS_SE_SYS_TITLE_BUTTON);
     } else {
         m_countdown = COIN_COUNT_IN_FRAMES;
     }

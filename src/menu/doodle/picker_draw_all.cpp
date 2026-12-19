@@ -1,7 +1,7 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void picker_draw_all(Ov007Picker* self, int half_width, int color, int alpha, int unused)
+void picker_draw_all(MenuPicker* self, int half_width, int color, int alpha, int unused)
 {
     int i;
     VecFx32** points = self->group_points;

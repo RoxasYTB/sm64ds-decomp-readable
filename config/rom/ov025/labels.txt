@@ -1,0 +1,131 @@
+_ZN7daDgr_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
+_ZN7daDgr_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
+_ZN7daDgr_c20enable_clsn_near_eggEv kind:function(arm,size=0xa4) addr:0x0211123c
+_ZN7daDgr_c18update_clsn_matrixEv kind:function(arm,size=0x64) addr:0x021112e0
+_ZN7daDgr_c19update_model_matrixEv kind:function(arm,size=0x40) addr:0x02111344
+_ZN7daDgr_c17cleanup_resourcesEv kind:function(arm,size=0x44) addr:0x02111384
+_ZN7daDgr_c6renderEv kind:function(arm,size=0x28) addr:0x021113c8
+_ZN7daDgr_c8behaviorEv kind:function(arm,size=0x3ec) addr:0x021113f0
+_ZN7daDgr_c14init_resourcesEv kind:function(arm,size=0xbc) addr:0x021117dc
+_Z19da_dgr_c_class_initv kind:function(arm,size=0x30) addr:0x02111898
+_ZN7daDkk_cD1Ev kind:function(arm,size=0x60) addr:0x021118c8
+_ZN7daDkk_cD0Ev kind:function(arm,size=0x74) addr:0x02111928
+_ZN7daDkk_c20on_aimed_at_with_eggEv kind:function(arm,size=0x8) addr:0x0211199c
+_ZN7daDkk_c10state_turnEv kind:function(arm,size=0x50) addr:0x021119a4
+_ZN7daDkk_c16state_land_pauseEv kind:function(arm,size=0x90) addr:0x021119f4
+_ZN7daDkk_c10state_fallEv kind:function(arm,size=0xe0) addr:0x02111a84
+_ZN7daDkk_c8behaviorEv kind:function(arm,size=0xc0) addr:0x02111b64
+_ZN7daDkk_c14init_resourcesEv kind:function(arm,size=0xd0) addr:0x02111c24
+_Z19da_dkk_c_class_initv kind:function(arm,size=0x4c) addr:0x02111cf4
+_ZN14daObjDpBrock_cD1Ev kind:function(arm,size=0x4c) addr:0x02111d40
+_ZN14daObjDpBrock_cD0Ev kind:function(arm,size=0x60) addr:0x02111d8c
+_ZN14daObjDpBrock_c28update_step_clsn_pos_and_rotEv kind:function(arm,size=0x44) addr:0x02111dec
+_ZN14daObjDpBrock_c31update_step_model_pos_and_rot_yEv kind:function(arm,size=0x40) addr:0x02111e30
+_ZN14daObjDpBrock_c17cleanup_resourcesEv kind:function(arm,size=0x38) addr:0x02111e70
+_ZN14daObjDpBrock_c6renderEv kind:function(arm,size=0x2c) addr:0x02111ea8
+_ZN14daObjDpBrock_c8behaviorEv kind:function(arm,size=0xcc) addr:0x02111ed4
+_ZN14daObjDpBrock_c14init_resourcesEv kind:function(arm,size=0x10c) addr:0x02111fa0
+_Z28da_obj_dp_brock_c_class_initv kind:function(arm,size=0x38) addr:0x021120ac
+_ZN10daDpLift_cD1Ev kind:function(arm,size=0x64) addr:0x021120e4
+_ZN10daDpLift_cD0Ev kind:function(arm,size=0x78) addr:0x02112148
+_ZN10daDpLift_c17cleanup_resourcesEv kind:function(arm,size=0x3c) addr:0x021121c0
+_ZN10daDpLift_c6renderEv kind:function(arm,size=0x8c) addr:0x021121fc
+_ZN10daDpLift_c8behaviorEv kind:function(arm,size=0x210) addr:0x02112288
+_ZN10daDpLift_c14init_resourcesEv kind:function(arm,size=0x124) addr:0x02112498
+_ZN10daDpLift_c11on_stood_onEP8dActor_c kind:function(arm,size=0x20) addr:0x021125bc
+_ZN10daDpLift_c13on_stood_uponEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x021125dc
+_Z23da_dp_lift_c_class_initv kind:function(arm,size=0x64) addr:0x021125f0
+s_desert_py_area0_tex_anim_rotations kind:data(any) addr:0x02112654
+s_desert_py_area0_tex_anim_scales kind:data(any) addr:0x02112658
+s_desert_py_area0_tex_anim_materials kind:data(any) addr:0x0211265c
+s_desert_py_area0_tex_anim_translations kind:data(any) addr:0x02112694
+__sinit_spindel.cpp kind:function(arm,size=0x6c) addr:0x02112970
+__sinit_grindel.cpp kind:function(arm,size=0x68) addr:0x021129dc
+__sinit_pyramid_step.cpp kind:function(arm,size=0x68) addr:0x02112a44
+__sinit_pyramid_lift.cpp kind:function(arm,size=0x6c) addr:0x02112aac
+.p__sinit_spindel.cpp kind:data(word) addr:0x02112b18
+.p__sinit_grindel.cpp kind:data(word) addr:0x02112b1c
+.p__sinit_pyramid_step.cpp kind:data(word) addr:0x02112b20
+.p__sinit_pyramid_lift.cpp kind:data(word) addr:0x02112b24
+s_desert_py_star_camera kind:data(any) addr:0x02112b40
+s_desert_py_area1_obj_table kind:data(any) addr:0x02112b44
+s_desert_py_area1_simple_objects kind:data(any) addr:0x02112b4c
+s_desert_py_area0_obj_table kind:data(any) addr:0x02112b54
+s_desert_py_obj_table kind:data(any) addr:0x02112b5c
+s_desert_py_minimap_scales kind:data(any) addr:0x02112b64
+s_desert_py_minimap_tiles kind:data(any) addr:0x02112b6c
+s_desert_py_area0_tex_anim_material_name1 kind:data(any) addr:0x02112b74
+s_desert_py_doors kind:data(any) addr:0x02112b80
+s_desert_py_area0_tex_anim_material_name0 kind:data(any) addr:0x02112b8c
+s_desert_py_area0_star3_simple_objects kind:data(any) addr:0x02112b9c
+s_desert_py_area1_obj_sub_tables kind:data(any) addr:0x02112bac
+s_desert_py_areas kind:data(any) addr:0x02112bbc
+s_desert_py_area0_tex_anim kind:data(any) addr:0x02112bd4
+s_desert_py_level_info kind:data(any) addr:0x02112bec ambiguous
+s_iwante_clps2 kind:data(any) addr:0x02112c08 ambiguous
+s_dgr_clps kind:data(any) addr:0x02112c28
+s_desert_py_area0_obj_sub_tables kind:data(any) addr:0x02112c48
+s_desert_py_area1_objects kind:data(any) addr:0x02112c68
+s_iwante_clps1 kind:data(any) addr:0x02112c88 ambiguous
+s_iwante_clps4 kind:data(any) addr:0x02112ca8 ambiguous
+s_iwante_clps0 kind:data(any) addr:0x02112cc8 ambiguous
+s_obj_dp_brock_clps kind:data(any) addr:0x02112ce8
+s_dp_lift_clps kind:data(any) addr:0x02112d08
+s_dkk_clps kind:data(any) addr:0x02112d28
+s_iwante_clps3 kind:data(any) addr:0x02112d48 ambiguous
+s_desert_py_area0_star6_simple_objects kind:data(any) addr:0x02112d68
+s_desert_py_obj_sub_tables kind:data(any) addr:0x02112d98
+s_desert_py_views kind:data(any) addr:0x02112dd8
+s_desert_py_entrances kind:data(any) addr:0x02112e20
+s_desert_py_paths kind:data(any) addr:0x02112e70
+s_desert_py_path_nodes kind:data(any) addr:0x02112ef0
+s_desert_py_area0_simple_objects kind:data(any) addr:0x02112fec
+s_desert_py_area0_objects kind:data(any) addr:0x02113154
+s_desert_py_clps kind:data(any) addr:0x02113404
+_ZTS7daDgr_c kind:data(any) addr:0x02113724
+_ZTI7daDgr_c kind:data(any) addr:0x02113730
+g_profile_donguru kind:data(any) addr:0x0211373c ambiguous
+_ZTV7daDgr_c kind:data(any) addr:0x02113760
+_ZTS7daDkk_c kind:data(any) addr:0x021137e0
+da_dkk_c_type_name_tail0_x4 kind:data(any) addr:0x021137e4 ambiguous
+_ZTI7daDkk_c kind:data(any) addr:0x021137ec
+_ZTI11daDsnBase_c kind:data(any) addr:0x021137f8
+da_dsn_base_c_typeinfo_base kind:data(any) addr:0x02113800 ambiguous
+_ZTS11daDsnBase_c kind:data(any) addr:0x02113804
+s_donkaku_file_table kind:data(any) addr:0x02113814
+g_profile_donkaku kind:data(any) addr:0x0211382c ambiguous
+_ZTV7daDkk_c kind:data(any) addr:0x02113850
+da_dkk_c_vtbl_slot22 kind:data(any) addr:0x021138a8 ambiguous
+da_dkk_c_vtbl_slot27 kind:data(any) addr:0x021138bc ambiguous
+da_dkk_c_vtbl_slot29 kind:data(any) addr:0x021138c4 ambiguous
+_ZTI14daObjDpBrock_c kind:data(any) addr:0x021138d0
+da_obj_dp_brock_c_typeinfo_base kind:data(any) addr:0x021138d8 ambiguous
+_ZTS14daObjDpBrock_c kind:data(any) addr:0x021138dc
+g_profile_dp_brock kind:data(any) addr:0x021138f0 ambiguous
+_ZTV14daObjDpBrock_c kind:data(any) addr:0x02113914
+da_obj_dp_brock_c_vtbl_slot8 kind:data(any) addr:0x02113934 ambiguous
+da_obj_dp_brock_c_vtbl_slot27 kind:data(any) addr:0x02113980 ambiguous
+_ZTI10daDpLift_c kind:data(any) addr:0x02113994
+da_dp_lift_c_typeinfo_name_and_base kind:data(any) addr:0x02113998 ambiguous
+_ZTS10daDpLift_c kind:data(any) addr:0x021139a0
+g_profile_dp_lift kind:data(any) addr:0x021139b0 ambiguous
+_ZTV10daDpLift_c kind:data(any) addr:0x021139d4
+da_dp_lift_c_vtbl_slot8 kind:data(any) addr:0x021139f4 ambiguous
+da_dp_lift_c_vtbl_slot11 kind:data(any) addr:0x02113a00 ambiguous
+da_dp_lift_c_vtbl_slot31 kind:data(any) addr:0x02113a50 ambiguous
+g_donguru_collision_file kind:bss addr:0x02113a60
+g_donguru_model_file kind:bss addr:0x02113a68
+@148 kind:bss addr:0x02113a70
+@147 kind:bss addr:0x02113a7c
+g_donkaku_model_file kind:bss addr:0x02113a88
+g_donkaku_collision_file kind:bss addr:0x02113a90
+@163 kind:bss addr:0x02113a98
+@164 kind:bss addr:0x02113aa4
+g_dp_brock_collision_file kind:bss addr:0x02113ab0
+g_dp_brock_model_file kind:bss addr:0x02113ab8
+@391 kind:bss addr:0x02113ac0
+@388 kind:bss addr:0x02113acc
+g_dp_lift_collision_file kind:bss addr:0x02113ad8
+g_dp_lift_model_file kind:bss addr:0x02113ae0
+@432 kind:bss addr:0x02113ae8
+@431 kind:bss addr:0x02113af4

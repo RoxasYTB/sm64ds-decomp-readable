@@ -1,6 +1,6 @@
 #include "minigame/mushroom_roulette.h"
 
-RouletteRacer::RouletteRacer()
+RouletteRunner::RouletteRunner()
 { }
 
 void* d_sc_mg_roulette_c_class_init(void)

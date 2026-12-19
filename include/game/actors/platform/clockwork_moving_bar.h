@@ -7,7 +7,7 @@
 #include "engine/model/model_shadow.h"
 
 struct daObjCtMecha05_c : dBgActor_c {
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s32 m_travel;
     s32 m_prev_travel;
     u16 m_state_timer;
@@ -15,7 +15,7 @@ struct daObjCtMecha05_c : dBgActor_c {
     u8 pad_337[0x1];
     s32 m_ground_y;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_matrix;
+    Mat4x3 m_shadow_matrix;
 
     int cleanup_resources();
     int init_resources();

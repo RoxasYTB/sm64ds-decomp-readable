@@ -18,7 +18,7 @@
 
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -69,10 +69,10 @@ enum {
 
 u8 s_book_push_order[4] = { 0, 1, 3, 0 };
 
-extern "C" ModelFile g_book_model_file;
-extern "C" ModelFile g_nom_book_model_file;
-extern "C" AnimFile g_book_attack_animation_file;
-extern "C" AnimFile g_book_attack_loop_animation_file;
+extern "C" ModelFileRef g_book_model_file;
+extern "C" ModelFileRef g_nom_book_model_file;
+extern "C" AnimationFileRef g_book_attack_animation_file;
+extern "C" AnimationFileRef g_book_attack_loop_animation_file;
 
 #pragma defer_codegen off
 
@@ -87,15 +87,15 @@ void daBook_c::aim_at_player()
     daPly_c* player = closest_player();
     if (!player)
         return;
-    Vector3* player_pos = &player->m_pos;
-    Vector3 target;
+    FxVec3* player_pos = &player->m_pos;
+    FxVec3 target;
     target.x = player_pos->x;
     target.y = player_pos->y;
     target.z = player_pos->z;
-    Vector3 to_player;
+    FxVec3 to_player;
     vec3_sub(&to_player, &target, &m_pos);
-    m_aim_yaw = cstd::atan2(to_player.x, to_player.z);
-    m_aim_pitch = cstd::atan2(to_player.y, vec3_horz_len(&to_player));
+    m_aim_yaw = CoreLib::atan2(to_player.x, to_player.z);
+    m_aim_pitch = CoreLib::atan2(to_player.y, vec3_horz_len(&to_player));
     m_aim_roll = DEG(90);
 }
 
@@ -109,7 +109,7 @@ void daBook_c::spawn_shoot_book()
         if (partner == 0)
             return;
         {
-            struct Vector3 pos;
+            struct FxVec3 pos;
             struct Vector316 rot;
             int* fp = &partner->m_pos.x;
             int mul = BOOK_PARTNER_X_STEP * bit;
@@ -139,7 +139,7 @@ void daBook_c::spawn_shoot_book()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daBook_c::check_attacks()
@@ -150,7 +150,7 @@ int daBook_c::check_attacks()
         return 1;
     }
     if (r == HIT_METAL_PLAYER) {
-        Vector3 v;
+        FxVec3 v;
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
@@ -160,13 +160,13 @@ int daBook_c::check_attacks()
     }
     if (r == HIT_TOUCHED_PLAYER) {
         if (is_actor_id(this, KILLER_BOOK_ACTOR_ID)) {
-            Vector3 v;
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
             m_touched_player->hurt(v, 2, FX32_CONST(12), 1, 0, 1);
         } else {
-            Vector3 v;
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -178,7 +178,7 @@ int daBook_c::check_attacks()
     }
     if (r != HIT_STOMPED)
         return 0;
-    m_touched_player->Bounce(FX32_CONST(40));
+    m_touched_player->bounce_off(FX32_CONST(40));
     die();
     return 1;
 }
@@ -196,7 +196,7 @@ int daBook_c::get_hit_type()
     if (found == 0)
         return HIT_NONE;
 
-    t = (found->actorID == kPlayerActorId);
+    t = (found->actor_id_value == kPlayerActorId);
     if (t == 0)
         return HIT_NONE;
 
@@ -204,7 +204,7 @@ int daBook_c::get_hit_type()
         return HIT_NONE;
 
     if (found->m_is_vanish != 0) {
-        t = (actorID == SHOOT_BOOK_ACTOR_ID);
+        t = (actor_id_value == SHOOT_BOOK_ACTOR_ID);
         if (t != 0)
             return HIT_NONE;
     }
@@ -215,8 +215,8 @@ int daBook_c::get_hit_type()
         return HIT_ATTACKED;
 
     if (bumped_underneath_by_player(*found) != 0) {
-        Vector3* p = &found->m_speed;
-        Vector3 v(p->x, 0, p->z);
+        FxVec3* p = &found->m_speed;
+        FxVec3 v(p->x, 0, p->z);
         found->m_speed = v;
         m_touched_player = found;
         return HIT_ATTACKED;
@@ -231,7 +231,7 @@ int daBook_c::get_hit_type()
         return HIT_METAL_PLAYER;
 
     if (found->m_is_vanish != 0) {
-        t = (actorID == KILLER_BOOK_ACTOR_ID);
+        t = (actor_id_value == KILLER_BOOK_ACTOR_ID);
         if (t != 0)
             return HIT_NONE;
     }
@@ -272,7 +272,7 @@ void daBook_c::update_switch_book()
                 return;
             m_state = STATE_SWITCH_PUSH;
             md_cc_ac_pos_c.flags |= HIT_ATTACKED;
-            Sound::play_bank0(SFX_SWITCH_PUSH, m_cam_space_pos);
+            Audio::play_bank0(SFX_SWITCH_PUSH, m_cam_space_pos);
             return;
         }
         case STATE_SWITCH_PUSH: {
@@ -366,10 +366,10 @@ void daBook_c::state_fly()
     if (m_with_mesh_clsn.is_on_wall() == 0)
         return;
     {
-        Vector3 normal;
+        FxVec3 normal;
         dBgPi* w = m_with_mesh_clsn.get_wall_result();
         w->surface.copy_normal_to(normal);
-        short angle = cstd::atan2(normal.x, normal.z);
+        short angle = CoreLib::atan2(normal.x, normal.z);
         if (get_subtraction(m_prev_angle.y, angle) <= DEG(90))
             return;
     }
@@ -461,7 +461,7 @@ void daBook_c::state_tilt_back()
 
 void daBook_c::state_wait()
 {
-    Vector3 v;
+    FxVec3 v;
     daPly_c* p = closest_player();
     {
         int* s = &p->m_pos.x;
@@ -522,7 +522,7 @@ void daBook_c::die()
 
 void daBook_c::update_model_matrix()
 {
-    Matrix4x3* m = (m_uses_anm_model != 0) ? &m_anm_model.mat4x3 : &m_model.mat4x3;
+    Mat4x3* m = (m_uses_anm_model != 0) ? &m_anm_model.mat4x3 : &m_model.mat4x3;
     matrix4_x3_from_rotation_zxy_ext(m, m_angle.x, m_angle.y, m_angle.z);
     m->t.x = m_pos.x >> 3;
     m->t.y = m_pos.y >> 3;
@@ -594,7 +594,7 @@ int daBook_c::behavior()
     update_model_matrix();
     md_cc_ac_pos_c.clear();
     md_cc_ac_pos_c.set_pos_relative_to_actor(m_clsn_offset);
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
@@ -603,8 +603,8 @@ int daBookGen_c::behavior()
     if (m_spawn_timer > BOOK_GEN_INTERVAL) {
         daPly_c* player = closest_player();
         if (player != 0) {
-            Vector3 target;
-            Vector3* ps = &player->m_pos;
+            FxVec3 target;
+            FxVec3* ps = &player->m_pos;
             target = *ps;
 
             if (vec3_horz_dist(&m_pos, &target) < FX32_CONST(600)) {
@@ -730,10 +730,10 @@ enum DaBookCAssetId {
     ASSET_NOM_BOOK_BMD = 0x02cb
 };
 
-ModelFile g_book_model_file(ASSET_BOOK_BMD);
-ModelFile g_nom_book_model_file(ASSET_NOM_BOOK_BMD);
-AnimFile g_book_attack_animation_file(ASSET_BOOK_ATTACK_BCA);
-AnimFile g_book_attack_loop_animation_file(ASSET_BOOK_ATTACK_LOOP_BCA);
+ModelFileRef g_book_model_file(ASSET_BOOK_BMD);
+ModelFileRef g_nom_book_model_file(ASSET_NOM_BOOK_BMD);
+AnimationFileRef g_book_attack_animation_file(ASSET_BOOK_ATTACK_BCA);
+AnimationFileRef g_book_attack_loop_animation_file(ASSET_BOOK_ATTACK_LOOP_BCA);
 
 extern "C" SpawnInfo<daBook_c> g_profile_killer_book = {
     da_book_c_class_init_killer_book, 327, 328, 0x10000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000

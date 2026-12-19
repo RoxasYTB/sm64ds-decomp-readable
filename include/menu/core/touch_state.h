@@ -4,7 +4,7 @@
 #include "base_types.h"
 #include "nitro/spi/spi_touch_panel.h"
 
-typedef struct Ov007Touch {
+typedef struct MenuTouch {
     TPData raw;
     TPData cur;
     TPData prev;
@@ -22,8 +22,8 @@ typedef struct Ov007Touch {
     s16 delta_x;
     s16 delta_y;
     s32 pad_40;
-} Ov007Touch;
+} MenuTouch;
 
-typedef char Ov007TouchSizeMustBe0x44[sizeof(Ov007Touch) == 0x44 ? 1 : -1];
+typedef char Ov007TouchSizeMustBe0x44[sizeof(MenuTouch) == 0x44 ? 1 : -1];
 
 #endif

@@ -11,7 +11,7 @@
 
 struct daTgz_c : dActor_c {
     typedef int (daTgz_c::*state_func)();
-    struct State {
+    struct MachineState {
         state_func enter;
         state_func update;
     };
@@ -22,9 +22,9 @@ struct daTgz_c : dActor_c {
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 m_shadow_matrix;
+    Mat4x3 m_shadow_matrix;
 
-    State* m_state_desc;
+    MachineState* m_state_desc;
 
     daPly_c* m_chase_player;
 

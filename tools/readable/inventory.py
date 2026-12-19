@@ -5,7 +5,7 @@
     python tools/readable/inventory.py --json out.json
 
 Counts, per subsystem (src/<dir>/<subdir>, include/):
-  - unnamed functions: func_/FUN_ symbols in config/**/symbols.txt and their uses in code
+  - unnamed functions: func_/FUN_ symbols in config/**/labels.txt and their uses in code
   - placeholder names in code: data_XXXXXXXX, unk*, field_*/f_XX, pad_*
   - hard-coded addresses in code (comments stripped), classified:
       sym-named   exact address of a symbol with a real name
@@ -31,7 +31,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 if "--repo" in sys.argv:
     REPO = pathlib.Path(sys.argv[sys.argv.index("--repo") + 1]).resolve()
-CFG = REPO / "config" / "arm9"
+CFG = REPO / "config" / "rom"
 
 SYM = re.compile(r"^(\S+)\s+kind:(\w+)(?:\(([^)]*)\))?\s+addr:0x([0-9a-fA-F]+)")
 SEC = re.compile(r"^\s+(\.\S+)\s+start:0x([0-9a-f]+)\s+end:0x([0-9a-f]+)\s+kind:(\w+)")
@@ -50,19 +50,19 @@ def sym_class(name):
 
 
 def modules():
-    mods = {"main": CFG, "itcm": CFG / "itcm", "dtcm": CFG / "dtcm"}
-    for d in sorted((CFG / "overlays").iterdir()):
+    mods = {"main": CFG / "main", "itcm": CFG / "itcm", "dtcm": CFG / "dtcm"}
+    for d in sorted(CFG.glob("ov*")):
         mods[d.name] = d
     out = {}
     for name, d in mods.items():
         secs, syms = [], []
-        for line in (d / "delinks.txt").read_text().splitlines():
+        for line in (d / "units.txt").read_text().splitlines():
             if not line.strip():
                 break
             m = SEC.match(line)
             if m:
                 secs.append((m[1], int(m[2], 16), int(m[3], 16), m[4]))
-        for line in (d / "symbols.txt").read_text().splitlines():
+        for line in (d / "labels.txt").read_text().splitlines():
             m = SYM.match(line)
             if m:
                 size = re.search(r"size=0x([0-9a-f]+)", m[3] or "")
@@ -73,13 +73,13 @@ def modules():
 
 
 def source_modules():
-    """src path -> module, from every delinks.txt file entry."""
-    mods = {"main": CFG, "itcm": CFG / "itcm", "dtcm": CFG / "dtcm"}
-    for d in sorted((CFG / "overlays").iterdir()):
+    """src path -> module, from every units.txt file entry."""
+    mods = {"main": CFG / "main", "itcm": CFG / "itcm", "dtcm": CFG / "dtcm"}
+    for d in sorted(CFG.glob("ov*")):
         mods[d.name] = d
     owner = {}
     for name, d in mods.items():
-        for line in (d / "delinks.txt").read_text().splitlines():
+        for line in (d / "units.txt").read_text().splitlines():
             if line.startswith("src/") and line.rstrip().endswith(":"):
                 owner.setdefault(line.rstrip()[:-1], name)
     return owner
@@ -233,7 +233,7 @@ def main():
         for k, s in uniq[g].items():
             U[k] |= s
 
-    print("## Symbols (config/arm9/**/symbols.txt)\n")
+    print("## Symbols (config/rom/**/labels.txt)\n")
     print("| kind | named | placeholder (func_/data_/unk, mangled too) |\n|---|---:|---:|")
     for kind in ("function", "data", "bss", "label"):
         print(f"| {kind} | {symstat[(kind, False)]:,} | {symstat[(kind, True)]:,} |")

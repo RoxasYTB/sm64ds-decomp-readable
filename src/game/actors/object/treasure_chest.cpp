@@ -28,15 +28,15 @@ enum DaObjTboxCActorId {
 };
 
 extern "C" {
-s32 AngleDiff(s32 a, s32 b);
+s32 angle_delta(s32 a, s32 b);
 }
-void play_bank3_sound_at_position(u32 code, const Vector3* pos);
+void play_bank3_sound_at_position(u32 code, const FxVec3* pos);
 
 extern daObjTbox_c::state_func s_tbox_states[][2];
-extern ModelFile g_t_box_model_file;
-extern AnimFile g_t_box_open_animation_file;
-extern ModelFile g_number_model_file;
-extern ModelFile g_abuku_model_file;
+extern ModelFileRef g_t_box_model_file;
+extern AnimationFileRef g_t_box_open_animation_file;
+extern ModelFileRef g_number_model_file;
+extern ModelFileRef g_abuku_model_file;
 
 daObjTbox_c* da_obj_tbox_c_class_init()
 {
@@ -65,7 +65,7 @@ int daObjTbox_c::behavior()
 {
     call_state_behavior();
     m_cylinder.clear();
-    m_cylinder.Update();
+    m_cylinder.refresh_frame();
     return 1;
 }
 
@@ -123,15 +123,15 @@ void daObjTbox_c::state0()
     if (player == 0)
         return;
 
-    int isPlayer = player->actorID;
+    int isPlayer = player->actor_id_value;
     isPlayer = isPlayer == OBJ_TBOX_ACTOR_PLAYER;
     if (isPlayer != false) {
-        Vector3* player_pos_ptr = &player->m_pos;
-        Vector3 player_pos;
+        FxVec3* player_pos_ptr = &player->m_pos;
+        FxVec3 player_pos;
         player_pos.x = player_pos_ptr->x;
         player_pos.y = player_pos_ptr->y;
         player_pos.z = player_pos_ptr->z;
-        if (AngleDiff(vec3_horz_angle(&m_pos, &player_pos), m_angle.y) < DEG(90)) {
+        if (angle_delta(vec3_horz_angle(&m_pos, &player_pos), m_angle.y) < DEG(90)) {
             int open_count = 0;
             int chest_count = 0;
             dActor_c* chest = find_with_actor_id(ACTOR_TREASURE_BOX, 0);
@@ -195,14 +195,14 @@ void daObjTbox_c::state1()
     if (((u32)(m_anm_model.curr_frame << 4) >> 0x10) == OBJ_TBOX_REVEAL_FRAME) {
         daPly_c* player = closest_player();
 
-        Vector3 spawn_pos;
+        FxVec3 spawn_pos;
         spawn_pos.x = m_pos.x;
         spawn_pos.y = m_pos.y;
         spawn_pos.z = m_pos.z;
         spawn_pos.y += FX32_CONST(200);
 
         if (m_is_last_chest == 0) {
-            Vector3 number_pos;
+            FxVec3 number_pos;
             number_pos.x = spawn_pos.x;
             number_pos.y = spawn_pos.y;
             number_pos.z = spawn_pos.z;
@@ -237,7 +237,7 @@ void daObjTbox_c::state2()
         return;
 
     if (mStarID != STAR_ID_NONE) {
-        Vector3 spawn_pos;
+        FxVec3 spawn_pos;
         spawn_pos.x = m_pos.x;
         spawn_pos.y = m_pos.y;
         spawn_pos.z = m_pos.z;
@@ -256,8 +256,8 @@ void daObjTbox_c::update_model_transform()
     m_anm_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile g_t_box_model_file(ASSET_T_BOX_BMD);
-AnimFile g_t_box_open_animation_file(ASSET_T_BOX_OPEN_BCA);
+ModelFileRef g_t_box_model_file(ASSET_T_BOX_BMD);
+AnimationFileRef g_t_box_open_animation_file(ASSET_T_BOX_OPEN_BCA);
 
 daObjTbox_c::state_func s_tbox_states[3][2] = {
     { &daObjTbox_c::init_state0, &daObjTbox_c::state0 },

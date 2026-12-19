@@ -71,9 +71,9 @@
 #pragma defer_codegen off
 
 struct TrampolineObjectCallbacks {
-    virtual Vector3* get_pos();
-    virtual Vector3* get_prev_pos();
-    virtual Vector3* get_velocity();
+    virtual FxVec3* get_pos();
+    virtual FxVec3* get_prev_pos();
+    virtual FxVec3* get_velocity();
     virtual int is_active();
     virtual void clear();
 };
@@ -85,29 +85,29 @@ struct TrampolineJumperCounts : TrampolineObjectCallbacks {
 };
 
 struct TrampolineContactView : TrampolineObjectCallbacks {
-    Vector3 line_normal;
+    FxVec3 line_normal;
     int along_line;
     int line_half_length;
     u16 contact_state;
 };
 
-extern ModelFile s_trmp_item_ring_a_model_file;
-extern ModelFile s_trmp_item_ring_b_model_file;
-extern ModelFile s_trmp_item_ring_c_model_file;
+extern ModelFileRef s_trmp_item_ring_a_model_file;
+extern ModelFileRef s_trmp_item_ring_b_model_file;
+extern ModelFileRef s_trmp_item_ring_c_model_file;
 
-extern TrmpLine s_trmp_lines[TRMP_LINE_NUM_SLOTS];
+extern TrampolineLine s_trmp_lines[TRMP_LINE_NUM_SLOTS];
 
 void* s_trmp_line_pltt_addr;
 void* s_trmp_line_tex_addr;
 int s_trmp_items_hit;
 int s_trmp_items_active;
-TrmpItem* s_trmp_items;
+TrampolineItem* s_trmp_items;
 int s_trmp2_score;
 int s_trmp_item_count;
 void* s_trmp2_mario_ptrs[5];
 void* s_trmp_jumpers[5];
 
-extern MgCamera* s_mg_sub_camera;
+extern MinigameCamera* s_mg_sub_camera;
 extern int s_trmp_item_hits_off;
 extern const unsigned short s_trmp_line_diffuse[4] = { 0x7fff, 0x13ff, 0x011f, 0x0000 };
 extern const unsigned short s_trmp_line_ambient[4] = { 0x3def, 0x018c, 0x318c, 0x0000 };
@@ -192,12 +192,12 @@ int s_trmp_line_strong_pitch_mid = 0x118;
 int s_trmp_line_push_strong_pitch_end = 0xfffffeca;
 int s_trmp_line_push_weak_pitch_mid = 0x118;
 int s_trmp_line_push_weak_pitch_end = 0xfffffeca;
-extern Vector3 g_zero_vector3;
-extern Matrix4x3 g_view_mtx;
-extern Quaternion g_identity_quaternion;
+extern FxVec3 g_zero_vector3;
+extern Mat4x3 g_view_mtx;
+extern QuatFx g_identity_quaternion;
 extern int g_global_timer;
 
-void TrmpItem::GrowScale()
+void TrampolineItem::grow_scale_step()
 {
     approach_linear(m_scale.x, FX32_CONST(1.125), FX32_CONST(0.03125));
     approach_linear(m_scale.z, FX32_CONST(1.125), FX32_CONST(0.03125));
@@ -208,7 +208,7 @@ void TrmpItem::GrowScale()
     approach_linear(s_trmp_items_active, 0, 1);
 }
 
-void TrmpItem::project_to_screen(unsigned short score_value)
+void TrampolineItem::project_to_screen(unsigned short score_value)
 {
     int screen_x, screen_y;
     if (m_pos.y > 0) {
@@ -218,17 +218,17 @@ void TrmpItem::project_to_screen(unsigned short score_value)
         camera_project_to_screen(s_mg_main_camera, &m_pos, &screen_x, &screen_y);
     }
     jump2_popup_spawn(screen_x << 0xc, screen_y << 0xc, (short)score_value);
-    m_state = &TrmpItem::GrowScale;
+    m_state = &TrampolineItem::grow_scale_step;
 }
 
-void TrmpItem::motion_spin_hover()
+void TrampolineItem::motion_spin_hover()
 {
-    static Vector3 s_unit_y(0, FX32_ONE, 0);
-    static Vector3 s_unit_z(0, 0, FX32_ONE);
+    static FxVec3 s_unit_y(0, FX32_ONE, 0);
+    static FxVec3 s_unit_z(0, 0, FX32_ONE);
 
-    struct Vector3 normal_copy;
-    struct Vector3 tangent;
-    struct Vector3 tangentCopy;
+    struct FxVec3 normal_copy;
+    struct FxVec3 tangent;
+    struct FxVec3 tangentCopy;
     vec3_rotate_z(&m_forward, DEG(1.40625));
     vec3_normalize_to(&normal_copy, &m_forward);
     vec3_cross(&tangent, &m_forward, &s_unit_z);
@@ -241,18 +241,18 @@ void TrmpItem::motion_spin_hover()
     motion_hover();
 }
 
-void TrmpItem::set_motion_spin_hover()
+void TrampolineItem::set_motion_spin_hover()
 {
     m_phase = 0;
-    m_state = &TrmpItem::motion_spin_hover;
+    m_state = &TrampolineItem::motion_spin_hover;
 }
 
-void TrmpItem::motion_spin_drift()
+void TrampolineItem::motion_spin_drift()
 {
-    static Vector3 s_unit_y(0, FX32_ONE, 0);
-    static Vector3 s_unit_z(0, 0, FX32_ONE);
+    static FxVec3 s_unit_y(0, FX32_ONE, 0);
+    static FxVec3 s_unit_z(0, 0, FX32_ONE);
 
-    struct Vector3 normal_copy, tangent, tangentCopy;
+    struct FxVec3 normal_copy, tangent, tangentCopy;
 
     vec3_rotate_z(&m_forward, DEG(1.40625));
     vec3_normalize_to(&normal_copy, &m_forward);
@@ -265,19 +265,19 @@ void TrmpItem::motion_spin_drift()
     quaternion_normalize(m_rotation);
 }
 
-void TrmpItem::set_motion_spin_drift()
+void TrampolineItem::set_motion_spin_drift()
 {
-    m_state = &TrmpItem::motion_spin_drift;
+    m_state = &TrampolineItem::motion_spin_drift;
 }
 
-void TrmpItem::motion_spin_sway()
+void TrampolineItem::motion_spin_sway()
 {
-    static Vector3 s_unit_y(0, FX32_ONE, 0);
-    static Vector3 s_unit_z(0, 0, FX32_ONE);
+    static FxVec3 s_unit_y(0, FX32_ONE, 0);
+    static FxVec3 s_unit_z(0, 0, FX32_ONE);
 
-    struct Vector3 normal_copy;
-    struct Vector3 tangent;
-    struct Vector3 tangentCopy;
+    struct FxVec3 normal_copy;
+    struct FxVec3 tangent;
+    struct FxVec3 tangentCopy;
     vec3_rotate_z(&m_forward, DEG(1.40625));
     vec3_normalize_to(&normal_copy, &m_forward);
     vec3_cross(&tangent, &m_forward, &s_unit_z);
@@ -290,13 +290,13 @@ void TrmpItem::motion_spin_sway()
     motion_sway();
 }
 
-void TrmpItem::set_motion_spin_sway()
+void TrampolineItem::set_motion_spin_sway()
 {
     m_phase = DEG(45);
-    m_state = &TrmpItem::motion_spin_sway;
+    m_state = &TrampolineItem::motion_spin_sway;
 }
 
-void TrmpItem::motion_hover()
+void TrampolineItem::motion_hover()
 {
     m_phase += DEG(1.40625);
     if (m_phase & 0x8000) {
@@ -306,13 +306,13 @@ void TrmpItem::motion_hover()
     }
 }
 
-void TrmpItem::set_motion_hover()
+void TrampolineItem::set_motion_hover()
 {
     m_phase = 0;
-    m_state = &TrmpItem::motion_hover;
+    m_state = &TrampolineItem::motion_hover;
 }
 
-void TrmpItem::motion_sway()
+void TrampolineItem::motion_sway()
 {
     int distance_from_center_y;
     int x_speed = FX32_CONST(0.25);
@@ -330,18 +330,18 @@ void TrmpItem::motion_sway()
         m_vel.x = -x_speed;
 }
 
-void TrmpItem::set_motion_sway()
+void TrampolineItem::set_motion_sway()
 {
     m_phase = DEG(45);
-    m_state = &TrmpItem::motion_sway;
+    m_state = &TrampolineItem::motion_sway;
 }
 
-void TrmpItem::motion_spin()
+void TrampolineItem::motion_spin()
 {
-    static Vector3 s_unit_y(0, FX32_ONE, 0);
-    static Vector3 s_unit_z(0, 0, FX32_ONE);
+    static FxVec3 s_unit_y(0, FX32_ONE, 0);
+    static FxVec3 s_unit_z(0, 0, FX32_ONE);
 
-    struct Vector3 normal_copy, tangent, tangentCopy;
+    struct FxVec3 normal_copy, tangent, tangentCopy;
 
     vec3_rotate_z(&m_forward, DEG(1.40625));
     vec3_normalize_to(&normal_copy, &m_forward);
@@ -354,13 +354,13 @@ void TrmpItem::motion_spin()
     quaternion_normalize(m_rotation);
 }
 
-void TrmpItem::set_motion_spin()
+void TrampolineItem::set_motion_spin()
 {
     m_vel.y = 0;
-    m_state = &TrmpItem::motion_spin;
+    m_state = &TrampolineItem::motion_spin;
 }
 
-void TrmpItem::motion_bob()
+void TrampolineItem::motion_bob()
 {
     int y = m_pos.y;
     if (y > FX32_CONST(128)) {
@@ -371,13 +371,13 @@ void TrmpItem::motion_bob()
         m_vel.y = FX32_ONE;
 }
 
-void TrmpItem::set_motion_bob()
+void TrampolineItem::set_motion_bob()
 {
     m_vel.y = FX32_ONE;
-    m_state = &TrmpItem::motion_bob;
+    m_state = &TrampolineItem::motion_bob;
 }
 
-void TrmpItem::motion_patrol()
+void TrampolineItem::motion_patrol()
 {
     int item_type = m_size_idx;
     if (m_pos.x > s_trmp_item_patrol_limits[item_type]) {
@@ -389,22 +389,22 @@ void TrmpItem::motion_patrol()
     }
 }
 
-void TrmpItem::set_motion_patrol()
+void TrampolineItem::set_motion_patrol()
 {
     int item_type = m_size_idx;
     m_vel.x = s_trmp_item_patrol_speed[item_type];
-    m_state = &TrmpItem::motion_patrol;
+    m_state = &TrampolineItem::motion_patrol;
 }
 
-void TrmpItem::motion_still()
+void TrampolineItem::motion_still()
 { }
 
-void TrmpItem::set_motion_still()
+void TrampolineItem::set_motion_still()
 {
-    m_state = &TrmpItem::motion_still;
+    m_state = &TrampolineItem::motion_still;
 }
 
-void TrmpItem::state_appear()
+void TrampolineItem::state_appear()
 {
     int y_scale_ready = approach_linear(m_scale.y, FX32_ONE, FX32_CONST(0.046875));
     int x_scale_ready = approach_linear(m_scale.x, FX32_ONE, FX32_CONST(0.09375));
@@ -447,36 +447,36 @@ void TrmpItem::state_appear()
     }
 }
 
-void TrmpItem::start_appear()
+void TrampolineItem::start_appear()
 {
     approach_linear(s_trmp_items_active, s_trmp_item_count, 1);
     m_alpha = TRMP_LINE_MAX_ALPHA;
     m_vel.x = 0;
     m_vel.y = 0;
     m_vel.z = 0;
-    m_state = &TrmpItem::state_appear;
+    m_state = &TrampolineItem::state_appear;
 }
 
-void TrmpItem::reflect_off_line(TrampolineObjectCallbacks* jumper)
+void TrampolineItem::reflect_off_line(TrampolineObjectCallbacks* jumper)
 {
-    Vector3 negative_end_offset;
-    Vector3 positive_end_offset;
-    Vector3 item_to_jumper;
-    Vector3 push_sum;
-    Vector3 half_span;
-    Vector3 normal_velocity_change;
-    Vector3 relative_position;
-    Vector3 negative_end_correction;
-    Vector3 positive_end_correction;
-    Vector3 end_velocity_change;
-    Vector3* position;
+    FxVec3 negative_end_offset;
+    FxVec3 positive_end_offset;
+    FxVec3 item_to_jumper;
+    FxVec3 push_sum;
+    FxVec3 half_span;
+    FxVec3 normal_velocity_change;
+    FxVec3 relative_position;
+    FxVec3 negative_end_correction;
+    FxVec3 positive_end_correction;
+    FxVec3 end_velocity_change;
+    FxVec3* position;
     int along;
-    Vector3* velocity;
+    FxVec3* velocity;
     int negative_end_distance;
     int positive_end_distance;
     int across;
 
-    if (m_state == &TrmpItem::GrowScale)
+    if (m_state == &TrampolineItem::grow_scale_step)
         return;
 
     position = jumper->get_pos();
@@ -563,7 +563,7 @@ void TrmpItem::reflect_off_line(TrampolineObjectCallbacks* jumper)
     VEC_Add(velocity, &normal_velocity_change, velocity);
 }
 
-void TrmpItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object, int arg1)
+void TrampolineItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object, int arg1)
 {
     TrampolineJumperCounts* jumper = (TrampolineJumperCounts*)jumper_object;
     int item_index;
@@ -613,15 +613,15 @@ void TrmpItem::update_with_jumper(TrampolineObjectCallbacks* jumper_object, int 
     }
 }
 
-int TrmpItem::hit_test2_d(TrampolineObjectCallbacks* jumper, int)
+int TrampolineItem::hit_test2_d(TrampolineObjectCallbacks* jumper, int)
 {
-    Vector2 current_projection, previous_projection, line_start, line_end;
-    Vector2 test_direction, first_offset, second_offset;
-    Vector2 movement_direction, to_end, to_start;
+    FxVec2 current_projection, previous_projection, line_start, line_end;
+    FxVec2 test_direction, first_offset, second_offset;
+    FxVec2 movement_direction, to_end, to_start;
     int current_side, previous_side, end_side, start_side;
     int result;
 
-    if (m_state == &TrmpItem::state_appear || m_state == &TrmpItem::GrowScale)
+    if (m_state == &TrampolineItem::state_appear || m_state == &TrampolineItem::grow_scale_step)
         return 0;
 
     result = 0;
@@ -671,12 +671,12 @@ int TrmpItem::hit_test2_d(TrampolineObjectCallbacks* jumper, int)
     return result;
 }
 
-void TrmpItem::project_on_line(
-        TrampolineObjectCallbacks* jumper, Vector2* current_projection, Vector2* previous_projection
+void TrampolineItem::project_on_line(
+        TrampolineObjectCallbacks* jumper, FxVec2* current_projection, FxVec2* previous_projection
 )
 {
-    struct Vector3 current_position, previous_position, current_relative, previous_relative;
-    struct Vector3* position;
+    struct FxVec3 current_position, previous_position, current_relative, previous_relative;
+    struct FxVec3* position;
     int across;
 
     position = jumper->get_pos();
@@ -698,19 +698,19 @@ void TrmpItem::project_on_line(
     previous_projection->y = across;
 }
 
-void TrmpItem::update_matrix()
+void TrampolineItem::update_matrix()
 {
-    Matrix4x3 rotation;
-    matrix4_x3_from_quaternion(reinterpret_cast<const Quaternion*>(m_rotation), &rotation);
+    Mat4x3 rotation;
+    matrix4_x3_from_quaternion(reinterpret_cast<const QuatFx*>(m_rotation), &rotation);
     matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x, m_pos.y, m_pos.z);
     MTX_Concat43(&rotation, &g_scratch_mtx, &g_scratch_mtx);
     m_model->mat4x3 = g_scratch_mtx;
-    m_tex_anim.Update(m_model->data);
+    m_tex_anim.refresh_frame(m_model->data);
     m_model->apply_opacity(m_alpha, 0);
     m_model->render(&m_scale);
 }
 
-void TrmpItem::Update()
+void TrampolineItem::refresh_frame()
 {
     (this->*m_state)();
     VEC_Add(&m_pos, &m_vel, &m_pos);
@@ -726,9 +726,9 @@ void TrmpItem::Update()
     m_prev_side.z = m_side.z;
 }
 
-void TrmpItem::init(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
+void TrampolineItem::init(const VecFx32* pos, const FxVec3* normal, int item_type, short motion)
 {
-    static Vector3 s_unit_y(0, FX32_ONE, 0);
+    static FxVec3 s_unit_y(0, FX32_ONE, 0);
 
     m_pos.x = pos->x;
     m_pos.y = pos->y;
@@ -737,7 +737,7 @@ void TrmpItem::init(const VecFx32* pos, const Vector3* normal, int item_type, sh
     m_forward.y = normal->y;
     m_forward.z = normal->z;
     {
-        Vector3* normal_components = &m_forward;
+        FxVec3* normal_components = &m_forward;
         m_side.x = normal_components->x;
         m_side.y = normal_components->y;
         m_side.z = normal_components->z;
@@ -747,7 +747,7 @@ void TrmpItem::init(const VecFx32* pos, const Vector3* normal, int item_type, sh
     m_prev_pos.y = m_pos.y;
     m_prev_pos.z = m_pos.z;
     {
-        Vector3* cached_position = &m_prev_pos;
+        FxVec3* cached_position = &m_prev_pos;
         m_spawn_pos.x = cached_position->x;
         m_spawn_pos.y = cached_position->y;
         m_spawn_pos.z = cached_position->z;
@@ -786,12 +786,12 @@ void TrmpItem::init(const VecFx32* pos, const Vector3* normal, int item_type, sh
     start_appear();
 }
 
-void TrmpItem::hide()
+void TrampolineItem::hide()
 {
     m_active = 0;
 }
 
-void TrmpItem::load()
+void TrampolineItem::load()
 {
     m_ring_a.set_file((BMDFile*)s_trmp_item_ring_a_model_file.file_ptr, 1, -1);
     m_ring_b.set_file((BMDFile*)s_trmp_item_ring_b_model_file.file_ptr, 1, -1);
@@ -804,27 +804,27 @@ void TrmpItem::load()
     hide();
 }
 
-void TrmpItem::update_matrices_all()
+void TrampolineItem::update_matrices_all()
 {
     int item_index;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++) {
-        TrmpItem* p = &s_trmp_items[item_index];
+        TrampolineItem* p = &s_trmp_items[item_index];
         if (p->m_active != 0)
             p->update_matrix();
     }
 }
 
-void TrmpItem::update_all()
+void TrampolineItem::update_all()
 {
     int item_index;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++) {
-        TrmpItem* p = &s_trmp_items[item_index];
+        TrampolineItem* p = &s_trmp_items[item_index];
         if (p->m_active != 0)
-            p->Update();
+            p->refresh_frame();
     }
 }
 
-void TrmpItem::hide_all(u32)
+void TrampolineItem::hide_all(u32)
 {
     int item_index;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++)
@@ -834,29 +834,29 @@ void TrmpItem::hide_all(u32)
     s_trmp2_score = 0;
 }
 
-void TrmpItem::release_files()
+void TrampolineItem::release_files()
 {
     s_trmp_item_ring_a_model_file.release();
     s_trmp_item_ring_b_model_file.release();
     s_trmp_item_ring_c_model_file.release();
 }
 
-void TrmpItem::load_all(char* items, int count)
+void TrampolineItem::load_all(char* items, int count)
 {
     int item_index;
     dExtSimpleModel_c::load_file(s_trmp_item_ring_a_model_file);
     dExtSimpleModel_c::load_file(s_trmp_item_ring_b_model_file);
     dExtSimpleModel_c::load_file(s_trmp_item_ring_c_model_file);
-    s_trmp_items = (TrmpItem*)items;
+    s_trmp_items = (TrampolineItem*)items;
     s_trmp_item_count = count;
     for (item_index = 0; item_index < s_trmp_item_count; item_index++)
         s_trmp_items[item_index].load();
 }
 
-TrmpItem* TrmpItem::spawn(const VecFx32* pos, const Vector3* normal, int item_type, short motion)
+TrampolineItem* TrampolineItem::spawn(const VecFx32* pos, const FxVec3* normal, int item_type, short motion)
 {
     int item_index = 0;
-    TrmpItem* base;
+    TrampolineItem* base;
     if (s_trmp_item_count > 0) {
         base = s_trmp_items;
         do {
@@ -871,7 +871,7 @@ TrmpItem* TrmpItem::spawn(const VecFx32* pos, const Vector3* normal, int item_ty
     return 0;
 }
 
-void TrmpLine::point_distance(Vector3* reference_point, const Vector3* offset_vector)
+void TrampolineLine::point_distance(FxVec3* reference_point, const FxVec3* offset_vector)
 {
     int row;
     int negated_projection = -VEC_DotProduct(offset_vector, &m_normal);
@@ -882,7 +882,7 @@ void TrmpLine::point_distance(Vector3* reference_point, const Vector3* offset_ve
     for (row = 0; row < TRMP_LINE_GRID; row++) {
         int column;
         for (column = 0; column < TRMP_LINE_GRID; column++) {
-            Vector3 delta;
+            FxVec3 delta;
             VEC_Subtract(rest_vertex, reference_point, &delta);
 
             int half_length = (long long)(m_half_width);
@@ -898,10 +898,10 @@ void TrmpLine::point_distance(Vector3* reference_point, const Vector3* offset_ve
     }
 }
 
-void TrmpLine::compute_normals()
+void TrampolineLine::compute_normals()
 {
-    Vector3 column_edge;
-    Vector3 row_edge;
+    FxVec3 column_edge;
+    FxVec3 row_edge;
     VecFx32* v;
     VecFx32* normal;
     int* packed_normal;
@@ -957,11 +957,11 @@ void TrmpLine::compute_normals()
     }
 }
 
-void TrmpLine::Draw()
+void TrampolineLine::draw_self()
 {
     int i;
-    Matrix4x3 m2;
-    Matrix4x3 m1;
+    Mat4x3 m2;
+    Mat4x3 m1;
     matrix4_x3_from_translation(&g_scratch_mtx, m_center.x, m_center.y, m_center.z);
     MTX_Concat43(&g_scratch_mtx, &g_view_mtx, &m1);
     matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, m_scale.x, m_scale.y, m_scale.z);
@@ -1043,12 +1043,12 @@ void TrmpLine::Draw()
     }
 }
 
-void TrmpLine::Update()
+void TrampolineLine::refresh_frame()
 {
     (this->*m_state)();
 }
 
-void TrmpLine::state_fade()
+void TrampolineLine::state_fade()
 {
     if (approach_linear2(m_alpha, 0, 1) != 0) {
         m_status = 0;
@@ -1060,12 +1060,12 @@ void TrmpLine::state_fade()
     compute_normals();
 }
 
-void TrmpLine::set_state_fade()
+void TrampolineLine::set_state_fade()
 {
-    m_state = &TrmpLine::state_fade;
+    m_state = &TrampolineLine::state_fade;
 }
 
-void TrmpLine::state_settle()
+void TrampolineLine::state_settle()
 {
     int normal_x, normal_y;
     int negative_sine;
@@ -1116,12 +1116,12 @@ void TrmpLine::state_settle()
     compute_normals();
 }
 
-void TrmpLine::set_state_settle()
+void TrampolineLine::set_state_settle()
 {
-    m_state = &TrmpLine::state_settle;
+    m_state = &TrampolineLine::state_settle;
 }
 
-void TrmpLine::state_flex()
+void TrampolineLine::state_flex()
 {
     int row, column;
     int normal_x, normal_y;
@@ -1185,14 +1185,14 @@ void TrmpLine::state_flex()
     set_state_fade();
 }
 
-void TrmpLine::set_state_flex()
+void TrampolineLine::set_state_flex()
 {
-    m_state = &TrmpLine::state_flex;
+    m_state = &TrampolineLine::state_flex;
 }
 
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : (v) > (hi) ? (hi) : (v))
 
-int TrmpLine::push_jumper()
+int TrampolineLine::push_jumper()
 {
     int jumper_index;
     int current_along;
@@ -1200,14 +1200,14 @@ int TrmpLine::push_jumper()
     jumper_index = 0;
     do {
         int current_across, previous_along, previous_across;
-        Vector3 current_pos, previous_pos, movement_delta;
-        Vector2 previous_projection, current_projection;
-        Vector2 line_start, line_end;
-        Vector2 edge_direction, first_offset, second_offset;
+        FxVec3 current_pos, previous_pos, movement_delta;
+        FxVec2 previous_projection, current_projection;
+        FxVec2 line_start, line_end;
+        FxVec2 edge_direction, first_offset, second_offset;
         int crossed_line, previous_side, current_side;
-        Vector3 from_start, from_end, half_line_for_start, half_line_for_end;
-        Vector3* current_position_ptr;
-        Vector3* previous_position_ptr;
+        FxVec3 from_start, from_end, half_line_for_start, half_line_for_end;
+        FxVec3* current_position_ptr;
+        FxVec3* previous_position_ptr;
 
         if (s_trmp_jumpers[jumper_index] == 0)
             continue;
@@ -1256,7 +1256,7 @@ int TrmpLine::push_jumper()
         current_side = CLAMP(current_side, -1, 1);
 
         if (previous_side * current_side <= 0 && previous_side > current_side) {
-            Vector2 edge, e1, e2;
+            FxVec2 edge, e1, e2;
             int start_side, end_side;
             edge.set_diff(&previous_projection, &current_projection);
             edge_direction = edge;
@@ -1310,7 +1310,7 @@ int TrmpLine::push_jumper()
             }
 
             {
-                Vector3* line_normal = &((TrampolineContactView*)s_trmp_jumpers[jumper_index])->line_normal;
+                FxVec3* line_normal = &((TrampolineContactView*)s_trmp_jumpers[jumper_index])->line_normal;
                 line_normal->x = m_normal.x;
                 line_normal->y = m_normal.y;
                 line_normal->z = m_normal.z;
@@ -1358,14 +1358,14 @@ struct Spare4 {
     { }
 };
 
-void TrmpLine::build(short* start_point, short* end_point)
+void TrampolineLine::build(short* start_point, short* end_point)
 {
     Spare4 spare4;
-    Vector3 start_position, end_position;
-    Vector3 selected_position, selected_velocity;
-    Vector3 relative_position, velocity;
-    Vector3 endpoint_sum, midpoint, line_span, direction_copy, z_axis, line_normal;
-    Vector3 spare_vec;
+    FxVec3 start_position, end_position;
+    FxVec3 selected_position, selected_velocity;
+    FxVec3 relative_position, velocity;
+    FxVec3 endpoint_sum, midpoint, line_span, direction_copy, z_axis, line_normal;
+    FxVec3 spare_vec;
     short swap_x, swap_y;
     fx32 line_length, row_step;
     s32 row;
@@ -1373,7 +1373,7 @@ void TrmpLine::build(short* start_point, short* end_point)
     VecFx32 *cell, *mirror;
     void* best_obj;
     void* jumper;
-    Vector3 *position_ptr, *velocity_ptr;
+    FxVec3 *position_ptr, *velocity_ptr;
     s32 selected_across, selected_along;
     s32 jumper_index;
     s32 along, across, normal_velocity;
@@ -1402,10 +1402,10 @@ void TrmpLine::build(short* start_point, short* end_point)
     }
 
     {
-        s32 ax = start_point[0] << 12;
-        s32 ay = start_point[1] << 12;
-        start_position.x = ax;
-        start_position.y = ay;
+        s32 angle_x = start_point[0] << 12;
+        s32 angle_y = start_point[1] << 12;
+        start_position.x = angle_x;
+        start_position.y = angle_y;
         start_position.z = 0;
     }
     {
@@ -1616,9 +1616,9 @@ void TrmpLine::build(short* start_point, short* end_point)
     set_state_flex();
 }
 
-void TrmpLine::draw_all()
+void TrampolineLine::draw_all()
 {
-    Vector3 light;
+    FxVec3 light;
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&g_view_mtx);
     light.x = 0;
@@ -1630,21 +1630,21 @@ void TrmpLine::draw_all()
     int i;
     for (i = 0; i < TRMP_LINE_NUM_SLOTS; i++) {
         if (s_trmp_lines[i].m_status != 0) {
-            s_trmp_lines[i].Draw();
+            s_trmp_lines[i].draw_self();
         }
     }
 }
 
-void TrmpLine::update_all()
+void TrampolineLine::update_all()
 {
     int i;
     for (i = 0; i < TRMP_LINE_NUM_SLOTS; i++) {
         if (s_trmp_lines[i].m_status != 0)
-            s_trmp_lines[i].Update();
+            s_trmp_lines[i].refresh_frame();
     }
 }
 
-void TrmpLine::clear_all(u32)
+void TrampolineLine::clear_all(u32)
 {
     int i;
     for (i = 0; i < TRMP_LINE_NUM_PLAYER_SLOTS; i++) {
@@ -1652,14 +1652,14 @@ void TrmpLine::clear_all(u32)
     }
 }
 
-void TrmpLine::load_textures()
+void TrampolineLine::load_textures()
 {
     s_trmp_line_tex_addr
             = (void*)dExtSimpleModel_c::load_texture_to_vram(s_trmp_line_tex, TRMP_LINE_TEX_BYTES);
     s_trmp_line_pltt_addr = (void*)vram_alloc_palette_from_end(s_trmp_line_pltt, TRMP_LINE_PLTT_BYTES);
 }
 
-void TrmpLine::create_start_line_t2()
+void TrampolineLine::create_start_line_t2()
 {
     short start[2];
     short end[2];
@@ -1673,7 +1673,7 @@ void TrmpLine::create_start_line_t2()
     s_trmp_lines[TRMP_LINE_START_SLOT].m_slot_index = TRMP_LINE_START_SLOT;
 }
 
-void TrmpLine::create_start_line_t1()
+void TrampolineLine::create_start_line_t1()
 {
     short start[2];
     short end[2];
@@ -1687,21 +1687,21 @@ void TrmpLine::create_start_line_t1()
     s_trmp_lines[TRMP_LINE_START_SLOT].m_slot_index = TRMP_LINE_START_SLOT;
 }
 
-int TrmpLine::create(s16* start_point, s16* end_point)
+int TrampolineLine::create(s16* start_point, s16* end_point)
 {
-    Short2 delta_pixels;
-    Vector2 delta;
-    Vector2 direction;
-    Vector2 midpoint;
-    Vector2 scaled_direction;
-    Vector2 adjusted_start;
-    Vector2 adjusted_end;
-    Short2 test_direction;
-    Short2 first_offset;
-    Short2 second_offset;
-    Short2 other_direction;
-    Short2 first_endpoint_offset;
-    Short2 second_endpoint_offset;
+    ShortVec2 delta_pixels;
+    FxVec2 delta;
+    FxVec2 direction;
+    FxVec2 midpoint;
+    FxVec2 scaled_direction;
+    FxVec2 adjusted_start;
+    FxVec2 adjusted_end;
+    ShortVec2 test_direction;
+    ShortVec2 first_offset;
+    ShortVec2 second_offset;
+    ShortVec2 other_direction;
+    ShortVec2 first_endpoint_offset;
+    ShortVec2 second_endpoint_offset;
     s16 start_copy[2];
     s16 end_copy[2];
     s16 delta_x;
@@ -1709,15 +1709,15 @@ int TrmpLine::create(s16* start_point, s16* end_point)
     int absoluteX;
     int slot_index;
     int other_slot_index;
-    TrmpLine* candidate_slot;
-    TrmpLine* p;
+    TrampolineLine* candidate_slot;
+    TrampolineLine* p;
     int first_cross;
     int second_cross;
     long long weighted_y_product;
     int weighted_y;
     int scaled_direction_length;
     int slot_offset;
-    TrmpLine* new_line;
+    TrampolineLine* new_line;
 
     delta_pixels.set_diff(start_point, end_point);
 
@@ -1736,12 +1736,12 @@ int TrmpLine::create(s16* start_point, s16* end_point)
     direction.y = (delta_y >> 1) << 12;
 
     {
-        int ay = start_point[1];
+        int angle_y = start_point[1];
         int by = end_point[1];
-        int ax = start_point[0];
+        int angle_x = start_point[0];
         int bx = end_point[0];
-        int y = (ay + by) >> 1;
-        int x = (ax + bx) >> 1;
+        int y = (angle_y + by) >> 1;
+        int x = (angle_x + bx) >> 1;
         int x12 = x << 12;
         int y12 = y << 12;
         midpoint.x = x12;
@@ -1759,14 +1759,14 @@ int TrmpLine::create(s16* start_point, s16* end_point)
             return 0;
     }
 
-    if (delta.Len() < FX32_CONST(48)) {
+    if (delta.vec_length() < FX32_CONST(48)) {
         weighted_y_product = (long long)direction.y * FX32_CONST(0.75) + FX32_CONST(0.5);
         weighted_y = (int)(weighted_y_product >> 12);
         scaled_direction.x = direction.x;
         scaled_direction.y = direction.y;
         scaled_direction.y = weighted_y;
-        scaled_direction_length = scaled_direction.Len();
-        direction.Scale(FX_Div(FX32_CONST(24), scaled_direction_length));
+        scaled_direction_length = scaled_direction.vec_length();
+        direction.scale_by(FX_Div(FX32_CONST(24), scaled_direction_length));
 
         adjusted_start.set_sum(&midpoint, &direction);
         adjusted_end.set_diff(&midpoint, &direction);
@@ -1791,15 +1791,15 @@ int TrmpLine::create(s16* start_point, s16* end_point)
                         second_offset.set_diff(p->m_end, start_point);
 
                         {
-                            s16 ax = test_direction.x;
-                            s16 ay = test_direction.y;
+                            s16 angle_x = test_direction.x;
+                            s16 angle_y = test_direction.y;
                             s16 bx = first_offset.x;
                             s16 by = first_offset.y;
                             s16 cy = second_offset.y;
-                            first_cross = (int)ax * (int)by - (int)ay * (int)bx;
+                            first_cross = (int)angle_x * (int)by - (int)angle_y * (int)bx;
                             {
                                 s16 cx = second_offset.x;
-                                second_cross = (int)ax * (int)cy - (int)ay * (int)cx;
+                                second_cross = (int)angle_x * (int)cy - (int)angle_y * (int)cx;
                             }
                         }
                         if (first_cross * second_cross <= 0) {
@@ -1814,15 +1814,15 @@ int TrmpLine::create(s16* start_point, s16* end_point)
                             second_offset.y = second_endpoint_offset.y;
 
                             {
-                                s16 ax = test_direction.x;
-                                s16 ay = test_direction.y;
+                                s16 angle_x = test_direction.x;
+                                s16 angle_y = test_direction.y;
                                 s16 bx = first_offset.x;
                                 s16 by = first_offset.y;
                                 s16 cy = second_offset.y;
-                                first_cross = (int)ax * (int)by - (int)ay * (int)bx;
+                                first_cross = (int)angle_x * (int)by - (int)angle_y * (int)bx;
                                 {
                                     s16 cx = second_offset.x;
-                                    second_cross = (int)ax * (int)cy - (int)ay * (int)cx;
+                                    second_cross = (int)angle_x * (int)cy - (int)angle_y * (int)cx;
                                 }
                             }
                             if (first_cross * second_cross <= 0)
@@ -1853,18 +1853,18 @@ int TrmpLine::create(s16* start_point, s16* end_point)
     return 0;
 }
 
-TrmpLine s_trmp_lines[TRMP_LINE_NUM_SLOTS];
+TrampolineLine s_trmp_lines[TRMP_LINE_NUM_SLOTS];
 
-inline TrmpLine::~TrmpLine()
+inline TrampolineLine::~TrampolineLine()
 { }
 
-inline TrmpLine::TrmpLine()
+inline TrampolineLine::TrampolineLine()
 {
     m_status = 0;
 }
 
-ModelFile s_trmp_item_ring_a_model_file(ASSET_RINGA_BMD);
-ModelFile s_trmp_item_ring_b_model_file(ASSET_RINGB_BMD);
-ModelFile s_trmp_item_ring_c_model_file(ASSET_RINGC_BMD);
+ModelFileRef s_trmp_item_ring_a_model_file(ASSET_RINGA_BMD);
+ModelFileRef s_trmp_item_ring_b_model_file(ASSET_RINGB_BMD);
+ModelFileRef s_trmp_item_ring_c_model_file(ASSET_RINGC_BMD);
 
 int s_amida_lane_targets[8];

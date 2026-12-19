@@ -67,8 +67,8 @@ enum {
 
 extern "C" { }
 
-extern ModelFile g_sanbo_head_model_file;
-extern ModelFile g_sanbo_body_model_file;
+extern ModelFileRef g_sanbo_head_model_file;
+extern ModelFileRef g_sanbo_body_model_file;
 extern daSanbo_c::state_func s_sanbo_states[];
 
 daSanbo_c* da_sanbo_c_class_init_sanbo(void)
@@ -83,7 +83,7 @@ daSanbo_c* da_sanbo_c_class_init_sanbo_body(void)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daSanbo_c::on_turn_into_egg(daPly_c& player)
@@ -97,7 +97,7 @@ int daSanbo_c::init_resources()
 {
     int t;
 
-    t = (actorID == SANBO_HEAD);
+    t = (actor_id_value == SANBO_HEAD);
     if (t != false) {
         BMDFile* m = dExtSimpleModel_c::load_file(g_sanbo_head_model_file);
         m_model.set_file(m, 1, 1);
@@ -105,7 +105,7 @@ int daSanbo_c::init_resources()
         load_blue_coin_model();
         m_instant_sprout = 1;
     } else {
-        t = (actorID == SANBO_BODY);
+        t = (actor_id_value == SANBO_BODY);
         if (t != false) {
             BMDFile* m = dExtSimpleModel_c::load_file(g_sanbo_body_model_file);
             if (m_model.set_file(m, 1, 1) == 0)
@@ -123,7 +123,7 @@ int daSanbo_c::init_resources()
     m_terminal_velocity = -FX32_CONST(60);
     m_horz_speed = FX32_CONST(3);
 
-    t = (actorID == SANBO_HEAD);
+    t = (actor_id_value == SANBO_HEAD);
     if (t != false) {
         m_root_pos = m_pos;
         m_scale.x = FX32_ONE;
@@ -132,7 +132,7 @@ int daSanbo_c::init_resources()
         m_prev_segment = 0;
         m_next_segment = 0;
     } else {
-        t = (actorID == SANBO_BODY);
+        t = (actor_id_value == SANBO_BODY);
         if (t != false) {
             m_scale.x = 0;
             m_scale.y = 0;
@@ -177,7 +177,7 @@ int daSanbo_c::render()
 
 void daSanbo_c::on_pending_destroy()
 {
-    int is_body = actorID;
+    int is_body = actor_id_value;
     is_body = (is_body == SANBO_BODY);
     if (is_body)
         return;
@@ -228,8 +228,8 @@ int daSanbo_c::enter_stacked()
     return 1;
 }
 
-namespace Sound {
-void play_bank0(unsigned int id, const Vector3& pos);
+namespace Audio {
+void play_bank0(unsigned int id, const FxVec3& pos);
 }
 
 extern "C" { }
@@ -267,7 +267,7 @@ int daSanbo_c::update_stacked_body()
     }
     handle_attacks();
     md_cc_ac_c.clear();
-    md_cc_ac_c.dCc_c::Update();
+    md_cc_ac_c.dCc_c::refresh_frame();
     return 1;
 }
 
@@ -321,9 +321,9 @@ int daSanbo_c::update_leader()
     update_floor_and_walls(&m_with_mesh_clsn);
     handle_attacks();
     md_cc_ac_c.clear();
-    md_cc_ac_c.dCc_c::Update();
+    md_cc_ac_c.dCc_c::refresh_frame();
     if (m_with_mesh_clsn.is_on_ground() != 0) {
-        Particle::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
+        ParticleFx::running_sliding_dust_at(m_pos.x, m_pos.y, m_pos.z);
     }
     return 1;
 }
@@ -346,9 +346,9 @@ int daSanbo_c::enter_knockback()
 
 int daSanbo_c::update_knockback()
 {
-    struct Vector3 pos;
-    Particle::System* p0;
-    Particle::System* p1;
+    struct FxVec3 pos;
+    ParticleFx::EffectSystem* p0;
+    ParticleFx::EffectSystem* p1;
     int x;
     int y;
     int z;
@@ -361,14 +361,14 @@ int daSanbo_c::update_knockback()
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        m_particle0 = Particle::System::New(m_particle0, PTCL_DEATH_A, pos.x, pos.y, pos.z, 0, 0);
-        m_particle1 = Particle::System::new_clean_particle(m_particle1, PTCL_DEATH_B, pos.x, pos.y, pos.z, 0);
-        p0 = Particle::System::from_unique_id(m_particle0);
-        p1 = Particle::System::from_unique_id(m_particle1);
+        m_particle0 = ParticleFx::EffectSystem::New(m_particle0, PTCL_DEATH_A, pos.x, pos.y, pos.z, 0, 0);
+        m_particle1 = ParticleFx::EffectSystem::new_clean_particle(m_particle1, PTCL_DEATH_B, pos.x, pos.y, pos.z, 0);
+        p0 = ParticleFx::EffectSystem::from_unique_id(m_particle0);
+        p1 = ParticleFx::EffectSystem::from_unique_id(m_particle1);
         if (p0)
-            p0->callbackScale = SANBO_PARTICLE_SCALE_FULL;
+            p0->callback_scale = SANBO_PARTICLE_SCALE_FULL;
         if (p1)
-            p1->callbackScale = SANBO_PARTICLE_SCALE_FULL;
+            p1->callback_scale = SANBO_PARTICLE_SCALE_FULL;
     }
     m_with_mesh_clsn.update_discrete_no_lava2_veneer();
     if (m_with_mesh_clsn.just_hit_ground() != 0)
@@ -426,7 +426,7 @@ int daSanbo_c::update_stacked_on_growing_body()
     }
     handle_attacks();
     md_cc_ac_c.clear();
-    md_cc_ac_c.dCc_c::Update();
+    md_cc_ac_c.dCc_c::refresh_frame();
     return 1;
 }
 
@@ -437,7 +437,7 @@ int daSanbo_c::enter_mega_kill()
     if (is_actor_id(this, SANBO_HEAD)) {
         dActor_c::spawn(ACTOR_BLUE_COIN, SANBO_COIN_SPAWN_BEHAVIOR, m_pos, 0, m_area_id, -1);
     }
-    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
     unlink_segment();
     m_prev_angle.y = vec3_horz_angle(&m_hit_actor->m_pos, &m_pos);
     rnd = random_int_internal(&g_actor_rng.value);
@@ -446,8 +446,8 @@ int daSanbo_c::enter_mega_kill()
     m_speed.y = FX32_CONST(40);
     m_horz_speed = FX32_CONST(10);
     m_timer = SANBO_ENTER_MEGA_KILL_TIMER_FRAMES;
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + on_aimed_at_with_egg(), m_pos.z);
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + on_aimed_at_with_egg(), m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y + on_aimed_at_with_egg(), m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y + on_aimed_at_with_egg(), m_pos.z);
     m_state = STATE_MEGA_KILL;
     return 1;
 }
@@ -465,11 +465,11 @@ int daSanbo_c::update_mega_kill()
 
 void daSanbo_c::update_model_and_shadow()
 {
-    struct Vector3 cam;
+    struct FxVec3 cam;
     int head;
 
     if (m_state == STATE_MEGA_KILL) {
-        head = (actorID == SANBO_HEAD);
+        head = (actor_id_value == SANBO_HEAD);
         if (head) {
             int y;
 
@@ -509,8 +509,8 @@ void daSanbo_c::update_model_and_shadow()
 
 void daSanbo_c::update_floor_and_walls(dBgCh_Actr* clsn)
 {
-    Vector3 n0;
-    Vector3 n1;
+    FxVec3 n0;
+    FxVec3 n1;
 
     clsn->update_discrete_no_lava2_veneer();
     if (clsn->is_on_ground()) {
@@ -532,35 +532,35 @@ void daSanbo_c::update_floor_and_walls(dBgCh_Actr* clsn)
 #include "game/player/player_decls.h"
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daSanbo_c::handle_attacks()
 {
     unsigned int hit_id;
     dActor_c* other;
-    int radius;
-    int angle;
+    s32 radius;
+    s32 angle;
     int index;
     s16 sine;
-    int dist;
+    s32 dist;
     s16 cosine;
-    int dist2;
-    unsigned int flags;
+    s32 dist2;
+    unsigned int flag_bits;
     int state;
     daSanbo_c* prev;
-    struct Vector3 pos;
-    Vector3 vv1;
-    Vector3 vv2;
-    Vector3 vv3;
-    Vector3 vv4;
-    Vector3 vv5;
+    struct FxVec3 pos;
+    FxVec3 vv1;
+    FxVec3 vv2;
+    FxVec3 vv3;
+    FxVec3 vv4;
+    FxVec3 vv5;
     int x;
     int y;
     int z;
 
     if (find_egg(md_cc_ac_c) != 0 || find_explosion_actor(md_cc_ac_c) != 0) {
-        Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+        Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         unlink_segment();
         {
             if (is_actor_id(this, SANBO_HEAD))
@@ -599,25 +599,25 @@ void daSanbo_c::handle_attacks()
             return;
     }
 
-    flags = md_cc_ac_c.hit_flags;
-    if (!(flags & DCC_YOSHI_TONGUE)) {
+    flag_bits = md_cc_ac_c.hit_flags;
+    if (!(flag_bits & DCC_YOSHI_TONGUE)) {
         daPly_c* player = (daPly_c*)other;
 
-        if (flags & DCC_FIRE) {
+        if (flag_bits & DCC_FIRE) {
             x = m_pos.x;
             z = m_pos.z;
             y = m_pos.y + FX32_CONST(60);
             pos.x = x;
             pos.y = y;
             pos.z = z;
-            m_particle0 = Particle::System::New(m_particle0, PTCL_DEATH_A, pos.x, pos.y, pos.z, 0, 0);
+            m_particle0 = ParticleFx::EffectSystem::New(m_particle0, PTCL_DEATH_A, pos.x, pos.y, pos.z, 0, 0);
             m_particle1
-                    = Particle::System::new_clean_particle(m_particle1, PTCL_DEATH_B, pos.x, pos.y, pos.z, 0);
-            Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+                    = ParticleFx::EffectSystem::new_clean_particle(m_particle1, PTCL_DEATH_B, pos.x, pos.y, pos.z, 0);
+            Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
             m_hit_actor = player;
             change_state(STATE_KNOCKBACK);
-        } else if ((flags & SANBO_HIT_MASK) || player->is_on_shell() != 0 || player->m_is_metal != 0) {
-            Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+        } else if ((flag_bits & SANBO_HIT_MASK) || player->is_on_shell() != 0 || player->m_is_metal != 0) {
+            Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
             m_hit_actor = player;
             change_state(STATE_KNOCKBACK);
         } else if (md_cc_ac_c.hit_flags & DCC_MEGA_CHARACTER) {
@@ -674,7 +674,7 @@ void daSanbo_c::handle_attacks()
 void daSanbo_c::update_wander_yaw()
 {
     daPly_c* player = closest_non_vanish_player();
-    const Vector3* target;
+    const FxVec3* target;
     int dist;
     short ang;
     int turn;
@@ -747,7 +747,7 @@ daSanbo_c* daSanbo_c::get_head()
     if (prev == 0)
         return this;
     while (prev) {
-        unsigned int not_head = (prev->actorID != SANBO_HEAD) ? 1u : 0u;
+        unsigned int not_head = (prev->actor_id_value != SANBO_HEAD) ? 1u : 0u;
         if (!not_head)
             return prev;
         prev = prev->m_prev_segment;
@@ -765,8 +765,8 @@ int daSanbo_c::on_yoshi_try_eat()
     return YOSHI_EAT_SWALLOW;
 }
 
-ModelFile g_sanbo_head_model_file(ASSET_SANBO_HEAD_BMD);
-ModelFile g_sanbo_body_model_file(ASSET_SANBO_BODY_BMD);
+ModelFileRef g_sanbo_head_model_file(ASSET_SANBO_HEAD_BMD);
+ModelFileRef g_sanbo_body_model_file(ASSET_SANBO_BODY_BMD);
 
 daSanbo_c::state_func s_sanbo_states[12] = {
     &daSanbo_c::enter_stacked,         &daSanbo_c::update_stacked_body,

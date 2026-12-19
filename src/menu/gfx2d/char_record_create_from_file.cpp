@@ -19,9 +19,9 @@ typedef struct Ov007CharBlock {
 
 typedef char Ov007CharBlockSizeMustBe0xc[sizeof(Ov007CharBlock) == 0xc ? 1 : -1];
 
-Ov007CharRecord* Ov007CharRecord::create_from_file(int char_file)
+MenuCharRecord* MenuCharRecord::create_from_file(int char_file)
 {
-    Ov007BinFile bin_file;
+    MenuBinFile bin_file;
     Ov007CharBlock* block;
     unsigned char is8_bpp_byte;
     unsigned char width;
@@ -41,5 +41,5 @@ Ov007CharRecord* Ov007CharRecord::create_from_file(int char_file)
     } else {
         is8bpp = TRUE;
     }
-    return Ov007CharRecord::create(block + 1, width, height, is8bpp);
+    return MenuCharRecord::create(block + 1, width, height, is8bpp);
 }

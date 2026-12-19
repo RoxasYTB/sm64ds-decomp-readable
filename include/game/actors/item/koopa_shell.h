@@ -19,7 +19,7 @@ struct daShl_c : dEnemyBase_c {
 
     ShlState* m_state;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
     s16 m_spawn_angle_y;
     u8 pad_3be[0x2];
     daPly_c* m_carrier;

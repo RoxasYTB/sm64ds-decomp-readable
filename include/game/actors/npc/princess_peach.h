@@ -17,11 +17,11 @@ struct daPeach_c : dActor_c {
 
     typedef int (daPeach_c::*state_func)();
 
-    struct StateEntry {
+    struct StateStep {
         state_func m_init_slot;
         state_func m_behavior_slot;
     };
-    StateEntry* m_state;
+    StateStep* m_state;
     s32 m_state_value;
     u32 m_fire_variant;
     daPly_c* m_talk_player;

@@ -1,6 +1,6 @@
-extern void sys_exit(void);
+extern void debug_exit(void);
 
 void _ExitProcess(void)
 {
-    sys_exit();
+    debug_exit();
 }

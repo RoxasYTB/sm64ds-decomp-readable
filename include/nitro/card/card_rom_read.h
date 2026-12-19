@@ -11,7 +11,7 @@ extern "C" {
 
 #define CARD_ROM_PAGE_SIZE 0x200
 
-#define MROMOP_G_READ_PAGE 0xB7000000
+#define MROM_OP_READ_PAGE 0xB7000000
 
 typedef struct CARDRomRegion {
     u32 offset;
@@ -58,7 +58,7 @@ typedef struct CARDRomHeader {
     u16 header_crc;
 } CARDRomHeader;
 
-typedef char CARDRomHeader_size_must_be_0x160[sizeof(CARDRomHeader) == 0x160 ? 1 : -1];
+typedef char CARDRomHeaderSizeMustBe0x160[sizeof(CARDRomHeader) == 0x160 ? 1 : -1];
 
 #define CARD_ROM_HEADER_OFFSET(field) ((u32)&((CARDRomHeader *)0)->field)
 
@@ -87,7 +87,7 @@ typedef struct CARDRomStat {
     u8 cache_buf[CARD_ROM_PAGE_SIZE];
 } CARDRomStat;
 
-extern CARDRomStat rom_stat;
+extern CARDRomStat s_card_rom_stat;
 
 int CARDi_TryReadCardDma(CARDRomStat*);
 void CARDi_ReadCard(CARDRomStat*);

@@ -10,36 +10,36 @@
 #define REG_BG0CNT_ADDR   ((void *)&REG_BG0CNT)
 #define REG_DB_DISPCNT_ADDR ((void *)&REG_DISPCNT_SUB)
 
-#define POWCNT_DISPLAY_SWAP 0x8000
-#define POWCNT_ALL_ENGINES  0x020e
+#define POWER_DISPLAY_SWAP 0x8000
+#define POWER_ALL_ENGINES  0x020e
 
-#define DISPSTAT_VBLANK_IRQ 0x0008
-#define DISPSTAT_HBLANK_IRQ 0x0010
+#define DISPLAY_STATUS_VBLANK_IRQ 0x0008
+#define DISPLAY_STATUS_HBLANK_IRQ 0x0010
 
-#define DISPCNT_BGMODE_MASK 0x00000007
-#define DISPCNT_BG0_3D      0x00000008
-#define DISPCNT_MODE_MASK   0x00030000
-#define DISPCNT_VRAM_MASK   0x000c0000
-#define DISPCNT_MODE_SHIFT  16
-#define DISPCNT_BG0_3D_SHIFT 3
+#define DISPLAY_BGMODE_MASK 0x00000007
+#define DISPLAY_BG0_3D      0x00000008
+#define DISPLAY_MODE_MASK   0x00030000
+#define DISPLAY_VRAM_MASK   0x000c0000
+#define DISPLAY_MODE_SHIFT  16
+#define DISPLAY_BG0_3D_SHIFT 3
 
-#define DISPMODE_GRAPHICS   1
+#define DISPLAY_MODE_GRAPHICS   1
 
-#define MASTER_BRIGHT_UP    0x4000
-#define MASTER_BRIGHT_DOWN  0x8000
+#define BRIGHTNESS_UP    0x4000
+#define BRIGHTNESS_DOWN  0x8000
 
 extern int GXi_DmaId;
 
-u16 sIsDispOn = 1;
-extern u16 sDispMode;
+u16 s_disp_on = 1;
+extern u16 s_disp_mode;
 
 void GX_InitGXState(void);
 
 void GX_Init(void)
 {
-    REG_POWCNT1 |= POWCNT_DISPLAY_SWAP;
-    REG_POWCNT1 = (u16)((REG_POWCNT1 & ~POWCNT_ALL_ENGINES) | POWCNT_ALL_ENGINES);
-    REG_POWCNT1 |= POWER_CONTROL_ENABLE;
+    REG_POWCNT1 |= POWER_DISPLAY_SWAP;
+    REG_POWCNT1 = (u16)((REG_POWCNT1 & ~POWER_ALL_ENGINES) | POWER_ALL_ENGINES);
+    REG_POWCNT1 |= LCD_POWER_ON;
 
     GX_InitGXState();
 
@@ -70,56 +70,56 @@ void GX_Init(void)
 
 int GX_HBlankIntr(int enable)
 {
-    int old = REG_DISPSTAT & DISPSTAT_HBLANK_IRQ;
+    int old = REG_DISPSTAT & DISPLAY_STATUS_HBLANK_IRQ;
     if (enable)
-        REG_DISPSTAT |= DISPSTAT_HBLANK_IRQ;
+        REG_DISPSTAT |= DISPLAY_STATUS_HBLANK_IRQ;
     else
-        REG_DISPSTAT &= ~DISPSTAT_HBLANK_IRQ;
+        REG_DISPSTAT &= ~DISPLAY_STATUS_HBLANK_IRQ;
     return old;
 }
 
 int GX_VBlankIntr(int enable)
 {
-    int old = REG_DISPSTAT & DISPSTAT_VBLANK_IRQ;
+    int old = REG_DISPSTAT & DISPLAY_STATUS_VBLANK_IRQ;
     if (enable)
-        REG_DISPSTAT |= DISPSTAT_VBLANK_IRQ;
+        REG_DISPSTAT |= DISPLAY_STATUS_VBLANK_IRQ;
     else
-        REG_DISPSTAT &= ~DISPSTAT_VBLANK_IRQ;
+        REG_DISPSTAT &= ~DISPLAY_STATUS_VBLANK_IRQ;
     return old;
 }
 
 void GX_DispOff(void)
 {
     u32 cnt = REG_DISPCNT;
-    sIsDispOn = 0;
-    sDispMode = (u16)((cnt & DISPCNT_MODE_MASK) >> DISPCNT_MODE_SHIFT);
-    REG_DISPCNT = cnt & ~DISPCNT_MODE_MASK;
+    s_disp_on = 0;
+    s_disp_mode = (u16)((cnt & DISPLAY_MODE_MASK) >> DISPLAY_MODE_SHIFT);
+    REG_DISPCNT = cnt & ~DISPLAY_MODE_MASK;
 }
 
 void GX_DispOn(void)
 {
-    sIsDispOn = 1;
-    if (sDispMode != 0)
-        REG_DISPCNT = (REG_DISPCNT & ~DISPCNT_MODE_MASK) | ((u32)sDispMode << DISPCNT_MODE_SHIFT);
+    s_disp_on = 1;
+    if (s_disp_mode != 0)
+        REG_DISPCNT = (REG_DISPCNT & ~DISPLAY_MODE_MASK) | ((u32)s_disp_mode << DISPLAY_MODE_SHIFT);
     else
-        REG_DISPCNT |= DISPMODE_GRAPHICS << DISPCNT_MODE_SHIFT;
+        REG_DISPCNT |= DISPLAY_MODE_GRAPHICS << DISPLAY_MODE_SHIFT;
 }
 
 void GX_SetGraphicsMode(int disp_mode, int bg_mode, int bg0_as3_d)
 {
     u32 cnt = REG_DISPCNT;
-    sDispMode = (u16)disp_mode;
-    if (sIsDispOn == 0)
+    s_disp_mode = (u16)disp_mode;
+    if (s_disp_on == 0)
         disp_mode = 0;
-    cnt &= ~(DISPCNT_BGMODE_MASK | DISPCNT_BG0_3D | DISPCNT_MODE_MASK | DISPCNT_VRAM_MASK);
-    REG_DISPCNT = cnt | (disp_mode << DISPCNT_MODE_SHIFT) | bg_mode | (bg0_as3_d << DISPCNT_BG0_3D_SHIFT);
-    if (sDispMode == 0)
-        sIsDispOn = 0;
+    cnt &= ~(DISPLAY_BGMODE_MASK | DISPLAY_BG0_3D | DISPLAY_MODE_MASK | DISPLAY_VRAM_MASK);
+    REG_DISPCNT = cnt | (disp_mode << DISPLAY_MODE_SHIFT) | bg_mode | (bg0_as3_d << DISPLAY_BG0_3D_SHIFT);
+    if (s_disp_mode == 0)
+        s_disp_on = 0;
 }
 
 void GXS_SetGraphicsMode(int bg_mode)
 {
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~DISPCNT_BGMODE_MASK) | bg_mode;
+    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~DISPLAY_BGMODE_MASK) | bg_mode;
 }
 
 void GXx_SetMasterBrightness_(volatile u16* reg, int brightness)
@@ -127,7 +127,7 @@ void GXx_SetMasterBrightness_(volatile u16* reg, int brightness)
     if (brightness == 0)
         *reg = 0;
     else if (brightness > 0)
-        *reg = (u16)(MASTER_BRIGHT_UP | brightness);
+        *reg = (u16)(BRIGHTNESS_UP | brightness);
     else
-        *reg = (u16)(MASTER_BRIGHT_DOWN | -brightness);
+        *reg = (u16)(BRIGHTNESS_DOWN | -brightness);
 }

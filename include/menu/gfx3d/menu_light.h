@@ -5,7 +5,7 @@
 #include "nitro/fx/fx_types.h"
 #include "nitro/gx/gx_3d_immediate_light.h"
 
-typedef struct Ov007Light {
+typedef struct MenuLight {
     GXLightId id;
 
     VecFx32 target;
@@ -16,8 +16,8 @@ typedef struct Ov007Light {
     s16 dir_z;
     u16 color;
     int enabled;
-} Ov007Light;
+} MenuLight;
 
-typedef char Ov007LightSizeMustBe0x28[sizeof(Ov007Light) == 0x28 ? 1 : -1];
+typedef char Ov007LightSizeMustBe0x28[sizeof(MenuLight) == 0x28 ? 1 : -1];
 
 #endif

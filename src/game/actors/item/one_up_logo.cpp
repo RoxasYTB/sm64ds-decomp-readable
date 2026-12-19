@@ -22,8 +22,8 @@ enum {
     LAST_FRAME = 7
 };
 
-extern ModelFile g_big1_up_number_model_file;
-extern TexSeqFile g_big1_up_number_texture_sequence_file;
+extern ModelFileRef g_big1_up_number_model_file;
+extern TexPatternFileRef g_big1_up_number_texture_sequence_file;
 
 #pragma defer_codegen off
 
@@ -51,19 +51,19 @@ s32 daObj1UpLogo_c::render()
         m_delay--;
         return 1;
     }
-    m_texture_sequence.Update(m_model.data);
+    m_texture_sequence.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }
 
-static inline void spawn_pop_particle(const Vector3& pos)
+static inline void spawn_pop_particle(const FxVec3& pos)
 {
-    Particle::System::new_simple(POP_PARTICLE, pos.x, pos.y, pos.z);
+    ParticleFx::EffectSystem::new_simple(POP_PARTICLE, pos.x, pos.y, pos.z);
 }
 
 s32 daObj1UpLogo_c::behavior()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     if (m_delay != 0)
         return 1;
@@ -95,7 +95,7 @@ s32 daObj1UpLogo_c::behavior()
     if (m_owner_unique_id != 0) {
         dActor_c* other = find_with_id(m_owner_unique_id);
         if (other != 0) {
-            Vector3* other_pos = &other->m_pos;
+            FxVec3* other_pos = &other->m_pos;
             s32 other_y;
             pos.x = other_pos->x;
             pos.y = other_y = other_pos->y;
@@ -150,5 +150,5 @@ extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_obj_1_uplogo = {
     0,
 };
 
-ModelFile g_big1_up_number_model_file(ASSET_BIG_1UP_NUMBER_BMD);
-TexSeqFile g_big1_up_number_texture_sequence_file(ASSET_BIG_1UP_NUMBER_BTP);
+ModelFileRef g_big1_up_number_model_file(ASSET_BIG_1UP_NUMBER_BMD);
+TexPatternFileRef g_big1_up_number_texture_sequence_file(ASSET_BIG_1UP_NUMBER_BTP);

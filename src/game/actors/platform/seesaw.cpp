@@ -72,8 +72,8 @@ enum {
 extern const int s_seesaw_weight_scales[4] = { 0x1000, 0x800, 0x1800, 0x1000 };
 
 struct SeesawAssets {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 
@@ -85,7 +85,7 @@ daObjSeesaw_c::~daObjSeesaw_c()
 int daObjSeesaw_c::get_actor_weight(dActor_c* other)
 {
     int scale = s_seesaw_weight_scales[other->param1 & SEESAW_WEIGHT_PARAM_MASK];
-    unsigned isPlayer = (other->actorID == ACTOR_PLAYER);
+    unsigned isPlayer = (other->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0)
         return scale;
     if (((daPly_c*)other)->m_is_mega != 0)
@@ -96,7 +96,7 @@ int daObjSeesaw_c::get_actor_weight(dActor_c* other)
 void daObjSeesaw_c::on_ground_pounded(dActor_c& other)
 {
     dActor_c* b = &other;
-    Vector3* b_pos = &b->m_pos;
+    FxVec3* b_pos = &b->m_pos;
     int dist = vec3_dist(&m_pos, b_pos);
     s16 angle = vec3_horz_angle(&m_pos, b_pos);
     int weight;
@@ -104,7 +104,7 @@ void daObjSeesaw_c::on_ground_pounded(dActor_c& other)
 
     m_pounded_this_frame = 1;
     weight = get_actor_weight(b);
-    diff = AngleDiff(angle, m_angle.y);
+    diff = angle_delta(angle, m_angle.y);
 
     m_angle.x += (s16)(FX_MUL(FX_MUL(dist, weight), FX_CosIdx((u16)diff >> 4)) / 0x1000);
     if (m_angle.x > MAX_PITCH)
@@ -113,16 +113,16 @@ void daObjSeesaw_c::on_ground_pounded(dActor_c& other)
         m_angle.x = -MAX_PITCH;
 }
 
-int daObjSeesaw_c::spring_angle(short* angle, short* speed, int target, short thresh, short accel, short mult)
+int daObjSeesaw_c::spring_angle(short* angle, short* speed, int goal, short thresh, short accel, short mult)
 {
     short old = *angle;
     *angle += *speed;
-    if (*angle == target || ((*angle - target) * (old - target) < 0 && *speed > -thresh && *speed < thresh)) {
-        *angle = target;
+    if (*angle == goal || ((*angle - goal) * (old - goal) < 0 && *speed > -thresh && *speed < thresh)) {
+        *angle = goal;
         *speed = 0;
         return 1;
     }
-    if (*angle >= target)
+    if (*angle >= goal)
         accel = -accel;
     if (*speed * accel < 0)
         accel *= mult;
@@ -180,7 +180,7 @@ int daObjSeesaw_c::behavior()
         if (s < 0)
             s = (short)-s;
         if (s > SEESAW_TILT_SOUND_SPEED) {
-            m_tilt_sound = Sound::play_long(m_tilt_sound, NCS_SEQARC_SCENE, TILT_SOUND, m_cam_space_pos, 0);
+            m_tilt_sound = Audio::play_long(m_tilt_sound, NCS_SEQARC_SCENE, TILT_SOUND, m_cam_space_pos, 0);
         }
     }
     if (m_angle.x > MAX_PITCH)
@@ -197,7 +197,7 @@ int daObjSeesaw_c::behavior()
 int daObjSeesaw_c::init_resources()
 {
     void* f;
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_SEESAW:
             m_variant = 0;
             break;
@@ -233,13 +233,13 @@ int daObjSeesaw_c::init_resources()
     }
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
     return 1;
 }
 
 void daObjSeesaw_c::on_stood_on(dActor_c* other)
 {
-    Vector3* op = &other->m_pos;
+    FxVec3* op = &other->m_pos;
     int dist = vec3_dist(&m_pos, op);
     int ang = vec3_horz_angle(&m_pos, op);
     m_pounded_this_frame = 1;
@@ -247,7 +247,7 @@ void daObjSeesaw_c::on_stood_on(dActor_c* other)
 
     m_angle.x += m_angle_x_speed;
     int x = FX_MUL(dist, r);
-    s16 d = (s16)AngleDiff(ang, m_angle.y);
+    s16 d = (s16)angle_delta(ang, m_angle.y);
     int y = FX_MUL(x, FX_CosIdx((u16)d >> 4));
 
     int acc;
@@ -267,7 +267,7 @@ void daObjSeesaw_c::on_stood_on(dActor_c* other)
 
 #pragma push
 #pragma long_calls on
-void daObjSeesaw_c::StoodOnCallback(void* collider, daObjSeesaw_c* self, dActor_c* other)
+void daObjSeesaw_c::on_stood_upon(void* collider, daObjSeesaw_c* self, dActor_c* other)
 {
     self->on_stood_on(other);
 }
@@ -308,17 +308,17 @@ daObjSeesaw_c* da_obj_seesaw_c_class_init_seesaw()
     return new daObjSeesaw_c();
 }
 
-ModelFile g_obj_seesaw_model_file(ASSET_OBJ_SEESAW_BMD);
-ModelFile g_b_si_so_model_file(ASSET_B_SI_SO_BMD);
-ModelFile g_km1_shiso_model_file(ASSET_KM1_SHISO_BMD);
-ModelFile g_km2_yokoshiso_model_file(ASSET_KM2_YOKOSHISO_BMD);
-ModelFile g_km3_shiso_model_file(ASSET_KM3_SHISO_BMD);
-ModelFile g_km3_yokoshiso_model_file(ASSET_KM3_YOKOSHISO_BMD);
-ModelFile g_rc_shiso_model_file(ASSET_RC_SHISO_BMD);
-ClsnFile g_obj_seesaw_collision_file(ASSET_OBJ_SEESAW_KCL);
-ClsnFile g_b_si_so_collision_file(ASSET_B_SI_SO_KCL);
-ClsnFile g_km1_shiso_collision_file(ASSET_KM1_SHISO_KCL);
-ClsnFile g_km2_yokoshiso_collision_file(ASSET_KM2_YOKOSHISO_KCL);
-ClsnFile g_km3_shiso_collision_file(ASSET_KM3_SHISO_KCL);
-ClsnFile g_km3_yokoshiso_collision_file(ASSET_KM3_YOKOSHISO_KCL);
-ClsnFile g_rc_shiso_collision_file(ASSET_RC_SHISO_KCL);
+ModelFileRef g_obj_seesaw_model_file(ASSET_OBJ_SEESAW_BMD);
+ModelFileRef g_b_si_so_model_file(ASSET_B_SI_SO_BMD);
+ModelFileRef g_km1_shiso_model_file(ASSET_KM1_SHISO_BMD);
+ModelFileRef g_km2_yokoshiso_model_file(ASSET_KM2_YOKOSHISO_BMD);
+ModelFileRef g_km3_shiso_model_file(ASSET_KM3_SHISO_BMD);
+ModelFileRef g_km3_yokoshiso_model_file(ASSET_KM3_YOKOSHISO_BMD);
+ModelFileRef g_rc_shiso_model_file(ASSET_RC_SHISO_BMD);
+CollisionFileRef g_obj_seesaw_collision_file(ASSET_OBJ_SEESAW_KCL);
+CollisionFileRef g_b_si_so_collision_file(ASSET_B_SI_SO_KCL);
+CollisionFileRef g_km1_shiso_collision_file(ASSET_KM1_SHISO_KCL);
+CollisionFileRef g_km2_yokoshiso_collision_file(ASSET_KM2_YOKOSHISO_KCL);
+CollisionFileRef g_km3_shiso_collision_file(ASSET_KM3_SHISO_KCL);
+CollisionFileRef g_km3_yokoshiso_collision_file(ASSET_KM3_YOKOSHISO_KCL);
+CollisionFileRef g_rc_shiso_collision_file(ASSET_RC_SHISO_KCL);

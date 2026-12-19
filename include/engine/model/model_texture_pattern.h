@@ -7,9 +7,9 @@
 
 #ifdef __cplusplus
 
-struct ModelComponents;
+struct ModelParts;
 struct BMDFile;
-struct SharedFilePtr;
+struct SharedFileRef;
 
 struct dExtAnmTexPat_c : dExtFrameCtrl_c {
     BTPFile* file;
@@ -18,11 +18,11 @@ struct dExtAnmTexPat_c : dExtFrameCtrl_c {
 
     dExtAnmTexPat_c();
 
-    void Update(ModelComponents& model);
+    void refresh_frame(ModelParts& model);
     void set_file(BTPFile& anim_file, int flags, fx32 speed, u16 start_frame);
 
     static void prepare(BMDFile& model, BTPFile& anim_file);
-    static BTPFile* load_file(SharedFilePtr& ptr);
+    static BTPFile* load_file(SharedFileRef& ptr);
     static void update_file_offsets(BTPFile& file);
 };
 

@@ -10,10 +10,10 @@ u32 read_unaligned_int(u8*);
 s16 read_unaligned_short(u8*);
 u16 read_unaligned_ushort(u8*);
 
-namespace KuppaScript {
+namespace CutsceneScript {
 int run(u8*);
 void process();
-void End();
+void wrap_up();
 void reset();
 int continue_if_necessary();
 

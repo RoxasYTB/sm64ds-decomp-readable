@@ -10,7 +10,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daOwl_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daOwl_c::*m_enter)();
         int (daOwl_c::*m_main)();
     };
@@ -19,13 +19,13 @@ struct daOwl_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
-    State* m_current_state;
+    Mat4x3 m_shadow_mat;
+    MachineState* m_current_state;
     struct daPly_c* m_rider;
     struct daPly_c* m_talk_target;
     u8 m_talk_state;
     u8 pad_3d5[3];
-    Vector3 m_anchor;
+    FxVec3 m_anchor;
     u8 m_opacity;
     u8 pad_3e5[3];
     s32 m_owl_scratch;
@@ -53,7 +53,7 @@ struct daOwl_c : dEnemyBase_c {
     int enter_talk();
     int update_dormant();
     int enter_dormant();
-    int change_state(State* state);
+    int change_state(MachineState* state);
     void update_model_transform();
     void follow_rider_matrix();
 };

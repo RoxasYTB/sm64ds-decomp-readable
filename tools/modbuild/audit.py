@@ -125,7 +125,7 @@ def main():
     starts = symbol_starts(MOD / "ref" / "final.o")
 
     def pointer_like(region, addr, v):
-        """dsd saw a pointer there (relocs.txt), or the value is a symbol's address."""
+        """dsd saw a pointer there (pointers.txt), or the value is a symbol's address."""
         return addr in froms.get(region, ()) or v in starts or (v & 1 and v - 1 in starts)
 
     checked = not_pointers()
@@ -239,14 +239,14 @@ def not_pointers():
 
 
 def reloc_froms():
-    """{REGION: {retail from address: target region or None}}: where relocs.txt
+    """{REGION: {retail from address: target region or None}}: where pointers.txt
     says a pointer is, and into which module when it names one."""
-    root = REPO / "config" / "arm9"
+    root = REPO / "config" / "rom"
     out = {}
-    for m, region in [(root, "ARM9"), (root / "itcm", "ITCM"), (root / "dtcm", "DTCM")] + \
-            [(p, p.name.upper()) for p in sorted((root / "overlays").iterdir())]:
+    for m, region in [(root / "main", "ARM9"), (root / "itcm", "ITCM"), (root / "dtcm", "DTCM")] + \
+            [(p, p.name.upper()) for p in sorted(root.glob("ov*"))]:
         rows = {}
-        for a, mod in re.findall(r"^from:0x(\w+) .*module:(\S+)", (m / "relocs.txt").read_text(
+        for a, mod in re.findall(r"^from:0x(\w+) .*module:(\S+)", (m / "pointers.txt").read_text(
                 encoding="utf-8"), re.M):
             o = re.fullmatch(r"overlay\((\d+)\)", mod)
             rows[int(a, 16)] = f"OV{int(o[1]):03d}" if o else {"main": "ARM9", "itcm": "ITCM",
@@ -266,11 +266,11 @@ def symbol_starts(elf):
 
 def ambiguous_gap_relocs():
     """module:overlays(...) relocations whose `from` lies outside every source range."""
-    root = REPO / "config" / "arm9"
+    root = REPO / "config" / "rom"
     total, by = 0, collections.Counter()
-    for m in [root, root / "itcm", root / "dtcm"] + sorted((root / "overlays").iterdir()):
+    for m in [root / "main", root / "itcm", root / "dtcm"] + sorted(root.glob("ov*")):
         rngs, cur = [], None
-        for l in (m / "delinks.txt").read_text(encoding="utf-8").splitlines():
+        for l in (m / "units.txt").read_text(encoding="utf-8").splitlines():
             if l and not l[0].isspace():
                 cur = l
             mm = re.match(r"\s+(\.\S+)\s+start:0x(\w+)\s+end:0x(\w+)", l)
@@ -278,14 +278,14 @@ def ambiguous_gap_relocs():
                 rngs.append((int(mm[2], 16), int(mm[3], 16)))
         rngs.sort()
         st = [r[0] for r in rngs]
-        for l in (m / "relocs.txt").read_text(encoding="utf-8").splitlines():
+        for l in (m / "pointers.txt").read_text(encoding="utf-8").splitlines():
             if "module:overlays(" not in l:
                 continue
             a = int(re.search(r"from:0x(\w+)", l)[1], 16)
             k = bisect.bisect_right(st, a) - 1
             if not (k >= 0 and rngs[k][0] <= a < rngs[k][1]):
                 total += 1
-                by["main" if m == root else m.name] += 1
+                by[m.name] += 1
     return total, dict(by.most_common())
 
 

@@ -8,8 +8,8 @@
 
 struct daObjFlamethrower_c : dActor_c {
     dCcPos_c m_colliders[12];
-    Vector3 m_flame_positions[12];
-    Matrix4x3 m_transform;
+    FxVec3 m_flame_positions[12];
+    Mat4x3 m_transform;
     u8 m_state;
     u8 m_active_flames;
     u16 m_timer;

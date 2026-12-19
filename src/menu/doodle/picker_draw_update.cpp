@@ -8,10 +8,10 @@
 
 void picker_draw_update(void)
 {
-    Ov007MenuState* menu_state = g_menu_work->states[STATES_STEP];
+    MenuMenuState* menu_state = g_menu_work->states[STATES_STEP];
     int state = menu_state->current_state;
     int ticks = menu_state->state_ticks;
-    Ov007MenuState* picker;
+    MenuMenuState* picker;
 
     switch (state) {
         case 0:

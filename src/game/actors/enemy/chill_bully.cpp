@@ -21,7 +21,7 @@ enum DAIDonketuAssetId {
 
 #define I_DONKETU_STAR_IDX_PARAM_MASK 0xf
 
-extern BullyResourceConfig s_i_donketu_file_table;
+extern BullyResourceSet s_i_donketu_file_table;
 
 daIDonketu_c* da_i_donketu_c_class_init(void)
 {
@@ -42,7 +42,7 @@ int daIDonketu_c::behavior()
     int r = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, I_DONKETU_KILL_MODE);
     if (r != 0) {
         if (r == I_DONKETU_KILL_POOFS) {
-            Vector3 v;
+            FxVec3 v;
             triple_poof_dust();
             v.x = m_pos.x;
             v.y = m_pos.y;
@@ -67,7 +67,7 @@ void daIDonketu_c::update_death_state()
     if (result == 0)
         return;
     triple_poof_dust();
-    Vector3 pos;
+    FxVec3 pos;
     pos.x = m_pos.x;
     pos.y = m_pos.y;
     pos.z = m_pos.z;
@@ -95,13 +95,13 @@ void daIDonketu_c::update_run_state()
     }
 }
 
-ModelFile g_ice_donketu_model_file(ASSET_ICE_DONKETU_BMD);
-AnimFile g_ice_donketu_dead_animation_file(ASSET_ICE_DONKETU_DEAD_BCA);
-AnimFile g_ice_donketu_hit_animation_file(ASSET_ICE_DONKETU_HIT_BCA);
-AnimFile g_ice_donketu_turn_animation_file(ASSET_ICE_DONKETU_TURN_BCA);
-AnimFile g_ice_donketu_walk_animation_file(ASSET_ICE_DONKETU_WALK_BCA);
+ModelFileRef g_ice_donketu_model_file(ASSET_ICE_DONKETU_BMD);
+AnimationFileRef g_ice_donketu_dead_animation_file(ASSET_ICE_DONKETU_DEAD_BCA);
+AnimationFileRef g_ice_donketu_hit_animation_file(ASSET_ICE_DONKETU_HIT_BCA);
+AnimationFileRef g_ice_donketu_turn_animation_file(ASSET_ICE_DONKETU_TURN_BCA);
+AnimationFileRef g_ice_donketu_walk_animation_file(ASSET_ICE_DONKETU_WALK_BCA);
 
-BullyResourceConfig s_i_donketu_file_table = {
+BullyResourceSet s_i_donketu_file_table = {
     { &g_ice_donketu_model_file,
       &g_ice_donketu_dead_animation_file,
       &g_ice_donketu_hit_animation_file,

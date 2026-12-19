@@ -4,7 +4,7 @@
 #include "menu/doodle/doodle.h"
 
 void picker_load_drawing(
-        Ov007Picker* self,
+        MenuPicker* self,
         int count,
         const int* point_counts,
         const void* x_coords,

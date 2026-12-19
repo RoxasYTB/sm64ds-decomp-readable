@@ -1,7 +1,7 @@
 #include "base_types.h"
 #include "msl/msl_file.h"
 
-asm void sys_writec(const unsigned char *c) {
+asm void debug_write_char(const unsigned char *c) {
     str lr, [sp, #-4]!
     mov r1, r0
     mov r0, #3
@@ -9,7 +9,7 @@ asm void sys_writec(const unsigned char *c) {
     ldr pc, [sp], #4
 }
 
-asm unsigned char sys_readc(void) {
+asm unsigned char debug_read_char(void) {
     str lr, [sp, #-4]!
     mov r1, #0
     mov r0, #7
@@ -17,7 +17,7 @@ asm unsigned char sys_readc(void) {
     ldr pc, [sp], #4
 }
 
-asm void sys_exit(void) {
+asm void debug_exit(void) {
     mov r1, #0
     mov r0, #0x18
     swi 0x123456
@@ -31,7 +31,7 @@ int __read_console(__file_handle handle, unsigned char* buffer, size_t* count, _
     i = 0;
     while (i < n) {
         unsigned char c;
-        buffer[i] = sys_readc();
+        buffer[i] = debug_read_char();
         c = buffer[i];
         if (c == '\r' || c == '\n') {
             *count = i + 1;
@@ -47,7 +47,7 @@ int __write_console(__file_handle handle, unsigned char* buffer, size_t* count, 
     size_t i;
     size_t n = *count;
     for (i = 0; i < n; i++) {
-        sys_writec(buffer + i);
+        debug_write_char(buffer + i);
     }
     return 0;
 }

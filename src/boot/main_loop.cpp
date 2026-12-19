@@ -50,7 +50,7 @@
 
 extern int g_main_loop_step;
 extern unsigned char g_held_keys_history_index;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 extern unsigned short g_held_keys_history[];
 extern int g_last_held_keys;
 extern int g_global_timer;

@@ -10,12 +10,12 @@
 
 #define PICKER_ENTRY_BUTTONS_FRAME 40
 
-typedef char Ov007WorkTransitionModeMustBeAt0x20[(int)&((Ov007Work*)0)->transition_mode == 0x20 ? 1 : -1];
+typedef char Ov007WorkTransitionModeMustBeAt0x20[(int)&((MenuWork*)0)->transition_mode == 0x20 ? 1 : -1];
 
 void picker_entry_update(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007MenuState* menu_state = work->states[STATES_STEP];
+    MenuWork* work = g_menu_work;
+    MenuMenuState* menu_state = work->states[STATES_STEP];
     int state = menu_state->current_state;
     int ticks = menu_state->state_ticks;
 

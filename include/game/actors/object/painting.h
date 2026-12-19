@@ -7,7 +7,7 @@
 #include "nitro/fx/fx_types.h"
 
 struct daPicGate_c : dActor_c {
-    struct Vertex {
+    struct PaintingVertex {
         VecFx32 pos;
         s32 dist;
         u32 normal;
@@ -15,7 +15,7 @@ struct daPicGate_c : dActor_c {
         u32 tex_coord;
     };
 
-    struct WaveParams {
+    struct RippleParams {
         s32 amplitude;
         s32 phase_step;
         s32 wavelength;
@@ -24,20 +24,20 @@ struct daPicGate_c : dActor_c {
     };
 
     typedef void (daPicGate_c::*state_func)();
-    struct State {
+    struct MachineState {
         state_func m_init_slot;
         state_func m_behavior_slot;
         state_func m_render_slot;
     };
 
-    Matrix4x3 m_mtx;
-    Matrix4x3 m_inv_mtx;
-    Vector3 m_wave_origin;
-    Vertex m_corners[4];
-    Vertex* m_cells;
-    State* m_state;
+    Mat4x3 m_mtx;
+    Mat4x3 m_inv_mtx;
+    FxVec3 m_wave_origin;
+    PaintingVertex m_corners[4];
+    PaintingVertex* m_cells;
+    MachineState* m_state;
     s32 m_tex_record;
-    const WaveParams* m_wave_params;
+    const RippleParams* m_wave_params;
     s32 m_closed_pos_x;
     s16 m_wave_phase;
     u16 m_wave_timer;
@@ -61,7 +61,7 @@ struct daPicGate_c : dActor_c {
     void flatten_frame();
     s32 ripple_height(s32 dist);
     s32 wave_amplitude(s32 n);
-    s32 WavePhase(s32 frames);
+    s32 advance_wave(s32 frames);
     void update_cell_distances();
     void begin_wave(s32 x, s32 y, s32 front);
     void place_corners_mirrored();
@@ -77,7 +77,7 @@ struct daPicGate_c : dActor_c {
     void init_proximity_ripple();
 };
 
-typedef char DaPicGateVertexSizeMustBe0x18[sizeof(daPicGate_c::Vertex) == 0x18 ? 1 : -1];
+typedef char DaPicGateVertexSizeMustBe0x18[sizeof(daPicGate_c::PaintingVertex) == 0x18 ? 1 : -1];
 typedef char DaPicGateCSizeMustBe0x1bc[sizeof(daPicGate_c) == 0x1bc ? 1 : -1];
 
 #define PIC_GATE_CELL_SIZE FX32_CONST(100)

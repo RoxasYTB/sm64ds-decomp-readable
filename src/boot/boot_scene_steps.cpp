@@ -59,7 +59,7 @@ extern "C" {
 extern dFdBrightness_c* g_scene_fader;
 
 extern u8 s_boot_job_done;
-extern PadData g_pad_data[];
+extern PadSample g_pad_data[];
 extern int g_frame_step;
 extern u8 g_sub_screen_layers;
 extern u8 g_main_screen_layers;
@@ -71,20 +71,20 @@ void* load_file(int handle);
 void decompress_lz16(const void* src, void* dst);
 }
 
-enum BootMenuState {
-    STATE_BOOT_WAIT = 0,
-    STATE_CONFIRM_ERASE = 1,
-    STATE_OPEN_FINAL_CONFIRM = 2,
-    STATE_FINAL_CONFIRM = 3,
-    STATE_BEGIN_ERASE = 4,
-    STATE_ERASING = 5,
-    STATE_CANCEL_ERASE = 6,
-    STATE_POST_ERASE_WAIT = 7
+enum BootMenuStep {
+    BOOT_WAIT = 0,
+    BOOT_CONFIRM_ERASE = 1,
+    BOOT_OPEN_FINAL_CONFIRM = 2,
+    BOOT_FINAL_CONFIRM = 3,
+    BOOT_BEGIN_ERASE = 4,
+    BOOT_ERASING = 5,
+    BOOT_CANCEL_ERASE = 6,
+    BOOT_POST_ERASE_WAIT = 7
 };
 
 s32 dScBoot_c::init_resources()
 {
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_B);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
@@ -160,14 +160,14 @@ s32 dScBoot_c::init_resources()
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2);
 
     m_fade_timer = BOOT_FADE_FRAMES;
-    m_state = STATE_BOOT_WAIT;
+    m_state = BOOT_WAIT;
     m_button_flash_timer = 0;
     m_input_lock_timer = 0;
     g_frame_step = 1;
     clear_debug_font_loaded();
 
     g_scene_color_fader.color = FADE_COLOR_WHITE;
-    Sound::play2_d(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
+    Audio::play2_d(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
     s_boot_job_done
             = async_job_start(run_boot_job, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
     return 1;
@@ -190,7 +190,7 @@ s32 dScBoot_c::behavior()
             }
             return 1;
         }
-        Message::load_text();
+        DialogMessage::load_text();
     }
 
     if (g_scene_fader->is_at_start() != 0) {
@@ -206,8 +206,8 @@ s32 dScBoot_c::behavior()
         }
 
         switch (m_state) {
-            case STATE_BOOT_WAIT:
-            case STATE_POST_ERASE_WAIT:
+            case BOOT_WAIT:
+            case BOOT_POST_ERASE_WAIT:
                 if (m_fade_timer != 0) {
                     m_fade_timer -= frame_step;
                     if (m_fade_timer == 0) {
@@ -216,7 +216,7 @@ s32 dScBoot_c::behavior()
                                 0,
                                 FADE_COLOR_BLACK
                         );
-                    } else if (m_state == STATE_BOOT_WAIT
+                    } else if (m_state == BOOT_WAIT
                                && keys_held
                                        == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y
                                            | PAD_BUTTON_L | PAD_BUTTON_R)) {
@@ -242,20 +242,20 @@ s32 dScBoot_c::behavior()
                         load_compressed_file_at(
                                 FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, (char*)G2S_GetBG1ScrPtr() + 0x800
                         );
-                        Message::display_boot_confirm_text(MSG_ERASE_ALL_CONFIRM);
+                        DialogMessage::display_boot_confirm_text(MSG_ERASE_ALL_CONFIRM);
                         m_selected_button = 1;
                         update_button_palettes();
                         set_sub_bg0_offset(0, 0);
                         set_sub_bg1_offset(0, 0);
                         g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
                         g_sub_screen_layers &= ~DISPLAY_LAYER_BG2;
-                        m_state = STATE_CONFIRM_ERASE;
+                        m_state = BOOT_CONFIRM_ERASE;
                     }
                 }
                 break;
 
-            case STATE_CONFIRM_ERASE:
-            case STATE_FINAL_CONFIRM: {
+            case BOOT_CONFIRM_ERASE:
+            case BOOT_FINAL_CONFIRM: {
                 int player_slot = g_active_player_slot;
                 int touch_started = 0;
                 if (g_touch_info[player_slot].held != 0 && g_touch_info[player_slot].edge != 0) {
@@ -285,10 +285,10 @@ s32 dScBoot_c::behavior()
                             && (u8)(g_touch_info[g_active_player_slot].y - BOOT_BUTTON_Y)
                                     < BOOT_BUTTON_HEIGHT) {
                             m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
-                            if (m_state == STATE_CONFIRM_ERASE) {
-                                m_state = STATE_OPEN_FINAL_CONFIRM;
+                            if (m_state == BOOT_CONFIRM_ERASE) {
+                                m_state = BOOT_OPEN_FINAL_CONFIRM;
                             } else {
-                                m_state = STATE_BEGIN_ERASE;
+                                m_state = BOOT_BEGIN_ERASE;
                             }
                         }
                     } else {
@@ -314,7 +314,7 @@ s32 dScBoot_c::behavior()
                                 if ((u8)(g_touch_info[g_active_player_slot].y - BOOT_BUTTON_Y)
                                     < BOOT_BUTTON_HEIGHT) {
                                     m_input_lock_timer = BOOT_INPUT_LOCK_FRAMES;
-                                    m_state = STATE_CANCEL_ERASE;
+                                    m_state = BOOT_CANCEL_ERASE;
                                 }
                             }
                         } else if (keys_pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) {
@@ -323,13 +323,13 @@ s32 dScBoot_c::behavior()
                             update_button_palettes();
                             sound_play_bank2_2_d(NCS_SE_SYS_CURSOR);
                             if (m_selected_button == 0) {
-                                if (m_state == STATE_CONFIRM_ERASE) {
-                                    m_state = STATE_OPEN_FINAL_CONFIRM;
+                                if (m_state == BOOT_CONFIRM_ERASE) {
+                                    m_state = BOOT_OPEN_FINAL_CONFIRM;
                                 } else {
-                                    m_state = STATE_BEGIN_ERASE;
+                                    m_state = BOOT_BEGIN_ERASE;
                                 }
                             } else {
-                                m_state = STATE_CANCEL_ERASE;
+                                m_state = BOOT_CANCEL_ERASE;
                             }
                         }
                     }
@@ -337,14 +337,14 @@ s32 dScBoot_c::behavior()
                 break;
             }
 
-            case STATE_OPEN_FINAL_CONFIRM:
-                Message::display_boot_confirm_text(MSG_ERASE_ALL_FINAL_CONFIRM);
+            case BOOT_OPEN_FINAL_CONFIRM:
+                DialogMessage::display_boot_confirm_text(MSG_ERASE_ALL_FINAL_CONFIRM);
                 m_selected_button = 1;
                 update_button_palettes();
-                m_state = STATE_FINAL_CONFIRM;
+                m_state = BOOT_FINAL_CONFIRM;
                 break;
 
-            case STATE_BEGIN_ERASE:
+            case BOOT_BEGIN_ERASE:
                 G2S_SetBG1Control(
                         GX_BG_SCRSIZE_TEXT_256x256,
                         GX_BG_COLORMODE_16,
@@ -352,14 +352,14 @@ s32 dScBoot_c::behavior()
                         GX_BG_CHARBASE_0x18000,
                         GX_BG_EXTPLTT_01
                 );
-                Message::display_save_status_text(MSG_ERASING_ALL);
+                DialogMessage::display_save_status_text(MSG_ERASING_ALL);
                 m_erase_effect_timer = BOOT_ERASE_FRAMES;
-                m_state = STATE_ERASING;
+                m_state = BOOT_ERASING;
                 break;
 
-            case STATE_ERASING:
+            case BOOT_ERASING:
                 if (m_erase_effect_timer == BOOT_ERASE_FRAMES / 2) {
-                    SaveData::erase_all_save_data();
+                    SaveImage::erase_all_save_data();
                 }
                 if (m_erase_effect_timer != 0) {
                     u8 erase_frames_left;
@@ -367,21 +367,21 @@ s32 dScBoot_c::behavior()
                     m_erase_effect_timer -= frame_step;
                     erase_frames_left = m_erase_effect_timer;
                     if (erase_frames_left == BOOT_ERASE_FRAMES / 2) {
-                        Message::display_save_status_text(MSG_ERASED_ALL);
+                        DialogMessage::display_save_status_text(MSG_ERASED_ALL);
                     } else if (erase_frames_left == 0) {
                         g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
                         g_sub_screen_layers |= DISPLAY_LAYER_BG2;
                         m_fade_timer = BOOT_FADE_FRAMES;
-                        m_state = STATE_POST_ERASE_WAIT;
+                        m_state = BOOT_POST_ERASE_WAIT;
                     }
                 }
                 break;
 
-            case STATE_CANCEL_ERASE:
+            case BOOT_CANCEL_ERASE:
                 g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
                 g_sub_screen_layers |= DISPLAY_LAYER_BG2;
                 m_fade_timer = BOOT_FADE_FRAMES;
-                m_state = STATE_BOOT_WAIT;
+                m_state = BOOT_WAIT;
                 break;
         }
     }

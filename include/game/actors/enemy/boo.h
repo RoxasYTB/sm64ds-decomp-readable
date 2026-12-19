@@ -9,11 +9,11 @@
 #include "engine/model/model_shadow.h"
 #include "engine/collision/terrain_query_actor.h"
 
-struct BooFlags16 {
+struct BooFlagWord {
     u16 limit_z : 1, carrying : 1, follow_heading : 1, visible : 1, can_appear : 1, ground_seen : 1,
             hit_by_param3_player : 1, defeated : 1, mirrored : 1, sound_started : 1, cam_held : 1;
 };
-typedef char BooFlags16SizeMustBe0x2[sizeof(BooFlags16) == 0x2 ? 1 : -1];
+typedef char BooFlags16SizeMustBe0x2[sizeof(BooFlagWord) == 0x2 ? 1 : -1];
 
 struct daTrs_c : dCapEnemy_c {
     s32 m_boo_defeat_count;
@@ -40,25 +40,25 @@ struct daTrs_c : dCapEnemy_c {
     u16 m_carried_id;
     u8 pad_4a2[0x2];
 
-    Matrix4x3 m_shadow_mtx;
-    Matrix4x3 m_shadow_mtx2;
+    Mat4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx2;
 
-    Vector3 m_carried_pos;
+    FxVec3 m_carried_pos;
 
-    Vector3 m_carried_scale;
+    FxVec3 m_carried_scale;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
 
-    Vector3 m_last_ground_pos;
+    FxVec3 m_last_ground_pos;
 
-    Vector3 m_clsn_off;
+    FxVec3 m_clsn_off;
 
-    Vector3 m_clsn_base;
+    FxVec3 m_clsn_base;
 
-    Vector3 m_talk_cam_pos;
-    Vector3 m_talk_cam_look;
+    FxVec3 m_talk_cam_pos;
+    FxVec3 m_talk_cam_look;
 
-    Vector3 m_cap_pos;
+    FxVec3 m_cap_pos;
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
@@ -119,7 +119,7 @@ struct daTrs_c : dCapEnemy_c {
     u8 m_unused_flag;
 
     union {
-        BooFlags16 m_boo_flags;
+        BooFlagWord m_boo_flags;
         u16 m_trs_flags;
     };
     u8 pad_5d6[0x2];

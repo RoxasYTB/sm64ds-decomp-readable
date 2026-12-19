@@ -5,7 +5,7 @@
 #include "minigame/minigame_camera.h"
 #include "engine/particle/particle_effects.h"
 
-namespace Particle {
+namespace ParticleFx {
 void render_all();
 }
 
@@ -20,7 +20,7 @@ struct dScMgSingle3DBase_c : dScMgBase_c {
     virtual int get_display_mode();
     virtual void init_engines();
 
-    MgCamera m_camera;
+    MinigameCamera m_camera;
     dPa_c m_particle;
 };
 

@@ -10,7 +10,7 @@
 
 struct daMky_c : dActor_c {
     typedef int (daMky_c::*state_function)();
-    struct StateFunctions {
+    struct StateProcs {
         state_function enter;
         state_function update;
     };
@@ -23,14 +23,14 @@ struct daMky_c : dActor_c {
 
     dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 m_cap_mtx;
-    Vector3 m_perch_pos;
+    Mat4x3 m_cap_mtx;
+    FxVec3 m_perch_pos;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
 
-    PathPtr m_path_ptr;
+    PathRef m_path_ptr;
     s32 m_path_node;
-    StateFunctions* m_state_desc;
+    StateProcs* m_state_desc;
     daPly_c* m_player;
 
     s32 m_cap_unique_id;
@@ -95,7 +95,7 @@ struct daMky_c : dActor_c {
     virtual void on_turn_into_egg(daPly_c& player);
 };
 
-typedef char DaMkyCStateFunctionsSizeMustBe0x10[sizeof(daMky_c::StateFunctions) == 0x10 ? 1 : -1];
+typedef char DaMkyCStateFunctionsSizeMustBe0x10[sizeof(daMky_c::StateProcs) == 0x10 ? 1 : -1];
 typedef char DaMkyCSizeMustBe0x3cc[sizeof(daMky_c) == 0x3cc ? 1 : -1];
 
 #endif

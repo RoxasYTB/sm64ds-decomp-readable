@@ -3,7 +3,7 @@
 
 void update_touch_info(void)
 {
-    TouchInfo* p = g_touch_info;
+    TouchSample* p = g_touch_info;
     int i;
     for (i = 0; i < TOUCH_PLAYERS; i++) {
         TPData* s = link_get_player_touch(i);

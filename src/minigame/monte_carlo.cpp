@@ -54,14 +54,14 @@ enum DSMgMCarloAssetId {
 #include "minigame/minigame_limits.h"
 #include "minigame/minigame_banner_ids.h"
 extern "C" void free_gfx_slots_by_id(int);
-extern "C" void hud_render_sprite(OamAttr* attr, int, int, int, int);
+extern "C" void hud_render_sprite(OamEntry* attr, int, int, int, int);
 extern "C" s32 get_game_language(void);
 void mg_coins_reset(void);
 void mg_coins_update(void);
 void mg_coins_draw(void);
 void mg_coins_start_payout(int);
 
-enum CardState {
+enum MemoryFlipState {
     CARD_WAITING = 0,
     CARD_ENTERING = 1,
     CARD_IDLE = 2,
@@ -100,20 +100,20 @@ unsigned short s_m_carlo_card_frame_sprites[46] = {
     10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0, 1, 2, 16, 15, 0, 1, 2, 18, 17, 0,
 };
 
-extern OamAttr* s_mg_card_sprites[];
+extern OamEntry* s_mg_card_sprites[];
 
-extern OamAttr* s_m_carlo_card_sprites[];
+extern OamEntry* s_m_carlo_card_sprites[];
 extern int s_mg_coins_bet_placed;
 
 extern "C" {
 void mg_coins_draw(void);
 }
 extern "C" void dealer_draw(void* self);
-int dealer_is_idle(Dealer* dealer);
+int dealer_is_idle(CardDealer* dealer);
 extern "C" {
 void mg_coins_update(void);
 }
-void dealer_start_shuffle(Dealer* dealer, int unused, short count, s16* counter);
+void dealer_start_shuffle(CardDealer* dealer, int unused, short count, s16* counter);
 extern "C" {
 void mg_coins_reset(void);
 
@@ -187,7 +187,7 @@ void dScMgMCarlo_c::start_round(int arg)
     m_dealer.start_shuffle(4, 4, &m_round_progress);
     m_dealer.m_hand = 1;
     m_round_timer = 0;
-    m_round_state = STATE_START_PROMPT;
+    m_round_state = STEP_START_PROMPT;
     mg_coins_reset();
     g_mg_coins_show_delta = 1;
 }
@@ -195,11 +195,11 @@ void dScMgMCarlo_c::start_round(int arg)
 int dScMgMCarlo_c::can_end_state(int mode)
 {
     switch (m_round_state) {
-        case STATE_FREE_GFX:
+        case STEP_FREE_GFX:
             free_gfx_slots_by_id(MG_BANNER_NONE);
             m_round_state += 1;
             break;
-        case STATE_WAIT_DEALER:
+        case STEP_WAIT_DEALER:
             if (m_dealer.is_idle() != 0) {
                 int dealt = s_m_carlo_card_total;
                 if (dealt != 0) {
@@ -212,7 +212,7 @@ int dScMgMCarlo_c::can_end_state(int mode)
                 m_round_state += 1;
             }
             break;
-        case STATE_HIDE_CARDS: {
+        case STEP_HIDE_CARDS: {
             dMgMCarloCardObj_c* head = s_m_carlo_cards;
             if (head != 0 && head->m_visible != 0) {
                 if (approach_linear2(m_round_timer, 0, 1) != 0) {
@@ -237,7 +237,7 @@ int dScMgMCarlo_c::can_end_state(int mode)
             }
             break;
         }
-        case STATE_FLIP_CARDS: {
+        case STEP_FLIP_CARDS: {
             dScMgBase_c* active = g_mg_scene;
             if ((active != 0 ? active->m_credits : 0) != 0)
                 return 1;
@@ -246,7 +246,7 @@ int dScMgMCarlo_c::can_end_state(int mode)
             m_round_state += 1;
             break;
         }
-        case STATE_EXIT_DELAY:
+        case STEP_EXIT_DELAY:
             if (approach_linear2(m_round_timer, 0, 1) != 0)
                 return 1;
             break;
@@ -262,14 +262,14 @@ static inline int has_selected_pair()
 s32 dScMgMCarlo_c::behavior()
 {
     switch (m_round_state) {
-        case STATE_START_PROMPT:
+        case STEP_START_PROMPT:
             m_round_state++;
             if (m_prompt_blink_count == 0) {
                 m_prompt_enabled = 1;
                 m_prompt_blink_count = 1;
                 m_prompt_blink_timer = 0;
             }
-        case STATE_INITIAL_DEAL:
+        case STEP_INITIAL_DEAL:
             s_m_carlo_deal_progress = m_round_progress * MCARLO_BOARD_COLS << 12;
             if (m_round_progress == MCARLO_BOARD_ROWS) {
                 if (dScMgMCarlo_c::board_busy() == 0) {
@@ -278,7 +278,7 @@ s32 dScMgMCarlo_c::behavior()
                 }
             }
             break;
-        case STATE_PLAY:
+        case STEP_PLAY_ROUND:
             if (dScMgMCarlo_c::board_ready() == 0) {
                 int visible_cards;
                 if (s_m_carlo_pick_allowed == 1)
@@ -357,7 +357,7 @@ s32 dScMgMCarlo_c::behavior()
     }
 
     mg_coins_update();
-    m_dealer.Update();
+    m_dealer.refresh_frame();
     dScMgMCarlo_c::update_board();
     return 1;
 }
@@ -398,7 +398,7 @@ s32 dScMgMCarlo_c::render()
         }
     }
     render_hud();
-    m_dealer.Draw();
+    m_dealer.draw_self();
     return 1;
 }
 
@@ -432,7 +432,7 @@ void dMgMCarloCardObj_c::init(int slot)
 
 void dMgMCarloCardObj_c::deal_in(int slot)
 {
-    Vector2 delta;
+    FxVec2 delta;
 
     if (slot >= MCARLO_BOARD_CARDS) {
         return;
@@ -459,7 +459,7 @@ void dMgMCarloCardObj_c::deal_in(int slot)
 
     delta.set_diff(&m_target, &m_pos);
     m_step = delta;
-    m_step.Scale(MCARLO_DEAL_SPEED);
+    m_step.scale_by(MCARLO_DEAL_SPEED);
 
     if (m_step.x < 0) {
         m_step.x = -m_step.x;
@@ -521,7 +521,7 @@ int dMgMCarloCardObj_c::hit_test(void)
     return 0;
 }
 
-void dMgMCarloCardObj_c::Update(int slot)
+void dMgMCarloCardObj_c::refresh_frame(int slot)
 {
     switch (m_state) {
         case CARD_WAITING:
@@ -542,14 +542,14 @@ void dMgMCarloCardObj_c::Update(int slot)
             if (s_m_carlo_first_pick == 0) {
                 s_m_carlo_first_pick = this;
                 m_state = CARD_SELECTED;
-                Sound::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
+                Audio::play_bank2_2_d(NCS_SE_MGM_C_TOUCH);
                 return;
             }
             if (is_pair_with(s_m_carlo_first_pick) != 0) {
                 s_m_carlo_second_pick = this;
                 s_m_carlo_board_delay[0] = MCARLO_PAIR_DELAY_FRAMES;
                 m_state = CARD_SELECTED;
-                Sound::play_bank2_2_d(NCS_SE_MGM_C_SOROU);
+                Audio::play_bank2_2_d(NCS_SE_MGM_C_SOROU);
                 if (s_mg_coins_bet_placed == 0)
                     s_mg_coins_bet_placed = 1;
                 return;
@@ -570,7 +570,7 @@ void dMgMCarloCardObj_c::Update(int slot)
                 return;
             if (s_m_carlo_second_pick != 0)
                 return;
-            Sound::play_bank2_2_d(NCS_SE_MGM_C_CANCEL);
+            Audio::play_bank2_2_d(NCS_SE_MGM_C_CANCEL);
             s_m_carlo_first_pick = 0;
             return;
 
@@ -579,7 +579,7 @@ void dMgMCarloCardObj_c::Update(int slot)
             approach_linear(m_pos.x, m_target.x, m_step.x);
             approach_linear(m_pos.y, m_target.y, m_step.y);
             approach_linear(m_lift, FX32_CONST(4), FX32_CONST(0.1875));
-            if (m_pos.Dist(&m_target) != 0)
+            if (m_pos.distance_to(&m_target) != 0)
                 return;
             if (m_lift != FX32_CONST(4))
                 return;
@@ -629,7 +629,7 @@ void dScMgMCarlo_c::setup_board(dMgMCarloCardObj_c* cards)
 {
     int stars;
     dScMgBase_c* active;
-    short face;
+    short face_test;
     short card_index;
     short slot;
     dMgMCarloCardObj_c* card;
@@ -658,11 +658,11 @@ void dScMgMCarlo_c::setup_board(dMgMCarloCardObj_c* cards)
     s_m_carlo_card_total = s_m_carlo_rows * s_m_carlo_cols;
 
     do {
-        for (face = 0; face < MCARLO_NUM_FACES; face++) {
-            if (face < s_m_carlo_rows)
-                s_m_carlo_face_counts[face] = s_m_carlo_cols;
+        for (face_test = 0; face_test < MCARLO_NUM_FACES; face_test++) {
+            if (face_test < s_m_carlo_rows)
+                s_m_carlo_face_counts[face_test] = s_m_carlo_cols;
             else
-                s_m_carlo_face_counts[face] = 0;
+                s_m_carlo_face_counts[face_test] = 0;
         }
 
         card_index = 0;
@@ -757,15 +757,15 @@ int dScMgMCarlo_c::draw_card_value(void)
 {
     unsigned char drawn_face = 0;
     int total = 0;
-    int face;
-    for (face = 0; face < MCARLO_NUM_FACES; face++)
-        total += s_m_carlo_face_counts[face];
+    int face_test;
+    for (face_test = 0; face_test < MCARLO_NUM_FACES; face_test++)
+        total += s_m_carlo_face_counts[face_test];
     total = RAND_FX_SCALE(total);
-    for (face = 0; face < MCARLO_NUM_FACES; face++) {
-        total -= s_m_carlo_face_counts[face];
+    for (face_test = 0; face_test < MCARLO_NUM_FACES; face_test++) {
+        total -= s_m_carlo_face_counts[face_test];
         if (total < 0) {
-            drawn_face = (unsigned char)face;
-            s_m_carlo_face_counts[face]--;
+            drawn_face = (unsigned char)face_test;
+            s_m_carlo_face_counts[face_test]--;
             break;
         }
     }
@@ -837,7 +837,7 @@ void dScMgMCarlo_c::update_board(void)
                 if (card == 0)
                     return;
                 if (card->m_state == CARD_ENTERING)
-                    card->Update(slot);
+                    card->refresh_frame(slot);
                 card = card->m_next;
             }
             return;
@@ -854,7 +854,7 @@ void dScMgMCarlo_c::update_board(void)
     for (slot = 0; slot < (s_m_carlo_deal_progress >> 12); slot++) {
         if (card == 0)
             return;
-        card->Update(slot);
+        card->refresh_frame(slot);
         card = card->m_next;
     }
 }
@@ -862,7 +862,7 @@ void dScMgMCarlo_c::update_board(void)
 dMgMCarloCardObj_c::~dMgMCarloCardObj_c()
 { }
 
-OamAttr* s_m_carlo_card_sprites[19] = {
+OamEntry* s_m_carlo_card_sprites[19] = {
     s_mg_card_sprites[0],  s_mg_card_sprites[1],  s_mg_card_sprites[2],  s_mg_card_sprites[11],
     s_mg_card_sprites[12], s_mg_card_sprites[13], s_mg_card_sprites[14], s_mg_card_sprites[3],
     s_mg_card_sprites[4],  s_mg_card_sprites[5],  s_mg_card_sprites[6],  s_mg_card_sprites[9],

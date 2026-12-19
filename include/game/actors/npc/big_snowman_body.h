@@ -14,22 +14,22 @@ struct daBgSnmBdy_c : dActor_c {
     dCcAc_c m_cylinder;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s16 m_home_angle_x;
     s16 m_home_angle_y;
     s16 m_home_angle_z;
     u8 m_pad34_e[0x2];
-    Matrix4x3 m_shadow_mat;
-    PathPtr m_path;
+    Mat4x3 m_shadow_mat;
+    PathRef m_path;
     s32 m_path_node;
 
     typedef int (daBgSnmBdy_c::*state_func)();
 
-    struct StateEntry {
+    struct StateStep {
         state_func m_init_slot;
         state_func m_behavior_slot;
     };
-    StateEntry* m_state;
+    StateStep* m_state;
     daPly_c* m_talk_player;
     s32 m_state_value;
     s32 m_radius;

@@ -9,26 +9,26 @@
 #include "engine/model/model_texture_pattern.h"
 #include "engine/model/model_shadow.h"
 
-struct SharedFilePtr;
+struct SharedFileRef;
 struct CLPSBlock;
 
-struct DsnBaseFileTable {
-    SharedFilePtr* model;
-    SharedFilePtr* collision;
+struct ThwompFileTable {
+    SharedFileRef* model;
+    SharedFileRef* collision;
     CLPSBlock* clps;
-    SharedFilePtr* texAnim;
+    SharedFileRef* texAnim;
     int shadow_extent_x;
     int shadow_extent_z;
 };
 
-typedef char DsnBaseFileTableSizeMustBe0x18[sizeof(DsnBaseFileTable) == 0x18 ? 1 : -1];
+typedef char DsnBaseFileTableSizeMustBe0x18[sizeof(ThwompFileTable) == 0x18 ? 1 : -1];
 
 struct daDsnBase_c : dBgActor_c {
-    DsnBaseFileTable* m_file_table;
+    ThwompFileTable* m_file_table;
     dExtAnmTexPat_c m_texture_sequence;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
     s32 m_rise_y;
     s32 m_ground_y;
     s32 m_state;

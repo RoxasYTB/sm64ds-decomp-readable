@@ -27,8 +27,8 @@ enum DaHuwaCAssetId {
 #include "engine/math/calc.h"
 #include "audio/sound_ids.h"
 
-extern ModelFile g_huwahuwa_model_model_file;
-extern AnimFile g_huwahuwa_move_animation_file;
+extern ModelFileRef g_huwahuwa_model_model_file;
+extern AnimationFileRef g_huwahuwa_move_animation_file;
 
 enum {
     kHitMega = 0x10,
@@ -45,7 +45,7 @@ enum {
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorId;
+    return actor->actor_id_value == kPlayerActorId;
 }
 
 static inline int is_in_yoshi_mouth(dActor_c* actor)
@@ -63,9 +63,9 @@ s32 daHuwa_c::on_aimed_at_with_egg()
 
 void daHuwa_c::kill_with_coins()
 {
-    Vector3 dust;
-    Vector3 dust_copy;
-    Vector3 coins;
+    FxVec3 dust;
+    FxVec3 dust_copy;
+    FxVec3 coins;
 
     dust.x = m_pos.x;
     dust.y = m_pos.y;
@@ -89,7 +89,7 @@ void daHuwa_c::kill_with_coins()
     vec3_lsl_in_place(&dust, HUWA_POS_SHIFT);
     VEC_Add(&dust, &m_pos, &dust);
 
-    Particle::System::new_simple(PTCL_HUWAHUWA_DEFEAT, dust.x, dust.y, dust.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_HUWAHUWA_DEFEAT, dust.x, dust.y, dust.z);
     play_bank3_sound_at(NCS_SE_SCT_CHO_DOWN, &m_cam_space_pos);
     kill_and_track_in_death_table();
 }
@@ -101,7 +101,7 @@ void daHuwa_c::handle_cylinder_hit()
     int flags;
     daPly_c* player;
     Vector316 knock;
-    Vector3 pos;
+    FxVec3 pos;
 
     id = md_cc_ac_c.other_owner;
     if (id == 0)
@@ -218,7 +218,7 @@ int daHuwa_c::behavior()
         update_model_transform();
         md_cc_ac_c.clear();
         if (m_eaten_by_yoshi != 0 && m_spit_out_timer == 0)
-            md_cc_ac_c.Update();
+            md_cc_ac_c.refresh_frame();
         return 1;
     }
 
@@ -231,8 +231,8 @@ int daHuwa_c::behavior()
             approach_linear(m_horz_speed, FX32_CONST(4), FX32_ONE);
             player = closest_player();
             if (player != 0) {
-                Vector3* src = &player->m_pos;
-                Vector3 player_pos;
+                FxVec3* src = &player->m_pos;
+                FxVec3 player_pos;
                 player_pos.x = src->x;
                 player_pos.y = src->y;
                 player_pos.z = src->z;
@@ -265,7 +265,7 @@ int daHuwa_c::behavior()
     }
     update_model_transform();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -308,5 +308,5 @@ daHuwa_c* da_huwa_c_class_init()
     return new daHuwa_c();
 }
 
-ModelFile g_huwahuwa_model_model_file(ASSET_HUWAHUWA_MODEL_BMD);
-AnimFile g_huwahuwa_move_animation_file(ASSET_HUWAHUWA_MOVE_BCA);
+ModelFileRef g_huwahuwa_model_model_file(ASSET_HUWAHUWA_MODEL_BMD);
+AnimationFileRef g_huwahuwa_move_animation_file(ASSET_HUWAHUWA_MOVE_BCA);

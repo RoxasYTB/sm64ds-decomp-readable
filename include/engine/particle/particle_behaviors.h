@@ -11,59 +11,59 @@
 #define SPL_COLLISION_BEHAVIOR_TYPE_KILL 0
 #define SPL_COLLISION_BEHAVIOR_TYPE_BOUNCE 1
 
-typedef struct SPLGravityBehavior {
+typedef struct SplGravityBehavior {
     VecFx16 magnitude;
     u16 padding;
-} SPLGravityBehavior;
+} SplGravityBehavior;
 
-typedef struct SPLRandomBehavior {
+typedef struct SplRandomBehavior {
     VecFx16 magnitude;
     u16 apply_interval;
-} SPLRandomBehavior;
+} SplRandomBehavior;
 
-typedef struct SPLMagnetBehavior {
+typedef struct SplMagnetBehavior {
     VecFx32 target;
     fx16 force;
     u16 padding;
-} SPLMagnetBehavior;
+} SplMagnetBehavior;
 
-typedef struct SPLSpinBehavior {
+typedef struct SplSpinBehavior {
     u16 angle;
     u16 axis;
-} SPLSpinBehavior;
+} SplSpinBehavior;
 
-typedef struct SPLCollisionPlaneBehavior {
+typedef struct SplCollisionPlaneBehavior {
     fx32 y;
     fx16 elasticity;
     u16 collision_type : 2;
-} SPLCollisionPlaneBehavior;
+} SplCollisionPlaneBehavior;
 
-typedef struct SPLConvergenceBehavior {
+typedef struct SplConvergenceBehavior {
     VecFx32 target;
     fx16 force;
     u16 padding;
-} SPLConvergenceBehavior;
+} SplConvergenceBehavior;
 
-typedef struct SPLBehavior {
-    void (*apply_func)(const void* obj, Particle::Element* ptcl, Vector3* acc);
+typedef struct SplBehavior {
+    void (*apply_func)(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
     const void* object;
-} SPLBehavior;
+} SplBehavior;
 
 extern "C" {
-void spl_behavior_apply_gravity(const void* obj, Particle::Element* ptcl, Vector3* acc);
-void spl_behavior_apply_random(const void* obj, Particle::Element* ptcl, Vector3* acc);
-void spl_behavior_apply_magnet(const void* obj, Particle::Element* ptcl, Vector3* acc);
-void spl_behavior_apply_spin(const void* obj, Particle::Element* ptcl, Vector3* acc);
-void spl_behavior_apply_collision_plane(const void* obj, Particle::Element* ptcl, Vector3* acc);
-void spl_behavior_apply_convergence(const void* obj, Particle::Element* ptcl, Vector3* acc);
+void spl_behavior_apply_gravity(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
+void spl_behavior_apply_random(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
+void spl_behavior_apply_magnet(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
+void spl_behavior_apply_spin(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
+void spl_behavior_apply_collision_plane(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
+void spl_behavior_apply_convergence(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc);
 }
 
-typedef char SPLGravityBehaviorSizeMustBe0x8[sizeof(SPLGravityBehavior) == 0x8 ? 1 : -1];
-typedef char SPLRandomBehaviorSizeMustBe0x8[sizeof(SPLRandomBehavior) == 0x8 ? 1 : -1];
-typedef char SPLMagnetBehaviorSizeMustBe0x10[sizeof(SPLMagnetBehavior) == 0x10 ? 1 : -1];
-typedef char SPLSpinBehaviorSizeMustBe0x4[sizeof(SPLSpinBehavior) == 0x4 ? 1 : -1];
-typedef char SPLCollisionPlaneBehaviorSizeMustBe0x8[sizeof(SPLCollisionPlaneBehavior) == 0x8 ? 1 : -1];
-typedef char SPLConvergenceBehaviorSizeMustBe0x10[sizeof(SPLConvergenceBehavior) == 0x10 ? 1 : -1];
-typedef char SPLBehaviorSizeMustBe0x8[sizeof(SPLBehavior) == 0x8 ? 1 : -1];
+typedef char SPLGravityBehaviorSizeMustBe0x8[sizeof(SplGravityBehavior) == 0x8 ? 1 : -1];
+typedef char SPLRandomBehaviorSizeMustBe0x8[sizeof(SplRandomBehavior) == 0x8 ? 1 : -1];
+typedef char SPLMagnetBehaviorSizeMustBe0x10[sizeof(SplMagnetBehavior) == 0x10 ? 1 : -1];
+typedef char SPLSpinBehaviorSizeMustBe0x4[sizeof(SplSpinBehavior) == 0x4 ? 1 : -1];
+typedef char SPLCollisionPlaneBehaviorSizeMustBe0x8[sizeof(SplCollisionPlaneBehavior) == 0x8 ? 1 : -1];
+typedef char SPLConvergenceBehaviorSizeMustBe0x10[sizeof(SplConvergenceBehavior) == 0x10 ? 1 : -1];
+typedef char SPLBehaviorSizeMustBe0x8[sizeof(SplBehavior) == 0x8 ? 1 : -1];
 
 #endif

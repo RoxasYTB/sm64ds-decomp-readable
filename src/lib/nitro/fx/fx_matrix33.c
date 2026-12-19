@@ -9,60 +9,60 @@ typedef struct {
     int m[9];
 } mat9;
 
-void MTX_Concat33(const int* A, const int* B, int* dst)
+void MTX_Concat33(const int* mat_a, const int* mat_b, int* dest)
 {
-    int tmp[MTX33_ELEMS];
-    int a0, a1, a2;
+    int temp[MTX33_ELEMS];
+    int a0, a1, a_2;
     int b0, b1, b2;
-    int* d = dst;
+    int* d = dest;
 
-    if (dst == B)
-        d = tmp;
+    if (dest == mat_b)
+        d = temp;
 
-    a0 = A[0];
-    a1 = A[1];
-    a2 = A[2];
-    d[0] = (((s64)a0 * B[0] + (s64)a1 * B[3] + (s64)a2 * B[6]) >> 12);
-    d[1] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    b0 = B[2];
-    b1 = B[5];
-    b2 = B[8];
-    d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a[0];
+    a1 = mat_a[1];
+    a_2 = mat_a[2];
+    d[0] = (((s64)a0 * mat_b[0] + (s64)a1 * mat_b[3] + (s64)a_2 * mat_b[6]) >> 12);
+    d[1] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
+    b0 = mat_b[2];
+    b1 = mat_b[5];
+    b2 = mat_b[8];
+    d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
 
-    a0 = A[3];
-    a1 = A[4];
-    a2 = A[5];
-    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[4] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    b0 = B[0];
-    b1 = B[3];
-    b2 = B[6];
-    d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a[3];
+    a1 = mat_a[4];
+    a_2 = mat_a[5];
+    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
+    d[4] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
+    b0 = mat_b[0];
+    b1 = mat_b[3];
+    b2 = mat_b[6];
+    d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
 
-    a0 = A[6];
-    a1 = A[7];
-    a2 = A[8];
-    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[7] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12);
+    a0 = mat_a[6];
+    a1 = mat_a[7];
+    a_2 = mat_a[8];
+    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
+    d[7] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
+    d[8] = (((s64)a0 * mat_b[2] + (s64)a1 * mat_b[5] + (s64)a_2 * mat_b[8]) >> 12);
 
-    if (d == tmp) {
-        *(mat9*)dst = *(mat9*)tmp;
+    if (d == temp) {
+        *(mat9*)dest = *(mat9*)temp;
     }
 }
 
-void MTX_MultVec33(const VecFx32* vec, const MtxFx33* m, VecFx32* dst)
+void MTX_MultVec33(const VecFx32* vec, const MtxFx33* m, VecFx32* dest)
 {
     fx32 x = vec->x;
     fx32 y = vec->y;
     fx32 z = vec->z;
 
-    dst->x = (fx32)(((fx64)x * m->m[0][0] + (fx64)y * m->m[1][0] + (fx64)z * m->m[2][0]) >> FX32_SHIFT);
-    dst->y = (fx32)(((fx64)x * m->m[0][1] + (fx64)y * m->m[1][1] + (fx64)z * m->m[2][1]) >> FX32_SHIFT);
-    dst->z = (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
+    dest->x = (fx32)(((fx64)x * m->m[0][0] + (fx64)y * m->m[1][0] + (fx64)z * m->m[2][0]) >> FX32_SHIFT);
+    dest->y = (fx32)(((fx64)x * m->m[0][1] + (fx64)y * m->m[1][1] + (fx64)z * m->m[2][1]) >> FX32_SHIFT);
+    dest->z = (fx32)(((fx64)x * m->m[0][2] + (fx64)y * m->m[1][2] + (fx64)z * m->m[2][2]) >> FX32_SHIFT);
 }
 
-asm void MTX_Identity33_(Matrix3x3 *m)
+asm void MTX_Identity33_(Mat3x3 *m)
 {
     mov r2, #0x1000
     str r2, [r0, #0x20]
@@ -75,7 +75,7 @@ asm void MTX_Identity33_(Matrix3x3 *m)
     bx lr
 }
 
-asm void MTX_Copy33To44_(void *src, void *dst) {
+asm void MTX_Copy33To44_(void *src, void *dest) {
     stmdb sp!, {r4}
     mov ip, #0
     ldmia r0!, {r2, r3, r4}
@@ -94,7 +94,7 @@ asm void MTX_Copy33To44_(void *src, void *dst) {
 }
 
 #pragma thumb on
-asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
+asm void MTX_RotX33_(Mat3x3 *m, s32 s, s32 c) {
     mov r3, #1
     lsl r3, r3, #12
     str r3, [r0, #0]
@@ -111,7 +111,7 @@ asm void MTX_RotX33_(Matrix3x3 *m, s32 s, s32 c) {
     bx lr
 }
 
-asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
+asm void MTX_RotY33_(Mat3x3 *m, int s, int c) {
     str r2, [r0, #0]
     str r2, [r0, #0x20]
     mov r3, #0
@@ -128,7 +128,7 @@ asm void MTX_RotY33_(Matrix3x3 *m, int s, int c) {
     bx lr
 }
 
-asm void MTX_RotZ33_(Matrix3x3 *m, int s, int c) {
+asm void MTX_RotZ33_(Mat3x3 *m, int s, int c) {
     stmia r0!, {r2}
     mov r3, #0
     stmia r0!, {r1, r3}

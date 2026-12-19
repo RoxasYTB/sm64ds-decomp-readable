@@ -36,8 +36,8 @@ enum DaObjSimpleBgCActorId {
 };
 
 struct SimpleBgAssets {
-    SharedFilePtr* model_file;
-    SharedFilePtr* clsn_file;
+    SharedFileRef* model_file;
+    SharedFileRef* clsn_file;
     CLPSBlock* clps;
 };
 typedef char SimpleBgAssetsSizeMustBe0xc[sizeof(SimpleBgAssets) == 0xc ? 1 : -1];
@@ -60,7 +60,7 @@ int is_star_collected_in_cur_level(int star_id);
 
 static inline int is_bk_tower(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_BK_TOWER;
+    return actor->actor_id_value == ACTOR_BK_TOWER;
 }
 
 static inline int is_game_mode(int mode)
@@ -91,7 +91,7 @@ int daObjSimpleBg_c::render()
 int daObjSimpleBg_c::behavior()
 {
     int range = 0;
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_BK_TOWER:
             range = FX32_CONST(2304);
             break;
@@ -113,7 +113,7 @@ int daObjSimpleBg_c::behavior()
     }
     if (is_game_mode(1)) {
         if (!m_mesh_collider.is_enabled())
-            m_mesh_collider.Enable(this);
+            m_mesh_collider.enable_for(this);
     } else {
         is_clsn_in_range_on_screen(range, 0);
     }
@@ -122,7 +122,7 @@ int daObjSimpleBg_c::behavior()
 
 int daObjSimpleBg_c::init_resources()
 {
-    u16 id = actorID;
+    u16 id = actor_id_value;
     u8 idx;
 
     switch (id) {
@@ -201,18 +201,18 @@ daObjSimpleBg_c* da_obj_simple_bg_c_class_init_ki_iwa()
     return new daObjSimpleBg_c();
 }
 
-ModelFile g_ki_iwa_model_file(ASSET_KI_IWA_BMD);
-ModelFile g_ki_hasira_dai_model_file(ASSET_KI_HASIRA_DAI_BMD);
-ModelFile g_bk_tower_model_file(ASSET_BK_TOWER_BMD);
-ModelFile gda_obj_simple_bg_obj_dokan_model_file(ASSET_OBJ_DOKAN_BMD);
-ModelFile g_mc_dodai_model_file(ASSET_MC_DODAI_BMD);
-ModelFile g_mc_hazad_model_file(ASSET_MC_HAZAD_BMD);
-ClsnFile g_ki_iwa_collision_file(ASSET_KI_IWA_KCL);
-ClsnFile g_ki_hasira_dai_collision_file(ASSET_KI_HASIRA_DAI_KCL);
-ClsnFile g_bk_tower_collision_file(ASSET_BK_TOWER_KCL);
-ClsnFile g_obj_dokan_collision_file(ASSET_OBJ_DOKAN_KCL);
-ClsnFile g_mc_dodai_collision_file(ASSET_MC_DODAI_KCL);
-ClsnFile g_mc_hazad_collision_file(ASSET_MC_HAZAD_KCL);
+ModelFileRef g_ki_iwa_model_file(ASSET_KI_IWA_BMD);
+ModelFileRef g_ki_hasira_dai_model_file(ASSET_KI_HASIRA_DAI_BMD);
+ModelFileRef g_bk_tower_model_file(ASSET_BK_TOWER_BMD);
+ModelFileRef gda_obj_simple_bg_obj_dokan_model_file(ASSET_OBJ_DOKAN_BMD);
+ModelFileRef g_mc_dodai_model_file(ASSET_MC_DODAI_BMD);
+ModelFileRef g_mc_hazad_model_file(ASSET_MC_HAZAD_BMD);
+CollisionFileRef g_ki_iwa_collision_file(ASSET_KI_IWA_KCL);
+CollisionFileRef g_ki_hasira_dai_collision_file(ASSET_KI_HASIRA_DAI_KCL);
+CollisionFileRef g_bk_tower_collision_file(ASSET_BK_TOWER_KCL);
+CollisionFileRef g_obj_dokan_collision_file(ASSET_OBJ_DOKAN_KCL);
+CollisionFileRef g_mc_dodai_collision_file(ASSET_MC_DODAI_KCL);
+CollisionFileRef g_mc_hazad_collision_file(ASSET_MC_HAZAD_KCL);
 
 SimpleBgAssets s_simple_bg_assets[6] = {
     { &g_ki_iwa_model_file, &g_ki_iwa_collision_file, &s_ki_iwa_clps_block },

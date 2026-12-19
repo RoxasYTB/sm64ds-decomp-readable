@@ -7,12 +7,12 @@ enum DAObjKm3KurumaAssetId {
 #include "engine/collision/surface_params.h"
 #include "game/actors/platform/rickshaw.h"
 
-extern ModelFile g_km3_kuruma_model_file;
-extern ClsnFile g_km3_kuruma_collision_file;
+extern ModelFileRef g_km3_kuruma_model_file;
+extern CollisionFileRef g_km3_kuruma_collision_file;
 
 extern CLPSBlock g_km3_kuruma_clps;
 
-daObjKuruma_c::Resources g_km3_kuruma_resources
+daObjKuruma_c::ResourceSet g_km3_kuruma_resources
         = { &g_km3_kuruma_model_file, &g_km3_kuruma_collision_file, &g_km3_kuruma_clps };
 
 #include "game/actors/platform/sky_rickshaw.h"
@@ -36,5 +36,5 @@ s32 daObjKm3_Kuruma_c::cleanup_resources()
     return cleanup_resources_from(&g_km3_kuruma_resources);
 }
 
-ModelFile g_km3_kuruma_model_file(ASSET_KM3_KURUMA_BMD);
-ClsnFile g_km3_kuruma_collision_file(ASSET_KM3_KURUMA_KCL);
+ModelFileRef g_km3_kuruma_model_file(ASSET_KM3_KURUMA_BMD);
+CollisionFileRef g_km3_kuruma_collision_file(ASSET_KM3_KURUMA_KCL);

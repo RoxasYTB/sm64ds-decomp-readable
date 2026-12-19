@@ -11,7 +11,7 @@ struct daObjCtMecha04_c : dBgActor_c {
     dExtAnmTexSRT_c m_texture_transformer;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     s32 m_belt_speed;
     s32 m_target_belt_speed;
     s32 m_ground_y;

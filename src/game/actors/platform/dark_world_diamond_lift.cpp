@@ -17,8 +17,8 @@ enum DAObjKm1UkishimaAssetId {
 struct KCLFile;
 struct CLPSBlock;
 
-extern ClsnFile g_km1_ukishima_collision_file;
-extern ModelFile g_km1_ukishima_model_file;
+extern CollisionFileRef g_km1_ukishima_collision_file;
+extern ModelFileRef g_km1_ukishima_model_file;
 
 extern CLPSBlock s_obj_km1_ukishima_clps;
 
@@ -78,8 +78,8 @@ s32 daObjKm1_Ukishima_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_km1_ukishima_model_file(ASSET_KM1_UKISHIMA_BMD);
-ClsnFile g_km1_ukishima_collision_file(ASSET_KM1_UKISHIMA_KCL);
+ModelFileRef g_km1_ukishima_model_file(ASSET_KM1_UKISHIMA_BMD);
+CollisionFileRef g_km1_ukishima_collision_file(ASSET_KM1_UKISHIMA_KCL);
 
 extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_km1_ukishima = {
     da_obj_km1_ukishima_c_class_init, 135, 176, 0x00000002, 0x00000000, 0x00300000, 0x01000000, 0x00000000

@@ -2,9 +2,9 @@
 #include "nitro/fx/fx_vector.h"
 
 struct Matrix3X3Vecs {
-    Vector3 v0;
-    Vector3 v1;
-    Vector3 v2;
+    FxVec3 v0;
+    FxVec3 v1;
+    FxVec3 v2;
 };
 
 extern "C" void matrix3_x3_normalize_rows(const Matrix3X3Vecs* src, Matrix3X3Vecs* dst)

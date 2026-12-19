@@ -1,7 +1,7 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void picker_rebuild_links(Ov007Picker* picker)
+void picker_rebuild_links(MenuPicker* picker)
 {
     int i, j;
     picker_snapshot_rest(picker);
@@ -9,9 +9,9 @@ void picker_rebuild_links(Ov007Picker* picker)
     picker_measure_all_rest_links(picker, 0);
     picker_measure_all_links(picker, 1);
     for (i = 0; i < picker->group_count; i++) {
-        Ov007PointList* in = picker->point_lists[i];
+        MenuPointList* in = picker->point_lists[i];
         for (j = 0; j < in->count; j++) {
-            Ov007Follower* follower = in->items[j];
+            MenuFollower* follower = in->items[j];
             follower->force.z = 0;
             follower->force.y = follower->force.z;
             follower->force.x = follower->force.y;

@@ -26,7 +26,7 @@ void menu_setup_scene3_d(int scene)
 
     menu_fade_toon_palette(0, 0);
 
-    *(Vector3Bits*)&g_menu_work->lights[0]->source = *(Vector3Bits*)&g_scene_light0_sources[scene];
+    *(PackedVec3*)&g_menu_work->lights[0]->source = *(PackedVec3*)&g_scene_light0_sources[scene];
 
     menu_textures = (BMDFile*)file_cache_get(FILE_SLOT_MENU_TEXTURES);
     for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
@@ -48,7 +48,7 @@ void menu_setup_scene3_d(int scene)
         case SCENE3D_TITLE_FACE: {
             camera_apply_preset(CAMERA_PRESET_FIGURE);
             G3X_SetShading(GX_SHADING_TOON);
-            *(Vector3Bits*)&g_menu_work->lights[1]->source = *(Vector3Bits*)&g_title_light1_source;
+            *(PackedVec3*)&g_menu_work->lights[1]->source = *(PackedVec3*)&g_title_light1_source;
             g_menu_work->lights[1]->color = GX_RGB(6, 6, 6);
             menu_init_vram_allocators(0);
             figure_scene_create();

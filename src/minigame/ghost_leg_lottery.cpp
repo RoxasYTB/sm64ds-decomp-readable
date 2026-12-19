@@ -184,7 +184,7 @@ enum {
 #define AMIDA_EXTRA_RUNG_SIDE_Y 0x5a
 
 extern "C" {
-extern void mg_render_sprite_both(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void mg_render_sprite_both(OamEntry* a0, int a1, int a2, int a3, int a4);
 extern void free_gfx_slots_by_id(int a);
 extern u32 load_compressed_file_at(int fileID, void* target);
 extern void* load_file(int handle);
@@ -210,14 +210,14 @@ extern const AmidaPattern s_amida_patterns[10] = {
     { 3, 3, 3, 1, 0, 2, 1 }, { 2, 2, 3, 2, 0, 2, 1 }, { 1, 1, 6, 2, 1, 0, 1 }, { 3, 3, 4, 1, 0, 1, 1 },
     { 2, 1, 1, 1, 0, 3, 1 }, { 3, 2, 4, 2, 0, 4, 0 },
 };
-extern OamAttr* s_amida_walker_sprite;
-extern OamAttr* s_amida_side_sprite;
-extern OamAttr* s_amida_hurry_button_sprite;
-extern OamAttr* s_amida_board_anim_sprites[];
-extern OamAttr* s_amida_lane_anim_sprites[];
-extern OamAttr* s_amida_piece_sprites[];
-extern OamAttr* s_amida_lane_result_sprites[];
-extern OamAttr* s_amida_lane_want_sprites[];
+extern OamEntry* s_amida_walker_sprite;
+extern OamEntry* s_amida_side_sprite;
+extern OamEntry* s_amida_hurry_button_sprite;
+extern OamEntry* s_amida_board_anim_sprites[];
+extern OamEntry* s_amida_lane_anim_sprites[];
+extern OamEntry* s_amida_piece_sprites[];
+extern OamEntry* s_amida_lane_result_sprites[];
+extern OamEntry* s_amida_lane_want_sprites[];
 struct AmidaBoardFrames {
     int a[13];
 };
@@ -530,7 +530,7 @@ void dScMgAmida_c::check_hurry_button()
     if (touch_y >= AMIDA_HURRY_BOTTOM)
         return;
     m_hurry = 1;
-    Sound::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
+    Audio::play_bank2_2_d(NCS_SE_MGM_C_CHANGE);
 }
 
 void dScMgAmida_c::check_edge_boost()
@@ -774,8 +774,8 @@ void dScMgAmida_c::handle_pen()
                     rowoff += AMIDA_GRID_H;
                 }
             } else {
-                Point a(m_line_start);
-                Point b(m_line_end);
+                LadderPoint a(m_line_start);
+                LadderPoint b(m_line_end);
                 int hit;
                 if (a.x < b.x) {
                     a.x += AMIDA_RUNG_INSET;
@@ -825,7 +825,7 @@ void dScMgAmida_c::handle_pen()
                     this->m_line_commit = 0;
                     amida_save_bg_chars(this);
                     this->m_line_count++;
-                    Sound::play_bank2_2_d(NCS_SE_MGT_AMIDA_LINE);
+                    Audio::play_bank2_2_d(NCS_SE_MGT_AMIDA_LINE);
                 } else {
                     if (this->m_pen_locked == 0 && this->m_hurry == 0)
                         sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
@@ -848,7 +848,7 @@ void dScMgAmida_c::handle_pen()
     }
 }
 
-int dScMgAmida_c::probe_rung(Point p1, Point p2)
+int dScMgAmida_c::probe_rung(LadderPoint p1, LadderPoint p2)
 {
     int start_y, start_x;
     this->m_probe_hit = 0;
@@ -2105,10 +2105,10 @@ s32 dScMgAmida_c::behavior()
                     m_pieces[piece].pos.x += m_pieces[piece].vel.x;
                     m_pieces[piece].pos.y += m_pieces[piece].vel.y;
 
-                    speed = ((const Vector2*)&m_pieces[piece].vel)->Len();
+                    speed = ((const FxVec2*)&m_pieces[piece].vel)->vec_length();
                     speed = speed * 7 / 8;
                     if (m_pieces[piece].vel.normalize() != 0)
-                        m_pieces[piece].vel.Scale(speed);
+                        m_pieces[piece].vel.scale_by(speed);
                     m_pieces[piece].timer += 1;
                     if (m_pieces[piece].timer >= AMIDA_PIECE_LIFE)
                         m_pieces[piece].active = 0;

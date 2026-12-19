@@ -15,12 +15,12 @@ enum DAObjMcMetalnetAssetId {
 #define OBJ_MC_METALNET_STARS_TO_REMOVE 150
 extern CLPSBlock s_obj_mc_metalnet_clps;
 
-extern ModelFile g_mc_metalnet_model_file;
-extern ClsnFile g_mc_metalnet_collision_file;
+extern ModelFileRef g_mc_metalnet_model_file;
+extern CollisionFileRef g_mc_metalnet_collision_file;
 
 extern unsigned char g_game_mode;
 
-unsigned char NumStars(void);
+unsigned char count_stars(void);
 
 static inline int IsVsMode(void)
 {
@@ -45,7 +45,7 @@ s32 daObjMc_Metalnet_c::init_resources()
         if (!IsVsMode() && (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) != 0)
             return 0;
     } else {
-        if (!IsVsMode() && NumStars() >= OBJ_MC_METALNET_STARS_TO_REMOVE)
+        if (!IsVsMode() && count_stars() >= OBJ_MC_METALNET_STARS_TO_REMOVE)
             return 0;
     }
     return 1;
@@ -58,7 +58,7 @@ s32 daObjMc_Metalnet_c::behavior()
 
     if (IsVsMode()) {
         if (m_mesh_collider.is_enabled() == 0)
-            m_mesh_collider.Enable(this);
+            m_mesh_collider.enable_for(this);
     } else {
         is_clsn_in_range(0, 0);
     }
@@ -84,8 +84,8 @@ s32 daObjMc_Metalnet_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_mc_metalnet_model_file(ASSET_MC_METALNET_BMD);
-ClsnFile g_mc_metalnet_collision_file(ASSET_MC_METALNET_KCL);
+ModelFileRef g_mc_metalnet_model_file(ASSET_MC_METALNET_BMD);
+CollisionFileRef g_mc_metalnet_collision_file(ASSET_MC_METALNET_KCL);
 
 extern "C" SpawnInfo<daObjMc_Metalnet_c> g_profile_mc_metalnet = {
     da_obj_mc_metalnet_c_class_init, 339, 339, 0x00000002, 0x00000000, 0x00500000, 0x01000000, 0x00000000

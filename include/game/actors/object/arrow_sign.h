@@ -15,7 +15,7 @@ struct daObjYajirusi_c : dBgActor_c {
     u8 pad_31e[0x2];
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
     u8 pad_378[0x4];
     u8 m_variant;
 

@@ -6,14 +6,14 @@
 
 #define MATERIAL_TEX_PARAM_OFFSET 0x1c
 
-void model_init(Ov007Model* self)
+void model_init(MenuModel* self)
 {
-    ModelComponents* components = self->model;
+    ModelParts* components = self->model;
 
     if ((self->flags & 8) == 0) {
         dExtSimpleModel_c::load_tex_and_pal(*components->model_file);
     }
-    ((RuntimeModel*)components)->build_from_bmd((Desc*)components->model_file, (ElemA*)self->transforms);
+    ((LiveModel*)components)->build_from_bmd((Desc*)components->model_file, (ElemA*)self->transforms);
     if ((self->flags & 4) != 0) {
         model_set_blend_buffer((int*)components, (int)self->blend_buffer);
     }

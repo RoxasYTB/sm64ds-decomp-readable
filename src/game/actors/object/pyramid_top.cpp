@@ -42,8 +42,8 @@ struct KCLFile;
 
 extern CLPSBlock s_obj_dl_pyramid_clps;
 
-extern ModelFile g_dl_pyramid_model_file;
-extern ClsnFile g_dl_pyramid_collision_file;
+extern ModelFileRef g_dl_pyramid_model_file;
+extern CollisionFileRef g_dl_pyramid_collision_file;
 
 #pragma defer_codegen off
 
@@ -55,15 +55,15 @@ daObjDlPyramidDummy_c::~daObjDlPyramidDummy_c()
 
 void daObjDlPyramid_c::finish_descent()
 {
-    Vector3 v;
+    FxVec3 v;
     v.x = m_pos.x;
     v.y = m_pos.y;
     v.z = m_pos.z;
     v.y += FX32_CONST(250);
-    Particle::System::new_simple(PTCL_PYRAMID_TOP_SUNK_A, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_PYRAMID_TOP_SUNK_B, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_PYRAMID_TOP_SUNK_C, v.x, v.y, v.z);
-    Particle::System::new_simple(PTCL_PYRAMID_TOP_SUNK_D, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_PYRAMID_TOP_SUNK_A, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_PYRAMID_TOP_SUNK_B, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_PYRAMID_TOP_SUNK_C, v.x, v.y, v.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_PYRAMID_TOP_SUNK_D, v.x, v.y, v.z);
     mark_for_destruction();
     Event::set_bit(OBJ_DL_PYRAMID_EVENT_SUNK);
     dMap_c::update_level_specific();
@@ -86,7 +86,7 @@ void daObjDlPyramid_c::descend()
         m_angle.y += m_ang_vel_y;
         m_pos.y += m_speed.y;
     }
-    m_spin_particle_id = Particle::System::New(
+    m_spin_particle_id = ParticleFx::EffectSystem::New(
             m_spin_particle_id, PTCL_PYRAMID_TOP_SINKING, m_pos.x, m_pos.y, m_pos.z, 0, 0
     );
     if (m_state_timer == PYRAMID_DESCEND_FRAMES)
@@ -133,14 +133,14 @@ int daObjDlPyramid_c::behavior()
                 m_state++;
             break;
         case STATE_DESCEND:
-            Sound::play_secret_sound(this, &m_sound_timer);
+            Audio::play_secret_sound(this, &m_sound_timer);
             if (m_state_timer == 0)
-                Sound::play_bank3(NCS_SE_SCT_PYRAMID_SHAKE, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_PYRAMID_SHAKE, m_cam_space_pos);
             descend();
             break;
         case STATE_SETTLE:
-            if (Sound::play_secret_sound(this, &m_sound_timer)) {
-                Sound::play_bank3(NCS_SE_SCT_PYRAMID_EXPLODE, m_cam_space_pos);
+            if (Audio::play_secret_sound(this, &m_sound_timer)) {
+                Audio::play_bank3(NCS_SE_SCT_PYRAMID_EXPLODE, m_cam_space_pos);
                 finish_descent();
             } else {
                 descend();
@@ -172,7 +172,7 @@ s32 daObjDlPyramidDummy_c::behavior()
     }
 
     m_cylinder.clear();
-    m_cylinder.Update();
+    m_cylinder.refresh_frame();
     return 1;
 }
 
@@ -185,7 +185,7 @@ int daObjDlPyramid_c::init_resources()
     KCLFile* kcl = dBgW_Kc::load_file(g_dl_pyramid_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat2, OBJ_DL_PYRAMID_CLSN_SCALE, m_angle.y, s_obj_dl_pyramid_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     m_home_pos.x = m_pos.x;
     m_home_pos.y = m_pos.y;
     m_home_pos.z = m_pos.z;
@@ -221,5 +221,5 @@ daObjDlPyramid_c* da_obj_dl_pyramid_c_class_init()
     return new daObjDlPyramid_c;
 }
 
-ModelFile g_dl_pyramid_model_file(ASSET_DL_PYRAMID_BMD);
-ClsnFile g_dl_pyramid_collision_file(ASSET_DL_PYRAMID_KCL);
+ModelFileRef g_dl_pyramid_model_file(ASSET_DL_PYRAMID_BMD);
+CollisionFileRef g_dl_pyramid_collision_file(ASSET_DL_PYRAMID_KCL);

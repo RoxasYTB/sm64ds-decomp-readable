@@ -16,7 +16,7 @@ struct daMenbo_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model;
     state_fn* m_state;
 
-    Vector3 m_anchor_pos;
+    FxVec3 m_anchor_pos;
 
     u32 m_ripple_particles[4];
 

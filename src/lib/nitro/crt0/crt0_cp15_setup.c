@@ -4,7 +4,7 @@
 #define CP15_INSTRUCTION_ACCESS_PERMISSIONS 0x05100011
 #define CP15_DATA_ACCESS_PERMISSIONS        0x15111011
 
-asm void init_cp15(void)
+asm void setup_cp15(void)
 {
     mrc p15, 0, r0, c1, c0, 0
     ldr r1, =0xf9005

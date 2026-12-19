@@ -5,7 +5,7 @@
 #include "engine/math/calc.h"
 #include "audio/sound_ids.h"
 
-struct Matrix2x2;
+struct Mat2x2;
 
 #define m_style m_param_a
 #define m_variant m_param_b
@@ -71,7 +71,7 @@ enum {
 #define PSOPT_SCREEN_ROW_TILES   0x20
 
 extern "C" {
-extern void mg_draw_sprite_list_entry(void* sprite, int x, int y, Matrix2x2* matrix);
+extern void mg_draw_sprite_list_entry(void* sprite, int x, int y, Mat2x2* matrix);
 
 u16 s_ps_opt_sound_prev_sprite[] = { 0x00f8, 0x41f8, 0xd249, 0xffff };
 u16 s_ps_opt_sound_next_sprite[] = { 0x00f8, 0x41f8, 0xd247, 0xffff };
@@ -169,14 +169,14 @@ void dMgPsOpt_c::open()
     m_active = PANEL_OPEN;
 }
 
-void dMgPsOpt_c::Close()
+void dMgPsOpt_c::close_panel()
 {
     g_sub_screen_layers &= ~SUB_BG_BIT;
     m_icon_count = 0;
     m_active = PANEL_SHUT;
 }
 
-u8 dMgPsOpt_c::Update()
+u8 dMgPsOpt_c::refresh_frame()
 {
     u8 state = m_active;
 
@@ -256,7 +256,7 @@ u8 dMgPsOpt_c::Update()
 
         case PANEL_CLOSING:
             if (dec_if_above0_byte(&m_close_timer) == 0)
-                Close();
+                close_panel();
             break;
     }
 
@@ -266,7 +266,7 @@ u8 dMgPsOpt_c::Update()
     return m_active;
 }
 
-int dMgPsOpt_c::Draw()
+int dMgPsOpt_c::draw_self()
 {
     int i;
 
@@ -304,13 +304,13 @@ void ps_opt_place_icon(dMgPsOpt_c::TouchIcon_c* icon, int style, int variant, sh
     if (style == STYLE_SOUND_LABEL) {
         lang = get_game_language();
         lang2 = get_game_language();
-        icon->Place(kind, x, y, s_ps_opt_icon_pos_a[lang].m_half_w, s_ps_opt_icon_pos_a[lang2].m_half_h);
+        icon->place_at(kind, x, y, s_ps_opt_icon_pos_a[lang].m_half_w, s_ps_opt_icon_pos_a[lang2].m_half_h);
     } else if (style == STYLE_LIGHT_LABEL) {
         lang = get_game_language();
         lang2 = get_game_language();
-        icon->Place(kind, x, y, s_ps_opt_icon_pos_b[lang].m_half_w, s_ps_opt_icon_pos_b[lang2].m_half_h);
+        icon->place_at(kind, x, y, s_ps_opt_icon_pos_b[lang].m_half_w, s_ps_opt_icon_pos_b[lang2].m_half_h);
     } else {
-        icon->Place(kind, x, y, s_ps_opt_style_pos[style].m_half_w, s_ps_opt_style_pos[style].m_half_h);
+        icon->place_at(kind, x, y, s_ps_opt_style_pos[style].m_half_w, s_ps_opt_style_pos[style].m_half_h);
     }
 }
 

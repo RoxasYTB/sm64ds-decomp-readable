@@ -20,7 +20,7 @@ enum DAObjRcHaneAssetId {
 #define OBJ_RC_HANE_PITCH_SWING 0x800
 #define OBJ_RC_HANE_SOUND_FRAMES 64
 
-extern ModelFile g_rc_hane_model_file;
+extern ModelFileRef g_rc_hane_model_file;
 
 daObjRc_Hane_c* da_obj_rc_hane_c_class_init()
 {
@@ -43,13 +43,13 @@ s32 daObjRc_Hane_c::init_resources()
     m_base_angle_x = m_angle.x;
     m_base_angle_y = m_angle.y;
     m_base_angle_z = m_angle.z;
-    mFrame = 0;
+    m_frame = 0;
     return 1;
 }
 
 s32 daObjRc_Hane_c::behavior()
 {
-    s16 a = mFrame << 10;
+    s16 a = m_frame << 10;
     if (m_reverse_motion == 0) {
         m_angle.y = m_base_angle_y + FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
         m_angle.x = m_base_angle_x + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
@@ -58,12 +58,12 @@ s32 daObjRc_Hane_c::behavior()
         m_angle.x = m_base_angle_x + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
     }
 
-    mFrame++;
+    m_frame++;
 
     if (m_play_sound != 0) {
-        if (mFrame == OBJ_RC_HANE_SOUND_FRAMES) {
-            Sound::play_bank3(NCS_SE_SCT_SHIP_ROW, m_cam_space_pos);
-            mFrame = 0;
+        if (m_frame == OBJ_RC_HANE_SOUND_FRAMES) {
+            Audio::play_bank3(NCS_SE_SCT_SHIP_ROW, m_cam_space_pos);
+            m_frame = 0;
         }
     }
 
@@ -79,7 +79,7 @@ s32 daObjRc_Hane_c::render()
 
 void daObjRc_Hane_c::update_model_transform()
 {
-    Vector3 v;
+    FxVec3 v;
 
     vec3_asr(&v, &m_pos, OBJ_RC_HANE_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
@@ -97,7 +97,7 @@ s32 daObjRc_Hane_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_rc_hane_model_file(ASSET_RC_HANE_BMD);
+ModelFileRef g_rc_hane_model_file(ASSET_RC_HANE_BMD);
 
 extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_rc_hane = {
     da_obj_rc_hane_c_class_init, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000

@@ -1,18 +1,18 @@
 #include "base_types.h"
 #include "runtime/eh_throw_context.h"
 
-void ThrowContext::SetupCatchInfo(int off, int add)
+void EhThrowContext::SetupCatchInfo(int off, int add)
 {
-    CatchInfo* info = (CatchInfo*)(mFP + off);
-    info->mLocation = mLocation;
+    EhCatchInfo* info = (EhCatchInfo*)(m_fp + off);
+    info->m_location = m_location;
     info->mTypeInfo = mThrowType;
-    info->mDtor = mDtor;
+    info->m_dtor = m_dtor;
     u8* typeName = (u8*)mThrowType;
     if (*typeName != '*') {
-        info->mSublocation = mLocation + add;
+        info->mSublocation = m_location + add;
         return;
     }
     info->mSublocation = (int)&info->mPointerCopy;
-    int* thrown = (int*)mLocation;
+    int* thrown = (int*)m_location;
     info->mPointerCopy = *thrown + add;
 }

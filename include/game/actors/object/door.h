@@ -6,13 +6,13 @@
 #include "engine/model/model_animated.h"
 
 class daPly_c;
-struct ModelFile;
+struct ModelFileRef;
 
 struct daDoor_c : dActor_c {
     dExtAnmModel_c m_model;
 
     dExtSimpleModel_c* m_key_model;
-    ModelFile* m_key_file;
+    ModelFileRef* m_key_file;
 
     void* m_state;
     s8 m_key_model_idx;
@@ -49,7 +49,7 @@ struct daDoor_c : dActor_c {
     static int update_kuppa_msg_bgm();
     static void start_kuppa_msg_bgm(int v);
     int update_char_intro(daPly_c* player);
-    void place_player(daPly_c* pl, Vector3* a, Vector3* b);
+    void place_player(daPly_c* pl, FxVec3* a, FxVec3* b);
     int try_open_door(void* r5, daPly_c* r4);
     int is_in_front_of_player(daPly_c* r1);
     daPly_c* calculate_relative_player_pos();

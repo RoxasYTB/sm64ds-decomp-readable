@@ -9,7 +9,7 @@
 
 struct daObjCannonShutter_c : dBgActor_c {
     u8 pad_31e[0x2];
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     u8 m_opening;
     u8 m_open_phase;
     u8 m_cannon_open;

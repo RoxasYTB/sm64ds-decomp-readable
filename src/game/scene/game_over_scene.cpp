@@ -70,21 +70,21 @@ u16 s_game_over_prompt_tile_offsets[2] = { 224, 416 };
 s16 s_game_over_glyph_start_x[8] = { -96, -69, -42, -16, 274, 297, 325, 352 };
 s16 s_game_over_glyph_target_x[8] = { 32, 59, 86, 112, 146, 169, 197, 224 };
 
-OamAttr s_game_over_glyph0 = { 0x00f0, 0x81f0, 0x0000, 0xffff };
-OamAttr s_game_over_glyph7 = { 0x00f0, 0x81f0, 0x0018, 0xffff };
-OamAttr s_game_over_glyph6 = { 0x00f0, 0x81f0, 0x000c, 0xffff };
-OamAttr s_game_over_glyph5 = { 0x00f0, 0x81f0, 0x0014, 0xffff };
-OamAttr s_game_over_glyph4 = { 0x00f0, 0x81f0, 0x0010, 0xffff };
-OamAttr s_game_over_glyph3 = { 0x00f0, 0x81f0, 0x000c, 0xffff };
-OamAttr s_game_over_glyph2 = { 0x00f0, 0x81f0, 0x0008, 0xffff };
-OamAttr s_game_over_glyph1 = { 0x00f0, 0x81f0, 0x0004, 0xffff };
+OamEntry s_game_over_glyph0 = { 0x00f0, 0x81f0, 0x0000, 0xffff };
+OamEntry s_game_over_glyph7 = { 0x00f0, 0x81f0, 0x0018, 0xffff };
+OamEntry s_game_over_glyph6 = { 0x00f0, 0x81f0, 0x000c, 0xffff };
+OamEntry s_game_over_glyph5 = { 0x00f0, 0x81f0, 0x0014, 0xffff };
+OamEntry s_game_over_glyph4 = { 0x00f0, 0x81f0, 0x0010, 0xffff };
+OamEntry s_game_over_glyph3 = { 0x00f0, 0x81f0, 0x000c, 0xffff };
+OamEntry s_game_over_glyph2 = { 0x00f0, 0x81f0, 0x0008, 0xffff };
+OamEntry s_game_over_glyph1 = { 0x00f0, 0x81f0, 0x0004, 0xffff };
 
-OamAttr s_game_over_composite_template[8] = {
+OamEntry s_game_over_composite_template[8] = {
     { 0x00e8, 0x8190, 0x0000, 0 }, { 0x00e8, 0x81ab, 0x0004, 0 },      { 0x00e8, 0x81c6, 0x0008, 0 },
     { 0x00e8, 0x81e0, 0x000c, 0 }, { 0x00e8, 0x8002, 0x0010, 0 },      { 0x00e8, 0x8019, 0x0014, 0 },
     { 0x00e8, 0x8035, 0x000c, 0 }, { 0x00e8, 0x8050, 0x0018, 0xffff },
 };
-OamAttr* s_game_over_glyph_templates[9] = {
+OamEntry* s_game_over_glyph_templates[9] = {
     &s_game_over_glyph0, &s_game_over_glyph1, &s_game_over_glyph2,
     &s_game_over_glyph3, &s_game_over_glyph4, &s_game_over_glyph5,
     &s_game_over_glyph6, &s_game_over_glyph7, s_game_over_composite_template,
@@ -123,7 +123,7 @@ s32 dScGameOver_c::init_resources()
     int i;
 
     disable3_d_engines();
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_16_G);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
@@ -269,7 +269,7 @@ s32 dScGameOver_c::init_resources()
     decompress_lz16(f, G2S_GetBG2ScrPtr());
     deallocate(f);
 
-    Message::display_game_over_text(MSG_GAME_OVER);
+    DialogMessage::display_game_over_text(MSG_GAME_OVER);
     update_button_palettes(1);
 
     m_cursor_state = GAME_OVER_CURSOR_CHOOSE;
@@ -288,8 +288,8 @@ s32 dScGameOver_c::init_resources()
     GX_SetVisiblePlane(g_main_screen_layers);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
     g_game_over_screen_active = 1;
-    Sound::load_initial_group(GAME_OVER_SOUND_GROUP);
-    Sound::load_and_set_music_layer1(NCS_BGM_GAMEOVER);
+    Audio::load_initial_group(GAME_OVER_SOUND_GROUP);
+    Audio::load_and_set_music_layer1(NCS_BGM_GAMEOVER);
     g_frame_step = 1;
     return 1;
 }
@@ -352,7 +352,7 @@ s32 dScGameOver_c::behavior()
                             continue_after_game_over();
                         else
                             dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-                        Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+                        Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
                     }
                 }
                 break;

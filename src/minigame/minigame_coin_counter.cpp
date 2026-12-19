@@ -41,44 +41,44 @@
 #include "engine/math/vector_2d.h"
 #include "audio/sound_ids.h"
 
-struct Sprite;
-typedef void (Sprite::*sprite_fn)();
-struct Sprite {
-    Sprite();
-    ~Sprite();
+struct CoinSprite;
+typedef void (CoinSprite::*sprite_fn)();
+struct CoinSprite {
+    CoinSprite();
+    ~CoinSprite();
 
     void reset();
-    void Update();
-    void Draw();
+    void refresh_frame();
+    void draw_self();
     void hide();
-    void launch(Vector2*);
+    void launch(FxVec2*);
     void send_off();
     void spend();
-    void Return();
-    void place_payout(Vector2*);
+    void slide_back();
+    void place_payout(FxVec2*);
 
     void move();
     void move_then_bank();
     void move_then_rise();
-    void Rise();
+    void rise_up();
     void move_then_rise_spent();
     void rise_spent();
     void move_then_refund();
     void fly_to_counter();
 
     sprite_fn m_state;
-    Vector2 m_pos;
-    Vector2 m_target;
-    Vector2 m_step;
+    FxVec2 m_pos;
+    FxVec2 m_target;
+    FxVec2 m_step;
     s16 m_delay;
     u8 m_visible;
 };
 
-typedef char SpriteSizeMustBe0x24[sizeof(Sprite) == 0x24 ? 1 : -1];
+typedef char SpriteSizeMustBe0x24[sizeof(CoinSprite) == 0x24 ? 1 : -1];
 
 extern "C" {
 extern int get_game_language(void);
-extern void hud_render_sprite(OamAttr* a0, int a1, int a2, int a3, int a4);
+extern void hud_render_sprite(OamEntry* a0, int a1, int a2, int a3, int a4);
 
 extern void mg_gain_credits(int c);
 extern void mg_lose_credits(int x);
@@ -86,7 +86,7 @@ extern void mg_draw_credits_icon(int a, int b, int c, int d);
 extern int mg_get_top_screen_y_offset(void);
 extern int mg_get_scoring_mode(void);
 extern void mg_submit_score(int score);
-extern void mg_render_sub_sprite_mtx(OamAttr* a, int b, int c, struct Matrix2x2* d);
+extern void mg_render_sub_sprite_mtx(OamEntry* a, int b, int c, struct Mat2x2* d);
 extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
 
 #pragma define_section coinframes ".rodata"                                                                  \
@@ -97,21 +97,21 @@ int s_mg_coin_rise_frames = 20;
 #pragma section coinframes end
 int s_mg_coins_bet_cap = MGCOINS_BET_CAP;
 int g_mg_coins_show_delta = 1;
-extern OamAttr* s_mg_coins_button_sprites_english[];
-extern OamAttr* s_mg_coins_button_sprites_spanish[];
-extern OamAttr* s_mg_coins_button_sprites_french[];
-extern OamAttr* s_mg_coins_button_sprites_german[];
-extern OamAttr* s_mg_coins_button_sprites_italian[];
-OamAttr** s_mg_coins_button_sprites[] = {
+extern OamEntry* s_mg_coins_button_sprites_english[];
+extern OamEntry* s_mg_coins_button_sprites_spanish[];
+extern OamEntry* s_mg_coins_button_sprites_french[];
+extern OamEntry* s_mg_coins_button_sprites_german[];
+extern OamEntry* s_mg_coins_button_sprites_italian[];
+OamEntry** s_mg_coins_button_sprites[] = {
     s_mg_coins_button_sprites_english, s_mg_coins_button_sprites_spanish, s_mg_coins_button_sprites_french,
     s_mg_coins_button_sprites_german,  s_mg_coins_button_sprites_italian,
 };
-extern OamAttr* s_mg_text_sprites_english[];
-extern OamAttr* s_mg_text_sprites_spanish[];
-extern OamAttr* s_mg_text_sprites_french[];
-extern OamAttr* s_mg_text_sprites_german[];
-extern OamAttr* s_mg_text_sprites_italian[];
-OamAttr** s_mg_coins_delta_sprites[] = {
+extern OamEntry* s_mg_text_sprites_english[];
+extern OamEntry* s_mg_text_sprites_spanish[];
+extern OamEntry* s_mg_text_sprites_french[];
+extern OamEntry* s_mg_text_sprites_german[];
+extern OamEntry* s_mg_text_sprites_italian[];
+OamEntry** s_mg_coins_delta_sprites[] = {
     s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
@@ -150,7 +150,7 @@ extern void mg_coins_step_launch(void);
 extern void mg_coins_add_bet_coin(void);
 extern void mg_coins_draw_delta(int arg);
 
-Sprite s_mg_coins[0x14];
+CoinSprite s_mg_coins[0x14];
 
 void mg_coins_reset(void)
 {
@@ -176,7 +176,7 @@ void mg_coins_reset(void)
 void mg_coins_update(void)
 {
     int i;
-    Sprite* p;
+    CoinSprite* p;
 
     if (s_mg_coins_bet_placed == 0 && g_mg_coins_in_play != 0) {
         int idx = g_active_player_slot;
@@ -192,7 +192,7 @@ void mg_coins_update(void)
 
     p = s_mg_coins;
     for (i = 0; i < MGCOINS_POOL; i++) {
-        p->Update();
+        p->refresh_frame();
         p++;
     }
 
@@ -205,7 +205,7 @@ void mg_coins_draw_delta(int arg)
 {
     int absv;
     int r4;
-    OamAttr* gfx;
+    OamEntry* gfx;
 
     if (arg < 0)
         absv = -arg;
@@ -230,7 +230,7 @@ void mg_coins_draw_delta(int arg)
 void mg_coins_draw(void)
 {
     int i;
-    Sprite* p;
+    CoinSprite* p;
     if (s_mg_coins_bet_placed == 0 && g_mg_coins_in_play != 0) {
         if (g_global_timer & MGCOINS_BUTTON_BLINK_BIT) {
             hud_render_sprite(
@@ -257,7 +257,7 @@ void mg_coins_draw(void)
         mg_coins_draw_delta(s_mg_coins_delta);
     }
     for (p = s_mg_coins, i = 0; i < MGCOINS_POOL; i++) {
-        p->Draw();
+        p->draw_self();
         p++;
     }
 }
@@ -274,7 +274,7 @@ void mg_coins_place_bet(int n)
         v = n;
     g_mg_coins_in_play += v;
     s_mg_coins_step = mg_coins_step_launch;
-    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
+    Audio::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
     s_mg_coins_bet_placed = 1;
 }
 
@@ -311,13 +311,13 @@ void mg_coins_add_bet_coin(void)
     s_mg_coins_launch_pending = 1;
     approach_linear(g_mg_coins_in_play, s_mg_coins_bet_cap, 1);
     s_mg_coins_index = g_mg_coins_in_play - 1;
-    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_BET);
+    Audio::play_bank2_2_d(NCS_SE_MGM_COIN_BET);
     s_mg_coins_step = mg_coins_step_launch_quick;
 }
 
 void mg_coins_step_launch(void)
 {
-    Vector2 in;
+    FxVec2 in;
     int n;
     int idx;
     if (g_mg_coins_in_play <= s_mg_coins_index)
@@ -330,7 +330,7 @@ void mg_coins_step_launch(void)
     in.x = (idx * 16 + 8) << 12;
     in.y = n;
     s_mg_coins[idx].launch(&in);
-    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
+    Audio::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
     {
         int b = s_mg_coins_index;
         if (b == g_mg_coins_in_play - 1) {
@@ -345,8 +345,8 @@ void mg_coins_step_launch(void)
 
 void mg_coins_step_launch_quick(void)
 {
-    Vector2 in_a;
-    Vector2 in_b;
+    FxVec2 in_a;
+    FxVec2 in_b;
     if (g_mg_coins_in_play <= s_mg_coins_index)
         return;
     if (s_mg_coins_index < s_mg_coins_slow_launches) {
@@ -359,7 +359,7 @@ void mg_coins_step_launch_quick(void)
             in_a.y = v1;
         }
         s_mg_coins[s_mg_coins_index].launch(&in_a);
-        Sound::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
+        Audio::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
         s_mg_coins_wait = MGCOINS_WAIT_PAYOUT;
         if (s_mg_coins_index == g_mg_coins_in_play - 1) {
             s_mg_coins_launch_pending = 0;
@@ -439,9 +439,9 @@ void mg_coins_step_lose(void)
         if (s_mg_coins_sound_pending != 0) {
             int t = g_mg_scene ? g_mg_scene->m_credits : 0;
             if (t != 0)
-                Sound::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN);
+                Audio::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN);
             else
-                Sound::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN2);
+                Audio::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN2);
             s_mg_coins_sound_pending = 0;
         }
         s_mg_coins_last_lost = s_mg_coins_index;
@@ -465,9 +465,9 @@ void mg_coins_step_lose_one_more(void)
         if (s_mg_coins_sound_pending != 0) {
             int t = g_mg_scene ? g_mg_scene->m_credits : 0;
             if (t == 0 && s_mg_coins_index == 0)
-                Sound::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN2);
+                Audio::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN2);
             else
-                Sound::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN);
+                Audio::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN);
             s_mg_coins_sound_pending = 0;
         }
         s_mg_coins_last_lost_alt = s_mg_coins_index;
@@ -498,9 +498,9 @@ void mg_coins_step_spend(void)
         if (s_mg_coins_sound_pending != 0) {
             int t = g_mg_scene ? g_mg_scene->m_credits : 0;
             if (t <= s_mg_coins_to_step)
-                Sound::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN2);
+                Audio::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN2);
             else
-                Sound::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN);
+                Audio::play_bank2_2_d(NCS_SE_MGM_COIN_HYUN);
             s_mg_coins_sound_pending = 0;
         }
         s_mg_coins[s_mg_coins_index].spend();
@@ -530,7 +530,7 @@ void mg_coins_step_refund()
     if (s_mg_coins_to_step > 0) {
         if (approach_linear(s_mg_coins_wait, 0, 1) == 0)
             return;
-        s_mg_coins[s_mg_coins_index].Return();
+        s_mg_coins[s_mg_coins_index].slide_back();
         s_mg_coins_last_returned = s_mg_coins_index;
         approach_linear(s_mg_coins_index, 0, 1);
         if (approach_linear(s_mg_coins_to_step, 0, 1) == 0) {
@@ -548,7 +548,7 @@ void mg_coins_start_payout(int count)
 {
     int i;
     int cond;
-    Sprite* it = s_mg_coins;
+    CoinSprite* it = s_mg_coins;
     for (i = 0; i < MGCOINS_POOL; i++) {
         it->hide();
         it++;
@@ -568,8 +568,8 @@ void mg_coins_step_payout_layout(void)
 {
     int step, idx, n, limit;
     int cx, rx;
-    Vector2 sp;
-    Sprite* e;
+    FxVec2 sp;
+    CoinSprite* e;
     int delay;
     if (approach_linear(s_mg_coins_wait, 0, 1) == 0)
         return;
@@ -616,8 +616,8 @@ void mg_coins_step_payout_layout(void)
 void mg_coins_step_payout_next(void)
 {
     int step, i, idx, n, limit;
-    Sprite* e;
-    Vector2 sp;
+    CoinSprite* e;
+    FxVec2 sp;
 
     e = s_mg_coins;
     for (i = 0; i < MGCOINS_POOL; i++) {
@@ -682,34 +682,34 @@ void mg_coins_step_payout_finish(void)
     s_mg_coins_step = 0;
 }
 
-void Sprite::reset()
+void CoinSprite::reset()
 {
     hide();
     m_delay = 0;
-    m_state = &Sprite::move;
+    m_state = &CoinSprite::move;
 }
 
-void Sprite::Update()
+void CoinSprite::refresh_frame()
 {
     (this->*m_state)();
 }
 
-void Sprite::Draw()
+void CoinSprite::draw_self()
 {
     if (m_visible == 0)
         return;
     mg_draw_credits_icon(m_pos.x >> 12, m_pos.y >> 12, -1, -1);
 }
 
-void Sprite::move()
+void CoinSprite::move()
 {
     approach_linear(m_pos.x, m_target.x, m_step.x);
     approach_linear(m_pos.y, m_target.y, m_step.y);
 }
 
-void Sprite::move_then_bank()
+void CoinSprite::move_then_bank()
 {
-    Vector2 out;
+    FxVec2 out;
     approach_linear(m_pos.x, m_target.x, m_step.x);
     approach_linear(m_pos.y, m_target.y, m_step.y);
     out.set_diff(&m_target, &m_pos);
@@ -719,18 +719,18 @@ void Sprite::move_then_bank()
         return;
     mg_gain_credits(1);
     hide();
-    m_state = &Sprite::move;
+    m_state = &CoinSprite::move;
 }
 
-void Sprite::hide()
+void CoinSprite::hide()
 {
     m_visible = 0;
 }
 
-void Sprite::launch(Vector2* in)
+void CoinSprite::launch(FxVec2* in)
 {
-    Vector2 loc0;
-    Vector2 loc2;
+    FxVec2 loc0;
+    FxVec2 loc2;
     m_visible = 1;
     m_pos.x = FX32_CONST(12);
     m_pos.y = FX32_CONST(12);
@@ -752,15 +752,15 @@ void Sprite::launch(Vector2* in)
             v = -v;
         m_step.y = v;
     }
-    if (m_state != &Sprite::move_then_bank)
+    if (m_state != &CoinSprite::move_then_bank)
         mg_lose_credits(1);
-    m_state = &Sprite::move;
+    m_state = &CoinSprite::move;
 }
 
-void Sprite::send_off()
+void CoinSprite::send_off()
 {
-    Vector2 a;
-    Vector2 b;
+    FxVec2 a;
+    FxVec2 b;
     m_target.x = FX32_CONST(128);
     a.set_diff(&m_target, &m_pos);
     b.set_scaled(&a, FX32_CONST(0.046875));
@@ -779,23 +779,23 @@ void Sprite::send_off()
         m_step.y = y;
     }
     m_delay = MGCOINS_SPRITE_DELAY;
-    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_LOST);
-    m_state = &Sprite::move_then_rise;
+    Audio::play_bank2_2_d(NCS_SE_MGM_COIN_LOST);
+    m_state = &CoinSprite::move_then_rise;
 }
 
-void Sprite::move_then_rise()
+void CoinSprite::move_then_rise()
 {
-    Vector2 v;
+    FxVec2 v;
     approach_linear(m_pos.x, m_target.x, m_step.x);
     approach_linear(m_pos.y, m_target.y, m_step.y);
     v.set_diff(&m_target, &m_pos);
     if (v.x != 0)
         return;
     if (v.y == 0)
-        m_state = &Sprite::Rise;
+        m_state = &CoinSprite::rise_up;
 }
 
-void Sprite::Rise()
+void CoinSprite::rise_up()
 {
     int g = s_mg_coin_rise_frames;
     int n = -((m_delay - (g >> 1)) << 12);
@@ -806,10 +806,10 @@ void Sprite::Rise()
     reset();
 }
 
-void Sprite::spend()
+void CoinSprite::spend()
 {
-    Vector2 a;
-    Vector2 b;
+    FxVec2 a;
+    FxVec2 b;
     mg_lose_credits(1);
     m_visible = 1;
     m_pos.x = FX32_CONST(12);
@@ -833,23 +833,23 @@ void Sprite::spend()
         m_step.y = y;
     }
     m_delay = MGCOINS_SPRITE_DELAY;
-    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_LOST);
-    m_state = &Sprite::move_then_rise_spent;
+    Audio::play_bank2_2_d(NCS_SE_MGM_COIN_LOST);
+    m_state = &CoinSprite::move_then_rise_spent;
 }
 
-void Sprite::move_then_rise_spent()
+void CoinSprite::move_then_rise_spent()
 {
-    Vector2 v;
+    FxVec2 v;
     approach_linear(m_pos.x, m_target.x, m_step.x);
     approach_linear(m_pos.y, m_target.y, m_step.y);
     v.set_diff(&m_target, &m_pos);
     if (v.x != 0)
         return;
     if (v.y == 0)
-        m_state = &Sprite::rise_spent;
+        m_state = &CoinSprite::rise_spent;
 }
 
-void Sprite::rise_spent()
+void CoinSprite::rise_spent()
 {
     int g = s_mg_coin_rise_frames;
     int n = -((m_delay - (g >> 1)) << 12);
@@ -860,10 +860,10 @@ void Sprite::rise_spent()
     reset();
 }
 
-void Sprite::Return()
+void CoinSprite::slide_back()
 {
-    Vector2 v1;
-    Vector2 v2;
+    FxVec2 v1;
+    FxVec2 v2;
     int a, b;
     m_target.x = FX32_CONST(12);
     m_target.y = FX32_CONST(12);
@@ -879,12 +879,12 @@ void Sprite::Return()
     if (b < 0)
         b = -b;
     m_step.y = b;
-    m_state = &Sprite::move_then_refund;
+    m_state = &CoinSprite::move_then_refund;
 }
 
-void Sprite::move_then_refund()
+void CoinSprite::move_then_refund()
 {
-    Vector2 v;
+    FxVec2 v;
     approach_linear(m_pos.x, m_target.x, m_step.x);
     approach_linear(m_pos.y, m_target.y, m_step.y);
     v.set_diff(&m_target, &m_pos);
@@ -897,10 +897,10 @@ void Sprite::move_then_refund()
     reset();
 }
 
-void Sprite::place_payout(Vector2* in)
+void CoinSprite::place_payout(FxVec2* in)
 {
-    Vector2 a;
-    Vector2 b;
+    FxVec2 a;
+    FxVec2 b;
     m_pos.x = in->x;
     m_pos.y = in->y;
     m_delay = 0;
@@ -923,12 +923,12 @@ void Sprite::place_payout(Vector2* in)
             y = -y;
         m_step.y = y;
     }
-    m_state = &Sprite::fly_to_counter;
+    m_state = &CoinSprite::fly_to_counter;
 }
 
-void Sprite::fly_to_counter()
+void CoinSprite::fly_to_counter()
 {
-    Vector2 t;
+    FxVec2 t;
     if (approach_linear2(m_delay, 0, 1) == 0)
         return;
     approach_linear(m_pos.x, m_target.x, m_step.x);
@@ -940,14 +940,14 @@ void Sprite::fly_to_counter()
         return;
     if (approach_linear2(m_delay, 0, 1) == 0)
         return;
-    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_GET);
+    Audio::play_bank2_2_d(NCS_SE_MGM_COIN_GET);
     mg_gain_credits(1);
     approach_linear(s_mg_coins_payout_left, 0, 1);
     reset();
 }
 
-inline Sprite::~Sprite()
+inline CoinSprite::~CoinSprite()
 { }
 
-inline Sprite::Sprite()
+inline CoinSprite::CoinSprite()
 { }

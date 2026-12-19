@@ -14,7 +14,7 @@ enum DAObjKumoActorId {
     ACTOR_OBJ_KUMO = 314,
 };
 
-extern ModelFile g_ov039_obj_kumo_model_file;
+extern ModelFileRef g_ov039_obj_kumo_model_file;
 extern int s_kumo_load_count;
 
 daObjKumo_c* da_obj_kumo_c_class_init(void)
@@ -71,6 +71,6 @@ void daObjKumo_c::update_model_matrix()
 }
 
 int s_kumo_load_count;
-ModelFile g_ov039_obj_kumo_model_file(ASSET_OBJ_KUMO_BMD);
+ModelFileRef g_ov039_obj_kumo_model_file(ASSET_OBJ_KUMO_BMD);
 
 int s_kumo_bss_tail[2];

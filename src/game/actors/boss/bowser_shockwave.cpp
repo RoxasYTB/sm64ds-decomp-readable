@@ -20,9 +20,9 @@ enum DaFRingCAssetId {
 
 int s_shockwave_band_scales[] = { 0x787, 0x800, 0x0f0f, 0x1000 };
 
-extern AnimFile g_kpa_shwave_animation_file;
-extern TexSeqFile g_kpa_shwave_texture_sequence_file;
-extern ModelFile g_kpa_shwave_model_file;
+extern AnimationFileRef g_kpa_shwave_animation_file;
+extern TexPatternFileRef g_kpa_shwave_texture_sequence_file;
+extern ModelFileRef g_kpa_shwave_model_file;
 
 extern BMAFile s_f_ring_mat_anim;
 extern BTAFile s_f_ring_tex_anim;
@@ -40,14 +40,14 @@ s32 daFRing_c::cleanup_resources()
 
 s32 daFRing_c::render()
 {
-    m_texture_sequence1.Update(m_anm_model1.data);
-    m_texture_sequence2.Update(m_anm_model2.data);
-    m_material_changer1.Update(m_anm_model1.data);
-    m_material_changer2.Update(m_anm_model2.data);
-    m_texture_transformer1.Update(m_anm_model1.data);
-    m_texture_transformer2.Update(m_anm_model2.data);
+    m_texture_sequence1.refresh_frame(m_anm_model1.data);
+    m_texture_sequence2.refresh_frame(m_anm_model2.data);
+    m_material_changer1.refresh_frame(m_anm_model1.data);
+    m_material_changer2.refresh_frame(m_anm_model2.data);
+    m_texture_transformer1.refresh_frame(m_anm_model1.data);
+    m_texture_transformer2.refresh_frame(m_anm_model2.data);
     m_anm_model1.render(0);
-    Vector3 scale;
+    FxVec3 scale;
     scale.x = FX32_CONST(0.5);
     scale.y = FX32_CONST(0.5);
     scale.z = FX32_CONST(0.5);
@@ -57,9 +57,9 @@ s32 daFRing_c::render()
 
 s32 daFRing_c::behavior()
 {
-    mFrame++;
+    m_frame++;
     daPly_c* player = closest_player();
-    unsigned int frame = mFrame;
+    unsigned int frame = m_frame;
     int reach = frame * FRING_REACH_PER_FRAME;
     if (player != 0 && frame < FRING_LAST_FRAME && player->m_is_airborne == 0) {
         int dist = vec3_horz_dist(&m_pos, &player->m_pos);
@@ -124,13 +124,13 @@ s32 daFRing_c::init_resources()
     m_texture_transformer1.set_file(s_f_ring_tex_anim, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_texture_transformer2.set_file(s_f_ring_tex_anim, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
-    mFrame = 0;
+    m_frame = 0;
     return 1;
 }
 
-ModelFile g_kpa_shwave_model_file(ASSET_KPA_SHWAVE_BMD);
-AnimFile g_kpa_shwave_animation_file(ASSET_KPA_SHWAVE_BCA);
-TexSeqFile g_kpa_shwave_texture_sequence_file(ASSET_KPA_SHWAVE_BTP);
+ModelFileRef g_kpa_shwave_model_file(ASSET_KPA_SHWAVE_BMD);
+AnimationFileRef g_kpa_shwave_animation_file(ASSET_KPA_SHWAVE_BCA);
+TexPatternFileRef g_kpa_shwave_texture_sequence_file(ASSET_KPA_SHWAVE_BTP);
 
 u8 s_f_ring_bss_tail[0xc];
 

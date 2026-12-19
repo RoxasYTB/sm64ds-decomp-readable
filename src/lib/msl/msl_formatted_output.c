@@ -30,27 +30,27 @@
 #define MSL_HEX_ZERO_BUF       6
 
 typedef struct {
-    unsigned char justification_options;
-    unsigned char sign_options;
-    unsigned char precision_specified;
-    unsigned char alternate_form;
-    unsigned char argument_options;
-    unsigned char conversion_char;
-    char fill_char;
-    char pad7;
-    int field_width;
-    int precision;
-} print_format;
+    unsigned char justify;
+    unsigned char sign_flags;
+    unsigned char has_precision;
+    unsigned char alt_flag;
+    unsigned char arg_size;
+    unsigned char conversion;
+    char pad_char;
+    char pad_byte_07;
+    int min_width;
+    int prec_digits;
+} PrintSpec;
 
 typedef struct {
-    unsigned char sgn;
+    unsigned char sign_flag;
     unsigned char unused;
-    short exp;
+    short exponent10;
     struct {
         unsigned char length;
-        unsigned char text[36];
-    } sig;
-} decimal;
+        unsigned char digits_text[36];
+    } significand;
+} DecimalForm;
 
 enum {
     only_minus = 0,
@@ -63,19 +63,19 @@ enum {
     zero_fill = 2
 };
 enum {
-    normal_argument = 0,
-    char_argument,
-    short_argument,
-    long_argument,
-    intmax_argument,
-    size_t_argument,
-    ptrdiff_argument,
-    long_long_argument,
-    long_double_argument,
-    wchar_argument
+    ARG_NORMAL = 0,
+    ARG_CHAR,
+    ARG_SHORT,
+    ARG_LONG,
+    ARG_INTMAX,
+    ARG_SIZE_T,
+    ARG_PTRDIFF,
+    ARG_LONG_LONG,
+    ARG_LONG_DOUBLE,
+    ARG_WCHAR
 };
 
-extern void __num2dec(void* f, double x, void* d);
+extern void __num2dec(void* fval, double x, void* d);
 extern int _dls(double a, double b);
 extern double fabs(double x);
 extern const unsigned short __msl_ctype_map[132];
@@ -90,137 +90,137 @@ extern char sNanUpperString[];
 extern char sNanLowerString[];
 extern char sHexZeroString[];
 
-#define ISUPPER(c) (((c) < 0 || (c) >= 128) ? 0 : (__msl_ctype_map[c] & 0x200))
-#define isdigit_(c) ((c) < 0 || (c) >= 128 ? 0 : __msl_ctype_map[c] & 8)
+#define ISUPPER(conv_ch) (((conv_ch) < 0 || (conv_ch) >= 128) ? 0 : (__msl_ctype_map[conv_ch] & 0x200))
+#define isdigit_(conv_ch) ((conv_ch) < 0 || (conv_ch) >= 128 ? 0 : __msl_ctype_map[conv_ch] & 8)
 
-unsigned char* parse_format(unsigned char* format_string, char** arg, print_format* format);
-char* long2str(long num, char* buff_end, print_format format);
-char* longlong2str(long long num, char* buff_end, print_format format);
-char* double2hex(double x, char* buff_end, print_format format);
-void round_decimal(Decimal* dec, int new_length);
-char* float2str(double x, char* buff_end, print_format format);
+unsigned char* parse_conversion(unsigned char* format_string, char** arg, PrintSpec* format);
+char* format_long(long number, char* buff_end, PrintSpec format);
+char* format_long_long(long long number, char* buff_end, PrintSpec format);
+char* format_double_hex(double x, char* buff_end, PrintSpec format);
+void round_decimal_digits(DecimalDigits* dec, int new_length);
+char* format_float(double x, char* buff_end, PrintSpec format);
 
-unsigned char* parse_format(unsigned char* format_string, char** arg, print_format* format)
+unsigned char* parse_conversion(unsigned char* format_string, char** arg, PrintSpec* format)
 {
-    print_format f;
+    PrintSpec fval;
     unsigned char* s = format_string;
-    int c;
+    int conv_ch;
     int flag_found;
 
-    f.justification_options = right_justification;
-    f.sign_options = only_minus;
-    f.precision_specified = 0;
-    f.alternate_form = 0;
-    f.argument_options = normal_argument;
-    f.field_width = 0;
-    f.precision = 0;
+    fval.justify = right_justification;
+    fval.sign_flags = only_minus;
+    fval.has_precision = 0;
+    fval.alt_flag = 0;
+    fval.arg_size = ARG_NORMAL;
+    fval.min_width = 0;
+    fval.prec_digits = 0;
 
     s = (format_string + 1);
-    if ((c = *s) == '%') {
-        f.conversion_char = c;
-        *format = f;
+    if ((conv_ch = *s) == '%') {
+        fval.conversion = conv_ch;
+        *format = fval;
         return s + 1;
     }
 
     do {
         flag_found = 1;
 
-        switch (c) {
+        switch (conv_ch) {
             case '-':
-                f.justification_options = left_justification;
+                fval.justify = left_justification;
                 break;
             case '+':
-                f.sign_options = sign_always;
+                fval.sign_flags = sign_always;
                 break;
             case ' ':
-                if (f.sign_options != sign_always)
-                    f.sign_options = space_holder;
+                if (fval.sign_flags != sign_always)
+                    fval.sign_flags = space_holder;
                 break;
             case '#':
-                f.alternate_form = 1;
+                fval.alt_flag = 1;
                 break;
             case '0':
-                if (f.justification_options != left_justification)
-                    f.justification_options = zero_fill;
+                if (fval.justify != left_justification)
+                    fval.justify = zero_fill;
                 break;
             default:
                 flag_found = 0;
                 break;
         }
-    } while (flag_found && (c = *++s, 1));
+    } while (flag_found && (conv_ch = *++s, 1));
 
-    if (c == '*') {
+    if (conv_ch == '*') {
         *arg += sizeof(int);
         {
             int* slot = (int*)(*arg - sizeof(int));
-            if ((f.field_width = *slot) < 0) {
-                f.justification_options = left_justification;
-                f.field_width = -f.field_width;
+            if ((fval.min_width = *slot) < 0) {
+                fval.justify = left_justification;
+                fval.min_width = -fval.min_width;
             }
         }
-        c = *++s;
+        conv_ch = *++s;
     } else {
-        while (isdigit_(c)) {
-            f.field_width = (f.field_width * MSL_BASE_DEC) + (c - '0');
-            c = *++s;
+        while (isdigit_(conv_ch)) {
+            fval.min_width = (fval.min_width * MSL_BASE_DEC) + (conv_ch - '0');
+            conv_ch = *++s;
         }
     }
 
-    if (f.field_width > MSL_PRINTF_MAX_DIGITS) {
-        f.conversion_char = MSL_INVALID_CONVERSION;
-        *format = f;
+    if (fval.min_width > MSL_PRINTF_MAX_DIGITS) {
+        fval.conversion = MSL_INVALID_CONVERSION;
+        *format = fval;
         return s + 1;
     }
 
-    if (c == '.') {
-        f.precision_specified = 1;
+    if (conv_ch == '.') {
+        fval.has_precision = 1;
 
-        c = *++s;
+        conv_ch = *++s;
 
-        if (c == '*') {
+        if (conv_ch == '*') {
             *arg += sizeof(int);
             {
                 int* slot = (int*)(*arg - sizeof(int));
-                if ((f.precision = *slot) < 0)
-                    f.precision_specified = 0;
+                if ((fval.prec_digits = *slot) < 0)
+                    fval.has_precision = 0;
             }
-            c = *++s;
+            conv_ch = *++s;
         } else {
-            while (isdigit_(c)) {
-                f.precision = (f.precision * MSL_BASE_DEC) + (c - '0');
-                c = *++s;
+            while (isdigit_(conv_ch)) {
+                fval.prec_digits = (fval.prec_digits * MSL_BASE_DEC) + (conv_ch - '0');
+                conv_ch = *++s;
             }
         }
     }
 
     flag_found = 1;
 
-    switch (c) {
+    switch (conv_ch) {
         case 'h':
-            f.argument_options = short_argument;
+            fval.arg_size = ARG_SHORT;
             if (*(s + 1) == 'h') {
-                f.argument_options = char_argument;
-                c = *++s;
+                fval.arg_size = ARG_CHAR;
+                conv_ch = *++s;
             }
             break;
         case 'l':
-            f.argument_options = long_argument;
+            fval.arg_size = ARG_LONG;
             if (*(s + 1) == 'l') {
-                f.argument_options = long_long_argument;
-                c = *++s;
+                fval.arg_size = ARG_LONG_LONG;
+                conv_ch = *++s;
             }
             break;
         case 'L':
-            f.argument_options = long_double_argument;
+            fval.arg_size = ARG_LONG_DOUBLE;
             break;
         case 'j':
-            f.argument_options = intmax_argument;
+            fval.arg_size = ARG_INTMAX;
             break;
         case 'z':
-            f.argument_options = size_t_argument;
+            fval.arg_size = ARG_SIZE_T;
             break;
         case 't':
-            f.argument_options = ptrdiff_argument;
+            fval.arg_size = ARG_PTRDIFF;
             break;
         default:
             flag_found = 0;
@@ -228,419 +228,419 @@ unsigned char* parse_format(unsigned char* format_string, char** arg, print_form
     }
 
     if (flag_found)
-        c = *++s;
+        conv_ch = *++s;
 
-    f.conversion_char = c;
+    fval.conversion = conv_ch;
 
-    switch (c) {
+    switch (conv_ch) {
         case 'd':
         case 'i':
         case 'o':
         case 'u':
         case 'x':
         case 'X':
-            if (f.argument_options == long_double_argument) {
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.arg_size == ARG_LONG_DOUBLE) {
+                fval.conversion = MSL_INVALID_CONVERSION;
                 break;
             }
-            if (!f.precision_specified)
-                f.precision = 1;
-            else if (f.justification_options == zero_fill)
-                f.justification_options = right_justification;
+            if (!fval.has_precision)
+                fval.prec_digits = 1;
+            else if (fval.justify == zero_fill)
+                fval.justify = right_justification;
             break;
 
         case 'f':
         case 'F':
-            if (f.argument_options == short_argument
-                || (unsigned char)(f.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) {
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.arg_size == ARG_SHORT
+                || (unsigned char)(fval.arg_size + 0xFC) <= (ARG_LONG_LONG - ARG_INTMAX)) {
+                fval.conversion = MSL_INVALID_CONVERSION;
                 break;
             }
-            if (!f.precision_specified)
-                f.precision = MSL_DEFAULT_PRECISION;
+            if (!fval.has_precision)
+                fval.prec_digits = MSL_DEFAULT_PRECISION;
             break;
 
         case 'a':
         case 'A':
-            if (!f.precision_specified)
-                f.precision = MSL_HEXFLOAT_PRECISION;
-            if (f.argument_options == short_argument || f.argument_options == intmax_argument
-                || f.argument_options == size_t_argument || f.argument_options == ptrdiff_argument
-                || f.argument_options == long_long_argument || f.argument_options == char_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (!fval.has_precision)
+                fval.prec_digits = MSL_HEXFLOAT_PRECISION;
+            if (fval.arg_size == ARG_SHORT || fval.arg_size == ARG_INTMAX
+                || fval.arg_size == ARG_SIZE_T || fval.arg_size == ARG_PTRDIFF
+                || fval.arg_size == ARG_LONG_LONG || fval.arg_size == ARG_CHAR)
+                fval.conversion = MSL_INVALID_CONVERSION;
             break;
 
         case 'g':
         case 'G':
-            if (f.precision == 0)
-                f.precision = 1;
+            if (fval.prec_digits == 0)
+                fval.prec_digits = 1;
         case 'e':
         case 'E':
-            if (f.argument_options == short_argument || f.argument_options == intmax_argument
-                || f.argument_options == size_t_argument || f.argument_options == ptrdiff_argument
-                || f.argument_options == long_long_argument || f.argument_options == char_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
-            else if (!f.precision_specified)
-                f.precision = MSL_DEFAULT_PRECISION;
+            if (fval.arg_size == ARG_SHORT || fval.arg_size == ARG_INTMAX
+                || fval.arg_size == ARG_SIZE_T || fval.arg_size == ARG_PTRDIFF
+                || fval.arg_size == ARG_LONG_LONG || fval.arg_size == ARG_CHAR)
+                fval.conversion = MSL_INVALID_CONVERSION;
+            else if (!fval.has_precision)
+                fval.prec_digits = MSL_DEFAULT_PRECISION;
             break;
 
         case 'p':
-            f.conversion_char = 'x';
-            f.alternate_form = 1;
-            f.argument_options = long_argument;
-            f.precision = MSL_POINTER_PRECISION;
+            fval.conversion = 'x';
+            fval.alt_flag = 1;
+            fval.arg_size = ARG_LONG;
+            fval.prec_digits = MSL_POINTER_PRECISION;
             break;
 
         case 'c':
-            if (f.argument_options == long_argument)
-                f.argument_options = wchar_argument;
-            else if (f.precision_specified || f.argument_options != normal_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.arg_size == ARG_LONG)
+                fval.arg_size = ARG_WCHAR;
+            else if (fval.has_precision || fval.arg_size != ARG_NORMAL)
+                fval.conversion = MSL_INVALID_CONVERSION;
             break;
 
         case 's':
-            if (f.argument_options == long_argument)
-                f.argument_options = wchar_argument;
-            else if (f.argument_options != normal_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.arg_size == ARG_LONG)
+                fval.arg_size = ARG_WCHAR;
+            else if (fval.arg_size != ARG_NORMAL)
+                fval.conversion = MSL_INVALID_CONVERSION;
             break;
 
         case 'n':
-            if (f.argument_options == long_double_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.arg_size == ARG_LONG_DOUBLE)
+                fval.conversion = MSL_INVALID_CONVERSION;
             break;
 
         default:
-            f.conversion_char = MSL_INVALID_CONVERSION;
+            fval.conversion = MSL_INVALID_CONVERSION;
             break;
     }
 
-    *format = f;
+    *format = fval;
     return s + 1;
 }
 
-char* long2str(long num, char* buff_end, print_format format)
+char* format_long(long number, char* buff_end, PrintSpec format)
 {
     unsigned long unsigned_num, base;
-    char* p;
-    int n, digits;
+    char* cursor;
+    int count, n_digits;
     int minus_sign = 0;
 
-    unsigned_num = (unsigned long)num;
-    digits = minus_sign;
-    p = buff_end;
-    *--p = digits;
+    unsigned_num = (unsigned long)number;
+    n_digits = minus_sign;
+    cursor = buff_end;
+    *--cursor = n_digits;
 
-    if (!num && !format.precision && !(format.alternate_form && format.conversion_char == 'o'))
-        return p;
+    if (!number && !format.prec_digits && !(format.alt_flag && format.conversion == 'o'))
+        return cursor;
 
-    switch (format.conversion_char) {
+    switch (format.conversion) {
         case 'd':
         case 'i':
             base = MSL_BASE_DEC;
-            if (num < 0) {
+            if (number < 0) {
                 minus_sign = 1;
                 unsigned_num = -unsigned_num;
             }
             break;
         case 'o':
             base = MSL_BASE_OCT;
-            format.sign_options = only_minus;
+            format.sign_flags = only_minus;
             break;
         case 'u':
             base = MSL_BASE_DEC;
-            format.sign_options = only_minus;
+            format.sign_flags = only_minus;
             break;
         case 'x':
         case 'X':
             base = MSL_BASE_HEX;
-            format.sign_options = only_minus;
+            format.sign_flags = only_minus;
             break;
     }
 
     do {
-        n = unsigned_num % base;
+        count = unsigned_num % base;
         unsigned_num /= base;
-        if (n < MSL_BASE_DEC)
-            n += '0';
-        else if (format.conversion_char == 'x')
-            n += 'a' - MSL_BASE_DEC;
+        if (count < MSL_BASE_DEC)
+            count += '0';
+        else if (format.conversion == 'x')
+            count += 'a' - MSL_BASE_DEC;
         else
-            n += 'A' - MSL_BASE_DEC;
-        *--p = n;
-        ++digits;
+            count += 'A' - MSL_BASE_DEC;
+        *--cursor = count;
+        ++n_digits;
     } while (unsigned_num != 0);
 
-    if (base == MSL_BASE_OCT && format.alternate_form && *(unsigned char*)p != '0') {
-        *--p = '0';
-        ++digits;
+    if (base == MSL_BASE_OCT && format.alt_flag && *(unsigned char*)cursor != '0') {
+        *--cursor = '0';
+        ++n_digits;
     }
 
-    if (format.justification_options == zero_fill) {
-        format.precision = format.field_width;
-        if (minus_sign || format.sign_options != only_minus)
-            --format.precision;
-        if (base == MSL_BASE_HEX && format.alternate_form)
-            format.precision -= MSL_HEX_PREFIX_LEN;
+    if (format.justify == zero_fill) {
+        format.prec_digits = format.min_width;
+        if (minus_sign || format.sign_flags != only_minus)
+            --format.prec_digits;
+        if (base == MSL_BASE_HEX && format.alt_flag)
+            format.prec_digits -= MSL_HEX_PREFIX_LEN;
     }
 
-    if ((buff_end - p) + format.precision > MSL_PRINTF_MAX_DIGITS)
+    if ((buff_end - cursor) + format.prec_digits > MSL_PRINTF_MAX_DIGITS)
         return 0;
 
-    while (digits < format.precision) {
-        *--p = '0';
-        ++digits;
+    while (n_digits < format.prec_digits) {
+        *--cursor = '0';
+        ++n_digits;
     }
 
-    if (base == MSL_BASE_HEX && format.alternate_form) {
-        *--p = format.conversion_char;
-        *--p = '0';
+    if (base == MSL_BASE_HEX && format.alt_flag) {
+        *--cursor = format.conversion;
+        *--cursor = '0';
     }
 
     if (minus_sign)
-        *--p = '-';
-    else if (format.sign_options == sign_always)
-        *--p = '+';
-    else if (format.sign_options == space_holder)
-        *--p = ' ';
+        *--cursor = '-';
+    else if (format.sign_flags == sign_always)
+        *--cursor = '+';
+    else if (format.sign_flags == space_holder)
+        *--cursor = ' ';
 
-    return p;
+    return cursor;
 }
 
-char* longlong2str(long long num, char* buff_end, print_format format)
+char* format_long_long(long long number, char* buff_end, PrintSpec format)
 {
     unsigned long long base;
-    char* p;
-    int n, digits;
+    char* cursor;
+    int count, n_digits;
     int minus_sign = 0;
 
-    digits = minus_sign;
-    p = buff_end;
-    *--p = digits;
+    n_digits = minus_sign;
+    cursor = buff_end;
+    *--cursor = n_digits;
 
-    if (!num && !format.precision && !(format.alternate_form && format.conversion_char == 'o'))
-        return p;
+    if (!number && !format.prec_digits && !(format.alt_flag && format.conversion == 'o'))
+        return cursor;
 
-    switch (format.conversion_char) {
+    switch (format.conversion) {
         case 'd':
         case 'i':
             base = MSL_BASE_DEC;
-            if (num < 0) {
+            if (number < 0) {
                 minus_sign = 1;
-                num = -num;
+                number = -number;
             }
             break;
         case 'o':
             base = MSL_BASE_OCT;
-            format.sign_options = only_minus;
+            format.sign_flags = only_minus;
             break;
         case 'u':
             base = MSL_BASE_DEC;
-            format.sign_options = only_minus;
+            format.sign_flags = only_minus;
             break;
         case 'x':
         case 'X':
             base = MSL_BASE_HEX;
-            format.sign_options = only_minus;
+            format.sign_flags = only_minus;
             break;
     }
 
     do {
-        n = num % base;
-        num /= base;
-        if (n < MSL_BASE_DEC)
-            n += '0';
-        else if (format.conversion_char == 'x')
-            n += 'a' - MSL_BASE_DEC;
+        count = number % base;
+        number /= base;
+        if (count < MSL_BASE_DEC)
+            count += '0';
+        else if (format.conversion == 'x')
+            count += 'a' - MSL_BASE_DEC;
         else
-            n += 'A' - MSL_BASE_DEC;
-        *--p = n;
-        ++digits;
-    } while (num != 0);
+            count += 'A' - MSL_BASE_DEC;
+        *--cursor = count;
+        ++n_digits;
+    } while (number != 0);
 
-    if (base == MSL_BASE_OCT && format.alternate_form && (unsigned char)*p != '0') {
-        *--p = '0';
-        ++digits;
+    if (base == MSL_BASE_OCT && format.alt_flag && (unsigned char)*cursor != '0') {
+        *--cursor = '0';
+        ++n_digits;
     }
 
-    if (format.justification_options == zero_fill) {
-        format.precision = format.field_width;
-        if (minus_sign || format.sign_options != only_minus)
-            --format.precision;
-        if (base == MSL_BASE_HEX && format.alternate_form)
-            format.precision -= MSL_HEX_PREFIX_LEN;
+    if (format.justify == zero_fill) {
+        format.prec_digits = format.min_width;
+        if (minus_sign || format.sign_flags != only_minus)
+            --format.prec_digits;
+        if (base == MSL_BASE_HEX && format.alt_flag)
+            format.prec_digits -= MSL_HEX_PREFIX_LEN;
     }
 
-    if ((buff_end - p) + format.precision > MSL_PRINTF_MAX_DIGITS)
+    if ((buff_end - cursor) + format.prec_digits > MSL_PRINTF_MAX_DIGITS)
         return 0;
 
-    while (digits < format.precision) {
-        *--p = '0';
-        ++digits;
+    while (n_digits < format.prec_digits) {
+        *--cursor = '0';
+        ++n_digits;
     }
 
-    if (base == MSL_BASE_HEX && format.alternate_form) {
-        *--p = format.conversion_char;
-        *--p = '0';
+    if (base == MSL_BASE_HEX && format.alt_flag) {
+        *--cursor = format.conversion;
+        *--cursor = '0';
     }
 
     if (minus_sign)
-        *--p = '-';
-    else if (format.sign_options == sign_always)
-        *--p = '+';
-    else if (format.sign_options == space_holder)
-        *--p = ' ';
+        *--cursor = '-';
+    else if (format.sign_flags == sign_always)
+        *--cursor = '+';
+    else if (format.sign_flags == space_holder)
+        *--cursor = ' ';
 
-    return p;
+    return cursor;
 }
 
-char* double2hex(double x, char* buff_end, print_format format)
+char* format_double_hex(double x, char* buff_end, PrintSpec format)
 {
     decform form;
-    print_format exp_format;
-    decimal dec;
-    char* p;
-    unsigned char digit;
-    unsigned long exponent;
-    int prec;
-    int sign_opt;
-    int alt;
-    int code;
+    PrintSpec e_spec;
+    DecimalForm dec;
+    char* cursor;
+    unsigned char digit_value;
+    unsigned long exp_value;
+    int prec_value;
+    int sign_mode;
+    int alt_form;
+    int conv_code;
     int i;
     unsigned char* q;
     unsigned char* r;
-    int n;
+    int count;
     int bitpos;
 
-    prec = format.precision;
-    code = format.conversion_char;
-    alt = format.alternate_form;
-    sign_opt = format.sign_options;
+    prec_value = format.prec_digits;
+    conv_code = format.conversion;
+    alt_form = format.alt_flag;
+    sign_mode = format.sign_flags;
 
-    if (prec > MSL_PRINTF_MAX_DIGITS)
+    if (prec_value > MSL_PRINTF_MAX_DIGITS)
         return 0;
 
     form.style = 0;
-    form.digits = MSL_DECIMAL_DIGITS;
+    form.n_digits = MSL_DECIMAL_DIGITS;
 
     __num2dec(&form, x, &dec);
 
     if (fabs(x) == 0.0) {
-        p = buff_end - MSL_HEX_ZERO_BUF;
-        strcpy(p, sHexZeroString);
-        return p;
+        cursor = buff_end - MSL_HEX_ZERO_BUF;
+        strcpy(cursor, sHexZeroString);
+        return cursor;
     }
 
-    if (dec.sig.text[0] == 'I') {
-        if (dec.sgn) {
-            p = buff_end - MSL_NEG_INF_BUF;
-            if (code == 'A')
-                strcpy(p, sNegInfUpperString);
+    if (dec.significand.digits_text[0] == 'I') {
+        if (dec.sign_flag) {
+            cursor = buff_end - MSL_NEG_INF_BUF;
+            if (conv_code == 'A')
+                strcpy(cursor, sNegInfUpperString);
             else
-                strcpy(p, sNegInfLowerString);
+                strcpy(cursor, sNegInfLowerString);
         } else {
-            p = buff_end - MSL_INF_BUF;
-            if (code == 'A')
-                strcpy(p, sInfUpperString);
+            cursor = buff_end - MSL_INF_BUF;
+            if (conv_code == 'A')
+                strcpy(cursor, sInfUpperString);
             else
-                strcpy(p, sInfLowerString);
+                strcpy(cursor, sInfLowerString);
         }
-        return p;
-    } else if (dec.sig.text[0] == 'N') {
-        if (dec.sgn) {
-            p = buff_end - MSL_NEG_INF_BUF;
-            if (code == 'A')
-                strcpy(p, sNegNanUpperString);
+        return cursor;
+    } else if (dec.significand.digits_text[0] == 'N') {
+        if (dec.sign_flag) {
+            cursor = buff_end - MSL_NEG_INF_BUF;
+            if (conv_code == 'A')
+                strcpy(cursor, sNegNanUpperString);
             else
-                strcpy(p, sNegNanLowerString);
+                strcpy(cursor, sNegNanLowerString);
         } else {
-            p = buff_end - MSL_INF_BUF;
-            if (code == 'A')
-                strcpy(p, sNanUpperString);
+            cursor = buff_end - MSL_INF_BUF;
+            if (conv_code == 'A')
+                strcpy(cursor, sNanUpperString);
             else
-                strcpy(p, sNanLowerString);
+                strcpy(cursor, sNanLowerString);
         }
-        return p;
+        return cursor;
     }
 
-    exp_format.justification_options = right_justification;
-    exp_format.sign_options = sign_always;
-    exp_format.precision_specified = 0;
-    exp_format.alternate_form = 0;
-    exp_format.argument_options = 0;
-    exp_format.field_width = 0;
-    exp_format.precision = 1;
-    exp_format.conversion_char = 'd';
+    e_spec.justify = right_justification;
+    e_spec.sign_flags = sign_always;
+    e_spec.has_precision = 0;
+    e_spec.alt_flag = 0;
+    e_spec.arg_size = 0;
+    e_spec.min_width = 0;
+    e_spec.prec_digits = 1;
+    e_spec.conversion = 'd';
 
     q = (unsigned char*)&x;
 
     for (i = 0; i < MSL_DOUBLE_HALF_BYTES; i++) {
-        digit = q[i];
+        digit_value = q[i];
         q[i] = q[MSL_DOUBLE_LAST_BYTE - i];
-        q[MSL_DOUBLE_LAST_BYTE - i] = digit;
+        q[MSL_DOUBLE_LAST_BYTE - i] = digit_value;
     }
 
-    exponent = (((unsigned char*)&x)[0] << 25 | ((unsigned char*)&x)[1] << 17);
-    exponent = (exponent >> 21) & MSL_DOUBLE_EXP_MASK;
+    exp_value = (((unsigned char*)&x)[0] << 25 | ((unsigned char*)&x)[1] << 17);
+    exp_value = (exp_value >> 21) & MSL_DOUBLE_EXP_MASK;
 
-    p = long2str(exponent - MSL_DOUBLE_EXP_BIAS, buff_end, exp_format);
+    cursor = format_long(exp_value - MSL_DOUBLE_EXP_BIAS, buff_end, e_spec);
 
-    if (code == 'a')
-        *--p = 'p';
+    if (conv_code == 'a')
+        *--cursor = 'p';
     else
-        *--p = 'P';
+        *--cursor = 'P';
 
-    bitpos = prec * MSL_HEX_DIGIT_BITS + (MSL_DOUBLE_HEADER_BITS - 1);
+    bitpos = prec_value * MSL_HEX_DIGIT_BITS + (MSL_DOUBLE_HEADER_BITS - 1);
     r = (unsigned char*)&x;
 
-    for (n = prec; n >= 1; n--) {
+    for (count = prec_value; count >= 1; count--) {
         if (bitpos < MSL_DOUBLE_BITS) {
-            digit = r[bitpos >> 3] >> (MSL_BYTE_LAST_BIT - (bitpos & MSL_BYTE_LAST_BIT));
+            digit_value = r[bitpos >> 3] >> (MSL_BYTE_LAST_BIT - (bitpos & MSL_BYTE_LAST_BIT));
 
             if ((bitpos & ~MSL_BYTE_LAST_BIT) != ((bitpos - MSL_HEX_DIGIT_BITS) & ~MSL_BYTE_LAST_BIT))
-                digit |= (r[(bitpos >> 3) - 1] << 8) >> (MSL_BYTE_LAST_BIT - (bitpos & MSL_BYTE_LAST_BIT));
+                digit_value |= (r[(bitpos >> 3) - 1] << 8) >> (MSL_BYTE_LAST_BIT - (bitpos & MSL_BYTE_LAST_BIT));
 
-            digit &= MSL_NIBBLE_MASK;
+            digit_value &= MSL_NIBBLE_MASK;
 
-            if (digit < MSL_BASE_DEC)
-                digit += '0';
-            else if (code == 'a')
-                digit += 'a' - MSL_BASE_DEC;
+            if (digit_value < MSL_BASE_DEC)
+                digit_value += '0';
+            else if (conv_code == 'a')
+                digit_value += 'a' - MSL_BASE_DEC;
             else
-                digit += 'A' - MSL_BASE_DEC;
+                digit_value += 'A' - MSL_BASE_DEC;
         } else {
-            digit = '0';
+            digit_value = '0';
         }
 
-        *--p = digit;
+        *--cursor = digit_value;
         bitpos -= MSL_HEX_DIGIT_BITS;
     }
 
-    if (prec || alt)
-        *--p = '.';
+    if (prec_value || alt_form)
+        *--cursor = '.';
 
-    *--p = '1';
+    *--cursor = '1';
 
-    if (code == 'a')
-        *--p = 'x';
+    if (conv_code == 'a')
+        *--cursor = 'x';
     else
-        *--p = 'X';
+        *--cursor = 'X';
 
-    *--p = '0';
+    *--cursor = '0';
 
-    if (dec.sgn)
-        *--p = '-';
-    else if (sign_opt == sign_always)
-        *--p = '+';
-    else if (sign_opt == space_holder)
-        *--p = ' ';
+    if (dec.sign_flag)
+        *--cursor = '-';
+    else if (sign_mode == sign_always)
+        *--cursor = '+';
+    else if (sign_mode == space_holder)
+        *--cursor = ' ';
 
-    return p;
+    return cursor;
 }
 
-void round_decimal(Decimal* dec, int new_length)
+void round_decimal_digits(DecimalDigits* dec, int new_length)
 {
-    unsigned char* digits;
+    unsigned char* n_digits;
     unsigned char* q;
     unsigned char* end;
     unsigned int d;
@@ -650,20 +650,20 @@ void round_decimal(Decimal* dec, int new_length)
 
     if (new_length < 0) {
     reset_value:
-        dec->exp = 0;
-        dec->sig.length = 1;
-        dec->sig.text[0] = '0';
+        dec->exponent10 = 0;
+        dec->significand.length = 1;
+        dec->significand.digits_text[0] = '0';
         return;
     }
-    len = dec->sig.length;
+    len = dec->significand.length;
     if (new_length >= len)
         return;
 
-    digits = &dec->sig.text[0];
-    q = digits + new_length + 1;
+    n_digits = &dec->significand.digits_text[0];
+    q = n_digits + new_length + 1;
     d = (*--q - '0') & MSL_BYTE_MASK;
     if (d == MSL_ROUND_HALF) {
-        end = digits + len;
+        end = n_digits + len;
         do {
             end--;
         } while (end > q && *end == '0');
@@ -691,125 +691,125 @@ void round_decimal(Decimal* dec, int new_length)
     if (carry != 0) {
         short* pc = (short*)((int)dec + 2);
         *pc = *pc + 1;
-        dec->sig.length = 1;
-        dec->sig.text[0] = '1';
+        dec->significand.length = 1;
+        dec->significand.digits_text[0] = '1';
         return;
     }
     if (new_length == 0)
         goto reset_value;
-    dec->sig.length = new_length;
+    dec->significand.length = new_length;
 }
 
-char* float2str(double x, char* buff_end, print_format format)
+char* format_float(double x, char* buff_end, PrintSpec format)
 {
     int int_digits;
-    int code;
+    int conv_code;
     decform form;
-    int prec;
-    int sign_opt;
+    int prec_value;
+    int sign_mode;
     unsigned char* q;
     int power;
-    int n;
+    int count;
     char sign;
-    int alt;
-    int digits;
-    Decimal dec;
-    unsigned char* p;
+    int alt_form;
+    int n_digits;
+    DecimalDigits dec;
+    unsigned char* cursor;
 
     form.style = 0;
-    form.digits = MSL_DECIMAL_DIGITS;
+    form.n_digits = MSL_DECIMAL_DIGITS;
 
-    code = format.conversion_char;
-    prec = (int)format.precision;
-    alt = format.alternate_form;
-    sign_opt = format.sign_options;
+    conv_code = format.conversion;
+    prec_value = (int)format.prec_digits;
+    alt_form = format.alt_flag;
+    sign_mode = format.sign_flags;
 
     __num2dec(&form, x, &dec);
 
-    p = dec.sig.text + dec.sig.length;
+    cursor = dec.significand.digits_text + dec.significand.length;
 
-    while (dec.sig.length > 1 && *--p == '0') {
-        --dec.sig.length;
-        ++dec.exp;
+    while (dec.significand.length > 1 && *--cursor == '0') {
+        --dec.significand.length;
+        ++dec.exponent10;
     }
 
-    switch (*dec.sig.text) {
+    switch (*dec.significand.digits_text) {
         case '0':
-            dec.exp = 0;
+            dec.exponent10 = 0;
             break;
 
         case 'I':
             if (_dls(x, 0.0)) {
-                p = (unsigned char*)buff_end - MSL_NEG_INF_BUF;
-                if (ISUPPER(code))
-                    strcpy((char*)p, sNegInfUpperString);
+                cursor = (unsigned char*)buff_end - MSL_NEG_INF_BUF;
+                if (ISUPPER(conv_code))
+                    strcpy((char*)cursor, sNegInfUpperString);
                 else
-                    strcpy((char*)p, sNegInfLowerString);
+                    strcpy((char*)cursor, sNegInfLowerString);
             } else {
-                p = (unsigned char*)buff_end - MSL_INF_BUF;
-                if (ISUPPER(code))
-                    strcpy((char*)p, sInfUpperString);
+                cursor = (unsigned char*)buff_end - MSL_INF_BUF;
+                if (ISUPPER(conv_code))
+                    strcpy((char*)cursor, sInfUpperString);
                 else
-                    strcpy((char*)p, sInfLowerString);
+                    strcpy((char*)cursor, sInfLowerString);
             }
-            return (char*)p;
+            return (char*)cursor;
 
         case 'N':
             if (dec.sign) {
-                p = (unsigned char*)buff_end - MSL_NEG_INF_BUF;
-                if (ISUPPER(code))
-                    strcpy((char*)p, sNegNanUpperString);
+                cursor = (unsigned char*)buff_end - MSL_NEG_INF_BUF;
+                if (ISUPPER(conv_code))
+                    strcpy((char*)cursor, sNegNanUpperString);
                 else
-                    strcpy((char*)p, sNegNanLowerString);
+                    strcpy((char*)cursor, sNegNanLowerString);
             } else {
-                p = (unsigned char*)buff_end - MSL_INF_BUF;
-                if (ISUPPER(code))
-                    strcpy((char*)p, sNanUpperString);
+                cursor = (unsigned char*)buff_end - MSL_INF_BUF;
+                if (ISUPPER(conv_code))
+                    strcpy((char*)cursor, sNanUpperString);
                 else
-                    strcpy((char*)p, sNanLowerString);
+                    strcpy((char*)cursor, sNanLowerString);
             }
-            return (char*)p;
+            return (char*)cursor;
     }
 
-    dec.exp += dec.sig.length - 1;
+    dec.exponent10 += dec.significand.length - 1;
 
-    p = (unsigned char*)buff_end;
-    *--p = 0;
+    cursor = (unsigned char*)buff_end;
+    *--cursor = 0;
 
-    switch (code) {
+    switch (conv_code) {
         case 'g':
         case 'G':
-            if (dec.sig.length > prec)
-                round_decimal(&dec, prec);
+            if (dec.significand.length > prec_value)
+                round_decimal_digits(&dec, prec_value);
 
-            if (dec.exp < -MSL_GENERAL_MIN_EXP || dec.exp >= prec) {
-                if (alt)
-                    --prec;
+            if (dec.exponent10 < -MSL_GENERAL_MIN_EXP || dec.exponent10 >= prec_value) {
+                if (alt_form)
+                    --prec_value;
                 else
-                    prec = dec.sig.length - 1;
+                    prec_value = dec.significand.length - 1;
 
-                if (code == 'g')
-                    code = 'e';
+                if (conv_code == 'g')
+                    conv_code = 'e';
                 else
-                    code = 'E';
+                    conv_code = 'E';
 
-                goto e_format;
+                goto use_e_format;
             }
 
-            if (alt)
-                prec -= dec.exp + 1;
-            else if ((prec = dec.sig.length - (dec.exp + 1)) < 0)
-                prec = 0;
+            if (alt_form)
+                prec_value -= dec.exponent10 + 1;
+            else if ((prec_value = dec.significand.length - (dec.exponent10 + 1)) < 0)
+                prec_value = 0;
 
-            goto f_format;
+            goto use_f_format;
 
         case 'e':
         case 'E':
-        e_format:
-            if (dec.sig.length > prec + 1)
-                round_decimal(&dec, prec + 1);
+        use_e_format:
+            if (dec.significand.length > prec_value + 1)
+                round_decimal_digits(&dec, prec_value + 1);
 
-            power = dec.exp;
+            power = dec.exponent10;
             sign = '+';
 
             if (power < 0) {
@@ -817,100 +817,100 @@ char* float2str(double x, char* buff_end, print_format format)
                 sign = '-';
             }
 
-            for (n = 0; power || n < MSL_EXP_MIN_DIGITS;) {
-                *--p = power % MSL_BASE_DEC + '0';
+            for (count = 0; power || count < MSL_EXP_MIN_DIGITS;) {
+                *--cursor = power % MSL_BASE_DEC + '0';
                 power /= MSL_BASE_DEC;
-                ++n;
+                ++count;
             }
 
-            *--p = sign;
-            *--p = code;
+            *--cursor = sign;
+            *--cursor = conv_code;
 
-            if (prec + (buff_end - (char*)p) > MSL_PRINTF_MAX_DIGITS)
+            if (prec_value + (buff_end - (char*)cursor) > MSL_PRINTF_MAX_DIGITS)
                 return 0;
 
-            if (dec.sig.length < prec + 1) {
-                n = prec + 2 - dec.sig.length;
+            if (dec.significand.length < prec_value + 1) {
+                count = prec_value + 2 - dec.significand.length;
 
-                while (--n)
-                    *--p = '0';
+                while (--count)
+                    *--cursor = '0';
             }
 
-            q = dec.sig.text + dec.sig.length;
-            n = dec.sig.length;
+            q = dec.significand.digits_text + dec.significand.length;
+            count = dec.significand.length;
 
-            while (--n)
-                *--p = *--q;
+            while (--count)
+                *--cursor = *--q;
 
-            if (prec || alt)
-                *--p = '.';
+            if (prec_value || alt_form)
+                *--cursor = '.';
 
-            *--p = *dec.sig.text;
+            *--cursor = *dec.significand.digits_text;
 
             if (dec.sign)
-                *--p = '-';
-            else if (sign_opt == sign_always)
-                *--p = '+';
-            else if (sign_opt == space_holder)
-                *--p = ' ';
+                *--cursor = '-';
+            else if (sign_mode == sign_always)
+                *--cursor = '+';
+            else if (sign_mode == space_holder)
+                *--cursor = ' ';
             break;
 
         case 'f':
         case 'F':
-        f_format:
-            if ((digits = dec.sig.length - dec.exp - 1) < 0)
-                digits = 0;
+        use_f_format:
+            if ((n_digits = dec.significand.length - dec.exponent10 - 1) < 0)
+                n_digits = 0;
 
-            if (digits > prec) {
-                round_decimal(&dec, dec.sig.length - (digits - prec));
+            if (n_digits > prec_value) {
+                round_decimal_digits(&dec, dec.significand.length - (n_digits - prec_value));
 
-                if ((digits = dec.sig.length - dec.exp - 1) < 0)
-                    digits = 0;
+                if ((n_digits = dec.significand.length - dec.exponent10 - 1) < 0)
+                    n_digits = 0;
             }
 
-            if ((int_digits = dec.exp + 1) < 0)
+            if ((int_digits = dec.exponent10 + 1) < 0)
                 int_digits = 0;
 
-            if (int_digits + digits > MSL_PRINTF_MAX_DIGITS)
+            if (int_digits + n_digits > MSL_PRINTF_MAX_DIGITS)
                 return 0;
 
-            q = dec.sig.text + dec.sig.length;
+            q = dec.significand.digits_text + dec.significand.length;
 
-            for (n = 0; n < prec - digits; ++n)
-                *--p = '0';
+            for (count = 0; count < prec_value - n_digits; ++count)
+                *--cursor = '0';
 
             {
                 int i;
-                for (i = 0; i < digits && i < dec.sig.length; ++i)
-                    *--p = *--q;
+                for (i = 0; i < n_digits && i < dec.significand.length; ++i)
+                    *--cursor = *--q;
 
-                for (; i < digits; ++i)
-                    *--p = '0';
+                for (; i < n_digits; ++i)
+                    *--cursor = '0';
             }
 
-            if (prec || alt)
-                *--p = '.';
+            if (prec_value || alt_form)
+                *--cursor = '.';
 
             if (int_digits) {
                 int i;
-                for (i = 0; i < int_digits - dec.sig.length; ++i)
-                    *--p = '0';
+                for (i = 0; i < int_digits - dec.significand.length; ++i)
+                    *--cursor = '0';
 
                 for (; i < int_digits; ++i)
-                    *--p = *--q;
+                    *--cursor = *--q;
             } else
-                *--p = '0';
+                *--cursor = '0';
 
             if (dec.sign)
-                *--p = '-';
-            else if (sign_opt == sign_always)
-                *--p = '+';
-            else if (sign_opt == space_holder)
-                *--p = ' ';
+                *--cursor = '-';
+            else if (sign_mode == sign_always)
+                *--cursor = '+';
+            else if (sign_mode == space_holder)
+                *--cursor = ' ';
             break;
     }
 
-    return (char*)p;
+    return (char*)cursor;
 }
 
 const unsigned short __msl_ctype_map[132] = {

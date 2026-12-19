@@ -3,26 +3,26 @@
 
 #include "nitro/os/os_threads.h"
 
-enum critical_regions {
-    atexit_funcs_access = 0,
-    malloc_pool_access = 1,
-    stdin_access = 2,
-    stdout_access = 3,
-    stderr_access = 4,
-    files_access = 5,
-    console_status_access = 6,
-    signal_funcs_access = 7,
-    thread_access = 8,
-    num_critical_regions = 9
+enum MslLockRegion {
+    MSL_LOCK_ATEXIT_FUNCS = 0,
+    MSL_LOCK_MALLOC_POOL = 1,
+    MSL_LOCK_STDIN = 2,
+    MSL_LOCK_STDOUT = 3,
+    MSL_LOCK_STDERR = 4,
+    MSL_LOCK_FILES = 5,
+    MSL_LOCK_CONSOLE_STATUS = 6,
+    MSL_LOCK_SIGNAL_FUNCS = 7,
+    MSL_LOCK_THREAD = 8,
+    MSL_LOCK_REGION_COUNT = 9
 };
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-extern int __cs_id[num_critical_regions];
-extern int __cs_ref[num_critical_regions];
-extern OSMutex __cs[num_critical_regions];
+extern int __cs_id[MSL_LOCK_REGION_COUNT];
+extern int __cs_ref[MSL_LOCK_REGION_COUNT];
+extern OSMutex __cs[MSL_LOCK_REGION_COUNT];
 
 #ifdef __cplusplus
 }

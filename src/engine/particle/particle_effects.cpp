@@ -10,19 +10,19 @@
 
 extern "C" {
 extern dClipper g_clipper;
-extern Matrix4x3 g_view_mtx;
-extern Matrix4x3 g_inv_view_mtx;
+extern Mat4x3 g_view_mtx;
+extern Mat4x3 g_inv_view_mtx;
 extern s32 g_water_height;
 void Particle_UpdateTracking(void* system, void* records, int count, u32 mask, void* callback);
 
 void ParticleTrack_Clear(char* record);
 }
-void particle_manager_emit(Particle::Manager* manager, Particle::System* system);
+void particle_manager_emit(ParticleFx::Coordinator* manager, ParticleFx::EffectSystem* system);
 
-void dPa_c::level_c::callback_c::SpawnParticles(Particle::System&)
+void dPa_c::level_c::callback_c::emit_particles(ParticleFx::EffectSystem&)
 { }
 
-int dPa_c::level_c::callback_c::on_update(Particle::System&, bool)
+int dPa_c::level_c::callback_c::on_update(ParticleFx::EffectSystem&, bool)
 {
     return 1;
 }
@@ -31,16 +31,16 @@ dPa_c::level_c::simpleCallback_c::simpleCallback_c()
     : value(0)
 { }
 
-void dPa_c::level_c::simpleCallback_c::SpawnParticles(Particle::System& system)
+void dPa_c::level_c::simpleCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
     system.stop_generate = 1;
-    system.callbackValue = value;
+    system.callback_value = value;
     particle_manager_emit(g_particle_control->m_manager, &system);
 }
 
-int dPa_c::level_c::simpleCallback_c::on_update(Particle::System& system, bool)
+int dPa_c::level_c::simpleCallback_c::on_update(ParticleFx::EffectSystem& system, bool)
 {
-    value = system.callbackValue;
+    value = system.callback_value;
     return 1;
 }
 
@@ -49,98 +49,98 @@ dPa_c::level_c::scaleCallback_c::scaleCallback_c()
     , velocity(0)
 { }
 
-void dPa_c::level_c::scaleCallback_c::SpawnParticles(Particle::System& system)
+void dPa_c::level_c::scaleCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
-    system.callbackScale = scale;
-    system.callbackVelocity = velocity;
-    simpleCallback_c::SpawnParticles(system);
+    system.callback_scale = scale;
+    system.callback_velocity = velocity;
+    simpleCallback_c::emit_particles(system);
     timer = 16;
 }
 
-int dPa_c::level_c::scaleCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::scaleCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
     simpleCallback_c::on_update(system, active);
     return dec_if_above0_byte(&timer) != 0;
 }
 
-int dPa_c::level_c::splashCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::splashCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
-    Particle::ParticleNode* particle = system.particles.head;
+    ParticleFx::ParticleLink* particle_fx = system.particles.head;
 
-    while (particle != 0) {
-        const s32 x = particle->offset_asr3.x + particle->position_asr3.x;
-        const s32 y = particle->offset_asr3.y + particle->position_asr3.y;
-        const s32 z = particle->offset_asr3.z + particle->position_asr3.z;
+    while (particle_fx != 0) {
+        const s32 x = particle_fx->offset_asr3.x + particle_fx->position_asr3.x;
+        const s32 y = particle_fx->offset_asr3.y + particle_fx->position_asr3.y;
+        const s32 z = particle_fx->offset_asr3.z + particle_fx->position_asr3.z;
 
-        if (particle->velocity_asr3.y < 0 && (y << 3) < g_water_height) {
-            particle->age = particle->lifetime;
-            Particle::System::new_ripple(x << 3, g_water_height + FX32_CONST(3), z << 3);
+        if (particle_fx->velocity_asr3.y < 0 && (y << 3) < g_water_height) {
+            particle_fx->age = particle_fx->lifetime;
+            ParticleFx::EffectSystem::new_ripple(x << 3, g_water_height + FX32_CONST(3), z << 3);
         }
-        particle = particle->next;
+        particle_fx = particle_fx->next;
     }
 
     return simpleCallback_c::on_update(system, active);
 }
 
-int dPa_c::level_c::bubbleCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::bubbleCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
-    Particle::ParticleNode* particle = system.particles.head;
+    ParticleFx::ParticleLink* particle_fx = system.particles.head;
 
-    while (particle != 0) {
-        const s32 y = particle->offset_asr3.y + particle->position_asr3.y;
-        const s32 x = particle->offset_asr3.x + particle->position_asr3.x;
-        const s32 z = particle->offset_asr3.z + particle->position_asr3.z;
+    while (particle_fx != 0) {
+        const s32 y = particle_fx->offset_asr3.y + particle_fx->position_asr3.y;
+        const s32 x = particle_fx->offset_asr3.x + particle_fx->position_asr3.x;
+        const s32 z = particle_fx->offset_asr3.z + particle_fx->position_asr3.z;
 
         if ((y << 3) > g_water_height) {
-            particle->age = particle->lifetime;
-            Particle::System::new_ripple(x << 3, g_water_height + FX32_CONST(3), z << 3);
+            particle_fx->age = particle_fx->lifetime;
+            ParticleFx::EffectSystem::new_ripple(x << 3, g_water_height + FX32_CONST(3), z << 3);
         }
-        particle = particle->next;
+        particle_fx = particle_fx->next;
     }
 
     return simpleCallback_c::on_update(system, active);
 }
 
-int dPa_c::level_c::fitWaterSimpleCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::fitWaterSimpleCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
     s32 water_y;
-    Particle::ParticleNode* particle;
+    ParticleFx::ParticleLink* particle_fx;
 
-    particle = system.particles.head;
+    particle_fx = system.particles.head;
     water_y = g_water_height >> 3;
 
-    while (particle != 0) {
-        particle->offset_asr3.y = water_y - particle->position_asr3.y;
-        particle = particle->next;
+    while (particle_fx != 0) {
+        particle_fx->offset_asr3.y = water_y - particle_fx->position_asr3.y;
+        particle_fx = particle_fx->next;
     }
 
     return simpleCallback_c::on_update(system, active);
 }
 
-void dPa_c::level_c::checkYoganCallback_c::SpawnParticles(Particle::System& system)
+void dPa_c::level_c::checkYoganCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
-    simpleCallback_c::SpawnParticles(system);
+    simpleCallback_c::emit_particles(system);
 
-    for (Particle::ParticleNode* particle = system.particles.head; particle != 0; particle = particle->next) {
-        int sx = particle->offset_asr3.x + particle->position_asr3.x;
-        int sy = particle->offset_asr3.y + particle->position_asr3.y;
-        int sz = particle->offset_asr3.z + particle->position_asr3.z;
+    for (ParticleFx::ParticleLink* particle_fx = system.particles.head; particle_fx != 0; particle_fx = particle_fx->next) {
+        int sx = particle_fx->offset_asr3.x + particle_fx->position_asr3.x;
+        int sy = particle_fx->offset_asr3.y + particle_fx->position_asr3.y;
+        int sz = particle_fx->offset_asr3.z + particle_fx->position_asr3.z;
         dBgCh_Gnd rg;
         int vy = (sy << 3) + FX32_CONST(300);
-        Vector3 v;
+        FxVec3 v;
         v.x = vy ? sx << 3 : sx << 3;
         v.y = vy;
         v.z = sz << 3;
         rg.set_obj_and_pos(v, 0);
         if (rg.detect_clsn() == 0 || rg.surface.clps.get_surface_type() != 1) {
-            particle->age = particle->lifetime;
+            particle_fx->age = particle_fx->lifetime;
         } else {
-            particle->offset_asr3.y = ((rg.clsn_y + FX32_CONST(7)) >> 3) - particle->position_asr3.y;
+            particle_fx->offset_asr3.y = ((rg.clsn_y + FX32_CONST(7)) >> 3) - particle_fx->position_asr3.y;
         }
     }
 }
 
-int dPa_c::level_c::checkYoganCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::checkYoganCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
     if (!active && system.particles.head == 0)
         return 0;
@@ -169,14 +169,14 @@ extern "C" void particle_track_screen_projection(int* position, short* screen_x,
     *scale = 0xfff;
 }
 
-void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(Particle::System& system)
+void dPa_c::level_c::edStarKiraCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
-    system.mDefinition->data->callbackParam = m_definition_callback_param;
-    system.callbackParam = m_system_callback_param;
-    simpleCallback_c::SpawnParticles(system);
+    system.m_definition->data->callback_param = m_definition_callback_param;
+    system.callback_param = m_system_callback_param;
+    simpleCallback_c::emit_particles(system);
 }
 
-int dPa_c::level_c::edStarKiraCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::edStarKiraCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
     Particle_UpdateTracking(
             &system, tracking_records, PA_TRACKING_RECORDS, 0, (void*)particle_track_screen_projection
@@ -184,102 +184,102 @@ int dPa_c::level_c::edStarKiraCallback_c::on_update(Particle::System& system, bo
     return simpleCallback_c::on_update(system, active);
 }
 
-int dPa_c::level_c::checkWaterCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::checkWaterCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
-    Particle::ParticleNode* particle = system.particles.head;
+    ParticleFx::ParticleLink* particle_fx = system.particles.head;
 
     if (active) {
         system.stop_generate = 0;
     } else {
         system.stop_generate = 1;
-        if (particle == 0)
+        if (particle_fx == 0)
             return 0;
     }
 
-    while (particle != 0) {
-        if (((particle->offset_asr3.y + particle->position_asr3.y) << 3) > g_water_height) {
-            particle->age = particle->lifetime;
+    while (particle_fx != 0) {
+        if (((particle_fx->offset_asr3.y + particle_fx->position_asr3.y) << 3) > g_water_height) {
+            particle_fx->age = particle_fx->lifetime;
         }
-        particle = particle->next;
+        particle_fx = particle_fx->next;
     }
     return 1;
 }
 
-int dPa_c::level_c::checkWaterRippleCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::checkWaterRippleCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
-    Particle::ParticleNode* particle = system.particles.head;
+    ParticleFx::ParticleLink* particle_fx = system.particles.head;
 
     if (active) {
         system.stop_generate = 0;
     } else {
         system.stop_generate = 1;
-        if (particle == 0)
+        if (particle_fx == 0)
             return 0;
     }
 
-    while (particle != 0) {
-        s32 x = particle->offset_asr3.x + particle->position_asr3.x;
-        s32 y = particle->offset_asr3.y + particle->position_asr3.y;
-        s32 z = particle->offset_asr3.z + particle->position_asr3.z;
+    while (particle_fx != 0) {
+        s32 x = particle_fx->offset_asr3.x + particle_fx->position_asr3.x;
+        s32 y = particle_fx->offset_asr3.y + particle_fx->position_asr3.y;
+        s32 z = particle_fx->offset_asr3.z + particle_fx->position_asr3.z;
 
-        if (particle->velocity_asr3.y < 0 && (y << 3) < g_water_height) {
-            particle->age = particle->lifetime;
-            Particle::System::new_ripple(x << 3, g_water_height + FX32_CONST(3), z << 3);
+        if (particle_fx->velocity_asr3.y < 0 && (y << 3) < g_water_height) {
+            particle_fx->age = particle_fx->lifetime;
+            ParticleFx::EffectSystem::new_ripple(x << 3, g_water_height + FX32_CONST(3), z << 3);
         }
-        particle = particle->next;
+        particle_fx = particle_fx->next;
     }
     return 1;
 }
 
-int dPa_c::level_c::fitWaterCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::fitWaterCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
-    Particle::ParticleNode* particle = system.particles.head;
+    ParticleFx::ParticleLink* particle_fx = system.particles.head;
 
     if (active) {
         system.stop_generate = 0;
     } else {
         system.stop_generate = 1;
-        if (particle == 0)
+        if (particle_fx == 0)
             return 0;
     }
 
     const s32 water_y = (water_offset + g_water_height) >> 3;
-    while (particle != 0) {
-        particle->offset_asr3.y = water_y - particle->position_asr3.y;
-        particle = particle->next;
+    while (particle_fx != 0) {
+        particle_fx->offset_asr3.y = water_y - particle_fx->position_asr3.y;
+        particle_fx = particle_fx->next;
     }
     return 1;
 }
 
-int dPa_c::level_c::clipCallback_c::on_update(Particle::System& system, bool active)
+int dPa_c::level_c::clipCallback_c::on_update(ParticleFx::EffectSystem& system, bool active)
 {
-    Particle::ParticleNode* particle;
-    Vector3 world_pos;
-    Vector3 clip_pos;
-    Vector3 adjustment;
+    ParticleFx::ParticleLink* particle_fx;
+    FxVec3 world_pos;
+    FxVec3 clip_pos;
+    FxVec3 adjustment;
     int result;
 
     if (enabled == 0) {
         system.stop_generate = 1;
-        particle = system.particles.head;
-        while (particle != 0) {
-            particle->age = particle->lifetime;
-            particle = particle->next;
+        particle_fx = system.particles.head;
+        while (particle_fx != 0) {
+            particle_fx->age = particle_fx->lifetime;
+            particle_fx = particle_fx->next;
         }
         return 1;
     }
 
     system.stop_generate = 0;
-    particle = system.particles.head;
-    while (particle != 0) {
-        world_pos.x = particle->offset_asr3.x + particle->position_asr3.x;
-        world_pos.y = particle->offset_asr3.y + particle->position_asr3.y;
-        world_pos.z = particle->offset_asr3.z + particle->position_asr3.z;
+    particle_fx = system.particles.head;
+    while (particle_fx != 0) {
+        world_pos.x = particle_fx->offset_asr3.x + particle_fx->position_asr3.x;
+        world_pos.y = particle_fx->offset_asr3.y + particle_fx->position_asr3.y;
+        world_pos.z = particle_fx->offset_asr3.z + particle_fx->position_asr3.z;
 
         result = g_clipper.transform_and_clip(g_view_mtx, world_pos, FX32_CONST(8), clip_pos);
         if (result > FX32_CONST(256)) {
             if (clip_pos.y < -FX32_CONST(64)) {
-                particle->age = particle->lifetime;
+                particle_fx->age = particle_fx->lifetime;
             } else {
                 if (clip_pos.y > FX32_CONST(64)) {
                     clip_pos.y -= FX32_CONST(80);
@@ -290,24 +290,24 @@ int dPa_c::level_c::clipCallback_c::on_update(Particle::System& system, bool act
                 }
 
                 MTX_MultVec43(&clip_pos, &g_inv_view_mtx, &adjustment);
-                particle->offset_asr3.x += adjustment.x - world_pos.x;
-                particle->offset_asr3.y += adjustment.y - world_pos.y;
-                particle->offset_asr3.z += adjustment.z - world_pos.z;
+                particle_fx->offset_asr3.x += adjustment.x - world_pos.x;
+                particle_fx->offset_asr3.y += adjustment.y - world_pos.y;
+                particle_fx->offset_asr3.z += adjustment.z - world_pos.z;
             }
         }
-        particle = particle->next;
+        particle_fx = particle_fx->next;
     }
     return 1;
 }
 
-int dPa_c::level_c::cleanParticleCallback_c::on_update(Particle::System& system, bool done)
+int dPa_c::level_c::cleanParticleCallback_c::on_update(ParticleFx::EffectSystem& system, bool done)
 {
-    Particle::ParticleNode* particle;
+    ParticleFx::ParticleLink* particle_fx;
 
     if (!done) {
-        particle = system.particles.head;
-        while (particle != 0) {
-            particle->age = particle->lifetime;
+        particle_fx = system.particles.head;
+        while (particle_fx != 0) {
+            particle_fx->age = particle_fx->lifetime;
             return 0;
         }
     }

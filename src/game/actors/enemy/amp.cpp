@@ -42,23 +42,23 @@ enum DaBrqCAssetId {
     ASSET_BIRIKYU_ELEC_STOP_BCA = 0x02b5
 };
 
-ModelFile g_birikyu_model_file(ASSET_BIRIKYU_BMD);
-ModelFile g_birikyu_elec_model_file(ASSET_BIRIKYU_ELEC_BMD);
-AnimFile g_birikyu_elec_animation_file(ASSET_BIRIKYU_ELEC_BCA);
-AnimFile g_birikyu_elec_stop_animation_file(ASSET_BIRIKYU_ELEC_STOP_BCA);
-TexSeqFile g_birikyu_elec_texture_sequence_file(ASSET_BIRIKYU_ELEC_BTP);
+ModelFileRef g_birikyu_model_file(ASSET_BIRIKYU_BMD);
+ModelFileRef g_birikyu_elec_model_file(ASSET_BIRIKYU_ELEC_BMD);
+AnimationFileRef g_birikyu_elec_animation_file(ASSET_BIRIKYU_ELEC_BCA);
+AnimationFileRef g_birikyu_elec_stop_animation_file(ASSET_BIRIKYU_ELEC_STOP_BCA);
+TexPatternFileRef g_birikyu_elec_texture_sequence_file(ASSET_BIRIKYU_ELEC_BTP);
 
-daBrq_c::State s_brq_states[3] = {
+daBrq_c::MachineState s_brq_states[3] = {
     { &daBrq_c::enter_cooldown_state, &daBrq_c::update_cooldown_state },
     { &daBrq_c::enter_active_state, &daBrq_c::update_active_state },
     { &daBrq_c::enter_defeated_state, &daBrq_c::update_defeated_state },
 };
 
-Vector3 s_brq_cylinder_offset(0, -0x28000, 0);
+FxVec3 s_brq_cylinder_offset(0, -0x28000, 0);
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daBrq_c* da_brq_c_class_init()
@@ -72,7 +72,7 @@ extern "C" SpawnInfo<daBrq_c> g_profile_birikyu
 extern const fx32 s_brq_elec_tex_scale_keys[1] = { 0x1000 };
 extern const fx32 s_brq_elec_tex_translation_keys[1] = { 0 };
 extern char s_brq_elec_tex_material_name[16];
-extern const BTAMaterialRecord s_brq_elec_tex_materials[1] = {
+extern const BtaMaterialRecord s_brq_elec_tex_materials[1] = {
     { 0xffff, 0, (char*)s_brq_elec_tex_material_name, { 1, 0 }, { 1, 0 }, { 60, 0 }, { 1, 0 }, { 1, 0 } },
 };
 extern const u16 s_brq_elec_tex_rotation_keys[60] = {
@@ -83,7 +83,7 @@ extern const u16 s_brq_elec_tex_rotation_keys[60] = {
     0xfd11, 0xfd55, 0xfd9a, 0xfdde, 0xfe22, 0xfe66, 0xfeab, 0xfeef, 0xff33, 0xff77, 0xffbc, 0x0000,
 };
 
-extern SharedFilePtr* const s_brq_anim_files[2] = {
+extern SharedFileRef* const s_brq_anim_files[2] = {
     &g_birikyu_elec_animation_file,
     &g_birikyu_elec_stop_animation_file,
 };
@@ -96,7 +96,7 @@ BTAFile s_brq_elec_tex_animation = {
     (fx32*)s_brq_elec_tex_translation_keys,
     1,
     0,
-    (BTAMaterialRecord*)s_brq_elec_tex_materials,
+    (BtaMaterialRecord*)s_brq_elec_tex_materials,
 };
 
 int daBrq_c::init_resources()
@@ -154,7 +154,7 @@ int daBrq_c::behavior()
     m_cylinder_offset.y += s_brq_cylinder_offset.y;
     md_cc_ac_pos_c.set_pos_relative_to_actor(m_cylinder_offset);
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     update_model_transform();
     return 1;
 }
@@ -164,8 +164,8 @@ int daBrq_c::render()
     m_anm_model.render(0);
 
     if (m_state != STATE_COOLDOWN && m_state != STATE_DEFEATED) {
-        m_texture_sequence.Update(m_model.data);
-        m_texture_transformer.Update(m_model.data);
+        m_texture_sequence.refresh_frame(m_model.data);
+        m_texture_transformer.refresh_frame(m_model.data);
         m_model.render(&m_scale);
     }
 
@@ -280,7 +280,7 @@ s32 daBrq_c::update_active_state()
     m_texture_transformer.advance();
 
     m_sound_handle
-            = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRI_SPARK, m_cam_space_pos, 0);
+            = Audio::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRI_SPARK, m_cam_space_pos, 0);
 
     if (dec_if_above0_byte(&m_state_timer) == 0) {
         handle_player_collision();
@@ -290,7 +290,7 @@ s32 daBrq_c::update_active_state()
 
 s32 daBrq_c::enter_defeated_state()
 {
-    Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
+    Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
     m_flags &= ~MFLAG_CLIP_BEHAVIOR;
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
@@ -301,8 +301,8 @@ s32 daBrq_c::enter_defeated_state()
     m_speed.y = FX32_CONST(40);
     m_state_timer = BRQ_DEFEAT_FRAMES;
     m_anm_model.set_anim((BCAFile*)g_birikyu_elec_stop_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y, m_pos.z);
-    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, m_pos.x, m_pos.y, m_pos.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, m_pos.x, m_pos.y, m_pos.z);
     m_state = STATE_DEFEATED;
     return 1;
 }
@@ -345,7 +345,7 @@ void daBrq_c::update_model_transform()
 
     shadow_depth = FX32_CONST(500);
     if (g_current_sublevel == SUBLEVEL_DESERT_PY) {
-        Vector3 pos;
+        FxVec3 pos;
         int y;
         pos.x = m_pos.x;
         y = m_pos.y;

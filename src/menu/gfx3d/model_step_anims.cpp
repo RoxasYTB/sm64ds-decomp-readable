@@ -4,14 +4,14 @@
 #include "engine/animation/texture_srt_anim_file.h"
 #include "engine/animation/texture_pattern_anim_file.h"
 
-void model_step_anims(Ov007Model* self)
+void model_step_anims(MenuModel* self)
 {
-    ModelComponents* model = self->model;
-    Ov007AnimPlayer* anim_player;
+    ModelParts* model = self->model;
+    MenuAnimPlayer* anim_player;
     short anim;
     anim_player = self->bone_anim;
     if (anim_player) {
-        anim_player->Update();
+        anim_player->refresh_frame();
         anim_player = self->bone_anim;
         anim = anim_player->anim;
         if (anim != -1) {
@@ -20,7 +20,7 @@ void model_step_anims(Ov007Model* self)
     }
     anim_player = self->tex_seq_anim;
     if (anim_player) {
-        anim_player->Update();
+        anim_player->refresh_frame();
         anim_player = self->tex_seq_anim;
         anim = anim_player->anim;
         if (anim != -1) {
@@ -29,7 +29,7 @@ void model_step_anims(Ov007Model* self)
     }
     anim_player = self->tex_srt_anim;
     if (anim_player) {
-        anim_player->Update();
+        anim_player->refresh_frame();
         anim_player = self->tex_srt_anim;
         anim = anim_player->anim;
         if (anim != -1) {

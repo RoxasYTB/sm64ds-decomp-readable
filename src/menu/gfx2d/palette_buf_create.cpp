@@ -3,9 +3,9 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-Ov007PaletteBuf* Ov007PaletteBuf::create(const void* source)
+MenuPaletteBuf* MenuPaletteBuf::create(const void* source)
 {
-    Ov007PaletteBuf* buf = (Ov007PaletteBuf*)menu_mem_alloc(0, sizeof(Ov007PaletteBuf));
+    MenuPaletteBuf* buf = (MenuPaletteBuf*)menu_mem_alloc(0, sizeof(MenuPaletteBuf));
     buf->source = source;
     buf->reload();
     return buf;

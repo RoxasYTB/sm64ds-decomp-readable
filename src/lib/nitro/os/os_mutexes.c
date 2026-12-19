@@ -14,7 +14,7 @@ void OS_InitMutex(OSMutex* mutex)
 
 void OS_LockMutex(OSMutex* mutex)
 {
-    OSIntrMode saved = OS_DisableInterrupts();
+    OSIntrMode prev_intr = OS_DisableInterrupts();
     OSThread* current = OSi_ThreadInfo.current;
 
     for (;;) {
@@ -33,12 +33,12 @@ void OS_LockMutex(OSMutex* mutex)
         current->mutex = 0;
     }
 
-    OS_RestoreInterrupts(saved);
+    OS_RestoreInterrupts(prev_intr);
 }
 
 void OS_UnlockMutex(OSMutex* mutex)
 {
-    OSIntrMode saved = OS_DisableInterrupts();
+    OSIntrMode prev_intr = OS_DisableInterrupts();
     OSThread* current = OSi_ThreadInfo.current;
     if (mutex->thread == current) {
         if (--mutex->count == 0) {
@@ -47,7 +47,7 @@ void OS_UnlockMutex(OSMutex* mutex)
             OS_WakeupThread(&mutex->queue);
         }
     }
-    OS_RestoreInterrupts(saved);
+    OS_RestoreInterrupts(prev_intr);
 }
 
 void OSi_UnlockAllMutex(OSThread* thread)
@@ -63,21 +63,21 @@ void OSi_UnlockAllMutex(OSThread* thread)
 
 int OS_TryLockMutex(OSMutex* mutex)
 {
-    OSIntrMode saved = OS_DisableInterrupts();
+    OSIntrMode prev_intr = OS_DisableInterrupts();
     OSThread* current = OSi_ThreadInfo.current;
-    int locked;
+    int was_locked;
     if (mutex->thread == 0) {
         mutex->thread = current;
         mutex->count++;
-        locked = 1;
+        was_locked = 1;
     } else if (mutex->thread == current) {
         mutex->count++;
-        locked = 1;
+        was_locked = 1;
     } else {
-        locked = 0;
+        was_locked = 0;
     }
-    OS_RestoreInterrupts(saved);
-    return locked;
+    OS_RestoreInterrupts(prev_intr);
+    return was_locked;
 }
 
 void OSi_EnqueueTail(OSThread* thread, OSMutex* mutex)

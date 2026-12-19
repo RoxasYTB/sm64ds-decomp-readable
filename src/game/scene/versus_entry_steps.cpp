@@ -252,16 +252,16 @@ extern "C" void link_release_download_play_wait_veneer(void);
 void display_recruit_text_vs(void);
 
 extern u8 g_linked_player_count;
-extern OamAttr* g_language_obj_sprites[];
-extern dScEntry_c::StepSet s_entry_player_sync_steps;
-extern dScEntry_c::Step s_entry_player_sync_behavior_step;
-extern dScEntry_c::StepSet s_entry_solo_start_steps;
-extern dScEntry_c::StepSet s_entry_quit_confirm_steps;
-extern OamAttr* s_recruit_text_sprites_by_language[];
+extern OamEntry* g_language_obj_sprites[];
+extern dScEntry_c::VsStepSet s_entry_player_sync_steps;
+extern dScEntry_c::StepProc s_entry_player_sync_behavior_step;
+extern dScEntry_c::VsStepSet s_entry_solo_start_steps;
+extern dScEntry_c::VsStepSet s_entry_quit_confirm_steps;
+extern OamEntry* s_recruit_text_sprites_by_language[];
 extern u8 g_session_disconnect_bits;
 extern u8 g_session_slot_present[];
-extern dScEntry_c::StepSet s_entry_solo_confirm_steps;
-extern dScEntry_c::StepSet s_entry_session_start_steps;
+extern dScEntry_c::VsStepSet s_entry_solo_confirm_steps;
+extern dScEntry_c::VsStepSet s_entry_session_start_steps;
 
 extern "C" int link_is_load_signal_raised(void);
 extern "C" int async_job_is_done(void);
@@ -274,9 +274,9 @@ extern s8 s_vs_course_sublevels[4];
 extern u8 g_game_mode;
 extern u8 g_vs_course_index;
 
-extern dScEntry_c::StepSet s_entry_control_settings_steps;
-extern dScEntry_c::StepSet s_entry_sound_settings_steps;
-extern struct OamAttr s_course_select_title_sprite[];
+extern dScEntry_c::VsStepSet s_entry_control_settings_steps;
+extern dScEntry_c::VsStepSet s_entry_sound_settings_steps;
+extern struct OamEntry s_course_select_title_sprite[];
 
 extern s8 g_num_stage_stars[];
 extern s16 g_num_coins[];
@@ -286,24 +286,24 @@ extern u8 g_session_player_count;
 extern u8 g_session_disconnect_bits;
 extern char g_debug_settings[];
 extern u8 g_backlight_enabled;
-extern PadData g_pad_data[];
-extern ControllerInput g_controller_inputs[];
+extern PadSample g_pad_data[];
+extern PadInputState g_controller_inputs[];
 extern int s_results_top_char_files[];
 extern int s_results_bottom_char_files[];
 extern int s_course_player_select_char_files[];
 extern int s_option_screen_files[];
 extern int s_play_mode_select_screen_files[];
 extern int* s_controller_mode_texts_by_language[];
-extern OamAttr* s_lose_text_sprites_by_language[];
-extern OamAttr* s_win_text_sprites_by_language[];
+extern OamEntry* s_lose_text_sprites_by_language[];
+extern OamEntry* s_win_text_sprites_by_language[];
 typedef struct {
-    const OamAnimFrame* frames;
+    const SpriteAnimFrame* frames;
     s32 count;
 } entry_anim;
 
-extern OamAttr s_selection_cursor_sprite[];
-extern OamAttr s_digit_sprite[];
-extern OamAttr s_results_title_sprite[];
+extern OamEntry s_selection_cursor_sprite[];
+extern OamEntry s_digit_sprite[];
+extern OamEntry s_results_title_sprite[];
 extern entry_anim s_winner_oam_anim0;
 extern entry_anim s_winner_oam_anim1;
 extern entry_anim s_winner_oam_anim2;
@@ -331,137 +331,137 @@ void set_controller_mode(unsigned char mode);
 void display_control_settings_text_vs(int a);
 extern "C" void unload_overlay(int id);
 extern "C" void session_rank_present_players(void);
-void oam_animation_draw(OamAnimation* dst, int a, int b);
-extern "C" void oam_animation_update(OamAnimation* anim);
+void oam_animation_draw(SpriteAnimation* dst, int a, int b);
+extern "C" void oam_animation_update(SpriteAnimation* anim);
 void display_player_name_vs(int a, int b, int c);
 void prepare_vs_mode(void);
 extern "C" void load_level_no_return(int level_id, u32 entrance_id, u32 star_id, u32 load_mode);
 extern u8 g_session_active;
 
-extern dScEntry_c::StepSet s_entry_results_steps;
-extern dScEntry_c::StepSet s_entry_rematch_prompt_steps;
-extern dScEntry_c::StepSet s_entry_settings_sync_steps;
-extern dScEntry_c::StepSet s_entry_rematch_sync_steps;
-extern dScEntry_c::StepSet s_entry_recruit_steps;
-extern dScEntry_c::StepSet s_entry_quit_steps;
+extern dScEntry_c::VsStepSet s_entry_results_steps;
+extern dScEntry_c::VsStepSet s_entry_rematch_prompt_steps;
+extern dScEntry_c::VsStepSet s_entry_settings_sync_steps;
+extern dScEntry_c::VsStepSet s_entry_rematch_sync_steps;
+extern dScEntry_c::VsStepSet s_entry_recruit_steps;
+extern dScEntry_c::VsStepSet s_entry_quit_steps;
 extern const short s_left_button_x_by_language[6];
 
 void dScEntry_c::tally_round_winners()
 {
-    int max;
+    int maximum;
     u8 b;
     int t;
-    u8* pb;
+    u8* byte_b;
     int i;
-    int n;
-    u8* pc;
+    int num_items;
+    u8* byte_c;
 
     i = 0;
-    pc = g_vs_round_winners;
+    byte_c = g_vs_round_winners;
     do {
         i = i + 1;
-        *pc = 0;
-        pc = pc + 1;
+        *byte_c = 0;
+        byte_c = byte_c + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 
     if (g_num_stage_stars[0] != 0 || g_num_stage_stars[1] != 0 || g_num_stage_stars[2] != 0
         || g_num_stage_stars[3] != 0 || g_num_coins[0] != 0 || g_num_coins[1] != 0 || g_num_coins[2] != 0
         || g_num_coins[3] != 0) {
-        max = 0;
-        i = max;
-        pc = (u8*)g_num_stage_stars;
+        maximum = 0;
+        i = maximum;
+        byte_c = (u8*)g_num_stage_stars;
         do {
-            t = (s8)*pc;
+            t = (s8)*byte_c;
             i = i + 1;
-            pc = pc + 1;
-            if (max < t) {
-                max = t & 0xff;
+            byte_c = byte_c + 1;
+            if (maximum < t) {
+                maximum = t & 0xff;
             }
         } while (i < ENTRY_MAX_PLAYERS);
 
-        n = 0;
-        pb = (u8*)g_num_stage_stars;
-        pc = g_vs_round_winners;
-        i = n;
+        num_items = 0;
+        byte_b = (u8*)g_num_stage_stars;
+        byte_c = g_vs_round_winners;
+        i = num_items;
         do {
-            t = (s8)*pb;
+            t = (s8)*byte_b;
             i = i + 1;
-            pb = pb + 1;
-            if (t >= max) {
-                *pc = 1;
-                n = n + 1;
+            byte_b = byte_b + 1;
+            if (t >= maximum) {
+                *byte_c = 1;
+                num_items = num_items + 1;
             } else {
-                *pc = 0;
+                *byte_c = 0;
             }
-            pc = pc + 1;
+            byte_c = byte_c + 1;
         } while (i < ENTRY_MAX_PLAYERS);
 
-        if (n >= ENTRY_MIN_PLAYERS) {
+        if (num_items >= ENTRY_MIN_PLAYERS) {
             {
                 int w;
                 w = 0;
-                pc = g_vs_round_winners;
+                byte_c = g_vs_round_winners;
                 i = w;
                 do {
-                    if (*pc != 0 && w < g_num_coins[i]) {
+                    if (*byte_c != 0 && w < g_num_coins[i]) {
                         w = g_num_coins[i] & 0xff;
                     }
                     i = i + 1;
-                    pc = pc + 1;
+                    byte_c = byte_c + 1;
                 } while (i < ENTRY_MAX_PLAYERS);
 
-                pc = g_vs_round_winners;
+                byte_c = g_vs_round_winners;
                 i = 0;
                 do {
-                    if (*pc != 0 && g_num_coins[i] < w) {
-                        *pc = 0;
+                    if (*byte_c != 0 && g_num_coins[i] < w) {
+                        *byte_c = 0;
                     }
                     i = i + 1;
-                    pc = pc + 1;
+                    byte_c = byte_c + 1;
                 } while (i < ENTRY_MAX_PLAYERS);
             }
         }
 
-        pc = g_vs_round_winners;
-        pb = g_vs_round_wins;
+        byte_c = g_vs_round_winners;
+        byte_b = g_vs_round_wins;
         i = 0;
         do {
-            if (*pc != 0 && *pb < ENTRY_MAX_ROUND_WINS) {
-                *pb = *pb + 1;
+            if (*byte_c != 0 && *byte_b < ENTRY_MAX_ROUND_WINS) {
+                *byte_b = *byte_b + 1;
             }
             i = i + 1;
-            pc = pc + 1;
-            pb = pb + 1;
+            byte_c = byte_c + 1;
+            byte_b = byte_b + 1;
         } while (i < ENTRY_MAX_PLAYERS);
     }
 
     b = g_vs_round_wins[0];
-    pc = &g_session_slot_present[1];
-    pb = &g_vs_round_wins[1];
+    byte_c = &g_session_slot_present[1];
+    byte_b = &g_vs_round_wins[1];
     i = 1;
     do {
-        if (*pc != 0) {
-            if (*pb > b) {
-                b = *pb;
+        if (*byte_c != 0) {
+            if (*byte_b > b) {
+                b = *byte_b;
             }
         }
         i = i + 1;
-        pc = pc + 1;
-        pb = pb + 1;
+        byte_c = byte_c + 1;
+        byte_b = byte_b + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 
-    pc = g_session_slot_present;
-    pb = g_vs_round_wins;
+    byte_c = g_session_slot_present;
+    byte_b = g_vs_round_wins;
     i = 0;
     do {
-        if (*pc != 0 && *pb >= b && b != 0) {
+        if (*byte_c != 0 && *byte_b >= b && b != 0) {
             m_result_leader_flags[i] = 1;
         } else {
             m_result_leader_flags[i] = 0;
         }
         i = i + 1;
-        pc = pc + 1;
-        pb = pb + 1;
+        byte_c = byte_c + 1;
+        byte_b = byte_b + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 }
 
@@ -469,16 +469,16 @@ s32 dScEntry_c::init_result_resources()
 {
     int k;
     void* pltt;
-    int id0;
-    int id1;
+    s32 id0;
+    s32 id1;
     int i;
     int z;
-    int found;
+    s32 found;
     int j;
-    int acc;
+    s32 acc;
     int base;
-    int step;
-    int n;
+    s32 step;
+    int num_items;
 
     G2_SetBG1Control(
             GX_BG_SCRSIZE_TEXT_256x256,
@@ -494,11 +494,11 @@ s32 dScEntry_c::init_result_resources()
     GX_LoadBGPltt(pltt, 0, ENTRY_RESULTS_BG_PLTT_SIZE);
     deallocate(pltt);
 
-    n = g_session_player_count;
-    if (n == ENTRY_MIN_PLAYERS) {
+    num_items = g_session_player_count;
+    if (num_items == ENTRY_MIN_PLAYERS) {
         id0 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN;
         id1 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN;
-    } else if (n == ENTRY_MAX_PLAYERS - 1) {
+    } else if (num_items == ENTRY_MAX_PLAYERS - 1) {
         id0 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN;
         id1 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else {
@@ -509,12 +509,12 @@ s32 dScEntry_c::init_result_resources()
     load_compressed_file_at(id1, G2_GetBG2ScrPtr());
 
     i = 0;
-    if (n > 0) {
+    if (num_items > 0) {
         z = i;
         do {
             set_slot_border_palette(i, z);
             i = i + 1;
-        } while (i < n);
+        } while (i < num_items);
     }
 
     load_compressed_file_at(s_results_top_char_files[get_language_index()], G2_GetOBJCharPtr());
@@ -549,22 +549,22 @@ s32 dScEntry_c::init_result_resources()
         } while (j < ENTRY_MAX_PLAYERS);
     }
     if (found >= 0) {
-        Message::display_winner_text_vs((s8)(u8)found);
+        DialogMessage::display_winner_text_vs((s8)(u8)found);
     } else {
-        Message::clear_text_layer_vs(1);
+        DialogMessage::clear_text_layer_vs(1);
     }
 
     k = 0;
-    if (n > 0) {
+    if (num_items > 0) {
         acc = k;
-        step = (ENTRY_MAX_PLAYERS - n) * 0x20 + 0xa0;
-        base = (ENTRY_MAX_PLAYERS - n) * 0x40 + 0xa5;
+        step = (ENTRY_MAX_PLAYERS - num_items) * 0x20 + 0xa0;
+        base = (ENTRY_MAX_PLAYERS - num_items) * 0x40 + 0xa5;
         do {
             unsigned char ch = session_get_slot_of_rank(k);
-            Message::draw_player_name_vs((unsigned short)(base + acc), (signed char)ch, 1);
+            DialogMessage::draw_player_name_vs((unsigned short)(base + acc), (signed char)ch, 1);
             k = k + 1;
             acc = acc + step;
-        } while (k < n);
+        } while (k < num_items);
     }
 
     set_steps(&s_entry_results_steps);
@@ -633,7 +633,7 @@ void dScEntry_c::start_match()
     prepare_vs_mode();
     u8 course = g_vs_course_index;
     load_level_no_return(s_vs_course_sublevels[course], 0, ENTRY_VS_STAR_ID, 0);
-    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+    Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
     g_session_active = 1;
 }
 
@@ -716,7 +716,7 @@ void dScEntry_c::enter_settings_sync()
     g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
     g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
     s_entry_graph_callback.set_bg2_screen_base(ENTRY_BG2_BASE_WAITING);
-    Message::display_message_vs(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
+    DialogMessage::display_message_vs(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     m_icon_count = 0;
     set_local_player_ready();
@@ -798,7 +798,7 @@ void dScEntry_c::update_sound_settings()
                     m_icons[ENTRY_SOUND_ICON_LEFT_ARROW].press();
                 }
                 set_sound_mode(newmode);
-                Message::display_options_menu_text_vs((get_sound_mode() + VS_MSG_SOUND_MODES));
+                DialogMessage::display_options_menu_text_vs((get_sound_mode() + VS_MSG_SOUND_MODES));
                 m_icons[ENTRY_SOUND_ICON_MODE].select();
                 sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
             }
@@ -850,40 +850,40 @@ void dScEntry_c::enter_sound_settings()
 {
     s_entry_graph_callback.queue_bg2_screen(load_file(s_option_screen_files[get_language_index()]));
 
-    Message::display_options_menu_text_vs((get_sound_mode() + VS_MSG_SOUND_MODES));
+    DialogMessage::display_options_menu_text_vs((get_sound_mode() + VS_MSG_SOUND_MODES));
 
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(ENTRY_BLEND_LAYERS_SETTINGS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
 
     m_selected_icon = 0;
 
-    m_icons[ENTRY_SOUND_ICON_SOUND_CAPTION].Place(
+    m_icons[ENTRY_SOUND_ICON_SOUND_CAPTION].place_at(
             ENTRY_ICON_SOUND_CAPTION,
             0,
             s_sound_caption_half_extents_by_language[get_language_index()].w + ENTRY_CAPTION_X_MARGIN,
             ENTRY_SOUND_ROW_Y
     );
-    m_icons[ENTRY_SOUND_ICON_BACKLIGHT_CAPTION].Place(
+    m_icons[ENTRY_SOUND_ICON_BACKLIGHT_CAPTION].place_at(
             ENTRY_ICON_BACKLIGHT_CAPTION,
             0,
             s_backlight_caption_half_extents_by_language[get_language_index()].w + ENTRY_CAPTION_X_MARGIN,
             ENTRY_BACKLIGHT_ROW_Y
     );
-    m_icons[ENTRY_SOUND_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, ENTRY_SOUND_BACK_X, ENTRY_OK_ROW_Y);
-    m_icons[ENTRY_SOUND_ICON_MODE].Place(ENTRY_ICON_SOUND_MODE, 0, ENTRY_SOUND_MODE_X, ENTRY_SOUND_ROW_Y);
-    m_icons[ENTRY_SOUND_ICON_LEFT_ARROW].Place(
+    m_icons[ENTRY_SOUND_ICON_BACK].place_at(ENTRY_ICON_LEFT_BUTTON, 0, ENTRY_SOUND_BACK_X, ENTRY_OK_ROW_Y);
+    m_icons[ENTRY_SOUND_ICON_MODE].place_at(ENTRY_ICON_SOUND_MODE, 0, ENTRY_SOUND_MODE_X, ENTRY_SOUND_ROW_Y);
+    m_icons[ENTRY_SOUND_ICON_LEFT_ARROW].place_at(
             ENTRY_ICON_LEFT_ARROW, 0, ENTRY_SOUND_LEFT_ARROW_X, ENTRY_SOUND_ROW_Y
     );
-    m_icons[ENTRY_SOUND_ICON_RIGHT_ARROW].Place(
+    m_icons[ENTRY_SOUND_ICON_RIGHT_ARROW].place_at(
             ENTRY_ICON_RIGHT_ARROW, 0, ENTRY_SOUND_RIGHT_ARROW_X, ENTRY_SOUND_ROW_Y
     );
 
     m_icons[ENTRY_SOUND_ICON_MODE].m_on = 1;
 
-    m_icons[ENTRY_SOUND_ICON_BACKLIGHT_ON].Place(
+    m_icons[ENTRY_SOUND_ICON_BACKLIGHT_ON].place_at(
             ENTRY_ICON_BACKLIGHT_SWITCH, 0, ENTRY_BACKLIGHT_ON_X, ENTRY_BACKLIGHT_ROW_Y
     );
-    m_icons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].Place(
+    m_icons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].place_at(
             ENTRY_ICON_BACKLIGHT_SWITCH, 0, ENTRY_BACKLIGHT_OFF_X, ENTRY_BACKLIGHT_ROW_Y
     );
 
@@ -892,7 +892,7 @@ void dScEntry_c::enter_sound_settings()
     else
         m_icons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].m_on = 1;
 
-    m_icons[ENTRY_SOUND_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
+    m_icons[ENTRY_SOUND_ICON_OK].place_at(ENTRY_ICON_CENTER_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
 
     m_icon_count = ENTRY_SOUND_NUM_ICONS;
 
@@ -904,7 +904,7 @@ void dScEntry_c::enter_sound_settings()
 void dScEntry_c::render_control_settings()
 {
     int* tbl = s_controller_mode_texts_by_language[get_language_index()];
-    OamAttr* attr = (OamAttr*)tbl[m_step_work[0]];
+    OamEntry* attr = (OamEntry*)tbl[m_step_work[0]];
     g_oam::render(
             false, attr, ENTRY_SCREEN_CENTER_X, ENTRY_CONTROL_TEXT_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1
     );
@@ -1015,17 +1015,17 @@ void dScEntry_c::enter_control_settings()
     m_selected_icon = g_controller_inputs[g_active_player_slot].mode;
 
     for (; i <= CONTROLLER_MODE_DUAL_HAND; i++) {
-        icon->Place(ENTRY_ICON_OPTION_ROW, 0, ENTRY_SCREEN_CENTER_X, y);
+        icon->place_at(ENTRY_ICON_OPTION_ROW, 0, ENTRY_SCREEN_CENTER_X, y);
         y += ENTRY_CONTROL_ROW_PITCH;
         icon++;
     }
 
     m_icons[m_selected_icon].m_on = 1;
 
-    m_icons[ENTRY_CONTROL_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
+    m_icons[ENTRY_CONTROL_ICON_OK].place_at(ENTRY_ICON_CENTER_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
 
     r = get_language_index();
-    m_icons[ENTRY_CONTROL_ICON_BACK].Place(
+    m_icons[ENTRY_CONTROL_ICON_BACK].place_at(
             ENTRY_ICON_LEFT_BUTTON, 0, s_left_button_x_by_language[r], ENTRY_OK_ROW_Y
     );
 
@@ -1042,7 +1042,7 @@ void dScEntry_c::enter_control_settings()
     else
         set_bg2_offset(0, ENTRY_BG2_PAGE_OFFSET);
 
-    Message::display_control_settings_text_vs(5);
+    DialogMessage::display_control_settings_text_vs(5);
     g_main_screen_layers |= DISPLAY_LAYER_BG2;
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(ENTRY_BLEND_LAYERS_SETTINGS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
@@ -1057,7 +1057,7 @@ void dScEntry_c::enter_quit_message()
             = g_main_screen_layers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     g_sub_screen_layers = g_sub_screen_layers & (~DISPLAY_LAYER_BG0);
     s_entry_graph_callback.set_bg2_screen_base(ENTRY_BG2_BASE_WAITING);
-    Message::display_message_vs(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x17, -1);
+    DialogMessage::display_message_vs(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x17, -1);
     g_sub_screen_layers = g_sub_screen_layers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     m_icon_count = 0;
     G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
@@ -1070,7 +1070,7 @@ void dScEntry_c::update_quit()
     if (m_step_delay > 0)
         return;
     dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-    Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+    Audio::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
     g_session_active = 1;
 }
 
@@ -1084,7 +1084,7 @@ void dScEntry_c::enter_quit()
 
 static inline unsigned is_mode6(dScEntry_c* scene)
 {
-    unsigned dok = (scene->actorID == PROFILE_ENTRY);
+    unsigned dok = (scene->actor_id_value == PROFILE_ENTRY);
     return dok;
 }
 
@@ -1124,12 +1124,12 @@ void dScEntry_c::update_quit_confirm()
 
 static inline int is_entry_scene(const dScEntry_c* scene)
 {
-    return scene->actorID == PROFILE_ENTRY;
+    return scene->actor_id_value == PROFILE_ENTRY;
 }
 
 static inline int is_result_scene(const dScEntry_c* scene)
 {
-    return scene->actorID == PROFILE_RESULT;
+    return scene->actor_id_value == PROFILE_RESULT;
 }
 
 void dScEntry_c::enter_quit_confirm()
@@ -1138,20 +1138,20 @@ void dScEntry_c::enter_quit_confirm()
 
     g_sub_screen_layers = g_sub_screen_layers & ~DISPLAY_LAYER_BG0;
     if (is_entry_scene(this)) {
-        Message::display_dont_save_text_vs(0x19);
+        DialogMessage::display_dont_save_text_vs(0x19);
     } else {
         g_sub_screen_layers = g_sub_screen_layers & ~DISPLAY_LAYER_BG2;
         fh = load_file(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN);
         s_entry_graph_callback.queue_bg2_screen(fh);
-        Message::display_dont_save_text_vs(0x16);
+        DialogMessage::display_dont_save_text_vs(0x16);
         g_sub_screen_layers = g_sub_screen_layers | DISPLAY_LAYER_BG2;
         m_render_step = s_entry_rematch_prompt_steps.m_render_slot;
     }
     g_sub_screen_layers = g_sub_screen_layers | DISPLAY_LAYER_BG0;
     m_icon_count = ENTRY_ICON_COUNT_PAIR;
     m_selected_icon = 1;
-    m_icons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_LEFT_X, ENTRY_OK_ROW_Y);
-    m_icons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
+    m_icons[0].place_at(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_LEFT_X, ENTRY_OK_ROW_Y);
+    m_icons[1].place_at(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
 }
 
 void dScEntry_c::update_rematch_sync()
@@ -1184,7 +1184,7 @@ void dScEntry_c::enter_rematch_sync()
 {
     g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
     s_entry_graph_callback.set_bg2_screen_base(ENTRY_BG2_BASE_WAITING);
-    Message::display_message_vs(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
+    DialogMessage::display_message_vs(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     m_icon_count = 0;
     if (g_session_disconnect_bits == 0) {
@@ -1200,7 +1200,7 @@ void dScEntry_c::render_win_counts()
     int d = ENTRY_MAX_PLAYERS - count;
     int y_base = d * 16 + ENTRY_SCORE_ROW_Y;
     int stride = d * 8 + ENTRY_SCORE_ROW_PITCH;
-    int n, tens;
+    int num_items, tens;
     int i = 0;
 
     if (count > 0) {
@@ -1209,10 +1209,10 @@ void dScEntry_c::render_win_counts()
         do {
             int* p;
 
-            n = *(int*)(g_debug_settings + DEBUG_SETTINGS_WIN_COUNT_ADD)
+            num_items = *(int*)(g_debug_settings + DEBUG_SETTINGS_WIN_COUNT_ADD)
                     + g_vs_round_wins[session_get_slot_of_rank(i)];
-            n = n % ENTRY_SCORE_MODULUS;
-            tens = n / ENTRY_SCORE_BASE;
+            num_items = num_items % ENTRY_SCORE_MODULUS;
+            tens = num_items / ENTRY_SCORE_BASE;
             if (tens != 0) {
                 p = (int*)g_oam::render(
                         false, s_digit_sprite, ENTRY_SCORE_TENS_X, y_base + y_off, 8, -1, FX32_ONE, 0
@@ -1231,7 +1231,7 @@ void dScEntry_c::render_win_counts()
                 int* q = (p + 1);
                 int val = *q;
                 *q = (val & ~ENTRY_OAM_TILE_MASK)
-                        | ((((u32)(val << 22) >> 22) + n % ENTRY_SCORE_BASE) & ENTRY_OAM_TILE_MASK);
+                        | ((((u32)(val << 22) >> 22) + num_items % ENTRY_SCORE_BASE) & ENTRY_OAM_TILE_MASK);
             }
         } while (y_off += stride, ++i < count);
     }
@@ -1289,13 +1289,13 @@ void dScEntry_c::enter_rematch_prompt()
     s_entry_graph_callback.set_bg2_screen_base(1);
     s_entry_graph_callback.queue_bg2_screen(load_file(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN));
     load_compressed_file_at(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN, G2S_GetBG3ScrPtr());
-    Message::display_vs_exit_text(0x1f);
+    DialogMessage::display_vs_exit_text(0x1f);
 
     g_main_screen_layers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     m_selected_icon = 0;
-    m_icons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_DISCONNECT_RETRY_Y);
-    m_icons[1].Place(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_DISCONNECT_QUIT_Y);
+    m_icons[0].place_at(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_DISCONNECT_RETRY_Y);
+    m_icons[1].place_at(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_DISCONNECT_QUIT_Y);
     m_icon_count = ENTRY_ICON_COUNT_PAIR;
     G2_SetBlendAlpha(
             DISPLAY_LAYER_BG2, DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ, ENTRY_ALPHA_EV1, ENTRY_ALPHA_EV2
@@ -1307,7 +1307,7 @@ void dScEntry_c::enter_rematch_prompt()
     m_step_work[0] = 0;
     m_step_work[1] = 0;
     sound_play_bank2_2_d(NCS_SE_BTL_RESULT_MENU_LAUNCH);
-    Sound::load_and_set_music_layer1(NCS_BGM_VSSHIRO);
+    Audio::load_and_set_music_layer1(NCS_BGM_VSSHIRO);
 }
 
 void dScEntry_c::render_results()
@@ -1328,7 +1328,7 @@ void dScEntry_c::render_results()
     render_player_scores();
 
     u8* p = g_vs_round_winners + id;
-    OamAttr* sb;
+    OamEntry* sb;
     if (*p != 0)
         sb = s_win_text_sprites_by_language[get_language_index()];
     else
@@ -1460,9 +1460,9 @@ void dScEntry_c::enter_results()
         MI_CpuFill32(bg0, zero, ENTRY_SCREEN_MAP_BYTES);
     }
 
-    Message::clear_text_layer_vs(0);
+    DialogMessage::clear_text_layer_vs(0);
 
-    Message::display_player_name_vs(0x40, 0x20, get_local_player_id() << 24 >> 24);
+    DialogMessage::display_player_name_vs(0x40, 0x20, get_local_player_id() << 24 >> 24);
 
     g_sub_screen_layers |= DISPLAY_LAYER_BG0;
 
@@ -1520,7 +1520,7 @@ void dScEntry_c::update_match_loading()
 
 void dScEntry_c::load_course_resources(int course)
 {
-    mHeap::Heap_t* previous_heap = GAME_HEAP_PTR->set_default();
+    mHeap::Heap_t* previous_heap = g_game_heap->set_default();
     load_archive(ARCHIVE_AR1);
     int selected_archive = course + ARCHIVE_VS1;
     unsigned int archive;
@@ -1644,9 +1644,9 @@ void dScEntry_c::enter_course_select()
     load_compressed_file_at(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN, G2S_GetBG3ScrPtr());
 
     if (link_is_host() != 0)
-        Message::display_message_vs(ENTRY_MSG_MAP_POS(16), ENTRY_MSG_FIELD_WIDTH, 0x21, -1);
+        DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(16), ENTRY_MSG_FIELD_WIDTH, 0x21, -1);
     else
-        Message::display_message_vs(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
+        DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
 
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
 
@@ -1654,7 +1654,7 @@ void dScEntry_c::enter_course_select()
     index = 0;
     x = ENTRY_COURSE_ICON_X;
     for (; index < ENTRY_NUM_VS_COURSES; index++) {
-        icon->Place(ENTRY_ICON_COURSE_CHOICE, index, x, ENTRY_COURSE_ICON_Y);
+        icon->place_at(ENTRY_ICON_COURSE_CHOICE, index, x, ENTRY_COURSE_ICON_Y);
         m_icons[index].m_on = 1;
         m_icons[index].m_press_time = ENTRY_COURSE_PRESS_FRAMES;
         x += ENTRY_COURSE_ICON_PITCH;
@@ -1662,7 +1662,7 @@ void dScEntry_c::enter_course_select()
     }
 
     g_vs_course_index = ENTRY_NUM_VS_COURSES;
-    m_icons[ENTRY_NUM_VS_COURSES].Place(
+    m_icons[ENTRY_NUM_VS_COURSES].place_at(
             ENTRY_ICON_COURSE_MARKER,
             ENTRY_NUM_VS_COURSES,
             ENTRY_SCREEN_CENTER_X,
@@ -1796,7 +1796,7 @@ void dScEntry_c::enter_player_sync()
         g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
         void* screen = load_file(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
         s_entry_graph_callback.queue_bg2_screen(screen);
-        Message::display_message_vs(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
+        DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
         g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
         m_icon_count = 0;
         m_waiting.wavePhase = 0;
@@ -1809,7 +1809,7 @@ void dScEntry_c::enter_player_sync()
 
 void dScEntry_c::render_waiting_text()
 {
-    OamAttr* glyph = g_language_obj_sprites[get_language_index()];
+    OamEntry* glyph = g_language_obj_sprites[get_language_index()];
 
     if (m_waiting.wave_delay <= 0) {
         int phase;
@@ -1865,7 +1865,7 @@ void dScEntry_c::enter_session_start()
     g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     s_entry_graph_callback.queue_bg2_screen(g_session_waiting_screen);
     g_session_waiting_screen = 0;
-    Message::display_message_vs(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
+    DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1);
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     m_icon_count = 0;
     m_waiting.wavePhase = 0;
@@ -1923,12 +1923,12 @@ void dScEntry_c::enter_solo_confirm()
 {
     g_sub_screen_layers = g_sub_screen_layers & ~DISPLAY_LAYER_BG0;
     s_entry_graph_callback.set_bg2_screen_base(2);
-    Message::display_dont_save_text_vs(0x11);
+    DialogMessage::display_dont_save_text_vs(0x11);
 
     g_sub_screen_layers = g_sub_screen_layers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     m_selected_icon = 1;
-    m_icons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_LEFT_X, ENTRY_OK_ROW_Y);
-    m_icons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
+    m_icons[0].place_at(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_LEFT_X, ENTRY_OK_ROW_Y);
+    m_icons[1].place_at(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
 
     m_icon_count = ENTRY_ICON_COUNT_PAIR;
     session_stop();
@@ -1940,7 +1940,7 @@ void dScEntry_c::enter_solo_confirm()
 
 void dScEntry_c::render_recruit_text()
 {
-    OamAttr* attr;
+    OamEntry* attr;
 
     attr = s_recruit_text_sprites_by_language[get_language_index()];
 
@@ -1987,7 +1987,7 @@ void dScEntry_c::update_recruit()
     int local_player = get_local_player_id();
     int player_count = g_session_player_count;
     for (int i = 1; i < ENTRY_MAX_PLAYERS; i++) {
-        Message::draw_player_name_vs((unsigned char)i, (signed char)i, 0);
+        DialogMessage::draw_player_name_vs((unsigned char)i, (signed char)i, 0);
     }
     m_ent_obj->walk_players_to_slots();
     m_sound_handle = sound_play_if_not_active(m_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_CONNECTING, 0);
@@ -2013,9 +2013,9 @@ void dScEntry_c::enter_recruit()
 {
     g_sub_screen_layers &= ~DISPLAY_LAYER_BG0;
     s_entry_graph_callback.set_bg2_screen_base(1);
-    Message::display_recruit_text_vs();
+    DialogMessage::display_recruit_text_vs();
     g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
-    m_icons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
+    m_icons[0].place_at(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
     m_icon_count = 1;
     m_step_phase = 0;
     m_waiting.wavePhase = 0;
@@ -2056,7 +2056,7 @@ static inline int has_connection_error()
     return g_session_state == SESSION_CONNECTION_ERROR;
 }
 
-void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
+void dScEntry_c::handle_player_disconnect(const VsStepSet* resume_steps)
 {
     u8 active_peer_mask;
     u8* peer_active;
@@ -2079,11 +2079,11 @@ void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
             if ((disconnect_flags & SESSION_DISCONNECT_LOST_MASK) != 0
                 || m_behavior_step == s_entry_player_sync_behavior_step) {
                 if (get_owner_language() == OS_LANGUAGE_GERMAN)
-                    Message::display_message_vs(ENTRY_MSG_MAP_POS(5), ENTRY_MSG_FIELD_WIDTH, 0x15, -1);
+                    DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(5), ENTRY_MSG_FIELD_WIDTH, 0x15, -1);
                 else
-                    Message::display_message_vs(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x15, -1);
+                    DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x15, -1);
             } else {
-                Message::display_message_vs(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x13, -1);
+                DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x13, -1);
             }
         }
         m_behavior_step = 0;
@@ -2092,7 +2092,7 @@ void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
             m_render_step = 0;
         G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, -ENTRY_ERROR_DIM);
         G2S_BlendNone();
-        Sound::stop_loaded_music_layer1(ENTRY_ERROR_MUSIC_FADE_FRAMES);
+        Audio::stop_loaded_music_layer1(ENTRY_ERROR_MUSIC_FADE_FRAMES);
         sound_play_bank2_2_d(NCS_SE_BTL_CONNECT_ERROR);
         m_ent_obj->m_suspended = 1;
     } else {
@@ -2100,9 +2100,9 @@ void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
         if ((link_is_not_host() && g_session_slot_present[0] == 0)
             || (link_is_host() && active_peer_mask == 0)) {
             if (link_is_not_host())
-                Message::display_message_vs(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1b, 0);
+                DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1b, 0);
             else
-                Message::display_message_vs(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1a, -1);
+                DialogMessage::display_message_vs(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1a, -1);
             session_leave();
             change_steps_after_delay(&s_entry_quit_message_steps, ENTRY_QUIT_MESSAGE_FRAMES);
             g_main_screen_layers = g_main_screen_layers & ~m_disconnect_hide_mask;
@@ -2114,7 +2114,7 @@ void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
             for (player = 0; player < ENTRY_MAX_PLAYERS; player++) {
                 int bit = 1 << player;
                 if (disconnect_flags & bit) {
-                    Message::display_message_vs(
+                    DialogMessage::display_message_vs(
                             ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1c, (s8)(u8)player
                     );
                     g_session_disconnect_bits = g_session_disconnect_bits & ~bit;
@@ -2129,24 +2129,24 @@ void dScEntry_c::handle_player_disconnect(const StepSet* resume_steps)
     m_icon_count = 0;
 }
 
-void dScEntry_c::change_steps_with_fade(const StepSet* steps)
+void dScEntry_c::change_steps_with_fade(const VsStepSet* steps)
 {
     m_pending_steps = steps;
-    Step m_render_slot = m_render_step;
+    StepProc m_render_slot = m_render_step;
     set_steps(&entry_fade_out_steps);
     m_render_step = m_render_slot;
 }
 
-void dScEntry_c::change_steps_after_delay(const StepSet* steps, s32 delay)
+void dScEntry_c::change_steps_after_delay(const VsStepSet* steps, s32 delay)
 {
     m_pending_steps = steps;
     m_step_delay = delay;
-    Step m_render_slot = m_render_step;
+    StepProc m_render_slot = m_render_step;
     set_steps(&entry_delay_steps);
     m_render_step = m_render_slot;
 }
 
-void dScEntry_c::set_steps(const StepSet* steps)
+void dScEntry_c::set_steps(const VsStepSet* steps)
 {
     m_enter_step = steps->enter;
     m_behavior_step = steps->m_behavior_slot;
@@ -2163,7 +2163,7 @@ s32 dScEntry_c::cleanup_resources()
         g_session_waiting_screen = 0;
     }
     g_graph_callback = 0;
-    Sound::unset_player_voice_group();
+    Audio::unset_player_voice_group();
     clean_common_model_data_arr();
     return 1;
 }
@@ -2207,8 +2207,8 @@ s32 dScEntry_c::behavior()
 
     {
         int i = 0;
-        int n = m_icon_count;
-        if (n > 0) {
+        int num_items = m_icon_count;
+        if (num_items > 0) {
             icon_c* o = m_icons;
             do {
                 o->behavior();
@@ -2293,18 +2293,18 @@ s32 dScEntry_c::init_resources()
 
     s_entry_graph_callback.init(this, 1);
     g_graph_callback = &s_entry_graph_callback;
-    Sound::load_initial_group(ENTRY_SOUND_GROUP);
+    Audio::load_initial_group(ENTRY_SOUND_GROUP);
 
     {
         if (is_entry_scene(this)) {
             if (param1 < ENTRY_START_REMATCH) {
-                Sound::load_and_set_music_layer1(NCS_BGM_VSSHIRO);
+                Audio::load_and_set_music_layer1(NCS_BGM_VSSHIRO);
             }
         } else {
             if (g_vs_round_winners[get_local_player_id()] != 0) {
-                Sound::load_and_set_music_layer1(NCS_BGM_VSWIN);
+                Audio::load_and_set_music_layer1(NCS_BGM_VSWIN);
             } else {
-                Sound::load_and_set_music_layer1(NCS_BGM_VSLOSE);
+                Audio::load_and_set_music_layer1(NCS_BGM_VSLOSE);
             }
         }
     }
@@ -2324,40 +2324,40 @@ void* d_sc_entry_c_class_init_result(void)
     return new dScEntry_c;
 }
 
-OamAnimation::OamAnimation()
+SpriteAnimation::SpriteAnimation()
 { }
 
 dScEntry_c::icon_c::icon_c()
 { }
 
-extern OamAttr s_recruit_text_sprites_en[];
-extern OamAttr s_recruit_text_sprites_fr[];
-extern OamAttr s_recruit_text_sprites_de[];
-extern OamAttr s_recruit_text_sprites_it[];
-extern OamAttr s_recruit_text_sprites_es[];
-extern OamAttr* g_controller_mode_texts_es[];
-extern OamAttr* g_controller_mode_texts_it[];
-extern OamAttr* g_controller_mode_texts_de[];
-extern OamAttr* g_controller_mode_texts_fr[];
-extern OamAttr s_win_text_sprites_en[];
-extern OamAttr s_lose_text_sprites_en[];
-extern OamAttr s_lose_text_sprites_it[];
-extern OamAttr s_win_text_sprites_it[];
-extern OamAttr s_win_text_sprites_fr[];
-extern OamAttr s_lose_text_sprites_fr[];
-extern OamAttr s_win_text_sprites_de[];
-extern OamAttr s_lose_text_sprites_de[];
-extern OamAttr s_lose_text_sprites_es[];
-extern OamAttr s_win_text_sprites_es[];
-extern OamAnimFrame s_winner_oam_anim1_frames[];
-extern OamAnimFrame s_winner_oam_anim0_frames[];
-extern OamAnimFrame s_winner_oam_anim2_frames[];
+extern OamEntry s_recruit_text_sprites_en[];
+extern OamEntry s_recruit_text_sprites_fr[];
+extern OamEntry s_recruit_text_sprites_de[];
+extern OamEntry s_recruit_text_sprites_it[];
+extern OamEntry s_recruit_text_sprites_es[];
+extern OamEntry* g_controller_mode_texts_es[];
+extern OamEntry* g_controller_mode_texts_it[];
+extern OamEntry* g_controller_mode_texts_de[];
+extern OamEntry* g_controller_mode_texts_fr[];
+extern OamEntry s_win_text_sprites_en[];
+extern OamEntry s_lose_text_sprites_en[];
+extern OamEntry s_lose_text_sprites_it[];
+extern OamEntry s_win_text_sprites_it[];
+extern OamEntry s_win_text_sprites_fr[];
+extern OamEntry s_lose_text_sprites_fr[];
+extern OamEntry s_win_text_sprites_de[];
+extern OamEntry s_lose_text_sprites_de[];
+extern OamEntry s_lose_text_sprites_es[];
+extern OamEntry s_win_text_sprites_es[];
+extern SpriteAnimFrame s_winner_oam_anim1_frames[];
+extern SpriteAnimFrame s_winner_oam_anim0_frames[];
+extern SpriteAnimFrame s_winner_oam_anim2_frames[];
 
-OamAttr s_selection_cursor_sprite[1] = {
+OamEntry s_selection_cursor_sprite[1] = {
     { 0x00f8, 0x41f8, 0xf5d2, 0xffff },
 };
 
-OamAttr* s_recruit_text_sprites_by_language[5] = { s_recruit_text_sprites_en,
+OamEntry* s_recruit_text_sprites_by_language[5] = { s_recruit_text_sprites_en,
                                                    s_recruit_text_sprites_fr,
                                                    s_recruit_text_sprites_de,
                                                    s_recruit_text_sprites_it,
@@ -2391,12 +2391,12 @@ int* s_controller_mode_texts_by_language[5] = { (int*)g_oam::g_controller_mode_t
                                                 (int*)g_controller_mode_texts_de,
                                                 (int*)g_controller_mode_texts_it,
                                                 (int*)g_controller_mode_texts_es };
-OamAttr* s_lose_text_sprites_by_language[5] = { s_lose_text_sprites_en,
+OamEntry* s_lose_text_sprites_by_language[5] = { s_lose_text_sprites_en,
                                                 s_lose_text_sprites_fr,
                                                 s_lose_text_sprites_de,
                                                 s_lose_text_sprites_it,
                                                 s_lose_text_sprites_es };
-OamAttr* s_win_text_sprites_by_language[5] = { s_win_text_sprites_en,
+OamEntry* s_win_text_sprites_by_language[5] = { s_win_text_sprites_en,
                                                s_win_text_sprites_fr,
                                                s_win_text_sprites_de,
                                                s_win_text_sprites_it,
@@ -2411,13 +2411,13 @@ entry_anim s_winner_oam_anim0 = { s_winner_oam_anim0_frames, 5 };
 entry_anim s_winner_oam_anim1 = { s_winner_oam_anim1_frames, 3 };
 entry_anim s_winner_oam_anim2 = { s_winner_oam_anim2_frames, 5 };
 
-OamAttr s_results_title_sprite[4] = {
+OamEntry s_results_title_sprite[4] = {
     { 0x40f0, 0xc180, 0x2000, 0x0000 },
     { 0x40f0, 0xc1c0, 0x2008, 0x0000 },
     { 0x40f0, 0xc000, 0x2010, 0x0000 },
     { 0x40f0, 0xc040, 0x2018, 0xffff },
 };
-OamAttr s_course_select_title_sprite[4] = {
+OamEntry s_course_select_title_sprite[4] = {
     { 0x40f0, 0xc180, 0x0000, 0x0000 },
     { 0x40f0, 0xc1c0, 0x0008, 0x0000 },
     { 0x40f0, 0xc000, 0x0010, 0x0000 },

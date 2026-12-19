@@ -11,22 +11,22 @@
 #define SNOWBALL_NUM_PROPS      0x80
 #define SNOWBALL_NUM_SPRAYS     0x20
 
-struct SnowSpray {
-    SnowSpray()
+struct SlalomSnowSpray {
+    SlalomSnowSpray()
     { }
-    ~SnowSpray()
+    ~SlalomSnowSpray()
     { }
 
-    Vector3 pos;
+    FxVec3 pos;
 
-    Vector3 vel;
+    FxVec3 vel;
     s32 life;
     s32 sprite;
     u8 active;
     u8 pad21[3];
 };
 
-typedef char SnowSpraySizeMustBe0x24[sizeof(SnowSpray) == 0x24 ? 1 : -1];
+typedef char SnowSpraySizeMustBe0x24[sizeof(SlalomSnowSpray) == 0x24 ? 1 : -1];
 
 struct DScMgSnowballBit {
     s32 x;
@@ -94,18 +94,18 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     void bit_init_all();
 
     u16 m_tile_map[SNOWBALL_NUM_LANES][SNOWBALL_MAX_ROWS];
-    Vector2 m_pos;
-    Vector2 m_prev_pos;
-    Vector2 m_draw_pos;
-    Vector2 m_sound_pos;
+    FxVec2 m_pos;
+    FxVec2 m_prev_pos;
+    FxVec2 m_draw_pos;
+    FxVec2 m_sound_pos;
     s32 m_uphill_debt;
 
     s32 m_goal_center_x;
 
-    Vector2 m_vel;
-    Vector2 m_scroll;
+    FxVec2 m_vel;
+    FxVec2 m_scroll;
 
-    Vector2 m_touch;
+    FxVec2 m_touch;
     s16 m_roll_angle;
     s16 m_angle_y;
 
@@ -113,7 +113,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     s16 m_prev_roll_angle;
     s16 m_prev_angle_y;
     s16 m_prev_heading_angle;
-    Vector3 m_spin_axis;
+    FxVec3 m_spin_axis;
     s32 m_spin_quat[4];
     s32 m_ball_size;
 
@@ -123,12 +123,12 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     u8 m_probe_push[SNOWBALL_NUM_PROBES];
     u8 m_probe_water[SNOWBALL_NUM_PROBES];
     u8 m_array1_active[SNOWBALL_NUM_BREAKABLES];
-    Vector2 m_array1[SNOWBALL_NUM_BREAKABLES];
+    FxVec2 m_array1[SNOWBALL_NUM_BREAKABLES];
     s32 m_array1_kind[SNOWBALL_NUM_BREAKABLES];
     u8 m_array1_hit[SNOWBALL_NUM_BREAKABLES];
     u8 m_array2_active[SNOWBALL_NUM_PROPS];
     s32 m_array2_kind[SNOWBALL_NUM_PROPS];
-    Vector2 m_array2[SNOWBALL_NUM_PROPS];
+    FxVec2 m_array2[SNOWBALL_NUM_PROPS];
     s32 m_anim_counter;
     s32 m_time_left;
     s32 m_score;
@@ -136,7 +136,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     u8 m_all_water;
     u8 m_sound_pending;
     u8 pad_b9e7[0x1];
-    Vector2 m_hit_sound;
+    FxVec2 m_hit_sound;
     s32 m_melt_started;
 
     s32 m_state;
@@ -148,7 +148,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     s32 m_scroll_limit;
     s32 m_crash_timer;
     s32 m_end_delay_timer;
-    SnowSpray m_sprays[SNOWBALL_NUM_SPRAYS];
+    SlalomSnowSpray m_sprays[SNOWBALL_NUM_SPRAYS];
     static const int BIT_NUM = 50;
     DScMgSnowballBit m_bits[BIT_NUM];
 };

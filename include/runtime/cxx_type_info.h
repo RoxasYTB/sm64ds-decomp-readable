@@ -27,7 +27,7 @@ private:
 
 struct __base_class_type_info {
     const __class_type_info* baseType;
-    long offsetFlags;
+    long offset_flags;
 };
 
 class __vmi_class_type_info : public __class_type_info {
@@ -36,8 +36,8 @@ public:
 
 private:
     unsigned long flags;
-    unsigned long baseCount;
-    __base_class_type_info baseInfo[1];
+    unsigned long base_count;
+    __base_class_type_info base_info[1];
 };
 }
 

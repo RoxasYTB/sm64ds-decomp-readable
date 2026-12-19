@@ -22,7 +22,7 @@ struct dScMgBase_c : dScene_c {
 
     void operator delete(void* ptr)
     {
-        Memory::deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, g_game_heap);
     }
 
     u32 get_param1() const;

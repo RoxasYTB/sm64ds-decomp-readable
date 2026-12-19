@@ -13,7 +13,7 @@ struct daPly_c;
 struct dCamera_c;
 
 struct daStar_c : dEnemyBase_c {
-    enum State {
+    enum MachineState {
         STATE_LAUNCH = 0,
         STATE_RISE = 1,
         STATE_FLY_TO_MARKER = 2,
@@ -30,7 +30,7 @@ struct daStar_c : dEnemyBase_c {
         STATE_SPIN_AND_END = 13
     };
 
-    enum Kind {
+    enum Variety {
         KIND_0 = 0,
         KIND_1 = 1,
         KIND_2 = 2,
@@ -43,7 +43,7 @@ struct daStar_c : dEnemyBase_c {
         KIND_9 = 9
     };
 
-    enum StarFlag {
+    enum PowerStarFlag {
         FLAG_NO_SPIN = 0x0001,
         FLAG_VISIBLE = 0x0002,
 
@@ -58,7 +58,7 @@ struct daStar_c : dEnemyBase_c {
         FLAG_COIN_REWARD = 0x1000
     };
 
-    struct StarFlagBits {
+    struct PowerStarFlagBits {
         u16 no_spin : 1;
         u16 visible : 1;
         u16 collected_model : 1;
@@ -73,7 +73,7 @@ struct daStar_c : dEnemyBase_c {
         u16 pad_13 : 3;
     };
 
-    enum WaterState {
+    enum StarWaterState {
         WATER_NONE = 0,
         WATER_TOUCH = 1,
         WATER_IN = 2
@@ -85,7 +85,7 @@ struct daStar_c : dEnemyBase_c {
     dExtAnmModel_c m_anm_model2;
     dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
 
     s32 m_ground_y;
     u32 m_sound_obj_id;
@@ -98,12 +98,12 @@ struct daStar_c : dEnemyBase_c {
         s32 m_state_alias;
     };
     s32 m_home_state;
-    Vector3 m_safe_pos;
+    FxVec3 m_safe_pos;
 
-    Vector3 m_home_pos;
-    Vector3 m_cam_look_at;
-    Vector3 m_cam_pos;
-    Vector3 m_init_pos;
+    FxVec3 m_home_pos;
+    FxVec3 m_cam_look_at;
+    FxVec3 m_cam_pos;
+    FxVec3 m_init_pos;
     s32 m_min_pos_y;
     s32 m_water_height;
     s32 m_sound_obj_sound_id;
@@ -130,10 +130,10 @@ struct daStar_c : dEnemyBase_c {
     union {
         u16 m_star_flags;
         u16 m_star_flags_alias;
-        StarFlagBits m_bits;
+        PowerStarFlagBits m_bits;
     };
     u8 pad_4a4[0x4];
-    Vector3 m_center;
+    FxVec3 m_center;
     u32 m_particle[4];
 
     virtual ~daStar_c();
@@ -166,7 +166,7 @@ struct daStar_c : dEnemyBase_c {
     void spawn_sound_obj6();
     void stop_collect_sound_obj();
     void empty_collect_talk_step();
-    Vector3 compute_star_center();
+    FxVec3 compute_star_center();
     void update_silver_trail_effect();
     void update_sparkle_effect();
     void spawn_pose_effects();
@@ -185,7 +185,7 @@ struct daStar_c : dEnemyBase_c {
     void check_pickup();
     void set_default_gravity();
     void stop_motion();
-    void aim_arc_to(Vector3* p, int n);
+    void aim_arc_to(FxVec3* p, int n);
     void find_marker();
     int is_collect_talk_level();
     void state_spin_and_end();
@@ -198,7 +198,7 @@ struct daStar_c : dEnemyBase_c {
     void state_collect_begin();
     int pick_collect_sound_id();
     void state_touched();
-    void StateIdle();
+    void run_idle();
     void state_land();
     void state_fly_to_marker();
     void state_rise();

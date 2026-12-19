@@ -33,7 +33,7 @@ struct BMDFile;
 struct KCLFile;
 struct CLPSBlock;
 
-void play_bank3_sound_at_position(unsigned int, const Vector3*);
+void play_bank3_sound_at_position(unsigned int, const FxVec3*);
 extern "C" int copy_tex_pal_from_level_model(void*);
 
 typedef struct Kpa3BgPieceSpot {
@@ -43,10 +43,10 @@ typedef struct Kpa3BgPieceSpot {
 } Kpa3BgPieceSpot;
 
 extern const Kpa3BgPieceSpot s_fall_piece_rows[10];
-extern Matrix4x3 g_view_mtx;
+extern Mat4x3 g_view_mtx;
 
-extern SharedFilePtr* const s_kpa3_bg_model_files[];
-extern SharedFilePtr* const s_kpa3_bg_collision_files[];
+extern SharedFileRef* const s_kpa3_bg_model_files[];
+extern SharedFileRef* const s_kpa3_bg_collision_files[];
 extern CLPSBlock* s_kpa3_bg_clps_blocks[];
 extern CLPSBlock s_kb3_a_clps_block;
 extern CLPSBlock s_kb3_b_clps_block;
@@ -79,14 +79,14 @@ daKpa3Bg_c* da_kpa3_bg_c_class_init(void)
 extern "C" SpawnInfo<daKpa3Bg_c> g_profile_koopa3_bg
         = { da_kpa3_bg_c_class_init, 0x00a7, 0x0092, 0, 0x00190000, 0x00190000, 0x01000000, 0x01900000 };
 
-void daKpa3Bg_c::StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other)
+void daKpa3Bg_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 {
     static_cast<daKpa3Bg_c*>(owner)->on_stood_on(other);
 }
 
 void daKpa3Bg_c::on_stood_on(dActor_c* other)
 {
-    int is_koopa = other->actorID == ACTOR_KOOPA;
+    int is_koopa = other->actor_id_value == ACTOR_KOOPA;
     if (is_koopa != 0)
         m_touched_koopa = 1;
 }
@@ -107,8 +107,8 @@ s32 daKpa3Bg_c::init_resources()
             *s_kpa3_bg_clps_blocks[m_variant]
     );
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
+    m_mesh_collider.enable_for(this);
     m_koopa_unique_id = 0;
     m_touched_koopa = 0;
     m_state = STATE_START;
@@ -180,8 +180,8 @@ void daKpa3Bg_c::state_fall()
 {
     u16 phase = m_phase;
     if (phase == 0 || phase == KPA3_BG_CRUMBLE_PHASE_B) {
-        Vector3 saved = m_cam_space_pos;
-        Vector3 pos = m_pos;
+        FxVec3 saved = m_cam_space_pos;
+        FxVec3 pos = m_pos;
         int row = m_variant;
         u16 ang = s_fall_piece_rows[row].angle;
         pos.x = FX_SinIdx(ang >> 4) * KPA3_BG_SOUND_RADIUS + (s_fall_piece_rows[row].x << 12);
@@ -196,7 +196,7 @@ void daKpa3Bg_c::state_fall()
     if (m_phase >= KPA3_BG_CRUMBLE_PHASE_B) {
         m_vert_accel = -FX32_CONST(4);
     } else {
-        earthquake(Vector3(m_pos), FX32_CONST(2000));
+        earthquake(FxVec3(m_pos), FX32_CONST(2000));
         m_speed.y = FX32_CONST(8);
         m_vert_accel = 0;
     }
@@ -208,17 +208,17 @@ void daKpa3Bg_c::state_fall()
         int dist = (KPA3_BG_DUST_RINGS - (phase >> 1)) * KPA3_BG_DUST_RING_STEP;
         int base_x = s_fall_piece_rows[row].x << 12;
         int base_z = s_fall_piece_rows[row].z << 12;
-        Vector3 dust_pos;
+        FxVec3 dust_pos;
 
         dust_pos.x = dist * FX_SinIdx((u16)(s16)(ang + DEG(29.09)) >> 4) + base_x;
         dust_pos.y = FX32_CONST(307);
         dust_pos.z = dist * FX_CosIdx((u16)(s16)(ang + DEG(29.09)) >> 4) + base_z;
-        poof_dust_at(Vector3(dust_pos));
+        poof_dust_at(FxVec3(dust_pos));
 
         dust_pos.x = dist * FX_SinIdx((u16)(s16)(ang - DEG(29.09)) >> 4) + base_x;
         dust_pos.y = FX32_CONST(307);
         dust_pos.z = dist * FX_CosIdx((u16)(s16)(ang - DEG(29.09)) >> 4) + base_z;
-        poof_dust_at(Vector3(dust_pos));
+        poof_dust_at(FxVec3(dust_pos));
     }
 
     m_speed.y += m_vert_accel;
@@ -253,32 +253,32 @@ enum DaKpa3BgCAssetId {
     ASSET_KB3_J_KCL = 0x0638
 };
 
-ModelFile g_kb3_a_model_file(ASSET_KB3_A_BMD);
-ModelFile g_kb3_b_model_file(ASSET_KB3_B_BMD);
-ModelFile g_kb3_c_model_file(ASSET_KB3_C_BMD);
-ModelFile g_kb3_d_model_file(ASSET_KB3_D_BMD);
-ModelFile g_kb3_e_model_file(ASSET_KB3_E_BMD);
-ModelFile g_kb3_f_model_file(ASSET_KB3_F_BMD);
-ModelFile g_kb3_g_model_file(ASSET_KB3_G_BMD);
-ModelFile g_kb3_h_model_file(ASSET_KB3_H_BMD);
-ModelFile g_kb3_i_model_file(ASSET_KB3_I_BMD);
-ModelFile g_kb3_j_model_file(ASSET_KB3_J_BMD);
-ClsnFile g_kb3_a_collision_file(ASSET_KB3_A_KCL);
-ClsnFile g_kb3_b_collision_file(ASSET_KB3_B_KCL);
-ClsnFile g_kb3_c_collision_file(ASSET_KB3_C_KCL);
-ClsnFile g_kb3_d_collision_file(ASSET_KB3_D_KCL);
-ClsnFile g_kb3_e_collision_file(ASSET_KB3_E_KCL);
-ClsnFile g_kb3_f_collision_file(ASSET_KB3_F_KCL);
-ClsnFile g_kb3_g_collision_file(ASSET_KB3_G_KCL);
-ClsnFile g_kb3_h_collision_file(ASSET_KB3_H_KCL);
-ClsnFile g_kb3_i_collision_file(ASSET_KB3_I_KCL);
-ClsnFile g_kb3_j_collision_file(ASSET_KB3_J_KCL);
+ModelFileRef g_kb3_a_model_file(ASSET_KB3_A_BMD);
+ModelFileRef g_kb3_b_model_file(ASSET_KB3_B_BMD);
+ModelFileRef g_kb3_c_model_file(ASSET_KB3_C_BMD);
+ModelFileRef g_kb3_d_model_file(ASSET_KB3_D_BMD);
+ModelFileRef g_kb3_e_model_file(ASSET_KB3_E_BMD);
+ModelFileRef g_kb3_f_model_file(ASSET_KB3_F_BMD);
+ModelFileRef g_kb3_g_model_file(ASSET_KB3_G_BMD);
+ModelFileRef g_kb3_h_model_file(ASSET_KB3_H_BMD);
+ModelFileRef g_kb3_i_model_file(ASSET_KB3_I_BMD);
+ModelFileRef g_kb3_j_model_file(ASSET_KB3_J_BMD);
+CollisionFileRef g_kb3_a_collision_file(ASSET_KB3_A_KCL);
+CollisionFileRef g_kb3_b_collision_file(ASSET_KB3_B_KCL);
+CollisionFileRef g_kb3_c_collision_file(ASSET_KB3_C_KCL);
+CollisionFileRef g_kb3_d_collision_file(ASSET_KB3_D_KCL);
+CollisionFileRef g_kb3_e_collision_file(ASSET_KB3_E_KCL);
+CollisionFileRef g_kb3_f_collision_file(ASSET_KB3_F_KCL);
+CollisionFileRef g_kb3_g_collision_file(ASSET_KB3_G_KCL);
+CollisionFileRef g_kb3_h_collision_file(ASSET_KB3_H_KCL);
+CollisionFileRef g_kb3_i_collision_file(ASSET_KB3_I_KCL);
+CollisionFileRef g_kb3_j_collision_file(ASSET_KB3_J_KCL);
 
-extern SharedFilePtr* const s_kpa3_bg_model_files[]
+extern SharedFileRef* const s_kpa3_bg_model_files[]
         = { &g_kb3_a_model_file, &g_kb3_b_model_file, &g_kb3_c_model_file, &g_kb3_d_model_file,
             &g_kb3_e_model_file, &g_kb3_f_model_file, &g_kb3_g_model_file, &g_kb3_h_model_file,
             &g_kb3_i_model_file, &g_kb3_j_model_file };
-extern SharedFilePtr* const s_kpa3_bg_collision_files[]
+extern SharedFileRef* const s_kpa3_bg_collision_files[]
         = { &g_kb3_a_collision_file, &g_kb3_b_collision_file, &g_kb3_c_collision_file,
             &g_kb3_d_collision_file, &g_kb3_e_collision_file, &g_kb3_f_collision_file,
             &g_kb3_g_collision_file, &g_kb3_h_collision_file, &g_kb3_i_collision_file,

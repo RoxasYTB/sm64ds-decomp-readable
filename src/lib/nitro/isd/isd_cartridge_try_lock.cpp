@@ -6,9 +6,9 @@
 #define ISD_LOCK_FLAG_FIQ  2
 #define ISD_LOCK_FLAG_TOOK 0x20
 
-namespace IRQ {
-void SetFIQState(bool);
-void SetIRQState(bool);
+namespace InterruptState {
+void set_fiq_enabled(bool);
+void set_irq_enabled(bool);
 }
 
 extern "C" {
@@ -17,7 +17,7 @@ extern int DisableFiqGetPrevious(void);
 
 int Isd_TryLockCartridge(int* out)
 {
-    int irq = DisableIrqGetPrevious();
+    int saved_irq = DisableIrqGetPrevious();
     int fiq = DisableFiqGetPrevious();
     int locked = 0;
     int took = 0;
@@ -28,20 +28,20 @@ int Isd_TryLockCartridge(int* out)
         locked = 1;
     }
     if (locked) {
-        int f = 0;
-        if (irq) {
-            f |= ISD_LOCK_FLAG_IRQ;
+        int fval = 0;
+        if (saved_irq) {
+            fval |= ISD_LOCK_FLAG_IRQ;
         }
         if (fiq) {
-            f |= ISD_LOCK_FLAG_FIQ;
+            fval |= ISD_LOCK_FLAG_FIQ;
         }
         if (took) {
-            f |= ISD_LOCK_FLAG_TOOK;
+            fval |= ISD_LOCK_FLAG_TOOK;
         }
-        *out = f;
+        *out = fval;
     } else {
-        ((void (*)(int))IRQ::SetFIQState)(fiq);
-        ((void (*)(int))IRQ::SetIRQState)(irq);
+        ((void (*)(int))InterruptState::set_fiq_enabled)(fiq);
+        ((void (*)(int))InterruptState::set_irq_enabled)(saved_irq);
         *out = 0;
     }
     return locked;

@@ -38,22 +38,22 @@ enum DAHyuhyuAssetId {
 struct BCAFile;
 struct BMDFile;
 
-extern ModelFile g_mario_cap_model_file;
-extern ModelFile g_luigi_cap_model_file;
-extern ModelFile g_wario_cap_model_file;
+extern ModelFileRef g_mario_cap_model_file;
+extern ModelFileRef g_luigi_cap_model_file;
+extern ModelFileRef g_wario_cap_model_file;
 extern DaHyuhyuCState s_hyuhyu_blow_state;
 extern DaHyuhyuCState s_hyuhyu_gust_fly_state;
 extern DaHyuhyuCState s_hyuhyu_wait_state;
 
-void play_bank3_sound_at_position(u32 id, const Vector3* pos);
+void play_bank3_sound_at_position(u32 id, const FxVec3* pos);
 
-extern ModelFile g_hyuhyu_model_file;
-extern AnimFile g_hyuhyu_attack_animation_file;
-extern AnimFile g_hyuhyu_wait_animation_file;
+extern ModelFileRef g_hyuhyu_model_file;
+extern AnimationFileRef g_hyuhyu_attack_animation_file;
+extern AnimationFileRef g_hyuhyu_wait_animation_file;
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_in_yoshi_mouth(dActor_c* actor)
@@ -61,9 +61,9 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
     return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-ModelFile g_hyuhyu_model_file(ASSET_HYUHYU_BMD);
-AnimFile g_hyuhyu_attack_animation_file(ASSET_HYUHYU_ATTACK_BCA);
-AnimFile g_hyuhyu_wait_animation_file(ASSET_HYUHYU_WAIT_BCA);
+ModelFileRef g_hyuhyu_model_file(ASSET_HYUHYU_BMD);
+AnimationFileRef g_hyuhyu_attack_animation_file(ASSET_HYUHYU_ATTACK_BCA);
+AnimationFileRef g_hyuhyu_wait_animation_file(ASSET_HYUHYU_WAIT_BCA);
 
 typedef int (daHyuhyu_c::*hyuhyu_state_fn)();
 
@@ -135,7 +135,7 @@ int daHyuhyu_c::behavior()
     if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         md_cc_ac_c.clear();
         if (m_eaten_by_yoshi != 0 && m_spit_out_timer == 0)
-            md_cc_ac_c.Update();
+            md_cc_ac_c.refresh_frame();
         update_model_transform();
         return 1;
     }
@@ -162,7 +162,7 @@ int daHyuhyu_c::behavior()
     update_pos_with_only_speed(&md_cc_ac_c);
     handle_cylinder_hit();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
 
     if (m_variant == 1) {
         update_wm_clsn(m_with_mesh_clsn, 0);
@@ -202,7 +202,7 @@ int daHyuhyu_c::cleanup_resources()
 
 void daHyuhyu_c::update_model_transform()
 {
-    Vector3 pos;
+    FxVec3 pos;
     vec3_asr(&pos, &m_pos, HYUHYU_POS_SHIFT);
     matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
     matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
@@ -229,10 +229,10 @@ int daHyuhyu_c::state_wait_main()
     daPly_c* player = closest_player();
 
     if (player != 0) {
-        Vector3 target;
+        FxVec3 target;
         s16 angle;
         {
-            Vector3* pos = &player->m_pos;
+            FxVec3* pos = &player->m_pos;
             target.x = pos->x;
             target.y = pos->y;
             target.z = pos->z;
@@ -254,8 +254,8 @@ int daHyuhyu_c::state_blow_init()
 int daHyuhyu_c::state_blow_main()
 {
     Vector316 rot;
-    Vector3 pos;
-    Vector3 target;
+    FxVec3 pos;
+    FxVec3 target;
     dActor_c* gust;
     daPly_c* player;
     s16 heading;
@@ -275,10 +275,10 @@ int daHyuhyu_c::state_blow_main()
 
         pos.y = pos.y + FX32_CONST(40);
 
-        m_gust_particle = Particle::System::New(
+        m_gust_particle = ParticleFx::EffectSystem::New(
                 m_gust_particle, PTCL_FWOOSH_GUST_A, pos.x, pos.y, pos.z, (const Vector316f*)(&rot), 0
         );
-        m_gust_particle2 = Particle::System::New(
+        m_gust_particle2 = ParticleFx::EffectSystem::New(
                 m_gust_particle2, PTCL_FWOOSH_GUST_B, pos.x, pos.y, pos.z, (const Vector316f*)(&rot), 0
         );
 
@@ -287,7 +287,7 @@ int daHyuhyu_c::state_blow_main()
             if (gust != 0) {
                 player = closest_player();
                 if (player != 0) {
-                    Vector3* ppos = &player->m_pos;
+                    FxVec3* ppos = &player->m_pos;
                     target.x = ppos->x;
                     target.y = ppos->y;
                     target.z = ppos->z;
@@ -326,7 +326,7 @@ int daHyuhyu_c::state_gust_fly_init()
 
 int daHyuhyu_c::state_gust_fly_main()
 {
-    Vector3 fwd;
+    FxVec3 fwd;
     fwd.x = 0;
     fwd.y = 0;
     fwd.z = FX32_CONST(30);
@@ -400,9 +400,9 @@ void daHyuhyu_c::handle_cylinder_hit()
             if (character != cur) {
                 player->set_new_hat_character(character, 0, 0);
             } else {
-                if (SaveData::has_player_lost_cap() != 0)
+                if (SaveImage::has_player_lost_cap() != 0)
                     return;
-                SaveData::player_lose_cap();
+                SaveImage::player_lose_cap();
             }
             {
                 u32 cap_char = player->param1;

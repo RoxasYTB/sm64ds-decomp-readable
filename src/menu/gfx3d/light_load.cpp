@@ -3,7 +3,7 @@
 #include "nitro/gx/gx_3d_immediate_light.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void light_load(Ov007Light* light)
+void light_load(MenuLight* light)
 {
     if (light->enabled == 0)
         return;

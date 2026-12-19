@@ -8,14 +8,14 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daWater_Hakidasi_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daWater_Hakidasi_c::*m_init)();
         int (daWater_Hakidasi_c::*m_main)();
     };
 
     dCcAc_c md_cc_ac_c;
     dBgCh_Actr m_with_mesh_clsn;
-    State* m_state;
+    MachineState* m_state;
     s32 m_particle;
     u8 pad_308[0x4];
     s32 m_rings_passed;
@@ -35,7 +35,7 @@ struct daWater_Hakidasi_c : dEnemyBase_c {
 
     int state0();
     int init_state0();
-    int set_state(State*);
+    int set_state(MachineState*);
     void empty_hakidasi_step();
 
     dActor_c* m_passed_ring;

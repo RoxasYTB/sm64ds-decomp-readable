@@ -16,7 +16,7 @@ struct MaterialState {
 };
 typedef char MaterialStateSizeMustBe0x30[sizeof(struct MaterialState) == 0x30 ? 1 : -1];
 
-void btp_apply_frame(struct ModelComponents* model, struct BTPFile* file, unsigned int frame)
+void btp_apply_frame(struct ModelParts* model, struct BTPFile* file, unsigned int frame)
 {
     int i;
     if (frame >= file->num_frames) {
@@ -25,7 +25,7 @@ void btp_apply_frame(struct ModelComponents* model, struct BTPFile* file, unsign
     for (i = 0; i < file->num_seq_records; i++) {
         int j;
         u16* p;
-        struct BTPSeqRecord* e;
+        struct BtpSeqRecord* e;
         struct MaterialState* mat;
         int k;
         int tex_key;

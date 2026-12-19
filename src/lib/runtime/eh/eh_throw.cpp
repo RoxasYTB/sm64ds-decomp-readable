@@ -4,17 +4,17 @@ namespace std {
 void terminate();
 }
 
-extern void EH_FindActionTable(int handle, ActionIterator* ctx);
+extern void EH_FindActionTable(int handle, EhActionIterator* ctx);
 
-extern struct CatchInfo* EH_FindRethrowCatchInfo(ThrowContext* c, struct ActionCursor* cursor);
+extern struct EhCatchInfo* EH_FindRethrowCatchInfo(EhThrowContext* c, struct EhActionCursor* cursor);
 
 extern unsigned char* ReadUnsignedVarInt(unsigned char* p, int* out);
-extern "C" unsigned char* ReadSignedVarInt(unsigned char* p, int* out);
+extern "C" unsigned char* read_sleb128(unsigned char* p, int* out);
 
-extern "C" void EH_HandleThrow(ThrowContext* s)
+extern "C" void EH_HandleThrow(EhThrowContext* s)
 {
     int local0;
-    struct ActionCursor ctx;
+    struct EhActionCursor ctx;
     int blk[3];
     unsigned char* q;
     EH_FindActionTable(s->mReturnAddr, &ctx.iterator);
@@ -29,7 +29,7 @@ extern "C" void EH_HandleThrow(ThrowContext* s)
     }
     q = s->FindHandler(&ctx, &local0);
     blk[0] = q[1] | (q[2] << 8) | (q[3] << 16) | (q[4] << 24);
-    ReadSignedVarInt(ReadUnsignedVarInt(q + 5, &blk[1]), &blk[2]);
+    read_sleb128(ReadUnsignedVarInt(q + 5, &blk[1]), &blk[2]);
     s->UnwindToAction(&ctx.iterator, (char*)q);
     s->SetupCatchInfo(blk[2], local0);
     s->JumpToLandingPad(&ctx.iterator, ctx.iterator.mFuncStart + blk[1]);

@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void point_list_remeasure_links(Ov007PointList* list)
+void point_list_remeasure_links(MenuPointList* list)
 {
     int n;
     int cnt;
@@ -21,7 +21,7 @@ void point_list_remeasure_links(Ov007PointList* list)
         case SPRING_MODE_XY:
         case SPRING_MODE_Z:
             for (i = 0; i < cnt; i++) {
-                Ov007Link* link = list->links[i];
+                MenuLink* link = list->links[i];
                 VEC_Subtract(link->from->target, link->to->target, &link->dir);
                 link->length = VEC_Mag(&link->dir);
             }

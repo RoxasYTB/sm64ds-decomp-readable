@@ -7,20 +7,20 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjSwitch_c : dBgActor_c {
-    struct Resources {
-        SharedFilePtr* model;
-        SharedFilePtr* collision;
+    struct ResourceSet {
+        SharedFileRef* model;
+        SharedFileRef* collision;
         CLPSBlock* clps;
     };
 
-    typedef void (daObjSwitch_c::*State)();
-    struct StateEntry {
-        State m_init_slot;
-        State exec;
+    typedef void (daObjSwitch_c::*MachineState)();
+    struct StateStep {
+        MachineState m_init_slot;
+        MachineState exec;
     };
 
     u8 pad_31e[0x2];
-    Vector3 m_draw_scale;
+    FxVec3 m_draw_scale;
     s32 m_displacement_y;
     s32 m_tick_sound_handle;
     s32 m_music_volume;
@@ -48,7 +48,7 @@ struct daObjSwitch_c : dBgActor_c {
     int render();
     void on_ground_pounded(dActor_c& other);
 
-    static void StoodOnCallback(dBgW*, dActor_c*, dActor_c*);
+    static void on_stood_upon(dBgW*, dActor_c*, dActor_c*);
     void on_stood_on(dActor_c*);
 
     int find_target_star();

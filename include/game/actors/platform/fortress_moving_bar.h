@@ -8,7 +8,7 @@ struct daPly_c;
 
 struct daObjBk_Dossunbar_c : dBgActor_c {
     u8 pad_31e[0x2];
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s32 m_variant;
     u32 m_state;
     s32 m_state_timer;

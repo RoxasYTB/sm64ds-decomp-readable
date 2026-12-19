@@ -19,18 +19,18 @@
 #define WAVE_CHANCE_PER_UNIT 10
 #define WAVE_IDLE_STATE (-2)
 
-void Ov007MeshWave::Step(Ov007Mesh* mesh, int i)
+void MenuMeshWave::StepProc(MenuMesh* mesh, int i)
 {
-    Ov007MenuState* state;
-    Ov007MeshWaveParams* params;
+    MenuMenuState* state;
+    MenuMeshWaveParams* params;
     int line;
-    int amplitude;
+    s32 amplitude;
     int count;
-    int speed;
-    int spread;
-    int lines;
-    int ticks;
-    int j;
+    s32 speed;
+    s32 spread;
+    s32 lines;
+    s32 ticks;
+    int inner;
 
     state = waves[i];
     params = this->params;
@@ -44,11 +44,11 @@ void Ov007MeshWave::Step(Ov007Mesh* mesh, int i)
     ticks = waves[i]->state_ticks;
 
     if (i == WAVE_ROWS_A || i == WAVE_ROWS_B) {
-        Ov007Grid* grid = mesh->grid;
+        MenuGrid* grid = mesh->grid;
         count = grid->rows;
         lines = grid->columns;
     } else if (i == WAVE_COLUMNS_A || i == WAVE_COLUMNS_B) {
-        Ov007Grid* grid = mesh->grid;
+        MenuGrid* grid = mesh->grid;
         count = grid->columns;
         lines = grid->rows;
     }
@@ -59,13 +59,13 @@ void Ov007MeshWave::Step(Ov007Mesh* mesh, int i)
             u16 base;
             u16 step = (u16)FX_DivS32(spread, count);
             base = (u16)(ticks * speed);
-            for (j = 0; j < count; j++) {
-                fx16 sine = FX_SinIdx((u16)(base + j * step) >> 4);
+            for (inner = 0; inner < count; inner++) {
+                fx16 sine = FX_SinIdx((u16)(base + inner * step) >> 4);
                 int val = FX_MUL(amplitude, sine);
                 if (i == 0) {
-                    mesh->grid->row_lists[j]->items[line]->force.z += val;
+                    mesh->grid->row_lists[inner]->items[line]->force.z += val;
                 } else if (i == 1) {
-                    mesh->grid->row_lists[line]->items[j]->force.z += val;
+                    mesh->grid->row_lists[line]->items[inner]->force.z += val;
                 }
             }
             return;
@@ -88,12 +88,12 @@ void Ov007MeshWave::Step(Ov007Mesh* mesh, int i)
     waves[i]->requested_state = math_random(lines);
 }
 
-Ov007MeshWave* Ov007MeshWave::create(Ov007MeshWaveParams* params)
+MenuMeshWave* MenuMeshWave::create(MenuMeshWaveParams* params)
 {
-    Ov007MeshWave* wave = (Ov007MeshWave*)menu_mem_alloc(0, sizeof(Ov007MeshWave));
+    MenuMeshWave* wave = (MenuMeshWave*)menu_mem_alloc(0, sizeof(MenuMeshWave));
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
-        wave->waves[i] = (Ov007MenuState*)Ov007MenuState::create(WAVE_IDLE_STATE);
+        wave->waves[i] = (MenuMenuState*)MenuMenuState::create(WAVE_IDLE_STATE);
     }
     wave->params = params;
     wave->delay = 0;
@@ -101,7 +101,7 @@ Ov007MeshWave* Ov007MeshWave::create(Ov007MeshWaveParams* params)
     return wave;
 }
 
-void Ov007MeshWave::destroy()
+void MenuMeshWave::destroy()
 {
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
@@ -110,7 +110,7 @@ void Ov007MeshWave::destroy()
     menu_mem_free(this);
 }
 
-void Ov007MeshWave::Update(Ov007Mesh* mesh)
+void MenuMeshWave::refresh_frame(MenuMesh* mesh)
 {
     int i;
     if (delay <= 0) {
@@ -119,7 +119,7 @@ void Ov007MeshWave::Update(Ov007Mesh* mesh)
             switch (i) {
                 case WAVE_ROWS_A:
                 case WAVE_COLUMNS_A:
-                    Step(mesh, i);
+                    StepProc(mesh, i);
                     break;
                 case WAVE_ROWS_B:
                 case WAVE_COLUMNS_B:

@@ -8,7 +8,7 @@
 
 void update_pad_data(void)
 {
-    PadData* p = g_pad_data;
+    PadSample* p = g_pad_data;
     int i;
     g_soft_reset_combo_pressed = 0;
     for (i = 0; i < PAD_PLAYERS; i++) {

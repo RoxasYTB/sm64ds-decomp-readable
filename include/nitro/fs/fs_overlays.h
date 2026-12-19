@@ -30,7 +30,7 @@ typedef struct FSOverlayInfo {
     int target;
 } FSOverlayInfo;
 
-typedef char FSOverlayInfo_size_must_be_0x24[sizeof(FSOverlayInfo) == 0x24 ? 1 : -1];
+typedef char FSOverlayInfoSizeMustBe0x24[sizeof(FSOverlayInfo) == 0x24 ? 1 : -1];
 
 static inline u32 FS_GetOverlayTotalSize(const FSOverlayInfo* p_ovi)
 {

@@ -11,8 +11,8 @@ enum DaObjFlUkiKiCAssetId {
     ASSET_FL_UKI_KI_KCL = 0x0613
 };
 
-ModelFile floating_floor_lll_big_model_file(ASSET_FL_UKI_KI_BMD);
-ClsnFile floating_floor_lll_big_clsn_file(ASSET_FL_UKI_KI_KCL);
+ModelFileRef floating_floor_lll_big_model_file(ASSET_FL_UKI_KI_BMD);
+CollisionFileRef floating_floor_lll_big_clsn_file(ASSET_FL_UKI_KI_KCL);
 
 extern CLPSBlock s_fl_uki_ki_clps_block;
 

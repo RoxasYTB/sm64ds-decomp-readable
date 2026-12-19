@@ -4,14 +4,14 @@
 #include "nitro/cp/cp_square_root.h"
 #include "menu/util/menu_math.h"
 
-void math_normalize_vectors16(Vector316* v, int count, int clamp)
+void math_normalize_vectors16(Vector316* v, int count, int do_clamp)
 {
     int i;
     s64 len2;
-    Vector316* next;
+    Vector316* following;
     s64 next_len2;
     int root;
-    s64 recip;
+    s64 reciprocal;
     s64 scale;
 
     len2 = v->x * v->x + v->y * v->y + v->z * v->z;
@@ -20,20 +20,20 @@ void math_normalize_vectors16(Vector316* v, int count, int clamp)
 
     if (count > 1) {
         i = 1;
-        next = v + 1;
+        following = v + 1;
         do {
-            next_len2 = next->x * next->x + next->y * next->y + next->z * next->z;
+            next_len2 = following->x * following->x + following->y * following->y + following->z * following->z;
             CP_WaitSqrt();
             root = CP_GetSqrtResultImm32();
             CP_SetSqrtImm64((u64)next_len2 << 2);
             CP_WaitDiv();
-            recip = CP_GetDivResultImm64();
+            reciprocal = CP_GetDivResultImm64();
             CP_SetDivImm64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, next_len2);
-            scale = recip * root;
+            scale = reciprocal * root;
             v->x = (s16)((scale * v->x + (1LL << 44)) >> 45);
             v->y = (s16)((scale * v->y + (1LL << 44)) >> 45);
             v->z = (s16)((scale * v->z + (1LL << 44)) >> 45);
-            if (clamp != 0) {
+            if (do_clamp != 0) {
                 if (v->x > NORMAL_COMPONENT_MAX)
                     v->x = NORMAL_COMPONENT_MAX;
                 if (v->y > NORMAL_COMPONENT_MAX)
@@ -41,8 +41,8 @@ void math_normalize_vectors16(Vector316* v, int count, int clamp)
                 if (v->z > NORMAL_COMPONENT_MAX)
                     v->z = NORMAL_COMPONENT_MAX;
             }
-            v = next;
-            next = next + 1;
+            v = following;
+            following = following + 1;
             i++;
         } while (i < count);
     }
@@ -50,12 +50,12 @@ void math_normalize_vectors16(Vector316* v, int count, int clamp)
     CP_WaitSqrt();
     root = CP_GetSqrtResultImm32();
     CP_WaitDiv();
-    recip = CP_GetDivResultImm64();
-    scale = recip * root;
+    reciprocal = CP_GetDivResultImm64();
+    scale = reciprocal * root;
     v->x = (s16)((scale * v->x + (1LL << 44)) >> 45);
     v->y = (s16)((scale * v->y + (1LL << 44)) >> 45);
     v->z = (s16)((scale * v->z + (1LL << 44)) >> 45);
-    if (clamp != 0) {
+    if (do_clamp != 0) {
         if (v->x > NORMAL_COMPONENT_MAX)
             v->x = NORMAL_COMPONENT_MAX;
         if (v->y > NORMAL_COMPONENT_MAX)

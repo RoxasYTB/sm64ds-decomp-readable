@@ -5,7 +5,7 @@
 void btp_bind_to_model(struct BMDFile* model, BTPFile* file)
 {
     int i;
-    BTPNameRecord* rec;
+    BtpNameRecord* rec;
 
     rec = file->tex_records;
     for (i = 0; i < file->num_tex_records; i++, rec++) {

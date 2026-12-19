@@ -5,10 +5,10 @@
 #define MEASURE_BETWEEN_END_POINTS 1
 #define MEASURE_REST_TO_LIVE_POINTS 2
 
-void picker_measure_rest_links(Ov007Picker* self, int idx, int flag)
+void picker_measure_rest_links(MenuPicker* self, int idx, int flag)
 {
     int i;
-    Ov007Link* link;
+    MenuLink* link;
 
     switch (flag) {
         case MEASURE_REST_TO_REST_POINTS:

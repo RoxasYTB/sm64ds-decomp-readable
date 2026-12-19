@@ -22,8 +22,8 @@ enum EraseRunPhase {
 
 void file_select_update_erase(void)
 {
-    Ov007Work* work = g_menu_work;
-    Ov007MenuState* step = work->states[STATES_STEP];
+    MenuWork* work = g_menu_work;
+    MenuMenuState* step = work->states[STATES_STEP];
     int step_id = step->current_state;
     int ticks = step->state_ticks;
     unsigned char* file_used = work->settings->boot_args->file_used;

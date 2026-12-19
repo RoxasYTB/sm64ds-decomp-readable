@@ -8,10 +8,10 @@
 #include "engine/model/model_shadow.h"
 #include "engine/collision/terrain_query_actor.h"
 
-struct SharedFilePtr;
+struct SharedFileRef;
 
-struct BullyResourceConfig {
-    SharedFilePtr* files[5];
+struct BullyResourceSet {
+    SharedFileRef* files[5];
 
     s32 cylinder_radius;
     s32 cylinder_height;
@@ -24,18 +24,18 @@ struct BullyResourceConfig {
     u32 particle_id;
 };
 
-typedef char BullyResourceConfigSizeMustBe0x34[sizeof(BullyResourceConfig) == 0x34 ? 1 : -1];
+typedef char BullyResourceConfigSizeMustBe0x34[sizeof(BullyResourceSet) == 0x34 ? 1 : -1];
 
 struct daOts_c : dEnemyBase_c {
-    struct Tail {
+    struct BullyTail {
         u8 pad_000[0x398];
         s32 m_state;
 
-        Vector3 m_pos_before_move;
+        FxVec3 m_pos_before_move;
 
-        Vector3 m_home_pos;
+        FxVec3 m_home_pos;
 
-        Matrix4x3 m_shadow_mtx;
+        Mat4x3 m_shadow_mtx;
 
         s16 m_home_angle;
         u8 pad_3e6[0x2];
@@ -49,15 +49,15 @@ struct daOts_c : dEnemyBase_c {
         u8 m_hop_count;
     };
 
-    Tail& tail()
+    BullyTail& tail()
     {
-        return *(Tail*)this;
+        return *(BullyTail*)this;
     }
 
     dExtAnmModel_c m_anm_model;
     dBgCh_Actr m_with_mesh_clsn;
 
-    BullyResourceConfig* m_file_table;
+    BullyResourceSet* m_file_table;
 
     u32 m_particle0;
     u32 m_particle1;
@@ -90,13 +90,13 @@ struct daOts_c : dEnemyBase_c {
 
     void check_mario_collision();
     int return_home_if_safe();
-    void Step();
+    void StepProc();
     void check_floor_death();
     void act_chase_mario();
     void act_knockback();
     void act_back_up();
 
-    enum State {
+    enum MachineState {
         STATE_RETURN_HOME = 0,
         STATE_CHASE = 1,
         STATE_KNOCKED_BACK = 2,
@@ -108,7 +108,7 @@ struct daOts_c : dEnemyBase_c {
 
 typedef char DaOtsCSizeMustBe0x398[sizeof(daOts_c) == 0x398 ? 1 : -1];
 
-typedef daOts_c::Tail DaOtsCTail;
+typedef daOts_c::BullyTail DaOtsCTail;
 typedef char DaOtsCTailSizeMustBe0x3fc[sizeof(DaOtsCTail) == 0x3fc ? 1 : -1];
 
 #endif

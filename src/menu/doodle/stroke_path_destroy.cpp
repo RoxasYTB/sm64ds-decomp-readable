@@ -2,7 +2,7 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-void stroke_path_destroy(Ov007StrokePath* path)
+void stroke_path_destroy(MenuStrokePath* path)
 {
     switch (path->representation) {
         case OV007_PATH_PLANAR:

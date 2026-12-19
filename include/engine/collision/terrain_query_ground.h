@@ -8,7 +8,7 @@
 struct dActor_c;
 
 struct dBgCh_Gnd : dBgCh, dBgPi {
-    Vector3 pos;
+    FxVec3 pos;
     fx32 clsn_y;
     u8 has_clsn;
     u8 pad_049[0x3];
@@ -18,9 +18,9 @@ struct dBgCh_Gnd : dBgCh, dBgPi {
 
     dBgCh_Gnd();
 
-    void set_obj_and_pos(const Vector3& pos, dActor_c* actor);
-    void get_clsn_pos(Vector3& res);
-    void set_clsn_pos(const Vector3& pos);
+    void set_obj_and_pos(const FxVec3& pos, dActor_c* actor);
+    void get_clsn_pos(FxVec3& res);
+    void set_clsn_pos(const FxVec3& pos);
     void reset_result();
     int detect_clsn();
     int detect_clsn_slot0();

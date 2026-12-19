@@ -8,14 +8,14 @@
 
 struct BMDFile;
 
-typedef struct Ov007Texture {
+typedef struct MenuTexture {
     u32 flags;
     u32 fmt;
     const void* tex_src;
     u32 tex_size;
     u32 texAddr;
-    u32 sizeS;
-    u32 sizeT;
+    u32 tex_size_s;
+    u32 tex_size_t;
     const void* pltt_src;
     u32 pltt_size;
     u32 pltt_addr;
@@ -27,14 +27,14 @@ typedef struct Ov007Texture {
     void bind_tex_image_param(u32 texGen, u32 repeat, u32 flip, u32 color0);
     void bind_bmd_record(struct BMDFile* file, int i);
     void bind_palette();
-    static Ov007Texture*
-    create(int fmt, int tex_src, int sizeS, int sizeT, int pltt_src, unsigned short pltt_color_count);
-    static Ov007Texture* create_from_bmd(struct BMDFile* file, int index);
+    static MenuTexture*
+    create(int fmt, int tex_src, int tex_size_s, int tex_size_t, int pltt_src, unsigned short pltt_color_count);
+    static MenuTexture* create_from_bmd(struct BMDFile* file, int index);
     void load_palette();
     void load_texels();
 #endif
-} Ov007Texture;
+} MenuTexture;
 
-typedef char Ov007TextureSizeMustBe0x2c[sizeof(Ov007Texture) == 0x2c ? 1 : -1];
+typedef char Ov007TextureSizeMustBe0x2c[sizeof(MenuTexture) == 0x2c ? 1 : -1];
 
 #endif

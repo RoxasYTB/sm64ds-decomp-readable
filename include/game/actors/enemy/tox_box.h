@@ -15,8 +15,8 @@ struct daOnms_c : dBgActor_c {
     s16 m_tumble_vel_z;
     u8 pad_4e6[0x2];
     dCcAcPos_c md_cc_ac_pos_c;
-    Matrix4x3 m_base_mtx;
-    Vector3 m_rest_pos;
+    Mat4x3 m_base_mtx;
+    FxVec3 m_rest_pos;
     u16 m_state_timer;
     u8 pad_566[0x2];
     s32 m_move_dir;
@@ -28,8 +28,8 @@ struct daOnms_c : dBgActor_c {
     u8 m_roll_done;
     s32 m_path_node_count;
     s32 m_path_node_index;
-    Vector3 m_path_node;
-    PathPtr m_path_ptr;
+    FxVec3 m_path_node;
+    PathRef m_path_ptr;
 
     virtual ~daOnms_c();
 
@@ -51,7 +51,7 @@ struct daOnms_c : dBgActor_c {
     void state_sink();
 
     void next_move();
-    void Roll(s32 step_z, s32 step_x, s32 pitch, s16 bank);
+    void roll_over(s32 step_z, s32 step_x, s32 pitch, s16 bank);
     void launch(dActor_c* player, u32 how);
     void check_player_hit();
     void update_model_mtx();

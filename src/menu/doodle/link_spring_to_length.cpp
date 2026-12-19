@@ -7,7 +7,7 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void link_spring_to_length(Ov007Link* link, int stiffness, int damping)
+void link_spring_to_length(MenuLink* link, int stiffness, int damping)
 {
     VecFx32 direction;
     s64 length_squared;

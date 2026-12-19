@@ -1,16 +1,16 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_vector.h"
 
-void picker_move_grab(Ov007Picker* picker, VecFx32* src)
+void picker_move_grab(MenuPicker* picker, VecFx32* src)
 {
     int i;
     int j;
-    Ov007Follower* follower;
+    MenuFollower* follower;
     VecFx32* vec;
     int mode;
     VecFx32* dst;
-    VecFx32* min;
-    VecFx32* max;
+    VecFx32* minimum;
+    VecFx32* maximum;
 
     i = picker->hit_group;
     if (i == -1)
@@ -39,17 +39,17 @@ void picker_move_grab(Ov007Picker* picker, VecFx32* src)
             break;
         case 1:
             dst = &picker->pos;
-            min = &picker->bounds_min;
-            max = &picker->bounds_max;
+            minimum = &picker->bounds_min;
+            maximum = &picker->bounds_max;
             VEC_Add(src, &picker->hit_offset, dst);
-            if (min->x > dst->x)
-                dst->x = min->x;
-            if (max->x < dst->x)
-                dst->x = max->x;
-            if (min->y > dst->y)
-                dst->y = min->y;
-            if (max->y < dst->y)
-                dst->y = max->y;
+            if (minimum->x > dst->x)
+                dst->x = minimum->x;
+            if (maximum->x < dst->x)
+                dst->x = maximum->x;
+            if (minimum->y > dst->y)
+                dst->y = minimum->y;
+            if (maximum->y < dst->y)
+                dst->y = maximum->y;
             break;
         case PICKER_MODE_LINK:
             picker->anchor_pos = *src;

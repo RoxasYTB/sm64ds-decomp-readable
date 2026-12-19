@@ -5,7 +5,7 @@
 
 void file_select_update(void)
 {
-    Ov007Work* work = g_menu_work;
+    MenuWork* work = g_menu_work;
     short step = work->states[STATES_STEP]->current_state;
 
     switch (step) {

@@ -70,7 +70,7 @@ extern "C" const fx32 g_face_demo_wait_yoshi_bta_scales[2] = {
 extern "C" const fx32 g_face_demo_wait_yoshi_bta_translations[6] = {
     -0x333, 0x0, 0x7f6, -0x13f, -0x534, 0xab,
 };
-extern "C" const BTAMaterialRecord g_face_demo_blend_mario_bta_materials[2] = {
+extern "C" const BtaMaterialRecord g_face_demo_blend_mario_bta_materials[2] = {
     { 0xffff, 0, g_face_demo_mario_eye_l_material_name, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 48, 0 }, { 48, 48 } },
     { 0xffff,
       0,
@@ -81,15 +81,15 @@ extern "C" const BTAMaterialRecord g_face_demo_blend_mario_bta_materials[2] = {
       { 48, 96 },
       { 48, 144 } },
 };
-extern "C" const BTAMaterialRecord g_face_demo_blend_mario_f_bta_materials[2] = {
+extern "C" const BtaMaterialRecord g_face_demo_blend_mario_f_bta_materials[2] = {
     { 0xffff, 0, g_face_demo_mario_eye_l_material_name, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 } },
     { 0xffff, 0, g_face_demo_mario_eye_r_material_name, { 1, 0 }, { 1, 0 }, { 1, 1 }, { 1, 0 }, { 1, 0 } },
 };
-extern "C" const BTAMaterialRecord g_face_demo_wait_mario_bta_materials[2] = {
+extern "C" const BtaMaterialRecord g_face_demo_wait_mario_bta_materials[2] = {
     { 0xffff, 0, g_face_demo_mario_eye_l_material_name, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 } },
     { 0xffff, 0, g_face_demo_mario_eye_r_material_name, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 } },
 };
-extern "C" const BTAMaterialRecord g_face_demo_mario_bta_materials[2] = {
+extern "C" const BtaMaterialRecord g_face_demo_mario_bta_materials[2] = {
     { 0xffff,
       0,
       g_face_demo_mario_eye_l_material_name,
@@ -107,7 +107,7 @@ extern "C" const BTAMaterialRecord g_face_demo_mario_bta_materials[2] = {
       { 700, 1400 },
       { 700, 2100 } },
 };
-extern "C" const BTAMaterialRecord g_face_demo_yoshi_bta_materials[3] = {
+extern "C" const BtaMaterialRecord g_face_demo_yoshi_bta_materials[3] = {
     { 0xffff, 0, g_face_demo_nose_material_name, { 852, 0 }, { 852, 0 }, { 1, 0 }, { 1, 0 }, { 1, 1 } },
     { 0xffff, 0, g_face_demo_eye_l_material_name, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 852, 2 }, { 852, 854 } },
     { 0xffff,
@@ -119,12 +119,12 @@ extern "C" const BTAMaterialRecord g_face_demo_yoshi_bta_materials[3] = {
       { 852, 1706 },
       { 852, 2558 } },
 };
-extern "C" const BTAMaterialRecord g_face_demo_wait_yoshi_bta_materials[3] = {
+extern "C" const BtaMaterialRecord g_face_demo_wait_yoshi_bta_materials[3] = {
     { 0xffff, 0, g_face_demo_nose_material_name, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 0 }, { 1, 1 } },
     { 0xffff, 0, g_face_demo_eye_l_material_name, { 1, 1 }, { 1, 1 }, { 1, 0 }, { 1, 2 }, { 1, 3 } },
     { 0xffff, 0, g_face_demo_eye_r_material_name, { 1, 1 }, { 1, 1 }, { 1, 0 }, { 1, 4 }, { 1, 5 } },
 };
-extern "C" const BTAMaterialRecord g_face_demo_blend_yoshi_bta_materials[3] = {
+extern "C" const BtaMaterialRecord g_face_demo_blend_yoshi_bta_materials[3] = {
     { 0xffff, 0, g_face_demo_nose_material_name, { 41, 0 }, { 41, 0 }, { 1, 0 }, { 1, 0 }, { 1, 1 } },
     { 0xffff, 0, g_face_demo_eye_l_material_name, { 1, 41 }, { 1, 41 }, { 1, 0 }, { 41, 2 }, { 41, 43 } },
     { 0xffff, 0, g_face_demo_eye_r_material_name, { 1, 41 }, { 1, 41 }, { 1, 0 }, { 41, 84 }, { 41, 125 } },
@@ -713,10 +713,10 @@ extern "C" const fx32 g_face_demo_yoshi_bta_translations[3410] = {
 BCAFile* g_face_demo_bca_files[3];
 BTPFile* g_face_demo_btp_files[3];
 
-Ov007Model* figure_scene_load_model(int figure_index, int stage)
+MenuModel* figure_scene_load_model(int figure_index, int stage)
 {
     BMDFile* file;
-    Ov007Model* model;
+    MenuModel* model;
     int i, set;
     const int *set_files, *figure_files;
 
@@ -745,8 +745,8 @@ Ov007Model* figure_scene_load_model(int figure_index, int stage)
 void figure_scene_create(void)
 {
     int i;
-    Ov007Sprite* sprite;
-    Vector3 pos;
+    MenuSprite* sprite;
+    FxVec3 pos;
 
     figure_scene_destroy();
     g_menu_work->model = figure_scene_load_model(
@@ -849,7 +849,7 @@ static inline int mul_fx(int a, int b)
 void figure_scene_set_screen_blend(int t)
 {
     int i;
-    Ov007Sprite* sprite;
+    MenuSprite* sprite;
     int falling = FX32_CONST(1.0) - (t - FX32_CONST(0.5)) * 2;
     int rising = t * 2;
     for (i = 0; i < 2; i++) {
@@ -889,7 +889,7 @@ extern const BTAFile g_face_demo_blend_mario_bta = {
     (fx32*)g_face_demo_blend_mario_bta_translations,
     2,
     0,
-    (BTAMaterialRecord*)g_face_demo_blend_mario_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_blend_mario_bta_materials,
 };
 extern const BTAFile g_face_demo_blend_yoshi_bta = {
     0x29,
@@ -899,7 +899,7 @@ extern const BTAFile g_face_demo_blend_yoshi_bta = {
     (fx32*)g_face_demo_blend_yoshi_bta_translations,
     3,
     0,
-    (BTAMaterialRecord*)g_face_demo_blend_yoshi_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_blend_yoshi_bta_materials,
 };
 extern const BTAFile g_face_demo_blend_mario_f_bta = {
     0x30,
@@ -909,7 +909,7 @@ extern const BTAFile g_face_demo_blend_mario_f_bta = {
     (fx32*)g_face_demo_blend_mario_f_bta_translations,
     2,
     0,
-    (BTAMaterialRecord*)g_face_demo_blend_mario_f_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_blend_mario_f_bta_materials,
 };
 extern const BTAFile g_face_demo_yoshi_bta = {
     0x354,
@@ -919,7 +919,7 @@ extern const BTAFile g_face_demo_yoshi_bta = {
     (fx32*)g_face_demo_yoshi_bta_translations,
     3,
     0,
-    (BTAMaterialRecord*)g_face_demo_yoshi_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_yoshi_bta_materials,
 };
 extern const BTAFile g_face_demo_wait_yoshi_bta = {
     2,
@@ -929,7 +929,7 @@ extern const BTAFile g_face_demo_wait_yoshi_bta = {
     (fx32*)g_face_demo_wait_yoshi_bta_translations,
     3,
     0,
-    (BTAMaterialRecord*)g_face_demo_wait_yoshi_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_wait_yoshi_bta_materials,
 };
 extern const BTAFile g_face_demo_wait_mario_bta = {
     2,
@@ -939,7 +939,7 @@ extern const BTAFile g_face_demo_wait_mario_bta = {
     (fx32*)g_face_demo_wait_mario_bta_translations,
     2,
     0,
-    (BTAMaterialRecord*)g_face_demo_wait_mario_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_wait_mario_bta_materials,
 };
 extern const BTAFile g_face_demo_mario_bta = {
     0x2bc,
@@ -949,7 +949,7 @@ extern const BTAFile g_face_demo_mario_bta = {
     (fx32*)g_face_demo_mario_bta_translations,
     2,
     0,
-    (BTAMaterialRecord*)g_face_demo_mario_bta_materials,
+    (BtaMaterialRecord*)g_face_demo_mario_bta_materials,
 };
 
 const BTAFile* g_face_demo_bta_sets[3][3] = {

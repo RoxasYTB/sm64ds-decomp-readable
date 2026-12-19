@@ -17,7 +17,7 @@ struct daIwante_c : dBgActor_c {
     dExtSimpleModel_c m_model2;
     dExtShadowModel_c m_shadow_model;
     dExtAnmTexPat_c m_texture_sequence;
-    Matrix4x3 m_shadow_mtx;
+    Mat4x3 m_shadow_mtx;
 
     EyerokState* m_state;
 
@@ -28,10 +28,10 @@ struct daIwante_c : dBgActor_c {
     s32 m_part_idx;
     s32 m_sub_state;
 
-    Vector3 m_rest_pos;
-    Vector3 m_spawn_pos;
+    FxVec3 m_rest_pos;
+    FxVec3 m_spawn_pos;
 
-    Vector3 m_target_pos;
+    FxVec3 m_target_pos;
 
     s32 m_horz_accel_step;
     u8 pad_4cc[0x4];
@@ -47,7 +47,7 @@ struct daIwante_c : dBgActor_c {
     u8 m_pick_count;
     u8 pad_4da[0x2];
 
-    Vector3 m_dust_pos[0x14];
+    FxVec3 m_dust_pos[0x14];
 
     u32 m_dust_particle1[0x14];
     u32 m_dust_particle2[0x14];
@@ -59,7 +59,7 @@ struct daIwante_c : dBgActor_c {
     s8 m_star_tracked;
     dBgW_KcMbg m_mesh_collider2;
 
-    Matrix4x3 m_clsn_mat2;
+    Mat4x3 m_clsn_mat2;
     s32 m_hand_unique_id1;
     s32 m_hand_unique_id2;
 
@@ -128,7 +128,7 @@ struct daIwante_c : dBgActor_c {
     void update_model_matrices();
 
     void on_stood_on(dActor_c* other);
-    static void StoodOnCallback(dBgW* collider, dActor_c* owner, dActor_c* other);
+    static void on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other);
 };
 
 typedef char EyerokSizeMustBe0x874[sizeof(daIwante_c) == 0x874 ? 1 : -1];

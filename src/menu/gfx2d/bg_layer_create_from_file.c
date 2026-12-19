@@ -13,10 +13,10 @@ typedef struct Ov007ScreenBlock {
 #define SCREEN_TILES_X 32
 #define SCREEN_TILES_Y 24
 
-Ov007BgLayer* bg_layer_create_from_file(int screen_file, int bg, int priority)
+MenuBgLayer* bg_layer_create_from_file(int screen_file, int bg, int priority)
 {
     Ov007ScreenBlock header;
-    Ov007BinFile file;
+    MenuBinFile file;
     Ov007ScreenBlock* screen_block;
 
     if (screen_file == 0) {

@@ -1,12 +1,12 @@
 #ifndef PRIVATE_ARM9_A0F90_CHANNEL_MEASURE_H
 #define PRIVATE_ARM9_A0F90_CHANNEL_MEASURE_H
 
-typedef struct ChannelMeasureReply {
+typedef struct ChannelLevelReply {
     short result;
     unsigned short channel;
-} ChannelMeasureReply;
+} ChannelLevelReply;
 
-typedef void (*ChannelMeasureCallback)(ChannelMeasureReply*);
+typedef void (*ChannelMeasureCallback)(ChannelLevelReply*);
 
 #ifdef __cplusplus
 extern "C" {

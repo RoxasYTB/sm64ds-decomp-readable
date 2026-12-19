@@ -13,41 +13,41 @@ enum {
 
 extern const u16 s_fire_land_area0_tex_anim_rotations[1];
 extern const fx32 s_fire_land_area0_tex_anim_scales[1];
-extern const BTAMaterialRecord s_fire_land_area0_tex_anim_materials[1];
+extern const BtaMaterialRecord s_fire_land_area0_tex_anim_materials[1];
 extern const fx32 s_fire_land_area0_tex_anim_translations[201];
 extern u16 s_fire_land_minimap_tiles[1];
 extern u32 s_fire_land_star_camera[1];
-extern ObjTable s_fire_land_obj_table;
-extern SimpleEntry s_fire_land_area0_star5_simple_objects[1];
-extern SimpleEntry s_fire_land_area0_star6_simple_objects[1];
-extern ObjTable s_fire_land_area0_obj_table;
+extern CourseObjectList s_fire_land_obj_table;
+extern CourseSimpleObject s_fire_land_area0_star5_simple_objects[1];
+extern CourseSimpleObject s_fire_land_area0_star6_simple_objects[1];
+extern CourseObjectList s_fire_land_area0_obj_table;
 extern char s_fire_land_area0_tex_anim_material_name[8];
-extern struct PathDef s_fire_land_paths[2];
-extern Area s_fire_land_areas[1];
-extern ExitEntry s_fire_land_exits[1];
-extern TeleportDest s_fire_land_teleport_dests[2];
-extern StandardEntry s_fire_land_area0_star3_objects[1];
-extern StandardEntry s_fire_land_area0_star5_objects[1];
-extern StandardEntry s_fire_land_area0_star6_objects[1];
-extern StandardEntry s_fire_land_area0_star7_objects[1];
-extern TeleportSourceEntry s_fire_land_teleport_sources[2];
+extern struct PathInfo s_fire_land_paths[2];
+extern CourseArea s_fire_land_areas[1];
+extern CourseExitEntry s_fire_land_exits[1];
+extern WarpTarget s_fire_land_teleport_dests[2];
+extern CourseObject s_fire_land_area0_star3_objects[1];
+extern CourseObject s_fire_land_area0_star5_objects[1];
+extern CourseObject s_fire_land_area0_star6_objects[1];
+extern CourseObject s_fire_land_area0_star7_objects[1];
+extern WarpSource s_fire_land_teleport_sources[2];
 extern BTAFile s_fire_land_area0_tex_anim;
-extern PathNode s_fire_land_path_nodes[4];
-extern LevelRec s_fire_land_level_info;
-extern ViewEntry s_fire_land_views[2];
-extern SimpleEntry s_fire_land_area0_star7_simple_objects[7];
+extern PathPoint s_fire_land_path_nodes[4];
+extern CourseRecord s_fire_land_level_info;
+extern CourseViewEntry s_fire_land_views[2];
+extern CourseSimpleObject s_fire_land_area0_star7_simple_objects[7];
 extern CLPSBlock64 s_fire_land_clps;
-extern StandardEntry s_fire_land_entrances[4];
-extern ObjSubTable s_fire_land_area0_obj_sub_tables[9];
-extern ObjSubTable s_fire_land_obj_sub_tables[9];
-extern SimpleEntry s_fire_land_area0_simple_objects[106];
-extern StandardEntry s_fire_land_area0_objects[93];
+extern CourseObject s_fire_land_entrances[4];
+extern CourseObjectSubList s_fire_land_area0_obj_sub_tables[9];
+extern CourseObjectSubList s_fire_land_obj_sub_tables[9];
+extern CourseSimpleObject s_fire_land_area0_simple_objects[106];
+extern CourseObject s_fire_land_area0_objects[93];
 
 const fx32 s_fire_land_area0_tex_anim_scales[1] = { 0x00001000 };
 
 const u16 s_fire_land_area0_tex_anim_rotations[1] = { 0x0000 };
 
-const BTAMaterialRecord s_fire_land_area0_tex_anim_materials[1]
+const BtaMaterialRecord s_fire_land_area0_tex_anim_materials[1]
         = { { 0xffff,
               0x0000,
               &s_fire_land_area0_tex_anim_material_name[0],
@@ -89,42 +89,42 @@ u32 s_fire_land_star_camera[1] = { 0x03030304 };
 
 u16 s_fire_land_minimap_tiles[1] = { 0x0741 };
 
-SimpleEntry s_fire_land_area0_star5_simple_objects[1] = { { 0xea3d, 0x0000, 0x0000, 0x0000 } };
+CourseSimpleObject s_fire_land_area0_star5_simple_objects[1] = { { 0xea3d, 0x0000, 0x0000, 0x0000 } };
 
-ObjTable s_fire_land_area0_obj_table = { 0x0009, { 0x00, 0x00 }, &s_fire_land_area0_obj_sub_tables[0] };
+CourseObjectList s_fire_land_area0_obj_table = { 0x0009, { 0x00, 0x00 }, &s_fire_land_area0_obj_sub_tables[0] };
 
 char s_fire_land_area0_tex_anim_material_name[8] = "yogan00";
 
-ObjTable s_fire_land_obj_table = { 0x0009, { 0x00, 0x00 }, &s_fire_land_obj_sub_tables[0] };
+CourseObjectList s_fire_land_obj_table = { 0x0009, { 0x00, 0x00 }, &s_fire_land_obj_sub_tables[0] };
 
-SimpleEntry s_fire_land_area0_star6_simple_objects[1] = { { 0xec3d, 0x0000, 0x0000, 0x0000 } };
+CourseSimpleObject s_fire_land_area0_star6_simple_objects[1] = { { 0xec3d, 0x0000, 0x0000, 0x0000 } };
 
-struct PathDef s_fire_land_paths[2]
+struct PathInfo s_fire_land_paths[2]
         = { { 0x0000, 0x0002, 0x00ff, 0x00ff, 0x007f }, { 0x0002, 0x0002, 0x00ff, 0x00ff, 0x007f } };
 
-Area s_fire_land_areas[1] = {
+CourseArea s_fire_land_areas[1] = {
     { &s_fire_land_area0_obj_table, &s_fire_land_area0_tex_anim, 0x0000, { 0x0000, 0x00e2, 0x0004 } }
 };
 
-StandardEntry s_fire_land_area0_star6_objects[1]
+CourseObject s_fire_land_area0_star6_objects[1]
         = { { 0x001f, 0x0352, 0x0190, 0x173e, 0x0000, 0x0000, 0x0000, 0xff03 } };
 
-StandardEntry s_fire_land_area0_star7_objects[1]
+CourseObject s_fire_land_area0_star7_objects[1]
         = { { 0x001f, 0x0352, 0x0190, 0x173e, 0x0000, 0x0000, 0x0000, 0xff03 } };
 
-TeleportSourceEntry s_fire_land_teleport_sources[2]
+WarpSource s_fire_land_teleport_sources[2]
         = { { (s16)0xf3cb, 0x0032, 0x0d2f, 0x1000 }, { (s16)0xe98a, 0x0096, 0x1964, 0x0000 } };
 
-ExitEntry s_fire_land_exits[1]
+CourseExitEntry s_fire_land_exits[1]
         = { { 0x0000, 0x00c8, 0x00fa, (s16)0xc000, 0x0000, { SUBLEVEL_FIRE_MT, 0x0000, 0x00ff, 0x0044 } } };
 
-StandardEntry s_fire_land_area0_star5_objects[1]
+CourseObject s_fire_land_area0_star5_objects[1]
         = { { 0x001f, 0x0352, 0x0190, 0x173e, 0x0000, 0x0000, 0x0000, 0xff03 } };
 
-TeleportDest s_fire_land_teleport_dests[2]
+WarpTarget s_fire_land_teleport_dests[2]
         = { { (s16)0xf3cb, 0x0032, 0x0d2f, 0x00c0 }, { (s16)0xe98a, 0x0096, 0x1964, 0x0040 } };
 
-StandardEntry s_fire_land_area0_star3_objects[1]
+CourseObject s_fire_land_area0_star3_objects[1]
         = { { 0x0014, (s16)0xf6a0, 0x0096, 0x173e, 0x0003, (s16)0xe000, 0x0000, 0xffff } };
 
 BTAFile s_fire_land_area0_tex_anim = { 0x00c8,
@@ -134,30 +134,30 @@ BTAFile s_fire_land_area0_tex_anim = { 0x00c8,
                                        (fx32*)&s_fire_land_area0_tex_anim_translations[0],
                                        0x0001,
                                        0,
-                                       (BTAMaterialRecord*)&s_fire_land_area0_tex_anim_materials[0] };
+                                       (BtaMaterialRecord*)&s_fire_land_area0_tex_anim_materials[0] };
 
-PathNode s_fire_land_path_nodes[4] = { { 0x044c, 0x0000, (s16)0xee6c },
+PathPoint s_fire_land_path_nodes[4] = { { 0x044c, 0x0000, (s16)0xee6c },
                                        { 0x0bea, 0x0000, (s16)0xee6c },
                                        { 0x1b58, 0x0000, 0x0947 },
                                        { 0x1b58, 0x0000, 0x1996 } };
 
-LevelRec s_fire_land_level_info = { (struct CLPSBlock*)&s_fire_land_clps,
-                                    (struct ObjTable*)&s_fire_land_obj_table,
+CourseRecord s_fire_land_level_info = { (struct CLPSBlock*)&s_fire_land_clps,
+                                    (struct CourseObjectList*)&s_fire_land_obj_table,
                                     ASSET_FIRE_LAND_ALL_BMD,
                                     ASSET_FIRE_LAND_KCL,
                                     ASSET_FIRE_LAND_ICG_BIN,
                                     ASSET_FIRE_LAND_ICL_BIN,
-                                    (struct Area*)&s_fire_land_areas[0],
+                                    (struct CourseArea*)&s_fire_land_areas[0],
                                     0x0001,
                                     0x0000,
                                     0x0640,
                                     0x0000007f };
 
-ViewEntry s_fire_land_views[2]
+CourseViewEntry s_fire_land_views[2]
         = { { 0x0002, 0x00ff, (s16)0xefca, 0x02bc, 0x1a90, { 0x0000, 0x0000 }, 0x6000, 0x0000 },
             { 0x0007, 0x00ff, 0x0000, 0x0000, (s16)0xdecc, { 0x0000, 0x0000 }, 0x0000, 0x0000 } };
 
-SimpleEntry s_fire_land_area0_star7_simple_objects[7]
+CourseSimpleObject s_fire_land_area0_star7_simple_objects[7]
         = { { 0xce3d, (s16)0xe98a, 0x0190, 0x1a5e }, { 0x0e3e, (s16)0xe6ce, 0x00fa, (s16)0xe69c },
             { 0x0e3e, 0x17d4, 0x02ee, (s16)0xe732 }, { 0x0e3e, (s16)0xf4ac, 0x00fa, (s16)0xf830 },
             { 0x0e3e, (s16)0xe69c, 0x00fa, 0x1162 }, { 0x0e3e, 0x1964, 0x00af, (s16)0xf66e },
@@ -176,13 +176,13 @@ CLPSBlock64 s_fire_land_clps = {
       { CLPS_W0(17, 0, 12, CLPS_NO_VIEW, 9, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH } },
 };
 
-StandardEntry s_fire_land_entrances[4]
+CourseObject s_fire_land_entrances[4]
         = { { 0x0000, (s16)0xf15a, 0x073a, 0x1806, 0x0000, 0x4000, 0x0000, 0x0500 },
             { 0x0000, (s16)0xf1f0, 0x0096, 0x1770, 0x0000, 0x4000, 0x0000, 0x0000 },
             { 0x0000, (s16)0xf1f0, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000 },
             { 0x0000, (s16)0xf0c4, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000 } };
 
-ObjSubTable s_fire_land_obj_sub_tables[9] = {
+CourseObjectSubList s_fire_land_obj_sub_tables[9] = {
     { LVL_OBJ_PATH_NODE, 4, { 0, 0 }, &s_fire_land_path_nodes[0] },
     { LVL_OBJ_PATH, 2, { 0, 0 }, &s_fire_land_paths[0] },
     { LVL_OBJ_VIEW, 2, { 0, 0 }, &s_fire_land_views[0] },
@@ -194,7 +194,7 @@ ObjSubTable s_fire_land_obj_sub_tables[9] = {
     { LVL_OBJ_EXIT, 1, { 0, 0 }, &s_fire_land_exits[0] },
 };
 
-ObjSubTable s_fire_land_area0_obj_sub_tables[9] = {
+CourseObjectSubList s_fire_land_area0_obj_sub_tables[9] = {
     { LVL_OBJ_STANDARD, 93, { 0, 0 }, &s_fire_land_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 106, { 0, 0 }, &s_fire_land_area0_simple_objects[0] },
     { LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, { 0, 0 }, &s_fire_land_area0_star3_objects[0] },
@@ -206,7 +206,7 @@ ObjSubTable s_fire_land_area0_obj_sub_tables[9] = {
     { LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 7, { 0, 0 }, &s_fire_land_area0_star7_simple_objects[0] },
 };
 
-SimpleEntry s_fire_land_area0_simple_objects[106]
+CourseSimpleObject s_fire_land_area0_simple_objects[106]
         = { { 0xe225, (s16)0xe570, 0x0024, 0x0ed8 },      { 0xe225, (s16)0xe606, 0x00ba, 0x11c6 },
             { 0xe225, (s16)0xe958, 0x0025, 0x12c0 },      { 0xe225, (s16)0xea07, 0x0096, 0x0a5a },
             { 0xe225, (s16)0xea07, 0x0096, 0x0b09 },      { 0xe225, (s16)0xea07, 0x0096, 0x0bb8 },
@@ -261,7 +261,7 @@ SimpleEntry s_fire_land_area0_simple_objects[106]
             { 0x0227, (s16)0xf862, 0x0000, 0x0802 },      { 0x0227, (s16)0xf79a, 0x01f4, 0x0514 },
             { 0x0227, (s16)0xff38, 0x0000, 0x1a90 },      { 0x0227, 0x01f4, 0x0000, 0x19fa } };
 
-StandardEntry s_fire_land_area0_objects[93]
+CourseObject s_fire_land_area0_objects[93]
         = { { 0x0082, 0x1770, 0x012c, 0x16f3, 0x0000, 0x4000, 0x0000, 0xffff },
             { 0x0083, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff },
             { 0x00f6, 0x04e2, 0x0000, (s16)0xee6c, 0x0000, 0x0000, 0x0000, 0x0100 },

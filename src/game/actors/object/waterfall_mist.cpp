@@ -38,6 +38,6 @@ s32 daObjWaterfall_c::init_resources()
 s32 daObjWaterfall_c::behavior()
 {
     m_particle_handle
-            = Particle::System::New(m_particle_handle, mParticleID, m_pos.x, m_pos.y, m_pos.z, 0, 0);
+            = ParticleFx::EffectSystem::New(m_particle_handle, mParticleID, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     return 1;
 }

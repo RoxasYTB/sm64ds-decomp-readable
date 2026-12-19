@@ -31,15 +31,15 @@ enum DAObjBcSwitchActorId {
     ACTOR_BLUE_COIN = 290,
 };
 
-extern ClsnFile da_obj_bc_switch_c_clsn_file;
-extern ModelFile da_obj_bc_switch_c_model_file;
+extern CollisionFileRef da_obj_bc_switch_c_clsn_file;
+extern ModelFileRef da_obj_bc_switch_c_model_file;
 extern CLPSBlock g_bc_switch_clps;
 
 extern u8 is_area_showing(s32 idx);
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daObjBC_Switch_c* da_obj_bc_switch_c_class_init(void)
@@ -51,7 +51,7 @@ extern "C" SpawnInfo<daObjBC_Switch_c> g_profile_bc_switch = {
     da_obj_bc_switch_c_class_init, 0x000a, 0x014b, 0x00000002, 0x000c8000, 0x000c8000, 0x01000000, 0x01000000,
 };
 
-void daObjBC_Switch_c::StoodOnCallback(dBgW* collider, dActor_c* self, dActor_c* other)
+void daObjBC_Switch_c::on_stood_upon(dBgW* collider, dActor_c* self, dActor_c* other)
 {
     ((daObjBC_Switch_c*)self)->on_stood_on(other);
 }
@@ -81,7 +81,7 @@ int daObjBC_Switch_c::init_resources()
             (KCLFile*)kcl, m_clsn_mat, OBJ_BC_SWITCH_CLSN_SCALE, m_angle.y, g_bc_switch_clps
     );
 
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
     m_pressed = 0;
 
@@ -105,7 +105,7 @@ s32 daObjBC_Switch_c::behavior()
     if (m_pressed == 1) {
         m_area_id = -1;
         if (is_area_showing(m_home_area_id) == 0)
-            Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(63));
+            Audio::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(63));
     }
     if (m_pressed == 1) {
         if (m_pos.y > m_stop_pos_y) {
@@ -121,7 +121,7 @@ s32 daObjBC_Switch_c::behavior()
         if (m_coin_timer != 0) {
             if (dec_if_above0_short(&m_coin_timer) == 0) {
                 m_coin_timer = 1;
-                if (Sound::change_music_volume(SOUND_VOLUME_MAX, OBJ_BC_SWITCH_MUSIC_FADE_RESTORE) != 0)
+                if (Audio::change_music_volume(SOUND_VOLUME_MAX, OBJ_BC_SWITCH_MUSIC_FADE_RESTORE) != 0)
                     kill_and_track_in_death_table();
             } else {
                 t = m_coin_timer;
@@ -131,7 +131,7 @@ s32 daObjBC_Switch_c::behavior()
                     m_tick_sound = play_bank2_if_not_active(m_tick_sound, NCS_SE_SYS_TIMER_FAST, 0);
                 else
                     m_tick_sound = play_bank2_if_not_active(m_tick_sound, NCS_SE_SYS_TIMER_SLOW, 0);
-                Sound::change_music_volume(SOUND_VOLUME_HALF, OBJ_BC_SWITCH_MUSIC_FADE_DUCK);
+                Audio::change_music_volume(SOUND_VOLUME_HALF, OBJ_BC_SWITCH_MUSIC_FADE_DUCK);
                 if (dActor_c::find_with_actor_id(ACTOR_BLUE_COIN, 0) == 0)
                     m_coin_timer = 1;
             }
@@ -159,7 +159,7 @@ int daObjBC_Switch_c::cleanup_resources()
     return 1;
 }
 
-ModelFile da_obj_bc_switch_c_model_file(ASSET_B_COIN_SWITCH_BMD);
-ClsnFile da_obj_bc_switch_c_clsn_file(ASSET_B_COIN_SWITCH_KCL);
+ModelFileRef da_obj_bc_switch_c_model_file(ASSET_B_COIN_SWITCH_BMD);
+CollisionFileRef da_obj_bc_switch_c_clsn_file(ASSET_B_COIN_SWITCH_KCL);
 
 int g_waterfall_sounds_disabled[4];

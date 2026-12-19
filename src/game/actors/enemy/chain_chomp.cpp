@@ -68,21 +68,21 @@ enum {
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 extern "C" {
-extern ModelFile g_wanwan_model_file;
-extern ModelFile g_wanwan_chain_model_file;
-extern AnimFile g_wanwan_wait_animation_file;
-extern AnimFile g_wanwan_attack_animation_file;
+extern ModelFileRef g_wanwan_model_file;
+extern ModelFileRef g_wanwan_chain_model_file;
+extern AnimationFileRef g_wanwan_wait_animation_file;
+extern AnimationFileRef g_wanwan_attack_animation_file;
 extern int s_wanwan_contact_offset[];
 extern dCamera_c* g_camera;
 
-int AngleDiff(int a, int b);
+int angle_delta(int a, int b);
 }
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -102,18 +102,18 @@ int daWanwan_c::init_resources()
     dExtFrameCtrl_c::load_file(g_wanwan_wait_animation_file);
     dExtFrameCtrl_c::load_file(g_wanwan_attack_animation_file);
 
-    for (int i = 0; i < WANWAN_NUM_LINKS; i++)
-        m_link_models[i].set_file((BMDFile*)g_wanwan_chain_model_file.file_ptr, 1, 1);
+    for (int index = 0; index < WANWAN_NUM_LINKS; index++)
+        m_link_models[index].set_file((BMDFile*)g_wanwan_chain_model_file.file_ptr, 1, 1);
 
     m_shadow_model.init_cylinder();
-    for (int i = 0; i < WANWAN_NUM_LINKS; i++)
-        m_link_shadows[i].init_cylinder();
+    for (int index = 0; index < WANWAN_NUM_LINKS; index++)
+        m_link_shadows[index].init_cylinder();
 
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
 
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = s_wanwan_contact_offset[0];
         v.y = s_wanwan_contact_offset[1];
         v.z = s_wanwan_contact_offset[2];
@@ -126,13 +126,13 @@ int daWanwan_c::init_resources()
 
     {
         int cnt = 0;
-        daWanwan_c* dst = this;
+        daWanwan_c* dest = this;
         do {
-            dst->m_link_pos[0].x = m_pos.x;
+            dest->m_link_pos[0].x = m_pos.x;
             cnt = cnt + 1;
-            dst->m_link_pos[0].y = m_pos.y;
-            dst->m_link_pos[0].z = m_pos.z;
-            dst = (daWanwan_c*)((char*)dst + sizeof(Vector3));
+            dest->m_link_pos[0].y = m_pos.y;
+            dest->m_link_pos[0].z = m_pos.z;
+            dest = (daWanwan_c*)((char*)dest + sizeof(FxVec3));
         } while (cnt < WANWAN_NUM_LINKS);
     }
 
@@ -185,7 +185,7 @@ int daWanwan_c::behavior()
     }
     update_model_transform();
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = s_wanwan_contact_offset[0];
         v.y = s_wanwan_contact_offset[1];
         v.z = s_wanwan_contact_offset[2];
@@ -193,7 +193,7 @@ int daWanwan_c::behavior()
     }
     md_cc_ac_pos_c.clear();
     if (closest_player()->m_is_vanish == 0)
-        md_cc_ac_pos_c.Update();
+        md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
@@ -224,8 +224,8 @@ int daWanwan_c::cleanup_resources()
 
 void daWanwan_c::update_model_transform()
 {
-    Matrix4x3 identity;
-    int i;
+    Mat4x3 identity;
+    int index;
     int t;
     dExtSimpleModel_c* m;
     daWanwan_c* e;
@@ -247,11 +247,11 @@ void daWanwan_c::update_model_transform()
     );
     identity = g_identity_matrix4x3;
     sm = m_link_shadows;
-    i = 0;
+    index = 0;
     m = m_link_models;
     e = this;
     o = this;
-    for (; i < WANWAN_NUM_LINKS; i++) {
+    for (; index < WANWAN_NUM_LINKS; index++) {
         m->mat4x3 = identity;
         o->m_link_models[0].mat4x3.t.x = e->m_link_pos[0].x >> 3;
         o->m_link_models[0].mat4x3.t.y = e->m_link_pos[0].y >> 3;
@@ -267,7 +267,7 @@ void daWanwan_c::update_model_transform()
                 WANWAN_SHADOW_ALPHA
         );
         m++;
-        e = (daWanwan_c*)((char*)e + sizeof(Vector3));
+        e = (daWanwan_c*)((char*)e + sizeof(FxVec3));
         o = (daWanwan_c*)((char*)o + sizeof(dExtSimpleModel_c));
         sm++;
     }
@@ -276,23 +276,23 @@ void daWanwan_c::update_model_transform()
 void daWanwan_c::update_chain_segments()
 {
     int yoff;
-    Vector3 dvec;
-    Vector3 head;
-    Vector3 rotated;
-    Vector3 saved;
-    Vector3 link_pos;
-    Vector3 sum;
-    Vector3 diff;
-    Vector3 mul;
+    FxVec3 dvec;
+    FxVec3 head;
+    FxVec3 rotated;
+    FxVec3 saved;
+    FxVec3 link_pos;
+    FxVec3 sum;
+    FxVec3 diff;
+    FxVec3 mul;
     int scale;
-    Vector3* seg;
-    Vector3* dst;
+    FxVec3* seg;
+    FxVec3* dest;
     int* bound;
     int state;
     short ang_y;
     short ang_x;
-    Vector3* prev;
-    int i;
+    FxVec3* previous;
+    int index;
 
     head.x = 0;
     head.y = 0;
@@ -302,7 +302,7 @@ void daWanwan_c::update_chain_segments()
     head.z = -REST_LIFT;
 
     seg = &m_link_pos[1];
-    dst = &m_link_delta[1];
+    dest = &m_link_delta[1];
     state = m_state;
     bound = m_link_floor_y;
     scale = WANWAN_LINK_SCALE;
@@ -333,76 +333,76 @@ void daWanwan_c::update_chain_segments()
     rotated.x = 0;
     rotated.y = 0;
     rotated.z = 0;
-    i = 1;
+    index = 1;
 
-    for (; i < WANWAN_NUM_LINKS; i++, bound++) {
-        if (i == 0)
-            prev = &saved;
+    for (; index < WANWAN_NUM_LINKS; index++, bound++) {
+        if (index == 0)
+            previous = &saved;
         else
-            prev = seg - 1;
+            previous = seg - 1;
 
-        dvec.x = (seg->x - prev->x) + dst->x;
-        dvec.z = (seg->z - prev->z) + dst->z;
+        dvec.x = (seg->x - previous->x) + dest->x;
+        dvec.z = (seg->z - previous->z) + dest->z;
         {
-            int t = (seg->y + dst->y) + yoff;
+            int t = (seg->y + dest->y) + yoff;
             if (t <= *bound)
                 t = *bound;
-            dvec.y = t - prev->y;
+            dvec.y = t - previous->y;
         }
 
-        ang_y = cstd::atan2(dvec.x, dvec.z);
-        ang_x = (short)(-cstd::atan2(dvec.y, vec3_horz_len(&dvec)));
+        ang_y = CoreLib::atan2(dvec.x, dvec.z);
+        ang_x = (short)(-CoreLib::atan2(dvec.y, vec3_horz_len(&dvec)));
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, ang_x);
         MTX_MultVec43(&head, &g_scratch_mtx, &rotated);
 
-        dst->x = seg->x;
-        dst->y = seg->y;
-        dst->z = seg->z;
-        vec3_add(&sum, prev, &rotated);
+        dest->x = seg->x;
+        dest->y = seg->y;
+        dest->z = seg->z;
+        vec3_add(&sum, previous, &rotated);
         seg->x = sum.x;
         seg->y = sum.y;
         seg->z = sum.z;
-        vec3_sub(&diff, seg, dst);
+        vec3_sub(&diff, seg, dest);
         vec3_mul_scalar(&mul, &diff, scale);
-        dst->x = mul.x;
-        dst->y = mul.y;
-        dst->z = mul.z;
+        dest->x = mul.x;
+        dest->y = mul.y;
+        dest->z = mul.z;
 
         if (*bound <= m_spawn_pos.y)
             *bound = m_spawn_pos.y + FX32_CONST(40);
 
         seg++;
-        dst++;
+        dest++;
     }
 }
 
 void daWanwan_c::cap_chain_to_pivot()
 {
-    Vector3 dir;
-    Vector3 head;
-    Vector3 rotated;
-    Vector3 sum;
-    Vector3 prevpos;
-    Vector3 diff;
-    Vector3 delta;
-    Vector3 scaled;
-    Vector3 mul;
+    FxVec3 dir;
+    FxVec3 head;
+    FxVec3 turned_vec;
+    FxVec3 sum;
+    FxVec3 prevpos;
+    FxVec3 diff;
+    FxVec3 delta;
+    FxVec3 scaled;
+    FxVec3 mul;
     short ang_y;
-    Vector3* target;
-    Vector3* cur;
+    FxVec3* target;
+    FxVec3* cur;
     u32 cursor;
     short ang_x;
-    int i;
+    int index;
     int z;
 
     z = m_chain_extension;
     head.x = 0;
     head.y = 0;
     head.z = z;
-    rotated.x = 0;
-    rotated.y = 0;
-    rotated.z = 0;
+    turned_vec.x = 0;
+    turned_vec.y = 0;
+    turned_vec.z = 0;
 
     prevpos.x = m_spawn_pos.x;
     {
@@ -416,28 +416,28 @@ void daWanwan_c::cap_chain_to_pivot()
     head.x = 0;
     head.y = 0;
     head.z = z;
-    rotated.x = 0;
-    rotated.y = 0;
-    rotated.z = 0;
+    turned_vec.x = 0;
+    turned_vec.y = 0;
+    turned_vec.z = 0;
 
     cursor = (u32)&m_link_pos[WANWAN_NUM_LINKS - 1];
-    i = WANWAN_NUM_LINKS - 1;
+    index = WANWAN_NUM_LINKS - 1;
     do {
-        cur = (Vector3*)cursor;
-        target = (i == WANWAN_NUM_LINKS - 1) ? &prevpos : cur + 1;
+        cur = (FxVec3*)cursor;
+        target = (index == WANWAN_NUM_LINKS - 1) ? &prevpos : cur + 1;
         vec3_sub(&diff, cur, target);
         dir.x = diff.x;
         dir.y = diff.y;
         dir.z = diff.z;
-        ang_y = cstd::atan2(dir.x, dir.z);
-        ang_x = (short)(-cstd::atan2(dir.y, vec3_horz_len(&dir)));
+        ang_y = CoreLib::atan2(dir.x, dir.z);
+        ang_x = (short)(-CoreLib::atan2(dir.y, vec3_horz_len(&dir)));
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang_y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, ang_x);
-        MTX_MultVec43(&head, &g_scratch_mtx, &rotated);
+        MTX_MultVec43(&head, &g_scratch_mtx, &turned_vec);
         sum.x = cur->x;
         sum.y = cur->y;
         sum.z = cur->z;
-        vec3_add(&delta, target, &rotated);
+        vec3_add(&delta, target, &turned_vec);
         cur->x = delta.x;
         cur->y = delta.y;
         cur->z = delta.z;
@@ -446,27 +446,27 @@ void daWanwan_c::cap_chain_to_pivot()
         sum.x = mul.x;
         sum.y = mul.y;
         sum.z = mul.z;
-        --i;
+        --index;
         cursor -= sizeof(*cur);
-    } while (i >= 0);
+    } while (index >= 0);
 }
 
 void daWanwan_c::pin_chain_to_head()
 {
-    Vector3* p;
-    int i;
-    Vector3 diff;
-    Vector3 scaled;
+    FxVec3* p;
+    int index;
+    FxVec3 diff;
+    FxVec3 scaled;
 
     vec3_sub(&diff, &m_pos, &m_link_pos[0]);
     p = &m_link_pos[0];
-    i = 0;
+    index = 0;
     do {
-        vec3_mul_scalar(&scaled, &diff, (WANWAN_NUM_LINKS - i) / WANWAN_NUM_LINKS);
+        vec3_mul_scalar(&scaled, &diff, (WANWAN_NUM_LINKS - index) / WANWAN_NUM_LINKS);
         VEC_Add(p, &scaled, p);
-        i++;
+        index++;
         p++;
-    } while (i < WANWAN_NUM_LINKS);
+    } while (index < WANWAN_NUM_LINKS);
 }
 
 void daWanwan_c::handle_cylinder_hit()
@@ -508,8 +508,8 @@ void daWanwan_c::handle_cylinder_hit()
             set_state(STATE_GIANT_DAMAGE);
             m_prev_angle.y = other->m_angle.y;
         }
-        if (AngleDiff(ang, m_angle.y) < DEG(90)) {
-            Vector3 v;
+        if (angle_delta(ang, m_angle.y) < DEG(90)) {
+            FxVec3 v;
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
@@ -527,8 +527,8 @@ void daWanwan_c::handle_cylinder_hit()
 
 void daWanwan_c::restrict_to_chain()
 {
-    Vector3 v;
-    Vector3 out;
+    FxVec3 v;
+    FxVec3 out;
     int len;
     int lim;
     vec3_sub(&v, &m_pos, &m_spawn_pos);
@@ -603,9 +603,9 @@ void daWanwan_c::update_state()
     (this->*s_wanwan_states[m_state].update)();
 }
 
-void daWanwan_c::set_state(int i)
+void daWanwan_c::set_state(int index)
 {
-    m_state = i;
+    m_state = index;
     (this->*s_wanwan_states[m_state].enter)();
 }
 
@@ -652,7 +652,7 @@ void daWanwan_c::state_walk_main()
         m_horz_speed = FX32_CONST(10);
         m_speed.y = FX32_CONST(20);
         m_unused_angle = 0;
-        if (d < FX32_CONST(1280) && AngleDiff(m_target_ang_y, m_angle.y) < DEG(11.25)
+        if (d < FX32_CONST(1280) && angle_delta(m_target_ang_y, m_angle.y) < DEG(11.25)
             && m_action_timer == 0) {
             set_state(STATE_ATTACK);
         }
@@ -662,7 +662,7 @@ void daWanwan_c::state_walk_main()
 
 void daWanwan_c::state_attack_init()
 {
-    Vector3 tgt;
+    FxVec3 tgt;
     daPly_c* player;
     int a;
     int v;
@@ -725,12 +725,12 @@ void daWanwan_c::state_escape_demo_init()
 void daWanwan_c::state_escape_demo_main()
 {
     daObjWanwanShutter_c* fence;
-    Vector3 partner_pos;
+    FxVec3 partner_pos;
     s16 angle_to_player;
     s16 angle_to_anchor;
     dCamera_c* camera;
 
-    Sound::play_secret_sound(this, &m_secret_sound);
+    Audio::play_secret_sound(this, &m_secret_sound);
     fence = (daObjWanwanShutter_c*)dActor_c::find_with_id(m_fence_unique_id);
     {
         s32* src = &fence->m_pos.x;
@@ -788,7 +788,7 @@ void daWanwan_c::state_escape_demo_main()
                 m_release_speed = CHAIN_MAX;
             }
             {
-                Vector3 target = partner_pos;
+                FxVec3 target = partner_pos;
                 target.x += FX_MUL(FX_SinIdx((u16)fence->m_angle.y >> 4), FX32_CONST(150));
                 target.z += FX_MUL(FX_CosIdx((u16)fence->m_angle.y >> 4), FX32_CONST(150));
                 if (vec3_approach_horz(&m_pos, &target, m_release_speed) != 0) {
@@ -796,7 +796,7 @@ void daWanwan_c::state_escape_demo_main()
                     m_prev_angle.y = (s16)(vec3_horz_angle(&m_pos, &partner_pos) + DEG(180));
                     m_horz_speed = FX32_CONST(40);
                     m_speed.y = FX32_CONST(10);
-                    fence->Break();
+                    fence->smash_apart();
                 }
             }
             break;
@@ -888,10 +888,10 @@ enum DaWanwanCAssetId {
     ASSET_WANWAN_WAIT_BCA = 0x9c04
 };
 
-ModelFile g_wanwan_model_file(ASSET_WANWAN_BMD);
-ModelFile g_wanwan_chain_model_file(ASSET_CHAIN_BMD);
-AnimFile g_wanwan_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
-AnimFile g_wanwan_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
+ModelFileRef g_wanwan_model_file(ASSET_WANWAN_BMD);
+ModelFileRef g_wanwan_chain_model_file(ASSET_CHAIN_BMD);
+AnimationFileRef g_wanwan_wait_animation_file(ASSET_WANWAN_WAIT_BCA);
+AnimationFileRef g_wanwan_attack_animation_file(ASSET_WANWAN_ATTACK_BCA);
 
 extern "C" WanwanStateRow s_wanwan_states[6] = {
     { s_state_wait_init_pmf, s_state_wait_main_pmf, s_wait_state_name },

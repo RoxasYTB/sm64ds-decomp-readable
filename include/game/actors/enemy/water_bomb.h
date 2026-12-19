@@ -14,9 +14,9 @@ struct daWbm_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtSimpleModel_c m_model;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_shadow_mat;
+    Mat4x3 m_shadow_mat;
 
-    Vector3 m_spawn_pos;
+    FxVec3 m_spawn_pos;
     s16 m_unused_value;
     u8 m_bounce_count;
     u8 pad_3b7[0x1];

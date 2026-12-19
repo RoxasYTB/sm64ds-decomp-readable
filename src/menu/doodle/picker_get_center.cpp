@@ -6,7 +6,7 @@
 #include "menu/doodle/doodle.h"
 #include "msl/msl_stdlib.h"
 
-void picker_get_center(Ov007Picker* self, VecFx32* out)
+void picker_get_center(MenuPicker* self, VecFx32* out)
 {
     int i;
     int min_x, max_x, min_y, max_y;

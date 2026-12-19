@@ -22,10 +22,10 @@ enum DAObjWcObj02ActorId {
     ACTOR_PLAYER = 191,
 };
 
-void play_bank3_sound_at_position(unsigned int a, const Vector3* p);
+void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 
-extern ModelFile g_wc_obj02_model_file;
-extern ClsnFile g_wc_obj02_collision_file;
+extern ModelFileRef g_wc_obj02_model_file;
+extern CollisionFileRef g_wc_obj02_collision_file;
 extern CLPSBlock s_obj_wc_obj02_clps;
 
 daObjWc_Obj02_c* da_obj_wc_obj02_c_class_init()
@@ -34,7 +34,7 @@ daObjWc_Obj02_c* da_obj_wc_obj02_c_class_init()
 }
 
 #pragma long_calls on
-void daObjWc_Obj02_c::StoodOnCallback(void* collider, daObjWc_Obj02_c* self, dActor_c* other)
+void daObjWc_Obj02_c::on_stood_upon(void* collider, daObjWc_Obj02_c* self, dActor_c* other)
 {
     self->on_stood_on(other);
 }
@@ -42,7 +42,7 @@ void daObjWc_Obj02_c::StoodOnCallback(void* collider, daObjWc_Obj02_c* self, dAc
 
 void daObjWc_Obj02_c::on_stood_on(dActor_c* other)
 {
-    unsigned char ok = other->actorID == ACTOR_PLAYER;
+    unsigned char ok = other->actor_id_value == ACTOR_PLAYER;
     if (ok)
         m_triggered = 1;
 }
@@ -63,7 +63,7 @@ int daObjWc_Obj02_c::init_resources()
         m_prev_angle.y += DEG(90);
         m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     }
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
     m_travel_dist = 0;
     m_state_timer = 0;
     m_triggered = 0;
@@ -132,8 +132,8 @@ int daObjWc_Obj02_c::cleanup_resources()
     return 1;
 }
 
-ModelFile g_wc_obj02_model_file(ASSET_WC_OBJ02_BMD);
-ClsnFile g_wc_obj02_collision_file(ASSET_WC_OBJ02_KCL);
+ModelFileRef g_wc_obj02_model_file(ASSET_WC_OBJ02_BMD);
+CollisionFileRef g_wc_obj02_collision_file(ASSET_WC_OBJ02_KCL);
 
 extern "C" SpawnInfo<daObjWc_Obj02_c> g_profile_wc_obj02 = {
     da_obj_wc_obj02_c_class_init, 96, 272, 0x00000002, 0x00000000, 0x00100000, 0x01000000, 0x01000000

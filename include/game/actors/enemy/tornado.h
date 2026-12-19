@@ -18,7 +18,7 @@ struct daTor_c : dActor_c {
 
     dActor_c* m_caught_actor;
 
-    Vector3 m_home_pos;
+    FxVec3 m_home_pos;
     s32 m_chase_range;
 
     u16 m_state_timer;

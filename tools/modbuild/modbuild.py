@@ -14,7 +14,7 @@ and links them the way Nintendo's own build did, by position:
   3. overlay placement: each overlay starts at its retail address plus a shift D.
      Main holds pointers into address ranges that several overlays share (the actor
      spawn table points at profiles in 40 stage overlays that load at the same base;
-     relocs.txt says `module:overlays(...)`). One stored value is only right for all
+     pointers.txt says `module:overlays(...)`). One stored value is only right for all
      of them if they all moved by the same amount, so overlays that share such a
      pointer get the same D (union-find over those sets), and an overlay never starts
      before the end of the ones it is loaded after. Without overlay growth this is
@@ -81,7 +81,7 @@ def run(cmd, what):
 
 
 def entry_symbol():
-    for line in (REPO / "config" / "arm9" / "symbols.txt").read_text(encoding="utf-8").splitlines():
+    for line in (REPO / "config" / "rom" / "main" / "labels.txt").read_text(encoding="utf-8").splitlines():
         p = line.split()
         if len(p) >= 3 and p[1].startswith("kind:function") and p[-1] == "addr:0x02004800":
             return p[0]
@@ -172,7 +172,7 @@ def ambiguity_groups(config_root, ovs):
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
-    for p in sorted(pathlib.Path(config_root).rglob("relocs.txt")):
+    for p in sorted(pathlib.Path(config_root).rglob("pointers.txt")):
         for m in re.finditer(r"module:overlays\(([\d,]+)\)", p.read_text(encoding="utf-8")):
             ids = [f"OV{int(x):03d}" for x in m[1].split(",")]
             ids = [i for i in ids if i in parent]
@@ -381,7 +381,7 @@ def main():
                  objects_txt=objects_txt)
     ref, new = symbols(MOD / "ref" / "final.o"), symbols(first)
     ovs = overlay_ids(text)
-    groups = ambiguity_groups(REPO / "config" / "arm9", ovs)
+    groups = ambiguity_groups(REPO / "config" / "rom", ovs)
     bases, d = place_overlays(ref, new, text, groups)
     report["mainGrowth"] = new["ARM9_BSS_END"] - ref["ARM9_BSS_END"]
     report["overlayShift"] = {o: d[o] for o in ovs}

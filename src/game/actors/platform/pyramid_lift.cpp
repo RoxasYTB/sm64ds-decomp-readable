@@ -19,9 +19,9 @@ enum DaDpLiftCAssetId {
 #define DPLIFT_SHAKE_FRAMES 8
 #define DPLIFT_KCL_SCALE 0x199
 
-extern ModelFile g_dp_lift_model_file;
-extern ModelFile g_kokuten_model_file;
-extern ClsnFile g_dp_lift_collision_file;
+extern ModelFileRef g_dp_lift_model_file;
+extern ModelFileRef g_kokuten_model_file;
+extern CollisionFileRef g_dp_lift_collision_file;
 
 extern CLPSBlock s_dp_lift_clps;
 
@@ -117,7 +117,7 @@ s32 daDpLift_c::init_resources()
     KCLFile* kcl = dBgW_Kc::load_file(g_dp_lift_collision_file);
     m_mesh_collider.set_file(kcl, m_clsn_mat, DPLIFT_KCL_SCALE, m_angle.y, s_dp_lift_clps);
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback(&on_stood_upon);
 
     m_base_pos.x = m_pos.x;
     m_base_pos.y = m_pos.y;
@@ -133,17 +133,17 @@ s32 daDpLift_c::init_resources()
     return 1;
 }
 
-ModelFile g_dp_lift_model_file(ASSET_DP_LIFT_BMD);
-ClsnFile g_dp_lift_collision_file(ASSET_DP_LIFT_KCL);
+ModelFileRef g_dp_lift_model_file(ASSET_DP_LIFT_BMD);
+CollisionFileRef g_dp_lift_collision_file(ASSET_DP_LIFT_KCL);
 
 void daDpLift_c::on_stood_on(dActor_c* rider)
 {
-    int isPlayer = rider->actorID == ACTOR_PLAYER;
+    int isPlayer = rider->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_had_clsn = true;
 }
 
-void daDpLift_c::StoodOnCallback(dBgW* collider, dActor_c* lift, dActor_c* rider)
+void daDpLift_c::on_stood_upon(dBgW* collider, dActor_c* lift, dActor_c* rider)
 {
     ((daDpLift_c*)lift)->on_stood_on(rider);
 }

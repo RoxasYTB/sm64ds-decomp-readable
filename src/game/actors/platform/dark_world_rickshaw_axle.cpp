@@ -7,7 +7,7 @@ enum DAObjKm1KurumajikuAssetId {
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 
-extern daObjKurumajiku_c::Resources s_km1_kurumajiku_resources;
+extern daObjKurumajiku_c::ResourceSet s_km1_kurumajiku_resources;
 
 extern CLPSBlock s_obj_km1_kurumajiku_clps;
 
@@ -33,10 +33,10 @@ s32 daObjKm1_Kurumajiku_c::cleanup_resources()
     return cleanup_resources_from(&s_km1_kurumajiku_resources);
 }
 
-ModelFile g_km1_kurumajiku_model_file(ASSET_KM1_KURUMAJIKU_BMD);
-ClsnFile g_km1_kurumajiku_collision_file(ASSET_KM1_KURUMAJIKU_KCL);
+ModelFileRef g_km1_kurumajiku_model_file(ASSET_KM1_KURUMAJIKU_BMD);
+CollisionFileRef g_km1_kurumajiku_collision_file(ASSET_KM1_KURUMAJIKU_KCL);
 
-daObjKurumajiku_c::Resources s_km1_kurumajiku_resources = {
+daObjKurumajiku_c::ResourceSet s_km1_kurumajiku_resources = {
     &g_km1_kurumajiku_model_file,
     &g_km1_kurumajiku_collision_file,
     &s_obj_km1_kurumajiku_clps,

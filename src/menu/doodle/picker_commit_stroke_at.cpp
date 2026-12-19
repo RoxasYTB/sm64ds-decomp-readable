@@ -2,10 +2,10 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-void picker_commit_stroke_at(Ov007Picker* self, int idx)
+void picker_commit_stroke_at(MenuPicker* self, int idx)
 {
-    Ov007StrokePath* src;
-    Ov007StrokePath* strokePath;
+    MenuStrokePath* src;
+    MenuStrokePath* strokePath;
     int check;
 
     picker_free_group(self, idx);

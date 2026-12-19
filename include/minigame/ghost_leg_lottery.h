@@ -9,24 +9,24 @@ struct DScMgAmidaCPiece {
     ~DScMgAmidaCPiece()
     { }
 
-    Vector2 pos;
-    Vector2 vel;
+    FxVec2 pos;
+    FxVec2 vel;
     s32 timer;
     u8 active;
 };
 typedef char DScMgAmidaCPieceSizeMustBe0x18[sizeof(DScMgAmidaCPiece) == 0x18 ? 1 : -1];
 
 struct dScMgAmida_c : dScMgBase_c {
-    struct Point {
+    struct LadderPoint {
         s32 x;
         s32 y;
-        Point()
+        LadderPoint()
         { }
-        Point(const Point& o)
+        LadderPoint(const LadderPoint& o)
             : x(o.x)
             , y(o.y)
         { }
-        ~Point()
+        ~LadderPoint()
         { }
     };
 
@@ -47,7 +47,7 @@ struct dScMgAmida_c : dScMgBase_c {
     void check_hurry_button();
     void check_edge_boost();
     void handle_pen();
-    int probe_rung(Point p1, Point p2);
+    int probe_rung(LadderPoint p1, LadderPoint p2);
     int step_walker(int walker, int dir);
     void step_walkers();
     void init_walkers();
@@ -55,7 +55,7 @@ struct dScMgAmida_c : dScMgBase_c {
     void render_board();
     void render_board_alt();
 
-    Vector2 m_walker_cell[4];
+    FxVec2 m_walker_cell[4];
     s8 m_walker_mark[4];
     s32 m_walker_dir[4];
     s32 m_lane_perm[4];
@@ -69,11 +69,11 @@ struct dScMgAmida_c : dScMgBase_c {
     u8 m_round_failed;
     u8 pad_46d6[0x2];
 
-    Point m_line_start;
-    Point m_line_end;
-    Point m_pen_start;
-    Point m_pen;
-    Point m_prev;
+    LadderPoint m_line_start;
+    LadderPoint m_line_end;
+    LadderPoint m_pen_start;
+    LadderPoint m_pen;
+    LadderPoint m_prev;
     s32 m_line_end_y;
     u8 m_line_start_set;
     u8 m_line_end_set;
@@ -88,8 +88,8 @@ struct dScMgAmida_c : dScMgBase_c {
 
     u8* m_ink_grid;
     s32 m_lane_result[4];
-    Vector2 m_lane_pos[4];
-    Vector2 m_lane_vel[4];
+    FxVec2 m_lane_pos[4];
+    FxVec2 m_lane_vel[4];
     s32 m_finale_timer;
     DScMgAmidaCPiece m_pieces[0x80];
     s32 m_scroll_speed;
@@ -121,7 +121,7 @@ struct dScMgAmida_c : dScMgBase_c {
     u8 pad_53ec[0x10];
 };
 
-typedef char DScMgAmidaCPointSizeMustBe0x8[sizeof(dScMgAmida_c::Point) == 0x8 ? 1 : -1];
+typedef char DScMgAmidaCPointSizeMustBe0x8[sizeof(dScMgAmida_c::LadderPoint) == 0x8 ? 1 : -1];
 typedef char DScMgAmidaCSizeMustBe0x53fc[sizeof(dScMgAmida_c) == 0x53fc ? 1 : -1];
 
 #endif

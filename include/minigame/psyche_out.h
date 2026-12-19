@@ -6,7 +6,7 @@
 #include "engine/model/model_texture_srt.h"
 
 struct dScMg3DEsp_c : dScMgSingle3DBase_c {
-    struct Card {
+    struct PlayingCard {
         s32 m_x;
         s32 m_y;
         s32 m_speed;
@@ -20,7 +20,7 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
         u8 pad_15[3];
     };
 
-    struct Row {
+    struct CardRow {
         s32 m_x;
         s32 m_y;
         s32 m_scale;
@@ -32,7 +32,7 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
         u8 m_priority;
     };
 
-    struct Slot {
+    struct CardSlot {
         s32 m_x;
         s32 m_y;
         s32 m_vel_x;
@@ -44,7 +44,7 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
         u8 m_active;
         u8 m_accel;
         u8 m_gravity;
-        u8 mFrame;
+        u8 m_frame;
         u8 m_visible;
         u8 m_state;
         u8 m_type;
@@ -59,10 +59,10 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
     dExtSimpleModel_c m_model2;
     DMg3DEspModelC m_esp_model;
     dExtAnmTexSRT_c m_texture_transformer;
-    Card m_cards[5];
-    Row m_rows[3];
+    PlayingCard m_cards[5];
+    CardRow m_rows[3];
     static const int SLOT_NUM = 20;
-    Slot m_slots[SLOT_NUM];
+    CardSlot m_slots[SLOT_NUM];
     s32 m_round_state;
     s32 m_phase;
     s32 m_difficulty;
@@ -84,12 +84,12 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
     s32 behavior();
     s32 render();
 
-    void Wait();
-    void Play();
+    void state_waiting();
+    void run_round();
     void results();
 
     void deal();
-    void Fade();
+    void fade_out();
     void await();
     void resolve();
 
@@ -129,8 +129,8 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
 };
 
 typedef char DScMg3DEspCSizeMustBe0x5558[sizeof(dScMg3DEsp_c) == 0x5558 ? 1 : -1];
-typedef char DScMg3DEspCCardSizeMustBe0x18[sizeof(dScMg3DEsp_c::Card) == 0x18 ? 1 : -1];
-typedef char DScMg3DEspCRowSizeMustBe0x14[sizeof(dScMg3DEsp_c::Row) == 0x14 ? 1 : -1];
-typedef char DScMg3DEspCSlotSizeMustBe0x20[sizeof(dScMg3DEsp_c::Slot) == 0x20 ? 1 : -1];
+typedef char DScMg3DEspCCardSizeMustBe0x18[sizeof(dScMg3DEsp_c::PlayingCard) == 0x18 ? 1 : -1];
+typedef char DScMg3DEspCRowSizeMustBe0x14[sizeof(dScMg3DEsp_c::CardRow) == 0x14 ? 1 : -1];
+typedef char DScMg3DEspCSlotSizeMustBe0x20[sizeof(dScMg3DEsp_c::CardSlot) == 0x20 ? 1 : -1];
 
 #endif

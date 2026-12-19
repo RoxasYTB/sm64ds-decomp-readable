@@ -14,7 +14,7 @@ extern u8 g_v_blank_handler_installed;
 }
 extern void commit_display_state(void);
 
-namespace IRQ {
+namespace InterruptState {
 void v_blank_handler(void)
 {
     u16* waiter;
@@ -35,7 +35,7 @@ void install_v_blank_handler(void)
 {
     g_v_blank_thread_queue = 0;
     g_frame_thread_queue = 0;
-    OS_SetIrqFunction(OS_IE_V_BLANK, IRQ::v_blank_handler);
+    OS_SetIrqFunction(OS_IE_V_BLANK, InterruptState::v_blank_handler);
     g_v_blank_handler_installed = 1;
 }
 

@@ -15,15 +15,15 @@ enum DaObjNumberCActorId {
     ACTOR_STAR = 178,
 };
 
-inline void* Particle::System::new_simple(u32 id, const Vector3& pos)
+inline void* ParticleFx::EffectSystem::new_simple(u32 id, const FxVec3& pos)
 {
     return new_simple(id, pos.x, pos.y, pos.z);
 }
 
-extern TexSeqFile g_s_number_texture_sequence_file;
-extern ModelFile g_silver_number_model_file;
-extern TexSeqFile g_number_texture_sequence_file;
-extern ModelFile g_number_model_file;
+extern TexPatternFileRef g_s_number_texture_sequence_file;
+extern ModelFileRef g_silver_number_model_file;
+extern TexPatternFileRef g_number_texture_sequence_file;
+extern ModelFileRef g_number_model_file;
 
 extern u32 g_next_actor_update_mask;
 
@@ -87,7 +87,7 @@ s32 daObjNumber_c::init_resources()
 
 s32 daObjNumber_c::behavior()
 {
-    Vector3 pos;
+    FxVec3 pos;
 
     if (m_delay != 0)
         return 1;
@@ -107,7 +107,7 @@ s32 daObjNumber_c::behavior()
             break;
         case 1:
             if (m_pos.y < m_start_pos.y) {
-                Particle::System::new_simple(PTCL_ITEM_VANISH, m_pos);
+                ParticleFx::EffectSystem::new_simple(PTCL_ITEM_VANISH, m_pos);
                 mark_for_destruction();
             }
             break;
@@ -118,7 +118,7 @@ s32 daObjNumber_c::behavior()
         dActor_c* other = find_with_id(m_owner_unique_id);
         if (other != 0) {
             {
-                const Vector3& op = other->m_pos;
+                const FxVec3& op = other->m_pos;
                 pos = op;
             }
             pos.y += m_follow_offset_y + (m_pos.y - m_start_pos.y);
@@ -147,7 +147,7 @@ s32 daObjNumber_c::render()
         return 1;
     }
 
-    m_texture_sequence.Update(m_model.data);
+    m_texture_sequence.refresh_frame(m_model.data);
     m_model.render(0);
     return 1;
 }

@@ -57,8 +57,8 @@ s16 s_ct_rotate_block_turn_steps[2] = {
 #define MFLAG_OFF_SCREEN 0x8
 
 struct CtRotateBlockFiles {
-    ModelFile* model;
-    ClsnFile* collision;
+    ModelFileRef* model;
+    CollisionFileRef* collision;
     CLPSBlock* clps;
 };
 extern CtRotateBlockFiles s_ct_rotate_block_files[2];
@@ -152,7 +152,7 @@ int daObjCtRotateBlock_c::behavior()
             case OBJ_CT_ROTATE_BLOCK_STATE_WAIT_DROP:
                 if (dec_if_above0_short(&m_wait_timer) != 0)
                     break;
-                Sound::play_bank3(NCS_SE_SCT_CHAIR_DOWN, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_CHAIR_DOWN, m_cam_space_pos);
                 m_state++;
                 m_speed.y = -FX32_CONST(5);
                 break;
@@ -170,7 +170,7 @@ int daObjCtRotateBlock_c::behavior()
                     break;
                 if (approach_linear(m_angle.z, m_target_angle_z, OBJ_CT_ROTATE_BLOCK_TURN_STEP) == 0)
                     break;
-                Sound::play_bank3(NCS_SE_SCT_METALBALL_BOUND, m_cam_space_pos);
+                Audio::play_bank3(NCS_SE_SCT_METALBALL_BOUND, m_cam_space_pos);
                 m_state = 0;
                 m_wait_timer = s_ttc_rotating_solid_initial_delays[g_level_entry_band];
                 if (g_level_entry_band == CLOCK_SETTING_RANDOM)
@@ -190,7 +190,7 @@ int daObjCtRotateBlock_c::behavior()
 
 int daObjCtRotateBlock_c::init_resources()
 {
-    u16 id = actorID;
+    u16 id = actor_id_value;
 
     if (id != OBJ_CT_ROTATE_BLOCK_ACTOR_A) {
         if (id == OBJ_CT_ROTATE_BLOCK_ACTOR_B) {
@@ -234,37 +234,37 @@ int daObjCtRotateBlock_c::init_resources()
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
 
     {
-        Vector3 va;
-        Vector3 vb;
+        FxVec3 vec_a;
+        FxVec3 vec_b;
         m_wait_timer = s_ttc_rotating_solid_initial_delays[g_level_entry_band];
-        va.x = 0;
-        va.z = 0;
-        vb.x = 0;
-        vb.y = 0;
-        vb.z = 0;
-        va.y = 0;
-        va.x = FX32_CONST(100);
-        va.z = FX32_CONST(100);
+        vec_a.x = 0;
+        vec_a.z = 0;
+        vec_b.x = 0;
+        vec_b.y = 0;
+        vec_b.z = 0;
+        vec_a.y = 0;
+        vec_a.x = FX32_CONST(100);
+        vec_a.z = FX32_CONST(100);
 
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-        MTX_MultVec43(&va, &g_scratch_mtx, &vb);
-        VEC_Add(&vb, &m_pos, &vb);
-        vb.y -= FX32_CONST(210);
+        MTX_MultVec43(&vec_a, &g_scratch_mtx, &vec_b);
+        VEC_Add(&vec_b, &m_pos, &vec_b);
+        vec_b.y -= FX32_CONST(210);
 
         dBgCh_Gnd ground;
-        ground.set_obj_and_pos(vb, 0);
-        m_floor_y = vb.y;
+        ground.set_obj_and_pos(vec_b, 0);
+        m_floor_y = vec_b.y;
         if (ground.detect_clsn() != 0) {
             m_floor_y = ground.clsn_y;
         }
 
-        vb.x = m_pos.x;
-        vb.y = m_pos.y;
-        vb.z = m_pos.z;
-        vb.y -= FX32_CONST(210);
+        vec_b.x = m_pos.x;
+        vec_b.y = m_pos.y;
+        vec_b.z = m_pos.z;
+        vec_b.y -= FX32_CONST(210);
 
-        ground.set_obj_and_pos(vb, 0);
-        s32 probeFloor = vb.y;
+        ground.set_obj_and_pos(vec_b, 0);
+        s32 probeFloor = vec_b.y;
         if (ground.detect_clsn() != 0) {
             probeFloor = ground.clsn_y;
         }
@@ -286,13 +286,13 @@ daObjCtRotateBlock_c* da_obj_ct_rotate_block_c_class_init_ct_mecha01()
     return new daObjCtRotateBlock_c();
 }
 
-ModelFile g_ct_mecha_obj01_model_file(ASSET_CT_MECHA_OBJ01_BMD);
-ModelFile g_ct_mecha_obj02_model_file(ASSET_CT_MECHA_OBJ02_BMD);
-ModelFile g_ct_mecha_obj01_a_model_file(ASSET_CT_MECHA_OBJ01A_BMD);
-ModelFile g_ct_mecha_obj02_a_model_file(ASSET_CT_MECHA_OBJ02A_BMD);
-ClsnFile g_ct_mecha_obj01_collision_file(ASSET_CT_MECHA_OBJ01_KCL);
-ClsnFile g_ct_mecha_obj02_collision_file(ASSET_CT_MECHA_OBJ02_KCL);
-extern ModelFile* const s_ct_rotate_block_model_files[2] = {
+ModelFileRef g_ct_mecha_obj01_model_file(ASSET_CT_MECHA_OBJ01_BMD);
+ModelFileRef g_ct_mecha_obj02_model_file(ASSET_CT_MECHA_OBJ02_BMD);
+ModelFileRef g_ct_mecha_obj01_a_model_file(ASSET_CT_MECHA_OBJ01A_BMD);
+ModelFileRef g_ct_mecha_obj02_a_model_file(ASSET_CT_MECHA_OBJ02A_BMD);
+CollisionFileRef g_ct_mecha_obj01_collision_file(ASSET_CT_MECHA_OBJ01_KCL);
+CollisionFileRef g_ct_mecha_obj02_collision_file(ASSET_CT_MECHA_OBJ02_KCL);
+extern ModelFileRef* const s_ct_rotate_block_model_files[2] = {
     &g_ct_mecha_obj01_a_model_file,
     &g_ct_mecha_obj02_a_model_file,
 };

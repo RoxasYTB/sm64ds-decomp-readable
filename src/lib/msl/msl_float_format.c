@@ -26,98 +26,98 @@ extern double ldexp(double, int);
 
 int __count_trailing_zerol(int w0, ...)
 {
-    unsigned char* p;
+    unsigned char* cursor;
     int count;
     unsigned int c;
     if (w0 != 0) {
-        p = (unsigned char*)&w0;
+        cursor = (unsigned char*)&w0;
         count = 0;
-        c = *p;
+        c = *cursor;
         if (c == 0) {
             do {
-                ++p;
+                ++cursor;
                 count += MSL_BYTE_BITS;
-                c = *p;
+                c = *cursor;
             } while (c == 0);
         }
         c = ~c;
-        *p = c;
-        if ((*p & 1) == 0)
+        *cursor = c;
+        if ((*cursor & 1) == 0)
             return count;
         do {
             count++;
-            *p = ((int)*p >> 1);
-        } while (*(volatile unsigned char*)p & 1);
+            *cursor = ((int)*cursor >> 1);
+        } while (*(volatile unsigned char*)cursor & 1);
         return count;
     }
     return MSL_WORD_BITS;
 }
 
-int __must_round(const Decimal* d, int digits)
+int __must_round(const DecimalDigits* d, int n_digits)
 {
-    const u8* p = d->sig.text + digits;
-    u8 e = *p;
+    const u8* cursor = d->significand.digits_text + n_digits;
+    u8 e = *cursor;
     const u8* end;
     if (e > MSL_ROUND_HALF)
         return 1;
     if (e < MSL_ROUND_HALF)
         return -1;
-    p = p + 1;
-    end = d->sig.text + d->sig.length;
-    while (p < end) {
-        if (*p != 0)
+    cursor = cursor + 1;
+    end = d->significand.digits_text + d->significand.length;
+    while (cursor < end) {
+        if (*cursor != 0)
             return 1;
-        p = p + 1;
+        cursor = cursor + 1;
     }
-    return (d->sig.text[digits - 1] & 1) ? 1 : -1;
+    return (d->significand.digits_text[n_digits - 1] & 1) ? 1 : -1;
 }
 
-void __dorounddecup(Decimal* d, int len)
+void __dorounddecup(DecimalDigits* d, int len)
 {
-    unsigned char* base = d->sig.text;
-    unsigned char* p = base + len - 1;
+    unsigned char* base = d->significand.digits_text;
+    unsigned char* cursor = base + len - 1;
     for (;;) {
-        unsigned char c = *p;
+        unsigned char c = *cursor;
         if (c < MSL_DECIMAL_MAX_DIGIT) {
-            *p = c + 1;
+            *cursor = c + 1;
             return;
         }
-        if (p == base) {
-            *p = 1;
-            d->exp++;
+        if (cursor == base) {
+            *cursor = 1;
+            d->exponent10++;
             return;
         }
-        *p-- = 0;
+        *cursor-- = 0;
     }
 }
 
-void __rounddec(Decimal* value, int length)
+void __rounddec(DecimalDigits* value, int length)
 {
     int r;
     if (length <= 0)
         return;
-    if (length >= value->sig.length)
+    if (length >= value->significand.length)
         return;
     r = __must_round(value, length);
-    value->sig.length = length;
+    value->significand.length = length;
     if (r < 0)
         return;
     __dorounddecup(value, length);
 }
 
-void __ull2dec(Decimal* result, unsigned long long v)
+void __ull2dec(DecimalDigits* result, unsigned long long v)
 {
     result->sign = 0;
-    result->sig.length = 0;
+    result->significand.length = 0;
     if (v != 0) {
         do {
-            result->sig.text[result->sig.length++] = (v % MSL_BASE_DEC);
+            result->significand.digits_text[result->significand.length++] = (v % MSL_BASE_DEC);
             v /= MSL_BASE_DEC;
         } while (v != 0);
     }
     {
-        unsigned char len = result->sig.length;
-        unsigned char* s = result->sig.text;
+        unsigned char len = result->significand.length;
+        unsigned char* s = result->significand.digits_text;
         unsigned char* e = (s + len) - 1;
         while (s < e) {
             unsigned char t = *s;
@@ -127,36 +127,36 @@ void __ull2dec(Decimal* result, unsigned long long v)
             e--;
         }
     }
-    result->exp = (result->sig.length - 1);
+    result->exponent10 = (result->significand.length - 1);
 }
 
-void __timesdec(Decimal* result, const Decimal* x, const Decimal* y)
+void __timesdec(DecimalDigits* result, const DecimalDigits* x, const DecimalDigits* y)
 {
     unsigned int accumulator = 0;
     unsigned char mantissa[2 * MSL_SIG_DIGITS_MAX];
-    int i = x->sig.length + y->sig.length - 1;
-    unsigned char* ip = mantissa + i + 1;
+    int index = x->significand.length + y->significand.length - 1;
+    unsigned char* ip = mantissa + index + 1;
     unsigned char* ep = ip;
 
     result->sign = 0;
 
-    for (; i > 0; i--) {
-        int k = y->sig.length - 1;
-        int j = i - k - 1;
+    for (; index > 0; index--) {
+        int k = y->significand.length - 1;
+        int inner = index - k - 1;
         int l;
         int t;
         const unsigned char* jp;
         const unsigned char* kp;
 
-        if (j < 0) {
-            j = 0;
-            k = i - 1;
+        if (inner < 0) {
+            inner = 0;
+            k = index - 1;
         }
 
-        jp = x->sig.text + j;
-        kp = y->sig.text + k;
+        jp = x->significand.digits_text + inner;
+        kp = y->significand.digits_text + k;
         l = k + 1;
-        t = x->sig.length - j;
+        t = x->significand.length - inner;
 
         if (l > t) {
             l = t;
@@ -170,17 +170,17 @@ void __timesdec(Decimal* result, const Decimal* x, const Decimal* y)
         accumulator /= MSL_BASE_DEC;
     }
 
-    result->exp = (x->exp + y->exp);
+    result->exponent10 = (x->exponent10 + y->exponent10);
 
     if (accumulator) {
         *--ip = accumulator;
-        result->exp++;
+        result->exponent10++;
     }
 
-    for (i = 0; i < MSL_SIG_DIGITS_MAX && ip < ep; i++, ip++) {
-        result->sig.text[i] = *ip;
+    for (index = 0; index < MSL_SIG_DIGITS_MAX && ip < ep; index++, ip++) {
+        result->significand.digits_text[index] = *ip;
     }
-    result->sig.length = i;
+    result->significand.length = index;
 
     if (ip < ep && *ip >= MSL_ROUND_HALF) {
         if (*ip == MSL_ROUND_HALF) {
@@ -195,142 +195,142 @@ void __timesdec(Decimal* result, const Decimal* x, const Decimal* y)
             }
         }
     round:
-        __dorounddecup(result, result->sig.length);
+        __dorounddecup(result, result->significand.length);
     }
 }
 
-void __str2dec(Decimal* result, const char* digits, short exp)
+void __str2dec(DecimalDigits* result, const char* n_digits, short exponent10)
 {
-    int i;
+    int index;
     char c;
-    result->exp = exp;
+    result->exponent10 = exponent10;
     result->sign = 0;
-    i = 0;
-    while (i < MSL_SIG_DIGITS_MAX && digits[0] != 0) {
-        result->sig.text[i++] = (*digits++ - '0');
+    index = 0;
+    while (index < MSL_SIG_DIGITS_MAX && n_digits[0] != 0) {
+        result->significand.digits_text[index++] = (*n_digits++ - '0');
     }
-    result->sig.length = i;
-    if (digits[0] == 0)
+    result->significand.length = index;
+    if (n_digits[0] == 0)
         return;
-    if (digits[0] < MSL_ROUND_HALF)
+    if (n_digits[0] < MSL_ROUND_HALF)
         return;
-    if (digits[0] <= MSL_ROUND_HALF) {
-        c = digits[1];
-        digits++;
+    if (n_digits[0] <= MSL_ROUND_HALF) {
+        c = n_digits[1];
+        n_digits++;
         while (c != 0) {
             if (c != '0')
                 goto docall;
-            c = *++digits;
+            c = *++n_digits;
         }
-        if ((result->sig.text[i - 1] & 1) == 0)
+        if ((result->significand.digits_text[index - 1] & 1) == 0)
             return;
     }
 docall:
-    __dorounddecup(result, result->sig.length);
+    __dorounddecup(result, result->significand.length);
 }
 
-void __two_exp(Decimal* out, int n)
+void __two_exp(DecimalDigits* output, int num_items)
 {
-    Decimal half;
-    Decimal copy;
+    DecimalDigits half;
+    DecimalDigits copy;
 
-    switch (n) {
+    switch (num_items) {
         case -64:
-            __str2dec(out, "542101086242752217003726400434970855712890625", -20);
+            __str2dec(output, "542101086242752217003726400434970855712890625", -20);
             return;
         case -53:
-            __str2dec(out, "11102230246251565404236316680908203125", -16);
+            __str2dec(output, "11102230246251565404236316680908203125", -16);
             return;
         case -32:
-            __str2dec(out, "23283064365386962890625", -10);
+            __str2dec(output, "23283064365386962890625", -10);
             return;
         case -16:
-            __str2dec(out, "152587890625", -5);
+            __str2dec(output, "152587890625", -5);
             return;
         case -8:
-            __str2dec(out, "390625", -3);
+            __str2dec(output, "390625", -3);
             return;
         case -7:
-            __str2dec(out, "78125", -3);
+            __str2dec(output, "78125", -3);
             return;
         case -6:
-            __str2dec(out, "15625", -2);
+            __str2dec(output, "15625", -2);
             return;
         case -5:
-            __str2dec(out, "3125", -2);
+            __str2dec(output, "3125", -2);
             return;
         case -4:
-            __str2dec(out, "625", -2);
+            __str2dec(output, "625", -2);
             return;
         case -3:
-            __str2dec(out, "125", -1);
+            __str2dec(output, "125", -1);
             return;
         case -2:
-            __str2dec(out, "25", -1);
+            __str2dec(output, "25", -1);
             return;
         case -1:
-            __str2dec(out, "5", -1);
+            __str2dec(output, "5", -1);
             return;
         case 0:
-            __str2dec(out, "1", 0);
+            __str2dec(output, "1", 0);
             return;
         case 1:
-            __str2dec(out, "2", 0);
+            __str2dec(output, "2", 0);
             return;
         case 2:
-            __str2dec(out, "4", 0);
+            __str2dec(output, "4", 0);
             return;
         case 3:
-            __str2dec(out, "8", 0);
+            __str2dec(output, "8", 0);
             return;
         case 4:
-            __str2dec(out, "16", 1);
+            __str2dec(output, "16", 1);
             return;
         case 5:
-            __str2dec(out, "32", 1);
+            __str2dec(output, "32", 1);
             return;
         case 6:
-            __str2dec(out, "64", 1);
+            __str2dec(output, "64", 1);
             return;
         case 7:
-            __str2dec(out, "128", 2);
+            __str2dec(output, "128", 2);
             return;
         case 8:
-            __str2dec(out, "256", 2);
+            __str2dec(output, "256", 2);
             return;
         default:
-            __two_exp(&half, (int)(n + ((n & MSL_DOUBLE_SIGN_BIT) >> 31)) >> 1);
-            __timesdec(out, &half, &half);
-            if (n & 1) {
-                copy = *out;
-                if (n > 0)
+            __two_exp(&half, (int)(num_items + ((num_items & MSL_DOUBLE_SIGN_BIT) >> 31)) >> 1);
+            __timesdec(output, &half, &half);
+            if (num_items & 1) {
+                copy = *output;
+                if (num_items > 0)
                     __str2dec(&half, "2", 0);
                 else
                     __str2dec(&half, "5", -1);
-                __timesdec(out, &copy, &half);
+                __timesdec(output, &copy, &half);
             }
             return;
     }
 }
 
-void __num2dec_internal(Decimal* d, double x)
+void __num2dec_internal(DecimalDigits* d, double x)
 {
     int e;
     double t1;
     double t2;
     double mm;
-    Decimal dec;
-    Decimal big;
+    DecimalDigits dec;
+    DecimalDigits big;
     double v = x;
     unsigned char neg = (((int*)&x)[1] & MSL_DOUBLE_SIGN_BIT) != 0;
-    int cls;
-    int cls2;
+    s32 cls;
+    s32 cls2;
 
     if (v == 0.0) {
         d->sign = neg;
-        d->exp = 0;
-        d->sig.length = 1;
-        d->sig.text[0] = 0;
+        d->exponent10 = 0;
+        d->significand.length = 1;
+        d->significand.digits_text[0] = 0;
         return;
     }
 
@@ -355,8 +355,8 @@ void __num2dec_internal(Decimal* d, double x)
     }
     if (cls <= MSL_FP_INFINITE) {
         d->sign = neg;
-        d->exp = 0;
-        d->sig.length = 1;
+        d->exponent10 = 0;
+        d->significand.length = 1;
 
         t2 = x;
         switch (((int*)&t2)[1] & MSL_DOUBLE_EXP_MASK_HI) {
@@ -376,7 +376,7 @@ void __num2dec_internal(Decimal* d, double x)
                 cls2 = MSL_FP_NORMAL;
                 break;
         }
-        d->sig.text[0] = (cls2 == MSL_FP_NAN) ? 'N' : 'I';
+        d->significand.digits_text[0] = (cls2 == MSL_FP_NAN) ? 'N' : 'I';
     } else {
         double m;
         int nbits, k;
@@ -401,21 +401,21 @@ void __num2dec_internal(Decimal* d, double x)
 
 void __num2dec(void* a0, double x, void* d)
 {
-    int n;
-    Decimal* c = (Decimal*)d;
-    int i;
-    n = ((decform*)a0)->digits;
+    int num_items;
+    DecimalDigits* c = (DecimalDigits*)d;
+    int index;
+    num_items = ((decform*)a0)->n_digits;
     __num2dec_internal(c, x);
-    if (c->sig.text[0] > 9)
+    if (c->significand.digits_text[0] > 9)
         return;
-    if (n > MSL_SIG_DIGITS_MAX)
-        n = MSL_SIG_DIGITS_MAX;
-    __rounddec(c, n);
-    while (c->sig.length < n) {
-        c->sig.text[c->sig.length++] = 0;
+    if (num_items > MSL_SIG_DIGITS_MAX)
+        num_items = MSL_SIG_DIGITS_MAX;
+    __rounddec(c, num_items);
+    while (c->significand.length < num_items) {
+        c->significand.digits_text[c->significand.length++] = 0;
     }
-    c->exp -= c->sig.length - 1;
-    for (i = 0; i < c->sig.length; i++) {
-        c->sig.text[i] += '0';
+    c->exponent10 -= c->significand.length - 1;
+    for (index = 0; index < c->significand.length; index++) {
+        c->significand.digits_text[index] += '0';
     }
 }

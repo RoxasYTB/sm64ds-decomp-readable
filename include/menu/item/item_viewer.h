@@ -18,12 +18,12 @@ typedef struct Ov007ItemRow {
 extern "C" {
 #endif
 
-extern const Ov007HitBox g_item8_hit_box_de;
-extern const Ov007HitBox g_item8_hit_box_it;
-extern const Ov007HitBox g_item_hit_boxes_es[2];
-extern const Ov007HitBox g_item_hit_boxes[15];
-extern const Ov007ItemLayout g_item_layouts_es[3];
-extern const Ov007ItemLayout g_item_layouts[24];
+extern const MenuHitBox g_item8_hit_box_de;
+extern const MenuHitBox g_item8_hit_box_it;
+extern const MenuHitBox g_item_hit_boxes_es[2];
+extern const MenuHitBox g_item_hit_boxes[15];
+extern const MenuItemLayout g_item_layouts_es[3];
+extern const MenuItemLayout g_item_layouts[24];
 extern const Ov007ItemRow g_item_rows[24];
 extern const s16 g_number_sprite_positions[3][2];
 extern const s32 g_item_depths[4];
@@ -46,6 +46,6 @@ void choice_open(int kind);
 }
 #endif
 
-Ov007Sprite* number_sprite_create(int index);
+MenuSprite* number_sprite_create(int index);
 
 #endif

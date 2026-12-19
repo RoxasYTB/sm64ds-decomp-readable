@@ -36,7 +36,7 @@ FLiNdBaC::~FLiNdBaC()
 
 namespace ProcessTree {
 struct Thing {
-    fBase_c::SceneNode* head;
+    fBase_c::SceneTreeNode* head;
     fBase_c::process_function callback;
 
     Thing(fBase_c::process_function& p)
@@ -57,10 +57,10 @@ extern fBase_c::process_function g_create_process_function, g_execute_process_fu
 #define LIFECYCLE_CONTINUE 2
 
 ProcessTree::Thing FManagerC::m_connect_manage(g_connect_process_function);
-ProcessList FManagerC::m_create_manage(g_create_process_function);
-ProcessList FManagerC::m_execute_manage(g_execute_process_function);
-ProcessList FManagerC::m_draw_manage(g_draw_process_function);
-ProcessList FManagerC::m_delete_manage(g_delete_process_function);
+ProcessChain FManagerC::m_create_manage(g_create_process_function);
+ProcessChain FManagerC::m_execute_manage(g_execute_process_function);
+ProcessChain FManagerC::m_draw_manage(g_draw_process_function);
+ProcessChain FManagerC::m_delete_manage(g_delete_process_function);
 
 void FManagerC::main_loop()
 {
@@ -77,24 +77,24 @@ void FManagerC::main_loop()
     m_now_loop_proc = NONE;
 }
 
-const char* ProcessList::get_loop_proc_name(int i)
+const char* ProcessChain::get_loop_proc_name(int index)
 {
-    return s_loop_proc_names[i];
+    return s_loop_proc_names[index];
 }
 
 struct TreeNd {
-    fBase_c::SceneNode* get_tree_next();
+    fBase_c::SceneTreeNode* get_tree_next();
 };
 
 namespace ProcessTree {
 int Thing::run_callbacks()
 {
-    fBase_c::SceneNode* node;
+    fBase_c::SceneTreeNode* node;
     if (callback == 0)
         return 1;
     node = head;
     while (node) {
-        fBase_c::SceneNode* next = ((TreeNd*)node)->get_tree_next();
+        fBase_c::SceneTreeNode* next = ((TreeNd*)node)->get_tree_next();
         (node->owner->*callback)();
         node = next;
     }
@@ -132,21 +132,21 @@ int LifecycleSequence::step_pending()
 int LifecycleSequence::run_entries(int flag)
 {
     void** arr = this->arr;
-    s16 i;
+    s16 index;
 
     if (arr == 0 || this->state == LIFECYCLE_CONTINUE)
         return LIFECYCLE_CONTINUE;
 
-    i = this->idx;
+    index = this->idx;
     while (this->arr[this->idx] != 0) {
-        this->state = this->v08(arr[i]);
+        this->state = this->v08(arr[index]);
         if (this->state != LIFECYCLE_CONTINUE)
             break;
         this->idx++;
         this->f12 = 0;
         if (flag == 0)
             break;
-        i = this->idx;
+        index = this->idx;
         arr = this->arr;
     }
     return this->state;

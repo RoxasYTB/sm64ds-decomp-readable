@@ -72,10 +72,10 @@ void OSi_InsertAlarm(OSAlarm* alarm, u64 fire)
     OSAlarm* next;
 
     if (alarm->period != 0) {
-        u64 tick = OS_GetTick();
+        u64 now_tick = OS_GetTick();
         fire = alarm->start;
-        if (fire < tick)
-            fire = fire + ((tick - fire) / alarm->period + 1) * alarm->period;
+        if (fire < now_tick)
+            fire = fire + ((now_tick - fire) / alarm->period + 1) * alarm->period;
     }
     alarm->fire = fire;
 
@@ -113,25 +113,25 @@ void OSi_InsertAlarm(OSAlarm* alarm, u64 fire)
     OSi_SetTimer(alarm);
 }
 
-void OS_SetAlarm(OSAlarm* alarm, long long tick, OSAlarmHandler handler, void* arg)
+void OS_SetAlarm(OSAlarm* alarm, long long now_tick, OSAlarmHandler handler, void* arg)
 {
-    OSIntrMode saved;
+    OSIntrMode prev_intr;
     if (alarm == 0 || alarm->handler != 0)
         OS_Terminate();
-    saved = OS_DisableInterrupts();
+    prev_intr = OS_DisableInterrupts();
     alarm->period = 0;
     alarm->handler = handler;
     alarm->arg = arg;
-    OSi_InsertAlarm(alarm, OS_GetTick() + tick);
-    OS_RestoreInterrupts(saved);
+    OSi_InsertAlarm(alarm, OS_GetTick() + now_tick);
+    OS_RestoreInterrupts(prev_intr);
 }
 
 void OS_CancelAlarm(OSAlarm* alarm)
 {
-    OSIntrMode saved = OS_DisableInterrupts();
+    OSIntrMode prev_intr = OS_DisableInterrupts();
     OSAlarm* next;
     if (alarm->handler == 0) {
-        OS_RestoreInterrupts(saved);
+        OS_RestoreInterrupts(prev_intr);
         return;
     }
     next = alarm->next;
@@ -148,7 +148,7 @@ void OS_CancelAlarm(OSAlarm* alarm)
     }
     alarm->handler = 0;
     alarm->period = 0;
-    OS_RestoreInterrupts(saved);
+    OS_RestoreInterrupts(prev_intr);
 }
 
 asm void OSi_AlarmHandler(void *arg) {
@@ -163,15 +163,15 @@ void OSi_ArrangeTimer(void)
     OSAlarm* alarm;
     OSAlarmHandler handler;
     OSAlarm* next;
-    u64 tick;
+    u64 now_tick;
     REG_TM1CNT_H = 0;
     OS_DisableIrqMask(OS_IE_TIMER1);
     OS_SetIrqCheckFlag(OS_IE_TIMER1);
-    tick = OS_GetTick();
+    now_tick = OS_GetTick();
     alarm = OSi_AlarmQueue.head;
     if (alarm == 0)
         return;
-    if (tick < alarm->fire) {
+    if (now_tick < alarm->fire) {
         OSi_SetTimer(alarm);
         return;
     }

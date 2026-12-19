@@ -19,7 +19,7 @@ typedef struct WMArm9Buf {
     unsigned short dmaNo;
 } WMArm9Buf;
 
-typedef struct WmStartParentCallback {
+typedef struct WmParentStartedArg {
     unsigned short apiid;
     unsigned short errcode;
     unsigned short wlCmdID;
@@ -27,14 +27,14 @@ typedef struct WmStartParentCallback {
     unsigned short state;
     unsigned char macAddress[6];
     unsigned short aid;
-} WmStartParentCallback;
+} WmParentStartedArg;
 
 typedef struct WMPortRecvCallback {
     unsigned short apiid;
     unsigned short errcode;
     unsigned short state;
     unsigned short port;
-    void* recvBuf;
+    void* recv_buf;
     unsigned short* data;
     unsigned short length;
     unsigned short aid;
@@ -56,13 +56,13 @@ typedef struct WMDataSet {
     unsigned short data[WM_DS_DATA_SIZE / sizeof(unsigned short)];
 } WMDataSet;
 
-typedef char WMDataSet_size_must_be_0x100[sizeof(WMDataSet) == 0x100 ? 1 : -1];
+typedef char WMDataSetSizeMustBe0x100[sizeof(WMDataSet) == 0x100 ? 1 : -1];
 
 typedef struct WMDataSharingInfo {
     WMDataSet ds[WM_DS_DATASET_NUM];
     unsigned short seqNum[WM_DS_DATASET_NUM];
     unsigned short writeIndex;
-    unsigned short sendIndex;
+    unsigned short send_index;
     unsigned short readIndex;
     unsigned short aidBitmap;
     unsigned short dataLength;
@@ -75,7 +75,7 @@ typedef struct WMDataSharingInfo {
     unsigned short reserved[1];
 } WMDataSharingInfo;
 
-typedef char WMDataSharingInfo_size_must_be_0x420[sizeof(WMDataSharingInfo) == 0x420 ? 1 : -1];
+typedef char WMDataSharingInfoSizeMustBe0x420[sizeof(WMDataSharingInfo) == 0x420 ? 1 : -1];
 
 #ifdef __cplusplus
 extern "C" {

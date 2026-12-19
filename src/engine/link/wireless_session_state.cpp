@@ -40,11 +40,11 @@ extern int g_session_unused_flag;
 extern u8 g_link_started;
 extern u8 g_sound_initialized;
 extern u8 g_linked_player_count;
-extern struct OamAttr* g_link_icon_oam_table[];
+extern struct OamEntry* g_link_icon_oam_table[];
 extern void (*g_session_state_handlers[])(void);
 
 extern void disable3_d_engines(void);
-extern void decompress_lz16(const void* src, void* dst);
+extern void decompress_lz16(const void* source, void* dest);
 extern void set_bg1_offset(int a, int b);
 extern void set_sub_bg1_offset(int a, int b);
 extern void turn_screens_back_on(void);
@@ -230,25 +230,25 @@ void session_rank_present_players(void)
 {
     signed char acc;
     int i;
-    unsigned char* src;
-    signed char* dst;
+    unsigned char* source;
+    signed char* dest;
     if (g_session_state == SESSION_NONE)
         return;
     acc = 0;
-    src = g_session_slot_present;
-    dst = g_session_slot_rank;
+    source = g_session_slot_present;
+    dest = g_session_slot_rank;
     i = 0;
     do {
-        unsigned char b = *src;
+        unsigned char b = *source;
         i++;
-        src++;
+        source++;
         if (b != 0) {
-            *dst = acc;
+            *dest = acc;
             acc = (acc + 1);
         } else {
-            *dst = -1;
+            *dest = -1;
         }
-        dst++;
+        dest++;
     } while (i < SESSION_MAX_PLAYERS);
     g_session_player_count = acc;
     g_session_disconnect_bits = 0;
@@ -296,7 +296,7 @@ int session_is_handshake_done(void)
 void session_draw_link_icon(void)
 {
     if (g_session_state != SESSION_NONE) {
-        struct OamAttr* oam = g_link_icon_oam_table[link_get_signal_level()];
+        struct OamEntry* oam = g_link_icon_oam_table[link_get_signal_level()];
         g_oam::render(false, oam, SESSION_ICON_X, SESSION_ICON_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
     session_draw_stub();
@@ -320,7 +320,7 @@ extern "C" void session_end_on_error(void)
     turn_screens_back_on();
     if (g_link_started != 0 && g_sound_initialized != 0) {
         sound_play_bank2_2_d(NCS_SE_BTL_CONNECT_ERROR);
-        Sound::stop_loaded_music_layer1(4);
+        Audio::stop_loaded_music_layer1(4);
         sound_update();
     }
     link_run_frame();
@@ -337,7 +337,7 @@ void show_connection_error_screen(void)
     GXS_SetVisiblePlane(0);
 
     disable3_d_engines();
-    GX::disable_all_banks();
+    Gfx::disable_all_banks();
     GX_SetBankForBG(GX_VRAM_BG_128_A);
     GX_SetBankForOBJ(GX_VRAM_OBJ_128_B);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);

@@ -64,27 +64,27 @@
 #define ASSET_MG_P_HEYHO_MINI_BMD 0x0217
 #define ASSET_MG_P_HEYHO_WAIT_BCA 0x0218
 
-extern ModelFile g_mg_p_heyho_mini_model_file;
-extern AnimFile g_mg_p_heyho_wait_anim_file;
+extern ModelFileRef g_mg_p_heyho_mini_model_file;
+extern AnimationFileRef g_mg_p_heyho_wait_anim_file;
 
 struct BMDFile;
 struct BCAFile;
 
 extern fBase_c* g_current_scene;
 
-typedef void (Heyho::*heyho_motion)();
+typedef void (HostShyGuy::*heyho_motion)();
 
 extern "C" {
 extern int s_heyho_unsettled_count;
 extern int s_jump_combo_count;
 extern int s_heyho_score_popups;
 extern int s_heyho_layout;
-extern Heyho* s_heyhos;
+extern HostShyGuy* s_heyhos;
 extern int s_heyho_count;
 extern int s_heyho_taken_rows[];
 extern char* s_jump_adapters[];
 extern void* s_heyho_spawn_owner;
-extern const HeyhoPath s_heyho_fly_in_paths[4][4] = {
+extern const ShyGuyPath s_heyho_fly_in_paths[4][4] = {
     {
             {
                     0x1000,
@@ -207,7 +207,7 @@ extern const HeyhoPath s_heyho_fly_in_paths[4][4] = {
     },
 };
 
-extern const HeyhoPath s_heyho_settle_paths[9][5] = {
+extern const ShyGuyPath s_heyho_settle_paths[9][5] = {
     {
             {
                     0x1000,
@@ -543,7 +543,7 @@ extern const HeyhoPath s_heyho_settle_paths[9][5] = {
     },
 };
 
-extern const HeyhoPath s_heyho_layout_fly_in_paths[15][3] = {
+extern const ShyGuyPath s_heyho_layout_fly_in_paths[15][3] = {
     {
             {
                     0x1998,
@@ -890,7 +890,7 @@ extern const HeyhoPath s_heyho_layout_fly_in_paths[15][3] = {
             },
     },
 };
-extern MgCamera* s_mg_sub_camera;
+extern MinigameCamera* s_mg_sub_camera;
 }
 extern void jump2_popup_spawn(int a, int b, int c);
 
@@ -899,23 +899,23 @@ static inline dMg3DHeyhoObjAdapter_c* jump_adapter(int i)
     return (dMg3DHeyhoObjAdapter_c*)s_jump_adapters[i];
 }
 
-static inline void set_anchor(dMg3DHeyhoObjAdapter_c* adapter, const Vector3& pos)
+static inline void set_anchor(dMg3DHeyhoObjAdapter_c* adapter, const FxVec3& pos)
 {
     adapter->m_anchor.x = pos.x;
     adapter->m_anchor.y = pos.y;
     adapter->m_anchor.z = pos.z;
 }
 
-Heyho::Heyho()
+HostShyGuy::HostShyGuy()
 { }
 
-Heyho::~Heyho()
+HostShyGuy::~HostShyGuy()
 {
     g_mg_p_heyho_mini_model_file.release();
     g_mg_p_heyho_wait_anim_file.release();
 }
 
-int Heyho::load_resources()
+int HostShyGuy::load_resources()
 {
     BMDFile* m = dExtSimpleModel_c::load_file(g_mg_p_heyho_mini_model_file);
     BCAFile* a = dExtFrameCtrl_c::load_file(g_mg_p_heyho_wait_anim_file);
@@ -925,7 +925,7 @@ int Heyho::load_resources()
     m_anm_model.set_anim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_anm_model.clear_material_flags(1);
     m_anm_model.set_material_flags(2);
-    int b = g_current_scene->actorID == MG_PROFILE_JUMP2;
+    int b = g_current_scene->actor_id_value == MG_PROFILE_JUMP2;
     if (b != 0) {
         m_anm_model.set_diffuse_color(GX_RGB(31, 31, 31));
         m_anm_model.set_ambient_color(GX_RGB(0, 10, 31));
@@ -935,15 +935,15 @@ int Heyho::load_resources()
     return 1;
 }
 
-static inline int GoalX(const HeyhoPath* path)
+static inline int GoalX(const ShyGuyPath* path)
 {
     return path->goal.x;
 }
 
-void Heyho::start_motion_fly_in(const HeyhoPath* path)
+void HostShyGuy::start_motion_fly_in(const ShyGuyPath* path)
 {
-    static Vector3 s_heyho_start_motion_fly_in_left256(-HEYHO_SIDE_OFFSET, 0, 0);
-    static Vector3 s_heyho_start_motion_fly_in_right256(HEYHO_SIDE_OFFSET, 0, 0);
+    static FxVec3 s_heyho_start_motion_fly_in_left256(-HEYHO_SIDE_OFFSET, 0, 0);
+    static FxVec3 s_heyho_start_motion_fly_in_right256(HEYHO_SIDE_OFFSET, 0, 0);
 
     m_path = *path;
 
@@ -966,10 +966,10 @@ void Heyho::start_motion_fly_in(const HeyhoPath* path)
     m_lean = 0;
     m_delay = HEYHO_ENTER_DELAY;
     m_separated = 0;
-    m_motion = &Heyho::motion_fly_in;
+    m_motion = &HostShyGuy::motion_fly_in;
 }
 
-void Heyho::motion_fly_in()
+void HostShyGuy::motion_fly_in()
 {
     m_phase += HEYHO_PHASE_STEP;
 
@@ -1030,10 +1030,10 @@ void Heyho::motion_fly_in()
     d3_d_play_se_at_x(NCS_SE_MGS_HEIHOFLY, m_pos.x);
 }
 
-void Heyho::start_motion_regroup(const HeyhoPath* path)
+void HostShyGuy::start_motion_regroup(const ShyGuyPath* path)
 {
-    static Vector3 s_heyho_start_motion_regroup_left256(-HEYHO_SIDE_OFFSET, 0, 0);
-    static Vector3 s_heyho_start_motion_regroup_right256(HEYHO_SIDE_OFFSET, 0, 0);
+    static FxVec3 s_heyho_start_motion_regroup_left256(-HEYHO_SIDE_OFFSET, 0, 0);
+    static FxVec3 s_heyho_start_motion_regroup_right256(HEYHO_SIDE_OFFSET, 0, 0);
 
     m_path = *path;
 
@@ -1056,10 +1056,10 @@ void Heyho::start_motion_regroup(const HeyhoPath* path)
     m_size = m_path.base_size;
     m_lean = 0;
     m_separated = 0;
-    m_motion = &Heyho::motion_regroup;
+    m_motion = &HostShyGuy::motion_regroup;
 }
 
-void Heyho::motion_regroup()
+void HostShyGuy::motion_regroup()
 {
     int vx, vy;
 
@@ -1139,17 +1139,17 @@ void Heyho::motion_regroup()
     }
 }
 
-void Heyho::react()
+void HostShyGuy::react()
 {
-    Vector3 locals[3];
+    FxVec3 locals[3];
 
-    if (m_motion == &Heyho::StateIdle)
+    if (m_motion == &HostShyGuy::run_idle)
         return;
-    if (m_motion == &Heyho::motion_hit_spin)
+    if (m_motion == &HostShyGuy::motion_hit_spin)
         return;
 
-    static Vector3 s_heyho_react_left256(-HEYHO_SIDE_OFFSET, 0, 0);
-    static Vector3 s_heyho_react_right256(HEYHO_SIDE_OFFSET, 0, 0);
+    static FxVec3 s_heyho_react_left256(-HEYHO_SIDE_OFFSET, 0, 0);
+    static FxVec3 s_heyho_react_right256(HEYHO_SIDE_OFFSET, 0, 0);
 
     if (m_pos.x > 0) {
         vec3_add(&locals[1], &m_pos, &s_heyho_react_right256);
@@ -1166,12 +1166,12 @@ void Heyho::react()
     m_scale.x = FX32_CONST(1.25);
     m_scale.y = FX32_CONST(1.25);
     m_scale.z = FX32_CONST(1.25);
-    m_motion = &Heyho::motion_leave;
+    m_motion = &HostShyGuy::motion_leave;
 }
 
-void Heyho::motion_leave()
+void HostShyGuy::motion_leave()
 {
-    Vector3 diff, scaled;
+    FxVec3 diff, scaled;
     int x, y;
     m_phase += HEYHO_PHASE_STEP;
     vec3_sub(&diff, &m_waypoint, &m_pos);
@@ -1197,13 +1197,13 @@ void Heyho::motion_leave()
     set_idle();
 }
 
-void Heyho::start_motion_hover()
+void HostShyGuy::start_motion_hover()
 {
     m_lean = 0;
-    m_motion = &Heyho::motion_hover;
+    m_motion = &HostShyGuy::motion_hover;
 }
 
-void Heyho::motion_hover()
+void HostShyGuy::motion_hover()
 {
     m_phase += HEYHO_PHASE_STEP;
     m_vel.x = 0;
@@ -1212,15 +1212,15 @@ void Heyho::motion_hover()
     check_hit_b();
 }
 
-void Heyho::start_motion_patrol_bob()
+void HostShyGuy::start_motion_patrol_bob()
 {
     m_vel.x = FX32_CONST(0.5);
     m_vel.y = 0;
     m_vel.z = 0;
-    m_motion = &Heyho::motion_patrol_bob;
+    m_motion = &HostShyGuy::motion_patrol_bob;
 }
 
-void Heyho::motion_patrol_bob()
+void HostShyGuy::motion_patrol_bob()
 {
     int v, w;
     m_phase += HEYHO_PHASE_STEP;
@@ -1239,16 +1239,16 @@ void Heyho::motion_patrol_bob()
     check_hit_b();
 }
 
-void Heyho::start_motion_bob_vertical()
+void HostShyGuy::start_motion_bob_vertical()
 {
     m_vel.x = 0;
     m_vel.y = FX32_CONST(0.5);
     m_vel.z = 0;
-    m_motion = &Heyho::motion_bob_vertical;
+    m_motion = &HostShyGuy::motion_bob_vertical;
     m_lean = 0;
 }
 
-void Heyho::motion_bob_vertical()
+void HostShyGuy::motion_bob_vertical()
 {
     int goal_y = m_path.goal.y;
     int pos_y = m_pos.y;
@@ -1263,16 +1263,16 @@ void Heyho::motion_bob_vertical()
     check_hit_b();
 }
 
-void Heyho::start_motion_bounce_near()
+void HostShyGuy::start_motion_bounce_near()
 {
     m_lean = 0;
     m_vel.x = m_path.start_vel.x;
     m_vel.y = m_path.start_vel.y;
     m_vel.z = m_path.start_vel.z;
-    m_motion = &Heyho::motion_bounce_near;
+    m_motion = &HostShyGuy::motion_bounce_near;
 }
 
-void Heyho::motion_bounce_near()
+void HostShyGuy::motion_bounce_near()
 {
     int goal_y = m_path.goal.y;
     int pos_y = m_pos.y;
@@ -1302,9 +1302,9 @@ void Heyho::motion_bounce_near()
     check_hit_b();
 }
 
-void Heyho::start_motion_v_shape()
+void HostShyGuy::start_motion_v_shape()
 {
-    Vector3 v0, v1, v2, d0, d1, d2, diff;
+    FxVec3 v0, v1, v2, d0, d1, d2, diff;
     int len0, len1, len2;
 
     m_lean = 0;
@@ -1369,12 +1369,12 @@ void Heyho::start_motion_v_shape()
         vec3_mul_scalar_in_place(&m_vel, m_speed);
     }
 
-    m_motion = &Heyho::motion_v_shape;
+    m_motion = &HostShyGuy::motion_v_shape;
 }
 
-void Heyho::motion_v_shape()
+void HostShyGuy::motion_v_shape()
 {
-    Vector3 to_top, up_dir, to_bottom, down_dir;
+    FxVec3 to_top, up_dir, to_bottom, down_dir;
     int r5, r0v;
     int t;
 
@@ -1419,15 +1419,15 @@ void Heyho::motion_v_shape()
     check_hit_b();
 }
 
-void Heyho::start_motion_bounce_in_range()
+void HostShyGuy::start_motion_bounce_in_range()
 {
     m_vel.x = m_path.start_vel.x;
     m_vel.y = m_path.start_vel.y;
     m_vel.z = m_path.start_vel.z;
-    m_motion = &Heyho::motion_bounce_in_range;
+    m_motion = &HostShyGuy::motion_bounce_in_range;
 }
 
-void Heyho::motion_bounce_in_range()
+void HostShyGuy::motion_bounce_in_range()
 {
     int vx = m_vel.x;
     if (vx < 0 && m_pos.x < m_path.goal.x + m_path.range.left) {
@@ -1449,9 +1449,9 @@ void Heyho::motion_bounce_in_range()
     check_hit_b();
 }
 
-void Heyho::start_motion_diagonal()
+void HostShyGuy::start_motion_diagonal()
 {
-    Vector3 a, b, da, db, t;
+    FxVec3 a, b, da, db, t;
     int la;
     int ay, ax, by, bx;
     m_vel.x = m_path.start_vel.x;
@@ -1492,12 +1492,12 @@ void Heyho::start_motion_diagonal()
     } else {
         vec3_mul_scalar_in_place(&m_vel, m_speed);
     }
-    m_motion = &Heyho::motion_diagonal;
+    m_motion = &HostShyGuy::motion_diagonal;
 }
 
-void Heyho::motion_diagonal()
+void HostShyGuy::motion_diagonal()
 {
-    Vector3 to_top, up_dir, to_bottom, down_dir;
+    FxVec3 to_top, up_dir, to_bottom, down_dir;
     int r5, r0v;
     int t;
 
@@ -1536,9 +1536,9 @@ void Heyho::motion_diagonal()
     check_hit_b();
 }
 
-void Heyho::start_motion_diagonal_mirror()
+void HostShyGuy::start_motion_diagonal_mirror()
 {
-    Vector3 a, b, da, db, t;
+    FxVec3 a, b, da, db, t;
     int la;
     int ay, ax, by, bx;
     m_vel.x = m_path.start_vel.x;
@@ -1579,12 +1579,12 @@ void Heyho::start_motion_diagonal_mirror()
     } else {
         vec3_mul_scalar_in_place(&m_vel, m_speed);
     }
-    m_motion = &Heyho::motion_diagonal_mirror;
+    m_motion = &HostShyGuy::motion_diagonal_mirror;
 }
 
-void Heyho::motion_diagonal_mirror()
+void HostShyGuy::motion_diagonal_mirror()
 {
-    Vector3 to_top, up_dir, to_bottom, down_dir;
+    FxVec3 to_top, up_dir, to_bottom, down_dir;
     int r5, r0v;
     int t;
 
@@ -1623,16 +1623,16 @@ void Heyho::motion_diagonal_mirror()
     check_hit_b();
 }
 
-void Heyho::start_motion_circle_upper()
+void HostShyGuy::start_motion_circle_upper()
 {
     m_lean = 0;
     m_vel.x = m_path.start_vel.x;
     m_vel.y = m_path.start_vel.y;
     m_vel.z = m_path.start_vel.z;
-    m_motion = &Heyho::motion_circle_upper;
+    m_motion = &HostShyGuy::motion_circle_upper;
 }
 
-void Heyho::motion_circle_upper()
+void HostShyGuy::motion_circle_upper()
 {
     int vx = m_vel.x;
     if (vx < 0 && m_pos.x < -FX32_CONST(104)) {
@@ -1658,16 +1658,16 @@ void Heyho::motion_circle_upper()
     check_hit_b();
 }
 
-void Heyho::start_motion_circle_lower()
+void HostShyGuy::start_motion_circle_lower()
 {
     m_lean = 0;
     m_vel.x = m_path.start_vel.x;
     m_vel.y = m_path.start_vel.y;
     m_vel.z = m_path.start_vel.z;
-    m_motion = &Heyho::motion_circle_lower;
+    m_motion = &HostShyGuy::motion_circle_lower;
 }
 
-void Heyho::motion_circle_lower()
+void HostShyGuy::motion_circle_lower()
 {
     int vx = m_vel.x;
     if (vx < 0 && m_pos.x < -FX32_CONST(104)) {
@@ -1693,7 +1693,7 @@ void Heyho::motion_circle_lower()
     check_hit_b();
 }
 
-void Heyho::start_motion_chase()
+void HostShyGuy::start_motion_chase()
 {
     m_lean = 0;
     m_delay = RAND_FX_SCALE(HEYHO_LEAVE_DELAY_RAND) + HEYHO_LEAVE_DELAY_MIN;
@@ -1703,24 +1703,24 @@ void Heyho::start_motion_chase()
     m_vel.x = m_path.start_vel.x;
     m_vel.y = m_path.start_vel.y;
     m_vel.z = m_path.start_vel.z;
-    m_motion = &Heyho::motion_chase;
+    m_motion = &HostShyGuy::motion_chase;
 }
 
-void Heyho::motion_chase()
+void HostShyGuy::motion_chase()
 {
     dMg3DHeyhoObjAdapter_c* best;
-    Vector3 bp;
-    Vector3 op;
-    Vector3 delta;
-    Vector3 nrm;
-    Vector3 cand;
-    Vector3 dir;
-    Vector3 diff;
-    Vector3 scaled;
-    Vector3 proj;
-    Vector3 sc2;
-    Vector3 tgt;
-    Vector3 vel;
+    FxVec3 bp;
+    FxVec3 op;
+    FxVec3 delta;
+    FxVec3 nrm;
+    FxVec3 cand;
+    FxVec3 dir;
+    FxVec3 diff;
+    FxVec3 scaled;
+    FxVec3 proj;
+    FxVec3 sc2;
+    FxVec3 tgt;
+    FxVec3 vel;
     int bm, i, ra, rb;
 
     if (m_separated != 0) {
@@ -1750,10 +1750,10 @@ void Heyho::motion_chase()
         for (i = 0; i < HEYHO_NUM_JUMPERS; i++) {
             if (jump_adapter(i)->is_launched() != 0) {
                 int dot;
-                const Vector3* pos = (const Vector3*)jump_adapter(i)->get_pos();
+                const FxVec3* pos = (const FxVec3*)jump_adapter(i)->get_pos();
                 op = *pos;
                 vec3_sub(&delta, &m_pos, &op);
-                const Vector3* vel = (const Vector3*)jump_adapter(i)->get_velocity();
+                const FxVec3* vel = (const FxVec3*)jump_adapter(i)->get_velocity();
                 nrm = *vel;
                 if (normalize_vec3_if_non_zero(&nrm) != 0) {
                     dot = VEC_DotProduct(&nrm, &delta);
@@ -1829,14 +1829,14 @@ void Heyho::motion_chase()
     check_hit_b();
 }
 
-void Heyho::start_motion_hit_spin()
+void HostShyGuy::start_motion_hit_spin()
 {
     m_phase = 0;
     d3_d_play_se_at_x(NCS_SE_MGS_MUGYU, m_pos.x);
-    m_motion = &Heyho::motion_hit_spin;
+    m_motion = &HostShyGuy::motion_hit_spin;
 }
 
-void Heyho::motion_hit_spin()
+void HostShyGuy::motion_hit_spin()
 {
     if (m_phase < HEYHO_HIT_SPIN_END) {
         int ang, r0;
@@ -1852,24 +1852,24 @@ void Heyho::motion_hit_spin()
     settle();
 }
 
-void Heyho::settle()
+void HostShyGuy::settle()
 {
-    Particle::System* a;
-    Particle::System* b;
+    ParticleFx::EffectSystem* a;
+    ParticleFx::EffectSystem* b;
     int v0, v1;
     int t;
 
-    a = (Particle::System*)Particle::System::new_simple(
+    a = (ParticleFx::EffectSystem*)ParticleFx::EffectSystem::new_simple(
             PTCL_POOF_DUST_A, m_pos.x << 3, m_pos.y << 3, m_pos.z << 3
     );
-    b = (Particle::System*)Particle::System::new_simple(
+    b = (ParticleFx::EffectSystem*)ParticleFx::EffectSystem::new_simple(
             PTCL_POOF_DUST_B, m_pos.x << 3, m_pos.y << 3, m_pos.z << 3
     );
     t = (m_size << 0x1c) >> 0x10;
     if (a)
-        a->callbackScale = t;
+        a->callback_scale = t;
     if (b)
-        a->callbackScale = t;
+        a->callback_scale = t;
 
     approach_linear(s_heyho_unsettled_count, 0, 1);
     approach_linear(s_jump_combo_count, MG_COUNTER_MAX, 1);
@@ -1888,53 +1888,53 @@ void Heyho::settle()
     set_idle();
 }
 
-void Heyho::set_idle()
+void HostShyGuy::set_idle()
 {
-    m_motion = &Heyho::StateIdle;
+    m_motion = &HostShyGuy::run_idle;
 }
 
-void Heyho::StateIdle()
+void HostShyGuy::run_idle()
 { }
 
-void Heyho::Update()
+void HostShyGuy::refresh_frame()
 {
     (this->*m_motion)();
     m_anm_model.advance();
     update_matrix();
 }
 
-void Heyho::Draw()
+void HostShyGuy::draw_self()
 {
-    Vector3 v;
-    if (m_motion == &Heyho::StateIdle)
+    FxVec3 v;
+    if (m_motion == &HostShyGuy::run_idle)
         return;
     vec3_mul_scalar(&v, &m_scale, m_size);
     m_anm_model.render(&v);
 }
 
-void Heyho::update_matrix()
+void HostShyGuy::update_matrix()
 {
-    MtxStack::trans_s(m_pos.x, m_pos.y, m_pos.z);
-    MtxStack::yrot_m(m_lean);
-    m_anm_model.mat4x3 = MtxStack::get();
+    MatrixStack::trans_s(m_pos.x, m_pos.y, m_pos.z);
+    MatrixStack::yrot_m(m_lean);
+    m_anm_model.mat4x3 = MatrixStack::get();
 }
 
-void Heyho::check_hit_b()
+void HostShyGuy::check_hit_b()
 {
     int i;
     int lim = FX_MUL(m_size, HEYHO_HIT_RANGE);
     int half = lim >> 1;
 
     for (i = 0; i < HEYHO_NUM_JUMPERS; i++) {
-        Vector3 a;
-        Vector3 b;
-        Vector3 d;
-        Vector3 c;
+        FxVec3 a;
+        FxVec3 b;
+        FxVec3 d;
+        FxVec3 c;
 
         if (jump_adapter(i)->is_launched() == 0)
             continue;
 
-        vec3_sub(&a, (const Vector3*)jump_adapter(i)->get_pos(), &m_pos);
+        vec3_sub(&a, (const FxVec3*)jump_adapter(i)->get_pos(), &m_pos);
         a.y -= half;
         if (a.y < 0) {
             if (a.y > -FX32_CONST(24))
@@ -1950,7 +1950,7 @@ void Heyho::check_hit_b()
                 a.x = 0;
         }
 
-        vec3_sub(&b, (const Vector3*)jump_adapter(i)->get_velocity(), &m_vel);
+        vec3_sub(&b, (const FxVec3*)jump_adapter(i)->get_velocity(), &m_vel);
         vec3_add(&c, &a, &b);
         if (VEC_Mag(&c) > lim)
             continue;
@@ -1976,18 +1976,18 @@ void Heyho::check_hit_b()
     }
 }
 
-void Heyho::check_hit_a()
+void HostShyGuy::check_hit_a()
 {
     int i;
     int thresh = FX_MUL(m_size, HEYHO_HIT_RANGE);
 
     for (i = 0; i < HEYHO_NUM_JUMPERS; i++) {
-        Vector3 disp, rel, up, sum;
+        FxVec3 disp, rel, up, sum;
 
         if (jump_adapter(i)->is_launched() == 0)
             continue;
 
-        vec3_sub(&disp, (const Vector3*)jump_adapter(i)->get_pos(), &m_pos);
+        vec3_sub(&disp, (const FxVec3*)jump_adapter(i)->get_pos(), &m_pos);
 
         disp.y -= thresh >> 1;
         if (disp.y < 0) {
@@ -2004,7 +2004,7 @@ void Heyho::check_hit_a()
                 disp.x = 0;
         }
 
-        vec3_sub(&rel, (const Vector3*)jump_adapter(i)->get_velocity(), &m_vel);
+        vec3_sub(&rel, (const FxVec3*)jump_adapter(i)->get_velocity(), &m_vel);
         vec3_add(&sum, &disp, &rel);
 
         if (VEC_Mag(&sum) > thresh)
@@ -2032,12 +2032,12 @@ void Heyho::check_hit_a()
     }
 }
 
-int Heyho::is_chasing()
+int HostShyGuy::is_chasing()
 {
-    return m_motion != &Heyho::motion_leave && (m_motion != &Heyho::motion_chase || m_lean == 0);
+    return m_motion != &HostShyGuy::motion_leave && (m_motion != &HostShyGuy::motion_chase || m_lean == 0);
 }
 
-int heyho_init_pool(Heyho* heyhos, int count)
+int heyho_init_pool(HostShyGuy* heyhos, int count)
 {
     int i;
     s_heyho_score_popups = 0;
@@ -2083,17 +2083,17 @@ void heyho_spawn_all(void* arg0, int layout)
 
 void heyho_separate_all(void)
 {
-    Vector3 v1;
-    Vector3 v2;
-    Heyho* oi;
-    Heyho* oj;
-    Vector3* pi;
-    Vector3* pj;
+    FxVec3 v1;
+    FxVec3 v2;
+    HostShyGuy* oi;
+    HostShyGuy* oj;
+    FxVec3* pi;
+    FxVec3* pj;
     int i, j, k, t;
-    Vector3* ai;
+    FxVec3* ai;
 
     for (i = 0; i < s_heyho_count; i++) {
-        s_heyhos[i].Update();
+        s_heyhos[i].refresh_frame();
     }
     for (k = 0; k < s_heyho_count; k++) {
         s_heyhos[k].m_separated = 0;
@@ -2105,7 +2105,7 @@ void heyho_separate_all(void)
             ai = &oi->m_vel;
             for (j = t + 1; j < s_heyho_count; j++) {
                 if (s_heyhos[j].is_chasing() != 0) {
-                    oj = (Heyho*)((long long)(int)&s_heyhos[j]);
+                    oj = (HostShyGuy*)((long long)(int)&s_heyhos[j]);
                     pj = &oj->m_pos;
                     vec3_sub(&v1, pi, pj);
                     vec3_sub(&v2, ai, &oj->m_vel);
@@ -2129,14 +2129,14 @@ void heyho_draw_all(void)
 {
     int i;
     for (i = 0; i < s_heyho_count; i++)
-        s_heyhos[i].Draw();
+        s_heyhos[i].draw_self();
 }
 
 void heyho_settle_all(void)
 {
     int i;
     for (i = 0; i < s_heyho_count; i++) {
-        if (s_heyhos[i].m_motion == &Heyho::StateIdle) {
+        if (s_heyhos[i].m_motion == &HostShyGuy::run_idle) {
             s_heyhos[i].start_motion_regroup(
                     &s_heyho_settle_paths[RAND_FX_SCALE(HEYHO_SETTLE_ROWS)][RAND_FX_SCALE(HEYHO_SETTLE_COLS)]
             );
@@ -2157,7 +2157,7 @@ int heyho_all_idle(void)
 {
     int i;
     for (i = 0; i < s_heyho_count; i++) {
-        if (s_heyhos[i].m_motion != &Heyho::StateIdle)
+        if (s_heyhos[i].m_motion != &HostShyGuy::run_idle)
             return 0;
     }
     return 1;
@@ -2173,11 +2173,11 @@ int s_heyho_unsettled_count;
 int s_jump_combo_count;
 int s_heyho_score_popups;
 int s_heyho_layout;
-Heyho* s_heyhos;
+HostShyGuy* s_heyhos;
 int s_heyho_count;
 int s_heyho_taken_rows[3];
 char* s_jump_adapters[3];
 }
 
-ModelFile g_mg_p_heyho_mini_model_file(ASSET_MG_P_HEYHO_MINI_BMD);
-AnimFile g_mg_p_heyho_wait_anim_file(ASSET_MG_P_HEYHO_WAIT_BCA);
+ModelFileRef g_mg_p_heyho_mini_model_file(ASSET_MG_P_HEYHO_MINI_BMD);
+AnimationFileRef g_mg_p_heyho_wait_anim_file(ASSET_MG_P_HEYHO_WAIT_BCA);

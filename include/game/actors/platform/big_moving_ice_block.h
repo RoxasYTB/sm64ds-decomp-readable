@@ -9,7 +9,7 @@
 #include "engine/path/path_cursor.h"
 
 struct daObjEwmIceBlock_c : dBgActor_c {
-    PathPtr m_path;
+    PathRef m_path;
     s32 m_path_node_idx;
     s32 m_path_dir;
 

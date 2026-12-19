@@ -27,7 +27,7 @@ enum DaObjVolcanoCannonCActorId {
 };
 
 extern "C" {
-extern daObj_volcanoCannon_c::State s_volcano_cannon_fly_state;
+extern daObj_volcanoCannon_c::MachineState s_volcano_cannon_fly_state;
 extern daObj_volcanoCannon_c::state_func s_volcano_cannon_enter_fly_pmf;
 extern daObj_volcanoCannon_c::state_func s_volcano_cannon_execute_fly_pmf;
 }
@@ -49,7 +49,7 @@ void daObj_volcanoCannon_c::check_player_hit()
     daPly_c* player = static_cast<daPly_c*>(dActor_c::find_with_id(m_cylinder_clsn.other_owner));
     if (player == 0)
         return;
-    unsigned int isPlayer = ((dActor_c*)player)->actorID == ACTOR_PLAYER;
+    unsigned int isPlayer = ((dActor_c*)player)->actor_id_value == ACTOR_PLAYER;
     if (isPlayer == 0)
         return;
     player->burn();
@@ -86,7 +86,7 @@ int daObj_volcanoCannon_c::enter_fly()
     return 1;
 }
 
-int daObj_volcanoCannon_c::change_state(State* state)
+int daObj_volcanoCannon_c::change_state(MachineState* state)
 {
     m_state = state;
     if (m_state->m_init_slot == 0)
@@ -108,9 +108,9 @@ int daObj_volcanoCannon_c::behavior()
         (this->*m_state->m_behavior_slot)();
     update_pos(&m_cylinder_clsn);
     m_cylinder_clsn.clear();
-    m_cylinder_clsn.Update();
+    m_cylinder_clsn.refresh_frame();
     if (!is_off_screen(this)) {
-        mParticleID = Particle::System::new_clean_particle(
+        mParticleID = ParticleFx::EffectSystem::new_clean_particle(
                 mParticleID, OBJ_VOLCANO_CANNON_PTCL_FLY, m_pos.x, m_pos.y, m_pos.z, 0
         );
     }
@@ -130,7 +130,7 @@ daObj_volcanoCannon_c* da_obj_volcano_cannon_c_class_init(void)
     return new daObj_volcanoCannon_c;
 }
 
-daObj_volcanoCannon_c::State s_volcano_cannon_fly_state
+daObj_volcanoCannon_c::MachineState s_volcano_cannon_fly_state
         = { s_volcano_cannon_enter_fly_pmf, s_volcano_cannon_execute_fly_pmf };
 
 extern "C" SpawnInfo<daObj_volcanoCannon_c> g_profile_obj_volcano_cannon

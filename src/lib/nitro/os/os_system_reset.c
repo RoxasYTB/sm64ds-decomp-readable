@@ -14,7 +14,7 @@ typedef int BOOL;
 extern u16 OSi_IsInitReset;
 extern vu16 OSi_IsResetOccurred;
 
-void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
+void OSi_CommonCallback(PXIFifoTag tag, u32 payload, BOOL err);
 
 void OS_InitReset(void)
 {
@@ -27,9 +27,9 @@ void OS_InitReset(void)
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_OS, OSi_CommonCallback);
 }
 
-void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err)
+void OSi_CommonCallback(PXIFifoTag tag, u32 payload, BOOL err)
 {
-    u16 command = (u16)((data & OS_PXI_COMMAND_MASK) >> OS_PXI_COMMAND_SHIFT);
+    u16 command = (u16)((payload & OS_PXI_COMMAND_MASK) >> OS_PXI_COMMAND_SHIFT);
     if (command == OS_PXI_COMMAND_RESET) {
         OSi_IsResetOccurred = 1;
         return;
@@ -37,8 +37,8 @@ void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err)
     OS_Terminate();
 }
 
-void OSi_SendToPxi(u16 data)
+void OSi_SendToPxi(u16 payload)
 {
-    while (PXI_SendWordByFifo(PXI_FIFO_TAG_OS, (u32)data << 8, FALSE))
+    while (PXI_SendWordByFifo(PXI_FIFO_TAG_OS, (u32)payload << 8, FALSE))
         ;
 }

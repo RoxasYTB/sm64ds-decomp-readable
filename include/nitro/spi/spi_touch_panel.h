@@ -57,7 +57,7 @@ typedef struct TPData {
 #define TP_CALIBRATE_DOT_SCALE_SHIFT 8
 #define TP_CALIBRATE_ORIGIN_SCALE_SHIFT 2
 
-typedef struct NvTpData {
+typedef struct NvramTouchCalib {
     s16 x0;
     s16 y0;
     s16 xDotSize;
@@ -110,7 +110,7 @@ static inline u32 TP_RequestCalibratedSampling(TPData* result)
     return TP_WaitCalibratedResult(result);
 }
 
-typedef char TPData_size_must_be_0x8[sizeof(struct TPData) == 0x8 ? 1 : -1];
+typedef char TPDataSizeMustBe0x8[sizeof(struct TPData) == 0x8 ? 1 : -1];
 
 #ifdef __cplusplus
 }

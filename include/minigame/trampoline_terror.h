@@ -9,7 +9,7 @@
 #include "minigame/trampoline_score_popup.h"
 
 struct dScMgTrampoline2_c : dScMgD3DBase_c {
-    typedef void (dScMgTrampoline2_c::*State)();
+    typedef void (dScMgTrampoline2_c::*MachineState)();
 
     virtual ~dScMgTrampoline2_c()
     { }
@@ -23,8 +23,8 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     void state_done();
     void state_wait_exit();
     void state_results();
-    void StatePlay();
-    void StateIntro();
+    void run_play();
+    void run_intro();
 
     void begin_results();
     void begin_play();
@@ -35,16 +35,16 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     void init_display();
     void init_brush(int layer);
 
-    State m_state;
+    MachineState m_state;
     dMgTrmpln2Mario_c m_marios[5];
-    TrmpLine m_lines[3];
-    TrmpItem m_items[0xa];
-    Jump2Popup m_popups[0xa];
-    Trmp2Spinner m_spinners[0x14];
+    TrampolineLine m_lines[3];
+    TrampolineItem m_items[0xa];
+    BounceScorePopup m_popups[0xa];
+    TrampolineSpinner m_spinners[0x14];
     u32 mParticleID;
     int m_ramp;
     u8 pad_7acc[0x4];
-    TrmpScorePopup m_score_popups[5];
+    TrampolineScorePopup m_score_popups[5];
     int m_timer;
     int m_pattern;
     int m_drag_sound_handle;
@@ -65,7 +65,7 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     s32 render();
 };
 
-typedef char DScMgTrampoline2CStateSizeMustBe0x8[sizeof(dScMgTrampoline2_c::State) == 0x8 ? 1 : -1];
+typedef char DScMgTrampoline2CStateSizeMustBe0x8[sizeof(dScMgTrampoline2_c::MachineState) == 0x8 ? 1 : -1];
 typedef char DScMgTrampoline2CSizeMustBe0x7bac[sizeof(dScMgTrampoline2_c) == 0x7bac ? 1 : -1];
 
 #endif

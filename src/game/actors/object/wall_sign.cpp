@@ -19,7 +19,7 @@ enum DaObjKanbanCActorId {
     ACTOR_PLAYER = 191,
 };
 
-extern ModelFile g_obj_kanban_model_file;
+extern ModelFileRef g_obj_kanban_model_file;
 
 typedef struct {
     fx32 x;
@@ -29,7 +29,7 @@ typedef struct {
 extern const kanban_collider_offset s_kanban_collider_offset = { 0, -0x28000, 0 };
 
 extern "C" {
-extern int AngleDiff(int a, int b);
+extern int angle_delta(int a, int b);
 }
 
 #pragma defer_codegen off
@@ -52,7 +52,7 @@ int daObjKanban_c::render()
 int daObjKanban_c::behavior()
 {
     daPly_c* tgt = m_talking_player;
-    Vector3 mine, pos, tpos;
+    FxVec3 mine, pos, tpos;
 
     if (tgt != 0) {
         mine = m_pos;
@@ -60,7 +60,7 @@ int daObjKanban_c::behavior()
         pos.x += FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), OBJ_KANBAN_STAND_DIST);
         pos.z += FX_MUL(FX_CosIdx((u16)m_angle.y >> 4), OBJ_KANBAN_STAND_DIST);
         {
-            const Vector3& ply_pos = tgt->m_pos;
+            const FxVec3& ply_pos = tgt->m_pos;
             tpos = ply_pos;
         }
 
@@ -104,17 +104,17 @@ int daObjKanban_c::behavior()
         }
     } else {
         dActor_c* other;
-        Vector3 opos;
+        FxVec3 opos;
         int isPlayer;
 
         if ((md_cc_ac_pos_c.hit_flags & DCC_TOUCHED) != 0) {
             other = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
             if (other != 0) {
-                isPlayer = (other->actorID == ACTOR_PLAYER);
+                isPlayer = (other->actor_id_value == ACTOR_PLAYER);
                 if (isPlayer != 0) {
-                    const Vector3& ply_pos = other->m_pos;
+                    const FxVec3& ply_pos = other->m_pos;
                     opos = ply_pos;
-                    if (AngleDiff(vec3_horz_angle(&m_pos, &opos), m_angle.y) < DEG(90)) {
+                    if (angle_delta(vec3_horz_angle(&m_pos, &opos), m_angle.y) < DEG(90)) {
                         if (static_cast<daPly_c*>(other)->start_talk(*this, 0))
                             m_talking_player = static_cast<daPly_c*>(other);
                     }
@@ -123,13 +123,13 @@ int daObjKanban_c::behavior()
         }
     }
     md_cc_ac_pos_c.clear();
-    md_cc_ac_pos_c.Update();
+    md_cc_ac_pos_c.refresh_frame();
     return 1;
 }
 
 int daObjKanban_c::init_resources()
 {
-    struct Vector3 v;
+    struct FxVec3 v;
     BMDFile* file = dExtSimpleModel_c::load_file(g_obj_kanban_model_file);
     m_model.set_file(file, 1, -1);
     update_model_pos_and_rot_y();
@@ -150,4 +150,4 @@ daObjKanban_c* da_obj_kanban_c_class_init(void)
 extern "C" SpawnInfo<daObjKanban_c> g_profile_kanban
         = { da_obj_kanban_c_class_init, 0x00b7, 0x00a6, 0x00000002, 0x00060000, 0x00300000, 0x01000000, 0 };
 
-ModelFile g_obj_kanban_model_file(ASSET_OBJ_KANBAN_BMD);
+ModelFileRef g_obj_kanban_model_file(ASSET_OBJ_KANBAN_BMD);

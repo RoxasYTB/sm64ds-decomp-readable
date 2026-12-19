@@ -11,7 +11,7 @@ struct daPly_c;
 
 struct daPgBby_c : dActor_c {
     typedef int (daPgBby_c::*state_func)();
-    struct State {
+    struct MachineState {
         state_func enter;
         state_func update;
     };
@@ -21,8 +21,8 @@ struct daPgBby_c : dActor_c {
     dCcAc_c m_cyl_clsn;
     dBgCh_Actr m_with_mesh_clsn;
 
-    Vector3 m_spawn_pos;
-    State* m_state;
+    FxVec3 m_spawn_pos;
+    MachineState* m_state;
     daPly_c* m_carrier;
 
     dActor_c* m_mother;

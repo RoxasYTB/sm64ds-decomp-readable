@@ -18,7 +18,7 @@
 
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-namespace cstd {
+namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
@@ -85,7 +85,7 @@ enum {
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daOts_c::init_resources_common()
@@ -155,22 +155,22 @@ int daOts_c::behavior_common()
                         (BCAFile*)m_file_table->files[kAnimWalk]->file_ptr, ANIM_LOOP, ANIM_SPEED_DOUBLE, 0
                 );
             }
-            Step();
+            StepProc();
             m_angle.y = m_prev_angle.y;
             break;
         case STATE_CHASE:
             act_chase_mario();
-            Step();
+            StepProc();
             m_angle.y = m_prev_angle.y;
             m_anm_model.speed = ANIM_SPEED_DOUBLE;
             break;
         case STATE_KNOCKED_BACK:
             act_knockback();
-            Step();
+            StepProc();
             break;
         case STATE_LEDGE_TURN:
             act_back_up();
-            Step();
+            StepProc();
             break;
         case STATE_DYING:
             update_death_state();
@@ -188,7 +188,7 @@ int daOts_c::behavior_common()
         m_state_timer = 0;
     update_model_and_shadow();
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 
@@ -232,7 +232,7 @@ void daOts_c::update_model_and_shadow()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorId;
+    return actor->actor_id_value == kPlayerActorId;
 }
 
 void daOts_c::check_mario_collision()
@@ -350,7 +350,7 @@ void daOts_c::check_mario_collision()
     this->play_hit_sound();
 
     {
-        Vector3 v;
+        FxVec3 v;
         v.x = this->m_pos.x;
         v.y = this->m_pos.y;
         v.z = this->m_pos.z;
@@ -374,7 +374,7 @@ void daOts_c::check_mario_collision()
 
 int daOts_c::return_home_if_safe()
 {
-    Vector3 v;
+    FxVec3 v;
     tail().m_home_angle = vec3_horz_angle(&this->m_pos, &tail().m_home_pos);
     approach_linear(this->m_prev_angle.y, tail().m_home_angle, OTS_HOME_TURN_STEP);
     v.x = tail().m_home_pos.x;
@@ -383,7 +383,7 @@ int daOts_c::return_home_if_safe()
     return this->is_player_in_range(v, START_CHASE_RANGE);
 }
 
-void daOts_c::Step()
+void daOts_c::StepProc()
 {
     this->update_pos(0);
 
@@ -496,7 +496,7 @@ void daOts_c::play_death_sound()
 void daOts_c::check_floor_death()
 {
     dBgCh_Gnd rg;
-    Vector3 v;
+    FxVec3 v;
     int y = this->m_pos.y;
     int yoff = tail().m_model_y_offset;
     int z = this->m_pos.z;
@@ -537,7 +537,7 @@ int daOts_c::update_death_sink()
         return 1;
     }
     this->m_pos.y = this->m_pos.y - FX32_CONST(5);
-    this->m_particle0 = Particle::System::New(
+    this->m_particle0 = ParticleFx::EffectSystem::New(
             this->m_particle0,
             m_file_table->particle_id,
             tail().m_home_pos.x,
@@ -546,7 +546,7 @@ int daOts_c::update_death_sink()
             0,
             0
     );
-    this->m_particle1 = Particle::System::New(
+    this->m_particle1 = ParticleFx::EffectSystem::New(
             this->m_particle1,
             m_file_table->particle_id + 1,
             tail().m_home_pos.x,
@@ -571,15 +571,15 @@ int daOts_c::turn_toward_player(short step)
 
 void daOts_c::spawn_hit_particles(char* a1)
 {
-    Vector3 scratch;
-    Vector3 pos0;
-    Vector3 pos1;
-    Vector3 diff;
+    FxVec3 scratch;
+    FxVec3 pos0;
+    FxVec3 pos1;
+    FxVec3 diff;
     int scale;
     int ang_h;
     int ang_v;
     int idx_v, idx_h;
-    s16 cosV, sinV, cosH, sinH;
+    s16 cos_v, sin_v, cos_h, sin_h;
     int lenfix, ycomp, t0, t1;
     int y0;
     int* p1;
@@ -605,35 +605,35 @@ void daOts_c::spawn_hit_particles(char* a1)
     scratch.x = diff.x;
     scratch.y = diff.y;
     scratch.z = diff.z;
-    ang_h = cstd::atan2(scratch.x, scratch.z);
+    ang_h = CoreLib::atan2(scratch.x, scratch.z);
     {
         int hl = vec3_horz_len(&scratch);
-        ang_v = cstd::atan2(scratch.y, hl);
+        ang_v = CoreLib::atan2(scratch.y, hl);
     }
 
     idx_v = (u16)ang_v >> 4;
     idx_h = (u16)ang_h >> 4;
 
-    cosV = FX_CosIdx(idx_v);
-    sinV = FX_SinIdx(idx_v);
-    cosH = FX_CosIdx(idx_h);
-    sinH = FX_SinIdx(idx_h);
+    cos_v = FX_CosIdx(idx_v);
+    sin_v = FX_SinIdx(idx_v);
+    cos_h = FX_CosIdx(idx_h);
+    sin_h = FX_SinIdx(idx_h);
 
-    lenfix = FX_MUL(scale, cosV);
-    ycomp = FX_MUL(scale, sinV);
-    t0 = FX_MUL(lenfix, sinH);
-    t1 = FX_MUL(lenfix, cosH);
+    lenfix = FX_MUL(scale, cos_v);
+    ycomp = FX_MUL(scale, sin_v);
+    t0 = FX_MUL(lenfix, sin_h);
+    t1 = FX_MUL(lenfix, cos_h);
 
     pos0.x = pos0.x + t0;
     pos0.y = pos0.y + ycomp;
     pos0.z = pos0.z + t1;
 
-    Particle::System::new_simple(PARTICLE_HIT, pos0.x, pos0.y, pos0.z);
+    ParticleFx::EffectSystem::new_simple(PARTICLE_HIT, pos0.x, pos0.y, pos0.z);
 }
 
 int daOts_c::on_aimed_at_with_egg()
 {
-    BullyResourceConfig* config = m_file_table;
+    BullyResourceSet* config = m_file_table;
     fx32 aim_height = FX32_CONST(20);
     if (config != 0)
         aim_height = config->egg_aim_height;

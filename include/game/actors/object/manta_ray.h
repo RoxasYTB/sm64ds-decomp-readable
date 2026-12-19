@@ -23,7 +23,7 @@ struct daManta_c : dEnemyBase_c {
     s32 mStarID;
     s32 m_star_delay;
     u8 pad_390[0xc];
-    Vector3 m_ring_pos;
+    FxVec3 m_ring_pos;
     dActor_c* m_hit_ring;
     s32 m_ring_i_ds[0x14];
     s32 m_ring_write;

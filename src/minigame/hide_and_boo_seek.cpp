@@ -187,9 +187,9 @@ extern void* load_file(int handle);
 extern void decompress_lz16(const void* src, void* dst);
 extern void free_gfx_slots_by_id(int arg);
 extern int get_game_language(void);
-struct Matrix2x2;
-extern void draw_oam_sprite(OamAttr* attr, int x, int y, Matrix2x2* mtx);
-extern void hud_render_sprite(OamAttr* fn, int a, int b, int c, int d);
+struct Mat2x2;
+extern void draw_oam_sprite(OamEntry* attr, int x, int y, Mat2x2* mtx);
+extern void hud_render_sprite(OamEntry* fn, int a, int b, int c, int d);
 extern void mg_draw_number_rotated(int, int, int, int, int, int, u16);
 extern int mg_is_new_record(void);
 #include "engine/render/sprite_oam.h"
@@ -198,7 +198,7 @@ extern int mg_is_new_record(void);
 
 extern unsigned char g_sub_screen_layers;
 extern unsigned char g_main_screen_layers;
-OamAttr s_teresa_big_boo_sprite0[40] = {
+OamEntry s_teresa_big_boo_sprite0[40] = {
     { 0x00f2, 0x41f3, 0x50d4, 0x0000 }, { 0x80f2, 0x0003, 0x50d6, 0x0000 },
     { 0x00e9, 0x4003, 0x4089, 0x0000 }, { 0x40f8, 0x01ea, 0x408b, 0x0000 },
     { 0x00ca, 0x81f2, 0x5005, 0x0000 }, { 0x40bd, 0x81f6, 0x4000, 0x0000 },
@@ -220,7 +220,7 @@ OamAttr s_teresa_big_boo_sprite0[40] = {
     { 0x04e3, 0x01cc, 0x609b, 0x0000 }, { 0x44eb, 0x419c, 0x609c, 0x0000 },
     { 0x44eb, 0x01bc, 0x60b7, 0x0000 }, { 0x04eb, 0x01cc, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite1[42] = {
+OamEntry s_teresa_big_boo_sprite1[42] = {
     { 0x00f2, 0x41fb, 0x5011, 0x0000 }, { 0x80f2, 0x000b, 0x5013, 0x0000 },
     { 0x00ea, 0x4001, 0x40c4, 0x0000 }, { 0x80ea, 0x0011, 0x40c6, 0x0000 },
     { 0x40f2, 0x81e3, 0x40cd, 0x0000 }, { 0x00cd, 0x81f2, 0x5005, 0x0000 },
@@ -243,7 +243,7 @@ OamAttr s_teresa_big_boo_sprite1[42] = {
     { 0x04e3, 0x01cf, 0x609b, 0x0000 }, { 0x44eb, 0x419f, 0x609c, 0x0000 },
     { 0x44eb, 0x01bf, 0x60b7, 0x0000 }, { 0x04eb, 0x01cf, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite2[42] = {
+OamEntry s_teresa_big_boo_sprite2[42] = {
     { 0x00e4, 0x41f1, 0x5014, 0x0000 }, { 0x40f4, 0x01f1, 0x5054, 0x0000 },
     { 0x00f4, 0x0001, 0x5056, 0x0000 }, { 0x40e3, 0x81d0, 0x5050, 0x0000 },
     { 0x80e4, 0x0001, 0x5016, 0x0000 }, { 0x40f2, 0x0003, 0x40c7, 0x0000 },
@@ -266,7 +266,7 @@ OamAttr s_teresa_big_boo_sprite2[42] = {
     { 0x04e3, 0x01cc, 0x609b, 0x0000 }, { 0x44eb, 0x419c, 0x609c, 0x0000 },
     { 0x44eb, 0x01bc, 0x60b7, 0x0000 }, { 0x04eb, 0x01cc, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite3[44] = {
+OamEntry s_teresa_big_boo_sprite3[44] = {
     { 0x00dc, 0x41e5, 0x5014, 0x0000 }, { 0x80dc, 0x01f5, 0x5016, 0x0000 },
     { 0x40ec, 0x01e5, 0x5054, 0x0000 }, { 0x00ec, 0x01f5, 0x5056, 0x0000 },
     { 0x00e9, 0x41f2, 0x4084, 0x0000 }, { 0x80e9, 0x0002, 0x4086, 0x0000 },
@@ -290,7 +290,7 @@ OamAttr s_teresa_big_boo_sprite3[44] = {
     { 0x04e1, 0x01ce, 0x609b, 0x0000 }, { 0x44e9, 0x419e, 0x609c, 0x0000 },
     { 0x44e9, 0x01be, 0x60b7, 0x0000 }, { 0x04e9, 0x01ce, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite4[40] = {
+OamEntry s_teresa_big_boo_sprite4[40] = {
     { 0x00f2, 0x51fd, 0x50d4, 0x0000 }, { 0x80f2, 0x11f5, 0x50d6, 0x0000 },
     { 0x00e9, 0x51ed, 0x4089, 0x0000 }, { 0x40f8, 0x1006, 0x408b, 0x0000 },
     { 0x00ca, 0x91ee, 0x5005, 0x0000 }, { 0x40bd, 0x91ea, 0x4000, 0x0000 },
@@ -312,7 +312,7 @@ OamAttr s_teresa_big_boo_sprite4[40] = {
     { 0x04e3, 0x102c, 0x609b, 0x0000 }, { 0x44eb, 0x5044, 0x609c, 0x0000 },
     { 0x44eb, 0x1034, 0x60b7, 0x0000 }, { 0x04eb, 0x102c, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite5[42] = {
+OamEntry s_teresa_big_boo_sprite5[42] = {
     { 0x00f2, 0x51f5, 0x5011, 0x0000 }, { 0x80f2, 0x11ed, 0x5013, 0x0000 },
     { 0x00ea, 0x51ef, 0x40c4, 0x0000 }, { 0x80ea, 0x11e7, 0x40c6, 0x0000 },
     { 0x40f2, 0x91fd, 0x40cd, 0x0000 }, { 0x00cd, 0x91ee, 0x5005, 0x0000 },
@@ -335,7 +335,7 @@ OamAttr s_teresa_big_boo_sprite5[42] = {
     { 0x04e3, 0x1029, 0x609b, 0x0000 }, { 0x44eb, 0x5041, 0x609c, 0x0000 },
     { 0x44eb, 0x1031, 0x60b7, 0x0000 }, { 0x04eb, 0x1029, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite6[42] = {
+OamEntry s_teresa_big_boo_sprite6[42] = {
     { 0x00e4, 0x51ff, 0x5014, 0x0000 }, { 0x40f4, 0x11ff, 0x5054, 0x0000 },
     { 0x00f4, 0x11f7, 0x5056, 0x0000 }, { 0x40e3, 0x9010, 0x5050, 0x0000 },
     { 0x80e4, 0x11f7, 0x5016, 0x0000 }, { 0x40f2, 0x11ed, 0x40c7, 0x0000 },
@@ -358,7 +358,7 @@ OamAttr s_teresa_big_boo_sprite6[42] = {
     { 0x04e3, 0x102c, 0x609b, 0x0000 }, { 0x44eb, 0x5044, 0x609c, 0x0000 },
     { 0x44eb, 0x1034, 0x60b7, 0x0000 }, { 0x04eb, 0x102c, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite7[44] = {
+OamEntry s_teresa_big_boo_sprite7[44] = {
     { 0x00dc, 0x500a, 0x5014, 0x0000 }, { 0x80dc, 0x1002, 0x5016, 0x0000 },
     { 0x40ec, 0x100a, 0x5054, 0x0000 }, { 0x00ec, 0x1002, 0x5056, 0x0000 },
     { 0x00e9, 0x51fd, 0x4084, 0x0000 }, { 0x80e9, 0x11f5, 0x4086, 0x0000 },
@@ -382,7 +382,7 @@ OamAttr s_teresa_big_boo_sprite7[44] = {
     { 0x04e1, 0x1029, 0x609b, 0x0000 }, { 0x44e9, 0x5041, 0x609c, 0x0000 },
     { 0x44e9, 0x1031, 0x60b7, 0x0000 }, { 0x04e9, 0x1029, 0x60b9, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite8[44] = {
+OamEntry s_teresa_big_boo_sprite8[44] = {
     { 0x00e5, 0x01e3, 0x606f, 0x0000 }, { 0x00e5, 0x11eb, 0x606f, 0x0000 },
     { 0x00ed, 0x31eb, 0x606f, 0x0000 }, { 0x00ed, 0x21e3, 0x606f, 0x0000 },
     { 0x04d5, 0x41db, 0x60be, 0x0000 }, { 0x44e5, 0x01db, 0x60fe, 0x0000 },
@@ -406,7 +406,7 @@ OamAttr s_teresa_big_boo_sprite8[44] = {
     { 0x00c0, 0x2000, 0x5032, 0x0000 }, { 0x40f9, 0x01ef, 0x40b1, 0x0000 },
     { 0x00f9, 0x0007, 0x40b3, 0x0000 }, { 0x00f9, 0x11ff, 0x40b2, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite9[44] = {
+OamEntry s_teresa_big_boo_sprite9[44] = {
     { 0x00e4, 0x01e3, 0x606f, 0x0000 }, { 0x00e4, 0x11eb, 0x606f, 0x0000 },
     { 0x00ec, 0x31eb, 0x606f, 0x0000 }, { 0x00ec, 0x21e3, 0x606f, 0x0000 },
     { 0x04d4, 0x41db, 0x60be, 0x0000 }, { 0x44e4, 0x01db, 0x60fe, 0x0000 },
@@ -430,7 +430,7 @@ OamAttr s_teresa_big_boo_sprite9[44] = {
     { 0x00be, 0x2000, 0x5032, 0x0000 }, { 0x40f8, 0x01ef, 0x40b1, 0x0000 },
     { 0x00f8, 0x0007, 0x40b3, 0x0000 }, { 0x00f8, 0x11ff, 0x40b2, 0xffff },
 };
-OamAttr s_teresa_big_boo_sprite10[44] = {
+OamEntry s_teresa_big_boo_sprite10[44] = {
     { 0x00e4, 0x01e3, 0x606f, 0x0000 }, { 0x00e4, 0x11eb, 0x606f, 0x0000 },
     { 0x00ec, 0x31eb, 0x606f, 0x0000 }, { 0x00ec, 0x21e3, 0x606f, 0x0000 },
     { 0x04d4, 0x41db, 0x60be, 0x0000 }, { 0x44e4, 0x01db, 0x60fe, 0x0000 },
@@ -454,7 +454,7 @@ OamAttr s_teresa_big_boo_sprite10[44] = {
     { 0x00bd, 0x2000, 0x5032, 0x0000 }, { 0x40f8, 0x01ef, 0x40b1, 0x0000 },
     { 0x00f8, 0x0007, 0x40b3, 0x0000 }, { 0x00f8, 0x11ff, 0x40b2, 0xffff },
 };
-OamAttr* s_teresa_big_boo_sprites[] = {
+OamEntry* s_teresa_big_boo_sprites[] = {
     s_teresa_big_boo_sprite0, s_teresa_big_boo_sprite1, s_teresa_big_boo_sprite2,  s_teresa_big_boo_sprite3,
     s_teresa_big_boo_sprite4, s_teresa_big_boo_sprite5, s_teresa_big_boo_sprite6,  s_teresa_big_boo_sprite7,
     s_teresa_big_boo_sprite8, s_teresa_big_boo_sprite9, s_teresa_big_boo_sprite10,
@@ -468,21 +468,21 @@ extern const int s_teresa_boo_touch_offsets[10] = { 0, 0, -6, -6, -6, 6, 6, -6, 
 extern const int s_teresa_spawn_counts[15] = { 1, 2, 3, 2, 3, 4, 3, 5, 4, 2, 5, 4, 6, 4, 8 };
 extern const int s_teresa_spawn_kinds[15] = { 1, 1, 1, 3, 3, 1, 5, 1, 2, 6, 3, 4, 1, 5, 8 };
 extern const int s_teresa_spawn_burst[15] = { 0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 2, 0, 2, 0, 0 };
-OamAttr s_teresa_exclaim_sprite0[2] = {
+OamEntry s_teresa_exclaim_sprite0[2] = {
     { 0x80f4, 0x01fc, 0x01ad, 0x0000 },
     { 0x0004, 0x01fc, 0x01ed, 0xffff },
 };
-OamAttr* s_teresa_exclaim_sprites = s_teresa_exclaim_sprite0;
-OamAttr s_teresa_vanish_puff_sprite0[1] = {
+OamEntry* s_teresa_exclaim_sprites = s_teresa_exclaim_sprite0;
+OamEntry s_teresa_vanish_puff_sprite0[1] = {
     { 0x00f8, 0x41f8, 0x11c9, 0xffff },
 };
-OamAttr s_teresa_vanish_puff_sprite1[5] = {
+OamEntry s_teresa_vanish_puff_sprite1[5] = {
     { 0x00ee, 0x41f8, 0x110b, 0x0000 }, { 0x00fb, 0x51f0, 0x110b, 0x0000 },
     { 0x00fb, 0x61fe, 0x110b, 0x0000 }, { 0x00f6, 0x01f5, 0x11ee, 0x0000 },
     { 0x00f7, 0x0001, 0x11ee, 0xffff },
 };
-OamAttr* s_teresa_vanish_puff_sprites[] = { s_teresa_vanish_puff_sprite0, s_teresa_vanish_puff_sprite1 };
-OamAttr s_teresa_big_boo_hover_sprite0[57] = {
+OamEntry* s_teresa_vanish_puff_sprites[] = { s_teresa_vanish_puff_sprite0, s_teresa_vanish_puff_sprite1 };
+OamEntry s_teresa_big_boo_hover_sprite0[57] = {
     { 0x84d5, 0x01e4, 0x60d7, 0x0000 }, { 0x84d5, 0x11ec, 0x60d7, 0x0000 },
     { 0x04e5, 0x01e4, 0x60f7, 0x0000 }, { 0x04e5, 0x11ec, 0x60f7, 0x0000 },
     { 0x8405, 0x21e4, 0x60d7, 0x0000 }, { 0x8405, 0x31ec, 0x60d7, 0x0000 },
@@ -513,7 +513,7 @@ OamAttr s_teresa_big_boo_hover_sprite0[57] = {
     { 0x00c3, 0x81f0, 0x7087, 0x0000 }, { 0x00db, 0x4009, 0x4055, 0x0000 },
     { 0x40bc, 0x01fb, 0x7085, 0xffff },
 };
-OamAttr s_teresa_big_boo_hover_sprite1[65] = {
+OamEntry s_teresa_big_boo_hover_sprite1[65] = {
     { 0x84cc, 0x01e4, 0x60d7, 0x0000 }, { 0x84cc, 0x11ec, 0x60d7, 0x0000 },
     { 0x04dc, 0x01e4, 0x60f7, 0x0000 }, { 0x04dc, 0x11ec, 0x60f7, 0x0000 },
     { 0x840c, 0x21e4, 0x60d7, 0x0000 }, { 0x840c, 0x31ec, 0x60d7, 0x0000 },
@@ -548,7 +548,7 @@ OamAttr s_teresa_big_boo_hover_sprite1[65] = {
     { 0x00c2, 0x81f0, 0x7087, 0x0000 }, { 0x00da, 0x4009, 0x4055, 0x0000 },
     { 0x40bb, 0x01fb, 0x7085, 0xffff },
 };
-OamAttr s_teresa_big_boo_hover_sprite2[73] = {
+OamEntry s_teresa_big_boo_hover_sprite2[73] = {
     { 0x84c4, 0x01e4, 0x60d7, 0x0000 }, { 0x84c4, 0x11ec, 0x60d7, 0x0000 },
     { 0x04d4, 0x01e4, 0x60f7, 0x0000 }, { 0x04d4, 0x11ec, 0x60f7, 0x0000 },
     { 0x8414, 0x21e4, 0x60d7, 0x0000 }, { 0x8414, 0x31ec, 0x60d7, 0x0000 },
@@ -587,7 +587,7 @@ OamAttr s_teresa_big_boo_hover_sprite2[73] = {
     { 0x00c1, 0x81f0, 0x7087, 0x0000 }, { 0x40ba, 0x01fb, 0x7085, 0x0000 },
     { 0x00d7, 0x4008, 0x4052, 0xffff },
 };
-OamAttr s_teresa_big_boo_hover_sprite3[42] = {
+OamEntry s_teresa_big_boo_hover_sprite3[42] = {
     { 0x04dc, 0x41d4, 0x60bd, 0x0000 }, { 0x84dc, 0x01e4, 0x60bf, 0x0000 },
     { 0x44ec, 0x01d4, 0x60fd, 0x0000 }, { 0x04ec, 0x01e4, 0x60ff, 0x0000 },
     { 0x04dc, 0x51f4, 0x60bd, 0x0000 }, { 0x84dc, 0x11ec, 0x60bf, 0x0000 },
@@ -610,7 +610,7 @@ OamAttr s_teresa_big_boo_hover_sprite3[42] = {
     { 0x00c8, 0x1008, 0x4054, 0x0000 }, { 0x00c1, 0x81f0, 0x7087, 0x0000 },
     { 0x40ba, 0x01fb, 0x7085, 0x0000 }, { 0x00d6, 0x4008, 0x4052, 0xffff },
 };
-OamAttr s_teresa_big_boo_hover_sprite4[23] = {
+OamEntry s_teresa_big_boo_hover_sprite4[23] = {
     { 0x00e4, 0x41e5, 0x7008, 0x0000 }, { 0x40f4, 0x01e5, 0x7048, 0x0000 },
     { 0x00f0, 0x4000, 0x7005, 0x0000 }, { 0x80f0, 0x0010, 0x7007, 0x0000 },
     { 0x80d9, 0x0008, 0x400d, 0x0000 }, { 0x00e9, 0x0008, 0x404d, 0x0000 },
@@ -624,7 +624,7 @@ OamAttr s_teresa_big_boo_hover_sprite4[23] = {
     { 0x00cc, 0x0008, 0x706a, 0x0000 }, { 0x00d8, 0x81ed, 0x406e, 0x0000 },
     { 0x00cc, 0x11f0, 0x706a, 0xffff },
 };
-OamAttr s_teresa_big_boo_hover_sprite5[23] = {
+OamEntry s_teresa_big_boo_hover_sprite5[23] = {
     { 0x00e4, 0x41e5, 0x7008, 0x0000 }, { 0x40f4, 0x01e5, 0x7048, 0x0000 },
     { 0x00f0, 0x4000, 0x7005, 0x0000 }, { 0x80f0, 0x0010, 0x7007, 0x0000 },
     { 0x80d9, 0x0008, 0x400d, 0x0000 }, { 0x00e9, 0x0008, 0x404d, 0x0000 },
@@ -638,7 +638,7 @@ OamAttr s_teresa_big_boo_hover_sprite5[23] = {
     { 0x00cd, 0x0008, 0x706a, 0x0000 }, { 0x00d8, 0x81ed, 0x406e, 0x0000 },
     { 0x00cd, 0x11f0, 0x706a, 0xffff },
 };
-OamAttr s_teresa_big_boo_hover_sprite6[23] = {
+OamEntry s_teresa_big_boo_hover_sprite6[23] = {
     { 0x00e6, 0x41e5, 0x7008, 0x0000 }, { 0x40f5, 0x01e5, 0x7048, 0x0000 },
     { 0x00f2, 0x4000, 0x7005, 0x0000 }, { 0x80f2, 0x0010, 0x7007, 0x0000 },
     { 0x80db, 0x0008, 0x400d, 0x0000 }, { 0x00eb, 0x0008, 0x404d, 0x0000 },
@@ -652,19 +652,19 @@ OamAttr s_teresa_big_boo_hover_sprite6[23] = {
     { 0x00ce, 0x11f0, 0x706a, 0x0000 }, { 0x00bc, 0x01f8, 0x4030, 0x0000 },
     { 0x00bc, 0x1000, 0x4030, 0xffff },
 };
-OamAttr* s_teresa_big_boo_hover_sprites[] = {
+OamEntry* s_teresa_big_boo_hover_sprites[] = {
     s_teresa_big_boo_hover_sprite0, s_teresa_big_boo_hover_sprite1, s_teresa_big_boo_hover_sprite2,
     s_teresa_big_boo_hover_sprite3, s_teresa_big_boo_hover_sprite4, s_teresa_big_boo_hover_sprite5,
     s_teresa_big_boo_hover_sprite6,
 };
-extern OamAttr* s_mg_digit_sprites[];
-OamAttr s_teresa_marker_sprite0[6] = {
+extern OamEntry* s_mg_digit_sprites[];
+OamEntry s_teresa_marker_sprite0[6] = {
     { 0x8008, 0x81f8, 0x2149, 0x0000 }, { 0x8028, 0x81f8, 0x214b, 0x0000 },
     { 0x0048, 0x41f8, 0x21cb, 0x0000 }, { 0x80e8, 0x81f8, 0x2149, 0x0000 },
     { 0x80c8, 0x81f8, 0x2149, 0x0000 }, { 0x80a8, 0x81f8, 0x2149, 0xffff },
 };
 void* s_teresa_marker_sprites = s_teresa_marker_sprite0;
-OamAttr s_teresa_reveal_sprite0[11] = {
+OamEntry s_teresa_reveal_sprite0[11] = {
     { 0x00f6, 0x4023, 0x3100, 0x0000 }, { 0x80f6, 0x0033, 0x3102, 0x0000 },
     { 0x4006, 0x0023, 0x3140, 0x0000 }, { 0x0006, 0x0033, 0x3142, 0x0000 },
     { 0x00da, 0xc1d8, 0x3116, 0x0000 }, { 0x401a, 0x81d8, 0x310d, 0x0000 },
@@ -672,7 +672,7 @@ OamAttr s_teresa_reveal_sprite0[11] = {
     { 0x80da, 0x8018, 0x311e, 0x0000 }, { 0x80fa, 0x8018, 0x319e, 0x0000 },
     { 0x001a, 0x4018, 0x3115, 0xffff },
 };
-OamAttr s_teresa_reveal_sprite1[11] = {
+OamEntry s_teresa_reveal_sprite1[11] = {
     { 0x00f5, 0x4023, 0x3160, 0x0000 }, { 0x80f5, 0x0033, 0x3162, 0x0000 },
     { 0x4005, 0x0023, 0x31a0, 0x0000 }, { 0x0005, 0x0033, 0x31a2, 0x0000 },
     { 0x00d9, 0xc1d8, 0x3116, 0x0000 }, { 0x80d9, 0x8018, 0x311e, 0x0000 },
@@ -680,7 +680,7 @@ OamAttr s_teresa_reveal_sprite1[11] = {
     { 0x4019, 0x81f8, 0x3111, 0x0000 }, { 0x0019, 0x4018, 0x3115, 0x0000 },
     { 0x80fb, 0x01d2, 0x3167, 0xffff },
 };
-OamAttr s_teresa_reveal_sprite2[11] = {
+OamEntry s_teresa_reveal_sprite2[11] = {
     { 0x00f4, 0x4023, 0x3103, 0x0000 }, { 0x80f4, 0x0033, 0x3105, 0x0000 },
     { 0x4004, 0x0023, 0x3143, 0x0000 }, { 0x0004, 0x0033, 0x3145, 0x0000 },
     { 0x00d8, 0xc1d8, 0x3116, 0x0000 }, { 0x80d8, 0x8018, 0x311e, 0x0000 },
@@ -688,7 +688,7 @@ OamAttr s_teresa_reveal_sprite2[11] = {
     { 0x4018, 0x81f8, 0x3111, 0x0000 }, { 0x0018, 0x4018, 0x3115, 0x0000 },
     { 0x80f9, 0x01d2, 0x31d5, 0xffff },
 };
-OamAttr s_teresa_reveal_sprite3[11] = {
+OamEntry s_teresa_reveal_sprite3[11] = {
     { 0x00f3, 0x4023, 0x3163, 0x0000 }, { 0x80f3, 0x0033, 0x3165, 0x0000 },
     { 0x4003, 0x0023, 0x31a3, 0x0000 }, { 0x0003, 0x0033, 0x31a5, 0x0000 },
     { 0x00d7, 0xc1d8, 0x3116, 0x0000 }, { 0x80d7, 0x8018, 0x311e, 0x0000 },
@@ -696,7 +696,7 @@ OamAttr s_teresa_reveal_sprite3[11] = {
     { 0x4017, 0x81f8, 0x3111, 0x0000 }, { 0x0017, 0x4018, 0x3115, 0x0000 },
     { 0x80f9, 0x21d2, 0x3167, 0xffff },
 };
-OamAttr s_teresa_reveal_sprite4[11] = {
+OamEntry s_teresa_reveal_sprite4[11] = {
     { 0x00f1, 0x4023, 0x3106, 0x0000 }, { 0x80f1, 0x0033, 0x3108, 0x0000 },
     { 0x4001, 0x0023, 0x3146, 0x0000 }, { 0x0001, 0x0033, 0x3148, 0x0000 },
     { 0x00d6, 0xc1d8, 0x3116, 0x0000 }, { 0x4016, 0x81d8, 0x310d, 0x0000 },
@@ -704,90 +704,90 @@ OamAttr s_teresa_reveal_sprite4[11] = {
     { 0x80d6, 0x8018, 0x311e, 0x0000 }, { 0x80f6, 0x8018, 0x319e, 0x0000 },
     { 0x0016, 0x4018, 0x3115, 0xffff },
 };
-struct OamAttr* s_teresa_reveal_sprites[] = {
+struct OamEntry* s_teresa_reveal_sprites[] = {
     s_teresa_reveal_sprite0, s_teresa_reveal_sprite1, s_teresa_reveal_sprite2,
     s_teresa_reveal_sprite3, s_teresa_reveal_sprite4,
 };
-extern "C" OamAttr* s_mg_text_sprites_english[];
-extern "C" OamAttr* s_mg_text_sprites_spanish[];
-extern "C" OamAttr* s_mg_text_sprites_french[];
-extern "C" OamAttr* s_mg_text_sprites_german[];
-extern "C" OamAttr* s_mg_text_sprites_italian[];
-OamAttr** s_teresa_countdown_sprites[] = {
+extern "C" OamEntry* s_mg_text_sprites_english[];
+extern "C" OamEntry* s_mg_text_sprites_spanish[];
+extern "C" OamEntry* s_mg_text_sprites_french[];
+extern "C" OamEntry* s_mg_text_sprites_german[];
+extern "C" OamEntry* s_mg_text_sprites_italian[];
+OamEntry** s_teresa_countdown_sprites[] = {
     s_mg_text_sprites_english, s_mg_text_sprites_spanish, s_mg_text_sprites_french,
     s_mg_text_sprites_german,  s_mg_text_sprites_italian,
 };
-OamAttr s_teresa_boo_frame_sprite0[3] = {
+OamEntry s_teresa_boo_frame_sprite0[3] = {
     { 0x00f8, 0x41f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x0006, 0x31d3, 0x0000 },
     { 0x00fb, 0x01f3, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite1[3] = {
+OamEntry s_teresa_boo_frame_sprite1[3] = {
     { 0x00f8, 0x41f8, 0x35b1, 0x0000 },
     { 0x00fd, 0x0007, 0x31f3, 0x0000 },
     { 0x00fc, 0x01f3, 0x39f2, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite2[3] = {
+OamEntry s_teresa_boo_frame_sprite2[3] = {
     { 0x00f8, 0x41f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x2006, 0x31d3, 0x0000 },
     { 0x00fe, 0x21f3, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite3[4] = {
+OamEntry s_teresa_boo_frame_sprite3[4] = {
     { 0x0001, 0x01f9, 0x31f0, 0x0000 },
     { 0x00f8, 0x41f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x0006, 0x31d3, 0x0000 },
     { 0x00fb, 0x01f3, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite4[4] = {
+OamEntry s_teresa_boo_frame_sprite4[4] = {
     { 0x0001, 0x01f9, 0x31f0, 0x0000 },
     { 0x00f8, 0x41f8, 0x35b1, 0x0000 },
     { 0x00fd, 0x0007, 0x31f3, 0x0000 },
     { 0x00fc, 0x01f3, 0x39f2, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite5[4] = {
+OamEntry s_teresa_boo_frame_sprite5[4] = {
     { 0x0001, 0x01f9, 0x31f0, 0x0000 },
     { 0x00f8, 0x41f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x2006, 0x31d3, 0x0000 },
     { 0x00fe, 0x21f3, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite6[2] = {
+OamEntry s_teresa_boo_frame_sprite6[2] = {
     { 0x00f8, 0x51fa, 0x31ae, 0x0000 },
     { 0x80f8, 0x11f2, 0x31b0, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite7[3] = {
+OamEntry s_teresa_boo_frame_sprite7[3] = {
     { 0x00f8, 0x51f8, 0x35b1, 0x0000 },
     { 0x00fd, 0x11f1, 0x31f3, 0x0000 },
     { 0x00fc, 0x1005, 0x39f2, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite8[3] = {
+OamEntry s_teresa_boo_frame_sprite8[3] = {
     { 0x00f8, 0x51f8, 0x35b1, 0x0000 },
     { 0x00fd, 0x11f1, 0x31f3, 0x0000 },
     { 0x00fc, 0x1005, 0x39f2, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite9[3] = {
+OamEntry s_teresa_boo_frame_sprite9[3] = {
     { 0x00f8, 0x51f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x31f2, 0x31d3, 0x0000 },
     { 0x00fe, 0x3005, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite10[4] = {
+OamEntry s_teresa_boo_frame_sprite10[4] = {
     { 0x0001, 0x11ff, 0x31f0, 0x0000 },
     { 0x00f8, 0x51f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x11f2, 0x31d3, 0x0000 },
     { 0x00fb, 0x1005, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite11[4] = {
+OamEntry s_teresa_boo_frame_sprite11[4] = {
     { 0x0001, 0x11ff, 0x31f0, 0x0000 },
     { 0x00f8, 0x51f8, 0x35b1, 0x0000 },
     { 0x00fd, 0x11f1, 0x31f3, 0x0000 },
     { 0x00fc, 0x1005, 0x39f2, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite12[4] = {
+OamEntry s_teresa_boo_frame_sprite12[4] = {
     { 0x0001, 0x11ff, 0x31f0, 0x0000 },
     { 0x00f8, 0x51f8, 0x35b1, 0x0000 },
     { 0x00fc, 0x31f2, 0x31d3, 0x0000 },
     { 0x00fe, 0x3005, 0x39f1, 0xffff },
 };
-OamAttr s_teresa_boo_frame_sprite13[2] = {
+OamEntry s_teresa_boo_frame_sprite13[2] = {
     { 0x00f8, 0x41f6, 0x31ae, 0x0000 },
     { 0x80f8, 0x0006, 0x31b0, 0xffff },
 };
@@ -816,7 +816,7 @@ extern PmfEntry s_teresa_scene_state_table[];
 extern int screen_x_to_pan(int a);
 extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
-namespace Sound {
+namespace Audio {
 void play_bank2_2_d(unsigned int id);
 }
 
@@ -850,7 +850,7 @@ void dScMgTeresa_c::big_boo_set_done()
 void dScMgTeresa_c::big_boo_draw()
 {
     int idx, p, q;
-    OamAttr* v;
+    OamEntry* v;
     if (m_big_boo[0].shown == 0)
         return;
     idx = m_big_boo[0].frame;
@@ -1193,11 +1193,11 @@ void dScMgTeresa_c::reveal_state_finish(int idx)
     marker_hide();
     g_main_screen_layers |= DISPLAY_LAYER_BG2;
     g_sub_screen_layers |= DISPLAY_LAYER_BG0;
-    Sound::play_bank2_2_d(NCS_SE_MGS_TOFF);
+    Audio::play_bank2_2_d(NCS_SE_MGS_TOFF);
     m_scene_state = SCENE_PLAY;
     start_boos_hiding();
     big_boo_start();
-    Sound::play_bank2_2_d(NCS_SE_MGS_TKIERU);
+    Audio::play_bank2_2_d(NCS_SE_MGS_TKIERU);
 }
 
 #define AT(p, off) (((p)+(off)))
@@ -1248,7 +1248,7 @@ void dScMgTeresa_c::reveal_state_animate(int i)
         m_reveal[i].state = REVEAL_DIP_AND_RISE;
         m_reveal[i].timer = 0;
         m_reveal[i].vy = FX32_CONST(1);
-        Sound::play_bank2_2_d(NCS_SE_MGS_TURNOFF);
+        Audio::play_bank2_2_d(NCS_SE_MGS_TURNOFF);
     } else {
         m_reveal[i].sprite = s_teresa_reveal_anim_frames[m_reveal[i].frame];
     }
@@ -1275,7 +1275,7 @@ void dScMgTeresa_c::reveal_state_slide_in(int i)
         m_reveal[i].timer -= 1;
         return;
     }
-    Sound::play_bank2_2_d(NCS_SE_MGS_TTRICK);
+    Audio::play_bank2_2_d(NCS_SE_MGS_TTRICK);
     m_reveal[i].state = REVEAL_ANIMATE;
     m_reveal[i].frame = 0;
     m_reveal[i].sprite = 0;
@@ -1372,7 +1372,7 @@ void dScMgTeresa_c::found_number_update_all()
                     m_found_numbers[i].timer = 0;
                 }
             } else {
-                Sound::play_bank2_2_d(NCS_SE_MGS_TOUCH2);
+                Audio::play_bank2_2_d(NCS_SE_MGS_TOUCH2);
                 m_found_numbers[i].vy = -FX32_CONST(0.25);
                 m_found_numbers[i].timer = TERESA_FOUND_RISE_FRAMES;
                 m_found_numbers[i].state += 1;
@@ -1495,9 +1495,9 @@ void dScMgTeresa_c::update_countdown()
         if ((s16)m_time_left < 0)
             m_time_left = 0;
         if (m_time_left != 0)
-            Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_1);
+            Audio::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_1);
         else
-            Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_0);
+            Audio::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_0);
     }
     if (m_time_left == 0) {
         m_time_left = 0;
@@ -1518,7 +1518,7 @@ void dScMgTeresa_c::start_countdown()
     m_countdown_frames = 0;
     m_countdown_shown = 1;
     m_countdown_running = 1;
-    Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_1);
+    Audio::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_1);
 }
 
 void dScMgTeresa_c::exclaim_draw_all()
@@ -1629,7 +1629,7 @@ void dScMgTeresa_c::draw_boos()
             void** frames = s_teresa_boo_frame_sprites;
             int translucent = m_boos[i].m_fade;
             int x = m_boos[i].m_x >> 12;
-            int frame = m_boos[i].mFrame;
+            int frame = m_boos[i].m_frame;
             int anim = m_boos[i].m_anim;
             int idx = anim * TERESA_BOO_ANIM_FRAMES + frame;
             int mode = -1;
@@ -1639,7 +1639,7 @@ void dScMgTeresa_c::draw_boos()
             if (translucent != 0)
                 mode = 1;
             g_oam::render(
-                    1, (struct OamAttr*)frames[idx], x, y, -1, priority, FX32_CONST(1), FX32_CONST(1), 0, mode
+                    1, (struct OamEntry*)frames[idx], x, y, -1, priority, FX32_CONST(1), FX32_CONST(1), 0, mode
             );
         }
     }
@@ -1657,7 +1657,7 @@ void dScMgTeresa_c::are_boos_settled()
                 m_boos[i].m_timer = 0;
                 m_boos[i].m_fade = 0;
                 m_boos[i].m_settled = 1;
-                m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_START;
+                m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_START;
                 m_boos[i].m_play_settle_sound = 0;
                 m_last_settled_boo = i;
                 m_boos[i].m_delay = 1;
@@ -1759,16 +1759,16 @@ void dScMgTeresa_c::boo_state_fade_away(int i)
     if (m_boos[i].m_delay != 0) {
         m_boos[i].m_delay--;
         if (m_boos[i].m_delay == 0)
-            Sound::play_bank2_2_d(NCS_SE_MGS_TFLYING);
+            Audio::play_bank2_2_d(NCS_SE_MGS_TFLYING);
     }
 
-    if (m_boos[i].mFrame != TERESA_BOO_FLY_FRAME_END) {
+    if (m_boos[i].m_frame != TERESA_BOO_FLY_FRAME_END) {
         m_boos[i].m_anim_timer++;
         if (m_boos[i].m_anim_timer >= TERESA_BOO_ANIM_TICKS) {
             m_boos[i].m_anim_timer = 0;
-            m_boos[i].mFrame++;
-            if (m_boos[i].mFrame >= TERESA_BOO_FLY_FRAME_END)
-                m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_START;
+            m_boos[i].m_frame++;
+            if (m_boos[i].m_frame >= TERESA_BOO_FLY_FRAME_END)
+                m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_START;
         }
     }
 
@@ -1785,9 +1785,9 @@ void dScMgTeresa_c::boo_state_fade_away(int i)
         if (m_boos[i].m_turn_timer != 0)
             return;
         m_boos[i].m_heading = m_boos[i].m_heading + DEG(180);
-        m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_END;
+        m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_END;
         if (m_boos[i].m_play_settle_sound != 0)
-            Sound::play_bank2_2_d(NCS_SE_MGS_TDISAP);
+            Audio::play_bank2_2_d(NCS_SE_MGS_TDISAP);
         return;
     }
 
@@ -1811,16 +1811,16 @@ void dScMgTeresa_c::boo_state_fade_in(int i)
         m_boos[i].m_delay--;
         if (m_boos[i].m_delay == 0) {
             if (m_boos[i].m_play_settle_sound != 0)
-                Sound::play_bank2_2_d(NCS_SE_MGS_TFLYING);
+                Audio::play_bank2_2_d(NCS_SE_MGS_TFLYING);
         }
     }
 
     m_boos[i].m_anim_timer++;
     if (m_boos[i].m_anim_timer >= TERESA_BOO_ANIM_TICKS) {
         m_boos[i].m_anim_timer = 0;
-        m_boos[i].mFrame++;
-        if (m_boos[i].mFrame >= TERESA_BOO_FLY_FRAME_END)
-            m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_START;
+        m_boos[i].m_frame++;
+        if (m_boos[i].m_frame >= TERESA_BOO_FLY_FRAME_END)
+            m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_START;
     }
 
     step_boo(i);
@@ -1868,7 +1868,7 @@ void dScMgTeresa_c::boo_state_found(int idx)
     m_boos[idx].m_in_play = 0;
     if (m_first_found_boo != idx)
         return;
-    Sound::play_bank2_2_d(NCS_SE_MGS_KIERU);
+    Audio::play_bank2_2_d(NCS_SE_MGS_KIERU);
 }
 
 void dScMgTeresa_c::boo_state_hidden_timed(int idx)
@@ -1997,9 +1997,9 @@ void dScMgTeresa_c::animate_boo(int i)
     if (m_boos[i].m_anim_timer < TERESA_BOO_ANIM_TICKS)
         return;
     m_boos[i].m_anim_timer = 0;
-    m_boos[i].mFrame++;
-    if (m_boos[i].mFrame >= TERESA_BOO_IDLE_FRAMES)
-        m_boos[i].mFrame = 0;
+    m_boos[i].m_frame++;
+    if (m_boos[i].m_frame >= TERESA_BOO_IDLE_FRAMES)
+        m_boos[i].m_frame = 0;
 }
 
 void dScMgTeresa_c::update_boos()
@@ -2072,7 +2072,7 @@ void dScMgTeresa_c::spawn_boos()
         m_boos[i].m_settled = 0;
         m_boos[i].m_priority = 0;
         m_boos[i].m_found = 0;
-        m_boos[i].mFrame = 0;
+        m_boos[i].m_frame = 0;
         {
             int ang = m_boos[i].m_heading;
             if (FX_CosIdx(ang >> 4) >= 0) {
@@ -2102,7 +2102,7 @@ void dScMgTeresa_c::update_rubbing()
         int dist;
         d.x = m_rub_x - m_rub_prev_x;
         d.y = m_rub_y - m_rub_prev_y;
-        dist = cstd::sqrt(((d.x) * (d.x) + (d.y) * (d.y)));
+        dist = CoreLib::sqrt(((d.x) * (d.x) + (d.y) * (d.y)));
         if (dist <= TERESA_RUB_MIN_DIST)
             close = 1;
         if (close == 0) {
@@ -2162,7 +2162,7 @@ void dScMgTeresa_c::reset_round()
         m_boos[i].m_visible = 0;
         m_boos[i].m_priority = 0;
         m_boos[i].m_found = 0;
-        m_boos[i].mFrame = 0;
+        m_boos[i].m_frame = 0;
         m_boos[i].m_anim = 0;
         m_boos[i].m_fade = 0;
     }
@@ -2274,11 +2274,11 @@ void dScMgTeresa_c::scene_state_round_end()
     m_scene_timer = TERESA_RESULT_DELAY;
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
     g_sub_screen_layers = g_sub_screen_layers & ~1;
-    Sound::play_bank2_2_d(NCS_SE_MGS_THOJHO);
+    Audio::play_bank2_2_d(NCS_SE_MGS_THOJHO);
     big_boo_show_result();
     if (m_round_cleared == 0)
         return;
-    Sound::play_bank2_2_d(NCS_SE_MGS_TDOWN);
+    Audio::play_bank2_2_d(NCS_SE_MGS_TDOWN);
 }
 
 void dScMgTeresa_c::scene_state_play()
@@ -2423,7 +2423,7 @@ s32 dScMgTeresa_c::init_resources()
 
     volatile u16 fa;
     volatile u16 fb;
-    volatile u16 fc;
+    volatile u16 frame_count;
     G2_SetBG2Priority(0);
     G2_BG2Mosaic(0);
     G2_SetBG2Offset(0, 0);
@@ -2476,8 +2476,8 @@ s32 dScMgTeresa_c::init_resources()
     init_brush(0, MG_BRUSH_BG0, 0);
     {
         void* p = G2S_GetBG0CharPtr();
-        fc = TERESA_SUB_FILL;
-        MI_CpuFill16(p, fc, TERESA_BG2_BYTES);
+        frame_count = TERESA_SUB_FILL;
+        MI_CpuFill16(p, frame_count, TERESA_BG2_BYTES);
     }
     g_sub_screen_layers |= DISPLAY_LAYER_BG2;
     G2S_SetBG2Priority(1);

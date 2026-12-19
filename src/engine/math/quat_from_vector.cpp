@@ -12,32 +12,32 @@ typedef struct {
 
 extern const quat s_identity_quat = { 0, 0, 0, 0x1000 };
 
-void quaternion_from_vector3(quat* out, Vector3* a, Vector3* b)
+void quaternion_from_vector3(quat* out, FxVec3* a, FxVec3* b)
 {
-    Vector3 vb, va, vb2, vcross;
-    int r4, absr4, q;
+    FxVec3 vec_b, vec_a, vb2, vcross;
+    int r4, absr4, follow;
 
-    vb.x = b->x;
-    vb.y = b->y;
-    vb.z = b->z;
-    va.x = a->x;
-    va.y = a->y;
-    va.z = a->z;
-    if (normalize_vec3_if_non_zero(&vb) != 0 && normalize_vec3_if_non_zero(&va) != 0) {
-        r4 = FX_Sqrt((VEC_DotProduct(&va, &vb) + FX32_ONE) << 1);
-        vb2.x = vb.x;
-        vb2.y = vb.y;
-        vb2.z = vb.z;
-        vec3_cross_into(&vcross, &vb, &va, &vb2);
-        vb.x = vcross.x;
-        vb.y = vcross.y;
-        vb.z = vcross.z;
+    vec_b.x = b->x;
+    vec_b.y = b->y;
+    vec_b.z = b->z;
+    vec_a.x = a->x;
+    vec_a.y = a->y;
+    vec_a.z = a->z;
+    if (normalize_vec3_if_non_zero(&vec_b) != 0 && normalize_vec3_if_non_zero(&vec_a) != 0) {
+        r4 = FX_Sqrt((VEC_DotProduct(&vec_a, &vec_b) + FX32_ONE) << 1);
+        vb2.x = vec_b.x;
+        vb2.y = vec_b.y;
+        vb2.z = vec_b.z;
+        vec3_cross_into(&vcross, &vec_b, &vec_a, &vb2);
+        vec_b.x = vcross.x;
+        vec_b.y = vcross.y;
+        vec_b.z = vcross.z;
         absr4 = (r4 < 0) ? -r4 : r4;
         if (absr4 > QUAT_DIV_MIN) {
-            q = FX_Div(FX32_ONE, r4);
-            out->x = FX_MUL(vb.x, q);
-            out->y = FX_MUL(vb.y, q);
-            out->z = FX_MUL(vb.z, q);
+            follow = FX_Div(FX32_ONE, r4);
+            out->x = FX_MUL(vec_b.x, follow);
+            out->y = FX_MUL(vec_b.y, follow);
+            out->z = FX_MUL(vec_b.z, follow);
             out->w = r4 >> 1;
             return;
         }

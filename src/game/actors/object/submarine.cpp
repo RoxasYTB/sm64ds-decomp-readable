@@ -12,8 +12,8 @@ enum DaObjWlSubmarineCAssetId {
 #define OBJ_WL_SUBMARINE_CLSN_SCALE 0x199
 #define OBJ_WL_SUBMARINE_SAVE_FLAGS 0x204
 
-extern ModelFile submarine_model_file;
-extern ClsnFile submarine_clsn_file;
+extern ModelFileRef submarine_model_file;
+extern CollisionFileRef submarine_clsn_file;
 
 extern CLPSBlock64 s_obj_wl_submarine_clps;
 
@@ -56,7 +56,7 @@ s32 daObjWlSubmarine_c::init_resources()
     }
     if (g_save_block.file.flags1 & OBJ_WL_SUBMARINE_SAVE_FLAGS)
         return 0;
-    m_mesh_collider.Enable(this);
+    m_mesh_collider.enable_for(this);
     return 1;
 }
 
@@ -65,8 +65,8 @@ daObjWlSubmarine_c* da_obj_wl_submarine_c_class_init()
     return new daObjWlSubmarine_c();
 }
 
-ModelFile submarine_model_file(ASSET_WL_SUBMARINE_BMD);
-ClsnFile submarine_clsn_file(ASSET_WL_SUBMARINE_KCL);
+ModelFileRef submarine_model_file(ASSET_WL_SUBMARINE_BMD);
+CollisionFileRef submarine_clsn_file(ASSET_WL_SUBMARINE_KCL);
 
 extern "C" SpawnInfo<daObjWlSubmarine_c> g_profile_wl_submarine = {
     da_obj_wl_submarine_c_class_init, 90, 251, 0x00000000, 0x00000000, 0x01000000, 0x00000000, 0x00000000

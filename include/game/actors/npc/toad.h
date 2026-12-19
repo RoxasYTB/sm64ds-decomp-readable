@@ -14,7 +14,7 @@ struct daPly_c;
 struct daKinopio_c : dActor_c {
     typedef void (daKinopio_c::*state_func)();
 
-    struct State {
+    struct MachineState {
         state_func m_init_slot;
         state_func main;
         const char* name;
@@ -23,8 +23,8 @@ struct daKinopio_c : dActor_c {
     dCcAc_c m_collider;
     dExtAnmModel_c m_anm_model;
     dExtShadowModel_c m_shadow_model;
-    Matrix4x3 m_cap_transform;
-    Matrix4x3 m_shadow_transform;
+    Mat4x3 m_cap_transform;
+    Mat4x3 m_shadow_transform;
     u32 m_cap_unique_id;
     daPly_c* m_talk_player;
     s32 m_state;
@@ -57,7 +57,7 @@ struct daKinopio_c : dActor_c {
     void update_model_pose();
 };
 
-typedef char DaKinopioCStateSizeMustBe0x14[sizeof(daKinopio_c::State) == 0x14 ? 1 : -1];
+typedef char DaKinopioCStateSizeMustBe0x14[sizeof(daKinopio_c::MachineState) == 0x14 ? 1 : -1];
 
 typedef char DaKinopioCSizeMustBe0x210[sizeof(struct daKinopio_c) == 0x210 ? 1 : -1];
 

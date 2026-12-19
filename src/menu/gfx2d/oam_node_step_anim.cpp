@@ -1,7 +1,7 @@
 #include "menu/gfx2d/oam_node.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007OamNode::step_anim(Ov007CellAnim* anim)
+void MenuOamNode::step_anim(MenuCellAnim* anim)
 {
     int loop;
     int step;

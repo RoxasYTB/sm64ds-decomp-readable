@@ -22,16 +22,16 @@
 
 static inline int OS_EnableIrq(void)
 {
-    u16 prep = REG_IME;
+    u16 saved_ime = REG_IME;
     REG_IME = 1;
-    return prep;
+    return saved_ime;
 }
 
 static inline int OS_RestoreIrq(int enable)
 {
-    u16 prep = REG_IME;
+    u16 saved_ime = REG_IME;
     REG_IME = (u16)enable;
-    return prep;
+    return saved_ime;
 }
 
 typedef int BOOL;

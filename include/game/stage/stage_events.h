@@ -8,6 +8,6 @@ void set_bit(u32 bit);
 s32 get_bit(u32 bit);
 }
 
-enum EventBit {
+enum StageEventBit {
     EVENT_COLLECTING_STAR = 0x1d
 };

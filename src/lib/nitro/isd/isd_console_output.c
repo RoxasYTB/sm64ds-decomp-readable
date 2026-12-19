@@ -16,14 +16,14 @@
 
 #pragma optimize_for_size on
 
-struct Ring {
+struct RingBuffer {
     u16 head;
     u16 pad;
     volatile u16 tail;
 };
 
-struct Csl {
-    int f0;
+struct Console {
+    int unk_0;
     int max_length;
     int char_count;
     int stored_count;
@@ -43,12 +43,12 @@ void Isd_BeginBusAccess(void* s);
 void Isd_EndBusAccess(void* s);
 void Isd_UnlockCartridge(u32 flags);
 void ISDi_PutCartridgeRingByte(void* obj, int val);
-void ISDi_PutMainRingByte(struct Ring* r, int val);
-void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count);
+void ISDi_PutMainRingByte(struct RingBuffer* r, int val);
+void ISDi_WriteToDebugRing(struct Console* sl, u8* sb, int count);
 
-void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count)
+void ISDi_WriteToDebugRing(struct Console* sl, u8* sb, int count)
 {
-    struct DebuggerBlock* sh = (struct DebuggerBlock*)HW_ISD_RESERVED;
+    struct DebuggerArea* sh = (struct DebuggerArea*)HW_ISD_RESERVED;
     void* base;
     void (*fn)(void*, int);
     int la[2];
@@ -120,9 +120,9 @@ void ISDi_PutCartridgeRingByte(void* obj, int val)
     }
 }
 
-void ISDi_PutMainRingByte(struct Ring* r, int val)
+void ISDi_PutMainRingByte(struct RingBuffer* r, int val)
 {
-    struct DebuggerBlock* sh = (struct DebuggerBlock*)HW_ISD_RESERVED;
+    struct DebuggerArea* sh = (struct DebuggerArea*)HW_ISD_RESERVED;
     u16 head = r->head;
     u16 next = (head + 1) & ISD_MAIN_RING_MASK;
     u16 tail = r->tail;

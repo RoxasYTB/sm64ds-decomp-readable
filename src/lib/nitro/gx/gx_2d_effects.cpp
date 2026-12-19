@@ -9,31 +9,31 @@
 #define BLDCNT_MODE_MASK       0xc0
 
 typedef struct GXBGAffineRegs {
-    volatile u32 pa_pb;
-    volatile u32 pc_pd;
+    volatile u32 word_pa_pb;
+    volatile u32 word_pc_pd;
     volatile int x;
     volatile int y;
 } GXBGAffineRegs;
 
-void G2x_SetBGyAffine_(volatile unsigned short* p, Matrix2x2* m, int a, int b, int c, int d)
+void G2x_SetBGyAffine_(volatile unsigned short* p, Mat2x2* m, int a, int b, int c, int d)
 {
-    GXBGAffineRegs* regs = (GXBGAffineRegs*)p;
+    GXBGAffineRegs* affine_regs = (GXBGAffineRegs*)p;
 
-    u16 pa = (u16)(s16)(m->m00 >> 4);
-    u16 pb = (u16)(s16)(m->m01 >> 4);
-    regs->pa_pb = pa | (pb << 16);
+    u16 coef_pa = (u16)(s16)(m->m00 >> 4);
+    u16 coef_pb = (u16)(s16)(m->m01 >> 4);
+    affine_regs->word_pa_pb = coef_pa | (coef_pb << 16);
 
-    u16 pc = (u16)(s16)(m->m10 >> 4);
-    u16 pd = (u16)(s16)(m->m11 >> 4);
-    regs->pc_pd = pc | (pd << 16);
+    u16 coef_pc = (u16)(s16)(m->m10 >> 4);
+    u16 coef_pd = (u16)(s16)(m->m11 >> 4);
+    affine_regs->word_pc_pd = coef_pc | (coef_pd << 16);
 
-    int dx = c - a;
-    int dy = d - b;
-    int x = m->m00 * dx + m->m01 * dy + (a << 12);
-    int y = m->m10 * dx + m->m11 * dy + (b << 12);
+    int delta_x = c - a;
+    int delta_y = d - b;
+    int x = m->m00 * delta_x + m->m01 * delta_y + (a << 12);
+    int y = m->m10 * delta_x + m->m11 * delta_y + (b << 12);
 
-    regs->x = x >> 4;
-    regs->y = y >> 4;
+    affine_regs->x = x >> 4;
+    affine_regs->y = y >> 4;
 }
 
 void G2x_SetBlendAlpha_(

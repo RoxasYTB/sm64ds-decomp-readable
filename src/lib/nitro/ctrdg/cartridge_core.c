@@ -68,25 +68,25 @@ void CTRDGi_RestoreAccessCycle(int* cycle)
     REG_EXMEMCNT = (cycle[1] << 4) | (REG_EXMEMCNT & ~CTRDG_EXMEMCNT_ROM2ND_MASK);
 }
 
-void CTRDGi_LockByProcessor(u16 lockID, int* info)
+void CTRDGi_LockByProcessor(u16 lockID, int* details)
 {
     for (;;) {
-        info[1] = OS_DisableInterrupts();
-        info[0] = OS_ReadOwnerOfLockCartridge() & OS_MAINP_LOCKED_FLAG;
-        if (info[0] != 0)
+        details[1] = OS_DisableInterrupts();
+        details[0] = OS_ReadOwnerOfLockCartridge() & OS_MAINP_LOCKED_FLAG;
+        if (details[0] != 0)
             return;
         if (OS_TryLockCartridge(lockID) == 0)
             return;
-        OS_RestoreInterrupts((OSIntrMode)info[1]);
+        OS_RestoreInterrupts((OSIntrMode)details[1]);
         SVC_WaitByLoop(1);
     }
 }
 
-void CTRDGi_UnlockByProcessor(u16 lockID, int* info)
+void CTRDGi_UnlockByProcessor(u16 lockID, int* details)
 {
-    if (info[0] == 0)
+    if (details[0] == 0)
         OS_UnLockCartridge(lockID);
-    OS_RestoreInterrupts((OSIntrMode)info[1]);
+    OS_RestoreInterrupts((OSIntrMode)details[1]);
 }
 
 void CTRDGi_SendtoPxi(u32 data)

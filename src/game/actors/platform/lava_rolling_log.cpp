@@ -11,7 +11,7 @@
 
 extern CLPSBlock s_fl_maruta_clps_block;
 extern "C" const int s_fl_maruta_max_roll_distance[];
-extern "C" const ResourceDescriptor s_fl_maruta_resources;
+extern "C" const ResourceSpec s_fl_maruta_resources;
 
 #pragma defer_codegen off
 
@@ -20,7 +20,7 @@ daObjFlMaruta_c::~daObjFlMaruta_c()
 
 int daObjFlMaruta_c::cleanup_resources()
 {
-    return this->cleanup_resources_from((ResourceDescriptor*)&s_fl_maruta_resources);
+    return this->cleanup_resources_from((ResourceSpec*)&s_fl_maruta_resources);
 }
 
 int daObjFlMaruta_c::behavior()
@@ -31,7 +31,7 @@ int daObjFlMaruta_c::behavior()
 
 int daObjFlMaruta_c::init_resources()
 {
-    return this->init_resources_from((ResourceDescriptor*)&s_fl_maruta_resources);
+    return this->init_resources_from((ResourceSpec*)&s_fl_maruta_resources);
 }
 
 daObjFlMaruta_c* da_obj_fl_maruta_c_class_init(void)
@@ -44,11 +44,11 @@ enum DaObjFlMarutaCAssetId {
     ASSET_FL_LOG_KCL = 0x05fc
 };
 
-ModelFile g_fl_log_model_file(ASSET_FL_LOG_BMD);
-ClsnFile g_fl_log_collision_file(ASSET_FL_LOG_KCL);
+ModelFileRef g_fl_log_model_file(ASSET_FL_LOG_BMD);
+CollisionFileRef g_fl_log_collision_file(ASSET_FL_LOG_KCL);
 extern "C" {
 extern const int s_fl_maruta_max_roll_distance[1] = { 0x7d0000 };
-extern const ResourceDescriptor s_fl_maruta_resources
+extern const ResourceSpec s_fl_maruta_resources
         = { &g_fl_log_model_file, &g_fl_log_collision_file, &s_fl_maruta_clps_block };
 }
 

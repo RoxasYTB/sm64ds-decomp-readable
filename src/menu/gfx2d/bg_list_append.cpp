@@ -1,7 +1,7 @@
 #include "menu/gfx2d/bg_layer.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007BgList::append(Ov007BgLayer* layer)
+void MenuBgList::append(MenuBgLayer* layer)
 {
     if (head == 0) {
         tail = layer;

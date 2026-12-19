@@ -9,7 +9,7 @@ static const u16 kPlayerActorID = 0xbf;
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorID;
+    return actor->actor_id_value == kPlayerActorID;
 }
 
 daWarpkun_c* da_warpkun_c_class_init()
@@ -48,7 +48,7 @@ s32 daWarpkun_c::behavior()
     }
 
     md_cc_ac_c.clear();
-    md_cc_ac_c.Update();
+    md_cc_ac_c.refresh_frame();
     return 1;
 }
 

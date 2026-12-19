@@ -29,12 +29,12 @@ enum {
     GRIND_WINDOW = 0x320
 };
 
-extern ModelFile g_donguru_model_file;
-extern ClsnFile g_donguru_collision_file;
+extern ModelFileRef g_donguru_model_file;
+extern CollisionFileRef g_donguru_collision_file;
 
 extern CLPSBlock s_dgr_clps;
 
-void play_bank3_sound_at_position(unsigned int, const Vector3*);
+void play_bank3_sound_at_position(unsigned int, const FxVec3*);
 
 daDgr_c* da_dgr_c_class_init()
 {
@@ -71,8 +71,8 @@ s32 daDgr_c::init_resources()
 
 s32 daDgr_c::behavior()
 {
-    Vector3 dust_pos;
-    Vector3 quake_pos;
+    FxVec3 dust_pos;
+    FxVec3 quake_pos;
     s32 speed_divisor;
     s32 roll_frames;
 
@@ -151,7 +151,7 @@ s32 daDgr_c::behavior()
             dust_pos.y = m_base_pos_y - DUST_DROP;
             along = FX_SinIdx((u16)m_angle.y >> 4);
             dust_pos.z = along * DUST_REACH + m_pos.z;
-            m_dust_particle1 = Particle::System::New(
+            m_dust_particle1 = ParticleFx::EffectSystem::New(
                     m_dust_particle1,
                     DUST_EFFECT,
                     dust_pos.x,
@@ -168,7 +168,7 @@ s32 daDgr_c::behavior()
             dust_pos.x = m_pos.x - across * DUST_REACH;
             along = FX_SinIdx((u16)m_angle.y >> 4);
             dust_pos.z = m_pos.z - along * DUST_REACH;
-            m_dust_particle2 = Particle::System::New(
+            m_dust_particle2 = ParticleFx::EffectSystem::New(
                     m_dust_particle2,
                     DUST_EFFECT,
                     dust_pos.x,
@@ -224,11 +224,11 @@ int daDgr_c::enable_clsn_near_egg()
 {
     dActor_c* egg = closest_with_actor_id(YOSHI_EGG_ACTOR_ID);
     if (egg != 0) {
-        Vector3 aim_pos = m_pos;
+        FxVec3 aim_pos = m_pos;
         aim_pos.y += on_aimed_at_with_egg();
         if (vec3_dist(&m_pos, &egg->m_pos) < (m_clip_radius << 3)) {
             if (!m_mesh_collider.is_enabled()) {
-                m_mesh_collider.Enable(this);
+                m_mesh_collider.enable_for(this);
                 return 1;
             }
         }
@@ -236,5 +236,5 @@ int daDgr_c::enable_clsn_near_egg()
     return 0;
 }
 
-ModelFile g_donguru_model_file(ASSET_DONGURU_BMD);
-ClsnFile g_donguru_collision_file(ASSET_DONGURU_KCL);
+ModelFileRef g_donguru_model_file(ASSET_DONGURU_BMD);
+CollisionFileRef g_donguru_collision_file(ASSET_DONGURU_KCL);

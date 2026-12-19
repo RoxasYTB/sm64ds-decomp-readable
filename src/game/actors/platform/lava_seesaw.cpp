@@ -14,8 +14,8 @@ enum DaObjFlSeesawCAssetId {
 #define OBJ_FL_SEESAW_BEHAVIOR_SWING_COOLDOWN_FRAMES 30
 #define OBJ_FL_SEESAW_SWING_STEP 0x10
 
-extern ModelFile g_fl_shiso_model_file;
-extern ClsnFile g_fl_shiso_collision_file;
+extern ModelFileRef g_fl_shiso_model_file;
+extern CollisionFileRef g_fl_shiso_collision_file;
 extern CLPSBlock s_fl_shiso_clps_block;
 
 #pragma defer_codegen off
@@ -81,8 +81,8 @@ daObjFl_Seesaw_c* da_obj_fl_seesaw_c_class_init()
     return new daObjFl_Seesaw_c();
 }
 
-ModelFile g_fl_shiso_model_file(ASSET_FL_SHISO_BMD);
-ClsnFile g_fl_shiso_collision_file(ASSET_FL_SHISO_KCL);
+ModelFileRef g_fl_shiso_model_file(ASSET_FL_SHISO_BMD);
+CollisionFileRef g_fl_shiso_collision_file(ASSET_FL_SHISO_KCL);
 
 extern "C" SpawnInfo<daObjFl_Seesaw_c> g_profile_fl_seesaw = {
     da_obj_fl_seesaw_c_class_init, 77, 285, 0x00000002, 0x00000000, 0x00650000, 0x02000000, 0x00000000

@@ -10,7 +10,7 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daWater_Ring_c : dEnemyBase_c {
-    struct State {
+    struct MachineState {
         int (daWater_Ring_c::*m_init_slot)();
         int (daWater_Ring_c::*execute)();
     };
@@ -19,7 +19,7 @@ struct daWater_Ring_c : dEnemyBase_c {
     dBgCh_Actr m_with_mesh_clsn;
     dExtSimpleModel_c m_model;
     dExtAnmTexSRT_c m_texture_transformer;
-    const State* m_state;
+    const MachineState* m_state;
 
     s32 m_wobble_phase;
     s32 m_spin_phase;
@@ -46,7 +46,7 @@ struct daWater_Ring_c : dEnemyBase_c {
     int init_state_passed();
     int state_active();
     s32 init_state_active();
-    int set_state(const State* state);
+    int set_state(const MachineState* state);
     void update_model();
 };
 

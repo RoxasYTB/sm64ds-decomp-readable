@@ -6,11 +6,11 @@
 
 struct daObjCvNewsLift_c : dBgActor_c {
     dExtSimpleModel_c m_platform_models[4];
-    Matrix4x3 m_platform_mats[4];
+    Mat4x3 m_platform_mats[4];
     dBgW_KcMbg m_platform_colliders[4];
-    Vector3 m_home_pos;
-    Quaternion m_rotation;
-    Quaternion m_target_rotation;
+    FxVec3 m_home_pos;
+    QuatFx m_rotation;
+    QuatFx m_target_rotation;
     s32 m_ground_y;
     u32 m_motor_sound;
     u16 m_reset_timer;

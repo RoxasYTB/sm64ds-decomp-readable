@@ -44,25 +44,25 @@ CLPSBlock s_fl_amilift_clps_block = {
 extern "C" { }
 
 extern LiftState s_fl_amilift_states[];
-extern ModelFile g_fl_amilift_model_file;
-extern ClsnFile g_fl_amilift_collision_file;
+extern ModelFileRef g_fl_amilift_model_file;
+extern CollisionFileRef g_fl_amilift_collision_file;
 
 #pragma defer_codegen off
 
 daObjFl_Amilift_c::~daObjFl_Amilift_c()
 { }
 
-void daObjFl_Amilift_c::face_toward(Vector3* a, Vector3* b)
+void daObjFl_Amilift_c::face_toward(FxVec3* a, FxVec3* b)
 {
-    Vector3 v;
+    FxVec3 v;
     vec3_sub(&v, a, b);
-    m_prev_angle.y = cstd::atan2(v.x, v.z);
+    m_prev_angle.y = CoreLib::atan2(v.x, v.z);
 }
 
 int daObjFl_Amilift_c::move_along_path()
 {
-    Vector3 a;
-    Vector3 b;
+    FxVec3 a;
+    FxVec3 b;
     int r;
     update_pos(0);
     r = (vec3_horz_dist(&m_pos, &m_to) < FX32_CONST(105)) ? 0 : FX32_CONST(10);
@@ -140,7 +140,7 @@ void daObjFl_Amilift_c::state_wait()
                 return;
         }
         m_state = daObjFl_Amilift_c::STATE_FORWARD;
-        Vector3 v0, v1;
+        FxVec3 v0, v1;
         v0.x = m_to.x;
         v0.y = m_to.y;
         v0.z = m_to.z;
@@ -194,8 +194,8 @@ s32 daObjFl_Amilift_c::init_resources()
 {
     BMDFile* bmd;
     KCLFile* kcl;
-    Vector3 node_a;
-    Vector3 node_b;
+    FxVec3 node_a;
+    FxVec3 node_b;
     unsigned char b;
 
     bmd = dExtSimpleModel_c::load_file(g_fl_amilift_model_file);
@@ -216,10 +216,10 @@ s32 daObjFl_Amilift_c::init_resources()
     m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_FL_AMILIFT_CLSN_SCALE, m_angle.y, s_fl_amilift_clps_block);
 
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
-    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
+    m_mesh_collider.set_stood_on_callback((::on_stood_upon)&on_stood_upon);
 
     m_path_ptr.from_id(param1 & OBJ_FL_AMILIFT_PATH_ID_PARAM_MASK);
-    m_node_count = m_path_ptr.NumNodes();
+    m_node_count = m_path_ptr.count_points();
     m_node_index = 1;
 
     m_from.x = m_pos.x;
@@ -244,8 +244,8 @@ s32 daObjFl_Amilift_c::init_resources()
     return 1;
 }
 
-ModelFile g_fl_amilift_model_file(ASSET_FL_AMILIFT_BMD);
-ClsnFile g_fl_amilift_collision_file(ASSET_FL_AMILIFT_KCL);
+ModelFileRef g_fl_amilift_model_file(ASSET_FL_AMILIFT_BMD);
+CollisionFileRef g_fl_amilift_collision_file(ASSET_FL_AMILIFT_KCL);
 
 LiftState s_fl_amilift_states[3] = {
     { &daObjFl_Amilift_c::state_wait },
@@ -255,14 +255,14 @@ LiftState s_fl_amilift_states[3] = {
 
 void daObjFl_Amilift_c::on_stood_on(dActor_c* other)
 {
-    u8 isPlayer = other->actorID == ACTOR_PLAYER;
+    u8 isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_rider_on = 1;
 }
 
 #pragma push
 #pragma long_calls on
-void daObjFl_Amilift_c::StoodOnCallback(dBgW* collider, daObjFl_Amilift_c* self, dActor_c* other)
+void daObjFl_Amilift_c::on_stood_upon(dBgW* collider, daObjFl_Amilift_c* self, dActor_c* other)
 {
     self->on_stood_on(other);
 }

@@ -9,11 +9,11 @@
 extern "C" {
 #endif
 
-extern u32 fsi_default_dma_no;
-extern s32 fsi_card_lock_id;
-extern CARDRomRegion fsi_ovt9;
-extern CARDRomRegion fsi_ovt7;
-extern FSArchive fsi_arc_rom;
+extern u32 g_fs_default_dma_no;
+extern s32 g_fs_card_lock_id;
+extern CARDRomRegion g_fs_overlay_table9;
+extern CARDRomRegion g_fs_overlay_table7;
+extern FSArchive g_fs_rom_archive;
 
 void FSi_InitRom(u32 default_dma_no);
 

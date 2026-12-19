@@ -12,18 +12,18 @@ enum {
 extern s16 s_suisou_minimap_scales[1];
 extern u16 s_suisou_minimap_tiles[1];
 extern u32 s_suisou_star_camera[1];
-extern ObjTable s_suisou_area0_obj_table;
-extern ObjTable s_suisou_obj_table;
-extern Area s_suisou_areas[1];
-extern ViewEntry s_suisou_views[1];
+extern CourseObjectList s_suisou_area0_obj_table;
+extern CourseObjectList s_suisou_obj_table;
+extern CourseArea s_suisou_areas[1];
+extern CourseViewEntry s_suisou_views[1];
 extern u8 s_suisou_fog[16];
-extern ObjSubTable s_suisou_area0_obj_sub_tables[2];
-extern LevelRec s_suisou_level_info;
-extern StandardEntry s_suisou_area0_objects[2];
+extern CourseObjectSubList s_suisou_area0_obj_sub_tables[2];
+extern CourseRecord s_suisou_level_info;
+extern CourseObject s_suisou_area0_objects[2];
 extern CLPSBlock s_suisou_clps;
-extern ObjSubTable s_suisou_obj_sub_tables[6];
-extern StandardEntry s_suisou_entrances[4];
-extern SimpleEntry s_suisou_area0_simple_objects[65];
+extern CourseObjectSubList s_suisou_obj_sub_tables[6];
+extern CourseObject s_suisou_entrances[4];
+extern CourseSimpleObject s_suisou_area0_simple_objects[65];
 
 u16 s_suisou_minimap_tiles[1] = { 0x07c8 };
 
@@ -31,15 +31,15 @@ s16 s_suisou_minimap_scales[1] = { 0x0c80 };
 
 u32 s_suisou_star_camera[1] = { 0x00000004 };
 
-ObjTable s_suisou_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_suisou_area0_obj_sub_tables[0] };
+CourseObjectList s_suisou_area0_obj_table = { 0x0002, { 0x00, 0x00 }, &s_suisou_area0_obj_sub_tables[0] };
 
-ObjTable s_suisou_obj_table = { 0x0006, { 0x00, 0x00 }, &s_suisou_obj_sub_tables[0] };
+CourseObjectList s_suisou_obj_table = { 0x0006, { 0x00, 0x00 }, &s_suisou_obj_sub_tables[0] };
 
-Area s_suisou_areas[1] = { { (struct ObjTable*)&s_suisou_area0_obj_table, 0, 0x00, { 0x00, 0x0a, 0x00 } } };
+CourseArea s_suisou_areas[1] = { { (struct CourseObjectList*)&s_suisou_area0_obj_table, 0, 0x00, { 0x00, 0x0a, 0x00 } } };
 
-ViewEntry s_suisou_views[1] = { { 0x02, 0xff, 0x0000, (s16)0xfed4, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
+CourseViewEntry s_suisou_views[1] = { { 0x02, 0xff, 0x0000, (s16)0xfed4, 0x0000, { 0x00, 0x00 }, 0x0000, 0x0000 } };
 
-ObjSubTable s_suisou_area0_obj_sub_tables[2] = {
+CourseObjectSubList s_suisou_area0_obj_sub_tables[2] = {
     { LVL_OBJ_STANDARD, 2, { 0, 0 }, &s_suisou_area0_objects[0] },
     { LVL_OBJ_SIMPLE, 65, { 0, 0 }, &s_suisou_area0_simple_objects[0] },
 };
@@ -48,19 +48,19 @@ u8 s_suisou_fog[16] = {
     0x00, 0xff, 0xff, 0xff, 0x10, 0x27, 0x20, 0x4e, 0x01, 0x00, 0x70, 0xc0, 0x00, 0x00, 0x70, 0x94,
 };
 
-LevelRec s_suisou_level_info = { (struct CLPSBlock*)&s_suisou_clps,
-                                 (struct ObjTable*)&s_suisou_obj_table,
+CourseRecord s_suisou_level_info = { (struct CLPSBlock*)&s_suisou_clps,
+                                 (struct CourseObjectList*)&s_suisou_obj_table,
                                  ASSET_SUISOU_ALL_BMD,
                                  ASSET_SUISOU_KCL,
                                  ASSET_SUISOU_ICG_BIN,
                                  ASSET_SUISOU_ICL_BIN,
-                                 (struct Area*)&s_suisou_areas[0],
+                                 (struct CourseArea*)&s_suisou_areas[0],
                                  0x01,
                                  0x00,
                                  0x0320,
                                  0x0000002f };
 
-StandardEntry s_suisou_area0_objects[2] = {
+CourseObject s_suisou_area0_objects[2] = {
     { 0x0031, 0x0000, (s16)0xf1f0, 0x0000, 0x0000, 0x0000, 0x0000, 0x00f8 },
     { 0x0031, 0x0000, (s16)0xf1f0, 0x0000, 0x0000, 0x0000, 0x0000, 0x0017 },
 };
@@ -74,7 +74,7 @@ CLPSBlock s_suisou_clps = {
       CLPS_UNUSED_ENTRY },
 };
 
-ObjSubTable s_suisou_obj_sub_tables[6] = {
+CourseObjectSubList s_suisou_obj_sub_tables[6] = {
     { LVL_OBJ_VIEW, 1, { 0, 0 }, &s_suisou_views[0] },
     { LVL_OBJ_MINIMAP_TILE, 1, { 0, 0 }, &s_suisou_minimap_tiles[0] },
     { LVL_OBJ_ENTRANCE, 4, { 0, 0 }, &s_suisou_entrances[0] },
@@ -83,14 +83,14 @@ ObjSubTable s_suisou_obj_sub_tables[6] = {
     { LVL_OBJ_STAR_CAMERA, 1, { 0, 0 }, &s_suisou_star_camera[0] },
 };
 
-StandardEntry s_suisou_entrances[4] = {
+CourseObject s_suisou_entrances[4] = {
     { 0x0000, 0x0000, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0x0000, 0x0080 },
     { 0x0000, (s16)0xfe0c, (s16)0xfd44, 0x0000, 0x0000, 0x0000, 0x0000, 0x0080 },
     { 0x0000, (s16)0xff38, (s16)0xfd44, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0080 },
     { 0x0000, 0x015e, (s16)0xfd44, (s16)0xfe70, 0x0000, 0x0000, 0x0000, 0x0080 },
 };
 
-SimpleEntry s_suisou_area0_simple_objects[65] = {
+CourseSimpleObject s_suisou_area0_simple_objects[65] = {
     { 0x2226, (s16)0xf6a0, (s16)0xee6c, (s16)0xf6a0 }, { 0x2226, (s16)0xf6a0, (s16)0xee6c, 0x08fc },
     { 0x2226, 0x0960, (s16)0xee6c, 0x08fc },           { 0x2226, 0x0960, (s16)0xee6c, (s16)0xf6a0 },
     { 0x023f, 0x0000, (s16)0xef66, 0x0000 },           { 0xe225, 0x0000, (s16)0xf1ed, 0x01f4 },
