@@ -47,6 +47,11 @@ enum daMoray_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
+#include "Sublevel.h"
+
+#define MORAY_LAST_CYL_SEGMENT 6   /* mCylSegment cycles 0..6, one collision cylinder per frame */
+#define MORAY_VARIANT_STAR_1 2     /* the eel that guards star 1 (entrance 1 or star 1 uncollected) */
+#define MORAY_VARIANT_STAR_2 1     /* the eel that guards star 2 (entrance 2 or star 2 uncollected) */
 
 #define MORAY_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
 
@@ -189,7 +194,7 @@ void daMoray_c::UpdateHitCylinders() {
     }
 
     this->mCylSegment++;
-    if (this->mCylSegment > 6)
+    if (this->mCylSegment > MORAY_LAST_CYL_SEGMENT)
         this->mCylSegment = 0;
 
     idx = this->mCylSegment;
@@ -699,9 +704,9 @@ s32 daMoray_c::InitResources()
     mStarUniqueID = 0;
     mBlendAnmModel.speed = FX32_ONE;
 
-    if (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0) {
+    if (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0) {
         /* Entrance 1, or star 1 still uncollected: only variant 2. */
-        if (mVariant == 2) {
+        if (mVariant == MORAY_VARIANT_STAR_1) {
             mHomePos.y -= FX32_CONST(128);
             mPathNodeIndex = 8;
             if (mPathNodeIndex >= mPathNodeCount)
@@ -711,9 +716,9 @@ s32 daMoray_c::InitResources()
         } else {
             return 0;
         }
-    } else if (gCurrentStarId == 2 || IsStarCollected(SublevelToLevel(8), 2) == 0) {
+    } else if (gCurrentStarId == 2 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 2) == 0) {
         /* Entrance 2, or star 2 still uncollected: only variant 1. */
-        if (mVariant == 1) {
+        if (mVariant == MORAY_VARIANT_STAR_2) {
             /* Held (| 0x50). Behavior releases it with | 0x40. */
             spawned = Spawn(ACTOR_STAR, mStarParam | 0x50, mPos, 0, mAreaId, -1);
             if (spawned != 0) {

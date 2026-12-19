@@ -28,6 +28,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
+#include "GameMode.h"
+
+#define MENBO_TUMBLE_KICKED 3 /* mDeathTumble after a kick-type hit: it spins onto its back while it dies */
 
 #define MENBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
 #define MENBO_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
@@ -217,7 +220,7 @@ void daMenbo_c::HandleContact() {
         return;
     }
     if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EXPLOSION)) {
-        mDeathTumble = 3;
+        mDeathTumble = MENBO_TUMBLE_KICKED;
         mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         return;
@@ -244,7 +247,7 @@ void daMenbo_c::HandleContact() {
  * the skeeter is on the water: record that line, mark mOnWater, ripple.
  * A higher floor is the line instead, and either way Y is clamped up to it. */
 void daMenbo_c::UpdateSurfaceY() {
-    if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
+    if (IsGameMode(GAME_MODE_CASTLE_FALL) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
         this->UpdateLegRipples();
         return;
     }
@@ -638,7 +641,7 @@ int daMenbo_c::Behavior()
         UpdateModelMatrix();
         if (mDeathState == ENEMY_DEATH_NONE)
             PoofDust();
-        if (mDeathTumble == 3) {
+        if (mDeathTumble == MENBO_TUMBLE_KICKED) {
             ApproachLinear(mAngle.x, -32767, DEG(7.03125));
             if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
                 mAngle.y += DEG(22.5);
@@ -751,7 +754,7 @@ int daMenbo_c::InitResources()
     mExtraCoinCount = MENBO_EXTRA_COIN_COUNT;
     mVertAccel = -FX32_CONST(3);
 
-    if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
+    if (IsGameMode(GAME_MODE_CASTLE_FALL) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
         mSurfaceY = mPos.y;
         mAnchorPos.x = mPos.x;
         mAnchorPos.y = mPos.y;
