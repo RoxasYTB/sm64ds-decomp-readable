@@ -15,6 +15,11 @@ enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_K
 #include "daObjKm2_Agaru_c.h"
 #include "SharedFilePtr.h"
 
+/* mState. */
+#define STATE_WAIT_RIDER 0
+#define STATE_RISE 1
+#define STATE_LOWER 2
+
 struct KCL_File;
 
 extern ClsnFile gKm2AgaruCollisionFile;  /* the KCL */
@@ -54,18 +59,18 @@ s32 daObjKm2_Agaru_c::InitResources() {
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
     mWaitTimer = 0;
-    mState = 0;
+    mState = STATE_WAIT_RIDER;
     mRestY = mPos.y;
     return 1;
 }
 
 s32 daObjKm2_Agaru_c::Behavior() {
     switch (mState) {
-    case 0:
+    case STATE_WAIT_RIDER:
         if (mStoodOn)
             mState++;
         break;
-    case 1:
+    case STATE_RISE:
         if (mWaitTimer >= kWaitFrames) {
             mPos.y += kRideSpeed;
             int top = mRestY + kRideHeight;
@@ -78,13 +83,13 @@ s32 daObjKm2_Agaru_c::Behavior() {
             mWaitTimer++;
         }
         break;
-    case 2:
+    case STATE_LOWER:
         if (mWaitTimer >= kWaitFrames) {
             mPos.y -= kRideSpeed;
             int bottom = mRestY;
             if (mPos.y <= bottom) {
                 mPos.y = bottom;
-                mState = 0;
+                mState = STATE_WAIT_RIDER;
                 mWaitTimer = 0;
             }
         } else {

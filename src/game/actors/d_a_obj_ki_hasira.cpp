@@ -69,6 +69,11 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_KI_HASIRA_DAI 59
 
+/* mState. */
+#define STATE_WAIT_PLAYER 0
+#define STATE_TURN 1
+#define STATE_TOPPLE 2
+
 /* This class's model and collision files (ov016 .bss) and the CLPS block
  * dBgW_KcMbg::SetFile is handed (ov016 .data). */
 extern ModelFile RockPillar_ModelFile;
@@ -126,7 +131,7 @@ s32 daObjKi_Hasira_c::Behavior() {
     }
 
     switch (mState) {
-    case 0: /* wait for a player to come within 1300 units */
+    case STATE_WAIT_PLAYER: /* wait for a player to come within 1300 units */
         mTarget = ClosestPlayer();
         if (mTarget != 0) {
             if (Vec3_Dist(&mPos, &targetPos) < FX32_CONST(1300)) {
@@ -137,7 +142,7 @@ s32 daObjKi_Hasira_c::Behavior() {
         }
         break;
 
-    case 1: /* turn to face them for ten frames */
+    case STATE_TURN: /* turn to face them for ten frames */
         if (mTarget != 0) {
             s16 angle = Vec3_HorzAngle(&mPos, &targetPos);
             ApproachLinear(mAngle.y, angle, 0x400);
@@ -146,7 +151,7 @@ s32 daObjKi_Hasira_c::Behavior() {
         }
         break;
 
-    case 2: { /* topple, faster every frame, and crash */
+    case STATE_TOPPLE: { /* topple, faster every frame, and crash */
         mFallAccel += 4;
         mFallSpeed += mFallAccel;
         mAngle.x += mFallSpeed;

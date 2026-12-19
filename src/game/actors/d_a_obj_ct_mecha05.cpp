@@ -38,6 +38,12 @@ enum daObjCtMecha05_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
+/* mState. */
+#define STATE_WAIT 0
+#define STATE_PULL_BACK 1
+#define STATE_SWING 2
+#define STATE_RETURN 3
+
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x5c2, collision file 0x5c3). mwcc emits
  * __sinit_d_a_obj_ct_mecha05.cpp from those definitions. The definitions
@@ -127,7 +133,7 @@ int daObjCtMecha05_c::Behavior() {
     mTravel += mHorzSpeed;
 
     switch (mState) {
-    case 0:
+    case STATE_WAIT:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
         if (gLevelEntryBand == 2) {
@@ -140,7 +146,7 @@ int daObjCtMecha05_c::Behavior() {
         mHorzSpeed = -FX32_CONST(8);
         break;
 
-    case 1:
+    case STATE_PULL_BACK:
         mHorzSpeed += 0xbae;
         if (mHorzSpeed > 0) {
             if (DecIfAbove0_Short(&mStateTimer) != 0) {
@@ -152,7 +158,7 @@ int daObjCtMecha05_c::Behavior() {
         }
         break;
 
-    case 2: {
+    case STATE_SWING: {
         int d = mTravel;
         if (d == 0xfa000 || FX_MUL((0xfa000 - d), (0xfa000 - mPrevTravel)) < 0) {
             int sp = mHorzSpeed;
@@ -181,7 +187,7 @@ int daObjCtMecha05_c::Behavior() {
         break;
     }
 
-    case 3:
+    case STATE_RETURN:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
         mHorzSpeed = -FX32_CONST(5);
@@ -200,7 +206,7 @@ int daObjCtMecha05_c::Behavior() {
 
 /* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::ResetToHome() {
-    mState = 0;
+    mState = STATE_WAIT;
     mTravel = 0;
     mHorzSpeed = 0;
     mPos.x = mHomePos.x;

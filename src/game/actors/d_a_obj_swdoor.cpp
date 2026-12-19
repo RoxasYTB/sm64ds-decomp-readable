@@ -31,6 +31,11 @@
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
+/* mState, UpdateShutter's step. */
+#define STATE_WAIT_EVENT 0
+#define STATE_TURN 1
+#define STATE_DONE 2
+
 /* No source here: both destructor variants come from the ONE
  * inline body in include/daObjSwdoor_c.h, which the class's descendants need
  * visible to inline its vptr store.
@@ -80,7 +85,7 @@ s32 daObjSwdoor_c::Render() {
  *   2  done. */
 s32 daObjSwdoor_c::UpdateShutter() {
     switch (mState) {
-    case 0:
+    case STATE_WAIT_EVENT:
         if (Event::GetBit(mEventBit) != 0) {
             if (DecIfAbove0_Byte(&mTimer) == 0) {
                 mTimer = 64;
@@ -90,7 +95,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
             }
         }
         break;
-    case 1:
+    case STATE_TURN:
         if (DecIfAbove0_Byte(&mTimer) != 0) {
             if (mTurnDir != 0) {
                 mAngle.y += 0x100;
@@ -102,7 +107,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
             mFlags |= MFLAG_CLIP_BEHAVIOR;
         }
         break;
-    case 2:
+    case STATE_DONE:
         break;
     }
 
@@ -126,7 +131,7 @@ s32 daObjSwdoor_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
     mMeshCollider.Enable(this);
     mTurnDir = param1 & 1;
     mEventBit = (param1 >> 1) & 0x1f;
-    mState = 0;
+    mState = STATE_WAIT_EVENT;
     mTimer = 5;
     return 1;
 }
