@@ -4997,8 +4997,8 @@ int daPly_c::TryStartLevelEntryEvent() {
 
     switch (state) {
     case SUBLEVEL_CASTLE_1F:
-        if ((gSaveBlock.file.flags2 & 0x200) == 0) {
-            gSaveBlock.file.flags2 |= 0x200;
+        if ((gSaveBlock.file.flags2 & FILE_FLAGS2_CASTLE_1F_INTRO_DONE) == 0) {
+            gSaveBlock.file.flags2 |= FILE_FLAGS2_CASTLE_1F_INTRO_DONE;
             /* First entry constructs it: guard, three stores, ~Vector3() registration. */
             static Vector3 sLevelIntroOff(0, FX32_CONST(150), FX32_CONST(100));
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
@@ -7483,7 +7483,7 @@ int daPly_c::UpdateCollectEnd() {
     if (this->FinishedAnim()) {
         if (mStateStep == PLAYER_NOCTRL_STEP_CHANGE_CAP) {
             if (!IsVsMode()) {
-                if ((gSaveBlock.file.flags2 & 0x10000000) == 0 &&
+                if ((gSaveBlock.file.flags2 & FILE_FLAGS2_FIRST_CAP_EVENT_DONE) == 0 &&
                     SaveData::IsCharacterUnlocked(PLAYER_CHAR_MARIO) == 0 && mHatCharacter == PLAYER_CHAR_MARIO &&
                     mPrevCharacter == PLAYER_CHAR_YOSHI) {
                     mStateStep = PLAYER_NOCTRL_STEP_FIRST_CAP_EVENT;
