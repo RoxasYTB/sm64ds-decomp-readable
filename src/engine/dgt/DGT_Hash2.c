@@ -27,11 +27,11 @@ int SHA1Reset(SHA1Context *context) {
     context->Length_Low = 0;
     context->Length_High = 0;
     context->Message_Block_Index = 0;
-    context->Intermediate_Hash[0] = 0x67452301;
-    context->Intermediate_Hash[1] = 0xefcdab89;
-    context->Intermediate_Hash[2] = 0x98badcfe;
-    context->Intermediate_Hash[3] = 0x10325476;
-    context->Intermediate_Hash[4] = 0xc3d2e1f0;
+    context->Intermediate_Hash[0] = SHA1_H0;
+    context->Intermediate_Hash[1] = SHA1_H1;
+    context->Intermediate_Hash[2] = SHA1_H2;
+    context->Intermediate_Hash[3] = SHA1_H3;
+    context->Intermediate_Hash[SHA1_NUM_WORDS - 1] = SHA1_H4;
     context->Computed = 0;
     context->Corrupted = 0;
     return 0;
@@ -53,13 +53,13 @@ int SHA1Result(SHA1Context *context, unsigned char *out) {
         return r;
     if (context->Computed == 0) {
         SHA1PadMessage(context);
-        for (i = 0; i < 64; i++)
+        for (i = 0; i < SHA1_BLOCK_SIZE; i++)
             context->Message_Block[i] = 0;
         context->Length_Low = 0;
         context->Length_High = 0;
         context->Computed = 1;
     }
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < SHA1_HASH_SIZE; i++) {
         unsigned int idx = i >> 2;
         int shift = (3 - (i & 3)) * 8;
         out[i] = (unsigned char)(context->Intermediate_Hash[idx] >> shift);
@@ -78,8 +78,8 @@ int SHA1Input(SHA1Context *context, const u8 *p, int count) {
     if (context == 0 || p == 0)
         return 1;
     if (context->Computed != 0) {
-        context->Corrupted = 3;
-        return 3;
+        context->Corrupted = SHA1_STATE_ERROR;
+        return SHA1_STATE_ERROR;
     }
     if (context->Corrupted != 0)
         return context->Corrupted;
@@ -91,7 +91,7 @@ int SHA1Input(SHA1Context *context, const u8 *p, int count) {
             if (context->Length_High == 0)
                 context->Corrupted = 1;
         }
-        if (context->Message_Block_Index == 64)
+        if (context->Message_Block_Index == SHA1_BLOCK_SIZE)
             SHA1ProcessMessageBlock(context);
         p++;
     }
@@ -128,7 +128,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     T4 K;
     int t;
     unsigned int temp;
-    unsigned int W[80];
+    unsigned int W[SHA1_NUM_ROUNDS];
     unsigned int A, B, C, D, E;
     unsigned int save[2];
     unsigned char *blk;
@@ -142,14 +142,14 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
         ((unsigned int *)blk)[14] = 0;
     }
 
-    for (t = 0; t < 16; t++) {
+    for (t = 0; t < SHA1_BLOCK_SIZE / 4; t++) {
         W[t] = (unsigned int)context->Message_Block[t * 4] << 24;
         W[t] |= (unsigned int)context->Message_Block[t * 4 + 1] << 16;
         W[t] |= (unsigned int)context->Message_Block[t * 4 + 2] << 8;
         W[t] |= (unsigned int)context->Message_Block[t * 4 + 3];
     }
 
-    for (t = 16; t < 80; t++) {
+    for (t = SHA1_BLOCK_SIZE / 4; t < SHA1_NUM_ROUNDS; t++) {
         W[t] = SHA1CircularShift(1, W[t - 3] ^ W[t - 8] ^ W[t - 14] ^ W[t - 16]);
     }
 
@@ -159,7 +159,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     D = context->Intermediate_Hash[3];
     E = context->Intermediate_Hash[4];
 
-    for (t = 0; t < 20; t++) {
+    for (t = 0; t < SHA1_ROUNDS_PER_K; t++) {
         temp = SHA1CircularShift(5, A) + ((B & C) | ((~B) & D)) + E + W[t] + K.w[0];
         E = D;
         D = C;
@@ -168,7 +168,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
         A = temp;
     }
 
-    for (t = 20; t < 40; t++) {
+    for (t = SHA1_ROUNDS_PER_K; t < 2 * SHA1_ROUNDS_PER_K; t++) {
         temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[1];
         E = D;
         D = C;
@@ -177,7 +177,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
         A = temp;
     }
 
-    for (t = 40; t < 60; t++) {
+    for (t = 2 * SHA1_ROUNDS_PER_K; t < 3 * SHA1_ROUNDS_PER_K; t++) {
         temp = SHA1CircularShift(5, A) + ((B & C) | (B & D) | (C & D)) + E + W[t] + K.w[2];
         E = D;
         D = C;
@@ -186,7 +186,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
         A = temp;
     }
 
-    for (t = 60; t < 80; t++) {
+    for (t = 3 * SHA1_ROUNDS_PER_K; t < SHA1_NUM_ROUNDS; t++) {
         temp = SHA1CircularShift(5, A) + (B ^ C ^ D) + E + W[t] + K.w[3];
         E = D;
         D = C;
@@ -199,7 +199,7 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
     context->Intermediate_Hash[1] += B;
     context->Intermediate_Hash[2] += C;
     context->Intermediate_Hash[3] += D;
-    context->Intermediate_Hash[4] += E;
+    context->Intermediate_Hash[SHA1_NUM_WORDS - 1] += E;
     context->Message_Block_Index = 0;
 
     if (sDgtOverlayTableMode != 0) {
@@ -213,30 +213,30 @@ void SHA1ProcessMessageBlock(SHA1Context *context) {
  * 64-bit length no longer fits, then store the length big-endian in the last
  * eight bytes and process the final block. */
 void SHA1PadMessage(SHA1Context *context) {
-    if (context->Message_Block_Index > 55) {
-        context->Message_Block[context->Message_Block_Index++] = 0x80;
-        while (context->Message_Block_Index < 64) {
+    if (context->Message_Block_Index > SHA1_LENGTH_OFFSET - 1) {
+        context->Message_Block[context->Message_Block_Index++] = SHA1_PAD_BYTE;
+        while (context->Message_Block_Index < SHA1_BLOCK_SIZE) {
             context->Message_Block[context->Message_Block_Index++] = 0;
         }
         SHA1ProcessMessageBlock(context);
-        while (context->Message_Block_Index < 56) {
+        while (context->Message_Block_Index < SHA1_LENGTH_OFFSET) {
             context->Message_Block[context->Message_Block_Index++] = 0;
         }
     } else {
-        context->Message_Block[context->Message_Block_Index++] = 0x80;
-        while (context->Message_Block_Index < 56) {
+        context->Message_Block[context->Message_Block_Index++] = SHA1_PAD_BYTE;
+        while (context->Message_Block_Index < SHA1_LENGTH_OFFSET) {
             context->Message_Block[context->Message_Block_Index++] = 0;
         }
     }
 
-    context->Message_Block[56] = context->Length_High >> 24;
-    context->Message_Block[57] = context->Length_High >> 16;
-    context->Message_Block[58] = context->Length_High >> 8;
-    context->Message_Block[59] = context->Length_High;
-    context->Message_Block[60] = context->Length_Low >> 24;
-    context->Message_Block[61] = context->Length_Low >> 16;
-    context->Message_Block[62] = context->Length_Low >> 8;
-    context->Message_Block[63] = context->Length_Low;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 0] = context->Length_High >> 24;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 1] = context->Length_High >> 16;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 2] = context->Length_High >> 8;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 3] = context->Length_High;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 4] = context->Length_Low >> 24;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 5] = context->Length_Low >> 16;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 6] = context->Length_Low >> 8;
+    context->Message_Block[SHA1_LENGTH_OFFSET + 7] = context->Length_Low;
 
     SHA1ProcessMessageBlock(context);
 }

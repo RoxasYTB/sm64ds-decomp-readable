@@ -44,7 +44,7 @@ u8 *ThrowContext::FindHandler(struct ActionCursor *src, int *flag) {
 
     for (;; state = EH_NextAction(&buf)) {
         switch (state) {
-        case 12:
+        case EH_ACTION_CATCH_BLOCK:
         {
             ExCatchBlock catchBlock;
             u8 *cur = buf.iterator.mAction;
@@ -57,7 +57,7 @@ u8 *ThrowContext::FindHandler(struct ActionCursor *src, int *flag) {
             break;
         }
 
-        case 15:
+        case EH_ACTION_SPECIFICATION:
         {
             ExSpecification spec;
             u8 *cur = buf.iterator.mAction;
@@ -72,24 +72,24 @@ u8 *ThrowContext::FindHandler(struct ActionCursor *src, int *flag) {
         }
 
         case 1:
-        case 14:
+        case EH_ACTION_TERMINATE:
         default:
             std::terminate();
             break;
 
         case 0:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 10:
-        case 11:
-        case 13:
-        case 16:
+        case EH_ACTION_DESTROY_LOCAL:
+        case EH_ACTION_DESTROY_LOCAL_COND:
+        case EH_ACTION_DESTROY_LOCAL_POINTER:
+        case EH_ACTION_DESTROY_LOCAL_ARRAY:
+        case EH_ACTION_DESTROY_BASE:
+        case EH_ACTION_DESTROY_MEMBER:
+        case EH_ACTION_DESTROY_MEMBER_COND:
+        case EH_ACTION_DESTROY_MEMBER_ARRAY:
+        case EH_ACTION_DELETE_POINTER:
+        case EH_ACTION_DELETE_POINTER_COND:
+        case EH_ACTION_ACTIVE_CATCH_BLOCK:
+        case EH_ACTION_CATCH_BLOCK_32:
         case 17:
         case 18:
         case 19:

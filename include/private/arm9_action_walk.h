@@ -4,6 +4,7 @@
 #include "types.h"
 #include "MWCPlusLib.h"
 #include "private/throw_context.h"
+#include "private/eh_action.h"
 
 /* The 0x18-byte cursor EH_HandleThrow keeps on its stack: the action iterator
  * EH_FindActionTable fills, and one word nothing in this image reads.
