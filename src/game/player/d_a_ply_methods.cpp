@@ -1233,6 +1233,34 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
 #define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
 #define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+#define SLEEP_BUBBLE_SHRINK_FIRST_FRAME 6      /* Yoshi sleep anim: frames in which the bubble scale shrinks */
+#define SLEEP_BUBBLE_SHRINK_LAST_FRAME 0x1c
+#define SLEEP_BUBBLE_GROW_FIRST_FRAME 0x24      /* Yoshi sleep anim: frames in which the bubble scale grows */
+#define SLEEP_BUBBLE_GROW_LAST_FRAME 0x3a
+#define SLEEP_BUBBLE_POP_FRAME 0x3b             /* Yoshi sleep anim: frame that nudges the scale up when mStateArg is set */
+#define SLEEP_BUBBLE_STEP 0x180                 /* bubble scale change a frame while shrinking or growing slowly */
+#define SLEEP_BUBBLE_FAST_STEP 0x300            /* growth a frame once the scale has reached SLEEP_BUBBLE_FAST_FROM */
+#define SLEEP_BUBBLE_FAST_FROM 0x2800
+#define SLEEP_BUBBLE_POP_STEP 0x10              /* growth at the pop frame */
+#define LOW_HEALTH_TIRED_MAX 2                  /* health at or below which the idle player starts the tired anim */
+#define TURN_RAMP_MAX 24                        /* St_Walk: mTurnRamp ceiling */
+#define TURN_RAMP_DECAY 2                       /* St_Walk: mTurnRamp lost a frame when the turn is not sharp */
+#define TURN_DIVISOR_MIN 4                      /* St_Walk: smallest turn divisor (fastest turn) */
+#define TURN_DIVISOR_MAX 16                     /* St_Walk: largest turn divisor (slowest turn) */
+#define WALK_TIMER_FRAMES 60                    /* St_Walk: mStateTimer set at rest and while slower than 10 units a frame */
+#define WALK_START_TIMER_FRAMES 16              /* St_Walk_Init: mWalkTimer when coming from the wait state */
+#define WALK_FAST_WAIT_FRAMES 16                /* St_Walk: mStateWaitTimer once faster than 38 units a frame */
+#define NUM_DASH_VOICES 4                       /* sDashVoices entries */
+#define WALK_SOFT_STEP_FRAMES 0x17              /* St_Walk: mStateStep counts frames; from here on the soft step anim plays */
+#define WALK_SLOW_SOUND_FRAMES 0x1e             /* from here on the slow-walk step sound plays */
+#define BONK_TIMER_FRAMES 16                    /* St_Bonk_Init: mStateTimer */
+#define BURN_TIMER_FRAMES 81                    /* burning: mStateTimer */
+#define BURN_WORK_STEP 2                        /* burning: mStateWork grows by this each frame */
+#define BURN_WORK_END 0xa0                      /* burning ends once mStateWork reaches this */
+#define ELECTROCUTE_WORK_UNDERWATER 2           /* St_Electrocute mStateWork bit: shocked while underwater */
+#define ELECTROCUTE_FRAMES 30                   /* St_Electrocute_Init: mStateTimer */
+#define ELECTROCUTE_INVINCIBLE_FRAMES 30        /* St_Electrocute_Init: mInvincibleTimer */
+#define SPAT_OUT_FRAMES 4                       /* mStateTimer of a player spat out of Yoshi's mouth */
 #define LEDGE_REACH 64                        /* FindLedge: units ahead of the player where the probe looks */
 #define LEDGE_REACH_MEGA 208                    /* the same when Mega */
 #define LEDGE_PROBE_HEIGHT 200                  /* FindLedge: units above the player the probe starts */
@@ -12298,14 +12326,14 @@ void daPly_c::UpdateSleepBubble() {
         v = (u32)(anim.currFrame << 4) >> 0x10;
     }
 
-    if (v >= 6 && v <= 0x1c) {
-        r4 -= 0x180;
-    } else if (v >= 0x24 && v <= 0x3a) {
-        if (r4 < 0x2800) r4 += 0x180;
-        else r4 += 0x300;
-    } else if (v == 0x3b) {
+    if (v >= SLEEP_BUBBLE_SHRINK_FIRST_FRAME && v <= SLEEP_BUBBLE_SHRINK_LAST_FRAME) {
+        r4 -= SLEEP_BUBBLE_STEP;
+    } else if (v >= SLEEP_BUBBLE_GROW_FIRST_FRAME && v <= SLEEP_BUBBLE_GROW_LAST_FRAME) {
+        if (r4 < SLEEP_BUBBLE_FAST_FROM) r4 += SLEEP_BUBBLE_STEP;
+        else r4 += SLEEP_BUBBLE_FAST_STEP;
+    } else if (v == SLEEP_BUBBLE_POP_FRAME) {
         if (mStateArg != 0)
-            r4 += 0x10;
+            r4 += SLEEP_BUBBLE_POP_STEP;
     }
 
     if (r4 < DEG(5.625)) r4 = DEG(5.625);
@@ -12317,7 +12345,7 @@ void daPly_c::UpdateSleepBubble() {
 
 /* ST_WAIT: the Y-button dash charge, or the idle anims (cold, then asleep after 1800 frames). */
 int daPly_c::UpdateWaitAnim() {
-    typedef struct { u16 flags; char pad[22]; } Entry24;
+    typedef struct { u16 flags; char pad[CONTROLLER_INPUT_STRIDE - sizeof(u16)]; } Entry24;
     extern Entry24 gControllerInputsHeld[];
     extern dCamera_c *gCamera;
 
@@ -12379,7 +12407,7 @@ int daPly_c::UpdateWaitAnim() {
                 SetAnim(PLAYER_ANIM_COLD_WAIT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_SHIVER_START;
             } else {
-                mStateTimer = 1800;
+                mStateTimer = WAIT_SLEEP_TIMER_FRAMES;
                 SetAnim(PLAYER_ANIM_SLEEP_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mStateStep = PLAYER_WAIT_STEP_FALL_ASLEEP;
             }
@@ -12417,7 +12445,7 @@ int daPly_c::St_Wait_Init() {
     mStateStep = PLAYER_WAIT_STEP_STAND;
     if (mSinkDepth > FX32_CONST(50)) {
         this->SetAnim(PLAYER_ANIM_SDROP_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-    } else if (this->GetHealth() <= 2) {
+    } else if (this->GetHealth() <= LOW_HEALTH_TIRED_MAX) {
         mStateStep = PLAYER_WAIT_STEP_TIRED_START;
         this->SetAnim(PLAYER_ANIM_DAMAGE_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
     } else {
@@ -12447,7 +12475,7 @@ int daPly_c::St_TurnAround_Main() {
     raw = mDesiredAngleY;
     if (gControllerInputs[gActivePlayerSlot].mag != 0) {
         angle = (s16)(raw + DEG(180));
-        sel = (mHorzSpeed < 0) ? 0x1800 : 0x8000;
+        sel = (mHorzSpeed < 0) ? FX32_CONST(1.5) : FX32_CONST(8); // the slope decel coefficient passed to GetSlopeDecel
         r5v = GetSlopeDecel(sel);
         ApproachAngle(&mPrevAngle.y, angle, 0x10, DEG(22.5), DEG(2.8125));
         speed = ScaleByCharFactor(FX32_CONST(40));
@@ -12495,7 +12523,7 @@ int daPly_c::CheckGroundCancels(int arg) {
         return 0;
 
     if (ShouldBeginSliding() != 0) {
-        BeginSliding(3);
+        BeginSliding(SLIDE_BY_FACING);
         return 1;
     }
     if (TryEnterDizzyStarsState() != 0)
@@ -12668,7 +12696,7 @@ int daPly_c::UpdateWalkingSpeed() {
             if (((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_DASH) != 0) {
                 u8 *p = &mDashBoostTimer;
                 *p = (u8)((*p) - 1);
-                targetSpeed = FX_MUL(targetSpeed, 0x1333);
+                targetSpeed = FX_MUL(targetSpeed, FX32_CONST(1.2));
                 acc = FX32_CONST(30);
                 SpawnGroundDust();
             } else {
@@ -12677,25 +12705,25 @@ int daPly_c::UpdateWalkingSpeed() {
         }
         {
             int v = mSinkDepth;
-            if (v > 0xa000) {
-                int q = 0x6400 / (v >> 12);
+            if (v > FX32_CONST(10)) {
+                int q = FX32_CONST(6.25) / (v >> 12);
                 targetSpeed = FX_MUL(targetSpeed, q);
             }
         }
         mModelOffsetY = 0;
         if ((param1) == PLAYER_CHAR_LUIGI) {
             u16 h = mWaterRunTimer;
-            if (((h != 0) && (mWaterRunLatch != 0)) && (h < 30)) {
+            if (((h != 0) && (mWaterRunLatch != 0)) && (h < WATER_RUN_TIMER_SLOW_FRAMES)) {
                 int a = ScaleByCharFactor(FX32_CONST(40));
                 int prod = h * a;
                 {
-                    int cap = prod / 30;
+                    int cap = prod / WATER_RUN_TIMER_SLOW_FRAMES;
                     if (targetSpeed > cap) {
                         targetSpeed = cap;
                     }
                 }
                 {
-                    int offsetY = -((30 - h) << 12);
+                    int offsetY = -((WATER_RUN_TIMER_SLOW_FRAMES - h) << 12);
                     offsetY = offsetY * 2;
                     mModelOffsetY = offsetY;
                 }
@@ -12725,25 +12753,25 @@ int daPly_c::UpdateWalkingSpeed() {
             int turnDivisor;
             int maxTurnStep;
             int slot;
-            maxTurnStep = 0x800;
+            maxTurnStep = DEG(11.25);
             slot = gActivePlayerSlot * CONTROLLER_INPUT_STRIDE;
-            turnDivisor = 4;
+            turnDivisor = TURN_DIVISOR_MIN;
             if ((*((gControllerInputsTouching + slot))) == 0) {
                 if ((*((s16 *)(((char *)gControllerInputsMag) + slot))) >= FX32_CONST(0.625)) {
                     if (AngleDiff(mPrevAngle.y, targetYaw) >= DEG(22.5)) {
-                        if (mTurnRamp < 24) {
+                        if (mTurnRamp < TURN_RAMP_MAX) {
                             mTurnRamp++;
-                            turnDivisor = (s16)(0x10 - (mTurnRamp >> 1));
+                            turnDivisor = (s16)(TURN_DIVISOR_MAX - (mTurnRamp >> 1));
                         }
                     } else {
-                        turnDivisor = 0x10;
-                        if (mTurnRamp >= 2) {
-                            mTurnRamp -= 2;
+                        turnDivisor = TURN_DIVISOR_MAX;
+                        if (mTurnRamp >= TURN_RAMP_DECAY) {
+                            mTurnRamp -= TURN_RAMP_DECAY;
                         }
                     }
-                    maxTurnStep = (s16)((0x10 - (turnDivisor - 4)) << 3);
-                } else if (mTurnRamp >= 2) {
-                    mTurnRamp -= 2;
+                    maxTurnStep = (s16)((TURN_DIVISOR_MAX - (turnDivisor - TURN_DIVISOR_MIN)) << 3);
+                } else if (mTurnRamp >= TURN_RAMP_DECAY) {
+                    mTurnRamp -= TURN_RAMP_DECAY;
                 }
             }
             ApproachAngle(&mPrevAngle.y, targetYaw, turnDivisor, DEG(45), maxTurnStep);
@@ -12771,7 +12799,7 @@ int daPly_c::UpdateWalkingSpeed() {
             }
         }
         if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(10))) {
-            mStateTimer = 60;
+            mStateTimer = WALK_TIMER_FRAMES;
         }
     }
     UpdateGroundSpeed(targetSpeed, acc);
@@ -12793,16 +12821,16 @@ void daPly_c::TiltBodyWalking(int startYaw) {
         mSpineRot[2] = mSpineRot[1];
         return;
     }
-    pitch = (short)(FX_MUL(((speed - threshold) / 12), 0x1c71));
+    pitch = (short)(FX_MUL(((speed - threshold) / 12), 0x1c71)); // 0x1c71 is 40 degrees as an angle: the lean grows with the speed over the threshold
     {
         short t = pitch;
         if (t >= FX32_CONST(2)) t = FX32_CONST(2);
         ApproachAngle(&mSpineRot[2], t, 4, DEG(45), DEG(1.40625));
     }
     {
-        short t = (short)((startYaw - mPrevAngle.y) * 6);
-        if (t < -0x1555) t = -0x1555;
-        else if (t > 0x1555) t = 0x1555;
+        short t = (short)((startYaw - mPrevAngle.y) * 6); // the turn lean is six times the yaw change
+        if (t < -DEG(30)) t = -DEG(30);
+        else if (t > DEG(30)) t = DEG(30);
         ApproachAngle(&mSpineRot[1], t, 8, DEG(1.40625), 0x10);
     }
 }
@@ -12839,7 +12867,7 @@ int daPly_c::St_Walk_Init() {
     mStateTimer = 0;
     if (gControllerInputs[gActivePlayerSlot].touching == 0) {
         if (mHorzSpeed == 0) {
-            mStateTimer = 60;
+            mStateTimer = WALK_TIMER_FRAMES;
         }
     }
 
@@ -12861,14 +12889,14 @@ int daPly_c::St_Walk_Init() {
     mStateStep = 0;
     mEatingPlayer = 0;
     if (WasState(&daPly_c::ST_WAIT) != 0) {
-        mWalkTimer = 16;
+        mWalkTimer = WALK_START_TIMER_FRAMES;
         if (gControllerInputs[gActivePlayerSlot].mag != 0) {
             mPrevAngle.y = mDesiredAngleY;
             mAngle.y = mPrevAngle.y;
         }
         if (mDashBoostTimer != 0) {
             unsigned int rnd = RandomIntInternal(&sPlayerRng.value);
-            int idx = (rnd >> 6) & 3;
+            int idx = (rnd >> 6) & (NUM_DASH_VOICES - 1);
             int voiceId = sDashVoices[idx];
             Sound::PlayCharVoice(mCharacter, voiceId, mCamSpacePos);
         }
@@ -12934,7 +12962,7 @@ void daPly_c::UpdateRunDust() {
             mStateArg = 0;
     } else {
         if (mHorzSpeed > ScaleByCharFactor(FX32_CONST(38))) {
-            mStateWaitTimer = 16;
+            mStateWaitTimer = WALK_FAST_WAIT_FRAMES;
             mStateArg = 1;
         }
     }
@@ -12973,7 +13001,7 @@ void daPly_c::UpdateWalkAnim() {
                 if (gControllerInputs[gActivePlayerSlot].touching == 0) {
                     spd = (this->mStateTimer != 0) ? FX32_CONST(1) : FX32_CONST(2);
                 } else {
-                    spd = v * 3;
+                    spd = v * 3; // the anim speed is three times the stick magnitude
                 }
                 SetAnim(PLAYER_ANIM_SU_WALK, PLAYER_ANIM_FLAG_LOOP, spd, 0);
                 return;
@@ -13001,8 +13029,8 @@ void daPly_c::UpdateWalkAnim() {
 
         if (this->mSinkDepth > FX32_CONST(50)) {
             SetAnim(PLAYER_ANIM_SDROP_WALK, PLAYER_ANIM_FLAG_LOOP, gControllerInputs[gActivePlayerSlot].mag, BodyAnimFrame(this));
-        } else if (this->mStateStep >= 0x17) {
-            this->mStateStep = 0x17;
+        } else if (this->mStateStep >= WALK_SOFT_STEP_FRAMES) {
+            this->mStateStep = WALK_SOFT_STEP_FRAMES;
             SetAnim(PLAYER_ANIM_SOFT_STEP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, BodyAnimFrame(this));
         } else if (this->mFloorClass == FLOOR_CLASS_VERY_SLIPPERY_A && gControllerInputs[gActivePlayerSlot].mag == 0) {
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
@@ -13015,13 +13043,13 @@ void daPly_c::UpdateWalkAnim() {
             SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, spd, s5);
         } else {
             int t = FX32_ONE - this->mFloorNormal.y;
-            int f = (int)((((long long)t << 10) + 0x800) >> 12);
+            int f = (int)((((long long)t << 10) + 0x800) >> 12); // a quarter of (1 - normal.y), rounded
             int v;
             int diff = ScaleByCharFactor(FX32_CONST(28)) - this->mHorzSpeed;
             v = FX_MUL(diff, f);
             if (v < 0)
                 v = 0;
-            SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, v + 0x2800, BodyAnimFrame(this));
+            SetAnim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, v + FX32_CONST(2.5), BodyAnimFrame(this));
         }
 
         if (BodyAnim(this).WillHitFrame(PLY_FOOTSTEP_FRAME_A) != 0 || BodyAnim(this).WillHitFrame(PLY_FOOTSTEP_FRAME_B) != 0) {
@@ -13038,7 +13066,7 @@ void daPly_c::PlayLandingEffects() {
     }
     if (mSinkDepth > FX32_CONST(50)) {
         Sound::PlayBank0(NCS_SE_PT_DEEPSANDWALK, mCamSpacePos);
-    } else if (mStateStep >= 0x1e) {
+    } else if (mStateStep >= WALK_SLOW_SOUND_FRAMES) {
         if (mIsMetal == 0) {
             Sound::PlayBank0(mGroundSoundType + NCS_SE_PT_SLOWWALK_NOCODE, mCamSpacePos);
         } else {
@@ -13090,7 +13118,7 @@ int daPly_c::St_Bonk_Main() {
         if (mIsAirborne == 0) {
             int v = mPrevVertSpeed;
             if (v < 0) {
-                mSpeed.y = (-v) / 3;
+                mSpeed.y = (-v) / 3; // bounce back with a third of the fall speed
                 if (mSpeed.y <= FX32_ONE) {
                     mSpeed.y = 0;
                 }
@@ -13106,7 +13134,7 @@ int daPly_c::St_Bonk_Main() {
                 gCamera->ShakeFromPoint(&mPos, FX32_CONST(2000));
             }
 
-            rate = 0x1800;
+            rate = FX32_CONST(1.5);
         }
 
         ApproachLinear(mHorzSpeed, 0, rate);
@@ -13136,8 +13164,8 @@ int daPly_c::St_Bonk_Main() {
 
 int daPly_c::St_Bonk_Init() {
     this->SetAnim(PLAYER_ANIM_BKDWN, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    mStateTimer = 16;
-    mHorzSpeed = 0x40;
+    mStateTimer = BONK_TIMER_FRAMES;
+    mHorzSpeed = FX32_CONST(0.015625);
     mSpeed.y = FX32_CONST(10);
     mStateWork = 0;
     return 1;
@@ -13199,7 +13227,7 @@ int daPly_c::St_BurnLava_Main() {
         UpdateAirMovement(FX32_CONST(1), FX32_CONST(1));
         if (mIsAirborne == 0) {
             mStateWork++;
-            if (mStateWork >= 3) {
+            if (mStateWork >= 3) { // third landing
                 this->SetAnim(PLAYER_ANIM_FJPEND, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
                 mHorzSpeed = 0;
                 mStateStep++;
@@ -13241,7 +13269,7 @@ int daPly_c::St_BurnLava_Init() {
     if (WasState(&St_BurnLava) == 0) {
         mStateArg = 0;
     }
-    TakeDamage(3 * PLAYER_HEALTH_UNIT, 1);
+    TakeDamage(3 * PLAYER_HEALTH_UNIT, 1); // burning costs 3 wedges
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_FIRE, mCamSpacePos);
     return 1;
 }
@@ -13270,7 +13298,7 @@ int daPly_c::St_BurnFire_Main() {
     extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
     int speed = 0;
 
-    if (mStateWork >= 0xa0 || mIsMetal != 0) {
+    if (mStateWork >= BURN_WORK_END || mIsMetal != 0) {
         this->ChangeState(St_Walk);
         return 1;
     }
@@ -13283,7 +13311,7 @@ int daPly_c::St_BurnFire_Main() {
 
     {
         u16 lvl = mStateTimer;
-        if (lvl == 80 || lvl == 50 || lvl == 20) {
+        if (lvl == 80 || lvl == 50 || lvl == 20) { // one health unit is lost when the timer reads 80, 50 and 20
             if (TakeDamage(PLAYER_HEALTH_UNIT, 1) != 0) {
                 Die(PLAYER_DEATH_KNOCKED_DOWN);
                 return 1;
@@ -13291,7 +13319,7 @@ int daPly_c::St_BurnFire_Main() {
         }
     }
 
-    *(&mStateWork) += 2;
+    *(&mStateWork) += BURN_WORK_STEP;
 
     {
         Vector3_16f dir;
@@ -13364,7 +13392,7 @@ int daPly_c::St_BurnFire_Init() {
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_FIREJMP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
     mStateStep = BURN_STEP_JUMP;
-    mStateTimer = 81;
+    mStateTimer = BURN_TIMER_FRAMES;
     /* mFloorClass == 1 is the class SetFloorSurfaceInfo latches on (see the
        CLPS block in daPly_c.h): on it the player is planted on the ground
        instead of being popped upward by the burn. */
@@ -13416,13 +13444,13 @@ int daPly_c::St_Electrocute_Main() {
         if ((flags & 1) == 0) {
             mInvincibleTimer = HURT_INVINCIBLE_FRAMES;
             flags = mStateWork;
-            if ((flags & 2) == 0) {
+            if ((flags & ELECTROCUTE_WORK_UNDERWATER) == 0) {
                 this->ChangeState(St_Walk);
             } else {
                 this->ChangeState(St_Swim);
             }
         } else {
-            if ((flags & 2) != 0) {
+            if ((flags & ELECTROCUTE_WORK_UNDERWATER) != 0) {
                 Die(PLAYER_DEATH_DROWNED);
             } else {
                 mInvincibleTimer = HURT_INVINCIBLE_FRAMES;
@@ -13440,8 +13468,8 @@ int daPly_c::St_Electrocute_Main() {
 int daPly_c::St_Electrocute_Init() {
     DropHeldObj();
     mIsTakingDamage = 1;
-    mStateTimer = 30;
-    mInvincibleTimer = 30;
+    mStateTimer = ELECTROCUTE_FRAMES;
+    mInvincibleTimer = ELECTROCUTE_INVINCIBLE_FRAMES;
     mHorzSpeed = 0;
     mSpeed.y = 0;
     mVertAccel = 0;
@@ -13461,7 +13489,7 @@ int daPly_c::Shock(unsigned int j) {
         mStateWork = 1;
     if (mIsUnderwater) {
         unsigned char *p = &this->mStateWork;
-        *p |= 2;
+        *p |= ELECTROCUTE_WORK_UNDERWATER;
     }
     this->ChangeState(St_Electrocute);
     return 1;
@@ -13505,7 +13533,7 @@ int daPly_c::TurnIntoYoshiEgg() {
     this->mPos.y = pos.y;
     this->mPos.z = pos.z;
 
-    spawned = dActor_c::Spawn(daPly_ACTOR_YOSHI_EGG, 2, pos, 0, this->mAreaId, -1);
+    spawned = dActor_c::Spawn(daPly_ACTOR_YOSHI_EGG, 2, pos, 0, this->mAreaId, -1); // spawn parameter 2 of the egg that carries a player
     ((daYegg_c *)spawned)->mPlayer = this;
     this->mOpacity = 0;
     this->mStateTimer = YOSHI_EGG_FRAMES;
@@ -13585,7 +13613,7 @@ int daPly_c::BeSpitOut() {
     player->mOpacity = PLAYER_OPACITY_MAX;
     player->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
     player->mStateStep = PLAYER_MOUTH_STEP_SPAT_OUT;
-    player->mStateTimer = 4;
+    player->mStateTimer = SPAT_OUT_FRAMES;
     player->mIsTakingDamage = 1;
     player->mEatingPlayer = 0;
     return 1;
@@ -13626,7 +13654,7 @@ int daPly_c::GetEggWobble(unsigned char *a, unsigned char *b) {
     extern LevelRng sPlayerRng;
 
     if (this->IsState(St_InYoshiMouth) && this->mStateStep == PLAYER_MOUTH_STEP_IN_EGG && this->mStateWork != 0) {
-        *a = ((unsigned)RandomIntInternal(&sPlayerRng.value) >> 4) & 3;
+        *a = ((unsigned)RandomIntInternal(&sPlayerRng.value) >> 4) & 3; // a random value from 0 to 3
         *b = this->mStateWork;
         return 1;
     }
@@ -13675,8 +13703,8 @@ int daPly_c::IsInsideEgg() {
  */
 int daPly_c::St_InYoshiMouth_Cleanup() {
     unsigned int *p = &mdCcAcPos_c.flags;
-    *p &= ~0x2000;
-    *p &= ~2;
+    *p &= ~DCC_EGG;
+    *p &= ~DCC_CHAR_MOVEMENT;
     mIsBodyClsnEnabled = 1;
     mOpacity = PLAYER_OPACITY_MAX;
     return 1;
