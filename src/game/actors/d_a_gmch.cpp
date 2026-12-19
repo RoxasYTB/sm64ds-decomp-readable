@@ -63,6 +63,23 @@ enum daGmch_c_AssetId {
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
+#define GMCH_HOP_CHANCE 7 /* chance in ten that it hops rather than walks */
+#define GMCH_DEATH_COINS 5
+#define GMCH_EGG_COINS 5
+#define GMCH_HURT_HIT_MASK 0x66fe0 /* mdCcAc_c.hitFlags bits that hurt the player */
+#define GMCH_HIT_MASK 0x6eff0 /* mdCcAc_c.Init's hit mask while it is out */
+#define GMCH_FLAGS_BASE 0x10000000 /* mFlags profile bit (consumer unrecovered): set while it shows */
+#define GMCH_OPACITY_LEVELS 0x20
+#define GMCH_OPACITY_FULL 0x1f /* mState while it is fully visible */
+#define GMCH_SUNK_LEVEL 1
+#define GMCH_FADE_STEP 2
+#define GMCH_SHADOW_ALPHA 0xf
+#define GMCH_HOP_FRAMES 45
+#define GMCH_BOUNCE_PERCENT 60 /* a landing keeps this percent of the fall speed, reversed */
+#define GMCH_WALK_STEP_FRAME 7
+#define GMCH_WANDER_FRAMES 120
+#define GMCH_NUM_ANIMS 4
+
 
 /* Actor ids are from symbols/actor_debug_names.tsv. */
 enum {
@@ -165,7 +182,7 @@ int daGmch_c::OnYoshiTryEat()
 /* Vtable slot 29.  The ROM body ignores `this` and returns a constant. */
 int daGmch_c::OnAimedAtWithEgg()
 {
-    return 235520;
+    return FX32_CONST(57.5);
 }
 
 void daGmch_c::ChooseNextState()
@@ -185,7 +202,7 @@ void daGmch_c::ChooseNextState()
     } else if (distC < FX32_CONST(500)) {
         mNextState = GMCH_STATE_HOP;
     } else {
-        if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < 7)
+        if ((unsigned int)RandomIntInternal(&gActorRng) % 10 < GMCH_HOP_CHANCE /* out of 10 */)
             mNextState = GMCH_STATE_HOP;
         else
             mNextState = GMCH_STATE_WALK;
@@ -214,7 +231,7 @@ void daGmch_c::SpawnCoinsAndDie()
     coinPos.x = mPos.x;
     coinPos.y = mPos.y;
     coinPos.z = mPos.z;
-    SpawnCoins(coinPos, 5, FX32_CONST(15), 0);
+    SpawnCoins(coinPos, GMCH_DEATH_COINS, FX32_CONST(15), 0);
     PoofDust();
     KillAndTrackInDeathTable();
 }
@@ -252,7 +269,7 @@ void daGmch_c::CheckPlayerContact()
         return;
     }
 
-    if ((mdCcAc_c.hitFlags & 0x66fe0)
+    if ((mdCcAc_c.hitFlags & GMCH_HURT_HIT_MASK)
         || player->IsOnShell() != 0
         || player->mIsMetal != 0) {
         Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
@@ -262,7 +279,7 @@ void daGmch_c::CheckPlayerContact()
 
     if (mdCcAc_c.hitFlags & HIT_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
-        mAngle.y = (mPrevAngle.y + 0x8000);
+        mAngle.y = (mPrevAngle.y + DEG(180));
         player->IncMegaKillCount();
         SetState(GMCH_STATE_KNOCKED_AWAY);
         return;
@@ -284,7 +301,7 @@ void daGmch_c::CheckPlayerContact()
         hurtPos.x = mPos.x;
         hurtPos.y = mPos.y;
         hurtPos.z = mPos.z;
-        player->Hurt(hurtPos, 2, FX32_CONST(12), 1, 0, 1);
+        player->Hurt(hurtPos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
     }
 }
 
@@ -303,7 +320,7 @@ void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
             int termZ = FX_MUL(floorNormal.z, velZ);
             int dot = termX + termZ;
             int slope = FX_Div(dot, floorNormal.y);
-            mSpeed.y = -(slope + 0x8000);
+            mSpeed.y = -(slope + FX32_CONST(8));
         }
     }
     if (clsn->IsOnWall()) {
@@ -350,19 +367,19 @@ void daGmch_c::UpdateDrawMatrices()
         mModel.mat4x3 = gScratchMtx;
     }
 
-    mModel.ApplyOpacity((0x20 - mState) & 0xff, 0);
+    mModel.ApplyOpacity((GMCH_OPACITY_LEVELS - mState) & 0xff, 0); /* opacity is a byte */
 
     mMatrix.t.x = mPos.x >> 3;
     mMatrix.t.y = mPos.y >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    int dh = (mStateIndex == GMCH_STATE_KNOCKED_AWAY) ? 0x258000 : 0x12c000;
-    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(120), dh, 0xf);
+    int dh = (mStateIndex == GMCH_STATE_KNOCKED_AWAY) ? FX32_CONST(600) : FX32_CONST(300);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(120), dh, GMCH_SHADOW_ALPHA);
 }
 
 int daGmch_c::UpdateState8()
 {
-    mAngle.x = mAngle.x - 0x1000;
+    mAngle.x = mAngle.x - DEG(22.5);
     mAnmModel.Advance();
     UpdatePos(&mdCcAc_c);
     mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
@@ -380,7 +397,7 @@ int daGmch_c::EnterState8()
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mTimer = 45;
+    mTimer = GMCH_HOP_FRAMES;
     mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     int yOffset1 = OnAimedAtWithEgg();
@@ -395,9 +412,9 @@ int daGmch_c::EnterState8()
 int daGmch_c::UpdateState7()
 {
     mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
-    mAngle.x = mAngle.x + 0x1000;
+    mAngle.x = mAngle.x + DEG(22.5);
     if (mWithMeshClsn.JustHitGround() != 0) {
-        mSpeed.y = mSpeed.y * -0x3c / 100;
+        mSpeed.y = mSpeed.y * -GMCH_BOUNCE_PERCENT / 100; /* percent */
     } else if (mWithMeshClsn.IsOnGround() != 0) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
@@ -449,11 +466,11 @@ int daGmch_c::EnterState7()
 
     angleIdx = ((u16)mAngle.y >> 4);
     trig = FX_SinIdx(angleIdx);
-    mPos.x = mPos.x + FX_MUL(trig, 0x50000);
+    mPos.x = mPos.x + FX_MUL(trig, FX32_CONST(80));
     mPos.y = mPos.y + FX32_CONST(80);
     angleIdx = ((u16)mAngle.y >> 4);
     trig = FX_CosIdx(angleIdx);
-    mPos.z = mPos.z + FX_MUL(trig, 0x50000);
+    mPos.z = mPos.z + FX_MUL(trig, FX32_CONST(80));
 
     holder = mEatingPlayer;
     {
@@ -515,7 +532,7 @@ int daGmch_c::UpdateState5()
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = distToSpawn;
     } else {
-        ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mSpawnPos), 0x2bc);
+        ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mSpawnPos), DEG(3.845));
         mPrevAngle.y = mAngle.y;
     }
     mAnmModel.Advance();
@@ -569,7 +586,7 @@ int daGmch_c::UpdateState3()
 {
     switch (mPhase) {
     case 0:
-        if ((((unsigned int)mAnmModel.currFrame) << 4) >> 16 == 7) {
+        if ((((unsigned int)mAnmModel.currFrame) << 4) >> 16 == GMCH_WALK_STEP_FRAME) {
             mHorzSpeed = FX32_CONST(18);
             mSpeed.y = FX32_CONST(30);
             PlayBank3SoundAt(NCS_SE_SCT_FLOG_JUMP, &mCamSpacePos);
@@ -633,7 +650,7 @@ int daGmch_c::EnterState2()
 
 int daGmch_c::UpdateState1()
 {
-    ApproachLinear(mAngle.y, mTargetAngleY, 0x2bc);
+    ApproachLinear(mAngle.y, mTargetAngleY, DEG(3.845));
     mPrevAngle.y = mAngle.y;
     UpdatePos(&mdCcAc_c);
     ApplySlopeToVertSpeed(&mWithMeshClsn);
@@ -656,7 +673,7 @@ void daGmch_c::EnterState1()
     mAnmModel.speed = FX32_ONE;
     mHorzSpeed = FX32_CONST(10);
     mTargetAngleY = (short)RandomIntInternal(gActorRng);
-    mTimer = (unsigned char)((unsigned int)RandomIntInternal(gActorRng) % 120);
+    mTimer = (unsigned char)((unsigned int)RandomIntInternal(gActorRng) % GMCH_WANDER_FRAMES);
     mStateIndex = GMCH_STATE_WALK;
 }
 
@@ -664,22 +681,22 @@ int daGmch_c::UpdateState0()
 {
     switch (mPhase) {
     case GMCH_HIDDEN_PHASE_SINK:
-        if (ApproachLinear2(mState, 1, 2) != 0) {
+        if (ApproachLinear2(mState, GMCH_SUNK_LEVEL, GMCH_FADE_STEP) != 0) {
             mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0);
-            mFlags &= ~0x10000000;
+            mFlags &= ~GMCH_FLAGS_BASE;
             mPhase++;
         }
         break;
     case GMCH_HIDDEN_PHASE_WAIT_PLAYER:
         if (DistToCPlayer() < FX32_CONST(500)) {
-            mFlags |= 0x10000000;
+            mFlags |= GMCH_FLAGS_BASE;
             PlayBank3SoundAt(NCS_SE_SCT_FLOG_APPEAR, &mCamSpacePos);
             mPhase++;
         }
         break;
     case GMCH_HIDDEN_PHASE_RISE:
-        if (ApproachLinear2(mState, 0x1f, 2) != 0) {
-            mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0x6eff0);
+        if (ApproachLinear2(mState, GMCH_OPACITY_FULL, GMCH_FADE_STEP) != 0) {
+            mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
             SetState(GMCH_STATE_HOP);
         }
         break;
@@ -689,7 +706,7 @@ int daGmch_c::UpdateState0()
        bits, so 0x3ec is split: add this,#0x300, then [rN,#0xec]. */
     {
         s16 spin = mSpinAngleY;
-        mSpinAngleY = (s16)(spin + 0xc00);
+        mSpinAngleY = (s16)(spin + DEG(16.875));
     }
     CheckPlayerContact();
     mdCcAc_c.Clear();
@@ -727,7 +744,7 @@ void daGmch_c::CallStateEnter()
 
 void daGmch_c::SetState(int n)
 {
-    extern StatePair sGmchStates[9];
+    extern StatePair sGmchStates[GMCH_STATE_KNOCKED_AWAY + 1];
 
     mStatePmfPair = (void *)((int)&sGmchStates + (n << 4));
     CallStateEnter();
@@ -740,7 +757,7 @@ int daGmch_c::CleanupResources()
     extern ModelFile gGamaguchiModelFile;
 
     gGamaguchiModelFile.Release();
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < GMCH_NUM_ANIMS; i++) {
         sGamaguchiAnimationFiles[i]->Release();
     }
     return 1;
@@ -763,7 +780,7 @@ int daGmch_c::Render()
     if (mState > 1) {
         mAnmModel.Render(0);
     }
-    if (mState <= 0x1f) {
+    if (mState <= GMCH_OPACITY_FULL) {
         mModel.Render(0);
     }
     return 1;
@@ -795,11 +812,11 @@ int daGmch_c::InitResources()
     mAnmModel.SetFile(modelFile, 1, 1);
     if (mModel.SetFile((BMD_File *)gCoinYellowPoly32ModelFile.filePtr, 1, 1) == 0)
         return 0;
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < GMCH_NUM_ANIMS; i++)
         dExtFrameCtrl_c::LoadFile(*sGamaguchiAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, FX32_CONST(75), FX32_CONST(115), DCC_ENEMY, GMCH_HIT_MASK);
     mWithMeshClsn.Init(this, FX32_CONST(75), FX32_CONST(75), 0, 0);
     mWithMeshClsn.StartDetectingWater();
     SetState(GMCH_STATE_HIDDEN);
@@ -811,7 +828,7 @@ int daGmch_c::InitResources()
         curY = mPos.y;
         pos.y = curY;
         pos.z = mPos.z;
-        pos.y = curY + 0x14000;
+        pos.y = curY + FX32_CONST(20);
     }
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
@@ -836,9 +853,9 @@ int daGmch_c::InitResources()
    tracks it in the death table. */
 void daGmch_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap())
-        GivePlayerCoins(player, 5, 0);
+        GivePlayerCoins(player, GMCH_EGG_COINS, 0);
     else
-        player.RegisterEggCoinCount(5, 0, 0);
+        player.RegisterEggCoinCount(GMCH_EGG_COINS, 0, 0);
     KillAndTrackInDeathTable();
 }
 
