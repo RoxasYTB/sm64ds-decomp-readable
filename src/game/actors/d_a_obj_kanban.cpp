@@ -95,12 +95,12 @@ int daObjKanban_c::Behavior() {
                     mState += 1;
                 } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), 0x800)) {
                     mState += 1;
-                    tgt->SetSignAnim(1, 0, FX32_ONE, 0);
+                    tgt->SetSignAnim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                 }
                 break;
             case 1:
                 if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
-                    tgt->SetSignAnim(0, 0, FX32_ONE, 0);
+                    tgt->SetSignAnim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                     mState += 1;
                 }
                 break;

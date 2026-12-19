@@ -89,6 +89,12 @@ enum PlayerCharacter {
 #define HURT_SOURCE_MASK 0xf0
 #define HURT_SOURCE_EFFECT 0x10
 
+/* SetSignAnim / IsSignAnim's index into sSignAnims, by the animation. */
+#define SIGN_ANIM_WAIT        0
+#define SIGN_ANIM_WALK        1
+#define SIGN_ANIM_SQUAT_START 2
+#define SIGN_ANIM_CRAWL_START 3
+
 /* SetAnim's flags: a looping animation wraps around; a one-shot one stops on
    its last frame (dExtFrameCtrl_c::Advance clamps it there). */
 enum PlayerAnimFlags {

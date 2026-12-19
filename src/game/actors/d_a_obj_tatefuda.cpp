@@ -663,7 +663,7 @@ void daObjTatefuda_c::Talk()
             } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), 0x800) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
-                player->SetSignAnim(1, 0, FX32_ONE, 0);
+                player->SetSignAnim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
             break;
         case 1:
@@ -675,15 +675,15 @@ void daObjTatefuda_c::Talk()
         case 2:
             if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
                 if (mPoundsLeft == 1) {
-                    if ((player)->IsSignAnim(1) != 0 || (player)->IsSignAnim(0) != 0) {
-                        player->SetSignAnim(2, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-                    } else if ((player)->IsSignAnim(2) != 0 && player->FinishedAnim() != 0) {
-                        player->SetSignAnim(3, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-                    } else if ((player)->IsSignAnim(3) != 0 && player->FinishedAnim() != 0) {
+                    if ((player)->IsSignAnim(SIGN_ANIM_WALK) != 0 || (player)->IsSignAnim(SIGN_ANIM_WAIT) != 0) {
+                        player->SetSignAnim(SIGN_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+                    } else if ((player)->IsSignAnim(SIGN_ANIM_SQUAT_START) != 0 && player->FinishedAnim() != 0) {
+                        player->SetSignAnim(SIGN_ANIM_CRAWL_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
+                    } else if ((player)->IsSignAnim(SIGN_ANIM_CRAWL_START) != 0 && player->FinishedAnim() != 0) {
                         player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                     }
                 } else {
-                    player->SetSignAnim(0, 0, FX32_ONE, 0);
+                    player->SetSignAnim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
                     player->ShowMessage2(*this, (s16)msgId, &msgPos, 0, 1);
                 }
             }
