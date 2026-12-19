@@ -12,6 +12,16 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+#define WM_BEACON_PERIOD_MIN    10   /* ms */
+#define WM_BEACON_PERIOD_MAX    1000 /* ms */
+#define WM_CHANNEL_MIN          1
+#define WM_CHANNEL_MAX          14
+#define WM_PARENT_BUF_FIXED     0x14a /* bytes of the parent-side buffers that do not depend on the packet sizes */
+#define WM_PARENT_BUF_OVERHEAD  0x26  /* words added to parentMaxSize before it is multiplied by 4 */
+#define WM_CHILD_BUF_FIXED      0x70  /* bytes of one child entry that do not depend on the packet size */
+#define WM_CHILD_BUF_OVERHEAD   0x20  /* words added to childMaxSize before it is multiplied by 4 */
+#define WM_BUF_LIMIT            5600  /* bytes the parameter set's buffers may take together */
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -58,7 +68,7 @@ WMErrCode WM_Enable(WMCallbackFunc callback) {
         WMArm9Buf *p = WM_GetSystemWork();
 
         result =
-            WM_SendCommand(WM_APIID_ENABLE, 3, (u32)(p->WM7), (u32)(p->status), (u32)(p->fifo7to9));
+            WM_SendCommand(WM_APIID_ENABLE, 3, (u32)(p->WM7), (u32)(p->status), (u32)(p->fifo7to9)); // 3 command arguments follow: WM7, status, fifo7to9
         if (result != WM_ERRCODE_SUCCESS)
             return result;
     }
@@ -119,7 +129,7 @@ WMErrCode WM_Initialize(void *wmSysBuf, WMCallbackFunc callback, u16 dmaNo) {
     {
         WMArm9Buf *p = WM_GetSystemWork();
 
-        result = WM_SendCommand(WM_APIID_INITIALIZE, 3, (u32)(p->WM7), (u32)(p->status),
+        result = WM_SendCommand(WM_APIID_INITIALIZE, 3, (u32)(p->WM7), (u32)(p->status), // 3 command arguments follow: WM7, status, fifo7to9
                                 (u32)(p->fifo7to9));
         if (result != WM_ERRCODE_SUCCESS)
             return result;
@@ -195,13 +205,13 @@ WMErrCode WM_SetParentParameter(WMCallbackFunc callback, const WMParentParam *pp
 static BOOL WmCheckParentParameter(const WMParentParam *param) {
     if (param->userGameInfoLength > WM_SIZE_USER_GAMEINFO)
         return FALSE;
-    if ((param->beaconPeriod < 10) || (param->beaconPeriod > 1000))
+    if ((param->beaconPeriod < WM_BEACON_PERIOD_MIN) || (param->beaconPeriod > WM_BEACON_PERIOD_MAX))
         return FALSE;
-    if ((param->channel < 1) || (param->channel > 14))
+    if ((param->channel < WM_CHANNEL_MIN) || (param->channel > WM_CHANNEL_MAX))
         return FALSE;
-    if ((0x14a + (param->parentMaxSize + 0x26) * 4) +
-            param->maxEntry * (0x70 + (param->childMaxSize + 0x20) * 4) >
-        5600)
+    if ((WM_PARENT_BUF_FIXED + (param->parentMaxSize + WM_PARENT_BUF_OVERHEAD) * 4) +
+            param->maxEntry * (WM_CHILD_BUF_FIXED + (param->childMaxSize + WM_CHILD_BUF_OVERHEAD) * 4) >
+        WM_BUF_LIMIT)
         return FALSE;
     return TRUE;
 }
@@ -225,14 +235,14 @@ WMErrCode WM_StartParent(WMCallbackFunc callback) {
 WMErrCode WM_StartScan(WMCallbackFunc callback, const WMScanParam *param) {
     WMErrCode result;
 
-    result = WM_CheckStateEx(3, WM_STATE_IDLE, WM_STATE_CLASS1, WM_STATE_SCAN);
+    result = WM_CheckStateEx(3, WM_STATE_IDLE, WM_STATE_CLASS1, WM_STATE_SCAN); // the 3 states that follow are the allowed ones
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if (param == NULL)
         return WM_ERRCODE_INVALID_PARAM;
     if (param->scanBuf == NULL)
         return WM_ERRCODE_INVALID_PARAM;
-    if ((param->channel < 1) || (param->channel > 14))
+    if ((param->channel < WM_CHANNEL_MIN) || (param->channel > WM_CHANNEL_MAX))
         return WM_ERRCODE_INVALID_PARAM;
     DC_StoreRange((void *)param, sizeof(WMScanParam));
     WM_SetCallbackTable(WM_APIID_START_SCAN, callback);
@@ -288,14 +298,14 @@ WMErrCode WM_Disconnect(WMCallbackFunc callback, u16 aid) {
     WMErrCode result;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(5, WM_STATE_PARENT, WM_STATE_MP_PARENT, WM_STATE_CHILD,
+    result = WM_CheckStateEx(5, WM_STATE_PARENT, WM_STATE_MP_PARENT, WM_STATE_CHILD, // the 5 states that follow are the allowed ones
                              WM_STATE_MP_CHILD, WM_STATE_DCF_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     if ((p->status->state == WM_STATE_PARENT) || (p->status->state == WM_STATE_MP_PARENT)) {
         if ((aid < 1) || (aid > WM_NUM_MAX_CHILD))
             return WM_ERRCODE_INVALID_PARAM;
-        DC_InvalidateRange(&(p->status->child_bitmap), 2);
+        DC_InvalidateRange(&(p->status->child_bitmap), sizeof(u16));
         if (!(p->status->child_bitmap & (0x0001 << aid)))
             return WM_ERRCODE_NO_CHILD;
     } else {
