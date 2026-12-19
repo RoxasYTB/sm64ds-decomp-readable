@@ -41,6 +41,23 @@
 #define MSG_NUMBER_GLOWING_RABBITS_LEFT 2 /* the code's base minus the glowing rabbits found */
 #define MSG_NUMBER_DIGITS               3
 
+/* The text codes (the byte after MSG_CODE_ESCAPE's length) and, for the number code, the
+   argument that prints a player's name instead of a count (VS mode). */
+#define MSG_TEXT_CODE_NUMBER    1
+#define MSG_TEXT_CODE_CHOICE    2
+#define MSG_TEXT_CODE_CHAR_PAIR 3
+#define MSG_NUMBER_PLAYER_NAME  1
+/* A glyph code is a byte; the VS name code tables hold this many. A name character the
+   tables lack prints as MSG_CHAR_UNKNOWN. */
+#define MSG_NUM_GLYPH_CODES     256
+#define MSG_CHAR_UNKNOWN        0x47
+/* GetLanguageIndexVS: the VS text tables' order. */
+#define VS_LANGUAGE_ENGLISH     0
+#define VS_LANGUAGE_FRENCH      1
+#define VS_LANGUAGE_GERMAN      2
+#define VS_LANGUAGE_ITALIAN     3
+#define VS_LANGUAGE_SPANISH     4
+
 /* The control bytes of a message's text. */
 #define MSG_CODE_LINE_END 0xfd /* ends the line */
 #define MSG_CODE_ESCAPE   0xfe /* a text code and its arguments follow */
@@ -102,6 +119,7 @@
 /* The text layer's glyph tiles start this far into the BG character base. */
 #define MSG_GLYPH_CHAR_OFFSET 0x4000
 #define MSG_GLYPH_CHAR_SIZE   0x2000
+#define MSG_GLYPH_CHAR_SIZE_EXTENDED 0x3000 /* the tile clear of a box (OpenMessage, OpenMessageVS), and of two VS screens */
 #define MSG_SCREEN_SIZE       0x800 /* a 256x256 text screen, in bytes */
 /* The text layers' tile geometry. A tile is MSG_TILE_PX pixels wide; a text screen
    map is MSG_MAP_COLUMNS tiles wide, and a line of text is two tile rows, the
@@ -153,6 +171,7 @@
 #define MSG_CURSOR_OFFSET_Y   14
 #define MSG_TOUCH_STEP_PX     8
 #define MSG_TOUCH_DRAG_MAX    16
+#define MSG_VS_CHOICE_CHAR_PX 9 /* VS choice positions count characters, drawn this wide */
 /* The next-page marker sits this far in from the box's bottom-right corner. */
 #define MSG_WAIT_MARKER_INSET_X 6
 #define MSG_WAIT_MARKER_OFFSET_Y 2
@@ -175,6 +194,15 @@
    frame, until gMsgScrollStep has counted a whole glyph (MSG_GLYPH_HEIGHT rows). */
 #define MSG_SCROLL_ROWS       4
 /* The VS message bank (Message3.cpp). */
+#define VS_MSG_YES            0xf  /* followed by "no" */
+#define VS_MSG_OPTIONS_MENU_FOOTER 8
+#define VS_MSG_OPTIONS_MENU_LINES  0xc /* and the next: the two lines at row 12 */
+#define VS_MSG_RECRUIT        0x18 /* DisplayRecruitTextVS: drawn above the player list */
+#define VS_MSG_WINNER         0x20 /* DisplayWinnerTextVS: the round winner's line */
+/* DisplayMessageVS clears MSG_GLYPH_CHAR_SIZE_EXTENDED bytes of tiles, not MSG_GLYPH_CHAR_SIZE, for these two. */
+#define VS_MSG_EXTRA_TILES_A  0x13
+#define VS_MSG_EXTRA_TILES_B  0x15
+#define VS_MSG_INDENT_PX      12 /* DrawCenteredLinesVS draws those two lines indented this far */
 #define VS_MSG_SOUND_MODES    9 /* + the sound mode */
 
 /* fwd */
