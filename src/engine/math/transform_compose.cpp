@@ -7,17 +7,17 @@ void matrix4_x3_from_scale_rotation_translation(
         int sa,
         int sb,
         int sc,
-        unsigned short ax,
-        unsigned short ay,
-        unsigned short az,
+        unsigned short angle_x,
+        unsigned short angle_y,
+        unsigned short angle_z,
         int tx,
         int ty,
         int tz
 )
 {
-    int ia = ax >> 4;
-    int ib = ay >> 4;
-    int ic = az >> 4;
+    int ia = angle_x >> 4;
+    int ib = angle_y >> 4;
+    int ic = angle_z >> 4;
     int a0 = FX_SinIdx(ia);
     int a1 = FX_CosIdx(ia);
     int b0 = FX_SinIdx(ib);

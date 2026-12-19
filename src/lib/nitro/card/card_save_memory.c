@@ -11,134 +11,134 @@ struct CardBackupDesc* gCurrentBackupSpec;
 unsigned int sCurrentBackupAddrWidth;
 unsigned int sCardBackupUnused[6];
 
-void CARDi_WriteAndVerifyBackupCore(CARDiCommon* p);
-void CARDi_ReadBackupCore(CARDiCommon* p);
-void CARDi_IdentifyBackupCore(CARDiCommon* p);
-struct CardBackupDesc* CARDi_FindBackupSpec(int arg);
-void CARDi_SelectBackupSpec(int arg);
+void CARDi_WriteAndVerifyBackupCore(CARDiCommon* cursor);
+void CARDi_ReadBackupCore(CARDiCommon* cursor);
+void CARDi_IdentifyBackupCore(CARDiCommon* cursor);
+struct CardBackupDesc* CARDi_FindBackupSpec(int argument);
+void CARDi_SelectBackupSpec(int argument);
 extern const struct CardBackupDesc sBackupSpecTable[];
 
-void CARDi_EndTask(CARDiCommon* p)
+void CARDi_EndTask(CARDiCommon* cursor)
 {
-    MIDmaCallback callback = p->callback;
-    void* arg = p->callback_arg;
-    OSIntrMode mask = OS_DisableInterrupts();
-    p->flag &= ~(CARD_STAT_BUSY | CARD_STAT_TASK);
-    OS_WakeupThread(&p->busy_q);
-    if (p->flag & CARD_STAT_RECV) {
-        OS_WakeupThreadDirect(&p->thread);
+    MIDmaCallback callback = cursor->callback;
+    void* argument = cursor->callback_arg;
+    OSIntrMode bit_mask = OS_DisableInterrupts();
+    cursor->flag &= ~(CARD_STAT_BUSY | CARD_STAT_TASK);
+    OS_WakeupThread(&cursor->busy_q);
+    if (cursor->flag & CARD_STAT_RECV) {
+        OS_WakeupThreadDirect(&cursor->thread);
     }
-    OS_RestoreInterrupts(mask);
+    OS_RestoreInterrupts(bit_mask);
     if (callback != 0) {
-        callback(arg);
+        callback(argument);
     }
 }
 
-void CARDi_IdentifyBackupCore(CARDiCommon* p)
+void CARDi_IdentifyBackupCore(CARDiCommon* cursor)
 {
-    p->cmd->type = CARD_GetCurrentBackupType();
-    CARDi_Request(p, CARD_REQ_IDENTIFY, 1);
-    CARDi_EndTask(p);
+    cursor->cmd->type = CARD_GetCurrentBackupType();
+    CARDi_Request(cursor, CARD_REQ_IDENTIFY, 1);
+    CARDi_EndTask(cursor);
 }
 
-void CARDi_ReadBackupCore(CARDiCommon* p)
+void CARDi_ReadBackupCore(CARDiCommon* cursor)
 {
     u32 len;
 
     do {
-        len = p->len;
-        if (len > sizeof(p->backup_cache_page_buf))
-            len = sizeof(p->backup_cache_page_buf);
-        DC_InvalidateRange(p->backup_cache_page_buf, sizeof(p->backup_cache_page_buf));
-        p->cmd->src = p->src;
-        p->cmd->dest = (u32)p->backup_cache_page_buf;
-        p->cmd->len = len;
-        if (!CARDi_Request(p, CARD_REQ_READ_BACKUP, 1))
+        len = cursor->len;
+        if (len > sizeof(cursor->backup_cache_page_buf))
+            len = sizeof(cursor->backup_cache_page_buf);
+        DC_InvalidateRange(cursor->backup_cache_page_buf, sizeof(cursor->backup_cache_page_buf));
+        cursor->cmd->src = cursor->src;
+        cursor->cmd->dest = (u32)cursor->backup_cache_page_buf;
+        cursor->cmd->len = len;
+        if (!CARDi_Request(cursor, CARD_REQ_READ_BACKUP, 1))
             break;
-        MI_CpuCopy8(p->backup_cache_page_buf, (void*)p->dst, len);
-        p->src += len;
-        p->dst += len;
-        p->len -= len;
-    } while (p->len != 0);
+        MI_CpuCopy8(cursor->backup_cache_page_buf, (void*)cursor->dst, len);
+        cursor->src += len;
+        cursor->dst += len;
+        cursor->len -= len;
+    } while (cursor->len != 0);
 
-    CARDi_EndTask(p);
+    CARDi_EndTask(cursor);
 }
 
-void CARDi_WriteAndVerifyBackupCore(CARDiCommon* p)
+void CARDi_WriteAndVerifyBackupCore(CARDiCommon* cursor)
 {
     do {
-        u32 len = p->len;
-        if (len > sizeof(p->backup_cache_page_buf))
-            len = sizeof(p->backup_cache_page_buf);
-        MI_CpuCopy8((const void*)p->src, p->backup_cache_page_buf, len);
-        DC_FlushRange(p->backup_cache_page_buf, len);
+        u32 len = cursor->len;
+        if (len > sizeof(cursor->backup_cache_page_buf))
+            len = sizeof(cursor->backup_cache_page_buf);
+        MI_CpuCopy8((const void*)cursor->src, cursor->backup_cache_page_buf, len);
+        DC_FlushRange(cursor->backup_cache_page_buf, len);
         DC_WaitWriteBufferEmpty();
-        p->cmd->src = (u32)p->backup_cache_page_buf;
-        p->cmd->dest = p->dst;
-        p->cmd->len = len;
-        if (!CARDi_Request(p, CARD_REQ_PROGRAM_BACKUP, CARD_PROGRAM_RETRIES))
+        cursor->cmd->src = (u32)cursor->backup_cache_page_buf;
+        cursor->cmd->dest = cursor->dst;
+        cursor->cmd->len = len;
+        if (!CARDi_Request(cursor, CARD_REQ_PROGRAM_BACKUP, CARD_PROGRAM_RETRIES))
             break;
-        if (!CARDi_Request(p, CARD_REQ_VERIFY_BACKUP, 1))
+        if (!CARDi_Request(cursor, CARD_REQ_VERIFY_BACKUP, 1))
             break;
-        p->src += len;
-        p->dst += len;
-        p->len -= len;
-    } while (p->len != 0);
-    CARDi_EndTask(p);
+        cursor->src += len;
+        cursor->dst += len;
+        cursor->len -= len;
+    } while (cursor->len != 0);
+    CARDi_EndTask(cursor);
 }
 
-int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* arg, int is_async)
+int CARDi_ReadBackup(u32 src, void* dst, u32 len, MIDmaCallback callback, void* argument, int is_async)
 {
-    CARDiCommon* const p = &g_card_common;
+    CARDiCommon* const cursor = &g_card_common;
 
     {
-        OSIntrMode mask = OS_DisableInterrupts();
-        while (p->flag & CARD_STAT_BUSY)
-            OS_SleepThread(&p->busy_q);
-        p->flag |= CARD_STAT_BUSY;
-        OS_RestoreInterrupts(mask);
+        OSIntrMode bit_mask = OS_DisableInterrupts();
+        while (cursor->flag & CARD_STAT_BUSY)
+            OS_SleepThread(&cursor->busy_q);
+        cursor->flag |= CARD_STAT_BUSY;
+        OS_RestoreInterrupts(bit_mask);
     }
 
-    p->src = src;
-    p->dst = (u32)dst;
-    p->len = len;
-    p->callback = callback;
-    p->callback_arg = arg;
+    cursor->src = src;
+    cursor->dst = (u32)dst;
+    cursor->len = len;
+    cursor->callback = callback;
+    cursor->callback_arg = argument;
     if (is_async) {
         CARDi_SetTask(CARDi_ReadBackupCore);
         return 1;
     }
     g_card_common.cur_th = OSi_ThreadInfo.current;
-    CARDi_ReadBackupCore(p);
-    return p->cmd->result == CARD_RESULT_SUCCESS;
+    CARDi_ReadBackupCore(cursor);
+    return cursor->cmd->result == CARD_RESULT_SUCCESS;
 }
 
 int CARDi_WriteAndVerifyBackup(
-        u32 dst, const void* src, u32 len, MIDmaCallback callback, void* arg, int is_async
+        u32 dst, const void* src, u32 len, MIDmaCallback callback, void* argument, int is_async
 )
 {
-    CARDiCommon* const p = &g_card_common;
+    CARDiCommon* const cursor = &g_card_common;
 
     {
-        OSIntrMode mask = OS_DisableInterrupts();
-        while (p->flag & CARD_STAT_BUSY)
-            OS_SleepThread(&p->busy_q);
-        p->flag |= CARD_STAT_BUSY;
-        OS_RestoreInterrupts(mask);
+        OSIntrMode bit_mask = OS_DisableInterrupts();
+        while (cursor->flag & CARD_STAT_BUSY)
+            OS_SleepThread(&cursor->busy_q);
+        cursor->flag |= CARD_STAT_BUSY;
+        OS_RestoreInterrupts(bit_mask);
     }
 
-    p->src = (u32)src;
-    p->dst = dst;
-    p->len = len;
-    p->callback = callback;
-    p->callback_arg = arg;
+    cursor->src = (u32)src;
+    cursor->dst = dst;
+    cursor->len = len;
+    cursor->callback = callback;
+    cursor->callback_arg = argument;
     if (is_async) {
         CARDi_SetTask(CARDi_WriteAndVerifyBackupCore);
         return 1;
     }
     g_card_common.cur_th = OSi_ThreadInfo.current;
-    CARDi_WriteAndVerifyBackupCore(p);
-    return p->cmd->result == CARD_RESULT_SUCCESS;
+    CARDi_WriteAndVerifyBackupCore(cursor);
+    return cursor->cmd->result == CARD_RESULT_SUCCESS;
 }
 
 int CARD_GetCurrentBackupType(void)
@@ -153,42 +153,42 @@ u32 CARD_GetBackupTotalSize(void)
 
 void CARD_IdentifyBackup(int type)
 {
-    CARDiCommon* const p = &g_card_common;
+    CARDiCommon* const cursor = &g_card_common;
 
     {
-        OSIntrMode mask = OS_DisableInterrupts();
-        while (p->flag & CARD_STAT_BUSY)
-            OS_SleepThread(&p->busy_q);
-        p->flag |= CARD_STAT_BUSY;
-        OS_RestoreInterrupts(mask);
+        OSIntrMode bit_mask = OS_DisableInterrupts();
+        while (cursor->flag & CARD_STAT_BUSY)
+            OS_SleepThread(&cursor->busy_q);
+        cursor->flag |= CARD_STAT_BUSY;
+        OS_RestoreInterrupts(bit_mask);
     }
 
     CARDi_SelectBackupSpec(type);
-    p->callback = 0;
-    p->callback_arg = 0;
+    cursor->callback = 0;
+    cursor->callback_arg = 0;
     g_card_common.cur_th = OSi_ThreadInfo.current;
-    CARDi_IdentifyBackupCore(p);
+    CARDi_IdentifyBackupCore(cursor);
 }
 
-struct CardBackupDesc* CARDi_FindBackupSpec(int arg)
+struct CardBackupDesc* CARDi_FindBackupSpec(int argument)
 {
-    const struct CardBackupDesc* p = sBackupSpecTable;
+    const struct CardBackupDesc* cursor = sBackupSpecTable;
     for (;;) {
-        if (p->type == arg) {
-            return (struct CardBackupDesc*)p;
+        if (cursor->type == argument) {
+            return (struct CardBackupDesc*)cursor;
         }
-        if (p->type == 0) {
+        if (cursor->type == 0) {
             return 0;
         }
-        p++;
+        cursor++;
     }
 }
 
-void CARDi_SelectBackupSpec(int arg)
+void CARDi_SelectBackupSpec(int argument)
 {
-    struct CardBackupDesc* p = CARDi_FindBackupSpec(arg);
-    gCurrentBackupSpec = p;
-    sCurrentBackupAddrWidth = p->addrWidth;
+    struct CardBackupDesc* cursor = CARDi_FindBackupSpec(argument);
+    gCurrentBackupSpec = cursor;
+    sCurrentBackupAddrWidth = cursor->addrWidth;
 }
 
 const struct CardBackupDesc sBackupSpecTable[] = {

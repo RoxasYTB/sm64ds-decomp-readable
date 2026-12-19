@@ -451,7 +451,7 @@ void wf_si_load_tables(void)
     int sizes[WFS_NUM_ROM_REGIONS];
     const CARDRomRegion* ptrs[WFS_NUM_ROM_REGIONS];
     FSFile file;
-    u32 sl;
+    u32 start_len;
     void* fp;
     int i;
 
@@ -460,35 +460,35 @@ void wf_si_load_tables(void)
     ptrs[2] = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM9);
     ptrs[3] = CARD_GetRomRegionOVT(MI_PROCESSOR_ARM7);
 
-    sl = 0;
-    sl += sizeof(u32);
+    start_len = 0;
+    start_len += sizeof(u32);
     i = 0;
     do {
         sizes[i] = (ptrs[i]->length + WFS_ROM_ALIGN_MASK) & ~WFS_ROM_ALIGN_MASK;
-        sl += sizes[i] + sizeof(u32);
+        start_len += sizes[i] + sizeof(u32);
         i++;
     } while (i < WFS_NUM_ROM_REGIONS);
 
-    fp = wf_si_alloc(sl);
+    fp = wf_si_alloc(start_len);
 
     if (g_wfs_work.m_is_parent != 0) {
         FSArchive* sb;
         char* buf;
         int rounded_size;
-        int j;
+        int inner;
 
         sb = FS_FindArchive(s_wfs_rom_archive_name, WFS_ROM_ARCHIVE_NAME_LEN);
         buf = (char*)&((wfs_table_block*)fp)->fat;
         FS_InitFile(&file);
-        j = 0;
+        inner = 0;
 
         do {
-            const CARDRomRegion* p = ptrs[j];
+            const CARDRomRegion* p = ptrs[inner];
             int orig_size = p->length;
             int data0;
             int end;
 
-            rounded_size = sizes[j];
+            rounded_size = sizes[inner];
             *(int*)buf = orig_size;
             buf += sizeof(int);
             data0 = p->offset;
@@ -497,32 +497,32 @@ void wf_si_load_tables(void)
             FS_ReadFile(&file, buf, rounded_size);
             FS_CloseFile(&file);
             buf += rounded_size;
-            j++;
-        } while (j < WFS_NUM_ROM_REGIONS);
+            inner++;
+        } while (inner < WFS_NUM_ROM_REGIONS);
 
         {
             Entry* entries = (Entry*)((wfs_table_block*)fp)->fat.data;
             int count = ptrs[0]->length >> 3;
-            u32 max = sl;
+            u32 max = start_len;
             int k;
             k = 0;
             if (count > 0) {
                 do {
-                    u32 diff = (u32)entries[k].end - (u32)entries[k].start;
-                    if (max < diff)
-                        max = diff;
+                    u32 difference = (u32)entries[k].end - (u32)entries[k].start;
+                    if (max < difference)
+                        max = difference;
                     k++;
                 } while (k < count);
             }
             *(int*)fp = max;
         }
 
-        DC_FlushRange(fp, sl);
+        DC_FlushRange(fp, start_len);
         DC_WaitWriteBufferEmpty();
     }
 
     g_wfs_work.table = fp;
-    g_wfs_work.table_size = sl;
+    g_wfs_work.table_size = start_len;
 }
 
 int wf_si_replace_rom_archive(int* r6)
@@ -571,18 +571,18 @@ void wf_si_task_thread(void)
     char* base = g_wfs_work_context;
 
     while (1) {
-        OSIntrMode irq = OS_DisableInterrupts();
+        OSIntrMode saved_irq = OS_DisableInterrupts();
         WFSParentContext* area = (WFSParentContext*)base;
         node = area->busy_list;
         while (node == 0) {
             if (work->state == 0) {
-                OS_RestoreInterrupts(irq);
+                OS_RestoreInterrupts(saved_irq);
                 return;
             }
             OS_SleepThread(0);
             node = area->busy_list;
         }
-        OS_RestoreInterrupts(irq);
+        OS_RestoreInterrupts(saved_irq);
 
         if (node->stat == 1) {
             FS_OpenFileDirect(&node->file, arc, node->rom_src, node->rom_src + node->rom_len, node->own_id);
@@ -600,14 +600,14 @@ void wf_si_task_thread(void)
             node->ack_seq = 0;
             node->last_page = WFS_NUM_CACHE_PAGES - 1;
             node->busy_page = WFS_NUM_CACHE_PAGES;
-            irq = OS_DisableInterrupts();
+            saved_irq = OS_DisableInterrupts();
             wf_si_send_open_ack(base, node, 1);
-            OS_RestoreInterrupts(irq);
+            OS_RestoreInterrupts(saved_irq);
         } else {
             FS_CloseFile(&node->file);
-            irq = OS_DisableInterrupts();
+            saved_irq = OS_DisableInterrupts();
             wf_si_from_busy_to_free(area, node);
-            OS_RestoreInterrupts(irq);
+            OS_RestoreInterrupts(saved_irq);
         }
     }
 }
@@ -777,14 +777,14 @@ void wf_si_send_open_ack(char* r7, WFSiFileList* node, int)
         node->req_bitmap = 0;
         *q |= mask;
         if (node->ref <= 0) {
-            unsigned int diff = FS_GetLength(&node->file);
+            unsigned int difference = FS_GetLength(&node->file);
             int fileId = node->own_id;
             WBT_RegisterBlock(
                     &node->info,
                     fileId,
                     g_wbt_block_user_data,
-                    (diff <= WFS_PAGE_SIZE) ? node->cache[0] : 0,
-                    diff,
+                    (difference <= WFS_PAGE_SIZE) ? node->cache[0] : 0,
+                    difference,
                     0
             );
             wf_si_from_busy_to_alive((WFSParentContext*)r7, node);
@@ -1165,17 +1165,17 @@ void wf_si_on_parent_system_callback(void* arg)
                 break;
 
             {
-                int j;
+                int inner;
                 int prod2 = short_val * unk18v;
 
-                for (j = 0; j < WFS_NUM_CACHE_PAGES; j++) {
-                    int rem = prod2 - p->page[j];
+                for (inner = 0; inner < WFS_NUM_CACHE_PAGES; inner++) {
+                    int rem = prod2 - p->page[inner];
 
                     if (rem >= 0 && rem + short_val <= WFS_PAGE_SIZE)
                         break;
                 }
 
-                if (j < WFS_NUM_CACHE_PAGES)
+                if (inner < WFS_NUM_CACHE_PAGES)
                     break;
 
                 {
@@ -2793,19 +2793,19 @@ void link_step_download_play_parent(void)
 
             if (g_download_play_wait_released != 0 && g_link_posted_player_count == cnt2) {
                 if ((u32)g_link_posted_player_count > 1U) {
-                    u8 j;
+                    u8 inner;
                     u8 cnt;
                     int result;
                     MBCommResponseRequestType sel2;
                     cnt = 0;
-                    j = 1;
+                    inner = 1;
                     sel2 = MB_COMM_RESPONSE_REQUEST_DOWNLOAD;
                     do {
-                        if (MB_CommResponseRequest(j, sel2) == 1) {
+                        if (MB_CommResponseRequest(inner, sel2) == 1) {
                             cnt = (u8)(cnt + 1);
                         }
-                        j = (u8)(j + 1);
-                    } while ((u32)j <= LINK_MB_AIDS_MAX);
+                        inner = (u8)(inner + 1);
+                    } while ((u32)inner <= LINK_MB_AIDS_MAX);
                     result = cnt != 0;
                 }
                 g_download_play_parent_step += 1;
@@ -2874,19 +2874,19 @@ void link_step_download_play_parent(void)
                 u8* p9d = g_download_play_child_accepted_from_aid1;
                 MBUserInfo* profile = &g_download_play_profiles[1];
                 u16(*pbe)[3] = g_download_play_mac_addresses_from_aid1;
-                int sl;
+                int start_len;
                 g_download_play_stop_request = 0;
                 g_link_posted_player_count = 0;
-                sl = 1;
+                start_len = 1;
                 do {
                     *p9d = 0;
                     MI_CpuClear8(profile, LINK_PROFILE_SIZE);
                     MI_CpuClear8(pbe, LINK_MAC_SIZE);
-                    sl += 1;
+                    start_len += 1;
                     p9d += 1;
                     profile++;
                     pbe += 1;
-                } while (sl < LINK_MAX_PLAYERS);
+                } while (start_len < LINK_MAX_PLAYERS);
             }
             break;
     }

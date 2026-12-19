@@ -34,7 +34,7 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
     WMArm9Buf* sys;
     WMErrCode r;
     u16 aid;
-    u16 cnt;
+    u16 count;
     u16 j;
     u16 mbit;
     u16 bits;
@@ -79,15 +79,15 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
     bits = (u16)(aidBitmap | (mbit << aid));
     ds_info->aidBitmap = bits;
 
-    cnt = 0;
+    count = 0;
     for (j = 0; j < WM_DS_AID_BITS; j++) {
         if (bits & mbit)
-            cnt++;
+            count++;
         mbit = (u16)(mbit << 1);
     }
 
-    ds_info->stationNumber = cnt;
-    ds_info->dataSetLength = (u16)(dataLength * cnt);
+    ds_info->stationNumber = count;
+    ds_info->dataSetLength = (u16)(dataLength * count);
     if (ds_info->dataSetLength > WM_DS_DATA_SIZE) {
         ds_info->aidBitmap = 0;
         return WM_ERRCODE_INVALID_PARAM;
@@ -140,7 +140,7 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
 
 WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, WMDataSet* receive_data)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     u16 aid;
     u16 child_mask;
     int did;
@@ -148,9 +148,9 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
     int state;
     WMArm9Buf* p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
-    if (result != WM_ERRCODE_SUCCESS)
-        return result;
+    outcome = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
+    if (outcome != WM_ERRCODE_SUCCESS)
+        return outcome;
 
     DC_InvalidateRange(&p->status->mp_flag, sizeof(u32));
     if (p->status->mp_flag == 0)
@@ -176,7 +176,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
     if (state != WM_DS_STATE_START && state != WM_DS_STATE_RETRY_SEND)
         return WM_ERRCODE_ILLEGAL_STATE;
 
-    result = WM_ERRCODE_NO_DATASET;
+    outcome = WM_ERRCODE_NO_DATASET;
 
     if (aid == 0) {
         did = 0;
@@ -208,7 +208,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
             ds_info->ds[ds_info->readIndex].aidHeader |= 1;
             MI_CpuCopy16(&ds_info->ds[ds_info->readIndex], receive_data, sizeof(WMDataSet));
             did = 1;
-            result = WM_ERRCODE_SUCCESS;
+            outcome = WM_ERRCODE_SUCCESS;
             ds_info->currentSeqNum = ds_info->seqNum[ds_info->readIndex];
             ds_info->readIndex = (u16)((ds_info->readIndex + 1) % WM_DS_DATASET_NUM);
 
@@ -239,7 +239,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
                 } else {
                     MI_CpuCopy16(&ds_info->ds[ds_info->readIndex], receive_data, sizeof(WMDataSet));
                     changed = 1;
-                    result = WM_ERRCODE_SUCCESS;
+                    outcome = WM_ERRCODE_SUCCESS;
                     ds_info->currentSeqNum = ds_info->seqNum[ds_info->readIndex];
                     ds_info->readIndex = (u16)((ds_info->readIndex + 1) % WM_DS_DATASET_NUM);
                 }
@@ -261,26 +261,26 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
             ds_info->sendIndex = (u16)((ds_info->sendIndex + 1) % WM_DS_DATASET_NUM);
             if (cr != WM_ERRCODE_OPERATING && cr != WM_ERRCODE_SUCCESS) {
                 ds_info->state = WM_DS_STATE_ERROR;
-                result = WM_ERRCODE_FAILED;
+                outcome = WM_ERRCODE_FAILED;
             }
         }
     }
 
-    return result;
+    return outcome;
 }
 
 void wm_ds_set_data_callback(void* arg)
 {
-    WMPortSendCallback* callback = (WMPortSendCallback*)arg;
+    WMPortSendCallback* handler = (WMPortSendCallback*)arg;
     WMArm9Buf* c = WM_GetSystemWork();
-    WMDataSharingInfo* r4 = (WMDataSharingInfo*)c->portCallbackArgument[callback->port];
+    WMDataSharingInfo* r4 = (WMDataSharingInfo*)c->portCallbackArgument[handler->port];
     DC_InvalidateRange(&c->status->aid, sizeof(u16));
     u16 v = c->status->aid;
-    int kind = callback->errcode;
+    int kind = handler->errcode;
     if (kind == WM_ERRCODE_SUCCESS) {
         if (v != 0)
             return;
-        r4->seqNum[r4->sendIndex] = (u16)(callback->seqNo >> 1);
+        r4->seqNum[r4->sendIndex] = (u16)(handler->seqNo >> 1);
         r4->sendIndex = (u16)((r4->sendIndex + 1) % WM_DS_DATASET_NUM);
     } else if (kind == WM_ERRCODE_SEND_QUEUE_FULL) {
         if (v != 0) {
@@ -294,19 +294,19 @@ void wm_ds_set_data_callback(void* arg)
 
 void wm_ds_parent_recv_callback(void* arg)
 {
-    WMPortRecvCallback* callback = (WMPortRecvCallback*)arg;
-    WMDataSharingInfo* ds_info = (WMDataSharingInfo*)callback->arg;
-    if (callback->errcode == WM_ERRCODE_SUCCESS) {
-        switch (callback->state) {
+    WMPortRecvCallback* handler = (WMPortRecvCallback*)arg;
+    WMDataSharingInfo* ds_info = (WMDataSharingInfo*)handler->arg;
+    if (handler->errcode == WM_ERRCODE_SUCCESS) {
+        switch (handler->state) {
             case WM_STATECODE_PORT_RECV:
-                wm_ds_receive_data(ds_info, callback->aid, callback->data);
+                wm_ds_receive_data(ds_info, handler->aid, handler->data);
                 wm_ds_send_data_set(ds_info, 0);
                 return;
             case WM_STATECODE_CONNECTED:
                 wm_ds_send_data_set(ds_info, 0);
                 return;
             case WM_STATECODE_DISCONNECTED: {
-                u16 mask = (u16)(1 << callback->aid);
+                u16 mask = (u16)(1 << handler->aid);
                 OSIntrMode saved = OS_DisableInterrupts();
                 u16 b408 = ds_info->writeIndex;
                 ds_info->ds[b408].aidHeader &= ~mask;
@@ -329,14 +329,14 @@ void wm_ds_parent_recv_callback(void* arg)
 
 void wm_ds_child_recv_callback(void* arg)
 {
-    WMPortRecvCallback* callback = (WMPortRecvCallback*)arg;
+    WMPortRecvCallback* handler = (WMPortRecvCallback*)arg;
     WMArm9Buf* h = WM_GetSystemWork();
-    WMDataSharingInfo* r5 = (WMDataSharingInfo*)callback->arg;
-    if (callback->errcode == WM_ERRCODE_SUCCESS) {
+    WMDataSharingInfo* r5 = (WMDataSharingInfo*)handler->arg;
+    if (handler->errcode == WM_ERRCODE_SUCCESS) {
         u32 r4;
-        u16* src;
+        u16* source;
         {
-            u16 v = callback->state;
+            u16 v = handler->state;
             if (v == WM_STATECODE_CONNECTED)
                 return;
             if (v == WM_STATECODE_DISCONNECTED)
@@ -344,7 +344,7 @@ void wm_ds_child_recv_callback(void* arg)
             if (v != WM_STATECODE_PORT_RECV)
                 return;
         }
-        r4 = callback->length;
+        r4 = handler->length;
         if (r4 != r5->dataSetLength) {
             if (r4 > sizeof(WMDataSet))
                 r4 = sizeof(WMDataSet);
@@ -352,13 +352,13 @@ void wm_ds_child_recv_callback(void* arg)
         DC_InvalidateRange(&h->status->aid, sizeof(u16));
         if (r4 < WM_DS_HEADER_SIZE)
             return;
-        src = callback->data;
-        if (*src == 0)
+        source = handler->data;
+        if (*source == 0)
             return;
         if ((1u << h->status->aid) == 0)
             return;
-        MI_CpuCopy16(src, &r5->ds[r5->writeIndex], r4);
-        r5->seqNum[r5->writeIndex] = callback->seqNo >> 1;
+        MI_CpuCopy16(source, &r5->ds[r5->writeIndex], r4);
+        r5->seqNum[r5->writeIndex] = handler->seqNo >> 1;
         r5->writeIndex = (r5->writeIndex + 1) % WM_DS_DATASET_NUM;
     } else {
         r5->state = WM_DS_STATE_ERROR;

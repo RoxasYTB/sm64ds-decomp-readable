@@ -7,21 +7,21 @@
 #include "nitro/fx/fx_types.h"
 #include "nitro/mi/mi_memory_ops.h"
 
-int MTX_Inverse43(const MtxFx43* src, MtxFx43* dst)
+int MTX_Inverse43(const MtxFx43* source, MtxFx43* dst)
 {
     MtxFx43 buf;
-    MtxFx43* out;
-    int p, q, r;
+    MtxFx43* output;
+    int cursor, follow, r;
     int det;
     int recip;
 
-    out = (src == dst) ? &buf : dst;
+    output = (source == dst) ? &buf : dst;
 
-    p = (int)(((s64)src->m[1][1] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][1] + FX32_CONST(0.5)) >> 12);
-    q = (int)(((s64)src->m[1][0] * src->m[2][2] - (s64)src->m[1][2] * src->m[2][0] + FX32_CONST(0.5)) >> 12);
-    r = (int)(((s64)src->m[1][0] * src->m[2][1] - (s64)src->m[1][1] * src->m[2][0] + FX32_CONST(0.5)) >> 12);
+    cursor = (int)(((s64)source->m[1][1] * source->m[2][2] - (s64)source->m[1][2] * source->m[2][1] + FX32_CONST(0.5)) >> 12);
+    follow = (int)(((s64)source->m[1][0] * source->m[2][2] - (s64)source->m[1][2] * source->m[2][0] + FX32_CONST(0.5)) >> 12);
+    r = (int)(((s64)source->m[1][0] * source->m[2][1] - (s64)source->m[1][1] * source->m[2][0] + FX32_CONST(0.5)) >> 12);
 
-    det = (int)(((s64)src->m[0][0] * p - (s64)src->m[0][1] * q + (s64)src->m[0][2] * r + FX32_CONST(0.5))
+    det = (int)(((s64)source->m[0][0] * cursor - (s64)source->m[0][1] * follow + (s64)source->m[0][2] * r + FX32_CONST(0.5))
                 >> 12);
     if (det == 0) {
         return -1;
@@ -30,42 +30,42 @@ int MTX_Inverse43(const MtxFx43* src, MtxFx43* dst)
     FX_InvAsync(det);
 
     {
-        int x1 = (int)(((s64)src->m[0][1] * src->m[2][2] - (s64)src->m[2][1] * src->m[0][2]) >> 12);
-        int x2 = (int)(((s64)src->m[0][1] * src->m[1][2] - (s64)src->m[1][1] * src->m[0][2]) >> 12);
-        int x3 = (int)(((s64)src->m[0][0] * src->m[2][2] - (s64)src->m[2][0] * src->m[0][2]) >> 12);
-        int x4 = (int)(((s64)src->m[0][0] * src->m[1][2] - (s64)src->m[1][0] * src->m[0][2]) >> 12);
+        int x_end = (int)(((s64)source->m[0][1] * source->m[2][2] - (s64)source->m[2][1] * source->m[0][2]) >> 12);
+        int x2 = (int)(((s64)source->m[0][1] * source->m[1][2] - (s64)source->m[1][1] * source->m[0][2]) >> 12);
+        int x3 = (int)(((s64)source->m[0][0] * source->m[2][2] - (s64)source->m[2][0] * source->m[0][2]) >> 12);
+        int x4 = (int)(((s64)source->m[0][0] * source->m[1][2] - (s64)source->m[1][0] * source->m[0][2]) >> 12);
 
         recip = FX_GetDivResult();
 
-        out->m[0][0] = (int)(((s64)recip * p) >> 12);
-        out->m[0][1] = -(int)(((s64)recip * x1) >> 12);
-        out->m[0][2] = (int)(((s64)recip * x2) >> 12);
-        out->m[1][0] = -(int)(((s64)recip * q) >> 12);
-        out->m[1][1] = (int)(((s64)recip * x3) >> 12);
-        out->m[1][2] = -(int)(((s64)recip * x4) >> 12);
-        out->m[2][0] = (int)(((s64)recip * r) >> 12);
+        output->m[0][0] = (int)(((s64)recip * cursor) >> 12);
+        output->m[0][1] = -(int)(((s64)recip * x_end) >> 12);
+        output->m[0][2] = (int)(((s64)recip * x2) >> 12);
+        output->m[1][0] = -(int)(((s64)recip * follow) >> 12);
+        output->m[1][1] = (int)(((s64)recip * x3) >> 12);
+        output->m[1][2] = -(int)(((s64)recip * x4) >> 12);
+        output->m[2][0] = (int)(((s64)recip * r) >> 12);
     }
 
     {
-        int x5 = (int)(((s64)src->m[0][0] * src->m[2][1] - (s64)src->m[2][0] * src->m[0][1]) >> 12);
-        out->m[2][1] = -(int)(((s64)recip * x5) >> 12);
+        int x5 = (int)(((s64)source->m[0][0] * source->m[2][1] - (s64)source->m[2][0] * source->m[0][1]) >> 12);
+        output->m[2][1] = -(int)(((s64)recip * x5) >> 12);
     }
     {
-        int x6 = (int)(((s64)src->m[0][0] * src->m[1][1] - (s64)src->m[1][0] * src->m[0][1]) >> 12);
-        out->m[2][2] = (int)(((s64)recip * x6) >> 12);
+        int x6 = (int)(((s64)source->m[0][0] * source->m[1][1] - (s64)source->m[1][0] * source->m[0][1]) >> 12);
+        output->m[2][2] = (int)(((s64)recip * x6) >> 12);
     }
 
-    out->m[3][0] = -(int)((((s64)out->m[0][0] * src->m[3][0]) + ((s64)out->m[1][0] * src->m[3][1])
-                           + ((s64)out->m[2][0] * src->m[3][2]))
+    output->m[3][0] = -(int)((((s64)output->m[0][0] * source->m[3][0]) + ((s64)output->m[1][0] * source->m[3][1])
+                           + ((s64)output->m[2][0] * source->m[3][2]))
                           >> FX32_SHIFT);
-    out->m[3][1] = -(int)((((s64)out->m[0][1] * src->m[3][0]) + ((s64)out->m[1][1] * src->m[3][1])
-                           + ((s64)out->m[2][1] * src->m[3][2]))
+    output->m[3][1] = -(int)((((s64)output->m[0][1] * source->m[3][0]) + ((s64)output->m[1][1] * source->m[3][1])
+                           + ((s64)output->m[2][1] * source->m[3][2]))
                           >> FX32_SHIFT);
-    out->m[3][2] = -(int)((((s64)out->m[0][2] * src->m[3][0]) + ((s64)out->m[1][2] * src->m[3][1])
-                           + ((s64)out->m[2][2] * src->m[3][2]))
+    output->m[3][2] = -(int)((((s64)output->m[0][2] * source->m[3][0]) + ((s64)output->m[1][2] * source->m[3][1])
+                           + ((s64)output->m[2][2] * source->m[3][2]))
                           >> FX32_SHIFT);
 
-    if (out == &buf) {
+    if (output == &buf) {
         MI_Copy48B(&buf, dst);
     }
 

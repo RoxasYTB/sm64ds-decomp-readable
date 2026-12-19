@@ -744,7 +744,7 @@ s32 dScStarSel_c::behavior()
     u32 found;
     s32 i;
     long tx;
-    s32 num;
+    s32 number;
     u8 val;
     unsigned char idx;
 
@@ -774,10 +774,10 @@ s32 dScStarSel_c::behavior()
                 sound_play_bank2_2_d(NCS_SE_COURSE_IN_STAR_CURSOR);
             } else if (m_anim_mode == STAR_SEL_ANIM_NONE) {
                 if (val == 1) {
-                    num = get_cursor_character();
-                    g_player_characters[0] = num;
-                    g_star_select_picked_character = num;
-                    m_picked_char = num;
+                    number = get_cursor_character();
+                    g_player_characters[0] = number;
+                    g_star_select_picked_character = number;
+                    m_picked_char = number;
                     m_pick_press_timer = g_frame_step * STAR_SEL_PRESS_FRAMES;
                     m_anim_mode = STAR_SEL_ANIM_CHARACTER;
                 } else {
@@ -795,9 +795,9 @@ s32 dScStarSel_c::behavior()
             found = 0;
             val = g_touch_info[idx].held;
             if (val != 0) {
-                num = m_plate_count;
+                number = m_plate_count;
                 i = 0;
-                if (num > 0) {
+                if (number > 0) {
                     TouchSample* touch = &g_touch_info[idx];
                     tx = touch->x;
                     do {
@@ -816,7 +816,7 @@ s32 dScStarSel_c::behavior()
                             break;
                         }
                         i++;
-                    } while (i < num);
+                    } while (i < number);
                 }
             }
             if (found == 0 && m_cursor_shown == STAR_SEL_POINTER_SHOWN

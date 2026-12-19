@@ -15,77 +15,77 @@ extern "C" {
 extern u8 s_archive_list[];
 extern FSDirPos s_current_dir_pos;
 
-int FSi_TranslateCommand(FSFile* p_file, int command);
-void FSi_ReleaseCommand(FSFile* p_file, int ret);
+int FSi_TranslateCommand(FSFile* file, int command);
+void FSi_ReleaseCommand(FSFile* file, int result);
 void FSi_AppendToList(FSFile* elem, FSFile* list);
 
 u32 FSi_GetPackedName(const char* name, int name_len);
-int FSi_ReadMemCallback(FSArchive* p_arc, void* dst, u32 pos, u32 size);
-int FSi_WriteMemCallback(FSArchive* p_arc, const void* src, u32 pos, u32 size);
-int FSi_ReadMemoryCore(FSArchive* p_arc, void* dst, u32 pos, u32 size);
-FSFile* FSi_NextCommand(FSArchive* p_arc);
-void FSi_ExecuteAsyncCommand(FSFile* p_file);
-int FSi_ExecuteSyncCommand(FSFile* p_file);
-int FSi_SendCommand(FSFile* p_file, int command);
+int FSi_ReadMemCallback(FSArchive* arc_ptr, void* dst, u32 pos, u32 size);
+int FSi_WriteMemCallback(FSArchive* arc_ptr, const void* src, u32 pos, u32 size);
+int FSi_ReadMemoryCore(FSArchive* arc_ptr, void* dst, u32 pos, u32 size);
+FSFile* FSi_NextCommand(FSArchive* arc_ptr);
+void FSi_ExecuteAsyncCommand(FSFile* file);
+int FSi_ExecuteSyncCommand(FSFile* file);
+int FSi_SendCommand(FSFile* file, int command);
 
-static inline int FS_IsArchiveLoaded(volatile const FSArchive* p_arc)
+static inline int FS_IsArchiveLoaded(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_LOADED) ? 1 : 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_LOADED) ? 1 : 0;
 }
 
-static inline int FS_IsArchiveTableLoaded(volatile const FSArchive* p_arc)
+static inline int FS_IsArchiveTableLoaded(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_TABLE_LOAD) ? 1 : 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_TABLE_LOAD) ? 1 : 0;
 }
 
-static inline int FS_IsArchiveSuspended(volatile const FSArchive* p_arc)
+static inline int FS_IsArchiveSuspended(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_SUSPEND) ? 1 : 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_SUSPEND) ? 1 : 0;
 }
 
-static inline int FSi_IsArchiveRunning(volatile const FSArchive* p_arc)
+static inline int FSi_IsArchiveRunning(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_RUNNING) != 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_RUNNING) != 0;
 }
 
-static inline int FSi_IsArchiveSuspending(volatile const FSArchive* p_arc)
+static inline int FSi_IsArchiveSuspending(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_SUSPENDING) != 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_SUSPENDING) != 0;
 }
 
-static inline int FSi_IsArchiveCanceling(volatile const FSArchive* p_arc)
+static inline int FSi_IsArchiveCanceling(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_CANCELING) != 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_CANCELING) != 0;
 }
 
-static inline int FS_IsCanceling(volatile const FSFile* p_file)
+static inline int FS_IsCanceling(volatile const FSFile* file)
 {
-    return (p_file->stat & FS_FILE_STATUS_CANCEL) ? 1 : 0;
+    return (file->stat & FS_FILE_STATUS_CANCEL) ? 1 : 0;
 }
 
-static inline int FS_IsFileSyncMode(volatile const FSFile* p_file)
+static inline int FS_IsFileSyncMode(volatile const FSFile* file)
 {
-    return (p_file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;
+    return (file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;
 }
 
-static inline int FSi_IsArchiveAsync(volatile const FSArchive* p_arc)
+static inline int FSi_IsArchiveAsync(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_IS_ASYNC) != 0;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_IS_ASYNC) != 0;
 }
 
-static inline int FS_IsSucceeded(volatile const FSFile* p_file)
+static inline int FS_IsSucceeded(volatile const FSFile* file)
 {
-    return (p_file->error == FS_RESULT_SUCCESS) ? 1 : 0;
+    return (file->error == FS_RESULT_SUCCESS) ? 1 : 0;
 }
 
-static inline u32 FS_GetArchiveOffset(const FSArchive* p_arc, u32 pos)
+static inline u32 FS_GetArchiveOffset(const FSArchive* arc_ptr, u32 pos)
 {
-    return p_arc->base + pos;
+    return arc_ptr->base + pos;
 }
 
 u32 FSi_GetPackedName(const char* name, int name_len)
 {
-    u32 ret = 0;
+    u32 result = 0;
     if (name_len <= FS_ARCHIVE_NAME_LEN_MAX) {
         int i = 0;
         if (name_len > 0) {
@@ -101,27 +101,27 @@ u32 FSi_GetPackedName(const char* name, int name_len)
                 else
                     lc = lc + 'A';
                 i++;
-                ret |= lc << shift;
+                result |= lc << shift;
                 shift += BITS_PER_BYTE;
             } while (i < name_len);
         }
     }
-    return ret;
+    return result;
 }
 
-int FSi_ReadMemCallback(FSArchive* p_arc, void* dst, u32 pos, u32 size)
+int FSi_ReadMemCallback(FSArchive* arc_ptr, void* dst, u32 pos, u32 size)
 {
-    MI_CpuCopy8((const void*)FS_GetArchiveOffset(p_arc, pos), dst, size);
+    MI_CpuCopy8((const void*)FS_GetArchiveOffset(arc_ptr, pos), dst, size);
     return FS_RESULT_SUCCESS;
 }
 
-int FSi_WriteMemCallback(FSArchive* p_arc, const void* src, u32 pos, u32 size)
+int FSi_WriteMemCallback(FSArchive* arc_ptr, const void* src, u32 pos, u32 size)
 {
-    MI_CpuCopy8(src, (void*)FS_GetArchiveOffset(p_arc, pos), size);
+    MI_CpuCopy8(src, (void*)FS_GetArchiveOffset(arc_ptr, pos), size);
     return FS_RESULT_SUCCESS;
 }
 
-int FSi_ReadMemoryCore(FSArchive* p_arc, void* dst, u32 pos, u32 size)
+int FSi_ReadMemoryCore(FSArchive* arc_ptr, void* dst, u32 pos, u32 size)
 {
     MI_CpuCopy8((const void*)pos, dst, size);
     return FS_RESULT_SUCCESS;
@@ -130,209 +130,209 @@ int FSi_ReadMemoryCore(FSArchive* p_arc, void* dst, u32 pos, u32 size)
 FSArchive* FS_FindArchive(const char* name, int name_len)
 {
     u32 pack = FSi_GetPackedName(name, name_len);
-    OSIntrMode bak_psr = OS_DisableInterrupts();
-    FSArchive* p_arc = *(FSArchive**)s_archive_list;
-    while (p_arc != 0 && p_arc->name.pack != pack) {
-        p_arc = p_arc->next;
+    OSIntrMode saved_psr = OS_DisableInterrupts();
+    FSArchive* arc_ptr = *(FSArchive**)s_archive_list;
+    while (arc_ptr != 0 && arc_ptr->name.pack != pack) {
+        arc_ptr = arc_ptr->next;
     }
-    OS_RestoreInterrupts(bak_psr);
-    return p_arc;
+    OS_RestoreInterrupts(saved_psr);
+    return arc_ptr;
 }
 
-FSFile* FSi_NextCommand(FSArchive* p_arc)
+FSFile* FSi_NextCommand(FSArchive* arc_ptr)
 {
-    OSIntrMode bak_psr = OS_DisableInterrupts();
-    if (FSi_IsArchiveCanceling(p_arc)) {
+    OSIntrMode saved_psr = OS_DisableInterrupts();
+    if (FSi_IsArchiveCanceling(arc_ptr)) {
         FSFile *p, *q;
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_CANCELING;
-        for (p = p_arc->list.next; p; p = q) {
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_CANCELING;
+        for (p = arc_ptr->list.next; p; p = q) {
             q = p->link.next;
             if (FS_IsCanceling(p)) {
-                if (p_arc->list.next == p)
-                    p_arc->list.next = q;
+                if (arc_ptr->list.next == p)
+                    arc_ptr->list.next = q;
                 FSi_ReleaseCommand(p, FS_RESULT_CANCELED);
                 if (!q)
-                    q = p_arc->list.next;
+                    q = arc_ptr->list.next;
             }
         }
     }
-    if (!FS_IsArchiveSuspended(p_arc)) {
-        FSFile* p_file = p_arc->list.next;
-        if (p_file != 0) {
-            const int is_start = !FSi_IsArchiveRunning(p_arc);
+    if (!FS_IsArchiveSuspended(arc_ptr)) {
+        FSFile* file = arc_ptr->list.next;
+        if (file != 0) {
+            const int is_start = !FSi_IsArchiveRunning(arc_ptr);
             if (is_start)
-                p_arc->flag |= FS_ARCHIVE_FLAG_RUNNING;
-            OS_RestoreInterrupts(bak_psr);
+                arc_ptr->flag |= FS_ARCHIVE_FLAG_RUNNING;
+            OS_RestoreInterrupts(saved_psr);
             if (is_start) {
-                if (p_arc->proc_flag & FS_ARCHIVE_PROC_ACTIVATE)
-                    (*p_arc->proc)(p_file, FS_COMMAND_ACTIVATE);
+                if (arc_ptr->proc_flag & FS_ARCHIVE_PROC_ACTIVATE)
+                    (*arc_ptr->proc)(file, FS_COMMAND_ACTIVATE);
             }
-            if (FS_IsFileSyncMode(p_file)) {
-                OS_WakeupThread(&p_file->queue);
+            if (FS_IsFileSyncMode(file)) {
+                OS_WakeupThread(&file->queue);
                 return 0;
             }
-            return p_file;
+            return file;
         }
     }
-    if (FSi_IsArchiveRunning(p_arc)) {
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_RUNNING;
-        if (p_arc->proc_flag & FS_ARCHIVE_PROC_IDLE) {
-            FSFile tmp;
-            FS_InitFile(&tmp);
-            tmp.arc = p_arc;
-            (*p_arc->proc)(&tmp, FS_COMMAND_IDLE);
+    if (FSi_IsArchiveRunning(arc_ptr)) {
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_RUNNING;
+        if (arc_ptr->proc_flag & FS_ARCHIVE_PROC_IDLE) {
+            FSFile temp;
+            FS_InitFile(&temp);
+            temp.arc = arc_ptr;
+            (*arc_ptr->proc)(&temp, FS_COMMAND_IDLE);
         }
     }
-    if (FSi_IsArchiveSuspending(p_arc)) {
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_SUSPENDING;
-        p_arc->flag |= FS_ARCHIVE_FLAG_SUSPEND;
-        OS_WakeupThread(&p_arc->stat_q);
+    if (FSi_IsArchiveSuspending(arc_ptr)) {
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_SUSPENDING;
+        arc_ptr->flag |= FS_ARCHIVE_FLAG_SUSPEND;
+        OS_WakeupThread(&arc_ptr->stat_q);
     }
-    OS_RestoreInterrupts(bak_psr);
+    OS_RestoreInterrupts(saved_psr);
     return 0;
 }
 
-void FSi_ExecuteAsyncCommand(FSFile* p_file)
+void FSi_ExecuteAsyncCommand(FSFile* file)
 {
-    FSArchive* const p_arc = p_file->arc;
-    while (p_file) {
-        OSIntrMode bak_psr = OS_DisableInterrupts();
-        if (FS_IsFileSyncMode(p_file)) {
-            OS_WakeupThread(&p_file->queue);
+    FSArchive* const arc_ptr = file->arc;
+    while (file) {
+        OSIntrMode saved_psr = OS_DisableInterrupts();
+        if (FS_IsFileSyncMode(file)) {
+            OS_WakeupThread(&file->queue);
             break;
         }
-        p_file->stat |= FS_FILE_STATUS_ASYNC;
-        OS_RestoreInterrupts(bak_psr);
-        if (FSi_TranslateCommand(p_file, p_file->command) == FS_RESULT_PROC_ASYNC)
+        file->stat |= FS_FILE_STATUS_ASYNC;
+        OS_RestoreInterrupts(saved_psr);
+        if (FSi_TranslateCommand(file, file->command) == FS_RESULT_PROC_ASYNC)
             break;
-        p_file = FSi_NextCommand(p_arc);
+        file = FSi_NextCommand(arc_ptr);
     }
 }
 
-int FSi_ExecuteSyncCommand(FSFile* p_file)
+int FSi_ExecuteSyncCommand(FSFile* file)
 {
-    FSFile* p_target;
-    int ret = FSi_TranslateCommand(p_file, p_file->command);
-    FSi_ReleaseCommand(p_file, ret);
-    p_target = FSi_NextCommand(p_file->arc);
-    if (p_target != 0)
-        FSi_ExecuteAsyncCommand(p_target);
-    return FS_IsSucceeded(p_file);
+    FSFile* target;
+    int result = FSi_TranslateCommand(file, file->command);
+    FSi_ReleaseCommand(file, result);
+    target = FSi_NextCommand(file->arc);
+    if (target != 0)
+        FSi_ExecuteAsyncCommand(target);
+    return FS_IsSucceeded(file);
 }
 
-int FSi_SendCommand(FSFile* p_file, int command)
+int FSi_SendCommand(FSFile* file, int command)
 {
-    FSArchive* p_arc = p_file->arc;
+    FSArchive* arc_ptr = file->arc;
     const int bit = 1 << command;
-    p_file->command = command;
-    p_file->error = FS_RESULT_BUSY;
-    p_file->stat |= FS_FILE_STATUS_BUSY;
+    file->command = command;
+    file->error = FS_RESULT_BUSY;
+    file->stat |= FS_FILE_STATUS_BUSY;
     {
-        OSIntrMode bak_psr = OS_DisableInterrupts();
-        if (p_arc->flag & FS_ARCHIVE_FLAG_UNLOADING) {
-            FSi_ReleaseCommand(p_file, FS_RESULT_CANCELED);
-            OS_RestoreInterrupts(bak_psr);
+        OSIntrMode saved_psr = OS_DisableInterrupts();
+        if (arc_ptr->flag & FS_ARCHIVE_FLAG_UNLOADING) {
+            FSi_ReleaseCommand(file, FS_RESULT_CANCELED);
+            OS_RestoreInterrupts(saved_psr);
             return 0;
         }
         if ((bit & FS_ARCHIVE_PROC_SYNC) != 0)
-            p_file->stat |= FS_FILE_STATUS_SYNC;
-        FSi_AppendToList(p_file, (FSFile*)&p_arc->list);
-        if (!FSi_IsArchiveRunning(p_arc)) {
-            p_arc->flag |= FS_ARCHIVE_FLAG_RUNNING;
-            OS_RestoreInterrupts(bak_psr);
-            if (p_arc->proc_flag & FS_ARCHIVE_PROC_ACTIVATE)
-                (*p_arc->proc)(p_file, FS_COMMAND_ACTIVATE);
-            if (!FS_IsFileSyncMode(p_file)) {
-                FSi_ExecuteAsyncCommand(p_file);
+            file->stat |= FS_FILE_STATUS_SYNC;
+        FSi_AppendToList(file, (FSFile*)&arc_ptr->list);
+        if (!FSi_IsArchiveRunning(arc_ptr)) {
+            arc_ptr->flag |= FS_ARCHIVE_FLAG_RUNNING;
+            OS_RestoreInterrupts(saved_psr);
+            if (arc_ptr->proc_flag & FS_ARCHIVE_PROC_ACTIVATE)
+                (*arc_ptr->proc)(file, FS_COMMAND_ACTIVATE);
+            if (!FS_IsFileSyncMode(file)) {
+                FSi_ExecuteAsyncCommand(file);
                 return 1;
             }
-        } else if (!FS_IsFileSyncMode(p_file)) {
-            OS_RestoreInterrupts(bak_psr);
+        } else if (!FS_IsFileSyncMode(file)) {
+            OS_RestoreInterrupts(saved_psr);
             return 1;
         } else {
             do {
-                OS_SleepThread(&p_file->queue);
-            } while (p_file != p_arc->list.next);
-            OS_RestoreInterrupts(bak_psr);
+                OS_SleepThread(&file->queue);
+            } while (file != arc_ptr->list.next);
+            OS_RestoreInterrupts(saved_psr);
         }
     }
-    return FSi_ExecuteSyncCommand(p_file);
+    return FSi_ExecuteSyncCommand(file);
 }
 
-void FS_NotifyArchiveAsyncEnd(FSArchive* p_arc, int ret)
+void FS_NotifyArchiveAsyncEnd(FSArchive* arc_ptr, int result)
 {
-    if (FSi_IsArchiveAsync(p_arc)) {
-        FSFile* p_file = p_arc->list.next;
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_IS_ASYNC;
-        FSi_ReleaseCommand(p_file, ret);
-        p_file = FSi_NextCommand(p_arc);
-        if (p_file)
-            FSi_ExecuteAsyncCommand(p_file);
+    if (FSi_IsArchiveAsync(arc_ptr)) {
+        FSFile* file = arc_ptr->list.next;
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_IS_ASYNC;
+        FSi_ReleaseCommand(file, result);
+        file = FSi_NextCommand(arc_ptr);
+        if (file)
+            FSi_ExecuteAsyncCommand(file);
     } else {
-        FSFile* p_file = p_arc->list.next;
-        OSIntrMode bak_psr = OS_DisableInterrupts();
-        p_file->error = ret;
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_IS_SYNC;
-        OS_WakeupThread(&p_arc->sync_q);
-        OS_RestoreInterrupts(bak_psr);
+        FSFile* file = arc_ptr->list.next;
+        OSIntrMode saved_psr = OS_DisableInterrupts();
+        file->error = result;
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_IS_SYNC;
+        OS_WakeupThread(&arc_ptr->sync_q);
+        OS_RestoreInterrupts(saved_psr);
     }
 }
 
-void FS_InitArchive(FSArchive* p_arc)
+void FS_InitArchive(FSArchive* arc_ptr)
 {
-    MI_CpuClear8(p_arc, sizeof(FSArchive));
-    p_arc->sync_q = 0;
-    p_arc->stat_q = 0;
+    MI_CpuClear8(arc_ptr, sizeof(FSArchive));
+    arc_ptr->sync_q = 0;
+    arc_ptr->stat_q = 0;
 }
 
-int FS_RegisterArchiveName(FSArchive* p_arc, const char* name, int name_len)
+int FS_RegisterArchiveName(FSArchive* arc_ptr, const char* name, int name_len)
 {
-    int ret = 0;
-    OSIntrMode bak_psr = OS_DisableInterrupts();
+    int result = 0;
+    OSIntrMode saved_psr = OS_DisableInterrupts();
     if (!FS_FindArchive(name, name_len)) {
-        FSArchive* p_tail = *(FSArchive**)s_archive_list;
-        if (!p_tail) {
-            *(FSArchive**)s_archive_list = p_arc;
-            s_current_dir_pos.arc = p_arc;
+        FSArchive* tail = *(FSArchive**)s_archive_list;
+        if (!tail) {
+            *(FSArchive**)s_archive_list = arc_ptr;
+            s_current_dir_pos.arc = arc_ptr;
             s_current_dir_pos.pos = 0;
             s_current_dir_pos.index = 0;
             s_current_dir_pos.own_id = 0;
         } else {
-            while (p_tail->next)
-                p_tail = p_tail->next;
-            p_tail->next = p_arc;
-            p_arc->prev = p_tail;
+            while (tail->next)
+                tail = tail->next;
+            tail->next = arc_ptr;
+            arc_ptr->prev = tail;
         }
-        p_arc->name.pack = FSi_GetPackedName(name, name_len);
-        ret = 1;
+        arc_ptr->name.pack = FSi_GetPackedName(name, name_len);
+        result = 1;
     }
-    OS_RestoreInterrupts(bak_psr);
-    return ret;
+    OS_RestoreInterrupts(saved_psr);
+    return result;
 }
 
-void FS_ReleaseArchiveName(FSArchive* p_arc)
+void FS_ReleaseArchiveName(FSArchive* arc_ptr)
 {
-    if (p_arc->name.pack) {
-        OSIntrMode bak_psr = OS_DisableInterrupts();
-        if (p_arc->next)
-            p_arc->next->prev = p_arc->prev;
-        if (p_arc->prev)
-            p_arc->prev->next = p_arc->next;
-        p_arc->name.pack = 0;
-        p_arc->next = p_arc->prev = 0;
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_REGISTER;
-        if (s_current_dir_pos.arc == p_arc) {
+    if (arc_ptr->name.pack) {
+        OSIntrMode saved_psr = OS_DisableInterrupts();
+        if (arc_ptr->next)
+            arc_ptr->next->prev = arc_ptr->prev;
+        if (arc_ptr->prev)
+            arc_ptr->prev->next = arc_ptr->next;
+        arc_ptr->name.pack = 0;
+        arc_ptr->next = arc_ptr->prev = 0;
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_REGISTER;
+        if (s_current_dir_pos.arc == arc_ptr) {
             s_current_dir_pos.arc = *(FSArchive**)s_archive_list;
             s_current_dir_pos.pos = 0;
             s_current_dir_pos.index = 0;
             s_current_dir_pos.own_id = 0;
         }
-        OS_RestoreInterrupts(bak_psr);
+        OS_RestoreInterrupts(saved_psr);
     }
 }
 
 int FS_LoadArchive(
-        FSArchive* p_arc,
+        FSArchive* arc_ptr,
         u32 base,
         u32 fat,
         u32 fat_size,
@@ -342,130 +342,130 @@ int FS_LoadArchive(
         FS_ARCHIVE_WRITE_FUNC write_func
 )
 {
-    p_arc->base = base;
-    p_arc->fat_size = fat_size;
-    p_arc->fat = p_arc->fat_bak = fat;
-    p_arc->fnt_size = fnt_size;
-    p_arc->fnt = p_arc->fnt_bak = fnt;
-    p_arc->read_func = read_func ? read_func : FSi_ReadMemCallback;
-    p_arc->write_func = write_func ? write_func : FSi_WriteMemCallback;
-    p_arc->table_func = p_arc->read_func;
-    p_arc->load_mem = 0;
-    p_arc->flag |= FS_ARCHIVE_FLAG_LOADED;
+    arc_ptr->base = base;
+    arc_ptr->fat_size = fat_size;
+    arc_ptr->fat = arc_ptr->fat_bak = fat;
+    arc_ptr->fnt_size = fnt_size;
+    arc_ptr->fnt = arc_ptr->fnt_bak = fnt;
+    arc_ptr->read_func = read_func ? read_func : FSi_ReadMemCallback;
+    arc_ptr->write_func = write_func ? write_func : FSi_WriteMemCallback;
+    arc_ptr->table_func = arc_ptr->read_func;
+    arc_ptr->load_mem = 0;
+    arc_ptr->flag |= FS_ARCHIVE_FLAG_LOADED;
     return 1;
 }
 
-int FS_UnloadArchive(FSArchive* p_arc)
+int FS_UnloadArchive(FSArchive* arc_ptr)
 {
-    OSIntrMode bak_psr = OS_DisableInterrupts();
-    if (FS_IsArchiveLoaded(p_arc)) {
-        if (FS_IsArchiveTableLoaded(p_arc)) {
+    OSIntrMode saved_psr = OS_DisableInterrupts();
+    if (FS_IsArchiveLoaded(arc_ptr)) {
+        if (FS_IsArchiveTableLoaded(arc_ptr)) {
         }
         {
             FSFile *p, *q;
-            FS_SuspendArchive(p_arc);
-            p_arc->flag |= FS_ARCHIVE_FLAG_UNLOADING;
-            for (p = p_arc->list.next; p; p = q) {
+            FS_SuspendArchive(arc_ptr);
+            arc_ptr->flag |= FS_ARCHIVE_FLAG_UNLOADING;
+            for (p = arc_ptr->list.next; p; p = q) {
                 q = p->link.next;
                 FSi_ReleaseCommand(p, FS_RESULT_CANCELED);
             }
-            p_arc->list.next = 0;
+            arc_ptr->list.next = 0;
         }
-        p_arc->base = 0;
-        p_arc->fat = 0;
-        p_arc->fat_size = 0;
-        p_arc->fnt = 0;
-        p_arc->fnt_size = 0;
-        p_arc->fat_bak = p_arc->fnt_bak = 0;
-        p_arc->flag &= ~(FS_ARCHIVE_FLAG_CANCELING | FS_ARCHIVE_FLAG_LOADED | FS_ARCHIVE_FLAG_UNLOADING);
+        arc_ptr->base = 0;
+        arc_ptr->fat = 0;
+        arc_ptr->fat_size = 0;
+        arc_ptr->fnt = 0;
+        arc_ptr->fnt_size = 0;
+        arc_ptr->fat_bak = arc_ptr->fnt_bak = 0;
+        arc_ptr->flag &= ~(FS_ARCHIVE_FLAG_CANCELING | FS_ARCHIVE_FLAG_LOADED | FS_ARCHIVE_FLAG_UNLOADING);
     }
-    OS_RestoreInterrupts(bak_psr);
+    OS_RestoreInterrupts(saved_psr);
     return 1;
 }
 
-u32 FS_LoadArchiveTables(FSArchive* p_arc, void* p_mem, u32 max_size_value)
+u32 FS_LoadArchiveTables(FSArchive* arc_ptr, void* mem, u32 max_size_value)
 {
-    u32 total_size = ALIGN_BYTE(p_arc->fat_size + p_arc->fnt_size + FS_TABLE_ALIGN, FS_TABLE_ALIGN);
+    u32 total_size = ALIGN_BYTE(arc_ptr->fat_size + arc_ptr->fnt_size + FS_TABLE_ALIGN, FS_TABLE_ALIGN);
     if (total_size <= max_size_value) {
-        u8* p_cache = (u8*)ALIGN_BYTE(p_mem, FS_TABLE_ALIGN);
-        FSFile tmp;
-        FS_InitFile(&tmp);
-        FS_OpenFileDirect(&tmp, p_arc, p_arc->fat, p_arc->fat + p_arc->fat_size, ~0);
-        FS_ReadFile(&tmp, p_cache, p_arc->fat_size);
-        FS_CloseFile(&tmp);
-        p_arc->fat = (u32)p_cache;
-        p_cache += p_arc->fat_size;
-        FS_OpenFileDirect(&tmp, p_arc, p_arc->fnt, p_arc->fnt + p_arc->fnt_size, ~0);
-        FS_ReadFile(&tmp, p_cache, p_arc->fnt_size);
-        FS_CloseFile(&tmp);
-        p_arc->fnt = (u32)p_cache;
-        p_arc->load_mem = p_mem;
-        p_arc->table_func = FSi_ReadMemoryCore;
-        p_arc->flag |= FS_ARCHIVE_FLAG_TABLE_LOAD;
+        u8* cache = (u8*)ALIGN_BYTE(mem, FS_TABLE_ALIGN);
+        FSFile temp;
+        FS_InitFile(&temp);
+        FS_OpenFileDirect(&temp, arc_ptr, arc_ptr->fat, arc_ptr->fat + arc_ptr->fat_size, ~0);
+        FS_ReadFile(&temp, cache, arc_ptr->fat_size);
+        FS_CloseFile(&temp);
+        arc_ptr->fat = (u32)cache;
+        cache += arc_ptr->fat_size;
+        FS_OpenFileDirect(&temp, arc_ptr, arc_ptr->fnt, arc_ptr->fnt + arc_ptr->fnt_size, ~0);
+        FS_ReadFile(&temp, cache, arc_ptr->fnt_size);
+        FS_CloseFile(&temp);
+        arc_ptr->fnt = (u32)cache;
+        arc_ptr->load_mem = mem;
+        arc_ptr->table_func = FSi_ReadMemoryCore;
+        arc_ptr->flag |= FS_ARCHIVE_FLAG_TABLE_LOAD;
     }
     return total_size;
 }
 
-void* FS_UnloadArchiveTables(FSArchive* p_arc)
+void* FS_UnloadArchiveTables(FSArchive* arc_ptr)
 {
-    void* ret = 0;
-    if (FS_IsArchiveLoaded(p_arc)) {
-        int bak_stat = FS_SuspendArchive(p_arc);
-        if (FS_IsArchiveTableLoaded(p_arc)) {
-            p_arc->flag &= ~FS_ARCHIVE_FLAG_TABLE_LOAD;
-            ret = p_arc->load_mem;
-            p_arc->load_mem = 0;
-            p_arc->fat = p_arc->fat_bak;
-            p_arc->fnt = p_arc->fnt_bak;
-            p_arc->table_func = p_arc->read_func;
+    void* result = 0;
+    if (FS_IsArchiveLoaded(arc_ptr)) {
+        int bak_stat = FS_SuspendArchive(arc_ptr);
+        if (FS_IsArchiveTableLoaded(arc_ptr)) {
+            arc_ptr->flag &= ~FS_ARCHIVE_FLAG_TABLE_LOAD;
+            result = arc_ptr->load_mem;
+            arc_ptr->load_mem = 0;
+            arc_ptr->fat = arc_ptr->fat_bak;
+            arc_ptr->fnt = arc_ptr->fnt_bak;
+            arc_ptr->table_func = arc_ptr->read_func;
         }
         if (bak_stat)
-            FS_ResumeArchive(p_arc);
+            FS_ResumeArchive(arc_ptr);
     }
-    return ret;
+    return result;
 }
 
-int FS_SuspendArchive(FSArchive* p_arc)
+int FS_SuspendArchive(FSArchive* arc_ptr)
 {
-    OSIntrMode bak_psr = OS_DisableInterrupts();
-    const int bak_stat = !FS_IsArchiveSuspended(p_arc);
+    OSIntrMode saved_psr = OS_DisableInterrupts();
+    const int bak_stat = !FS_IsArchiveSuspended(arc_ptr);
     if (bak_stat) {
-        if (FSi_IsArchiveRunning(p_arc)) {
-            p_arc->flag |= FS_ARCHIVE_FLAG_SUSPENDING;
+        if (FSi_IsArchiveRunning(arc_ptr)) {
+            arc_ptr->flag |= FS_ARCHIVE_FLAG_SUSPENDING;
             do {
-                OS_SleepThread(&p_arc->stat_q);
-            } while (FSi_IsArchiveSuspending(p_arc));
+                OS_SleepThread(&arc_ptr->stat_q);
+            } while (FSi_IsArchiveSuspending(arc_ptr));
         } else {
-            p_arc->flag |= FS_ARCHIVE_FLAG_SUSPEND;
+            arc_ptr->flag |= FS_ARCHIVE_FLAG_SUSPEND;
         }
     }
-    OS_RestoreInterrupts(bak_psr);
+    OS_RestoreInterrupts(saved_psr);
     return bak_stat;
 }
 
-int FS_ResumeArchive(FSArchive* p_arc)
+int FS_ResumeArchive(FSArchive* arc_ptr)
 {
-    FSFile* p_target = 0;
-    OSIntrMode bak_psr = OS_DisableInterrupts();
-    const int bak_stat = !FS_IsArchiveSuspended(p_arc);
+    FSFile* target = 0;
+    OSIntrMode saved_psr = OS_DisableInterrupts();
+    const int bak_stat = !FS_IsArchiveSuspended(arc_ptr);
     if (!bak_stat) {
-        p_arc->flag &= ~FS_ARCHIVE_FLAG_SUSPEND;
-        p_target = FSi_NextCommand(p_arc);
+        arc_ptr->flag &= ~FS_ARCHIVE_FLAG_SUSPEND;
+        target = FSi_NextCommand(arc_ptr);
     }
-    OS_RestoreInterrupts(bak_psr);
-    if (p_target)
-        FSi_ExecuteAsyncCommand(p_target);
+    OS_RestoreInterrupts(saved_psr);
+    if (target)
+        FSi_ExecuteAsyncCommand(target);
     return bak_stat;
 }
 
-void FS_SetArchiveProc(FSArchive* p_arc, FS_ARCHIVE_PROC_FUNC proc, u32 flags)
+void FS_SetArchiveProc(FSArchive* arc_ptr, FS_ARCHIVE_PROC_FUNC proc, u32 flags)
 {
     if (!flags)
         proc = 0;
     else if (!proc)
         flags = 0;
-    p_arc->proc = proc;
-    p_arc->proc_flag = flags;
+    arc_ptr->proc = proc;
+    arc_ptr->proc_flag = flags;
 }
 }
 

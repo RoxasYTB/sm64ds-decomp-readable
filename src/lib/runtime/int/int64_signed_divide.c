@@ -1,6 +1,6 @@
-extern int _s32_div_f(int num, int den);
+extern int _s32_div_f(int number, int den);
 
-asm long long _ll_sdiv(long long num, long long den)
+asm long long _ll_sdiv(long long number, long long den)
 {
     stmdb sp!, {r4, r5, r6, r7, r11, r12, lr}
     eor r4, r1, r3

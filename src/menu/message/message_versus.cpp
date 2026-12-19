@@ -273,7 +273,7 @@ void DialogMessage::add_number_vs(void)
     u8* g;
     int mode;
     int sub;
-    int num;
+    int number;
     int seen;
     int i;
     int q;
@@ -284,24 +284,24 @@ void DialogMessage::add_number_vs(void)
     switch (mode) {
         case 0:
             sub = g[5];
-            num = 0;
-            seen = num;
+            number = 0;
+            seen = number;
             cnt = g[6];
             switch (sub) {
                 case 0:
-                    num = (u8)(cnt - count_stars());
+                    number = (u8)(cnt - count_stars());
                     break;
                 case 1:
-                    num = (u8)num_rabbits_caught();
+                    number = (u8)num_rabbits_caught();
                     break;
             }
             for (i = 0; i < MSG_NUMBER_DIGITS; i++) {
-                q = num / s_vs_decimal_place_values[i];
+                q = number / s_vs_decimal_place_values[i];
                 if (q != 0 || seen != 0 || i == MSG_NUMBER_DIGITS - 1) {
                     DialogMessage::add_char_vs(s_vs_digit_glyphs[q]);
                     seen = 1;
                 }
-                num = (u8)(num % s_vs_decimal_place_values[i]);
+                number = (u8)(number % s_vs_decimal_place_values[i]);
             }
             break;
         case 1:

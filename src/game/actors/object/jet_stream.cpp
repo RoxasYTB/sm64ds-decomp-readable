@@ -44,7 +44,7 @@ daWater_Hakidasi_c::~daWater_Hakidasi_c()
 
 int daWater_Hakidasi_c::state0()
 {
-    FxVec3 vec;
+    FxVec3 vector;
     FxVec3 delta;
     FxVec3 reward_pos;
     FxVec3 hit_pos1;
@@ -63,25 +63,25 @@ int daWater_Hakidasi_c::state0()
         dist = dist_to_c_player();
         if (dist < FX32_CONST(1000)) {
             dist = (FX32_CONST(1000) - dist) / WATER_HAKIDASI_PUSH_DIVISOR;
-            vec.x = 0;
-            vec.y = 0;
-            vec.z = dist;
+            vector.x = 0;
+            vector.y = 0;
+            vector.z = dist;
             delta.x = 0;
             delta.y = 0;
             delta.z = 0;
             matrix4_x3_from_rotation_y(&g_scratch_mtx, (s16)(horz_angle_to_c_player() + DEG(180)));
             matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, -DEG(90));
-            MTX_MultVec43(&vec, &g_scratch_mtx, &delta);
+            MTX_MultVec43(&vector, &g_scratch_mtx, &delta);
             player_pos = &player->m_pos;
-            vec.x = player_pos->x;
-            vec.y = player_pos->y;
-            vec.z = player_pos->z;
-            vec.x += delta.x;
-            vec.y += delta.y;
-            vec.z += delta.z;
-            player->m_pos.x = vec.x;
-            player->m_pos.y = vec.y;
-            player->m_pos.z = vec.z;
+            vector.x = player_pos->x;
+            vector.y = player_pos->y;
+            vector.z = player_pos->z;
+            vector.x += delta.x;
+            vector.y += delta.y;
+            vector.z += delta.z;
+            player->m_pos.x = vector.x;
+            player->m_pos.y = vector.y;
+            player->m_pos.z = vector.z;
         }
         md_cc_ac_c.clear();
         md_cc_ac_c.dCc_c::refresh_frame();

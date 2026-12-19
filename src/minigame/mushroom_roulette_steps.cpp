@@ -1162,7 +1162,7 @@ void RouletteWheel::state_slow()
     int pull;
     short sum;
     short_tbl12 stops;
-    short diff;
+    short difference;
     short idx;
     int extra;
     int angidx;
@@ -1197,8 +1197,8 @@ void RouletteWheel::state_slow()
 
     for (idx = 0; idx < ROULETTE_NUM_NUMBERS; idx++) {
         short ad;
-        diff = sum - stops.v[idx];
-        ad = diff < 0 ? (short)(-diff) : diff;
+        difference = sum - stops.v[idx];
+        ad = difference < 0 ? (short)(-difference) : difference;
         if (ad < ROULETTE_STOP_WINDOW)
             break;
     }
@@ -1207,7 +1207,7 @@ void RouletteWheel::state_slow()
 
     extra = 0;
     if (m_ball_radius < FX32_CONST(2)) {
-        if (diff < -ROULETTE_STOP_EDGE && (diff - m_angle_step) >= -ROULETTE_STOP_EDGE) {
+        if (difference < -ROULETTE_STOP_EDGE && (difference - m_angle_step) >= -ROULETTE_STOP_EDGE) {
             m_orbit_angle = (stops.v[idx] - ROULETTE_STOP_EDGE) - m_slow_bias;
             m_spin_speed = -FX_MUL(m_spin_speed, FX32_CONST(0.9375));
             approach_linear(m_spin_speed, ROULETTE_SLOW_SPIN_TARGET, ROULETTE_BOUNCE_STEP);
@@ -1215,7 +1215,7 @@ void RouletteWheel::state_slow()
                 Audio::play_bank2_2_d(NCS_SE_MGM_RL_STOP);
                 m_roll_sound = 0;
             }
-        } else if (diff > ROULETTE_STOP_EDGE && (diff - m_angle_step) <= ROULETTE_STOP_EDGE) {
+        } else if (difference > ROULETTE_STOP_EDGE && (difference - m_angle_step) <= ROULETTE_STOP_EDGE) {
             m_orbit_angle = (stops.v[idx] + ROULETTE_STOP_EDGE) - m_slow_bias;
             m_spin_speed = -FX_MUL(m_spin_speed, FX32_CONST(0.875));
             if (m_roll_sound != 0) {
@@ -1223,9 +1223,9 @@ void RouletteWheel::state_slow()
                 m_roll_sound = 0;
             }
         } else {
-            if (diff < 0)
-                diff = -diff;
-            if (diff > ROULETTE_STOP_EDGE) {
+            if (difference < 0)
+                difference = -difference;
+            if (difference > ROULETTE_STOP_EDGE) {
                 m_ball_radius = FX32_CONST(2);
                 m_ball_radius_vel = 0;
             }

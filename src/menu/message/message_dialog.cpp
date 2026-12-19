@@ -173,28 +173,28 @@ void DialogMessage::add_number(void)
     switch (idx) {
         case 0: {
             u8 mode = state->mode;
-            u8 num = 0;
+            u8 number = 0;
             int leading = 0;
             u8 base = state->base;
             int i;
             switch (mode) {
                 case MSG_NUMBER_STARS_LEFT:
-                    num = base - count_stars();
+                    number = base - count_stars();
                     break;
                 case MSG_NUMBER_RABBITS_CAUGHT:
-                    num = num_rabbits_caught();
+                    number = num_rabbits_caught();
                     break;
                 case MSG_NUMBER_GLOWING_RABBITS_LEFT:
-                    num = base - SaveImage::num_glowing_rabbits_found();
+                    number = base - SaveImage::num_glowing_rabbits_found();
                     break;
             }
             for (i = 0; i < MSG_NUMBER_DIGITS; i++) {
-                int q = num / s_decimal_place_values[i];
+                int q = number / s_decimal_place_values[i];
                 if (q != 0 || leading != 0 || i == MSG_NUMBER_DIGITS - 1) {
                     DialogMessage::add_char(s_digit_glyphs[q]);
                     leading = 1;
                 }
-                num = num % s_decimal_place_values[i];
+                number = number % s_decimal_place_values[i];
             }
             break;
         }

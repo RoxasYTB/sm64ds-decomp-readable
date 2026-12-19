@@ -118,12 +118,12 @@ s32 daShl_c::behavior()
     dec_if_above0_short(&m_state_timer);
 
     {
-        ShlState* st = m_state;
+        ShlState* state_value = m_state;
         int res;
-        if (st->tick == 0)
+        if (state_value->tick == 0)
             res = 1;
         else
-            res = (this->*st->tick)();
+            res = (this->*state_value->tick)();
         if (res == 0)
             return 1;
     }
@@ -189,10 +189,10 @@ s32 daShl_c::cleanup_resources()
 int daShl_c::set_state(ShlState* state)
 {
     m_state = state;
-    ShlState* st = m_state;
-    if (st->enter == 0)
+    ShlState* state_value = m_state;
+    if (state_value->enter == 0)
         return 1;
-    return (this->*st->enter)();
+    return (this->*state_value->enter)();
 }
 
 int daShl_c::st_idle_init()

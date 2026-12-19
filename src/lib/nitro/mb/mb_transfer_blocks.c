@@ -17,8 +17,8 @@ typedef struct MBCommParentBlockHeader {
     u16 seqno;
 } MBCommParentBlockHeader;
 
-u8* MBi_SetRecvBufferFromChild(u8* src, u8* dst);
-u8* MBi_MakeParentSendBuffer(MBCommParentBlockHeader* src, u8* dst);
+u8* MBi_SetRecvBufferFromChild(u8* source, u8* dst);
+u8* MBi_MakeParentSendBuffer(MBCommParentBlockHeader* source, u8* dst);
 int MBi_ReceiveRequestDataPiece(u8* a0, int idx);
 
 int MBi_ReceiveRequestDataPiece(u8* a0, int idx)
@@ -60,16 +60,16 @@ int MBi_ReceiveRequestDataPiece(u8* a0, int idx)
     }
 }
 
-u8* MBi_MakeParentSendBuffer(MBCommParentBlockHeader* src, u8* dst)
+u8* MBi_MakeParentSendBuffer(MBCommParentBlockHeader* source, u8* dst)
 {
-    u8* ptr = dst;
-    *ptr++ = src->type;
-    switch (src->type) {
+    u8* pointer = dst;
+    *pointer++ = source->type;
+    switch (source->type) {
         case MB_COMM_TYPE_PARENT_DATA:
-            *ptr++ = src->fid;
-            *ptr++ = (src->fid & MB_HIGH_BYTE_MASK) >> 8;
-            *ptr++ = src->seqno;
-            *ptr++ = (src->seqno & MB_HIGH_BYTE_MASK) >> 8;
+            *pointer++ = source->fid;
+            *pointer++ = (source->fid & MB_HIGH_BYTE_MASK) >> 8;
+            *pointer++ = source->seqno;
+            *pointer++ = (source->seqno & MB_HIGH_BYTE_MASK) >> 8;
             break;
         case MB_COMM_TYPE_PARENT_SENDSTART:
         case MB_COMM_TYPE_PARENT_KICKREQ:
@@ -80,52 +80,52 @@ u8* MBi_MakeParentSendBuffer(MBCommParentBlockHeader* src, u8* dst)
         default:
             return 0;
     }
-    return ptr;
+    return pointer;
 }
 
-u8* MBi_SetRecvBufferFromChild(u8* src, u8* dst)
+u8* MBi_SetRecvBufferFromChild(u8* source, u8* dst)
 {
     MBCommChildBlockHeader* hd = (MBCommChildBlockHeader*)dst;
-    u8* ptr;
-    hd->type = src[0];
+    u8* pointer;
+    hd->type = source[0];
     switch (hd->type) {
         case MB_COMM_TYPE_CHILD_FILEREQ:
-            ptr = src + MB_REQ_HEADER_SIZE;
-            hd->u.req_data.piece = src[1];
+            pointer = source + MB_REQ_HEADER_SIZE;
+            hd->u.req_data.piece = source[1];
             {
                 MB_CommPWork* g = pPwork;
                 if (hd->u.req_data.piece > g->common.req_data_piece_num) {
                     return 0;
                 }
-                MI_CpuCopy8(ptr, hd->u.req_data.data, g->common.req_data_piece_size);
-                ptr = ptr + pPwork->common.req_data_piece_size;
+                MI_CpuCopy8(pointer, hd->u.req_data.data, g->common.req_data_piece_size);
+                pointer = pointer + pPwork->common.req_data_piece_size;
             }
             break;
 
         case MB_COMM_TYPE_CHILD_ACCEPT_FILEINFO: {
-            int lo = src[1];
+            int low_bound = source[1];
             u16* p = (u16*)((int)&hd->u.data.req);
-            ptr = src + MB_U16_HEADER_SIZE;
-            hd->u.data.req = lo & MB_BYTE_MASK;
-            *((u16*)((int)&hd->u.data.req)) = (*p) | ((src[2] << 8) & MB_HIGH_BYTE_MASK);
+            pointer = source + MB_U16_HEADER_SIZE;
+            hd->u.data.req = low_bound & MB_BYTE_MASK;
+            *((u16*)((int)&hd->u.data.req)) = (*p) | ((source[2] << 8) & MB_HIGH_BYTE_MASK);
         } break;
 
         case MB_COMM_TYPE_CHILD_CONTINUE: {
-            int lo = src[1];
+            int low_bound = source[1];
             u16* p = &hd->u.data.req;
-            hd->u.data.req = lo & MB_BYTE_MASK;
+            hd->u.data.req = low_bound & MB_BYTE_MASK;
             {
-                int hi = src[2];
-                ptr = src + MB_U16_HEADER_SIZE;
+                int hi = source[2];
+                pointer = source + MB_U16_HEADER_SIZE;
                 *p = (*p) | ((hi << 8) & MB_HIGH_BYTE_MASK);
             }
-            MI_CpuCopy8(ptr, hd->u.data.reserved, pPwork->common.req_data_piece_size);
-            ptr = ptr + pPwork->common.req_data_piece_size;
+            MI_CpuCopy8(pointer, hd->u.data.reserved, pPwork->common.req_data_piece_size);
+            pointer = pointer + pPwork->common.req_data_piece_size;
         } break;
 
         default:
             return 0;
     }
 
-    return ptr;
+    return pointer;
 }

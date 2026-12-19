@@ -1353,18 +1353,18 @@ void dCamera_c::place_behind_target_player()
         }
         pos.y += scale_height_by_fov(0x3c286);
         {
-            int diff;
+            int difference;
             int base;
             int absDiff;
             base = lookAt.y;
-            diff = pos.y - base;
-            absDiff = (diff < 0) ? -diff : diff;
+            difference = pos.y - base;
+            absDiff = (difference < 0) ? -difference : difference;
             if (absDiff > FX32_CONST(1000)) {
-                if (diff < -FX32_CONST(1000))
-                    diff = -FX32_CONST(1000);
-                else if (diff > FX32_CONST(1000))
-                    diff = FX32_CONST(1000);
-                pos.y = base + diff;
+                if (difference < -FX32_CONST(1000))
+                    difference = -FX32_CONST(1000);
+                else if (difference > FX32_CONST(1000))
+                    difference = FX32_CONST(1000);
+                pos.y = base + difference;
             }
         }
         set_vec(m_look_at_offset, 0, scale_height_by_fov(m_mode->look_at_height), 0);
@@ -1967,8 +1967,8 @@ void dCamera_c::update_radial_camera(CamViewObj* obj, int speed)
     {
         dActor_c* ptr = m_target_player;
         s16 target = ptr->m_angle.y;
-        s16 diff = (angle - target);
-        if (diff < 0) {
+        s16 difference = (angle - target);
+        if (difference < 0) {
             angle -= step;
         } else {
             angle += step;
@@ -2060,7 +2060,7 @@ void dCamera_c::update_spiral_stairs_camera(CamViewObj* obj, int floorY)
     FxVec3 rotated;
     short angle1;
     short angle2;
-    int diff;
+    int difference;
     short new_angle;
     FxVec3 pos;
     FxVec3 base;
@@ -2075,12 +2075,12 @@ void dCamera_c::update_spiral_stairs_camera(CamViewObj* obj, int floorY)
 
     angle1 = vec3_horz_angle(&m_target_pos, &v0);
     angle2 = vec3_horz_angle(&this->pos, &v0);
-    diff = (short)(angle2 - angle1);
-    if (diff < -DEG(90))
-        diff = -DEG(90);
-    else if (diff > DEG(90))
-        diff = DEG(90);
-    new_angle = (angle1 + diff);
+    difference = (short)(angle2 - angle1);
+    if (difference < -DEG(90))
+        difference = -DEG(90);
+    else if (difference > DEG(90))
+        difference = DEG(90);
+    new_angle = (angle1 + difference);
 
     base = s_spiral_stairs_offset;
     vec3_rotate_y_and_translate(&rotated, &v0, new_angle, &base);
@@ -2131,7 +2131,7 @@ void dCamera_c::update_parallel_tracking_camera(CamViewObj* obj, int floorY)
     int idx;
     int proj_side;
     int proj_dir;
-    int diff;
+    int difference;
     int max_delta;
     int neg_max;
     int clamped;
@@ -2180,7 +2180,7 @@ void dCamera_c::update_parallel_tracking_camera(CamViewObj* obj, int floorY)
 
     proj_side = VEC_DotProduct(&to_pos, &side);
     proj_dir = VEC_DotProduct(&to_pos, &dir);
-    diff = proj_dir - VEC_DotProduct(&to_target, &dir);
+    difference = proj_dir - VEC_DotProduct(&to_target, &dir);
 
     if (path.get_unk004() == CAM_VIEW_PARAM_NONE) {
         max_delta = 0;
@@ -2188,11 +2188,11 @@ void dCamera_c::update_parallel_tracking_camera(CamViewObj* obj, int floorY)
         max_delta = path.get_unk004() << 12;
     }
     neg_max = -max_delta;
-    if (diff < neg_max) {
+    if (difference < neg_max) {
         clamped = neg_max;
     } else {
-        if (diff <= max_delta)
-            max_delta = diff;
+        if (difference <= max_delta)
+            max_delta = difference;
         clamped = max_delta;
     }
     proj_dir -= clamped;
@@ -2415,7 +2415,7 @@ s32 dCamera_c::update_default_camera()
     struct CamMode* m;
     s32 t0;
     s32 turn_input;
-    s16 diff;
+    s16 difference;
     s32 ceil;
 
     if (m_target_player == 0) {
@@ -2533,8 +2533,8 @@ s32 dCamera_c::update_default_camera()
                                     } else {
                                         FxVec3 wall_hit = line.get_clsn_pos();
                                         sba = CoreLib::atan2(wall_normal.x, wall_normal.z) + DEG(180);
-                                        diff = sba - m_angle_y;
-                                        sba += (diff < 0) ? DEG(90) : -DEG(90);
+                                        difference = sba - m_angle_y;
+                                        sba += (difference < 0) ? DEG(90) : -DEG(90);
                                         if (m_turning_to_target != 0) {
                                             if (angle_delta(sba, m_target_angle_y) >= DEG(90))
                                                 sba = m_target_angle_y;
@@ -2928,12 +2928,12 @@ int dCamera_c::talk_state_main()
 
         {
             s16 target_yaw = m_target_angle_y;
-            s16 diff = (m_angle_y - target_yaw);
-            if (diff < -DEG(112.5))
-                diff = -DEG(112.5);
-            else if (diff > DEG(112.5))
-                diff = DEG(112.5);
-            m_angle_y = (target_yaw + diff);
+            s16 difference = (m_angle_y - target_yaw);
+            if (difference < -DEG(112.5))
+                difference = -DEG(112.5);
+            else if (difference > DEG(112.5))
+                difference = DEG(112.5);
+            m_angle_y = (target_yaw + difference);
         }
 
         {
@@ -3209,7 +3209,7 @@ int dCamera_c::keep_pos_out_of_walls()
     FxVec3 dir2;
     FxVec3 end2;
     FxVec3 n2;
-    FxVec3 diff;
+    FxVec3 difference;
     int vy;
     int vz;
     int vx;
@@ -3309,11 +3309,11 @@ int dCamera_c::keep_pos_out_of_walls()
     FxVec3 np;
     vec3_sub(&np, &cp2, &dir2);
     pos = np;
-    vec3_sub(&diff, &pos, &lookAt);
-    if (VEC_Mag(&diff) >= d) {
-        vec3_mul_scalar_in_place(&diff, FX_Div(d, VEC_Mag(&diff)));
+    vec3_sub(&difference, &pos, &lookAt);
+    if (VEC_Mag(&difference) >= d) {
+        vec3_mul_scalar_in_place(&difference, FX_Div(d, VEC_Mag(&difference)));
         FxVec3 cl;
-        vec3_add(&cl, &lookAt, &diff);
+        vec3_add(&cl, &lookAt, &difference);
         pos = cl;
     }
     if (m_turning_to_target != 0 || m_recentering != 0) {
@@ -3566,12 +3566,12 @@ int dCamera_c::follow_paths(u8* src, int id)
 int dCamera_c::clamp_look_at_above_script_player(u8* data, int first)
 {
     daPly_c* a;
-    int diff, val, target;
+    int difference, val, target;
     if (first == g_kuppa_script_frame)
         this->saved_look_at.y = FX32_CONST(400);
     a = (daPly_c*)CutsceneScript::find_script_player(0);
-    diff = a->m_pos.y - a->m_ground_y;
-    val = FX_MUL(diff, 0x1199);
+    difference = a->m_pos.y - a->m_ground_y;
+    val = FX_MUL(difference, 0x1199);
     target = a->m_ground_y + FX32_CONST(80) + val;
     approach_asymptotic(&this->saved_look_at.y, target, 0xa3, CAM_NO_STEP_LIMIT);
     if (this->lookAt.y < this->saved_look_at.y)
@@ -3582,18 +3582,18 @@ int dCamera_c::clamp_look_at_above_script_player(u8* data, int first)
 int dCamera_c::set_look_at_behind_script_player()
 {
     dActor_c* a;
-    int diff, absdiff, val;
+    int difference, absdiff, val;
     FxVec3 v;
 
     a = CutsceneScript::find_script_player(0);
-    diff = a->m_pos.y - this->pos.y;
-    set_vec(v, 0, FX32_CONST(80), diff);
-    absdiff = diff < 0 ? -diff : diff;
+    difference = a->m_pos.y - this->pos.y;
+    set_vec(v, 0, FX32_CONST(80), difference);
+    absdiff = difference < 0 ? -difference : difference;
     val = FX_MUL(absdiff, -0x199);
     v.z = val;
     if (val > -FX32_CONST(100))
         v.z = -FX32_CONST(100);
-    if (diff > -FX32_CONST(768))
+    if (difference > -FX32_CONST(768))
         vec3_rotate_y_and_translate(&this->lookAt, &a->m_pos, a->m_angle.y, &v);
     return 1;
 }

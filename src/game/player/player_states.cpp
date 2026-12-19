@@ -4661,8 +4661,8 @@ int daPly_c::get_slope_angle(int angle)
     FxVec3 v1;
     FxVec3 v2;
     int idx = (unsigned short)(short)(m_prev_angle.y + angle);
-    int y1 = m_pos.y;
-    int y2 = y1;
+    int y_end = m_pos.y;
+    int y2 = y_end;
     idx >>= 4;
     short dx = FX_SinCosTable_[idx * 2];
     short dy = FX_SinCosTable_[idx * 2 + 1];
@@ -4679,7 +4679,7 @@ int daPly_c::get_slope_angle(int angle)
     }
     rg.set_obj_and_pos(v1, this);
     if (rg.detect_clsn())
-        y1 = rg.clsn_y;
+        y_end = rg.clsn_y;
     {
         int z = m_pos.z - oy;
         int x = m_pos.x - ox;
@@ -4692,7 +4692,7 @@ int daPly_c::get_slope_angle(int angle)
     if (rg.detect_clsn())
         y2 = rg.clsn_y;
     {
-        int r = CoreLib::atan2(y1 - y2, DEG(225));
+        int r = CoreLib::atan2(y_end - y2, DEG(225));
         return r;
     }
 }
@@ -10926,14 +10926,14 @@ int daPly_c::check_ceiling_hit()
     }
 
     v1.x = m_pos.x;
-    int y1 = m_pos.y;
-    v1.y = y1;
+    int y_end = m_pos.y;
+    v1.y = y_end;
     v1.z = m_pos.z;
     v2.x = m_pos.x;
     int y2 = m_pos.y;
     v2.y = y2;
     v2.z = m_pos.z;
-    v1.y = y1 + FX32_CONST(100);
+    v1.y = y_end + FX32_CONST(100);
     v2.y = y2 + FX32_CONST(150);
     lim = FX32_CONST(140);
     if (is_holding_object(this)) {
@@ -10979,14 +10979,14 @@ int daPly_c::get_ceiling_grate_y()
     FxVec3 v2;
     dBgCh_Lin line;
     v1.x = m_pos.x;
-    int y1 = m_pos.y;
-    v1.y = y1;
+    int y_end = m_pos.y;
+    v1.y = y_end;
     v1.z = m_pos.z;
     v2.x = m_pos.x;
     int y2 = m_pos.y;
     v2.y = y2;
     v2.z = m_pos.z;
-    v1.y = y1 + FX32_CONST(100);
+    v1.y = y_end + FX32_CONST(100);
     v2.y = y2 + FX32_CONST(180);
     line.set_obj_and_line(v1, v2, this);
     if (line.detect_clsn()) {
@@ -11494,17 +11494,17 @@ int daPly_c::find_ledge(int y, int flag)
     }
     res = CoreLib::atan2(normal.x, normal.z);
     {
-        int diff = angle_delta(res, m_angle.y);
+        int difference = angle_delta(res, m_angle.y);
         if (flag != 0) {
-            if (diff < 0)
-                diff = -diff;
-            if (diff > DEG(90)) {
+            if (difference < 0)
+                difference = -difference;
+            if (difference > DEG(90)) {
                 return 0;
             }
         } else {
-            if (diff < 0)
-                diff = -diff;
-            if (diff < DEG(90)) {
+            if (difference < 0)
+                difference = -difference;
+            if (difference < DEG(90)) {
                 return 0;
             }
         }
@@ -13532,8 +13532,8 @@ void daPly_c::update_walk_anim()
             int t = FX32_ONE - this->m_floor_normal.y;
             int f = (int)((((long long)t << 10) + 0x800) >> 12);
             int v;
-            int diff = scale_by_char_factor(FX32_CONST(28)) - this->m_horz_speed;
-            v = FX_MUL(diff, f);
+            int difference = scale_by_char_factor(FX32_CONST(28)) - this->m_horz_speed;
+            v = FX_MUL(difference, f);
             if (v < 0)
                 v = 0;
             set_anim(PLAYER_ANIM_RUN, PLAYER_ANIM_FLAG_LOOP, v + FX32_CONST(2.5), body_anim_frame(this));
@@ -14036,7 +14036,7 @@ int daPly_c::be_spit_out()
     daPly_c* d0;
     short* m;
     FxVec3* p;
-    int y1;
+    int y_end;
     int shifted;
 
     if (player->is_state(st_in_yoshi_mouth) == 0)
@@ -14054,10 +14054,10 @@ int daPly_c::be_spit_out()
 
     p = &player->m_eating_player->m_pos;
     v1.x = p->x;
-    y1 = p->y;
-    v1.y = y1;
+    y_end = p->y;
+    v1.y = y_end;
     v1.z = p->z;
-    v1.y = y1 + FX32_CONST(50);
+    v1.y = y_end + FX32_CONST(50);
 
     shifted = (unsigned short)player->m_angle.y >> 4;
     v2.x = v1.x + FX_MUL(FX_SinCosTable_[shifted * 2], FX32_CONST(80));
@@ -14437,9 +14437,9 @@ int daPly_c::check_tongue_hit()
     }
     {
         s16* p = &this->m_angle.y;
-        s16 diff = *p - m_head_rot[1];
+        s16 difference = *p - m_head_rot[1];
         saved = this->m_angle.y;
-        *p = diff;
+        *p = difference;
     }
     if (tongue_wall_probe() != 0) {
         end_tongue(TONGUE_END_REWIND);
@@ -14630,12 +14630,12 @@ dActor_c* daPly_c::find_eat_target()
             if (a != this) {
                 if (a->on_yoshi_try_eat()) {
                     if (vec3_dist(&m_pos, &a->m_pos) < FX32_CONST(350)) {
-                        int diff = (short)(this->m_angle.y - vec3_horz_angle(&m_pos, &a->m_pos));
-                        int ad = diff < 0 ? -diff : diff;
+                        int difference = (short)(this->m_angle.y - vec3_horz_angle(&m_pos, &a->m_pos));
+                        int ad = difference < 0 ? -difference : difference;
                         if (ad <= thresh) {
-                            int ad2 = diff < 0 ? (short)(-diff) : diff;
+                            int ad2 = difference < 0 ? (short)(-difference) : difference;
                             if (ad2 < best_ang) {
-                                best_ang = diff;
+                                best_ang = difference;
                                 best = a;
                             }
                         }
@@ -16092,9 +16092,9 @@ int daPly_c::try_start_swing_player()
             m_state_work = 1;
     }
 
-    s16 diff = m_angle.y - m_pre_clsn_angle_y;
+    s16 difference = m_angle.y - m_pre_clsn_angle_y;
     if ((s8)m_state_work >= 0) {
-        if (diff < 0) {
+        if (difference < 0) {
             m_state_timer = 0;
             return 0;
         }
@@ -16103,7 +16103,7 @@ int daPly_c::try_start_swing_player()
             m_angle_y_speed += DEG(90);
         }
     } else {
-        if (diff > 0) {
+        if (difference > 0) {
             m_state_timer = 0;
             return 0;
         }
@@ -16163,15 +16163,15 @@ int daPly_c::st_swing_player_main()
             }
             if (g_controller_inputs[g_active_player_slot].mag != 0) {
                 s16 av = this->m_angle_y_speed;
-                s16 diff = this->m_desired_angle_y - this->m_prev_desired_angle_y;
+                s16 difference = this->m_desired_angle_y - this->m_prev_desired_angle_y;
                 if (av < 0)
                     av = -av;
                 if (av < SWING_SLOW_SPIN_SPEED)
-                    diff >>= 6;
+                    difference >>= 6;
                 else
-                    diff >>= 7;
-                if (diff != 0) {
-                    this->m_angle_y_speed += diff;
+                    difference >>= 7;
+                if (difference != 0) {
+                    this->m_angle_y_speed += difference;
                     if (this->m_angle_y_speed >= DEG(33.75))
                         this->m_angle_y_speed = DEG(33.75);
                     else if (this->m_angle_y_speed <= -DEG(33.75))
@@ -17294,9 +17294,9 @@ void daPly_c::update_slide_steering()
     {
         int tblval = g_controller_inputs[g_active_player_slot].mag;
         if (tblval != 0) {
-            short diff = (short)(m_desired_angle_y - m_prev_angle.y);
-            int idx2 = ((unsigned short)diff >> 4) * 2;
-            int r1 = _ffix(0x48400000, (unsigned short)diff >> 4);
+            short difference = (short)(m_desired_angle_y - m_prev_angle.y);
+            int idx2 = ((unsigned short)difference >> 4) * 2;
+            int r1 = _ffix(0x48400000, (unsigned short)difference >> 4);
             int sinv = FX_SinCosTable_[idx2 + 1];
             int scaled = FX_MUL(sinv, FX32_CONST(1.5));
             int combined = FX_MUL(scaled, tblval);
@@ -18221,8 +18221,8 @@ s32 daPly_c::st_balloon_main()
 
     if (m_clsn_flags & PLAYER_CLSN_WALL) {
         s16 ang = CoreLib::atan2(m_wall_normal.x, m_wall_normal.z);
-        s16 diff = angle_delta(ang, m_prev_angle.y);
-        if (diff > DEG(90)) {
+        s16 difference = angle_delta(ang, m_prev_angle.y);
+        if (difference > DEG(90)) {
             this->play_balloon_bounce_sound();
             m_prev_angle.y = (s16)((ang * 2 + DEG(180)) - m_prev_angle.y);
             m_horz_speed = FX_MUL(m_horz_speed, FX32_CONST(1.25));
@@ -18230,7 +18230,7 @@ s32 daPly_c::st_balloon_main()
                 m_horz_speed = FX32_CONST(20);
             if (m_horz_speed < FX32_CONST(4))
                 m_horz_speed = FX32_CONST(4);
-            s32 idx = ((u16)diff >> 4) * 2;
+            s32 idx = ((u16)difference >> 4) * 2;
             s16 t0 = FX_SinCosTable_[idx + 1];
             s32 v1 = FX_MUL(m_horz_speed, t0);
             s32 v = FX_MUL(v1, FX32_CONST(0.0390625));
@@ -19321,8 +19321,8 @@ int daPly_c::st_crazed_crate_main()
 
     if (m_clsn_flags & PLAYER_CLSN_WALL) {
         int atan = CoreLib::atan2(m_wall_normal.x, this->m_wall_normal.z);
-        int diff = angle_delta(atan, this->m_angle.y);
-        if (diff >= DEG(135)) {
+        int difference = angle_delta(atan, this->m_angle.y);
+        if (difference >= DEG(135)) {
             m_angle.y = (s16)(2 * atan - m_angle.y) + DEG(180);
             m_prev_angle.y = m_angle.y;
             m_pos.x += FX_MUL(m_horz_speed, FX_CosIdx((u16)m_prev_angle.y >> 4));
@@ -20269,8 +20269,8 @@ int daPly_c::try_enter_big_fall_landing()
             }
         }
 
-        int diff = m_peak_y - m_pos.y;
-        if (diff > FX32_CONST(1000) && m_floor_normal.y >= FX32_CONST(0.866)) {
+        int difference = m_peak_y - m_pos.y;
+        if (difference > FX32_CONST(1000) && m_floor_normal.y >= FX32_CONST(0.866)) {
             m_state_step = 0;
             if (is_state(st_dive)) {
                 m_state_step = 1;
@@ -20733,8 +20733,8 @@ extern "C" void player_render_mirror_reflection(dExtSimpleModel_c* obj, FxVec3* 
         r0 = 0x1086000;
     int t = r0 >> 3;
     t <<= 1;
-    int diff = t - src->t.x;
-    src->t.x = diff;
+    int difference = t - src->t.x;
+    src->t.x = difference;
 
     MTX_Scale43_Veneer(&g_scratch_mtx, -0x1000, 0x1000, 0x1000);
     MTX_Concat33(src, &g_scratch_mtx, src);

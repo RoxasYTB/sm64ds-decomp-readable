@@ -203,29 +203,29 @@ int daBttBk_c::state_carried_main()
     m_prev_angle.x = m_angle.x;
     m_prev_angle.y = m_angle.y;
     if (!is_flag_set(this, ACTOR_FLAG_HELD) || is_flag_set(this, ACTOR_FLAG_DROPPED)) {
-        FxVec3 vec;
+        FxVec3 vector;
         FxVec3 vec2;
         int x = m_pos.x;
         int z = m_pos.z;
         int y = m_pos.y + FX32_CONST(180);
-        vec.x = x;
-        vec.y = y;
-        vec.z = z;
-        vec2.x = vec.x;
-        vec2.y = vec.y;
-        vec2.z = vec.z;
+        vector.x = x;
+        vector.y = y;
+        vector.z = z;
+        vec2.x = vector.x;
+        vec2.y = vector.y;
+        vec2.z = vector.z;
         poof_dust_at(vec2);
-        ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, vec.x, vec.y, vec.z);
+        ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, vector.x, vector.y, vector.z);
 
         {
             int ybase = m_pos.y;
-            int xx = vec.x;
+            int xx = vector.x;
             int y2 = ybase + FX32_CONST(100);
-            int zz = vec.z;
+            int zz = vector.z;
             FxVec3 v3;
             v3.x = xx;
             v3.z = zz;
-            vec.y = y2;
+            vector.y = y2;
             v3.y = y2;
             spawn_coins(v3, BTTBK_COIN_COUNT, FX32_CONST(15), 0);
         }
@@ -354,19 +354,19 @@ void daBttBk_c::on_turn_into_egg(daPly_c& player)
     if (player.is_collecting_cap()) {
         give_player_coins(player, BTTBK_COIN_COUNT, 0);
     }
-    FxVec3 vec;
+    FxVec3 vector;
     FxVec3 vec2;
     int x = m_pos.x;
     int z = m_pos.z;
     int y = m_pos.y + FX32_CONST(180);
-    vec.x = x;
-    vec.y = y;
-    vec.z = z;
-    vec2.x = vec.x;
-    vec2.y = vec.y;
-    vec2.z = vec.z;
+    vector.x = x;
+    vector.y = y;
+    vector.z = z;
+    vec2.x = vector.x;
+    vec2.y = vector.y;
+    vec2.z = vector.z;
     poof_dust_at(vec2);
-    ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, vec.x, vec.y, vec.z);
+    ParticleFx::EffectSystem::new_simple(PTCL_BATTA_BLOCK_BREAK, vector.x, vector.y, vector.z);
     Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     mark_for_destruction();
 }

@@ -287,7 +287,7 @@ extern "C" int sound_select_id_for_pitch(int a, int b)
 
 extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVec3* p)
 {
-    int num = g_sound_far_range;
+    int number = g_sound_far_range;
     int den = g_sound_near_range;
     int a = SOUND_VOLUME_MAX;
     int b = 0;
@@ -307,7 +307,7 @@ extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVe
 
     if (typ == NCS_SEQARC_SCENE) {
         if (val >= NCS_SE_SCT_PYRAMID_SHAKE && val <= NCS_SE_SCT_PYRAMID_EXPLODE) {
-            num = 900;
+            number = 900;
             den = 200;
             b = 40;
         } else if (val == NCS_SE_SCT_OUTOFPICTURE) {
@@ -316,7 +316,7 @@ extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVe
         }
     } else if (typ == NCS_SEQARC_VOICE) {
         if (val >= NCS_SE_VO_SLEEP0 && val <= NCS_SE_VO_SLEEP1) {
-            num = 1100;
+            number = 1100;
             den = 200;
         }
     }
@@ -325,7 +325,7 @@ extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVe
     if ((unsigned)cur < (unsigned)den)
         arg = a;
     else
-        arg = b + (a - b) * (num - cur) / (num - den);
+        arg = b + (a - b) * (number - cur) / (number - den);
     NNS_SndPlayerSetVolume(&slot->handle, arg);
 
     half = p->x >> 12;

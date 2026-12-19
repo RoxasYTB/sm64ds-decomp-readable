@@ -1,16 +1,16 @@
 #include "nnsys/spl/spl_private.h"
 
-void spl_list_push_front(SplList* list, SplNode* node)
+void spl_list_push_front(SplList* list, SplNode* item)
 {
     SplNode* old = list->head;
     if (old == 0) {
-        list->head = node;
-        node->prev = node->next = 0;
+        list->head = item;
+        item->prev = item->next = 0;
     } else {
-        node->next = old;
-        node->prev = 0;
-        list->head->prev = node;
-        list->head = node;
+        item->next = old;
+        item->prev = 0;
+        list->head->prev = item;
+        list->head = item;
     }
     list->count++;
 }
@@ -30,22 +30,22 @@ SplNode* spl_list_pop_front(SplList* list)
     return popped;
 }
 
-SplNode* spl_list_erase(SplList* l, SplNode* n)
+SplNode* spl_list_erase(SplList* l, SplNode* num_items)
 {
-    if (n->next == 0) {
-        if (l->head == n)
+    if (num_items->next == 0) {
+        if (l->head == num_items)
             l->head = 0;
         else
-            n->prev->next = 0;
+            num_items->prev->next = 0;
     } else {
-        if (l->head == n) {
-            l->head = n->next;
+        if (l->head == num_items) {
+            l->head = num_items->next;
             l->head->prev = 0;
         } else {
-            n->next->prev = n->prev;
-            n->prev->next = n->next;
+            num_items->next->prev = num_items->prev;
+            num_items->prev->next = num_items->next;
         }
     }
     l->count--;
-    return n;
+    return num_items;
 }

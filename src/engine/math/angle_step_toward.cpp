@@ -2,19 +2,19 @@ extern "C" int __aeabi_idiv(int a, int b);
 
 extern "C" int approach_angle(short* cur, short target, int divisor, int band, int max_step)
 {
-    int diff;
+    int difference;
     short c;
     c = *cur;
-    diff = (((long long)(short)(target - c)));
+    difference = (((long long)(short)(target - c)));
     if (c != target) {
-        int step = (short)__aeabi_idiv(diff, divisor);
+        int step = (short)__aeabi_idiv(difference, divisor);
         if (step > max_step || step < -max_step) {
             if (step > band)
                 step = band;
             else if (step < -band)
                 step = (short)-band;
             *cur = *cur + step;
-        } else if (diff >= 0) {
+        } else if (difference >= 0) {
             *cur = *cur + max_step;
             if ((short)(target - *cur) <= 0)
                 *cur = target;
@@ -29,8 +29,8 @@ extern "C" int approach_angle(short* cur, short target, int divisor, int band, i
 
 void update_angle(short& angle, short target, int divisor, short max_step)
 {
-    short diff = target - angle;
-    short step = diff / divisor;
+    short difference = target - angle;
+    short step = difference / divisor;
     if (step > max_step) {
         angle += max_step;
     } else if (step < -max_step) {

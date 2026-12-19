@@ -36,7 +36,7 @@ void spl_util_draw_xz_plane(int tileS, int tileT)
     G3_End();
 }
 
-void spl_util_rotate_xyz(int sin, int cos, MtxFx43* mat)
+void spl_util_rotate_xyz(int sin, int cos, MtxFx43* matrix)
 {
     int c = FX_MUL((FX32_CONST(1) - cos), FX32_CONST(1.0 / 3));
     int s = FX_MUL(sin, FX32_CONST(0.57735));
@@ -44,34 +44,34 @@ void spl_util_rotate_xyz(int sin, int cos, MtxFx43* mat)
     int plus = c + s;
     int minus = c - s;
     diag = c + cos;
-    mat->m[0][0] = diag;
-    mat->m[1][0] = plus;
-    mat->m[2][0] = minus;
-    mat->m[3][0] = 0;
-    mat->m[0][1] = minus;
-    mat->m[1][1] = diag;
-    mat->m[2][1] = plus;
-    mat->m[3][1] = 0;
-    mat->m[0][2] = plus;
-    mat->m[1][2] = minus;
-    mat->m[2][2] = diag;
-    mat->m[3][2] = 0;
+    matrix->m[0][0] = diag;
+    matrix->m[1][0] = plus;
+    matrix->m[2][0] = minus;
+    matrix->m[3][0] = 0;
+    matrix->m[0][1] = minus;
+    matrix->m[1][1] = diag;
+    matrix->m[2][1] = plus;
+    matrix->m[3][1] = 0;
+    matrix->m[0][2] = plus;
+    matrix->m[1][2] = minus;
+    matrix->m[2][2] = diag;
+    matrix->m[3][2] = 0;
 }
 
-void spl_util_rotate_y(int sin, int cos, MtxFx43* mat)
+void spl_util_rotate_y(int sin, int cos, MtxFx43* matrix)
 {
-    mat->m[0][0] = cos;
-    mat->m[1][0] = 0;
-    mat->m[2][0] = sin;
-    mat->m[3][0] = 0;
-    mat->m[0][1] = 0;
-    mat->m[1][1] = FX32_ONE;
-    mat->m[2][1] = 0;
-    mat->m[3][1] = 0;
-    mat->m[0][2] = -sin;
-    mat->m[1][2] = 0;
-    mat->m[2][2] = cos;
-    mat->m[3][2] = 0;
+    matrix->m[0][0] = cos;
+    matrix->m[1][0] = 0;
+    matrix->m[2][0] = sin;
+    matrix->m[3][0] = 0;
+    matrix->m[0][1] = 0;
+    matrix->m[1][1] = FX32_ONE;
+    matrix->m[2][1] = 0;
+    matrix->m[3][1] = 0;
+    matrix->m[0][2] = -sin;
+    matrix->m[1][2] = 0;
+    matrix->m[2][2] = cos;
+    matrix->m[3][2] = 0;
 }
 
 void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
@@ -81,7 +81,7 @@ void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 trans;
-    MtxFx43 mat;
+    MtxFx43 matrix;
     u32 v;
     int sx;
     int sy;
@@ -108,28 +108,28 @@ void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
     MTX_MultVec43(&trans, view, &trans);
 
     {
-        int idx = ptcl->angle >> 4;
+        int index = ptcl->angle >> 4;
         int cos;
         int sin;
 
         sx = FX_MUL(sy, aspectRatio);
-        cos = FX_CosIdx(idx);
-        sin = FX_SinIdx(idx);
+        cos = FX_CosIdx(index);
+        sin = FX_SinIdx(index);
 
-        mat.m[0][0] = FX_MUL(cos, sx);
-        mat.m[1][0] = FX_MUL(-sin, sy);
-        mat.m[0][1] = FX_MUL(sin, sx);
-        mat.m[3][0] = trans.x;
-        mat.m[3][1] = trans.y;
-        mat.m[2][2] = FX32_ONE;
-        mat.m[3][2] = trans.z;
-        mat.m[2][0] = 0;
-        mat.m[1][1] = FX_MUL(cos, sy);
-        mat.m[2][1] = 0;
-        mat.m[0][2] = 0;
-        mat.m[1][2] = 0;
+        matrix.m[0][0] = FX_MUL(cos, sx);
+        matrix.m[1][0] = FX_MUL(-sin, sy);
+        matrix.m[0][1] = FX_MUL(sin, sx);
+        matrix.m[3][0] = trans.x;
+        matrix.m[3][1] = trans.y;
+        matrix.m[2][2] = FX32_ONE;
+        matrix.m[3][2] = trans.z;
+        matrix.m[2][0] = 0;
+        matrix.m[1][1] = FX_MUL(cos, sy);
+        matrix.m[2][1] = 0;
+        matrix.m[0][2] = 0;
+        matrix.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&matrix.m[0][0]);
     }
 
     G3_Color(ptcl->color);
@@ -146,7 +146,7 @@ void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 trans;
-    MtxFx43 mat;
+    MtxFx43 matrix;
     u32 v;
     int sx;
     int sy;
@@ -173,28 +173,28 @@ void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
     MTX_MultVec43(&trans, view, &trans);
 
     {
-        int idx = ptcl->angle >> 4;
+        int index = ptcl->angle >> 4;
         int cos;
         int sin;
 
         sx = FX_MUL(sy, aspectRatio);
-        cos = FX_CosIdx(idx);
-        sin = FX_SinIdx(idx);
+        cos = FX_CosIdx(index);
+        sin = FX_SinIdx(index);
 
-        mat.m[0][0] = FX_MUL(cos, sx);
-        mat.m[1][0] = FX_MUL(-sin, sy);
-        mat.m[0][1] = FX_MUL(sin, sx);
-        mat.m[3][0] = trans.x;
-        mat.m[3][1] = trans.y;
-        mat.m[2][2] = FX32_ONE;
-        mat.m[3][2] = trans.z;
-        mat.m[2][0] = 0;
-        mat.m[1][1] = FX_MUL(cos, sy);
-        mat.m[2][1] = 0;
-        mat.m[0][2] = 0;
-        mat.m[1][2] = 0;
+        matrix.m[0][0] = FX_MUL(cos, sx);
+        matrix.m[1][0] = FX_MUL(-sin, sy);
+        matrix.m[0][1] = FX_MUL(sin, sx);
+        matrix.m[3][0] = trans.x;
+        matrix.m[3][1] = trans.y;
+        matrix.m[2][2] = FX32_ONE;
+        matrix.m[3][2] = trans.z;
+        matrix.m[2][0] = 0;
+        matrix.m[1][1] = FX_MUL(cos, sy);
+        matrix.m[2][1] = 0;
+        matrix.m[0][2] = 0;
+        matrix.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&matrix.m[0][0]);
     }
 
     G3_Color(ptcl->color);
@@ -212,10 +212,10 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 vel_dir;
     VecFx32 trans;
-    VecFx32 dir;
+    VecFx32 dir_entry;
     VecFx32 look;
     MtxFx33 rot;
-    MtxFx43 mat;
+    MtxFx43 matrix;
     u32 v;
     int sx;
     s64 sy;
@@ -241,18 +241,18 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
     trans.z = ptcl->offset.z + ptcl->basePosition.z;
     sx = FX_MUL((int)sy, aspectRatio);
 
-    dir = ptcl->velocity;
+    dir_entry = ptcl->velocity;
     look.x = view->m[0][2];
     look.y = view->m[1][2];
     look.z = view->m[2][2];
-    VEC_CrossProduct(&dir, &look, &dir);
+    VEC_CrossProduct(&dir_entry, &look, &dir_entry);
 
-    if (dir.x == 0 && dir.y == 0 && dir.z == 0)
+    if (dir_entry.x == 0 && dir_entry.y == 0 && dir_entry.z == 0)
         return;
 
-    VEC_Normalize(&dir, &dir);
+    VEC_Normalize(&dir_entry, &dir_entry);
     MI_Copy36B(view, &rot);
-    MTX_MultVec33(&dir, &rot, &dir);
+    MTX_MultVec33(&dir_entry, &rot, &dir_entry);
     MTX_MultVec43(&trans, view, &trans);
     vel_dir = ptcl->velocity;
     VEC_Normalize(&vel_dir, &vel_dir);
@@ -269,20 +269,20 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
         stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
         sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
-        mat.m[0][0] = FX_MUL(dir.x, sx);
-        mat.m[2][2] = FX32_ONE;
-        mat.m[3][0] = trans.x;
-        mat.m[3][1] = trans.y;
-        mat.m[3][2] = trans.z;
-        mat.m[1][0] = FX_MUL(-dir.y, sy2);
-        mat.m[0][1] = FX_MUL(dir.y, sx);
-        mat.m[2][0] = 0;
-        mat.m[1][1] = FX_MUL(dir.x, sy2);
-        mat.m[2][1] = 0;
-        mat.m[0][2] = 0;
-        mat.m[1][2] = 0;
+        matrix.m[0][0] = FX_MUL(dir_entry.x, sx);
+        matrix.m[2][2] = FX32_ONE;
+        matrix.m[3][0] = trans.x;
+        matrix.m[3][1] = trans.y;
+        matrix.m[3][2] = trans.z;
+        matrix.m[1][0] = FX_MUL(-dir_entry.y, sy2);
+        matrix.m[0][1] = FX_MUL(dir_entry.y, sx);
+        matrix.m[2][0] = 0;
+        matrix.m[1][1] = FX_MUL(dir_entry.x, sy2);
+        matrix.m[2][1] = 0;
+        matrix.m[0][2] = 0;
+        matrix.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&matrix.m[0][0]);
     }
 
     G3_Color(ptcl->color);
@@ -300,10 +300,10 @@ void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 vel_dir;
     VecFx32 trans;
-    VecFx32 dir;
+    VecFx32 dir_entry;
     VecFx32 look;
     MtxFx33 rot;
-    MtxFx43 mat;
+    MtxFx43 matrix;
     u32 v;
     int sx;
     s64 sy;
@@ -329,18 +329,18 @@ void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
     trans.z = ptcl->offset.z + ptcl->basePosition.z;
     sx = FX_MUL((int)sy, aspectRatio);
 
-    dir = ptcl->velocity;
+    dir_entry = ptcl->velocity;
     look.x = view->m[0][2];
     look.y = view->m[1][2];
     look.z = view->m[2][2];
-    VEC_CrossProduct(&dir, &look, &dir);
+    VEC_CrossProduct(&dir_entry, &look, &dir_entry);
 
-    if (dir.x == 0 && dir.y == 0 && dir.z == 0)
+    if (dir_entry.x == 0 && dir_entry.y == 0 && dir_entry.z == 0)
         return;
 
-    VEC_Normalize(&dir, &dir);
+    VEC_Normalize(&dir_entry, &dir_entry);
     MI_Copy36B(view, &rot);
-    MTX_MultVec33(&dir, &rot, &dir);
+    MTX_MultVec33(&dir_entry, &rot, &dir_entry);
     MTX_MultVec43(&trans, view, &trans);
     vel_dir = ptcl->velocity;
     VEC_Normalize(&vel_dir, &vel_dir);
@@ -357,20 +357,20 @@ void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
         stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
         sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
-        mat.m[0][0] = FX_MUL(dir.x, sx);
-        mat.m[2][2] = FX32_ONE;
-        mat.m[3][0] = trans.x;
-        mat.m[3][1] = trans.y;
-        mat.m[3][2] = trans.z;
-        mat.m[1][0] = FX_MUL(-dir.y, sy2);
-        mat.m[0][1] = FX_MUL(dir.y, sx);
-        mat.m[2][0] = 0;
-        mat.m[1][1] = FX_MUL(dir.x, sy2);
-        mat.m[2][1] = 0;
-        mat.m[0][2] = 0;
-        mat.m[1][2] = 0;
+        matrix.m[0][0] = FX_MUL(dir_entry.x, sx);
+        matrix.m[2][2] = FX32_ONE;
+        matrix.m[3][0] = trans.x;
+        matrix.m[3][1] = trans.y;
+        matrix.m[3][2] = trans.z;
+        matrix.m[1][0] = FX_MUL(-dir_entry.y, sy2);
+        matrix.m[0][1] = FX_MUL(dir_entry.y, sx);
+        matrix.m[2][0] = 0;
+        matrix.m[1][1] = FX_MUL(dir_entry.x, sy2);
+        matrix.m[2][1] = 0;
+        matrix.m[0][2] = 0;
+        matrix.m[1][2] = 0;
         G3_Identity();
-        G3_MultMtx43(&mat.m[0][0]);
+        G3_MultMtx43(&matrix.m[0][0]);
     }
 
     G3_Color(ptcl->color);
@@ -388,7 +388,7 @@ void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
-    Mat4x3 out;
+    Mat4x3 output;
     Mat4x3 rot;
     Mat4x3 scl;
     u32 v;
@@ -410,8 +410,8 @@ void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl)
 
     {
         SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
-        int idx = ptcl->angle >> 4;
-        s_rotation_funcs[data->polygonRotAxis](FX_SinIdx(idx), FX_CosIdx(idx), &rot);
+        int index = ptcl->angle >> 4;
+        s_rotation_funcs[data->polygonRotAxis](FX_SinIdx(index), FX_CosIdx(index), &rot);
     }
 
     {
@@ -421,14 +421,14 @@ void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl)
         MTX_Scale43_(&scl, sx, sy, sy);
     }
 
-    MTX_Concat43(&scl, &rot, &out);
+    MTX_Concat43(&scl, &rot, &output);
 
-    out.t.x = ptcl->offset.x + ptcl->basePosition.x;
-    out.t.y = ptcl->offset.y + ptcl->basePosition.y;
-    out.t.z = ptcl->offset.z + ptcl->basePosition.z;
+    output.t.x = ptcl->offset.x + ptcl->basePosition.x;
+    output.t.y = ptcl->offset.y + ptcl->basePosition.y;
+    output.t.z = ptcl->offset.z + ptcl->basePosition.z;
 
     G3_LoadMtx43(mgr->mDrawMatrix);
-    G3_MultMtx43(&out);
+    G3_MultMtx43(&output);
 
     G3_Color(ptcl->color);
     {
@@ -441,7 +441,7 @@ void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
     int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
-    Mat4x3 out;
+    Mat4x3 output;
     Mat4x3 rot;
     Mat4x3 scl;
     u32 v;
@@ -463,8 +463,8 @@ void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl)
 
     {
         SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
-        int idx = ptcl->angle >> 4;
-        s_rotation_funcs[child->flags.polygonRotAxis](FX_SinIdx(idx), FX_CosIdx(idx), &rot);
+        int index = ptcl->angle >> 4;
+        s_rotation_funcs[child->flags.polygonRotAxis](FX_SinIdx(index), FX_CosIdx(index), &rot);
     }
 
     {
@@ -475,14 +475,14 @@ void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl)
         MTX_Scale43_(&scl, sx, sy, sy);
     }
 
-    MTX_Concat43(&rot, &scl, &out);
+    MTX_Concat43(&rot, &scl, &output);
 
-    out.t.x = ptcl->offset.x + ptcl->basePosition.x;
-    out.t.y = ptcl->offset.y + ptcl->basePosition.y;
-    out.t.z = ptcl->offset.z + ptcl->basePosition.z;
+    output.t.x = ptcl->offset.x + ptcl->basePosition.x;
+    output.t.y = ptcl->offset.y + ptcl->basePosition.y;
+    output.t.z = ptcl->offset.z + ptcl->basePosition.z;
 
     G3_LoadMtx43(mgr->mDrawMatrix);
-    G3_MultMtx43(&out);
+    G3_MultMtx43(&output);
 
     G3_Color(ptcl->color);
     {

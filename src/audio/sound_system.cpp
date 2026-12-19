@@ -507,13 +507,13 @@ extern "C" void NNSi_SndFaderSet(NNSSndFader* o, int a, int b)
 extern "C" int NNSi_SndFaderGet(NNSSndFader* fader)
 {
     int den = fader->frame;
-    int num = fader->counter;
-    if (num >= den)
+    int number = fader->counter;
+    if (number >= den)
         return fader->target;
     {
         int lo = fader->origin;
         int d = fader->target - lo;
-        return lo + num * d / den;
+        return lo + number * d / den;
     }
 }
 
@@ -622,7 +622,7 @@ extern "C" void stream_player_free(StreamPlayer* self)
     if (FS_IsFile(&self->file)) {
         FS_CloseFile(&self->file);
     }
-    OSIntrMode irq = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
     StreamCommand* node = (StreamCommand*)NNS_FndGetNextListObject(&s_stream_command_list, 0);
     while (node != 0) {
         StreamCommand* next = (StreamCommand*)NNS_FndGetNextListObject(&s_stream_command_list, node);
@@ -632,7 +632,7 @@ extern "C" void stream_player_free(StreamPlayer* self)
         }
         node = next;
     }
-    OS_RestoreInterrupts(irq);
+    OS_RestoreInterrupts(saved_irq);
     u32* p = &self->uf0;
     *p &= ~1u;
     *p &= ~4u;
@@ -1123,14 +1123,14 @@ extern "C" void* load_wave_arc(u32 fileId, struct SndHeap* heap)
 extern "C" void dispose_callback(void* mem, int arc, u32 fileId)
 {
     int prev;
-    OSIntrMode irq;
-    irq = OS_DisableInterrupts();
+    OSIntrMode saved_irq;
+    saved_irq = OS_DisableInterrupts();
     prev = NNS_SndArcSetCurrent(arc);
     if (mem == NNS_SndArcGetFileAddress(fileId)) {
         NNS_SndArcSetFileAddress(fileId, 0);
     }
     NNS_SndArcSetCurrent(prev);
-    OS_RestoreInterrupts(irq);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 extern "C" void seq_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId)

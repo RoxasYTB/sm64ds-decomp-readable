@@ -15,22 +15,22 @@ typedef int BOOL;
 
 extern FSDirPos s_current_dir_pos;
 
-BOOL FSi_SendCommand(FSFile* p_file, int command);
-BOOL FSi_ExecuteSyncCommand(FSFile* p_file);
+BOOL FSi_SendCommand(FSFile* file_ptr, int command);
+BOOL FSi_ExecuteSyncCommand(FSFile* file_ptr);
 
-static inline BOOL FS_IsBusy(volatile const FSFile* p_file)
+static inline BOOL FS_IsBusy(volatile const FSFile* file_ptr)
 {
-    return (p_file->stat & FS_FILE_STATUS_BUSY) ? TRUE : FALSE;
+    return (file_ptr->stat & FS_FILE_STATUS_BUSY) ? TRUE : FALSE;
 }
 
-static inline BOOL FS_IsSucceeded(volatile const FSFile* p_file)
+static inline BOOL FS_IsSucceeded(volatile const FSFile* file_ptr)
 {
-    return (p_file->error == FS_RESULT_SUCCESS) ? TRUE : FALSE;
+    return (file_ptr->error == FS_RESULT_SUCCESS) ? TRUE : FALSE;
 }
 
-static inline BOOL FS_IsArchiveLoaded(volatile const FSArchive* p_arc)
+static inline BOOL FS_IsArchiveLoaded(volatile const FSArchive* arc_ptr)
 {
-    return (p_arc->flag & FS_ARCHIVE_FLAG_LOADED) ? TRUE : FALSE;
+    return (arc_ptr->flag & FS_ARCHIVE_FLAG_LOADED) ? TRUE : FALSE;
 }
 
 static inline BOOL FSi_IsSlash(u32 c)
@@ -53,16 +53,16 @@ void FS_Init(u32 default_dma_no)
     }
 }
 
-void FS_InitFile(FSFile* p_file)
+void FS_InitFile(FSFile* file_ptr)
 {
-    p_file->link.next = p_file->link.prev = NULL;
-    p_file->queue = 0;
-    p_file->arc = NULL;
-    p_file->command = FS_COMMAND_INVALID;
-    p_file->stat = 0;
+    file_ptr->link.next = file_ptr->link.prev = NULL;
+    file_ptr->queue = 0;
+    file_ptr->arc = NULL;
+    file_ptr->command = FS_COMMAND_INVALID;
+    file_ptr->stat = 0;
 }
 
-static BOOL FSi_FindPath(FSFile* p_dir, const char* path, FSFileID* p_file_id, FSDirPos* p_dir_pos)
+static BOOL FSi_FindPath(FSFile* dir_ptr, const char* path, FSFileID* file_id_ptr, FSDirPos* dir_pos)
 {
     FSDirPos pos;
 
@@ -73,26 +73,26 @@ static BOOL FSi_FindPath(FSFile* p_dir, const char* path, FSFileID* p_file_id, F
         pos.index = 0;
         ++path;
     } else {
-        int i;
+        int ix;
 
         pos = s_current_dir_pos;
-        for (i = 0; i <= FS_ARCHIVE_NAME_LEN_MAX; ++i) {
-            u32 c = MI_ReadByte(path + i);
+        for (ix = 0; ix <= FS_ARCHIVE_NAME_LEN_MAX; ++ix) {
+            u32 c = MI_ReadByte(path + ix);
             if (!c || FSi_IsSlash(c))
                 break;
             else if (c == ':') {
-                FSArchive* const p_arc = FS_FindArchive(path, i);
-                if (!p_arc) {
+                FSArchive* const arc_ptr = FS_FindArchive(path, ix);
+                if (!arc_ptr) {
                     return FALSE;
-                } else if (!FS_IsArchiveLoaded(p_arc)) {
+                } else if (!FS_IsArchiveLoaded(arc_ptr)) {
                     return FALSE;
                 }
 
-                pos.arc = p_arc;
+                pos.arc = arc_ptr;
                 pos.pos = 0;
                 pos.index = 0;
                 pos.own_id = 0;
-                path += i + 1;
+                path += ix + 1;
 
                 if (FSi_IsSlash(MI_ReadByte(path)))
                     ++path;
@@ -101,25 +101,25 @@ static BOOL FSi_FindPath(FSFile* p_dir, const char* path, FSFileID* p_file_id, F
         }
     }
 
-    p_dir->arc = pos.arc;
-    p_dir->arg.findpath.path = path;
-    p_dir->arg.findpath.pos = pos;
+    dir_ptr->arc = pos.arc;
+    dir_ptr->arg.findpath.path = path;
+    dir_ptr->arg.findpath.pos = pos;
 
-    if (p_dir_pos) {
-        p_dir->arg.findpath.find_directory = TRUE;
-        p_dir->arg.findpath.result.dir = p_dir_pos;
+    if (dir_pos) {
+        dir_ptr->arg.findpath.find_directory = TRUE;
+        dir_ptr->arg.findpath.result.dir = dir_pos;
     } else {
-        p_dir->arg.findpath.find_directory = FALSE;
-        p_dir->arg.findpath.result.file = p_file_id;
+        dir_ptr->arg.findpath.find_directory = FALSE;
+        dir_ptr->arg.findpath.result.file = file_id_ptr;
     }
 
-    return FSi_SendCommand(p_dir, FS_COMMAND_FINDPATH);
+    return FSi_SendCommand(dir_ptr, FS_COMMAND_FINDPATH);
 }
 
-static s32 FSi_ReadFileCore(FSFile* p_file, void* dst, s32 len, BOOL async)
+static s32 FSi_ReadFileCore(FSFile* file_ptr, void* dst, s32 len, BOOL async)
 {
-    const s32 pos = p_file->prop.file.pos;
-    const s32 rest = (s32)p_file->prop.file.bottom - pos;
+    const s32 pos = file_ptr->prop.file.pos;
+    const s32 rest = (s32)file_ptr->prop.file.bottom - pos;
     const u32 org = len;
 
     if (len > rest)
@@ -127,156 +127,156 @@ static s32 FSi_ReadFileCore(FSFile* p_file, void* dst, s32 len, BOOL async)
     if (len < 0)
         len = 0;
 
-    p_file->arg.readfile.dst = dst;
-    p_file->arg.readfile.len_org = org;
-    p_file->arg.readfile.len = (len);
+    file_ptr->arg.readfile.dst = dst;
+    file_ptr->arg.readfile.len_org = org;
+    file_ptr->arg.readfile.len = (len);
 
     if (!async)
-        p_file->stat |= FS_FILE_STATUS_SYNC;
+        file_ptr->stat |= FS_FILE_STATUS_SYNC;
 
-    FSi_SendCommand(p_file, FS_COMMAND_READFILE);
+    FSi_SendCommand(file_ptr, FS_COMMAND_READFILE);
 
     if (!async) {
-        if (FS_WaitAsync(p_file))
-            len = (s32)p_file->prop.file.pos - pos;
+        if (FS_WaitAsync(file_ptr))
+            len = (s32)file_ptr->prop.file.pos - pos;
         else
             len = -1;
     }
     return len;
 }
 
-BOOL FS_ConvertPathToFileID(FSFileID* p_file_id, const char* path)
+BOOL FS_ConvertPathToFileID(FSFileID* file_id_ptr, const char* path)
 {
     FSFile dir;
     FS_InitFile(&dir);
 
-    if (!FSi_FindPath(&dir, path, p_file_id, NULL))
+    if (!FSi_FindPath(&dir, path, file_id_ptr, NULL))
         return FALSE;
 
     return TRUE;
 }
 
 BOOL FS_OpenFileDirect(
-        FSFile* p_file, FSArchive* p_arc, u32 image_top, u32 image_bottom, u32 file_index_value
+        FSFile* file_ptr, FSArchive* arc_ptr, u32 image_top, u32 image_bottom, u32 file_index_value
 )
 {
-    p_file->arc = p_arc;
-    p_file->arg.openfiledirect.index = file_index_value;
-    p_file->arg.openfiledirect.top = image_top;
-    p_file->arg.openfiledirect.bottom = image_bottom;
+    file_ptr->arc = arc_ptr;
+    file_ptr->arg.openfiledirect.index = file_index_value;
+    file_ptr->arg.openfiledirect.top = image_top;
+    file_ptr->arg.openfiledirect.bottom = image_bottom;
 
-    if (!FSi_SendCommand(p_file, FS_COMMAND_OPENFILEDIRECT))
+    if (!FSi_SendCommand(file_ptr, FS_COMMAND_OPENFILEDIRECT))
         return FALSE;
 
-    p_file->stat |= FS_FILE_STATUS_IS_FILE;
-    p_file->stat &= ~FS_FILE_STATUS_IS_DIR;
+    file_ptr->stat |= FS_FILE_STATUS_IS_FILE;
+    file_ptr->stat &= ~FS_FILE_STATUS_IS_DIR;
 
     return TRUE;
 }
 
-BOOL FS_OpenFileFast(FSFile* p_file, FSFileID file_id)
+BOOL FS_OpenFileFast(FSFile* file_ptr, FSFileID file_id)
 {
     if (!file_id.arc)
         return FALSE;
 
-    p_file->arc = file_id.arc;
-    p_file->arg.openfilefast.id = file_id;
+    file_ptr->arc = file_id.arc;
+    file_ptr->arg.openfilefast.id = file_id;
 
-    if (!FSi_SendCommand(p_file, FS_COMMAND_OPENFILEFAST))
+    if (!FSi_SendCommand(file_ptr, FS_COMMAND_OPENFILEFAST))
         return FALSE;
 
-    p_file->stat |= FS_FILE_STATUS_IS_FILE;
-    p_file->stat &= ~FS_FILE_STATUS_IS_DIR;
+    file_ptr->stat |= FS_FILE_STATUS_IS_FILE;
+    file_ptr->stat &= ~FS_FILE_STATUS_IS_DIR;
 
     return TRUE;
 }
 
-BOOL FS_OpenFile(FSFile* p_file, const char* path)
+BOOL FS_OpenFile(FSFile* file_ptr, const char* path)
 {
     FSFileID id;
-    return (FS_ConvertPathToFileID(&id, path) && FS_OpenFileFast(p_file, id));
+    return (FS_ConvertPathToFileID(&id, path) && FS_OpenFileFast(file_ptr, id));
 }
 
-BOOL FS_CloseFile(FSFile* p_file)
+BOOL FS_CloseFile(FSFile* file_ptr)
 {
-    if (!FSi_SendCommand(p_file, FS_COMMAND_CLOSEFILE))
+    if (!FSi_SendCommand(file_ptr, FS_COMMAND_CLOSEFILE))
         return FALSE;
 
-    p_file->arc = NULL;
-    p_file->command = FS_COMMAND_INVALID;
-    p_file->stat &= ~(FS_FILE_STATUS_IS_FILE | FS_FILE_STATUS_IS_DIR);
+    file_ptr->arc = NULL;
+    file_ptr->command = FS_COMMAND_INVALID;
+    file_ptr->stat &= ~(FS_FILE_STATUS_IS_FILE | FS_FILE_STATUS_IS_DIR);
 
     return TRUE;
 }
 
-BOOL FS_GetPathName(FSFile* p_file, char* buf, u32 len)
+BOOL FS_GetPathName(FSFile* file_ptr, char* buf, u32 len)
 {
-    if (p_file->command != FS_COMMAND_GETPATH) {
-        p_file->arg.getpath.total_len = 0;
-        p_file->arg.getpath.dir_id = 0;
+    if (file_ptr->command != FS_COMMAND_GETPATH) {
+        file_ptr->arg.getpath.total_len = 0;
+        file_ptr->arg.getpath.dir_id = 0;
     }
 
-    p_file->arg.getpath.buf = (u8*)buf;
-    p_file->arg.getpath.buf_len = len;
+    file_ptr->arg.getpath.buf = (u8*)buf;
+    file_ptr->arg.getpath.buf_len = len;
 
-    return FSi_SendCommand(p_file, FS_COMMAND_GETPATH);
+    return FSi_SendCommand(file_ptr, FS_COMMAND_GETPATH);
 }
 
-BOOL FS_WaitAsync(FSFile* p_file)
+BOOL FS_WaitAsync(FSFile* file_ptr)
 {
     BOOL is_owner = FALSE;
-    OSIntrMode bak_psr = OS_DisableInterrupts();
+    OSIntrMode saved_psr = OS_DisableInterrupts();
 
-    if (FS_IsBusy(p_file)) {
-        is_owner = (p_file->arc->list.next != p_file) ? TRUE : FALSE;
+    if (FS_IsBusy(file_ptr)) {
+        is_owner = (file_ptr->arc->list.next != file_ptr) ? TRUE : FALSE;
         if (is_owner)
-            p_file->stat |= FS_FILE_STATUS_SYNC;
+            file_ptr->stat |= FS_FILE_STATUS_SYNC;
         do {
-            OS_SleepThread(&p_file->queue);
-        } while (FS_IsBusy(p_file));
+            OS_SleepThread(&file_ptr->queue);
+        } while (FS_IsBusy(file_ptr));
     }
-    OS_RestoreInterrupts(bak_psr);
+    OS_RestoreInterrupts(saved_psr);
 
     if (is_owner) {
-        return FSi_ExecuteSyncCommand(p_file);
+        return FSi_ExecuteSyncCommand(file_ptr);
     }
 
-    return FS_IsSucceeded(p_file);
+    return FS_IsSucceeded(file_ptr);
 }
 
-s32 FS_ReadFileAsync(FSFile* p_file, void* dst, s32 len)
+s32 FS_ReadFileAsync(FSFile* file_ptr, void* dst, s32 len)
 {
-    return FSi_ReadFileCore(p_file, dst, len, TRUE);
+    return FSi_ReadFileCore(file_ptr, dst, len, TRUE);
 }
 
-s32 FS_ReadFile(FSFile* p_file, void* dst, s32 len)
+s32 FS_ReadFile(FSFile* file_ptr, void* dst, s32 len)
 {
-    return FSi_ReadFileCore(p_file, dst, len, FALSE);
+    return FSi_ReadFileCore(file_ptr, dst, len, FALSE);
 }
 
-BOOL FS_SeekFile(FSFile* p_file, s32 offset, FSSeekFileMode origin)
+BOOL FS_SeekFile(FSFile* file_ptr, s32 byte_offset, FSSeekFileMode origin)
 {
     switch (origin) {
         case FS_SEEK_SET:
-            offset += p_file->prop.file.top;
+            byte_offset += file_ptr->prop.file.top;
             break;
         case FS_SEEK_CUR:
-            offset += p_file->prop.file.pos;
+            byte_offset += file_ptr->prop.file.pos;
             break;
         case FS_SEEK_END:
-            offset += p_file->prop.file.bottom;
+            byte_offset += file_ptr->prop.file.bottom;
             break;
         default:
             return FALSE;
     }
 
-    if (offset < p_file->prop.file.top)
-        offset = p_file->prop.file.top;
+    if (byte_offset < file_ptr->prop.file.top)
+        byte_offset = file_ptr->prop.file.top;
 
-    if (offset > (s32)p_file->prop.file.bottom)
-        offset = p_file->prop.file.bottom;
+    if (byte_offset > (s32)file_ptr->prop.file.bottom)
+        byte_offset = file_ptr->prop.file.bottom;
 
-    p_file->prop.file.pos = offset;
+    file_ptr->prop.file.pos = byte_offset;
 
     return TRUE;
 }

@@ -79,7 +79,7 @@
     else \
         *(u16 *)(a) = (*(u16 *)(a) & 0xff00) | ((v) & 0xff)
 
-typedef void (*WriteFn)(void* self, const char* buf, int len);
+typedef void (*WriteFn)(void* self, const char* buffer, int len);
 struct Stream {
     char pad[0x10];
     WriteFn fn;
@@ -92,18 +92,18 @@ struct Ieee754DoubleBytes {
 
 static inline int read_byte_exp(const void* a)
 {
-    int p = (int)a;
-    if (p & 1)
-        return (*(unsigned short*)(p - 1) & ISD_CHAR_HI_MASK) >> 8;
+    int cursor = (int)a;
+    if (cursor & 1)
+        return (*(unsigned short*)(cursor - 1) & ISD_CHAR_HI_MASK) >> 8;
     else
-        return *(unsigned short*)p & ISD_CHAR_MASK;
+        return *(unsigned short*)cursor & ISD_CHAR_MASK;
 }
 static inline int read_byte_str(const void* a)
 {
-    unsigned p = (unsigned)a;
-    if (p & 1)
-        return (*(unsigned short*)(p - 1) & ISD_CHAR_HI_MASK) >> 8;
-    return *(unsigned short*)p & ISD_CHAR_MASK;
+    unsigned cursor = (unsigned)a;
+    if (cursor & 1)
+        return (*(unsigned short*)(cursor - 1) & ISD_CHAR_HI_MASK) >> 8;
+    return *(unsigned short*)cursor & ISD_CHAR_MASK;
 }
 static inline char* pad(char* a, int b)
 {
@@ -115,17 +115,17 @@ static inline int imin(int a, int b)
         return a;
     return b;
 }
-static inline u64 shr_n_mult10(u64 x, int n, int* pj)
+static inline u64 shr_n_mult10(u64 x, int num_items, int* pj)
 {
-    for (*pj = 0; *pj < n; (*pj)++)
+    for (*pj = 0; *pj < num_items; (*pj)++)
         x >>= 1;
     return x;
 }
-static inline u64 shr_n_add(u64 x, int n, int* pj)
+static inline u64 shr_n_add(u64 x, int num_items, int* pj)
 {
     int lim;
     int k;
-    lim = n;
+    lim = num_items;
     for (k = 0; k < lim; k++)
         x >>= 1;
     *pj = k;
@@ -150,7 +150,7 @@ u16 sIsdFormatCharClassTable[0x100] = {
 extern const char sIsdPadSpaces[20];
 extern const char sIsdNullString[12];
 
-void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap);
+void ISDi_VFormat(struct Stream* context, const char* fmt, int** ap);
 int ISDi_SoftDoubleLeadingDigit(u64 d);
 u64 ISDi_SoftDoubleDiv10(u64 d, int mode);
 u64 ISDi_SoftDoubleMul10(u64 d);
@@ -158,11 +158,11 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 b);
 int ISDi_SoftDoubleExponent(u64 x);
 int ISDi_SoftDoubleSign(u64 x);
 unsigned int ISDi_DivideByRadix(unsigned int x, unsigned int base);
-void ISDi_WritePadding(struct Stream* s, unsigned int n);
+void ISDi_WritePadding(struct Stream* s, unsigned int num_items);
 int ISDi_StrLen(const char* s);
 
 #pragma opt_common_subs off
-void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
+void ISDi_VFormat(struct Stream* context, const char* fmt, int** ap)
 {
     int conv;
     int isg;
@@ -177,7 +177,7 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
     int nfrac;
     int sch;
     int fi;
-    int i;
+    int index;
     int ch;
     int ech;
     u64 v2;
@@ -190,11 +190,11 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
     u32 e8;
     int j;
     int state;
-    int flags;
+    int flag_bits;
     int prec;
     int c;
     char* fp;
-    char* p;
+    char* cursor;
     char* b;
     int ndig;
     int exp;
@@ -205,11 +205,11 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
     u64 r;
     int cc;
     u64 d;
-    char buf[ISD_FMT_BUF_SIZE];
+    char buffer[ISD_FMT_BUF_SIZE];
     char frac[ISD_FMT_BUF_SIZE];
 
     conv = ISD_CONV_INT;
-    flags = 0;
+    flag_bits = 0;
     letteroff = 0;
     width = -1;
     prec = -1;
@@ -224,19 +224,19 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
         if (state == 0) {
             if (c == '%') {
                 if (nbuf != 0) {
-                    ctx->fn(ctx, buf, nbuf);
+                    context->fn(context, buffer, nbuf);
                     nbuf = 0;
                 }
-                flags = 0;
+                flag_bits = 0;
                 state = 1;
                 width = 0;
                 prec = -1;
             } else {
-                p = buf + nbuf;
-                WRITE8(p, c);
+                cursor = buffer + nbuf;
+                WRITE8(cursor, c);
                 nbuf++;
                 if (nbuf == ISD_FMT_BUF_SIZE) {
-                    ctx->fn(ctx, buf, nbuf);
+                    context->fn(context, buffer, nbuf);
                     nbuf = 0;
                 }
             }
@@ -249,11 +249,11 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
             case 0:
                 break;
             case 1:
-                p = buf + nbuf;
-                WRITE8(p, c);
+                cursor = buffer + nbuf;
+                WRITE8(cursor, c);
                 nbuf++;
                 if (nbuf == ISD_FMT_BUF_SIZE) {
-                    ctx->fn(ctx, buf, nbuf);
+                    context->fn(context, buffer, nbuf);
                     nbuf = 0;
                 }
                 state = 0;
@@ -262,19 +262,19 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                 state = ISD_FMT_STATE_FLAGS;
                 switch (c) {
                     case '+':
-                        flags |= ISD_FLAG_PLUS;
+                        flag_bits |= ISD_FLAG_PLUS;
                         break;
                     case '-':
-                        flags |= 1;
+                        flag_bits |= 1;
                         break;
                     case ' ':
-                        flags |= ISD_FLAG_SPACE;
+                        flag_bits |= ISD_FLAG_SPACE;
                         break;
                     case '#':
-                        flags |= ISD_FLAG_ALT;
+                        flag_bits |= ISD_FLAG_ALT;
                         break;
                     case '0':
-                        flags |= ISD_FLAG_ZERO;
+                        flag_bits |= ISD_FLAG_ZERO;
                         break;
                 }
                 break;
@@ -352,7 +352,7 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
             case 1:
                 *ap += 1;
                 cc = (*ap)[-1];
-                ctx->fn(ctx, (char*)&cc, 1);
+                context->fn(context, (char*)&cc, 1);
                 break;
             case 0: {
                 const char* s;
@@ -363,87 +363,87 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                 if (s == 0)
                     s = sIsdNullString;
                 len = ISDi_StrLen(s);
-                left = flags & 1;
+                left = flag_bits & 1;
                 if (!left) {
                     if (len < width)
-                        ISDi_WritePadding(ctx, width - len);
+                        ISDi_WritePadding(context, width - len);
                 }
-                ctx->fn(ctx, s, len);
+                context->fn(context, s, len);
                 if (left) {
                     if (len < width)
-                        ISDi_WritePadding(ctx, width - len);
+                        ISDi_WritePadding(context, width - len);
                 }
                 break;
             }
                 {
                     int w;
-                    char* p;
+                    char* cursor;
                     unsigned int q;
                     unsigned int dig;
-                    int n;
+                    int num_items;
                     int len;
                     case ISD_CONV_INT:
                         *ap += 1;
-                        n = (*ap)[-1];
-                        if (n < 0) {
-                            flags |= ISD_FLAG_NEGATIVE;
-                            n = -n;
+                        num_items = (*ap)[-1];
+                        if (num_items < 0) {
+                            flag_bits |= ISD_FLAG_NEGATIVE;
+                            num_items = -num_items;
                         }
-                        flags |= ISD_FLAG_SIGNED;
+                        flag_bits |= ISD_FLAG_SIGNED;
                         radix = ISD_RADIX_DEC;
                         goto number;
                     case ISD_CONV_UINT:
                         *ap += 1;
-                        n = (*ap)[-1];
-                        flags |= ISD_FLAG_MAGNITUDE;
+                        num_items = (*ap)[-1];
+                        flag_bits |= ISD_FLAG_MAGNITUDE;
                         radix = ISD_RADIX_DEC;
                         goto number;
                     case ISD_CONV_BIN:
                         *ap += 1;
-                        n = (*ap)[-1];
-                        flags |= ISD_FLAG_MAGNITUDE;
+                        num_items = (*ap)[-1];
+                        flag_bits |= ISD_FLAG_MAGNITUDE;
                         radix = ISD_RADIX_BIN;
                         goto number;
                     case ISD_CONV_OCT:
                         *ap += 1;
-                        n = (*ap)[-1];
-                        flags |= ISD_FLAG_MAGNITUDE;
+                        num_items = (*ap)[-1];
+                        flag_bits |= ISD_FLAG_MAGNITUDE;
                         radix = ISD_RADIX_OCT;
                         goto number;
                     case ISD_CONV_HEX:
                         *ap += 1;
-                        n = (*ap)[-1];
-                        flags |= ISD_FLAG_MAGNITUDE;
+                        num_items = (*ap)[-1];
+                        flag_bits |= ISD_FLAG_MAGNITUDE;
                         letteroff = ISD_LETTER_OFFSET_LOWER;
                         radix = ISD_RADIX_HEX;
                         goto number;
                     case ISD_CONV_HEX_UP:
                         *ap += 1;
-                        n = (*ap)[-1];
-                        flags |= ISD_FLAG_MAGNITUDE;
+                        num_items = (*ap)[-1];
+                        flag_bits |= ISD_FLAG_MAGNITUDE;
                         radix = ISD_RADIX_HEX;
                         letteroff = ISD_LETTER_OFFSET_UPPER;
                     number:
                         w = width;
                         if (width > ISD_FMT_MAX_WIDTH)
                             w = ISD_FMT_MAX_WIDTH;
-                        p = buf + ISD_FMT_BUF_END;
+                        cursor = buffer + ISD_FMT_BUF_END;
                         if (prec == -1)
                             prec = 1;
                         else if (prec > ISD_FMT_MAX_PREC)
                             prec = ISD_FMT_MAX_PREC;
-                        while (prec-- > 0 || n != 0) {
-                            q = ISDi_DivideByRadix(n, radix);
-                            dig = n - q * radix + '0';
+                        while (prec-- > 0 || num_items != 0) {
+                            q = ISDi_DivideByRadix(num_items, radix);
+                            dig = num_items - q * radix + '0';
                             if (dig > '9')
                                 dig += letteroff;
-                            n = q;
-                            WRITE8(p, dig);
-                            p--;
+                            num_items = q;
+                            WRITE8(cursor, dig);
+                            cursor--;
                         }
                         npfx = 0;
                         if (radix != ISD_RADIX_DEC) {
-                            if (flags & ISD_FLAG_ALT) {
+                            if (flag_bits & ISD_FLAG_ALT) {
                                 if (conv == ISD_CONV_HEX) {
                                     pfx0 = '0';
                                     pfx1 = 'x';
@@ -462,41 +462,41 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                                 }
                             }
                         } else {
-                            if (flags & ISD_FLAG_NEGATIVE) {
+                            if (flag_bits & ISD_FLAG_NEGATIVE) {
                                 pfx0 = '-';
                                 npfx = 1;
-                            } else if (flags & ISD_FLAG_PLUS) {
+                            } else if (flag_bits & ISD_FLAG_PLUS) {
                                 pfx0 = '+';
                                 npfx = 1;
-                            } else if (flags & ISD_FLAG_SPACE) {
+                            } else if (flag_bits & ISD_FLAG_SPACE) {
                                 pfx0 = ' ';
                                 npfx = 1;
                             }
                         }
-                        w -= (buf + ISD_FMT_BUF_END - p) - npfx;
-                        if (w > 0 && (flags & ISD_FLAG_ZERO)) {
-                            i = 0;
+                        w -= (buffer + ISD_FMT_BUF_END - cursor) - npfx;
+                        if (w > 0 && (flag_bits & ISD_FLAG_ZERO)) {
+                            index = 0;
                             if (w > 0) {
-                                for (; i < w; i++) {
-                                    WRITE8(p, '0');
-                                    p--;
+                                for (; index < w; index++) {
+                                    WRITE8(cursor, '0');
+                                    cursor--;
                                 }
                             }
                         }
                         if (npfx != 0) {
                             if (npfx == ISD_PREFIX_0X_LEN) {
-                                WRITE8(p, pfx1);
-                                p--;
+                                WRITE8(cursor, pfx1);
+                                cursor--;
                             }
-                            WRITE8(p, pfx0);
-                            p--;
+                            WRITE8(cursor, pfx0);
+                            cursor--;
                         }
-                        len = buf + ISD_FMT_BUF_END - p;
-                        if (w > 0 && !(flags & (ISD_FLAG_LEFT | ISD_FLAG_ZERO)))
-                            ISDi_WritePadding(ctx, w);
-                        ctx->fn(ctx, p + 1, len);
-                        if (w > 0 && (flags & ISD_FLAG_LEFT))
-                            ISDi_WritePadding(ctx, w);
+                        len = buffer + ISD_FMT_BUF_END - cursor;
+                        if (w > 0 && !(flag_bits & (ISD_FLAG_LEFT | ISD_FLAG_ZERO)))
+                            ISDi_WritePadding(context, w);
+                        context->fn(context, cursor + 1, len);
+                        if (w > 0 && (flag_bits & ISD_FLAG_LEFT))
+                            ISDi_WritePadding(context, w);
                         break;
                 }
             case ISD_CONV_EXP:
@@ -505,7 +505,7 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
             case ISD_CONV_GENERAL:
             case ISD_CONV_GENERAL_UP:
                 *ap += ISD_DOUBLE_ARG_WORDS;
-                fp = buf + ISD_FMT_BUF_END;
+                fp = buffer + ISD_FMT_BUF_END;
                 ip = *ap;
                 c = ip[-ISD_DOUBLE_ARG_WORDS];
                 fwidth = width;
@@ -515,10 +515,10 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                 sch = 0;
                 nz = 0;
                 strip = 1;
-                flags |= ISD_FLAG_MAGNITUDE;
+                flag_bits |= ISD_FLAG_MAGNITUDE;
                 b = (char*)&((struct Ieee754DoubleBytes*)&d)->sign_and_exponent;
                 if (READ8(b) & ISD_DOUBLE_SIGN_BIT) {
-                    flags |= ISD_FLAG_NEGATIVE;
+                    flag_bits |= ISD_FLAG_NEGATIVE;
                     b = (char*)&((struct Ieee754DoubleBytes*)&d)->sign_and_exponent;
                     ch = READ8(b) & (ISD_DOUBLE_SIGN_BIT - 1);
                     b = (char*)&((struct Ieee754DoubleBytes*)&d)->sign_and_exponent;
@@ -629,7 +629,7 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                     fp--;
                     ndig++;
                 }
-                if (strip == 0 || (flags & ISD_FLAG_ALT)) {
+                if (strip == 0 || (flag_bits & ISD_FLAG_ALT)) {
                     WRITE8(fp, '.');
                     fp--;
                     ndig++;
@@ -659,24 +659,24 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                     ndig++;
                 }
                 npfx = 0;
-                if (flags & ISD_FLAG_NEGATIVE) {
+                if (flag_bits & ISD_FLAG_NEGATIVE) {
                     sch = '-';
                     npfx = 1;
                     ndig++;
-                } else if (flags & ISD_FLAG_PLUS) {
+                } else if (flag_bits & ISD_FLAG_PLUS) {
                     sch = '+';
                     npfx = 1;
                     ndig++;
-                } else if (flags & ISD_FLAG_SPACE) {
+                } else if (flag_bits & ISD_FLAG_SPACE) {
                     sch = ' ';
                     npfx = 1;
                     ndig++;
                 }
                 fwidth -= ndig;
-                if (fwidth > 0 && (flags & ISD_FLAG_ZERO)) {
-                    i = 0;
+                if (fwidth > 0 && (flag_bits & ISD_FLAG_ZERO)) {
+                    index = 0;
                     if (fwidth > 0) {
-                        for (; i < fwidth; i++) {
+                        for (; index < fwidth; index++) {
                             WRITE8(fp, '0');
                             fp--;
                         }
@@ -686,28 +686,28 @@ void ISDi_VFormat(struct Stream* ctx, const char* fmt, int** ap)
                     WRITE8(fp, sch);
                     fp--;
                 }
-                len = buf + ISD_FMT_BUF_END - fp;
-                if (fwidth > 0 && !(flags & (ISD_FLAG_LEFT | ISD_FLAG_ZERO)))
-                    ISDi_WritePadding(ctx, fwidth);
+                len = buffer + ISD_FMT_BUF_END - fp;
+                if (fwidth > 0 && !(flag_bits & (ISD_FLAG_LEFT | ISD_FLAG_ZERO)))
+                    ISDi_WritePadding(context, fwidth);
                 while (len > 0) {
                     fp++;
                     if (READ8(fp) == '.') {
                         while (nz > 0) {
-                            ctx->fn(ctx, sIsdNullString + 8, 1);
+                            context->fn(context, sIsdNullString + 8, 1);
                             nz--;
                         }
                     }
-                    ctx->fn(ctx, fp, 1);
+                    context->fn(context, fp, 1);
                     len--;
                 }
-                if (fwidth > 0 && (flags & ISD_FLAG_LEFT))
-                    ISDi_WritePadding(ctx, fwidth);
+                if (fwidth > 0 && (flag_bits & ISD_FLAG_LEFT))
+                    ISDi_WritePadding(context, fwidth);
                 break;
         }
         state = 0;
     }
     if (nbuf != 0)
-        ctx->fn(ctx, buf, nbuf);
+        context->fn(context, buffer, nbuf);
 }
 #pragma opt_common_subs on
 
@@ -718,10 +718,10 @@ int ISDi_SoftDoubleLeadingDigit(u64 d)
     int j;
     u64 mant;
     int idx;
-    int i;
+    int index;
     u64 t;
     int exp;
-    char* p;
+    char* cursor;
     int count;
     char* q;
 
@@ -730,20 +730,20 @@ int ISDi_SoftDoubleLeadingDigit(u64 d)
     q = (char*)(&d);
     q = pad(q, ISD_DOUBLE_BYTE_MANT_HI);
     mant |= ISD_DOUBLE_MANT_TOP_IMPLICIT;
-    mant |= READ8(q) & ((i = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
-    for (; i >= 0; i--) {
-        p = pad((char*)(&d), i);
+    mant |= READ8(q) & ((index = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
+    for (; index >= 0; index--) {
+        cursor = pad((char*)(&d), index);
         mant <<= 8;
-        mant |= READ8(p);
+        mant |= READ8(cursor);
     }
 
     idx = exp - (ISD_DOUBLE_EXP_BIAS - 1);
     max = ISD_DOUBLE_PRECISION;
     digit = 0;
-    for (i = 0; i < imin(idx, max); i++) {
+    for (index = 0; index < imin(idx, max); index++) {
         digit <<= 1;
         t = mant;
-        count = ISD_DOUBLE_MANT_BITS - i;
+        count = ISD_DOUBLE_MANT_BITS - index;
         for (j = 0; j < count; j++)
             t >>= 1;
         if ((t & 1) != 0)
@@ -759,20 +759,20 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
     int sign;
     int exp;
     u64 m;
-    int i;
+    int index;
     char* q;
-    char* p;
+    char* cursor;
     u64 acc;
     int c35;
     int lim;
-    u64 out;
+    u64 output;
     unsigned exp2;
-    int cnt;
+    int cnt_value;
     int fpflag;
     u64 mm;
     int k;
     u64 t;
-    int n;
+    int num_items;
     int j;
     u64 s;
     int b;
@@ -783,11 +783,11 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
     q = (char*)(&d);
     q = pad(q, ISD_DOUBLE_BYTE_MANT_HI);
     m |= ISD_DOUBLE_MANT_TOP_IMPLICIT;
-    m |= READ8(q) & ((i = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
-    for (; i >= 0; i--) {
-        p = pad((char*)(&d), i);
+    m |= READ8(q) & ((index = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
+    for (; index >= 0; index--) {
+        cursor = pad((char*)(&d), index);
         m <<= 8;
-        m |= READ8(p);
+        m |= READ8(cursor);
     }
 
     exp2 = exp - (ISD_DOUBLE_EXP_BIAS - 2);
@@ -798,34 +798,34 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
     c35 = ISD_DOUBLE_PRECISION;
     m |= ISD_DOUBLE_IMPLICIT_BIT;
     acc = 0;
-    cnt = 0;
-    i = 0;
+    cnt_value = 0;
+    index = 0;
     if (mode == 0)
         fpflag = 1;
     else
         fpflag = 0;
 
-    while (i < (((int)exp2 <= ISD_DOUBLE_PRECISION && fpflag) ? (int)exp2 : c35)) {
+    while (index < (((int)exp2 <= ISD_DOUBLE_PRECISION && fpflag) ? (int)exp2 : c35)) {
         acc <<= 1;
-        n++;
-        n--;
-        cnt <<= 1;
+        num_items++;
+        num_items--;
+        cnt_value <<= 1;
         t = m;
-        for (k = 0, lim = ISD_DOUBLE_MANT_BITS - i; k < lim; k++)
+        for (k = 0, lim = ISD_DOUBLE_MANT_BITS - index; k < lim; k++)
             t >>= 1;
         if ((t & 1) != 0)
-            cnt += 1;
-        if ((unsigned)cnt >= (unsigned)ISD_DIV10_DIVISOR) {
+            cnt_value += 1;
+        if ((unsigned)cnt_value >= (unsigned)ISD_DIV10_DIVISOR) {
             acc += 1;
-            cnt -= ISD_DIV10_DIVISOR;
+            cnt_value -= ISD_DIV10_DIVISOR;
         }
-        i++;
+        index++;
     }
-    if (cnt != 0)
+    if (cnt_value != 0)
         acc += 1;
 
-    n = ISD_DOUBLE_PRECISION - i;
-    for (k = 0; k < n; k++)
+    num_items = ISD_DOUBLE_PRECISION - index;
+    for (k = 0; k < num_items; k++)
         acc <<= 1;
 
     if ((int)exp2 >= ISD_X10_EXP_SHIFT)
@@ -836,10 +836,10 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
     m -= acc;
 
     if (mode == 0) {
-        n = ISD_DOUBLE_PRECISION - (int)exp2;
-        for (k = 0; k < n; k++)
+        num_items = ISD_DOUBLE_PRECISION - (int)exp2;
+        for (k = 0; k < num_items; k++)
             m >>= 1;
-        for (k = 0; k < n; k++)
+        for (k = 0; k < num_items; k++)
             m <<= 1;
     }
 
@@ -858,34 +858,34 @@ u64 ISDi_SoftDoubleDiv10(u64 d, int mode)
         }
     }
 
-    out = 0;
+    output = 0;
 
-    q = pad((char*)(&out), ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)(&output), ISD_DOUBLE_BYTE_SIGN_EXP);
     b = READ8(q) | (sign << 7);
-    q = pad((char*)(&out), ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)(&output), ISD_DOUBLE_BYTE_SIGN_EXP);
     WRITE8(q, b);
 
-    q = pad((char*)(&out), ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)(&output), ISD_DOUBLE_BYTE_SIGN_EXP);
     b = READ8(q) | (exp >> 4);
-    q = pad((char*)(&out), ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)(&output), ISD_DOUBLE_BYTE_SIGN_EXP);
     WRITE8(q, b);
 
-    q = pad((char*)(&out), ISD_DOUBLE_BYTE_MANT_HI);
+    q = pad((char*)(&output), ISD_DOUBLE_BYTE_MANT_HI);
     b = READ8(q) | ((exp & ISD_NIBBLE_MASK) << 4);
-    q = pad((char*)(&out), ISD_DOUBLE_BYTE_MANT_HI);
+    q = pad((char*)(&output), ISD_DOUBLE_BYTE_MANT_HI);
     WRITE8(q, b);
 
-    for (i = ISD_DOUBLE_BYTE_MANT_HI; i >= 0; i--) {
+    for (index = ISD_DOUBLE_BYTE_MANT_HI; index >= 0; index--) {
         m = mm;
-        c35 = i << 3;
+        c35 = index << 3;
         for (k = 0; k < c35; k++)
             m >>= 1;
-        p = pad((char*)(&out), i);
-        b = read8_u(p) | ((int)m & ISD_CHAR_MASK);
-        p = pad((char*)(&out), i);
-        WRITE8(p, b);
+        cursor = pad((char*)(&output), index);
+        b = read8_u(cursor) | ((int)m & ISD_CHAR_MASK);
+        cursor = pad((char*)(&output), index);
+        WRITE8(cursor, b);
     }
-    return out;
+    return output;
 }
 
 #pragma opt_common_subs off
@@ -893,14 +893,14 @@ u64 ISDi_SoftDoubleMul10(u64 d)
 {
     int sign;
     int exp;
-    int i;
+    int index;
     int j;
     int b;
     u64 t;
     u64 mant;
-    u64 out;
+    u64 output;
     char* q;
-    char* p;
+    char* cursor;
 
     sign = ISDi_SoftDoubleSign(d);
     exp = ISDi_SoftDoubleExponent(d);
@@ -911,11 +911,11 @@ u64 ISDi_SoftDoubleMul10(u64 d)
     q = (char*)&d;
     q = pad(q, ISD_DOUBLE_BYTE_MANT_HI);
     mant |= ISD_DOUBLE_MANT_TOP_IMPLICIT;
-    mant |= READ8(q) & ((i = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
-    for (; i >= 0; i--) {
-        p = pad((char*)&d, i);
+    mant |= READ8(q) & ((index = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
+    for (; index >= 0; index--) {
+        cursor = pad((char*)&d, index);
         mant <<= 8;
-        mant |= READ8(p);
+        mant |= READ8(cursor);
     }
     mant |= ISD_DOUBLE_IMPLICIT_BIT;
     t = mant >> 2;
@@ -925,45 +925,45 @@ u64 ISDi_SoftDoubleMul10(u64 d)
         mant >>= 1;
         exp++;
     }
-    out = 0;
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_SIGN_EXP);
+    output = 0;
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_SIGN_EXP);
     t = READ8(q) | (sign << 7);
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_SIGN_EXP);
     WRITE8(q, t);
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_SIGN_EXP);
     t = READ8(q) | (exp >> 4);
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_SIGN_EXP);
     WRITE8(q, t);
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_MANT_HI);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_MANT_HI);
     b = READ8(q);
     b |= (exp & ISD_NIBBLE_MASK) << 4;
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_MANT_HI);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_MANT_HI);
     WRITE8(q, b);
     mant &= ISD_DOUBLE_MANT_MASK;
 
-    for (i = ISD_DOUBLE_BYTE_MANT_HI; i >= 0; i--) {
-        t = shr_n_mult10(mant, i << 3, &j);
-        q = pad((char*)&out, i);
+    for (index = ISD_DOUBLE_BYTE_MANT_HI; index >= 0; index--) {
+        t = shr_n_mult10(mant, index << 3, &j);
+        q = pad((char*)&output, index);
         b = READ8(q) | (t & ISD_CHAR_MASK);
         WRITE8(q, b);
     }
 
-    return out;
+    return output;
 }
 
 u64 ISDi_SoftDoubleAdd(u64 a, u64 b)
 {
     int tmp;
     int expb;
-    int i;
+    int index;
     int j;
     u64 manta;
     u64 mantb;
-    u64 out;
+    u64 output;
     u64 t;
     char* q;
     int bb;
-    char* p;
+    char* cursor;
     int exp;
 
     {
@@ -976,30 +976,30 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 b)
     q = (char*)(&a);
     q = pad(q, ISD_DOUBLE_BYTE_MANT_HI);
     manta |= ISD_DOUBLE_MANT_TOP_IMPLICIT;
-    manta |= READ8(q) & ((i = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
+    manta |= READ8(q) & ((index = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
     do {
-        p = pad((char*)(&a), i);
+        cursor = pad((char*)(&a), index);
         manta <<= 8;
-        manta |= READ8(p);
-    } while (--i >= 0);
+        manta |= READ8(cursor);
+    } while (--index >= 0);
     q = (char*)(&b);
     q = pad(q, ISD_DOUBLE_BYTE_MANT_HI);
     mantb |= ISD_DOUBLE_MANT_TOP_IMPLICIT;
-    mantb |= READ8(q) & ((i = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
+    mantb |= READ8(q) & ((index = ISD_DOUBLE_BYTE_MANT_NEXT), ISD_NIBBLE_MASK);
     do {
-        p = pad((char*)(&b), i);
+        cursor = pad((char*)(&b), index);
         mantb <<= 8;
-        mantb |= READ8(p);
-    } while (--i >= 0);
+        mantb |= READ8(cursor);
+    } while (--index >= 0);
     if (exp == 0 && manta == 0)
         return b;
     if (expb == 0 && mantb == 0)
         return a;
     manta |= ISD_DOUBLE_IMPLICIT_BIT;
     mantb |= ISD_DOUBLE_IMPLICIT_BIT;
-    i = 0;
+    index = 0;
     if (exp >= expb) {
-        for (; i < exp - expb; i++)
+        for (; index < exp - expb; index++)
             mantb >>= 1;
 
         {
@@ -1008,7 +1008,7 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 b)
         }
     } else {
         exp = expb - exp;
-        for (; i < exp; i++)
+        for (; index < exp; index++)
             manta >>= 1;
         exp = expb;
         {
@@ -1020,24 +1020,24 @@ u64 ISDi_SoftDoubleAdd(u64 a, u64 b)
         mantb >>= 1;
         exp++;
     }
-    out = 0;
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_SIGN_EXP);
+    output = 0;
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_SIGN_EXP);
     t = READ8(q) | (exp >> 4);
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_SIGN_EXP);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_SIGN_EXP);
     WRITE8(q, t);
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_MANT_HI);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_MANT_HI);
     bb = READ8(q);
     bb |= (exp & ISD_NIBBLE_MASK) << 4;
-    q = pad((char*)&out, ISD_DOUBLE_BYTE_MANT_HI);
+    q = pad((char*)&output, ISD_DOUBLE_BYTE_MANT_HI);
     WRITE8(q, bb);
     mantb &= ISD_DOUBLE_MANT_MASK;
-    for (i = ISD_DOUBLE_BYTE_MANT_HI; i >= 0; i--) {
-        t = shr_n_add(mantb, i << 3, &j);
-        q = pad((char*)&out, i);
+    for (index = ISD_DOUBLE_BYTE_MANT_HI; index >= 0; index--) {
+        t = shr_n_add(mantb, index << 3, &j);
+        q = pad((char*)&output, index);
         bb = read8_u(q) | ((int)t & ISD_CHAR_MASK);
         WRITE8(q, bb);
     }
-    return out;
+    return output;
 }
 
 int ISDi_SoftDoubleExponent(u64 x)
@@ -1087,24 +1087,24 @@ unsigned int ISDi_DivideByRadix(unsigned int x, unsigned int base)
     return 0;
 }
 
-void ISDi_WritePadding(struct Stream* self, unsigned int n)
+void ISDi_WritePadding(struct Stream* self, unsigned int num_items)
 {
-    while (n != 0) {
+    while (num_items != 0) {
         int chunk = ISD_PAD_CHUNK;
-        if (n < ISD_PAD_CHUNK)
-            chunk = n;
+        if (num_items < ISD_PAD_CHUNK)
+            chunk = num_items;
         self->fn(self, sIsdPadSpaces, chunk);
-        n -= chunk;
+        num_items -= chunk;
     }
 }
 
 int ISDi_StrLen(const char* s)
 {
-    unsigned p = (unsigned)s;
+    unsigned cursor = (unsigned)s;
     int count = 0;
-    while (read_byte_str((const void*)p) != 0) {
+    while (read_byte_str((const void*)cursor) != 0) {
         count++;
-        p++;
+        cursor++;
     }
     return count;
 }

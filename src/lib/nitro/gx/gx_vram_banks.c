@@ -26,25 +26,25 @@
     (REG_GX_VRAMCNT_E_MASK | ((ofs) << REG_GX_VRAMCNT_OFS_SHIFT) |                              \
      ((mst) << REG_GX_VRAMCNT_MST_SHIFT))
 
-void GX_VRAMCNT_SetLCDC_(int mask)
+void GX_VRAMCNT_SetLCDC_(int bit_mask)
 {
-    if (mask & GX_VRAM_A)
+    if (bit_mask & GX_VRAM_A)
         REG_VRAMCNT_A = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_B)
+    if (bit_mask & GX_VRAM_B)
         REG_VRAMCNT_B = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_C)
+    if (bit_mask & GX_VRAM_C)
         REG_VRAMCNT_C = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_D)
+    if (bit_mask & GX_VRAM_D)
         REG_VRAMCNT_D = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_E)
+    if (bit_mask & GX_VRAM_E)
         REG_VRAMCNT_E = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_F)
+    if (bit_mask & GX_VRAM_F)
         REG_VRAMCNT_F = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_G)
+    if (bit_mask & GX_VRAM_G)
         REG_VRAMCNT_G = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_H)
+    if (bit_mask & GX_VRAM_H)
         REG_VRAMCNT_H = GX_VRAMCNT(0, 0);
-    if (mask & GX_VRAM_I)
+    if (bit_mask & GX_VRAM_I)
         REG_VRAMCNT_I = GX_VRAMCNT(0, 0);
 }
 
@@ -348,11 +348,11 @@ void GX_SetBankForSubOBJExtPltt(int sub_obj_ext_pltt)
 
 u16 reset_bank_slot(u16* bank)
 {
-    u16 mask = *bank;
+    u16 bit_mask = *bank;
     *bank = 0;
-    g_gx_state.lcdc |= mask;
-    GX_VRAMCNT_SetLCDC_(mask);
-    return mask;
+    g_gx_state.lcdc |= bit_mask;
+    GX_VRAMCNT_SetLCDC_(bit_mask);
+    return bit_mask;
 }
 
 u16 GX_ResetBankForBG(void)
@@ -399,27 +399,27 @@ u16 GX_ResetBankForSubOBJExtPltt(void)
 
 u16 disable_bank_slot(u16* bank)
 {
-    u16 mask = *bank;
+    u16 bit_mask = *bank;
     *bank = 0;
-    if (mask & GX_VRAM_A)
+    if (bit_mask & GX_VRAM_A)
         REG_VRAMCNT_A = 0;
-    if (mask & GX_VRAM_B)
+    if (bit_mask & GX_VRAM_B)
         REG_VRAMCNT_B = 0;
-    if (mask & GX_VRAM_C)
+    if (bit_mask & GX_VRAM_C)
         REG_VRAMCNT_C = 0;
-    if (mask & GX_VRAM_D)
+    if (bit_mask & GX_VRAM_D)
         REG_VRAMCNT_D = 0;
-    if (mask & GX_VRAM_E)
+    if (bit_mask & GX_VRAM_E)
         REG_VRAMCNT_E = 0;
-    if (mask & GX_VRAM_F)
+    if (bit_mask & GX_VRAM_F)
         REG_VRAMCNT_F = 0;
-    if (mask & GX_VRAM_G)
+    if (bit_mask & GX_VRAM_G)
         REG_VRAMCNT_G = 0;
-    if (mask & GX_VRAM_H)
+    if (bit_mask & GX_VRAM_H)
         REG_VRAMCNT_H = 0;
-    if (mask & GX_VRAM_I)
+    if (bit_mask & GX_VRAM_I)
         REG_VRAMCNT_I = 0;
-    return mask;
+    return bit_mask;
 }
 
 u16 GX_DisableBankForBG(void)
@@ -511,26 +511,26 @@ int GX_GetBankForSubOBJ(void)
     return g_gx_state.sub_obj;
 }
 
-int GX_GetSizeOfX_(int mask)
+int GX_GetSizeOfX_(int bit_mask)
 {
     int size = 0;
-    if (mask & GX_VRAM_A)
+    if (bit_mask & GX_VRAM_A)
         size += GX_VRAM_SIZE_ABCD;
-    if (mask & GX_VRAM_B)
+    if (bit_mask & GX_VRAM_B)
         size += GX_VRAM_SIZE_ABCD;
-    if (mask & GX_VRAM_C)
+    if (bit_mask & GX_VRAM_C)
         size += GX_VRAM_SIZE_ABCD;
-    if (mask & GX_VRAM_D)
+    if (bit_mask & GX_VRAM_D)
         size += GX_VRAM_SIZE_ABCD;
-    if (mask & GX_VRAM_E)
+    if (bit_mask & GX_VRAM_E)
         size += GX_VRAM_SIZE_E;
-    if (mask & GX_VRAM_F)
+    if (bit_mask & GX_VRAM_F)
         size += GX_VRAM_SIZE_FGI;
-    if (mask & GX_VRAM_G)
+    if (bit_mask & GX_VRAM_G)
         size += GX_VRAM_SIZE_FGI;
-    if (mask & GX_VRAM_H)
+    if (bit_mask & GX_VRAM_H)
         size += GX_VRAM_SIZE_H;
-    if (mask & GX_VRAM_I)
+    if (bit_mask & GX_VRAM_I)
         size += GX_VRAM_SIZE_FGI;
     return size;
 }

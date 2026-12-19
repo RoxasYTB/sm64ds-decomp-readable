@@ -1402,10 +1402,10 @@ void TrampolineLine::build(short* start_point, short* end_point)
     }
 
     {
-        s32 ax = start_point[0] << 12;
-        s32 ay = start_point[1] << 12;
-        start_position.x = ax;
-        start_position.y = ay;
+        s32 angle_x = start_point[0] << 12;
+        s32 angle_y = start_point[1] << 12;
+        start_position.x = angle_x;
+        start_position.y = angle_y;
         start_position.z = 0;
     }
     {
@@ -1736,12 +1736,12 @@ int TrampolineLine::create(s16* start_point, s16* end_point)
     direction.y = (delta_y >> 1) << 12;
 
     {
-        int ay = start_point[1];
+        int angle_y = start_point[1];
         int by = end_point[1];
-        int ax = start_point[0];
+        int angle_x = start_point[0];
         int bx = end_point[0];
-        int y = (ay + by) >> 1;
-        int x = (ax + bx) >> 1;
+        int y = (angle_y + by) >> 1;
+        int x = (angle_x + bx) >> 1;
         int x12 = x << 12;
         int y12 = y << 12;
         midpoint.x = x12;
@@ -1791,15 +1791,15 @@ int TrampolineLine::create(s16* start_point, s16* end_point)
                         second_offset.set_diff(p->m_end, start_point);
 
                         {
-                            s16 ax = test_direction.x;
-                            s16 ay = test_direction.y;
+                            s16 angle_x = test_direction.x;
+                            s16 angle_y = test_direction.y;
                             s16 bx = first_offset.x;
                             s16 by = first_offset.y;
                             s16 cy = second_offset.y;
-                            first_cross = (int)ax * (int)by - (int)ay * (int)bx;
+                            first_cross = (int)angle_x * (int)by - (int)angle_y * (int)bx;
                             {
                                 s16 cx = second_offset.x;
-                                second_cross = (int)ax * (int)cy - (int)ay * (int)cx;
+                                second_cross = (int)angle_x * (int)cy - (int)angle_y * (int)cx;
                             }
                         }
                         if (first_cross * second_cross <= 0) {
@@ -1814,15 +1814,15 @@ int TrampolineLine::create(s16* start_point, s16* end_point)
                             second_offset.y = second_endpoint_offset.y;
 
                             {
-                                s16 ax = test_direction.x;
-                                s16 ay = test_direction.y;
+                                s16 angle_x = test_direction.x;
+                                s16 angle_y = test_direction.y;
                                 s16 bx = first_offset.x;
                                 s16 by = first_offset.y;
                                 s16 cy = second_offset.y;
-                                first_cross = (int)ax * (int)by - (int)ay * (int)bx;
+                                first_cross = (int)angle_x * (int)by - (int)angle_y * (int)bx;
                                 {
                                     s16 cx = second_offset.x;
-                                    second_cross = (int)ax * (int)cy - (int)ay * (int)cx;
+                                    second_cross = (int)angle_x * (int)cy - (int)angle_y * (int)cx;
                                 }
                             }
                             if (first_cross * second_cross <= 0)

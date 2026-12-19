@@ -609,20 +609,20 @@ void daObjBlockS_c::handle_hits()
 
 void daObjBlockS_c::kill()
 {
-    FxVec3 vec;
+    FxVec3 vector;
     FxVec3 vec2;
     int x, y, z;
     spawn_break_coins();
     x = m_pos.x;
     y = m_pos.y + FX32_CONST(40);
     z = m_pos.z;
-    vec.x = x;
-    vec.y = y;
-    vec.z = z;
-    ParticleFx::EffectSystem::new_simple(OBJ_BLOCK_S_BREAK_PTCL, vec.x, vec.y, vec.z);
-    vec2.x = vec.x;
-    vec2.y = vec.y;
-    vec2.z = vec.z;
+    vector.x = x;
+    vector.y = y;
+    vector.z = z;
+    ParticleFx::EffectSystem::new_simple(OBJ_BLOCK_S_BREAK_PTCL, vector.x, vector.y, vector.z);
+    vec2.x = vector.x;
+    vec2.y = vector.y;
+    vec2.z = vector.z;
     disappear_poof_dust_at(vec2);
     Audio::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
     set_state(STATE_BROKEN);
@@ -911,7 +911,7 @@ int daObjBlockS_c::render()
 int daObjBlockS_c::behavior()
 {
     struct FxVec3 v;
-    struct FxVec3 vec;
+    struct FxVec3 vector;
     struct FxVec3 t;
     struct FxVec3 vec2;
     int b1, b2;
@@ -945,12 +945,12 @@ int daObjBlockS_c::behavior()
             x = m_pos.x;
             z = m_pos.z;
             y = m_pos.y + FX32_CONST(40);
-            vec.x = x;
-            vec.y = y;
-            vec.z = z;
-            vec2.x = vec.x;
-            vec2.y = vec.y;
-            vec2.z = vec.z;
+            vector.x = x;
+            vector.y = y;
+            vector.z = z;
+            vec2.x = vector.x;
+            vec2.y = vector.y;
+            vec2.z = vector.z;
             disappear_poof_dust_at(vec2);
             set_state(STATE_BROKEN);
             return 1;

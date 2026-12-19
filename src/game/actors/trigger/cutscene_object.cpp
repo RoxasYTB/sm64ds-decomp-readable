@@ -2025,7 +2025,7 @@ void StaffRollState::dim_star_sparkle(int i)
 
 void StaffRollState::move_star_to_target(int i)
 {
-    int ax;
+    int angle_x;
     int by;
     int tx;
     int ty;
@@ -2043,14 +2043,14 @@ void StaffRollState::move_star_to_target(int i)
 
     tx = s_star_fly_in_targets[i * 2];
     ty = s_star_fly_in_targets[i * 2 + 1];
-    ax = this->stars[i].x >> 12;
+    angle_x = this->stars[i].x >> 12;
     by = this->stars[i].y >> 12;
 
     if (this->stars[i].speed > 0) {
-        if (ax > tx)
+        if (angle_x > tx)
             this->stars[i].x = tx << 12;
     } else {
-        if (ax < tx)
+        if (angle_x < tx)
             this->stars[i].x = tx << 12;
     }
 
@@ -2062,10 +2062,10 @@ void StaffRollState::move_star_to_target(int i)
             this->stars[i].y = ty << 12;
     }
 
-    ax = this->stars[i].x >> 12;
+    angle_x = this->stars[i].x >> 12;
     by = this->stars[i].y >> 12;
 
-    if (ax == tx && by == ty) {
+    if (angle_x == tx && by == ty) {
         this->stars[i].step = this->stars[i].step + 1;
     }
 }

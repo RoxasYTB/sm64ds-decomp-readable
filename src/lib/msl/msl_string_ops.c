@@ -98,16 +98,16 @@ char* strncpy(char* dst, const char* src, unsigned int n)
 int strcmp(const char* a, const char* b)
 {
     unsigned int wb, wa, t;
-    unsigned int cnt;
+    unsigned int count;
     unsigned int align_a, align_b;
-    int diff;
+    int difference;
     unsigned char c3, cb, ca;
 
     ca = *a;
     cb = *b;
-    diff = ca - cb;
-    if (diff != 0)
-        return diff;
+    difference = ca - cb;
+    if (difference != 0)
+        return difference;
 
     align_a = (unsigned int)a & STR_ALIGN_MASK;
     align_b = (unsigned int)b & STR_ALIGN_MASK;
@@ -115,12 +115,12 @@ int strcmp(const char* a, const char* b)
         if (align_a != 0) {
             if (ca == 0)
                 return 0;
-            for (cnt = STR_ALIGN_MASK - align_a; cnt != 0; cnt--) {
+            for (count = STR_ALIGN_MASK - align_a; count != 0; count--) {
                 c3 = *(++a);
                 cb = *(++b);
-                diff = c3 - cb;
-                if (diff != 0)
-                    return diff;
+                difference = c3 - cb;
+                if (difference != 0)
+                    return difference;
                 if (c3 == 0)
                     return 0;
             }
@@ -145,18 +145,18 @@ int strcmp(const char* a, const char* b)
     scalar_reload:
         ca = *a;
         cb = *b;
-        diff = ca - cb;
-        if (diff != 0)
-            return diff;
+        difference = ca - cb;
+        if (difference != 0)
+            return difference;
     }
     if (ca == 0)
         return 0;
     for (;;) {
         c3 = *(++a);
         cb = *(++b);
-        diff = c3 - cb;
-        if (diff != 0)
-            return diff;
+        difference = c3 - cb;
+        if (difference != 0)
+            return difference;
         if (c3 == 0)
             return 0;
     }

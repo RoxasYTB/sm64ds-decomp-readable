@@ -980,22 +980,22 @@ void cMgSmartball_board_c::refresh_frame()
                     1
             );
         } else {
-            Mat2x2 mtx;
+            Mat2x2 matrix;
 
             if (ang < DEG(90))
-                mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)(ang + DEG(180)) >> 4) * 2 + 1]);
+                matrix.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)(ang + DEG(180)) >> 4) * 2 + 1]);
             else
-                mtx.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)ang >> 4) * 2 + 1]);
-            mtx.m01 = 0;
-            mtx.m10 = 0;
-            mtx.m11 = FX32_ONE;
+                matrix.m00 = -FX_Div(FX32_ONE, FX_SinCosTable_[((u16)ang >> 4) * 2 + 1]);
+            matrix.m01 = 0;
+            matrix.m10 = 0;
+            matrix.m11 = FX32_ONE;
             render_oam_both_screens(
                     s_smartball_cell_sprites[idx],
                     (j % SMARTBALL_GRID - 1) * SMARTBALL_CELL_PITCH + (m_current.x >> 12),
                     (j / SMARTBALL_GRID - 1) * SMARTBALL_CELL_PITCH + (m_current.y >> 12),
                     -1,
                     1,
-                    &mtx
+                    &matrix
             );
             render_oam_both_screens(
                     s_smartball_cell_sprites[0],
@@ -1003,7 +1003,7 @@ void cMgSmartball_board_c::refresh_frame()
                     (j / SMARTBALL_GRID - 1) * SMARTBALL_CELL_PITCH + (m_current.y >> 12),
                     -1,
                     1,
-                    &mtx
+                    &matrix
             );
         }
     }
@@ -1770,7 +1770,7 @@ void cMgSmartball_pakkun_c::refresh_frame()
             int scale;
             int idx = 1;
             int b, a;
-            Mat2x2 mtx;
+            Mat2x2 matrix;
             if (f38 < SMARTBALL_PAKKUN_SHRINK_FRAMES) {
                 scale = FX_Div(FX32_CONST(SMARTBALL_PAKKUN_SHRINK_FRAMES), f38 << 12);
             } else {
@@ -1781,12 +1781,12 @@ void cMgSmartball_pakkun_c::refresh_frame()
             }
             b = (int)((((long long)FX_SinCosTable_[1] * scale) + FX32_CONST(0.5)) >> 12);
             a = (int)((((long long)FX_SinCosTable_[0] * scale) + FX32_CONST(0.5)) >> 12);
-            mtx.m00 = b;
-            mtx.m01 = a;
-            mtx.m10 = -a;
-            mtx.m11 = b;
+            matrix.m00 = b;
+            matrix.m01 = a;
+            matrix.m10 = -a;
+            matrix.m11 = b;
             render_oam_both_screens(
-                    s_smartball_pakkun_sprites[idx], m_current.x >> 12, m_current.y >> 12, -1, 0, &mtx
+                    s_smartball_pakkun_sprites[idx], m_current.x >> 12, m_current.y >> 12, -1, 0, &matrix
             );
             render_oam_both_screens(
                     s_smartball_pakkun_sprites[2],
@@ -1794,7 +1794,7 @@ void cMgSmartball_pakkun_c::refresh_frame()
                     (m_current.y >> 12) + SMARTBALL_PLATE_DY,
                     -1,
                     SMARTBALL_LAYER_MID,
-                    &mtx
+                    &matrix
             );
         } else {
             if (m_triggered != 0) {
@@ -2095,17 +2095,17 @@ void cMgSmartball_propeller_c::refresh_frame()
                      + FX32_CONST(0.5))
                     >> 12);
     int a;
-    Mat2x2 mtx;
+    Mat2x2 matrix;
 
-    mtx.m00 = b;
+    matrix.m00 = b;
     a = (short)((((long long)FX_SinCosTable_[((unsigned short)m_angle >> 4) * 2] << 12) + FX32_CONST(0.5))
                 >> 12);
-    mtx.m11 = b;
-    mtx.m01 = a;
-    mtx.m10 = -a;
+    matrix.m11 = b;
+    matrix.m01 = a;
+    matrix.m10 = -a;
 
     render_oam_both_screens(
-            s_smartball_propeller_sprites[0], m_current.x >> 12, m_current.y >> 12, -1, 1, &mtx
+            s_smartball_propeller_sprites[0], m_current.x >> 12, m_current.y >> 12, -1, 1, &matrix
     );
     render_oam_both_screens(
             s_smartball_propeller_sprites[1],
@@ -2113,7 +2113,7 @@ void cMgSmartball_propeller_c::refresh_frame()
             (m_current.y >> 12) + SMARTBALL_PLATE_DY,
             -1,
             SMARTBALL_LAYER_MID,
-            &mtx
+            &matrix
     );
 }
 
@@ -2344,18 +2344,18 @@ void cMgSmartball_kinoko_c::refresh_frame()
         case 1: {
             int d;
             int b, a;
-            Mat2x2 mtx;
+            Mat2x2 matrix;
             if (m_radius < FX32_CONST(1.0))
                 return;
             d = FX_Div(FX32_CONST(7), m_radius);
             b = FX_MUL(FX_SinCosTable_[1], d);
             a = FX_MUL(FX_SinCosTable_[0], d);
-            mtx.m00 = b;
-            mtx.m01 = a;
-            mtx.m10 = -a;
-            mtx.m11 = b;
+            matrix.m00 = b;
+            matrix.m01 = a;
+            matrix.m10 = -a;
+            matrix.m11 = b;
             render_oam_both_screens(
-                    s_smartball_kinoko_turn_sprites[0], m_current.x >> 12, m_current.y >> 12, -1, 1, &mtx
+                    s_smartball_kinoko_turn_sprites[0], m_current.x >> 12, m_current.y >> 12, -1, 1, &matrix
             );
             render_oam_both_screens(
                     s_smartball_kinoko_turn_sprites[1],
@@ -2363,7 +2363,7 @@ void cMgSmartball_kinoko_c::refresh_frame()
                     (m_current.y >> 12) + SMARTBALL_PLATE_DY,
                     -1,
                     SMARTBALL_LAYER_MID,
-                    &mtx
+                    &matrix
             );
         } break;
     }

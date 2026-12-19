@@ -38,15 +38,15 @@ OSThread OSi_IdleThread;
 
 extern u32 OSi_IdleThreadStack[OSi_IDLE_THREAD_STACK_SIZE / sizeof(u32)];
 
-OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback);
+OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback handler);
 void OSi_IdleThreadProc(void* unused);
 
 s32 OSi_GetUnusedThreadId(void)
 {
-    int i;
-    for (i = 0; i < OS_THREAD_MAX_NUM; i++) {
-        if (OSi_ThreadInfo.entry[i] == 0) {
-            return i;
+    int ix;
+    for (ix = 0; ix < OS_THREAD_MAX_NUM; ix++) {
+        if (OSi_ThreadInfo.entry[ix] == 0) {
+            return ix;
         }
     }
     return -1;
@@ -90,7 +90,7 @@ void OSi_RemoveThreadFromList(OSThread* thread)
 
 void OS_InitThread(void)
 {
-    int i;
+    int ix;
     u32 stack_lo;
     u32 stack_hi;
 
@@ -99,8 +99,8 @@ void OS_InitThread(void)
     }
     OSi_IsThreadInitialized = TRUE;
 
-    for (i = 0; i < OS_THREAD_MAX_NUM; i++) {
-        OSi_ThreadInfo.entry[i] = 0;
+    for (ix = 0; ix < OS_THREAD_MAX_NUM; ix++) {
+        OSi_ThreadInfo.entry[ix] = 0;
     }
 
     OSi_CurrentThreadPtr = &OSi_ThreadInfo.current;
@@ -151,10 +151,10 @@ void OS_InitThread(void)
 
 void OS_CreateThread(OSThread* thread, void (*func)(void*), void* arg, void* stack, u32 stack_size, u32 prio)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
     s32 index = OSi_GetUnusedThreadId();
     if (index < 0) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return;
     }
 
@@ -188,7 +188,7 @@ void OS_CreateThread(OSThread* thread, void (*func)(void*), void* arg, void* sta
     thread->mutex = 0;
     thread->mutexQueue.head = 0;
     thread->mutexQueue.tail = 0;
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 void OS_ExitThread(void)
@@ -207,11 +207,11 @@ void OS_ExitThread(void)
 
 void OS_JoinThread(OSThread* thread)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
     if (thread->state != OS_THREAD_STATE_TERMINATED) {
         OS_SleepThread(&thread->joinQueue);
     }
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 BOOL OS_IsThreadTerminated(const OSThread* thread)
@@ -221,39 +221,39 @@ BOOL OS_IsThreadTerminated(const OSThread* thread)
 
 void OS_SleepThread(OSThreadQueue* queue)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
     OSThread* current_thread = *OSi_CurrentThreadPtr;
     if (queue != 0) {
         *queue = *queue | (u16)(1 << current_thread->id);
     }
     current_thread->state = OS_THREAD_STATE_WAITING;
     OS_RescheduleThread();
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 void OS_WakeupThread(OSThreadQueue* queue)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
-    u32 mask = *queue;
-    if (mask != 0) {
+    OSIntrMode saved_irq = OS_DisableInterrupts();
+    u32 bit_mask = *queue;
+    if (bit_mask != 0) {
         OSThread* thread;
         for (thread = OSi_ThreadInfo.list; thread != 0; thread = thread->next) {
-            if (mask & (1 << thread->id)) {
+            if (bit_mask & (1 << thread->id)) {
                 thread->state = OS_THREAD_STATE_READY;
             }
         }
         *queue = 0;
         OS_RescheduleThread();
     }
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 void OS_WakeupThreadDirect(OSThread* thread)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
     thread->state = OS_THREAD_STATE_READY;
     OS_RescheduleThread();
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 OSThread* OS_SelectThread(void)
@@ -304,7 +304,7 @@ BOOL OS_SetThreadPriority(OSThread* thread, u32 prio)
 {
     OSThread* t = OSi_ThreadInfo.list;
     OSThread* pre = 0;
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
 
     while (t != 0 && t != thread) {
         pre = t;
@@ -312,7 +312,7 @@ BOOL OS_SetThreadPriority(OSThread* thread, u32 prio)
     }
 
     if (t == 0 || t == &OSi_IdleThread) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return FALSE;
     }
 
@@ -327,7 +327,7 @@ BOOL OS_SetThreadPriority(OSThread* thread, u32 prio)
         OS_RescheduleThread();
     }
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
     return TRUE;
 }
 
@@ -336,12 +336,12 @@ u32 OS_GetThreadPriority(const OSThread* thread)
     return thread->priority;
 }
 
-OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback callback)
+OSSwitchThreadCallback OS_SetSwitchThreadCallback(OSSwitchThreadCallback handler)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
     OSSwitchThreadCallback prev = OSi_ThreadInfo.switchCallback;
-    OSi_ThreadInfo.switchCallback = callback;
-    OS_RestoreInterrupts(enabled);
+    OSi_ThreadInfo.switchCallback = handler;
+    OS_RestoreInterrupts(saved_irq);
     return prev;
 }
 

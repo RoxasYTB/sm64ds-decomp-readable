@@ -1,26 +1,26 @@
-unsigned char* read_sleb128(unsigned char* p, int* out)
+unsigned char* read_sleb128(unsigned char* cursor, int* output)
 {
-    int b0 = (signed char)p[0];
+    int b0 = (signed char)cursor[0];
     if ((b0 & 1) == 0) {
-        *out = b0 >> 1;
-        return p + 1;
+        *output = b0 >> 1;
+        return cursor + 1;
     }
     {
-        unsigned int b1 = p[1];
+        unsigned int b1 = cursor[1];
         if ((b0 & 2) == 0) {
-            *out = b1 | ((b0 >> 2) << 8);
-            return p + 2;
+            *output = b1 | ((b0 >> 2) << 8);
+            return cursor + 2;
         }
         {
-            unsigned int b2 = p[2];
+            unsigned int b2 = cursor[2];
             if ((b0 & 4) == 0) {
-                *out = ((b0 >> 3) << 16) | (b1 << 8) | b2;
-                return p + 3;
+                *output = ((b0 >> 3) << 16) | (b1 << 8) | b2;
+                return cursor + 3;
             }
             {
-                unsigned int b3 = p[3];
-                *out = ((b0 >> 3) << 24) | (b1 << 16) | (b2 << 8) | b3;
-                return p + 4;
+                unsigned int b3 = cursor[3];
+                *output = ((b0 >> 3) << 24) | (b1 << 16) | (b2 << 8) | b3;
+                return cursor + 4;
             }
         }
     }

@@ -5,83 +5,83 @@
 #include "nitro/fs/fs_file_handle.h"
 #include "nitro/fs/fs_archives.h"
 
-extern int (*const g_fs_default_commands[])(FSFile* p_file);
+extern int (*const g_fs_default_commands[])(FSFile* file);
 
 void FSi_CutFromList(FSFile* elem);
 
-void FSi_ReleaseCommand(FSFile* p_file, int ret)
+void FSi_ReleaseCommand(FSFile* file, int result)
 {
-    FSi_CutFromList(p_file);
-    p_file->stat
+    FSi_CutFromList(file);
+    file->stat
             &= ~(FS_FILE_STATUS_CANCEL | FS_FILE_STATUS_BUSY | FS_FILE_STATUS_SYNC | FS_FILE_STATUS_ASYNC);
-    p_file->error = ret;
-    OS_WakeupThread(&p_file->queue);
+    file->error = result;
+    OS_WakeupThread(&file->queue);
 }
 
-int FSi_TranslateCommand(FSFile* p_file, int command)
+int FSi_TranslateCommand(FSFile* file, int command)
 {
-    FSArchive* p_arc;
+    FSArchive* arc_ptr;
     u32 stat;
-    int ret;
+    int result;
     int bit;
-    OSIntrMode irq;
+    OSIntrMode saved_irq;
     int sync;
     int busy;
 
-    stat = p_file->stat;
+    stat = file->stat;
     sync = 1;
-    p_arc = p_file->arc;
+    arc_ptr = file->arc;
     bit = 1 << command;
     if ((stat & FS_FILE_STATUS_SYNC) == 0)
         sync = 0;
 
     if (sync) {
-        p_arc->flag |= FS_ARCHIVE_FLAG_IS_SYNC;
+        arc_ptr->flag |= FS_ARCHIVE_FLAG_IS_SYNC;
     } else {
-        p_arc->flag |= FS_ARCHIVE_FLAG_IS_ASYNC;
+        arc_ptr->flag |= FS_ARCHIVE_FLAG_IS_ASYNC;
     }
 
-    if (p_arc->proc_flag & bit) {
-        ret = p_arc->proc(p_file, command);
-        switch (ret) {
+    if (arc_ptr->proc_flag & bit) {
+        result = arc_ptr->proc(file, command);
+        switch (result) {
             case FS_RESULT_SUCCESS:
             case FS_RESULT_FAILURE:
             case FS_RESULT_UNSUPPORTED:
-                p_file->error = ret;
+                file->error = result;
                 break;
             case FS_RESULT_PROC_UNKNOWN:
-                p_arc->proc_flag &= ~bit;
-                ret = FS_RESULT_PROC_DEFAULT;
+                arc_ptr->proc_flag &= ~bit;
+                result = FS_RESULT_PROC_DEFAULT;
                 break;
         }
     } else {
-        ret = FS_RESULT_PROC_DEFAULT;
+        result = FS_RESULT_PROC_DEFAULT;
     }
 
-    if (ret == FS_RESULT_PROC_DEFAULT)
-        ret = g_fs_default_commands[command](p_file);
+    if (result == FS_RESULT_PROC_DEFAULT)
+        result = g_fs_default_commands[command](file);
 
-    if (ret == FS_RESULT_PROC_ASYNC) {
-        int sync_mode = (p_file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;
+    if (result == FS_RESULT_PROC_ASYNC) {
+        int sync_mode = (file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;
         if (sync_mode != 0) {
             u16* queue;
-            irq = OS_DisableInterrupts();
-            queue = &p_arc->sync_q;
-            while ((busy = (p_arc->flag & FS_ARCHIVE_FLAG_IS_SYNC) ? 1 : 0) != 0)
+            saved_irq = OS_DisableInterrupts();
+            queue = &arc_ptr->sync_q;
+            while ((busy = (arc_ptr->flag & FS_ARCHIVE_FLAG_IS_SYNC) ? 1 : 0) != 0)
                 OS_SleepThread(queue);
-            ret = p_file->error;
-            OS_RestoreInterrupts(irq);
+            result = file->error;
+            OS_RestoreInterrupts(saved_irq);
         }
     } else {
-        int sync_mode = (p_file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;
+        int sync_mode = (file->stat & FS_FILE_STATUS_SYNC) ? 1 : 0;
         if (sync_mode == 0) {
-            p_arc->flag &= ~FS_ARCHIVE_FLAG_IS_ASYNC;
-            FSi_ReleaseCommand(p_file, ret);
+            arc_ptr->flag &= ~FS_ARCHIVE_FLAG_IS_ASYNC;
+            FSi_ReleaseCommand(file, result);
         } else {
-            p_arc->flag &= ~FS_ARCHIVE_FLAG_IS_SYNC;
-            p_file->error = ret;
+            arc_ptr->flag &= ~FS_ARCHIVE_FLAG_IS_SYNC;
+            file->error = result;
         }
     }
 
-    return ret;
+    return result;
 }

@@ -17,7 +17,7 @@ extern int DisableFiqGetPrevious(void);
 
 int Isd_TryLockCartridge(int* out)
 {
-    int irq = DisableIrqGetPrevious();
+    int saved_irq = DisableIrqGetPrevious();
     int fiq = DisableFiqGetPrevious();
     int locked = 0;
     int took = 0;
@@ -29,7 +29,7 @@ int Isd_TryLockCartridge(int* out)
     }
     if (locked) {
         int f = 0;
-        if (irq) {
+        if (saved_irq) {
             f |= ISD_LOCK_FLAG_IRQ;
         }
         if (fiq) {
@@ -41,7 +41,7 @@ int Isd_TryLockCartridge(int* out)
         *out = f;
     } else {
         ((void (*)(int))InterruptState::set_fiq_enabled)(fiq);
-        ((void (*)(int))InterruptState::set_irq_enabled)(irq);
+        ((void (*)(int))InterruptState::set_irq_enabled)(saved_irq);
         *out = 0;
     }
     return locked;

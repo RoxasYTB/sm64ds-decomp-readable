@@ -181,7 +181,7 @@ int dBgW_Kc::detect_clsn(dBgCh_Gnd& ray)
     KCLTri* tri;
     s32* vtx;
     s16* en;
-    s32 dy, dx, dz, dot, dyv;
+    s32 dy, dx, delta_z, dot, dyv;
 
     raw_x = pos->x >> 6;
     x = (raw_x - file->origin.x) >> 6;
@@ -231,14 +231,14 @@ int dBgW_Kc::detect_clsn(dBgCh_Gnd& ray)
 
             vtx = file->positions[tri->pos_idx];
             dx = raw_x - vtx[0];
-            dz = raw_z - vtx[2];
+            delta_z = raw_z - vtx[2];
 #ifdef SM64DS_MOD_OPT
             if (is_near_zero_divisor(normal[1]))
                 continue;
             if ((normal[0] | normal[2]) == 0) {
                 dy = 0;
             } else {
-                dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10),
+                dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)delta_z * normal[2]) >> 10),
                               normal[1])
                        >> 2);
             }
@@ -251,25 +251,25 @@ int dBgW_Kc::detect_clsn(dBgCh_Gnd& ray)
             if (is_near_zero_divisor(normal[1]))
                 continue;
 
-            dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)dz * normal[2]) >> 10), normal[1])
+            dy = -(FX_Div((s32)(((s64)dx * normal[0]) >> 10) + (s32)(((s64)delta_z * normal[2]) >> 10), normal[1])
                    >> 2);
 #endif
 
             en = file->normals[tri->edge_normal1_idx];
-            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE)
+            if (dx * en[0] + dy * en[1] + delta_z * en[2] > KC_EDGE_TOLERANCE)
                 continue;
             en = file->normals[tri->edge_normal2_idx];
-            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE)
+            if (dx * en[0] + dy * en[1] + delta_z * en[2] > KC_EDGE_TOLERANCE)
                 continue;
             en = file->normals[tri->edge_normal3_idx];
-            dot = dx * en[0] + dy * en[1] + dz * en[2];
+            dot = dx * en[0] + dy * en[1] + delta_z * en[2];
             if (dot < -KC_EDGE_TOLERANCE)
                 continue;
             if (dot > tri->length + FX32_CONST(32))
                 continue;
 
             dyv = raw_y - vtx[1];
-            if ((s64)dx * normal[0] + (s64)dyv * normal[1] + (s64)dz * normal[2] < 0)
+            if ((s64)dx * normal[0] + (s64)dyv * normal[1] + (s64)delta_z * normal[2] < 0)
                 continue;
 
             get_surface_info(d_bg_w_kc_get_tri_index(this, tri), g_kc_scratch_pc.surface);
@@ -516,23 +516,23 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         {
                             s32 dx = raw_x - vtx[0];
                             s32 dy = raw_y - vtx[1];
-                            s32 dz = raw_z - vtx[2];
+                            s32 delta_z = raw_z - vtx[2];
                             en1 = f->normals[tri->edge_normal1_idx];
-                            dot1 = dx * en1[0] + dy * en1[1] + dz * en1[2];
+                            dot1 = dx * en1[0] + dy * en1[1] + delta_z * en1[2];
                             if (dot1 >= rsc)
                                 continue;
                             en2 = f->normals[tri->edge_normal2_idx];
-                            dot2 = dx * en2[0] + dy * en2[1] + dz * en2[2];
+                            dot2 = dx * en2[0] + dy * en2[1] + delta_z * en2[2];
                             if (dot2 >= rsc)
                                 continue;
                             en3 = f->normals[tri->edge_normal3_idx];
                             tlen = tri->length;
-                            dot3 = dx * en3[0] + dy * en3[1] + dz * en3[2] - tlen;
+                            dot3 = dx * en3[0] + dy * en3[1] + delta_z * en3[2] - tlen;
                             if (dot3 >= rsc)
                                 continue;
 
                             fn = f->normals[tri->normal_idx];
-                            face_dot = dx * fn[0] + dy * fn[1] + dz * fn[2];
+                            face_dot = dx * fn[0] + dy * fn[1] + delta_z * fn[2];
                             if (face_dot > rsc)
                                 continue;
                         }
@@ -918,26 +918,26 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
                         s16* fnrm = f->normals[prism->normal_idx];
                         s32* v0 = f->positions[prism->pos_idx];
                         s32 dot_s, dot_e, denom, t, dot, dist;
-                        s32 dx, dy, dz;
+                        s32 dx, dy, delta_z;
                         s16 tri_idx;
 
-                        dz = s.z - v0[2];
+                        delta_z = s.z - v0[2];
                         dy = s.y - v0[1];
                         dx = s.x - v0[0];
                         d0.x = dx;
                         d0.y = dy;
-                        d0.z = dz;
-                        dot_s = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * dz;
+                        d0.z = delta_z;
+                        dot_s = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * delta_z;
                         if (dot_s <= 0)
                             continue;
 
-                        dz = e.z - v0[2];
+                        delta_z = e.z - v0[2];
                         dy = e.y - v0[1];
                         dx = e.x - v0[0];
                         d1.x = dx;
                         d1.y = dy;
-                        d1.z = dz;
-                        dot_e = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * dz;
+                        d1.z = delta_z;
+                        dot_e = fnrm[0] * dx + fnrm[1] * dy + fnrm[2] * delta_z;
                         if (dot_e >= 0)
                             continue;
 

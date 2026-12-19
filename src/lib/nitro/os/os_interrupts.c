@@ -18,20 +18,20 @@ extern void OS_InitIrqTable(void)
 
 extern void OS_SetIrqFunction(OSIrqMask intr_bit, OSIrqFunction function)
 {
-    for (int i = 0; i < OS_IRQ_TABLE_MAX; i++) {
+    for (int index = 0; index < OS_IRQ_TABLE_MAX; index++) {
         if (intr_bit & 1) {
-            OSIrqCallbackInfo* info = 0;
-            if (REG_OS_IE_D0_SHIFT <= i && i <= REG_OS_IE_D3_SHIFT)
-                info = &OSi_IrqCallbackInfo[i - REG_OS_IE_D0_SHIFT];
-            else if (REG_OS_IE_T0_SHIFT <= i && i <= REG_OS_IE_T3_SHIFT)
-                info = &OSi_IrqCallbackInfo[i - REG_OS_IE_T0_SHIFT + OSi_IRQCALLBACK_NO_TIMER0];
+            OSIrqCallbackInfo* details = 0;
+            if (REG_OS_IE_D0_SHIFT <= index && index <= REG_OS_IE_D3_SHIFT)
+                details = &OSi_IrqCallbackInfo[index - REG_OS_IE_D0_SHIFT];
+            else if (REG_OS_IE_T0_SHIFT <= index && index <= REG_OS_IE_T3_SHIFT)
+                details = &OSi_IrqCallbackInfo[index - REG_OS_IE_T0_SHIFT + OSi_IRQCALLBACK_NO_TIMER0];
             else
-                OS_IRQTable[i] = function;
+                OS_IRQTable[index] = function;
 
-            if (info) {
-                info->func = (void (*)(void*))function;
-                info->arg = 0;
-                info->enable = 1;
+            if (details) {
+                details->func = (void (*)(void*))function;
+                details->arg = 0;
+                details->enable = 1;
             }
         }
         intr_bit >>= 1;
@@ -40,14 +40,14 @@ extern void OS_SetIrqFunction(OSIrqMask intr_bit, OSIrqFunction function)
 
 extern OSIrqFunction OS_GetIrqFunction(OSIrqMask intr_bit)
 {
-    int i = 0;
+    int index = 0;
     OSIrqFunction* handler = &OS_IRQTable[0];
-    for (; i < OS_IRQ_TABLE_MAX; i++) {
+    for (; index < OS_IRQ_TABLE_MAX; index++) {
         if (intr_bit & 1) {
-            if (REG_OS_IE_D0_SHIFT <= i && i <= REG_OS_IE_D3_SHIFT)
-                return (OSIrqFunction)OSi_IrqCallbackInfo[i - REG_OS_IE_D0_SHIFT].func;
-            if (REG_OS_IE_T0_SHIFT <= i && i <= REG_OS_IE_T3_SHIFT)
-                return (OSIrqFunction)OSi_IrqCallbackInfo[i - REG_OS_IE_T0_SHIFT + OSi_IRQCALLBACK_NO_TIMER0]
+            if (REG_OS_IE_D0_SHIFT <= index && index <= REG_OS_IE_D3_SHIFT)
+                return (OSIrqFunction)OSi_IrqCallbackInfo[index - REG_OS_IE_D0_SHIFT].func;
+            if (REG_OS_IE_T0_SHIFT <= index && index <= REG_OS_IE_T3_SHIFT)
+                return (OSIrqFunction)OSi_IrqCallbackInfo[index - REG_OS_IE_T0_SHIFT + OSi_IRQCALLBACK_NO_TIMER0]
                         .func;
             return *handler;
         }
@@ -77,45 +77,45 @@ extern void OSi_EnterTimerCallback(u32 timer_no, void (*callback)(void*), void* 
     (OSi_IrqCallbackInfo + OSi_IRQCALLBACK_NO_TIMER0)[timer_no].enable = 1;
 }
 
-extern OSIrqMask OS_SetIrqMask(OSIrqMask mask)
+extern OSIrqMask OS_SetIrqMask(OSIrqMask bit_mask)
 {
     u16 ime = REG_IME;
     REG_IME = 0;
     OSIrqMask old = REG_IE;
-    REG_IE = mask;
+    REG_IE = bit_mask;
     (void)REG_IME;
     REG_IME = ime;
     return old;
 }
 
-extern OSIrqMask OS_EnableIrqMask(OSIrqMask mask)
+extern OSIrqMask OS_EnableIrqMask(OSIrqMask bit_mask)
 {
     u16 ime = REG_IME;
     REG_IME = 0;
     OSIrqMask old = REG_IE;
-    REG_IE = old | mask;
+    REG_IE = old | bit_mask;
     (void)REG_IME;
     REG_IME = ime;
     return old;
 }
 
-extern OSIrqMask OS_DisableIrqMask(OSIrqMask mask)
+extern OSIrqMask OS_DisableIrqMask(OSIrqMask bit_mask)
 {
     u16 ime = REG_IME;
     REG_IME = 0;
     OSIrqMask old = REG_IE;
-    REG_IE = old & ~mask;
+    REG_IE = old & ~bit_mask;
     (void)REG_IME;
     REG_IME = ime;
     return old;
 }
 
-extern OSIrqMask OS_ResetRequestIrqMask(OSIrqMask mask)
+extern OSIrqMask OS_ResetRequestIrqMask(OSIrqMask bit_mask)
 {
     u16 ime = REG_IME;
     REG_IME = 0;
     OSIrqMask old = REG_IF;
-    REG_IF = mask;
+    REG_IF = bit_mask;
     (void)REG_IME;
     REG_IME = ime;
     return old;

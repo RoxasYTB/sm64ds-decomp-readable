@@ -30,10 +30,10 @@ int __throw_catch_compare(const unsigned char* throwtype, const unsigned char* c
             for (;;) {
                 if (*cptr1 == *cptr2++) {
                     if (*cptr1++ == '!') {
-                        int offset;
-                        for (offset = 0; *cptr1 != '!';)
-                            offset = offset * CATCH_DECIMAL_BASE + *cptr1++ - '0';
-                        *offset_result = offset;
+                        int byte_offset;
+                        for (byte_offset = 0; *cptr1 != '!';)
+                            byte_offset = byte_offset * CATCH_DECIMAL_BASE + *cptr1++ - '0';
+                        *offset_result = byte_offset;
                         return 1;
                     }
                 } else {

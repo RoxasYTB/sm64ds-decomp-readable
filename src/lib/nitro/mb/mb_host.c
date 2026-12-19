@@ -37,10 +37,10 @@ extern void MB_SendGameInfoBeacon(void);
 extern void MB_UpdateGameInfoMember(char* self, void* src, u32 flags, int s);
 extern int MBi_GetParentMaxSize(void);
 
-static void MBi_CommChangeParentState(u16 child, int state, void* arg);
-static void MBi_CommChangeParentStateCallbackOnly(u16 child, int state, void* arg);
-static void MBi_CommParentRecvDataPerChild(void* arg, u16 child);
-static void MBi_CommParentRecvData(void* arg);
+static void MBi_CommChangeParentState(u16 child_entry, int state, void* argument);
+static void MBi_CommChangeParentStateCallbackOnly(u16 child_entry, int state, void* argument);
+static void MBi_CommParentRecvDataPerChild(void* argument, u16 child_entry);
+static void MBi_CommParentRecvData(void* argument);
 static int MBi_CommParentSendMsg(u8 type, u16 pollbmp);
 static int MBi_CommParentSendDLFileInfo(void);
 static int MBi_CommParentSendBlock(void);
@@ -54,12 +54,12 @@ static void MBi_CommCallParentError(u16 aid, u16 errcode);
 
 void MB_CommSetParentStateCallback(MBCommPStateCallback callback)
 {
-    OSIntrMode enabled;
+    OSIntrMode saved_irq;
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
     pPwork->parent_callback = callback;
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 int MB_CommGetParentState(u16 child_aid)
@@ -73,15 +73,15 @@ int MB_CommGetParentState(u16 child_aid)
 
 const MBUserInfo* MB_CommGetChildUser(u16 child_aid)
 {
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
 
     if (pPwork && is_child_aid_valid(child_aid)) {
         MI_CpuCopy8(&pPwork->childUser[child_aid - 1], &pPwork->childUserBuf, sizeof(MBUserInfo));
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return &pPwork->childUserBuf;
     }
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
     return NULL;
 }
 
@@ -109,9 +109,9 @@ BOOL MB_CommResponseRequest(u16 child_aid, MBCommResponseRequestType ack)
 {
     u16 req;
     int state;
-    OSIntrMode enabled;
+    OSIntrMode saved_irq;
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
     switch (ack) {
         case MB_COMM_RESPONSE_REQUEST_KICK:
@@ -131,49 +131,49 @@ BOOL MB_CommResponseRequest(u16 child_aid, MBCommResponseRequestType ack)
             req = MB_COMM_USER_REQ_BOOT;
             break;
         default:
-            OS_RestoreInterrupts(enabled);
+            OS_RestoreInterrupts(saved_irq);
             return FALSE;
     }
 
     if (pPwork && is_child_aid_valid(child_aid)) {
         if (pPwork->p_comm_state[child_aid - 1] == state) {
             pPwork->req2child[child_aid - 1] = req;
-            OS_RestoreInterrupts(enabled);
+            OS_RestoreInterrupts(saved_irq);
             return TRUE;
         }
     }
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
     return FALSE;
 }
 
-static void MBi_CommChangeParentState(u16 child, int state, void* arg)
+static void MBi_CommChangeParentState(u16 child_entry, int state, void* argument)
 {
-    if (is_child_aid_valid(child)) {
-        pPwork->p_comm_state[child - 1] = state;
+    if (is_child_aid_valid(child_entry)) {
+        pPwork->p_comm_state[child_entry - 1] = state;
     }
 
-    MBi_CommChangeParentStateCallbackOnly(child, state, arg);
+    MBi_CommChangeParentStateCallbackOnly(child_entry, state, argument);
 }
 
-static void MBi_CommChangeParentStateCallbackOnly(u16 child, int state, void* arg)
+static void MBi_CommChangeParentStateCallbackOnly(u16 child_entry, int state, void* argument)
 {
     if (pPwork->parent_callback) {
-        (*pPwork->parent_callback)(child, state, arg);
+        (*pPwork->parent_callback)(child_entry, state, argument);
     }
 }
 
-void MBi_CommParentCallback(u16 type, void* arg)
+void MBi_CommParentCallback(u16 type, void* argument)
 {
     switch (type) {
         case MB_CALLBACK_INIT_COMPLETE:
-            MBi_CommChangeParentState(0, MB_COMM_PSTATE_INIT_COMPLETE, arg);
+            MBi_CommChangeParentState(0, MB_COMM_PSTATE_INIT_COMPLETE, argument);
             break;
         case MB_CALLBACK_END_COMPLETE:
             MBi_CommChangeParentState(0, MB_COMM_PSTATE_END, NULL);
             break;
         case MB_CALLBACK_CHILD_CONNECTED: {
-            WmParentStartedArg* sparg = arg;
+            WmParentStartedArg* sparg = argument;
 
             if (sparg->aid == 0)
                 break;
@@ -182,10 +182,10 @@ void MBi_CommParentCallback(u16 type, void* arg)
                 break;
             }
 
-            MBi_CommChangeParentState(sparg->aid, MB_COMM_PSTATE_CONNECTED, arg);
+            MBi_CommChangeParentState(sparg->aid, MB_COMM_PSTATE_CONNECTED, argument);
         } break;
         case MB_CALLBACK_CHILD_DISCONNECTED: {
-            WmParentStartedArg* sparg = arg;
+            WmParentStartedArg* sparg = argument;
 
             if (sparg->aid == 0)
                 break;
@@ -207,12 +207,12 @@ void MBi_CommParentCallback(u16 type, void* arg)
 
             if (pPwork->fileid_of_child[sparg->aid - 1] != -1) {
                 u8 fileID = pPwork->fileid_of_child[sparg->aid - 1];
-                u16 child = sparg->aid;
+                u16 child_entry = sparg->aid;
 
-                pPwork->fileinfo[fileID].gameinfo_child_bmp &= ~(MB_GAMEINFO_CHILD_FLAG(child));
-                pPwork->fileinfo[fileID].gameinfo_changed_bmp |= MB_GAMEINFO_CHILD_FLAG(child);
-                pPwork->fileid_of_child[child - 1] = -1;
-                pPwork->fileinfo[fileID].pollbmp &= ~(0x0001 << (child));
+                pPwork->fileinfo[fileID].gameinfo_child_bmp &= ~(MB_GAMEINFO_CHILD_FLAG(child_entry));
+                pPwork->fileinfo[fileID].gameinfo_changed_bmp |= MB_GAMEINFO_CHILD_FLAG(child_entry);
+                pPwork->fileid_of_child[child_entry - 1] = -1;
+                pPwork->fileinfo[fileID].pollbmp &= ~(0x0001 << (child_entry));
             }
 
             if (pPwork->child_entry_bmp & (0x0001 << (sparg->aid))) {
@@ -224,28 +224,28 @@ void MBi_CommParentCallback(u16 type, void* arg)
                 MBi_CommChangeParentState(sparg->aid, MB_COMM_PSTATE_BOOT_STARTABLE, NULL);
             }
 
-            MBi_CommChangeParentState(sparg->aid, MB_COMM_PSTATE_DISCONNECTED, arg);
+            MBi_CommChangeParentState(sparg->aid, MB_COMM_PSTATE_DISCONNECTED, argument);
             pPwork->p_comm_state[sparg->aid - 1] = MB_COMM_PSTATE_NONE;
         } break;
         case MB_CALLBACK_MP_PARENT_RECV:
-            MBi_CommParentRecvData(arg);
+            MBi_CommParentRecvData(argument);
             break;
         case MB_CALLBACK_MP_SEND_ENABLE:
             MBi_CommParentSendData();
             break;
         case MB_CALLBACK_BEACON_SENT: {
-            u8 i;
+            u8 index;
 
-            for (i = 0; i < MB_MAX_FILE; i++) {
-                if (pPwork->fileinfo[i].active && pPwork->fileinfo[i].gameinfo_changed_bmp) {
+            for (index = 0; index < MB_MAX_FILE; index++) {
+                if (pPwork->fileinfo[index].active && pPwork->fileinfo[index].gameinfo_changed_bmp) {
                     MB_UpdateGameInfoMember(
-                            (char*)&pPwork->fileinfo[i].game_info,
+                            (char*)&pPwork->fileinfo[index].game_info,
                             &pPwork->childUser[0],
-                            pPwork->fileinfo[i].gameinfo_child_bmp,
-                            pPwork->fileinfo[i].gameinfo_changed_bmp
+                            pPwork->fileinfo[index].gameinfo_child_bmp,
+                            pPwork->fileinfo[index].gameinfo_changed_bmp
                     );
 
-                    pPwork->fileinfo[i].gameinfo_changed_bmp = 0;
+                    pPwork->fileinfo[index].gameinfo_changed_bmp = 0;
                 }
             }
         }
@@ -256,8 +256,8 @@ void MBi_CommParentCallback(u16 type, void* arg)
         case MB_CALLBACK_API_ERROR: {
             u16 apiid, errcode;
 
-            apiid = ((u16*)arg)[0];
-            errcode = ((u16*)arg)[1];
+            apiid = ((u16*)argument)[0];
+            errcode = ((u16*)argument)[1];
 
             switch (errcode) {
                 case WM_ERRCODE_INVALID_PARAM:
@@ -283,7 +283,7 @@ void MBi_CommParentCallback(u16 type, void* arg)
             }
         } break;
         case MB_CALLBACK_ERROR: {
-            WMCallback* p_wmcb = arg;
+            WMCallback* p_wmcb = argument;
             switch (p_wmcb->apiid) {
                 case WM_APIID_INITIALIZE:
                 case WM_APIID_SET_LIFETIME:
@@ -314,95 +314,95 @@ void MBi_CommParentCallback(u16 type, void* arg)
     }
 }
 
-static void MBi_CommParentRecvDataPerChild(void* arg, u16 child)
+static void MBi_CommParentRecvDataPerChild(void* argument, u16 child_entry)
 {
     MBCommChildBlockHeader hd;
     int state;
 
-    MBi_SetRecvBufferFromChild((u8*)&((WMMpRecvData*)arg)->cdata[0], (u8*)&hd);
+    MBi_SetRecvBufferFromChild((u8*)&((WMMpRecvData*)argument)->cdata[0], (u8*)&hd);
 
-    if (child == 0 || child > WM_NUM_MAX_CHILD) {
+    if (child_entry == 0 || child_entry > WM_NUM_MAX_CHILD) {
         return;
     }
 
-    state = pPwork->p_comm_state[child - 1];
+    state = pPwork->p_comm_state[child_entry - 1];
 
     switch (hd.type) {
         case MB_COMM_TYPE_CHILD_FILEREQ: {
             if (state == MB_COMM_PSTATE_CONNECTED) {
                 MBCommRequestData req_data;
 
-                if (MBi_ReceiveRequestDataPiece((u8*)&hd, child) == TRUE) {
-                    MI_CpuCopy8(pPwork->req_data_buf.data_buf[child - 1], &req_data, MB_COMM_REQ_DATA_SIZE);
+                if (MBi_ReceiveRequestDataPiece((u8*)&hd, child_entry) == TRUE) {
+                    MI_CpuCopy8(pPwork->req_data_buf.data_buf[child_entry - 1], &req_data, MB_COMM_REQ_DATA_SIZE);
 
-                    pPwork->childggid[child - 1] = req_data.ggid;
-                    pPwork->childversion[child - 1] = req_data.version;
+                    pPwork->childggid[child_entry - 1] = req_data.ggid;
+                    pPwork->childversion[child_entry - 1] = req_data.version;
 
-                    MI_CpuCopy8(&req_data.userinfo, &pPwork->childUser[child - 1], sizeof(MBUserInfo));
+                    MI_CpuCopy8(&req_data.userinfo, &pPwork->childUser[child_entry - 1], sizeof(MBUserInfo));
 
-                    pPwork->childUser[child - 1].playerNo = child;
-                    MBi_CommChangeParentState(child, MB_COMM_PSTATE_REQUESTED, &req_data.userinfo);
+                    pPwork->childUser[child_entry - 1].playerNo = child_entry;
+                    MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_REQUESTED, &req_data.userinfo);
                 }
             }
 
             if (state == MB_COMM_PSTATE_REQUESTED) {
-                u8 i, entry_num = 0;
-                u8 fileid = ((MBCommRequestData*)pPwork->req_data_buf.data_buf[child - 1])->fileid;
+                u8 index, entry_num = 0;
+                u8 fileid = ((MBCommRequestData*)pPwork->req_data_buf.data_buf[child_entry - 1])->fileid;
 
                 if (fileid >= MB_MAX_FILE || pPwork->fileinfo[fileid].active == 0
-                    || pPwork->childggid[child - 1] != pPwork->fileinfo[fileid].game_reg->ggid) {
-                    pPwork->req2child[child - 1] = MB_COMM_USER_REQ_KICK;
+                    || pPwork->childggid[child_entry - 1] != pPwork->fileinfo[fileid].game_reg->ggid) {
+                    pPwork->req2child[child_entry - 1] = MB_COMM_USER_REQ_KICK;
                 } else {
-                    for (i = 0; i < WM_NUM_MAX_CHILD + 1; i++) {
-                        if (pPwork->fileinfo[fileid].gameinfo_child_bmp & (0x0001 << i)) {
+                    for (index = 0; index < WM_NUM_MAX_CHILD + 1; index++) {
+                        if (pPwork->fileinfo[fileid].gameinfo_child_bmp & (0x0001 << index)) {
                             entry_num++;
                         }
                     }
 
                     if (entry_num >= pPwork->fileinfo[fileid].game_reg->maxPlayerNum) {
-                        pPwork->req2child[child - 1] = MB_COMM_USER_REQ_NONE;
-                        MBi_CommChangeParentState(child, MB_COMM_PSTATE_MEMBER_FULL, NULL);
+                        pPwork->req2child[child_entry - 1] = MB_COMM_USER_REQ_NONE;
+                        MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_MEMBER_FULL, NULL);
                         break;
                     }
                 }
 
-                switch (pPwork->req2child[child - 1]) {
+                switch (pPwork->req2child[child_entry - 1]) {
                     case MB_COMM_USER_REQ_ACCEPT: {
-                        if (0 == (pPwork->child_entry_bmp & (0x0001 << (child)))) {
+                        if (0 == (pPwork->child_entry_bmp & (0x0001 << (child_entry)))) {
                             pPwork->child_num++;
-                            pPwork->child_entry_bmp |= (0x0001 << (child));
-                            pPwork->fileid_of_child[child - 1] = fileid;
+                            pPwork->child_entry_bmp |= (0x0001 << (child_entry));
+                            pPwork->fileid_of_child[child_entry - 1] = fileid;
 
-                            pPwork->fileinfo[fileid].gameinfo_child_bmp |= MB_GAMEINFO_CHILD_FLAG(child);
-                            pPwork->fileinfo[fileid].gameinfo_changed_bmp |= MB_GAMEINFO_CHILD_FLAG(child);
+                            pPwork->fileinfo[fileid].gameinfo_child_bmp |= MB_GAMEINFO_CHILD_FLAG(child_entry);
+                            pPwork->fileinfo[fileid].gameinfo_changed_bmp |= MB_GAMEINFO_CHILD_FLAG(child_entry);
 
-                            pPwork->req2child[child - 1] = MB_COMM_USER_REQ_NONE;
-                            MBi_CommChangeParentState(child, MB_COMM_PSTATE_REQ_ACCEPTED, NULL);
+                            pPwork->req2child[child_entry - 1] = MB_COMM_USER_REQ_NONE;
+                            MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_REQ_ACCEPTED, NULL);
                         }
                     } break;
                     case MB_COMM_USER_REQ_KICK:
-                        pPwork->req2child[child - 1] = MB_COMM_USER_REQ_NONE;
-                        MBi_CommChangeParentState(child, MB_COMM_PSTATE_KICKED, NULL);
+                        pPwork->req2child[child_entry - 1] = MB_COMM_USER_REQ_NONE;
+                        MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_KICKED, NULL);
                         break;
                 }
             }
         } break;
         case MB_COMM_TYPE_CHILD_ACCEPT_FILEINFO:
             if (state == MB_COMM_PSTATE_REQ_ACCEPTED) {
-                MBi_CommChangeParentState(child, MB_COMM_PSTATE_WAIT_TO_SEND, NULL);
+                MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_WAIT_TO_SEND, NULL);
             } else if (state == MB_COMM_PSTATE_WAIT_TO_SEND) {
-                if (pPwork->req2child[child - 1] == MB_COMM_USER_REQ_SEND_START) {
-                    u8 fid = pPwork->fileid_of_child[child - 1];
-                    pPwork->fileinfo[fid].pollbmp |= (0x0001 << (child));
+                if (pPwork->req2child[child_entry - 1] == MB_COMM_USER_REQ_SEND_START) {
+                    u8 fid = pPwork->fileid_of_child[child_entry - 1];
+                    pPwork->fileinfo[fid].pollbmp |= (0x0001 << (child_entry));
                     pPwork->fileinfo[fid].currentb = 0;
-                    pPwork->req2child[child - 1] = MB_COMM_USER_REQ_NONE;
-                    MBi_CommChangeParentState(child, MB_COMM_PSTATE_SEND_PROCEED, NULL);
+                    pPwork->req2child[child_entry - 1] = MB_COMM_USER_REQ_NONE;
+                    MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_SEND_PROCEED, NULL);
                 }
             }
             break;
         case MB_COMM_TYPE_CHILD_CONTINUE:
             if (state == MB_COMM_PSTATE_SEND_PROCEED) {
-                u8 fileid = pPwork->fileid_of_child[child - 1];
+                u8 fileid = pPwork->fileid_of_child[child_entry - 1];
 
                 if (fileid == (u8)-1)
                     break;
@@ -413,18 +413,18 @@ static void MBi_CommParentRecvDataPerChild(void* arg, u16 child)
             break;
         case MB_COMM_TYPE_CHILD_STOPREQ:
             if (state == MB_COMM_PSTATE_SEND_PROCEED) {
-                u8 fileid = pPwork->fileid_of_child[child - 1];
+                u8 fileid = pPwork->fileid_of_child[child_entry - 1];
 
                 if (fileid == (u8)-1)
                     break;
 
-                pPwork->fileinfo[fileid].pollbmp &= ~(0x0001 << (child));
+                pPwork->fileinfo[fileid].pollbmp &= ~(0x0001 << (child_entry));
 
-                MBi_CommChangeParentState(child, MB_COMM_PSTATE_SEND_COMPLETE, NULL);
+                MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_SEND_COMPLETE, NULL);
             } else if (state == MB_COMM_PSTATE_SEND_COMPLETE) {
-                if (pPwork->req2child[child - 1] == MB_COMM_USER_REQ_BOOT) {
-                    pPwork->req2child[child - 1] = MB_COMM_USER_REQ_NONE;
-                    MBi_CommChangeParentState(child, MB_COMM_PSTATE_BOOT_REQUEST, NULL);
+                if (pPwork->req2child[child_entry - 1] == MB_COMM_USER_REQ_BOOT) {
+                    pPwork->req2child[child_entry - 1] = MB_COMM_USER_REQ_NONE;
+                    MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_BOOT_REQUEST, NULL);
                     break;
                 }
             }
@@ -439,24 +439,24 @@ static void MBi_CommParentRecvDataPerChild(void* arg, u16 child)
     }
 }
 
-static void MBi_CommParentRecvData(void* arg)
+static void MBi_CommParentRecvData(void* argument)
 {
-    WMMpRecvHeader* mp_header = arg;
-    u16 i;
+    WMMpRecvHeader* mp_header = argument;
+    u16 index;
     WMMpRecvData* datap;
 
-    for (i = 0; i < MB_MAX_FILE; i++) {
-        if (pPwork->fileinfo[i].active)
-            pPwork->fileinfo[i].nextb = 0;
+    for (index = 0; index < MB_MAX_FILE; index++) {
+        if (pPwork->fileinfo[index].active)
+            pPwork->fileinfo[index].nextb = 0;
     }
 
-    for (i = 1; i <= WM_NUM_MAX_CHILD; ++i) {
-        datap = WM_ReadMPData(mp_header, i);
+    for (index = 1; index <= WM_NUM_MAX_CHILD; ++index) {
+        datap = WM_ReadMPData(mp_header, index);
 
         if (datap != NULL) {
             if (datap->length == MB_MSG_LEN_NONE) {
             } else if (datap->length != 0) {
-                MBi_CommParentRecvDataPerChild(datap, i);
+                MBi_CommParentRecvDataPerChild(datap, index);
             }
         }
     }
@@ -476,8 +476,8 @@ static int MBi_CommParentSendDLFileInfo(void)
 {
     MBCommParentBlockHeader hd;
     u8* databuf = ((u8*)pPwork->common.sendbuf) + MB_COMM_PARENT_HEADER_SIZE;
-    u16 child;
-    u8 i, fid;
+    u16 child_entry;
+    u8 index, fid;
     s8 send_candidate_fid = -1;
     static s8 prev_fid = -1;
     u8 file_req_num[MB_MAX_FILE];
@@ -485,15 +485,15 @@ static int MBi_CommParentSendDLFileInfo(void)
 
     MI_CpuClear8(&file_req_num[0], sizeof(u8) * MB_MAX_FILE);
 
-    for (child = 1; child <= WM_NUM_MAX_CHILD; child++) {
-        if (pPwork->p_comm_state[child - 1] == MB_COMM_PSTATE_REQ_ACCEPTED) {
-            ++(file_req_num[pPwork->fileid_of_child[child - 1]]);
+    for (child_entry = 1; child_entry <= WM_NUM_MAX_CHILD; child_entry++) {
+        if (pPwork->p_comm_state[child_entry - 1] == MB_COMM_PSTATE_REQ_ACCEPTED) {
+            ++(file_req_num[pPwork->fileid_of_child[child_entry - 1]]);
         }
     }
 
     fid = prev_fid;
 
-    for (i = 0; i < MB_MAX_FILE; i++) {
+    for (index = 0; index < MB_MAX_FILE; index++) {
         fid = ((fid + 1) % MB_MAX_FILE);
 
         if (pPwork->fileinfo[fid].active && file_req_num[fid] > 0) {
@@ -507,10 +507,10 @@ static int MBi_CommParentSendDLFileInfo(void)
 
     prev_fid = send_candidate_fid;
 
-    for (child = 1; child <= WM_NUM_MAX_CHILD; child++) {
-        if (pPwork->p_comm_state[child - 1] == MB_COMM_PSTATE_REQ_ACCEPTED
-            && pPwork->fileid_of_child[child - 1] == send_candidate_fid) {
-            pollbmp |= (1 << child);
+    for (child_entry = 1; child_entry <= WM_NUM_MAX_CHILD; child_entry++) {
+        if (pPwork->p_comm_state[child_entry - 1] == MB_COMM_PSTATE_REQ_ACCEPTED
+            && pPwork->fileid_of_child[child_entry - 1] == send_candidate_fid) {
+            pollbmp |= (1 << child_entry);
         }
     }
 
@@ -531,20 +531,20 @@ static int MBi_CommParentSendBlock(void)
 {
     MBCommParentBlockHeader hd;
     u8* databuf;
-    u8 i;
+    u8 index;
     MB_BlockInfo bi;
 
     if (pPwork->file_num == 0)
         return MB_SENDFUNC_STATE_ERR;
 
-    for (i = 0; i < MB_MAX_FILE; i++) {
+    for (index = 0; index < MB_MAX_FILE; index++) {
         pPwork->cur_fileid = ((pPwork->cur_fileid + 1) % MB_MAX_FILE);
         if (pPwork->fileinfo[pPwork->cur_fileid].active && pPwork->fileinfo[pPwork->cur_fileid].pollbmp) {
             break;
         }
     }
 
-    if (i == MB_MAX_FILE) {
+    if (index == MB_MAX_FILE) {
         return MB_SENDFUNC_STATE_ERR;
     }
 
@@ -585,7 +585,7 @@ static int MBi_CommParentSendData(void)
         u16 mem_full;
     };
     struct bitmap bmp;
-    u16 child;
+    u16 child_entry;
     int errcode;
 
     {
@@ -593,24 +593,24 @@ static int MBi_CommParentSendData(void)
         MI_CpuFill16(&bmp, fill, sizeof(struct bitmap));
     }
 
-    for (child = 1; child <= WM_NUM_MAX_CHILD; child++) {
-        switch (pPwork->p_comm_state[child - 1]) {
+    for (child_entry = 1; child_entry <= WM_NUM_MAX_CHILD; child_entry++) {
+        switch (pPwork->p_comm_state[child_entry - 1]) {
             case MB_COMM_PSTATE_CONNECTED:
-                bmp.connected |= (1 << child);
+                bmp.connected |= (1 << child_entry);
                 break;
             case MB_COMM_PSTATE_REQ_ACCEPTED:
-                bmp.req |= (1 << child);
+                bmp.req |= (1 << child_entry);
                 break;
             case MB_COMM_PSTATE_KICKED:
-                bmp.kick |= (1 << child);
+                bmp.kick |= (1 << child_entry);
                 break;
             case MB_COMM_PSTATE_SEND_PROCEED:
                 break;
             case MB_COMM_PSTATE_BOOT_REQUEST:
-                bmp.boot |= (1 << child);
+                bmp.boot |= (1 << child_entry);
                 break;
             case MB_COMM_PSTATE_MEMBER_FULL:
-                bmp.mem_full |= (1 << child);
+                bmp.mem_full |= (1 << child_entry);
                 break;
             default:
                 break;

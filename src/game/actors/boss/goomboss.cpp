@@ -1023,7 +1023,7 @@ FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
         int q;
         int sum;
         int prod;
-        int diff;
+        int difference;
         u8 mode;
 
         rem = n % KURI_KING_RING_SLOTS;
@@ -1041,10 +1041,10 @@ FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
         sum = (s16)(q * KURI_KING_GOOMBA_ARC_PER_SCALE + KURI_KING_GOOMBA_ARC_BASE_LARGE)
                 + (s16)(rem * KURI_KING_GOOMBA_ARC_STEP);
         prod = m_direction * sum;
-        diff = (m_walk_angle + m_max_walk_speed) - prod;
-        out->x = FX_MUL(scale, FX_SinIdx((u16)(s16)diff >> 4));
+        difference = (m_walk_angle + m_max_walk_speed) - prod;
+        out->x = FX_MUL(scale, FX_SinIdx((u16)(s16)difference >> 4));
         out->y += FX32_CONST(50);
-        out->z = FX_MUL(scale, FX_CosIdx((u16)(s16)diff >> 4));
+        out->z = FX_MUL(scale, FX_CosIdx((u16)(s16)difference >> 4));
     } else {
         int lim;
         int one;

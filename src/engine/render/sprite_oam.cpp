@@ -66,20 +66,20 @@ void SpriteAnimation::init(int* src, int screen, int loops, u8 enabled, u8 affin
     this->screen = screen;
 }
 
-static inline void set_affine_params(OamEntry* oam, const Mat2x2* mtx)
+static inline void set_affine_params(OamEntry* oam, const Mat2x2* matrix)
 {
-    oam[0].attr3 = mtx->m00 >> 4;
-    oam[1].attr3 = mtx->m01 >> 4;
-    oam[2].attr3 = mtx->m10 >> 4;
-    oam[3].attr3 = mtx->m11 >> 4;
+    oam[0].attr3 = matrix->m00 >> 4;
+    oam[1].attr3 = matrix->m01 >> 4;
+    oam[2].attr3 = matrix->m10 >> 4;
+    oam[3].attr3 = matrix->m11 >> 4;
 }
 
-int g_oam::load_affine_params(OamEntry* oam, int* count, Mat2x2* mtx)
+int g_oam::load_affine_params(OamEntry* oam, int* count, Mat2x2* matrix)
 {
-    u16 pa = mtx->m00 >> 4;
-    u16 pb = mtx->m01 >> 4;
-    u16 pc = mtx->m10 >> 4;
-    u16 pd = mtx->m11 >> 4;
+    u16 pa = matrix->m00 >> 4;
+    u16 pb = matrix->m01 >> 4;
+    u16 pc = matrix->m10 >> 4;
+    u16 pd = matrix->m11 >> 4;
     int i;
 
     for (i = 0; i < *count; i += OAM_ENTRIES_PER_AFFINE) {
@@ -89,7 +89,7 @@ int g_oam::load_affine_params(OamEntry* oam, int* count, Mat2x2* mtx)
     }
     if (*count >= OAM_NUM_ATTRS)
         return -1;
-    set_affine_params(&oam[*count], mtx);
+    set_affine_params(&oam[*count], matrix);
 
     int slot = *count >> 2;
     *count += OAM_ENTRIES_PER_AFFINE;
@@ -348,7 +348,7 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
     GXOamAttr* res;
     int x;
     int y;
-    Mat2x2 mtx;
+    Mat2x2 matrix;
     scale = scale0;
     rot = rot0;
     if ((!draw) || (g_oam_main_screen_only[0] == 1)) {
@@ -428,19 +428,19 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
             int c = FX_CosIdx(rot >> 4);
             int cs = ((c * scale) + FX32_CONST(0.5)) >> 12;
             int ss = ((s * scale) + FX32_CONST(0.5)) >> 12;
-            mtx.m00 = cs;
-            mtx.m10 = -ss;
-            mtx.m11 = cs;
-            mtx.m01 = ss;
+            matrix.m00 = cs;
+            matrix.m10 = -ss;
+            matrix.m11 = cs;
+            matrix.m01 = ss;
             if (obj->attr01 & OAM_ATTR01_FLIP_H) {
-                mtx.m01 = -ss;
-                mtx.m00 = -cs;
+                matrix.m01 = -ss;
+                matrix.m00 = -cs;
             }
             if (obj->attr01 & OAM_ATTR01_FLIP_V) {
-                mtx.m10 = -mtx.m10;
-                mtx.m11 = -mtx.m11;
+                matrix.m10 = -matrix.m10;
+                matrix.m11 = -matrix.m11;
             }
-            idx = g_oam::load_affine_params((OamEntry*)(res - *counter), affctr, &mtx);
+            idx = g_oam::load_affine_params((OamEntry*)(res - *counter), affctr, &matrix);
             if (idx == (-1)) {
                 return 0;
             }
@@ -495,7 +495,7 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
     return (OamEntry*)res;
 }
 
-void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio, Mat2x2* mtx)
+void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio, Mat2x2* matrix)
 {
     GXOamAttr* obj = (GXOamAttr*)obj_;
     GXOamAttr* res;
@@ -533,7 +533,7 @@ void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio,
     w = get_obj_width(obj->shape, obj->size);
     h = get_obj_height(obj->shape, obj->size);
 
-    if (mtx != 0) {
+    if (matrix != 0) {
         if (obj->rsMode != 1) {
             x -= w >> 1;
             y -= h >> 1;
@@ -558,8 +558,8 @@ void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio,
 
     {
         u32 flags;
-        if (mtx != 0) {
-            idx = load_affine_params((OamEntry*)(res - *counter), affctr, mtx);
+        if (matrix != 0) {
+            idx = load_affine_params((OamEntry*)(res - *counter), affctr, matrix);
             if (idx == -1)
                 return;
             if (obj->rsMode == 1)

@@ -51,12 +51,12 @@ typedef enum MbSegmentType {
 extern u8 gGameInfoSeqNoFixed;
 
 extern BOOL MBi_IsStarted(void);
-extern void MBi_MakeGameInfo(char* dst, MBGameRegistry* src, const void* parent);
+extern void MBi_MakeGameInfo(char* dest, MBGameRegistry* src, const void* parent);
 extern void MB_AddGameInfo(MBGameInfo* new_game_info);
 
-static inline u32 FS_GetPosition(FSFile* p_file)
+static inline u32 FS_GetPosition(FSFile* file_ptr)
 {
-    return p_file->prop.file.pos - p_file->prop.file.top;
+    return file_ptr->prop.file.pos - file_ptr->prop.file.top;
 }
 
 const MbSegmentType MBi_defaultLoadSegList[MB_DL_SEGMENT_NUM] = {
@@ -84,7 +84,7 @@ typedef struct MBiSegmentHeaderInfo {
 } MBiSegmentHeaderInfo;
 
 static void
-MBi_MakeDownloadFileInfo(MbDownloadInfoHeader* mbdl_file_infop, const void* buf, const void* auth_code);
+MBi_MakeDownloadFileInfo(MbDownloadInfoHeader* mbdl_file_infop, const void* buffer, const void* auth_code);
 static void MBi_SetSegmentInfo(
         const RomHeaderImage* mb_rom_headerp,
         const MbSegmentType* load_seg_listp,
@@ -122,28 +122,28 @@ u32 MB_GetSegmentLength(FSFile* file)
     return 0;
 }
 
-BOOL MB_ReadSegment(FSFile* file, void* buf, u32 len)
+BOOL MB_ReadSegment(FSFile* file, void* buffer, u32 len)
 {
-    BOOL ret = FALSE;
+    BOOL result = FALSE;
 
     if (len >= ROM_HEADER_SIZE_FULL) {
         BOOL is_own_binary = FALSE;
         u32 rest = len;
-        u8* dst = (u8*)buf;
+        u8* dest = (u8*)buffer;
         u32 bak_pos;
-        const RomHeaderImage* p_rom = (const RomHeaderImage*)buf;
+        const RomHeaderImage* rom_ptr = (const RomHeaderImage*)buffer;
         FSFile own_bin[1];
 
         if (file) {
             bak_pos = FS_GetPosition(file);
 
-            if (FS_ReadFile(file, buf, ROM_HEADER_SIZE_FULL) < ROM_HEADER_SIZE_FULL)
+            if (FS_ReadFile(file, buffer, ROM_HEADER_SIZE_FULL) < ROM_HEADER_SIZE_FULL)
                 rest = 0;
         } else {
             RomHeaderImage* mem_rom = (RomHeaderImage*)HW_ROM_HEADER_BUF;
 
             is_own_binary = TRUE;
-            p_rom = mem_rom;
+            rom_ptr = mem_rom;
 
             if (!mem_rom->own_size)
                 mem_rom->own_size = MB_OWN_BINARY_MAX_SIZE;
@@ -159,26 +159,26 @@ BOOL MB_ReadSegment(FSFile* file, void* buf, u32 len)
             file = own_bin;
             bak_pos = FS_GetPosition(file);
 
-            MI_CpuCopy8(mem_rom, dst, ROM_HEADER_SIZE_FULL);
+            MI_CpuCopy8(mem_rom, dest, ROM_HEADER_SIZE_FULL);
 
-            *(u32*)((u32)dst + ROMHDR_CARD_CONTROL) |= MB_ROM_CTRL_BITS;
+            *(u32*)((u32)dest + ROMHDR_CARD_CONTROL) |= MB_ROM_CTRL_BITS;
         }
 
-        if (rest >= ROM_HEADER_SIZE_FULL + p_rom->main.size + p_rom->sub.size) {
-            dst += ROM_HEADER_SIZE_FULL, rest -= ROM_HEADER_SIZE_FULL;
-            FS_SeekFile(file, (int)(bak_pos + p_rom->main_rom_offset), FS_SEEK_SET);
-            FS_ReadFile(file, dst, (int)p_rom->main.size);
-            dst += p_rom->main.size, rest -= p_rom->main.size;
+        if (rest >= ROM_HEADER_SIZE_FULL + rom_ptr->main.size + rom_ptr->sub.size) {
+            dest += ROM_HEADER_SIZE_FULL, rest -= ROM_HEADER_SIZE_FULL;
+            FS_SeekFile(file, (int)(bak_pos + rom_ptr->main_rom_offset), FS_SEEK_SET);
+            FS_ReadFile(file, dest, (int)rom_ptr->main.size);
+            dest += rom_ptr->main.size, rest -= rom_ptr->main.size;
 
-            FS_SeekFile(file, (int)(bak_pos + p_rom->sub_rom_offset), FS_SEEK_SET);
-            FS_ReadFile(file, dst, (int)p_rom->sub.size);
-            dst += p_rom->sub.size, rest -= p_rom->sub.size;
+            FS_SeekFile(file, (int)(bak_pos + rom_ptr->sub_rom_offset), FS_SEEK_SET);
+            FS_ReadFile(file, dest, (int)rom_ptr->sub.size);
+            dest += rom_ptr->sub.size, rest -= rom_ptr->sub.size;
         }
 
         if (rest >= MB_AUTHCODE_SIZE) {
-            FS_SeekFile(file, (int)(bak_pos + p_rom->own_size), FS_SEEK_SET);
-            FS_ReadFile(file, dst, MB_AUTHCODE_SIZE);
-            ret = TRUE;
+            FS_SeekFile(file, (int)(bak_pos + rom_ptr->own_size), FS_SEEK_SET);
+            FS_ReadFile(file, dest, MB_AUTHCODE_SIZE);
+            result = TRUE;
         }
 
         FS_SeekFile(file, (int)bak_pos, FS_SEEK_SET);
@@ -186,13 +186,13 @@ BOOL MB_ReadSegment(FSFile* file, void* buf, u32 len)
         if (is_own_binary) {
             FS_CloseFile(own_bin);
 
-            if (ret) {
+            if (result) {
                 const CARDRomRegion* p_header;
                 MBiSegmentHeaderInfo info;
-                info.rom_src = p_rom->main_rom_offset;
+                info.rom_src = rom_ptr->main_rom_offset;
                 p_header = s_seg_header;
-                info.mem_src = p_rom->main.ram_address - p_rom->main_rom_offset;
-                info.mem_dst = ((u32)buf + ROM_HEADER_SIZE_FULL) - p_rom->main_rom_offset;
+                info.mem_src = rom_ptr->main.ram_address - rom_ptr->main_rom_offset;
+                info.mem_dst = ((u32)buffer + ROM_HEADER_SIZE_FULL) - rom_ptr->main_rom_offset;
                 info.len = len;
 
                 MBi_ReadSegmentHeader(&info, MB_SEGMENT_HEADER_MIN, MB_SEGMENT_HEADER_MAX, TRUE);
@@ -205,12 +205,12 @@ BOOL MB_ReadSegment(FSFile* file, void* buf, u32 len)
             }
         }
 
-        if (ret) {
-            DC_FlushRange(buf, len);
+        if (result) {
+            DC_FlushRange(buffer, len);
         }
     }
 
-    return ret;
+    return result;
 }
 
 static void MBi_ReadSegmentHeader(const MBiSegmentHeaderInfo* p, u32 top, u32 bottom, BOOL clean)
@@ -236,43 +236,43 @@ static void MBi_ReadSegmentHeader(const MBiSegmentHeaderInfo* p, u32 top, u32 bo
     }
 }
 
-BOOL MB_RegisterFile(MBGameRegistry* game_reg, const void* buf)
+BOOL MB_RegisterFile(MBGameRegistry* game_reg, const void* buffer)
 {
     MbDownloadInfoHeader* mdfi;
     u8 fileID;
     const u8* auth_code;
-    OSIntrMode enabled;
-    u8 i;
+    OSIntrMode saved_irq;
+    u8 index;
 
-    auth_code = (const u8*)buf + ROM_HEADER_SIZE_FULL + ((const RomHeaderImage*)buf)->main.size
-            + ((const RomHeaderImage*)buf)->sub.size;
+    auth_code = (const u8*)buffer + ROM_HEADER_SIZE_FULL + ((const RomHeaderImage*)buffer)->main.size
+            + ((const RomHeaderImage*)buffer)->sub.size;
     fileID = MB_FILE_ID_NONE;
 
-    enabled = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
 
     if (!MBi_IsStarted()) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return FALSE;
     }
 
     if (pPwork->file_num + 1 > MB_MAX_FILE) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return FALSE;
     }
 
-    for (i = 0; i < MB_MAX_FILE; i++) {
-        if (pPwork->fileinfo[i].game_reg == game_reg) {
-            OS_RestoreInterrupts(enabled);
+    for (index = 0; index < MB_MAX_FILE; index++) {
+        if (pPwork->fileinfo[index].game_reg == game_reg) {
+            OS_RestoreInterrupts(saved_irq);
             return FALSE;
         }
-        if (pPwork->fileinfo[i].active == 0) {
-            fileID = i;
+        if (pPwork->fileinfo[index].active == 0) {
+            fileID = index;
             break;
         }
     }
 
-    if (i == MB_MAX_FILE) {
-        OS_RestoreInterrupts(enabled);
+    if (index == MB_MAX_FILE) {
+        OS_RestoreInterrupts(saved_irq);
         return FALSE;
     }
 
@@ -280,10 +280,10 @@ BOOL MB_RegisterFile(MBGameRegistry* game_reg, const void* buf)
 
     mdfi = &pPwork->fileinfo[fileID].dl_fileinfo.header;
 
-    MBi_MakeDownloadFileInfo(mdfi, buf, auth_code);
+    MBi_MakeDownloadFileInfo(mdfi, buffer, auth_code);
 
     if (FALSE == MBi_MakeBlockInfoTable(&pPwork->fileinfo[fileID].blockinfo_table, mdfi)) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return FALSE;
     }
 
@@ -293,18 +293,18 @@ BOOL MB_RegisterFile(MBGameRegistry* game_reg, const void* buf)
     MB_AddGameInfo(&pPwork->fileinfo[fileID].game_info);
     pPwork->fileinfo[fileID].game_info.seqNoFixed = gGameInfoSeqNoFixed++;
     pPwork->fileinfo[fileID].gameinfo_child_bmp = MB_GAMEINFO_PARENT_FLAG;
-    pPwork->fileinfo[fileID].src_adr = (u32*)buf;
+    pPwork->fileinfo[fileID].src_adr = (u32*)buffer;
 
     pPwork->fileinfo[fileID].active = 1;
     pPwork->file_num++;
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 
     return TRUE;
 }
 
 static void
-MBi_MakeDownloadFileInfo(MbDownloadInfoHeader* mbdl_file_infop, const void* buf, const void* auth_code)
+MBi_MakeDownloadFileInfo(MbDownloadInfoHeader* mbdl_file_infop, const void* buffer, const void* auth_code)
 {
     const RomHeaderImage* mb_rom_headerp;
     const MbSegmentType* load_seg_listp;
@@ -312,7 +312,7 @@ MBi_MakeDownloadFileInfo(MbDownloadInfoHeader* mbdl_file_infop, const void* buf,
     int seg_num;
     u32 child_recv_buff_addr = MB_ARM7_STATIC_RECV_BUFFER;
 
-    mb_rom_headerp = (const RomHeaderImage*)buf;
+    mb_rom_headerp = (const RomHeaderImage*)buffer;
 
     mbdl_file_infop->arm9EntryAddr = mb_rom_headerp->main_entry_address;
     mbdl_file_infop->arm7EntryAddr = mb_rom_headerp->sub_entry_address;
@@ -414,31 +414,31 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable* table, MbDownloadInfoHeader* mdfi
 {
     u16* seg_head_b = table->block_head;
     u32* seg_src = table->seg_head_offset;
-    u8 i;
+    u8 index;
     u32 src_ofs = 0;
 
     if (!mdfi)
         return FALSE;
 
-    for (i = 0; i < MB_DL_SEGMENT_NUM; ++i) {
-        MbSegmentDesc* si = &mdfi->seg[i];
-        seg_src[i] = src_ofs;
+    for (index = 0; index < MB_DL_SEGMENT_NUM; ++index) {
+        MbSegmentDesc* si = &mdfi->seg[index];
+        seg_src[index] = src_ofs;
         src_ofs += si->size;
     }
 
     seg_head_b[0] = 0;
 
-    for (i = 0; i < MB_DL_SEGMENT_NUM; ++i) {
-        MbSegmentDesc* si = &mdfi->seg[i];
+    for (index = 0; index < MB_DL_SEGMENT_NUM; ++index) {
+        MbSegmentDesc* si = &mdfi->seg[index];
         u16 next_block_head
-                = (u16)(seg_head_b[i] + (u16)((si->size + s_mb_context->block_size_max - 1) / s_mb_context->block_size_max));
+                = (u16)(seg_head_b[index] + (u16)((si->size + s_mb_context->block_size_max - 1) / s_mb_context->block_size_max));
 
-        if (FALSE == can_load_file(i, si->load_addr, si->size)) {
+        if (FALSE == can_load_file(index, si->load_addr, si->size)) {
             return FALSE;
         }
 
-        if (i < MB_DL_SEGMENT_NUM - 1) {
-            seg_head_b[i + 1] = next_block_head;
+        if (index < MB_DL_SEGMENT_NUM - 1) {
+            seg_head_b[index + 1] = next_block_head;
         } else {
             table->block_num = next_block_head;
         }
@@ -449,35 +449,35 @@ BOOL MBi_MakeBlockInfoTable(MB_BlockInfoTable* table, MbDownloadInfoHeader* mdfi
 
 BOOL MBi_get_blockinfo(MB_BlockInfo* bi, MB_BlockInfoTable* table, u32 block, MbDownloadInfoHeader* mdfi)
 {
-    s8 i;
+    s8 index;
     u32 seg_block, block_adr_offset;
 
     if (block >= table->block_num) {
         return FALSE;
     }
 
-    for (i = MB_DL_SEGMENT_NUM - 1; i >= 0; i--) {
-        if (block >= table->block_head[i]) {
+    for (index = MB_DL_SEGMENT_NUM - 1; index >= 0; index--) {
+        if (block >= table->block_head[index]) {
             break;
         }
     }
 
-    if (i < 0)
+    if (index < 0)
         return FALSE;
 
-    seg_block = block - table->block_head[i];
+    seg_block = block - table->block_head[index];
     block_adr_offset = seg_block * s_mb_context->block_size_max;
 
     {
-        MbSegmentDesc* si = &mdfi->seg[i];
+        MbSegmentDesc* si = &mdfi->seg[index];
         bi->size = si->size - block_adr_offset;
 
         if (bi->size > s_mb_context->block_size_max)
             bi->size = (u32)s_mb_context->block_size_max;
 
-        bi->offset = (u32)(block_adr_offset + table->seg_head_offset[i]);
+        bi->offset = (u32)(block_adr_offset + table->seg_head_offset[index]);
         bi->child_address = (u32)(block_adr_offset + (si->recv_addr));
-        bi->segment_no = (u8)i;
+        bi->segment_no = (u8)index;
     }
 
     return TRUE;

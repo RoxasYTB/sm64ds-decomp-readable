@@ -134,16 +134,16 @@ void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int lifeRate
     if (lifeRate < in) {
         int start = anim->alpha.start;
         int mid = anim->alpha.mid;
-        int diff = mid - start;
-        int step = lifeRate * diff / in;
+        int difference = mid - start;
+        int step = lifeRate * difference / in;
         value = step + start;
     } else if (lifeRate < out) {
         value = anim->alpha.mid;
     } else {
         int mid = anim->alpha.mid;
         int end = anim->alpha.end;
-        int diff = end - mid;
-        int step = (lifeRate - SPL_LIFE_RATE_MAX) * diff / (SPL_LIFE_RATE_MAX - out);
+        int difference = end - mid;
+        int step = (lifeRate - SPL_LIFE_RATE_MAX) * difference / (SPL_LIFE_RATE_MAX - out);
         value = step + end;
     }
     u16* visibility = &ptcl->visibility;

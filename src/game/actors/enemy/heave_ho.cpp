@@ -494,7 +494,7 @@ int daPopoi_c::is_blocked_ahead()
             int sx = start.x;
             int ox = out.x;
             int sy = start.y;
-            int sz = start.z;
+            int size_value = start.z;
             int oy;
             int oz;
             end.x = sx;
@@ -503,8 +503,8 @@ int daPopoi_c::is_blocked_ahead()
             oz = out.z;
             end.y = sy;
             end.y = sy + oy;
-            end.z = sz;
-            end.z = sz + oz;
+            end.z = size_value;
+            end.z = size_value + oz;
         }
         ray1.set_obj_and_line(start, end, this);
 
@@ -523,7 +523,7 @@ int daPopoi_c::is_blocked_ahead()
             int sx = start.x;
             int ox = out.x;
             int sy = start.y;
-            int sz = start.z;
+            int size_value = start.z;
             int oy;
             int oz;
             end.x = sx;
@@ -532,8 +532,8 @@ int daPopoi_c::is_blocked_ahead()
             oz = out.z;
             end.y = sy;
             end.y = sy + oy;
-            end.z = sz;
-            end.z = sz + oz;
+            end.z = size_value;
+            end.z = size_value + oz;
         }
         ray2.set_obj_and_line(start, end, this);
 

@@ -113,15 +113,15 @@ WMErrCode WM_Init(void* wmSysBuf, u16 dmaNo)
 
 WMErrCode WM_Finish(void)
 {
-    WMErrCode result;
+    WMErrCode outcome;
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS)
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS)
         return WM_ERRCODE_ILLEGAL_STATE;
 
-    result = WM_CheckStateEx(1, WM_STATE_READY);
-    if (result != WM_ERRCODE_SUCCESS)
-        return result;
+    outcome = WM_CheckStateEx(1, WM_STATE_READY);
+    if (outcome != WM_ERRCODE_SUCCESS)
+        return outcome;
 
     wm_clear_fifo_recv_flag();
     PXI_SetFifoRecvCallback(PXI_FIFO_TAG_WM, NULL);
@@ -141,7 +141,7 @@ WMErrCode WM_SendCommand(WMApiid id, u16 paramNum, ...)
     u32* tmp_addr;
     char* vlist;
     s32 i;
-    int result;
+    int outcome;
 
     (void)OS_ReceiveMessage(&s_msg_queue, (OSMessage*)&tmp_addr, OS_MESSAGE_BLOCK);
 
@@ -157,10 +157,10 @@ WMErrCode WM_SendCommand(WMApiid id, u16 paramNum, ...)
         *(tmp_addr + i + 1) = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
 
     DC_StoreRange(tmp_addr, WM_FIFO_BUF_SIZE);
-    result = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)tmp_addr, FALSE);
+    outcome = PXI_SendWordByFifo(PXI_FIFO_TAG_WM, (u32)tmp_addr, FALSE);
     (void)OS_SendMessage(&s_msg_queue, tmp_addr, OS_MESSAGE_BLOCK);
 
-    if (result < 0)
+    if (outcome < 0)
         return WM_ERRCODE_FIFO_ERROR;
     return WM_ERRCODE_OPERATING;
 }
@@ -179,11 +179,11 @@ WMErrCode WMi_CheckInitialized(void)
 
 WMErrCode WMi_CheckIdle(void)
 {
-    WMErrCode result;
+    WMErrCode outcome;
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS)
-        return result;
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS)
+        return outcome;
 
     DC_InvalidateRange(&(s_wm9_buffer->status->state), sizeof(u16));
     if ((s_wm9_buffer->status->state == WM_STATE_READY) || (s_wm9_buffer->status->state == WM_STATE_STOP))
@@ -194,27 +194,27 @@ WMErrCode WMi_CheckIdle(void)
 
 WMErrCode WM_CheckStateEx(s32 paramNum, ...)
 {
-    WMErrCode result;
+    WMErrCode outcome;
     u16 now;
     u32 temp;
     char* vlist;
 
-    result = WMi_CheckInitialized();
-    if (result != WM_ERRCODE_SUCCESS)
-        return result;
+    outcome = WMi_CheckInitialized();
+    if (outcome != WM_ERRCODE_SUCCESS)
+        return outcome;
 
     DC_InvalidateRange(&(s_wm9_buffer->status->state), sizeof(u16));
     now = s_wm9_buffer->status->state;
 
-    result = WM_ERRCODE_ILLEGAL_STATE;
+    outcome = WM_ERRCODE_ILLEGAL_STATE;
     vlist = (char*)(((u32)&paramNum) & ~(WM_ARG_WORD_BYTES - 1)) + WM_ARG_WORD_BYTES;
     for (; paramNum; paramNum--) {
         temp = *(u32*)((vlist += WM_ARG_WORD_BYTES) - WM_ARG_WORD_BYTES);
         if (temp == now)
-            result = WM_ERRCODE_SUCCESS;
+            outcome = WM_ERRCODE_SUCCESS;
     }
 
-    return result;
+    return outcome;
 }
 
 static void wm_receive_fifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)

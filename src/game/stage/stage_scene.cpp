@@ -4549,7 +4549,7 @@ extern "C" int copy_tex_pal_from_level_model(void* p)
 {
     struct Arg* arg = (struct Arg*)p;
     struct Arg* level = (struct Arg*)s_level_model_data;
-    int ret = 1;
+    int result = 1;
     struct TexPalEntry* sbase = level->entries;
     struct TexPalModel* a = arg->model;
     struct Tex* atex = a->tex_arr;
@@ -4576,10 +4576,10 @@ extern "C" int copy_tex_pal_from_level_model(void* p)
             s++;
         }
         if (!found)
-            ret = 0;
+            result = 0;
         e++;
     }
-    return ret;
+    return result;
 }
 
 void dScStage_c::load_texture_transformers()

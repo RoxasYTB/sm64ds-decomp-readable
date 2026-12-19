@@ -692,16 +692,16 @@ bool dExtFrameCtrl_c::will_hit_frame(int frame) const
 {
     s32 f = frame << 12;
     s32 next = curr_frame + speed;
-    s32 num = num_frames_and_flags & ~ANIM_FLAG_MASK;
+    s32 number = num_frames_and_flags & ~ANIM_FLAG_MASK;
 
     if ((num_frames_and_flags & ANIM_FLAG_MASK) == 0) {
         if (next < 0) {
-            next = (next + num) % num;
-            if ((f >= 0 && f < curr_frame) || (next <= f && f < num))
+            next = (next + number) % number;
+            if ((f >= 0 && f < curr_frame) || (next <= f && f < number))
                 return true;
-        } else if (next >= num) {
-            next %= num;
-            if ((curr_frame <= f && f < num) || f < next)
+        } else if (next >= number) {
+            next %= number;
+            if ((curr_frame <= f && f < number) || f < next)
                 return true;
         } else if (curr_frame <= next) {
             if (curr_frame <= f && f < next)
@@ -713,8 +713,8 @@ bool dExtFrameCtrl_c::will_hit_frame(int frame) const
     } else {
         if (next < 0)
             next = 0;
-        if (next >= num)
-            next = num - 1;
+        if (next >= number)
+            next = number - 1;
 
         if (curr_frame <= next) {
             if (f >= curr_frame && f < next)

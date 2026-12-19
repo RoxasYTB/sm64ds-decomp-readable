@@ -212,8 +212,8 @@ void spl_emitter_update(void* manager, void* self)
     s32 acc[3];
     update_data* data;
     int child_time;
-    s32 i;
-    s32 n;
+    s32 index;
+    s32 num_items;
     ptcl_system* sys = (ptcl_system*)self;
     ptcl_manager* mgr = (ptcl_manager*)manager;
 
@@ -221,8 +221,8 @@ void spl_emitter_update(void* manager, void* self)
     cfg = sb->child;
     data = sb->data;
     flags = data->flags;
-    i = 0;
-    n = 0;
+    index = 0;
+    num_items = 0;
     drag = data->air_resistance + SPL_DRAG_BASE;
     emitter_life_time = data->emitter_life_time;
     behavior_count = sb->behavior_count;
@@ -236,26 +236,26 @@ void spl_emitter_update(void* manager, void* self)
     }
 
     if (flags.hasScaleAnim) {
-        table1[n].func = (Cb1)spl_anim_scale;
-        table1[n++].data = sb->scaleAnim->loop;
+        table1[num_items].func = (Cb1)spl_anim_scale;
+        table1[num_items++].data = sb->scaleAnim->loop;
     }
     if (flags.hasColorAnim) {
         update_color_anim* anim = sb->colorAnim;
         if (!anim->randomStartColor) {
-            table1[n].func = (Cb1)spl_anim_color;
-            table1[n++].data = anim->loop;
+            table1[num_items].func = (Cb1)spl_anim_color;
+            table1[num_items++].data = anim->loop;
         }
     }
     if (flags.hasAlphaAnim) {
-        table1[n].func = (Cb1)spl_anim_alpha;
-        table1[n++].data = sb->alphaAnim->loop;
+        table1[num_items].func = (Cb1)spl_anim_alpha;
+        table1[num_items++].data = sb->alphaAnim->loop;
     }
     if (flags.hasTexAnim) {
         update_tex_anim* anim = sb->texAnim;
         if (!anim->randomizeInit) {
-            table1[n].func = (Cb1)spl_anim_texture;
-            table1[n].data = anim->loop;
-            n += 1;
+            table1[num_items].func = (Cb1)spl_anim_texture;
+            table1[num_items].data = anim->loop;
+            num_items += 1;
         }
     }
 
@@ -265,7 +265,7 @@ void spl_emitter_update(void* manager, void* self)
         emit_children = flags.hasChildResource;
         do {
             u16 ratio;
-            s32 j;
+            s32 inner;
 
             next = node->next;
             ratio = node->age;
@@ -273,15 +273,15 @@ void spl_emitter_update(void* manager, void* self)
             time[0] = (u8)((node->lifeRateFactor * ratio) >> 8);
             time[1] = (u8)((node->loopTimeFactor * ratio) >> 8);
 
-            i = 0;
-            if (n > 0) {
+            index = 0;
+            if (num_items > 0) {
                 do {
-                    table1[i].func(node, sb, time[table1[i].data]);
-                    i += 1;
-                } while (i < n);
+                    table1[index].func(node, sb, time[table1[index].data]);
+                    index += 1;
+                } while (index < num_items);
             }
 
-            j = 0;
+            inner = 0;
             acc[2] = 0;
             acc[1] = 0;
             acc[0] = 0;
@@ -293,9 +293,9 @@ void spl_emitter_update(void* manager, void* self)
             if ((s32)behavior_count > 0) {
                 do {
                     ent2* tbl2 = sb->behaviors;
-                    tbl2[j].func(tbl2[j].data, node, &acc[0]);
-                    j += 1;
-                } while (j < behavior_count);
+                    tbl2[inner].func(tbl2[inner].data, node, &acc[0]);
+                    inner += 1;
+                } while (inner < behavior_count);
             }
 
             node->angle += node->angularSpeed;
@@ -428,7 +428,7 @@ void spl_manager_do_draw(void* self)
     SplManagerView* mgr = self;
     SplSystem* system = mgr->mCurrentSystem;
     SplParticleDef* def = system->mDefinition;
-    SplElement* n;
+    SplElement* num_items;
     SplParticleData* data = def->data;
     void (*draw)(SplManagerView*, SplElement*) = 0;
     void (*set_texture)(struct SplTexture*);
@@ -449,13 +449,13 @@ void spl_manager_do_draw(void* self)
 
     set_texture = data->hasTexAnim ? spl_util_set_texture : spl_util_set_texture_stub;
 
-    n = system->particles.head;
-    if (n != 0) {
+    num_items = system->particles.head;
+    if (num_items != 0) {
         do {
-            set_texture(&mgr->mTextures[n->texture]);
-            draw(mgr, n);
-            n = n->next;
-        } while (n != 0);
+            set_texture(&mgr->mTextures[num_items->texture]);
+            draw(mgr, num_items);
+            num_items = num_items->next;
+        } while (num_items != 0);
     }
 
     if (!data->hasChildResource)
@@ -475,13 +475,13 @@ void spl_manager_do_draw(void* self)
             break;
     }
 
-    n = system->particles2.head;
-    if (n == 0)
+    num_items = system->particles2.head;
+    if (num_items == 0)
         return;
     do {
-        draw(mgr, n);
-        n = n->next;
-    } while (n != 0);
+        draw(mgr, num_items);
+        num_items = num_items->next;
+    } while (num_items != 0);
 }
 
 void spl_emitter_emit(void* self, void* list)

@@ -29,11 +29,11 @@ int sha1_reset(Sha1Context* context)
 
 extern void sha1_pad_message(Sha1Context* context);
 
-int sha1_result(Sha1Context* context, unsigned char* out)
+int sha1_result(Sha1Context* context, unsigned char* output)
 {
     int i;
     unsigned int r;
-    if (context == 0 || out == 0)
+    if (context == 0 || output == 0)
         return 1;
     r = context->Corrupted;
     if (r != 0)
@@ -49,18 +49,18 @@ int sha1_result(Sha1Context* context, unsigned char* out)
     for (i = 0; i < SHA1_HASH_SIZE; i++) {
         unsigned int idx = i >> 2;
         int shift = (3 - (i & 3)) * 8;
-        out[i] = (unsigned char)(context->Intermediate_Hash[idx] >> shift);
+        output[i] = (unsigned char)(context->Intermediate_Hash[idx] >> shift);
     }
     return 0;
 }
 
 extern void sha1_process_block(Sha1Context* context);
 
-int sha1_input(Sha1Context* context, const u8* p, int count)
+int sha1_input(Sha1Context* context, const u8* cursor, int total)
 {
-    if (count == 0)
+    if (total == 0)
         return 0;
-    if (context == 0 || p == 0)
+    if (context == 0 || cursor == 0)
         return 1;
     if (context->Computed != 0) {
         context->Corrupted = SHA1_STATE_ERROR;
@@ -68,8 +68,8 @@ int sha1_input(Sha1Context* context, const u8* p, int count)
     }
     if (context->Corrupted != 0)
         return context->Corrupted;
-    while (count-- != 0 && context->Corrupted == 0) {
-        context->Message_Block[context->Message_Block_Index++] = *p;
+    while (total-- != 0 && context->Corrupted == 0) {
+        context->Message_Block[context->Message_Block_Index++] = *cursor;
         context->Length_Low += 8;
         if (context->Length_Low == 0) {
             context->Length_High += 1;
@@ -78,7 +78,7 @@ int sha1_input(Sha1Context* context, const u8* p, int count)
         }
         if (context->Message_Block_Index == SHA1_BLOCK_SIZE)
             sha1_process_block(context);
-        p++;
+        cursor++;
     }
     return 0;
 }

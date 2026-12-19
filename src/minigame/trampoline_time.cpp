@@ -940,15 +940,15 @@ void dScMgTrampoline_c::paint_square(int cx, int cy, int colour, int size)
 {
     int half;
     int left;
-    int j;
+    int inner;
     int x;
     int* addr;
     int i;
     int y;
 
     half = size / 2;
-    j = 0;
-    if (j < size) {
+    inner = 0;
+    if (inner < size) {
         y = cy - half;
         left = cx - half;
         do {
@@ -987,8 +987,8 @@ void dScMgTrampoline_c::paint_square(int cx, int cy, int colour, int size)
                 }
             }
             y++;
-            j++;
-        } while (j < size);
+            inner++;
+        } while (inner < size);
     }
 }
 

@@ -61,23 +61,23 @@ void MBi_CheckWmErrcode(int apiid, int errcode);
 int MBi_CommEnd(void);
 void MBi_SetMaxScanTime(u16 time);
 
-int change_scan_channel(WMScanParam* param)
+int change_scan_channel(WMScanParam* parameter)
 {
     int allowed = WM_GetAllowedChannel();
-    u16 channel, i;
+    u16 channel, index;
     if (allowed == 0) {
         return 0;
     }
-    channel = param->channel;
-    i = 0;
+    channel = parameter->channel;
+    index = 0;
     do {
-        if ((allowed & (1 << (channel - 1))) && param->channel != channel) {
-            param->channel = channel;
+        if ((allowed & (1 << (channel - 1))) && parameter->channel != channel) {
+            parameter->channel = channel;
             break;
         }
-        i++;
+        index++;
         channel = channel == MB_NUM_CHANNELS ? 1 : channel + 1;
-    } while (i < MB_NUM_CHANNELS);
+    } while (index < MB_NUM_CHANNELS);
     return 1;
 }
 
@@ -309,24 +309,24 @@ void MBi_ChildPortCallback(void* arg)
 static inline void record_scanned_parent(WmContext* const w, WmScanStartedArg* const cb)
 {
     WmParentEntry* tbl = w->parents;
-    int i;
-    for (i = 0; i < w->parentCount; i++) {
-        if (cb->macAddress[0] == tbl[i].scan.macAddress[0] && cb->macAddress[1] == tbl[i].scan.macAddress[1]
-            && cb->macAddress[2] == tbl[i].scan.macAddress[2]) {
-            tbl[i].scan.gameInfoLength = cb->gameInfoLength;
-            *(GameInfo*)tbl[i].scan.gameInfo = *(GameInfo*)cb->gameInfo;
-            DC_InvalidateRange(&w->parents[i], MB_PARENT_RECORD_SIZE);
-            MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[i], MB_PARENT_RECORD_SIZE);
-            w->lastParentIndex = i;
+    int index;
+    for (index = 0; index < w->parentCount; index++) {
+        if (cb->macAddress[0] == tbl[index].scan.macAddress[0] && cb->macAddress[1] == tbl[index].scan.macAddress[1]
+            && cb->macAddress[2] == tbl[index].scan.macAddress[2]) {
+            tbl[index].scan.gameInfoLength = cb->gameInfoLength;
+            *(GameInfo*)tbl[index].scan.gameInfo = *(GameInfo*)cb->gameInfo;
+            DC_InvalidateRange(&w->parents[index], MB_PARENT_RECORD_SIZE);
+            MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[index], MB_PARENT_RECORD_SIZE);
+            w->lastParentIndex = index;
             return;
         }
     }
-    if (i < MB_MAX_PARENTS) {
-        w->parentCount = i + 1;
-        MI_CpuCopy16(cb, &tbl[i].scan, MB_SCAN_RECORD_SIZE);
-        DC_InvalidateRange(&w->parents[i], MB_PARENT_RECORD_SIZE);
-        MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[i], MB_PARENT_RECORD_SIZE);
-        w->lastParentIndex = i;
+    if (index < MB_MAX_PARENTS) {
+        w->parentCount = index + 1;
+        MI_CpuCopy16(cb, &tbl[index].scan, MB_SCAN_RECORD_SIZE);
+        DC_InvalidateRange(&w->parents[index], MB_PARENT_RECORD_SIZE);
+        MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[index], MB_PARENT_RECORD_SIZE);
+        w->lastParentIndex = index;
     }
 }
 
@@ -520,11 +520,11 @@ int MBi_GetBeaconPeriodDispersion(void)
 {
     u8 mac[MB_MAC_SIZE];
     u32 sum;
-    int i;
+    int index;
 
     OS_GetMacAddress(mac);
-    for (i = 0, sum = 0; i < MB_MAC_SIZE; i++) {
-        sum += mac[i];
+    for (index = 0, sum = 0; index < MB_MAC_SIZE; index++) {
+        sum += mac[index];
     }
     return ((sum + OS_GetVBlankCount()) * 7 % 20);
 }
@@ -536,13 +536,13 @@ int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, 
 
     WmContext* wm;
     MB_CommPWork* mb;
-    OSIntrMode irq;
+    OSIntrMode saved_irq;
     if ((s_mb_context != 0) && (s_mb_context->isMbInitialized != 0)) {
         return MB_ERRCODE_INVALID_STATE;
     }
     wm = (WmContext*)MATH_ROUNDUP((u32)work, MB_WORK_ALIGN);
     mb = (MB_CommPWork*)MATH_ROUNDUP((int)wm + sizeof(WmContext), MB_WORK_ALIGN);
-    irq = OS_DisableInterrupts();
+    saved_irq = OS_DisableInterrupts();
     fill_i = 0;
     s_dma_no = dma;
     s_wm_work = wm;
@@ -552,17 +552,17 @@ int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, 
     MI_CpuFill16(mb, fill_s, sizeof(MB_CommCommonWork));
 
     {
-        int i = 0;
+        int index = 0;
         u16* dst = (u16*)wm->uname;
         u16 c;
         do {
-            c = user->name[i];
+            c = user->name[index];
             if (c == 0) {
                 break;
             }
-            i++;
+            index++;
             *(dst++) = c;
-        } while (i < MB_USER_NAME_LEN);
+        } while (index < MB_USER_NAME_LEN);
     }
     {
         u16* dst = (u16*)wm->gname;
@@ -600,7 +600,7 @@ int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, 
     wm->mpSending = 0;
     wm->initialized = 0;
     mb->common.start_mp_busy = 0;
-    OS_RestoreInterrupts(irq);
+    OS_RestoreInterrupts(saved_irq);
     mb->common.isMbInitialized = 1;
     return 0;
 }
@@ -625,7 +625,7 @@ int MB_SetParentCommParam(int parentMaxSize, int childMaxSize, int maxEntry)
 int MBi_StartCommon(void)
 {
     WmContext* base;
-    int ret;
+    int ret_value;
     base = s_wm_work;
     base->mpStarted = 0;
     s_wm_work->childBitmap = 0;
@@ -633,9 +633,9 @@ int MBi_StartCommon(void)
     *(short*)s_wm_work->pad_1e48 = 0;
     MBi_SetMaxScanTime(MB_SCAN_TIME_MAX);
     do {
-        ret = WM_Initialize(s_wm_work->wmSysBuf, s_wm_work->stateCallback, s_dma_no);
-    } while (ret == WM_ERRCODE_WM_DISABLE);
-    if (ret != WM_ERRCODE_OPERATING)
+        ret_value = WM_Initialize(s_wm_work->wmSysBuf, s_wm_work->stateCallback, s_dma_no);
+    } while (ret_value == WM_ERRCODE_WM_DISABLE);
+    if (ret_value != WM_ERRCODE_OPERATING)
         return WM_ERRCODE_FIFO_ERROR;
     WM_SetIndCallback(s_wm_work->stateCallback);
     s_wm_work->initialized = 1;
@@ -648,8 +648,8 @@ int MB_StartParent(int channel)
     volatile u16 fill0;
     volatile u16 fill1;
     MBCommPStateCallback cb;
-    int i;
-    int result;
+    int index;
+    int outcome;
 
     saved = OS_DisableInterrupts();
 
@@ -666,9 +666,9 @@ int MB_StartParent(int channel)
     s_mb_context->req_data_piece_size = s_wm_work->childMaxSize - MB_CHILD_REQ_HEADER_SIZE;
     s_mb_context->req_data_piece_num = MB_ENTRY_REQUEST_SIZE / (s_wm_work->childMaxSize - MB_CHILD_REQ_HEADER_SIZE);
 
-    for (i = 0; i < MB_MAX_CHILDREN; i++) {
-        pPwork->p_comm_state[i] = 0;
-        pPwork->fileid_of_child[i] = -1;
+    for (index = 0; index < MB_MAX_CHILDREN; index++) {
+        pPwork->p_comm_state[index] = 0;
+        pPwork->fileid_of_child[index] = -1;
     }
     pPwork->file_num = 0;
 
@@ -688,11 +688,11 @@ int MB_StartParent(int channel)
     s_wm_work->recvBufSize = (((s_wm_work->parentParam.childMaxSize + 0xe) * 15 + 0x29) & ~0x1f) << 1;
 
     MB_InitSendGameInfoStatus();
-    result = MBi_StartCommon();
+    outcome = MBi_StartCommon();
 
     OS_RestoreInterrupts(saved);
 
-    return result;
+    return outcome;
 }
 
 int MBi_CommEnd(void)
@@ -722,44 +722,44 @@ int MBi_SetMPData(WMCallbackFunc callback, const u16* send_data, u16 send_data_s
     return WM_SetMPDataToPort(callback, send_data, send_data_size, pollbmp, 1, WM_PRIORITY_LOW);
 }
 
-int MBi_SendMP(const void* buf, int len, int pollbmp)
+int MBi_SendMP(const void* buf, int length, int pollbmp)
 {
     WmContext* hdr = s_wm_work;
-    u16 size = len;
+    u16 byte_size = length;
     u16 pollbitmap = pollbmp;
-    int ret;
+    int ret_value;
     int wait;
     if ((hdr->mpStarted == 0) || (hdr->resetting == 1)) {
         return 1;
     }
     switch (hdr->mode) {
         case MB_SEND_MODE_PARENT:
-            if (size < sMinParentSendSize) {
-                size = sMinParentSendSize;
+            if (byte_size < sMinParentSendSize) {
+                byte_size = sMinParentSendSize;
             }
             if (hdr->mpContinuous == 0) {
                 wait = MB_MP_WAIT_NOT_CONTINUOUS;
             } else {
                 wait = 0;
             }
-            ret = MBi_SetMPData(hdr->stateCallback, (const u16*)buf, size, wait, pollbitmap);
-            if (ret == WM_ERRCODE_OPERATING) {
+            ret_value = MBi_SetMPData(hdr->stateCallback, (const u16*)buf, byte_size, wait, pollbitmap);
+            if (ret_value == WM_ERRCODE_OPERATING) {
                 s_wm_work->mpSending = 1;
             }
-            if (ret == WM_ERRCODE_OPERATING) {
-                ret = 0;
+            if (ret_value == WM_ERRCODE_OPERATING) {
+                ret_value = 0;
             }
-            return ret;
+            return ret_value;
 
         case MB_SEND_MODE_CHILD:
-            ret = MBi_SetMPData(MBi_ChildCallback, (const u16*)buf, size, 0, pollbitmap);
-            if (ret == WM_ERRCODE_OPERATING) {
+            ret_value = MBi_SetMPData(MBi_ChildCallback, (const u16*)buf, byte_size, 0, pollbitmap);
+            if (ret_value == WM_ERRCODE_OPERATING) {
                 s_wm_work->mpSending = 1;
             }
-            if (ret == WM_ERRCODE_OPERATING) {
-                ret = 0;
+            if (ret_value == WM_ERRCODE_OPERATING) {
+                ret_value = 0;
             }
-            return ret;
+            return ret_value;
 
         default:
             return 1;

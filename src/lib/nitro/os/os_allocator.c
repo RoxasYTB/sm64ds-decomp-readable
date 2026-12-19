@@ -91,11 +91,11 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
     Cell* cell;
     Cell* new_cell;
     long leftover_size;
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
 
     heap_info = s_heap_info_table[id];
     if (heap_info == 0) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return 0;
     }
     if (heap < 0)
@@ -112,7 +112,7 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
     }
 
     if (cell == 0) {
-        OS_RestoreInterrupts(enabled);
+        OS_RestoreInterrupts(saved_irq);
         return 0;
     }
 
@@ -137,7 +137,7 @@ void* OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size)
 
     hd->allocated = block_list_add_front(hd->allocated, cell);
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
     return (char*)cell + HEADERSIZE;
 }
 
@@ -146,7 +146,7 @@ void OS_FreeToHeap(int id, OSHeapHandle heap, void* ptr)
     OSHeapInfo* heap_info;
     HeapDesc* hd;
     Cell* cell;
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
 
     heap_info = s_heap_info_table[id];
     if (heap < 0)
@@ -158,7 +158,7 @@ void OS_FreeToHeap(int id, OSHeapHandle heap, void* ptr)
     hd->allocated = block_list_extract(hd->allocated, cell);
     hd->free = block_list_insert(hd->free, cell);
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
 }
 
 void* OS_InitAlloc(int id, void* arena_start, void* arena_end, int max_heaps)
@@ -166,7 +166,7 @@ void* OS_InitAlloc(int id, void* arena_start, void* arena_end, int max_heaps)
     OSHeapInfo* heap_info;
     u32 array_size;
     int i;
-    OSIntrMode enabled = OS_DisableInterrupts();
+    OSIntrMode saved_irq = OS_DisableInterrupts();
 
     heap_info = (OSHeapInfo*)arena_start;
     s_heap_info_table[id] = heap_info;
@@ -188,6 +188,6 @@ void* OS_InitAlloc(int id, void* arena_start, void* arena_end, int max_heaps)
     heap_info->arena_start = arena_start;
     heap_info->arena_end = (void*)TRUNC(arena_end, ALIGNMENT);
 
-    OS_RestoreInterrupts(enabled);
+    OS_RestoreInterrupts(saved_irq);
     return heap_info->arena_start;
 }

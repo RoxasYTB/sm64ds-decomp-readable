@@ -18,7 +18,7 @@ dBgW_KcMbg::dBgW_KcMbg()
 dBgW_KcMbg::~dBgW_KcMbg()
 { }
 
-void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& mtx, fx32 scale, s16 ang_y, CLPSBlock& clps)
+void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& matrix, fx32 scale, s16 ang_y, CLPSBlock& clps)
 {
     struct Scratch {
         MtxFx43Raw rotation;
@@ -28,14 +28,14 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& mtx, fx32 scale, s16 ang_
     dBgW_Kc::set_file(file, clps);
     reset();
     this->scale = scale;
-    mat = mtx;
+    mat = matrix;
     inv_mat = mat;
     MTX_Inverse43(&inv_mat, &inv_mat);
     this->ang_y = ang_y;
     ang_vel_y = 0;
-    pos.x = mtx.t.x;
-    pos.y = mtx.t.y;
-    pos.z = mtx.t.z;
+    pos.x = matrix.t.x;
+    pos.y = matrix.t.y;
+    pos.z = matrix.t.z;
     velocity.x = velocity.y = velocity.z = 0;
     scratch.rotation = *(MtxFx43Raw*)&mat;
     scratch.rotation.r[3].x = 0;
@@ -44,7 +44,7 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& mtx, fx32 scale, s16 ang_
     *(MtxFx43Raw*)&inv_rot_mat = scratch.rotation;
     MTX_Inverse43(&inv_rot_mat, &inv_rot_mat);
     inv_scale = FX_Inv(scale);
-    g_scratch_mtx = mtx;
+    g_scratch_mtx = matrix;
     matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, this->scale, this->scale, this->scale);
     scratch.scaled = *(MtxFx43Raw*)&g_scratch_mtx;
     new_scaled_mat = g_scratch_mtx;
@@ -62,23 +62,23 @@ void dBgW_KcMbg::set_file(KCLFile* file, const Mat4x3& mtx, fx32 scale, s16 ang_
 void dBgW_KcMbg::virtual08()
 { }
 
-void dBgW_KcMbg::transform(const Mat4x3& mtx, s16 angle)
+void dBgW_KcMbg::transform(const Mat4x3& matrix, s16 angle)
 {
     inv_mat = mat;
     MTX_Inverse43(&inv_mat, &inv_mat);
 
-    mat = mtx;
+    mat = matrix;
 
     s16 old_angle = ang_y;
     ang_vel_y = angle - old_angle;
     ang_y = angle;
 
-    velocity.x = mtx.t.x - pos.x;
-    velocity.y = mtx.t.y - pos.y;
-    velocity.z = mtx.t.z - pos.z;
-    pos.x = mtx.t.x;
-    pos.y = mtx.t.y;
-    pos.z = mtx.t.z;
+    velocity.x = matrix.t.x - pos.x;
+    velocity.y = matrix.t.y - pos.y;
+    velocity.z = matrix.t.z - pos.z;
+    pos.x = matrix.t.x;
+    pos.y = matrix.t.y;
+    pos.z = matrix.t.z;
 
     Mat4x3 rotation = mat;
     rotation.t.x = 0;
@@ -88,7 +88,7 @@ void dBgW_KcMbg::transform(const Mat4x3& mtx, s16 angle)
     MTX_Inverse43(&inv_rot_mat, &inv_rot_mat);
 
     scaled_mat = new_scaled_mat;
-    g_scratch_mtx = mtx;
+    g_scratch_mtx = matrix;
     s32 current_scale = scale;
     matrix4_x3_apply_in_place_to_scale(&g_scratch_mtx, current_scale, current_scale, current_scale);
     new_scaled_mat = g_scratch_mtx;

@@ -30,7 +30,7 @@ void MenuMeshWave::StepProc(MenuMesh* mesh, int i)
     int spread;
     int lines;
     int ticks;
-    int j;
+    int inner;
 
     state = waves[i];
     params = this->params;
@@ -59,13 +59,13 @@ void MenuMeshWave::StepProc(MenuMesh* mesh, int i)
             u16 base;
             u16 step = (u16)FX_DivS32(spread, count);
             base = (u16)(ticks * speed);
-            for (j = 0; j < count; j++) {
-                fx16 sine = FX_SinIdx((u16)(base + j * step) >> 4);
+            for (inner = 0; inner < count; inner++) {
+                fx16 sine = FX_SinIdx((u16)(base + inner * step) >> 4);
                 int val = FX_MUL(amplitude, sine);
                 if (i == 0) {
-                    mesh->grid->row_lists[j]->items[line]->force.z += val;
+                    mesh->grid->row_lists[inner]->items[line]->force.z += val;
                 } else if (i == 1) {
-                    mesh->grid->row_lists[line]->items[j]->force.z += val;
+                    mesh->grid->row_lists[line]->items[inner]->force.z += val;
                 }
             }
             return;
