@@ -99,6 +99,15 @@ typedef char TitleLevelEntry_size_must_be_0x08[sizeof(TitleLevelEntry) == 0x08 ?
 #define TITLE_ENTRY_VS       (-2)
 /* sTitleLevelEntries' length: the 52 sublevels and the two entries above. */
 #define TITLE_LEVEL_COUNT 54
+/* The level list on BG0 (debug font tiles). */
+#define TITLE_BLANK_TILE        0xff
+#define TITLE_DIGIT_TILE_0      0x30
+#define TITLE_LIST_FIRST_ROW    2
+#define TITLE_LIST_END_ROW      23
+#define TITLE_LIST_COL          3
+#define TITLE_ROW_END_COL       0x1d
+#define TITLE_CURSOR_ROWS_ABOVE 10 /* the cursor's row in a scrolled list */
+#define TITLE_CURSOR_ROWS_TO_END 11 /* ...and the rows from it to the end */
 
 /* Displayed strings retain their exact cartridge spelling. The compiler owns
  * the literal pool; the manifest binds its generated names to address labels. */
@@ -183,15 +192,15 @@ void TitlePrintLevelRow(int level, int row, int col) {
     int ones = level % 10;
     short *scr = (short *)G2_GetBG0ScrPtr();
     short *d = scr + (col + (row << 5));
-    t0 = tens == 0 ? 0xff : tens + 0x30;
+    t0 = tens == 0 ? TITLE_BLANK_TILE : tens + TITLE_DIGIT_TILE_0;
     MI_CpuFill16(d, t0, 2);
-    t1 = ones + 0x30;
+    t1 = ones + TITLE_DIGIT_TILE_0;
     MI_CpuFill16(d + 1, t1, 2);
-    t2 = 0xff;
+    t2 = TITLE_BLANK_TILE;
     short *d2 = d + 2;
     d += 3;
     MI_CpuFill16(d2, t2, 2);
-    int cnt = 0x1d - col;
+    int cnt = TITLE_ROW_END_COL - col;
     const signed char *s = reinterpret_cast<const signed char *>(sTitleLevelEntries[level].name);
     while (*s != 0) {
         t3 = *s++;
@@ -200,7 +209,7 @@ void TitlePrintLevelRow(int level, int row, int col) {
         cnt--;
     }
     for (int i = 0; i < cnt; i++) {
-        t4 = 0xff;
+        t4 = TITLE_BLANK_TILE;
         MI_CpuFill16(d, t4, 2);
         d++;
     }
@@ -256,7 +265,7 @@ s32 dScTitle_c::InitResources() {
         u16 *scr = (u16 *)G2_GetBG0ScrPtr();
         int i = 0;
         do {
-            *scr++ = 0xff;
+            *scr++ = TITLE_BLANK_TILE;
             i++;
         } while (i < 0x1800);
     }
@@ -361,9 +370,9 @@ void dScTitle_c::OnPendingDestroy() {}
  * and the `[0]` subscripts became scalar accesses. */
 void dScTitle_c::TitleScrollLevelList() {
     int v = gTitleCursor;
-    int nv = v - 10;
+    int nv = v - TITLE_CURSOR_ROWS_ABOVE;
     gTitleListTop = nv;
-    unsigned int t = (v + 11);
+    unsigned int t = (v + TITLE_CURSOR_ROWS_TO_END);
     if (t > TITLE_LEVEL_COUNT) {
         gTitleListTop = nv - (t - TITLE_LEVEL_COUNT);
     }
@@ -371,13 +380,13 @@ void dScTitle_c::TitleScrollLevelList() {
         gTitleListTop = 0;
     int s = gTitleListTop;
     int cnt = TITLE_LEVEL_COUNT - s;
-    int end = cnt + 2;
-    if (end > 23)
-        end = 23;
+    int end = cnt + TITLE_LIST_FIRST_ROW;
+    if (end > TITLE_LIST_END_ROW)
+        end = TITLE_LIST_END_ROW;
     int i;
     int j = s;
-    for (i = 2; i < end; i++) {
-        TitlePrintLevelRow(j, i, 3);
+    for (i = TITLE_LIST_FIRST_ROW; i < end; i++) {
+        TitlePrintLevelRow(j, i, TITLE_LIST_COL);
         j++;
     }
     TitlePrintString((signed char *)gBuildTimeString, 0, 0);
