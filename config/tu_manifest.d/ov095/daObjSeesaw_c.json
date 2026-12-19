@@ -218,14 +218,14 @@
       "address": "0x021377a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1446; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1446; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "gKm3YokoshisoCollisionFile",
       "address": "0x021377a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1672; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1672; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "gKm2YokoshisoModelFile",
@@ -246,21 +246,21 @@
       "address": "0x021377c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1710; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1710; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "gObjSeesawCollisionFile",
       "address": "0x021377c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1163; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1163; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "gKm2YokoshisoCollisionFile",
       "address": "0x021377d0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1646; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1646; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "gKm3YokoshisoModelFile",
@@ -274,14 +274,14 @@
       "address": "0x021377e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1624; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1624; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "gKm3ShisoCollisionFile",
       "address": "0x021377e8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "collision resource handle constructed with file ID 1670; dBgW_Kc::LoadFile reaches it through the data_ov095_021374a4 pointer table"
+      "evidence": "collision resource handle constructed with file ID 1670; dBgW_Kc::LoadFile reaches it through the sSeesawAssetsVariant0Collision pointer table"
     },
     {
       "symbol": "@650",

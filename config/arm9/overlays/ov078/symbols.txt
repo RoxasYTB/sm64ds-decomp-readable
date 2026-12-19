@@ -121,7 +121,7 @@ sBombkingWalk1AnimationFileDtorNode kind:bss addr:0x02126fc0
 sBombkingWalk2AnimationFileDtorNode kind:bss addr:0x02126fcc
 sBombkingStartAnimationFileDtorNode kind:bss addr:0x02126fd8
 sHeldPlayerCarryOffsetsDtorNode kind:bss addr:0x02126fe4
-data_ov078_02126ff0 kind:bss addr:0x02126ff0
+sHeldPlayerCarryOffsetsRow1DtorNode kind:bss addr:0x02126ff0
 sKnockbackState kind:bss addr:0x02126ffc
 sIntroTalkState kind:bss addr:0x0212700c
 sActivateState kind:bss addr:0x0212701c

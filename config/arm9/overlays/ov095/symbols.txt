@@ -60,8 +60,8 @@ g_profile_KM3_YOKOSEESAW_actorFlagsToFarDistance kind:data(any) addr:0x02137454 
 g_profile_RC_SEESAW kind:data(any) addr:0x02137468 ambiguous
 g_profile_BOMB_SEESAW kind:data(any) addr:0x02137484 ambiguous
 sSeesawAssets kind:data(any) addr:0x021374a0
-data_ov095_021374a4 kind:data(any) addr:0x021374a4
-data_ov095_021374a8 kind:data(any) addr:0x021374a8
+sSeesawAssetsVariant0Collision kind:data(any) addr:0x021374a4
+sSeesawAssetsVariant0ClpsToVariant6ClpsAndVtblHeader kind:data(any) addr:0x021374a8
 _ZTV13daObjSeesaw_c kind:data(any) addr:0x021374fc
 sStateMoveUpPmf kind:data(any) addr:0x0213757c
 sStateMoveDownPmf kind:data(any) addr:0x02137584

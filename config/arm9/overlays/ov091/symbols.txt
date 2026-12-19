@@ -119,7 +119,7 @@ sRotateUpdownLiftCollisionColumn kind:data(any) addr:0x02134c34
 sRotateUpdownLiftClpsColumn kind:data(any) addr:0x02134c38
 _ZTV23daObjRotateUpdownLift_c kind:data(any) addr:0x02134c5c
 sUpdownPaths kind:data(any) addr:0x02134cdc
-data_ov091_02134d1c kind:data(any) addr:0x02134d1c
+sUpdownPathsNode5YToNode29Z kind:data(any) addr:0x02134d1c
 sStateForwardPmf kind:data(any) addr:0x02134e44 local
 sStateReturnPmf kind:data(any) addr:0x02134e4c local
 sLinelift2StateWaitPmf kind:data(any) addr:0x02134e54 local
@@ -139,8 +139,8 @@ g_profile_KM2_RIFUT01 kind:data(any) addr:0x02134fd0 ambiguous
 g_profile_KM2_RIFUT02 kind:data(any) addr:0x02134fec ambiguous
 g_profile_BK_TRANSBAR kind:data(any) addr:0x02135008 ambiguous
 sSimpleLiftAssets kind:data(any) addr:0x02135024
-data_ov091_02135028 kind:data(any) addr:0x02135028
-data_ov091_0213502c kind:data(any) addr:0x0213502c
+sSimpleLiftAssetsVariant0Collision kind:data(any) addr:0x02135028
+sSimpleLiftAssetsVariant0ClpsToVariant6ClpsAndVtblHeader kind:data(any) addr:0x0213502c
 _ZTV17daObjSimpleLift_c kind:data(any) addr:0x02135080
 sDosuneClpsBlock kind:data(any) addr:0x02135100
 _ZTS7daDsn_c kind:data(any) addr:0x02135120

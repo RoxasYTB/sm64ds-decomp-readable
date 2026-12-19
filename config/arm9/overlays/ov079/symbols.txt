@@ -113,8 +113,8 @@ daObjBkKillerdai_c_vtblSlot20 kind:data(any) addr:0x02128008 ambiguous
 _ZTI14daObjBk_Kabe_c kind:data(any) addr:0x02128038
 _ZTS14daObjBk_Kabe_c kind:data(any) addr:0x02128044
 sBkKabeFiles kind:data(any) addr:0x02128058
-data_ov079_0212805c kind:data(any) addr:0x0212805c
-data_ov079_02128060 kind:data(any) addr:0x02128060
+sBkKabeFilesVariant0Kcl kind:data(any) addr:0x0212805c
+sBkKabeFilesVariant0ClpsToVariant1Clps kind:data(any) addr:0x02128060
 g_profile_BK_KABE00 kind:data(any) addr:0x02128070 ambiguous
 g_profile_BK_KABE01 kind:data(any) addr:0x0212808c ambiguous
 _ZTV14daObjBk_Kabe_c kind:data(any) addr:0x021280b0

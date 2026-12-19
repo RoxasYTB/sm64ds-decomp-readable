@@ -79,7 +79,7 @@ g_profile_KM3_DORIFU kind:data(any) addr:0x021124ec ambiguous
 g_profile_KM3_DORIFU_clipOffsetY kind:data(any) addr:0x021124f8 ambiguous
 g_profile_KM3_DORIFU_clipRadiusToFarDistance kind:data(any) addr:0x021124fc ambiguous
 sKm3DorifuResources kind:data(any) addr:0x02112508
-data_ov047_02112530 kind:data(any) addr:0x02112530 ambiguous
+sKm3DorifuResourcesTailAndVtblHeader kind:data(any) addr:0x02112530 ambiguous
 _ZTV17daObjKm3_Dorifu_c kind:data(any) addr:0x0211254c
 daObjKm3_Dorifu_c_vtblSlot9 kind:data(any) addr:0x02112570 ambiguous
 daObjKm3_Dorifu_c_vtblSlot17 kind:data(any) addr:0x02112590 ambiguous

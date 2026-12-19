@@ -64,9 +64,9 @@ sTibiDekaInArea0Objects kind:data(any) addr:0x0211419c
 sTibiDekaInClps kind:data(any) addr:0x021141fc
 sTibiDekaInArea0SimpleObjects kind:data(any) addr:0x0211427c
 sDemoWaitTimeByHealth kind:data(any) addr:0x0211433c
-data_ov034_02114340 kind:data(any) addr:0x02114340
-data_ov034_02114348 kind:data(any) addr:0x02114348
-data_ov034_02114350 kind:data(any) addr:0x02114350
+sHanachanStateNameDead kind:data(any) addr:0x02114340
+sHanachanStateNameMove kind:data(any) addr:0x02114348
+sHanachanStateNameDamage kind:data(any) addr:0x02114350
 sStateDamageWaitInitPmf kind:data(any) addr:0x02114358
 sStateDemoCallMainPmf kind:data(any) addr:0x02114360
 sStateMoveMainPmf kind:data(any) addr:0x02114368
@@ -89,21 +89,21 @@ sStateMoveStartInitPmf kind:data(any) addr:0x021143e8
 sStateDamageTalkMainPmf kind:data(any) addr:0x021143f0
 sStateDamageTalkInitPmf kind:data(any) addr:0x021143f8
 sStateDamageMainPmf kind:data(any) addr:0x02114400
-data_ov034_02114408 kind:data(any) addr:0x02114408
-data_ov034_02114414 kind:data(any) addr:0x02114414
-data_ov034_02114420 kind:data(any) addr:0x02114420
-data_ov034_0211442c kind:data(any) addr:0x0211442c
-data_ov034_02114438 kind:data(any) addr:0x02114438
-data_ov034_02114444 kind:data(any) addr:0x02114444
-data_ov034_02114450 kind:data(any) addr:0x02114450
+sHanachanStateNameDemowait kind:data(any) addr:0x02114408
+sHanachanStateNameDemocall kind:data(any) addr:0x02114414
+sHanachanStateNameMoveStop kind:data(any) addr:0x02114420
+sHanachanStateNameDamagetalk kind:data(any) addr:0x0211442c
+sHanachanStateNameMoveStart kind:data(any) addr:0x02114438
+sHanachanStateNameDamageStop kind:data(any) addr:0x02114444
+sHanachanStateNameDamageWait kind:data(any) addr:0x02114450
 _ZTI12daHanachan_c kind:data(any) addr:0x0211445c
-data_ov034_02114468 kind:data(any) addr:0x02114468
+sHanachanStateNameDamageStart kind:data(any) addr:0x02114468
 _ZTS12daHanachan_c kind:data(any) addr:0x02114478
 sWalkSpeedByIndex kind:data(any) addr:0x02114488
 g_profile_HANACHAN kind:data(any) addr:0x02114498
 _ZTV12daHanachan_c kind:data(any) addr:0x021144bc
 sHanachanStates kind:data(any) addr:0x02114538
-data_ov034_02114614 kind:data(any) addr:0x02114614 ambiguous
+sHanachanStatesTail kind:data(any) addr:0x02114614 ambiguous
 gHanachanHeadDamageAnimationFile kind:bss addr:0x02114620
 gHanachanBody04WalkEndAnimationFile kind:bss addr:0x02114628
 gHanachanBody01WaitAnimationFile kind:bss addr:0x02114630

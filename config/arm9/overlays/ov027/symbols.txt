@@ -107,7 +107,7 @@ _ZTS12daIDonketu_c kind:data(any) addr:0x021138c8
 g_profile_ICE_DONKETU kind:data(any) addr:0x021138d8 ambiguous
 g_profile_ICE_DONKETU_farDistance kind:data(any) addr:0x021138f0 ambiguous
 sIDonketuFileTable kind:data(any) addr:0x021138f4
-data_ov027_02113928 kind:data(any) addr:0x02113928 ambiguous
+daIDonketu_c_vtblHeader kind:data(any) addr:0x02113928 ambiguous
 _ZTV12daIDonketu_c kind:data(any) addr:0x02113930
 daIDonketu_c_vtblSlot1 kind:data(any) addr:0x02113934 ambiguous
 daIDonketu_c_vtblSlot20 kind:data(any) addr:0x02113980 ambiguous
@@ -122,11 +122,11 @@ _ZTS10daPgDfdr_c kind:data(any) addr:0x021139f0
 daPgDfdr_c_typeNameTail0x4 kind:data(any) addr:0x021139f4 ambiguous
 g_profile_PENGUIN_DEFENDER kind:data(any) addr:0x02113a00 ambiguous
 sPgDfdrPatrolSteps kind:data(any) addr:0x02113a1c
-data_ov027_02113a20 kind:data(any) addr:0x02113a20
-data_ov027_02113a24 kind:data(any) addr:0x02113a24
-data_ov027_02113a26 kind:data(any) addr:0x02113a26
-data_ov027_02113a50 kind:data(any) addr:0x02113a50 ambiguous
-data_ov027_02113a74 kind:data(any) addr:0x02113a74 ambiguous
+sPgDfdrPatrolStepsStep0Speed kind:data(any) addr:0x02113a20
+sPgDfdrPatrolStepsStep0StartHeading kind:data(any) addr:0x02113a24
+sPgDfdrPatrolStepsStep0EndHeadingToStep4Distance kind:data(any) addr:0x02113a26
+sPgDfdrPatrolStepsStep4SpeedToStep7Distance kind:data(any) addr:0x02113a50 ambiguous
+sPgDfdrPatrolStepsStep7SpeedToStep9Speed kind:data(any) addr:0x02113a74 ambiguous
 _ZTV10daPgDfdr_c kind:data(any) addr:0x02113a90
 daPgDfdr_c_vtblSlot4 kind:data(any) addr:0x02113aa0 ambiguous
 daPgDfdr_c_vtblSlot11 kind:data(any) addr:0x02113abc ambiguous

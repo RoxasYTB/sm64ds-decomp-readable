@@ -185,7 +185,7 @@ sChoiceIcon3Sprite kind:data(any) addr:0x0211c6f0
 sEnterSoloConfirmStep kind:data(any) addr:0x0211c6f8
 sEnterStepFadeOutStep kind:data(any) addr:0x0211c700
 sChoiceIcon2Sprite kind:data(any) addr:0x0211c708
-data_ov075_0211c710 kind:data(any) addr:0x0211c710
+sLoserOamAnim2Frame4Sprites kind:data(any) addr:0x0211c710
 sRenderWaitingTextStep kind:data(any) addr:0x0211c718
 sLeftArrowSprite kind:data(any) addr:0x0211c720
 sEnterResultsStep kind:data(any) addr:0x0211c728
@@ -209,12 +209,12 @@ sEnterSoloStartStep kind:data(any) addr:0x0211c7b0
 sArmLinkHandshakeStep kind:data(any) addr:0x0211c7b8
 sScoreStarIconSprite kind:data(any) addr:0x0211c7c0
 sUpdateQuitConfirmStep kind:data(any) addr:0x0211c7c8
-data_ov075_0211c7d0 kind:data(any) addr:0x0211c7d0
+sLoserOamAnim2Frame0Sprites kind:data(any) addr:0x0211c7d0
 sUpdateSoloConfirmStep kind:data(any) addr:0x0211c7d8
-data_ov075_0211c7e0 kind:data(any) addr:0x0211c7e0
+sLoserOamAnim3Frame4Sprites kind:data(any) addr:0x0211c7e0
 sUpdatePlayerSelectIntroStep kind:data(any) addr:0x0211c7e8
 sEnterQuitStep kind:data(any) addr:0x0211c7f0
-data_ov075_0211c7f8 kind:data(any) addr:0x0211c7f8
+sLoserOamAnim3Frame0Sprites kind:data(any) addr:0x0211c7f8
 sUpdateSoundSettingsStep kind:data(any) addr:0x0211c800
 sUpdateRematchSyncStep kind:data(any) addr:0x0211c808
 sEnterPlayerSelectIntroStep kind:data(any) addr:0x0211c810
@@ -248,8 +248,8 @@ _ZTIN10dScEntry_c15graphCallback_cE kind:data(any) addr:0x0211c8ec
 _ZTI10dScEntry_c kind:data(any) addr:0x0211c8f8
 _ZTS10dScEntry_c kind:data(any) addr:0x0211c904
 sEntryAnimSprites kind:data(any) addr:0x0211c914
-data_ov075_0211c924 kind:data(any) addr:0x0211c924
-data_ov075_0211c934 kind:data(any) addr:0x0211c934
+sLoserOamAnim2Frame3Sprites kind:data(any) addr:0x0211c924
+sLoserOamAnim3Frame3Sprites kind:data(any) addr:0x0211c934
 _ZTVN10dScEntry_c6icon_cE kind:data(any) addr:0x0211c94c
 sCharacterIconSprites kind:data(any) addr:0x0211c954
 sRecruitTextSpritesByLanguage kind:data(any) addr:0x0211c968
@@ -267,71 +267,71 @@ sWinnerOamAnim1Frames kind:data(any) addr:0x0211ca4c
 sWinnerOamAnim0 kind:data(any) addr:0x0211ca64
 sWinnerOamAnim1 kind:data(any) addr:0x0211ca6c
 sWinnerOamAnim2 kind:data(any) addr:0x0211ca74
-data_ov075_0211ca7c kind:data(any) addr:0x0211ca7c
-data_ov075_0211ca94 kind:data(any) addr:0x0211ca94
-data_ov075_0211caac kind:data(any) addr:0x0211caac
+sLoserOamAnim2Frame1Sprites kind:data(any) addr:0x0211ca7c
+sLoserOamAnim3Frame1Sprites kind:data(any) addr:0x0211ca94
+sLoserOamAnim0Frames kind:data(any) addr:0x0211caac
 sCharacterIconSpriteSets kind:data(any) addr:0x0211cac4
-data_ov075_0211cae4 kind:data(any) addr:0x0211cae4
-data_ov075_0211cb04 kind:data(any) addr:0x0211cb04
-data_ov075_0211cb24 kind:data(any) addr:0x0211cb24
+sCharacterIconSpriteSetsAt4 kind:data(any) addr:0x0211cae4
+sCharacterIconSpriteSetsAt8 kind:data(any) addr:0x0211cb04
+sCharacterIconSpriteSetsAt12 kind:data(any) addr:0x0211cb24
 _ZTSN10dScEntry_c15graphCallback_cE kind:data(any) addr:0x0211cb44
 sChoiceIconSprites kind:data(any) addr:0x0211cb64
 sResultsTitleSprite kind:data(any) addr:0x0211cb84
 sCourseSelectTitleSprite kind:data(any) addr:0x0211cba4
-data_ov075_0211cbc4 kind:data(any) addr:0x0211cbc4
-data_ov075_0211cbe4 kind:data(any) addr:0x0211cbe4
-data_ov075_0211cc04 kind:data(any) addr:0x0211cc04
-data_ov075_0211cc24 kind:data(any) addr:0x0211cc24
+sLoserOamAnim0Frame0Sprites kind:data(any) addr:0x0211cbc4
+sLoserOamAnim2Frame2Sprites kind:data(any) addr:0x0211cbe4
+sLoserOamAnim3Frame2Sprites kind:data(any) addr:0x0211cc04
+sLoserOamAnim1Frames kind:data(any) addr:0x0211cc24
 sLoserOamAnim0 kind:data(any) addr:0x0211cc44
 sLoserOamAnim1 kind:data(any) addr:0x0211cc4c
 sLoserOamAnim2 kind:data(any) addr:0x0211cc54
 sLoserOamAnim3 kind:data(any) addr:0x0211cc5c
 sWinTextSpritesEn kind:data(any) addr:0x0211cc64
-data_ov075_0211cc7c kind:data(any) addr:0x0211cc7c ambiguous
+sWinTextSpritesEnSprite3ToSprite4 kind:data(any) addr:0x0211cc7c ambiguous
 sLoseTextSpritesEn kind:data(any) addr:0x0211cc8c
 sLoseTextSpritesIt kind:data(any) addr:0x0211ccb4
-data_ov075_0211ccdc kind:data(any) addr:0x0211ccdc
-data_ov075_0211cd04 kind:data(any) addr:0x0211cd04
-data_ov075_0211cd2c kind:data(any) addr:0x0211cd2c
+sWinnerOamAnim0Frame4Sprites kind:data(any) addr:0x0211ccdc
+sWinnerOamAnim1Frame0Sprites kind:data(any) addr:0x0211cd04
+sWinnerOamAnim1Frame1Sprites kind:data(any) addr:0x0211cd2c
 sWinnerOamAnim0Frames kind:data(any) addr:0x0211cd54
 sWinnerOamAnim2Frames kind:data(any) addr:0x0211cd7c
-data_ov075_0211cd84 kind:data(any) addr:0x0211cd84 ambiguous
-data_ov075_0211cda0 kind:data(any) addr:0x0211cda0 ambiguous
+sWinnerOamAnim2FramesFrame1TileToFrame4Tile kind:data(any) addr:0x0211cd84 ambiguous
+sWinnerOamAnim2FramesFrame4Duration kind:data(any) addr:0x0211cda0 ambiguous
 sWinTextSpritesIt kind:data(any) addr:0x0211cda4
-data_ov075_0211cdd4 kind:data(any) addr:0x0211cdd4
-data_ov075_0211ce04 kind:data(any) addr:0x0211ce04
-data_ov075_0211ce34 kind:data(any) addr:0x0211ce34
-data_ov075_0211ce64 kind:data(any) addr:0x0211ce64
-data_ov075_0211ce94 kind:data(any) addr:0x0211ce94
-data_ov075_0211cec4 kind:data(any) addr:0x0211cec4
-data_ov075_0211cef4 kind:data(any) addr:0x0211cef4
-data_ov075_0211cf24 kind:data(any) addr:0x0211cf24
-data_ov075_0211cf54 kind:data(any) addr:0x0211cf54
-data_ov075_0211cf84 kind:data(any) addr:0x0211cf84
-data_ov075_0211cfb4 kind:data(any) addr:0x0211cfb4
-data_ov075_0211cfe4 kind:data(any) addr:0x0211cfe4
-data_ov075_0211cfe8 kind:data(any) addr:0x0211cfe8 ambiguous
-data_ov075_0211d004 kind:data(any) addr:0x0211d004 ambiguous
+sWinnerOamAnim0Frame0Sprites kind:data(any) addr:0x0211cdd4
+sWinnerOamAnim0Frame1Sprites kind:data(any) addr:0x0211ce04
+sWinnerOamAnim0Frame2Sprites kind:data(any) addr:0x0211ce34
+sWinnerOamAnim0Frame3Sprites kind:data(any) addr:0x0211ce64
+sLoserOamAnim0Frame1Sprites kind:data(any) addr:0x0211ce94
+sLoserOamAnim0Frame2Sprites kind:data(any) addr:0x0211cec4
+sLoserOamAnim1Frame0Sprites kind:data(any) addr:0x0211cef4
+sLoserOamAnim1Frame1Sprites kind:data(any) addr:0x0211cf24
+sLoserOamAnim1Frame2Sprites kind:data(any) addr:0x0211cf54
+sLoserOamAnim1Frame3Sprites kind:data(any) addr:0x0211cf84
+sLoserOamAnim2Frames kind:data(any) addr:0x0211cfb4
+sLoserOamAnim3Frames kind:data(any) addr:0x0211cfe4
+sLoserOamAnim3FramesFrame0DurationToFrame3Duration kind:data(any) addr:0x0211cfe8 ambiguous
+sLoserOamAnim3FramesFrame4ToFrame5 kind:data(any) addr:0x0211d004 ambiguous
 sWinTextSpritesFr kind:data(any) addr:0x0211d014
 sLoseTextSpritesFr kind:data(any) addr:0x0211d04c
 sCharacterIconStartSprites kind:data(any) addr:0x0211d084
 sWinTextSpritesDe kind:data(any) addr:0x0211d0c4
-data_ov075_0211d0c8 kind:data(any) addr:0x0211d0c8 ambiguous
+sWinTextSpritesDeSprite0Attr2ToSprite7Attr3 kind:data(any) addr:0x0211d0c8 ambiguous
 sLoseTextSpritesDe kind:data(any) addr:0x0211d104
 sChoiceIconAltSprites kind:data(any) addr:0x0211d144
-data_ov075_0211d18c kind:data(any) addr:0x0211d18c
-data_ov075_0211d1d4 kind:data(any) addr:0x0211d1d4
-data_ov075_0211d21c kind:data(any) addr:0x0211d21c
+sChoiceIconAltSpritesAt9 kind:data(any) addr:0x0211d18c
+sChoiceIconAltSpritesAt18 kind:data(any) addr:0x0211d1d4
+sChoiceIconAltSpritesAt27 kind:data(any) addr:0x0211d21c
 sLoseTextSpritesEs kind:data(any) addr:0x0211d264
-data_ov075_0211d290 kind:data(any) addr:0x0211d290 ambiguous
+sLoseTextSpritesEsSprite5Attr2ToSprite8Attr3 kind:data(any) addr:0x0211d290 ambiguous
 sWinTextSpritesEs kind:data(any) addr:0x0211d2ac
 _ZTV10dScEntry_c kind:data(any) addr:0x0211d304
-data_ov075_0211d304 kind:data(any) addr:0x0211d304
+dScEntry_c_vtable kind:data(any) addr:0x0211d304
 @849 kind:data(any) addr:0x0211d34c
 @984 kind:data(any) addr:0x0211d354
 @851 kind:data(any) addr:0x0211d35c
-data_ov075_0211d364 kind:data(any) addr:0x0211d364
-data_ov075_0211d374 kind:data(any) addr:0x0211d374 ambiguous
+sEntryDataTailPad0x8 kind:data(any) addr:0x0211d364
+sEntryDataTailPad0x18 kind:data(any) addr:0x0211d374 ambiguous
 sPosePattern kind:bss addr:0x0211d380
 sEntObjYWaitAnim kind:bss addr:0x0211d384
 sEntObjYVsLoseCAnim kind:bss addr:0x0211d38c

@@ -140,8 +140,8 @@ __sinit_d_a_obj_kanban.cpp kind:function(arm,size=0x40) addr:0x0212fdb0
 .p__sinit_d_a_obj_mip_key.cpp kind:data(word) addr:0x0212fdfc
 .p__sinit_d_a_c_jugem.cpp kind:data(word) addr:0x0212fe00
 .p__sinit_d_a_obj_kanban.cpp kind:data(word) addr:0x0212fe04
-data_ov085_0212fe20 kind:data(any) addr:0x0212fe20
-data_ov085_0212fe28 kind:data(any) addr:0x0212fe28
+sKinopioStateNameTalk kind:data(any) addr:0x0212fe20
+sKinopioStateNameWait kind:data(any) addr:0x0212fe28
 sTalkInitPmf kind:data(any) addr:0x0212fe30
 sTalkMainPmf kind:data(any) addr:0x0212fe38
 sIdleInitPmf kind:data(any) addr:0x0212fe40

@@ -90,8 +90,8 @@ g_profile_KURIKING_VANISH kind:data(any) addr:0x02122e94 ambiguous
 g_profile_KURIKING_VANISH_vtblHeader kind:data(any) addr:0x02122eb0 ambiguous
 _ZTV12daKuriKing_c kind:data(any) addr:0x02122eb8
 sKuriKingAnims kind:data(byte[168]) addr:0x02122f34
-data_ov074_02122f38 kind:data(byte[0]) addr:0x02122f38
-data_ov074_02122f3c kind:data(byte[0]) addr:0x02122f3c
+sKuriKingAnimsClip0BtaFile kind:data(byte[0]) addr:0x02122f38
+sKuriKingAnimsClip0AnimArgToClip13AnimArgAndTail kind:data(byte[0]) addr:0x02122f3c
 gKurikingWalkEndAnimationFile kind:bss addr:0x02122fe0
 gKurikingWalkStartAnimationFile kind:bss addr:0x02122fe8
 gKurikingDownStartAnimationFile kind:bss addr:0x02122ff0
