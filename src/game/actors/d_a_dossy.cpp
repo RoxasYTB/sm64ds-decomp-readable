@@ -55,6 +55,14 @@ enum daDossy_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* daDossy_c::mStateState while the head is down. */
+#define HEAD_DOWN_STEP_PUSH_DOWN 0
+#define HEAD_DOWN_STEP_SPRING_BACK 1
+
+/* daDossy_c::mStateState while the head comes up. */
+#define HEAD_UP_STEP_RAISE 0
+#define HEAD_UP_STEP_WAIT_RIDER 1
+
 /* sDossyStates indices: the state mState holds. */
 #define STATE_SWIM 0
 
@@ -477,13 +485,13 @@ void daDossy_c::UpdateSwim() {
 void daDossy_c::UpdateHeadDown() {
     Vector3 playerPos;
 
-    if (mStateState == 0) {
+    if (mStateState == HEAD_DOWN_STEP_PUSH_DOWN) {
         mPushDownHeight += 0xa000;
         if (mPushDownHeight >= 0x64000) {
             mPushDownHeight = 0x64000;
             mStateState++;
         }
-    } else if (mStateState == 1) {
+    } else if (mStateState == HEAD_DOWN_STEP_SPRING_BACK) {
         mPushDownHeight -= 0x5000;
         if (mPushDownHeight <= 0) {
             mPushDownHeight = 0;
@@ -504,7 +512,7 @@ void daDossy_c::UpdateHeadDown() {
                 if (playerPos.y >= mHomePos.y && Vec3_HorzDist(&playerPos, &mHomePos) < 0x88000 &&
                     ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
                     mState++;
-                    mStateState = 0;
+                    mStateState = HEAD_UP_STEP_RAISE;
                     mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                                       0);
                     mRider = mClsnPlayer;
@@ -516,7 +524,7 @@ void daDossy_c::UpdateHeadDown() {
     } else {
         if (mStateTimer > 150) {
             mState++;
-            mStateState = 0;
+            mStateState = HEAD_UP_STEP_RAISE;
             mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
         }
         mStateTimer++;
@@ -525,16 +533,16 @@ void daDossy_c::UpdateHeadDown() {
 
 void daDossy_c::UpdateHeadUp() {
     switch (mStateState) {
-    case 0:
+    case HEAD_UP_STEP_RAISE:
         if (mAnmModel.Finished() == 0)
             return;
-        mStateState = 1;
+        mStateState = HEAD_UP_STEP_WAIT_RIDER;
         mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, 0, 0x1000, 0);
         if (mRider == 0)
             return;
         ((daPly_c *)mRider)->EndWatchEvent(5);
         return;
-    case 1:
+    case HEAD_UP_STEP_WAIT_RIDER:
         if (mRider != 0) {
             if (((daPly_c *)mRider)->IsInNoControlKind(5) != 0)
                 return;

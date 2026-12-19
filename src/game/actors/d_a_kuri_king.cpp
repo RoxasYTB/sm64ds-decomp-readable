@@ -80,6 +80,17 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daKuriKing_c::mSubState in the defeat state. */
+#define DEFEAT_STEP_MESSAGE 0
+#define DEFEAT_STEP_CLEAR_GOOMBAS 1
+#define DEFEAT_STEP_SPAWN_COPIES 2
+#define DEFEAT_STEP_WAIT_TALK_END 3
+#define DEFEAT_STEP_SPAWN_KEY 4
+
+/* daKuriKing_c::mSubState in the scale change. */
+#define GROW_STEP_TURN 0
+#define GROW_STEP_GROW 1
+
 /* daKuriKing_c::mState, the index into sKuriKingStateTable that ChangeState takes. */
 #define STATE_INTRO_TALK 0
 #define STATE_INTRO_TALK_END 1
@@ -413,15 +424,15 @@ void daKuriKing_c::UpdateDefeat() {
     }
 
     switch (this->mSubState) {
-    case 0:
+    case DEFEAT_STEP_MESSAGE:
         SetDefeatTalkCamera();
         {
             u16 msgId = (u16)((s32)player->param1 + 0xd7);
             state = player->GetTalkState();
-            if (state != 0) {
-                if (state == 1)
+            if (state != PLAYER_TALK_STARTING) {
+                if (state == PLAYER_TALK_ACTIVE)
                     return;
-                if (state != 2)
+                if (state != PLAYER_TALK_HELD)
                     return;
             } else {
                 if (player->ShowMessage(*this, (s16)msgId, &vmsg, 1, 2) == 0)
@@ -432,7 +443,7 @@ void daKuriKing_c::UpdateDefeat() {
         }
         this->mSubState += 1;
         return;
-    case 1:
+    case DEFEAT_STEP_CLEAR_GOOMBAS:
         if (DecIfAbove0_Short(&this->mTimer) == 0) {
             dActor_c *actor = dActor_c::FindWithActorID(ACTOR_KURIBO, 0);
             if (actor != 0) {
@@ -473,7 +484,7 @@ void daKuriKing_c::UpdateDefeat() {
         this->mSubState += 1;
         this->mSpawnedCount = 0;
         return;
-    case 2:
+    case DEFEAT_STEP_SPAWN_COPIES:
         if (this->mWaveFinished == 0 && SpawnVanishCopy() != 0) {
             this->mWaveFinished = 1;
         }
@@ -487,7 +498,7 @@ void daKuriKing_c::UpdateDefeat() {
         this->mSpawnedCount = 0;
         this->mSubState += 1;
         return;
-    case 3:
+    case DEFEAT_STEP_WAIT_TALK_END:
         if (player->HasFinishedTalking() == 0)
             return;
         this->mShouldRender = 0;
@@ -507,7 +518,7 @@ void daKuriKing_c::UpdateDefeat() {
         this->mTimer = 15;
         this->mSubState += 1;
         return;
-    case 4:
+    case DEFEAT_STEP_SPAWN_KEY:
         vzero.x = this->mPos.x;
         vzero.y = this->mPos.y;
         vzero.z = this->mPos.z;
@@ -529,7 +540,7 @@ void daKuriKing_c::EnterDefeat() {
     this->mScale.z = v;
     this->mTextureSequence.currFrame = 0x2000;
     this->mMaterialChanger.currFrame = sMaterialFrames[1] << 0xc;
-    this->mSubState = 0;
+    this->mSubState = DEFEAT_STEP_MESSAGE;
     PlayAnim(ANIM_DOWN_START);
     this->mScaleSteps = 3;
 }
@@ -540,7 +551,7 @@ void daKuriKing_c::UpdateScaleChange() {
      * out 0x14 short. */
     int b;
     switch (this->mSubState) {
-    case 0:
+    case GROW_STEP_TURN:
         if (IsAnimPlaying(ANIM_TURN) != 0) {
             unsigned char* p;
             b = FinishTurnAround();
@@ -558,7 +569,7 @@ void daKuriKing_c::UpdateScaleChange() {
         PlayAnim(ANIM_ANGER);
         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
         return;
-    case 1:
+    case GROW_STEP_GROW:
         {
         b = AdvanceMaterialChanger();
         if (StepScaleTransition() == 0)
@@ -574,7 +585,7 @@ void daKuriKing_c::UpdateScaleChange() {
 void daKuriKing_c::EnterScaleChange() {
     TurnIfPlayerBehind();
     this->mScalePhase = 0;
-    this->mSubState = 0;
+    this->mSubState = GROW_STEP_TURN;
     unsigned short t = 3 - this->mSizeIndex;
     if (t > 2)
         t = 2;

@@ -149,6 +149,25 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "player_talk_ids.h"
 #include "enemy_death_ids.h"
 
+/* daTrs_c::mSubState in UpdateKeyBooIntro. */
+#define INTRO_STEP_WAIT_PLAYER_ENTER 0
+#define INTRO_STEP_WAIT 1
+#define INTRO_STEP_START_TALK 2
+#define INTRO_STEP_CAMERA_TO_PLAYER 3
+#define INTRO_STEP_REQUEST_MIRROR_FADE 4
+#define INTRO_STEP_WAIT_MIRROR_FADE 5
+#define INTRO_STEP_PAUSE 6
+#define INTRO_STEP_CAMERA_TO_BOO 7
+#define INTRO_STEP_FADE_IN 8
+#define INTRO_STEP_MESSAGE 9
+#define INTRO_STEP_WAIT_TALK_END 10
+
+/* daTrs_c::mSubState in UpdateKeyBooTalk. */
+#define TALK_STEP_START_TALK 0
+#define TALK_STEP_SKIP_FRAME 1
+#define TALK_STEP_MESSAGE 2
+#define TALK_STEP_WAIT_TALK_END 3
+
 /* daTrs_c::mState for the plain, leashed and caged Boos (UpdateBoo, UpdateLeashedBoo, UpdateCageBoo). */
 #define BOO_STATE_INACTIVE 0
 #define BOO_STATE_CHASE 1
@@ -968,17 +987,17 @@ void daTrs_c::UpdateKeyBooTalk() {
     Vector3 v;
 
     switch (this->mSubState) {
-    case 0:
+    case TALK_STEP_START_TALK:
         this->mTalkPlayer = ClosestPlayer();
         if (!this->mTalkPlayer->StartTalk(*this, 1))
             return;
         this->mSubState++;
         Sound::ChangeMusicVolume(0x14, 0x15666);
         break;
-    case 1:
+    case TALK_STEP_SKIP_FRAME:
         this->mSubState++;
         break;
-    case 2:
+    case TALK_STEP_MESSAGE:
         if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_STARTING)
             return;
         {
@@ -1000,7 +1019,7 @@ void daTrs_c::UpdateKeyBooTalk() {
             this->mSubState++;
         }
         break;
-    case 3:
+    case TALK_STEP_WAIT_TALK_END:
         if (this->mTalkPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
         this->mState = KEY_BOO_STATE_DEFEATED;
@@ -1024,7 +1043,7 @@ void daTrs_c::UpdateKeyBooIntro() {
 
     cam = gCamera;
     switch (this->mSubState) {
-    case 0:
+    case INTRO_STEP_WAIT_PLAYER_ENTER:
         this->mTalkPlayer = ClosestPlayer();
         if (this->mTalkPlayer->mPos.x <= -0x2bc000) {
             return;
@@ -1032,14 +1051,14 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mSubState += 1;
         this->mStateTimer = 0;
         return;
-    case 1: {
+    case INTRO_STEP_WAIT: {
         if (this->mStateTimer < 150) {
             return;
         }
         this->mSubState++;
         return;
     }
-    case 2: {
+    case INTRO_STEP_START_TALK: {
         if (this->mTalkPlayer == 0) {
             return;
         }
@@ -1065,7 +1084,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mSubState++;
         return;
     }
-    case 3: {
+    case INTRO_STEP_CAMERA_TO_PLAYER: {
         s16 ang;
         int b;
         s16 *q;
@@ -1096,14 +1115,14 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         return;
     }
-    case 4:
+    case INTRO_STEP_REQUEST_MIRROR_FADE:
         if (this->mStateTimer < 30) {
             return;
         }
         daLuigi_c::RequestAppearFade();
         this->mSubState++;
         return;
-    case 5: {
+    case INTRO_STEP_WAIT_MIRROR_FADE: {
         int v0;
         if (gMirrorLuigiFade == 0x1f000 || (gSaveBlock.file.flags1 & 0x10)) {
             v0 = 1;
@@ -1125,13 +1144,13 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mSubState++;
         return;
     }
-    case 6:
+    case INTRO_STEP_PAUSE:
         if (this->mStateTimer < 30) {
             return;
         }
         this->mSubState++;
         return;
-    case 7: {
+    case INTRO_STEP_CAMERA_TO_BOO: {
         int t0;
         t0 = Camera_EaseOutToward(cam, &cam->pos, &this->mTalkCamPos);
         if ((t0 & Camera_EaseOutToward(cam, &cam->lookAt, &this->mTalkCamLook)) == 0) {
@@ -1147,7 +1166,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         Sound_PlayBank3_2D(NCS_SE_SCT_KTL_APPEAR);
         return;
     }
-    case 8:
+    case INTRO_STEP_FADE_IN:
         /* invert so ELSE (=0xff) is predicated and THEN (RMW) is branched (codegen 6c) */
         if (this->mOpacity + 5 < 0xff) {
             this->mOpacity += 5;
@@ -1167,7 +1186,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         }
         this->mAngle.y = this->mPrevAngle.y;
         return;
-    case 9: {
+    case INTRO_STEP_MESSAGE: {
         int tk = this->mTalkPlayer->GetTalkState();
         s16 msg;
         if (tk != 0) {
@@ -1194,7 +1213,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mSubState++;
         return;
     }
-    case 10: {
+    case INTRO_STEP_WAIT_TALK_END: {
         int tk = this->mTalkPlayer->GetTalkState();
         u32 rr;
         if (tk != -1) {
