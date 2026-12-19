@@ -73,8 +73,8 @@ extern void Session_DrawStub(void);
    gSessionStateHandlers runs. Always 1. */
 int Session_Update(void) {
     void (*fn)(void);
-    if (gSessionState != SESSION_NONE && gSessionState < 5 && GetLinkStatus(0x9d)) {
-        if (GetLinkStatus(4)) {
+    if (gSessionState != SESSION_NONE && gSessionState < 5 && GetLinkStatus(LINK_STATUS_ERRORS)) {
+        if (GetLinkStatus(LINK_STATUS_PLAYERS_CHANGED)) {
             gSessionDisconnectBits |= 0x10;
         } else if (GetLinkStatus(0x80)) {
             gSessionDisconnectBits |= 0x20;

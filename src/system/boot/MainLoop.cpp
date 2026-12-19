@@ -310,7 +310,7 @@ void RunMainLoop(void) {
         gMainLoopStep = 9;
         if (gSoundInitialized != 0)
             Sound_Update();
-        if (gLinkStarted != 0 || GetLinkStatus(0x9d) != 0)
+        if (gLinkStarted != 0 || GetLinkStatus(LINK_STATUS_ERRORS) != 0)
             Session_Update();
     } while (1);
 }

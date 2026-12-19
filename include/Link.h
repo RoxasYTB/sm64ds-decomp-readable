@@ -36,6 +36,18 @@
 #define SESSION_SYNC_HOST_MASK      5 /* the host posts who is present, the others follow */
 #define SESSION_CONNECTION_ERROR    6 /* Session_EndOnError: the session ended on an error */
 
+/* gLinkStatusFlags (GetLinkStatus). */
+#define LINK_STATUS_FAILED          0x0001 /* the link step timed out: back to local play */
+#define LINK_STATUS_FRAME_MISMATCH  0x0002 /* a present player's frame count differs */
+#define LINK_STATUS_PLAYERS_CHANGED 0x0004 /* download play: the child count changed */
+#define LINK_STATUS_POSITION_DESYNC 0x0008 /* a LINK_BYTE_SYNC_POSITION mismatch */
+#define LINK_STATUS_WINGS_DESYNC    0x0010 /* a LINK_BYTE_SYNC_WINGS mismatch */
+#define LINK_STATUS_ERRORS          0x009d /* the bits Session_Update and RunMainLoop end on */
+#define LINK_STATUS_CHANNEL_MASK    0x0f00 /* gLinkChannel << 8 */
+#define LINK_STATUS_BUSY            0x2000 /* a link step waits for the others (the watchdog spares it) */
+#define LINK_STATUS_RECEIVED        0x4000 /* this step's shared data arrived */
+#define LINK_STATUS_SHARING         0x8000 /* data sharing has delivered a frame */
+
 #ifdef __cplusplus
 extern "C" {
 #endif
