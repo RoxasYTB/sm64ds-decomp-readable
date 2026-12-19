@@ -765,7 +765,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         mStepPlayed = 1;
         PlayBank3SoundAt(NCS_SE_SCT_BTN_WALK, &mCamSpacePos);
 
-        if ((gNextActorUpdateMask & 0x800000) == 0) {
+        if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_TALK) == 0) {
             v[1].x = mPos.x;
             v[1].y = mPos.y;
             v[1].z = mPos.z;

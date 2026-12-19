@@ -1117,7 +1117,7 @@ int daObjBlockS_c::Behavior()
     int b1, b2;
     int x, y, z;
 
-    b1 = ((mFlags & 0x4000000) != 0);
+    b1 = ((mFlags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
     if (b1 != 0 && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer) {
         mHoldingPlayer->DropActor();
     }
