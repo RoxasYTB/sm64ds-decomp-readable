@@ -67,8 +67,8 @@
 #define YEGG_COIN_SPEED_SPREAD_PERCENT 50
 #define YEGG_HOLD_MIN_STEP FX32_CONST(1000) /* ApproachAsymptoticMinStep limit while the egg is held */
 #define YEGG_HOLD_STEP 4
-#define YEGG_ANGLE_EASE_RATE 8           /* ApproachAngle rate of the held egg's tilt */
-#define YEGG_TILT_RATE 4                 /* UpdateAngle rate of the egg's roll toward the slope */
+#define YEGG_ANGLE_EASE_DIVISOR 8           /* ApproachAngle divisor of the egg's eased tilt */
+#define YEGG_TILT_DIVISOR 4                 /* UpdateAngle divisor of the egg's roll toward the slope */
 #define YEGG_ANIM_SPEED_MASK 0x3f        /* the run animation's speed is a 6-bit step of 1/16 above 1.0 */
 #define YEGG_CARRY_OFFSET_X 0x3f         /* offset from the carrier's matrix, in matrix units (position >> 3) */
 #define YEGG_CARRY_OFFSET_Y 9
@@ -696,9 +696,9 @@ void daYegg_c::ExecuteFollowPlayer() {
         ApproachAsymptoticMinStep(&mPos.z, mHoldTarget.z, fd, YEGG_HOLD_MIN_STEP, YEGG_HOLD_STEP);
     }
 
-    ApproachAngle(&mEasedAngleX, mGoalAngleX, YEGG_ANGLE_EASE_RATE, DEG(90), DEG(1.40625));
-    ApproachAngle(&mEasedAngleY, mGoalAngleY, YEGG_ANGLE_EASE_RATE, DEG(90), DEG(1.40625));
-    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, YEGG_ANGLE_EASE_RATE, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleX, mGoalAngleX, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleY, mGoalAngleY, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
+    ApproachAngle(&mEasedAngleZ, mGoalAngleZ, YEGG_ANGLE_EASE_DIVISOR, DEG(90), DEG(1.40625));
 
     mAngle.y = mEasedAngleY;
 
@@ -863,8 +863,8 @@ void daYegg_c::UpdateTilt() {
             }
         }
     }
-    UpdateAngle(mAngle.x, e4, YEGG_TILT_RATE, DEG(22.5));
-    UpdateAngle(mAngle.z, e6, YEGG_TILT_RATE, DEG(22.5));
+    UpdateAngle(mAngle.x, e4, YEGG_TILT_DIVISOR, DEG(22.5));
+    UpdateAngle(mAngle.z, e6, YEGG_TILT_DIVISOR, DEG(22.5));
 }
 
 /* -------------------------------------------------------------------------- */
