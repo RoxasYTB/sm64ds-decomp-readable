@@ -1045,6 +1045,23 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define CLIMB_WALK_TIMER_FRAMES                3 /* mWalkTimer set when a climb starts */
+#define CROUCH_TIMER_FRAMES                    10 /* mCrouchTimer */
+#define HOLD_HEAVY_TIMER_FRAMES                10 /* mHoldHeavyTimer */
+#define DASH_BOOST_TIMER_FRAMES                30 /* mDashBoostTimer */
+#define STICK_GRACE_TIMER_FRAMES               4 /* mStickGraceTimer */
+#define SCALE_ANIM_HOLD_FRAMES                 10 /* mScaleAnimTimer: pause between the squash and the recovery */
+#define SLIDE_STOPPED_FRAMES                   30 /* mSlideStoppedTimer value at which a slide counts as over */
+
+
+#define MARIO_CAP_KIND_ED_CAP_OFF              0x14 /* daObjMarioCap param (low byte): cap of ANIM_SCRIPT_ED_CAP_OFF */
+#define MARIO_CAP_KIND_ED_KISS_WAIT            0x15 /* daObjMarioCap param (low byte): cap of ANIM_SCRIPT_ED_KISS_WAIT */
+#define MARIO_CAP_KIND_ED_KISS_TO_POSE         0x16 /* daObjMarioCap param (low byte): cap of ANIM_SCRIPT_ED_KISS_TO_POSE */
+#define MARIO_CAP_KIND_CHANGE                  0xa /* daObjMarioCap param (low byte): the cap of a cap change */
+#define MARIO_CAP_KIND_DOOR_REWARD             0xf /* daObjMarioCap param (low byte): the cap UpdateDoorReward shows */
+#define MARIO_CAP_KIND_DROPPED                 5 /* daObjMarioCap param (low byte): a cap blown off or spat out */
+
+
 #define PLAYER_HEALTH_FULL                     0x880 /* gPlayerHealth with the meter full (eight wedges) */
 #define TALK_ARG_FIELD_MASK                    3 /* mStateArg of St_Talk: two 2-bit fields */
 #define TALK_ARG_CAMERA_SHIFT                  2 /* mStateArg of St_Talk: camera mode field position (the low field is the after-message action) */
@@ -1931,13 +1948,13 @@ void daPly_c::ChangeAnimScript(unsigned int state2) {
 
     switch (state2) {
     case ANIM_SCRIPT_ED_CAP_OFF:
-        flag = 0x14;
+        flag = MARIO_CAP_KIND_ED_CAP_OFF;
         break;
     case ANIM_SCRIPT_ED_KISS_WAIT:
-        flag = 0x15;
+        flag = MARIO_CAP_KIND_ED_KISS_WAIT;
         break;
     case ANIM_SCRIPT_ED_KISS_TO_POSE:
-        flag = 0x16;
+        flag = MARIO_CAP_KIND_ED_KISS_TO_POSE;
         break;
     case ANIM_SCRIPT_ED_WAIT:
         if (!this->IsState(daPly_c::ST_WAIT)) {
@@ -2405,7 +2422,7 @@ void daPly_c::ApplyPendingHatCharacter() {
             return;
         SetNewHatCharacter(r5 & PLAYER_PARAM_CHAR_MASK, 0, 0);
         SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0);
-        dActor_c::Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (r5 << 8) | 0xa, mPos, 0, mAreaId, -1);
+        dActor_c::Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (r5 << 8) | MARIO_CAP_KIND_CHANGE, mPos, 0, mAreaId, -1);
         gStarSelectPickedCharacter = -1;
     }
 }
@@ -7375,7 +7392,7 @@ int daPly_c::UpdateDoorReward() {
             this->SetAnim(PLAYER_ANIM_FIRST_CHANGE, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mTalkActor = 0;
             if (this->param1 <= PLAYER_CHAR_LUIGI) {
-                mTalkActor = Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (this->param1 << 8) | 0xf, mPos, 0, this->mAreaId, -1);
+                mTalkActor = Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (this->param1 << 8) | MARIO_CAP_KIND_DOOR_REWARD, mPos, 0, this->mAreaId, -1);
             }
             switch (this->param1) {
             case PLAYER_CHAR_MARIO:
@@ -8999,7 +9016,7 @@ int daPly_c::St_Climb_Init() {
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_HOLD_TREE, mCamSpacePos);
 
     mStateWork = 0;
-    mWalkTimer = 3;
+    mWalkTimer = CLIMB_WALK_TIMER_FRAMES;
     this->mdCcAcPos_c.height = FX32_CONST(90);
     mHideShadow = 1;
 
@@ -11410,7 +11427,7 @@ int daPly_c::St_Crouch_Main() {
     case CROUCH_STEP_END:
         if (this->IsAnim(PLAYER_ANIM_SQUAT_END) && this->FinishedAnim()) {
             this->ChangeState(St_Walk);
-            mCrouchTimer = 10;
+            mCrouchTimer = CROUCH_TIMER_FRAMES;
         } else {
             CheckCrouchJump();
         }
@@ -11483,7 +11500,7 @@ int daPly_c::St_HoldHeavy_Main() {
             if (mIsAirborne != 0) {
                 DropHeldObj();
                 this->ChangeState(St_Fall);
-                mHoldHeavyTimer = 10;
+                mHoldHeavyTimer = HOLD_HEAVY_TIMER_FRAMES;
                 return 1;
             }
 
@@ -12207,7 +12224,7 @@ int daPly_c::UpdateWaitAnim() {
             mStateWork += 1;
             r5 = mStateWork * 0x111 + 0x1000;
         } else {
-            mDashBoostTimer = 30;
+            mDashBoostTimer = DASH_BOOST_TIMER_FRAMES;
             r5 = 0x3000;
             if (mIsInShallowWater == 0) {
                 Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
@@ -12505,7 +12522,7 @@ int daPly_c::UpdateWalkingSpeed() {
     stick = *((s16 *)(((char *)gControllerInputsMag) + (gActivePlayerSlot * CONTROLLER_INPUT_STRIDE)));
     acc = targetSpeed;
     if ((stick != 0) && (((u16)(mStateFlags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST))) == 0)) {
-        mStickGraceTimer = 4;
+        mStickGraceTimer = STICK_GRACE_TIMER_FRAMES;
         if ((*((u8 *)(gControllerInputsTouching + (gActivePlayerSlot * CONTROLLER_INPUT_STRIDE)))) == 0) {
             targetSpeed = ScaleByCharFactor(FX32_CONST(20));
             acc = FX32_CONST(1);
@@ -13912,7 +13929,7 @@ int daPly_c::TrySwallowPlayer(daPly_c *other) {
         v.y = y;
         v.z = mPos.z;
         v.y = y + FX32_CONST(100);
-        sp = dActor_c::Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (other->param1 << 8) | 5, v, &mAngle, mAreaId, -1);
+        sp = dActor_c::Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (other->param1 << 8) | MARIO_CAP_KIND_DROPPED, v, &mAngle, mAreaId, -1);
         if (sp != 0) {
             TakeIntoMouth(sp);
             other->SetNewHatCharacter(mCharacter, 0, 0);
@@ -15097,7 +15114,7 @@ int daPly_c::BlowOffCap() {
             pos.x = xv;
             pos.y = sum;
             pos.z = zv;
-            spawned = Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (chr << 8) | 5, pos, 0, this->mAreaId, -1);
+            spawned = Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (chr << 8) | MARIO_CAP_KIND_DROPPED, pos, 0, this->mAreaId, -1);
             if (spawned != 0) {
                 if (!IsVsMode()) {
                     ang = GetAngleToCamera(this->mPlayerNo);
@@ -16200,7 +16217,7 @@ void daPly_c::UpdateScaleAnim() {
                 i++;
             if (ApproachLinear(mScale.y, sScaleAnimTargets[s - 1 + j], sScaleAnimRates[i])) {
                 if (mScaleAnimStep == 1 || mScaleAnimStep == 6) {
-                    mScaleAnimTimer = 10;
+                    mScaleAnimTimer = SCALE_ANIM_HOLD_FRAMES;
                 } else {
                     mScaleAnimStep++;
                 }
@@ -16709,7 +16726,7 @@ int daPly_c::St_ButtSlide_Main() {
                 break;
             }
             (this->mSlideStoppedTimer)++;
-            if (mSlideStoppedTimer >= 30) {
+            if (mSlideStoppedTimer >= SLIDE_STOPPED_FRAMES) {
                 mStatePhase = 2;
                 mStateWork = 0;
                 break;
@@ -16859,7 +16876,7 @@ int daPly_c::St_StomachSlide_Main() {
                     *p = (u8)(*p + 1);
                 }
             }
-            if (mSlideStoppedTimer >= 30) {
+            if (mSlideStoppedTimer >= SLIDE_STOPPED_FRAMES) {
                 mStateStep = 0;
                 mStatePhase = 2;
                 break;
