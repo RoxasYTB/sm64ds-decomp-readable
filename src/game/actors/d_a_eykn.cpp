@@ -74,6 +74,22 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
+/* daEykn_c::mSubState outside the death state: the two blinks before a shot. */
+#define BLINK_STEP_IDLE 0
+#define BLINK_STEP_CLOSE_1 1
+#define BLINK_STEP_OPEN_1 2
+#define BLINK_STEP_WAIT_OPEN_1 3
+#define BLINK_STEP_CLOSE_2 4
+#define BLINK_STEP_OPEN_2 5
+#define BLINK_STEP_WAIT_OPEN_2 6
+#define BLINK_STEP_DONE 7
+
+/* daEykn_c::mSubState in the death state. */
+#define DIE_STEP_WOBBLE 0
+#define DIE_STEP_PLAY_ANIM 1
+#define DIE_STEP_SHRINK 2
+#define DIE_STEP_DESPAWN 3
+
 /* gEyknStates indices: the state SetState installs. */
 #define STATE_WAIT 0
 #define STATE_ATTACK 1
@@ -189,18 +205,18 @@ int daEykn_c::UpdateCircling()
 int daEykn_c::UpdateEyeAnim()
 {
     switch (mSubState) {
-    case 0:
+    case BLINK_STEP_IDLE:
         return 0;
-    case 1:
-    case 4:
+    case BLINK_STEP_CLOSE_1:
+    case BLINK_STEP_CLOSE_2:
         mTextureSequence.SetFile(*(BTP_File *)gEyknCloseTextureSequenceFile.filePtr, 0, 0x1000, 0);
         mTextureSequence.SetFlags(0x40000000);
         mTextureSequence.speed = 0x1000;
         mTextureSequence.currFrame = 0;
         mSubState++;
         /* fall through */
-    case 2:
-    case 5:
+    case BLINK_STEP_OPEN_1:
+    case BLINK_STEP_OPEN_2:
         if (mTextureSequence.Finished() != 0) {
             mTextureSequence.SetFile(*(BTP_File *)gEyknOpenTextureSequenceFile.filePtr, 0, 0x1000,
                                      0);
@@ -211,14 +227,14 @@ int daEykn_c::UpdateEyeAnim()
         }
         mTextureSequence.Advance();
         return 0;
-    case 3:
-    case 6:
+    case BLINK_STEP_WAIT_OPEN_1:
+    case BLINK_STEP_WAIT_OPEN_2:
         if (mTextureSequence.Finished() != 0)
             mSubState++;
         mTextureSequence.Advance();
         return 0;
-    case 7:
-        mSubState = 0;
+    case BLINK_STEP_DONE:
+        mSubState = BLINK_STEP_IDLE;
         return 1;
     default:
         return 0;
@@ -231,13 +247,13 @@ void daEykn_c::ResetEyeAnim()
     mTextureSequence.SetFlags(0x40000000);
     mTextureSequence.speed = 0x1000;
     mTextureSequence.currFrame = 0;
-    mSubState = 0;
+    mSubState = BLINK_STEP_IDLE;
 }
 
 /* Starts the blink that ends in a shot. Returns 0 if one is already running. */
 int daEykn_c::StartEyeAnim()
 {
-    if (mSubState == 0) {
+    if (mSubState == BLINK_STEP_IDLE) {
         mSubState++;
         return 1;
     }
@@ -355,7 +371,7 @@ int daEykn_c::St_Die_Main()
     }
 
     switch (mSubState) {
-    case 0: {
+    case DIE_STEP_WOBBLE: {
         s16 sinv = FX_SinIdx(mWobblePhase >> 4);
         mAngle.x = (FX_MUL(mWobbleAmp, sinv));
         mWobblePhase = ((s16)mWobblePhase + 0xe000);
@@ -365,13 +381,13 @@ int daEykn_c::St_Die_Main()
         }
         break;
     }
-    case 1:
+    case DIE_STEP_PLAY_ANIM:
         mAnmModel.Advance();
         if (mAnmModel.Finished() != 0) {
             mSubState++;
         }
         break;
-    case 2: {
+    case DIE_STEP_SHRINK: {
         int scale;
         if (ApproachLinear(mScale, 0xa4, 0xa4) != 0) {
             mSubState++;
@@ -389,7 +405,7 @@ int daEykn_c::St_Die_Main()
         }
         break;
     }
-    case 3: {
+    case DIE_STEP_DESPAWN: {
         if (IsActorID(this, kSmallMrI)) {
             /* Plain field copies are 13 words off. */
             int yadj, zcopy, y, z, x;
@@ -439,7 +455,7 @@ int daEykn_c::St_Die_Init()
     mAnmModel.SetFlags(0x40000000);
     mAnmModel.speed = 0x2800;
     mAnmModel.currFrame = 0;
-    mSubState = 0;
+    mSubState = DIE_STEP_WOBBLE;
     mSubTimer = kCircleFrames;
     mWobblePhase = 0;
     PlayBank3SoundAt(NCS_SE_SCT_EYE_ROLL, &mCamSpacePos);
@@ -490,7 +506,7 @@ int daEykn_c::St_Attack_Main()
         mUnusedTimer = 0xf0;
     }
 
-    if (mSubState == 7) {
+    if (mSubState == BLINK_STEP_DONE) {
         daPly_c *pl2;
         s32 py2;
         s32 pz2;

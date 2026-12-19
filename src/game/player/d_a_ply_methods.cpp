@@ -824,6 +824,11 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 #include "Sublevel.h"
 
+/* daPly_c::mJumpComboStage, the jump of the single/double/triple chain. */
+#define JUMP_COMBO_SINGLE 0
+#define JUMP_COMBO_DOUBLE 1
+#define JUMP_COMBO_TRIPLE 2
+
 /* Die kinds, kept in daPly_c::mStateStep during St_DeadPit (see Die). */
 #define PLAYER_DEATH_FELL_OUT 1
 #define PLAYER_DEATH_KNOCKED_DOWN 2
@@ -6549,7 +6554,7 @@ int daPly_c::St_LevelEnter_Init() {
 
     mKeyModelId = -1;
     DisableInteraction();
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mHorzSpeed = 0;
     mStateArg = 0;
     mPrevAngle.y = mAngle.y;
@@ -12744,7 +12749,7 @@ int daPly_c::St_BurnLava_Main() {
 
 int daPly_c::St_BurnLava_Init() {
     mIsInAirState = 1;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     mIsTakingDamage = 1;
@@ -16365,7 +16370,7 @@ int daPly_c::St_ButtSlide_Main() {
         }
         if (SnapToSlideGround() != 0) {
             if ((gControllerInputs[gActivePlayerSlot].pressed & 2) != 0 && mStateWaitTimer == 0) {
-                mJumpComboStage = 0;
+                mJumpComboStage = JUMP_COMBO_SINGLE;
                 this->ChangeState(St_Jump);
                 return 1;
             }
@@ -17010,7 +17015,7 @@ int daPly_c::St_GroundPound_Main() {
 int daPly_c::St_GroundPound_Init() {
   unsigned int anim;
   ReleaseHeldActor();
-  mJumpComboStage = 0;
+  mJumpComboStage = JUMP_COMBO_SINGLE;
   mSpeed.y = 0;
   mHorzSpeed = 0;
   mPrevAngle.y = mAngle.y;
@@ -17036,7 +17041,7 @@ int daPly_c::BeginAttack() {
     }
     if (!(gControllerInputs[gActivePlayerSlot].held & 2) && mIsMega == 0 &&
         (mHorzSpeed >= ScaleByCharFactor(0x20000) || IsState(St_SideFlip) ||
-         (IsState(St_Jump) && mJumpComboStage == 2))) {
+         (IsState(St_Jump) && mJumpComboStage == JUMP_COMBO_TRIPLE))) {
         if (mHorzSpeed < ScaleByCharFactor(0x24000))
             mHorzSpeed = ScaleByCharFactor(0x24000);
         return ChangeState(St_Dive);
@@ -18165,7 +18170,7 @@ int daPly_c::St_Land_Init() {
         (this)->PlayLandVoice();
     }
     mStateStep = 0;
-    if (r4 == &St_Jump && mJumpComboStage == 2) {
+    if (r4 == &St_Jump && mJumpComboStage == JUMP_COMBO_TRIPLE) {
         mStateStep = 1;
     }
 
@@ -18198,7 +18203,7 @@ int daPly_c::St_SmallLaunchUp_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_ROLL, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
@@ -18236,7 +18241,7 @@ int daPly_c::St_SlopeJump_Init() {
         return 1;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18260,7 +18265,7 @@ int daPly_c::TryEnterCrazedCrateState(dActor_c *held) {
 
 int daPly_c::St_CrazedCrate_Cleanup() {
     mdCcAcPos_c.flags &= ~DCC_GROUND_POUND;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     return 1;
 }
 
@@ -18281,7 +18286,7 @@ int daPly_c::St_CrazedCrate_Main() {
     mAngle.y = mPrevAngle.y;
 
     if (mIsAirborne == 0) {
-        if (mJumpComboStage < 2) {
+        if (mJumpComboStage < JUMP_COMBO_TRIPLE) {
             mJumpComboStage++;
             BounceOnCrazedCrate(this->mJumpComboStage);
         } else {
@@ -18326,7 +18331,7 @@ int daPly_c::St_CrazedCrate_Init() {
   mJumpedFromQuicksand = 0;
   mIsInAirState = 1;
   mIsFallScreaming = 0;
-  mJumpComboStage = 0;
+  mJumpComboStage = JUMP_COMBO_SINGLE;
   mIsAirborne = 1;
   mLandSoundPlayed = 0;
   this->SetAnim(PLAYER_ANIM_SLPBK, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18385,7 +18390,7 @@ int daPly_c::St_Spin_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_SPIN_JUMP, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
@@ -18431,7 +18436,7 @@ int daPly_c::St_LongJump_Init() {
     }
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_BROAD_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18517,7 +18522,7 @@ int daPly_c::St_WaterJump_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18532,7 +18537,7 @@ int daPly_c::St_HeadstandJump_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_HANDSTAND_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18589,7 +18594,7 @@ int daPly_c::St_WallJump_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_WJMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18617,7 +18622,7 @@ int daPly_c::St_BackFlip_Init() {
         return 1;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     this->SetAnim(PLAYER_ANIM_BACK_JUMP, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
@@ -18636,7 +18641,7 @@ int daPly_c::St_SlideKickRecover_Init() {
     mIsInAirState = 1;
     mIsFallScreaming = 0;
     ReleaseHeldActor();
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     mSpeed.y = 0x20000;
@@ -18656,7 +18661,7 @@ int daPly_c::St_SideFlip_Init() {
         return 1;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     mHorzSpeed = 0x8000;
@@ -18686,7 +18691,7 @@ int daPly_c::St_Fall_Init() {
     mJumpedFromQuicksand = 0;
     mIsInAirState = 1;
     mIsFallScreaming = 0;
-    mJumpComboStage = 0;
+    mJumpComboStage = JUMP_COMBO_SINGLE;
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
     if (this->IsAnim(PLAYER_ANIM_SLIP)) {
@@ -18810,7 +18815,7 @@ void Player_UpdateJumpGravity(daPly_c *player) {
     }
     if (player->mSpeed.y >= 0)
         return;
-    if (player->mJumpComboStage == 1)
+    if (player->mJumpComboStage == JUMP_COMBO_DOUBLE)
         player->SetAnim(PLAYER_ANIM_2JMP2, PLAYER_ANIM_FLAG_ONCE, 0x1000, 0);
     if ((gControllerInputs[gActivePlayerSlot].held & 2) == 0)
         return;
@@ -18845,7 +18850,7 @@ int daPly_c::St_Jump_Main() {
         if (CheckAirCancels())
             return 1;
 
-        if (mJumpComboStage == 2) {
+        if (mJumpComboStage == JUMP_COMBO_TRIPLE) {
             mVertAccel = -0x4000;
             mTerminalVelocity = -0x4b000;
             if (mSpeed.y >= 0) {
@@ -18895,25 +18900,25 @@ int daPly_c::St_Jump_Init() {
     mIsInAirState = 1;
     mIsFallScreaming = 0;
     if (mJumpComboTimer == 0) {
-        mJumpComboStage = 0;
+        mJumpComboStage = JUMP_COMBO_SINGLE;
     } else {
         mJumpComboStage = (mJumpComboStage + 1) % 3;
     }
 
     if (mSinkDepth > 0x1000 || IsHoldingObject(this))
-        mJumpComboStage = 0;
+        mJumpComboStage = JUMP_COMBO_SINGLE;
 
     if (mIsMega != 0)
-        mJumpComboStage = 0;
+        mJumpComboStage = JUMP_COMBO_SINGLE;
 
-    if (mJumpComboStage == 2 && mHasWings == 0) {
+    if (mJumpComboStage == JUMP_COMBO_TRIPLE && mHasWings == 0) {
         if (mHorzSpeed <= ScaleByCharFactor(0x14000))
-            mJumpComboStage = 0;
+            mJumpComboStage = JUMP_COMBO_SINGLE;
     }
 
     mIsAirborne = 1;
     mLandSoundPlayed = 0;
-    if (mHasWings == 1 && mJumpComboStage == 2) {
+    if (mHasWings == 1 && mJumpComboStage == JUMP_COMBO_TRIPLE) {
         mStateStep = 0;
         this->ChangeState(St_Fly);
     } else {
@@ -18936,7 +18941,7 @@ int daPly_c::St_Jump_Init() {
 
     mStateWork = 0;
     if (param1 == PLAYER_CHAR_YOSHI) {
-        if (mJumpComboStage != 2)
+        if (mJumpComboStage != JUMP_COMBO_TRIPLE)
             mStateWork = 1;
     }
 
@@ -19011,7 +19016,7 @@ int daPly_c::CheckAirCancels() {
             return 1;
         }
 
-        if (IsState(St_Jump) && mJumpComboStage != 2) {
+        if (IsState(St_Jump) && mJumpComboStage != JUMP_COMBO_TRIPLE) {
             if (BeginAttack())
                 return 1;
         } else {
