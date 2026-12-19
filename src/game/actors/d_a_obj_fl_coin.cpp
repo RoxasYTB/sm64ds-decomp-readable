@@ -34,7 +34,7 @@
 // What stays, and why:
 // - StateInit reads the manager's position through a Vector3 pointer;
 //   spelling it as a plain member changes the bytes.
-// - unk_32c is only zeroed in this file.
+// - mUnusedWord is only zeroed in this file.
 // - The two callback helpers keep their address names and stay free
 //   extern "C" functions.
 // - The two daWater_Hakidasi_c slots past this span are not piece methods.
@@ -162,7 +162,7 @@ int daObjFl_Puzzle_c::InitResources() {
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mStepScript = sFlPuzzleStepScripts[mType];
     mStepIndex = 0;
-    unk_32c = 0;
+    mUnusedWord = 0;
     mStepTimer = 0;
     mHadClsn = 0;
     mStepActive = 1;
@@ -438,10 +438,10 @@ extern SharedFilePtr *const sFlCoinModelFiles[] = {
 };
 
 CLPS_Block sFlCoinClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 s8 sFlPuzzleUnusedPattern0[] = {1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,  1,

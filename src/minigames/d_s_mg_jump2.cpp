@@ -152,10 +152,10 @@ s32 dScMgJump2_c::InitResources() {
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, FX_SinCosTable_[256 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]);
 
     this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
@@ -164,7 +164,7 @@ s32 dScMgJump2_c::InitResources() {
     Camera_UpdateMatrices(&mCameras[0]);
 
     this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.y = FX32_CONST(130);
     this->mCameras[1].mLookAt.z = 0;
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
@@ -330,7 +330,7 @@ void dScMgJump2_c::State_Idle() {}
  * a Particle::System. */
 s32 dScMgJump2_c::Behavior() {
     mParticleID =
-        Particle::System::NewCleanParticle(mParticleID, 0xf0, 0x400000, 0x800000, -0x480000, 0);
+        Particle::System::NewCleanParticle(mParticleID, 0xf0, FX32_CONST(1024), FX32_CONST(2048), -FX32_CONST(1152), 0);
     Particle::System *system = Particle::System::FromUniqueID(mParticleID);
     if (system != 0) {
         system->callbackScale = 0x4000;
@@ -349,11 +349,11 @@ void Jump2_SetLights(void) {
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     light0.x = 0;
     light0.y = 0;
-    light0.z = -0xff8;
+    light0.z = -FX32_CONST(0.998);
     Vec3_RotateX(&light0, 0x2000);
     Vec3_RotateY(&light0, 0);
     G3_LightVector(GX_LIGHTID_0, light0.x, light0.y, light0.z);
-    light1.z = -0xff8;
+    light1.z = -FX32_CONST(0.998);
     light1.x = 0;
     light1.y = 0;
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
@@ -486,7 +486,7 @@ void Jump2Popup ::Spawn(int startX, int startY, int value) {
     x = startX;
     y = startY;
     speed.x = 0;
-    speed.y = 0x4000;
+    speed.y = FX32_CONST(4);
     targetX = startX;
     targetY = startY - 0x40000;
     if (targetY < 0x8000 && targetY > -(Mg_GetTopScreenYOffset() << 12))

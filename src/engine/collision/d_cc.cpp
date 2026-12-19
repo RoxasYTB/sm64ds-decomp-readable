@@ -135,8 +135,8 @@ void dCc_c::Process() {
             horizontalDistance = Vec3_HorzLen(&separation);
             // Coincident centers need a nonzero separation for division.
             if (horizontalDistance == 0) {
-                horizontalDistance = 0x1000;
-                separation.x = 0x1000;
+                horizontalDistance = FX32_ONE;
+                separation.x = FX32_ONE;
             }
 
             overlap = listHead->radius + other->radius - horizontalDistance;
@@ -148,10 +148,10 @@ void dCc_c::Process() {
             listHead->otherOwner = other->GetOwnerID();
             other->otherOwner = listHead->GetOwnerID();
 
-            if (sharedFlags & 0x4000000) {
-                listHead->hitFlags |= 0x8000000;
-                overlap -= 0x50000;
-                other->hitFlags |= 0x8000000;
+            if (sharedFlags & DCC_TOUCH) {
+                listHead->hitFlags |= DCC_TOUCHED;
+                overlap -= FX32_CONST(5);
+                other->hitFlags |= DCC_TOUCHED;
                 if (overlap < 0)
                     continue;
             }

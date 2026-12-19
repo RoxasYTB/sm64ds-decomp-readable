@@ -30,9 +30,9 @@ struct dMg3DEspModel_c {
     void Wait();
     void StartWait();
 
-    s32 unk_000;                      /* 0x000 */
-    s32 unk_004;                      /* 0x004 */
-    s32 unk_008;                      /* 0x008 */
+    s32 mUnusedPosX;                      /* 0x000 */
+    s32 mUnusedPosY;                      /* 0x004 */
+    s32 mUnusedPosZ;                      /* 0x008 */
     dExtAnmModel_c mAnmModel;         /* 0x00c */
     dExtAnmTexPat_c mTextureSequence; /* 0x070 */
     dMg3DEspAnimSet_c mAnimSet;       /* 0x084 */

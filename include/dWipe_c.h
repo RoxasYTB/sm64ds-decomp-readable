@@ -20,7 +20,7 @@
 #ifdef __cplusplus
 struct dWipe_c : dFdColor_c {
     /* 0x0e/0x0f reuse dFdColor_c's tail padding -- see notes/scene-provenance.md. */
-    u8  unk_00e;         /* 0x0e */
+    u8  unusedFlag;         /* 0x0e */
     /* 0x0f -- the windows are armed; the destructors tear them down. UNSIGNED: the
        only two reads of this field in the image, the D1 and D0 destructors,
        both load it with `ldrb`. It was s8 here until

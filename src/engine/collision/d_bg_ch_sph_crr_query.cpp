@@ -135,7 +135,7 @@ int dBgCh_SphCrr::DetectClsn()
     }
 
     e = (char *)&((dM3dGSph &)*this).centre;
-    int reach = ((dM3dGSph &)*this).radius + 0x1000;
+    int reach = ((dM3dGSph &)*this).radius + FX32_ONE;
     for (int i = 1; i < 24; i++) {
         dBgW *o = gActiveMeshColliders[i];
         if (o == 0) continue;
@@ -206,7 +206,7 @@ int dBgCh_SphCrr::DetectClsnSlot0() {
 /* DetectClsn without its slot-0 head: the actor-owned colliders in slots
    1..0x17, never the stage mesh. Inferred name. */
 int dBgCh_SphCrr::DetectClsnExceptSlot0() {
-    int reach = ((dM3dGSph &)*this).radius + 0x1000;
+    int reach = ((dM3dGSph &)*this).radius + FX32_ONE;
     int result = 0;
     int i;
     for (i = 1; i < 24; i++) {
@@ -608,8 +608,8 @@ dActor_c *dBgPi::GetOwner() const {
  * the ROM's layout (mwccarm emits .text in reverse source order). */
 dBgPc::dBgPc()
 {
-    surface.clps.w0 = 0xfc0;
-    surface.clps.w1 = 0xff;
+    surface.clps.w0 = CLPS_DEFAULT_W0;
+    surface.clps.w1 = CLPS_DEFAULT_W1;
     surface.normal.z = 0;
     surface.normal.y = surface.normal.z;
     surface.normal.x = surface.normal.y;
@@ -632,48 +632,48 @@ void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
 /* The default CLPS entry: the same two words dBgPc's constructor stores.
    Coined name. */
 void CLPS::SetDefault() {
-    w0 = 0xfc0;
-    w1 = 0xff;
+    w0 = CLPS_DEFAULT_W0;
+    w1 = CLPS_DEFAULT_W1;
 }
 
 int CLPS::GetPathID() const {
-    return w1 & 0xff;
+    return w1 & CLPS_PATH_MASK;
 }
 
 int CLPS::GetSoundType() const {
-    return w0 & 0x1f;
+    return w0 & CLPS_SOUND_TYPE_MASK;
 }
 
 int SurfaceInfo_TestFlag0x20(int *p) {
-    return p[0] & 0x20;
+    return p[0] & CLPS_WATER;
 }
 
 int CLPS::GetViewID() const {
-    return (w0 >> 6) & 0x3f;
+    return (w0 >> CLPS_VIEW_SHIFT) & CLPS_VIEW_MASK;
 }
 
 int CLPS::GetFloorClass() const {
-    return (w0 >> 12) & 0x7;
+    return (w0 >> CLPS_FLOOR_CLASS_SHIFT) & CLPS_FLOOR_CLASS_MASK;
 }
 
 int CLPS::GetCameraBehavior() const {
-    return (w0 >> 15) & 0xf;
+    return (w0 >> CLPS_CAMERA_BEHAVIOR_SHIFT) & CLPS_CAMERA_BEHAVIOR_MASK;
 }
 
 int CLPS::GetSurfaceType() const {
-    return (w0 >> 19) & 0x1f;
+    return (w0 >> CLPS_SURFACE_TYPE_SHIFT) & CLPS_SURFACE_TYPE_MASK;
 }
 
 int CLPS::IsCameraPassThrough() const {
-    return w0 & 0x1000000;
+    return w0 & CLPS_CAMERA_PASS_THROUGH;
 }
 
 extern "C" int CLPS_IsToxic(int *p) {
-    return p[0] & 0x2000000;
+    return p[0] & CLPS_TOXIC;
 }
 
 int CLPS::IsCameraOnly() const {
-    return w0 & 0x4000000;
+    return w0 & CLPS_CAMERA_ONLY;
 }
 
 /* Five-word surface copy: one 64-bit record plus three words. Spelled with

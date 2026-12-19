@@ -122,7 +122,7 @@ struct daObjMarioCap_c : dEnemyBase_c {
     u8  pad_406[0x2];
     /* mHorzSpeed as saved by the sliding state each frame the cap is airborne;
        nothing in this file reads it back. */
-    s32 unk_408;                                /* 0x408 */
+    s32 mSavedHorzSpeed;                                /* 0x408 */
     /* Pop-in scale target, fix12: starts at 0x2000 (2.0), eased toward 0x1000
        (1.0) at 0x200 a frame while mScale.x chases it at 0x400 a frame. */
     s32 mPopScale;                              /* 0x40c */

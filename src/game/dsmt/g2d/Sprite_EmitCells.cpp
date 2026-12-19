@@ -57,11 +57,11 @@ void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU, 
 
                     G3_TexCoord(cellS, cellT);
                     G3_Vtx(cellWidth * col, y, 0);
-                    G3_TexCoord(cellS, cellT + 0x8000);
+                    G3_TexCoord(cellS, cellT + FX32_CONST(8));
                     G3_VtxYZ(y - cellHeight, 0);
-                    G3_TexCoord(cellS + 0x8000, cellT + 0x8000);
+                    G3_TexCoord(cellS + FX32_CONST(8), cellT + FX32_CONST(8));
                     G3_VtxXZ(cellWidth * (col + 1), 0);
-                    G3_TexCoord(cellS + 0x8000, cellT);
+                    G3_TexCoord(cellS + FX32_CONST(8), cellT);
                     G3_VtxYZ(y, 0);
                 }
             }

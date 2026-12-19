@@ -34,8 +34,8 @@
  */
 
 struct BMD_Bone {
-    u32 unk_00;
-    void *unk_04;          /* 0x04 - file-relative, fixed up on load */
+    u32 id;                /* 0x00 - BMD bone id (format, not read here) */
+    void *name;          /* 0x04 - name string; file-relative, fixed up on load */
     u8 pad_08[0x1c];
     /* 0x24 - rest-pose translation: BuildFromBmd copies it into the runtime
        ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
@@ -62,8 +62,8 @@ struct BMD_Bone {
    words at +0x04 and +0x0c, which is the evidence that both are file-relative
    offsets. size is the byte length of the command stream at data. */
 struct BMD_DisplayList {
-    u32 unk_00;
-    void *unk_04;          /* 0x04 - file-relative, fixed up on load */
+    u32 numTransforms;     /* 0x00 - length of transformIds (BMD format) */
+    void *transformIds;          /* 0x04 - transform-id list; file-relative, fixed up on load */
     u32 size;              /* 0x08 - bytes of packed DS commands at data */
     void *data;            /* 0x0c - file-relative, fixed up on load */
 };

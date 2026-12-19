@@ -114,73 +114,73 @@ LevelRec sKoopa3BossLevelInfo = {(struct CLPS_Block *)&sKoopa3BossClps,
                                 0x000000bf};
 
 CLPS_Block sKb3GClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3CClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3DClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3JClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3EClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3HClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3AClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3FClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3BClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00038fc4, 0x000000ff}, {0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 CLPS_Block sKb3IClpsBlock = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0002,
-    {{0x00000fc0, 0x000000ff}, {0x00038fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
 const BMAMaterialRecord sFRingMatAnimMaterials[1] = {{0xffff,
@@ -201,16 +201,16 @@ const BMAMaterialRecord sFRingMatAnimMaterials[1] = {{0xffff,
                                                     {0x01, 0x01, 0x0002}}}};
 
 CLPS_Block64 sKoopa3BossClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0004,
-    {{0x00038fc4, 0x000000ff},
-     {0x00038fc0, 0x000000ff},
-     {0x00238fc0, 0x000000ff},
-     {0x01038fc0, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH},
+     {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sKoopa3BossEntrances[4] = {

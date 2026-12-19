@@ -498,7 +498,7 @@ int daEykn_c::St_Attack_Main()
     if ((s16)(mAngle.y - mTurnRefAngleY) == 0) {
         if (DecIfAbove0_Byte(&mShotTimer) == 0 && StartEyeAnim() != 0)
             mShotTimer = 83;
-        unk_212 = 0xf0;
+        mUnusedTimer = 0xf0;
     }
 
     if (mSubState == 7) {
@@ -556,7 +556,7 @@ int daEykn_c::St_Attack_Main()
             Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
             PlayBank3SoundAt(NCS_SE_SCT_EYE_SHOT, &mCamSpacePos);
             mCircleTimer = kCircleFrames;
-            unk_212 = 0xf0;
+            mUnusedTimer = 0xf0;
             mShotTimer = 83;
             mCircleAngle = 0;
             ResetEyeAnim();
@@ -596,7 +596,7 @@ int daEykn_c::St_Attack_Main()
 
 int daEykn_c::St_Attack_Init()
 {
-    unk_212 = 0xf0;
+    mUnusedTimer = 0xf0;
     mShotTimer = 0;
     mCircleAngle = 0;
     mStateID = 1;

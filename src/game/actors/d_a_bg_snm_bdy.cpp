@@ -194,7 +194,7 @@ int daBgSnmBdy_c::InitResources()
     mHomeAngleX = mAngle.x;
     mHomeAngleY = mAngle.y;
     mHomeAngleZ = mAngle.z;
-    unk_3a4 = 0x5a;
+    mUnusedTimer = 0x5a;
     SetState(0);
     mTalkPlayer = 0;
     mShadowMat = IDENTITY_MATRIX4X3;

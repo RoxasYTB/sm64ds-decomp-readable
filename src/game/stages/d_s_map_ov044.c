@@ -68,10 +68,10 @@ LevelRec sKoopa1BossLevelInfo = {(struct CLPS_Block *)&sKoopa1BossClps,
                                 0x000000af};
 
 CLPS_Block sKoopa1BossClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0003,
-    {{0x00038fc4, 0x000000ff}, {0x00238fc0, 0x000000ff}, {0x01038fc0, 0x000000ff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(4, 0, 0, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 7, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
 StandardEntry sKoopa1BossEntrances[4] = {

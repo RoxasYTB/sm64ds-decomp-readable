@@ -4,9 +4,8 @@
  * exhaustively; see notes/minigame-provenance.md.
  *
  * FIELD NAMES, and the evidence behind each, are tabulated in
- * notes/smartball-provenance.md. ONE field keeps an unk_ name on purpose:
- * unk_039 has no reader anywhere in the tree, so there is nothing to name it
- * from.
+ * notes/smartball-provenance.md. mUnusedWallFlag has no reader anywhere in
+ * the tree, so it is named for where it is written.
  *
  * TWO FIELDS THAT USED TO SAY THAT ARE NAMED NOW, and the correction is worth
  * recording because it is the same mistake twice: both readers live OUTSIDE
@@ -71,9 +70,8 @@ struct cMgSmartball_ball_c : cMgSmartball_object_c {
                              function reports z >= 0x78000 in the x band
                              [0xd8000,0xe0000) as blocked -- the boundary the
                              ball just came through is solid behind it. */
-    u8  unk_039;      /* 0x039 -- cleared alongside mUpperWallSolid and by
-                          RestoreInitial; NOTHING IN THE TREE READS IT. No
-                          evidence, so no name. */
+    u8  mUnusedWallFlag;      /* 0x039 -- cleared alongside mUpperWallSolid and by
+                          RestoreInitial; NOTHING IN THE TREE READS IT. */
     u8 state3a;       /* 0x03a -- name carried over from the Obj view that
                           UpdatePhysics used to cast this class
                           to; gates most of that function's per-frame

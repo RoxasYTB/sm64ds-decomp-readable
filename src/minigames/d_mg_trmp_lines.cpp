@@ -197,8 +197,8 @@ void TrmpItem::ProjectToScreen(unsigned short scoreValue) {
 
 void TrmpItem::MotionSpinHover() {
     /* The spin axis and the reference direction, built on first use. */
-    static Vector3 sUnitY(0, 0x1000, 0);
-    static Vector3 sUnitZ(0, 0, 0x1000);
+    static Vector3 sUnitY(0, FX32_ONE, 0);
+    static Vector3 sUnitZ(0, 0, FX32_ONE);
 
     struct Vector3 normalCopy;
     struct Vector3 tangent;
@@ -222,8 +222,8 @@ void TrmpItem::SetMotionSpinHover() {
 
 void TrmpItem::MotionSpinDrift() {
     /* The spin axis and the reference direction, built on first use. */
-    static Vector3 sUnitY(0, 0x1000, 0);
-    static Vector3 sUnitZ(0, 0, 0x1000);
+    static Vector3 sUnitY(0, FX32_ONE, 0);
+    static Vector3 sUnitZ(0, 0, FX32_ONE);
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
@@ -244,8 +244,8 @@ void TrmpItem::SetMotionSpinDrift() {
 
 void TrmpItem::MotionSpinSway() {
     /* The spin axis and the reference direction, built on first use. */
-    static Vector3 sUnitY(0, 0x1000, 0);
-    static Vector3 sUnitZ(0, 0, 0x1000);
+    static Vector3 sUnitY(0, FX32_ONE, 0);
+    static Vector3 sUnitZ(0, 0, FX32_ONE);
 
     struct Vector3 normalCopy;
     struct Vector3 tangent;
@@ -270,9 +270,9 @@ void TrmpItem::SetMotionSpinSway() {
 void TrmpItem::MotionHover() {
     mPhase += 0x100;
     if (mPhase & 0x8000) {
-        mVel.y = 0xc00;
+        mVel.y = FX32_CONST(0.75);
     } else {
-        mVel.y = -0xc00;
+        mVel.y = -FX32_CONST(0.75);
     }
 }
 
@@ -287,10 +287,10 @@ void TrmpItem::MotionSway() {
 
     mPhase += 0x40;
 
-    distanceFromCenterY = mPos.y - 0x74000;
+    distanceFromCenterY = mPos.y - FX32_CONST(116);
     if (distanceFromCenterY < 0)
         distanceFromCenterY = -distanceFromCenterY;
-    xSpeed += FX_Div(distanceFromCenterY, 0x4c000) >> 3;
+    xSpeed += FX_Div(distanceFromCenterY, FX32_CONST(76)) >> 3;
 
     if (mPhase & 0x4000)
         mVel.x = xSpeed;
@@ -305,8 +305,8 @@ void TrmpItem::SetMotionSway() {
 
 void TrmpItem::MotionSpin() {
     /* The spin axis and the reference direction, built on first use. */
-    static Vector3 sUnitY(0, 0x1000, 0);
-    static Vector3 sUnitZ(0, 0, 0x1000);
+    static Vector3 sUnitY(0, FX32_ONE, 0);
+    static Vector3 sUnitZ(0, 0, FX32_ONE);
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
@@ -329,15 +329,15 @@ void TrmpItem::SetMotionSpin() {
 void TrmpItem::MotionBob() {
     int y = mPos.y;
     if (y > 0x80000) {
-        mVel.y = -0x1000;
+        mVel.y = -FX32_ONE;
         return;
     }
     if (y < -0x60000)
-        mVel.y = 0x1000;
+        mVel.y = FX32_ONE;
 }
 
 void TrmpItem::SetMotionBob() {
-    mVel.y = 0x1000;
+    mVel.y = FX32_ONE;
     mState = &TrmpItem::MotionBob;
 }
 
@@ -449,8 +449,8 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     VEC_Add(&negativeEndOffset, &halfSpan, &negativeEndOffset);
     VEC_Subtract(&positiveEndOffset, &halfSpan, &positiveEndOffset);
 
-    negativeEndOffset.y += 0xE000;
-    positiveEndOffset.y += 0xE000;
+    negativeEndOffset.y += FX32_CONST(14);
+    positiveEndOffset.y += FX32_CONST(14);
     negativeEndOffset.y >>= 1;
     positiveEndOffset.y >>= 1;
 
@@ -651,7 +651,7 @@ void TrmpItem::ProjectOnLine(TrampolineObjectCallbacks *jumper, Vector2 *current
     Vec3_Sub(&currentRelative, &currentPosition, &mPos);
     Vec3_Sub(&previousRelative, &previousPosition, &mPrevPos);
     // Only the current relative position receives this vertical offset.
-    currentRelative.y += 0xc000;
+    currentRelative.y += FX32_CONST(12);
     across = VEC_DotProduct(&mForward, &currentRelative);
     currentProjection->x = VEC_DotProduct(&mSide, &currentRelative);
     currentProjection->y = across;
@@ -688,7 +688,7 @@ void TrmpItem::Update() {
 
 void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, short motion) {
     /* The axis the starting rotation is built about, built on first use. */
-    static Vector3 sUnitY(0, 0x1000, 0);
+    static Vector3 sUnitY(0, FX32_ONE, 0);
 
     mPos.x = pos->x;
     mPos.y = pos->y;
@@ -758,7 +758,7 @@ void TrmpItem::Load() {
     mRingB.SetPolygonID(2);
     mRingC.SetPolygonID(3);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)sTrmpItemRingAModelFile.filePtr, sTrmpItemTextureAnim);
-    mTexAnim.SetFile(sTrmpItemTextureAnim, 0, 0x1000, 0);
+    mTexAnim.SetFile(sTrmpItemTextureAnim, 0, FX32_ONE, 0);
     Hide();
 }
 
@@ -925,7 +925,7 @@ void TrmpLine::Draw() {
     G3_LoadMtx43(m1.m);
     G3_MtxMode(GX_MTXMODE_POSITION);
     G3_LoadMtx43(m2.m);
-    G3_Scale(0x100000, 0x100000, 0x100000);
+    G3_Scale(FX32_CONST(256), FX32_CONST(256), FX32_CONST(256));
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
     G3_TexImageParam(GX_TEXFMT_PLTT16, GX_TEXGEN_NORMAL, GX_TEXSIZE_S32, GX_TEXSIZE_T64,
@@ -1297,14 +1297,14 @@ int TrmpLine::PushJumper() {
             Vec3_MulScalar(&halfLineForEnd, &mAxis, mHalfWidth);
             Vec3_Sub(&fromEnd, &currentPos, &halfLineForEnd);
 
-            if (fromStart.y < 0 && fromStart.y > -0x30000) {
-                if (fromStart.x > -0x8000 && fromStart.x < 0) {
+            if (fromStart.y < 0 && fromStart.y > -FX32_CONST(48)) {
+                if (fromStart.x > -FX32_CONST(8) && fromStart.x < 0) {
                     if (movementDelta.x > 0) {
                         ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 3;
                     }
                 }
             } else {
-                if (fromEnd.y < 0 && fromEnd.y > -0x30000 && fromEnd.x > 0 && fromEnd.x < 0x8000 &&
+                if (fromEnd.y < 0 && fromEnd.y > -FX32_CONST(48) && fromEnd.x > 0 && fromEnd.x < FX32_CONST(8) &&
                     movementDelta.x < 0) {
                     ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 3;
                 }
@@ -1424,7 +1424,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
 
     zAxis.x = 0;
     zAxis.y = 0;
-    zAxis.z = 0x1000;
+    zAxis.z = FX32_ONE;
     Vec3_Cross(&lineNormal, &mAxis, &zAxis);
     mNormal.x = lineNormal.x;
     mNormal.y = lineNormal.y;
@@ -1509,9 +1509,9 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
     PointDistance(&mContactPoint, &mContactMotion);
     ComputeNormals();
 
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
 
     bestObj = 0;
     selectedAcross = 0;
@@ -1608,7 +1608,7 @@ void TrmpLine::DrawAll() {
     G3_LoadMtx43(&gViewMtx);
     light.x = 0;
     light.y = 0;
-    light.z = -0xff8;
+    light.z = -FX32_CONST(0.998);
     Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -1757,14 +1757,14 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
             return 0;
     }
 
-    if (delta.Len() < 0x30000) {
+    if (delta.Len() < FX32_CONST(48)) {
         weightedYProduct = (long long)direction.y * 0xc00 + 0x800;
         weightedY = (int)(weightedYProduct >> 12);
         scaledDirection.x = direction.x;
         scaledDirection.y = direction.y;
         scaledDirection.y = weightedY;
         scaledDirectionLength = scaledDirection.Len();
-        direction.Scale(FX_Div(0x18000, scaledDirectionLength));
+        direction.Scale(FX_Div(FX32_CONST(24), scaledDirectionLength));
 
         adjustedStart.SetSum(&midpoint, &direction);
         adjustedEnd.SetDiff(&midpoint, &direction);

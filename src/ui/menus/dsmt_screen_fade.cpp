@@ -144,7 +144,7 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     fx32 scaled = FX_MUL(size, sinDist);
     int cosScaled = FX_CosIdx(fovyIdx) * 96;
     fx32 extent = FX_Div(scaled, cosScaled);
-    model->scale.z = FX_Div(extent, 0x5000);
+    model->scale.z = FX_Div(extent, FX32_CONST(5));
     model->scale.x = model->scale.z;
     Model_Update(model, &cam->viewMatrix);
     Model_Render(model);

@@ -24,6 +24,8 @@
 // through SoftFp_TrapFloatUnary or SoftFp_TrapFloatFloatResult with a packed exception code, the same helpers
 // _fadd uses, confirming this is one hand-written runtime block, not compiled C.
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);
 extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
@@ -318,14 +320,14 @@ _L408:
 _L414:
     add sp, sp, #0xc
     stmdb sp!, {lr}
-    mov r1, #0x40000002
+    mov r1, #SOFTFP_EXC_INEXACT | SOFTFP_OP_FSUB
     bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L42c:
     ldmia sp!, {r0, r1, r2}
     stmdb sp!, {lr}
-    mov ip, #0x4000000
+    mov ip, #SOFTFP_EXC_INVALID
     orr r2, r2, ip
     bl SoftFp_TrapFloatFloatResult
     ldmia sp!, {lr}

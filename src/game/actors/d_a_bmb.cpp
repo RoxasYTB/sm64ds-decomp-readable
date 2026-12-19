@@ -1131,7 +1131,7 @@ int daBmb_c::UpdateEatenByYoshi() {
 
         if (eatState == 3) {
             if (mWithMeshClsn.IsOnGround() != 0) {
-                unk_3f4 = 3;
+                mUnusedState = 3;
             }
         }
 

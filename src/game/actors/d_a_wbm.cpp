@@ -157,7 +157,7 @@ int daWbm_c::InitResources()
 
     mStateTimer = 0;
     mBounceCount = 0;
-    unk_3b4 = 0;
+    mUnusedValue = 0;
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
@@ -425,7 +425,7 @@ void daWbm_c::Land()
     mSquashSpeed = 0x600;
     mSquashScale = mScale.y;
     mBounceCount++;
-    unk_3b4 = 0;
+    mUnusedValue = 0;
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mBouncePhase = 0;

@@ -34,7 +34,7 @@ struct daBakubaku_c : dEnemyBase_c {
     Vector3 mTargetPos;          /* 0x418 */
     s32         mLungePhase;     /* 0x424 */
     u8          mMouthOpen;      /* 0x428 */
-    u8          unk_429;         /* 0x429 -- only cleared */
+    u8          mUnusedFlag;         /* 0x429 -- only cleared */
     u16         mChaseCooldown;  /* 0x42a -- gates the chase test */
     s32         mSplashParticle; /* 0x42c */
     s16         mAngTarget;      /* 0x430 */

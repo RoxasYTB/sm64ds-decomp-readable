@@ -212,7 +212,7 @@ void Ov007Figure::AimParticles() {
                 else if (mag >= 0x3e8)
                     t = 0x1000;
                 else
-                    t = FX_Div(mag - 0x1f4, 0x1f4);
+                    t = FX_Div(mag - 0x1f4, FX32_CONST(0.122));
                 frames -= t;
                 VEC_Fx16Normalize(&motion, &motion);
                 *(Vec3sWords *)&sys->direction = *(Vec3sWords *)&motion;

@@ -194,10 +194,10 @@ struct PathDef sCastleB1Paths[5] = {{0x0000, 0x0010, 0x00ff, 0x00ff, 0x00ff},
                                          {0x0046, 0x0006, 0x00ff, 0x00ff, 0x00ff}};
 
 CLPS_Block sObjC0WaterClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fe0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sCastleB1Area4Objects[2] = {
@@ -205,10 +205,10 @@ StandardEntry sCastleB1Area4Objects[2] = {
     {0x0050, 0x06a4, (s16)0xfaba, (s16)0xf894, (s16)0xff02, (s16)0x8000, 0x0000, 0x0af5}};
 
 CLPS_Block sObjC0SwitchClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 Area sCastleB1Areas[5] = {
@@ -246,20 +246,20 @@ ViewEntry sCastleB1Views[6] = {
     {0x0002, 0x00ff, 0x0ea6, (s16)0xfc4a, (s16)0xf4de, {0x0000, 0x0000}, (s16)0xce39, 0x0000}};
 
 CLPS_Block96 sCastleB1Clps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x000b,
-    {{0x04000fc0, 0x000000ff},
-     {0x00000fc0, 0x000000ff},
-     {0x00040fc0, 0x000000ff},
-     {0x01040fc5, 0x000000ff},
-     {0x01043fc5, 0x000000ff},
-     {0x00040fc4, 0x000000ff},
-     {0x00042fc4, 0x000000ff},
-     {0x00042fc0, 0x000000ff},
-     {0x00040fe0, 0x000000ff},
-     {0x01040fc4, 0x000000ff},
-     {0x00044fc4, 0x000000ff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_ONLY), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 5, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 4, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}},
 };
 
 DoorEntry sCastleB1Doors[8] = {

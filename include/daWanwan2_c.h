@@ -80,15 +80,15 @@ struct daWanwan2_c : dEnemyBase_c {
     /* Latched by UpdateChainEndActor once the actor it spawned at the last link
        is gone or has reached its state 5; after that it does nothing. */
     u8  mChainEndDone;                      /* 0x6c8 */
-    u8  unk_6c9;                            /* 0x6c9 -- InitResources sets 0x1f; not read in d_a_wanwan2.cpp */
+    u8  mUnusedAlpha;                            /* 0x6c9 -- InitResources sets 0x1f; not read in d_a_wanwan2.cpp */
     /* Frames until Behavior next spawns a COIN (in game mode 1); InitResources
        and Behavior set it to 200. */
     u16 mCoinTimer;                         /* 0x6ca */
-    s32 unk_6cc;                            /* 0x6cc -- InitResources sets 3; not read in d_a_wanwan2.cpp */
+    s32 mUnusedCount;                            /* 0x6cc -- InitResources sets 3; not read in d_a_wanwan2.cpp */
     /* uniqueID of the actor UpdateChainEndActor spawned at the last link
        (0 = none: not spawned yet, or finished). */
     s32 mChainEndActorID;                   /* 0x6d0 */
-    s32 unk_6d4;                            /* 0x6d4 -- zeroed by InitResources; not read in d_a_wanwan2.cpp */
+    s32 mUnusedWord;                            /* 0x6d4 -- zeroed by InitResources; not read in d_a_wanwan2.cpp */
     /* The six chain links, by UpdateChain: the link positions, then each
        link's velocity: its movement in the latest chain step scaled by
        3000/4096 (for link 0, the movement from the anchor 250 units behind the
@@ -96,7 +96,7 @@ struct daWanwan2_c : dEnemyBase_c {
        keeps its actor there. */
     Vector3             mLinkPos[6];                          /* 0x6d8 */
     Vector3             mLinkVel[6];                          /* 0x720 */
-    Vector3s            mUnk_768[6];                          /* 0x768 -- constructed and destroyed, never read in this class's source */
+    Vector3s            mUnusedLinkAngles[6];                          /* 0x768 -- constructed and destroyed, never read in this class's source */
     /* A lower bound on the Y that UpdateChain drifts link i toward (the
        link, placed 50 units from the one before it, can still end below it).
        Each is rewritten every step as the chomp's Y minus 200 units, or the

@@ -148,20 +148,20 @@ StandardEntry sVsIslandArea0Objects[5] = {
 };
 
 CLPS_Block96 sVsIslandClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0009,
-    {{0x01030fc0, 0x000000ff},
-     {0x00030fe3, 0x000000ff},
-     {0x00030fc0, 0x000000ff},
-     {0x00030fc8, 0x000000ff},
-     {0x00032fc8, 0x000000ff},
-     {0x00032fc4, 0x000000ff},
-     {0x00030fc2, 0x000000ff},
-     {0x00030fc4, 0x000000ff},
-     {0x00032fc2, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 3, CLPS_NO_VIEW, 6, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 8, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 8, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 2, 2, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sVsIslandArea0Star2Objects[7] = {

@@ -28,7 +28,7 @@ struct dScMgPanel_Banner {
 /* Sub-screen BG0 shake after a miss (Shake_StateLoseTry/Shake_StateShake);
    state indexes sPanelShakeStateTable. */
 struct dScMgPanel_Shake {
-    s32 unk_00;
+    s32 unusedWord;
     s32 offset; /* +0x04 -- SetSubBg0Offset y */
     u16 timer;  /* +0x08 */
     u8 active;  /* +0x0a */
@@ -84,7 +84,7 @@ struct dScMgPanel_c : dScMgBase_c {
     s32 mSlide;    /* 0x4660 fx32 */
     s32 mSlideY;   /* 0x4664 */
     s32 mSlideVel; /* 0x4668 */
-    s32 unk_466c;  /* 0x466c only ever written 0, by ResetRound */
+    s32 mUnusedSlideWord;  /* 0x466c only ever written 0, by ResetRound */
     u16 mHold; /* 0x4670 */
     u8 pad_4672[0x2];
     u8 mSlideOn;                          /* 0x4674 */
@@ -117,7 +117,7 @@ struct dScMgPanel_c : dScMgBase_c {
     u16 mResultTimer;     /* 0x4ec0 frames before the result: 0x40 once solved,
                              0x50 once out of credits, 0x10 to rewind;
                              Scene_StateResult/_StateGameOver count it down */
-    s16 unk_4ec2;         /* 0x4ec2 only ever written 0, by ResetRound */
+    s16 mUnusedDelay;         /* 0x4ec2 only ever written 0, by ResetRound */
     u16 mDelay;            /* 0x4ec4 countdown; the answer helpers clamp it at a signed 0 */
     u16 mScrollFrames;     /* 0x4ec6 Scene_StateResult counts the frames it runs
                               Scroll_Update; ResetRound clears it; nothing
@@ -156,7 +156,7 @@ struct dScMgPanel_c : dScMgBase_c {
     u8 mGoalFrame;    /* 0x4fe8 counts 2 down to 0 every 8 frames, then play
                          starts; DrawPanels draws the goal overlay with it */
     u8 mBusy;         /* 0x4fe9 a flip is still playing */
-    u8 unk_4fea;      /* 0x4fea only ever written 0 */
+    u8 mUnusedFlag;      /* 0x4fea only ever written 0 */
     u8 mCheckDelay;   /* 0x4feb UpdateTouch arms 0x28; CheckSolved counts it down
                          while a flip plays and compares the faces at 0 */
 

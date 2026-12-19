@@ -582,7 +582,7 @@ void MgCoins_StepPayoutLayout(void) {
                 int ret = -Mg_GetTopScreenYOffset();
                 sp.y = (ret - 0x10) << 0xc;
             }
-            sp.x = 0x60000;
+            sp.x = FX32_CONST(96);
             {
                 int c2 = sMgCoinsPayoutLeft;
                 if (c2 < 5)
@@ -637,7 +637,7 @@ void MgCoins_StepPayoutNext(void) {
                 int rx = -(row << 0x10);
                 int ret = -Mg_GetTopScreenYOffset();
                 sp.y = (ret - 0x10) << 0xc;
-                sp.x = 0x60000;
+                sp.x = FX32_CONST(96);
                 {
                     int c2 = sMgCoinsPayoutLeft;
                     if (c2 < 5) {
@@ -724,8 +724,8 @@ void Sprite::Launch(Vector2 *in) {
     Vector2 loc0;
     Vector2 loc2;
     mVisible = 1;
-    mPos.x = 0xc000;
-    mPos.y = 0xc000;
+    mPos.x = FX32_CONST(12);
+    mPos.y = FX32_CONST(12);
     mTarget.x = in->x;
     mTarget.y = in->y;
     loc0.SetDiff(&mTarget, &mPos);
@@ -752,7 +752,7 @@ void Sprite::Launch(Vector2 *in) {
 void Sprite::SendOff() {
     Vector2 a;
     Vector2 b;
-    mTarget.x = 0x80000;
+    mTarget.x = FX32_CONST(128);
     a.SetDiff(&mTarget, &mPos);
     b.SetScaled(&a, 0xc0);
     mStep.x = b.x;
@@ -806,9 +806,9 @@ void Sprite::Spend() {
     Vector2 b;
     Mg_LoseCredits(1);
     mVisible = 1;
-    mPos.x = 0xc000;
-    mPos.y = 0xc000;
-    mTarget.x = 0x80000;
+    mPos.x = FX32_CONST(12);
+    mPos.y = FX32_CONST(12);
+    mTarget.x = FX32_CONST(128);
     mTarget.y = ((-Mg_GetTopScreenYOffset()) - 0x10) << 12;
     a.SetDiff(&mTarget, &mPos);
     b.SetScaled(&a, 0xc0);
@@ -858,8 +858,8 @@ void Sprite::Return() {
     Vector2 v1;
     Vector2 v2;
     int a, b;
-    mTarget.x = 0xc000;
-    mTarget.y = 0xc000;
+    mTarget.x = FX32_CONST(12);
+    mTarget.y = FX32_CONST(12);
     v1.SetDiff(&mTarget, &mPos);
     v2.SetScaled(&v1, 0xc0);
     mStep.x = v2.x;
@@ -899,8 +899,8 @@ void Sprite::PlacePayout(Vector2 *in) {
     mPos.y = in->y;
     mDelay = 0;
     mVisible = 1;
-    mTarget.x = 0xc000;
-    mTarget.y = 0xc000;
+    mTarget.x = FX32_CONST(12);
+    mTarget.y = FX32_CONST(12);
     a.SetDiff(&mTarget, &mPos);
     b.SetScaled(&a, 0x100);
     mStep.x = b.x;

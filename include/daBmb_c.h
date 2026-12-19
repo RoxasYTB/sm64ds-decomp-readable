@@ -89,7 +89,7 @@ struct daBmb_c : dEnemyBase_c {
     u8                           mTurnCount;            /* 0x3f2 */
     /* Render draws nothing while this is 0. InitResources sets it to 1. */
     u8                           mShouldRender;         /* 0x3f3 */
-    u8                           unk_3f4;               /* 0x3f4 */
+    u8                           mUnusedState;               /* 0x3f4 */
     /* param1 & 7. 2 starts inert, 4 starts clear, anything else starts live. */
     u8                           mVariant;              /* 0x3f5 */
     /* Non-zero: Behavior detonates (Explode) and returns.

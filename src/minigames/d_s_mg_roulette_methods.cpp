@@ -12,7 +12,7 @@
 //   declares, keeps its char* parameter. mMeter stays bytes in
 //   the header, reached through the local RouletteStrip view. Most func_
 //   and data_ helpers are unnamed in symbols.txt.
-// - unk_53e0..unk_53f4 are only written in this unit (StartRound and phase 3), so
+// - mUnusedScale..mUnusedPayout are only written in this unit (StartRound and phase 3), so
 //   they stay unnamed.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -305,7 +305,7 @@ s32 dScMgRoulette_c::Behavior() {
                        negate/add and the two stack stores; `0x80000 -
                        mDealIndex * 0x10000` is 0x6e4. */
                     dealY = (int)(0 - (mDealIndex << 16)) + 0x80000;
-                    dealPos.x = 0x20000;
+                    dealPos.x = FX32_CONST(32);
                     dealPos.y = dealY;
                     RouletteRacer_AimAt(&mRacers[mDealIndex], &dealPos);
                     mDealIndex += 1;
@@ -392,7 +392,7 @@ s32 dScMgRoulette_c::Behavior() {
                     mScore += payout;
                 }
                 Mg_SaveRecordPair(mScore + SCENE_BONUS, 0);
-                unk_53f4 = 0;
+                mUnusedPayout = 0;
                 mDealIndex = 0;
                 mPhaseTimer = 90;
                 mPhase += 1;
@@ -587,13 +587,13 @@ void dScMgRoulette_c::StartRound(int /* arg */) {
 
     sRouletteLandedRacer = 0;
     mCameraPreset = 0;
-    unk_53e0 = 0x100;
-    unk_53ea = 0;
-    unk_53ec = 0;
-    unk_53ed = 0;
-    unk_53ee = 0;
-    unk_53ef = 0;
-    unk_53f0 = 0;
+    mUnusedScale = 0x100;
+    mUnusedTimer = 0;
+    mUnusedByteA = 0;
+    mUnusedByteB = 0;
+    mUnusedByteC = 0;
+    mUnusedByteD = 0;
+    mUnusedByteE = 0;
     mPhase = 1;
 
     MgCoins_Reset();
@@ -629,7 +629,7 @@ void RouletteRacer_SetTarget(RouletteRacer *racer, Vector2 *target) {
     racer->step.x = delta.x;
     racer->step.y = delta.y;
     if (racer->step.Normalize()) {
-        racer->step.Scale(0x18000);
+        racer->step.Scale(FX32_CONST(24));
     }
     if (racer->step.x < 0)
         racer->step.x = -racer->step.x;
@@ -646,16 +646,16 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
     goal.y = racer->target.y;
     if ((unsigned short)(short)(tile - 0x23) <= 1) {
         Vector2 centre = sRouletteTiles[tile];
-        int lo = centre.x + 0x8000;
-        int hi = centre.x + 0x18000;
+        int lo = centre.x + FX32_CONST(8);
+        int hi = centre.x + FX32_CONST(24);
         if (goal.x >= lo) {
             if (goal.x <= hi)
                 hi = goal.x;
             lo = hi;
         }
         goal.x = lo;
-        lo = centre.y - 0x20000;
-        hi = centre.y + 0x20000;
+        lo = centre.y - FX32_CONST(32);
+        hi = centre.y + FX32_CONST(32);
         if (goal.y >= lo) {
             if (goal.y <= hi)
                 hi = goal.y;
@@ -668,16 +668,16 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
     if (!Roulette_IsSingleTile(racer->tile))
         return;
     Vector2 centre = sRouletteTiles[tile];
-    int lo = centre.x - 0x10000;
-    int hi = centre.x + 0x10000;
+    int lo = centre.x - FX32_CONST(16);
+    int hi = centre.x + FX32_CONST(16);
     if (goal.x >= lo) {
         if (goal.x <= hi)
             hi = goal.x;
         lo = hi;
     }
     goal.x = lo;
-    lo = centre.y - 0xc000;
-    hi = centre.y + 0xc000;
+    lo = centre.y - FX32_CONST(12);
+    hi = centre.y + FX32_CONST(12);
     if (goal.y >= lo) {
         if (goal.y <= hi)
             hi = goal.y;
@@ -689,14 +689,14 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
 
 /* First call builds the goal at (0xc000, 0xc000) and registers ~Vector2. */
 void RouletteRacer_Init(RouletteRacer *racer) {
-    static Vector2 sRouletteRacerGoal(0xc000, 0xc000);
+    static Vector2 sRouletteRacerGoal(0xc000, FX32_CONST(12));
     RouletteRacer_SetVelocityToward(racer, &sRouletteRacerGoal, 0x80);
     racer->state = 7;
 }
 
 void RouletteRacer_PlaceAtStart(RouletteRacer *racer) {
-    racer->pos.x = 0xc000;
-    racer->pos.y = 0xc000;
+    racer->pos.x = FX32_CONST(12);
+    racer->pos.y = FX32_CONST(12);
     racer->target.x = racer->pos.x;
     racer->target.y = racer->pos.y;
     racer->step.x = 0;
@@ -1028,7 +1028,7 @@ void RouletteBoard_SetStateSpin(RouletteBoard *board) {
 
 void RouletteBoard::StateSpin() {
     int spin = mSpinSpeed;
-    int pull = FX_Div(FX_MUL(spin, spin), mBallRadius) - 0xc00;
+    int pull = FX_Div(FX_MUL(spin, spin), mBallRadius) - FX32_CONST(0.75);
 
     spin = mSpinSpeed;
     int scaled = FX_MUL(spin, 0x500);
@@ -1098,7 +1098,7 @@ void RouletteBoard::StateSlow() {
     spinAbs = mSpinSpeed - 0x140;
     if (spinAbs < 0)
         spinAbs = -spinAbs;
-    pull = FX_Div(FX_MUL(spinAbs, spinAbs), mBallRadius) - 0xc00;
+    pull = FX_Div(FX_MUL(spinAbs, spinAbs), mBallRadius) - FX32_CONST(0.75);
 
     mAngleStep = FX_Div(FX_MUL(mSpinSpeed, 0x500), mBallRadius);
 

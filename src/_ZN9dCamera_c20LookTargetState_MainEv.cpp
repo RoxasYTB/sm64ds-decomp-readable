@@ -27,16 +27,16 @@ int dCamera_c::LookTargetState_Main() {
         eye.x = p->x;
         eye.y = p->y;
         eye.z = p->z;
-        eye.y += 0x64000;
+        eye.y += FX32_CONST(100);
     }
-    eyeDist = 0x48000;
+    eyeDist = FX32_CONST(72);
     target = this->mLookTarget;
     if (target == 0) {
         aim.x = eye.x;
         aim.y = eye.y;
         aim.z = eye.z;
         if (((daPly_c *)this->mTargetPlayer)->mOwlFarCamera != 0) {
-            eyeDist = 0xd0000;
+            eyeDist = FX32_CONST(208);
         }
         horzAngle = this->mTargetPlayer->mAngle.y;
     } else {
@@ -52,9 +52,9 @@ int dCamera_c::LookTargetState_Main() {
         aim.z = sum.z;
         Vec3_AsrInPlace(&aim, 1);
         dist = Vec3_Dist(&eye, &aim);
-        if (dist > 0x30000) {
+        if (dist > FX32_CONST(48)) {
             Vec3_Sub(&diff, &aim, &eye);
-            scale = FX_Div(0x30000, dist);
+            scale = FX_Div(FX32_CONST(48), dist);
             Vec3_MulScalarInPlace(&diff, scale);
             Vec3_Add(&newAim, &eye, &diff);
             aim.x = newAim.x;
@@ -65,7 +65,7 @@ int dCamera_c::LookTargetState_Main() {
         {
             Vector3 *playerPos = &this->mTargetPlayer->mPos;
             s32 fallDist = Vec3_Dist(this->mLookTarget, playerPos);
-            s32 t = fallDist - 0x200000;
+            s32 t = fallDist - FX32_CONST(512);
             if (t > 0) {
                 s16 scaled = (((((s64)t) << 2) + 0x800) >> 12);
                 if (scaled > fall) {

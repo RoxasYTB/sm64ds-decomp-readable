@@ -128,7 +128,7 @@ void Mg_ResetBannerLayout(void) {
     sMgScoreDigitsY = 0x80;
 }
 
-dMgState_c::dMgState_c() : mState(-1), mTimer(0), unk_020(0), mSuspended(0) {}
+dMgState_c::dMgState_c() : mState(-1), mTimer(0), mUnusedValue(0), mSuspended(0) {}
 
 void dMgState_c::SetState(s32 state) {
     static Callback sEnterTable[20] = {
@@ -202,7 +202,7 @@ void dMgState_c::RoundClear_Update() {
         scene->CallStartRound(mState);
         mTimer = 0;
         mState = -1;
-        unk_020 = 0;
+        mUnusedValue = 0;
         mSuspended = 0;
     } else {
         if (mTimer != 0)
@@ -234,7 +234,7 @@ void dMgState_c::NextRound_Update() {
         scene->CallStartRound(mState);
         mTimer = 0;
         mState = -1;
-        unk_020 = 0;
+        mUnusedValue = 0;
         mSuspended = 0;
     } else {
         if (mTimer != 0)
@@ -266,7 +266,7 @@ void dMgState_c::RoundBanner5_Update() {
         scene->CallStartRound(mState);
         mTimer = 0;
         mState = -1;
-        unk_020 = 0;
+        mUnusedValue = 0;
         mSuspended = 0;
     } else {
         if (mTimer != 0)
@@ -327,7 +327,7 @@ void dMgState_c::UpdateRetryFadeOut() {
     scene->CallStartRound(mState);
     mTimer = 0;
     mState = -1;
-    unk_020 = 0;
+    mUnusedValue = 0;
     mSuspended = 0;
 }
 
@@ -361,7 +361,7 @@ void dMgState_c::Win_Update() {
     scene->CallStartRound(mState);
     mTimer = 0;
     mState = -1;
-    unk_020 = 0;
+    mUnusedValue = 0;
     mSuspended = 0;
 }
 
@@ -406,7 +406,7 @@ void dMgState_c::Lose_Update() {
         scene->CallStartRound(mState);
         mTimer = 0;
         mState = -1;
-        unk_020 = 0;
+        mUnusedValue = 0;
         mSuspended = 0;
     }
 }
@@ -474,7 +474,7 @@ void dMgState_c::UpdateAfterHidden() {
     g->CallStartRound(mState);
     mTimer = 0;
     mState = -1;
-    unk_020 = 0;
+    mUnusedValue = 0;
     mSuspended = 0;
 }
 
@@ -502,7 +502,7 @@ void dMgState_c::UpdateWaitThenResume() {
     scene->CallStartRound(mState);
     mTimer = 0;
     mState = -1;
-    unk_020 = 0;
+    mUnusedValue = 0;
     mSuspended = 0;
 }
 
@@ -533,7 +533,7 @@ void dMgState_c::RoundClearTop_Update() {
     scene->CallStartRound(mState);
     mTimer = 0;
     mState = -1;
-    unk_020 = 0;
+    mUnusedValue = 0;
     mSuspended = 0;
 }
 
@@ -589,7 +589,7 @@ void dMgState_c::ScoreThenRound_Update() {
         scene->CallStartRound(mState);
         mTimer = 0;
         mState = -1;
-        unk_020 = 0;
+        mUnusedValue = 0;
         mSuspended = 0;
     } else {
         if (mTimer != 0)
@@ -654,7 +654,7 @@ void dMgState_c::UpdateFadeThenResume() {
         FreeGfxSlotsById(0x1d);
         mTimer = 0;
         mState = -1;
-        unk_020 = 0;
+        mUnusedValue = 0;
         mSuspended = 0;
     } else {
         if (mTimer != 0)

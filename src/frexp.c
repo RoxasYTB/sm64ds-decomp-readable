@@ -10,10 +10,10 @@ double frexp(double x, int *eptr) {
     int ix;
     *eptr = 0;
     ix = hi & 0x7fffffff;
-    if ((ix >= 0x7ff00000) || ((ix | lo) == 0)) {
+    if ((ix >= FX32_CONST(524032)) || ((ix | lo) == 0)) {
         return x;
     }
-    if (ix < 0x100000) {
+    if (ix < FX32_CONST(256)) {
         x = _dmul(x, 0x1.0p54);
         hi = ((int *)(&x))[1];
         *eptr = -54;

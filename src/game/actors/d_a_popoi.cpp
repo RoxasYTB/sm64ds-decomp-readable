@@ -25,7 +25,7 @@
  *     still takes that object's address as daPopoi_StateRecord *.
  *   - Render calls dExtAnmModel_c::Render through a dExtAnmModel_c pointer, so it
  *     dispatches through vtable slot 5 as the ROM does.
- *   - unk_41c is only ever zeroed here, and nothing reads it in this file.
+ *   - mUnusedWord is only ever zeroed here, and nothing reads it in this file.
  *   - the Grab enter handler passes flags 0x40000000 to dExtAnmModel_c::SetAnim
  *     where every other state passes 0; what that bit does is not recovered.
  *   - the flag words passed to dCcAc_c::Init / dCcAcPos_c::Init
@@ -316,7 +316,7 @@ int daPopoi_c::EnterWanderState() {
     mStateTimer = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 170);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0x8000;
-    unk_41c = 0;
+    mUnusedWord = 0;
     mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -446,7 +446,7 @@ int daPopoi_c::EnterChaseState() {
     mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8 & 0x3f) + 170);
     mHorzSpeed = 0x6000;
     mTurnRate = 0;
-    unk_41c = 0;
+    mUnusedWord = 0;
     mAnmModel.speed = 0x2000;
     mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;

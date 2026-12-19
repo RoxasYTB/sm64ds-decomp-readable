@@ -128,16 +128,16 @@ ObjSubTable sMainGardenObjSubTables[8] = {
 };
 
 CLPS_Block64 sMainGardenClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0007,
-    {{0x00040fc4, 0x000000ff},
-     {0x00040fc2, 0x000000ff},
-     {0x00040fe3, 0x000000ff},
-     {0x00030fc4, 0x000000ff},
-     {0x00040fc9, 0x000000ff},
-     {0x01033fc4, 0x000000ff},
-     {0x01040fc0, 0x000000ff}},
+    {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 2, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 3, CLPS_NO_VIEW, 8, CLPS_WATER), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 9, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}},
 };
 
 PathNode sMainGardenPathNodes[12] = {

@@ -54,7 +54,7 @@ struct daMoray_c : dEnemyBase_c {
     /* Which mSegmentPos entry the first hit cylinder sits on: +1 per call of
        UpdateHitCylinders, wrapping to 0 after 6. */
     s32 mCylSegment;                                        /* 0x3fc */
-    s32 unk_400;                                            /* 0x400 -- zeroed by two state inits */
+    s32 mUnusedIdleWord;                                            /* 0x400 -- zeroed by two state inits */
     s32 mPathID;                                            /* 0x404 */
     s32 mVariant;                                           /* 0x408 */
     s32 mPathNodeCount;                                     /* 0x40c */

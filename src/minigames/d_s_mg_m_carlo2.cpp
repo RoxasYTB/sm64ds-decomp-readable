@@ -350,12 +350,12 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
 
     if (mSlot >= 0x14) {
         mPos.x = (0x70 - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
-        mPos.y = -0x30000;
+        mPos.y = -FX32_CONST(48);
         sMCarlo2CardsTail = this;
         mState = 1;
     } else if (mState == 0) {
         mPos.x = (0x70 - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
-        mPos.y = -0x30000;
+        mPos.y = -FX32_CONST(48);
         mState = 4;
         sMCarlo2CardsMoving++;
     } else {

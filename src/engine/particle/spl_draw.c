@@ -74,7 +74,7 @@ void SPLUtil_RotateY(int sin, int cos, MtxFx43 *mat) {
     mat->m[2][0] = sin;
     mat->m[3][0] = 0;
     mat->m[0][1] = 0;
-    mat->m[1][1] = 0x1000;
+    mat->m[1][1] = FX32_ONE;
     mat->m[2][1] = 0;
     mat->m[3][1] = 0;
     mat->m[0][2] = -sin;
@@ -138,7 +138,7 @@ void SPLDraw_Billboard(ManagerView *mgr, ParticleElement *ptcl) {
         mat.m[0][1] = FX_MUL(sin, sx);
         mat.m[3][0] = trans.x;
         mat.m[3][1] = trans.y;
-        mat.m[2][2] = 0x1000;
+        mat.m[2][2] = FX32_ONE;
         mat.m[3][2] = trans.z;
         mat.m[2][0] = 0;
         mat.m[1][1] = FX_MUL(cos, sy);
@@ -208,7 +208,7 @@ void SPLDraw_Child_Billboard(ManagerView *mgr, ParticleElement *ptcl) {
         mat.m[0][1] = FX_MUL(sin, sx);
         mat.m[3][0] = trans.x;
         mat.m[3][1] = trans.y;
-        mat.m[2][2] = 0x1000;
+        mat.m[2][2] = FX32_ONE;
         mat.m[3][2] = trans.z;
         mat.m[2][0] = 0;
         mat.m[1][1] = FX_MUL(cos, sy);
@@ -307,7 +307,7 @@ void SPLDraw_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl) {
         sy2 = FX_MUL(sy, (stretch + 0x1000));
 
         mat.m[0][0] = FX_MUL(dir.x, sx);
-        mat.m[2][2] = 0x1000;
+        mat.m[2][2] = FX32_ONE;
         mat.m[3][0] = trans.x;
         mat.m[3][1] = trans.y;
         mat.m[3][2] = trans.z;
@@ -404,7 +404,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
         sy2 = FX_MUL(sy, (stretch + 0x1000));
 
         mat.m[0][0] = FX_MUL(dir.x, sx);
-        mat.m[2][2] = 0x1000;
+        mat.m[2][2] = FX32_ONE;
         mat.m[3][0] = trans.x;
         mat.m[3][1] = trans.y;
         mat.m[3][2] = trans.z;

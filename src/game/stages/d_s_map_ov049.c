@@ -60,10 +60,10 @@ LevelRec sTestMapBLevelInfo = {(struct CLPS_Block *)&sTestMapBClps,
                                 0x0000002f};
 
 CLPS_Block sTestMapBClps = {
-    0x53504c43,
-    0x0008,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0001,
-    {{0x00040fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
 struct PathDef sTestMapBPaths[10] = {

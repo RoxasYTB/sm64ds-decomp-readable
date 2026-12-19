@@ -19,7 +19,7 @@ void Camera_LoadProjection(Ov007Camera *cam) {
 
     a = cam->fovy >> 4;
     G3i_PerspectiveW_(FX_SinIdx(a), FX_CosIdx(a), (cam->aspect >> 20), cam->nearZ, cam->farZ,
-                      0x1000, 1, (Matrix4x3 *)cam->projMatrix);
+                      FX32_ONE, 1, (Matrix4x3 *)cam->projMatrix);
 
     G3_StoreMtx(0);
 }

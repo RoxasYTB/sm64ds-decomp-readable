@@ -6,7 +6,7 @@ void Model_ResetPlacement(Ov007Model *model) {
     model->pos.z = 0;
     model->pos.y = model->pos.z;
     model->pos.x = model->pos.y;
-    model->scale.z = 0x1000;
+    model->scale.z = FX32_ONE;
     model->scale.y = model->scale.z;
     model->scale.x = model->scale.y;
     model->rotZ = 0;

@@ -25,6 +25,8 @@
 // exception code -- the same helpers _dadd and _dmul use, confirming this
 // is one hand-written runtime block, not compiled C.
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern double SoftFp_TrapDoubleUnary(double a, int op);
 extern double SoftFp_TrapDoubleDoubleResult(double a, double b, int op);
@@ -394,7 +396,7 @@ _L4e0:
     bx lr
 _L52c:
     ldmia sp!, {r0, r1, r2, r3}
-    ldr ip, =0x04000092
+    ldr ip, =SOFTFP_EXC_INVALID | SOFTFP_OP_DSUB
     stmdb sp!, {ip}
     bl SoftFp_TrapDoubleDoubleResult
     add sp, sp, #4
@@ -402,7 +404,7 @@ _L52c:
     bx lr
 _L548:
     add sp, sp, #0x10
-    ldr r2, =0x40000092
+    ldr r2, =SOFTFP_EXC_INEXACT | SOFTFP_OP_DSUB
     bl SoftFp_TrapDoubleUnary
     ldmia sp!, {r4, lr}
     bx lr

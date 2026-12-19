@@ -18,7 +18,7 @@
 struct msg;
 struct Message {
     u8 pad_000[0x196];
-    u8 unk_196; /* 0x196 */
+    u8 pad_196; /* 0x196 */
 #ifdef __cplusplus
     /* methods */
 

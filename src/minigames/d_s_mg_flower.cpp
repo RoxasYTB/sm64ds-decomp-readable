@@ -103,7 +103,7 @@ void dScMgFlower_c::UpdatePetals() {
             mPetals[i].fallSpeed = 0x4000;
         mPetals[i].pos.x += mPetals[i].driftX;
         mPetals[i].pos.y += mPetals[i].fallSpeed;
-        if (mPetals[i].pos.y >= 0x100000)
+        if (mPetals[i].pos.y >= FX32_CONST(256))
             mPetals[i].active = 0;
         else
             mPetalsSettled = 0;
@@ -152,10 +152,10 @@ void dScMgFlower_c::DealPetals() {
     for (petalIndex = 0; petalIndex < mPetalsLeft; petalIndex++) {
         mPetals[petalIndex].angle = baseAngle + petalIndex * 0x10000 / mPetalsLeft;
         mPetals[petalIndex].pos.x = 0;
-        mPetals[petalIndex].pos.y = 0x30000;
+        mPetals[petalIndex].pos.y = FX32_CONST(48);
         mPetals[petalIndex].pos.Rotate(mPetals[petalIndex].angle);
-        mPetals[petalIndex].pos.x += 0x80000;
-        mPetals[petalIndex].pos.y += 0x60000;
+        mPetals[petalIndex].pos.x += FX32_CONST(128);
+        mPetals[petalIndex].pos.y += FX32_CONST(96);
         mPetals[petalIndex].active = 1;
     }
     for (shuffleIndex = 0; shuffleIndex < mPetalsLeft; shuffleIndex++) {
@@ -300,7 +300,7 @@ s32 dScMgFlower_c::Behavior() {
                         mPetals[attachedIndex].released != 1) {
                         int withinGrabRadius;
                         toCursor.SetDiff(&mPetals[attachedIndex].pos, &mCursor);
-                        withinGrabRadius = toCursor.Len() < 0x18000;
+                        withinGrabRadius = toCursor.Len() < FX32_CONST(24);
                         if (withinGrabRadius != 0) {
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_CHIGIRU);
                             mPetals[attachedIndex].held = 1;
@@ -321,7 +321,7 @@ s32 dScMgFlower_c::Behavior() {
                         if (mPetals[freeIndex].active != 0 && mPetals[freeIndex].held != 1) {
                             int withinGrabRadius2;
                             toCursor2.SetDiff(&mPetals[freeIndex].pos, &mCursor);
-                            withinGrabRadius2 = toCursor2.Len() < 0x18000;
+                            withinGrabRadius2 = toCursor2.Len() < FX32_CONST(24);
                             if (withinGrabRadius2 != 0) {
                                 mPetals[freeIndex].held = 1;
                                 mPetals[freeIndex].driftX = 0;

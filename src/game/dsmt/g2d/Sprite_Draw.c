@@ -17,7 +17,7 @@ void Sprite_Draw(Ov007Sprite *sprite) {
         if (shadowAlpha < 0) {
             shadowAlpha = 0;
         }
-        G3_Scale(sprite->shadowScaleX, sprite->shadowScaleY, 0x1000);
+        G3_Scale(sprite->shadowScaleX, sprite->shadowScaleY, FX32_ONE);
         Sprite_DrawQuad(sprite, 0, shadowAlpha & 0xff, sprite->shadowPolygonId, 0, &sprite->shadowOffset.x);
     }
     G3_PopMtx(1);

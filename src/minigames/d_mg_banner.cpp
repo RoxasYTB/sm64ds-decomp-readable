@@ -1383,9 +1383,9 @@ void MgBanner::StartWaveBurst() {
     mBehavior = &MgBanner::UpdateWave;
     mRender = &MgBanner::DrawWave;
 
-    Vector2 burstVel(0, -0x2000);
-    Vector2 liftVel(0, -0x1800);
-    Vector2 ringOffset(0, -0x4000);
+    Vector2 burstVel(0, -FX32_CONST(2));
+    Vector2 liftVel(0, -FX32_CONST(1.5));
+    Vector2 ringOffset(0, -FX32_CONST(4));
 
     Vector2 center(mX << 12, mY << 12);
     Vector2 spawnPos, spawnVel;
@@ -1457,7 +1457,7 @@ void MgBanner::DrawPopSpinA() {
             if (mTimer >= 0x14000) {
                 v = 0x1000;
             } else {
-                int t = FX_Div(0x1000, 0x18000);
+                int t = FX_Div(FX32_ONE, FX32_CONST(24));
                 v -= FX_MUL(mTimer, t);
                 v = FX_Inv(v);
             }
@@ -1504,7 +1504,7 @@ void MgBanner::DrawPopSpinB() {
             if (mTimer >= 0x14000) {
                 v = 0x1000;
             } else {
-                int t = FX_Div(0x1000, 0x18000);
+                int t = FX_Div(FX32_ONE, FX32_CONST(24));
                 v -= FX_MUL(mTimer, t);
                 v = FX_Inv(v);
             }
@@ -1624,12 +1624,12 @@ void MgBanner::DrawZoomA() {
             if (val < 0x14000) {
                 int t;
                 d = FX_MUL(val, 0x100);
-                t = FX_Div(d, 0x1400);
+                t = FX_Div(d, FX32_CONST(1.25));
                 scale = FX_MUL(t, 0x1400);
             } else {
                 int a = FX_MUL((val - 0x14000), 0x66);
                 int b = 0x1400 - a;
-                int t = FX_Div(b - 0x1000, 0x400);
+                int t = FX_Div(b - 0x1000, FX32_CONST(0.25));
                 scale = (0x1000 - t) + FX_MUL(t, 0x1400);
                 d = b;
             }
@@ -1686,12 +1686,12 @@ void MgBanner::DrawZoomB() {
             if (val < 0x14000) {
                 int t;
                 d = FX_MUL(val, 0x100);
-                t = FX_Div(d, 0x1400);
+                t = FX_Div(d, FX32_CONST(1.25));
                 scale = FX_MUL(t, 0x1400);
             } else {
                 int a = FX_MUL((val - 0x14000), 0x66);
                 int b = 0x1400 - a;
-                int t = FX_Div(b - 0x1000, 0x400);
+                int t = FX_Div(b - 0x1000, FX32_CONST(0.25));
                 scale = (0x1000 - t) + FX_MUL(t, 0x1400);
                 d = b;
             }
@@ -1748,9 +1748,9 @@ void MgBanner::SetupZoomBurst() {
     mTimer = 0;
     mTimerEnd = (((mOamCount + 1) << 2) + 0x1e) << 0xc;
 
-    Vector2 burstVel(0, -0x2000);
-    Vector2 liftVel(0, -0x1800);
-    Vector2 ringOffset(0, -0x4000);
+    Vector2 burstVel(0, -FX32_CONST(2));
+    Vector2 liftVel(0, -FX32_CONST(1.5));
+    Vector2 ringOffset(0, -FX32_CONST(4));
 
     Vector2 center(mX << 12, mY << 12);
     Vector2 spawnPos, spawnVel;

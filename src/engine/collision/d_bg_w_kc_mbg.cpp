@@ -74,7 +74,7 @@ void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 a
     prevInvScaledMat = invScaledMat;
     *(Mtx43 *)&scaledMat = scratch.scaled;
     scratch.up.x = 0;
-    scratch.up.y = 0x1000;
+    scratch.up.y = FX32_ONE;
     scratch.up.z = 0;
     WorldToLocalDirection(scratch.up, upAxis);
     filterByMoveDir = false;
@@ -117,7 +117,7 @@ void dBgW_KcMbg::Transform(const Matrix4x3 &mtx, s16 angle) {
 
     Vector3 up;
     up.x = 0;
-    up.y = 0x1000;
+    up.y = FX32_ONE;
     up.z = 0;
     WorldToLocalDirection(up, upAxis);
 
@@ -136,7 +136,7 @@ void dBgW_KcMbg::Transform(const Matrix4x3 &mtx, s16 angle) {
         Vector3 localDir;
         WorldToLocalDirection(moveDir, localDir);
         SetDepthDir(&localDir);
-        SetDepthDirMinDot(0xe66);
+        SetDepthDirMinDot(FX32_CONST(0.9));
         ClearShallowOnly();
     } else {
         SetShallowOnly();

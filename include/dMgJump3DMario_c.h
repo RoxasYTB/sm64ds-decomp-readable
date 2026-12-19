@@ -106,7 +106,7 @@ struct dMgJump3DMario_c : dMg3DHeyhoObjAdapter_c {
     int LoadResources();
 
     dExtAnmModel_c mAnmModel; /* 0x4c */
-    u8 unk_0b0[0x08];     /* 0xb0 -- untouched by every member; proven only by sizeof */
+    u8 pad_0b0[0x08];     /* 0xb0 -- untouched by every member; proven only by sizeof */
 };
 
 typedef char dMg3DHeyhoObjAdapter_c_size_must_be_0x4c[

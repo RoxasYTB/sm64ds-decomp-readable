@@ -2070,8 +2070,8 @@ int StaffRoll::CountUnlockedCharacters() {
 }
 
 void StaffRoll::Reset() {
-    unk1f0 = 0;
-    unk1f4 = 0;
+    unusedWordA = 0;
+    unusedWordB = 0;
     kiraStar = 0;
     holdOrbit = 0;
     this->DeactivateStars();

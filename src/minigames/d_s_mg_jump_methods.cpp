@@ -225,10 +225,10 @@ s32 dScMgJump_c::InitResources()
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
     G2_SetBG0Priority(1);
-    fov = FX_Div(0xc0000, FX_SinCosTable_[256 * 2]);
+    fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]);
 
     this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -0x64000;
+    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
     this->mCameras[0].mLookAt.z = 0;
     this->mCameras[0].mPos.x = 0;
     this->mCameras[0].mPos.y = 0;
@@ -237,7 +237,7 @@ s32 dScMgJump_c::InitResources()
     Camera_UpdateMatrices(&mCameras[0]);
 
     this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = 0x82000;
+    this->mCameras[1].mLookAt.y = FX32_CONST(130);
     this->mCameras[1].mLookAt.z = 0;
     this->mCameras[1].mPos.x = 0;
     this->mCameras[1].mPos.y = 0;
@@ -440,7 +440,7 @@ s32 dScMgJump_c::Render()
         Vector3 m;
         m.x = 0;
         m.y = 0;
-        m.z = -0xff8;
+        m.z = -FX32_CONST(0.998);
         Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -451,7 +451,7 @@ s32 dScMgJump_c::Render()
         Vector3 m;
         m.x = 0;
         m.y = 0;
-        m.z = -0xff8;
+        m.z = -FX32_CONST(0.998);
         Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_1, m.x, m.y, m.z);
     }

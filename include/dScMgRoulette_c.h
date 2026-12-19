@@ -44,7 +44,7 @@ struct RouletteRacer {
     s16 payout;   /* 0x2e, GetPayout's multiplier for the winning tile */
     s16 hop;      /* 0x30 */
     u8 state;     /* 0x32 */
-    u8 unk33;     /* 0x33 */
+    u8 pad33;     /* 0x33 */
 };
 
 typedef char RouletteRacer_size_must_be_0x34[sizeof(RouletteRacer) == 0x34 ? 1 : -1];
@@ -108,7 +108,7 @@ struct dScMgRoulette_c : dScMgSingle3DBase_c {
     RouletteRacer mRacers[5]; /* 0x51a8 */
     u8 mMeter[4][0x18];       /* 0x52ac -- strips for payouts 12, 6, 3, 2 */
     RouletteBoard mBoard;     /* 0x530c */
-    s32   unk_53e0;        /* 0x53e0 -- reset to 0x100; not read in this TU */
+    s32   mUnusedScale;        /* 0x53e0 -- reset to 0x100; not read in this TU */
     s16 mCameraPreset;     /* 0x53e4 -- Render copies row n of the camera
                                 tables (sRouletteCameraPresetPosX / _0213e370 at stride
                                 0xc, and _0213e2e0 for the angle) into
@@ -119,16 +119,16 @@ struct dScMgRoulette_c : dScMgSingle3DBase_c {
                                 landed tile, 4 announces the result */
     s16   mPhaseTimer;       /* 0x53e8 -- counted down in every phase; each
                                 phase reloads it on entry */
-    s16   unk_53ea;          /* 0x53ea */
-    u8    unk_53ec;          /* 0x53ec */
-    u8    unk_53ed;          /* 0x53ed */
-    u8    unk_53ee;          /* 0x53ee */
-    u8    unk_53ef;          /* 0x53ef */
-    u8    unk_53f0;          /* 0x53f0 */
+    s16   mUnusedTimer;          /* 0x53ea */
+    u8    mUnusedByteA;          /* 0x53ec */
+    u8    mUnusedByteB;          /* 0x53ed */
+    u8    mUnusedByteC;          /* 0x53ee */
+    u8    mUnusedByteD;          /* 0x53ef */
+    u8    mUnusedByteE;          /* 0x53f0 */
     u8    pad_53f1[0x1];
     s16   mScore;            /* 0x53f2 -- the payout summed over the racers;
                                 phase 4 compares it against mTargetScore */
-    s16   unk_53f4;          /* 0x53f4 -- cleared when the payout is posted */
+    s16   mUnusedPayout;          /* 0x53f4 -- cleared when the payout is posted */
     s16   mTargetScore;      /* 0x53f6 -- one per racer that missed the winning
                                 tile; the bar mScore has to beat */
     s32   mDealIndex;        /* 0x53f8 -- how many racers have been dealt out;

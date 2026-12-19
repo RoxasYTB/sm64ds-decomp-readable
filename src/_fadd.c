@@ -28,6 +28,8 @@
 // helper the double-precision primitives use, confirming this is one hand-written
 // runtime block, not compiled C.
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatUnary(float a, int op);
 extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
@@ -314,7 +316,7 @@ _L3f0:
     add sp, sp, #0xc
     sub r0, r0, #0x60000000
     stmdb sp!, {lr}
-    mov r1, #0x10000001
+    mov r1, #SOFTFP_EXC_OVERFLOW | SOFTFP_OP_FADD
     bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
@@ -323,14 +325,14 @@ _L40c:
     orr r0, r2, r0, lsr #8
     add r0, r0, #0x1f000000
     stmdb sp!, {lr}
-    mov r1, #0x10000001
+    mov r1, #SOFTFP_EXC_OVERFLOW | SOFTFP_OP_FADD
     bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr
 _L42c:
     ldmia sp!, {r0, r1, r2}
     stmdb sp!, {lr}
-    mov ip, #0x4000000
+    mov ip, #SOFTFP_EXC_INVALID
     orr r2, r2, ip
     bl SoftFp_TrapFloatFloatResult
     ldmia sp!, {lr}
@@ -338,7 +340,7 @@ _L42c:
 _L448:
     add sp, sp, #0xc
     stmdb sp!, {lr}
-    mov r1, #0x40000001
+    mov r1, #SOFTFP_EXC_INEXACT | SOFTFP_OP_FADD
     bl SoftFp_TrapFloatUnary
     ldmia sp!, {lr}
     bx lr

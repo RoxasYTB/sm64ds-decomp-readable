@@ -95,20 +95,20 @@ StandardEntry sPeachSliderEntrances[5] = {
 };
 
 CLPS_Block96 sPeachSliderClps = {
-    0x53504c43,
+    CLPS_TAG,
+    CLPS_ENTRY_STRIDE,
     0x0008,
-    0x0008,
-    {{0x01000fc0, 0x000000ff},
-     {0x00000fc0, 0x000000ff},
-     {0x00280fc0, 0x000000ff},
-     {0x00043fc4, 0x000000ff},
-     {0x0000dfc4, 0x000000ff},
-     {0x0100dfc4, 0x000000ff},
-     {0x0080dfc4, 0x000000ff},
-     {0x0078dfc4, 0x000000ff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff},
-     {0xffffffff, 0xffffffff}},
+    {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(5, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 3, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 5, 4, CLPS_NO_VIEW, 1, 0), CLPS_NO_PATH},
+     {CLPS_W0(0, 5, 4, CLPS_NO_VIEW, 1, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH},
+     {CLPS_W0(16, 5, 4, CLPS_NO_VIEW, 1, 0), CLPS_NO_PATH},
+     {CLPS_W0(15, 5, 4, CLPS_NO_VIEW, 1, 0), CLPS_NO_PATH},
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY,
+     CLPS_UNUSED_ENTRY},
 };
 
 StandardEntry sPeachSliderArea0Star1Objects[9] = {

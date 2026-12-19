@@ -442,7 +442,7 @@ void dScMgSound_c::ResetRound() {
         mPops[popSlot].active = 0;
         mPops[popSlot].visible = 0;
         mPops[popSlot].sprite = 0;
-        mPops[popSlot].unk_1f = 0;
+        mPops[popSlot].unusedFlag = 0;
         mPops[popSlot].active = 0; /* stored twice, as in the ROM */
         mPops[popSlot].state = 0;
         mPops[popSlot].phase = 0;

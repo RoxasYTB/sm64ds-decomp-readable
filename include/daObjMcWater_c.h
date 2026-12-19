@@ -25,10 +25,10 @@
  */
 
 struct daObjMcWater_c : dBgActor_c {
-    u8 unk_31e[0x2];
+    u8 pad_31e[0x2];
     dExtAnmTexSRT_c mTexTransformer; /* 0x320 -- Behavior re-forces
                                            speed to 0x1000 every frame */
-    u8 unk_334[0x4];                 /* 0x334 -- allocation tail; nothing
+    u8 pad_334[0x4];                 /* 0x334 -- allocation tail; nothing
                                            in the eight matched bodies reads
                                            or writes it */
 

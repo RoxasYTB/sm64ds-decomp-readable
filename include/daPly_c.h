@@ -805,7 +805,7 @@ struct daPly_c : dActor_c {
        0 otherwise. */
     u16 mAirDrainCounter;   /* 0x6ca */
     /* St_Jump_Init zeroes it; no reader in the matched code. */
-    u16 unk_6cc;            /* 0x6cc */
+    u16 mUnusedJumpWord;            /* 0x6cc */
     u16 mStateFlags;            /* 0x6ce */
     u16 mMegaKillCount;            /* 0x6d0 */
     s16 mDesiredAngleY;            /* 0x6d2 */
@@ -852,7 +852,7 @@ struct daPly_c : dActor_c {
     u8 mDashBoostTimer;     /* 0x6ed */
     /* St_YoshiPower_Main sets it to 1 when the swallowed object's v18() is
        4 or 2, St_YoshiPower_Init clears it; no reader in the matched code. */
-    u8  unk_6ee;            /* 0x6ee */
+    u8  mUnusedYoshiPowerFlag;            /* 0x6ee */
     u8 pad_6ef[0x1];
     /* Turn ramp in UpdateWalkingSpeed's walk turning (input mode byte
        gControllerInputsTouching == 0, stick at least 0xa00): counts up to 0x18 while the

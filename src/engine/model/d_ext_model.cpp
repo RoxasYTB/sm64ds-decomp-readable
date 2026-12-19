@@ -478,7 +478,7 @@ int dExtBlendAnmModel_c::InitBlendBuffer(char *file) {
 void dExtBlendAnmModel_c::UpdateVerts() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
-    if (blendWeight < 0x1000) {
+    if (blendWeight < FX32_ONE) {
         data.BlendBones(blendWeight);
     } else {
         data.UpdateVertsUsingBones();
@@ -488,7 +488,7 @@ void dExtBlendAnmModel_c::UpdateVerts() {
 void dExtBlendAnmModel_c::Virtual10(Matrix4x3 &mat) {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
-    if (blendWeight < 0x1000) {
+    if (blendWeight < FX32_ONE) {
         data.BlendBones(blendWeight);
     } else {
         dExtSimpleModel_c::Virtual10(mat);
@@ -507,7 +507,7 @@ void dExtBlendAnmModel_c::Virtual18(u32 mat, const Vector3 *scale) {
 
 void dExtBlendAnmModel_c::Advance() {
     dExtFrameCtrl_c::Advance();
-    if (blendWeight < 0x1000) {
+    if (blendWeight < FX32_ONE) {
         blendWeight += blendStep;
     }
 }
@@ -522,10 +522,10 @@ void dExtBlendAnmModel_c::SetAnim(BCA_File &animFile, int numBlendFrames, int fl
         static_cast<dExtFrameCtrl_c &>(*this).SetAnimation(animFile.numFrames, flags, speed,
                                                            startFrame);
         if (numBlendFrames <= 0) {
-            blendWeight = 0x1000;
+            blendWeight = FX32_ONE;
         } else {
             blendWeight = 0;
-            blendStep = FX_Div(0x1000, (numBlendFrames + 1) << 12);
+            blendStep = FX_Div(FX32_ONE, (numBlendFrames + 1) << 12);
         }
     }
 }
@@ -736,7 +736,7 @@ void dExtShadowModel_c::RenderAll() {
             ModelComponents *model = node->data;
             MTX_Scale43_Veneer(&gScratchMtx, node->scale.x, node->scale.y, node->scale.z);
             MTX_Concat43(&gScratchMtx, node->mat, &gScratchMtx);
-            gScratchMtx.t.y += 0x2000;
+            gScratchMtx.t.y += FX32_CONST(2);
             MTX_Concat43(&gScratchMtx, &gViewMtx, &gScratchMtx);
             model->SetShadowMask(node->opacity);
             model->Render(&gScratchMtx, 0);
@@ -761,7 +761,7 @@ void dExtShadowModel_c::RenderAll() {
  * base step. */
 dExtFrameCtrl_c::dExtFrameCtrl_c() {
     currFrame = 0;
-    speed = 0x1000;
+    speed = FX32_ONE;
 }
 
 /* The destructor, first among the class's virtuals and so its key function.
@@ -772,8 +772,8 @@ dExtFrameCtrl_c::~dExtFrameCtrl_c() {}
 
 void dExtFrameCtrl_c::Advance() {
     u32 f = numFramesAndFlags;
-    s32 len = f & ~0xc0000000;
-    if ((f & 0xc0000000) == 0) {
+    s32 len = f & ~ANIM_FLAG_MASK;
+    if ((f & ANIM_FLAG_MASK) == 0) {
         currFrame = (currFrame + speed + len) % len;
     } else {
         currFrame += speed;
@@ -793,29 +793,29 @@ void dExtFrameCtrl_c::SetAnimation(u16 numFrames, int flags, fx32 speed, u16 sta
 
 u32 dExtFrameCtrl_c::GetFrameCount() const {
     u32 v = numFramesAndFlags;
-    return ((v & 0x3fffffff) << 4) >> 16;
+    return ((v & ANIM_FRAME_COUNT_MASK) << 4) >> 16;
 }
 
 void dExtFrameCtrl_c::SetFlags(int flags) {
-    numFramesAndFlags = (numFramesAndFlags & 0x3fffffff) | flags;
+    numFramesAndFlags = (numFramesAndFlags & ANIM_FRAME_COUNT_MASK) | flags;
 }
 
 int dExtFrameCtrl_c::GetFlags() {
-    return numFramesAndFlags & 0xC0000000;
+    return numFramesAndFlags & ANIM_FLAG_MASK;
 }
 
 int dExtFrameCtrl_c::Finished() {
     u32 f = numFramesAndFlags;
     int cur = currFrame;
-    return cur >= (int)((f & 0x3fffffff) - 1);
+    return cur >= (int)((f & ANIM_FRAME_COUNT_MASK) - 1);
 }
 
 bool dExtFrameCtrl_c::WillHitFrame(int frame) const {
     s32 f = frame << 12;
     s32 next = currFrame + speed;
-    s32 num = numFramesAndFlags & ~0xc0000000;
+    s32 num = numFramesAndFlags & ~ANIM_FLAG_MASK;
 
-    if ((numFramesAndFlags & 0xc0000000) == 0) {
+    if ((numFramesAndFlags & ANIM_FLAG_MASK) == 0) {
         if (next < 0) {
             next = (next + num) % num;
             if ((f >= 0 && f < currFrame) || (next <= f && f < num))

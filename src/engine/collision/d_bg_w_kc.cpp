@@ -33,7 +33,7 @@ bool dBgW_Kc::IsNearZeroDivisor(int value) {
 
 /* True when a face normal's y lies strictly inside the wall band. */
 bool dBgW_Kc::IsWallNormal(fx32 normalY) {
-    return normalY < 0x600 && normalY > -0xccc;
+    return normalY < FX32_CONST(0.375) && normalY > -0xccc;
 }
 
 /* Slope band of a face normal's y: 0 floor, 1 wall, 2 underside. */
@@ -60,14 +60,14 @@ void dBgW_Kc::SetFile(KCL_File *file, CLPS_Block &clpsBlock) {
     kclFile = file;
     clps = clpsBlock;
     upAxis.x = 0;
-    upAxis.y = 0x1000;
+    upAxis.y = FX32_ONE;
     upAxis.z = 0;
     shallowOnly = false;
     depthByDir = false;
-    depthDir.x = 0x1000;
+    depthDir.x = FX32_ONE;
     depthDir.y = 0;
     depthDir.z = 0;
-    depthDirMinDot = -0x1000;
+    depthDirMinDot = -FX32_ONE;
     edgeToleranceShift = 2;
     edgeContacts = true;
     tolerantWallEdges = false;

@@ -54,7 +54,7 @@ struct daWbm_c : dEnemyBase_c {
     /* Where it was placed. InitResources writes these and nothing in the
        class reads them back. */
     Vector3 mSpawnPos;                                  /* 0x3a8 */
-    s16                          unk_3b4;               /* 0x3b4 -- zeroed, never read */
+    s16                          mUnusedValue;               /* 0x3b4 -- zeroed, never read */
     u8                           mBounceCount;          /* 0x3b6 */
     u8                           pad_3b7[0x1];
     /* The landing squash: mSquashScale is eased toward a target by

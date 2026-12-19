@@ -1203,7 +1203,7 @@ void MgFx::UpdateFlyTo() {
    0xff8, then adds mVecB into mVecA and mVecA into mPos. */
 void MgFx::UpdateDrift() {
     ApproachLinear2(mTimer, 0, 1);
-    mVecA.Scale(0xff8);
+    mVecA.Scale(FX32_CONST(0.998));
     mVecA.x += mVecB.x;
     mVecA.y += mVecB.y;
     mPos.x += mVecA.x;
@@ -1402,7 +1402,7 @@ extern "C" {
    music mode 1, this loads the scene's track. */
 void Mg_RestoreMusic(void)
 {
-    Sound::PlaySub(0, 0x7f, 0, 0x7f000, 1);
+    Sound::PlaySub(0, 0x7f, 0, FX32_CONST(127), 1);
     if (gMgScene == 0) return;
     if (Mg_GetMusicMode() != 1) return;
     Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
@@ -1419,7 +1419,7 @@ extern "C" {
 void Mg_PlayJingle(void* id) {
     if (gMgScene == 0) return;
     Mg_GetMusicMode();
-    Sound::PlaySub((unsigned int)id, 0x40, 0x7f, 0x7f000, 1);
+    Sound::PlaySub((unsigned int)id, 0x40, 0x7f, FX32_CONST(127), 1);
 }
 }
 }
@@ -2668,7 +2668,7 @@ bool dScMgBase_c::BeforeInitResources()
     if (sMgWorkBuffer == 0)
         sMgWorkBuffer = ::operator new[](0x4000);
     if (gMgScene != 0)
-        gMgScene->unk_0b0 = 0;
+        gMgScene->mUnusedHudWord = 0;
     mHudScore = 0;
     mBestHudScore = 0;
     mNewRecord = 0;
@@ -3885,7 +3885,7 @@ inline u32 dScMgBase_c::GetParam1() const {
     return param1;
 }
 
-dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), unk_0c2(1) {
+dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
     using dScMgBase_cExterns::sMgSceneKindByGame;
     mMenuOpen = 0;
     mMenuScreenSaved = 0;

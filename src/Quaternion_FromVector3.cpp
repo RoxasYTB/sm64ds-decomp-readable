@@ -24,7 +24,7 @@ void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {
     va.y = a->y;
     va.z = a->z;
     if (NormalizeVec3IfNonZero(&vb) != 0 && NormalizeVec3IfNonZero(&va) != 0) {
-        r4 = FX_Sqrt((VEC_DotProduct(&va, &vb) + 0x1000) << 1);
+        r4 = FX_Sqrt((VEC_DotProduct(&va, &vb) + FX32_ONE) << 1);
         vb2.x = vb.x;
         vb2.y = vb.y;
         vb2.z = vb.z;
@@ -34,7 +34,7 @@ void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {
         vb.z = vcross.z;
         absr4 = (r4 < 0) ? -r4 : r4;
         if (absr4 > 4) {
-            q = FX_Div(0x1000, r4);
+            q = FX_Div(FX32_ONE, r4);
             out->x = FX_MUL(vb.x, q);
             out->y = FX_MUL(vb.y, q);
             out->z = FX_MUL(vb.z, q);

@@ -46,7 +46,7 @@ struct dMgSoundPop_c {
     u8  active;       /* +0x1c gates the behavior */
     u8  visible;      /* +0x1d gates the draw */
     u8  sprite;       /* +0x1e sprite-table index */
-    u8  unk_1f;       /* +0x1f cleared by ResetRound */
+    u8  unusedFlag;       /* +0x1f cleared by ResetRound */
     u8  state;        /* +0x20 behavior index */
     u8  phase;        /* +0x21 step inside that behavior */
     u8  kind;         /* +0x22 motion-table index */

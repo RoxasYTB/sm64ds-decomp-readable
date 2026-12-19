@@ -226,7 +226,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 } else {
                     c = FX_MUL(w - 0x3000, -0x2000) + 0x2000;
                 }
-                scale = 0x1000 - FX_MUL(c, 0x4b0);
+                scale = FX32_ONE - FX_MUL(c, 0x4b0);
             } else {
                 int c;
                 int w;
@@ -265,7 +265,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 } else {
                     c = FX_MUL(w - 0x3000, -0xa28) + 0xa28;
                 }
-                scale = 0x1000 - FX_MUL(c, 0x514);
+                scale = FX32_ONE - FX_MUL(c, 0x514);
             }
         }
     } else {

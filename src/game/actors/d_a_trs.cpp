@@ -2014,7 +2014,7 @@ void daTrs_c::UpdateLeashedInactive() {
 
 void daTrs_c::UpdateInactive() {
 
-    if (this->mDeathMode == 2) this->unk_5a8 = 0xa;
+    if (this->mDeathMode == 2) this->mUnusedDeathWord = 0xa;
     Stop();
     FindParentBigBoo();
     if (ShouldBeActive() != 0) {
@@ -3103,7 +3103,7 @@ int daTrs_c::InitResources()
     mWobblePhase = 0;
     mDeathMode = sDeathModeByVariant[mVariant];
     mHurtDamage = sHurtDamageByVariant[mVariant];
-    unk_5a8 = 0;
+    mUnusedDeathWord = 0;
     mBooFlags.visible = 1;
     mBooDefeatCount = 0;
     mTerminalVelocity = -0x3c000;
@@ -3112,7 +3112,7 @@ int daTrs_c::InitResources()
     mRelocateTimer = 0;
     mNextRelocateTimer = 0;
     mLeashDist = ((param1 >> 8) & 0xff) * 0x64000;
-    unk_5d3 = 0;
+    mUnusedFlag = 0;
     mCarriedScale.x = 0xc00;
     mCarriedScale.y = 0xc00;
     mCarriedScale.z = 0xc00;

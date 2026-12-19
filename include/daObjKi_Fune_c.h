@@ -12,7 +12,7 @@ struct daObjKi_Fune_c : dBgActor_c {
     s16 mBobAngle; /* 0x320 */
     u8 pad_322[0x2];
     s32 mSoundHandle; /* 0x324 */
-    u16 unk_328;      /* 0x328 */
+    u16 mUnusedTimer;      /* 0x328 */
     /* Inline is load-bearing. Written out of line mwccarm 2004/b56 emits the
        synthesized D0 ahead of the written D1 and adds a homeless D2, the
        reverse of the cartridge's D1 / D0 pair, which

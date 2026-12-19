@@ -103,7 +103,7 @@ int dWipe_c::SetBackwardTime(u32 frames, u32 extra) {
         int t;
 
         if (frames == 0) {
-            wipeSpeed = 0x200000;
+            wipeSpeed = FX32_CONST(512);
             wipeAccel = 0;
         } else {
             t = (type == 0) ? 45 : 60;
@@ -165,7 +165,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
             return dFdBrightness_c::SetForwardTime(frames, extra);
 
         if (frames == 0) {
-            wipeSpeed = -0x200000;
+            wipeSpeed = -FX32_CONST(512);
             wipeAccel = 0;
         } else {
             t = (type == 0) ? 45 : 60;
@@ -216,7 +216,7 @@ int dWipe_c::SetForwardTime(u32 frames, u32 extra) {
    both tables back to back so the first HBlank reads a finished one, and
    clear BLDCNT if a brightness effect (bit 7) is still selected. */
 void dWipe_c::EnableWindows() {
-    unk_00e = 1;
+    unusedFlag = 1;
 
     G2_SetWnd0InsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
                               GX_WND_PLANEMASK_BG3 | GX_WND_PLANEMASK_OBJ,
@@ -554,7 +554,7 @@ void Wipe_Reset(void) {
 
 void dWipe_c::Reset() {
     needsCleanup = 0;
-    unk_00e = 1;
+    unusedFlag = 1;
     state = 0;
     wipeInterp = 0;
     wipeSpeed = 0;
