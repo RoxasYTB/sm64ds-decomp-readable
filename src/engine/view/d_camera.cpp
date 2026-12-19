@@ -92,6 +92,15 @@
 #define VIEW_TYPE_PARALLEL_TRACKING 6
 #define VIEW_TYPE_FIXED_POS         7 /* InitResources copies it to mFixedViewPos */
 #define VIEW_ID_NONE       0x3f /* the CLPS view id of a floor without one */
+#define CAM_BYTE_MASK      0xff /* a CLPS camera-behaviour or view id is one byte */
+#define CAM_SCREEN_MAX_X   0xff /* last pixel column of a DS screen */
+#define CAM_SCREEN_MAX_Y   0xbf /* last pixel row of a DS screen */
+#define CAM_SCREEN_CENTER_X 0x80
+#define CAM_SCREEN_CENTER_Y 0x60
+#define CAM_TURN_ARROW_LEFT_X  0x14 /* x of the left turn arrow, px */
+#define CAM_TURN_ARROW_RIGHT_X 0xec /* x of the right turn arrow, px */
+/* |normal.y| above this (45 degrees) is a floor or a ceiling, not a wall */
+#define CAM_WALL_MAX_NORMAL_Y FX32_CONST(0.7071)
 #define ENTRANCE_VIEW_NONE 0xf
 
 /* The CLPS camera behaviour of the floor (ChooseModeForAreaType). */
@@ -596,21 +605,21 @@ int dCamera_c::Render()
         s32 flags = mFlags;
         if (!(flags & CAM_FLAG_SCRIPT_HOLD)) {
             if ((u8 *)mMode == &sCameraModeInsideCannon) {
-                OAM::Render(0, &sCannonReticleSprite, 0x80, 0x60, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &sCannonReticleSprite, CAM_SCREEN_CENTER_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
                 G2_SetBlendAlpha(0x10, 0x2f, 0xc, 6);
             } else {
                 if (flags & CAM_FLAG_TURN_LEFT) {
-                    OAM::Render(0, gCameraTurnArrows[0], 0x14, 0x60, -1, -1, 0x1000, 0x1000, 0,
+                    OAM::Render(0, gCameraTurnArrows[0], CAM_TURN_ARROW_LEFT_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                                 -1);
                 }
                 if (mFlags & CAM_FLAG_TURN_RIGHT) {
-                    OAM::Render(0, gCameraTurnArrows[1], 0xec, 0x60, -1, -1, 0x1000, 0x1000, 0,
+                    OAM::Render(0, gCameraTurnArrows[1], CAM_TURN_ARROW_RIGHT_X, CAM_SCREEN_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                                 -1);
                 }
             }
             s32 blend = mFovBlend;
-            if (blend != 0x1000) {
-                fov += (s16)FX_MUL(0xaaa - fov, blend);
+            if (blend != FX32_ONE) {
+                fov += (s16)FX_MUL(0xaaa /* 15 degrees of fov (65536 / 24) */ - fov, blend);
             }
             if (gLevelClearScreenActive == 0 && gVsExitScreenActive == 0 &&
                 (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) != 0) {
@@ -1020,11 +1029,11 @@ void dCamera_c::SetFlag_3()
 void dCamera_c::ResetCamera() {
     mViewport[0] = 0;
     mViewport[1] = 0;
-    mViewport[2] = 0xff;
-    mViewport[3] = 0xbf;
-    mAspect = 0x1555;
-    mNear = 0x1000;
-    mFar = 0x1388000;
+    mViewport[2] = CAM_SCREEN_MAX_X;
+    mViewport[3] = CAM_SCREEN_MAX_Y;
+    mAspect = 0x1555 /* 4:3, the DS screen */;
+    mNear = FX32_CONST(1);
+    mFar = FX32_CONST(5000);
     mAreaMode = &sCameraModeDefault;
     mViewObj = 0;
     if (param1 != ENTRANCE_VIEW_NONE) {
@@ -1047,7 +1056,7 @@ void dCamera_c::ResetCamera() {
 /* Put the camera behind the target player with no easing, as SnapToPlayer
    does: lookAt the mode's lookAtDist ahead of him, pos posDist behind lookAt
    along his facing, but under the ceiling, the mode's height over the floor
-   below it, and within 0x3e8000 of lookAt's height. ResetCamera and
+   below it, and within FX32_CONST(1000) of lookAt's height. ResetCamera and
    GoBehindPlayerState_Init call it. */
 void dCamera_c::PlaceBehindTargetPlayer() {
     Vector3 above;
@@ -1100,9 +1109,9 @@ void dCamera_c::PlaceBehindTargetPlayer() {
             base = lookAt.y;
             diff = pos.y - base;
             absDiff = (diff < 0) ? -diff : diff;
-            if (absDiff > 0x3e8000) {
-                if (diff < -0x3e8000) diff = -0x3e8000;
-                else if (diff > 0x3e8000) diff = 0x3e8000;
+            if (absDiff > FX32_CONST(1000)) {
+                if (diff < -FX32_CONST(1000)) diff = -FX32_CONST(1000);
+                else if (diff > FX32_CONST(1000)) diff = FX32_CONST(1000);
                 pos.y = base + diff;
             }
         }
@@ -1170,17 +1179,17 @@ int dCamera_c::ChangeState(State * state)
 
 /* Point mMode at record `index` of the mode table. */
 void dCamera_c::SetMode(int index) {
-    mMode = (CamMode *)(index * 0x28 + (int)&sCameraModes);
+    mMode = (CamMode *)(index * sizeof(CamMode) + (int)&sCameraModes);
 }
 
 /* State dispatch: honors the deferred-change flags, then calls the state's
  * +0 member-function pointer on the camera. */
 int dCamera_c::EnterState() {
     CamPmfHost *host = (CamPmfHost *)this;
-    if (host->flags & 0x4000) {
+    if (host->flags & CAM_FLAG_TALK_SAVED) {
         unsigned int &flags = host->flags;
-        flags &= ~0x4000u;
-        flags |= 0x8000u;
+        flags &= ~CAM_FLAG_TALK_SAVED;
+        flags |= CAM_FLAG_TALK_RESTORE;
     }
     CamPmf *enterPmf = host->pp;
     if (*enterPmf == 0)
@@ -1230,13 +1239,13 @@ void dCamera_c::SetRiseSlopeFlag(unsigned char playerID, int clpsBehavior) {
 void dCamera_c::ApplyRiseSlopeFlags(s32 *minRise, s32 *maxRise) {
     unsigned int v = mFlags;
     if (v & CAM_FLAG_SLOPE_LOW) {
-        *minRise = 0xfffffd39;
-        *maxRise = 0xfffffd39;
+        *minRise = -FX32_CONST(0.1736);
+        *maxRise = -FX32_CONST(0.1736);
         return;
     }
     if (v & CAM_FLAG_SLOPE_HIGH) {
-        *minRise = 0xd1b;
-        *maxRise = 0xd1b;
+        *minRise = FX32_CONST(0.819);
+        *maxRise = FX32_CONST(0.819);
     }
 }
 
@@ -1267,8 +1276,8 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
     }
 
     if (player != 0 && gCurrentSublevel != SUBLEVEL_RAINBOW_CRUISE) {
-        areaType = player->mFloorCameraBehavior & 0xff;
-        viewId = player->mFloorViewID & 0xff;
+        areaType = player->mFloorCameraBehavior & CAM_BYTE_MASK;
+        viewId = player->mFloorViewID & CAM_BYTE_MASK;
         floorY = groundY;
     } else {
         dBgCh_Lin line;
@@ -1287,8 +1296,8 @@ int dCamera_c::ChooseAreaMode(Vector3 *pos, int *viewArg, int *modeArg, int *out
             viewId = VIEW_ID_NONE;
         } else {
             floorY = ground.clsnY;
-            areaType = ground.surface.clps.GetCameraBehavior() & 0xff;
-            viewId = ground.surface.clps.GetViewID() & 0xff;
+            areaType = ground.surface.clps.GetCameraBehavior() & CAM_BYTE_MASK;
+            viewId = ground.surface.clps.GetViewID() & CAM_BYTE_MASK;
         }
     }
 
@@ -1464,8 +1473,8 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
         groundY = ground.clsnY;
         rise = groundY - goal.y;
         if (rise > 0) {
-            if (rise > 0x30000)
-                rise = 0x30000;
+            if (rise > FX32_CONST(48))
+                rise = FX32_CONST(48);
             goal.y += rise;
         }
     }
@@ -1500,7 +1509,7 @@ int dCamera_c::UpdateFollowLookAt(Vector3 *target, int baseY, char *modeArg, int
                 mLookAtOffset.z = goal.z - FX_MUL(delta.z, frac);
             }
         }
-        mLookAtOffset.y = goal.y - FX_MUL(goal.y - mLookAtOffset.y, 0xf80);
+        mLookAtOffset.y = goal.y - FX_MUL(goal.y - mLookAtOffset.y, FX32_CONST(0.96875));
         if (mFlags & 0x400) {
             return groundY;
         }
@@ -1630,7 +1639,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
         }
         mRecentering = (ApproachAngle(&mEasedAngleY, mBehindAngleY, 4, DEG(5.625), DEG(1.40625)) != 0);
         mBaseAngleOffset = (mEasedAngleY - mBaseAngleY);
-        mBaseAngleOffset = ((mBaseAngleOffset + DEG(22.5)) & -0x2000);
+        mBaseAngleOffset = ((mBaseAngleOffset + DEG(22.5)) & -DEG(45));
         mFlags |= CAM_FLAG_TURNING;
     } else {
         if (view != 0) {
@@ -1869,10 +1878,10 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
     angle1 = Vec3_HorzAngle(&mTargetPos, &v0);
     angle2 = Vec3_HorzAngle(&this->pos, &v0);
     diff = (short)(angle2 - angle1);
-    if (diff < -0x4000)
-        diff = -0x4000;
-    else if (diff > 0x4000)
-        diff = 0x4000;
+    if (diff < -DEG(90))
+        diff = -DEG(90);
+    else if (diff > DEG(90))
+        diff = DEG(90);
     newAngle = (angle1 + diff);
 
     base = sSpiralStairsOffset;
@@ -1885,8 +1894,8 @@ void dCamera_c::UpdateSpiralStairsCamera(CamViewObj *obj, int floorY) {
     dx = rotated.x - selfX;
     pos.y = floorY + FX32_CONST(256);
 
-    pos.x = selfX + FX_MUL(dx, 0xb33);
-    pos.z = selfZ + FX_MUL(dz, 0xb33);
+    pos.x = selfX + FX_MUL(dx, FX32_CONST(0.7));
+    pos.z = selfZ + FX_MUL(dz, FX32_CONST(0.7));
 
     dBgCh_Gnd rg;
     PrepareBgCh(rg);
@@ -2133,7 +2142,7 @@ void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
         }
     }
 
-    *out = 0xe38;
+    *out = 0xe38 /* 20 degrees of fov (65536 / 18) */;
     gClipper.SetProjection(mAspect, *out, mNear, mFar);
     mFlags &= ~CAM_FLAG_UNDERWATER;
 }
@@ -2246,7 +2255,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
         r6 = ChooseAreaMode(&mTargetPos, (int *)&view, (int *)&mode, &framing);
         r4 = 0;
         if (framing != 0) {
-            r4 = 0x1000;
+            r4 = FX32_ONE;
             VEC_Subtract(&mLookTargetPos, &mTargetPos, &mLookTargetPos);
         }
         ApproachAsymptoticMinStep(&mFocusBlend, r4, 0x100, 0x80, 0x10);
@@ -2339,7 +2348,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                                     t0 = wallNormal.y;
                                     if (t0 < 0)
                                         t0 = -t0;
-                                    if (t0 > 0xb50) {
+                                    if (t0 > CAM_WALL_MAX_NORMAL_Y) {
                                         mFlags |= (CAM_FLAG_WALL_REVERSE | CAM_FLAG_WALL_STEEP);
                                     } else {
                                         Vector3 wallHit = line.GetClsnPos();
@@ -3119,7 +3128,7 @@ int dCamera_c::KeepPosOutOfWalls() {
         t = n2.y;
         if (t < 0)
             t = -t;
-        if (t > 0xb50) {
+        if (t > CAM_WALL_MAX_NORMAL_Y) {
             return 0;
         }
     }
