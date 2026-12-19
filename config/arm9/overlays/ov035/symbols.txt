@@ -94,4 +94,4 @@ RotatingClockHand_ModelFile kind:bss addr:0x02112cb0
 RotatingClockHand_ClsnFile kind:bss addr:0x02112cb8
 @533 kind:bss addr:0x02112cc0
 @535 kind:bss addr:0x02112ccc
-data_ov035_02112cd8 kind:bss addr:0x02112cd8
+sCtMecha11BssTail kind:bss addr:0x02112cd8

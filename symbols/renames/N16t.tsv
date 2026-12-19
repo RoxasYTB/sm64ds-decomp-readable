@@ -460,3 +460,22 @@ ov070	0x021227d8	data_ov070_021227d8	sKrpaIdleScaleKeys	BCA_File sKrpaIdleAnimat
 ov070	0x02122968	data_ov070_02122968	sKrpaIdleTranslationKeys	BCA_File sKrpaIdleAnimation sets translation keys to sKrpaScaleTranslationKeys + 171 (this address): the 100-frame rise and fall
 ov071	0x02122e78	data_ov071_02122e78	sWaitInitPmfAdjust	second word (this-adjustment, 0) of the member-function pointer descriptor sWaitInitPmf; not referenced separately
 ov075	0x0211d304	data_ov075_0211d304	dScEntry_c_vtable	alias at the address of _ZTV10dScEntry_c; dScEntry_c_classInit_ENTRY/RESULT and the destructors load it
+ov023	0x021120bc	data_ov023_021120bc	sFmBattanBssPadding	the end of the module's .bss run (32-aligned span after the last TU's objects), no reader
+ov024	0x02113998	data_ov024_02113998	sDlPyramidBssPadding	the end of the module's .bss run (32-aligned span after the last TU's objects), no reader
+ov031	0x02111a58	data_ov031_02111a58	sHsBillboardBssPadding	the end of the module's .bss run (32-aligned span after the last TU's objects), no reader
+ov027	0x02113d1c	data_ov027_02113d1c	sSnowmanBreathOriginBssTail	the tail of the TU's .bss run, no reader
+ov033	0x02112510	data_ov033_02112510	sTtWaterBssTail	the tail of the TU's .bss run, no reader
+ov035	0x02112cd8	data_ov035_02112cd8	sCtMecha11BssTail	the tail of the TU's .bss run, no reader
+ov044	0x02111694	data_ov044_02111694	sKb1BillboardBssTail	the tail of the TU's .bss run, no reader
+ov052	0x021126d0	data_ov052_021126d0	sEmmYukaBssTail	the tail of the TU's .bss run, no reader
+ov064	0x0211c9f8	data_ov064_0211c9f8	sShellBssTail	the tail of the TU's .bss run, no reader
+ov066	0x0211b0fc	data_ov066_0211b0fc	sHandPattern6BssTail	the tail of the TU's .bss run, no reader
+ov070	0x0212370c	data_ov070_0212370c	sKpFrStatesBssTail	the tail of the TU's .bss run, no reader
+ov071	0x021230f8	data_ov071_021230f8	sCasketBssTail	the tail of the TU's .bss run, no reader
+ov085	0x0213086c	data_ov085_0213086c	sKanbanBssTail	the tail of the TU's .bss run, no reader
+ov092	0x021325b0	data_ov092_021325b0	sOnmsStatesBssTail	the tail of the TU's .bss run, no reader
+ov100	0x02148a7c	data_ov100_02148a7c	sPathLiftBssTail	the tail of the TU's .bss run, no reader
+ov099	0x02140114	data_ov099_02140114	sOv099BssMgFlower	ov099 is a code-less 32-byte spacer overlay; this .bss slice starts at the address where ov006 holds g_profile_MG_FLOWER (overlays share addresses) and runs to the end of the module; no reader
+ov058	0x02111af4	data_ov058_02111af4	daObjCloset_c_vtblZeroPadding0x84	zero bytes after _ZTV13daObjCloset_c+0x84; not referenced
+ov078	0x02127128	data_ov078_02127128	sHeldPlayerCarryOffsetsRow1	second Vector3 of sHeldPlayerCarryOffsets[2], constructed by __sinit_d_a_bombking.cpp
+ov062	0x0211de64	data_ov062_0211de64	sHolheiCarryOffsetsRow1DtorNode	destructor-registration node the static initializer passes with the second Vector3 of sHolheiCarryOffsets

@@ -84,4 +84,4 @@ gTtObjWaterCollisionFile kind:bss addr:0x021124e8
 gTtObjWaterModelFile kind:bss addr:0x021124f0
 @334 kind:bss addr:0x021124f8
 @333 kind:bss addr:0x02112504
-data_ov033_02112510 kind:bss addr:0x02112510
+sTtWaterBssTail kind:bss addr:0x02112510

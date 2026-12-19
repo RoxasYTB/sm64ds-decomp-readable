@@ -372,4 +372,4 @@ gObjShellOpenAnimationFile kind:bss addr:0x0211c9cc
 @89 kind:bss addr:0x0211c9d4
 @90 kind:bss addr:0x0211c9e0
 @88 kind:bss addr:0x0211c9ec
-data_ov064_0211c9f8 kind:bss addr:0x0211c9f8
+sShellBssTail kind:bss addr:0x0211c9f8

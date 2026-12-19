@@ -167,4 +167,4 @@ gCasketModelFile kind:bss addr:0x021230d0
 gCasketCollisionFile kind:bss addr:0x021230d8
 @645 kind:bss addr:0x021230e0
 @646 kind:bss addr:0x021230ec
-data_ov071_021230f8 kind:bss addr:0x021230f8
+sCasketBssTail kind:bss addr:0x021230f8

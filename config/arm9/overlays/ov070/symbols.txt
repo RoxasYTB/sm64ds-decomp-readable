@@ -202,4 +202,4 @@ gKeronpaModelFile kind:bss addr:0x02123698
 @676 kind:bss addr:0x021236a0
 sKrpaStates kind:bss addr:0x021236ac
 sKpFrStates kind:bss addr:0x021236ec
-data_ov070_0212370c kind:bss addr:0x0212370c
+sKpFrStatesBssTail kind:bss addr:0x0212370c

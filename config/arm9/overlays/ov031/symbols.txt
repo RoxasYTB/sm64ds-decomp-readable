@@ -44,4 +44,4 @@ gHsBStarModelFile kind:bss addr:0x02111a18
 @275 kind:bss addr:0x02111a38
 @276 kind:bss addr:0x02111a44
 sHsBillboardBssTail kind:bss addr:0x02111a50
-data_ov031_02111a58 kind:bss addr:0x02111a58 ambiguous
+sHsBillboardBssPadding kind:bss addr:0x02111a58 ambiguous

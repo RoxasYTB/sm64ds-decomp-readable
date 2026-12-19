@@ -552,7 +552,7 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov062_0211de64",
+      "symbol": "sHolheiCarryOffsetsRow1DtorNode",
       "address": "0x0211de64",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -1197,7 +1197,7 @@
     },
     {
       "from": "@574",
-      "to": "data_ov062_0211de64",
+      "to": "sHolheiCarryOffsetsRow1DtorNode",
       "evidence": "compiler temp mapped to 0x0211de64 by the retail initializer relocation at the same pool offset; no bytes or relocations change Re-keyed from @553 to @499 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed down by 2 when func_ov062_02116010 / 02116dbc became daHolhei_c::HandleCylinderHit / UpdateShadow and their two named-parameter local externs left the TU (measured from the compiled object). Re-keyed from @497 to @567 when math/CalcLib.h and math/MtxStack.h replaced the local FX externs (measured from the compiled object). Re-keyed from @564 to @554 when the unused locals, pointer copies and declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @554 to @591 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @591 to @603 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @603 to @608 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @608 to @606 when daHolhei_c_ChangeState became the member daHolhei_c::ChangeState and its file-scope declaration left the TU (measured from the compiled object). Re-keyed from @609 to @611 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @611 to @617 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @617 to @611 when stale func_ declarations were deleted (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @611 to @574 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
@@ -1477,7 +1477,7 @@
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov062_0211de64",
+      "symbol": "sHolheiCarryOffsetsRow1DtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
@@ -1809,7 +1809,7 @@
       "source": "0x0211d25c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211de64",
+      "symbol": "sHolheiCarryOffsetsRow1DtorNode",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211de64"

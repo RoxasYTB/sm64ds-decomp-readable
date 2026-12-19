@@ -208,7 +208,7 @@ sHoruheiStruggleAnimationFileDtorNode kind:bss addr:0x0211de34
 sHoruheiThrowAnimationFileDtorNode kind:bss addr:0x0211de40
 sHoruheiWalkAnimationFileDtorNode kind:bss addr:0x0211de4c
 sHolheiCarryOffsetsDtorNode kind:bss addr:0x0211de58
-data_ov062_0211de64 kind:bss addr:0x0211de64
+sHolheiCarryOffsetsRow1DtorNode kind:bss addr:0x0211de64
 sSlopeTurnState kind:bss addr:0x0211de70
 sLiftLoopState kind:bss addr:0x0211de80
 sChargeState kind:bss addr:0x0211de90

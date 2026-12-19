@@ -302,4 +302,4 @@ sJugemHomePos kind:bss addr:0x02130840
 sJugemApproachTarget kind:bss addr:0x0213084c
 gObjKanbanModelFile kind:bss addr:0x02130858
 @696 kind:bss addr:0x02130860
-data_ov085_0213086c kind:bss addr:0x0213086c ambiguous
+sKanbanBssTail kind:bss addr:0x0213086c ambiguous

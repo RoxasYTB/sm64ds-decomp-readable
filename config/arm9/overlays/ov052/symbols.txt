@@ -61,4 +61,4 @@ gEmmYukaModelFile kind:bss addr:0x021126a8
 gEmmYukaCollisionFile kind:bss addr:0x021126b0
 @481 kind:bss addr:0x021126b8
 @482 kind:bss addr:0x021126c4
-data_ov052_021126d0 kind:bss addr:0x021126d0
+sEmmYukaBssTail kind:bss addr:0x021126d0

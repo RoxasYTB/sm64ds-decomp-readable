@@ -167,4 +167,4 @@ gPgDfdrPenguinWait1TextureSequenceFile kind:bss addr:0x02113c94
 sPgDfdrStates kind:bss addr:0x02113ce4
 @930 kind:bss addr:0x02113d04
 sSnowmanBreathOrigin kind:bss addr:0x02113d10
-data_ov027_02113d1c kind:bss addr:0x02113d1c
+sSnowmanBreathOriginBssTail kind:bss addr:0x02113d1c

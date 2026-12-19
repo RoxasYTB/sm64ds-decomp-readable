@@ -82,4 +82,4 @@ gDlPyramidModelFile kind:bss addr:0x02113968
 @593 kind:bss addr:0x02113970
 @594 kind:bss addr:0x0211397c
 sDlPyramidBssTail kind:bss addr:0x02113988 ambiguous
-data_ov024_02113998 kind:bss addr:0x02113998 ambiguous
+sDlPyramidBssPadding kind:bss addr:0x02113998 ambiguous

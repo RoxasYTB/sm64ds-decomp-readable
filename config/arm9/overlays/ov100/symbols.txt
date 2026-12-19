@@ -315,4 +315,4 @@ gObjPathliftModelFile kind:bss addr:0x02148a54
 gObjPathliftCollisionFile kind:bss addr:0x02148a5c
 @128 kind:bss addr:0x02148a64
 @129 kind:bss addr:0x02148a70
-data_ov100_02148a7c kind:bss addr:0x02148a7c
+sPathLiftBssTail kind:bss addr:0x02148a7c

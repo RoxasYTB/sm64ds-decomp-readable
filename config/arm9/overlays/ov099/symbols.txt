@@ -19,4 +19,4 @@ sOv099BssMgTrampoline kind:bss addr:0x0213fab8 ambiguous
 sOv099BssMgTrampoline2 kind:bss addr:0x0213fbc8 ambiguous
 sOv099BssMgBsCard kind:bss addr:0x0213fd6c ambiguous
 sOv099BssMgSnowball kind:bss addr:0x0213ffb8 ambiguous
-data_ov099_02140114 kind:bss addr:0x02140114 ambiguous
+sOv099BssMgFlower kind:bss addr:0x02140114 ambiguous

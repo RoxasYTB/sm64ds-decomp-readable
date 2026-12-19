@@ -41,4 +41,4 @@ gFmBattanModelFile kind:bss addr:0x02112088
 @360 kind:bss addr:0x02112090
 @359 kind:bss addr:0x0211209c
 sFmBattanBssTail kind:bss addr:0x021120a8
-data_ov023_021120bc kind:bss addr:0x021120bc ambiguous
+sFmBattanBssPadding kind:bss addr:0x021120bc ambiguous
