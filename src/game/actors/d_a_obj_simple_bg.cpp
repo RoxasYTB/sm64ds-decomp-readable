@@ -59,6 +59,12 @@ enum daObjSimpleBg_c_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_SIMPLE_BG_CLSN_SCALE 0x199
+#define OBJ_SIMPLE_BG_VARIANT_KI_IWA 0 /* mVariant (index of sSimpleBgAssets) of each actor id, set in InitResources */
+#define OBJ_SIMPLE_BG_VARIANT_KI_HASIRA_DAI 1
+#define OBJ_SIMPLE_BG_VARIANT_BK_TOWER 2
+#define OBJ_SIMPLE_BG_VARIANT_DOKAN 3
+#define OBJ_SIMPLE_BG_VARIANT_MC_DODAI 4
+#define OBJ_SIMPLE_BG_VARIANT_MC_HAZAD 5
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSimpleBg_c_ActorId {
@@ -165,22 +171,22 @@ int daObjSimpleBg_c::InitResources() {
 
     switch (id) {
     case ACTOR_BK_TOWER:
-        mVariant = 2;
+        mVariant = OBJ_SIMPLE_BG_VARIANT_BK_TOWER;
         break;
     case ACTOR_KI_HASIRA_DAI:
-        mVariant = 1;
+        mVariant = OBJ_SIMPLE_BG_VARIANT_KI_HASIRA_DAI;
         break;
     case ACTOR_KI_IWA:
-        mVariant = 0;
+        mVariant = OBJ_SIMPLE_BG_VARIANT_KI_IWA;
         break;
     case ACTOR_DOKAN:
-        mVariant = 3;
+        mVariant = OBJ_SIMPLE_BG_VARIANT_DOKAN;
         break;
     case ACTOR_MC_DODAI:
-        mVariant = 4;
+        mVariant = OBJ_SIMPLE_BG_VARIANT_MC_DODAI;
         break;
     case ACTOR_MC_HAZAD:
-        mVariant = 5;
+        mVariant = OBJ_SIMPLE_BG_VARIANT_MC_HAZAD;
         break;
     }
 
@@ -190,7 +196,7 @@ int daObjSimpleBg_c::InitResources() {
     UpdateClsnPosAndRot();
 
     idx = mVariant;
-    if (idx == 0 || idx == 2) {
+    if (idx == OBJ_SIMPLE_BG_VARIANT_KI_IWA || idx == OBJ_SIMPLE_BG_VARIANT_BK_TOWER) {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleBgAssets[idx].clsnFile);
         mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleBgAssets[idx].clps);
     } else {

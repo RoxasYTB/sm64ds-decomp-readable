@@ -30,6 +30,10 @@ enum daObjSlIceBlock_c_AssetId { ASSET_SL_ICE_BROCK_BMD = 0x06b1, ASSET_SL_ICE_B
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_SL_ICE_BLOCK_INIT_RESOURCES_DELAY_TIMER_FRAMES 100
+#define OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE 5 /* mNumToBigIce counts the shots down; when it runs out the spawner fires the big one and starts over */
+#define OBJ_SL_ICE_BLOCK_SPAWN_SMALL 1 /* spawn param of the shot, small ice (spawned 80 units lower)... */
+#define OBJ_SL_ICE_BLOCK_SPAWN_BIG 2 /* ...and the big one (at the spawner's height) */
+#define OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT 20 /* delay before the next shot, per shot still due in the cycle (including this one) */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSlIceBlock_c_ActorId {
@@ -100,15 +104,15 @@ int daObjSlIceBlock_c::Behavior() {
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
-            int spawnType = 1;
+            int spawnType = OBJ_SL_ICE_BLOCK_SPAWN_SMALL;
             if (DecIfAbove0_Byte(&mNumToBigIce) == 0) {
-                mNumToBigIce = 5;
-                spawnType = 2;
+                mNumToBigIce = OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE;
+                spawnType = OBJ_SL_ICE_BLOCK_SPAWN_BIG;
             } else {
                 pos.y -= FX32_CONST(80);
             }
             unsigned char cnt = mNumToBigIce;
-            mDelayTimer = (cnt + 1) * 20;
+            mDelayTimer = (cnt + 1) * OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT;
             dActor_c::Spawn(ACTOR_SL_ICEBLOCK_SHOT, spawnType, pos, &mAngle, mAreaId, -1);
         }
     }
@@ -134,8 +138,8 @@ int daObjSlIceBlock_c::InitResources() {
         mPrevAngle.y = -DEG(90);
         mMinPosY = mPos.y - FX32_CONST(200);
     } else {
-        mDelayTimer = mNumToBigIce * 20;
-        mNumToBigIce = 5;
+        mDelayTimer = mNumToBigIce * OBJ_SL_ICE_BLOCK_FRAMES_PER_SHOT;
+        mNumToBigIce = OBJ_SL_ICE_BLOCK_SHOTS_PER_CYCLE;
     }
     return 1;
 }
