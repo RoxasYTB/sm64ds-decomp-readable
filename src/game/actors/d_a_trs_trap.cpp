@@ -71,6 +71,12 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* daTrsTrap_c::mIndex, the trap kind: its index into sTrsTrapStates. */
+#define TRAP_STAIRCASE 0
+#define TRAP_TILTING 1
+#define TRAP_BOOKSHELF 2
+#define TRAP_MERRY_GO_ROUND 3
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_KAIDAN 65
 
@@ -436,7 +442,7 @@ int daTrsTrap_c::InitResources() {
     mVisible = 1;
     actorType = actorID;
     if (IsActorType(actorType, 0x41)) {
-        mIndex = 0;
+        mIndex = TRAP_STAIRCASE;
         if (mStepIndex == 0) {
             bit = param1 & 1;
             dx = (bit ^ 1) * 0xc8000;
@@ -455,11 +461,11 @@ int daTrsTrap_c::InitResources() {
             }
         }
     } else if (IsActorType(actorType, 0xa0)) {
-        mIndex = 1;
+        mIndex = TRAP_TILTING;
     } else if (IsActorType(actorType, 0x9e)) {
-        mIndex = 2;
+        mIndex = TRAP_BOOKSHELF;
     } else {
-        mIndex = 3;
+        mIndex = TRAP_MERRY_GO_ROUND;
     }
 
     mHomePos.x = mPos.x;
@@ -495,7 +501,7 @@ int daTrsTrap_c::InitResources() {
     mMovingMeshCollider.SetStoodOnCallback(&daTrsTrap_c::OnMeshClsnTouch);
     mMovingMeshCollider.Enable(this);
 
-    if (mIndex == 2) {
+    if (mIndex == TRAP_BOOKSHELF) {
         Vector3 base;
         Vector3_16 v16;
         int j, even, odd, actorId, neg1;
