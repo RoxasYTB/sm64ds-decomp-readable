@@ -96,6 +96,7 @@
 #define MFLAG_FAR_AWAY 0x10
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
+#define CURRENT_FLOW_NUM_SPEEDS 4 /* sCurrentFlowScales entries */
 
 
 /* mwccarm rejects a block-scope extern "C" (declarator expected). These six
@@ -179,7 +180,7 @@ extern const int sCharacterHoldHeavySpeeds[4] = {0x4000, 0x2000, 0x18000, 0x4000
 extern const int sCharacterWaterSinkSpeeds[4] = {0x1000, 0xccc, 0x1800, 0xb33};
 extern const int sCharacterSwimTurnSpeeds[4] = {0x1000, 0x1333, 0xb33, 0x1333};
 extern const s32 sFloorPushSpeeds[4] = {4, 8, 12, 28};
-extern const s32 sCurrentFlowScales[4] = {0x400, 0x800, 0xc00, 0x1400};
+extern const s32 sCurrentFlowScales[CURRENT_FLOW_NUM_SPEEDS] = {0x400, 0x800, 0xc00, 0x1400};
 extern const int sScaleAnimRates[4] = {0x100, 0x200, 0x180, 0x300};
 extern const unsigned char sLevelEnterKindByEntrance[20] = {0,  1,  2,  3,  4, 4, 4, 4,  8, 8,
                                                       10, 11, 11, 13, 0, 4, 8, 17, 0, 0};
@@ -1044,6 +1045,51 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define ANIM_ED_NOD_PARTICLE_FRAME             0x1e /* PLAYER_ANIM_ED_NOD: frame from which the particle shows */
+#define SCRIPT_WINGS_FRAMES                    408 /* wing cap time given by the Kuppa script command */
+#define SCRIPT_POS_Y_OFFSET                    2 /* script position record: u16 y, in whole units (shifted by 12) */
+#define SCRIPT_POS_Z_OFFSET                    4 /* script position record: u16 z */
+#define SCRIPT_POS_ANGLE_OFFSET                6 /* script position record: u16 yaw */
+#define SCRIPT_RECORD_CMD_OFFSET               6 /* script command record: command index */
+#define SCRIPT_RECORD_ARGS_OFFSET              7 /* script command record: first argument byte */
+#define SCRIPT_CMD_SET_POSE                    0
+#define SCRIPT_CMD_WALK_TO_POS                 1
+#define SCRIPT_CMD_SET_ACTOR_FLAGS             2
+#define SCRIPT_CMD_FALL_ASLEEP                 3
+#define SCRIPT_CMD_PLAY_VOICE                  4
+#define SCRIPT_CMD_PLAY_BANK0_SOUND            5
+#define SCRIPT_CMD_PLAY_BANK3_SOUND            6
+#define SCRIPT_CMD_PRESS_BUTTONS               7
+#define SCRIPT_CMD_GIVE_WINGS                  8
+#define SCRIPT_CMD_KNOCK_AWAY                  9
+#define SCRIPT_CMD_SET_ANIM_SCRIPT             10
+#define SCRIPT_CMD_TURN_TO_ANGLE               11
+#define SCRIPT_CMD_SET_WALK_SPEED              12
+#define SCRIPT_CMD_DESPAWN                     13
+#define HELD_OBJ_QUEUE_SIZE                    5 /* mHeldObjQueue entries (queued Yoshi eggs) */
+#define MEGA_KILLS_FOR_1UP                     8 /* mega stomps counted before the 1-up */
+#define SCALE_ANIM_SHRINK_FROM_MEGA            3 /* StartScaleAnim kind: scale.y back to 1.0 when mega ends */
+#define PLY_BODY_MODEL_METAL                   4 /* mBodyModels slot of the metal body */
+#define PLY_HEAD_MODEL_ALT_OFFSET              4 /* mHeadModels: alternate head (capless, or Yoshi's open mouth) at +4 */
+#define PLY_HEAD_MODEL_BALLOON                 8 /* head model id of the balloon form */
+#define PLY_HEAD_MODEL_METAL                   9 /* head model id of the metal form */
+#define PLY_HEAD_MODEL_FIRST_SPECIAL           4 /* head model ids from here are not a character */
+#define PLAYER_CHAR_INDEX_MASK                 3 /* character index within a group of PLAYER_ANIM_FILES_PER_ANIM files */
+#define PLAYER_ANIM_FILES_PER_ANIM             4 /* gPlayerAnimFiles: one file per character for each anim */
+#define PLAYER_ANIM_VS_FIRST                   0x11 /* first anim whose files the VS mode loads (PLAYER_ANIM_E_SHOCK) */
+#define PLAYER_ANIM_VS_END                     0x72 /* anim past the last VS file (PLAYER_ANIM_SHOOT_TO_FLY) */
+#define PLY_POLYGON_MODE_TOON                  2 /* SetPolygonMode: toon shading (TurnOffToonShading sets 0) */
+#define CAP_FLICKER_PERIOD_SAME_CHAR           3 /* cap change flicker: frames per body switch */
+#define CAP_FLICKER_PERIOD_OTHER_CHAR          2 /* cap change flicker: frames per body switch when the cap is another character's */
+#define CAP_TIME_ROW_LEN                       5 /* sCharacterChangeTimes: entries per row (same character, other character) */
+#define CAP_TIME(phase)                        ((phase) - CAP_PHASE_WAIT) /* sCharacterChangeTimes entry holding a phase's duration */
+#define CAP_CHANGE_SETTLE_FRAMES               47 /* StartCapChange: first mCapTimer */
+#define GROUND_SOUND_SNOW                      6 /* mGroundSoundType */
+#define GROUND_SOUND_SAND                      8 /* mGroundSoundType */
+#define GROUND_SOUND_FLOWER                    9 /* mGroundSoundType */
+#define CURRENT_FLOW_PARTICLE_BACK_OFFSET      0x2bc /* fixed-point distance behind the player */
+
+
 #define ANIM_ED_CAP_OFF_CAP_REMOVED_FRAME      0xc /* frame of the ending cap-off anim where the cap leaves Mario's head */
 #define ANIM_ED_KISS_CAP_BACK_FRAME            0x5d /* frame of the ending kiss anim where the cap is back on */
 #define ANIM_ED_KISS_THROW_FRAME               0x45 /* frame of the ending kiss anim with the sparkle and the throw voice */
@@ -1734,7 +1780,7 @@ void daPly_c::UpdateAnimScript() {
             anim = &static_cast<dExtFrameCtrl_c &>(*this->mModels.mBodyModels[id]);
             if (anim->WillHitFrame(ANIM_ED_KISS_THROW_FRAME)) {
                 Vector3 ptclPos(this->mPos.x, this->mPos.y + FX32_CONST(80), this->mPos.z);
-                Particle::System::NewSimple(0x37, ptclPos.x, ptclPos.y, ptclPos.z);
+                Particle::System::NewSimple(kPtclEdKissThrow, ptclPos.x, ptclPos.y, ptclPos.z);
 
                 Sound::PlayCharVoice(this->mCharacter, NCS_SE_VO_KP_THROW_1, this->mCamSpacePos);
             }
@@ -1748,13 +1794,13 @@ void daPly_c::UpdateAnimScript() {
             frame = (unsigned int)(anim->currFrame << 4) >> 0x10;
             // a spawn flag grows the function 0x27c -> 0x288. Kept (#821 r93): the
             // frame test folded into one `(0xbb && frame >= 0x1e) || 0xbc` is 0x278.
-            if (frame >= 0x1e)
+            if (frame >= ANIM_ED_NOD_PARTICLE_FRAME)
                 goto particle;
         }
         if (cur.w[0] == PLAYER_ANIM_ED_PUTUP_WAIT) {
         particle:
             Vector3 ptclPos(this->mPos.x, this->mPos.y + FX32_CONST(75), this->mPos.z);
-            this->mParticle1 = Particle::System::New(this->mParticle1, 0x36, ptclPos.x, ptclPos.y,
+            this->mParticle1 = Particle::System::New(this->mParticle1, kPtclEdPutupWait, ptclPos.x, ptclPos.y,
                                                      ptclPos.z, 0, 0);
         }
     }
@@ -1892,7 +1938,7 @@ int daPly_c::GiveWingsCommand(unsigned char *params, int beginFrame, int endFram
     if (beginFrame == gKuppaScriptFrame) {
         this->mHasWings = 1;
         if (this->mPowerupTimer == 0)
-            this->mPowerupTimer = 408;
+            this->mPowerupTimer = SCRIPT_WINGS_FRAMES;
     }
     this->mSpeed.y = -FX32_CONST(32);
     this->mPeakY = this->mPos.y;
@@ -1952,8 +1998,8 @@ int daPly_c::WalkToPos(unsigned char *data, int beginFrame, int endFrame) {
     int idx;
 
     Link_SetPlayerInputYaw(0, 0);
-    z = ReadUnalignedShort(data + 4) << 12;
-    y = ReadUnalignedShort(data + 2) << 12;
+    z = ReadUnalignedShort(data + SCRIPT_POS_Z_OFFSET) << 12;
+    y = ReadUnalignedShort(data + SCRIPT_POS_Y_OFFSET) << 12;
     v.x = ReadUnalignedShort(data) << 12;
     v.y = y;
     v.z = z;
@@ -1967,7 +2013,7 @@ int daPly_c::WalkToPos(unsigned char *data, int beginFrame, int endFrame) {
         s16 ang = Vec3_HorzAngle(&mPos, &v);
         idx = this->mPlayerNo;
         gControllerInputs[idx].ang = ang;
-        s16 v6 = ReadUnalignedShort(data + 6);
+        s16 v6 = ReadUnalignedShort(data + SCRIPT_POS_ANGLE_OFFSET);
         gControllerInputs[this->mPlayerNo].mag = v6;
         gControllerInputs[this->mPlayerNo].touching = 1;
         gControllerInputs[this->mPlayerNo].held = gControllerInputs[gActivePlayerSlot].held | PLAYER_INPUT_DASH;
@@ -1978,13 +2024,13 @@ int daPly_c::WalkToPos(unsigned char *data, int beginFrame, int endFrame) {
 int daPly_c::SetPoseFromRecord(unsigned char *data, int beginFrame, int endFrame) {
 
     s32 x, y, z;
-    z = ReadUnalignedShort(data + 4) << 12;
-    y = ReadUnalignedShort(data + 2) << 12;
+    z = ReadUnalignedShort(data + SCRIPT_POS_Z_OFFSET) << 12;
+    y = ReadUnalignedShort(data + SCRIPT_POS_Y_OFFSET) << 12;
     x = ReadUnalignedShort(data) << 12;
     this->mPos.x = x;
     this->mPos.y = y;
     this->mPos.z = z;
-    this->mAngle.y = ReadUnalignedShort(data + 6);
+    this->mAngle.y = ReadUnalignedShort(data + SCRIPT_POS_ANGLE_OFFSET);
     this->mPrevAngle.y = this->mAngle.y;
     return 1;
 }
@@ -1992,22 +2038,22 @@ int daPly_c::SetPoseFromRecord(unsigned char *data, int beginFrame, int endFrame
 int daPly_c::RunCommand(unsigned char *cmd, int beginFrame, int endFrame) {
     if (!(sScriptCommandsReady & 1)) {
         sScriptCommandsReady |= 1;
-        sScriptCommands[0] = &daPly_c::SetPoseFromRecord;
-        sScriptCommands[1] = &daPly_c::WalkToPos;
-        sScriptCommands[2] = &daPly_c::SetActorFlagsCommand;
-        sScriptCommands[3] = &daPly_c::FallAsleepCommand;
-        sScriptCommands[4] = &daPly_c::PlayVoice;
-        sScriptCommands[5] = &daPly_c::PlayBank0Sound;
-        sScriptCommands[6] = &daPly_c::PlayBank3Sound;
-        sScriptCommands[7] = &daPly_c::PressButtons;
-        sScriptCommands[8] = &daPly_c::GiveWingsCommand;
-        sScriptCommands[9] = &daPly_c::KnockAway;
-        sScriptCommands[10] = &daPly_c::SetAnimScript;
-        sScriptCommands[11] = &daPly_c::TurnToAngle;
-        sScriptCommands[12] = &daPly_c::SetWalkSpeed;
-        sScriptCommands[13] = &daPly_c::Despawn;
+        sScriptCommands[SCRIPT_CMD_SET_POSE] = &daPly_c::SetPoseFromRecord;
+        sScriptCommands[SCRIPT_CMD_WALK_TO_POS] = &daPly_c::WalkToPos;
+        sScriptCommands[SCRIPT_CMD_SET_ACTOR_FLAGS] = &daPly_c::SetActorFlagsCommand;
+        sScriptCommands[SCRIPT_CMD_FALL_ASLEEP] = &daPly_c::FallAsleepCommand;
+        sScriptCommands[SCRIPT_CMD_PLAY_VOICE] = &daPly_c::PlayVoice;
+        sScriptCommands[SCRIPT_CMD_PLAY_BANK0_SOUND] = &daPly_c::PlayBank0Sound;
+        sScriptCommands[SCRIPT_CMD_PLAY_BANK3_SOUND] = &daPly_c::PlayBank3Sound;
+        sScriptCommands[SCRIPT_CMD_PRESS_BUTTONS] = &daPly_c::PressButtons;
+        sScriptCommands[SCRIPT_CMD_GIVE_WINGS] = &daPly_c::GiveWingsCommand;
+        sScriptCommands[SCRIPT_CMD_KNOCK_AWAY] = &daPly_c::KnockAway;
+        sScriptCommands[SCRIPT_CMD_SET_ANIM_SCRIPT] = &daPly_c::SetAnimScript;
+        sScriptCommands[SCRIPT_CMD_TURN_TO_ANGLE] = &daPly_c::TurnToAngle;
+        sScriptCommands[SCRIPT_CMD_SET_WALK_SPEED] = &daPly_c::SetWalkSpeed;
+        sScriptCommands[SCRIPT_CMD_DESPAWN] = &daPly_c::Despawn;
     }
-    return (this->*sScriptCommands[cmd[6]])(cmd + 7, beginFrame, endFrame);
+    return (this->*sScriptCommands[cmd[SCRIPT_RECORD_CMD_OFFSET]])(cmd + SCRIPT_RECORD_ARGS_OFFSET, beginFrame, endFrame);
 }
 
 extern "C" {
@@ -2134,7 +2180,7 @@ void daPly_c::ReleaseHeldAndMouthObjs(int arg) {
 
 void daPly_c::ClearHeldObjQueue() {
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < HELD_OBJ_QUEUE_SIZE; i++) {
         dActor_c **a = mHeldObjQueue;
         if (a[i] != 0) {
             ((daYegg_c *)a[i])->BurstAndPayOut();
@@ -2152,8 +2198,8 @@ void daPly_c::IncMegaKillCount() {
         return;
     }
     ++mMegaKillCount;
-    if (mMegaKillCount >= 8) {
-        mMegaKillCount = 8;
+    if (mMegaKillCount >= MEGA_KILLS_FOR_1UP) {
+        mMegaKillCount = MEGA_KILLS_FOR_1UP;
         Sound::PlayBank3(NCS_SE_SCT_1UP, mCamSpacePos);
         GiveLives(1);
     }
@@ -2173,7 +2219,7 @@ void daPly_c::IncMegaKillCount() {
 void daPly_c::EndMega() {
     extern dCamera_c *gCamera;
     if (this->mIsMega == 1) {
-        StartScaleAnim(3);
+        StartScaleAnim(SCALE_ANIM_SHRINK_FROM_MEGA);
         {
             gCamera->mFlags &= ~CAMERA_FLAG_MEGA;
         }
@@ -2191,9 +2237,9 @@ void daPly_c::EndMetal() {
         return;
     mIsMetal = 0;
     unsigned int v = this->param1;
-    int id = this->GetBodyModelID(v & 0xff, 0);
+    int id = this->GetBodyModelID(v & PLAYER_PARAM_CHAR_MASK, 0);
     SharedFilePtr *t = gPlayerAnimFiles[mCharFileBase + v];
-    mModels.mBodyModels[id]->Copy(*mModels.mBodyModels[4], (char *)t->filePtr, 0);
+    mModels.mBodyModels[id]->Copy(*mModels.mBodyModels[PLY_BODY_MODEL_METAL], (char *)t->filePtr, 0);
     EndPowerupMusic(NCS_BGM_METAL);
 }
 
@@ -2204,7 +2250,7 @@ void daPly_c::InitMetalWario() {
     EndAllPowerups();
     if (IsChangingCap() != 0) {
         u32 b = mHatCharacter;
-        if (b != 2)
+        if (b != PLAYER_CHAR_WARIO)
             return;
         this->TurnOffToonShading(b);
         this->TurnOffToonShading(mPrevCharacter);
@@ -2216,7 +2262,7 @@ void daPly_c::InitMetalWario() {
     mIsMetal = 1;
 
     v = param1;
-    id = this->GetBodyModelID(v & 0xff, 0);
+    id = this->GetBodyModelID(v & PLAYER_PARAM_CHAR_MASK, 0);
     mModels.mBodyModels[id]->Copy(*mModels.mBodyModels[v],
                                   (char *)gPlayerAnimFiles[mCharFileBase + v]->filePtr, 0);
 
@@ -2279,7 +2325,7 @@ void daPly_c::ApplyPendingHatCharacter() {
             return;
         if (r5 == param1)
             return;
-        SetNewHatCharacter(r5 & 0xff, 0, 0);
+        SetNewHatCharacter(r5 & PLAYER_PARAM_CHAR_MASK, 0, 0);
         SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0);
         dActor_c::Spawn(daPly_ACTOR_OBJ_MARIO_CAP, (r5 << 8) | 0xa, mPos, 0, mAreaId, -1);
         gStarSelectPickedCharacter = -1;
@@ -2319,13 +2365,13 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     u32 base = mCharFileBase;
     u32 m1, m2;
 
-    ((gPlayerAnimFiles[base + (cur & 3)]))->Release();
+    ((gPlayerAnimFiles[base + (cur & PLAYER_CHAR_INDEX_MASK)]))->Release();
     this->SetNewHatCharacter(chr, 0, 1);
     param1 = chr;
     mCharacter = (u8)chr;
     gPlayerCharacters[mPlayerNo] = (u8)param1;
     gSaveBlock.file.mCharacter = (u8)param1;
-    dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[mCharFileBase + (param1 & 3)]);
+    dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[mCharFileBase + (param1 & PLAYER_CHAR_INDEX_MASK)]);
     PlayCharacterSound();
     this->Heal(0x880);
     mCapFlags = 0;
@@ -2335,7 +2381,7 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     mModels.mBodyModels[m1]->Copy(*mModels.mBodyModels[m2],
                                   (char *)gPlayerAnimFiles[mCharFileBase + chr]->filePtr, 0);
     m1 = this->GetBodyModelID(chr, 0);
-    mModels.mBodyModels[m1]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[chr + 0xc4]->filePtr, 0,
+    mModels.mBodyModels[m1]->SetOtherAnim((BCA_File *)gPlayerAnimFiles[chr + PLAYER_ANIM_CARRY_POSE * PLAYER_ANIM_FILES_PER_ANIM]->filePtr, 0,
                                            FX32_ONE, 0);
 }
 
@@ -2347,9 +2393,9 @@ void daPly_c::TurnOffToonShading(unsigned int j) {
     m = mModels.mHeadModels[j];
     m->SetPolygonMode(0);
     Player_RestoreTexImageParams(m, mModels.mHeadTexParams[j]);
-    m = mModels.mHeadModels[j + 4];
+    m = mModels.mHeadModels[j + PLY_HEAD_MODEL_ALT_OFFSET];
     m->SetPolygonMode(0);
-    Player_RestoreTexImageParams(m, mModels.mHeadTexParams[j + 4]);
+    Player_RestoreTexImageParams(m, mModels.mHeadTexParams[j + PLY_HEAD_MODEL_ALT_OFFSET]);
 }
 
 void daPly_c::UpdateCharacterChange() {
@@ -2362,11 +2408,11 @@ void daPly_c::UpdateCharacterChange() {
     int phase;
 
     capFlags = mCapFlags;
-    flickerPeriod = 3;
+    flickerPeriod = CAP_FLICKER_PERIOD_SAME_CHAR;
     timerRow = 0;
     if (capFlags & CAP_FLAG_OTHER_CHAR) {
-        flickerPeriod = 2;
-        timerRow = 5;
+        flickerPeriod = CAP_FLICKER_PERIOD_OTHER_CHAR;
+        timerRow = CAP_TIME_ROW_LEN;
     }
     phase = capFlags & CAP_PHASE_MASK;
 
@@ -2375,10 +2421,10 @@ void daPly_c::UpdateCharacterChange() {
         return;
     case CAP_PHASE_TOON_ON: {
         dExtSimpleModel_c *m1 = mModels.mBodyModels[this->GetBodyModelID((u8)(this->param1), 0)];
-        m1->SetPolygonMode(2);
+        m1->SetPolygonMode(PLY_POLYGON_MODE_TOON);
         {
             dExtSimpleModel_c *m2 = mModels.mHeadModels[GetHeadModelID((u8)(this->param1), 0)];
-            m2->SetPolygonMode(2);
+            m2->SetPolygonMode(PLY_POLYGON_MODE_TOON);
         }
         mCapPaletteBlend = 0;
         mCapTimer = sCharacterChangeTimes[timerRow];
@@ -2387,7 +2433,7 @@ void daPly_c::UpdateCharacterChange() {
         break;
     }
     case CAP_PHASE_WAIT:
-        mCapPaletteBlend += 0x199;
+        mCapPaletteBlend += 0x199; // about 1/10 of FX32_CONST(1) per frame
         if ((u32)mCapPaletteBlend >= FX32_CONST(1)) {
             mCapPaletteBlend = FX32_CONST(1);
         }
@@ -2416,12 +2462,12 @@ void daPly_c::UpdateCharacterChange() {
             Player_ClearTexImageParams(bodyModel);
             Player_ClearTexImageParams(headModel);
             mCapFlags++;
-            mCapTimer = sCharacterChangeTimes[timerRow + 2];
+            mCapTimer = sCharacterChangeTimes[timerRow + CAP_TIME(CAP_PHASE_FLICKER)];
             t1 = mModels.mBodyModels[this->GetBodyModelID(mHatCharacter, 0)];
-            t1->SetPolygonMode(2);
+            t1->SetPolygonMode(PLY_POLYGON_MODE_TOON);
             Player_ClearTexImageParams(t1);
             t2 = mModels.mHeadModels[GetHeadModelID(mHatCharacter, 0)];
-            t2->SetPolygonMode(2);
+            t2->SetPolygonMode(PLY_POLYGON_MODE_TOON);
             Player_ClearTexImageParams(t2);
             mQuicksandRunFlags = 0;
             mWaterRunLatch = mQuicksandRunFlags;
@@ -2453,7 +2499,7 @@ void daPly_c::UpdateCharacterChange() {
         if (mCapTimer == 0) {
             u32 mm;
             mCapFlags++;
-            mCapTimer = sCharacterChangeTimes[timerRow + 3];
+            mCapTimer = sCharacterChangeTimes[timerRow + CAP_TIME(CAP_PHASE_SETTLE)];
             this->param1 = mHatCharacter;
             gPlayerCharacters[mPlayerNo] = (u8)(this->param1);
             if (mHatCharacter == mCharacter) {
@@ -2502,14 +2548,14 @@ void daPly_c::UpdateCharacterChange() {
     case CAP_PHASE_SETTLE:
         if (mCapTimer == 0) {
             mCapFlags++;
-            mCapTimer = sCharacterChangeTimes[timerRow + 4];
+            mCapTimer = sCharacterChangeTimes[timerRow + CAP_TIME(CAP_PHASE_FADE)];
             if (mHatCharacter != mCharacter && this->IsState(St_LevelEnter) == 0) {
                 Sound::PlayCharVoice(mCharacter, NCS_SE_VO_AFTER_CHG, mCamSpacePos);
             }
         }
         break;
     case CAP_PHASE_FADE: {
-        int divv = sCharacterChangeTimes[timerRow + 4];
+        int divv = sCharacterChangeTimes[timerRow + CAP_TIME(CAP_PHASE_FADE)];
         mCapPaletteBlend -= FX32_CONST(1) / divv;
         if ((s16)mCapPaletteBlend < 0) {
             mCapPaletteBlend = 0;
@@ -2549,14 +2595,14 @@ int daPly_c::IsCollectingCap() {
  * nonzero). Called from InitResources when the cap changed. */
 void daPly_c::StartCapChange() {
     mCapFlags = CAP_PHASE_SETTLE;
-    mCapTimer = 47;
+    mCapTimer = CAP_CHANGE_SETTLE_FRAMES;
     mCapPaletteBlend = FX32_CONST(1);
     this->mPrevCharacter = this->mCharacter;
     this->mHatCharacter = this->mPrevCharacter;
     unsigned int id = GetBodyModelID(this->mCharacter, 0);
-    mModels.mBodyModels[id]->SetPolygonMode(2);
+    mModels.mBodyModels[id]->SetPolygonMode(PLY_POLYGON_MODE_TOON);
     unsigned int id2 = GetHeadModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0);
-    mModels.mHeadModels[id2]->SetPolygonMode(2);
+    mModels.mHeadModels[id2]->SetPolygonMode(PLY_POLYGON_MODE_TOON);
 }
 
 int daPly_c::CountMashInputs() {
@@ -2577,7 +2623,7 @@ int daPly_c::CountMashInputs() {
 
 void daPly_c::ReleaseVsAnimFiles() {
     int i;
-    for (i = 0x44; i < 0x1c8; i += 4) {
+    for (i = PLAYER_ANIM_VS_FIRST * PLAYER_ANIM_FILES_PER_ANIM; i < PLAYER_ANIM_VS_END * PLAYER_ANIM_FILES_PER_ANIM; i += PLAYER_ANIM_FILES_PER_ANIM) {
         ((gPlayerAnimFiles[i]))->Release();
         ((gPlayerAnimFiles[i + 1]))->Release();
         ((gPlayerAnimFiles[i + 2]))->Release();
@@ -2587,7 +2633,7 @@ void daPly_c::ReleaseVsAnimFiles() {
 
 void daPly_c::LoadVsAnimFiles() {
     int i;
-    for (i = 0x44; i < 0x1c8; i += 4) {
+    for (i = PLAYER_ANIM_VS_FIRST * PLAYER_ANIM_FILES_PER_ANIM; i < PLAYER_ANIM_VS_END * PLAYER_ANIM_FILES_PER_ANIM; i += PLAYER_ANIM_FILES_PER_ANIM) {
         dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i]);
         dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + 1]);
         dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[i + 2]);
@@ -2617,10 +2663,10 @@ void daPly_c::SetSignAnim(unsigned int a, int b, fx32 d, u16 e) {
  */
 unsigned int daPly_c::GetBodyModelID(unsigned int a, bool b_) const {
     if (b_ == 0) {
-        if (mIsMetal) a = 4;
+        if (mIsMetal) a = PLY_BODY_MODEL_METAL;
     } else {
         if (mDrawnIsMetal)
-            a = 4;
+            a = PLY_BODY_MODEL_METAL;
     }
     return a;
 }
@@ -2629,23 +2675,23 @@ int daPly_c::GetHeadModelID(int v, int arg2) {
     int cond;
     int r1;
     if (arg2 == 0) {
-        if (this->mIsMetal) v = 9;
-        if (this->mIsBalloon) v = 8;
+        if (this->mIsMetal) v = PLY_HEAD_MODEL_METAL;
+        if (this->mIsBalloon) v = PLY_HEAD_MODEL_BALLOON;
         cond = this->HasNoCap();
     } else {
         if (this->mDrawnIsMetal)
-            v = 9;
+            v = PLY_HEAD_MODEL_METAL;
         if (this->mDrawnIsBalloon)
-            v = 8;
+            v = PLY_HEAD_MODEL_BALLOON;
         cond = this->mDrawnHasNoCap;
     }
     r1 = 0;
-    if ((unsigned int)v >= 4) {
+    if ((unsigned int)v >= PLY_HEAD_MODEL_FIRST_SPECIAL) {
         if (cond) r1 = 1;
-    } else if (v == 3) {
-        if (this->mUseAltBodyModel) r1 = 4;
+    } else if (v == PLAYER_CHAR_YOSHI) {
+        if (this->mUseAltBodyModel) r1 = PLY_HEAD_MODEL_ALT_OFFSET;
     } else {
-        if (cond) r1 = 4;
+        if (cond) r1 = PLY_HEAD_MODEL_ALT_OFFSET;
     }
     return (r1 + v) & 0xff;
 }
@@ -2673,7 +2719,7 @@ int daPly_c::IsAnim(unsigned int a) {
   int ip = param1;
   SharedFilePtr *p = gPlayerAnimFiles[ip + a * 4];
   BCA_File *v = (BCA_File *)p->filePtr;
-  unsigned int id = this->GetBodyModelID(ip&0xff, 0);
+  unsigned int id = this->GetBodyModelID(ip & PLAYER_PARAM_CHAR_MASK, 0);
   dExtAnmModel_c *model = mModels.mBodyModels[id];
   /* Kept (#821 r93): the ROM materializes the compare twice. `return model->file == v;`
      and if/return forms are 0x54 of 0x60; a file-local int predicate on the compare,
@@ -2692,7 +2738,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
     dExtAnmModel_c *body;
 
     if (IsVsMode()) {
-        if ((int)animId < 0x11 || (int)animId >= 0x72) {
+        if ((int)animId < PLAYER_ANIM_VS_FIRST || (int)animId >= PLAYER_ANIM_VS_END) {
             mStateFlags |= PLAYER_SF_ANIM_CHANGED;
             return;
         }
@@ -2700,8 +2746,8 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
 
     fileBase = animId << 2;
     if (fileBase != mCharFileBase) {
-        gPlayerAnimFiles[mCharFileBase + (param1 & 3)]->Release();
-        dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[fileBase + (param1 & 3)]);
+        gPlayerAnimFiles[mCharFileBase + (param1 & PLAYER_CHAR_INDEX_MASK)]->Release();
+        dExtFrameCtrl_c::LoadFile(*gPlayerAnimFiles[fileBase + (param1 & PLAYER_CHAR_INDEX_MASK)]);
 
         body = mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         body->file = 0;
@@ -2714,7 +2760,7 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
             gPlayerAnimFiles[mCharFileBase + capChar]->Release();
             capFile = gPlayerAnimFiles[fileBase + capChar];
             dExtFrameCtrl_c::LoadFile(*capFile);
-            mModels.mBodyModels[GetBodyModelID(capChar & 0xff, 0)]->SetAnim(
+            mModels.mBodyModels[GetBodyModelID(capChar & PLAYER_PARAM_CHAR_MASK, 0)]->SetAnim(
                 (BCA_File *)capFile->filePtr, flags, speed, startFrame);
             mCapTimer++;
         }
@@ -2722,14 +2768,14 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
 
     character = param1;
     texIdx = animId * 4;
-    mModels.mBodyModels[GetBodyModelID(character & 0xff, 0)]->SetAnim(
-        (BCA_File *)gPlayerAnimFiles[(character & 3) + animId * 4]->filePtr, flags, speed,
+    mModels.mBodyModels[GetBodyModelID(character & PLAYER_PARAM_CHAR_MASK, 0)]->SetAnim(
+        (BCA_File *)gPlayerAnimFiles[(character & PLAYER_CHAR_INDEX_MASK) + animId * PLAYER_ANIM_FILES_PER_ANIM]->filePtr, flags, speed,
         startFrame);
 
     character = param1;
     if (texIdx >= 0x60)
         texIdx = 0x60;
-    texIdx += character & 3;
+    texIdx += character & PLAYER_CHAR_INDEX_MASK;
     texFlags = PLAYER_ANIM_FLAG_LOOP;
     if ((texIdx >> 2) == 1)
         texFlags = PLAYER_ANIM_FLAG_ONCE;
@@ -2969,15 +3015,15 @@ void daPly_c::SpawnMegaFootstep() {
 
     state = mGroundSoundType;
     target = -1;
-    if (state != 6) {
-        if (state != 8) {
-            if (state == 9)
-                target = 0xe6;
+    if (state != GROUND_SOUND_SNOW) {
+        if (state != GROUND_SOUND_SAND) {
+            if (state == GROUND_SOUND_FLOWER)
+                target = kPtclMegaFootstepFlower;
         } else {
-            target = 0xe4;
+            target = kPtclMegaFootstepSand;
         }
     } else {
-        target = 0xe5;
+        target = kPtclMegaFootstepSnow;
     }
 
     if (target == -1)
@@ -2990,7 +3036,7 @@ void daPly_c::SpawnMegaFootstep() {
 /* Starts kPtclCurrentFlow 0x2bc behind the player along the flow direction. Called from
  * ApplyCurrentFlow and TryEnterWindCarry. */
 void daPly_c::SpawnCurrentFlowParticle(Vector3_16f v) {
-    Vector3 pos(mPos.x - v.x * 0x2bc, mPos.y - v.y * 0x2bc, mPos.z - v.z * 0x2bc);
+    Vector3 pos(mPos.x - v.x * CURRENT_FLOW_PARTICLE_BACK_OFFSET, mPos.y - v.y * CURRENT_FLOW_PARTICLE_BACK_OFFSET, mPos.z - v.z * CURRENT_FLOW_PARTICLE_BACK_OFFSET);
     mParticle1 = Particle::System::New(mParticle1, kPtclCurrentFlow, pos.x, pos.y, pos.z, &v, 0);
 }
 
@@ -3016,7 +3062,7 @@ void daPly_c::PlaySlideSoundAndDust() {
     else
         Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
 
-    mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + 0xe2,
+    mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PL_SLIP_NOCODE,
                                         &mCamSpacePos, this->mHorzSpeed, 0);
 }
 
@@ -3075,7 +3121,7 @@ int daPly_c::ApplyCurrentFlow() {
             path.GetNode(nodes[i], i);
         }
         idx = (u8)path.GetUnk004();
-        if (idx >= 4) idx = 1;
+        if (idx >= CURRENT_FLOW_NUM_SPEEDS) idx = 1;
         horz = Vec3_HorzAngle(&nodes[0], &nodes[1]);
         vert = Vec3_VertAngle(&nodes[0], &nodes[1]);
         dir.y = SIN(vert);
@@ -3215,7 +3261,7 @@ int daPly_c::ApplyFloorPathPush(int p1) {
         }
 
         idx = path.GetUnk004() & 0xff;
-        if (idx >= 4)
+        if (idx >= CURRENT_FLOW_NUM_SPEEDS)
             idx = 1;
 
         aH = Vec3_HorzAngle(&nodes[0], &nodes[1]);
@@ -5574,13 +5620,13 @@ void daPly_c::SpawnStuckInGroundParticles() {
     v.y = this->mPos.y + FX32_CONST(20);
     unsigned char b = mStateArg;
     if (b == 0) {
-        Particle::System::NewSimple(0xdb, v.x, v.y, v.z);
-        Particle::System::NewSimple(0xdc, v.x, v.y, v.z);
+        Particle::System::NewSimple(kPtclStuckInGroundDustA, v.x, v.y, v.z);
+        Particle::System::NewSimple(kPtclStuckInGroundDustB, v.x, v.y, v.z);
         return;
     }
     if (b == 1) {
-        Particle::System::NewSimple(0xd8, v.x, v.y, v.z);
-        Particle::System::NewSimple(0xd9, v.x, v.y, v.z);
+        Particle::System::NewSimple(kPtclStuckInGroundDustC, v.x, v.y, v.z);
+        Particle::System::NewSimple(kPtclStuckInGroundDustD, v.x, v.y, v.z);
         return;
     }
     Particle::System::NewSimple(kPtclStuckInGround, v.x, v.y, v.z);
@@ -7244,7 +7290,7 @@ int daPly_c::UpdateDoorReward() {
         }
         Vector3 v = mPos;
         v.y = mPos.y + FX32_CONST(60);
-        mParticle1 = Particle::System::New(mParticle1, 0x27, v.x, v.y, v.z, 0, 0);
+        mParticle1 = Particle::System::New(mParticle1, kPtclDoorRewardRoll, v.x, v.y, v.z, 0, 0);
     } else if (this->FinishedAnim() != 0) {
         if (mNoCtrlKind == PLAYER_NOCTRL_CHARACTER_INTRO) {
             mStateStep = PLAYER_NOCTRL_STEP_FIRST_CHANGE;
@@ -9279,7 +9325,7 @@ int daPly_c::St_MetalWaterWater_Main() {
                 Particle::System::NewSimple(kPtclMegaGroundPuffWater, pos.x, pos.y, pos.z);
             } else {
                 pos.y += FX32_CONST(50);
-                Particle::System::NewSimple(0xd7, pos.x, pos.y, pos.z);
+                Particle::System::NewSimple(kPtclMetalLandPuff, pos.x, pos.y, pos.z);
             }
             if (gControllerInputsMag[gActivePlayerSlot].a != 0) {
                 this->ChangeState(St_MetalWaterGround);
