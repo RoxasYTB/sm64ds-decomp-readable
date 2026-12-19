@@ -30,6 +30,45 @@
 #include "nitro/os/interrupt.h"
 #include "WmWork.h"
 
+#define TICK_PRESCALER           64ULL  /* system-clock cycles per OS tick (timer 0 prescaler) */
+#define MILLIS_PER_SECOND        1000
+#define WFS_TASK_THREAD_PRIORITY 0xf    /* WFSi_TaskThread's OS priority */
+#define WFS_SEND_ALL_AIDS        0xffff /* the destination aid bitmap of WM_SetMPDataToPort: every aid */
+#define WFS_WAKEUP_CARD_FRAMES   0x3c   /* WFSi_ForceWakeupCard runs every this many WFSi_OnParentSystemCallback calls */
+#define WFS_PAGE_ALIGN           0x200  /* a refilled page starts at a multiple of this file offset */
+#define WFS_PACKET_OVERHEAD      0xe    /* bytes the WBT packet adds to the peer's announced payload size */
+#define WFS_TABLE_BLOCK_ID       0x20000 /* the WBT block id the ROM table (gWfsWork.table) is registered under */
+#define WFS_NUM_NODES            3      /* WFSiFileList nodes in the parent's free list */
+#define WFS_PARENT_PACKET_SIZE   0x200  /* the parent starts sharing with this packet size */
+#define WFS_CHILD_INIT_PACKET_SIZE 0x80 /* parent_packet_size while the child reallocates its first bitmap */
+#define WFS_MAX_FILE_SIZE        0x100000 /* WFSChildContext::max_file_size: 1 MiB */
+#define WFS_CHILD_BLOCK_INFO_OFFSET 0xc0 /* WFSChildContext: where the block info records start */
+#define WFS_BLOCK_INFO_SIZE      0x28   /* bytes of one block info record */
+#define WFS_NUM_AIDS             0x10   /* entries of the per-aid tables of WFSChildContext */
+#define WFS_MSG_OPEN_REQUEST     0      /* WFSiMessage::type, see arm9_a1fc0_file_share.h */
+#define WFS_MSG_OPEN_REPLY       1
+#define WFS_MSG_RELEASE_REQUEST  2
+#define WFS_MSG_RELEASE_REPLY    3
+#define LINK_UNUSED_BUFFER_SIZE  0x20  /* gLinkUnusedBuffer, allocated and never used */
+#define LINK_MB_PARENT_MAX_SIZE  0x200 /* MB_ReadMultiBootParentBssDesc: parent_max_size... */
+#define LINK_MB_CHILD_MAX_SIZE   0x20  /* ...child_max_size */
+#define LINK_RECORD_SETTINGS     0x12   /* PlayerInputRecord::settings, byte offset */
+#define LINK_RECORD_SIZE         0x24   /* sizeof(PlayerInputRecord) */
+#define LINK_CM_STATE_STARTING   0 /* WM_Initialize accepted, waiting for its callback */
+#define LINK_CM_STATE_MEASURING  1 /* measuring the allowed channels one by one */
+#define LINK_CM_STATE_ENDING     2 /* WM_End accepted, waiting for its callback */
+#define LINK_CM_STATE_IDLE       3 /* nothing running */
+#define LINK_CM_ERR_INIT_FAILED  2 /* WM_Initialize's callback reported an error (reported as -2) */
+#define LINK_CM_ERR_REFUSED      3 /* WM_MeasureChannel refused (reported as -3) */
+#define LINK_CM_ERR_MEASURE      4 /* a measurement failed (reported as -4) */
+#define LINK_CM_ERR_NO_CHANNEL   9 /* no allowed channel to measure (reported as -9) */
+#define LINK_CM_ERR_BUSY         10 /* a measurement is already running (reported as -10) */
+#define LINK_CM_BUSY_RATIO_START 0x65 /* past any real ccaBusyRatio (percent), so the first channel always wins */
+#define LINK_CM_NEXT_NONE_LEFT   1  /* ChannelMeasure_MeasureNext: no allowed channel remains */
+#define LINK_CM_NEXT_REFUSED     2  /* ...WM_MeasureChannel was refused */
+#define LINK_PROFILE_EXCHANGE_STEPS 5 /* gProfileExchangeCountdown start (LINK_MAX_PLAYERS + 1); it drops by one per received packet */
+#define LINK_RESYNC_FRAMES       3     /* gLinkResyncCountdown after a load signal or request */
+
 #define WFS_ROM_ARCHIVE_NAME_LEN 3 /* the ROM archive's name, "rom" */
 #define LINK_MEASURE_CCA_MODE    3    /* WM_MeasureChannel's ccaMode */
 #define LINK_MEASURE_ED_THRESHOLD 0x11 /* its edThreshold */
@@ -411,7 +450,7 @@ void OS_InitTick_Veneer(void) {
  * The quotient goes through _ll_udiv. */
 
 u64 Tick_GetMilliseconds(void) {
-    return OS_GetTick() * 64ULL / (HW_SYSTEM_CLOCK / 1000);
+    return OS_GetTick() * TICK_PRESCALER / (HW_SYSTEM_CLOCK / MILLIS_PER_SECOND);
 }
 
 /* The OS tick count in microseconds: ticks * 64 * 1000 / (HW_SYSTEM_CLOCK /
@@ -420,7 +459,7 @@ u64 Tick_GetMilliseconds(void) {
  * The quotient goes through _ll_udiv. */
 
 u64 Tick_GetMicroseconds(void) {
-    return OS_GetTick() * 64000ULL / (HW_SYSTEM_CLOCK / 1000);
+    return OS_GetTick() * (TICK_PRESCALER * MILLIS_PER_SECOND) / (HW_SYSTEM_CLOCK / MILLIS_PER_SECOND);
 }
 
 /* WaitForVBlank_Veneer -- tail-call veneer to WaitForVBlank:
@@ -545,7 +584,7 @@ void WFSi_LoadTables(void) {
 
             roundedSize = sizes[j];
             *(int *)buf = origSize;
-            buf += 4;
+            buf += sizeof(int);
             data0 = p->offset;
             end = roundedSize + data0;
             FS_OpenFileDirect(&file, sb, data0, end, -1);
@@ -684,7 +723,7 @@ void WFSi_CreateTaskThread(void) {
     WFSiTask *blk = (WFSiTask *)gWfsTaskBlock;
     blk->threadQueue = 0;
     OS_CreateThread(&blk->thread, (void (*)(void *))WFSi_TaskThread, blk,
-                    blk->stack + sizeof(blk->stack), sizeof(blk->stack), 0xf);
+                    blk->stack + sizeof(blk->stack), sizeof(blk->stack), WFS_TASK_THREAD_PRIORITY);
     OS_WakeupThreadDirect(&blk->thread);
 }
 
@@ -811,8 +850,8 @@ void WFSi_SendAck(void) {
         case 0:
             first->type = 1;
             break;
-        case 2:
-            first->type = 3;
+        case WFS_MSG_RELEASE_REQUEST:
+            first->type = WFS_MSG_RELEASE_REPLY;
             area->busy_bitmap &= ~mask;
             break;
         }
@@ -863,7 +902,7 @@ void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int) {
                 node->ref++;
                 ((WFSiMessage *)r7)->arg = node->own_id;
             }
-            r7 += 0xc;
+            r7 += sizeof(WFSiMessage);
         }
     }
     OS_RestoreInterrupts(saved);
@@ -1006,7 +1045,7 @@ void WFSi_ReadRequest(FSFile *file) {
     m.length = len;
     packetSize = gWfsWork.parent_packet_size;
     m.offset = pos;
-    m.packetSizeHigh = (packetSize >> 8) & 0xff;
+    m.packetSizeHigh = (packetSize >> 8) & 0xff; // high byte of the packet size
     m.packetSizeLow = (u8)packetSize;
     WBT_PutUserData(1, &m, WBT_SIZE_USER_DATA, WFSi_OnSendMessageDone);
 }
@@ -1032,7 +1071,7 @@ void WFSi_SetMPData(void) {
             r = WBT_MpParentSendHook(sub, a);
         else
             r = WBT_MpChildSendHook(sub, a);
-        work->is_running = WM_SetMPDataToPort(WFSi_OnSetMPDataDone, (u16 *)sub, r, 0xffff,
+        work->is_running = WM_SetMPDataToPort(WFSi_OnSetMPDataDone, (u16 *)sub, r, WFS_SEND_ALL_AIDS,
                                               work->port, WM_PRIORITY_LOW) == WM_ERRCODE_OPERATING;
     }
     /* re-read through the symbol: `work->is_running` changes the .text bytes */
@@ -1106,7 +1145,7 @@ void WFSi_ForceWakeupCard(void) {
     if ((iflags & OS_IE_CARD_DATA) && !(ie & OS_IE_CARD_DATA)) {
         OS_EnableIrqMask(OS_IE_CARD_DATA);
         OS_PutString(sForceWakeupCardMessage);
-        gWfsStat = 0x80000000;
+        gWfsStat = 0x80000000; // bit 31 set: the card-data IRQ was force-enabled above
     }
 
     OS_RestoreInterrupts(state);
@@ -1154,7 +1193,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
         break;
 
     case WBT_CMD_REQ_USER_DATA: {
-        r6 = sb * 0xc;
+        r6 = sb * sizeof(WFSiMessage);
         RawMsg *m = (RawMsg *)cmd->u.user_data.data;
         char *base = gWfsWorkContext;
         WFSParentContext *area = (WFSParentContext *)base;
@@ -1191,7 +1230,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
 
                 if (p != 0) {
                     area->ack_bitmap |= (1 << sb);
-                    *(int *)(base + r6 + 4) = p->own_id;
+                    *(int *)(base + r6 + 4) = p->own_id; // +4: the arg word of the aid's WFSiMessage slot
                     p->ref += 1;
                 } else {
                     WFSiFileList *q = WFSi_FindBusy(area, unk18v, nib1);
@@ -1202,7 +1241,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
             }
             break;
         }
-        case 2: {
+        case WFS_MSG_RELEASE_REQUEST: {
             OSIntrMode saved = OS_DisableInterrupts();
             WFSiFileList *p;
 
@@ -1237,7 +1276,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
         int i;
 
         gWfsWakeupCardCounter += 1;
-        if (gWfsWakeupCardCounter >= 0x3c) {
+        if (gWfsWakeupCardCounter >= WFS_WAKEUP_CARD_FRAMES) {
             WFSi_ForceWakeupCard();
             gWfsWakeupCardCounter = 0;
         }
@@ -1306,7 +1345,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
 
                 p->last_page = nxt;
                 p->busy_page = nxt;
-                masked = prod2 & -0x200;
+                masked = prod2 & -WFS_PAGE_ALIGN;
                 p->page[nxt] = masked;
                 FS_SeekFile(&p->file, masked, FS_SEEK_SET);
                 FS_ReadFileAsync(&p->file, p->cache[nxt], WFS_PAGE_SIZE);
@@ -1349,12 +1388,12 @@ void WFSi_OnChildSystemCallback(void *arg) {
     int aid = WBT_AidbitmapToAid(cmd->peer_bmp);
     WFSChildContext *child = &gWfsWork.context.child;
     switch (cmd->command) {
-    case 2:
+    case WBT_CMD_REQ_SYNC:
         if (cmd->target_bmp != 0) {
             return;
         }
-        gWfsWork.parent_packet_size = cmd->u.sync.peer_packet_size + 0xe;
-        gWfsWork.child_packet_size = cmd->u.sync.my_packet_size + 0xe;
+        gWfsWork.parent_packet_size = cmd->u.sync.peer_packet_size + WFS_PACKET_OVERHEAD;
+        gWfsWork.child_packet_size = cmd->u.sync.my_packet_size + WFS_PACKET_OVERHEAD;
         if (gWfsWork.state != WFS_STATE_READY) {
             WBT_GetBlockInfo(1, 0, child->block_info_table, WFSi_OnChildSystemCallback);
             return;
@@ -1366,7 +1405,7 @@ void WFSi_OnChildSystemCallback(void *arg) {
 
     case WBT_CMD_REQ_GET_BLOCKINFO:
         child->recv_buf_table[aid] = gWfsWork.table;
-        WBT_GetBlock(1, 0x20000, child->recv_buf_table, gWfsWork.table_size,
+        WBT_GetBlock(1, WFS_TABLE_BLOCK_ID, child->recv_buf_table, gWfsWork.table_size,
                      child->recv_buf_packet_bmp_table, WFSi_OnChildSystemCallback);
         return;
 
@@ -1387,7 +1426,7 @@ void WFSi_OnChildSystemCallback(void *arg) {
             WFSiMessage msg;
             u32 region = child->block_id;
             int packetSize;
-            msg.type = 2;
+            msg.type = WFS_MSG_RELEASE_REQUEST;
             msg.flag = 1;
             packetSize = gWfsWork.parent_packet_size;
             msg.arg = region;
@@ -1416,7 +1455,7 @@ void WFSi_OnChildSystemCallback(void *arg) {
                          child->recv_buf_packet_bmp_table, WFSi_OnChildSystemCallback);
             return;
 
-        case 3: {
+        case WFS_MSG_RELEASE_REPLY: {
             FSFile *p = gWfsWork.target_file;
             FSArchive *arc = p->arc;
             gWfsWork.target_file = 0;
@@ -1458,7 +1497,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
         G->table_size = 0;
         G->table = 0;
         G->parent_packet_size = 0;
-        G->child_packet_size = 0xe;
+        G->child_packet_size = WFS_PACKET_OVERHEAD;
         gWfsUnusedFlag = 0;
         if (WM_SetPortCallback((u16)port, WFSi_PortCallback, 0) != 0)
             OS_Terminate();
@@ -1479,7 +1518,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 zero = 0;
                 node = saved;
                 next = node + 1;
-                end = ((int)next & 1) ? nodes->list + 3 : nodes->list + 3;
+                end = ((int)next & 1) ? nodes->list + WFS_NUM_NODES : nodes->list + WFS_NUM_NODES;
                 nodes->free_list = saved;
                 if (next < end) {
                     do {
@@ -1487,7 +1526,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                         FS_InitFile(&node->file);
                         node->ref = (int)zero;
                         node->stat = (int)zero;
-                        node->own_id = (((int)node + 0xcc00cc0) - (int)saved) / 0xcc0;
+                        node->own_id = (((int)node + 0xcc00cc0) - (int)saved) / FILE_SHARE_NODE_SIZE; // own_id = slot number + 0x1001 (0xcc00cc0 = 0x1001 slots of FILE_SHARE_NODE_SIZE)
                         node += 1;
                     } while (node + 1 < end);
                 }
@@ -1498,7 +1537,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 area->msg_busy = 0;
                 area->alive_list = 0;
                 area->busy_list = 0;
-                G->parent_packet_size = 0x200;
+                G->parent_packet_size = WFS_PARENT_PACKET_SIZE;
                 area->all_bitmap = 1;
                 area->busy_bitmap = 0;
                 area->is_changing = 0;
@@ -1519,7 +1558,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 MI_CpuClear8(nd, FILE_SHARE_NODE_SIZE);
                 /* table_size is read through gWfsWork, not G, here and in the
                    child branch: the G-> spelling comes out 8 bytes short */
-                WBT_RegisterBlock(&nd->info, 0x20000, gWbtBlockUserData, G->table,
+                WBT_RegisterBlock(&nd->info, WFS_TABLE_BLOCK_ID, gWbtBlockUserData, G->table,
                                   gWfsWork.table_size, 0);
                 nd->next = area->alive_list;
                 area->alive_list = nd;
@@ -1533,17 +1572,17 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
             char *p;
             FlushFileShareArea(base, sizeof(WFSChildContext));
             DC_WaitWriteBufferEmpty();
-            p = base + 0xc0;
-            for (i = 0; i < 0x10; i++) {
+            p = base + WFS_CHILD_BLOCK_INFO_OFFSET;
+            for (i = 0; i < WFS_NUM_AIDS; i++) {
                 arr->block_info_table[i] = p;
                 arr->recv_buf_table[i] = 0;
                 arr->recv_buf_packet_bmp_table[i] = 0;
-                p += 0x28;
+                p += WFS_BLOCK_INFO_SIZE;
             }
             arr->recv_pkt_bmp_buf = 0;
             arr->block_id = 0;
-            G->parent_packet_size = 0x80;
-            arr->max_file_size = 0x100000;
+            G->parent_packet_size = WFS_CHILD_INIT_PACKET_SIZE;
+            arr->max_file_size = WFS_MAX_FILE_SIZE;
             WFSi_ReallocBitmap(arr, -1);
             G->parent_packet_size = 0;
             WFSi_LoadTables();
@@ -1652,10 +1691,10 @@ void Link_AllocateBuffers(unsigned short arg) {
     gWirelessEntryOpen = 1;
     gWmSystemBuffer = Memory::Allocate(LINK_WM_SYSTEM_BUF_SIZE, LINK_ALLOC_ALIGN);
     gWirelessParentParam = (WMParentParam *)Memory::Allocate(sizeof(WMParentParam), LINK_ALLOC_ALIGN);
-    gLinkUnusedBuffer = Memory::Allocate(0x20, LINK_ALLOC_ALIGN);
+    gLinkUnusedBuffer = Memory::Allocate(LINK_UNUSED_BUFFER_SIZE, LINK_ALLOC_ALIGN);
     gParentBssDesc = (WMBssDesc *)Memory::Allocate(sizeof(WMBssDesc), LINK_ALLOC_ALIGN);
     if (MB_IsMultiBootChild()) {
-        MB_ReadMultiBootParentBssDesc(gParentBssDesc, 0x200, 0x20, 0, 1);
+        MB_ReadMultiBootParentBssDesc(gParentBssDesc, LINK_MB_PARENT_MAX_SIZE, LINK_MB_CHILD_MAX_SIZE, 0, 1); // last two: the SDK ks_flag (0) and cs_flag (1)
         gLinkChannel = gParentBssDesc->channel;
         ++gParentBssDesc->gameInfo.tgid;
     }
@@ -1984,13 +2023,13 @@ void Wireless_OnStartParent(void *arg) {
             case 0:
                 Wireless_Reset();
                 break;
-            case 3:
+            case WIRELESS_PARENT:
                 if (Wireless_StartMP() != 0)
                     return;
                 gWirelessTargetMode = WIRELESS_IDLE;
                 Wireless_Reset();
                 break;
-            case 4:
+            case WIRELESS_CHILD:
                 gWirelessTargetMode = WIRELESS_CHILD;
                 Wireless_Reset();
                 break;
@@ -2023,8 +2062,8 @@ void Wireless_OnStartParent(void *arg) {
                 }
                 cnt++;
                 flag_p++;
-                item_p += 3;
-            } while (cnt < 4);
+                item_p += 3; // a MAC address is three u16
+            } while (cnt < LINK_MAX_PLAYERS);
 
             /* matched kept: an int-returning inline search predicate re-colours the loop */
             if (matched != 0) {
@@ -2059,10 +2098,10 @@ void Wireless_OnStartConnect(void *arg) {
         g = gWirelessTargetMode;
         switch (g) {
         case 0:
-        case 3:
+        case WIRELESS_PARENT:
             Wireless_Reset();
             return;
-        case 4:
+        case WIRELESS_CHILD:
             switch (p->state) {
             case WM_STATECODE_CONNECTED:
                 gWirelessAid = p->aid;
@@ -2294,8 +2333,8 @@ int Wireless_StartDataSharing(void) {
    library's channel measurement. */
 void ChannelMeasure_Start(void *sysBuf, ChannelMeasureCallback callback) {
     gChannelMeasureCallback = callback;
-    if (gChannelMeasureState != 3) {
-        ChannelMeasure_Report(-10);
+    if (gChannelMeasureState != LINK_CM_STATE_IDLE) {
+        ChannelMeasure_Report(-LINK_CM_ERR_BUSY);
         return;
     }
     if (WM_Initialize(sysBuf, ChannelMeasure_WmCallback, 1) != WM_ERRCODE_OPERATING) {
@@ -2316,7 +2355,7 @@ void ChannelMeasure_WmCallback(void *arg) {
     switch (cb->apiid) {
     case WM_APIID_INITIALIZE:
         if (cb->errcode != WM_ERRCODE_SUCCESS)
-            ChannelMeasure_Report(-2);
+            ChannelMeasure_Report(-LINK_CM_ERR_INIT_FAILED);
         else
             ChannelMeasure_Begin();
         break;
@@ -2324,7 +2363,7 @@ void ChannelMeasure_WmCallback(void *arg) {
         ((WMMeasureChannelCallback *)arg)->OnChannelMeasured();
         break;
     case WM_APIID_END:
-        ChannelMeasure_SetState(3);
+        ChannelMeasure_SetState(LINK_CM_STATE_IDLE);
         ChannelMeasure_Report(gChannelMeasureOutcome);
         gChannelMeasureCallback = 0;
         break;
@@ -2341,12 +2380,12 @@ void ChannelMeasure_WmCallback(void *arg) {
 void ChannelMeasure_Begin(void) {
     int r;
     gChannelMeasureOutcome = 0;
-    gChannelMeasureBestRatio = 0x65;
+    gChannelMeasureBestRatio = LINK_CM_BUSY_RATIO_START;
     r = ChannelMeasure_MeasureNext(1);
     if (r == 1) {
-        ChannelMeasure_Finish(-9);
-    } else if (r == 2) {
-        ChannelMeasure_Finish(-3);
+        ChannelMeasure_Finish(-LINK_CM_ERR_NO_CHANNEL);
+    } else if (r == LINK_CM_NEXT_REFUSED) {
+        ChannelMeasure_Finish(-LINK_CM_ERR_REFUSED);
     } else {
         ChannelMeasure_SetState(1);
     }
@@ -2366,7 +2405,7 @@ int ChannelMeasure_MeasureNext(u16 channel) {
             return 1;
     }
     if (WM_MeasureChannel(ChannelMeasure_WmCallback, LINK_MEASURE_CCA_MODE, LINK_MEASURE_ED_THRESHOLD, n, LINK_MEASURE_TIME) != WM_ERRCODE_OPERATING)
-        return 2;
+        return LINK_CM_NEXT_REFUSED;
     return 0;
 }
 
@@ -2379,7 +2418,7 @@ void WMMeasureChannelCallback::OnChannelMeasured() {
     u16 a, cur, v;
     int r;
     if (this->errcode != WM_ERRCODE_SUCCESS) {
-        ChannelMeasure_Finish(-4);
+        ChannelMeasure_Finish(-LINK_CM_ERR_MEASURE);
         return;
     }
     a = this->ccaBusyRatio;
@@ -2399,8 +2438,8 @@ void WMMeasureChannelCallback::OnChannelMeasured() {
         int idx = n % gChannelMeasureCandidateCount;
         gChannelMeasureOutcome = gChannelMeasureCandidates[idx];
         ChannelMeasure_Finish(gChannelMeasureOutcome);
-    } else if (r == 2) {
-        ChannelMeasure_Finish(-3);
+    } else if (r == LINK_CM_NEXT_REFUSED) {
+        ChannelMeasure_Finish(-LINK_CM_ERR_REFUSED);
     }
 }
 
@@ -2410,7 +2449,7 @@ void WMMeasureChannelCallback::OnChannelMeasured() {
 void ChannelMeasure_Finish(short v) {
     gChannelMeasureOutcome = v;
     ChannelMeasure_EndWm();
-    ChannelMeasure_SetState(2);
+    ChannelMeasure_SetState(LINK_CM_STATE_ENDING);
 }
 
 /* Shut the wireless hardware down after a measurement: WM_End
@@ -2515,7 +2554,7 @@ void Link_StepWireless(void) {
        Their loops walk a PlayerInputRecord pointer beside the index; indexing
        gPlayerInputRecords[i] directly changes the loop's codegen. */
     if (gLinkNeedsBuffers != 0) {
-        Link_AllocateBuffers(2);
+        Link_AllocateBuffers(2); // gLinkBufferMode 2: the buffers of a child
         gLinkNeedsBuffers = 0;
     }
     synced = 0;
@@ -2529,8 +2568,8 @@ void Link_StepWireless(void) {
                 gProfileExchangeCountdown--;
             }
             if (gProfileExchangeCountdown != 0) {
-                if (gProfileExchangeCountdown > 4) {
-                    chunk = 3;
+                if (gProfileExchangeCountdown > LINK_MAX_PLAYERS) {
+                    chunk = LINK_MAX_PLAYERS - 1;
                 } else {
                     chunk = gProfileExchangeCountdown - 1;
                 }
@@ -2621,11 +2660,11 @@ void Link_StepWireless(void) {
                                 MI_CpuClear8(&gPlayerProfiles[1], LINK_PROFILE_SIZE);
                                 MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[1], LINK_PROFILE_SIZE);
                                 break;
-                            case 2:
+                            case 2: // the third player's profile
                                 MI_CpuClear8(&gPlayerProfiles[2], LINK_PROFILE_SIZE);
                                 MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[2], LINK_PROFILE_SIZE);
                                 break;
-                            case 3:
+                            case 3: // the fourth player's profile
                                 MI_CpuClear8(&gPlayerProfiles[3], LINK_PROFILE_SIZE);
                                 MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[3], LINK_PROFILE_SIZE);
                                 break;
@@ -2668,7 +2707,7 @@ void Link_StepWireless(void) {
                                             }
                                         }
                                         if ((allReady != 0) && (peers > 1)) {
-                                            gProfileExchangeCountdown = 5;
+                                            gProfileExchangeCountdown = LINK_PROFILE_EXCHANGE_STEPS;
                                             for (slot = 1, mac = &gPlayerMacAddresses[1],
                                                 user = &gPlayerProfiles[1];
                                                  slot < LINK_MAX_PLAYERS; mac++, user++, slot++) {
@@ -2696,7 +2735,7 @@ void Link_StepWireless(void) {
                                     }
                                     if ((allIn != 0) && !(gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
                                         !(gLocalInputRecord.flags & INPUT_RECORD_LOAD_SIGNAL)) {
-                                        if (gLinkPresentPlayerCount > 2) {
+                                        if (gLinkPresentPlayerCount > 2) { // WFS_EnableSync is only needed once more than two consoles share
                                             WFS_EnableSync(WFS_GetCurrentBitmap());
                                         }
                                         gWirelessEntryOpen = 0;
@@ -2773,7 +2812,7 @@ void Link_StepWireless(void) {
             }
         }
         if ((gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) || (gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST)) {
-            gLinkResyncCountdown = 3;
+            gLinkResyncCountdown = LINK_RESYNC_FRAMES;
         }
         if (gLinkResyncCountdown != 0) {
             gLinkStatusFlags &= (u16)~(LINK_STATUS_ERRORS | LINK_STATUS_FRAME_MISMATCH);
@@ -2933,7 +2972,7 @@ void Link_StepDownloadPlayParent(void) {
         p9 = gDownloadPlayChildAcceptedFromAid1;
         profile = &gDownloadPlayProfiles[1];
 
-        gLinkStatusFlags |= 0x9000;
+        gLinkStatusFlags |= 0x9000; // LINK_STATUS_SHARING | 0x1000 (that bit has no name)
         gLinkPostedPlayerCount = cnt2;
         do {
             *p9 = 0;
@@ -2969,7 +3008,7 @@ void Link_StepDownloadPlayParent(void) {
             idx += 1;
             pIdx += 1;
             childProfile++;
-        } while (idx < 16);
+        } while (idx < LINK_MB_AIDS_MAX + 1);
 
         if (gDownloadPlayWaitReleased != 0 && gLinkPostedPlayerCount == cnt2) {
             if ((u32)gLinkPostedPlayerCount > 1U) {
@@ -3034,7 +3073,7 @@ void Link_StepDownloadPlayParent(void) {
 
     case LINK_DLP_STEP_SHUT_DOWN:
         gDownloadPlayWaitReleased = 0;
-        gLinkStatusFlags &= 0x6FFF;
+        gLinkStatusFlags &= 0x6FFF; // clears LINK_STATUS_SHARING and 0x1000 (see the set above)
         MB_End();
         gDownloadPlayParentStep += 1;
         break;
@@ -3089,8 +3128,8 @@ void Link_StepDownloadPlayParent(void) {
             gPlayerInputRecords[3].touch = gLocalInputRecord.touch;
         gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
             gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
-        for (i = 0; i < 17; i++) {
-            dst[0x12] = dst[0x36] = dst[0x5a] = dst[0x7e] = src[0x12];
+        for (i = 0; i < LINK_SETTINGS_SIZE; i++) {
+            dst[LINK_RECORD_SETTINGS] = dst[LINK_RECORD_SETTINGS + LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 2 * LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 3 * LINK_RECORD_SIZE] = src[LINK_RECORD_SETTINGS];
             src++;
             dst++;
         }
@@ -3117,7 +3156,7 @@ void Link_StepLocal(void) {
         gPlayerInputRecords[3].touch = gLocalInputRecord.touch;
     gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
         gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
-    for (i = 0; i < 17; i++) {
+    for (i = 0; i < LINK_SETTINGS_SIZE; i++) {
         gPlayerInputRecords[0].settings[i] = gPlayerInputRecords[1].settings[i] = gPlayerInputRecords[2].settings[i] =
             gPlayerInputRecords[3].settings[i] = gLocalInputRecord.settings[i];
     }
@@ -3147,10 +3186,10 @@ void Link_Step(void) {
     case 1:
         Link_StepWireless();
         break;
-    case 2:
+    case LINK_MODE_CHILD:
         Link_StepWireless();
         break;
-    case 3:
+    case LINK_MODE_DOWNLOAD_PLAY_PARENT:
         Link_StepDownloadPlayParent();
         break;
     default:
@@ -3166,10 +3205,10 @@ void Link_Step(void) {
         switch (gPrevLinkMode) {
         default:
         case 0:
-        case 3:
+        case LINK_MODE_DOWNLOAD_PLAY_PARENT:
             break;
         case 1:
-        case 2:
+        case LINK_MODE_CHILD:
             gLinkStatusFlags &= (u16)~LINK_STATUS_SHARING;
             Wireless_Shutdown();
             gLinkPresentPlayerCount = 1;
