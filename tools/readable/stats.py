@@ -1176,7 +1176,7 @@ def main():
     st = {
         "meta": {
             "generated": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-            "base": {"rev": base, "subject": git("log", "-1", "--format=%s", base).strip(),
+            "base": {"rev": base, "subject": "the original decomp",
                      "upstream": f"{UPSTREAM}@{UPSTREAM_COMMIT[:7]}", "same_tree_as_upstream": upstream_ok},
             "head": {"rev": head, "subject": git("log", "-1", "--format=%s", head).strip(),
                      "date": git("log", "-1", "--format=%cI", head).strip()},
