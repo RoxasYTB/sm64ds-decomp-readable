@@ -36,6 +36,89 @@ enum dScMgSlots_AssetId {
     ASSET_D_2D_MG_SLOT_NCL_BIN = 0x00f1
 };
 
+#define SLOT3_WIN_REEL_DY      0x10
+#define SLOT3_FIRST_SYMBOL_X   0x30 /* x of the first symbol of a reel row, px; also the offset of the match marker from its column */
+#define SLOT3_MATCH_SOUND_MASK 0x3f /* the reach sound repeats every 64 frames */
+#define SLOT3_MATCH_SOUND_AT   0x20
+
+#define SLOT3_STRIP_LENGTH_MID 4  /* ... at difficulties 1 and 2 */
+#define SLOT3_STRIP_LENGTH_MAX 5  /* ... from 3 on; also the size of one reel's strip */
+#define SLOT3_SYMBOLS_DRAWN    4  /* symbols drawn per reel: the visible ones plus one scrolling in */
+#define SLOT3_STRIP_LENGTH_MIN 3  /* strip length at difficulty 0 */
+
+#include "mg_number.h"
+#define SLOT_SYMBOL_WILD       5  /* reel symbol that matches every other symbol */
+#define SLOT1_SYMBOL_OVER      0xd /* symbol the reels end on at game over */
+#define SLOT3_PAYOUT_CENTRE    6  /* credits a matching centre column pays */
+#define SLOT3_PAYOUT_SIDE      3  /* ... a matching left or right column */
+#define SLOT3_COIN_TIMER       20 /* StateTimer value at which the next coin is paid */
+#define SLOT3_COIN_RETRIGGER   5
+#define SLOT3_LOSS_TICK_1      0x14 /* mStateTimer values at which a credit is lost after a miss */
+#define SLOT3_LOSS_TICK_2      0x28
+#define SLOT3_LOSS_TICK_3      0x3c
+#define SLOT3_WIN_FRAMES       40 /* mStateTimer of the win payout */
+#define SLOT3_LOSS_FRAMES      80
+#define SLOT3_REEL_ROW_FIRST_Y 0x40 /* touch y at which the first reel's row starts, px */
+#define SLOT3_REEL_ROW_H       0x18 /* ... and each reel's row height */
+#define SLOT3_REEL_ROW_1_Y     (SLOT3_REEL_ROW_FIRST_Y + SLOT3_REEL_ROW_H)
+#define SLOT3_REEL_ROW_2_Y     (SLOT3_REEL_ROW_1_Y + SLOT3_REEL_ROW_H)
+#define SLOT3_GAME_OVER_FRAMES (2 * SLOT_ONE_SECOND)
+#define SLOT_SPRITE_PRIORITY   2 /* OAM priority of the payout and reel sprites */
+#define SLOT3_REEL_ROW_END_Y   0x88 /* end of the third reel's row */
+#define SLOT3_MAX_DIFFICULTY   5
+#define SLOT3_FACE_PARTS       3 /* sSlot3FaceSprites per symbol, one per column */
+#define SLOT3_REEL_CENTRE_X    128
+#define SLOT3_REEL_ROW_Y       0x60 /* y of the reel window on the lower screen, px */
+#define SLOT3_MATCH_BLINK_BIT  0x20
+#define SLOT3_MATCH_MARKER_Y   0x4c
+#define SLOT3_MATCH_MARKER_DY  0x18
+#define SLOT3_WIN_PANEL_Y      0x28 /* y of the win / loss panel, px */
+#define SLOT3_WIN_ICON_DX      0x20 /* panel parts, px right of the winning column's x */
+#define SLOT3_WIN_LABEL_DX     0x30
+#define SLOT3_WIN_NUMBER_DX    0x40
+#define SLOT3_LOSS_ICON_X      0x70
+#define SLOT3_LOSS_LABEL_X     0x80
+#define SLOT3_LOSS_NUMBER_X    0x90
+#define SLOT3_LAMP1_X          0x18
+#define SLOT3_LAMP1_Y          0x30
+#define SLOT3_LAMP2_X          0x40
+#define SLOT3_LAMP2_Y          0x10
+#define SLOT_LANG_SPRITE_BET   2  /* language sprite drawn once per bet, and in front of payouts */
+#define SLOT3_LANG_SPRITE_WIN_LABEL  13
+#define SLOT3_LANG_SPRITE_LOSE_LABEL 14
+#define SLOT1_LANG_SPRITE_PAYOUT_LABEL 1
+#define SLOT_BG3_PRIORITY      3
+#define SLOT3_RESULT_BANNER_START_Y (~0x1b)
+#define SLOT_BLINK_FRAMES      72 /* a lamp or wild blink lasts this many frames */
+#define SLOT_BLINK_MASK        7  /* it toggles every 8 frames */
+#define SLOT_MAX_BETS          3
+#define SLOT_BET_ICON_X        0xb0 /* x of the first bet marker, px */
+#define SLOT_BET_ICON_PITCH    0x10
+#define SLOT_BET_ICON_Y        0xb0
+#define SLOT_PAYOUT_TICK_MASK  3
+#define SLOT1_BET_PLACE_X      0x90
+#define SLOT1_BET_PLACE_W      0x10
+#define SLOT1_BET_PLACE_H      8
+#define SLOT1_MAX_SPEED_OFFSET 2
+#define SLOT1_REEL_ROWS_DRAWN  2
+#define SLOT1_REEL_ROW_H       0x40
+#define SLOT1_CREDITS_X        0x70
+#define SLOT1_CREDITS_Y        0xb0
+#define SLOT1_WILD_ROW_Y       0x30
+#define SLOT1_MATCH_ROW_Y      0x40
+#define SLOT1_PAYOUT_ICON_X    0x18 /* first wild / symbol icon of a payout row */
+#define SLOT1_PAYOUT_ICON_PITCH 0x10
+#define SLOT1_PAYOUT_LABEL_X   0x50
+#define SLOT1_PAYOUT_NUMBER_X  0x60
+#define SLOT1_WILD_ICON_SPRITE 0xb /* sSlot1Sprites index of the wild icon */
+#define SLOT1_SYMBOL_ICON_BASE 6   /* sSlot1Sprites index of symbol 0's icon */
+#define SLOT1_TOUCH_RADIUS     0x20 /* a touch within this many px of a reel stops it */
+#define SLOT1_PAYOUT_DELAY_FRAMES 100
+#define SLOT1_OVER_PAUSE_FRAMES 10
+#define SLOT1_SCENE_WIPE_TYPE  2
+#define SLOT1_SCENE_FADE_SCENE 5
+#define SLOT1_ALT_REELS_MASK   0xff
+
 #include "dScMgSlot1_c.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx_bgcnt.h"
@@ -275,7 +358,7 @@ void dScMgSlot3_c::InitMainScreenBg() {
 }
 
 void dScMgSlot3_c::ReelDigits(int reelIndex) {
-    int symbolIndex = (mReelPos[reelIndex] >> 12) / 80;
+    int symbolIndex = (mReelPos[reelIndex] >> 12) / SLOT3_SYMBOL_SIZE;
     int column;
     for (column = 0; column < SLOT_REEL_COUNT; column++) {
         mResultSymbols[reelIndex][column] = mReelStrip[reelIndex][symbolIndex];
@@ -310,7 +393,7 @@ void dScMgSlot3_c::StatePayout() {
             StartRound(MG_STATE_WIN);
         } else {
             if (mCredits <= 0) {
-                mStateTimer = 2 * SLOT_ONE_SECOND;
+                mStateTimer = SLOT3_GAME_OVER_FRAMES;
                 mState = SLOT3_GAME_OVER;
             } else {
                 StartRound(MG_STATE_LOSE);
@@ -319,14 +402,14 @@ void dScMgSlot3_c::StatePayout() {
     }
 
     if (mState == SLOT3_PAYOUT_WIN) {
-        if (mStateTimer != 20)
+        if (mStateTimer != SLOT3_COIN_TIMER)
             return;
         if (mPayoutRemaining <= 0)
             return;
         mPayoutRemaining -= 1;
         AddCredits(1);
         Sound::PlayBank2_2D(NCS_SE_MGM_COIN_GET);
-        mStateTimer += 5;
+        mStateTimer += SLOT3_COIN_RETRIGGER;
         return;
     }
 
@@ -335,7 +418,7 @@ void dScMgSlot3_c::StatePayout() {
 
     {
         unsigned char b = mStateTimer;
-        if (b != 0x14 && b != 0x28 && b != 0x3c)
+        if (b != SLOT3_LOSS_TICK_1 && b != SLOT3_LOSS_TICK_2 && b != SLOT3_LOSS_TICK_3)
             return;
     }
 
@@ -366,7 +449,7 @@ void dScMgSlot3_c::StateJudge() {
                               ((dScMgSlot3_c *)self)->mStripLength;
             if (columnSymbols[column] !=
                 ((dScMgSlot3_c *)self)->mReelStrip[reelIndex][symbolIndex]) {
-                columnSymbols[column] = 5;
+                columnSymbols[column] = SLOT_SYMBOL_WILD;
                 break;
             }
         } while (++reelIndex < SLOT_REEL_COUNT);
@@ -385,10 +468,10 @@ void dScMgSlot3_c::StateJudge() {
             if (columnSymbols[columnIndex] == mWinSymbol) {
                 if (columnIndex == 1) {
                     mWinColumn = columnIndex;
-                    payout += 6;
-                } else if (columnIndex == 0 || columnIndex == 2) {
+                    payout += SLOT3_PAYOUT_CENTRE;
+                } else if (columnIndex == 0 || columnIndex == SLOT_REEL_COUNT - 1) {
                     mWinColumn = columnIndex;
-                    payout += 3;
+                    payout += SLOT3_PAYOUT_SIDE;
                 }
                 break;
             }
@@ -400,12 +483,12 @@ void dScMgSlot3_c::StateJudge() {
         mPayoutRemaining = payout;
         mState = SLOT3_PAYOUT_WIN;
         Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
-        mStateTimer = 40;
+        mStateTimer = SLOT3_WIN_FRAMES;
         score += 1;
     } else {
         mState = SLOT3_PAYOUT_NONE;
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
-        mStateTimer = 80;
+        mStateTimer = SLOT3_LOSS_FRAMES;
     }
     Mg_SubmitScore(score);
 
@@ -425,13 +508,13 @@ void dScMgSlot3_c::StateSpin() {
     }
     if (touchPressed != 0) {
         unsigned int touchY = gTouchInfo[playerSlot].y;
-        if (touchY >= 0x40 && touchY < 0x58) {
+        if (touchY >= SLOT3_REEL_ROW_FIRST_Y && touchY < SLOT3_REEL_ROW_1_Y) {
             if (mReelSpinning[0] == 1)
                 mReelSpinning[0] = 0;
-        } else if (touchY >= 0x58 && touchY < 0x70) {
+        } else if (touchY >= SLOT3_REEL_ROW_1_Y && touchY < SLOT3_REEL_ROW_2_Y) {
             if (mReelSpinning[1] == 1)
                 mReelSpinning[1] = 0;
-        } else if (touchY >= 0x70 && touchY < 0x88) {
+        } else if (touchY >= SLOT3_REEL_ROW_2_Y && touchY < SLOT3_REEL_ROW_END_Y) {
             if (mReelSpinning[2] == 1)
                 mReelSpinning[2] = 0;
         }
@@ -519,7 +602,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         Mg_SubmitScore(mHudScore);
         Mg_ShowBanner(MG_BANNER_LEVEL, SLOT3_BANNER_X, SLOT3_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
     } else if (mode == MG_STATE_WIN) {
-        if (mReelDifficulty < 5) {
+        if (mReelDifficulty < SLOT3_MAX_DIFFICULTY) {
             mReelDifficulty += 1;
         }
         mLevel += 1;
@@ -538,19 +621,19 @@ void dScMgSlot3_c::StartRound(int mode) {
 
         v = mReelDifficulty;
         if (v <= 0) {
-            mStripLength = 3;
-        } else if (v <= 2) {
-            mStripLength = 4;
+            mStripLength = SLOT3_STRIP_LENGTH_MIN;
+        } else if (v <= 2) { // difficulties 1 and 2
+            mStripLength = SLOT3_STRIP_LENGTH_MID;
         } else {
-            mStripLength = 5;
+            mStripLength = SLOT3_STRIP_LENGTH_MAX;
         }
 
         v2 = mReelDifficulty;
-        if (v2 <= 0 || v2 == 1 || v2 == 3) {
+        if (v2 <= 0 || v2 == 1 || v2 == 3) { // difficulties 0, 1 and 3: the middle reel runs the other way
             mReelReverse[0] = 0;
             mReelReverse[1] = 1;
             mReelReverse[2] = 0;
-        } else if (v2 == 2 || v2 == 4) {
+        } else if (v2 == 2 || v2 == 4) { // difficulties 2 and 4: the outer reels run the other way
             mReelReverse[0] = 1;
             mReelReverse[1] = 0;
             mReelReverse[2] = 1;
@@ -652,17 +735,17 @@ s32 dScMgSlot3_c::Render() {
     mMascot.Draw();
 
     if (mReelDrawY > 0) {
-        for (i = 0; i < 3; i++) {
-            OAM::Render(0, sSlot3FaceSprites[mWinSymbol * 3 + i], 128, mReelDrawY + 0x10, -1, 2,
+        for (i = 0; i < SLOT3_FACE_PARTS; i++) {
+            OAM::Render(0, sSlot3FaceSprites[mWinSymbol * SLOT3_FACE_PARTS + i], SLOT3_REEL_CENTRE_X, mReelDrawY + SLOT3_WIN_REEL_DY, -1, SLOT_SPRITE_PRIORITY,
                         FX32_CONST(1), FX32_CONST(1), 0, 1);
         }
-        for (i = 0; i < 3; i++) {
-            OAM::Render(0, sSlot3FaceSprites[mNextWinSymbol * 3 + i], 128, mReelDrawY + 0x60, -1, 2,
+        for (i = 0; i < SLOT3_FACE_PARTS; i++) {
+            OAM::Render(0, sSlot3FaceSprites[mNextWinSymbol * SLOT3_FACE_PARTS + i], SLOT3_REEL_CENTRE_X, mReelDrawY + SLOT3_REEL_ROW_Y, -1, SLOT_SPRITE_PRIORITY,
                         FX32_CONST(1), FX32_CONST(1), 0, 1);
         }
     } else {
-        for (i = 0; i < 3; i++) {
-            OAM::Render(0, sSlot3FaceSprites[mWinSymbol * 3 + i], 128, 96, -1, 2, FX32_CONST(1), FX32_CONST(1), 0,
+        for (i = 0; i < SLOT3_FACE_PARTS; i++) {
+            OAM::Render(0, sSlot3FaceSprites[mWinSymbol * SLOT3_FACE_PARTS + i], SLOT3_REEL_CENTRE_X, SLOT3_REEL_ROW_Y, -1, SLOT_SPRITE_PRIORITY, FX32_CONST(1), FX32_CONST(1), 0,
                         1);
         }
     }
@@ -671,77 +754,77 @@ s32 dScMgSlot3_c::Render() {
         if (mState == SLOT3_GAME_OVER) {
             int i2, j2;
             char *p = c;
-            for (i2 = 0; i2 < 3; i2++) {
+            for (i2 = 0; i2 < SLOT_REEL_COUNT; i2++) {
                 int y;
-                for (j2 = 0, y = 0x30; j2 < 3; j2++) {
+                for (j2 = 0, y = SLOT3_FIRST_SYMBOL_X; j2 < SLOT_REEL_COUNT; j2++) {
                     Hud_RenderSprite(
-                        sSlot3FaceSprites[((dScMgSlot3_c *)(p + j2))->mResultSymbols[0][0] * 3 +
+                        sSlot3FaceSprites[((dScMgSlot3_c *)(p + j2))->mResultSymbols[0][0] * SLOT3_FACE_PARTS +
                                           i2],
-                        y - (*(int *)((int)c + i2 * 4 + SLOT3_OFF(mReelWinPos)) >> 12), 0x60, -1,
+                        y - (*(int *)((int)c + i2 * 4 + SLOT3_OFF(mReelWinPos)) >> 12), SLOT3_REEL_ROW_Y, -1,
                         -1);
                     y += SLOT3_SYMBOL_SIZE;
                 }
-                p += 3;
+                p += SLOT_REEL_COUNT;
             }
         } else {
             char *p = c;
             int row, rem;
             int i2, j2;
-            for (i2 = 0; i2 < 3; i2++) {
+            for (i2 = 0; i2 < SLOT_REEL_COUNT; i2++) {
                 int a = *(int *)(((int)c + i2 * 4 + SLOT3_OFF(mReelPos))) >> 12;
                 int y;
                 row = a / SLOT3_SYMBOL_SIZE;
                 rem = a % SLOT3_SYMBOL_SIZE;
-                for (j2 = 0, y = 0x30; j2 < 4; j2++) {
+                for (j2 = 0, y = SLOT3_FIRST_SYMBOL_X; j2 < SLOT3_SYMBOLS_DRAWN; j2++) {
                     Hud_RenderSprite(
-                        sSlot3FaceSprites[((dScMgSlot3_c *)(p + row))->mReelStrip[0][0] * 3 + i2],
-                        y - rem, 0x60, -1, -1);
+                        sSlot3FaceSprites[((dScMgSlot3_c *)(p + row))->mReelStrip[0][0] * SLOT3_FACE_PARTS + i2],
+                        y - rem, SLOT3_REEL_ROW_Y, -1, -1);
                     row = (row + 1) % mStripLength;
                     y += SLOT3_SYMBOL_SIZE;
                 }
-                p += 5;
+                p += SLOT3_STRIP_LENGTH_MAX;
             }
         }
     }
 
-    if (mStoppedReelCount < 3 && (mFrameCounter & 0x20)) {
-        int slot = 3;
+    if (mStoppedReelCount < SLOT_REEL_COUNT && (mFrameCounter & SLOT3_MATCH_BLINK_BIT)) {
+        int slot = SLOT_REEL_COUNT;
         int ok = 1;
         int i3, j3;
         char *p = c;
-        for (i3 = 0; i3 < 3; i3++) {
+        for (i3 = 0; i3 < SLOT_REEL_COUNT; i3++) {
             if (mReelStopped[i3] != 0) {
-                if (slot < 3) {
+                if (slot < SLOT_REEL_COUNT) {
                     if (mWinSymbol != ((dScMgSlot3_c *)(p + slot))->mResultSymbols[0][0])
                         ok = 0;
                 } else {
                     u8 t = mWinSymbol;
-                    for (j3 = 0; j3 < 3; j3++) {
+                    for (j3 = 0; j3 < SLOT_REEL_COUNT; j3++) {
                         if (t == ((dScMgSlot3_c *)(p + j3))->mResultSymbols[0][0]) {
                             slot = j3;
                             break;
                         }
-                        if (j3 == 2)
+                        if (j3 == SLOT_REEL_COUNT - 1)
                             ok = 0;
                     }
                 }
             }
             if (ok == 0)
                 break;
-            p += 3;
+            p += SLOT_REEL_COUNT;
         }
-        if (ok != 0 && slot < 3) {
+        if (ok != 0 && slot < SLOT_REEL_COUNT) {
             int count = 0;
             int i4;
-            int y = 0x4c;
-            for (i4 = 0; i4 < 3; i4++) {
+            int y = SLOT3_MATCH_MARKER_Y;
+            for (i4 = 0; i4 < SLOT_REEL_COUNT; i4++) {
                 if (mReelStopped[i4] != 0) {
-                    Hud_RenderSprite(&sSlot3MatchMarkerSprite, slot * SLOT3_SYMBOL_SIZE + 0x30, y, -1, -1);
+                    Hud_RenderSprite(&sSlot3MatchMarkerSprite, slot * SLOT3_SYMBOL_SIZE + SLOT3_FIRST_SYMBOL_X, y, -1, -1);
                     count++;
                 }
-                y += 0x18;
+                y += SLOT3_MATCH_MARKER_DY;
             }
-            if ((mFrameCounter & 0x3f) == 0x20) {
+            if ((mFrameCounter & SLOT3_MATCH_SOUND_MASK) == SLOT3_MATCH_SOUND_AT) {
                 Sound::PlayBank2_2D(count > 1 ? NCS_SE_MGM_MSLOT_REACH2 : NCS_SE_MGM_MSLOT_REACH1);
             }
         }
@@ -751,23 +834,23 @@ s32 dScMgSlot3_c::Render() {
     DrawScoreTally(SLOT_TALLY_X, SLOT_TALLY_Y, 1);
 
     if (mState == SLOT3_PAYOUT_WIN && mWinColumn >= 0) {
-        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], mWinColumn * SLOT3_SYMBOL_SIZE + 0x20,
-                              0x28, 0);
-        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][13], mWinColumn * SLOT3_SYMBOL_SIZE + 0x30,
-                              0x28, 0);
+        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT_LANG_SPRITE_BET], mWinColumn * SLOT3_SYMBOL_SIZE + SLOT3_WIN_ICON_DX,
+                              SLOT3_WIN_PANEL_Y, 0);
+        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT3_LANG_SPRITE_WIN_LABEL], mWinColumn * SLOT3_SYMBOL_SIZE + SLOT3_WIN_LABEL_DX,
+                              SLOT3_WIN_PANEL_Y, 0);
         if (mWinColumn == 1) {
-            Mg_DrawBigNumber(mWinColumn * SLOT3_SYMBOL_SIZE + 0x40, 0x28, 6, 0, 0, 0, 0x14);
+            Mg_DrawBigNumber(mWinColumn * SLOT3_SYMBOL_SIZE + SLOT3_WIN_NUMBER_DX, SLOT3_WIN_PANEL_Y, SLOT3_PAYOUT_CENTRE, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_20);
         } else {
-            Mg_DrawBigNumber(mWinColumn * SLOT3_SYMBOL_SIZE + 0x40, 0x28, 3, 0, 0, 0, 0x14);
+            Mg_DrawBigNumber(mWinColumn * SLOT3_SYMBOL_SIZE + SLOT3_WIN_NUMBER_DX, SLOT3_WIN_PANEL_Y, SLOT3_PAYOUT_SIDE, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_20);
         }
     } else if (mState == SLOT3_PAYOUT_NONE && mWinColumn < 0) {
-        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], 0x70, 0x28, 0);
-        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][14], 0x80, 0x28, 0);
-        Mg_DrawBigNumber(0x90, 0x28, 3, 0, 0, 0, 0x28);
+        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT_LANG_SPRITE_BET], SLOT3_LOSS_ICON_X, SLOT3_WIN_PANEL_Y, 0);
+        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT3_LANG_SPRITE_LOSE_LABEL], SLOT3_LOSS_LABEL_X, SLOT3_WIN_PANEL_Y, 0);
+        Mg_DrawBigNumber(SLOT3_LOSS_NUMBER_X, SLOT3_WIN_PANEL_Y, 3, 0, 0, MG_BIGNUM_CENTRE, MG_BIGNUM_SET_40); /* 3 credits lost */
     }
 
-    Mg_RenderMainSpriteScaled(sSlotLamp1Sprite, 0x18, 0x30, -1, 0, FX32_CONST(1.0), mLamp1Angle);
-    Mg_RenderMainSpriteScaled(sSlotLamp2Sprite, 0x40, 0x10, -1, 0, FX32_CONST(1.0), mLamp2Angle);
+    Mg_RenderMainSpriteScaled(sSlotLamp1Sprite, SLOT3_LAMP1_X, SLOT3_LAMP1_Y, -1, 0, FX32_CONST(1.0), mLamp1Angle);
+    Mg_RenderMainSpriteScaled(sSlotLamp2Sprite, SLOT3_LAMP2_X, SLOT3_LAMP2_Y, -1, 0, FX32_CONST(1.0), mLamp2Angle);
 
     return 1;
 }
@@ -824,7 +907,7 @@ s32 dScMgSlot3_c::InitResources() {
     G2_SetBG0Priority(0);
     G2_SetBG1Priority(0);
     G2_SetBG2Priority(1);
-    G2_SetBG3Priority(3);
+    G2_SetBG3Priority(SLOT_BG3_PRIORITY);
 
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_SLOT_FACE_NCG_BIN, (void *)G2_GetBG3CharPtr());
 
@@ -848,7 +931,7 @@ s32 dScMgSlot3_c::InitResources() {
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 |
                         DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
-    G2S_SetBG2Priority(3);
+    G2S_SetBG2Priority(SLOT_BG3_PRIORITY);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                           GX_BG_CHARBASE_0x18000);
     G2S_BG2Mosaic(0);
@@ -892,7 +975,7 @@ s32 dScMgSlot3_c::InitResources() {
     sMgMainBannerX = SLOT_BANNER_X;
     sMgMainBannerY = SLOT3_MAIN_BANNER_Y;
     sMgResultsBannerX = SLOT_BANNER_X;
-    sMgResultsBannerY = ~0x1b;
+    sMgResultsBannerY = SLOT3_RESULT_BANNER_START_Y;
 
     Mg_SetTopScreenYOffset(SLOT_TOP_SCREEN_Y_OFFSET);
 
@@ -914,7 +997,7 @@ void *dScMgSlot3_c_classInit(void) {
 BaseSpawnInfo<void> g_profile_MG_SLOT3 = {dScMgSlot3_c_classInit, 365, 365};
 
 void SlotLamp::Start() {
-    mTimer = 72;
+    mTimer = SLOT_BLINK_FRAMES;
     mOn = 1;
     gSubScreenLayers |= DISPLAY_LAYER_BG1;
 }
@@ -923,7 +1006,7 @@ void SlotLamp::Tick() {
     if (mTimer <= 0)
         return;
     mTimer -= 1;
-    if ((mTimer & 7) != 0)
+    if ((mTimer & SLOT_BLINK_MASK) != 0)
         return;
     mOn ^= 1;
     if (mOn != 0)
@@ -943,7 +1026,7 @@ void SlotLamp::Clear() {
 void SlotBlink::Start(s16 x, s16 y) {
     mX = x;
     mY = y;
-    mTimer = 72;
+    mTimer = SLOT_BLINK_FRAMES;
     mVisible = 1;
 }
 
@@ -957,7 +1040,7 @@ void SlotBlink::Tick() {
     if (mTimer <= 0)
         return;
     mTimer -= 1;
-    if ((mTimer & 7) == 0) {
+    if ((mTimer & SLOT_BLINK_MASK) == 0) {
         mVisible ^= 1;
     }
 }
@@ -999,7 +1082,7 @@ void dScMgSlot1_c::betIcon_c::OnTouch() {
     int count;
     unsigned int sid;
 
-    if (BET_ICON(this)->mBetCount >= 3) {
+    if (BET_ICON(this)->mBetCount >= SLOT_MAX_BETS) {
         return;
     }
     if (mOn != 0) {
@@ -1028,7 +1111,7 @@ void dScMgSlot1_c::betIcon_c::Render() {
     OAM::RenderSub(sSlotBetIconSprites[mOn], mX, mY, -1, 1);
     int i;
     for (i = 0; i < BET_ICON(this)->mBetCount; i++) {
-        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], 0xb0 + i * 0x10, 0xb0, 0);
+        Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][SLOT_LANG_SPRITE_BET], SLOT_BET_ICON_X + i * SLOT_BET_ICON_PITCH, SLOT_BET_ICON_Y, 0);
     }
 }
 
@@ -1038,7 +1121,7 @@ void dScMgSlot1_c::betIcon_c::Behavior() {
         OnTouch();
     val = BET_ICON(this)->mPayoutTicks;
     if (val != 0) {
-        if ((val & 3) == 0) {
+        if ((val & SLOT_PAYOUT_TICK_MASK) == 0) {
             Mg_GainCredits(1);
             Sound::PlayBank2_2D(NCS_SE_MGM_COIN_GET);
         }
@@ -1048,7 +1131,7 @@ void dScMgSlot1_c::betIcon_c::Behavior() {
 }
 
 void dScMgSlot1_c::betIcon_c::Place() {
-    dThIcon_c::Place(1, 0x90, 0xb0, 0x10, 8);
+    dThIcon_c::Place(1, SLOT1_BET_PLACE_X, SLOT_BET_ICON_Y, SLOT1_BET_PLACE_W, SLOT1_BET_PLACE_H);
     mPressTime = SLOT_PRESS_FRAMES;
 }
 
@@ -1072,7 +1155,7 @@ int dScMgSlot1_c::SlotReels_CheckStopped() {
     mWildCount = 0;
     matches = 1;
     for (reelIndex = 0; reelIndex < SLOT_REEL_COUNT; reelIndex++) {
-        if (mReelStrip[reelIndex][mSymbolIndex[reelIndex]] == 5) {
+        if (mReelStrip[reelIndex][mSymbolIndex[reelIndex]] == SLOT_SYMBOL_WILD) {
             mWildCount++;
         } else {
             matchedSymbol = mReelStrip[reelIndex][mSymbolIndex[reelIndex]];
@@ -1080,11 +1163,11 @@ int dScMgSlot1_c::SlotReels_CheckStopped() {
         }
     }
     if (mWildCount >= SLOT_REEL_COUNT) {
-        matchedSymbol = 5;
-    } else if (reelIndex < 2) {
+        matchedSymbol = SLOT_SYMBOL_WILD;
+    } else if (reelIndex < SLOT_REEL_COUNT - 1) {
         for (reelIndex = reelIndex + 1; reelIndex < SLOT_REEL_COUNT; reelIndex++) {
             u8 symbol = mReelStrip[reelIndex][mSymbolIndex[reelIndex]];
-            if (symbol == 5) {
+            if (symbol == SLOT_SYMBOL_WILD) {
                 mWildCount++;
             } else if (matchedSymbol != symbol) {
                 matches = 0;
@@ -1092,7 +1175,7 @@ int dScMgSlot1_c::SlotReels_CheckStopped() {
         }
     }
     if (matches) {
-        if (mSpeedTableOffset < 2) {
+        if (mSpeedTableOffset < SLOT1_MAX_SPEED_OFFSET) {
             mSpeedTableOffset += 1;
         }
         mMatchedSymbol = matchedSymbol;
@@ -1130,41 +1213,41 @@ s32 dScMgSlot1_c::Render() {
     for (i = 0; i < SLOT_REEL_COUNT; i++) {
         pos = mSymbolIndex[i];
         drawY = sSlot1ReelPos[i][1] - ((s32)mReelScroll[i] >> 12);
-        for (j = 0; j < 2; j++) {
-            Hud_RenderSprite(sSlot1Sprites[mReelStrip[i][pos]], sSlot1ReelPos[i][0], drawY, -1, 3);
+        for (j = 0; j < SLOT1_REEL_ROWS_DRAWN; j++) {
+            Hud_RenderSprite(sSlot1Sprites[mReelStrip[i][pos]], sSlot1ReelPos[i][0], drawY, -1, SLOT_BG3_PRIORITY);
             pos--;
-            drawY += 0x40;
+            drawY += SLOT1_REEL_ROW_H;
             if (pos < 0)
                 pos += SLOT1_STRIP_LENGTH;
         }
     }
     mBetIcon.Render();
-    Mg_DrawBigNumber(0x70, 0xb0, mCredits, 0, 1, 1, 0x14);
+    Mg_DrawBigNumber(SLOT1_CREDITS_X, SLOT1_CREDITS_Y, mCredits, 0, 1, MG_BIGNUM_END, MG_BIGNUM_SET_20);
     if (mState >= SLOT1_PAYOUT_DELAY && (mHasMatch != 0 || (mWildCount != 0 && mWildCount < SLOT_REEL_COUNT))) {
         wildCount = mWildCount;
         if (wildCount != 0 && wildCount < SLOT_REEL_COUNT) {
             i = 0;
             if ((int)wildCount > 0) {
-                pos = 0x18;
+                pos = SLOT1_PAYOUT_ICON_X;
                 do {
-                    Mg_RenderSubSpriteScaled(sSlot1Sprites[0xb], pos, 0x30, -1, 2, FX32_CONST(1.0), 0);
-                    pos += 0x10;
+                    Mg_RenderSubSpriteScaled(sSlot1Sprites[SLOT1_WILD_ICON_SPRITE], pos, SLOT1_WILD_ROW_Y, -1, SLOT_SPRITE_PRIORITY, FX32_CONST(1.0), 0);
+                    pos += SLOT1_PAYOUT_ICON_PITCH;
                     i++;
                 } while (i < mWildCount);
             }
-            Mg_RenderSubSpritePalMtx(sSlotLangSprites[GetGameLanguage()][1], 0x50, 0x30, -1, 2, 0);
-            Mg_DrawBigNumber(0x60, 0x30, mWildCount * 2, 0, 2, 2, 0x14);
+            Mg_RenderSubSpritePalMtx(sSlotLangSprites[GetGameLanguage()][SLOT1_LANG_SPRITE_PAYOUT_LABEL], SLOT1_PAYOUT_LABEL_X, SLOT1_WILD_ROW_Y, -1, SLOT_SPRITE_PRIORITY, 0);
+            Mg_DrawBigNumber(SLOT1_PAYOUT_NUMBER_X, SLOT1_WILD_ROW_Y, mWildCount * 2, 0, SLOT_SPRITE_PRIORITY, MG_BIGNUM_START, MG_BIGNUM_SET_20);
         }
         if (mHasMatch != 0) {
             i = 0;
-            pos = 0x18;
-            for (; i < 3; i++) {
-                Mg_RenderSubSpriteScaled(sSlot1Sprites[mMatchedSymbol + 6], pos, 0x40, -1, 2,
+            pos = SLOT1_PAYOUT_ICON_X;
+            for (; i < SLOT_REEL_COUNT; i++) {
+                Mg_RenderSubSpriteScaled(sSlot1Sprites[mMatchedSymbol + SLOT1_SYMBOL_ICON_BASE], pos, SLOT1_MATCH_ROW_Y, -1, SLOT_SPRITE_PRIORITY,
                                          FX32_CONST(1.0), 0);
-                pos += 0x10;
+                pos += SLOT1_PAYOUT_ICON_PITCH;
             }
-            Mg_RenderSubSpritePalMtx(sSlotLangSprites[GetGameLanguage()][1], 0x50, 0x40, -1, 2, 0);
-            Mg_DrawBigNumber(0x60, 0x40, sSlot1Payouts[mMatchedSymbol], 0, 2, 2, 0x14);
+            Mg_RenderSubSpritePalMtx(sSlotLangSprites[GetGameLanguage()][SLOT1_LANG_SPRITE_PAYOUT_LABEL], SLOT1_PAYOUT_LABEL_X, SLOT1_MATCH_ROW_Y, -1, SLOT_SPRITE_PRIORITY, 0);
+            Mg_DrawBigNumber(SLOT1_PAYOUT_NUMBER_X, SLOT1_MATCH_ROW_Y, sSlot1Payouts[mMatchedSymbol], 0, SLOT_SPRITE_PRIORITY, MG_BIGNUM_START, MG_BIGNUM_SET_20);
         }
     }
     mMatchBlink.Draw();
@@ -1248,7 +1331,7 @@ s32 dScMgSlot1_c::Behavior() {
                     if (mReelSpinning[i] == 1) {
                         int dx = gTouchInfo[idx].x - sSlot1ReelPos[i][0];
                         int dy = gTouchInfo[idx].y - sSlot1ReelPos[i][1];
-                        if (dx <= 0x20 && dx >= -0x20 && dy <= 0x20 && dy >= -0x20) {
+                        if (dx <= SLOT1_TOUCH_RADIUS && dx >= -SLOT1_TOUCH_RADIUS && dy <= SLOT1_TOUCH_RADIUS && dy >= -SLOT1_TOUCH_RADIUS) {
                             mReelSpinning[i] = 0;
                             mStoppedReelCount++;
                             if (mBetIcon.mReady != 0) {
@@ -1298,7 +1381,7 @@ s32 dScMgSlot1_c::Behavior() {
             }
             if (mPayoutMultiplier != 0) {
                 mState = SLOT1_PAYOUT_DELAY;
-                mStateTimer = 100;
+                mStateTimer = SLOT1_PAYOUT_DELAY_FRAMES;
                 mPayoutLamp.Start();
                 Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
             } else {
@@ -1336,7 +1419,7 @@ s32 dScMgSlot1_c::Behavior() {
                     mReelScroll[j] += FX32_CONST(SLOT1_REEL_SCROLL_UNIT);
                     mSymbolIndex[j]++;
                     mSymbolIndex[j] %= SLOT1_STRIP_LENGTH;
-                    mReelStrip[j][mSymbolIndex[j]] = 0xd;
+                    mReelStrip[j][mSymbolIndex[j]] = SLOT1_SYMBOL_OVER;
                 }
                 mState = SLOT1_OVER_REEL0;
             }
@@ -1348,7 +1431,7 @@ s32 dScMgSlot1_c::Behavior() {
         mReelScroll[idx] -= DEG(45);
         if ((int)mReelScroll[idx] < 0) {
             mReelScroll[idx] = 0;
-            mStateTimer = 10;
+            mStateTimer = SLOT1_OVER_PAUSE_FRAMES;
             mState++;
             PlayBank2AtScreenX(NCS_SE_MGM_SLOT_OVER, sSlot1ReelPos[idx][0] << 12);
             if (idx == 0) {
@@ -1369,8 +1452,8 @@ s32 dScMgSlot1_c::Behavior() {
     case SLOT1_GAME_OVER:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
             dScene_c::SetFaders(&gSceneWipe);
-            gSceneWipe.SetType(2);
-            dScene_c::StartSceneFade(5, 0, 0);
+            gSceneWipe.SetType(SLOT1_SCENE_WIPE_TYPE);
+            dScene_c::StartSceneFade(SLOT1_SCENE_FADE_SCENE, 0, 0);
         }
         break;
     case SLOT1_OVER_PAUSE0:
@@ -1399,7 +1482,7 @@ s32 dScMgSlot1_c::InitResources() {
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
     G2_BG2Mosaic(0);
-    G2_SetBG3Priority(3);
+    G2_SetBG3Priority(SLOT_BG3_PRIORITY);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                          GX_BG_CHARBASE_0x10000);
     G2_BG3Mosaic(0);
@@ -1430,7 +1513,7 @@ s32 dScMgSlot1_c::InitResources() {
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                           GX_BG_CHARBASE_0x18000);
     G2S_BG2Mosaic(0);
-    G2S_SetBG3Priority(3);
+    G2S_SetBG3Priority(SLOT_BG3_PRIORITY);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                           GX_BG_CHARBASE_0x10000);
     G2S_BG3Mosaic(0);
@@ -1474,7 +1557,7 @@ s32 dScMgSlot1_c::InitResources() {
     sMgMainBannerX = SLOT_BANNER_X;
     sMgMainBannerY = SLOT1_BANNER_Y;
 
-    if (param1 & 0xff) {
+    if (param1 & SLOT1_ALT_REELS_MASK) {
         unsigned char *tbl = sSlotReelSymbolsAlt;
         for (j = 0; j < SLOT_REEL_COUNT; j++) {
             for (i = 0; i < SLOT1_STRIP_LENGTH; i++) {
@@ -1499,7 +1582,7 @@ s32 dScMgSlot1_c::InitResources() {
         }
     }
 
-    mMatchedSymbol = 5;
+    mMatchedSymbol = SLOT_SYMBOL_WILD;
     mStartCredits = SLOT1_START_CREDITS;
     Mg_SubmitScore(mStartCredits);
     mBetIcon.Place();

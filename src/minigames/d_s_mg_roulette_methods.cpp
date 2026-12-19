@@ -78,6 +78,7 @@ enum dScMgRoulette_c_AssetId {
 
 #include "common.h"
 #include "nitro/hw/registers.h"
+#include "mg_number.h"
 #include "types.h"
 #include "Vector2.h"
 #include "dScMgRoulette_c.h"
@@ -1321,12 +1322,12 @@ void RouletteStrip_Draw(RouletteStrip *strip, int y) {
     OamAttr *p = sRouletteTextSpritesByLanguage[idx][ROULETTE_STRIP_TEXT_SPRITE];
     Hud_RenderSprite(p, ROULETTE_STRIP_LABEL_X, y, -1, -1);
 
-    Mg_DrawBigNumber(ROULETTE_STRIP_MULT_X, y, sRoulettePayoutMultipliers[strip->payoutIndex], 0, -1, 2, 0);
+    Mg_DrawBigNumber(ROULETTE_STRIP_MULT_X, y, sRoulettePayoutMultipliers[strip->payoutIndex], 0, -1, MG_BIGNUM_START, 0);
 
     {
         int b = y + ROULETTE_STRIP_ROW_DY;
         RenderOamBothScreens(sRouletteRacerSprites, ROULETTE_STRIP_RACER_X, b, -1, 1, 0);
-        Mg_DrawBigNumber(ROULETTE_STRIP_COUNT_X, b, strip->count, 0, -1, 1, 0);
+        Mg_DrawBigNumber(ROULETTE_STRIP_COUNT_X, b, strip->count, 0, -1, MG_BIGNUM_END, 0);
     }
 }
 
