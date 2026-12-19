@@ -40,10 +40,27 @@
 #include "LevelRng.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "Sublevel.h"
 
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
+
+#define HOLHEI_EXTRA_COINS 4
+#define HOLHEI_KILL_MODE 3 /* UpdateKillByInvincibleChar's last argument */
+#define HOLHEI_WM_CLSN_MODE 3 /* UpdateWMClsn's second argument */
+#define HOLHEI_SHADOW_ALPHA 0xf
+#define HOLHEI_TURN_DIV 0xa /* ApproachAngle divisor of its turns */
+#define HOLHEI_TURN_WAIT_FRAMES 60
+#define HOLHEI_WALK_MIN_FRAMES 0x64 /* a walk lasts this many frames plus 0 to 63 */
+#define HOLHEI_WALL_TURN_FRAMES 70
+#define HOLHEI_SLOPE_TURN_FRAMES 20
+#define HOLHEI_CHASE_COOLDOWN 30
+#define HOLHEI_CHARGE_STEP_ATTACK 2 /* mChargeStep once it is within 60 units of the chase point */
+#define HOLHEI_LIFT_MIN_FRAMES 0x14 /* a lift lasts this many frames plus 0 to 31 */
+#define HOLHEI_THROW_FRAME 0x14 /* throw animation frame that releases the held actor */
+#define HOLHEI_OBSTRUCTION_SLOPE 2 /* ClassifyObstruction's result for a slope too steep (1 is a wall) */
+#define HOLHEI_MAX_SLOPE 0x1000 /* pitch along its heading above which a slope counts as an obstruction */
 
 /* A state record: ChangeState stores its address in mState
    and calls a non-null enter; past the UpdateKillByInvincibleChar check,
@@ -133,7 +150,7 @@ SpawnInfo<daHolhei_c> g_profile_HOLHEI = {
     daHolhei_c_classInit, 0x00be, 0x0064, 0x10000003, 0xc8000, 0x320000, 0x01000000, 0x01000000};
 
 s32 daHolhei_c::OnAimedAtWithEgg() {
-    return 0xca000;
+    return FX32_CONST(202);
 }
 
 /* One model and five animations, the shadow, both collision volumes,
@@ -156,7 +173,7 @@ int daHolhei_c::InitResources()
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mCoinType = ENEMY_COIN_PLAIN;
-    mExtraCoinCount = 4;
+    mExtraCoinCount = HOLHEI_EXTRA_COINS;
     mPrevPosX = mPos.x;
     mPrevPosY = mPos.y;
     mPrevPosZ = mPos.z;
@@ -166,7 +183,7 @@ int daHolhei_c::InitResources()
 
 int daHolhei_c::Behavior()
 {
-    if (UpdateKillByInvincibleChar(mMeshClsn, mModel, 3))
+    if (UpdateKillByInvincibleChar(mMeshClsn, mModel, HOLHEI_KILL_MODE))
         return 1;
 
     DecIfAbove0_Short(&mStateTimer);
@@ -188,15 +205,15 @@ int daHolhei_c::Behavior()
         if (mState != &sHolheiThrownState && mState != &sSlopeTurnState) {
             int atEdge = 0;
             signed char t = gCurrentSublevel;
-            if (t == 0x16) {
+            if (t == SUBLEVEL_HIGH_MT) {
                 if (mPos.x > -FX32_CONST(1700))
                     atEdge = 1;
-            } else if (t == 0x15) {
+            } else if (t == SUBLEVEL_WATER_CITY) {
                 if (mPos.z < -FX32_CONST(3340))
                     atEdge = 1;
             }
             if (atEdge != 0 ||
-                (mHorzSpeed != 0 && IsGoingOffCliff(mMeshClsn, FX32_CONST(60), 0x2888, 0, 1, FX32_CONST(50)))) {
+                (mHorzSpeed != 0 && IsGoingOffCliff(mMeshClsn, FX32_CONST(60), DEG(56.997), 0, 1, FX32_CONST(50)))) {
                 mHorzSpeed = 0;
                 mEdgeStop = 1;
                 mPos.x = mPrevPosX;
@@ -210,7 +227,7 @@ int daHolhei_c::Behavior()
         mPrevPosX = mPos.x;
         mPrevPosY = mPos.y;
         mPrevPosZ = mPos.z;
-        UpdateWMClsn(mMeshClsn, 3);
+        UpdateWMClsn(mMeshClsn, HOLHEI_WM_CLSN_MODE);
     }
 
     if (mState == &sTurnHomeState || mState == &sWalkState ||
@@ -223,7 +240,7 @@ int daHolhei_c::Behavior()
     mModel.UpdateVerts();
 
     dActor_c *held = mHeld;
-    if (held != 0 && IsFlagSet(this, 0x4000) && held->mCarryMatrix != 0) {
+    if (held != 0 && IsFlagSet(this, ACTOR_FLAG_CARRIED) && held->mCarryMatrix != 0) {
         UpdateHeldShadow();
     } else {
         mdCc_c.Update();
@@ -239,7 +256,7 @@ int daHolhei_c::Behavior()
 int daHolhei_c::Render()
 {
     dActor_c *held = mHeld;
-    if (held != 0 && IsFlagSet(this, 0x4000) && held->mCarryMatrix != 0)
+    if (held != 0 && IsFlagSet(this, ACTOR_FLAG_CARRIED) && held->mCarryMatrix != 0)
         HomeCarryOffset();
     /* dExtAnmModel_c overrides Render; the ROM calls dExtSimpleModel_c::Render on this member. */
     mModel.dExtSimpleModel_c::Render((const Vector3 *)0);
@@ -267,9 +284,9 @@ void daHolhei_c::HomeCarryOffset() {
     int idx = 0;
     if (mHeld->param1 == PLAYER_CHAR_WARIO)
         idx = 1;
-    ApproachAsymptoticMinStep(&mCarryOffs.x, sHolheiCarryOffsets[idx].x, 0x800, 0x3e8000, 4);
-    ApproachAsymptoticMinStep(&mCarryOffs.y, sHolheiCarryOffsets[idx].y, 0x800, 0x3e8000, 4);
-    ApproachAsymptoticMinStep(&mCarryOffs.z, sHolheiCarryOffsets[idx].z, 0x800, 0x3e8000, 4);
+    ApproachAsymptoticMinStep(&mCarryOffs.x, sHolheiCarryOffsets[idx].x, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
+    ApproachAsymptoticMinStep(&mCarryOffs.y, sHolheiCarryOffsets[idx].y, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
+    ApproachAsymptoticMinStep(&mCarryOffs.z, sHolheiCarryOffsets[idx].z, FX32_CONST(0.5), FX32_CONST(1000), FX32_CONST(0.0010));
     Matrix4x3 *r = UpdateCarry(*mHeld, mCarryOffs);
     mModel.mat4x3 = *r;
 }
@@ -291,9 +308,9 @@ void daHolhei_c::UpdateShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
     if (mMeshClsn.IsOnGround() != 0) {
-        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA);
     } else {
-        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(1000), 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(1000), HOLHEI_SHADOW_ALPHA);
     }
 }
 
@@ -303,7 +320,7 @@ void daHolhei_c::UpdateHeldShadow() {
     mShadowMtx.t.x = mHeld->mPos.x >> 3;
     mShadowMtx.t.y = mHeld->mPos.y >> 3;
     mShadowMtx.t.z = mHeld->mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), HOLHEI_SHADOW_ALPHA);
 }
 
 /* Coined name. Switches to state p and runs its enter function, if any;
@@ -318,7 +335,7 @@ int daHolhei_c::ChangeState(HolheiState *p) {
 
 /* Face home, on the walk animation, and wait before turning. */
 int daHolhei_c::St_TurnHome_Init() {
-    mTurnWait = 60;
+    mTurnWait = HOLHEI_TURN_WAIT_FRAMES;
     mChargeStep = 0;
     mModel.speed = FX32_ONE;
     mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
@@ -330,7 +347,7 @@ int daHolhei_c::St_TurnHome_Init() {
 int daHolhei_c::St_TurnHome_Main() {
     ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
     if (mTurnWait == 0) {
-        ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+        ApproachAngle(&mPrevAngle.y, mTargetAngY, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
         if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
             ChangeState(&sWalkState);
     }
@@ -341,7 +358,7 @@ int daHolhei_c::St_TurnHome_Main() {
 int daHolhei_c::St_Walk_Init() {
     mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 0x64);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + HOLHEI_WALK_MIN_FRAMES); /* 6 random bits */
     mModel.speed = FX32_ONE;
     mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
@@ -361,14 +378,14 @@ int daHolhei_c::St_Walk_Main() {
 
     r = ClassifyObstruction();
     if (r != 0 || mEdgeStop == 1) {
-        if (r != 2)
+        if (r != HOLHEI_OBSTRUCTION_SLOPE)
             ChangeState(&sWallTurnState);
         else
             ChangeState(&sSlopeTurnState);
         return 1;
     }
 
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
 
     mHorzSpeed = FX32_CONST(10);
     pl = ClosestPlayer();
@@ -399,10 +416,10 @@ int daHolhei_c::St_WallTurn_Init() {
     mPos.z = mPrevPosZ;
     mHorzSpeed = 0;
     if (AngleDiff(mTargetAngY, Vec3_HorzAngle(&mPos, &mHomePos)) <= DEG(45))
-        mTargetAngY = (s16)(mPrevAngle.y - 0x1000);
+        mTargetAngY = (s16)(mPrevAngle.y - DEG(22.5));
     else
         mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
-    mStateTimer = 70;
+    mStateTimer = HOLHEI_WALL_TURN_FRAMES;
     return 1;
 }
 
@@ -412,18 +429,18 @@ int daHolhei_c::St_WallTurn_Main() {
         return 1;
     if (mHorzSpeed != 0) {
         if (ClassifyObstruction() != 0 || mEdgeStop == 1) {
-            mTargetAngY = (s16)(mPrevAngle.y - 0x2000);
+            mTargetAngY = (s16)(mPrevAngle.y - DEG(45));
         } else {
             mPrevAngle.y = mTargetAngY;
             ChangeState(&sWalkState);
-            mChaseCooldown = 30;
+            mChaseCooldown = HOLHEI_CHASE_COOLDOWN;
             mTargetAngY = mPrevAngle.y;
             return 1;
         }
     }
     if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
         mHorzSpeed = FX32_CONST(10);
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
     return 1;
 }
 
@@ -431,7 +448,7 @@ int daHolhei_c::St_WallTurn_Main() {
 int daHolhei_c::St_SlopeTurn_Init() {
     mSpeed.y = 0;
     mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
-    mStateTimer = 20;
+    mStateTimer = HOLHEI_SLOPE_TURN_FRAMES;
     mHorzSpeed = 0;
     return 1;
 }
@@ -439,13 +456,13 @@ int daHolhei_c::St_SlopeTurn_Init() {
 /* Turn toward mTargetAngY. Facing it starts the walk; otherwise the timer
    is refreshed. When the timer expires, cool down and return to the walk. */
 int daHolhei_c::St_SlopeTurn_Main() {
-    ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
+    ApproachAngle(&mPrevAngle.y, mTargetAngY, HOLHEI_TURN_DIV, DEG(2.8125), DEG(1.40625));
     if (AngleDiff(mTargetAngY, mAngle.y) < DEG(1.40625))
         mHorzSpeed = FX32_CONST(10);
     else
-        mStateTimer = 20;
+        mStateTimer = HOLHEI_SLOPE_TURN_FRAMES;
     if (mStateTimer == 0) {
-        mChaseCooldown = 30;
+        mChaseCooldown = HOLHEI_CHASE_COOLDOWN;
         ChangeState(&sWalkState);
     }
     return 1;
@@ -468,7 +485,7 @@ int daHolhei_c::St_Charge_Main() {
     player = ClosestPlayer();
     r = ClassifyObstruction();
     if (r != 0 || mEdgeStop == 1) {
-        if (r != 2)
+        if (r != HOLHEI_OBSTRUCTION_SLOPE)
             ChangeState(&sWallTurnState);
         else
             ChangeState(&sSlopeTurnState);
@@ -502,7 +519,7 @@ int daHolhei_c::St_Charge_Main() {
         if (s != 0) {
             if (s == 1) {
                 if (Vec3_Dist(&mPos, &mChasePos) < FX32_CONST(60))
-                    mChargeStep = 2;
+                    mChargeStep = HOLHEI_CHARGE_STEP_ATTACK;
             } else {
                 if (Vec3_Dist(&mPos, &mChasePos) > FX32_CONST(200))
                     ChangeState(&sTurnHomeState);
@@ -520,11 +537,11 @@ int daHolhei_c::St_Grabbed_Init() {
 /* While carried: play the grab animation once, then on release copy the
    holder's facing, mark the cylinder, and hop if param1 is 2. */
 int daHolhei_c::St_Grabbed_Main() {
-    if (mGrabAnim == 0 && IsFlagSet(this, 0x4000)) {
+    if (mGrabAnim == 0 && IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
         mModel.SetAnim((BCA_File *)(gHoruheiStruggleAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
         mGrabAnim = 1;
     }
-    if (IsFlagSet(this, 0x400) || IsFlagSet(this, 0x2000) || !IsFlagSet(this, 0x100)) {
+    if (IsFlagSet(this, ACTOR_FLAG_THROWN) || IsFlagSet(this, ACTOR_FLAG_DROPPED) || !IsFlagSet(this, ACTOR_FLAG_HELD)) {
         dActor_c *held = mHeld;
         mPrevAngle.y = held->mAngle.y;
         mdCc_c.flags |= DCC_CHAR_MOVEMENT;
@@ -560,7 +577,7 @@ int daHolhei_c::St_Thrown_Main() {
         TriplePoofDust();
         KillAndTrackInDeathTable();
         PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_DOWN, &mCamSpacePos);
-        gCamera->ShakeFromPoint(&mPos, 0x7d0000);
+        gCamera->ShakeFromPoint(&mPos, FX32_CONST(2000));
         v[0].x = mPos.x;
         v[0].y = mPos.y;
         v[0].z = mPos.z;
@@ -593,14 +610,14 @@ int daHolhei_c::St_Lift_Main() {
 int daHolhei_c::St_LiftLoop_Init() {
     mModel.SetAnim((BCA_File *)(gHoruheiLiftLoopAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     mStateTimer =
-        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 0x14);
+        (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + HOLHEI_LIFT_MIN_FRAMES); /* 5 random bits */
     mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     return 1;
 }
 
 /* Spin, and leave once the timer reaches zero. */
 int daHolhei_c::St_LiftLoop_Main() {
-    mPrevAngle.y += 0x500;
+    mPrevAngle.y += DEG(7.03);
     if (mStateTimer == 0)
         ChangeState(&sThrowState);
     return 1;
@@ -615,8 +632,8 @@ int daHolhei_c::St_Throw_Init() {
 /* On frame 0x14 of the throw animation, launch whoever is held. When the
    animation finishes, clear the cylinder bit and leave. */
 int daHolhei_c::St_Throw_Main() {
-    if (mHeld != 0 && mModel.WillHitFrame(0x14)) {
-        (mHeld)->BeThrown(0x28000, 0x50000, mAngle.y);
+    if (mHeld != 0 && mModel.WillHitFrame(HOLHEI_THROW_FRAME)) {
+        (mHeld)->BeThrown(FX32_CONST(40), FX32_CONST(80), mAngle.y);
         mHeld = 0;
         PlayBank3SoundAtPosition(NCS_SE_SCT_HRU_THROW, &mCamSpacePos);
     }
@@ -640,7 +657,7 @@ void daHolhei_c::HandleCylinderHit() {
 
     id = mdCc_c.otherOwner;
     if (id != 0 && (a = dActor_c::FindWithID(id)) != 0 && (mdCc_c.hitFlags & DCC_MEGA_CHARACTER) != 0) {
-        v.x = 0x1000;
+        v.x = FX32_ONE;
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *(daPly_c *)a, 0);
@@ -693,7 +710,7 @@ int daHolhei_c::ClassifyObstruction() {
         return 1;
     if (slope < 0)
         slope = (short)-slope;
-    if (slope > 0x1000)
-        return 2;
+    if (slope > HOLHEI_MAX_SLOPE)
+        return HOLHEI_OBSTRUCTION_SLOPE;
     return 0;
 }
