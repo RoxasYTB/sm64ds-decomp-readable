@@ -50,6 +50,7 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #define STATE_IDLE 0
 #define STATE_SPIT 1
 #define STATE_EATEN 2
+#define STATE_KNOCKED_AWAY 3
 
 
 
@@ -57,12 +58,6 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
-
-/* daKrpa_c::mStateIndex, one per Enter* function. */
-#define KRPA_STATE_IDLE 0
-#define KRPA_STATE_SPIT 1
-#define KRPA_STATE_EATEN 2
-#define KRPA_STATE_KNOCKED_AWAY 3
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -275,7 +270,7 @@ int daKrpa_c::EnterIdle() {
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     this->mFrameController.SetFrames(sKrpaIdleScaleCurve, 0x64, 1);
     this->mStateTimer = 115;
-    this->mStateIndex = KRPA_STATE_IDLE;
+    this->mStateIndex = STATE_IDLE;
     return 1;
 }
 int daKrpa_c::ExecuteIdle() {
@@ -301,7 +296,7 @@ int daKrpa_c::ExecuteIdle() {
 int daKrpa_c::EnterSpit() {
     this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->mFrameController.SetFrames(sKrpaSpitScaleCurve, 0x47, 0);
-    this->mStateIndex = KRPA_STATE_SPIT;
+    this->mStateIndex = STATE_SPIT;
     return 1;
 }
 int daKrpa_c::ExecuteSpit() {
@@ -335,7 +330,7 @@ int daKrpa_c::ExecuteSpit() {
 }
 int daKrpa_c::EnterEaten() {
     this->mdCcAcPos_c.Clear();
-    this->mStateIndex = KRPA_STATE_EATEN;
+    this->mStateIndex = STATE_EATEN;
     return 1;
 }
 int daKrpa_c::ExecuteEaten() {
@@ -364,7 +359,7 @@ int daKrpa_c::EnterKnockedAway() {
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, this->mPos.x, this->mPos.y, this->mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, this->mPos.x, this->mPos.y, this->mPos.z);
-    this->mStateIndex = KRPA_STATE_KNOCKED_AWAY;
+    this->mStateIndex = STATE_KNOCKED_AWAY;
     return 1;
 }
 /* The collision update veneer is retained because it is the retail call
@@ -381,7 +376,7 @@ int daKrpa_c::ExecuteKnockedAway() {
     return 1;
 }
 void daKrpa_c::UpdateModelAndShadow() {
-    if (this->mStateIndex == KRPA_STATE_KNOCKED_AWAY) {
+    if (this->mStateIndex == STATE_KNOCKED_AWAY) {
         Matrix4x3_FromRotationXYZExt(&this->mAnmModel.mat4x3, this->mAngle.x, this->mAngle.y,
                                      this->mAngle.z);
     } else {
@@ -437,7 +432,7 @@ void daKrpa_c::HandlePlayerHit() {
     this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
     this->mAngle.y = (short)(this->mPrevAngle.y + 0x8000);
     player->IncMegaKillCount();
-    this->ChangeState(3);
+    this->ChangeState(STATE_KNOCKED_AWAY);
 }
 
 

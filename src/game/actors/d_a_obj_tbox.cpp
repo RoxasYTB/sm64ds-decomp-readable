@@ -97,6 +97,12 @@ void daObjTbox_c::CallStateBehavior() {
     (this->*sTboxStates[index][1])();
 }
 
+/* daObjTbox_c::mState, the index into sTboxStates: a chest opened out of
+ * order sends the others back to CLOSED. */
+#define TBOX_STATE_CLOSED 0
+#define TBOX_STATE_OPENING 1
+#define TBOX_STATE_OPEN 2
+
 void daObjTbox_c::SetState(s32 state) {
     mState = state;
     s32 index = mState;
@@ -140,8 +146,8 @@ void daObjTbox_c::State0() {
                 if (chest != this) {
                     s32 otherState = ((daObjTbox_c *)chest)->mState;
                     int isOpen = 1;
-                    if (otherState != 1) {
-                        if (otherState != 2)
+                    if (otherState != TBOX_STATE_OPENING) {
+                        if (otherState != TBOX_STATE_OPEN)
                             isOpen = 0;
                     }
                     if (isOpen != 0)
@@ -161,7 +167,7 @@ void daObjTbox_c::State0() {
                     PlayBank3SoundAtPosition(NCS_SE_SCT_BOXOPEN_WATER, &mCamSpacePos);
                 else
                     PlayBank3SoundAtPosition(NCS_SE_SCT_BOXOPEN, &mCamSpacePos);
-                SetState(1);
+                SetState(TBOX_STATE_OPENING);
             } else {
                 mStateTimer = 90;
                 if (player->mIsMetal != 0)
@@ -174,7 +180,7 @@ void daObjTbox_c::State0() {
                     if (chest == 0)
                         break;
                     if (chest != this)
-                        ((daObjTbox_c *)chest)->SetState(0);
+                        ((daObjTbox_c *)chest)->SetState(TBOX_STATE_CLOSED);
                 }
             }
         }
@@ -216,7 +222,7 @@ void daObjTbox_c::State1() {
     }
 
     if (mAnmModel.Finished() != 0)
-        SetState(2);
+        SetState(TBOX_STATE_OPEN);
 }
 
 void daObjTbox_c::InitState2() {
