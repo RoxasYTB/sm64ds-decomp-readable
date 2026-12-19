@@ -135,8 +135,11 @@ def rom_strings(root):
     words = set()
     for p in list((root / "extracted/dsd").rglob("*.bin")):
         data = p.read_bytes()
-        for m in re.finditer(rb"[A-Za-z_][A-Za-z0-9_]{3,}", data):
-            words.add(m.group().decode())
+        for m in re.finditer(rb"[A-Za-z_0-9][A-Za-z0-9_]{3,}", data):
+            w = m.group().decode()
+            words.add(w)
+            for n in re.finditer(r"(?=(\d+)([A-Za-z_]\w*))", w):
+                words.add(n.group(2)[:int(n.group(1))])
     return words
 
 
@@ -162,7 +165,7 @@ def classify_name(name, romwords):
         return "sdk"
     if not name.startswith("_Z") and (SDK_PREFIX.match(name) or RUNTIME.match(name)):
         return "sdk"
-    parts = [p for p in ident_parts(name) if not re.fullmatch(r"[A-Z]?\d*", p)]
+    parts = [p for p in ident_parts(name) if not re.fullmatch(r"[A-Z]?\d*|E?v?|Ev", p)]
     if parts and all(SDK_PREFIX.match(p) or RUNTIME.match(p) and p.startswith("__") for p in parts):
         return "sdk"
     if parts and all(p in romwords or SDK_PREFIX.match(p) for p in parts):

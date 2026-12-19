@@ -41,7 +41,7 @@ extern void OS_SetIrqFunction(OSIrqMask intr_bit, OSIrqFunction function)
 extern OSIrqFunction OS_GetIrqFunction(OSIrqMask intr_bit)
 {
     int i = 0;
-    OSIrqFunction* func_ptr = &OS_IRQTable[0];
+    OSIrqFunction* handler = &OS_IRQTable[0];
     for (; i < OS_IRQ_TABLE_MAX; i++) {
         if (intr_bit & 1) {
             if (REG_OS_IE_D0_SHIFT <= i && i <= REG_OS_IE_D3_SHIFT)
@@ -49,10 +49,10 @@ extern OSIrqFunction OS_GetIrqFunction(OSIrqMask intr_bit)
             if (REG_OS_IE_T0_SHIFT <= i && i <= REG_OS_IE_T3_SHIFT)
                 return (OSIrqFunction)OSi_IrqCallbackInfo[i - REG_OS_IE_T0_SHIFT + OSi_IRQCALLBACK_NO_TIMER0]
                         .func;
-            return *func_ptr;
+            return *handler;
         }
         intr_bit >>= 1;
-        func_ptr++;
+        handler++;
     }
     return 0;
 }

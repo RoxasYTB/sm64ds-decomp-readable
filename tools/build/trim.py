@@ -332,6 +332,7 @@ def apply(obj, fit):
                 raise FitError(f"{sec.name}+{r.offset:#x}: no ROM symbol at {rr[1]:#x}")
             if sym.section is None and sym.name and not is_compiler_local(sym.name) and sym.bind != elf.STB_LOCAL:
                 fit.unknown_names.add(sym.name)
+                fit.bound[sym.name] = rom.name
             r.symbol = import_symbol(rom.name)
             if r.type == R_ARM_ABS32:
                 r.addend = rr[1] - rom.addr
@@ -407,13 +408,114 @@ def differs_from_stock(unit, raw):
 
 
 def fit_object(raw, unit, relaxed=False):
-    obj = elf.Object.read(raw)
     if relaxed:
-        raise FitError("mod --opt object differs from the stock one")
+        return fit_relaxed(raw, unit)
+    obj = elf.Object.read(raw)
     fit = Fit(obj, unit).run()
-    fit.unknown_names = set()
+    fit.unknown_names, fit.bound = set(), {}
     published = apply(obj, fit)
     return obj.write(), fit, published
+
+
+def section_family(sec):
+    if sec.type == elf.SHT_NOBITS:
+        return ".bss"
+    if sec.flags & 4:
+        return ".text"
+    return ".data" if sec.flags & 1 else ".rodata"
+
+
+def fit_relaxed(raw, unit):
+    """An object compiled differently from the stock one (mod --opt): its bytes cannot
+    match the ROM, so it is cut by name instead. The stock object, fitted the usual
+    way, says which of its sections belong to the unit and in what order; a section
+    of this object is kept when it defines one of those names, or when a kept section
+    refers to it, and follows the section that refers to it first."""
+    stock = elf.Object.read((layout.REPO / "build" / "obj" / unit.path).with_suffix(".o").read_bytes())
+    sfit = Fit(stock, unit).run()
+    sfit.unknown_names, sfit.bound = set(), {}
+    apply(stock, sfit)
+    where = {}
+    for sym in stock.symbols:
+        if sym.defined and sym.section is not None and sym.section.alloc and sym.name and \
+                not is_compiler_local(sym.name):
+            where.setdefault(sym.name, (sfit.place[id(sym.section)] + sym.value, sym.section.name, sym))
+    obj = elf.Object.read(raw)
+    key, kind = {}, {}
+    for sec in obj.sections:
+        if not sec.alloc or not sec.size:
+            continue
+        hits = [where[s.name] for s in first_name(obj, sec) if s.name in where and s.defined]
+        if hits:
+            addr, k, _ = min(hits, key=lambda h: h[0])
+            key[id(sec)], kind[id(sec)] = (addr, 0), k
+    ranges = list(unit.ranges)
+    queue = [sec for sec in obj.sections if id(sec) in key]
+    while queue:
+        sec = queue.pop(0)
+        rows = obj.relocs.get(sec, (0, 0, []))[2]
+        for n, r in enumerate(rows):
+            t = r.symbol.section if r.symbol is not None else None
+            if t is None or not t.alloc or id(t) in key or not t.size:
+                continue
+            if r.symbol.name and not is_compiler_local(r.symbol.name) and r.symbol.bind != elf.STB_LOCAL \
+                    and layout.all_symbol_names().get(r.symbol.name) and r.symbol.name not in where:
+                continue
+            fam = section_family(t)
+            k = next((x for x in ranges if x.startswith(fam)), None) or \
+                next((x for x in ranges if fam in (".data", ".rodata") and x.startswith((".data", ".rodata"))), None)
+            if k is None:
+                raise FitError(f"{unit.path}: no {fam} range for #{t.index}, which {sec.name} needs")
+            key[id(t)], kind[id(t)] = (key[id(sec)][0], key[id(sec)][1] + 1 + n), k
+            queue.append(t)
+    kept = [s for s in obj.sections if s.alloc and id(s) in key]
+    kept_ids = {id(s) for s in kept}
+    for s in kept:
+        s.name = kind[id(s)]
+    kept.sort(key=lambda s: (key[id(s)], s.index))
+    obj.sections = [s for s in obj.sections if not s.alloc] + kept
+    imports = {s.name: s for s in obj.symbols if not s.defined and s.name}
+    for sec in list(obj.relocs):
+        if id(sec) not in kept_ids:
+            del obj.relocs[sec]
+            continue
+        for r in obj.relocs[sec][2]:
+            sym = r.symbol
+            if sym.section is not None and id(sym.section) in kept_ids:
+                continue
+            name = sfit.bound.get(sym.name, sym.name)
+            if not name or is_compiler_local(name):
+                raise FitError(f"{unit.path}: {sec.name}+{r.offset:#x} refers to a dropped local")
+            if name not in imports:
+                imports[name] = elf.Symbol(name, 0, 0, elf.STB_GLOBAL, elf.STT_NOTYPE, 0, None, elf.SHN_UNDEF)
+            r.symbol = imports[name]
+    syms = [s for s in obj.symbols if s.section is None or not s.section.alloc or id(s.section) in kept_ids]
+    syms = [s for s in syms if s.defined or s is imports.get(s.name)]
+    defined = {s.name for s in syms if s.defined and s.name}
+    syms += [s for n, s in imports.items() if s not in syms and n not in defined]
+    published = 0
+    by_first = {}
+    for sec in kept:
+        for s in first_name(obj, sec):
+            if s.name in where:
+                by_first.setdefault(id(where[s.name][2].section), (sec, where[s.name][2].value - s.value))
+    for name, (addr, k, ssym) in where.items():
+        if name in defined:
+            continue
+        hit = by_first.get(id(ssym.section))
+        if hit is None or hit[0].size != ssym.section.size:
+            continue
+        typ = ssym.type if ssym.type in (elf.STT_FUNC, elf.STT_OBJECT) else elf.STT_NOTYPE
+        syms.append(elf.Symbol(name, ssym.value - hit[1], 0, elf.STB_GLOBAL, typ, 0, hit[0], 1))
+        defined.add(name)
+        published += 1
+    local_def = {s.name: s for s in syms if s.defined and s.name}
+    for sec in kept:
+        for r in obj.relocs.get(sec, (0, 0, []))[2]:
+            if not r.symbol.defined and r.symbol.name in local_def:
+                r.symbol = local_def[r.symbol.name]
+    obj.symbols = [s for s in syms if s.defined or s.name not in defined]
+    return obj.write(), sfit, published
 
 
 def main():
