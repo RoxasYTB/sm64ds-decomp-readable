@@ -1,7 +1,7 @@
 //cpp
 /* daPgRcer_c -- the Cool Cool Mountain racing penguin (PENGUIN_RACER).
  * The path comes from param1. A fall past 0x7d0000 or the cheat volume
- * sets mPlayerCheated; NumStars() == 0x96 selects the big penguin.
+ * sets mPlayerCheated; NumStars() == PG_RCER_TOTAL_STARS selects the big penguin.
  *
  * Remaining reconstruction:
  * - Actor position and scale triples are scalar members in dActor_c;
@@ -29,6 +29,7 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define PG_RCER_TOTAL_STARS 150 /* NumStars() once every star is collected */
 #define PG_RCER_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
 #define PG_RCER_PARAM_PATH_ID_MASK 0xff /* param1 bits holding the path id */
 
@@ -170,7 +171,7 @@ int daPgRcer_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    if (NumStars() == 0x96) {
+    if (NumStars() == PG_RCER_TOTAL_STARS) {
         mdCcAc_c.Init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         mScale.x = 0x1999;
         mScale.y = FX32_ONE;
@@ -294,7 +295,7 @@ int daPgRcer_c::StateShowInitText() {
             z = mPos.z;
             pos.z = z;
             pos.y = y + FX32_CONST(400);
-            eq = (NumStars() == 0x96);
+            eq = (NumStars() == PG_RCER_TOTAL_STARS);
             if (eq != 0)
                 msg = PG_RCER_MSG_STATE_SHOW_INIT_TEXT;
             else
@@ -456,7 +457,7 @@ int daPgRcer_c::StateRace() {
         if (mPlayerCheckpoints > 1) {
             int val = GetTargetSpeed(mPlayerCheckpoints - mPenguinCheckpoints);
             if (mPlayerCheated != 0 || mPlayerFinished != 0) {
-                val = 0x65000;
+                val = FX32_CONST(404);
             }
             ApproachLinear(mHorzSpeed, val, FX32_CONST(0.5));
         }
