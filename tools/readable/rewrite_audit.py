@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""What this tree still shares with the decomp it was seeded from.
+
+    python3 tools/readable/rewrite_audit.py BASE [--md notes/rewrite-audit.md] [--json out.json]
+
+BASE is a git checkout of the seed decomp. Both trees are read through
+`git ls-files`, so build outputs and local files never count.
+
+Seven measures, each split into what the ROM or the toolchain imposes and what
+is a free choice:
+
+  files     tracked paths, same path, same basename, same bytes
+  tus       translation units cut at the same address ranges
+  tools     build scripts and tools: lines also found in the seed's tools
+  headers   header lines also found in the seed's headers
+  names     symbol names at the same address; RTTI/debug strings and SDK APIs
+            are imposed, the rest is free
+  types     type names declared in headers, same split
+  code      source lines found verbatim in the seed, and lines inside runs of
+            WINDOW identical lines; asm bodies are counted apart (imposed)
+"""
+import argparse
+import collections
+import hashlib
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+WINDOW = 6
+TEXT_EXT = {".c", ".cpp", ".h", ".hpp", ".inc", ".py", ".sh", ".txt", ".yaml", ".yml",
+            ".json", ".jsonl", ".md", ".tsv", ".lcf", ".s", ".toml", ".cfg", ""}
+SDK_PREFIX = re.compile(
+    r"^_*(OS|OSi|GX|GXi|G2|G2S|G3|G3X|G3i|FX|FXi|MI|MIi|SVC|CARD|CARDi|FS|FSi|PXI|PXIi|SND|SNDi|"
+    r"CP|CPi|CTRDG|CTRDGi|WM|WMi|WMSP|MB|MBi|NNS|NNSi|NNSG2d|NNSG3d|NNSSnd|NNSFnd|WBT|WBTi|PM|PMi|"
+    r"TP|TPi|RTC|RTCi|SPI|SPIi|DGT|DGTi|MATH|MATHi|MTX|VEC|CRYPTO|ISD|ISDi|PAD|PADi|OS_|EXI|STD|"
+    r"MBP|DWC|NHTTP|SOC|CPS|SSL|WFS|WCM)_")
+RUNTIME = re.compile(
+    r"^(_|__|mem|str|sprintf|vsnprintf|snprintf|printf|abs|labs|sqrt|sin|cos|atan|atan2|fabs|"
+    r"frexp|ldexp|copysign|floor|ceil|fmod|exp|log|pow|qsort|bsearch|rand|srand|malloc|free|"
+    r"strtol|atoi|isdigit|isspace|toupper|tolower|scalbn|modf|nan|abort|exit|tan|asin|acos)")
+TRIVIAL = re.compile(r"^[{}();,\s]*$|^(else|break;|return;|continue;|default:|do|#endif|#else|"
+                     r"public:|private:|protected:|\}\s*while.*|\};?|#pragma once)$")
+
+
+def tracked(root):
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=True).stdout
+    return [p for p in out.decode().split("\0") if p]
+
+
+def read(root, rel):
+    try:
+        return (root / rel).read_text(encoding="utf-8", errors="replace")
+    except (IsADirectoryError, FileNotFoundError):
+        return ""
+
+
+def norm(line):
+    return " ".join(line.split())
+
+
+def meaningful(line):
+    n = norm(line)
+    if len(n) < 8 or TRIVIAL.match(n):
+        return None
+    return n
+
+
+def area(rel):
+    top = rel.split("/", 1)[0]
+    if "/" not in rel:
+        return "root"
+    return top
+
+
+def asm_lines(text):
+    lines = text.split("\n")
+    mask = [False] * len(lines)
+    i = 0
+    while i < len(lines):
+        if re.match(r"^\s*(static\s+|extern\s+\"C\"\s+)?(inline\s+)?asm\b", lines[i]) or \
+                re.match(r"^\s*(asm|__asm)\s*\{", lines[i].strip()):
+            depth, j, opened = 0, i, False
+            while j < len(lines):
+                depth += lines[j].count("{") - lines[j].count("}")
+                opened = opened or "{" in lines[j]
+                mask[j] = True
+                if opened and depth <= 0:
+                    break
+                j += 1
+            i = j + 1
+            continue
+        i += 1
+    return mask
+
+
+def module_configs(root, files):
+    mods = {}
+    for rel in files:
+        m = re.match(r"config/arm9/(?:(itcm|dtcm)/|overlays/(ov\d+)/)?(delinks|symbols)\.txt$", rel)
+        if m:
+            mod = m.group(1) or m.group(2) or "main"
+            mods.setdefault(mod, {})[m.group(3)] = rel
+    return mods
+
+
+def tus(root, rel):
+    out, cur = {}, None
+    for line in read(root, rel).split("\n"):
+        if line and not line[0].isspace() and line.rstrip().endswith(":"):
+            cur = line.rstrip()[:-1]
+            out[cur] = set()
+        elif cur and "start:" in line:
+            m = re.search(r"(\.\w+)\s+start:(0x[0-9a-f]+)\s+end:(0x[0-9a-f]+)", line)
+            if m:
+                out[cur].add(m.groups())
+    return {k: frozenset(v) for k, v in out.items() if v}
+
+
+def symbols(root, rel):
+    out = {}
+    for line in read(root, rel).split("\n"):
+        m = re.match(r"^(\S+)\s+kind:(\w+)\S*\s+addr:(0x[0-9a-f]+)", line)
+        if m:
+            out[(m.group(2), m.group(3))] = m.group(1)
+    return out
+
+
+def rom_strings(root):
+    words = set()
+    for p in list((root / "extracted/dsd").rglob("*.bin")):
+        data = p.read_bytes()
+        for m in re.finditer(rb"[A-Za-z_][A-Za-z0-9_]{3,}", data):
+            words.add(m.group().decode())
+    return words
+
+
+def ident_parts(name):
+    if not name.startswith("_Z"):
+        return [name.split("$")[0]]
+    parts, i, s = [], 0, name
+    while i < len(s):
+        if s[i].isdigit():
+            j = i
+            while j < len(s) and s[j].isdigit():
+                j += 1
+            n = int(s[i:j])
+            parts.append(s[j:j + n])
+            i = j + n
+        else:
+            i += 1
+    return [p for p in parts if p]
+
+
+def classify_name(name, romwords):
+    if not name.startswith("_Z") and (SDK_PREFIX.match(name) or RUNTIME.match(name)):
+        return "sdk"
+    parts = [p for p in ident_parts(name) if not re.fullmatch(r"[A-Z]?\d*", p)]
+    if parts and all(SDK_PREFIX.match(p) or RUNTIME.match(p) and p.startswith("__") for p in parts):
+        return "sdk"
+    if parts and all(p in romwords or SDK_PREFIX.match(p) for p in parts):
+        return "rom"
+    return "free"
+
+
+TYPE_DECL = re.compile(r"^\s*(?:typedef\s+)?(?:struct|class|union|enum(?:\s+class)?)\s+([A-Za-z_]\w*)\s*(?:[:{]|$)|"
+                       r"^\s*typedef\b.*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\])?\s*;\s*$|"
+                       r"^\s*\}\s*([A-Za-z_]\w*)\s*;")
+
+
+def type_names(root, files):
+    out = set()
+    for rel in files:
+        if rel.endswith((".h", ".hpp")) or rel.startswith(("include/", "lib/")) and rel.endswith(".h"):
+            for line in read(root, rel).split("\n"):
+                m = TYPE_DECL.match(line)
+                if m:
+                    out.add(next(g for g in m.groups() if g))
+    return out
+
+
+def is_code(rel):
+    return rel.endswith((".c", ".cpp", ".h", ".hpp", ".inc", ".s"))
+
+
+def is_tool(rel):
+    return (rel.startswith("tools/") or rel.endswith(".sh") or rel.endswith(".py")) and not is_code(rel)
+
+
+def windows(seq, k):
+    for i in range(len(seq) - k + 1):
+        yield i, hashlib.blake2b("\n".join(seq[i:i + k]).encode(), digest_size=8).digest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("base")
+    ap.add_argument("--root", default=pathlib.Path(__file__).resolve().parents[2])
+    ap.add_argument("--md")
+    ap.add_argument("--json")
+    a = ap.parse_args()
+    ours, base = pathlib.Path(a.root), pathlib.Path(a.base)
+    of, bf = tracked(ours), tracked(base)
+    bset, bnames = set(bf), collections.Counter(pathlib.PurePath(p).name for p in bf)
+    bhash = {}
+    for rel in bf:
+        p = base / rel
+        if p.is_file():
+            bhash.setdefault(hashlib.sha1(p.read_bytes()).hexdigest(), rel)
+
+    R = {}
+    per = collections.defaultdict(lambda: collections.Counter())
+    for rel in of:
+        p = ours / rel
+        if not p.is_file():
+            continue
+        ar = area(rel)
+        c = per[ar]
+        c["files"] += 1
+        c["same_path"] += rel in bset
+        c["same_name"] += pathlib.PurePath(rel).name in bnames
+        c["same_bytes"] += hashlib.sha1(p.read_bytes()).hexdigest() in bhash
+    R["files"] = {k: dict(v) for k, v in sorted(per.items())}
+
+    om, bm = module_configs(ours, of), module_configs(base, bf)
+    tu = collections.Counter()
+    sym = collections.Counter()
+    romwords = rom_strings(ours)
+    free_same = []
+    for mod, cfg in om.items():
+        bcfg = bm.get(mod, {})
+        if "delinks" in cfg:
+            ot = tus(ours, cfg["delinks"])
+            bt = set(tus(base, bcfg["delinks"]).values()) if "delinks" in bcfg else set()
+            bpaths = set(tus(base, bcfg["delinks"]).keys()) if "delinks" in bcfg else set()
+            for path, ranges in ot.items():
+                tu["tus"] += 1
+                tu["same_ranges"] += ranges in bt
+                tu["same_path"] += path in bpaths
+        if "symbols" in cfg:
+            os_ = symbols(ours, cfg["symbols"])
+            bs = symbols(base, bcfg["symbols"]) if "symbols" in bcfg else {}
+            for key, name in os_.items():
+                kind = "func" if key[0] == "function" else "data"
+                sym[kind + "_total"] += 1
+                if bs.get(key) == name:
+                    cls = classify_name(name, romwords)
+                    sym[f"{kind}_same_{cls}"] += 1
+                    if cls == "free":
+                        free_same.append(name)
+    R["tus"] = dict(tu)
+    R["names"] = dict(sym)
+    R["names_free_sample"] = sorted(free_same)[:60]
+
+    ot, bt = type_names(ours, of), type_names(base, bf)
+    same = ot & bt
+    tc = collections.Counter(classify_name(n, romwords) for n in same)
+    R["types"] = {"total": len(ot), "same": len(same), **{f"same_{k}": v for k, v in tc.items()},
+                  "free_sample": sorted(n for n in same if classify_name(n, romwords) == "free")[:60]}
+
+    def corpus(root, files, pred):
+        lines, seqs = collections.Counter(), {}
+        for rel in files:
+            if not pred(rel) or not (root / rel).is_file():
+                continue
+            text = read(root, rel)
+            mask = asm_lines(text) if is_code(rel) else None
+            seq = []
+            for i, line in enumerate(text.split("\n")):
+                n = meaningful(line)
+                if n is None:
+                    continue
+                seq.append((n, bool(mask and mask[i])))
+            seqs[rel] = seq
+            lines.update(n for n, _ in seq)
+        return lines, seqs
+
+    def compare(pred_ours, pred_base, label):
+        bl, bseq = corpus(base, bf, pred_base)
+        bw = set()
+        for seq in bseq.values():
+            bw.update(h for _, h in windows([n for n, _ in seq], WINDOW))
+        _, oseq = corpus(ours, of, pred_ours)
+        c = collections.Counter()
+        worst = []
+        for rel, seq in oseq.items():
+            texts = [n for n, _ in seq]
+            covered = [False] * len(seq)
+            for i, h in windows(texts, WINDOW):
+                if h in bw:
+                    for j in range(i, i + WINDOW):
+                        covered[j] = True
+            fc = collections.Counter()
+            for (n, is_asm), cov in zip(seq, covered):
+                k = "asm" if is_asm else "code"
+                c[k + "_lines"] += 1
+                c[k + "_same_line"] += n in bl
+                c[k + "_in_block"] += cov
+                fc["n"] += not is_asm
+                fc["b"] += cov and not is_asm
+            if fc["n"]:
+                worst.append((fc["b"], fc["n"], rel))
+        worst.sort(reverse=True)
+        R[label] = dict(c)
+        R[label + "_worst"] = [f"{b}/{n} {rel}" for b, n, rel in worst[:25]]
+
+    srcpred = lambda r: is_code(r) and not r.endswith((".h", ".hpp")) and not r.startswith(("tools/",))
+    hdrpred = lambda r: r.endswith((".h", ".hpp")) and not r.startswith("tools/")
+    compare(srcpred, srcpred, "code")
+    compare(hdrpred, hdrpred, "headers")
+    toolpred = lambda r: is_tool(r) or r.endswith((".lcf",)) or r in ("build.sh", "Makefile")
+    compare(toolpred, lambda r: is_tool(r) or r.endswith(".lcf"), "tools")
+    cfgpred = lambda r: r.startswith("config/") and not re.search(r"/(relocs|delinks|symbols)\.txt$", r)
+    compare(cfgpred, cfgpred, "config")
+    otherpred = lambda r: r.startswith(("notes/", "docs/", "symbols/", "nearmiss/")) or "/" not in r and not r.endswith(".sh")
+    compare(otherpred, otherpred, "docs")
+
+    def pct(a, b):
+        return 100.0 * a / b if b else 0.0
+
+    totals = {}
+    for k in ("code", "headers", "tools", "config", "docs"):
+        d = R[k]
+        totals[k] = (d.get("code_in_block", 0), d.get("code_lines", 0))
+    allb = sum(v[0] for v in totals.values())
+    alln = sum(v[1] for v in totals.values())
+    R["headline"] = {"lines": alln, "in_block": allb, "pct": round(pct(allb, alln), 2)}
+
+    if a.json:
+        pathlib.Path(a.json).write_text(json.dumps(R, indent=1))
+    md = []
+    md.append("# Rewrite audit: what is still taken from the seed decomp\n")
+    md.append(f"Generated by `tools/readable/rewrite_audit.py` against the seed tree. "
+              f"A line counts as taken when it sits in a run of {WINDOW} or more meaningful lines "
+              f"(blank lines, braces and lone keywords skipped, whitespace collapsed) found verbatim in the seed. "
+              f"asm bodies are imposed by the ROM and are counted apart.\n")
+    h = R["headline"]
+    md.append(f"**Headline: {h['pct']:.1f} % of {h['lines']:,} meaningful lines (code, headers, tools, config, docs) "
+              f"are inside a block copied from the seed.**\n")
+    md.append("## Lines\n")
+    md.append("| area | lines | same line | in a copied block | asm lines (imposed) |")
+    md.append("|---|---:|---:|---:|---:|")
+    for k in ("code", "headers", "tools", "config", "docs"):
+        d = R[k]
+        n = d.get("code_lines", 0)
+        md.append(f"| {k} | {n:,} | {pct(d.get('code_same_line', 0), n):.1f} % | "
+                  f"{pct(d.get('code_in_block', 0), n):.1f} % | {d.get('asm_lines', 0):,} |")
+    md.append("\n## Files\n")
+    md.append("| area | files | same path | same basename | same bytes |")
+    md.append("|---|---:|---:|---:|---:|")
+    for k, d in R["files"].items():
+        n = d["files"]
+        md.append(f"| {k} | {n} | {pct(d['same_path'], n):.0f} % | {pct(d['same_name'], n):.0f} % | "
+                  f"{pct(d['same_bytes'], n):.0f} % |")
+    t = R["tus"]
+    md.append("\n## Translation units\n")
+    md.append(f"{t.get('tus', 0)} TUs; {pct(t.get('same_ranges', 0), t.get('tus', 0)):.1f} % cut at the same "
+              f"address ranges as a seed TU, {pct(t.get('same_path', 0), t.get('tus', 0)):.1f} % at the same path. "
+              f"Where a cut follows the ROM's own object boundaries it is imposed; the path never is.\n")
+    s = R["names"]
+    md.append("## Symbol names (same name at the same address)\n")
+    md.append("| kind | total | same, SDK/runtime API | same, in ROM strings (RTTI, debug) | same, free choice |")
+    md.append("|---|---:|---:|---:|---:|")
+    for k in ("func", "data"):
+        n = s.get(k + "_total", 0)
+        md.append(f"| {k} | {n:,} | {pct(s.get(k + '_same_sdk', 0), n):.1f} % | {pct(s.get(k + '_same_rom', 0), n):.1f} % | "
+                  f"{pct(s.get(k + '_same_free', 0), n):.1f} % |")
+    ty = R["types"]
+    md.append(f"\n## Type names\n\n{ty['total']} type names declared; {ty['same']} also in the seed "
+              f"({ty.get('same_sdk', 0)} SDK, {ty.get('same_rom', 0)} in ROM strings, {ty.get('same_free', 0)} free choice).\n")
+    md.append("## Files with the most copied lines\n")
+    for k in ("code", "headers", "tools"):
+        md.append(f"\n### {k}\n")
+        for w in R[k + "_worst"][:15]:
+            md.append(f"- {w}")
+    md.append("\n## Free-choice names still shared (sample)\n")
+    md.append(", ".join(f"`{n}`" for n in R["names_free_sample"][:40]) or "none")
+    md.append("\n\nTypes: " + (", ".join(f"`{n}`" for n in ty["free_sample"][:40]) or "none"))
+    text = "\n".join(md) + "\n"
+    if a.md:
+        pathlib.Path(a.md).write_text(text)
+    print(text if not a.md else f"headline {h['pct']:.1f} % of {h['lines']} lines in copied blocks -> {a.md}")
+
+
+if __name__ == "__main__":
+    main()

@@ -17,7 +17,7 @@ same amount. A row becomes module:overlay(N) when one overlay is certain:
 
   1b. the actor spawn table (ACTOR_SPAWN_TABLE, one profile pointer per actor
      id): entry i points at g_profile_<name of actor i>
-     (symbols/actor_debug_names.tsv), and exactly one listed overlay has it;
+     (the ROM's actor debug name table), and exactly one listed overlay has it;
   0. before all of these, config/modbuild/reloc-attributions.txt: rows settled by
      hand from what the code does (MODULE FROM OVERLAY EVIDENCE), for the rows
      the tables cannot settle.
@@ -72,7 +72,7 @@ def symbol_addr(name):
 
 def level_tables():
     """{level: overlay} and {overlay: {levels it is loaded in}}."""
-    main = (REPO / "extracted" / "arm9_dec.bin").read_bytes()
+    main = main_image()
     at = lambda name: symbol_addr(name) - MAIN_BASE
     level_ov = struct.unpack_from(f"<{LEVELS}i", main, at("sLevelOverlayIds"))
     bank_ov = [struct.unpack_from("<7I", main, at("sActorBankOverlayIds") + 28 * s) for s in range(BANK_SLOTS)]
@@ -98,13 +98,24 @@ BOWSER_FIGHT_OVERLAY = 60
 BOWSER_FIGHTS = (36, 38, 40)
 
 
+def main_image():
+    return (REPO / "extracted" / "dsd" / "arm9" / "arm9.bin").read_bytes()
+
+
 def actor_names():
-    """{actor id: name} (symbols/actor_debug_names.tsv, the ROM's actor debug names)."""
+    """{actor id: name}, read from the ROM's own actor debug name table."""
+    main = main_image()
+    count = None
+    for h in sorted((REPO / "include").rglob("*.h")):
+        m = re.search(r"#define\s+ACTOR_DEBUG_NAME_COUNT\s+(0x[0-9a-fA-F]+|\d+)", h.read_text(errors="replace"))
+        if m:
+            count = int(m.group(1), 0)
+            break
+    table = symbol_addr("ACTOR_DEBUG_NAMES") - MAIN_BASE
     out = {}
-    for l in (REPO / "symbols" / "actor_debug_names.tsv").read_text(encoding="utf-8").splitlines():
-        p = l.split("\t")
-        if len(p) >= 2 and p[0].isdigit():
-            out[int(p[0])] = p[1]
+    for i in range(count):
+        ptr = struct.unpack_from("<I", main, table + 4 * i)[0] - MAIN_BASE
+        out[i] = main[ptr:main.index(b"\0", ptr)].decode("ascii")
     return out
 
 

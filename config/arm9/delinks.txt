@@ -8,7 +8,7 @@
     .bss        start:0x0209b000 end:0x020aa420 kind:bss align:32
 src/SVC_Div.c:
     complete
-    .text start:0x0200406a end:0x0200406e
+    .text start:0x02004068 end:0x02004070
 
 src/SVC_WaitIntr.c:
     complete
@@ -20,7 +20,7 @@ src/SVC_SoftReset.c:
 
 src/SVC_GetCRC16.c:
     complete
-    .text start:0x020041d2 end:0x020041d6
+    .text start:0x020041d0 end:0x020041d8
 
 src/SVC_UncompressRL16FromDevice.c:
     complete
@@ -28,7 +28,7 @@ src/SVC_UncompressRL16FromDevice.c:
 
 src/SVC_Halt.c:
     complete
-    .text start:0x020042b6 end:0x020042ba
+    .text start:0x020042b4 end:0x020042bc
 
 src/SVC_UnpackBits.c:
     complete
@@ -36,7 +36,7 @@ src/SVC_UnpackBits.c:
 
 src/SVC_CpuSet.c:
     complete
-    .text start:0x0200438a end:0x0200438e
+    .text start:0x02004388 end:0x02004390
 
 src/SVC_Sqrt.c:
     complete
@@ -48,35 +48,35 @@ src/SVC_UncompressLZ8.c:
 
 src/SVC_IsMmemExpanded.c:
     complete
-    .text start:0x020044ae end:0x020044b2
+    .text start:0x020044ac end:0x020044b4
 
 src/SVC_CpuSetFast.c:
     complete
-    .text start:0x0200451e end:0x02004522
+    .text start:0x0200451c end:0x02004524
 
 src/SVC_UncompressRL8.c:
     complete
-    .text start:0x0200456e end:0x02004572
+    .text start:0x0200456c end:0x02004574
 
 src/SVC_UncompressHuffmanFromDevice.c:
     complete
-    .text start:0x020045e6 end:0x020045ea
+    .text start:0x020045e4 end:0x020045ec
 
 src/SVC_UncompressLZ16FromDevice.c:
     complete
-    .text start:0x02004656 end:0x0200465a
+    .text start:0x02004654 end:0x0200465c
 
 src/SVC_WaitVBlankIntr.c:
     complete
-    .text start:0x020046c2 end:0x020046c8
+    .text start:0x020046c0 end:0x020046c8
 
 src/SVC_WaitByLoop.c:
     complete
-    .text start:0x0200472a end:0x0200472e
+    .text start:0x02004728 end:0x02004730
 
 src/SVC_DivRem.c:
     complete
-    .text start:0x02004782 end:0x02004788
+    .text start:0x02004780 end:0x02004788
 
 src/_start.c:
     complete
