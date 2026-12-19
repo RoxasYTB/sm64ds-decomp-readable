@@ -124,6 +124,35 @@ Vector3 *Vec3_DivScalarInPlace(Vector3 *v, int s);
  * and register ~Vector3() (was the handwritten __sinit_ov002_0210804c). */
 static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
 
+/* The minimap, in pixels of the sub screen. The player's icon is held inside a box so the
+   map scrolls instead: the small box on the castle maps, the larger one elsewhere. */
+#define DMAP_SMALL_BOX_LEFT   96
+#define DMAP_SMALL_BOX_RIGHT  160
+#define DMAP_SMALL_BOX_TOP    64
+#define DMAP_SMALL_BOX_BOTTOM 128
+#define DMAP_BOX_LEFT         36
+#define DMAP_BOX_RIGHT        220
+#define DMAP_BOX_TOP          36
+#define DMAP_BOX_BOTTOM       156
+#define DMAP_ICON_PRIORITY    2 /* the OAM priority every minimap icon is drawn with */
+/* mInvScale (the map's zoom-out, Q12): the steps it moves by, and the cap while a message box is open. */
+#define DMAP_ZOOM_STEP        0x1c
+#define DMAP_INTRO_ZOOM_STEP  9
+#define DMAP_MSGBOX_INV_SCALE 0xbb8
+#define DMAP_TOUCH_CIRCLE_FRAMES 30 /* the stylus circle lingers this long after a touch */
+#define DMAP_STARS_SHOWN      12 /* gStarMarkerTypes / STAR_MARKERS entries */
+#define DMAP_CAP_ICONS        9
+#define DMAP_SPIKE_BOMBS      8
+#define DMAP_PLAYERS          4
+#define DMAP_STAR_MARKER_RED_COIN 4 /* gStarMarkerTypes value drawn as MM_RED_COIN */
+#define DMAP_STAR_ANIM_FRAMES 12 /* the star markers' blink loop */
+#define DMAP_LEVEL_CLEAR_STEP_MENU 3 /* gLevelClearStep when the buttons show (LC_STEP_MENU) */
+#define DMAP_EVENT_WATER_GONE 0xe /* the event bit d_a_obj_td_water and d_a_obj_tt_water read */
+#define DMAP_BG3CNT_KEEP      0x43   /* the BG3CNT bits kept: priority and screen size */
+#define DMAP_BG3CNT_CHAR_BASE 0x10   /* BG3CNT: character base block 1 */
+#define DMAP_BG3CNT_EXT_PLTT  0x4000 /* BG3CNT: extended palette slot, on the castle maps */
+#define DMAP_MAP_SCREEN_BASE_BLOCKS 0x1f /* BG3CNT's screen base counts down from here by minimap id */
+
 /* The complete-object destructor: store this class's vptr and chain to
  * dBase_c's destructor. dMap_c adds no member with a destructor of its own,
  * so the body is empty and the compiler writes the whole thing.
@@ -237,7 +266,7 @@ void dMap_c::UpdateLevelSpecific() {
         u16 tile;
         int i;
         u16 *p;
-        if (!(gSaveBlock.file.flags1 & 0x204))
+        if (!(gSaveBlock.file.flags1 & 0x204)) /* two bits of flags1, unnamed: the water-land map's reveal */
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x748);
         tile = 0x35d;
@@ -254,7 +283,7 @@ void dMap_c::UpdateLevelSpecific() {
         u16 tile;
         int i;
         u16 *p;
-        if (!(gSaveBlock.file.flags2 & 0x80000))
+        if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x73a);
         tile = 0x396;
@@ -278,7 +307,7 @@ void dMap_c::UpdateLevelSpecific() {
         u16 tile;
         int i;
         u16 *p;
-        if (!(gSaveBlock.file.flags2 & 0x80000))
+        if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x1ca4);
         tile = 0x38e;
@@ -310,7 +339,7 @@ void dMap_c::UpdateLevelSpecific() {
         u16 tile;
         int i;
         u16 *p;
-        if (!Event::GetBit(0xe))
+        if (!Event::GetBit(DMAP_EVENT_WATER_GONE))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x736);
         tile = 0x3de;
@@ -326,7 +355,7 @@ void dMap_c::UpdateLevelSpecific() {
         u16 tile;
         int i;
         u16 *p;
-        if (!Event::GetBit(0xe))
+        if (!Event::GetBit(DMAP_EVENT_WATER_GONE))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - 0x752);
         tile = 0x3be;
@@ -340,7 +369,7 @@ void dMap_c::UpdateLevelSpecific() {
     }
     case SUBLEVEL_TIBI_DEKA_T: {
         u16 *p;
-        if (!Event::GetBit(0xe))
+        if (!Event::GetBit(DMAP_EVENT_WATER_GONE))
             return;
         p = (u16 *)((int)G2S_GetBG3CharPtr() - 0x712);
         p[0] = 0x3fe;
@@ -377,11 +406,11 @@ int dMap_c::Render() {
 
     if ((u8)(flag294 | (flag2c4 | flag20c)) == 0 ||
         !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
-        (flag20c != 0 && gLevelClearStep < 3)) {
+        (flag20c != 0 && gLevelClearStep < DMAP_LEVEL_CLEAR_STEP_MENU)) {
         daPly_c *player = gPlayers[idx];
         if (IsVsMode()) {
             OAM::RenderSub(OAM::MM_VS_PLAYER_ICONS[player->param1 + idx * 4],
-                           this->mPlayerIconX[idx], this->mPlayerIconY[idx], -1, 2);
+                           this->mPlayerIconX[idx], this->mPlayerIconY[idx], -1, DMAP_ICON_PRIORITY);
             {
                 u16 ang = this->mAngle + ((player->mAngle.y ^ 0xffff) + 0x8001);
                 s16 cs = FX_CosIdx((u16)(s16)ang >> 4);
@@ -391,10 +420,10 @@ int dMap_c::Render() {
                 this->mArrowMatrixC = -this->mArrowMatrixB;
                 this->mArrowMatrixD = this->mArrowMatrixA;
                 OAM::Render(1, &OAM::MM_ARROW, this->mPlayerIconX[idx], this->mPlayerIconY[idx], -1,
-                            2, this->mArrowScale, ang);
+                            DMAP_ICON_PRIORITY, this->mArrowScale, ang);
             }
             {
-                for (i = 0, j = 0; i < 4; i++, j += 4) {
+                for (i = 0, j = 0; i < DMAP_PLAYERS; i++, j += DMAP_PLAYERS) {
                     if (i != idx) {
                         int y = this->mPlayerIconY[i];
                         if (ICON_Y_VISIBLE(y)) {
@@ -403,7 +432,7 @@ int dMap_c::Render() {
                                 if (gCurrentMinimapID == this->mPlayerMapIDs[i]) {
                                     OAM::RenderSub(
                                         OAM::MM_VS_PLAYER_ICONS_S[j + gPlayers[i]->param1], x, y,
-                                        -1, 2);
+                                        -1, DMAP_ICON_PRIORITY);
                                 }
                             }
                         }
@@ -422,7 +451,7 @@ int dMap_c::Render() {
                     else
                         icon = player->param1 + player->mCharacter * 4;
                     OAM::RenderSub(OAM::MM_PLAYER_ICONS[icon], this->mPlayerIconX[idx],
-                                   this->mPlayerIconY[idx], -1, 2);
+                                   this->mPlayerIconY[idx], -1, DMAP_ICON_PRIORITY);
                 }
                 if (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) {
                     u8 s = this->mArrowType;
@@ -440,7 +469,7 @@ int dMap_c::Render() {
                             this->mArrowMatrixC = -this->mArrowMatrixB;
                             this->mArrowMatrixD = this->mArrowMatrixA;
                             OAM::Render(1, &OAM::MM_ARROW, this->mPlayerIconX[idx],
-                                        this->mPlayerIconY[idx], -1, 2, this->mArrowScale, ang);
+                                        this->mPlayerIconY[idx], -1, DMAP_ICON_PRIORITY, this->mArrowScale, ang);
                         }
                     }
                 }
@@ -449,19 +478,19 @@ int dMap_c::Render() {
 
         {
             u8 *p = gStarMarkerTypes;
-            for (i = 0; i < 12; p++, i++) {
+            for (i = 0; i < DMAP_STARS_SHOWN; p++, i++) {
                 s8 lvl = this->mStarMapIDs[i];
                 if (lvl >= 0) {
-                    if (*p != 4) {
+                    if (*p != DMAP_STAR_MARKER_RED_COIN) {
                         if (gCurrentMinimapID == lvl) {
                             this->mStarIconAnimFrame[i] += gFrameStep;
-                            if (this->mStarIconAnimFrame[i] >= 12)
+                            if (this->mStarIconAnimFrame[i] >= DMAP_STAR_ANIM_FRAMES)
                                 this->mStarIconAnimFrame[i] = 0;
                             {
                                 int flag = 0;
                                 u8 k = *p;
                                 if (k != 3) {
-                                    if (this->mStarIconAnimFrame[i] % 12 > 4)
+                                    if (this->mStarIconAnimFrame[i] % DMAP_STAR_ANIM_FRAMES > 4) /* lit for the first 4 of 12 frames */
                                         flag = 1;
                                 }
                                 int icon = flag + k * 2;
@@ -470,7 +499,7 @@ int dMap_c::Render() {
                                     if (ICON_Y_VISIBLE(y)) {
                                         int x = this->mStarIconX[i];
                                         if (ICON_X_VISIBLE(x)) {
-                                            OAM::RenderSub(OAM::MM_STAR_MARKERS[icon], x, y, -1, 2);
+                                            OAM::RenderSub(OAM::MM_STAR_MARKERS[icon], x, y, -1, DMAP_ICON_PRIORITY);
                                         }
                                     }
                                 }
@@ -481,7 +510,7 @@ int dMap_c::Render() {
                     } else {
                         if (gShowRedCoinMarkers != 0) {
                             OAM::Render(true, &OAM::MM_RED_COIN, this->mStarIconX[i],
-                                        this->mStarIconY[i], -1, 2, 0);
+                                        this->mStarIconY[i], -1, DMAP_ICON_PRIORITY, 0);
                         }
                     }
                 } else {
@@ -494,14 +523,14 @@ int dMap_c::Render() {
             u8 *p1 = gMapCapIconShown;
             u8 *p2 = gMapCapIconCharacters;
             OamAttr **tbl = IsVsMode() ? OAM::MM_VS_CAP_ICONS : OAM::MM_CAP_ICONS;
-            for (i = 0; i < 9; i++, p1++, p2++) {
+            for (i = 0; i < DMAP_CAP_ICONS; i++, p1++, p2++) {
                 if (*p1 != 0) {
                     if (gCurrentMinimapID == this->mCapMapIDs[i]) {
                         int y = this->mCapIconY[i];
                         if (ICON_Y_VISIBLE(y)) {
                             int x = this->mCapIconX[i];
                             if (ICON_X_VISIBLE(x)) {
-                                OAM::Render(true, tbl[*p2], x, y, -1, 2, 0);
+                                OAM::Render(true, tbl[*p2], x, y, -1, DMAP_ICON_PRIORITY, 0);
                             }
                         }
                     }
@@ -509,7 +538,7 @@ int dMap_c::Render() {
             }
         }
 
-        if (!(gSaveBlock.file.flags1 & 0x40) && (gSaveBlock.file.flags2 & 0x20000)) {
+        if (!(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN) && (gSaveBlock.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
             this->mStarKeyBlinkTimer += 1;
             if (this->mStarKeyBlinkTimer >= 5)
                 this->mStarKeyBlinkTimer = 0;
@@ -517,18 +546,18 @@ int dMap_c::Render() {
                 if (gMsgBoxOpen == 0 || !(gGlobalTimer & 8)) {
                     int sel = this->mStarKeyBlinkTimer < 2;
                     OAM::Render(true, OAM::MM_STAR_KEYS[sel], this->mStarKeyIconX,
-                                this->mStarKeyIconY, -1, 2, 0);
+                                this->mStarKeyIconY, -1, DMAP_ICON_PRIORITY, 0);
                 }
             }
         }
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < DMAP_SPIKE_BOMBS; i++) {
             if (gCurrentMinimapID == this->mSpikeBombMapIDs[i]) {
                 int y = this->mSpikeBombIconY[i];
                 if (ICON_Y_VISIBLE(y)) {
                     int x = this->mSpikeBombIconX[i];
                     if (ICON_X_VISIBLE(x)) {
-                        OAM::Render(true, &OAM::MM_SPIKE_BOMB, x, y, -1, 2, 0);
+                        OAM::Render(true, &OAM::MM_SPIKE_BOMB, x, y, -1, DMAP_ICON_PRIORITY, 0);
                     }
                 }
             }
@@ -570,12 +599,12 @@ s32 dMap_c::Behavior() {
              this->mTouchCircleTimer != 0)) {
             gSubScreenLayers |= DISPLAY_LAYER_BG2;
             if (touching != 0) {
-                this->mTouchCircleTimer = 30;
-                SetSubBg2Offset(256 - gControllerInputs[gActivePlayerSlot].tx,
+                this->mTouchCircleTimer = DMAP_TOUCH_CIRCLE_FRAMES;
+                SetSubBg2Offset(256 - gControllerInputs[gActivePlayerSlot].tx, /* the 512x256 circle map's centre follows the stylus */
                                 128 - gControllerInputs[gActivePlayerSlot].ty);
             }
             G2S_SetBlendAlpha(4, 0x28, 4, 0xd);
-            if (gControllerInputs[gActivePlayerSlot].mode != 2)
+            if (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND)
                 G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16,
                                       GX_BG_SCRBASE_0x9800, GX_BG_CHARBASE_0x00000);
             else
@@ -607,11 +636,11 @@ s32 dMap_c::Behavior() {
         } else if (this->mInIntroCutscene != 0) {
             if (gMapIntroRotating != 0) {
                 this->mAngle += DEG(0.3515625);
-                if ((u16)this->mAngle >= 0x8000)
+                if ((u16)this->mAngle >= DEG(180))
                     gMapIntroRotating = 0;
             }
-        } else if (gMsgBoxOpen == 0 && !(cam->mFlags & 0xc000) && !(cam->mFlags & 8)) {
-            this->mAngle = (cam->mAngleY & 0xffe0);
+        } else if (gMsgBoxOpen == 0 && !(cam->mFlags & (CAMERA_FLAG_TALK_RESTORE | 0x4000)) && !(cam->mFlags & CAMERA_FLAG_SCRIPT_HOLD)) {
+            this->mAngle = (cam->mAngleY & 0xffe0); /* a multiple of 32: the map's sin/cos index is angle >> 4 */
         }
         /* The camera's target player is what the map follows. */
         focus = cam->mTargetPlayer;
@@ -620,7 +649,7 @@ s32 dMap_c::Behavior() {
     if (focus != 0) {
         if (this->mInIntroCutscene != 0) {
             if (gMapIntroZooming != 0) {
-                this->mInvScale -= 9;
+                this->mInvScale -= DMAP_INTRO_ZOOM_STEP;
                 if (this->mTargetInvScale > this->mInvScale) {
                     this->mInvScale = this->mTargetInvScale;
                     gMapIntroZooming = 0;
@@ -628,14 +657,14 @@ s32 dMap_c::Behavior() {
                 }
             }
         } else if (gMsgBoxOpen != 0) {
-            if (this->mInvScale < 0xbb8)
-                this->mInvScale += 0x1c;
+            if (this->mInvScale < DMAP_MSGBOX_INV_SCALE)
+                this->mInvScale += DMAP_ZOOM_STEP;
         } else if (this->mTargetInvScale > this->mInvScale) {
-            this->mInvScale += 0x1c;
+            this->mInvScale += DMAP_ZOOM_STEP;
             if (this->mTargetInvScale < this->mInvScale)
                 this->mInvScale = this->mTargetInvScale;
         } else if (this->mTargetInvScale < this->mInvScale) {
-            this->mInvScale -= 0x1c;
+            this->mInvScale -= DMAP_ZOOM_STEP;
             if (this->mTargetInvScale > this->mInvScale)
                 this->mInvScale = this->mTargetInvScale;
         }
@@ -672,26 +701,26 @@ s32 dMap_c::Behavior() {
             if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                  (gCurrentSublevel != SUBLEVEL_MAIN_CASTLE || (gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN))) ||
                 (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP)) {
-                if (this->mPlayerIconX[p] < 0x60) {
-                    miniPos.x = FX32_CONST(96);
-                } else if (this->mPlayerIconX[p] > 0xa0) {
-                    miniPos.x = FX32_CONST(160);
+                if (this->mPlayerIconX[p] < DMAP_SMALL_BOX_LEFT) {
+                    miniPos.x = FX32_CONST(DMAP_SMALL_BOX_LEFT);
+                } else if (this->mPlayerIconX[p] > DMAP_SMALL_BOX_RIGHT) {
+                    miniPos.x = FX32_CONST(DMAP_SMALL_BOX_RIGHT);
                 }
-                if (this->mPlayerIconY[p] < 0x40) {
-                    miniPos.z = FX32_CONST(64);
-                } else if (this->mPlayerIconY[p] > 0x80) {
-                    miniPos.z = FX32_CONST(128);
+                if (this->mPlayerIconY[p] < DMAP_SMALL_BOX_TOP) {
+                    miniPos.z = FX32_CONST(DMAP_SMALL_BOX_TOP);
+                } else if (this->mPlayerIconY[p] > DMAP_SMALL_BOX_BOTTOM) {
+                    miniPos.z = FX32_CONST(DMAP_SMALL_BOX_BOTTOM);
                 }
             } else {
-                if (this->mPlayerIconX[p] < 0x24) {
-                    miniPos.x = FX32_CONST(36);
-                } else if (this->mPlayerIconX[p] > 0xdc) {
-                    miniPos.x = FX32_CONST(220);
+                if (this->mPlayerIconX[p] < DMAP_BOX_LEFT) {
+                    miniPos.x = FX32_CONST(DMAP_BOX_LEFT);
+                } else if (this->mPlayerIconX[p] > DMAP_BOX_RIGHT) {
+                    miniPos.x = FX32_CONST(DMAP_BOX_RIGHT);
                 }
-                if (this->mPlayerIconY[p] < 0x24) {
-                    miniPos.z = FX32_CONST(36);
-                } else if (this->mPlayerIconY[p] > 0x9c) {
-                    miniPos.z = FX32_CONST(156);
+                if (this->mPlayerIconY[p] < DMAP_BOX_TOP) {
+                    miniPos.z = FX32_CONST(DMAP_BOX_TOP);
+                } else if (this->mPlayerIconY[p] > DMAP_BOX_BOTTOM) {
+                    miniPos.z = FX32_CONST(DMAP_BOX_BOTTOM);
                 }
             }
         }
@@ -707,7 +736,7 @@ s32 dMap_c::Behavior() {
 
         /* Project each object list onto the map. A missing object gets map id -1. Stars whose
          * kind byte in gStarMarkerTypes is 4 are the ones Render draws as MM_RED_COIN. */
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < DMAP_PLAYERS; i++) {
             daPly_c *o = gPlayers[i];
             if (o != 0) {
                 /* the (int) launder keeps the ROM's precomputed copy source */
@@ -726,14 +755,14 @@ s32 dMap_c::Behavior() {
             }
         }
 
-        for (i = 0; i < 12; i++) {
+        for (i = 0; i < DMAP_STARS_SHOWN; i++) {
             dActor_c *o = STAR_MARKERS[i];
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
                                 &miniPos);
                 this->mStarIconX[i] = (miniPos.x + FX32_CONST(0.5)) >> 12;
                 this->mStarIconY[i] = (miniPos.z + FX32_CONST(0.5)) >> 12;
-                if (gStarMarkerTypes[i] != 4)
+                if (gStarMarkerTypes[i] != DMAP_STAR_MARKER_RED_COIN)
                     this->mStarMapIDs[i] = GetMinimapID(o, -1);
                 else
                     this->mStarMapIDs[i] = 1;
@@ -742,7 +771,7 @@ s32 dMap_c::Behavior() {
             }
         }
 
-        for (i = 0; i < 9; i++) {
+        for (i = 0; i < DMAP_CAP_ICONS; i++) {
             dActor_c *o = (dActor_c *)gMapCapIconOwners[i];
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
@@ -756,7 +785,7 @@ s32 dMap_c::Behavior() {
         }
 
         /* The star key: Render blinks it under the same two flag tests. */
-        if (!(gSaveBlock.file.flags1 & 0x40) && (gSaveBlock.file.flags2 & 0x20000)) {
+        if (!(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN) && (gSaveBlock.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
             dActor_c *o = gCastleKeyRabbit;
             if (o == 0) {
                 this->mStarKeyMapID = -1;
@@ -769,7 +798,7 @@ s32 dMap_c::Behavior() {
             }
         }
 
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < DMAP_SPIKE_BOMBS; i++) {
             dActor_c *o = gSpikeBombs[i];
             if (o != 0) {
                 GetPosOnMinimap(&o->mPos, &this->mMapCenterWorld, this->mCurrentScale, this->mAngle,
@@ -785,16 +814,16 @@ s32 dMap_c::Behavior() {
 
     {
         s32 id = GetMinimapID(focus, gCurrentMinimapID);
-        if (id != gCurrentMinimapID && id < 0x10) {
+        if (id != gCurrentMinimapID && id < 0x10) /* ids 16 and up have no map */ {
             if (id >= 0) {
                 if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
                      gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
                     SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE ||
                     (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
                     SublevelToLevel(gCurrentSublevel) == -1)
-                    REG_DB_BG3CNT = ((0x1f - id) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x4010);
+                    REG_DB_BG3CNT = ((DMAP_MAP_SCREEN_BASE_BLOCKS - id) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE));
                 else
-                    REG_DB_BG3CNT = ((0x1f - id) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x10);
+                    REG_DB_BG3CNT = ((DMAP_MAP_SCREEN_BASE_BLOCKS - id) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE);
                 gSubScreenLayers |= DISPLAY_LAYER_BG3;
             } else {
                 gSubScreenLayers &= ~DISPLAY_LAYER_BG3;
@@ -806,7 +835,7 @@ s32 dMap_c::Behavior() {
     }
 
     UpdateMinimap((MinimapDesc *)&this->mBgMatrixA, this->mMapCenterX, this->mMapCenterY,
-                  this->mMapCenterX - 0x80, this->mMapCenterY - 0x60);
+                  this->mMapCenterX - 0x80, this->mMapCenterY - 0x60); /* the map's top-left: its centre less half the 256x192 screen */
     return 1;
 }
 
@@ -888,7 +917,7 @@ int dMap_c::InitResources() {
             SublevelToLevel(gCurrentSublevel) == COURSE_TERESA_HOUSE ||
             (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP) ||
             SublevelToLevel(gCurrentSublevel) == -1) {
-            REG_DB_BG3CNT = (((0x1f - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x4010));
+            REG_DB_BG3CNT = (((DMAP_MAP_SCREEN_BASE_BLOCKS - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | (DMAP_BG3CNT_EXT_PLTT | DMAP_BG3CNT_CHAR_BASE)));
             mMapWidth = 256;
             mMapCenterOffset = 0x80;
 
@@ -909,7 +938,7 @@ int dMap_c::InitResources() {
             }
             mArrowType = 1;
         } else {
-            REG_DB_BG3CNT = (((0x1f - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & 0x43) | 0x10));
+            REG_DB_BG3CNT = (((DMAP_MAP_SCREEN_BASE_BLOCKS - gCurrentMinimapID) << 8) | ((REG_DB_BG3CNT & DMAP_BG3CNT_KEEP) | DMAP_BG3CNT_CHAR_BASE));
             mMapWidth = 128;
             mMapCenterOffset = 0x40;
             mMapOrigin.x = 0;
@@ -935,14 +964,14 @@ int dMap_c::InitResources() {
     }
 
     gVsExitingCourse = 0;
-    mBgMatrixA = 0x1000;
+    mBgMatrixA = FX32_ONE;
     mBgMatrixB = 0;
     mBgMatrixC = 0;
-    mBgMatrixD = 0x1000;
-    mArrowMatrixA = 0x1000;
+    mBgMatrixD = FX32_ONE;
+    mArrowMatrixA = FX32_ONE;
     mArrowMatrixB = 0;
     mArrowMatrixC = 0;
-    mArrowMatrixD = 0x1000;
+    mArrowMatrixD = FX32_ONE;
     mUnusedMapWord = 0;
     mArrowScale = FX32_CONST(1.0);
     mUnusedWord0 = 0;

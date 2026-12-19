@@ -62,6 +62,35 @@
 #include "nitro/mi/memory.h"
 #include "menu_sound_ids.h"
 
+#define MENU_GLYPH_SPACE      0x4d /* the 4-pixel space */
+#define MENU_GLYPH_UNKNOWN    0x47 /* the dash drawn for "no slot" */
+#define MENU_STRING_BREAK     0xfd /* line break inside a message string */
+#define MENU_STRING_END       0xff /* string terminator */
+#define MENU_SPACE_WIDTH      4
+#define MENU_PLANE_WIDTH      256  /* pixels in one text plane line */
+#define MENU_GLYPH_ROWS       16   /* pixel rows in one glyph */
+#define MENU_TILE_PAIR_WORDS  0xf8 /* words from the end of a glyph's first tile to its second (one sheet row, less the tile) */
+#define MENU_NUMBER_DIGIT_PX  7    /* advance of one digit of MenuText_DrawNumber */
+#define MENU_SLOT_HEADING_MSG 0x1f63
+#define MENU_MSG_RANGE_LAST   0x1f40 /* ids from here on use the last range-table entry */
+#define MENU_SCREEN_BYTES     0x600  /* one 32x24 BG screen map */
+/* Tile ids in gMessageWindowFrameTiles (0xffff: not drawn). */
+#define FRAME_TILE_NONE          0xffff
+#define FRAME_TILE_TOP_LEFT      0
+#define FRAME_TILE_TOP           1
+#define FRAME_TILE_TOP_RIGHT     2
+#define FRAME_TILE_LEFT          4
+#define FRAME_TILE_RIGHT         6
+#define FRAME_TILE_BOTTOM_LEFT   8
+#define FRAME_TILE_BOTTOM        9
+#define FRAME_TILE_BOTTOM_RIGHT  0xa
+#define FRAME_DEPTH              0xffffec04
+#define FILL_ALPHA               0x18000
+#define FILL_POLYGON_ID          0x1d
+#define FRAME_POLYGON_ID         0x1e
+#define FILL_POLYGON_ATTR        0x800
+#define FRAME_BORDER_PX          2
+
 /* The window's state machine, as MessageWindow_Update steps it. */
 enum Ov007MessageWindowState {
     OV007_WINDOW_OPENING = 0, /* scale grows to 0x1000 */
@@ -139,7 +168,7 @@ void MenuText_ClearMainPlane(void);
 
 /* Glyph `glyph`'s advance in pixels; 0x4d is the 4-pixel space. */
 static inline int GlyphWidth(int glyph) {
-    return glyph == 0x4d ? 4 : gGlyphWidths[glyph];
+    return glyph == MENU_GLYPH_SPACE ? MENU_SPACE_WIDTH : gGlyphWidths[glyph];
 }
 
 /* Returns the message index for message id `id`. */
@@ -151,7 +180,7 @@ int MenuText_MessageIDToIndex(int id) {
         if (first <= id && id < next) {
             return sObjectMessageRanges[i].firstIndex + (id - first);
         }
-        if (next >= 0x1f40) {
+        if (next >= MENU_MSG_RANGE_LAST) {
             return sObjectMessageRanges[i + 1].firstIndex + (id - next);
         }
         i++;
@@ -182,8 +211,8 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     if (glyph == 0xf0 || glyph == 0xee)
         pal = 0xd;
 
-    if (glyph == 0x4d) {
-        gMenuTextColumn += 4;
+    if (glyph == MENU_GLYPH_SPACE) {
+        gMenuTextColumn += MENU_SPACE_WIDTH;
         return;
     }
 
@@ -195,7 +224,7 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     w -= adj;
     pos = gMenuTextColumn + adj;
     gMenuTextColumn = pos;
-    if (pos >= 256 - w)
+    if (pos >= MENU_PLANE_WIDTH - w)
         return;
 
     row = glyph >> 5;
@@ -212,7 +241,7 @@ void MenuText_DrawGlyph(int plane, int glyph) {
     shift = rem * 4;
     palmask = gTextColorMasks[pal];
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < MENU_GLYPH_ROWS; i++) {
         u32 s = *src++ & palmask;
         *dst = (*dst & gGlyphKeepMasks[rem]) | (s << shift);
         if (rem != 0) {
@@ -224,8 +253,8 @@ void MenuText_DrawGlyph(int plane, int glyph) {
         }
         dst++;
         if (i == 7) {
-            dst += 0xf8;
-            src += 0xf8;
+            dst += MENU_TILE_PAIR_WORDS;
+            src += MENU_TILE_PAIR_WORDS;
         }
     }
 
@@ -271,11 +300,11 @@ void MenuText_DrawString(int plane, u8 *s, int mode) {
             newline = 0;
         }
         switch (c) {
-        case 0xFD:
+        case MENU_STRING_BREAK:
             newline = 1;
             flush = 1;
             break;
-        case 0xFF:
+        case MENU_STRING_END:
             cont = 0;
             flush = 1;
             break;
@@ -325,7 +354,7 @@ void MenuText_DrawNumber(int plane, int value) {
             MenuText_DrawGlyph(plane, gDigitGlyphs[*p]);
         p--;
     }
-    gMenuTextColumn = saved + count * 7;
+    gMenuTextColumn = saved + count * MENU_NUMBER_DIGIT_PX;
 }
 
 /* Draws the heading of save slot `slot`: message 0x1f63 and the slot's
@@ -334,14 +363,14 @@ void MenuText_DrawSlotHeading(int plane, int slot) {
     int msg;
 
     if (slot >= 0) {
-        msg = MenuText_MessageIDToIndex(0x1f63);
+        msg = MenuText_MessageIDToIndex(MENU_SLOT_HEADING_MSG);
         msg = MessageBank_GetText(0, msg);
         MenuText_DrawString(plane, (u8 *)msg, 1);
 
-        gMenuTextColumn = gMenuTextColumn + 4;
+        gMenuTextColumn = gMenuTextColumn + MENU_SPACE_WIDTH;
         MenuText_DrawGlyph(plane, gSlotHeadingGlyphs[slot]);
     } else {
-        MenuText_RepeatGlyph(plane, 0x47, 5);
+        MenuText_RepeatGlyph(plane, MENU_GLYPH_UNKNOWN, 5);
     }
 }
 
@@ -366,11 +395,11 @@ void MessageWindow_LayoutFrame(void) {
         h = frame->height >> 3;
     }
 
-    v0 = 0xffff;
+    v0 = FRAME_TILE_NONE;
     MI_CpuFill16(gMessageWindowFrameTiles, v0, (w * h) << 1);
     v1 = 1;
     MI_CpuFill16(gMessageWindowFrameTiles, v1, w << 1);
-    v2 = 9;
+    v2 = FRAME_TILE_BOTTOM;
     botrow = (h - 1) * w;
     MI_CpuFill16(gMessageWindowFrameTiles + botrow, v2, w << 1);
 
@@ -378,22 +407,22 @@ void MessageWindow_LayoutFrame(void) {
     if (h > 0) {
         row = 0;
         do {
-            gMessageWindowFrameTiles[row] = 4;
-            gMessageWindowFrameTiles[(int)(((long long)row)) + w - 1] = 6;
+            gMessageWindowFrameTiles[row] = FRAME_TILE_LEFT;
+            gMessageWindowFrameTiles[(int)(((long long)row)) + w - 1] = FRAME_TILE_RIGHT;
             i++;
             row += w;
         } while (i < h);
     }
 
     gMessageWindowFrameTiles[0] = 0;
-    gMessageWindowFrameTiles[w - 1] = 2;
-    gMessageWindowFrameTiles[botrow] = 8;
-    gMessageWindowFrameTiles[(unsigned int)w * h - 1] = 0xa;
+    gMessageWindowFrameTiles[w - 1] = FRAME_TILE_TOP_RIGHT;
+    gMessageWindowFrameTiles[botrow] = FRAME_TILE_BOTTOM_LEFT;
+    gMessageWindowFrameTiles[(unsigned int)w * h - 1] = FRAME_TILE_BOTTOM_RIGHT;
 
     gMessageWindowFill->screenX = gMessageWindowFrame->screenX;
     gMessageWindowFill->screenY = gMessageWindowFrame->screenY;
-    gMessageWindowFill->width = (gMessageWindowFrame->width - 2);
-    gMessageWindowFill->height = (gMessageWindowFrame->height - 2);
+    gMessageWindowFill->width = (gMessageWindowFrame->width - FRAME_BORDER_PX);
+    gMessageWindowFill->height = (gMessageWindowFrame->height - FRAME_BORDER_PX);
 
     Sprite_SizeForCamera(gMessageWindowFill, gMessageWindowCamera);
     Sprite_PlaceInWorld(gMessageWindowFill, gMessageWindowCamera);
@@ -427,14 +456,14 @@ void MessageWindow_SetClosed(void) {
 void MessageWindow_Create(int camera, int texture, int language) {
     if (gMessageWindowFill == 0 && gMessageWindowFrame == 0) {
         gMessageWindowFill = Sprite_Create(1);
-        gMessageWindowFill->depth = 0xffffec04;
-        gMessageWindowFill->alpha = 0x18000;
+        gMessageWindowFill->depth = FRAME_DEPTH;
+        gMessageWindowFill->alpha = FILL_ALPHA;
         gMessageWindowFill->drawFlags |= 1;
-        gMessageWindowFill->polygonId = 0x1d;
-        gMessageWindowFill->polygonAttr = 0x800;
+        gMessageWindowFill->polygonId = FILL_POLYGON_ID;
+        gMessageWindowFill->polygonAttr = FILL_POLYGON_ATTR;
         gMessageWindowFrame = Sprite_Create(1);
-        gMessageWindowFrame->depth = 0xffffec04;
-        gMessageWindowFrame->polygonId = 0x1e;
+        gMessageWindowFrame->depth = FRAME_DEPTH;
+        gMessageWindowFrame->polygonId = FRAME_POLYGON_ID;
         gMessageWindowFrame->texColor0 = 1;
         gMessageWindowFrame->drawFlags |= 8;
         gMessageWindowFrame->tilemap = gMessageWindowFrameTiles;
@@ -506,8 +535,8 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
     }
 
     BgScreen_FillTileSequence(gMenuTextSourceScreen, 0x18, 0xf);
-    MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextMainScreen, 0x600);
-    MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextSubScreen, 0x600);
+    MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextMainScreen, MENU_SCREEN_BYTES);
+    MI_CpuCopyFast(gMenuTextSourceScreen, gMenuTextSubScreen, MENU_SCREEN_BYTES);
 
     MessageWindow_Start(0, OV007_WINDOW_CLOSED);
     MenuText_ClearMainPlane();
@@ -704,8 +733,8 @@ extern "C" void MessageWindow_Open(int kind) {
     case 6:
     case 7:
     case 8:
-        gMessageWindowFrame->screenX = 0x80000;
-        gMessageWindowFrame->screenY = 0x62000;
+        gMessageWindowFrame->screenX = FX32_CONST(128);
+        gMessageWindowFrame->screenY = FX32_CONST(98);
         gMessageWindowFrame->width = 192;
         gMessageWindowFrame->height = 88;
         break;
@@ -714,16 +743,16 @@ extern "C" void MessageWindow_Open(int kind) {
     case 5:
     case 10:
     case 11:
-        gMessageWindowFrame->screenX = 0x80000;
-        gMessageWindowFrame->screenY = 0x5a000;
+        gMessageWindowFrame->screenX = FX32_CONST(128);
+        gMessageWindowFrame->screenY = FX32_CONST(90);
         gMessageWindowFrame->width = 192;
         gMessageWindowFrame->height = 64;
         gMessageWindow.textLine = 0xa;
         break;
     case 9:
     case 12:
-        gMessageWindowFrame->screenX = 0x80000;
-        gMessageWindowFrame->screenY = 0x6e000;
+        gMessageWindowFrame->screenX = FX32_CONST(128);
+        gMessageWindowFrame->screenY = FX32_CONST(110);
         gMessageWindowFrame->width = 200;
         gMessageWindowFrame->height = 104;
         gMessageWindow.textLine = 0xa;
