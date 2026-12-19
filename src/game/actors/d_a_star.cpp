@@ -117,6 +117,24 @@ enum daStar_c_AssetId {
 /* Opacity (0..31) of the drop shadow. */
 #define STAR_SHADOW_ALPHA 15
 
+#define STAR_PARAM_LOW_BITS_MASK 0x7f /* param1 bits InitResources compares against the two special kinds */
+#define STAR_PARAM_KIND8 0x7f         /* param1 low bits that make InitKind8 */
+#define STAR_PARAM_KIND9 0x6f         /* param1 low bits that make InitKind9 */
+#define STAR_FLAG_CHOICE_MASK 0xc00   /* mStarFlags: the save prompt's answer */
+#define STAR_FLAG_CHOICE_SHIFT 10
+#define STAR_VS_APPEAR_FRAMES 20      /* base of mAppearTimer when the VS star appears */
+#define STAR_VS_APPEAR_SCALE_STEP FX32_CONST(0.0625)
+#define STAR_SWITCH_APPEAR_FRAMES 5   /* base of mAppearTimer when the switch star appears */
+#define STAR_SWITCH_APPEAR_SCALE_STEP FX32_CONST(0.125)
+#define STAR_APPEAR_START_OFFSET 11   /* mAppearTimer starts this many frames past the base */
+#define STAR_APPEAR_END_OFFSET 10     /* ... and the star finishes appearing this many frames past it */
+#define STAR_DISAPPEAR_SCALE_STEP FX32_CONST(0.0625) /* scale lost per frame while the star shrinks away */
+#define STAR_SLOPE_LIMIT_ANGLE_IDX 341 /* sin/cos table index of 30 degrees: steeper floors are not stood on */
+#define STAR_CLSN_RADIUS_STAR 160     /* units, times mScale */
+#define STAR_CLSN_RADIUS_OTHER 100
+#define STAR_CAM_PUSH_DISTANCE 1000   /* units the intro camera is pushed along each try */
+#define STAR_CAM_MAX_TRIES 0x14       /* tries before the intro camera gives up and keeps mCamPos */
+
 /* daStar_c::mTalkStep in STATE_SAVE_MESSAGE (it starts at 2). */
 #define SAVE_STEP_WAIT_ANSWER 2
 #define SAVE_STEP_WAIT_SAVED 3
@@ -395,16 +413,16 @@ s32 daStar_c::InitResources()
     }
 
     p = param1;
-    k = p & 0x7f;
-    if (k == 0x7f) {
+    k = p & STAR_PARAM_LOW_BITS_MASK;
+    if (k == STAR_PARAM_KIND8) {
         InitKind8();
         return ret;
     }
-    if (k == 0x6f) {
+    if (k == STAR_PARAM_KIND9) {
         InitKind9();
         return ret;
     }
-    mKind = (p >> 4) & 0xf;
+    mKind = (p >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
@@ -575,7 +593,7 @@ int daStarBase_c::InitResources()
         s32 pyb = mPos.y;
         s32 pz = mPos.z;
         s32 px = mPos.x;
-        s32 pyy = pyb + 0x1e000;
+        s32 pyy = pyb + FX32_CONST(30);
         pos.x = px;
         pos.y = pyy;
         pos.z = pz;
@@ -913,12 +931,12 @@ void daStar_c::StateLaunch() {
             v0.z = op->z;
             v0.y = v0.y + FX32_CONST(200);
             area = gCurrentSublevel;
-            if (area == 0x11) {
+            if (area == SUBLEVEL_DESERT_PY) {
                 v1.x = v0.x;
                 v1.y = v0.y;
                 v1.z = v0.z;
                 AimArcTo(&v1, FX32_CONST(100));
-            } else if (area == 0xb && mStarID == 3) {
+            } else if (area == SUBLEVEL_SNOW_SLIDER && mStarID == 3) {
                 v2.x = v0.x;
                 v2.y = v0.y;
                 v2.z = v0.z;
@@ -1042,13 +1060,13 @@ void daStar_c::StateIdle() {
     if (mKind == KIND_6) {
         en = 0;
         if (!mBits.switchStar && NumVsStarsObtained() == STAR_NUM_VS_STARS) {
-            lim = 0x14;
-            step = 0x100;
+            lim = STAR_VS_APPEAR_FRAMES;
+            step = STAR_VS_APPEAR_SCALE_STEP;
             en = 1;
         } else {
             if (mBits.switchStar != 0 && mBits.switchOn != 0) {
-                lim = 5;
-                step = 0x200;
+                lim = STAR_SWITCH_APPEAR_FRAMES;
+                step = STAR_SWITCH_APPEAR_SCALE_STEP;
                 en = 1;
             }
         }
@@ -1057,7 +1075,7 @@ void daStar_c::StateIdle() {
                 mFlags |= CUTSCENE_FLAG;
                 gNextActorUpdateMask |= CUTSCENE_FLAG;
             } else if (mScale.x == FX32_ONE) {
-                mAppearTimer = lim + 11;
+                mAppearTimer = lim + STAR_APPEAR_START_OFFSET;
                 mBits.appeared = 1;
                 AddStarMarker();
                 mdCc_c.flags &= ~DCC_DISABLED;
@@ -1070,7 +1088,7 @@ void daStar_c::StateIdle() {
                 }
             } else if (mScale.x != FX32_ONE) {
                 spd = mScale.x;
-                if (mAppearTimer >= lim + 0xa) {
+                if (mAppearTimer >= lim + STAR_APPEAR_END_OFFSET) {
                     if (ApproachLinear(spd, FX32_ONE, step) != 0) {
                         AddStarMarker();
                         mdCc_c.flags &= ~DCC_DISABLED;
@@ -1090,7 +1108,7 @@ void daStar_c::StateIdle() {
                 else
                     mAppearTimer = 0;
             }
-            if (mAppearTimer >= lim + 0xa &&
+            if (mAppearTimer >= lim + STAR_APPEAR_END_OFFSET &&
                 !mBits.appeared) {
                 mBits.appeared = 1;
                 Sound_PlayBank2_2D(NCS_SE_SYS_STAR_APPEAR);
@@ -1109,7 +1127,7 @@ void daStar_c::StateIdle() {
                     mStateTimer += 1;
                     step2 = 0;
                 } else {
-                    step2 = 0x100;
+                    step2 = STAR_DISAPPEAR_SCALE_STEP;
                 }
                 if (ApproachLinear(spd2, 0, step2) != 0) {
                     mBits.appeared = 0;
@@ -1370,7 +1388,7 @@ void daStar_c::StateCollectTalk() {
 LA:
         if (mBits.answer == 0) {
             u16 *starFlags = &mStarFlags;
-            *starFlags = (*starFlags & ~0xc00) | ((gMsgChoiceResult & 3) << 10);
+            *starFlags = (*starFlags & ~STAR_FLAG_CHOICE_MASK) | ((gMsgChoiceResult & 3) << STAR_FLAG_CHOICE_SHIFT);
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
@@ -1902,12 +1920,12 @@ void daStar_c::CollectByEgg(daPly_c *player) {
 void daStar_c::MaybeAddStarMarker() {
     signed char g1 = gCurrentSublevel;
     int t;
-    if (g1 == 5) {
+    if (g1 == SUBLEVEL_CASTLE_2F) {
         if (mStarID == 5) {
             return;
         }
     }
-    if (g1 == 0x16) {
+    if (g1 == SUBLEVEL_HIGH_MT) {
         if (mStarID == 4) {
             if (gCurrentEntranceId != 4) {
                 return;
@@ -1976,12 +1994,12 @@ void daStar_c::CheckBounds() {
     if (y > v) {
         v = -v;
     }
-    if (v <= 0x13880000) {
+    if (v <= FX32_CONST(80000)) {
         v = mPos.z;
         if (v < y) {
             v = -v;
         }
-        if (v <= 0x13880000) {
+        if (v <= FX32_CONST(80000)) {
             y = mPos.y;
             if ((y >= mMinPosY) && (y <= FX32_CONST(80000))) {
                 return;
@@ -2093,7 +2111,7 @@ void daStar_c::OnBounceLand() {
     }
     if (Vec3_Dist(&mPos, &v) < FX32_CONST(1200)) {
         mPrevAngle.y = Vec3_HorzAngle(&v, &mPos);
-        if (mFloorNormal.y >= FX_SinCosTable_[341 * 2 + 1]) {
+        if (mFloorNormal.y >= FX_SinCosTable_[STAR_SLOPE_LIMIT_ANGLE_IDX * 2 + 1]) {
             if (gCurrentSublevel != SUBLEVEL_PEACH_SLIDER)
                 return;
             if (mWithMeshClsn.GetFloorResult()->surface.clps.GetFloorClass() != 5)
@@ -2243,11 +2261,11 @@ void daStar_c::DrawShadow() {
         return;
 
     r2 = mScale.x;
-    rad = r2 * 0x64;
+    rad = r2 * STAR_CLSN_RADIUS_OTHER;
     flag2 = actorID;
     flag2 = flag2 == ACTOR_STAR;
     if (flag2 != false)
-        rad = r2 * 0xa0;
+        rad = r2 * STAR_CLSN_RADIUS_STAR;
 
     delta = mPos.y - mGroundY;
     if (delta <= FX32_CONST(1))
@@ -2514,8 +2532,8 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
     dist = Vec3_Dist(&vec[0], &mCamPos);
 
     unsigned short mode = mCamSeq;
-    flag = ((mode == 100 && (dist > FX32_CONST(1000) || dist < FX32_CONST(500))) ||
-            (mode != 100 && dist > FX32_CONST(1000))) &&
+    flag = ((mode == STAR_CAM_SEQ_APPEAR_START && (dist > FX32_CONST(1000) || dist < FX32_CONST(500))) ||
+            (mode != STAR_CAM_SEQ_APPEAR_START && dist > FX32_CONST(1000))) &&
            IsAreaShowing(mSavedAreaId);
 
     while (1) {
@@ -2530,8 +2548,8 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
 
         if (flag) {
             short ang = Vec3_HorzAngle(&vec[0], &mCamPos);
-            vec[0].x = FX_SinIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * 1000 + vec[0].x;
-            vec[0].z = FX_CosIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * 1000 + vec[0].z;
+            vec[0].x = FX_SinIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].x;
+            vec[0].z = FX_CosIdx((u16)(s16)(ang + ((r6 & 3) << 14)) >> 4) * STAR_CAM_PUSH_DISTANCE + vec[0].z;
             cam->SetPos(vec[0]);
         } else {
             if (!IsAreaShowing(mAreaId))
@@ -2559,7 +2577,7 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
             if (rl.DetectClsn()) {
                 r6 = (r6 + 1) & 0xff;
                 vec[0] = vec[1];
-                if (r6 >= 0x14) {
+                if (r6 >= STAR_CAM_MAX_TRIES) {
                     cam->SetPos(mCamPos);
                     return;
                 }
