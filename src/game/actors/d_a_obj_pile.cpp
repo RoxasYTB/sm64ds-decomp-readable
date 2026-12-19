@@ -56,6 +56,11 @@ enum daObjPile_c_AssetId { ASSET_PILE_BMD = 0x0481, ASSET_PILE_KCL = 0x0482 };
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_PILE_CLSN_SCALE 0x199
 
+#define OBJ_PILE_STEP_HEIGHT 60 /* whole units the pile sinks per step */
+#define OBJ_PILE_NUM_STEPS 3 /* mStepsLeft when intact */
+#define OBJ_PILE_COIN_COUNT 5 /* coins dropped when the pile is gone or circled */
+#define OBJ_PILE_CIRCLE_JUMP_LIMIT 100 /* a single-frame turn this large against the running total restarts it */
+#define OBJ_PILE_CIRCLE_TOTAL 0x30000 /* summed turn that counts as three full circles */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjPile_c_ActorId {
     ACTOR_KINOKO_TAG = 320,
@@ -94,7 +99,7 @@ void daObjPile_c::NotifyTagPileGone() {
 void daObjPile_c::Sink(int flag) {
     if (flag != 0) {
         unsigned char n = mStepsLeft;
-        int m = n * 0x3c;
+        int m = n * OBJ_PILE_STEP_HEIGHT;
         mPos.y -= m << 12;
         mStepsLeft = 0;
     } else {
@@ -112,7 +117,7 @@ void daObjPile_c::Sink(int flag) {
     if (mBusy == 0) {
         if (GetBitInDeathTable() == 0) {
             Vector3 coinPos = pos;
-            SpawnCoins(coinPos, 5, FX32_CONST(5), 0);
+            SpawnCoins(coinPos, OBJ_PILE_COIN_COUNT, FX32_CONST(5), 0);
         }
     }
     TrackInDeathTable();
@@ -163,7 +168,7 @@ s32 daObjPile_c::Render() {
 
 s32 daObjPile_c::Behavior() {
     daPly_c *player = ClosestPlayer();
-    if (mStepsLeft == 3 && GetBitInDeathTable() == 0 && player->mPos.y < mPos.y + FX32_CONST(100)) {
+    if (mStepsLeft == OBJ_PILE_NUM_STEPS && GetBitInDeathTable() == 0 && player->mPos.y < mPos.y + FX32_CONST(100)) {
         /* The player is less than 100 units above the pile: watch how far it
            circles the pile, and drop coins once the summed turn passes three
            full turns (0x30000 in 0x10000-per-turn angle units). */
@@ -177,7 +182,7 @@ s32 daObjPile_c::Behavior() {
             int *p;
             /* A single-frame angle change of more than 100 against the running
              * total's direction restarts it. */
-            if ((val > 0 && diff < -100) || (val < 0 && diff > 100))
+            if ((val > 0 && diff < -OBJ_PILE_CIRCLE_JUMP_LIMIT) || (val < 0 && diff > OBJ_PILE_CIRCLE_JUMP_LIMIT))
                 mAngleDelta = 0;
             p = &mAngleDelta;
             *p = *p + diff;
@@ -185,13 +190,13 @@ s32 daObjPile_c::Behavior() {
                 int a = mAngleDelta;
                 if (a < 0)
                     a = -a;
-                if (a > 0x30000 && mBusy == 0 && GetBitInDeathTable() == 0) {
+                if (a > OBJ_PILE_CIRCLE_TOTAL && mBusy == 0 && GetBitInDeathTable() == 0) {
                     Vector3 v;
                     v.x = mPos.x;
                     v.y = mPos.y;
                     v.z = mPos.z;
                     v.y += FX32_CONST(200);
-                    SpawnCoins(Vector3(v.x, v.y, v.z), 5, FX32_CONST(5), 0);
+                    SpawnCoins(Vector3(v.x, v.y, v.z), OBJ_PILE_COIN_COUNT, FX32_CONST(5), 0);
                     TrackInDeathTable();
                 }
             }
@@ -210,7 +215,7 @@ s32 daObjPile_c::InitResources() {
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(gPileCollisionFile);
     mMeshCollider.SetFile(k, mClsnMat, OBJ_PILE_CLSN_SCALE, mAngle.y, *(CLPS_Block *)gPileClps);
-    mStepsLeft = 3;
+    mStepsLeft = OBJ_PILE_NUM_STEPS;
     return 1;
 }
 

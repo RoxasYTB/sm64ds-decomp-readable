@@ -38,6 +38,10 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
+#define OBJ_NUMBER_SILVER_PARAM 0x10 /* param1 bit: the silver number (set) or the plain one */
+#define OBJ_NUMBER_DIGIT_PARAM_MASK 15 /* param1's low nibble: the digit shown (modulo 10) */
+#define OBJ_NUMBER_DIGIT_COUNT 10 /* digits the texture sequence has */
+#define OBJ_NUMBER_STAR_CAM_SEQ_DONE 0x64 /* mCamSeq of the power star at which the popup is removed */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjNumber_c_ActorId {
     ACTOR_STAR = 178,
@@ -81,7 +85,7 @@ extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
 
 /* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::InitResources() {
-    if (param1 & 0x10) {
+    if (param1 & OBJ_NUMBER_SILVER_PARAM) {
         dExtAnmTexPat_c::LoadFile(gSNumberTextureSequenceFile);
         BMD_File *m = dExtSimpleModel_c::LoadFile(gSilverNumberModelFile);
         if (mModel.SetFile(m, 1, 1) == 0)
@@ -90,7 +94,7 @@ s32 daObjNumber_c::InitResources() {
                                  *(BTP_File *)gSNumberTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gSNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0,
                                  0);
-        mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
+        mTextureSequence.currFrame = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
     } else {
         dExtAnmTexPat_c::LoadFile(gNumberTextureSequenceFile);
         BMD_File *m = dExtSimpleModel_c::LoadFile(gNumberModelFile);
@@ -99,7 +103,7 @@ s32 daObjNumber_c::InitResources() {
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gNumberModelFile.filePtr,
                                  *(BTP_File *)gNumberTextureSequenceFile.filePtr);
         mTextureSequence.SetFile(*(BTP_File *)gNumberTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0, 0);
-        mTextureSequence.currFrame = (int)((((param1 & 15) % 10) << 16) >> 4);
+        mTextureSequence.currFrame = (int)((((param1 & OBJ_NUMBER_DIGIT_PARAM_MASK) % OBJ_NUMBER_DIGIT_COUNT) << 16) >> 4);
     }
 
     mState = 0;
@@ -167,7 +171,7 @@ s32 daObjNumber_c::Render() {
         for (;;) {
             if ((a = (daStar_c *)FindWithActorID(ACTOR_STAR, a)) == 0)
                 break;
-            if (a->mKind == daStar_c::KIND_6 && a->mCamSeq == 0x64) {
+            if (a->mKind == daStar_c::KIND_6 && a->mCamSeq == OBJ_NUMBER_STAR_CAM_SEQ_DONE) {
                 MarkForDestruction();
                 return 1;
             }
@@ -186,7 +190,7 @@ s32 daObjNumber_c::Render() {
 
 /* -------------------------------------------------------------------------- */
 s32 daObjNumber_c::CleanupResources() {
-    if (param1 & 0x10) {
+    if (param1 & OBJ_NUMBER_SILVER_PARAM) {
         gSilverNumberModelFile.Release();
         gSNumberTextureSequenceFile.Release();
     } else {
