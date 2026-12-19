@@ -109,6 +109,7 @@ extern dFdBrightness_c *gSceneFader;
 #include "sound_data.h"
 #include "nitro/pad/pad_keys.h"
 #include "Link.h"
+#include "ArchiveIds.h"
 
 /* ChangeStepsAfterDelay delays: after a menu choice, after a sync. */
 #define ENTRY_MENU_DELAY_FRAMES 20
@@ -571,7 +572,7 @@ s32 dScEntry_c::InitEntryResources() {
 
     if (param1 == ENTRY_START_NEW) {
         if (Link_GetMode() == LINK_MODE_LOCAL) {
-            Session_Start(0);
+            Session_Start(SESSION_NONE);
             SetSteps(&sEntryRecruitSteps);
         } else {
             SetSteps(&EntryPlayerSelectIntroSteps);
@@ -1053,7 +1054,7 @@ void dScEntry_c::UpdateQuitConfirm() {
     mIcons[1].Select();
     if (IsMode6(this)) {
         ChangeStepsAfterDelay(&sEntryRecruitSteps, ENTRY_MENU_DELAY_FRAMES);
-        Session_Start(3);
+        Session_Start(SESSION_RANK_PLAYERS);
     } else {
         ChangeStepsAfterDelay(&sEntryRematchPromptSteps, ENTRY_MENU_DELAY_FRAMES);
     }
@@ -1453,10 +1454,10 @@ void dScEntry_c::UpdateMatchLoading() {
  * preloads the course's overlays. */
 void dScEntry_c::LoadCourseResources(int course) {
     mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
-    LoadArchive(7);
-    int selectedArchive = course + 2;
+    LoadArchive(ARCHIVE_AR1);
+    int selectedArchive = course + ARCHIVE_VS1;
     unsigned int archive;
-    for (archive = 2; archive <= 5; ++archive) {
+    for (archive = ARCHIVE_VS1; archive <= ARCHIVE_VS4; ++archive) {
         if (archive == selectedArchive)
             continue;
         UnloadArchive(archive);
@@ -1780,9 +1781,9 @@ void dScEntry_c::UpdateSessionStart() {
     if (Link_GetMode() != LINK_MODE_LOCAL)
         return;
     LoadTextNarcs();
-    LoadArchive(0);
-    LoadArchive(1);
-    Session_Start(1);
+    LoadArchive(ARCHIVE_AR0);
+    LoadArchive(ARCHIVE_EN1);
+    Session_Start(SESSION_SEAT_POSTED_PLAYERS);
     SetSteps(&sEntryPlayerSyncSteps);
 }
 
@@ -1810,8 +1811,8 @@ void dScEntry_c::UpdateSoloStart() {
     Deallocate(gSessionWaitingScreen);
     gSessionWaitingScreen = 0;
     LoadTextNarcs();
-    LoadArchive(0);
-    LoadArchive(1);
+    LoadArchive(ARCHIVE_AR0);
+    LoadArchive(ARCHIVE_EN1);
     SetSteps(&EntryCourseSelectSteps);
 }
 
@@ -2160,8 +2161,8 @@ s32 dScEntry_c::InitResources() {
     {
         if (IsResultScene(this) || param1 != ENTRY_START_NEW || Link_IsHost() != 0) {
             LoadTextNarcs();
-            LoadArchive(0);
-            LoadArchive(1);
+            LoadArchive(ARCHIVE_AR0);
+            LoadArchive(ARCHIVE_EN1);
             MultiplayerScreens_LoadSubGraphics();
         }
     }
@@ -2210,8 +2211,8 @@ s32 dScEntry_c::InitResources() {
             if (param1 == ENTRY_START_NEW) {
                 if (Link_GetMode() == LINK_MODE_LOCAL) {
                     gSessionWaitingScreen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
-                    UnloadArchive(0);
-                    Session_Start(3);
+                    UnloadArchive(ARCHIVE_AR0);
+                    Session_Start(SESSION_RANK_PLAYERS);
                 }
                 {
                     int localPlayer = GetLocalPlayerId();

@@ -55,6 +55,7 @@
 #include "Ov007Settings.h"
 #include "Ov007Item.h"
 #include "sound_data.h"
+#include "ArchiveIds.h"
 
 /* The commands the menu passes DSMT_MenuCallback. A sound item is the menu's
    order (DSMT_UpdateBootArgs): item 0 is sound mode 2, item 1 mode 0, item 2
@@ -323,7 +324,7 @@ s32 dScDSMT_c::Behavior() {
         if (gOverlayGapHeap == 0) {
             Heap *archiveHeap = (Heap *)CreateOverlayGapHeap();
             Heap *previousHeap = archiveHeap->SetDefault();
-            LoadArchive(1);
+            LoadArchive(ARCHIVE_EN1);
             LoadTextNarcs();
             archiveHeap->Rescue();
             previousHeap->SetDefault();

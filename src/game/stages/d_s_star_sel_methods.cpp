@@ -53,6 +53,7 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #include "math/CalcLib.h"
 #include "sound_data.h"
 #include "nitro/pad/pad_keys.h"
+#include "ArchiveIds.h"
 
 /* dScStarSel_c::mCharacter: the PLAYER_CHAR_* order of daPly_c.h, whose enum
    this unit does not include. */
@@ -931,7 +932,7 @@ s32 dScStarSel_c::InitResources() {
     u8 charX;
 
     LoadTextNarcs();
-    LoadArchive(0);
+    LoadArchive(ARCHIVE_AR0);
     Enable3dEngines();
     Sound::LoadInitialGroup(3);
     if (gNextSublevel == SUBLEVEL_KOOPA1_BOSS || gNextSublevel == SUBLEVEL_KOOPA2_BOSS ||

@@ -96,6 +96,13 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #include "meter_ids.h"
 #include "nitro/pad/pad_keys.h"
 #include "Link.h"
+#include "ArchiveIds.h"
+
+/* The sound groups of the VS courses (gCurrentStarId 2). */
+#define STAGE_SOUND_GROUP_VS_MAIN      0x2B
+#define STAGE_SOUND_GROUP_VS_CROSS     0x2C
+#define STAGE_SOUND_GROUP_VS_ISLAND    0x2D
+#define STAGE_SOUND_GROUP_PEACH_SLIDER 0x2E
 
 /* sPauseState / sNextPauseState: the page of the pause screen PS_Update runs.
  * Each page has an _INIT state that draws it and goes on to its input state. */
@@ -4741,7 +4748,7 @@ int dScStage_c::CleanupResources() {
     Deallocate(mMeshCollider.GetFile());
     UnloadLevelOverlays(gCurrentSublevel);
     if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE)
-        UnloadArchive(7);
+        UnloadArchive(ARCHIVE_AR1);
 
     {
         int playerIndex;
@@ -4763,8 +4770,8 @@ int dScStage_c::CleanupResources() {
         if (mode == CONTROLLER_MODE_TOUCH)
             resetSequenceCounts = 1;
         if (resetSequenceCounts) {
-            Sound::Player::SetPlayableSeqCount(2, 2);
-            Sound::Player::SetPlayableSeqCount(3, 1);
+            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, 2);
+            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_LEV, 1);
         }
     }
     return 1;
@@ -4821,7 +4828,7 @@ int dScStage_c::InitResources() {
 
     if (mWaitingForLoad == 0) {
         if (IsVsMode()) {
-            Sound::Player::SetPlayableSeqCount(2, 5);
+            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, 5);
             int sequenceCount = 3;
             Sound::Player::SetPlayableSeqCount(sequenceCount, sequenceCount);
         }
@@ -4893,32 +4900,32 @@ int dScStage_c::InitResources() {
         gInCannonView = 0;
         SublevelToLevel(gCurrentSublevel);
 
-        s32 levelArchive = 0xBF;
+        s32 levelArchive = ARCHIVE_NONE;
         if (gCurrentSublevel == SUBLEVEL_VS_MAIN)
-            levelArchive = 2;
+            levelArchive = ARCHIVE_VS1;
         else if (gCurrentSublevel == SUBLEVEL_VS_ISLAND)
-            levelArchive = 3;
+            levelArchive = ARCHIVE_VS2;
         else if (gCurrentSublevel == SUBLEVEL_PEACH_SLIDER)
-            levelArchive = 4;
+            levelArchive = ARCHIVE_VS3;
         else if (gCurrentSublevel == SUBLEVEL_VS_CROSS)
-            levelArchive = 5;
+            levelArchive = ARCHIVE_VS4;
 
-        u32 archiveToUnload = 2;
+        u32 archiveToUnload = ARCHIVE_VS1;
         do {
             if (archiveToUnload != levelArchive) {
                 UnloadArchive(archiveToUnload);
             }
             archiveToUnload += 1;
-        } while (archiveToUnload <= 5);
+        } while (archiveToUnload <= ARCHIVE_VS4);
 
         LoadTextNarcs();
-        LoadArchive(0);
+        LoadArchive(ARCHIVE_AR0);
         if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE) {
             mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
-            LoadArchive(7);
+            LoadArchive(ARCHIVE_AR1);
             previousHeap->SetDefault();
         }
-        if (levelArchive != 0xBF) {
+        if (levelArchive != ARCHIVE_NONE) {
             LoadArchive(levelArchive);
         }
 
@@ -4991,13 +4998,13 @@ int dScStage_c::InitResources() {
             u8 bank = 0x36;
             if (gCurrentStarId == 2) {
                 if (sublevel == SUBLEVEL_MAIN_CASTLE || sublevel == SUBLEVEL_VS_MAIN)
-                    soundGroup = 0x2B;
+                    soundGroup = STAGE_SOUND_GROUP_VS_MAIN;
                 else if (sublevel == SUBLEVEL_PEACH_SLIDER)
-                    soundGroup = 0x2E;
+                    soundGroup = STAGE_SOUND_GROUP_PEACH_SLIDER;
                 else if (sublevel == SUBLEVEL_VS_CROSS)
-                    soundGroup = 0x2C;
+                    soundGroup = STAGE_SOUND_GROUP_VS_CROSS;
                 else if (sublevel == SUBLEVEL_VS_ISLAND)
-                    soundGroup = 0x2D;
+                    soundGroup = STAGE_SOUND_GROUP_VS_ISLAND;
             }
             if (soundGroup == 0) {
                 int idx = sublevel * 3;
@@ -5018,7 +5025,7 @@ int dScStage_c::InitResources() {
         }
 
         u16 *faderFileIds;
-        if (IsVsMode() && levelArchive != 0xBF) {
+        if (IsVsMode() && levelArchive != ARCHIVE_NONE) {
             faderFileIds = sVsWipeFileIds;
         } else if (gCurrentSublevel == SUBLEVEL_CASTLE_2F) {
             faderFileIds = sCastle2fWipeFileIds;
@@ -5060,7 +5067,7 @@ int dScStage_c::InitResources() {
             }
         }
 
-        if (Link_GetMode() != LINK_MODE_CHILD && levelArchive != 0xBF) {
+        if (Link_GetMode() != LINK_MODE_CHILD && levelArchive != ARCHIVE_NONE) {
             UnloadArchive(levelArchive);
         }
         LoadDebugFont();
