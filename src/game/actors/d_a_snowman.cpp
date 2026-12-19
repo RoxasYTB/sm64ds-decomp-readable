@@ -48,6 +48,8 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define SNOWMAN_SQUASH_STEP 0x50 /* mScale change per frame while the snowman flattens; also the height at which it counts as flat */
+
 #define SNOWMAN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
 
 #define SNOWMAN_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
@@ -283,7 +285,7 @@ void daSnowman_c::CheckAttacks() {
         }
         if (flags & DCC_MEGA_CHARACTER) {
             Vector3_16 vv;
-            vv.x = -0x1200;
+            vv.x = -FX32_CONST(1.125);
             vv.y = 0;
             vv.z = 0;
             KillByInvincibleChar(vv, *found, 0);
@@ -341,15 +343,15 @@ int daSnowman_c::FindClosestPlayerDist() {
 int daSnowman_c::StateMeltExecute() {
     Vector3 v;
     if (this->mType != 0 || this->mWithMeshClsn.IsOnGround() != 0) {
-        ApproachLinear(this->mScale.x, 0x1700, 0x50);
-        ApproachLinear(this->mScale.z, 0x1700, 0x50);
-        ApproachLinear(this->mScale.y, 0, 0x50);
+        ApproachLinear(this->mScale.x, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
+        ApproachLinear(this->mScale.z, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
+        ApproachLinear(this->mScale.y, 0, SNOWMAN_SQUASH_STEP);
         ApproachLinear(this->mSinkOffsetY, -FX32_CONST(4), 0x199);
         /* Every read of mStateTimer here is ldrh: it is counted down
            through DecIfAbove0_Short, which takes it unsigned. */
         if (this->mStateTimer == 0)
             this->mStateTimer = SNOWMAN_STATE_MELT_EXECUTE_STATE_TIMER_FRAMES;
-        if (this->mScale.y < 0x50) {
+        if (this->mScale.y < SNOWMAN_SQUASH_STEP) {
             if (this->mCapPhase == CAP_PHASE_CHECK) {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
@@ -724,7 +726,7 @@ int daSnowman_c::StateWalkEnter() {
     node.y = this->mPos.y;
     Vec3_Sub(&diff, &this->mPos, &node);
     len = VEC_Mag(&diff);
-    this->mHopStep = 0xa000;
+    this->mHopStep = FX32_CONST(10);
     this->mStep = 0;
     if (len == 0 || len <= this->mHopStep) {
         this->mPos.x = node.x;
@@ -800,7 +802,7 @@ void daSnowman_c::UpdateModelMatrices() {
     this->mHandPos.z = 0;
     gScratchMtx = this->mAnmModel.mat4x3;
     MTX_Concat43(&this->mAnmModel.data.transforms[3], &gScratchMtx, &gScratchMtx);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(12), -0x1000, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(12), -FX32_CONST(1), 0);
 
     this->mHandPos.x = gScratchMtx.t.x;
     this->mHandPos.y = gScratchMtx.t.y;
