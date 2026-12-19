@@ -102,12 +102,12 @@ int daWanwan_c::init_resources()
     dExtFrameCtrl_c::load_file(g_wanwan_wait_animation_file);
     dExtFrameCtrl_c::load_file(g_wanwan_attack_animation_file);
 
-    for (int i = 0; i < WANWAN_NUM_LINKS; i++)
-        m_link_models[i].set_file((BMDFile*)g_wanwan_chain_model_file.file_ptr, 1, 1);
+    for (int index = 0; index < WANWAN_NUM_LINKS; index++)
+        m_link_models[index].set_file((BMDFile*)g_wanwan_chain_model_file.file_ptr, 1, 1);
 
     m_shadow_model.init_cylinder();
-    for (int i = 0; i < WANWAN_NUM_LINKS; i++)
-        m_link_shadows[i].init_cylinder();
+    for (int index = 0; index < WANWAN_NUM_LINKS; index++)
+        m_link_shadows[index].init_cylinder();
 
     m_vert_accel = -FX32_CONST(2);
     m_terminal_velocity = -FX32_CONST(60);
@@ -126,13 +126,13 @@ int daWanwan_c::init_resources()
 
     {
         int cnt = 0;
-        daWanwan_c* dst = this;
+        daWanwan_c* dest = this;
         do {
-            dst->m_link_pos[0].x = m_pos.x;
+            dest->m_link_pos[0].x = m_pos.x;
             cnt = cnt + 1;
-            dst->m_link_pos[0].y = m_pos.y;
-            dst->m_link_pos[0].z = m_pos.z;
-            dst = (daWanwan_c*)((char*)dst + sizeof(FxVec3));
+            dest->m_link_pos[0].y = m_pos.y;
+            dest->m_link_pos[0].z = m_pos.z;
+            dest = (daWanwan_c*)((char*)dest + sizeof(FxVec3));
         } while (cnt < WANWAN_NUM_LINKS);
     }
 
@@ -225,7 +225,7 @@ int daWanwan_c::cleanup_resources()
 void daWanwan_c::update_model_transform()
 {
     Mat4x3 identity;
-    int i;
+    int index;
     int t;
     dExtSimpleModel_c* m;
     daWanwan_c* e;
@@ -247,11 +247,11 @@ void daWanwan_c::update_model_transform()
     );
     identity = g_identity_matrix4x3;
     sm = m_link_shadows;
-    i = 0;
+    index = 0;
     m = m_link_models;
     e = this;
     o = this;
-    for (; i < WANWAN_NUM_LINKS; i++) {
+    for (; index < WANWAN_NUM_LINKS; index++) {
         m->mat4x3 = identity;
         o->m_link_models[0].mat4x3.t.x = e->m_link_pos[0].x >> 3;
         o->m_link_models[0].mat4x3.t.y = e->m_link_pos[0].y >> 3;
@@ -286,13 +286,13 @@ void daWanwan_c::update_chain_segments()
     FxVec3 mul;
     int scale;
     FxVec3* seg;
-    FxVec3* dst;
+    FxVec3* dest;
     int* bound;
     int state;
     short ang_y;
     short ang_x;
-    FxVec3* prev;
-    int i;
+    FxVec3* previous;
+    int index;
 
     head.x = 0;
     head.y = 0;
@@ -302,7 +302,7 @@ void daWanwan_c::update_chain_segments()
     head.z = -REST_LIFT;
 
     seg = &m_link_pos[1];
-    dst = &m_link_delta[1];
+    dest = &m_link_delta[1];
     state = m_state;
     bound = m_link_floor_y;
     scale = WANWAN_LINK_SCALE;
@@ -333,21 +333,21 @@ void daWanwan_c::update_chain_segments()
     rotated.x = 0;
     rotated.y = 0;
     rotated.z = 0;
-    i = 1;
+    index = 1;
 
-    for (; i < WANWAN_NUM_LINKS; i++, bound++) {
-        if (i == 0)
-            prev = &saved;
+    for (; index < WANWAN_NUM_LINKS; index++, bound++) {
+        if (index == 0)
+            previous = &saved;
         else
-            prev = seg - 1;
+            previous = seg - 1;
 
-        dvec.x = (seg->x - prev->x) + dst->x;
-        dvec.z = (seg->z - prev->z) + dst->z;
+        dvec.x = (seg->x - previous->x) + dest->x;
+        dvec.z = (seg->z - previous->z) + dest->z;
         {
-            int t = (seg->y + dst->y) + yoff;
+            int t = (seg->y + dest->y) + yoff;
             if (t <= *bound)
                 t = *bound;
-            dvec.y = t - prev->y;
+            dvec.y = t - previous->y;
         }
 
         ang_y = CoreLib::atan2(dvec.x, dvec.z);
@@ -356,24 +356,24 @@ void daWanwan_c::update_chain_segments()
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, ang_x);
         MTX_MultVec43(&head, &g_scratch_mtx, &rotated);
 
-        dst->x = seg->x;
-        dst->y = seg->y;
-        dst->z = seg->z;
-        vec3_add(&sum, prev, &rotated);
+        dest->x = seg->x;
+        dest->y = seg->y;
+        dest->z = seg->z;
+        vec3_add(&sum, previous, &rotated);
         seg->x = sum.x;
         seg->y = sum.y;
         seg->z = sum.z;
-        vec3_sub(&diff, seg, dst);
+        vec3_sub(&diff, seg, dest);
         vec3_mul_scalar(&mul, &diff, scale);
-        dst->x = mul.x;
-        dst->y = mul.y;
-        dst->z = mul.z;
+        dest->x = mul.x;
+        dest->y = mul.y;
+        dest->z = mul.z;
 
         if (*bound <= m_spawn_pos.y)
             *bound = m_spawn_pos.y + FX32_CONST(40);
 
         seg++;
-        dst++;
+        dest++;
     }
 }
 
@@ -393,7 +393,7 @@ void daWanwan_c::cap_chain_to_pivot()
     FxVec3* cur;
     u32 cursor;
     short ang_x;
-    int i;
+    int index;
     int z;
 
     z = m_chain_extension;
@@ -421,10 +421,10 @@ void daWanwan_c::cap_chain_to_pivot()
     rotated.z = 0;
 
     cursor = (u32)&m_link_pos[WANWAN_NUM_LINKS - 1];
-    i = WANWAN_NUM_LINKS - 1;
+    index = WANWAN_NUM_LINKS - 1;
     do {
         cur = (FxVec3*)cursor;
-        target = (i == WANWAN_NUM_LINKS - 1) ? &prevpos : cur + 1;
+        target = (index == WANWAN_NUM_LINKS - 1) ? &prevpos : cur + 1;
         vec3_sub(&diff, cur, target);
         dir.x = diff.x;
         dir.y = diff.y;
@@ -446,27 +446,27 @@ void daWanwan_c::cap_chain_to_pivot()
         sum.x = mul.x;
         sum.y = mul.y;
         sum.z = mul.z;
-        --i;
+        --index;
         cursor -= sizeof(*cur);
-    } while (i >= 0);
+    } while (index >= 0);
 }
 
 void daWanwan_c::pin_chain_to_head()
 {
     FxVec3* p;
-    int i;
+    int index;
     FxVec3 diff;
     FxVec3 scaled;
 
     vec3_sub(&diff, &m_pos, &m_link_pos[0]);
     p = &m_link_pos[0];
-    i = 0;
+    index = 0;
     do {
-        vec3_mul_scalar(&scaled, &diff, (WANWAN_NUM_LINKS - i) / WANWAN_NUM_LINKS);
+        vec3_mul_scalar(&scaled, &diff, (WANWAN_NUM_LINKS - index) / WANWAN_NUM_LINKS);
         VEC_Add(p, &scaled, p);
-        i++;
+        index++;
         p++;
-    } while (i < WANWAN_NUM_LINKS);
+    } while (index < WANWAN_NUM_LINKS);
 }
 
 void daWanwan_c::handle_cylinder_hit()
@@ -603,9 +603,9 @@ void daWanwan_c::update_state()
     (this->*s_wanwan_states[m_state].update)();
 }
 
-void daWanwan_c::set_state(int i)
+void daWanwan_c::set_state(int index)
 {
-    m_state = i;
+    m_state = index;
     (this->*s_wanwan_states[m_state].enter)();
 }
 

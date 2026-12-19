@@ -234,37 +234,37 @@ int daObjCtRotateBlock_c::init_resources()
     m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
 
     {
-        FxVec3 va;
-        FxVec3 vb;
+        FxVec3 vec_a;
+        FxVec3 vec_b;
         m_wait_timer = s_ttc_rotating_solid_initial_delays[g_level_entry_band];
-        va.x = 0;
-        va.z = 0;
-        vb.x = 0;
-        vb.y = 0;
-        vb.z = 0;
-        va.y = 0;
-        va.x = FX32_CONST(100);
-        va.z = FX32_CONST(100);
+        vec_a.x = 0;
+        vec_a.z = 0;
+        vec_b.x = 0;
+        vec_b.y = 0;
+        vec_b.z = 0;
+        vec_a.y = 0;
+        vec_a.x = FX32_CONST(100);
+        vec_a.z = FX32_CONST(100);
 
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-        MTX_MultVec43(&va, &g_scratch_mtx, &vb);
-        VEC_Add(&vb, &m_pos, &vb);
-        vb.y -= FX32_CONST(210);
+        MTX_MultVec43(&vec_a, &g_scratch_mtx, &vec_b);
+        VEC_Add(&vec_b, &m_pos, &vec_b);
+        vec_b.y -= FX32_CONST(210);
 
         dBgCh_Gnd ground;
-        ground.set_obj_and_pos(vb, 0);
-        m_floor_y = vb.y;
+        ground.set_obj_and_pos(vec_b, 0);
+        m_floor_y = vec_b.y;
         if (ground.detect_clsn() != 0) {
             m_floor_y = ground.clsn_y;
         }
 
-        vb.x = m_pos.x;
-        vb.y = m_pos.y;
-        vb.z = m_pos.z;
-        vb.y -= FX32_CONST(210);
+        vec_b.x = m_pos.x;
+        vec_b.y = m_pos.y;
+        vec_b.z = m_pos.z;
+        vec_b.y -= FX32_CONST(210);
 
-        ground.set_obj_and_pos(vb, 0);
-        s32 probeFloor = vb.y;
+        ground.set_obj_and_pos(vec_b, 0);
+        s32 probeFloor = vec_b.y;
         if (ground.detect_clsn() != 0) {
             probeFloor = ground.clsn_y;
         }

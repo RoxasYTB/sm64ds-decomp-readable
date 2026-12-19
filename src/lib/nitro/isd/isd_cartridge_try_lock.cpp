@@ -28,17 +28,17 @@ int Isd_TryLockCartridge(int* out)
         locked = 1;
     }
     if (locked) {
-        int f = 0;
+        int fval = 0;
         if (saved_irq) {
-            f |= ISD_LOCK_FLAG_IRQ;
+            fval |= ISD_LOCK_FLAG_IRQ;
         }
         if (fiq) {
-            f |= ISD_LOCK_FLAG_FIQ;
+            fval |= ISD_LOCK_FLAG_FIQ;
         }
         if (took) {
-            f |= ISD_LOCK_FLAG_TOOK;
+            fval |= ISD_LOCK_FLAG_TOOK;
         }
-        *out = f;
+        *out = fval;
     } else {
         ((void (*)(int))InterruptState::set_fiq_enabled)(fiq);
         ((void (*)(int))InterruptState::set_irq_enabled)(saved_irq);

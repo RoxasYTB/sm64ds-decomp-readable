@@ -36,11 +36,11 @@ void spl_behavior_apply_gravity(const void* obj, ParticleFx::ElementData*, FxVec
     acc->z += gravity->magnitude.z;
 }
 
-void spl_behavior_apply_random(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc)
+void spl_behavior_apply_random(const void* obj, ParticleFx::ElementData* particle, FxVec3* acc)
 {
     const SplRandomBehavior* rng = (const SplRandomBehavior*)obj;
 
-    if (ptcl->age % rng->apply_interval != 0)
+    if (particle->age % rng->apply_interval != 0)
         return;
 
     acc->x += spl_random_range_fx32(rng->magnitude.x);
@@ -48,40 +48,40 @@ void spl_behavior_apply_random(const void* obj, ParticleFx::ElementData* ptcl, F
     acc->z += spl_random_range_fx32(rng->magnitude.z);
 }
 
-void spl_behavior_apply_magnet(const void* obj, ParticleFx::ElementData* ptcl, FxVec3* acc)
+void spl_behavior_apply_magnet(const void* obj, ParticleFx::ElementData* particle, FxVec3* acc)
 {
     const SplMagnetBehavior* magnet = (const SplMagnetBehavior*)obj;
 
-    acc->x += magnet->force * ((magnet->target.x - ptcl->offset.x) - ptcl->velocity.x) >> 12;
-    acc->y += magnet->force * ((magnet->target.y - ptcl->offset.y) - ptcl->velocity.y) >> 12;
-    acc->z += magnet->force * ((magnet->target.z - ptcl->offset.z) - ptcl->velocity.z) >> 12;
+    acc->x += magnet->force * ((magnet->target.x - particle->offset.x) - particle->velocity.x) >> 12;
+    acc->y += magnet->force * ((magnet->target.y - particle->offset.y) - particle->velocity.y) >> 12;
+    acc->z += magnet->force * ((magnet->target.z - particle->offset.z) - particle->velocity.z) >> 12;
 }
 
-void spl_behavior_apply_spin(const void* obj, ParticleFx::ElementData* ptcl, FxVec3*)
+void spl_behavior_apply_spin(const void* obj, ParticleFx::ElementData* particle, FxVec3*)
 {
     const SplSpinBehavior* spin = (const SplSpinBehavior*)obj;
     Mat3x3 matrix;
-    int idx;
+    int index;
 
     switch (spin->axis) {
         case SPL_SPIN_BEHAVIOR_AXIS_X:
-            idx = spin->angle >> 4;
-            MTX_RotX33_(&matrix, FX_SinIdx(idx), FX_CosIdx(idx));
+            index = spin->angle >> 4;
+            MTX_RotX33_(&matrix, FX_SinIdx(index), FX_CosIdx(index));
             break;
         case SPL_SPIN_BEHAVIOR_AXIS_Y:
-            idx = spin->angle >> 4;
-            MTX_RotY33_(&matrix, FX_SinIdx(idx), FX_CosIdx(idx));
+            index = spin->angle >> 4;
+            MTX_RotY33_(&matrix, FX_SinIdx(index), FX_CosIdx(index));
             break;
         case SPL_SPIN_BEHAVIOR_AXIS_Z:
-            idx = spin->angle >> 4;
-            MTX_RotZ33_(&matrix, FX_SinIdx(idx), FX_CosIdx(idx));
+            index = spin->angle >> 4;
+            MTX_RotZ33_(&matrix, FX_SinIdx(index), FX_CosIdx(index));
             break;
     }
 
-    MTX_MultVec33(&ptcl->offset, &matrix, &ptcl->offset);
+    MTX_MultVec33(&particle->offset, &matrix, &particle->offset);
 }
 
-void spl_behavior_apply_collision_plane(const void* obj, ParticleFx::ElementData* ptcl, FxVec3*)
+void spl_behavior_apply_collision_plane(const void* obj, ParticleFx::ElementData* particle, FxVec3*)
 {
     const SplCollisionPlaneBehavior* plane = (const SplCollisionPlaneBehavior*)obj;
 
@@ -89,44 +89,44 @@ void spl_behavior_apply_collision_plane(const void* obj, ParticleFx::ElementData
         case SPL_COLLISION_BEHAVIOR_TYPE_KILL: {
             int ey, y;
             y = plane->y;
-            ey = ptcl->base_position.y;
+            ey = particle->base_position.y;
             if (ey < y) {
-                if (ey + ptcl->offset.y > y) {
-                    ptcl->age = ptcl->lifetime;
+                if (ey + particle->offset.y > y) {
+                    particle->age = particle->lifetime;
                     return;
                 }
             }
             if (ey > y) {
-                if (ey + ptcl->offset.y < y)
-                    ptcl->age = ptcl->lifetime;
+                if (ey + particle->offset.y < y)
+                    particle->age = particle->lifetime;
             }
         } break;
         case SPL_COLLISION_BEHAVIOR_TYPE_BOUNCE: {
             int ey, y;
             y = plane->y;
-            ey = ptcl->base_position.y;
+            ey = particle->base_position.y;
             if (ey < y) {
-                if (ey + ptcl->offset.y > y) {
-                    ptcl->offset.y = y - ey;
-                    ptcl->velocity.y = -FX_MUL(ptcl->velocity.y, plane->elasticity);
+                if (ey + particle->offset.y > y) {
+                    particle->offset.y = y - ey;
+                    particle->velocity.y = -FX_MUL(particle->velocity.y, plane->elasticity);
                     return;
                 }
             }
             if (ey > y) {
-                if (ey + ptcl->offset.y < y) {
-                    ptcl->offset.y = y - ey;
-                    ptcl->velocity.y = -FX_MUL(ptcl->velocity.y, plane->elasticity);
+                if (ey + particle->offset.y < y) {
+                    particle->offset.y = y - ey;
+                    particle->velocity.y = -FX_MUL(particle->velocity.y, plane->elasticity);
                 }
             }
         } break;
     }
 }
 
-void spl_behavior_apply_convergence(const void* obj, ParticleFx::ElementData* ptcl, FxVec3*)
+void spl_behavior_apply_convergence(const void* obj, ParticleFx::ElementData* particle, FxVec3*)
 {
     const SplConvergenceBehavior* conv = (const SplConvergenceBehavior*)obj;
 
-    ptcl->offset.x += FX_MUL(conv->force, (conv->target.x - ptcl->offset.x));
-    ptcl->offset.y += FX_MUL(conv->force, (conv->target.y - ptcl->offset.y));
-    ptcl->offset.z += FX_MUL(conv->force, (conv->target.z - ptcl->offset.z));
+    particle->offset.x += FX_MUL(conv->force, (conv->target.x - particle->offset.x));
+    particle->offset.y += FX_MUL(conv->force, (conv->target.y - particle->offset.y));
+    particle->offset.z += FX_MUL(conv->force, (conv->target.z - particle->offset.z));
 }

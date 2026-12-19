@@ -467,7 +467,7 @@ int daPopoi_c::is_blocked_ahead()
         FxVec3 start;
         FxVec3 end;
         FxVec3 dir;
-        FxVec3 out;
+        FxVec3 output;
 
         start.x = 0;
         start.y = 0;
@@ -478,9 +478,9 @@ int daPopoi_c::is_blocked_ahead()
         dir.x = 0;
         dir.y = 0;
         dir.z = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
 
         start.x = m_pos.x;
         y = m_pos.y;
@@ -489,18 +489,18 @@ int daPopoi_c::is_blocked_ahead()
         start.y = y + FX32_CONST(40);
         dir.z = FX32_CONST(200);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-        MTX_MultVec43(&dir, &g_scratch_mtx, &out);
+        MTX_MultVec43(&dir, &g_scratch_mtx, &output);
         {
             int sx = start.x;
-            int ox = out.x;
+            int ox = output.x;
             int sy = start.y;
             int size_value = start.z;
             int oy;
             int oz;
             end.x = sx;
             end.x = sx + ox;
-            oy = out.y;
-            oz = out.z;
+            oy = output.y;
+            oz = output.z;
             end.y = sy;
             end.y = sy + oy;
             end.z = size_value;
@@ -518,18 +518,18 @@ int daPopoi_c::is_blocked_ahead()
         dir.z = FX32_CONST(44);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, DEG(67.5));
-        MTX_MultVec43(&dir, &g_scratch_mtx, &out);
+        MTX_MultVec43(&dir, &g_scratch_mtx, &output);
         {
             int sx = start.x;
-            int ox = out.x;
+            int ox = output.x;
             int sy = start.y;
             int size_value = start.z;
             int oy;
             int oz;
             end.x = sx;
             end.x = sx + ox;
-            oy = out.y;
-            oz = out.z;
+            oy = output.y;
+            oz = output.z;
             end.y = sy;
             end.y = sy + oy;
             end.z = size_value;

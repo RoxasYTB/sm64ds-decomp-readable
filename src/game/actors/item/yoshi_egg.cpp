@@ -455,7 +455,7 @@ void daYegg_c::enter_seek()
 
 void daYegg_c::execute_follow_player()
 {
-    FxVec3 in, out;
+    FxVec3 input, output;
     daPly_c* com;
     const FxVec3* p;
     FxVec3 t1, t2;
@@ -471,16 +471,16 @@ void daYegg_c::execute_follow_player()
     m_horz_speed = com->m_horz_speed;
 
     if (dec_if_above0_byte(&m_hold_freeze_timer) == 0) {
-        in.x = 0;
-        in.y = 0;
-        in.z = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
-        in.z = m_hold_offset_z;
+        input.x = 0;
+        input.y = 0;
+        input.z = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
+        input.z = m_hold_offset_z;
 
         matrix4_x3_from_rotation_zxy_ext(&g_scratch_mtx, m_eased_angle_x, m_eased_angle_y, m_eased_angle_z);
-        MTX_MultVec43(&in, &g_scratch_mtx, &out);
+        MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
         if (m_player->m_climb_clsn != 0 || (m_player)->is_hanging_from_ceiling() != 0
             || m_player->is_hanging_from_ledge() != 0) {
@@ -493,14 +493,14 @@ void daYegg_c::execute_follow_player()
                     t1 = a;
                     t2 = b;
                 }
-                vec3_add(&sum_a, &com->m_pos, &out);
+                vec3_add(&sum_a, &com->m_pos, &output);
                 m_hold_target.x = sum_a.x;
                 m_hold_target.y = sum_a.y;
                 m_hold_target.z = sum_a.z;
             } else {
                 m_goal_angle_x = -DEG(90);
                 m_goal_angle_z = 0;
-                vec3_add(&sum_b, &com->m_pos, &out);
+                vec3_add(&sum_b, &com->m_pos, &output);
                 m_hold_target.x = sum_b.x;
                 m_hold_target.y = sum_b.y;
                 m_hold_target.z = sum_b.z;
@@ -517,7 +517,7 @@ void daYegg_c::execute_follow_player()
             if (vec3_horz_dist(&v1, &v2) >= FX32_CONST(5)) {
                 m_goal_angle_y = vec3_horz_angle(&v1, &v2);
             }
-            vec3_add(&sum_c, &com->m_pos, &out);
+            vec3_add(&sum_c, &com->m_pos, &output);
             m_hold_target.x = sum_c.x;
             m_hold_target.y = sum_c.y;
             m_hold_target.z = sum_c.z;

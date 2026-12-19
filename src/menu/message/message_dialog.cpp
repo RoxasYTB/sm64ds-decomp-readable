@@ -352,7 +352,7 @@ void DialogMessage::draw_glyph_run(int mode)
             int i;
             int row;
             short rem;
-            short val;
+            short value;
             int w8;
             int inv;
             int lshift;
@@ -361,7 +361,7 @@ void DialogMessage::draw_glyph_run(int mode)
             hi = opcode & MSG_LARGE_FONT_ROW_MASK;
             r8addr = base + (((lo << 1) + (hi << 2)) << 5);
             sh = acc & MSG_TILE_PX_MASK;
-            val = (short)(int)s_large_font_glyph_widths[opcode];
+            value = (short)(int)s_large_font_glyph_widths[opcode];
             row = start_row;
             w8 = (MSG_PX_TO_TILES(g_msg_line_width)) << 3;
             r7addr = r8addr + MSG_TILE_BYTES;
@@ -371,7 +371,7 @@ void DialogMessage::draw_glyph_run(int mode)
             for (; row < MSG_GLYPH_HEIGHT; row++) {
                 i = (row >> 3) * w8 + (row & MSG_TILE_PX_MASK);
                 ((int*)r4addr)[i] |= *(int*)r8addr << lshift;
-                rem = val;
+                rem = value;
                 rem -= inv;
                 if (rem > 0) {
                     (((int*)r4addr) + i)[MSG_TILE_WORDS]

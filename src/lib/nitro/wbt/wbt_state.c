@@ -419,45 +419,45 @@ int WBTi_StorePacket(WBTPacketBitmap* pkt_bmp, int index, const void* dest)
 void WBTi_NotifySystemCallback(WBTWork* work, int sel, int index, s16 a3)
 {
     WBTPeerRecord* c = &work->peer[index];
-    WBTCommand* o = &work->system_cmd;
+    WBTCommand* origin_ptr = &work->system_cmd;
 
     if (sel != WBT_CMD_PREPARE_SEND_DATA && c->cmd_counter == c->last_cmd_counter)
         return;
 
-    o->command = WBT_CMD_SYSTEM_CALLBACK;
-    o->peer_bmp = (1 << index);
+    origin_ptr->command = WBT_CMD_SYSTEM_CALLBACK;
+    origin_ptr->peer_bmp = (1 << index);
     c->last_cmd_counter = c->cmd_counter;
-    o->peer_cmd_counter = c->cmd_counter;
-    o->result = a3;
+    origin_ptr->peer_cmd_counter = c->cmd_counter;
+    origin_ptr->result = a3;
 
     switch (sel) {
         case WBT_CMD_REQ_GET_BLOCK_DONE:
-            o->u.blockdone.block_id = c->block_id;
+            origin_ptr->u.blockdone.block_id = c->block_id;
             break;
         case WBT_CMD_REQ_SYNC:
-            o->u.sync.num_of_list = c->num_of_list;
-            o->u.sync.peer_packet_size = c->peer_packet_size;
-            o->u.sync.my_packet_size = c->my_packet_size;
+            origin_ptr->u.sync.num_of_list = c->num_of_list;
+            origin_ptr->u.sync.peer_packet_size = c->peer_packet_size;
+            origin_ptr->u.sync.my_packet_size = c->my_packet_size;
             break;
         case WBT_CMD_REQ_USER_DATA: {
             u8 v = c->user_data_size;
             if (v > WBT_SIZE_USER_DATA) {
-                o->u.user_data.size = 0;
+                origin_ptr->u.user_data.size = 0;
                 break;
             }
-            o->u.user_data.size = v;
-            MI_CpuCopy8(c->user_data, o->u.user_data.data, o->u.user_data.size);
+            origin_ptr->u.user_data.size = v;
+            MI_CpuCopy8(c->user_data, origin_ptr->u.user_data.data, origin_ptr->u.user_data.size);
         } break;
         case WBT_CMD_SYSTEM_CALLBACK:
         case WBT_CMD_REQ_ERROR:
             break;
     }
 
-    o->event = sel;
+    origin_ptr->event = sel;
     {
-        WBTCallback fn = o->callback;
+        WBTCallback fn = origin_ptr->callback;
         if (fn)
-            fn(o);
+            fn(origin_ptr);
     }
 }
 

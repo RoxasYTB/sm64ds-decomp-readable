@@ -80,7 +80,7 @@ struct MaterialState {
 
 extern "C" {
 void matrix4_x3_from_scale_rotation_translation(
-        Mat4x3* out, int sa, int sb, int sc, u16 angle_x, u16 angle_y, u16 angle_z, int tx, int ty, int tz
+        Mat4x3* output, int sa, int sb, int sc, u16 angle_x, u16 angle_y, u16 angle_z, int tx, int ty, int tz
 );
 void matrix4_x3_add_scaled_product(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* dst, fx32 t);
 void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* dst, int t);
@@ -149,7 +149,7 @@ void ModelParts::blend_bones(int arg)
         matrix4_x3_blend(&transforms[i], &blend[i], &transforms[i], arg);
 }
 
-void matrix4_x3_from_rotation_translation(Mat4x3* out, int angle_x, int angle_y, int angle_z, int tx, int ty, int tz)
+void matrix4_x3_from_rotation_translation(Mat4x3* output, int angle_x, int angle_y, int angle_z, int tx, int ty, int tz)
 {
     int a0 = FX_SinIdx(angle_x >> 4);
     int a1 = FX_CosIdx(angle_x >> 4);
@@ -162,18 +162,18 @@ void matrix4_x3_from_rotation_translation(Mat4x3* out, int angle_x, int angle_y,
     int p01 = (int)(((s64)a0 * c1) >> 12);
     int p10 = (int)(((s64)a1 * c0) >> 12);
 
-    out->r.m[0][0] = (int)(((s64)b1 * c1) >> 12);
-    out->r.m[0][1] = (int)(((s64)b1 * c0) >> 12);
-    out->r.m[0][2] = -b0;
-    out->r.m[1][0] = FX_MUL(b0, p01) - p10;
-    out->r.m[1][1] = p11 + FX_MUL(b0, p00);
-    out->r.m[1][2] = (int)(((s64)b1 * a0) >> 12);
-    out->r.m[2][0] = p00 + FX_MUL(b0, p11);
-    out->r.m[2][1] = FX_MUL(b0, p10) - p01;
-    out->r.m[2][2] = (int)(((s64)b1 * a1) >> 12);
-    out->t.x = tx;
-    out->t.y = ty;
-    out->t.z = tz;
+    output->r.m[0][0] = (int)(((s64)b1 * c1) >> 12);
+    output->r.m[0][1] = (int)(((s64)b1 * c0) >> 12);
+    output->r.m[0][2] = -b0;
+    output->r.m[1][0] = FX_MUL(b0, p01) - p10;
+    output->r.m[1][1] = p11 + FX_MUL(b0, p00);
+    output->r.m[1][2] = (int)(((s64)b1 * a0) >> 12);
+    output->r.m[2][0] = p00 + FX_MUL(b0, p11);
+    output->r.m[2][1] = FX_MUL(b0, p10) - p01;
+    output->r.m[2][2] = (int)(((s64)b1 * a1) >> 12);
+    output->t.x = tx;
+    output->t.y = ty;
+    output->t.z = tz;
 }
 
 void ModelParts::compose_bone_tree(BMDBone* file_bone)
@@ -253,28 +253,28 @@ void BMDFile::build_inverse_bind_matrices()
     DC_StoreAll();
 }
 
-void model_components_blend_weighted_matrix(ModelParts* self, int count, int base, Mat4x3* out)
+void model_components_blend_weighted_matrix(ModelParts* self, int count, int base, Mat4x3* output)
 {
     int i;
     BMDFile* in = self->model_file;
-    out->r.m[0][0] = 0;
-    out->r.m[0][1] = 0;
-    out->r.m[0][2] = 0;
-    out->r.m[1][0] = 0;
-    out->r.m[1][1] = 0;
-    out->r.m[1][2] = 0;
-    out->r.m[2][0] = 0;
-    out->r.m[2][1] = 0;
-    out->r.m[2][2] = 0;
-    out->t.x = 0;
-    out->t.y = 0;
-    out->t.z = 0;
+    output->r.m[0][0] = 0;
+    output->r.m[0][1] = 0;
+    output->r.m[0][2] = 0;
+    output->r.m[1][0] = 0;
+    output->r.m[1][1] = 0;
+    output->r.m[1][2] = 0;
+    output->r.m[2][0] = 0;
+    output->r.m[2][1] = 0;
+    output->r.m[2][2] = 0;
+    output->t.x = 0;
+    output->t.y = 0;
+    output->t.z = 0;
     for (i = 0; i < count; i++) {
         struct Sub* sub = (struct Sub*)in->skin;
         int idx = base + i;
         unsigned short lh = sub->halfs[idx];
         unsigned char b = sub->bytes[idx];
-        matrix4_x3_add_scaled_product(&self->transforms[lh], &sub->blk[lh], out, b << 4);
+        matrix4_x3_add_scaled_product(&self->transforms[lh], &sub->blk[lh], output, b << 4);
     }
 }
 
@@ -437,7 +437,7 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
 {
     int i;
     struct MeshEntry* e;
-    const VecFx32* dir;
+    const VecFx32* dir_entry;
     struct MeshPart* part;
     int inner;
     MtxFx43Raw* mp;
@@ -445,9 +445,9 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
     int cnt;
 
     VecFx32 dirv = s_unit_scale;
-    dir = &dirv;
+    dir_entry = &dirv;
     if (scale)
-        dir = scale;
+        dir_entry = scale;
     i = 0;
     base = (struct MeshEntry*)model_file->display_list_groups;
     cnt = base[index].count;
@@ -462,20 +462,20 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
             do {
                 MtxFx43Raw mw;
                 MtxFx43Raw m;
-                int out[9];
+                int output[9];
                 int t;
                 int ix;
                 ix = part->ids[inner];
                 ix = model_file->transform_bone_map[ix];
                 mp = (MtxFx43Raw*)&transforms[ix];
                 if (matrix) {
-                    MTX_Scale43_((Mat4x3*)&mw, dir->x, dir->y, dir->z);
+                    MTX_Scale43_((Mat4x3*)&mw, dir_entry->x, dir_entry->y, dir_entry->z);
                     MTX_Concat43((const Mat4x3*)&mw, matrix, (Mat4x3*)&mw);
                     MTX_Concat43((const Mat4x3*)mp, (const Mat4x3*)&mw, (Mat4x3*)&mw);
                     mp = &mw;
                 }
                 m.r[2].y = m.r[2].x = 0;
-                m.r[2].z = dir->z;
+                m.r[2].z = dir_entry->z;
                 m.r[3].x = mp->r[3].x;
                 m.r[3].y = mp->r[3].y;
                 m.r[3].z = mp->r[3].z;
@@ -488,13 +488,13 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
                     m.r[1].y = mp->r[1].y;
                     m.r[1].z = 0;
                     VEC_Normalize(&m.r[1], &m.r[1]);
-                    t = FX_MUL(m.r[1].x, dir->x);
+                    t = FX_MUL(m.r[1].x, dir_entry->x);
                     m.r[1].x = t;
                     {
-                        int dy = dir->y;
+                        int delta_y = dir_entry->y;
                         int ry = m.r[1].y;
                         m.r[0].y = -t;
-                        t = FX_MUL(ry, dy);
+                        t = FX_MUL(ry, delta_y);
                     }
                     m.r[1].y = t;
                     m.r[0].x = t;
@@ -504,17 +504,17 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
                     m.r[0].y = mp->r[0].y;
                     m.r[0].z = 0;
                     VEC_Normalize(&m.r[0], &m.r[0]);
-                    m.r[0].x = FX_MUL(m.r[0].x, dir->x);
-                    t = FX_MUL(m.r[0].y, dir->y);
+                    m.r[0].x = FX_MUL(m.r[0].x, dir_entry->x);
+                    t = FX_MUL(m.r[0].y, dir_entry->y);
                     m.r[1].y = m.r[0].x;
                     m.r[1].x = -t;
                     m.r[0].y = t;
                     m.r[1].z = 0;
                 }
-                matrix3_x3_normalize_rows(&m, out);
+                matrix3_x3_normalize_rows(&m, output);
                 G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
                 G3_Identity();
-                G3_MultMtx33(out);
+                G3_MultMtx33(output);
                 G3_MtxMode(GX_MTXMODE_POSITION);
                 G3_LoadMtx43(&m);
                 {

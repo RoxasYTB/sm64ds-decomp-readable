@@ -55,10 +55,10 @@ void SNDi_CallAlarmHandler(s32 idx);
 void SNDi_InitSharedWork(SNDSharedWork* sw);
 u32 SNDi_GetFinishedCommandTag(void);
 
-SNDCommand* SND_AllocCommand(u32 flags);
+SNDCommand* SND_AllocCommand(u32 flag_bits);
 void SND_PushCommand(SNDCommand* cmd);
-int SND_FlushCommand(u32 flags);
-const SNDCommand* SND_RecvCommandReply(u32 flags);
+int SND_FlushCommand(u32 flag_bits);
+const SNDCommand* SND_RecvCommandReply(u32 flag_bits);
 int SND_IsFinishedCommandTag(u32 tag);
 s32 SND_CountFreeCommand(void);
 s32 SND_CountReservedCommand(void);
@@ -102,13 +102,13 @@ void SND_CommandInit(void)
     SND_FlushCommand(SND_CMD_FLAG_BLOCK);
 }
 
-const SNDCommand* SND_RecvCommandReply(u32 flags)
+const SNDCommand* SND_RecvCommandReply(u32 flag_bits)
 {
     SNDCommand* queue_read;
     SNDCommand* cur;
     s32 read;
 
-    if (flags == SND_CMD_FLAG_NOBLOCK) {
+    if (flag_bits == SND_CMD_FLAG_NOBLOCK) {
         if (SNDi_GetFinishedCommandTag() == sFinishedTag)
             return 0;
     } else {
@@ -137,7 +137,7 @@ const SNDCommand* SND_RecvCommandReply(u32 flags)
     return queue_read;
 }
 
-SNDCommand* SND_AllocCommand(u32 flags)
+SNDCommand* SND_AllocCommand(u32 flag_bits)
 {
     SNDCommand* cmd;
 
@@ -148,7 +148,7 @@ SNDCommand* SND_AllocCommand(u32 flags)
     if (cmd != 0)
         return cmd;
 
-    if (flags == SND_CMD_FLAG_NOBLOCK)
+    if (flag_bits == SND_CMD_FLAG_NOBLOCK)
         return 0;
 
     if (SND_CountWaitingCommand() > 0) {
@@ -184,13 +184,13 @@ void SND_PushCommand(SNDCommand* cmd)
     cmd->next = 0;
 }
 
-int SND_FlushCommand(u32 flags)
+int SND_FlushCommand(u32 flag_bits)
 {
     if (sReserveList == 0)
         return 1;
 
     if (sWaitingCommandListCount >= SND_CMD_WAIT_QUEUE_COUNT) {
-        if (flags == SND_CMD_FLAG_NOBLOCK)
+        if (flag_bits == SND_CMD_FLAG_NOBLOCK)
             return 0;
 
         do {
@@ -201,7 +201,7 @@ int SND_FlushCommand(u32 flags)
     DC_FlushRange(sCommandArray, SND_CMD_COUNT * sizeof(SNDCommand));
 
     if (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)sReserveList, FALSE) < 0) {
-        if (flags == SND_CMD_FLAG_NOBLOCK)
+        if (flag_bits == SND_CMD_FLAG_NOBLOCK)
             return 0;
 
         while (PXI_SendWordByFifo(PXI_FIFO_TAG_SOUND, (u32)sReserveList, FALSE) < 0) {

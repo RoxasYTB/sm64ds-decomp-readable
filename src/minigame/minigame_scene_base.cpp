@@ -1537,10 +1537,10 @@ void mg_init_music(void)
 }
 }
 
-void dScMgBase_c::paint_square(int cx, int cy, int colour, int size)
+void dScMgBase_c::paint_square(int cx, int cy, int colour, int byte_size)
 {
     int oi;
-    int x0;
+    int x_start;
     int ci0;
     int m;
     int xx;
@@ -1550,21 +1550,21 @@ void dScMgBase_c::paint_square(int cx, int cy, int colour, int size)
     int four;
     int half;
 
-    half = size / 2;
+    half = byte_size / 2;
     oi = 0;
-    if (size <= 0)
+    if (byte_size <= 0)
         return;
-    x0 = cx - half;
+    x_start = cx - half;
     ci0 = oi;
     m = MG_NIBBLE_MASK;
     yrow = cy - half;
     four = MG_PAINT_WORD_BYTES;
     do {
         ci = ci0;
-        if (size > 0) {
+        if (byte_size > 0) {
             do {
                 yy = yrow;
-                xx = ci + x0;
+                xx = ci + x_start;
                 int* base;
                 int* cell;
                 int sh;
@@ -1624,25 +1624,25 @@ void dScMgBase_c::paint_square(int cx, int cy, int colour, int size)
                 s_mg_paint_word = (s_mg_paint_word & (-1 ^ (m << sh))) | (colour << sh);
                 MI_CpuCopy32(&s_mg_paint_word, cell, four);
             inc:;
-            } while (++ci < size);
+            } while (++ci < byte_size);
         }
         yrow += 1;
         oi += 1;
-    } while (oi < size);
+    } while (oi < byte_size);
 }
 
-void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int size)
+void dScMgBase_c::mg_draw_line(int x_start, int y0, int x1, int y1, int colour, int byte_size)
 {
     int dx, dy, adx, ady, err;
     int yy1;
-    if (x0 == x1 && y0 == y1) {
-        paint_square(x0, y0, colour, size);
+    if (x_start == x1 && y0 == y1) {
+        paint_square(x_start, y0, colour, byte_size);
         return;
     }
     yy1 = y1;
-    paint_square(x0, y0, colour, size);
+    paint_square(x_start, y0, colour, byte_size);
     dy = y1 - y0;
-    dx = x1 - x0;
+    dx = x1 - x_start;
     adx = dx;
     ady = dy;
     if (adx < 0)
@@ -1653,12 +1653,12 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
         err = adx / 2;
         for (;;) {
             if (dx == 0) {
-                paint_square(x0, y0, colour, size);
+                paint_square(x_start, y0, colour, byte_size);
                 return;
             }
             if (dx > 0) {
                 err += ady;
-                x0++;
+                x_start++;
                 if (err > adx) {
                     if (dy >= 0)
                         y0++;
@@ -1666,12 +1666,12 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
                         y0--;
                     err -= adx;
                 }
-                paint_square(x0, y0, colour, size);
-                if (x0 == x1)
+                paint_square(x_start, y0, colour, byte_size);
+                if (x_start == x1)
                     return;
             } else {
                 err += ady;
-                x0--;
+                x_start--;
                 if (err > adx) {
                     if (dy >= 0)
                         y0++;
@@ -1679,8 +1679,8 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
                         y0--;
                     err -= adx;
                 }
-                paint_square(x0, y0, colour, size);
-                if (x0 == x1)
+                paint_square(x_start, y0, colour, byte_size);
+                if (x_start == x1)
                     return;
             }
         }
@@ -1688,7 +1688,7 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
         err = ady / 2;
         for (;;) {
             if (dy == 0) {
-                paint_square(x0, y0, colour, size);
+                paint_square(x_start, y0, colour, byte_size);
                 return;
             }
             if (dy > 0) {
@@ -1696,12 +1696,12 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
                 y0++;
                 if (err > ady) {
                     if (dx >= 0)
-                        x0++;
+                        x_start++;
                     else
-                        x0--;
+                        x_start--;
                     err -= ady;
                 }
-                paint_square(x0, y0, colour, size);
+                paint_square(x_start, y0, colour, byte_size);
                 if (y0 == yy1)
                     return;
             } else {
@@ -1709,12 +1709,12 @@ void dScMgBase_c::mg_draw_line(int x0, int y0, int x1, int y1, int colour, int s
                 y0--;
                 if (err > ady) {
                     if (dx >= 0)
-                        x0++;
+                        x_start++;
                     else
-                        x0--;
+                        x_start--;
                     err -= ady;
                 }
-                paint_square(x0, y0, colour, size);
+                paint_square(x_start, y0, colour, byte_size);
                 if (y0 == yy1)
                     return;
             }

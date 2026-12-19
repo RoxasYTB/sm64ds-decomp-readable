@@ -307,13 +307,13 @@ extern unsigned char g_sub_screen_layers;
 }
 void dScMgLuigi_c::iris_stop(int idx)
 {
-    int enabled;
+    int saved_irq;
     m_iris[idx].active = 0;
-    enabled = OS_DisableIrq();
+    saved_irq = OS_DisableIrq();
     OS_DisableIrqMask(OS_IE_H_BLANK);
     GX_HBlankIntr(0);
     OS_SetIrqFunction(OS_IE_H_BLANK, 0);
-    if (enabled != 0)
+    if (saved_irq != 0)
         OS_EnableIrq();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -352,7 +352,7 @@ void dScMgLuigi_c::start_iris()
 {
     extern unsigned int g_wipe_irq_table_index;
     extern unsigned char g_main_screen_windows;
-    int enabled;
+    int saved_irq;
     m_iris[0].active = 1;
     m_iris[0].x = FX32_CONST(128);
     m_iris[0].y = FX32_CONST(96);
@@ -366,7 +366,7 @@ void dScMgLuigi_c::start_iris()
     build_iris_table(0);
 
     g_wipe_irq_table_index = 0;
-    enabled = OS_DisableIrq();
+    saved_irq = OS_DisableIrq();
     OS_SetIrqFunction(OS_IE_H_BLANK, luigi_prepare_scanlines);
 
     GX_SetVisibleWnd(GX_WNDMASK_W0);
@@ -376,7 +376,7 @@ void dScMgLuigi_c::start_iris()
     G2_SetWnd0Position(0, 0, 0, LUIGI_SCREEN_H);
     OS_EnableIrqMask(OS_IE_H_BLANK);
     GX_HBlankIntr(1);
-    if (enabled != 0)
+    if (saved_irq != 0)
         OS_EnableIrq();
 }
 

@@ -1,17 +1,17 @@
 #include "engine/list/linked_list.h"
 
-int linked_list_push_front(LinkedList* l, LinkedListNode* n)
+int linked_list_push_front(LinkedList* l, LinkedListNode* count)
 {
     LinkedListNode* old;
-    if (n != 0) {
+    if (count != 0) {
         old = l->head;
         if (old != 0) {
-            old->prev = n;
-            n->next = l->head;
+            old->prev = count;
+            count->next = l->head;
         } else {
-            l->tail = n;
+            l->tail = count;
         }
-        l->head = n;
+        l->head = count;
     } else {
         return 0;
     }

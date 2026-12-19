@@ -61,7 +61,7 @@
 struct BMDFile;
 struct BCAFile;
 
-extern "C" void vec3_lsl(FxVec3* out, const FxVec3* in, int n);
+extern "C" void vec3_lsl(FxVec3* output, const FxVec3* input, int n);
 extern "C" void vec3_asr(void* dst, void* src, int n);
 extern "C" int vec3_dist(const VecFx32* a, const VecFx32* b);
 extern "C" int vec3_horz_dist(const FxVec3* a, const FxVec3* b);
@@ -332,7 +332,7 @@ int daMenbo_c::st_patrol_main()
     int dist;
     u32 rnd;
     int self_y;
-    FxVec3 a, b, in, out;
+    FxVec3 a, b, input, output;
     int angle_set;
     s16* p39a;
     int sh;
@@ -355,31 +355,31 @@ int daMenbo_c::st_patrol_main()
     b.x = 0;
     b.y = 0;
     b.z = 0;
-    in.x = 0;
-    in.y = 0;
-    in.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.x = 0;
+    input.y = 0;
+    input.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
 
     a.x = m_pos.x;
     self_y = m_pos.y;
     a.y = self_y;
     a.z = m_pos.z;
     a.y = self_y + FX32_CONST(100);
-    in.y = FX32_CONST(100);
-    in.z = FX32_CONST(500);
+    input.y = FX32_CONST(100);
+    input.z = FX32_CONST(500);
 
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, DEG(45));
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
     b.x = a.x;
-    b.x = a.x + out.x;
+    b.x = a.x + output.x;
     b.y = a.y;
     b.z = a.z;
-    b.y = a.y + out.y;
-    b.z = a.z + out.z;
+    b.y = a.y + output.y;
+    b.z = a.z + output.z;
 
     line.set_obj_and_line(a, b, this);
 

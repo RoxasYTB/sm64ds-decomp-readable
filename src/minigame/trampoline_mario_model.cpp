@@ -290,8 +290,8 @@ void dMgTrmpln2Mario_c::state_bounce()
         } else {
             int t = FX_MUL(-m_vel.x, FX32_CONST(0.9375));
             int v40;
-            int hi;
-            int lo;
+            int high_bound;
+            int low_bound;
 
             m_vel.x = t;
 
@@ -302,15 +302,15 @@ void dMgTrmpln2Mario_c::state_bounce()
                 t = FX32_CONST(104);
             m_pos.x = t;
 
-            hi = s_trmp2_rise_speed_max;
-            lo = s_trmp2_fall_speed;
+            high_bound = s_trmp2_rise_speed_max;
+            low_bound = s_trmp2_fall_speed;
             v40 = m_vel.y;
-            if (v40 < lo) {
-                v40 = lo;
+            if (v40 < low_bound) {
+                v40 = low_bound;
             } else {
-                if (v40 <= hi)
-                    hi = v40;
-                v40 = hi;
+                if (v40 <= high_bound)
+                    high_bound = v40;
+                v40 = high_bound;
             }
             m_vel.y = v40;
         }
@@ -470,8 +470,8 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
         } else {
             int t = FX_MUL(-m_vel.x, FX32_CONST(0.9375));
             int pos;
-            int hi;
-            int lo;
+            int high_bound;
+            int low_bound;
             int v40;
 
             m_vel.x = t;
@@ -483,15 +483,15 @@ void dMgTrmpln2Mario_c::state_wall_bounce()
                 pos = FX32_CONST(104);
             m_pos.x = pos;
 
-            hi = s_trmp2_rise_speed_max;
-            lo = s_trmp2_fall_speed;
+            high_bound = s_trmp2_rise_speed_max;
+            low_bound = s_trmp2_fall_speed;
             v40 = m_vel.y;
-            if (v40 < lo) {
-                v40 = lo;
+            if (v40 < low_bound) {
+                v40 = low_bound;
             } else {
-                if (v40 <= hi)
-                    hi = v40;
-                v40 = hi;
+                if (v40 <= high_bound)
+                    high_bound = v40;
+                v40 = high_bound;
             }
             m_vel.y = v40;
         }

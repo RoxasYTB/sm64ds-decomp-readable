@@ -514,12 +514,12 @@ void dScMgTrampoline2_c::state_results()
 
 void dScMgTrampoline2_c::state_wait_exit()
 {
-    int idx, b;
+    int index, b;
     m_timer -= 1;
     if (m_timer != 0) {
-        idx = ACTIVE_SLOT;
+        index = ACTIVE_SLOT;
         b = 0;
-        if (g_touch_info[idx].held != 0 && g_touch_info[idx].edge != 0)
+        if (g_touch_info[index].held != 0 && g_touch_info[index].edge != 0)
             b = 1;
         if (b == 0)
             return;
@@ -813,8 +813,8 @@ s32 dScMgTrampoline2_c::render()
             a1v -= TRMP2_LIVES_X_SHIFT;
         for (i = 0; i < TRMP2_NUM_LIVES; i++) {
             if (i >= count) {
-                int idx = get_game_language();
-                draw_oam_sprite(s_trmp2_text_sprites_by_language[idx][1], a1v, TRMP2_LIVES_Y, 0);
+                int index = get_game_language();
+                draw_oam_sprite(s_trmp2_text_sprites_by_language[index][1], a1v, TRMP2_LIVES_Y, 0);
             } else {
                 render_oam_main_screen(s_trmp_life_icon_sprite, a1v, TRMP2_LIVES_Y, -1, -1);
             }
@@ -1120,17 +1120,17 @@ void trmp2_spinner_init(void* r0, int value)
     TrampolineSpinner* spinner = (TrampolineSpinner*)r0;
     struct Tbl t = s_trmp2_spinner_speeds;
     fx32 rnd = RAND_FX();
-    int idx;
+    int index;
     if (rnd < t.a) {
-        idx = 0;
+        index = 0;
     } else if (rnd < t.b) {
-        idx = 1;
+        index = 1;
     } else if (rnd < t.c) {
-        idx = 2;
+        index = 2;
     } else {
-        idx = 3;
+        index = 3;
     }
-    spinner->m_model.set_emission_color(s_trmp2_spinner_colors[idx]);
+    spinner->m_model.set_emission_color(s_trmp2_spinner_colors[index]);
     int scale = value * TRMP2_ARROW_SCALE;
     spinner->m_life_timer = TRMP2_SPINNER_LIFE_FRAMES;
     if (scale > FX32_CONST(4.0)) {

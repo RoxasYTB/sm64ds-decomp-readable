@@ -769,7 +769,7 @@ void dScMiniGm_c::draw_records()
     int i;
     int type;
     int x, y;
-    int val;
+    int val_value;
     unsigned int u;
     unsigned int major;
     unsigned int rem;
@@ -793,42 +793,42 @@ void dScMiniGm_c::draw_records()
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
                     g_oam::render_sub(s_mini_gm_record_labels[0], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
-                    val = get_record(g_mg_group_base + i * 4, 0);
-                    draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val);
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
+                    draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val_value);
                 } else if (type == 2) {
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
                     g_oam::render_sub(s_mini_gm_record_labels[1], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
-                    val = get_record(g_mg_group_base + i * 4, 0);
-                    draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val);
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
+                    draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val_value);
                 } else if (type == 4) {
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
                     g_oam::render_sub(s_mini_gm_record_labels[2], x - MINIGM_RECORD_LABEL_DX, y, -1, 0);
-                    val = get_record(g_mg_group_base + i * 4, 0);
-                    draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val);
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
+                    draw_number(x - MINIGM_RECORD_NUMBER_DX, y, val_value);
                 } else if (type == 3) {
-                    val = get_record(g_mg_group_base + i * 4, 0);
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
                     x = s_mini_gm_record_pos[i].x;
                     y = s_mini_gm_record_pos[i].y;
-                    draw_number(x - MINIGM_RECORD_SCORE_DX, y, val);
+                    draw_number(x - MINIGM_RECORD_SCORE_DX, y, val_value);
                 } else if (type == 5) {
                     y = s_mini_gm_record_pos[i].y;
                     x = s_mini_gm_record_pos[i].x;
-                    val = get_record(g_mg_group_base + i * 4, 0);
-                    u = val;
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
+                    u = val_value;
                     major = u / MINIGM_TIME_BASE;
                     draw_number(x - MINIGM_TIME_MINUTES_DX, y, major);
                     g_oam::render_sub(s_mini_gm_record_labels[4], x, y - MINIGM_TIME_COLON_DY, -1, 0);
 
-                    val = get_record(g_mg_group_base + i * 4, 0);
-                    u = val;
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
+                    u = val_value;
                     rem = u % MINIGM_TIME_BASE;
                     pct = rem * MINIGM_PERCENT;
                     draw_number(x + MINIGM_TIME_TENTHS_DX, y, pct / (MINIGM_TIME_BASE * MINIGM_DIGIT_RADIX));
 
-                    val = get_record(g_mg_group_base + i * 4, 0);
-                    u = val;
+                    val_value = get_record(g_mg_group_base + i * 4, 0);
+                    u = val_value;
                     rem = u % MINIGM_TIME_BASE;
                     pct = rem * MINIGM_PERCENT / MINIGM_TIME_BASE;
                     draw_number(x + MINIGM_TIME_HUNDREDTHS_DX, y, pct % MINIGM_DIGIT_RADIX);
@@ -838,29 +838,29 @@ void dScMiniGm_c::draw_records()
     }
 }
 
-void dScMiniGm_c::draw_number(int x, int y, int val)
+void dScMiniGm_c::draw_number(int x, int y, int val_value)
 {
-    if (val == 0) {
+    if (val_value == 0) {
         g_oam::render_sub(s_mini_gm_digits[0], x, y, -1, 0);
         return;
     }
     int n = 1;
     {
-        int q = val;
+        int q = val_value;
         while (q >= MINIGM_DIGIT_RADIX) {
             q = q / MINIGM_DIGIT_RADIX;
             n++;
         }
     }
     int xx = (n - 1) * 8;
-    if (val <= 0)
+    if (val_value <= 0)
         return;
     do {
-        int dig = val % MINIGM_DIGIT_RADIX;
+        int dig = val_value % MINIGM_DIGIT_RADIX;
         g_oam::render_sub(s_mini_gm_digits[dig], x + xx, y, -1, 0);
-        val = val / MINIGM_DIGIT_RADIX;
+        val_value = val_value / MINIGM_DIGIT_RADIX;
         xx -= MINIGM_DIGIT_PITCH;
-    } while (val > 0);
+    } while (val_value > 0);
 }
 
 void dScMiniGm_c::draw_new_badges()

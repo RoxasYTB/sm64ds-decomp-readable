@@ -27,10 +27,10 @@ void G2x_SetBGyAffine_(volatile unsigned short* p, Mat2x2* m, int a, int b, int 
     u16 pd = (u16)(s16)(m->m11 >> 4);
     regs->pc_pd = pc | (pd << 16);
 
-    int dx = c - a;
-    int dy = d - b;
-    int x = m->m00 * dx + m->m01 * dy + (a << 12);
-    int y = m->m10 * dx + m->m11 * dy + (b << 12);
+    int delta_x = c - a;
+    int delta_y = d - b;
+    int x = m->m00 * delta_x + m->m01 * delta_y + (a << 12);
+    int y = m->m10 * delta_x + m->m11 * delta_y + (b << 12);
 
     regs->x = x >> 4;
     regs->y = y >> 4;

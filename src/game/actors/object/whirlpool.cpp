@@ -150,7 +150,7 @@ int daWater_Tatumaki_c::state_spin()
             int dist = vec3_dist(&this->m_center, &pos);
             if (dist < DRAW_REACH) {
                 FxVec3 pull;
-                FxVec3 out;
+                FxVec3 output;
                 int speed;
                 speed = DRAW_REACH;
                 speed -= dist;
@@ -158,23 +158,23 @@ int daWater_Tatumaki_c::state_spin()
                 pull.x = 0;
                 pull.y = 0;
                 pull.z = speed;
-                out.x = 0;
-                out.y = 0;
-                out.z = 0;
+                output.x = 0;
+                output.y = 0;
+                output.z = 0;
 
                 matrix4_x3_from_rotation_y(
                         &g_scratch_mtx, (short)(this->horz_angle_to_c_player() + HALF_TURN)
                 );
                 matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, PULL_TILT);
-                MTX_MultVec43(&pull, &g_scratch_mtx, &out);
+                MTX_MultVec43(&pull, &g_scratch_mtx, &output);
 
                 {
                     const FxVec3* player_pos = &player->m_pos;
                     pull = *player_pos;
                 }
-                pull.x += out.x;
-                pull.y += out.y;
-                pull.z += out.z;
+                pull.x += output.x;
+                pull.y += output.y;
+                pull.z += output.z;
                 player->m_pos.x = pull.x;
                 player->m_pos.y = pull.y;
                 player->m_pos.z = pull.z;

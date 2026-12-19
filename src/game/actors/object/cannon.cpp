@@ -182,7 +182,7 @@ void daCnn_c::state_aim()
 void daCnn_c::state_fire()
 {
     Vector316 rot;
-    FxVec3 pos;
+    FxVec3 position;
 
     volatile int vel[3];
     daPly_c* closest;
@@ -209,12 +209,12 @@ void daCnn_c::state_fire()
         s16 elevation;
         int idx;
 
-        pos = m_pos;
-        pos.y += FX32_CONST(128);
+        position = m_pos;
+        position.y += FX32_CONST(128);
 
         {
             dActor_c* spawned
-                    = dActor_c::spawn(WATER_BOMB_ACTOR_ID, CNN_BALL_SPAWN_PARAM, pos, 0, m_area_id, -1);
+                    = dActor_c::spawn(WATER_BOMB_ACTOR_ID, CNN_BALL_SPAWN_PARAM, position, 0, m_area_id, -1);
             const s16* table = FX_SinCosTable_;
             s16 pitch = m_prev_angle.x;
             int up = (s16)(DEG(90) - pitch);
@@ -242,20 +242,20 @@ void daCnn_c::state_fire()
 
         {
             const FxVec3* vp = &ball->m_speed;
-            int vx = vp->x;
-            int px = pos.x;
-            vel[0] = vx;
-            int vy = vp->y;
-            int py = pos.y;
-            vel[1] = vy;
-            int vz = vp->z;
-            int x = px + (vx << 1);
-            int pz = pos.z;
-            vel[2] = vz;
-            int y = py + (vy << 1);
+            int vel_x = vp->x;
+            int px = position.x;
+            vel[0] = vel_x;
+            int vel_y = vp->y;
+            int py = position.y;
+            vel[1] = vel_y;
+            int vel_z = vp->z;
+            int x = px + (vel_x << 1);
+            int pz = position.z;
+            vel[2] = vel_z;
+            int y = py + (vel_y << 1);
             m_muzzle_pos.x = x;
             m_muzzle_pos.y = y;
-            m_muzzle_pos.z = pz + (vz << 1);
+            m_muzzle_pos.z = pz + (vel_z << 1);
         }
 
         rot.x = s_cnn_up_axis[0];
@@ -330,7 +330,7 @@ void daCnn_c::state_wait_for_rider()
 
 void daCnn_c::state_load()
 {
-    FxVec3 pos;
+    FxVec3 position;
     FxVec3 quake_pos;
 
     if (m_load_step < LOAD_STEP_LOWER) {

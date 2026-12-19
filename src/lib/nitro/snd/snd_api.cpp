@@ -41,7 +41,7 @@ extern "C" {
 struct SNDBankData;
 
 SNDCommand* SND_AllocCommand(u32 flags);
-void SND_PushCommand(SNDCommand* cmd);
+void SND_PushCommand(SNDCommand* command);
 void SNDi_IncAlarmId(u32 idx);
 u8 SNDi_SetAlarmHandler(u32 idx, SNDAlarmCallback cb, void* data);
 
@@ -219,15 +219,15 @@ void SNDi_SetSurroundDecay(s32 decay)
 
 void push_command_impl(s32 id, u32 par1, u32 par2, u32 par3, u32 par4)
 {
-    SNDCommand* cmd = SND_AllocCommand(SND_CMD_FLAG_BLOCK);
-    if (cmd == 0)
+    SNDCommand* command = SND_AllocCommand(SND_CMD_FLAG_BLOCK);
+    if (command == 0)
         return;
 
-    cmd->id = id;
-    cmd->arg[0] = par1;
-    cmd->arg[1] = par2;
-    cmd->arg[2] = par3;
-    cmd->arg[3] = par4;
-    SND_PushCommand(cmd);
+    command->id = id;
+    command->arg[0] = par1;
+    command->arg[1] = par2;
+    command->arg[2] = par3;
+    command->arg[3] = par4;
+    SND_PushCommand(command);
 }
 }

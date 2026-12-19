@@ -111,10 +111,10 @@ void FSi_SeekDirDirect(FSFile* dir_ptr, u32 id)
 
 int FSi_StrNICmp(const u8* str1, const u8* str2, int len)
 {
-    int i;
-    for (i = 0; i < len; i++) {
-        u32 c = str1[i] - 'A';
-        u32 d = str2[i] - 'A';
+    int ix;
+    for (ix = 0; ix < len; ix++) {
+        u32 c = str1[ix] - 'A';
+        u32 d = str2[ix] - 'A';
         if (c <= 'Z' - 'A')
             c += 'a' - 'A';
         if (d <= 'Z' - 'A')
@@ -150,11 +150,11 @@ int FSi_SeekDirCommand(FSFile* dir_ptr)
     FSArchive* arc_ptr = dir_ptr->arc;
     FSDirPos* arg = &dir_ptr->arg.seekdir.pos;
     FSArchiveFNT fnt_entry;
-    FSiSyncReadParam param;
+    FSiSyncReadParam parameter;
 
-    param.arc = arc_ptr;
-    param.pos = arc_ptr->fnt + arg->own_id * sizeof(fnt_entry);
-    FSi_ReadTable(&param, &fnt_entry, sizeof(fnt_entry));
+    parameter.arc = arc_ptr;
+    parameter.pos = arc_ptr->fnt + arg->own_id * sizeof(fnt_entry);
+    FSi_ReadTable(&parameter, &fnt_entry, sizeof(fnt_entry));
 
     FSi_CopyDirPos(&dir_ptr->prop.dir.pos, arg);
     if (arg->index == 0 && arg->pos == 0) {
@@ -174,15 +174,15 @@ typedef struct FSiDirEntryHead {
 int FSi_ReadDirCommand(FSFile* dir_ptr)
 {
     FSDirEntry* p_entry = dir_ptr->arg.readdir.p_entry;
-    FSiDirEntryHead head;
-    FSiSyncReadParam param;
+    FSiDirEntryHead first;
+    FSiSyncReadParam parameter;
     u8 len;
     int is_dir, name_len;
 
-    param.arc = dir_ptr->arc;
-    param.pos = dir_ptr->prop.dir.pos.pos;
-    FSi_ReadTable(&param, &head.len, sizeof(head.len));
-    len = head.len;
+    parameter.arc = dir_ptr->arc;
+    parameter.pos = dir_ptr->prop.dir.pos.pos;
+    FSi_ReadTable(&parameter, &first.len, sizeof(first.len));
+    len = first.len;
     name_len = len & FS_NAME_LEN_MASK;
     is_dir = (len >> 7) & 1;
     p_entry->name_len = name_len;
@@ -191,15 +191,15 @@ int FSi_ReadDirCommand(FSFile* dir_ptr)
         return FS_RESULT_FAILURE;
     }
     if (dir_ptr->arg.readdir.skip_string) {
-        param.pos = param.pos + p_entry->name_len;
+        parameter.pos = parameter.pos + p_entry->name_len;
     } else {
-        FSi_ReadTable(&param, p_entry->name, p_entry->name_len);
+        FSi_ReadTable(&parameter, p_entry->name, p_entry->name_len);
         p_entry->name[p_entry->name_len] = '\0';
     }
     if (p_entry->is_directory) {
-        FSi_ReadTable(&param, &head.id, sizeof(head.id));
+        FSi_ReadTable(&parameter, &first.id, sizeof(first.id));
         p_entry->dir_id.arc = dir_ptr->arc;
-        p_entry->dir_id.own_id = head.id & FS_DIR_ID_MASK;
+        p_entry->dir_id.own_id = first.id & FS_DIR_ID_MASK;
         p_entry->dir_id.index = 0;
         p_entry->dir_id.pos = 0;
     } else {
@@ -207,7 +207,7 @@ int FSi_ReadDirCommand(FSFile* dir_ptr)
         p_entry->file_id.file_id = dir_ptr->prop.dir.pos.index;
         ++dir_ptr->prop.dir.pos.index;
     }
-    dir_ptr->prop.dir.pos.pos = param.pos;
+    dir_ptr->prop.dir.pos.pos = parameter.pos;
     return FS_RESULT_SUCCESS;
 }
 
@@ -303,8 +303,8 @@ int FSi_GetPathCommand(FSFile* file_ptr)
     FSGetPathInfo* m;
     int dir_id;
     int file_id;
-    u32 i;
-    u32 cnt;
+    u32 ix;
+    u32 cnt_value;
     int is_dir;
 
     arc_ptr = file_ptr->arc;
@@ -322,12 +322,12 @@ int FSi_GetPathCommand(FSFile* file_ptr)
             dir_id = m->dir_id;
         } else {
             dir_id = FS_INVALID_ID;
-            i = 0;
-            cnt = 0;
+            ix = 0;
+            cnt_value = 0;
             do {
-                FSi_SeekDirDirect(&temp, i);
-                if (i == 0)
-                    cnt = temp.prop.dir.parent;
+                FSi_SeekDirDirect(&temp, ix);
+                if (ix == 0)
+                    cnt_value = temp.prop.dir.parent;
                 temp.arg.readdir.p_entry = &entry;
                 temp.arg.readdir.skip_string = 1;
                 if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
@@ -342,8 +342,8 @@ int FSi_GetPathCommand(FSFile* file_ptr)
                 }
                 if (dir_id != FS_INVALID_ID)
                     break;
-                i++;
-            } while (i < cnt);
+                ix++;
+            } while (ix < cnt_value);
         }
     }
 
@@ -353,18 +353,18 @@ int FSi_GetPathCommand(FSFile* file_ptr)
     }
 
     if (m->total_len == 0) {
-        cnt = 0;
+        cnt_value = 0;
         if (arc_ptr->name.pack <= FS_PACK_1_CHAR_MAX)
-            cnt += 1;
+            cnt_value += 1;
         else if (arc_ptr->name.pack <= FS_PACK_2_CHARS_MAX)
-            cnt += 2;
+            cnt_value += 2;
         else
-            cnt += 3;
-        cnt += 2;
+            cnt_value += 3;
+        cnt_value += 2;
         if (file_id != FS_INVALID_ID)
-            cnt += entry.name_len;
+            cnt_value += entry.name_len;
 
-        i = dir_id;
+        ix = dir_id;
         if (dir_id != 0) {
             FSi_SeekDirDirect(&temp, dir_id);
             do {
@@ -373,18 +373,18 @@ int FSi_GetPathCommand(FSFile* file_ptr)
                 temp.arg.readdir.skip_string = 1;
                 if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) == FS_RESULT_SUCCESS) {
                     for (;;) {
-                        if (entry.is_directory != 0 && entry.dir_id.own_id == i) {
-                            cnt += entry.name_len + 1;
+                        if (entry.is_directory != 0 && entry.dir_id.own_id == ix) {
+                            cnt_value += entry.name_len + 1;
                             break;
                         }
                         if (FSi_TranslateCommand(&temp, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
                             break;
                     }
                 }
-                i = temp.prop.dir.pos.own_id;
-            } while (i != 0);
+                ix = temp.prop.dir.pos.own_id;
+            } while (ix != 0);
         }
-        m->total_len = (u16)(cnt + 1);
+        m->total_len = (u16)(cnt_value + 1);
         m->dir_id = (u16)dir_id;
     }
 
@@ -468,12 +468,12 @@ int FSi_OpenFileFastCommand(FSFile* file_ptr)
     FSArchive* arc_ptr = file_ptr->arc;
     u32 index = file_ptr->arg.openfilefast.id.file_id;
     FSArchiveFAT fat;
-    FSiSyncReadParam param;
+    FSiSyncReadParam parameter;
     if (index * sizeof(fat) >= arc_ptr->fat_size)
         return FS_RESULT_FAILURE;
-    param.arc = arc_ptr;
-    param.pos = arc_ptr->fat + index * sizeof(fat);
-    FSi_ReadTable(&param, &fat, sizeof(fat));
+    parameter.arc = arc_ptr;
+    parameter.pos = arc_ptr->fat + index * sizeof(fat);
+    FSi_ReadTable(&parameter, &fat, sizeof(fat));
     file_ptr->arg.openfiledirect.top = fat.top;
     file_ptr->arg.openfiledirect.bottom = fat.bottom;
     file_ptr->arg.openfiledirect.index = index;

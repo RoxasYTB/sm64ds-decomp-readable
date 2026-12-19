@@ -1,10 +1,10 @@
 extern "C" int __aeabi_idiv(int a, int b);
 
-extern "C" int approach_angle(short* cur, short target, int divisor, int band, int max_step)
+extern "C" int approach_angle(short* current, short target, int divisor, int band, int max_step)
 {
     int difference;
     short c;
-    c = *cur;
+    c = *current;
     difference = (((long long)(short)(target - c)));
     if (c != target) {
         int step = (short)__aeabi_idiv(difference, divisor);
@@ -13,18 +13,18 @@ extern "C" int approach_angle(short* cur, short target, int divisor, int band, i
                 step = band;
             else if (step < -band)
                 step = (short)-band;
-            *cur = *cur + step;
+            *current = *current + step;
         } else if (difference >= 0) {
-            *cur = *cur + max_step;
-            if ((short)(target - *cur) <= 0)
-                *cur = target;
+            *current = *current + max_step;
+            if ((short)(target - *current) <= 0)
+                *current = target;
         } else {
-            *cur = *cur - max_step;
-            if ((short)(target - *cur) >= 0)
-                *cur = target;
+            *current = *current - max_step;
+            if ((short)(target - *current) >= 0)
+                *current = target;
         }
     }
-    return target - *cur;
+    return target - *current;
 }
 
 void update_angle(short& angle, short target, int divisor, short max_step)
@@ -42,13 +42,13 @@ void update_angle(short& angle, short target, int divisor, short max_step)
 
 int approach_linear2(unsigned char& value, int target, int step)
 {
-    int cur;
+    int current;
     int ip;
     if (step != 0) {
-        cur = value;
-        if (cur > target)
+        current = value;
+        if (current > target)
             step = (short)(-step);
-        ip = (short)(cur + step);
+        ip = (short)(current + step);
         if (step * (ip - target) >= 0) {
             value = target;
             return 1;

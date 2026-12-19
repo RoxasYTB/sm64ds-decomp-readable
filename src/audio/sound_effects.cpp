@@ -63,14 +63,14 @@ void set_sound_range(int mode)
 
 extern "C" void sound2_init(void* owner)
 {
-    int i;
+    int index;
     g_sound2_snd_arc = owner;
-    for (i = 0; i < SOUND_NUM_SCENE_SLOTS; i++)
-        NNS_SndHandleInit(&g_seq_player9_slots[i].handle);
-    for (i = 0; i < SOUND_NUM_UNUSED_SLOTS; i++)
-        NNS_SndHandleInit(&g_seq_player_unused_slots[i].handle);
-    for (i = 0; i < SOUND_NUM_PLAYER_SLOTS; i++)
-        NNS_SndHandleInit(&g_seq_player2_slots[i].handle);
+    for (index = 0; index < SOUND_NUM_SCENE_SLOTS; index++)
+        NNS_SndHandleInit(&g_seq_player9_slots[index].handle);
+    for (index = 0; index < SOUND_NUM_UNUSED_SLOTS; index++)
+        NNS_SndHandleInit(&g_seq_player_unused_slots[index].handle);
+    for (index = 0; index < SOUND_NUM_PLAYER_SLOTS; index++)
+        NNS_SndHandleInit(&g_seq_player2_slots[index].handle);
     NNS_SndHandleInit(&g_seq_player_unused_slot.handle);
     set_sound_range(0);
 }
@@ -164,12 +164,12 @@ extern "C" void sound_set_volume_pan_from_pos(NNSSndHandle* handle, const FxVec3
     NNS_SndPlayerSetTrackPan(handle, g_pan_track_mask, pan);
 }
 
-extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const FxVec3* p, int q)
+extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const FxVec3* p, int follow)
 {
     int t;
     int a;
-    int b = q >> 12;
-    unsigned int n, lo, hi;
+    int b = follow >> 12;
+    unsigned int n, low_bound, high_bound;
     if (handle == 0)
         return;
     if (handle->player == 0)
@@ -177,13 +177,13 @@ extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const
     if (p != 0) {
         a = p->x >> 12;
         n = sound_distance_to(p);
-        hi = g_sound_far_range;
-        if (n < hi) {
-            lo = g_sound_near_range;
-            if (lo > n) {
+        high_bound = g_sound_far_range;
+        if (n < high_bound) {
+            low_bound = g_sound_near_range;
+            if (low_bound > n) {
                 t = SOUND_VOLUME_MAX;
             } else {
-                t = (int)((hi - n) * SOUND_VOLUME_MAX) / (int)(hi - lo);
+                t = (int)((high_bound - n) * SOUND_VOLUME_MAX) / (int)(high_bound - low_bound);
             }
         } else {
             NNS_SndPlayerStopSeq(handle, 0);
@@ -207,24 +207,24 @@ extern "C" void sound_set_volume_pan_from_pos_scaled(NNSSndHandle* handle, const
     NNS_SndPlayerSetTrackPan(handle, g_pan_track_mask, a);
 }
 
-extern "C" void sound_set_volume_pan_pitch_from_pos(NNSSndHandle* handle, const FxVec3* p, int q)
+extern "C" void sound_set_volume_pan_pitch_from_pos(NNSSndHandle* handle, const FxVec3* p, int follow)
 {
     int a = p->x >> 12;
-    int b = q >> 12;
-    unsigned int n, lo, hi;
+    int b = follow >> 12;
+    unsigned int n, low_bound, high_bound;
     int t;
     if (handle == 0)
         return;
     if (handle->player == 0)
         return;
     n = sound_distance_to(p);
-    hi = g_sound_far_range;
-    if (n < hi) {
-        lo = g_sound_near_range;
-        if (lo > n) {
+    high_bound = g_sound_far_range;
+    if (n < high_bound) {
+        low_bound = g_sound_near_range;
+        if (low_bound > n) {
             t = SOUND_VOLUME_MAX;
         } else {
-            t = (int)((hi - n) * SOUND_VOLUME_MAX) / (int)(hi - lo);
+            t = (int)((high_bound - n) * SOUND_VOLUME_MAX) / (int)(high_bound - low_bound);
         }
         if (b < 0) {
             t = SOUND_VOLUME_MAX / 2;
@@ -292,8 +292,8 @@ extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVe
     int a = SOUND_VOLUME_MAX;
     int b = 0;
     NNSSndSeqPlayer* s;
-    int typ, val;
-    int cur, arg;
+    int typ, value;
+    int current, argument;
     int half;
 
     if (slot == 0)
@@ -303,30 +303,30 @@ extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVe
         return;
 
     typ = s->seqNo;
-    val = s->seq_arc_index;
+    value = s->seq_arc_index;
 
     if (typ == NCS_SEQARC_SCENE) {
-        if (val >= NCS_SE_SCT_PYRAMID_SHAKE && val <= NCS_SE_SCT_PYRAMID_EXPLODE) {
+        if (value >= NCS_SE_SCT_PYRAMID_SHAKE && value <= NCS_SE_SCT_PYRAMID_EXPLODE) {
             number = 900;
             den = 200;
             b = 40;
-        } else if (val == NCS_SE_SCT_OUTOFPICTURE) {
+        } else if (value == NCS_SE_SCT_OUTOFPICTURE) {
             b = 120;
             a = SOUND_VOLUME_MAX;
         }
     } else if (typ == NCS_SEQARC_VOICE) {
-        if (val >= NCS_SE_VO_SLEEP0 && val <= NCS_SE_VO_SLEEP1) {
+        if (value >= NCS_SE_VO_SLEEP0 && value <= NCS_SE_VO_SLEEP1) {
             number = 1100;
             den = 200;
         }
     }
 
-    cur = slot->dist;
-    if ((unsigned)cur < (unsigned)den)
-        arg = a;
+    current = slot->dist;
+    if ((unsigned)current < (unsigned)den)
+        argument = a;
     else
-        arg = b + (a - b) * (number - cur) / (number - den);
-    NNS_SndPlayerSetVolume(&slot->handle, arg);
+        argument = b + (a - b) * (number - current) / (number - den);
+    NNS_SndPlayerSetVolume(&slot->handle, argument);
 
     half = p->x >> 12;
     half = half / 2;
@@ -343,14 +343,14 @@ extern "C" Sound3dSlot* sound_pick_voice_slot(const FxVec3* v, int kind, int id)
     void* elem;
     u8 typ;
     u32 pri;
-    int i;
+    int index;
     u32 dist;
     u32 p;
     u32 best_pri;
     u32 best_dist_value;
     int best_idx_value;
     int pick;
-    int count;
+    int total;
     Sound3dSlot* table;
 
     lim = g_sound_far_range;
@@ -369,11 +369,11 @@ extern "C" Sound3dSlot* sound_pick_voice_slot(const FxVec3* v, int kind, int id)
 
     switch (typ) {
         case NCS_PLAYER_SE_PLAYER_TRG:
-            count = SOUND_NUM_PLAYER_SLOTS;
+            total = SOUND_NUM_PLAYER_SLOTS;
             table = g_seq_player2_slots;
             break;
         case NCS_PLAYER_SE_SCENE_TRG:
-            count = g_seq_player9_slot_count;
+            total = g_seq_player9_slot_count;
             table = g_seq_player9_slots;
             break;
         default:
@@ -389,22 +389,22 @@ extern "C" Sound3dSlot* sound_pick_voice_slot(const FxVec3* v, int kind, int id)
         return 0;
     }
 
-    for (i = 0; i < count; i++) {
-        if (table[i].handle.player == 0)
-            pick = i;
+    for (index = 0; index < total; index++) {
+        if (table[index].handle.player == 0)
+            pick = index;
     }
 
     if (pick < 0) {
-        for (i = 0; i < count; i++) {
-            p = table[i].handle.player->prio;
+        for (index = 0; index < total; index++) {
+            p = table[index].handle.player->prio;
             if (best_pri > p) {
                 best_pri = p;
-                best_idx_value = i;
-                best_dist_value = table[i].dist;
+                best_idx_value = index;
+                best_dist_value = table[index].dist;
             } else if (best_pri == p) {
-                if (best_dist_value < (u32)table[i].dist) {
-                    best_dist_value = table[i].dist;
-                    best_idx_value = i;
+                if (best_dist_value < (u32)table[index].dist) {
+                    best_dist_value = table[index].dist;
+                    best_idx_value = index;
                 }
             }
         }
@@ -419,7 +419,7 @@ extern "C" Sound3dSlot* sound_pick_voice_slot(const FxVec3* v, int kind, int id)
     if (pick < 0) {
         return 0;
     }
-    if (pick >= 0 && pick < count) {
+    if (pick >= 0 && pick < total) {
         NNS_SndPlayerStopSeq(&table[pick].handle, 1);
         NNS_SndHandleReleaseSeq(&table[pick].handle);
         table[pick].dist = dist;

@@ -159,11 +159,11 @@ struct BCAFile;
 extern ModelFileRef g_scale_up_kinoko_model_file;
 extern short vec3_horz_angle(const FxVec3* a, const FxVec3* b);
 extern void matrix4_x3_from_rotation_y(Mat4x3* m, int angle);
-extern void MTX_MultVec43(const VecFx32* in, const Mat4x3* m, VecFx32* out);
+extern void MTX_MultVec43(const VecFx32* input, const Mat4x3* m, VecFx32* output);
 extern void MTX_Concat43(void* dst, void* a, void* b);
 extern dCamera_c* g_camera;
 extern union Mat4x3 g_scratch_mtx;
-extern void vec3_sub(FxVec3* out, const FxVec3* a, const FxVec3* b);
+extern void vec3_sub(FxVec3* output, const FxVec3* a, const FxVec3* b);
 extern fx32 vec3_horz_len(const FxVec3* v);
 extern int vec3_approach_horz(FxVec3*, FxVec3*, int);
 }
@@ -184,7 +184,7 @@ daKing_Donketu_c::~daKing_Donketu_c()
 
 void daKing_Donketu_c::renew_looped_particles()
 {
-    FxVec3 pos, in, out;
+    FxVec3 pos, input, output;
     int y;
     pos.x = m_pos.x;
     y = m_pos.y;
@@ -193,17 +193,17 @@ void daKing_Donketu_c::renew_looped_particles()
     pos.y = y + FX_MUL(m_scale.x, FX32_CONST(30));
 
     vec3_horz_angle(&m_pos, &m_spawn_pos);
-    in.z = 0;
-    in.z = FX32_CONST(200);
-    in.x = 0;
-    in.y = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.z = 0;
+    input.z = FX32_CONST(200);
+    input.x = 0;
+    input.y = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
-    pos.x = pos.x + out.x;
-    pos.z = pos.z + out.z;
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
+    pos.x = pos.x + output.x;
+    pos.z = pos.z + output.z;
     mParticleId0 = ParticleFx::EffectSystem::New(mParticleId0, KING_DONKETU_PTCL_STEP_A, pos.x, pos.y, pos.z, 0, 0);
     mParticleId1 = ParticleFx::EffectSystem::New(mParticleId1, KING_DONKETU_PTCL_STEP_B, pos.x, pos.y, pos.z, 0, 0);
     if (mParticleId0 != 0) {
@@ -511,7 +511,7 @@ int daKing_Donketu_c::enter_defeat_cutscene3()
 int daKing_Donketu_c::update_defeat_cutscene2()
 {
     struct FxVec3 msgpos[2];
-    struct FxVec3 la, ps, in, out;
+    struct FxVec3 la, ps, input, output;
     daPly_c* player;
     dCamera_c* cam;
 
@@ -536,12 +536,12 @@ int daKing_Donketu_c::update_defeat_cutscene2()
 
     cam->set_flag_3();
 
-    in.x = 0;
-    in.y = 0;
-    in.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.x = 0;
+    input.y = 0;
+    input.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
 
     la.x = m_spawn_pos.x;
     la.y = m_spawn_pos.y;
@@ -551,14 +551,14 @@ int daKing_Donketu_c::update_defeat_cutscene2()
     ps.z = m_pos.z;
 
     la.y -= FX32_CONST(768);
-    in.z = -FX32_CONST(1374);
+    input.z = -FX32_CONST(1374);
 
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
-    ps.x = ps.x + out.x;
+    ps.x = ps.x + output.x;
     ps.y = ps.y + FX32_CONST(512);
-    ps.z = ps.z + out.z;
+    ps.z = ps.z + output.z;
 
     cam->set_look_at(la);
     cam->set_pos(ps);
@@ -587,7 +587,7 @@ int daKing_Donketu_c::enter_defeat_cutscene2()
 
 int daKing_Donketu_c::update_defeat_cutscene1()
 {
-    struct FxVec3 look, pos, in, out;
+    struct FxVec3 look, pos, input, output;
     daPly_c* player;
     dCamera_c* cam;
 
@@ -609,12 +609,12 @@ int daKing_Donketu_c::update_defeat_cutscene1()
     cam = g_camera;
     cam->set_flag_3();
 
-    in.x = 0;
-    in.y = 0;
-    in.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.x = 0;
+    input.y = 0;
+    input.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
 
     look.x = m_pos.x;
     look.y = m_pos.y;
@@ -624,14 +624,14 @@ int daKing_Donketu_c::update_defeat_cutscene1()
     pos.z = m_spawn_pos.z;
 
     look.y += FX32_CONST(256);
-    in.z = -FX32_CONST(1436);
+    input.z = -FX32_CONST(1436);
 
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
     pos.y -= FX32_CONST(256);
-    pos.x = pos.x + out.x;
-    pos.z = pos.z + out.z;
+    pos.x = pos.x + output.x;
+    pos.z = pos.z + output.z;
 
     cam->set_look_at(look);
     cam->set_pos(pos);
@@ -808,21 +808,21 @@ int daKing_Donketu_c::update_waypoint_hop()
     {
         short hz = vec3_horz_angle(&m_pos, &v);
         short vt = vec3_vert_angle(&m_pos, &v);
-        FxVec3 in;
-        FxVec3 out;
+        FxVec3 input;
+        FxVec3 output;
         approach_linear(m_prev_angle.y, hz, DEG(11.25));
-        in.x = 0;
-        in.y = 0;
-        in.z = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
-        in.z = FX32_CONST(80);
+        input.x = 0;
+        input.y = 0;
+        input.z = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
+        input.z = FX32_CONST(80);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, hz);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, vt);
-        MTX_MultVec43(&in, &g_scratch_mtx, &out);
-        m_speed.x = out.x;
-        m_speed.z = out.z;
+        MTX_MultVec43(&input, &g_scratch_mtx, &output);
+        m_speed.x = output.x;
+        m_speed.z = output.z;
     }
     if (m_with_mesh_clsn.is_on_ground() != 0) {
         m_landed_waypoint = m_waypoint_cursor;
@@ -879,24 +879,24 @@ int daKing_Donketu_c::update_first_waypoint_hop()
     {
         short hz = vec3_horz_angle(&m_pos, &v);
         short vt = vec3_vert_angle(&m_pos, &v);
-        FxVec3 in;
-        FxVec3 out;
-        in.z = 0;
-        in.x = 0;
-        in.y = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
-        in.z = FX32_CONST(40);
+        FxVec3 input;
+        FxVec3 output;
+        input.z = 0;
+        input.x = 0;
+        input.y = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
+        input.z = FX32_CONST(40);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, hz);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, vt);
-        MTX_MultVec43(&in, &g_scratch_mtx, &out);
-        m_speed.x = out.x;
+        MTX_MultVec43(&input, &g_scratch_mtx, &output);
+        m_speed.x = output.x;
         if (m_state_scratch != 0 || m_speed.y < 0) {
-            m_speed.y = out.y;
+            m_speed.y = output.y;
             m_state_scratch = 1;
         }
-        m_speed.z = out.z;
+        m_speed.z = output.z;
     }
     if (m_with_mesh_clsn.is_on_ground() != 0) {
         m_landed_waypoint = m_waypoint_cursor;
@@ -947,8 +947,8 @@ int daKing_Donketu_c::enter_defeat_fall()
 
 int daKing_Donketu_c::update_edge_wobble()
 {
-    FxVec3 in;
-    FxVec3 out;
+    FxVec3 input;
+    FxVec3 output;
 
     m_vert_accel = 0;
     m_horz_speed = 0;
@@ -968,19 +968,19 @@ int daKing_Donketu_c::update_edge_wobble()
             m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_HOLDOUT_LV, m_cam_space_pos, 0
     );
 
-    in.z = 0;
-    in.z = FX32_CONST(120);
-    in.x = 0;
-    in.y = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.z = 0;
+    input.z = FX32_CONST(120);
+    input.x = 0;
+    input.y = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
     matrix4_x3_from_rotation_y(&g_scratch_mtx, (s16)(m_angle.y + DEG(180)));
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
-    in.x = m_edge_pos.x + out.x;
-    in.y = m_edge_pos.y;
-    in.z = m_edge_pos.z + out.z;
-    vec3_approach_horz(&m_pos, &in, FX32_CONST(20));
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
+    input.x = m_edge_pos.x + output.x;
+    input.y = m_edge_pos.y;
+    input.z = m_edge_pos.z + output.z;
+    vec3_approach_horz(&m_pos, &input, FX32_CONST(20));
     m_angle.y = vec3_horz_angle(&m_pos, &m_spawn_pos);
     m_prev_angle.y = m_angle.y + DEG(180);
     m_state_scratch += DEG(7.03125);
@@ -1401,7 +1401,7 @@ void daKing_Donketu_c::update_model_and_shadow()
 {
     int sh;
     FxVec3 v;
-    FxVec3 out;
+    FxVec3 output;
     void* m;
     Mat4x3* saved;
     int i;
@@ -1426,10 +1426,10 @@ void daKing_Donketu_c::update_model_and_shadow()
         p->x = g_scratch_mtx.t.x;
         p->y = g_scratch_mtx.t.y;
         p->z = g_scratch_mtx.t.z;
-        vec3_lsl(&out, p, sh);
-        m_foot_pos[i].x = out.x;
-        m_foot_pos[i].y = out.y;
-        m_foot_pos[i].z = out.z;
+        vec3_lsl(&output, p, sh);
+        m_foot_pos[i].x = output.x;
+        m_foot_pos[i].y = output.y;
+        m_foot_pos[i].z = output.z;
         p++;
     }
 

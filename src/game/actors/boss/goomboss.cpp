@@ -321,16 +321,16 @@ daKuriKing_c::~daKuriKing_c()
 
 void daKuriKing_c::set_defeat_talk_camera()
 {
-    struct FxVec3 look, pos, in, out;
+    struct FxVec3 look, pos, input, output;
     dCamera_c* cam;
     cam = g_camera;
     cam->set_flag_3();
-    in.x = 0;
-    in.y = 0;
-    in.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.x = 0;
+    input.y = 0;
+    input.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
     look.x = this->m_pos.x;
     look.y = this->m_pos.y;
     look.z = this->m_pos.z;
@@ -338,12 +338,12 @@ void daKuriKing_c::set_defeat_talk_camera()
     pos.y = this->m_pos.y;
     pos.z = this->m_pos.z;
     look.y += FX32_CONST(416);
-    in.z = FX32_CONST(1436);
+    input.z = FX32_CONST(1436);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
-    pos.x = pos.x + out.x;
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
+    pos.x = pos.x + output.x;
     pos.y = pos.y + FX32_CONST(768);
-    pos.z = pos.z + out.z;
+    pos.z = pos.z + output.z;
     cam->set_look_at(look);
     cam->set_pos(pos);
 }
@@ -505,10 +505,10 @@ void daKuriKing_c::update_defeat()
                     while (1) {
                         if (!is_in_yoshi_mouth(actor)) {
                             FxVec3 v2;
-                            s32* src = &actor->m_pos.x;
-                            v2.x = src[0];
-                            v2.y = src[1];
-                            v2.z = src[2];
+                            s32* source = &actor->m_pos.x;
+                            v2.x = source[0];
+                            v2.y = source[1];
+                            v2.z = source[2];
                             this->poof_dust_at(v2);
                             actor->fBase_c::mark_for_destruction();
                             this->m_timer = KURI_KING_COPY_POOF_TIMER_FRAMES;
@@ -1007,14 +1007,14 @@ void daKuriKing_c::turn_if_player_behind()
 FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
 {
     FxVec3 result;
-    FxVec3* out = &result;
+    FxVec3* output = &result;
     int n;
 
     n = n_;
 
-    out->x = m_pos.x;
-    out->y = m_pos.y;
-    out->z = m_pos.z;
+    output->x = m_pos.x;
+    output->y = m_pos.y;
+    output->z = m_pos.z;
 
     if (closest_player()->param1 == PLAYER_CHAR_YOSHI) {
         int rem;
@@ -1042,9 +1042,9 @@ FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
                 + (s16)(rem * KURI_KING_GOOMBA_ARC_STEP);
         prod = m_direction * sum;
         difference = (m_walk_angle + m_max_walk_speed) - prod;
-        out->x = FX_MUL(scale, FX_SinIdx((u16)(s16)difference >> 4));
-        out->y += FX32_CONST(50);
-        out->z = FX_MUL(scale, FX_CosIdx((u16)(s16)difference >> 4));
+        output->x = FX_MUL(scale, FX_SinIdx((u16)(s16)difference >> 4));
+        output->y += FX32_CONST(50);
+        output->z = FX_MUL(scale, FX_CosIdx((u16)(s16)difference >> 4));
     } else {
         int lim;
         int one;
@@ -1079,9 +1079,9 @@ FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
         prod2 = m_direction * sum2;
         prod3 = sign * prod2;
         diff2 = (m_walk_angle + m_walk_speed) - prod3;
-        out->x = FX_MUL(scale2, FX_SinIdx((u16)(s16)diff2 >> 4));
-        out->y += FX32_CONST(50);
-        out->z = FX_MUL(scale2, FX_CosIdx((u16)(s16)diff2 >> 4));
+        output->x = FX_MUL(scale2, FX_SinIdx((u16)(s16)diff2 >> 4));
+        output->y += FX32_CONST(50);
+        output->z = FX_MUL(scale2, FX_CosIdx((u16)(s16)diff2 >> 4));
     }
     return result;
 }
@@ -1112,27 +1112,27 @@ void daKuriKing_c::update_max_walk_speed()
 
 void daKuriKing_c::spawn_hit_particles(dActor_c* other, dCcAcPos_c* clsn, int mode)
 {
-    FxVec3 v, dst, src, delta;
+    FxVec3 v, dest, source, delta;
     s32 a_x, a_y;
     s32 i_x, i_y;
     s32 s, w;
 
-    dst.x = this->m_pos.x;
-    dst.y = this->m_pos.y;
-    dst.z = this->m_pos.z;
+    dest.x = this->m_pos.x;
+    dest.y = this->m_pos.y;
+    dest.z = this->m_pos.z;
     {
         FxVec3* pv = &other->m_pos;
-        src.x = pv->x;
-        src.y = pv->y;
-        src.z = pv->z;
+        source.x = pv->x;
+        source.y = pv->y;
+        source.z = pv->z;
     }
     {
-        s32 dy = clsn->height;
+        s32 delta_y = clsn->height;
         w = clsn->radius;
-        dst.y += dy;
+        dest.y += delta_y;
     }
-    src.y += FX32_CONST(70);
-    vec3_sub(&delta, &src, &dst);
+    source.y += FX32_CONST(70);
+    vec3_sub(&delta, &source, &dest);
 
     v.x = delta.x;
     v.y = delta.y;
@@ -1141,17 +1141,17 @@ void daKuriKing_c::spawn_hit_particles(dActor_c* other, dCcAcPos_c* clsn, int mo
     a_y = CoreLib::atan2(v.y, vec3_horz_len(&v));
 
     s = FX_MUL(w, FX_CosIdx((u16)a_y >> 4));
-    dst.x += FX_MUL(s, FX_SinIdx((u16)a_x >> 4));
-    dst.y += FX_MUL(w, FX_SinIdx((u16)a_y >> 4));
-    dst.z += FX_MUL(s, FX_CosIdx((u16)a_x >> 4));
+    dest.x += FX_MUL(s, FX_SinIdx((u16)a_x >> 4));
+    dest.y += FX_MUL(w, FX_SinIdx((u16)a_y >> 4));
+    dest.z += FX_MUL(s, FX_CosIdx((u16)a_x >> 4));
 
     switch (mode) {
         case 0:
-            ParticleFx::EffectSystem::new_simple(PTCL_ENEMY_HIT, dst.x, dst.y, dst.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_ENEMY_HIT, dest.x, dest.y, dest.z);
             break;
         case 1:
-            ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, dst.x, dst.y, dst.z);
-            ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, dst.x, dst.y, dst.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_A, dest.x, dest.y, dest.z);
+            ParticleFx::EffectSystem::new_simple(PTCL_KNOCK_AWAY_B, dest.x, dest.y, dest.z);
             break;
     }
 }
@@ -1306,9 +1306,9 @@ void daKuriKing_c::handle_cylinder_hits()
     spawn_hit_particles(player, cur, 1);
 }
 
-void kuri_king_get_bone_world_pos(FxVec3* out, daKuriKing_c* self, int bone)
+void kuri_king_get_bone_world_pos(FxVec3* output, daKuriKing_c* self, int bone)
 {
-    FxVec3* v = out;
+    FxVec3* v = output;
     Mat4x3* bone_mat;
     v->x = 0;
     v->y = 0;

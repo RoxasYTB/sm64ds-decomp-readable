@@ -546,7 +546,7 @@ void daSanbo_c::handle_attacks()
     int dist;
     s16 cosine;
     int dist2;
-    unsigned int flags;
+    unsigned int flag_bits;
     int state;
     daSanbo_c* prev;
     struct FxVec3 pos;
@@ -599,11 +599,11 @@ void daSanbo_c::handle_attacks()
             return;
     }
 
-    flags = md_cc_ac_c.hit_flags;
-    if (!(flags & DCC_YOSHI_TONGUE)) {
+    flag_bits = md_cc_ac_c.hit_flags;
+    if (!(flag_bits & DCC_YOSHI_TONGUE)) {
         daPly_c* player = (daPly_c*)other;
 
-        if (flags & DCC_FIRE) {
+        if (flag_bits & DCC_FIRE) {
             x = m_pos.x;
             z = m_pos.z;
             y = m_pos.y + FX32_CONST(60);
@@ -616,7 +616,7 @@ void daSanbo_c::handle_attacks()
             Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
             m_hit_actor = player;
             change_state(STATE_KNOCKBACK);
-        } else if ((flags & SANBO_HIT_MASK) || player->is_on_shell() != 0 || player->m_is_metal != 0) {
+        } else if ((flag_bits & SANBO_HIT_MASK) || player->is_on_shell() != 0 || player->m_is_metal != 0) {
             Audio::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
             m_hit_actor = player;
             change_state(STATE_KNOCKBACK);

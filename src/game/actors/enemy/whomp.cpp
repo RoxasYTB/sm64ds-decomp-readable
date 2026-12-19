@@ -1566,19 +1566,19 @@ int daBtn_c::push_nearest_player()
         if (hs < 0)
             hs = -hs;
         if (hs <= FX32_CONST(225)) {
-            int vx, vy, vz;
+            int vel_x, vel_y, vel_z;
             int i;
             sin2 = FX_SinIdx((u16)rangle >> 4);
             cos2 = FX_CosIdx((u16)rangle >> 4);
-            vx = v[0];
-            vy = v[1];
-            vz = v[2];
-            nx = sin2 * BTN_PUSH_DIST + vx;
-            nz = cos2 * BTN_PUSH_DIST + vz;
+            vel_x = v[0];
+            vel_y = v[1];
+            vel_z = v[2];
+            nx = sin2 * BTN_PUSH_DIST + vel_x;
+            nz = cos2 * BTN_PUSH_DIST + vel_z;
             i = m_nearest_player;
             player = m_players[i];
             player->m_pos.x = nx;
-            player->m_pos.y = vy;
+            player->m_pos.y = vel_y;
             player->m_pos.z = nz;
             return 1;
         }

@@ -63,12 +63,12 @@ typedef struct {
 extern B3 s_bca_track_key_stride;
 extern const struct B3C s_bca_angle_key_stride;
 
-int bca_interpolate_track(int v, int idx, int shift, int flag, int* tbl)
+int bca_interpolate_track(int v, int index, int shift, int flag, int* tbl)
 {
     B3 buf;
     int rem;
     int hi;
-    int lo;
+    int low_bound;
     int frac;
     int aligned;
     int base;
@@ -78,32 +78,32 @@ int bca_interpolate_track(int v, int idx, int shift, int flag, int* tbl)
         return tbl[0];
 
     if (shift == 0)
-        return tbl[idx];
+        return tbl[index];
 
     base = ((v - 1) >> shift) << shift;
-    t = idx >> shift;
+    t = index >> shift;
 
-    if (idx >= base)
-        return tbl[t + (idx - base)];
+    if (index >= base)
+        return tbl[t + (index - base)];
 
-    lo = tbl[t];
+    low_bound = tbl[t];
     hi = tbl[t + 1];
     aligned = t << shift;
-    rem = idx - aligned;
+    rem = index - aligned;
     buf = s_bca_track_key_stride;
 
     frac = buf.b[shift] - rem;
 
     if (rem != 0)
-        return (lo * frac + hi * rem) >> shift;
+        return (low_bound * frac + hi * rem) >> shift;
 
-    return lo;
+    return low_bound;
 }
 
 unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short* tbl)
 {
     int i, frac;
-    short lo, hi, srange, sfrac;
+    short low_bound, hi, srange, sfrac;
     struct B3C buf;
 
     if (a3 == 0)
@@ -119,7 +119,7 @@ unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short* t
     }
 
     frac = a1 - (i << shift);
-    lo = tbl[i];
+    low_bound = tbl[i];
     hi = tbl[i + 1];
 
     buf = s_bca_angle_key_stride;
@@ -128,16 +128,16 @@ unsigned short bca_interpolate_angle(int a0, int a1, int shift, int a3, short* t
     srange = (short)(buf.b[shift] - sfrac);
 
     if (sfrac == 0)
-        return lo;
+        return low_bound;
 
-    if (abs(lo - hi) >= BCA_ANGLE_RANGE / 2) {
-        if (lo > hi)
+    if (abs(low_bound - hi) >= BCA_ANGLE_RANGE / 2) {
+        if (low_bound > hi)
             hi = (short)(hi + BCA_ANGLE_RANGE);
         else
-            lo = (short)(lo + BCA_ANGLE_RANGE);
-        return (unsigned short)((unsigned short)((hi * sfrac + lo * srange) >> shift) & BCA_ANGLE_MASK);
+            low_bound = (short)(low_bound + BCA_ANGLE_RANGE);
+        return (unsigned short)((unsigned short)((hi * sfrac + low_bound * srange) >> shift) & BCA_ANGLE_MASK);
     }
-    return (unsigned short)((lo * srange + hi * sfrac) >> shift);
+    return (unsigned short)((low_bound * srange + hi * sfrac) >> shift);
 }
 
 void bca_sample_bone(Ctx* ctx, Src* s, int a2, Dst* d)

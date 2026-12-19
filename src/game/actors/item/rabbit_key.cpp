@@ -207,7 +207,7 @@ int daObj_Mip_Key_c::state_carried_enter()
 int daObj_Mip_Key_c::state_loose()
 {
     FxVec3 v;
-    FxVec3 out;
+    FxVec3 output;
     FxVec3 pp;
     daPly_c* player;
     FxVec3* ppos;
@@ -225,9 +225,9 @@ int daObj_Mip_Key_c::state_loose()
     v.x = 0;
     v.y = 0;
     v.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
     pp.x = ppos->x;
     pp.y = ppos->y;
     pp.z = ppos->z;
@@ -236,10 +236,10 @@ int daObj_Mip_Key_c::state_loose()
     v.z = FX32_CONST(20);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_prev_angle.x);
-    MTX_MultVec43(&v, &g_scratch_mtx, &out);
-    approach_linear(m_speed.x, out.x, FX32_ONE);
-    approach_linear(m_speed.y, out.y, FX32_ONE);
-    approach_linear(m_speed.z, out.z, FX32_ONE);
+    MTX_MultVec43(&v, &g_scratch_mtx, &output);
+    approach_linear(m_speed.x, output.x, FX32_ONE);
+    approach_linear(m_speed.y, output.y, FX32_ONE);
+    approach_linear(m_speed.z, output.z, FX32_ONE);
     if (pp.y + FX32_CONST(100) > m_pos.y) {
         m_player = player;
         change_state(&s_mip_key_carried_state);

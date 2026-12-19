@@ -331,17 +331,17 @@ extern void SND_AssignWaveArc(struct SNDBankData* bank, int index, struct SNDWav
 extern int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct S82* archive, u32 idx);
 extern int NNS_FndUnmountArchive(struct S82* self);
 extern unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* o, unsigned int i);
-extern int NNS_FndMountArchive(struct S82* self, char* name, char* p);
-extern int is_valid_archive_binary(void* p);
+extern int NNS_FndMountArchive(struct S82* self, char* name, char* cursor);
+extern int is_valid_archive_binary(void* cursor);
 extern void sound_engine_end_sleep(void);
 extern void begin_sleep(void);
 extern void NNS_SndMain(void);
 extern void NNS_SndInit(void);
 extern int NNS_SndFreeAlarm(unsigned int bit);
 extern int NNS_SndAllocAlarm(void);
-extern void NNS_SndUnlockCapture(int mask);
-extern int NNS_SndLockCapture(unsigned int mask);
-extern void NNS_SndUnlockChannel(unsigned int mask);
+extern void NNS_SndUnlockCapture(int bit_mask);
+extern int NNS_SndLockCapture(unsigned int bit_mask);
+extern void NNS_SndUnlockChannel(unsigned int bit_mask);
 extern int NNS_SndLockChannel(unsigned int a);
 extern void NNSi_SndInitResourceMgr(void);
 extern void set_player_priority(NNSSndSeqPlayer* player, int prio);
@@ -374,7 +374,7 @@ extern void sound_stream_release(struct C* c);
 extern void sound_stream_stop_and_release(struct C* obj);
 extern void sound_stream_set_volume(struct C* c, int volume);
 extern void sound_stream_end_sleep(struct C* c);
-extern void sound_stream_begin_sleep(struct C* p);
+extern void sound_stream_begin_sleep(struct C* cursor);
 extern void sound_stream_stop(struct C* o);
 extern void sound_stream_unlock_channels(struct C* o);
 extern void capture_thread_main(void* arg);
@@ -633,10 +633,10 @@ extern "C" void stream_player_free(StreamPlayer* self)
         node = next;
     }
     OS_RestoreInterrupts(saved_irq);
-    u32* p = &self->uf0;
-    *p &= ~1u;
-    *p &= ~4u;
-    *p &= ~2u;
+    u32* cursor = &self->uf0;
+    *cursor &= ~1u;
+    *cursor &= ~4u;
+    *cursor &= ~2u;
 }
 
 extern "C" void stream_player_drop_channel_use(StreamPlayer* self)
@@ -1564,26 +1564,26 @@ extern "C" void NNSi_SndCaptureInit(void)
 
 extern "C" void NNSi_SndCaptureMain(void)
 {
-    T* g = &s_capture_stream;
+    T* green = &s_capture_stream;
     NNSSndFader* sub;
     int v;
-    if (g->f0 == 0)
+    if (green->f0 == 0)
         return;
-    if (g->f4 != 0)
+    if (green->f4 != 0)
         return;
-    sub = &g->fade;
+    sub = &green->fade;
     NNSi_SndFaderUpdate(sub);
-    if (g->f48 != 0) {
+    if (green->f48 != 0) {
         if (NNSi_SndFaderIsFinished(sub) != 0) {
             NNSi_SndCaptureStop();
             return;
         }
     }
     v = NNSi_SndFaderGet(sub) >> 8;
-    if (v == g->f4c)
+    if (v == green->f4c)
         return;
-    SND_SetChannelVolume(g->f20, v, 0);
-    g->f4c = v;
+    SND_SetChannelVolume(green->f20, v, 0);
+    green->f4c = v;
 }
 
 extern "C" int
@@ -1654,14 +1654,14 @@ extern "C" int NNSi_SndCaptureStart(
     int stereo;
     int handle;
     int chunk;
-    T* g;
+    T* green;
 
     dd = (int)((d) & ~0ULL);
     pp8 = (int)((p8) & ~0ULL);
     pp10 = (int)((p10) & ~0ULL);
 
     handle = -1;
-    g = &s_capture_stream;
+    green = &s_capture_stream;
     DC_FlushRange((void*)b, dd);
     DC_FlushRange((void*)c, dd);
     stereo = p5 == 1;
@@ -1706,7 +1706,7 @@ extern "C" int NNSi_SndCaptureStart(
         SND_SetupChannelPcm(3, fmt1, (void*)c, pp8 != 0 ? 1 : 2, 0, qlen, pp10, 0, align, p12);
         SND_SetupCapture(1, fmt2, (void*)c, qlen, pp8, p6, p7);
         if (handle >= 0) {
-            SND_SetupAlarm(handle, total + chunk, total, alarm_fired_callback, g);
+            SND_SetupAlarm(handle, total + chunk, total, alarm_fired_callback, green);
         }
         if (a == 1) {
             SND_SetOutputSelector(3, 3, 1, 1);
@@ -1716,24 +1716,24 @@ extern "C" int NNSi_SndCaptureStart(
         else
             m = 0;
         SND_StartTimer(mode, 3, m, 0);
-        g->f0 = 1;
-        g->f4 = a;
-        g->f1c = 0xa;
-        g->f20 = mode;
-        g->f24 = 3;
-        g->f28 = handle;
-        g->f8 = p5;
-        g->fc = b;
-        g->f10 = c;
-        g->f14 = dd;
-        g->f18 = 0;
-        g->f2c = p13;
-        g->f30 = (void (*)(int, int, int, int, int))p14;
-        g->f34 = p15;
-        g->f4c = pp10;
-        NNSi_SndFaderInit(&g->fade);
-        NNSi_SndFaderSet(&g->fade, pp10 << 8, 1);
-        g->f48 = 0;
+        green->f0 = 1;
+        green->f4 = a;
+        green->f1c = 0xa;
+        green->f20 = mode;
+        green->f24 = 3;
+        green->f28 = handle;
+        green->f8 = p5;
+        green->fc = b;
+        green->f10 = c;
+        green->f14 = dd;
+        green->f18 = 0;
+        green->f2c = p13;
+        green->f30 = (void (*)(int, int, int, int, int))p14;
+        green->f34 = p15;
+        green->f4c = pp10;
+        NNSi_SndFaderInit(&green->fade);
+        NNSi_SndFaderSet(&green->fade, pp10 << 8, 1);
+        green->f48 = 0;
         return 1;
     }
 }
@@ -1742,9 +1742,9 @@ extern "C" void NNSi_SndCaptureStop(void)
 {
     struct T* d = &s_capture_stream;
     int has = (d->f28 >= 0);
-    int mask = has ? (1 << d->f28) : 0;
+    int bit_mask = has ? (1 << d->f28) : 0;
 
-    SND_StopTimer(d->f20, d->f24, mask, 0);
+    SND_StopTimer(d->f20, d->f24, bit_mask, 0);
     if (has) {
         u32 x = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
@@ -1767,39 +1767,39 @@ extern "C" void NNSi_SndCaptureBeginSleep(void)
 {
     struct T* G = &s_capture_stream;
     int sh;
-    int mask;
-    u32 p;
+    int bit_mask;
+    u32 cursor;
     if (G->f0 == 0)
         return;
     sh = G->f28;
     if (sh >= 0)
-        mask = 1 << sh;
+        bit_mask = 1 << sh;
     else
-        mask = 0;
-    SND_StopTimer(G->f20, G->f24, mask, 0);
-    p = SND_GetCurrentCommandTag();
+        bit_mask = 0;
+    SND_StopTimer(G->f20, G->f24, bit_mask, 0);
+    cursor = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(p);
+    SND_WaitForCommandProc(cursor);
 }
 
 extern "C" void NNSi_SndCaptureEndSleep(void)
 {
-    T* g = &s_capture_stream;
+    T* green = &s_capture_stream;
     volatile int a;
     volatile int b;
-    if (g->f0 == 0)
+    if (green->f0 == 0)
         return;
-    g->f18 = 0;
+    green->f18 = 0;
     a = 0;
-    MI_CpuFill32((void*)g->fc, a, g->f14);
+    MI_CpuFill32((void*)green->fc, a, green->f14);
     b = 0;
-    MI_CpuFill32((void*)g->f10, b, g->f14);
-    DC_FlushRange((void*)g->fc, g->f14);
-    DC_FlushRange((void*)g->f10, g->f14);
+    MI_CpuFill32((void*)green->f10, b, green->f14);
+    DC_FlushRange((void*)green->fc, green->f14);
+    DC_FlushRange((void*)green->f10, green->f14);
     {
-        int sh = g->f28;
-        int mask = (sh >= 0) ? (1 << sh) : 0;
-        SND_StartTimer(g->f20, g->f24, mask, 0);
+        int sh = green->f28;
+        int bit_mask = (sh >= 0) ? (1 << sh) : 0;
+        SND_StartTimer(green->f20, green->f24, bit_mask, 0);
     }
 }
 
@@ -1868,11 +1868,11 @@ extern "C" void sound_stream_stop(struct C* o)
     }
 }
 
-extern "C" void sound_stream_begin_sleep(struct C* p)
+extern "C" void sound_stream_begin_sleep(struct C* cursor)
 {
-    if (!((p->fc << 30) >> 31))
+    if (!((cursor->fc << 30) >> 31))
         return;
-    SND_StopTimer(p->f2c, 0, 1 << p->f28, 0);
+    SND_StopTimer(cursor->f2c, 0, 1 << cursor->f28, 0);
     u32 x = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(x);
@@ -1908,13 +1908,13 @@ extern "C" void sound_stream_set_volume(struct C* c, int volume)
 extern "C" void sound_stream_stop_and_release(struct C* obj)
 {
     if ((obj->fc << 0x1e) >> 0x1f) {
-        u32 p;
+        u32 cursor;
         int* flags = &obj->fc;
         SND_StopTimer(obj->f2c, 0, 1 << obj->f28, 0);
         *flags &= ~SND_STREAM_FLAG_TIMER_ON;
-        p = SND_GetCurrentCommandTag();
+        cursor = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
-        SND_WaitForCommandProc(p);
+        SND_WaitForCommandProc(cursor);
     }
     sound_stream_release(obj);
 }
@@ -1965,10 +1965,10 @@ extern "C" void NNSi_SndPlayerMain(void)
 {
     NNSSndSeqPlayer* node;
     NNSSndSeqPlayer* next;
-    unsigned int mask;
+    unsigned int bit_mask;
     int v;
 
-    mask = SND_GetPlayerStatus();
+    bit_mask = SND_GetPlayerStatus();
     node = (NNSSndSeqPlayer*)NNS_FndGetNextListObject(&s_prio_list, 0);
     if (node == 0) {
         return;
@@ -1980,7 +1980,7 @@ extern "C" void NNSi_SndPlayerMain(void)
                 node->startFlag = 1;
             }
         }
-        if (node->startFlag != 0 && (mask & (1 << node->player_no)) == 0) {
+        if (node->startFlag != 0 && (bit_mask & (1 << node->player_no)) == 0) {
             shutdown_player(node);
         } else {
             int t1, t2, t3;
@@ -2041,11 +2041,11 @@ extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int fade)
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int idx, int fade)
 {
     int i;
-    NNSSndSeqPlayer* p = s_seq_player;
+    NNSSndSeqPlayer* cursor = s_seq_player;
     SoundPlaybackRecord* player = &s_player[idx];
-    for (i = 0; i < 16; i++, p++) {
-        if (p->status != 0 && p->player == player) {
-            NNSi_SndPlayerStopSeq(p, fade);
+    for (i = 0; i < 16; i++, cursor++) {
+        if (cursor->status != 0 && cursor->player == player) {
+            NNSi_SndPlayerStopSeq(cursor, fade);
         }
     }
 }
@@ -2162,11 +2162,11 @@ extern "C" void NNS_SndPlayerSetTempoRatio(NNSSndHandle* handle, int ratio)
 
 extern "C" void NNS_SndPlayerSetSeqNo(NNSSndHandle* handle, int seqNo)
 {
-    NNSSndSeqPlayer* p = handle->player;
-    if (p != 0) {
-        p->seqType = 1;
-        p = handle->player;
-        p->seqNo = seqNo;
+    NNSSndSeqPlayer* cursor = handle->player;
+    if (cursor != 0) {
+        cursor->seqType = 1;
+        cursor = handle->player;
+        cursor->seqNo = seqNo;
     }
 }
 
@@ -2391,38 +2391,38 @@ extern "C" int NNS_SndLockChannel(unsigned int a)
     return 1;
 }
 
-extern "C" void NNS_SndUnlockChannel(unsigned int mask)
+extern "C" void NNS_SndUnlockChannel(unsigned int bit_mask)
 {
-    if (mask == 0)
+    if (bit_mask == 0)
         return;
-    SND_UnlockChannel(mask, 0);
-    s_channel_lock &= ~mask;
+    SND_UnlockChannel(bit_mask, 0);
+    s_channel_lock &= ~bit_mask;
 }
 
-extern "C" int NNS_SndLockCapture(unsigned int mask)
+extern "C" int NNS_SndLockCapture(unsigned int bit_mask)
 {
-    if (mask & s_capture_lock)
+    if (bit_mask & s_capture_lock)
         return 0;
-    s_capture_lock = s_capture_lock | mask;
+    s_capture_lock = s_capture_lock | bit_mask;
     return 1;
 }
 
-extern "C" void NNS_SndUnlockCapture(int mask)
+extern "C" void NNS_SndUnlockCapture(int bit_mask)
 {
-    s_capture_lock &= ~mask;
+    s_capture_lock &= ~bit_mask;
 }
 
 extern "C" int NNS_SndAllocAlarm(void)
 {
     int i;
-    int mask = 1;
+    int bit_mask = 1;
     unsigned int v = s_alarm_lock;
     for (i = 0; i < 8; i++) {
-        if ((v & mask) == 0) {
-            s_alarm_lock |= mask;
+        if ((v & bit_mask) == 0) {
+            s_alarm_lock |= bit_mask;
             return i;
         }
-        mask <<= 1;
+        bit_mask <<= 1;
     }
     return -1;
 }
@@ -2455,13 +2455,13 @@ extern "C" void NNS_SndMain(void)
 
 extern "C" void begin_sleep(void)
 {
-    u32 p;
+    u32 cursor;
     stream_players_begin_sleep();
     NNSi_SndCaptureBeginSleep();
     SND_StopTimer(0, 0, 0, 0);
-    p = SND_GetCurrentCommandTag();
+    cursor = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
-    SND_WaitForCommandProc(p);
+    SND_WaitForCommandProc(cursor);
 }
 
 extern "C" void sound_engine_end_sleep(void)
@@ -2470,16 +2470,16 @@ extern "C" void sound_engine_end_sleep(void)
     stream_players_end_sleep();
 }
 
-extern "C" int is_valid_archive_binary(void* p)
+extern "C" int is_valid_archive_binary(void* cursor)
 {
-    if (((struct NitroFileHeader*)p)->magic != 0x4352414e)
+    if (((struct NitroFileHeader*)cursor)->magic != 0x4352414e)
         return 0;
-    if (((struct NitroFileHeader*)p)->byte_order != 0xfffe)
+    if (((struct NitroFileHeader*)cursor)->byte_order != 0xfffe)
         return 0;
-    return ((struct NitroFileHeader*)p)->version == 0x100;
+    return ((struct NitroFileHeader*)cursor)->version == 0x100;
 }
 
-extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* p)
+extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* cursor)
 {
     char* fatb;
     char* fntb;
@@ -2493,11 +2493,11 @@ extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* p)
     fntb = 0;
     fimg = 0;
 
-    if (is_valid_archive_binary(p) == 0)
+    if (is_valid_archive_binary(cursor) == 0)
         return 0;
 
-    cur = p + ((struct NitroFileHeader*)p)->headerSize;
-    n = ((struct NitroFileHeader*)p)->num_blocks;
+    cur = cursor + ((struct NitroFileHeader*)cursor)->headerSize;
+    n = ((struct NitroFileHeader*)cursor)->num_blocks;
     i = 0;
     if (n > 0) {
         do {
@@ -2520,7 +2520,7 @@ extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* p)
     }
 
     FS_InitArchive(&self->arc);
-    self->narc = p;
+    self->narc = cursor;
     self->f54 = (NarcFatBlock*)fatb;
     fimg_off = fimg + 8;
     self->f58 = (unsigned char*)fimg_off;

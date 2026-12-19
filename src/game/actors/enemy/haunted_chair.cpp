@@ -140,17 +140,17 @@ void daChair_c::smash_apart()
     mark_for_destruction();
 }
 
-int daChair_c::approach_state_value(s16* pos, s16* vel, s32 target, s16 thresh, s16 accel, s16 mult)
+int daChair_c::approach_state_value(s16* pos, s16* vel, s32 goal, s16 thresh, s16 accel, s16 mult)
 {
     short old = pos[0];
     pos[0] = old + vel[0];
     short now = pos[0];
-    if (now == target || ((now - target) * (old - target) < 0 && vel[0] > -thresh && vel[0] < thresh)) {
-        pos[0] = target;
+    if (now == goal || ((now - goal) * (old - goal) < 0 && vel[0] > -thresh && vel[0] < thresh)) {
+        pos[0] = goal;
         vel[0] = 0;
         return 1;
     }
-    if (now >= target)
+    if (now >= goal)
         accel = -accel;
     if (vel[0] * accel < 0)
         accel *= mult;
@@ -181,15 +181,15 @@ void daChair_c::state0()
 void daChair_c::state1()
 {
     FxVec3 target_pos;
-    dActor_c* target;
+    dActor_c* goal;
     short delta;
     daPly_c* player;
     int wobble;
     FxVec3* av;
 
-    target = dActor_c::find_with_id(mTargetID);
-    if (target != 0) {
-        av = &target->m_pos;
+    goal = dActor_c::find_with_id(mTargetID);
+    if (goal != 0) {
+        av = &goal->m_pos;
         target_pos.x = av->x;
         target_pos.y = av->y;
         target_pos.z = av->z;

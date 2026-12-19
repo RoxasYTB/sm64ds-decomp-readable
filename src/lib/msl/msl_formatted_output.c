@@ -75,7 +75,7 @@ enum {
     wchar_argument
 };
 
-extern void __num2dec(void* f, double x, void* d);
+extern void __num2dec(void* fval, double x, void* d);
 extern int _dls(double a, double b);
 extern double fabs(double x);
 extern const unsigned short __msl_ctype_map[132];
@@ -102,23 +102,23 @@ char* format_float(double x, char* buff_end, print_format format);
 
 unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_format* format)
 {
-    print_format f;
+    print_format fval;
     unsigned char* s = format_string;
     int c;
     int flag_found;
 
-    f.justification_options = right_justification;
-    f.sign_options = only_minus;
-    f.precision_specified = 0;
-    f.alternate_form = 0;
-    f.argument_options = normal_argument;
-    f.field_width = 0;
-    f.precision = 0;
+    fval.justification_options = right_justification;
+    fval.sign_options = only_minus;
+    fval.precision_specified = 0;
+    fval.alternate_form = 0;
+    fval.argument_options = normal_argument;
+    fval.field_width = 0;
+    fval.precision = 0;
 
     s = (format_string + 1);
     if ((c = *s) == '%') {
-        f.conversion_char = c;
-        *format = f;
+        fval.conversion_char = c;
+        *format = fval;
         return s + 1;
     }
 
@@ -127,21 +127,21 @@ unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_
 
         switch (c) {
             case '-':
-                f.justification_options = left_justification;
+                fval.justification_options = left_justification;
                 break;
             case '+':
-                f.sign_options = sign_always;
+                fval.sign_options = sign_always;
                 break;
             case ' ':
-                if (f.sign_options != sign_always)
-                    f.sign_options = space_holder;
+                if (fval.sign_options != sign_always)
+                    fval.sign_options = space_holder;
                 break;
             case '#':
-                f.alternate_form = 1;
+                fval.alternate_form = 1;
                 break;
             case '0':
-                if (f.justification_options != left_justification)
-                    f.justification_options = zero_fill;
+                if (fval.justification_options != left_justification)
+                    fval.justification_options = zero_fill;
                 break;
             default:
                 flag_found = 0;
@@ -153,27 +153,27 @@ unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_
         *arg += sizeof(int);
         {
             int* slot = (int*)(*arg - sizeof(int));
-            if ((f.field_width = *slot) < 0) {
-                f.justification_options = left_justification;
-                f.field_width = -f.field_width;
+            if ((fval.field_width = *slot) < 0) {
+                fval.justification_options = left_justification;
+                fval.field_width = -fval.field_width;
             }
         }
         c = *++s;
     } else {
         while (isdigit_(c)) {
-            f.field_width = (f.field_width * MSL_BASE_DEC) + (c - '0');
+            fval.field_width = (fval.field_width * MSL_BASE_DEC) + (c - '0');
             c = *++s;
         }
     }
 
-    if (f.field_width > MSL_PRINTF_MAX_DIGITS) {
-        f.conversion_char = MSL_INVALID_CONVERSION;
-        *format = f;
+    if (fval.field_width > MSL_PRINTF_MAX_DIGITS) {
+        fval.conversion_char = MSL_INVALID_CONVERSION;
+        *format = fval;
         return s + 1;
     }
 
     if (c == '.') {
-        f.precision_specified = 1;
+        fval.precision_specified = 1;
 
         c = *++s;
 
@@ -181,13 +181,13 @@ unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_
             *arg += sizeof(int);
             {
                 int* slot = (int*)(*arg - sizeof(int));
-                if ((f.precision = *slot) < 0)
-                    f.precision_specified = 0;
+                if ((fval.precision = *slot) < 0)
+                    fval.precision_specified = 0;
             }
             c = *++s;
         } else {
             while (isdigit_(c)) {
-                f.precision = (f.precision * MSL_BASE_DEC) + (c - '0');
+                fval.precision = (fval.precision * MSL_BASE_DEC) + (c - '0');
                 c = *++s;
             }
         }
@@ -197,30 +197,30 @@ unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_
 
     switch (c) {
         case 'h':
-            f.argument_options = short_argument;
+            fval.argument_options = short_argument;
             if (*(s + 1) == 'h') {
-                f.argument_options = char_argument;
+                fval.argument_options = char_argument;
                 c = *++s;
             }
             break;
         case 'l':
-            f.argument_options = long_argument;
+            fval.argument_options = long_argument;
             if (*(s + 1) == 'l') {
-                f.argument_options = long_long_argument;
+                fval.argument_options = long_long_argument;
                 c = *++s;
             }
             break;
         case 'L':
-            f.argument_options = long_double_argument;
+            fval.argument_options = long_double_argument;
             break;
         case 'j':
-            f.argument_options = intmax_argument;
+            fval.argument_options = intmax_argument;
             break;
         case 'z':
-            f.argument_options = size_t_argument;
+            fval.argument_options = size_t_argument;
             break;
         case 't':
-            f.argument_options = ptrdiff_argument;
+            fval.argument_options = ptrdiff_argument;
             break;
         default:
             flag_found = 0;
@@ -230,7 +230,7 @@ unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_
     if (flag_found)
         c = *++s;
 
-    f.conversion_char = c;
+    fval.conversion_char = c;
 
     switch (c) {
         case 'd':
@@ -239,83 +239,83 @@ unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_
         case 'u':
         case 'x':
         case 'X':
-            if (f.argument_options == long_double_argument) {
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.argument_options == long_double_argument) {
+                fval.conversion_char = MSL_INVALID_CONVERSION;
                 break;
             }
-            if (!f.precision_specified)
-                f.precision = 1;
-            else if (f.justification_options == zero_fill)
-                f.justification_options = right_justification;
+            if (!fval.precision_specified)
+                fval.precision = 1;
+            else if (fval.justification_options == zero_fill)
+                fval.justification_options = right_justification;
             break;
 
         case 'f':
         case 'F':
-            if (f.argument_options == short_argument
-                || (unsigned char)(f.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) {
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.argument_options == short_argument
+                || (unsigned char)(fval.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) {
+                fval.conversion_char = MSL_INVALID_CONVERSION;
                 break;
             }
-            if (!f.precision_specified)
-                f.precision = MSL_DEFAULT_PRECISION;
+            if (!fval.precision_specified)
+                fval.precision = MSL_DEFAULT_PRECISION;
             break;
 
         case 'a':
         case 'A':
-            if (!f.precision_specified)
-                f.precision = MSL_HEXFLOAT_PRECISION;
-            if (f.argument_options == short_argument || f.argument_options == intmax_argument
-                || f.argument_options == size_t_argument || f.argument_options == ptrdiff_argument
-                || f.argument_options == long_long_argument || f.argument_options == char_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (!fval.precision_specified)
+                fval.precision = MSL_HEXFLOAT_PRECISION;
+            if (fval.argument_options == short_argument || fval.argument_options == intmax_argument
+                || fval.argument_options == size_t_argument || fval.argument_options == ptrdiff_argument
+                || fval.argument_options == long_long_argument || fval.argument_options == char_argument)
+                fval.conversion_char = MSL_INVALID_CONVERSION;
             break;
 
         case 'g':
         case 'G':
-            if (f.precision == 0)
-                f.precision = 1;
+            if (fval.precision == 0)
+                fval.precision = 1;
         case 'e':
         case 'E':
-            if (f.argument_options == short_argument || f.argument_options == intmax_argument
-                || f.argument_options == size_t_argument || f.argument_options == ptrdiff_argument
-                || f.argument_options == long_long_argument || f.argument_options == char_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
-            else if (!f.precision_specified)
-                f.precision = MSL_DEFAULT_PRECISION;
+            if (fval.argument_options == short_argument || fval.argument_options == intmax_argument
+                || fval.argument_options == size_t_argument || fval.argument_options == ptrdiff_argument
+                || fval.argument_options == long_long_argument || fval.argument_options == char_argument)
+                fval.conversion_char = MSL_INVALID_CONVERSION;
+            else if (!fval.precision_specified)
+                fval.precision = MSL_DEFAULT_PRECISION;
             break;
 
         case 'p':
-            f.conversion_char = 'x';
-            f.alternate_form = 1;
-            f.argument_options = long_argument;
-            f.precision = MSL_POINTER_PRECISION;
+            fval.conversion_char = 'x';
+            fval.alternate_form = 1;
+            fval.argument_options = long_argument;
+            fval.precision = MSL_POINTER_PRECISION;
             break;
 
         case 'c':
-            if (f.argument_options == long_argument)
-                f.argument_options = wchar_argument;
-            else if (f.precision_specified || f.argument_options != normal_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.argument_options == long_argument)
+                fval.argument_options = wchar_argument;
+            else if (fval.precision_specified || fval.argument_options != normal_argument)
+                fval.conversion_char = MSL_INVALID_CONVERSION;
             break;
 
         case 's':
-            if (f.argument_options == long_argument)
-                f.argument_options = wchar_argument;
-            else if (f.argument_options != normal_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.argument_options == long_argument)
+                fval.argument_options = wchar_argument;
+            else if (fval.argument_options != normal_argument)
+                fval.conversion_char = MSL_INVALID_CONVERSION;
             break;
 
         case 'n':
-            if (f.argument_options == long_double_argument)
-                f.conversion_char = MSL_INVALID_CONVERSION;
+            if (fval.argument_options == long_double_argument)
+                fval.conversion_char = MSL_INVALID_CONVERSION;
             break;
 
         default:
-            f.conversion_char = MSL_INVALID_CONVERSION;
+            fval.conversion_char = MSL_INVALID_CONVERSION;
             break;
     }
 
-    *format = f;
+    *format = fval;
     return s + 1;
 }
 

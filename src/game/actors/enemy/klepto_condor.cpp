@@ -400,25 +400,25 @@ int daJango_c::change_state(void* p)
 
 int daJango_c::enter_fly_path_state()
 {
-    FxVec3 in;
-    FxVec3 out;
+    FxVec3 input;
+    FxVec3 output;
 
     m_speed.x = 0;
     m_speed.y = 0;
     m_speed.z = 0;
 
     if (m_rise_to_far_node == 1) {
-        in.x = 0;
-        in.y = 0;
-        in.z = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
-        in.z = FX32_CONST(20);
+        input.x = 0;
+        input.y = 0;
+        input.z = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
+        input.z = FX32_CONST(20);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, -DEG(90));
-        MTX_MultVec43(&in, &g_scratch_mtx, &out);
-        m_speed.y = out.y;
+        MTX_MultVec43(&input, &g_scratch_mtx, &output);
+        m_speed.y = output.y;
         m_state_timer = JANGO_ENTER_FLY_PATH_STATE_TIMER_FRAMES;
     }
 

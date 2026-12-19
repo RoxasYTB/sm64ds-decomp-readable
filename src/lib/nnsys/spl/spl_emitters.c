@@ -23,37 +23,37 @@ struct H2 {
     u16 a, b;
 };
 
-void spl_emitter_init(SplSystem* o, void* p18, struct FxVec3* src3)
+void spl_emitter_init(SplSystem* origin_ptr, void* p18, struct FxVec3* src3)
 {
-    o->m_definition = p18;
-    o->callback_flags = 0;
-    o->position = *src3;
-    o->velocity.z = 0;
-    o->velocity.y = o->velocity.z;
-    o->velocity.x = o->velocity.y;
-    o->age = 0;
-    o->callback_value = 0;
+    origin_ptr->m_definition = p18;
+    origin_ptr->callback_flags = 0;
+    origin_ptr->position = *src3;
+    origin_ptr->velocity.z = 0;
+    origin_ptr->velocity.y = origin_ptr->velocity.z;
+    origin_ptr->velocity.x = origin_ptr->velocity.y;
+    origin_ptr->age = 0;
+    origin_ptr->callback_value = 0;
     {
-        SplParticleData* s = o->m_definition->data;
-        *(struct H2*)&o->direction = *(struct H2*)s->axis;
-        o->direction.z = s->axis[2];
-        o->emit_radius = o->m_definition->data->emit_radius;
-        o->callback_param = o->m_definition->data->callback_param;
-        o->callback_velocity = o->m_definition->data->callback_velocity;
-        o->callback_scale = o->m_definition->data->callback_scale;
-        o->particle_lifetime = o->m_definition->data->particle_lifetime;
-        o->emit_interval = o->m_definition->data->emit_interval;
-        o->base_alpha = o->m_definition->data->base_alpha;
+        SplParticleData* s = origin_ptr->m_definition->data;
+        *(struct H2*)&origin_ptr->direction = *(struct H2*)s->axis;
+        origin_ptr->direction.z = s->axis[2];
+        origin_ptr->emit_radius = origin_ptr->m_definition->data->emit_radius;
+        origin_ptr->callback_param = origin_ptr->m_definition->data->callback_param;
+        origin_ptr->callback_velocity = origin_ptr->m_definition->data->callback_velocity;
+        origin_ptr->callback_scale = origin_ptr->m_definition->data->callback_scale;
+        origin_ptr->particle_lifetime = origin_ptr->m_definition->data->particle_lifetime;
+        origin_ptr->emit_interval = origin_ptr->m_definition->data->emit_interval;
+        origin_ptr->base_alpha = origin_ptr->m_definition->data->base_alpha;
     }
-    o->previous = 0;
-    o->next = o->previous;
-    o->particles2.head = 0;
-    o->particles.head = o->particles2.head;
-    o->particles2.count = 0;
-    o->particles.count = o->particles2.count;
-    o->callback = 0;
-    o->m6c = 0;
-    o->m70 = 0;
+    origin_ptr->previous = 0;
+    origin_ptr->next = origin_ptr->previous;
+    origin_ptr->particles2.head = 0;
+    origin_ptr->particles.head = origin_ptr->particles2.head;
+    origin_ptr->particles2.count = 0;
+    origin_ptr->particles.count = origin_ptr->particles2.count;
+    origin_ptr->callback = 0;
+    origin_ptr->m6c = 0;
+    origin_ptr->m70 = 0;
 }
 
 typedef void (*Cb1)(void*, void*, int);

@@ -176,7 +176,7 @@ extern struct OamEntry s_cannon_reticle_sprite;
 extern OamEntry* g_camera_turn_arrows[2];
 
 extern "C" {
-extern int camera_ease_out_toward(void* cam, FxVec3* out, const FxVec3* target);
+extern int camera_ease_out_toward(void* cam, FxVec3* output, const FxVec3* target);
 extern s32 approach_asymptotic_min_step(s32* p, s32 tgt, s32 rate, s32 lim, s32 step);
 }
 
@@ -195,20 +195,20 @@ extern "C" {
 int angle_delta(int, int);
 void approach_asymptotic(int*, int, int, int);
 void vec3_cross(FxVec3*, FxVec3*, FxVec3*);
-extern void vec3_add(VecFx32* out, const VecFx32* a, const VecFx32* b);
-extern void vec3_sub(FxVec3* out, const FxVec3* a, const FxVec3* b);
-extern void vec3_mul_scalar(FxVec3* out, const FxVec3* in, int scale);
+extern void vec3_add(VecFx32* output, const VecFx32* a, const VecFx32* b);
+extern void vec3_sub(FxVec3* output, const FxVec3* a, const FxVec3* b);
+extern void vec3_mul_scalar(FxVec3* output, const FxVec3* in, int scale);
 extern void vec3_mul_scalar_in_place(void* v, int s);
 extern int* vec3_lsl_in_place(FxVec3* v, int sh);
 extern int* vec3_asr_in_place(FxVec3*, int);
-extern void vec3_rotate_y_and_translate(FxVec3* out, const FxVec3* in, short angle, const FxVec3* src);
-extern void MTX_MultVec43(void* dst, const Mat4x3* src, void* out);
+extern void vec3_rotate_y_and_translate(FxVec3* output, const FxVec3* in, short angle, const FxVec3* src);
+extern void MTX_MultVec43(void* dst, const Mat4x3* src, void* output);
 }
 
 extern "C" s32 vec3_dist(const VecFx32* a, const VecFx32* b);
 extern "C" {
 extern void matrix4_x3_from_rotation_z(void* m, int angle);
-extern void MTX_Concat43(const Mat4x3* a, const Mat4x3* b, Mat4x3* out);
+extern void MTX_Concat43(const Mat4x3* a, const Mat4x3* b, Mat4x3* output);
 extern void MTX_Identity43_(Mat4x3* matrix);
 }
 
@@ -1782,7 +1782,7 @@ extern int normalize_vec3_if_non_zero(FxVec3* v);
 extern long long vec3_distance_squared(int* a, int* b);
 }
 
-extern void evaluate_cubic_spline(FxVec3* out, s32 t, FxVec3* p0, FxVec3* p1, FxVec3* p2, FxVec3* p3);
+extern void evaluate_cubic_spline(FxVec3* output, s32 t, FxVec3* p0, FxVec3* p1, FxVec3* p2, FxVec3* p3);
 
 extern void start_cannon_view_wipe(void);
 extern int sound_play_if_not_active(int handle, int bank, int id, short arg);
@@ -2272,7 +2272,7 @@ void dCamera_c::update_parallel_tracking_camera(CamViewObj* obj, int floorY)
     m_angle_y = vec3_horz_angle(&lookAt, &pos);
 }
 
-void dCamera_c::calc_pause_view(FxVec3* v1, FxVec3* v2, short* out)
+void dCamera_c::calc_pause_view(FxVec3* v1, FxVec3* v2, short* output)
 {
     FxVec3* f = (FxVec3*)m_fixed_view_pos;
     int* b;
@@ -2309,31 +2309,31 @@ void dCamera_c::calc_pause_view(FxVec3* v1, FxVec3* v2, short* out)
 
     if (b != 0) {
         {
-            int lo = b[1];
-            int hi = b[0];
+            int low_bound = b[1];
+            int high_bound = b[0];
             int x = v2->x;
-            if (x >= lo) {
-                if (x <= hi)
-                    hi = x;
-                lo = hi;
+            if (x >= low_bound) {
+                if (x <= high_bound)
+                    high_bound = x;
+                low_bound = high_bound;
             }
-            v2->x = lo;
+            v2->x = low_bound;
         }
         {
-            int lo = b[3];
-            int hi = b[2];
+            int low_bound = b[3];
+            int high_bound = b[2];
             int x = v2->z;
-            if (x >= lo) {
-                if (x <= hi)
-                    hi = x;
-                lo = hi;
+            if (x >= low_bound) {
+                if (x <= high_bound)
+                    high_bound = x;
+                low_bound = high_bound;
             }
-            v2->z = lo;
+            v2->z = low_bound;
         }
     }
 
-    *out = 0xe38;
-    g_clipper.set_projection(m_aspect, *out, m_near, m_far);
+    *output = 0xe38;
+    g_clipper.set_projection(m_aspect, *output, m_near, m_far);
     m_flags &= ~CAM_FLAG_UNDERWATER;
 }
 
@@ -3116,18 +3116,18 @@ unsigned int dCamera_c::scale_dist_by_fov(int x)
 {
     long long prod = x * (long long)m_inv_sin_fov;
     long long sum = prod + CAM_FX_ROUND;
-    unsigned int lo = sum;
-    unsigned int hi = (sum >> 32);
-    return (lo >> 12) | (hi << 20);
+    unsigned int low_bound = sum;
+    unsigned int high_bound = (sum >> 32);
+    return (low_bound >> 12) | (high_bound << 20);
 }
 
 unsigned int dCamera_c::scale_height_by_fov(int a)
 {
     unsigned long long prod = a * (unsigned long long)m_inv_cos_fov;
     unsigned long long sum = prod + CAM_FX_ROUND;
-    unsigned int lo = sum;
-    unsigned int hi = (sum >> 32);
-    return (lo >> 12) | (hi << 20);
+    unsigned int low_bound = sum;
+    unsigned int high_bound = (sum >> 32);
+    return (low_bound >> 12) | (high_bound << 20);
 }
 
 int dCamera_c::is_target_near_star_marker()
@@ -3144,13 +3144,13 @@ int dCamera_c::is_target_near_star_marker()
     return 0;
 }
 
-int camera_ease_out_toward(void* cam, FxVec3* out, const FxVec3* target)
+int camera_ease_out_toward(void* cam, FxVec3* output, const FxVec3* target)
 {
     struct FxVec3 offset;
     int len;
     int arrived;
     int remaining;
-    vec3_sub(&offset, out, target);
+    vec3_sub(&offset, output, target);
     len = VEC_Mag(&offset);
     if (len == 0)
         return 1;
@@ -3160,7 +3160,7 @@ int camera_ease_out_toward(void* cam, FxVec3* out, const FxVec3* target)
     {
         struct FxVec3 res;
         vec3_add(&res, target, &offset);
-        *out = res;
+        *output = res;
     }
     return arrived == 0;
 }
@@ -3333,7 +3333,7 @@ int move_point_along_spline(FxVec3* pos, s16* segment, s32* progress, CameraSpli
     CameraSpline* path = spline;
     int i;
     FxVec3 v[CAM_SPLINE_WINDOW];
-    int lo, hi;
+    int low_bound, high_bound;
     int prog;
 
     idx = *seg;
@@ -3353,19 +3353,19 @@ int move_point_along_spline(FxVec3* pos, s16* segment, s32* progress, CameraSpli
 
     evaluate_cubic_spline(pos, *prog_ptr, &v[0], &v[1], &v[2], &v[3]);
 
-    lo = 0;
-    hi = 0;
+    low_bound = 0;
+    high_bound = 0;
     if (elem[1].speed != 0) {
-        lo = FX_Inv(elem[1].speed << 12);
+        low_bound = FX_Inv(elem[1].speed << 12);
     }
     if (elem[2].speed != 0) {
-        hi = FX_Inv(elem[2].speed << 12);
+        high_bound = FX_Inv(elem[2].speed << 12);
     }
 
     {
-        int speed_gap = hi - lo;
+        int speed_gap = high_bound - low_bound;
         prog = *prog_ptr;
-        *prog_ptr = lo + FX_MUL(speed_gap, prog) + prog;
+        *prog_ptr = low_bound + FX_MUL(speed_gap, prog) + prog;
     }
 
     if (*prog_ptr >= FX32_ONE) {
@@ -3538,9 +3538,9 @@ int dCamera_c::approach_fov(u8* data)
     return 1;
 }
 
-int dCamera_c::expand_viewport(u8* src, int lo, int hi)
+int dCamera_c::expand_viewport(u8* src, int low_bound, int high_bound)
 {
-    fx32 slope = FX_Div((g_kuppa_script_frame - lo) << 12, (hi - lo) << 12);
+    fx32 slope = FX_Div((g_kuppa_script_frame - low_bound) << 12, (high_bound - low_bound) << 12);
     this->m_viewport[0] = (FX_MUL((src[0] << 12), slope) >> 12);
     this->m_viewport[1] = (FX_MUL((src[1] << 12), slope) >> 12);
     this->m_viewport[2] = ((FX_MUL(((src[2] - 0xff) << 12), slope) >> 12) + 0xff);

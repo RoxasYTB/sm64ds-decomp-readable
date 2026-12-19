@@ -742,7 +742,7 @@ signed char num_red_coins(void);
 int give_red_coins(int i, int amt);
 short num_coins(void);
 void give_coins(int idx, int amount);
-void init_controller_mode(int idx, u8 val);
+void init_controller_mode(int idx, u8 val_value);
 int claim_map_cap_icon_slot(int owner, unsigned char character);
 int get_level_minimap_scale(void);
 int get_minimap_palette_file(void);
@@ -3389,38 +3389,38 @@ int is_actor_on_current_minimap(int actor)
 extern "C" int is_button_input_valid(void)
 {
     int mode;
-    int val;
+    int val_value;
 
     if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) == 0
         && g_game_over_screen_active == 0 && g_vs_exit_screen_active == 0) {
         mode = g_save_block.file.controller_mode;
         if (mode == CONTROLLER_MODE_STANDARD) {
-            val = g_pad_data_pressed[g_active_player_slot * 2];
-            if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START))
+            val_value = g_pad_data_pressed[g_active_player_slot * 2];
+            if (val_value & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START))
                 return 1;
         }
         if (mode == CONTROLLER_MODE_TOUCH) {
-            val = g_pad_data_pressed[g_active_player_slot * 2];
-            if (val
+            val_value = g_pad_data_pressed[g_active_player_slot * 2];
+            if (val_value
                 & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_BUTTON_X
                    | PAD_BUTTON_Y))
                 return 1;
         }
         if (mode == CONTROLLER_MODE_DUAL_HAND) {
-            val = g_pad_data_pressed[g_active_player_slot * 2];
-            if (val
+            val_value = g_pad_data_pressed[g_active_player_slot * 2];
+            if (val_value
                 & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_PLUS_KEY_MASK
                    | PAD_BUTTON_X | PAD_BUTTON_Y))
                 return 1;
         }
         return 0;
     }
-    val = g_pad_data_pressed[g_active_player_slot * 2];
-    if (val & (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
+    val_value = g_pad_data_pressed[g_active_player_slot * 2];
+    if (val_value & (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
         s_buzzer_sound_just_played = 0;
         return 1;
     }
-    if (val & ~(PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
+    if (val_value & ~(PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
         if (s_buzzer_sound_just_played == 0) {
             sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
             s_buzzer_sound_just_played = 1;
@@ -3642,9 +3642,9 @@ void death_table_set_bit(s32 id)
     s32 level = get_level_part(g_current_sublevel);
     u32* table = s_actor_death_table[level];
     s32 word = id >> 5;
-    u32 val = table[word];
+    u32 val_value = table[word];
     u32 bit_mask = 1u << (id & DEATH_TABLE_BIT_MASK);
-    table[word] = val | bit_mask;
+    table[word] = val_value | bit_mask;
 }
 
 u32 death_table_get_bit(s32 id)
@@ -4085,11 +4085,11 @@ extern "C" void set_level_height_bounds(int min_y, int max_y)
     g_level_max_y += 100 * FX32_ONE;
 }
 
-void init_controller_mode(int idx, u8 val)
+void init_controller_mode(int idx, u8 val_value)
 {
-    g_controller_inputs[idx].mode = val;
+    g_controller_inputs[idx].mode = val_value;
     if (idx == g_active_player_slot)
-        g_save_block.file.controller_mode = val;
+        g_save_block.file.controller_mode = val_value;
 }
 
 void set_controller_mode(unsigned char mode)
@@ -4140,37 +4140,37 @@ struct MinimapChangeNode {
     struct MinimapChangeNode* next;
 };
 
-void load_minimap_change_object(int idx, fx32 val, s8 h)
+void load_minimap_change_object(int idx, fx32 val_value, s8 h)
 {
-    struct MinimapChangeNode* nn = (MinimapChangeNode*)::operator new(sizeof(MinimapChangeNode));
+    struct MinimapChangeNode* normal_len = (MinimapChangeNode*)::operator new(sizeof(MinimapChangeNode));
     StageAreaInfo* e = &s_stage_areas[idx];
     struct MinimapChangeNode* cur = (MinimapChangeNode*)e->m_block_list;
     struct MinimapChangeNode* prev = cur;
     if (cur != 0) {
         for (;;) {
             prev = cur;
-            if (val > cur->height)
+            if (val_value > cur->height)
                 break;
             cur = cur->next;
             if (cur == 0)
                 break;
         }
     }
-    nn->next = prev;
+    normal_len->next = prev;
     if (prev == 0) {
-        nn->prev = 0;
+        normal_len->prev = 0;
     } else {
-        nn->prev = prev->prev;
-        prev->prev = nn;
+        normal_len->prev = prev->prev;
+        prev->prev = normal_len;
     }
-    if (nn->prev == 0)
-        e->m_block_list = nn;
+    if (normal_len->prev == 0)
+        e->m_block_list = normal_len;
     {
         int hh = h;
-        nn->height = val;
+        normal_len->height = val_value;
         if (hh == MINIMAP_ID_UNSET_RAW)
             hh = -1;
-        nn->minimap_id = hh;
+        normal_len->minimap_id = hh;
     }
 }
 
@@ -4346,7 +4346,7 @@ int get_minimap_id(dActor_c* actor, int arg)
 {
     int idx = actor->m_area_id;
     StageAreaInfo* areas;
-    int val;
+    int val_value;
     struct MinimapChangeNode* node;
     if (idx < 0)
         idx = g_current_area_id;
@@ -4354,9 +4354,9 @@ int get_minimap_id(dActor_c* actor, int arg)
     if (areas != 0) {
         node = (MinimapChangeNode*)areas[idx].m_block_list;
         if (node != 0) {
-            val = actor->m_pos.y;
+            val_value = actor->m_pos.y;
             while (node != 0) {
-                int d = val - node->height;
+                int d = val_value - node->height;
                 if (d > 0) {
                     if (arg >= 0 && d < FX32_CONST(200))
                         return arg;

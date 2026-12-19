@@ -313,47 +313,47 @@ void init_crash_screen(void)
 
 void run_crash_screen_frame(void)
 {
-    u32 cur;
+    u32 current;
     u32 old;
     u8 sel;
     u16 raw;
 
     raw = PAD_Read();
-    cur = raw & PAD_KEYPORT_MASK;
+    current = raw & PAD_KEYPORT_MASK;
     old = g_crash_screen_previous_keys;
-    g_crash_screen_previous_keys = cur;
-    old = cur & (old ^ cur);
+    g_crash_screen_previous_keys = current;
+    old = current & (old ^ current);
     sel = g_crash_screen_unlock_step;
 
     switch (sel) {
         case CRASH_STEP_IDLE:
             if (old & PAD_BUTTON_DEBUG)
                 g_crash_screen_unlock_step = CRASH_STEP_INIT;
-            if (cur == (PAD_BUTTON_L | PAD_BUTTON_R | PAD_KEY_LEFT | PAD_BUTTON_A))
+            if (current == (PAD_BUTTON_L | PAD_BUTTON_R | PAD_KEY_LEFT | PAD_BUTTON_A))
                 g_crash_screen_unlock_step++;
             break;
         case CRASH_STEP_RELEASE_1:
-            if (cur == 0)
+            if (current == 0)
                 g_crash_screen_unlock_step = sel + 1;
             break;
         case CRASH_STEP_DOWN_B:
-            if (cur & ~(PAD_KEY_DOWN | PAD_BUTTON_B)) {
+            if (current & ~(PAD_KEY_DOWN | PAD_BUTTON_B)) {
                 g_crash_screen_unlock_step = CRASH_STEP_IDLE;
                 break;
             }
-            if (cur == (PAD_KEY_DOWN | PAD_BUTTON_B))
+            if (current == (PAD_KEY_DOWN | PAD_BUTTON_B))
                 g_crash_screen_unlock_step = sel + 1;
             break;
         case CRASH_STEP_RELEASE_2:
-            if (cur == 0)
+            if (current == 0)
                 g_crash_screen_unlock_step = sel + 1;
             break;
         case CRASH_STEP_START_SELECT:
-            if (cur & ~(PAD_BUTTON_START | PAD_BUTTON_SELECT)) {
+            if (current & ~(PAD_BUTTON_START | PAD_BUTTON_SELECT)) {
                 g_crash_screen_unlock_step = CRASH_STEP_IDLE;
                 break;
             }
-            if (cur == (PAD_BUTTON_START | PAD_BUTTON_SELECT))
+            if (current == (PAD_BUTTON_START | PAD_BUTTON_SELECT))
                 g_crash_screen_unlock_step = sel + 1;
             break;
         case CRASH_STEP_INIT:
@@ -361,7 +361,7 @@ void run_crash_screen_frame(void)
             g_crash_screen_unlock_step++;
         case CRASH_STEP_SHOWN:
             show_crash_screen();
-            if ((cur & (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT))
+            if ((current & (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT))
                 == (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)) {
                 if (!MB_IsMultiBootChild()) {
                     OS_ResetSystem(0);
@@ -370,15 +370,15 @@ void run_crash_screen_frame(void)
                 }
             }
             if (old & PAD_BUTTON_A) {
-                if (cur & PAD_BUTTON_SELECT) {
+                if (current & PAD_BUTTON_SELECT) {
                     mHeap::Heap_t* pa = Memory::root_heap_ptr;
                     mHeap::Heap_t* pb = Memory::default_heap_ptr;
                     mHeap::Heap_t* pc = g_game_heap;
-                    if (cur & PAD_KEY_LEFT) {
+                    if (current & PAD_KEY_LEFT) {
                         pa->rescue();
-                    } else if (cur & PAD_KEY_RIGHT) {
+                    } else if (current & PAD_KEY_RIGHT) {
                         pc->rescue();
-                    } else if (cur & PAD_KEY_UP) {
+                    } else if (current & PAD_KEY_UP) {
                         pb->rescue();
                     }
                 }

@@ -308,17 +308,17 @@ extern daPropeller_Heyho_c::MachineState s_propeller_heyho_chase_state;
 
 int daPropeller_Heyho_c::st_wander_main()
 {
-    FxVec3 in;
-    FxVec3 out;
+    FxVec3 input;
+    FxVec3 output;
     FxVec3 t;
     daPly_c* p;
 
-    in.x = 0;
-    in.y = 0;
-    in.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    input.x = 0;
+    input.y = 0;
+    input.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
 
     if (vec3_dist(&this->m_pos, &this->m_home_pos) > WANDER_TURN_BACK_DIST
         || this->m_with_mesh_clsn.is_on_wall()) {
@@ -344,14 +344,14 @@ int daPropeller_Heyho_c::st_wander_main()
             DEG(0.44)
     );
 
-    in.z = FX32_CONST(10);
+    input.z = FX32_CONST(10);
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
     matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, this->m_prev_angle.x);
-    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+    MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
-    approach_linear(this->m_speed.x, out.x, FX32_ONE);
-    approach_linear(this->m_speed.y, out.y, FX32_CONST(0.5));
-    approach_linear(this->m_speed.z, out.z, FX32_ONE);
+    approach_linear(this->m_speed.x, output.x, FX32_ONE);
+    approach_linear(this->m_speed.y, output.y, FX32_CONST(0.5));
+    approach_linear(this->m_speed.z, output.z, FX32_ONE);
 
     if (this->m_state_timer == 0) {
         fly_guy_change_state(this, &s_propeller_heyho_wander_state);

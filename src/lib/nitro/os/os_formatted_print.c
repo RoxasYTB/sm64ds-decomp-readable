@@ -166,8 +166,8 @@ int OS_VSNPrintf(char* buffer, int bufsz, const char* fmt, int* args)
                 pf[2] = lca;
                 pct = fmt;
                 for (;;) {
-                    s8 fc = *++fmt;
-                    switch (fc) {
+                    s8 frame_count = *++fmt;
+                    switch (frame_count) {
                         case '+':
                             if (fmt[-1] != ' ')
                                 break;

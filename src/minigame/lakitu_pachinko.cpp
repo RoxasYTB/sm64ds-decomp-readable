@@ -515,8 +515,8 @@ void dScMgPachinko_c::flyer_check_hits(int idx)
 {
     int i;
     int j;
-    int dx;
-    int dy;
+    int delta_x;
+    int delta_y;
     u8 state;
 
     if (m_flyer[idx].state == FLYER_WAITING)
@@ -527,9 +527,9 @@ void dScMgPachinko_c::flyer_check_hits(int idx)
             continue;
         if (m_shot[i].state < BOBOMB_FLYING)
             continue;
-        dx = (m_flyer[idx].x - m_shot[i].x) >> 12;
-        dy = (m_flyer[idx].y - m_shot[i].y) >> 12;
-        if (CoreLib::sqrt(dx * dx + dy * dy) > PACHINKO_HIT_RADIUS)
+        delta_x = (m_flyer[idx].x - m_shot[i].x) >> 12;
+        delta_y = (m_flyer[idx].y - m_shot[i].y) >> 12;
+        if (CoreLib::sqrt(delta_x * delta_x + delta_y * delta_y) > PACHINKO_HIT_RADIUS)
             continue;
 
         m_hit_pause = PACHINKO_HIT_PAUSE_FRAMES;
@@ -860,21 +860,21 @@ void dScMgPachinko_c::clear_aim_line()
 {
     volatile unsigned short zero;
     int shot_no = m_aim_shot;
-    int dx, dy;
+    int delta_x, delta_y;
 
     if (shot_no == 0)
         return;
 
-    dx = PACHINKO_LAUNCH_X - (m_shot[shot_no - 1].x >> 12);
-    dy = PACHINKO_LAUNCH_Y - (m_shot[shot_no - 1].y >> 12);
+    delta_x = PACHINKO_LAUNCH_X - (m_shot[shot_no - 1].x >> 12);
+    delta_y = PACHINKO_LAUNCH_Y - (m_shot[shot_no - 1].y >> 12);
 
-    if (dx < -PACHINKO_LAUNCH_RADIUS)
+    if (delta_x < -PACHINKO_LAUNCH_RADIUS)
         return;
-    if (dx > PACHINKO_LAUNCH_RADIUS)
+    if (delta_x > PACHINKO_LAUNCH_RADIUS)
         return;
-    if (dy < -PACHINKO_LAUNCH_RADIUS)
+    if (delta_y < -PACHINKO_LAUNCH_RADIUS)
         return;
-    if (dy > PACHINKO_LAUNCH_RADIUS)
+    if (delta_y > PACHINKO_LAUNCH_RADIUS)
         return;
     if (m_shot[shot_no - 1].state != BOBOMB_FLYING)
         return;
@@ -921,9 +921,9 @@ void dScMgPachinko_c::draw_aim_line()
     int ty;
     int cx;
     int cy;
-    int dx;
+    int delta_x;
     int adx;
-    int dy;
+    int delta_y;
     int ady;
     volatile u16 fill;
 
@@ -956,25 +956,25 @@ void dScMgPachinko_c::draw_aim_line()
                     ty -= AIM_LINE_OFFSET;
                 tx += AIM_LINE_OFFSET;
             }
-            dx = tx - cx;
-            adx = dx;
-            if (dx < 0)
-                adx = -dx;
-            dy = ty - cy;
-            ady = dy;
-            if (dy < 0)
-                ady = -dy;
+            delta_x = tx - cx;
+            adx = delta_x;
+            if (delta_x < 0)
+                adx = -delta_x;
+            delta_y = ty - cy;
+            ady = delta_y;
+            if (delta_y < 0)
+                ady = -delta_y;
             if (adx >= ady) {
                 m_line_err = adx / 2;
                 for (;;) {
-                    if (dx == 0) {
+                    if (delta_x == 0) {
                         plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         break;
-                    } else if (dx > 0) {
+                    } else if (delta_x > 0) {
                         cx++;
                         m_line_err += ady;
                         if (m_line_err > adx) {
-                            if (dy >= 0)
+                            if (delta_y >= 0)
                                 cy++;
                             else
                                 cy--;
@@ -987,7 +987,7 @@ void dScMgPachinko_c::draw_aim_line()
                         cx--;
                         m_line_err += ady;
                         if (m_line_err > adx) {
-                            if (dy >= 0)
+                            if (delta_y >= 0)
                                 cy++;
                             else
                                 cy--;
@@ -1001,14 +1001,14 @@ void dScMgPachinko_c::draw_aim_line()
             } else {
                 m_line_err = ady / 2;
                 for (;;) {
-                    if (dy == 0) {
+                    if (delta_y == 0) {
                         plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         break;
-                    } else if (dy > 0) {
+                    } else if (delta_y > 0) {
                         cy++;
                         m_line_err += adx;
                         if (m_line_err > ady) {
-                            if (dx >= 0)
+                            if (delta_x >= 0)
                                 cx++;
                             else
                                 cx--;
@@ -1021,7 +1021,7 @@ void dScMgPachinko_c::draw_aim_line()
                         cy--;
                         m_line_err += adx;
                         if (m_line_err > ady) {
-                            if (dx >= 0)
+                            if (delta_x >= 0)
                                 cx++;
                             else
                                 cx--;
@@ -1292,8 +1292,8 @@ void dScMgPachinko_c::ball_count_nearby(int i)
 void dScMgPachinko_c::ball_check_pipes(int idx)
 {
     int i;
-    int dx;
-    int dy;
+    int delta_x;
+    int delta_y;
 
     if (m_ball[idx].state == BALL_SPIN_AWAY)
         return;
@@ -1302,10 +1302,10 @@ void dScMgPachinko_c::ball_check_pipes(int idx)
         if (m_target[i].active == 0)
             continue;
 
-        dx = (m_target[i].x - m_ball[idx].x) >> 12;
-        dy = (m_target[i].y - m_ball[idx].y) >> 12;
-        if (dx < -PACHINKO_HIT_NEAR || dx > PACHINKO_HIT_RADIUS || dy < -PACHINKO_HIT_NEAR
-            || dy > PACHINKO_HIT_RADIUS)
+        delta_x = (m_target[i].x - m_ball[idx].x) >> 12;
+        delta_y = (m_target[i].y - m_ball[idx].y) >> 12;
+        if (delta_x < -PACHINKO_HIT_NEAR || delta_x > PACHINKO_HIT_RADIUS || delta_y < -PACHINKO_HIT_NEAR
+            || delta_y > PACHINKO_HIT_RADIUS)
             continue;
 
         m_ball[idx].active = 0;
@@ -1680,17 +1680,17 @@ void dScMgPachinko_c::ball_check_hit_by_bob_omb(int i)
     int j;
 
     for (j = 0; j < SHOT_NUM; j++) {
-        int dx;
-        int dy;
+        int delta_x;
+        int delta_y;
         s64 distsq;
 
         if (m_shot[j].active == 0)
             continue;
         if (m_shot[j].state < BOBOMB_FLYING)
             continue;
-        dx = (m_ball[i].x - m_shot[j].x) >> 12;
-        dy = (m_ball[i].y - m_shot[j].y) >> 12;
-        distsq = (s64)dx * (s64)dx + (s64)dy * (s64)dy;
+        delta_x = (m_ball[i].x - m_shot[j].x) >> 12;
+        delta_y = (m_ball[i].y - m_shot[j].y) >> 12;
+        distsq = (s64)delta_x * (s64)delta_x + (s64)delta_y * (s64)delta_y;
         if (CoreLib::sqrt(distsq) <= PACHINKO_HIT_RADIUS) {
             fx16 cosv;
             fx16 sinv;
@@ -1837,16 +1837,16 @@ void dScMgPachinko_c::bob_omb_state_wait_grab(int i)
 {
     unsigned int slot = g_active_player_slot;
     int grabbed = 0;
-    int dx, dy;
+    int delta_x, delta_y;
 
     if (g_touch_info[slot].held != 0)
         grabbed = g_touch_info[slot].edge != 0;
     if (grabbed != 0) {
-        dx = (m_shot[i].x >> 12) - g_touch_info[slot].x;
-        dy = (m_shot[i].y >> 12) - g_touch_info[slot].y;
+        delta_x = (m_shot[i].x >> 12) - g_touch_info[slot].x;
+        delta_y = (m_shot[i].y >> 12) - g_touch_info[slot].y;
         m_shot[i].state = BOBOMB_AIM;
-        m_shot[i].off_x = dx << 12;
-        m_shot[i].off_y = dy << 12;
+        m_shot[i].off_x = delta_x << 12;
+        m_shot[i].off_y = delta_y << 12;
         m_shot[i].combo = 0;
     }
     draw_aim_line();
@@ -1895,9 +1895,9 @@ void dScMgPachinko_c::bob_omb_state_aim(int i)
         }
 
         {
-            s32 dy = PACHINKO_LAUNCH_X - (*(s32*)(c + SHOT_OFF(x) + off) >> 12);
-            s32 dx = PACHINKO_LAUNCH_Y - (*(s32*)(c + SHOT_OFF(y) + off) >> 12);
-            s32 dist = CoreLib::sqrt((dy * dy + dx * dx));
+            s32 delta_y = PACHINKO_LAUNCH_X - (*(s32*)(c + SHOT_OFF(x) + off) >> 12);
+            s32 delta_x = PACHINKO_LAUNCH_Y - (*(s32*)(c + SHOT_OFF(y) + off) >> 12);
+            s32 dist = CoreLib::sqrt((delta_y * delta_y + delta_x * delta_x));
             s32 prev = *(s32*)(c + SHOT_OFF(dist) + off);
 
             *(s32*)(c + SHOT_OFF(dist) + off) = dist;
@@ -1914,18 +1914,18 @@ void dScMgPachinko_c::bob_omb_state_aim(int i)
         }
     } else {
         int off = i * PACHINKO_SHOT_STRIDE;
-        s32 dy, dx, dist;
+        s32 delta_y, delta_x, dist;
 
         *(u8*)(c + SHOT_OFF(state) + off) = BOBOMB_FLYING;
-        dy = PACHINKO_LAUNCH_X - (*(s32*)(c + SHOT_OFF(x) + off) >> 12);
-        dx = PACHINKO_LAUNCH_Y - (*(s32*)(c + SHOT_OFF(y) + off) >> 12);
-        dist = CoreLib::sqrt((dy * dy + dx * dx));
+        delta_y = PACHINKO_LAUNCH_X - (*(s32*)(c + SHOT_OFF(x) + off) >> 12);
+        delta_x = PACHINKO_LAUNCH_Y - (*(s32*)(c + SHOT_OFF(y) + off) >> 12);
+        dist = CoreLib::sqrt((delta_y * delta_y + delta_x * delta_x));
         if (dist >= PACHINKO_MIN_PULL) {
             {
-                s16 ang = CoreLib::atan2(dx, dy);
+                s16 ang = CoreLib::atan2(delta_x, delta_y);
                 ((DScMgPachinkoShot*)((char*)m_shot + off))->angle = ang;
             }
-            *(s32*)(c + SHOT_OFF(speed) + off) = CoreLib::sqrt((dy * dy + dx * dx)) << 8;
+            *(s32*)(c + SHOT_OFF(speed) + off) = CoreLib::sqrt((delta_y * delta_y + delta_x * delta_x)) << 8;
             *(s32*)(c + SHOT_OFF(speed) + off) += *(s32*)(c + SHOT_OFF(speed) + off) >> 2;
             *(s32*)(c + SHOT_OFF(speed) + off) += *(s32*)(c + SHOT_OFF(speed) + off) >> 2;
             *(s32*)(c + SHOT_OFF(speed) + off) += *(s32*)(c + SHOT_OFF(speed) + off) >> 2;

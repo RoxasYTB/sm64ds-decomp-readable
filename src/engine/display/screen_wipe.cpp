@@ -64,11 +64,11 @@ dWipe_c::~dWipe_c()
 
 void dWipe_c::disable_windows()
 {
-    int enabled = OS_DisableIrq();
+    int saved_irq = OS_DisableIrq();
     OS_DisableIrqMask(OS_IE_H_BLANK);
     GX_HBlankIntr(0);
     OS_SetIrqFunction(OS_IE_H_BLANK, 0);
-    if (enabled)
+    if (saved_irq)
         OS_EnableIrq();
     GX_SetVisibleWnd(GX_WNDMASK_NONE);
     GXS_SetVisibleWnd(GX_WNDMASK_NONE);
@@ -117,11 +117,11 @@ int dWipe_c::set_backward_time(u32 frames, u32 extra)
         enable_windows();
 
         {
-            int enabled = OS_DisableIrq();
+            int saved_irq = OS_DisableIrq();
             OS_SetIrqFunction(OS_IE_H_BLANK, wipe_h_blank_handler);
             OS_EnableIrqMask(OS_IE_H_BLANK);
             GX_HBlankIntr(1);
-            if (enabled)
+            if (saved_irq)
                 OS_EnableIrq();
         }
 
@@ -139,7 +139,7 @@ int dWipe_c::set_forward_time(u32 frames, u32 extra)
 {
     if (state == WIPE_STATE_IDLE || state == WIPE_STATE_OPEN) {
         int t;
-        int enabled;
+        int saved_irq;
 
         if (type == WIPE_TYPE_FADE)
             return dFdBrightness_c::set_forward_time(frames, extra);
@@ -173,11 +173,11 @@ int dWipe_c::set_forward_time(u32 frames, u32 extra)
         state = WIPE_STATE_CLOSING;
         enable_windows();
 
-        enabled = OS_DisableIrq();
+        saved_irq = OS_DisableIrq();
         OS_SetIrqFunction(OS_IE_H_BLANK, wipe_h_blank_handler);
         OS_EnableIrqMask(OS_IE_H_BLANK);
         GX_HBlankIntr(1);
-        if (enabled)
+        if (saved_irq)
             OS_EnableIrq();
 
         needs_cleanup = 1;

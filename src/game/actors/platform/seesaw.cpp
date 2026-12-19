@@ -113,16 +113,16 @@ void daObjSeesaw_c::on_ground_pounded(dActor_c& other)
         m_angle.x = -MAX_PITCH;
 }
 
-int daObjSeesaw_c::spring_angle(short* angle, short* speed, int target, short thresh, short accel, short mult)
+int daObjSeesaw_c::spring_angle(short* angle, short* speed, int goal, short thresh, short accel, short mult)
 {
     short old = *angle;
     *angle += *speed;
-    if (*angle == target || ((*angle - target) * (old - target) < 0 && *speed > -thresh && *speed < thresh)) {
-        *angle = target;
+    if (*angle == goal || ((*angle - goal) * (old - goal) < 0 && *speed > -thresh && *speed < thresh)) {
+        *angle = goal;
         *speed = 0;
         return 1;
     }
-    if (*angle >= target)
+    if (*angle >= goal)
         accel = -accel;
     if (*speed * accel < 0)
         accel *= mult;

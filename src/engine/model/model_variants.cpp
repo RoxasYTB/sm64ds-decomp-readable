@@ -36,7 +36,7 @@ extern "C" void deallocate(void* ptr);
 extern int g_stage_resources_ready;
 u32 trim_model_file(void* ptr);
 
-extern "C" void model_components_set_bone_animation(int obj, int i, BCAFile* a, int b);
+extern "C" void model_components_set_bone_animation(int obj, int ix, BCAFile* a, int b);
 
 extern "C" int bmd_get_blend_buffer_size(void* file);
 
@@ -106,23 +106,23 @@ void dExtSimpleModel_c::load_and_set_file(u16 ov0_id, int a, int b)
 
 void* dExtSimpleModel_c::add_to_common_model_data_arr(BMDFile& file)
 {
-    CommonModelData* p = s_common_model_data_arr;
-    int i = 0;
-    int n = s_num_common_model_data;
-    while (i < n) {
-        if (&file == p->file)
-            return p;
-        i++;
-        p++;
+    CommonModelData* cursor = s_common_model_data_arr;
+    int ix = 0;
+    int num_items = s_num_common_model_data;
+    while (ix < num_items) {
+        if (&file == cursor->file)
+            return cursor;
+        ix++;
+        cursor++;
     }
-    p->file = &file;
-    p->components = 0;
-    p->buffer = 0;
+    cursor->file = &file;
+    cursor->components = 0;
+    cursor->buffer = 0;
     s_num_common_model_data = s_num_common_model_data + 1;
     if (g_load_textures_on_register == 0)
-        return p;
+        return cursor;
     load_tex_and_pal(file);
-    return p;
+    return cursor;
 }
 
 ModelParts* get_common_model_components(BMDFile* file)
@@ -150,7 +150,7 @@ ModelParts* get_common_model_components(BMDFile* file)
 extern "C" void clean_common_model_data_arr(void)
 {
     CommonModelData* e = s_common_model_data_arr;
-    int i = 0;
+    int ix = 0;
 
     if (s_num_common_model_data > 0) {
         do {
@@ -158,9 +158,9 @@ extern "C" void clean_common_model_data_arr(void)
                 ::operator delete[](e->buffer);
             if (e->components)
                 ::operator delete(e->components);
-            i++;
+            ix++;
             e++;
-        } while (i < s_num_common_model_data);
+        } while (ix < s_num_common_model_data);
     }
 
     s_num_common_model_data = 0;
@@ -219,21 +219,21 @@ void dExtSimpleModel_c::render(const VecFx32* scale)
 void dExtSimpleModel_c::set_material_flags(u32 mask)
 {
     u32 count = data.model_file->num_materials;
-    BMDMaterial* p = data.materials;
-    u32 i;
-    for (i = 0; i < count; i++) {
-        p->flags |= mask;
-        p++;
+    BMDMaterial* cursor = data.materials;
+    u32 ix;
+    for (ix = 0; ix < count; ix++) {
+        cursor->flags |= mask;
+        cursor++;
     }
 }
 
 void dExtSimpleModel_c::clear_material_flags(u32 mask)
 {
     BMDFile* file = data.model_file;
-    unsigned int n = file->num_materials;
+    unsigned int num_items = file->num_materials;
     BMDMaterial* q = data.materials;
 
-    for (unsigned int i = 0; i < n; i++) {
+    for (unsigned int ix = 0; ix < num_items; ix++) {
         unsigned int nmask = ~mask;
         q->flags &= nmask;
         q++;
@@ -379,10 +379,10 @@ int dExtBlendAnmModel_c::do_set_file(char* file, int a, int b)
 int dExtBlendAnmModel_c::init_blend_buffer(char* file)
 {
     m_blend_buffer = ::operator new[](bmd_get_blend_buffer_size(file));
-    void* p = m_blend_buffer;
-    if (p == 0)
+    void* cursor = m_blend_buffer;
+    if (cursor == 0)
         return 0;
-    model_set_blend_buffer((int*)&data, (int)p);
+    model_set_blend_buffer((int*)&data, (int)cursor);
     return 1;
 }
 
@@ -519,13 +519,13 @@ void dExtCommonModel_c::render(const VecFx32* scale)
 void dExtCommonModel_c::set_material_flags(u32 flags)
 {
     BMDFile* file = data->model_file;
-    u32 n = file->num_materials;
-    BMDMaterial* p = data->materials;
-    u32 i;
+    u32 num_items = file->num_materials;
+    BMDMaterial* cursor = data->materials;
+    u32 ix;
 
-    for (i = 0; i < n; i++) {
-        p->flags |= flags;
-        p++;
+    for (ix = 0; ix < num_items; ix++) {
+        cursor->flags |= flags;
+        cursor++;
     }
 }
 
@@ -562,10 +562,10 @@ int dExtShadowModel_c::do_set_file(char* file, int a, int b)
     data->update_verts_using_bones();
     if (a != 0) {
         BMDFile* mf = data->model_file;
-        u32 n = mf->num_materials;
+        u32 num_items = mf->num_materials;
         BMDMaterial* mat = data->materials;
-        u32 i;
-        for (i = 0; i < n; i++) {
+        u32 ix;
+        for (ix = 0; ix < num_items; ix++) {
             mat->flags |= EXTMODEL_MATFLAG_FOG;
             mat++;
         }

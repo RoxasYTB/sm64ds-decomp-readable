@@ -549,8 +549,8 @@ int daBombking_c::tick_home_talk()
     FxVec3 a;
     FxVec3 look;
     FxVec3 pos;
-    FxVec3 in;
-    FxVec3 out;
+    FxVec3 input;
+    FxVec3 output;
     FxVec3 ppos;
     FxVec3 scaled;
     FxVec3 dust;
@@ -583,12 +583,12 @@ int daBombking_c::tick_home_talk()
     player = this->m_talking_player;
     if (player->get_talk_state() != PLAYER_TALK_NONE) {
         pp = &player->m_pos.x;
-        in.x = 0;
-        in.y = 0;
-        in.z = 0;
-        out.x = 0;
-        out.y = 0;
-        out.z = 0;
+        input.x = 0;
+        input.y = 0;
+        input.z = 0;
+        output.x = 0;
+        output.y = 0;
+        output.z = 0;
         ppos.x = pp[0];
         ppos.y = pp[1];
         ppos.z = pp[2];
@@ -600,12 +600,12 @@ int daBombking_c::tick_home_talk()
         pos.y = this->m_pos.y;
         pos.z = this->m_pos.z;
         look.y += FX32_CONST(256);
-        in.z = FX32_CONST(2048);
+        input.z = FX32_CONST(2048);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang);
-        MTX_MultVec43(&in, &g_scratch_mtx, &out);
+        MTX_MultVec43(&input, &g_scratch_mtx, &output);
         pos.y += FX32_CONST(256);
-        pos.x += out.x;
-        pos.z += out.z;
+        pos.x += output.x;
+        pos.z += output.z;
         cam->set_look_at(look);
         cam->set_pos(pos);
         approach_linear(this->m_angle.y, ang, DEG(11.25));
@@ -886,7 +886,7 @@ int daBombking_c::enter_held_by_player()
 
 int daBombking_c::tick_throw_bomb()
 {
-    struct FxVec3 in, out, v[2];
+    struct FxVec3 input, output, v[2];
     daBmb_c* target;
     daPly_c* player;
 
@@ -910,12 +910,12 @@ int daBombking_c::tick_throw_bomb()
             target->light_fuse(BK_BOMB_FUSE_FRAMES);
             if ((&this->m_blend_anm_model)->will_hit_frame(BK_BOMB_RELEASE_FRAME) != 0
                 || check_knockback_hit() == 1) {
-                in.x = 0;
-                in.y = 0;
-                in.z = FX32_CONST(40);
-                out.x = 0;
-                out.y = 0;
-                out.z = 0;
+                input.x = 0;
+                input.y = 0;
+                input.z = FX32_CONST(40);
+                output.x = 0;
+                output.y = 0;
+                output.z = 0;
                 v[0].x = 0;
                 v[0].y = 0;
                 v[0].z = 0;
@@ -932,14 +932,14 @@ int daBombking_c::tick_throw_bomb()
                     matrix4_x3_apply_in_place_to_rotation_x(
                             &g_scratch_mtx, (-CoreLib::atan2(v[0].y, vec3_horz_len(&v[0])))
                     );
-                    out.y += FX32_CONST(20);
+                    output.y += FX32_CONST(20);
                     target->chase_closest_player();
-                    target->m_speed.x = out.x;
-                    target->m_speed.y = out.y;
-                    target->m_speed.z = out.z;
+                    target->m_speed.x = output.x;
+                    target->m_speed.y = output.y;
+                    target->m_speed.z = output.z;
                     target->m_horz_speed = FX32_CONST(20);
                     target->m_vert_accel = -FX32_CONST(2);
-                    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+                    MTX_MultVec43(&input, &g_scratch_mtx, &output);
                 }
                 this->m_spawned_thrown[this->m_spawn_slot] = 1;
                 target->m_carry_matrix = 0;

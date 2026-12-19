@@ -101,8 +101,8 @@ daMoray_c::~daMoray_c()
 void daMoray_c::update_hit_cylinders()
 {
     FxVec3 va;
-    FxVec3 vb;
-    FxVec3 out;
+    FxVec3 vec_b;
+    FxVec3 output;
     FxVec3 hv;
     int r4;
     dActor_c* p;
@@ -115,26 +115,26 @@ void daMoray_c::update_hit_cylinders()
     va.y = this->m_pos.y;
     va.z = this->m_pos.z;
 
-    vb.x = 0;
-    vb.y = 0;
-    vb.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
+    vec_b.x = 0;
+    vec_b.y = 0;
+    vec_b.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
 
     r4 = FX32_CONST(82);
 
     if (g_current_star_id == 1 && this->m_state != &s_path_swim_state) {
-        vb.y = -FX32_CONST(296);
-        vb.z = FX32_CONST(124);
+        vec_b.y = -FX32_CONST(296);
+        vec_b.z = FX32_CONST(124);
         va.x = FX32_CONST(5600);
         va.y = -FX32_CONST(4464);
         va.z = FX32_CONST(1630);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
-        MTX_MultVec43(&vb, &g_scratch_mtx, &out);
-        va.x = va.x + out.x;
-        va.y = va.y + out.y;
-        va.z = va.z + out.z;
+        MTX_MultVec43(&vec_b, &g_scratch_mtx, &output);
+        va.x = va.x + output.x;
+        va.y = va.y + output.y;
+        va.z = va.z + output.z;
         this->md_cc_ac_pos_c2.pos.x = va.x;
         this->md_cc_ac_pos_c2.pos.y = va.y;
         this->md_cc_ac_pos_c2.pos.z = va.z;
@@ -149,18 +149,18 @@ void daMoray_c::update_hit_cylinders()
     idx = this->m_cyl_segment;
     if (idx == MORAY_HEAD_CYL_SEGMENT)
         r4 = FX32_CONST(184);
-    vb.y = 0;
-    vb.x = 0;
-    vb.z = 0;
-    out.x = 0;
-    out.y = 0;
-    out.z = 0;
-    vb.y = -FX32_CONST(72);
+    vec_b.y = 0;
+    vec_b.x = 0;
+    vec_b.z = 0;
+    output.x = 0;
+    output.y = 0;
+    output.z = 0;
+    vec_b.y = -FX32_CONST(72);
     if (this->m_cyl_segment == MORAY_HEAD_CYL_SEGMENT)
-        vb.z = FX32_CONST(124);
+        vec_b.z = FX32_CONST(124);
 
     matrix4_x3_from_rotation_y(&g_scratch_mtx, this->m_angle.y);
-    MTX_MultVec43(&vb, &g_scratch_mtx, &out);
+    MTX_MultVec43(&vec_b, &g_scratch_mtx, &output);
 
     {
         int* p448 = &this->m_segment_pos[0].x;
@@ -168,13 +168,13 @@ void daMoray_c::update_hit_cylinders()
         int* p450 = &this->m_segment_pos[0].z;
         int idx2 = this->m_cyl_segment;
         ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0]
-                = ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0] + out.x;
+                = ((int*)((char*)p448 + idx2 * sizeof(FxVec3)))[0] + output.x;
         idx2 = this->m_cyl_segment;
         ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0]
-                = ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0] + out.y;
+                = ((int*)((char*)p44c + idx2 * sizeof(FxVec3)))[0] + output.y;
         idx2 = this->m_cyl_segment;
         ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0]
-                = ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0] + out.z;
+                = ((int*)((char*)p450 + idx2 * sizeof(FxVec3)))[0] + output.z;
         idx2 = this->m_cyl_segment;
         px = (int*)((char*)p448 + idx2 * sizeof(FxVec3));
         this->md_cc_ac_pos_c1.pos.x = px[0];

@@ -44,7 +44,7 @@ extern struct OamEntry* g_link_icon_oam_table[];
 extern void (*g_session_state_handlers[])(void);
 
 extern void disable3_d_engines(void);
-extern void decompress_lz16(const void* src, void* dst);
+extern void decompress_lz16(const void* source, void* dest);
 extern void set_bg1_offset(int a, int b);
 extern void set_sub_bg1_offset(int a, int b);
 extern void turn_screens_back_on(void);
@@ -230,25 +230,25 @@ void session_rank_present_players(void)
 {
     signed char acc;
     int i;
-    unsigned char* src;
-    signed char* dst;
+    unsigned char* source;
+    signed char* dest;
     if (g_session_state == SESSION_NONE)
         return;
     acc = 0;
-    src = g_session_slot_present;
-    dst = g_session_slot_rank;
+    source = g_session_slot_present;
+    dest = g_session_slot_rank;
     i = 0;
     do {
-        unsigned char b = *src;
+        unsigned char b = *source;
         i++;
-        src++;
+        source++;
         if (b != 0) {
-            *dst = acc;
+            *dest = acc;
             acc = (acc + 1);
         } else {
-            *dst = -1;
+            *dest = -1;
         }
-        dst++;
+        dest++;
     } while (i < SESSION_MAX_PLAYERS);
     g_session_player_count = acc;
     g_session_disconnect_bits = 0;

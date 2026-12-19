@@ -8,7 +8,7 @@ void math_normalize_vectors16(Vector316* v, int count, int clamp)
 {
     int i;
     s64 len2;
-    Vector316* next;
+    Vector316* following;
     s64 next_len2;
     int root;
     s64 recip;
@@ -20,9 +20,9 @@ void math_normalize_vectors16(Vector316* v, int count, int clamp)
 
     if (count > 1) {
         i = 1;
-        next = v + 1;
+        following = v + 1;
         do {
-            next_len2 = next->x * next->x + next->y * next->y + next->z * next->z;
+            next_len2 = following->x * following->x + following->y * following->y + following->z * following->z;
             CP_WaitSqrt();
             root = CP_GetSqrtResultImm32();
             CP_SetSqrtImm64((u64)next_len2 << 2);
@@ -41,8 +41,8 @@ void math_normalize_vectors16(Vector316* v, int count, int clamp)
                 if (v->z > NORMAL_COMPONENT_MAX)
                     v->z = NORMAL_COMPONENT_MAX;
             }
-            v = next;
-            next = next + 1;
+            v = following;
+            following = following + 1;
             i++;
         } while (i < count);
     }

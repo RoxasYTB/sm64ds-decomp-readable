@@ -4,9 +4,9 @@
 
 void vec3_rotate_x(FxVec3* v, short angle)
 {
-    unsigned int i = (unsigned short)angle >> 4;
-    short s = FX_SinIdx(i);
-    short c = FX_CosIdx(i);
+    unsigned int index = (unsigned short)angle >> 4;
+    short s = FX_SinIdx(index);
+    short c = FX_CosIdx(index);
     int z = v->z;
     int y = v->y;
     int ny = FX_MUL(c, y) - FX_MUL(s, z);
@@ -17,9 +17,9 @@ void vec3_rotate_x(FxVec3* v, short angle)
 
 void vec3_rotate_y(FxVec3* v, short angle)
 {
-    unsigned int i = (unsigned short)angle >> 4;
-    short s = FX_SinIdx(i);
-    short c = FX_CosIdx(i);
+    unsigned int index = (unsigned short)angle >> 4;
+    short s = FX_SinIdx(index);
+    short c = FX_CosIdx(index);
     int x = v->x;
     int z = v->z;
     int nx = FX_MUL(c, x) + FX_MUL(s, z);
@@ -30,9 +30,9 @@ void vec3_rotate_y(FxVec3* v, short angle)
 
 void vec3_rotate_z(FxVec3* v, int angle)
 {
-    int i = (unsigned short)angle >> 4;
-    int s = FX_SinIdx(i);
-    int c = FX_CosIdx(i);
+    int index = (unsigned short)angle >> 4;
+    int s = FX_SinIdx(index);
+    int c = FX_CosIdx(index);
     int x = v->x;
     int y = v->y;
     v->x = FX_MUL(c, x) - FX_MUL(s, y);

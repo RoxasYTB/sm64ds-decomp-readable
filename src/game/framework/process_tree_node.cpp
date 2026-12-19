@@ -77,9 +77,9 @@ void FManagerC::main_loop()
     m_now_loop_proc = NONE;
 }
 
-const char* ProcessChain::get_loop_proc_name(int i)
+const char* ProcessChain::get_loop_proc_name(int index)
 {
-    return s_loop_proc_names[i];
+    return s_loop_proc_names[index];
 }
 
 struct TreeNd {
@@ -132,21 +132,21 @@ int LifecycleSequence::step_pending()
 int LifecycleSequence::run_entries(int flag)
 {
     void** arr = this->arr;
-    s16 i;
+    s16 index;
 
     if (arr == 0 || this->state == LIFECYCLE_CONTINUE)
         return LIFECYCLE_CONTINUE;
 
-    i = this->idx;
+    index = this->idx;
     while (this->arr[this->idx] != 0) {
-        this->state = this->v08(arr[i]);
+        this->state = this->v08(arr[index]);
         if (this->state != LIFECYCLE_CONTINUE)
             break;
         this->idx++;
         this->f12 = 0;
         if (flag == 0)
             break;
-        i = this->idx;
+        index = this->idx;
         arr = this->arr;
     }
     return this->state;

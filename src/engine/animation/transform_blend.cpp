@@ -3,87 +3,87 @@
 #include "nitro/fx/fx_vector.h"
 #include "engine/math/matrix_types.h"
 
-extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* dst, int t)
+extern "C" void matrix4_x3_blend(const Mat4x3* m0, const Mat4x3* m1, Mat4x3* dest, int t)
 {
-    FxVec3 va;
-    FxVec3 vb;
-    FxVec3 vx;
-    FxVec3 vy;
-    FxVec3 vz;
+    FxVec3 vec_a;
+    FxVec3 vec_b;
+    FxVec3 vel_x;
+    FxVec3 vel_y;
+    FxVec3 vel_z;
     int la;
     int lb;
-    int len;
+    int length;
 
-    va.x = m0->r.m[1][0];
-    va.y = m0->r.m[1][1];
-    va.z = m0->r.m[1][2];
-    vb.x = m1->r.m[1][0];
-    vb.y = m1->r.m[1][1];
-    vb.z = m1->r.m[1][2];
-    la = VEC_Mag(&va);
-    lb = VEC_Mag(&vb);
-    len = la + FX_MUL(t, (lb - la));
-    vy.x = va.x + FX_MUL(t, (vb.x - va.x));
-    vy.y = va.y + FX_MUL(t, (vb.y - va.y));
-    vy.z = va.z + FX_MUL(t, (vb.z - va.z));
-    if (FX_MUL(vy.x, vy.x) + FX_MUL(vy.y, vy.y) + FX_MUL(vy.z, vy.z) == 0)
+    vec_a.x = m0->r.m[1][0];
+    vec_a.y = m0->r.m[1][1];
+    vec_a.z = m0->r.m[1][2];
+    vec_b.x = m1->r.m[1][0];
+    vec_b.y = m1->r.m[1][1];
+    vec_b.z = m1->r.m[1][2];
+    la = VEC_Mag(&vec_a);
+    lb = VEC_Mag(&vec_b);
+    length = la + FX_MUL(t, (lb - la));
+    vel_y.x = vec_a.x + FX_MUL(t, (vec_b.x - vec_a.x));
+    vel_y.y = vec_a.y + FX_MUL(t, (vec_b.y - vec_a.y));
+    vel_y.z = vec_a.z + FX_MUL(t, (vec_b.z - vec_a.z));
+    if (FX_MUL(vel_y.x, vel_y.x) + FX_MUL(vel_y.y, vel_y.y) + FX_MUL(vel_y.z, vel_y.z) == 0)
         return;
-    VEC_Normalize(&vy, &vy);
-    dst->r.m[1][0] = FX_MUL(vy.x, len);
-    dst->r.m[1][1] = FX_MUL(vy.y, len);
-    dst->r.m[1][2] = FX_MUL(vy.z, len);
+    VEC_Normalize(&vel_y, &vel_y);
+    dest->r.m[1][0] = FX_MUL(vel_y.x, length);
+    dest->r.m[1][1] = FX_MUL(vel_y.y, length);
+    dest->r.m[1][2] = FX_MUL(vel_y.z, length);
 
-    va.x = m0->r.m[0][0];
-    va.y = m0->r.m[0][1];
-    va.z = m0->r.m[0][2];
-    vb.x = m1->r.m[0][0];
-    vb.y = m1->r.m[0][1];
-    vb.z = m1->r.m[0][2];
-    la = VEC_Mag(&va);
-    lb = VEC_Mag(&vb);
-    len = la + FX_MUL(t, (lb - la));
-    vx.x = va.x + FX_MUL(t, (vb.x - va.x));
-    vx.y = va.y + FX_MUL(t, (vb.y - va.y));
-    vx.z = va.z + FX_MUL(t, (vb.z - va.z));
-    if (FX_MUL(vx.x, vx.x) + FX_MUL(vx.y, vx.y) + FX_MUL(vx.z, vx.z) == 0)
+    vec_a.x = m0->r.m[0][0];
+    vec_a.y = m0->r.m[0][1];
+    vec_a.z = m0->r.m[0][2];
+    vec_b.x = m1->r.m[0][0];
+    vec_b.y = m1->r.m[0][1];
+    vec_b.z = m1->r.m[0][2];
+    la = VEC_Mag(&vec_a);
+    lb = VEC_Mag(&vec_b);
+    length = la + FX_MUL(t, (lb - la));
+    vel_x.x = vec_a.x + FX_MUL(t, (vec_b.x - vec_a.x));
+    vel_x.y = vec_a.y + FX_MUL(t, (vec_b.y - vec_a.y));
+    vel_x.z = vec_a.z + FX_MUL(t, (vec_b.z - vec_a.z));
+    if (FX_MUL(vel_x.x, vel_x.x) + FX_MUL(vel_x.y, vel_x.y) + FX_MUL(vel_x.z, vel_x.z) == 0)
         return;
-    VEC_Normalize(&vx, &vx);
-    dst->r.m[0][0] = FX_MUL(vx.x, len);
-    dst->r.m[0][1] = FX_MUL(vx.y, len);
-    dst->r.m[0][2] = FX_MUL(vx.z, len);
+    VEC_Normalize(&vel_x, &vel_x);
+    dest->r.m[0][0] = FX_MUL(vel_x.x, length);
+    dest->r.m[0][1] = FX_MUL(vel_x.y, length);
+    dest->r.m[0][2] = FX_MUL(vel_x.z, length);
 
-    va.x = m0->r.m[2][0];
-    va.y = m0->r.m[2][1];
-    va.z = m0->r.m[2][2];
-    vb.x = m1->r.m[2][0];
-    vb.y = m1->r.m[2][1];
-    vb.z = m1->r.m[2][2];
-    la = VEC_Mag(&va);
-    lb = VEC_Mag(&vb);
-    len = la + FX_MUL(t, (lb - la));
-    vz.x = va.x + FX_MUL(t, (vb.x - va.x));
-    vz.y = va.y + FX_MUL(t, (vb.y - va.y));
-    vz.z = va.z + FX_MUL(t, (vb.z - va.z));
-    if (FX_MUL(vz.x, vz.x) + FX_MUL(vz.y, vz.y) + FX_MUL(vz.z, vz.z) == 0)
-        return;
-
-    vx.x = FX_MUL(vy.y, (vz.z - vy.z)) - FX_MUL(vy.z, (vz.y - vy.y));
-    vx.y = FX_MUL(vy.z, (vz.x - vy.x)) - FX_MUL(vy.x, (vz.z - vy.z));
-    vx.z = FX_MUL(vy.x, (vz.y - vy.y)) - FX_MUL(vy.y, (vz.x - vy.x));
-    if (FX_MUL(vx.x, vx.x) + FX_MUL(vx.y, vx.y) + FX_MUL(vx.z, vx.z) == 0)
-        return;
-    vz.x = FX_MUL(vx.y, (vy.z - vx.z)) - FX_MUL(vx.z, (vy.y - vx.y));
-    vz.y = FX_MUL(vx.z, (vy.x - vx.x)) - FX_MUL(vx.x, (vy.z - vx.z));
-    vz.z = FX_MUL(vx.x, (vy.y - vx.y)) - FX_MUL(vx.y, (vy.x - vx.x));
-    if (FX_MUL(vz.x, vz.x) + FX_MUL(vz.y, vz.y) + FX_MUL(vz.z, vz.z) == 0)
+    vec_a.x = m0->r.m[2][0];
+    vec_a.y = m0->r.m[2][1];
+    vec_a.z = m0->r.m[2][2];
+    vec_b.x = m1->r.m[2][0];
+    vec_b.y = m1->r.m[2][1];
+    vec_b.z = m1->r.m[2][2];
+    la = VEC_Mag(&vec_a);
+    lb = VEC_Mag(&vec_b);
+    length = la + FX_MUL(t, (lb - la));
+    vel_z.x = vec_a.x + FX_MUL(t, (vec_b.x - vec_a.x));
+    vel_z.y = vec_a.y + FX_MUL(t, (vec_b.y - vec_a.y));
+    vel_z.z = vec_a.z + FX_MUL(t, (vec_b.z - vec_a.z));
+    if (FX_MUL(vel_z.x, vel_z.x) + FX_MUL(vel_z.y, vel_z.y) + FX_MUL(vel_z.z, vel_z.z) == 0)
         return;
 
-    VEC_Normalize(&vz, &vz);
-    dst->r.m[2][0] = FX_MUL(vz.x, len);
-    dst->r.m[2][1] = FX_MUL(vz.y, len);
-    dst->r.m[2][2] = FX_MUL(vz.z, len);
+    vel_x.x = FX_MUL(vel_y.y, (vel_z.z - vel_y.z)) - FX_MUL(vel_y.z, (vel_z.y - vel_y.y));
+    vel_x.y = FX_MUL(vel_y.z, (vel_z.x - vel_y.x)) - FX_MUL(vel_y.x, (vel_z.z - vel_y.z));
+    vel_x.z = FX_MUL(vel_y.x, (vel_z.y - vel_y.y)) - FX_MUL(vel_y.y, (vel_z.x - vel_y.x));
+    if (FX_MUL(vel_x.x, vel_x.x) + FX_MUL(vel_x.y, vel_x.y) + FX_MUL(vel_x.z, vel_x.z) == 0)
+        return;
+    vel_z.x = FX_MUL(vel_x.y, (vel_y.z - vel_x.z)) - FX_MUL(vel_x.z, (vel_y.y - vel_x.y));
+    vel_z.y = FX_MUL(vel_x.z, (vel_y.x - vel_x.x)) - FX_MUL(vel_x.x, (vel_y.z - vel_x.z));
+    vel_z.z = FX_MUL(vel_x.x, (vel_y.y - vel_x.y)) - FX_MUL(vel_x.y, (vel_y.x - vel_x.x));
+    if (FX_MUL(vel_z.x, vel_z.x) + FX_MUL(vel_z.y, vel_z.y) + FX_MUL(vel_z.z, vel_z.z) == 0)
+        return;
 
-    dst->t.x = m0->t.x + FX_MUL(t, (m1->t.x - m0->t.x));
-    dst->t.y = m0->t.y + FX_MUL(t, (m1->t.y - m0->t.y));
-    dst->t.z = m0->t.z + FX_MUL(t, (m1->t.z - m0->t.z));
+    VEC_Normalize(&vel_z, &vel_z);
+    dest->r.m[2][0] = FX_MUL(vel_z.x, length);
+    dest->r.m[2][1] = FX_MUL(vel_z.y, length);
+    dest->r.m[2][2] = FX_MUL(vel_z.z, length);
+
+    dest->t.x = m0->t.x + FX_MUL(t, (m1->t.x - m0->t.x));
+    dest->t.y = m0->t.y + FX_MUL(t, (m1->t.y - m0->t.y));
+    dest->t.z = m0->t.z + FX_MUL(t, (m1->t.z - m0->t.z));
 }

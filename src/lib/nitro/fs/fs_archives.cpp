@@ -19,7 +19,7 @@ int FSi_TranslateCommand(FSFile* file, int command);
 void FSi_ReleaseCommand(FSFile* file, int result);
 void FSi_AppendToList(FSFile* elem, FSFile* list);
 
-u32 FSi_GetPackedName(const char* name, int name_len);
+u32 FSi_GetPackedName(const char* name, int name_length);
 int FSi_ReadMemCallback(FSArchive* arc_ptr, void* dst, u32 pos, u32 size);
 int FSi_WriteMemCallback(FSArchive* arc_ptr, const void* src, u32 pos, u32 size);
 int FSi_ReadMemoryCore(FSArchive* arc_ptr, void* dst, u32 pos, u32 size);
@@ -83,15 +83,15 @@ static inline u32 FS_GetArchiveOffset(const FSArchive* arc_ptr, u32 pos)
     return arc_ptr->base + pos;
 }
 
-u32 FSi_GetPackedName(const char* name, int name_len)
+u32 FSi_GetPackedName(const char* name, int name_length)
 {
     u32 result = 0;
-    if (name_len <= FS_ARCHIVE_NAME_LEN_MAX) {
-        int i = 0;
-        if (name_len > 0) {
+    if (name_length <= FS_ARCHIVE_NAME_LEN_MAX) {
+        int ix = 0;
+        if (name_length > 0) {
             int shift = 0;
             do {
-                u32 c = (u8)name[i];
+                u32 c = (u8)name[ix];
                 u32 lc;
                 if (c == 0)
                     break;
@@ -100,10 +100,10 @@ u32 FSi_GetPackedName(const char* name, int name_len)
                     lc = lc + 'a';
                 else
                     lc = lc + 'A';
-                i++;
+                ix++;
                 result |= lc << shift;
                 shift += BITS_PER_BYTE;
-            } while (i < name_len);
+            } while (ix < name_length);
         }
     }
     return result;
@@ -127,9 +127,9 @@ int FSi_ReadMemoryCore(FSArchive* arc_ptr, void* dst, u32 pos, u32 size)
     return FS_RESULT_SUCCESS;
 }
 
-FSArchive* FS_FindArchive(const char* name, int name_len)
+FSArchive* FS_FindArchive(const char* name, int name_length)
 {
-    u32 pack = FSi_GetPackedName(name, name_len);
+    u32 pack = FSi_GetPackedName(name, name_length);
     OSIntrMode saved_psr = OS_DisableInterrupts();
     FSArchive* arc_ptr = *(FSArchive**)s_archive_list;
     while (arc_ptr != 0 && arc_ptr->name.pack != pack) {
@@ -285,11 +285,11 @@ void FS_InitArchive(FSArchive* arc_ptr)
     arc_ptr->stat_q = 0;
 }
 
-int FS_RegisterArchiveName(FSArchive* arc_ptr, const char* name, int name_len)
+int FS_RegisterArchiveName(FSArchive* arc_ptr, const char* name, int name_length)
 {
     int result = 0;
     OSIntrMode saved_psr = OS_DisableInterrupts();
-    if (!FS_FindArchive(name, name_len)) {
+    if (!FS_FindArchive(name, name_length)) {
         FSArchive* tail = *(FSArchive**)s_archive_list;
         if (!tail) {
             *(FSArchive**)s_archive_list = arc_ptr;
@@ -303,7 +303,7 @@ int FS_RegisterArchiveName(FSArchive* arc_ptr, const char* name, int name_len)
             tail->next = arc_ptr;
             arc_ptr->prev = tail;
         }
-        arc_ptr->name.pack = FSi_GetPackedName(name, name_len);
+        arc_ptr->name.pack = FSi_GetPackedName(name, name_length);
         result = 1;
     }
     OS_RestoreInterrupts(saved_psr);

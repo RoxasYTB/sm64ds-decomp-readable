@@ -1244,7 +1244,7 @@ void dMeter_c::calculate_digits(unsigned short value)
 void dMeter_c::render_time_timer()
 {
     unsigned long long t;
-    unsigned long long min;
+    unsigned long long minimum;
     unsigned long long sec;
     unsigned long long centi;
 
@@ -1254,23 +1254,23 @@ void dMeter_c::render_time_timer()
     t = g_race_timer.get_time() << 6;
     sec = t / METER_CLOCK_TICKS_PER_SECOND;
     centi = t / METER_CLOCK_TICKS_PER_MS % 1000 / 10;
-    min = sec / 60;
+    minimum = sec / 60;
     sec = sec % 60;
 
-    if (min >= 100) {
-        min = 99;
+    if (minimum >= 100) {
+        minimum = 99;
         sec = 59;
         centi = 99;
     }
 
-    if (min / 10 != 0) {
+    if (minimum / 10 != 0) {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN
             || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
             g_oam::render(0, &g_oam::g_time_fr_it_es, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             g_oam::render(0, &g_oam::g_time, 0xa4, 0x1e, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
         }
-        g_oam::render(false, g_oam::g_numbers[min / 10], 0xb8, 0x16, -1, 1, 0);
+        g_oam::render(false, g_oam::g_numbers[minimum / 10], 0xb8, 0x16, -1, 1, 0);
     } else {
         if (get_owner_language() == OWNER_LANGUAGE_SPANISH || get_owner_language() == OWNER_LANGUAGE_ITALIAN
             || get_owner_language() == OWNER_LANGUAGE_FRENCH) {
@@ -1280,7 +1280,7 @@ void dMeter_c::render_time_timer()
         }
     }
 
-    g_oam::render(false, g_oam::g_numbers[min % 10], 0xc0, 0x16, -1, 1, 0);
+    g_oam::render(false, g_oam::g_numbers[minimum % 10], 0xc0, 0x16, -1, 1, 0);
     g_oam::render(false, &g_oam::g_minutes, 0xc4, 0x1e, -1, 1, 0);
     g_oam::render(false, g_oam::g_numbers[sec / 10], 0xcf, 0x16, -1, 1, 0);
     g_oam::render(false, g_oam::g_numbers[sec % 10], 0xd7, 0x16, -1, 1, 0);

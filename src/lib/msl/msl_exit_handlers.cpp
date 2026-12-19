@@ -33,7 +33,7 @@ void __builtin_trap(void)
 extern "C" {
 #pragma push
 #pragma defer_codegen off
-int fflush(FILE* file);
+int fflush(FILE* file_ptr);
 extern void _ExitProcess(void);
 
 extern volatile int __atexit_curr_func;
@@ -54,9 +54,9 @@ void __exit(int status)
     }
 
     while (__atexit_curr_func > 0) {
-        int n = __atexit_curr_func - 1;
-        __atexit_curr_func = n;
-        __atexit_funcs[n]();
+        int num_items = __atexit_curr_func - 1;
+        __atexit_curr_func = num_items;
+        __atexit_funcs[num_items]();
     }
 
     __cs_ref[atexit_funcs_access]--;
@@ -301,16 +301,16 @@ FILE __files[3] = {
 int __flush_all(void)
 {
     int result = 0;
-    FILE* file = &__files[0];
+    FILE* file_ptr = &__files[0];
     int i = 1;
     do {
-        if (file->mode.file_kind != __closed_file) {
-            if (fflush(file)) {
+        if (file_ptr->mode.file_kind != __closed_file) {
+            if (fflush(file_ptr)) {
                 result = -1;
             }
         }
-        file = (i < STD_FILE_COUNT) ? &__files[i++] : 0;
-    } while (file);
+        file_ptr = (i < STD_FILE_COUNT) ? &__files[i++] : 0;
+    } while (file_ptr);
     return result;
 }
 #pragma pop
@@ -330,39 +330,39 @@ extern "C" {
 #pragma push
 #pragma defer_codegen off
 void __convert_from_newlines(unsigned char* buffer, size_t* count);
-void __prep_buffer(FILE* file);
+void __prep_buffer(FILE* file_ptr);
 
-int __flush_buffer(FILE* file, size_t* bytes_flushed)
+int __flush_buffer(FILE* file_ptr, size_t* bytes_flushed)
 {
-    size_t buffer_len = file->buffer_ptr - file->buffer;
+    size_t buffer_len = file_ptr->buffer_ptr - file_ptr->buffer;
     if (buffer_len != 0) {
         int ioresult;
-        file->buffer_len = buffer_len;
-        if (!file->mode.binary_io) {
-            __convert_from_newlines(file->buffer, &file->buffer_len);
+        file_ptr->buffer_len = buffer_len;
+        if (!file_ptr->mode.binary_io) {
+            __convert_from_newlines(file_ptr->buffer, &file_ptr->buffer_len);
         }
-        ioresult = (*file->write_proc)(file->handle, file->buffer, &file->buffer_len, file->idle_proc);
+        ioresult = (*file_ptr->write_proc)(file_ptr->handle, file_ptr->buffer, &file_ptr->buffer_len, file_ptr->idle_proc);
         if (bytes_flushed != 0) {
-            *bytes_flushed = file->buffer_len;
+            *bytes_flushed = file_ptr->buffer_len;
         }
         if (ioresult != 0) {
             return ioresult;
         }
-        file->position += file->buffer_len;
+        file_ptr->position += file_ptr->buffer_len;
     }
-    __prep_buffer(file);
+    __prep_buffer(file_ptr);
     return 0;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-void __prep_buffer(FILE* file)
+void __prep_buffer(FILE* file_ptr)
 {
-    file->buffer_ptr = file->buffer;
-    file->buffer_len = file->buffer_size;
-    file->buffer_len -= file->position & file->buffer_alignment;
-    file->buffer_pos = file->position;
+    file_ptr->buffer_ptr = file_ptr->buffer;
+    file_ptr->buffer_len = file_ptr->buffer_size;
+    file_ptr->buffer_len -= file_ptr->position & file_ptr->buffer_alignment;
+    file_ptr->buffer_pos = file_ptr->position;
 }
 #pragma pop
 
@@ -375,37 +375,37 @@ void __convert_from_newlines(unsigned char* buffer, size_t* count)
 #pragma push
 #pragma defer_codegen off
 
-int fflush(FILE* file)
+int fflush(FILE* file_ptr)
 {
-    if (file == 0) {
+    if (file_ptr == 0) {
         return __flush_all();
     }
 
-    if (file->state.error != 0 || file->mode.file_kind == __closed_file)
+    if (file_ptr->state.error != 0 || file_ptr->mode.file_kind == __closed_file)
         return -1;
 
-    if (file->mode.io_mode == __read)
+    if (file_ptr->mode.io_mode == __read)
         return 0;
 
-    if (file->state.io_state >= __rereading)
-        file->state.io_state = __reading;
+    if (file_ptr->state.io_state >= __rereading)
+        file_ptr->state.io_state = __reading;
 
-    if (file->state.io_state == __reading)
-        file->buffer_len = 0;
+    if (file_ptr->state.io_state == __reading)
+        file_ptr->buffer_len = 0;
 
-    if (file->state.io_state != __writing) {
-        file->state.io_state = __neutral;
+    if (file_ptr->state.io_state != __writing) {
+        file_ptr->state.io_state = __neutral;
         return 0;
     }
 
-    if (__flush_buffer(file, 0) != 0) {
-        file->state.error = 1;
-        file->buffer_len = 0;
+    if (__flush_buffer(file_ptr, 0) != 0) {
+        file_ptr->state.error = 1;
+        file_ptr->buffer_len = 0;
         return -1;
     }
-    file->state.io_state = __neutral;
-    file->position = 0;
-    file->buffer_len = 0;
+    file_ptr->state.io_state = __neutral;
+    file_ptr->position = 0;
+    file_ptr->buffer_len = 0;
     return 0;
 }
 #pragma pop
@@ -414,27 +414,27 @@ int fflush(FILE* file)
 #pragma defer_codegen off
 int wctomb(char* s, unsigned short wchar);
 
-u32 wcstombs(char* dst, u16* src, u32 max)
+u32 wcstombs(char* dest, u16* source, u32 max)
 {
     u32 total = 0;
-    char buf[WCTOMB_BUF_SIZE];
+    char buf_ptr[WCTOMB_BUF_SIZE];
     char* bp;
-    if (dst == 0 || src == 0)
+    if (dest == 0 || source == 0)
         return 0;
-    bp = buf;
+    bp = buf_ptr;
     for (;;) {
-        u16 code = *src;
-        int len;
+        u16 code = *source;
+        int length;
         if (code == 0) {
-            dst[total] = 0;
+            dest[total] = 0;
             break;
         }
-        src++;
-        len = wctomb(bp, code);
-        if (total + len > max)
+        source++;
+        length = wctomb(bp, code);
+        if (total + length > max)
             break;
-        strncpy(dst + total, bp, len);
-        total += len;
+        strncpy(dest + total, bp, length);
+        total += length;
         if (total > max)
             break;
     }
@@ -466,15 +466,15 @@ int __wctomb_noconv(unsigned char* p, unsigned char v)
 
 #pragma push
 #pragma defer_codegen off
-int __mbtowc_noconv(unsigned short* dst, unsigned char* src, int flag)
+int __mbtowc_noconv(unsigned short* dest, unsigned char* source, int flag)
 {
-    if (src == 0)
+    if (source == 0)
         return 0;
     if (flag == 0)
         return -1;
-    if (dst != 0)
-        *dst = *src;
-    if (*src == 0)
+    if (dest != 0)
+        *dest = *source;
+    if (*source == 0)
         return 0;
     return 1;
 }
@@ -482,11 +482,11 @@ int __mbtowc_noconv(unsigned short* dst, unsigned char* src, int flag)
 
 #pragma push
 #pragma defer_codegen off
-int memcmp(const void* src1, const void* src2, unsigned int n)
+int memcmp(const void* src1, const void* src2, unsigned int num_items)
 {
     const u8* a = (const u8*)src1;
     const u8* b = (const u8*)src2;
-    while (n != 0) {
+    while (num_items != 0) {
         u8 ca = *a++;
         u8 cb = *b++;
         if (ca != cb) {
@@ -494,7 +494,7 @@ int memcmp(const void* src1, const void* src2, unsigned int n)
                 return -1;
             return 1;
         }
-        n--;
+        num_items--;
     }
     return 0;
 }
@@ -502,15 +502,15 @@ int memcmp(const void* src1, const void* src2, unsigned int n)
 
 #pragma push
 #pragma defer_codegen off
-void* memchr(const void* src, int c, unsigned int n)
+void* memchr(const void* source, int c, unsigned int num_items)
 {
-    const u8* p = (const u8*)src;
+    const u8* p = (const u8*)source;
     u8 ch = (u8)c;
-    if (n != 0) {
+    if (num_items != 0) {
         do {
             if (*p++ == ch)
                 return (void*)(p - 1);
-        } while (--n != 0);
+        } while (--num_items != 0);
     }
     return 0;
 }
@@ -519,25 +519,25 @@ void* memchr(const void* src, int c, unsigned int n)
 #pragma push
 #pragma defer_codegen off
 
-extern void __fill_mem(void* dst, int val, unsigned int n);
-void* memset(void* dst, int val, unsigned int n)
+extern void __fill_mem(void* dest, int val, unsigned int num_items);
+void* memset(void* dest, int val, unsigned int num_items)
 {
-    __fill_mem(dst, val, n);
-    return dst;
+    __fill_mem(dest, val, num_items);
+    return dest;
 }
 #pragma pop
 
 #pragma push
 #pragma defer_codegen off
-void* memcpy(void* dst, const void* src, unsigned int n)
+void* memcpy(void* dest, const void* source, unsigned int num_items)
 {
-    unsigned char* d = (unsigned char*)dst;
-    const unsigned char* s = (const unsigned char*)src;
-    while (n != 0) {
+    unsigned char* d = (unsigned char*)dest;
+    const unsigned char* s = (const unsigned char*)source;
+    while (num_items != 0) {
         *d++ = *s++;
-        n--;
+        num_items--;
     }
-    return dst;
+    return dest;
 }
 #pragma pop
 
@@ -579,7 +579,7 @@ enum {
 
 #define MAX_BUFF 512
 
-extern unsigned char* parse_conversion(unsigned char* format_string, char** arg, print_format* format);
+extern unsigned char* parse_conversion(unsigned char* format_string, char** argument, print_format* format);
 
 typedef struct {
     char* char_str;
@@ -592,7 +592,7 @@ extern int __pformatter(
         int (*WriteProc)(void*, const char*, size_t),
         void* write_proc_arg,
         const unsigned char* format_str,
-        char* arg
+        char* argument
 );
 extern char* format_float(double x, char* buff_end, print_format format);
 extern char* format_double_hex(double x, char* buff_end, print_format format);
@@ -605,18 +605,18 @@ extern char sPrintfNullString[];
 #pragma push
 #pragma defer_codegen off
 
-void __fill_mem(void* dst, int val, u32 n)
+void __fill_mem(void* dest, int val, u32 num_items)
 {
-    u8* p = (u8*)dst;
+    u8* p = (u8*)dest;
     u32 c = (u32)val & FILL_BYTE_MASK;
 
-    if (n >= FILL_BLOCK_BYTES) {
+    if (num_items >= FILL_BLOCK_BYTES) {
         u32 k;
         u32* lp;
 
         k = (u32)(-(int)p) & FILL_WORD_ALIGN_MASK;
         if (k != 0) {
-            n -= k;
+            num_items -= k;
             do {
                 *p++ = (u8)c;
             } while (--k);
@@ -627,7 +627,7 @@ void __fill_mem(void* dst, int val, u32 n)
         }
 
         lp = (u32*)p;
-        k = n >> 5;
+        k = num_items >> 5;
         if (k != 0) {
             do {
                 *lp++ = c;
@@ -641,7 +641,7 @@ void __fill_mem(void* dst, int val, u32 n)
             } while (--k);
         }
 
-        k = (n & (FILL_BLOCK_BYTES - 1)) >> 2;
+        k = (num_items & (FILL_BLOCK_BYTES - 1)) >> 2;
         if (k != 0) {
             do {
                 *lp++ = c;
@@ -649,13 +649,13 @@ void __fill_mem(void* dst, int val, u32 n)
         }
         p = (u8*)lp;
 
-        n &= FILL_WORD_ALIGN_MASK;
+        num_items &= FILL_WORD_ALIGN_MASK;
     }
 
-    if (n != 0) {
+    if (num_items != 0) {
         do {
             *p++ = (u8)c;
-        } while (--n);
+        } while (--num_items);
     }
 }
 #pragma pop
@@ -663,19 +663,19 @@ void __fill_mem(void* dst, int val, u32 n)
 #pragma push
 #pragma defer_codegen off
 
-int vsnprintf(char* s, size_t n, const char* format, char* arg)
+int vsnprintf(char* s, size_t num_items, const char* format, char* argument)
 {
     int end;
     __OutStrCtrl osc;
     osc.char_str = s;
-    osc.max_char_count = n;
+    osc.max_char_count = num_items;
     osc.CharsWritten = 0;
-    end = __pformatter(__StringWrite, &osc, (const unsigned char*)format, arg);
+    end = __pformatter(__StringWrite, &osc, (const unsigned char*)format, argument);
     if (s) {
-        if (end < n)
+        if (end < num_items)
             s[end] = 0;
-        else if (n > 0)
-            s[n - 1] = 0;
+        else if (num_items > 0)
+            s[num_items - 1] = 0;
     }
     return end;
 }
@@ -703,13 +703,13 @@ int __pformatter(
         int (*WriteProc)(void*, const char*, size_t),
         void* write_proc_arg,
         const unsigned char* format_str,
-        char* arg
+        char* argument
 )
 {
     int num_chars;
     long long long_long_num;
     const unsigned char* curr_format;
-    int n;
+    int num_items;
     int chars_written;
     long long_num;
     long double long_double_num;
@@ -725,33 +725,33 @@ int __pformatter(
         curr_format = (unsigned char*)strchr((const char*)format_str, '%');
 
         if (curr_format == 0) {
-            num_chars += (n = strlen((const char*)format_str));
-            if (n && !(*WriteProc)(write_proc_arg, (const char*)format_str, n))
+            num_chars += (num_items = strlen((const char*)format_str));
+            if (num_items && !(*WriteProc)(write_proc_arg, (const char*)format_str, num_items))
                 return -1;
             break;
         }
 
-        num_chars += (n = curr_format - format_str);
-        if (n && !(*WriteProc)(write_proc_arg, (const char*)format_str, n))
+        num_chars += (num_items = curr_format - format_str);
+        if (num_items && !(*WriteProc)(write_proc_arg, (const char*)format_str, num_items))
             return -1;
 
-        format_str = parse_conversion((unsigned char*)curr_format, &arg, &format);
+        format_str = parse_conversion((unsigned char*)curr_format, &argument, &format);
 
         switch (format.conversion_char) {
             case 'd':
             case 'i':
                 if (format.argument_options == long_argument)
-                    long_num = va_arg(arg, long);
+                    long_num = va_arg(argument, long);
                 else if (format.argument_options == long_long_argument)
-                    long_long_num = va_arg(arg, long long);
+                    long_long_num = va_arg(argument, long long);
                 else if (format.argument_options == intmax_argument)
-                    long_num = (long)va_arg(arg, long long);
+                    long_num = (long)va_arg(argument, long long);
                 else if (format.argument_options == size_t_argument)
-                    long_num = va_arg(arg, long);
+                    long_num = va_arg(argument, long);
                 else if (format.argument_options == ptrdiff_argument)
-                    long_num = va_arg(arg, long);
+                    long_num = va_arg(argument, long);
                 else
-                    long_num = va_arg(arg, int);
+                    long_num = va_arg(argument, int);
 
                 if (format.argument_options == short_argument)
                     long_num = (short)long_num;
@@ -766,7 +766,7 @@ int __pformatter(
                     if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + MAX_BUFF, format)))
                         goto invalid_conversion;
                 }
-                n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
                 break;
 
             case 'o':
@@ -774,17 +774,17 @@ int __pformatter(
             case 'x':
             case 'X':
                 if (format.argument_options == long_argument)
-                    long_num = va_arg(arg, long);
+                    long_num = va_arg(argument, long);
                 else if (format.argument_options == long_long_argument)
-                    long_long_num = va_arg(arg, long long);
+                    long_long_num = va_arg(argument, long long);
                 else if (format.argument_options == intmax_argument)
-                    long_num = (long)va_arg(arg, long long);
+                    long_num = (long)va_arg(argument, long long);
                 else if (format.argument_options == size_t_argument)
-                    long_num = va_arg(arg, long);
+                    long_num = va_arg(argument, long);
                 else if (format.argument_options == ptrdiff_argument)
-                    long_num = va_arg(arg, long);
+                    long_num = va_arg(argument, long);
                 else
-                    long_num = va_arg(arg, int);
+                    long_num = va_arg(argument, int);
 
                 if (format.argument_options == short_argument)
                     long_num = (unsigned short)long_num;
@@ -799,7 +799,7 @@ int __pformatter(
                     if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + MAX_BUFF, format)))
                         goto invalid_conversion;
                 }
-                n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
                 break;
 
             case 'f':
@@ -809,54 +809,54 @@ int __pformatter(
             case 'g':
             case 'G':
                 if (format.argument_options == long_double_argument)
-                    long_double_num = va_arg(arg, long double);
+                    long_double_num = va_arg(argument, long double);
                 else
-                    long_double_num = va_arg(arg, double);
+                    long_double_num = va_arg(argument, double);
                 if (!(buff_ptr = (unsigned char*)format_float(long_double_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
-                n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
                 break;
 
             case 'a':
             case 'A':
                 if (format.argument_options == long_double_argument)
-                    long_double_num = va_arg(arg, long double);
+                    long_double_num = va_arg(argument, long double);
                 else
-                    long_double_num = va_arg(arg, double);
+                    long_double_num = va_arg(argument, double);
                 if (!(buff_ptr = (unsigned char*)format_double_hex(long_double_num, conv_buff + MAX_BUFF, format)))
                     goto invalid_conversion;
-                n = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
                 break;
 
             case 's':
                 if (format.argument_options == wchar_argument) {
-                    unsigned short* ws = va_arg(arg, unsigned short*);
+                    unsigned short* ws = va_arg(argument, unsigned short*);
                     if (ws == 0)
                         ws = sPrintfNullWideString;
                     if ((int)wcstombs(conv_buff, ws, MAX_BUFF) < 0)
                         goto invalid_conversion;
                     buff_ptr = (unsigned char*)conv_buff;
                 } else {
-                    buff_ptr = va_arg(arg, unsigned char*);
+                    buff_ptr = va_arg(argument, unsigned char*);
                 }
                 if (buff_ptr == 0)
                     buff_ptr = (unsigned char*)sPrintfNullString;
                 if (format.alternate_form) {
-                    n = *buff_ptr++;
-                    if (format.precision_specified && n > format.precision)
-                        n = format.precision;
+                    num_items = *buff_ptr++;
+                    if (format.precision_specified && num_items > format.precision)
+                        num_items = format.precision;
                 } else if (format.precision_specified) {
                     unsigned char* e;
-                    n = format.precision;
-                    if ((e = (unsigned char*)memchr(buff_ptr, 0, n)) != 0)
-                        n = e - buff_ptr;
+                    num_items = format.precision;
+                    if ((e = (unsigned char*)memchr(buff_ptr, 0, num_items)) != 0)
+                        num_items = e - buff_ptr;
                 } else {
-                    n = strlen((const char*)buff_ptr);
+                    num_items = strlen((const char*)buff_ptr);
                 }
                 break;
 
             case 'n': {
-                void* p = va_arg(arg, void*);
+                void* p = va_arg(argument, void*);
                 switch (format.argument_options) {
                     case normal_argument:
                         *(int*)p = num_chars;
@@ -875,27 +875,27 @@ int __pformatter(
             }
 
             case 'c':
-                conv_buff[0] = (char)va_arg(arg, int);
+                conv_buff[0] = (char)va_arg(argument, int);
                 buff_ptr = (unsigned char*)conv_buff;
-                n = 1;
+                num_items = 1;
                 break;
 
             case '%':
                 conv_buff[0] = '%';
                 buff_ptr = (unsigned char*)conv_buff;
-                n = 1;
+                num_items = 1;
                 break;
 
             case FORMAT_INVALID_CHAR:
             default:
             invalid_conversion:
-                num_chars += (n = strlen((const char*)curr_format));
-                if (n && !(*WriteProc)(write_proc_arg, (const char*)curr_format, n))
+                num_chars += (num_items = strlen((const char*)curr_format));
+                if (num_items && !(*WriteProc)(write_proc_arg, (const char*)curr_format, num_items))
                     return -1;
                 return num_chars;
         }
 
-        chars_written = n;
+        chars_written = num_items;
 
         if (format.justification_options != left_justification) {
             fill_char = (format.justification_options == zero_fill) ? '0' : ' ';
@@ -904,7 +904,7 @@ int __pformatter(
                 if (!(*WriteProc)(write_proc_arg, (const char*)buff_ptr, 1))
                     return -1;
                 buff_ptr++;
-                n--;
+                num_items--;
             }
 
             while (chars_written < format.field_width) {
@@ -914,7 +914,7 @@ int __pformatter(
             }
         }
 
-        if (n && !(*WriteProc)(write_proc_arg, (const char*)buff_ptr, n))
+        if (num_items && !(*WriteProc)(write_proc_arg, (const char*)buff_ptr, num_items))
             return -1;
 
         if (format.justification_options == left_justification) {

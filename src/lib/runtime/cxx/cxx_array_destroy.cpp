@@ -6,24 +6,24 @@ namespace std {
 void terminate();
 }
 
-extern "C" void DestroyArrayElements(void* block, unsigned int n, unsigned int size, dtor_t dtor)
+extern "C" void DestroyArrayElements(void* block, unsigned int count, unsigned int byte_size, dtor_t dtor)
 {
     if (dtor) {
-        char* p = (char*)block + n * size;
+        char* cursor = (char*)block + count * byte_size;
         try {
-            if (n) {
+            if (count) {
                 do {
-                    p -= size;
-                    dtor(p);
-                } while (--n);
+                    cursor -= byte_size;
+                    dtor(cursor);
+                } while (--count);
             }
         } catch (...) {
             try {
-                if (--n) {
+                if (--count) {
                     do {
-                        p -= size;
-                        dtor(p);
-                    } while (--n);
+                        cursor -= byte_size;
+                        dtor(cursor);
+                    } while (--count);
                 }
             } catch (...) {
                 std::terminate();

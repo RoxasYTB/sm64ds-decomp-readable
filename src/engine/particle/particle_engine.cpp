@@ -181,11 +181,11 @@ void render_all()
 
 void* EffectSystem::new_simple(u32 unique_id, fx32 x, fx32 y, fx32 z)
 {
-    FxVec3 pos;
-    pos.x = x >> 3;
-    pos.y = y >> 3;
-    pos.z = z >> 3;
-    return g_particle_control->m_manager->add_system(unique_id, pos);
+    FxVec3 pos_value;
+    pos_value.x = x >> 3;
+    pos_value.y = y >> 3;
+    pos_value.z = z >> 3;
+    return g_particle_control->m_manager->add_system(unique_id, pos_value);
 }
 
 EffectSystem* EffectSystem::from_unique_id(u32 unique_id)
@@ -200,18 +200,18 @@ int EffectSystem::New(
         fx32 x,
         fx32 y,
         fx32 z,
-        const Vector316f* dir,
+        const Vector316f* dir_entry,
         dPa_c::level_c::callback_c* callback
 )
 {
     dPa_c::level_c::LevelEmitter* found;
     dPa_c::level_c* level;
     dPa_c::level_c::LevelEmitter* emitter;
-    FxVec3 pos;
-    pos.x = x >> 3;
+    FxVec3 pos_value;
+    pos_value.x = x >> 3;
     level = &g_particle_control->m_level;
-    pos.y = y >> 3;
-    pos.z = (z >> 1) >> 2;
+    pos_value.y = y >> 3;
+    pos_value.z = (z >> 1) >> 2;
     found = level->find_emitter(unique_id);
     emitter = found;
     if (emitter) {
@@ -219,13 +219,13 @@ int EffectSystem::New(
         dPa_c::level_c::callback_c* entry_callback;
         emitter->m_status = 1;
         system = emitter->m_emitter;
-        system->position.x = pos.x;
-        system->position.y = pos.y;
-        system->position.z = pos.z;
-        if (dir != 0) {
-            system->direction.x = dir->x;
-            system->direction.y = dir->y;
-            system->direction.z = dir->z;
+        system->position.x = pos_value.x;
+        system->position.y = pos_value.y;
+        system->position.z = pos_value.z;
+        if (dir_entry != 0) {
+            system->direction.x = dir_entry->x;
+            system->direction.y = dir_entry->y;
+            system->direction.z = dir_entry->z;
         }
         entry_callback = emitter->m_callback;
         if (entry_callback != 0) {
@@ -233,36 +233,36 @@ int EffectSystem::New(
         }
         return emitter->m_id;
     }
-    return level->entry(definition_id, pos, dir, callback);
+    return level->entry(definition_id, pos_value, dir_entry, callback);
 }
 }
 
 namespace ParticleFx {
-u32 EffectSystem::new_check_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_check_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir_entry)
 {
-    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_water_callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, &g_particle_control->m_check_water_callback);
 }
 
 u32 EffectSystem::new_check_water_ripple(
-        u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir
+        u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir_entry
 )
 {
-    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_water_ripple_callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, &g_particle_control->m_check_water_ripple_callback);
 }
 
-u32 EffectSystem::new_fit_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_fit_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir_entry)
 {
-    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_fit_water_callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, &g_particle_control->m_fit_water_callback);
 }
 
-u32 EffectSystem::new_fit_water_raised(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_fit_water_raised(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir_entry)
 {
-    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_fit_water_raised_callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, &g_particle_control->m_fit_water_raised_callback);
 }
 
-u32 EffectSystem::new_check_yogan(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_check_yogan(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir_entry)
 {
-    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_yogan_callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, &g_particle_control->m_check_yogan_callback);
 }
 }
 
@@ -273,18 +273,18 @@ u32 EffectSystem::new_weather(
         fx32 x,
         fx32 y,
         fx32 z,
-        const Vector316f* dir,
+        const Vector316f* dir_entry,
         u8 num_weather_effects_now
 )
 {
     dPa_c::level_c::clipCallback_c* callback = &g_particle_control->m_weather_callback;
     callback->enabled = num_weather_effects_now;
-    return New(unique_id, effect_id, x, y, z, dir, callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, callback);
 }
 
-u32 EffectSystem::new_clean_particle(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir)
+u32 EffectSystem::new_clean_particle(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f* dir_entry)
 {
-    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_clean_particle_callback);
+    return New(unique_id, effect_id, x, y, z, dir_entry, &g_particle_control->m_clean_particle_callback);
 }
 
 void running_sliding_dust_at(fx32 x, fx32 y, fx32 z)

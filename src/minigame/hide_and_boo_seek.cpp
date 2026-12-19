@@ -2423,7 +2423,7 @@ s32 dScMgTeresa_c::init_resources()
 
     volatile u16 fa;
     volatile u16 fb;
-    volatile u16 fc;
+    volatile u16 frame_count;
     G2_SetBG2Priority(0);
     G2_BG2Mosaic(0);
     G2_SetBG2Offset(0, 0);
@@ -2476,8 +2476,8 @@ s32 dScMgTeresa_c::init_resources()
     init_brush(0, MG_BRUSH_BG0, 0);
     {
         void* p = G2S_GetBG0CharPtr();
-        fc = TERESA_SUB_FILL;
-        MI_CpuFill16(p, fc, TERESA_BG2_BYTES);
+        frame_count = TERESA_SUB_FILL;
+        MI_CpuFill16(p, frame_count, TERESA_BG2_BYTES);
     }
     g_sub_screen_layers |= DISPLAY_LAYER_BG2;
     G2S_SetBG2Priority(1);

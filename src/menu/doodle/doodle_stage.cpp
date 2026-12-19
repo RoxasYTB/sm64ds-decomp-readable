@@ -354,7 +354,7 @@ void picker_scene_handle_edit_keys(void)
     {
         u32 lim = pad->held_frames[MENU_PAD_X];
         int t2 = pad->held_frames[1];
-        int dir;
+        int dir_entry;
         t1 = pad->held_frames[0];
         if ((u32)t1 <= lim) {
             t1 = lim;
@@ -363,7 +363,7 @@ void picker_scene_handle_edit_keys(void)
         if ((u32)t2 <= lim) {
             t2 = lim;
         }
-        dir = (t1 > t2) ? 1 : -1;
+        dir_entry = (t1 > t2) ? 1 : -1;
         if (t1 <= t2) {
             t1 = t2;
         }
@@ -391,7 +391,7 @@ void picker_scene_handle_edit_keys(void)
                 tbl = FX_SinIdx(PICKER_SIN_IDX(mc));
                 extra = FX_MUL(v3sq, (tbl * STRETCH_SHAKE_GAIN));
             }
-            if (dir > 0) {
+            if (dir_entry > 0) {
                 a -= ease;
                 b += extra + FX_MUL(ease, fpv);
             } else {

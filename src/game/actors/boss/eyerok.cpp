@@ -286,7 +286,7 @@ extern dCamera_c* g_camera;
 
 extern "C" int angle_delta(int a, int b);
 extern "C" int approach_angle(s16* angle, s16 target, int a, int b, int max);
-extern "C" int camera_ease_out_toward(void* cam, void* out, void* target);
+extern "C" int camera_ease_out_toward(void* cam, void* output, void* target);
 extern "C" void sound_set_range0(void);
 extern "C" void sound_set_range4(void);
 void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
@@ -755,7 +755,7 @@ int daIwante_c::hand_defeat_enter()
 
 int daIwante_c::hand_pattern9_execute()
 {
-    FxVec3 in, out;
+    FxVec3 input, output;
     s16 ang;
     int r;
 
@@ -774,20 +774,20 @@ int daIwante_c::hand_pattern9_execute()
                     m_target_pos.y = pp->y;
                     m_target_pos.z = pp->z;
 
-                    in.x = 0;
-                    in.y = 0;
-                    in.z = 0;
-                    out.x = 0;
-                    out.y = 0;
-                    out.z = 0;
-                    in.z = FX32_CONST(1000);
+                    input.x = 0;
+                    input.y = 0;
+                    input.z = 0;
+                    output.x = 0;
+                    output.y = 0;
+                    output.z = 0;
+                    input.z = FX32_CONST(1000);
 
                     ang = vec3_horz_angle(&m_pos, &m_target_pos);
                     matrix4_x3_from_rotation_y(&g_scratch_mtx, ang);
-                    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+                    MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
-                    m_target_pos.x += out.x;
-                    m_target_pos.z += out.z;
+                    m_target_pos.x += output.x;
+                    m_target_pos.z += output.z;
                 }
 
                 if ((unsigned short)(m_blend_anm_model.curr_frame >> 0xc) == 0)
@@ -1871,7 +1871,7 @@ int daIwante_c::body_decision_enter()
 
 int daIwante_c::body_talk_execute()
 {
-    struct FxVec3 v1, v2, in, out, star;
+    struct FxVec3 v1, v2, input, output, star;
     dCamera_c* cam;
     int msgid;
 
@@ -1907,21 +1907,21 @@ int daIwante_c::body_talk_execute()
 
     if (m_state_work1 == 0) {
         if (m_talk_player != 0) {
-            in.x = 0;
-            in.y = 0;
-            in.z = 0;
-            out.x = 0;
-            out.y = 0;
-            out.z = 0;
-            in.y = FX32_CONST(50);
-            in.z = -FX32_CONST(50);
+            input.x = 0;
+            input.y = 0;
+            input.z = 0;
+            output.x = 0;
+            output.y = 0;
+            output.z = 0;
+            input.y = FX32_CONST(50);
+            input.z = -FX32_CONST(50);
 
             matrix4_x3_from_rotation_y(&g_scratch_mtx, 0);
-            MTX_MultVec43(&in, &g_scratch_mtx, &out);
+            MTX_MultVec43(&input, &g_scratch_mtx, &output);
 
-            out.x += m_pos.x;
-            out.y += m_pos.y;
-            out.z += m_pos.z;
+            output.x += m_pos.x;
+            output.y += m_pos.y;
+            output.z += m_pos.z;
 
             msgid = MSG_BEFORE_FIGHT;
             if (s_hands_alive == 0) {
@@ -1931,7 +1931,7 @@ int daIwante_c::body_talk_execute()
 
             m_talk_player->m_state_flags |= PLAYER_SF_RELEASE_NO_CONTROL;
             DialogMessage::prepare_talk();
-            if (m_talk_player->show_message(*this, msgid, &out, 0, 0) == 1) {
+            if (m_talk_player->show_message(*this, msgid, &output, 0, 0) == 1) {
                 m_state_work1 = 1;
                 play_bank3_sound_at_position(SE_TALK_STARTED, &m_cam_space_pos);
             }

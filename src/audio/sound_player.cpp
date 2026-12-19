@@ -75,7 +75,7 @@ extern void music_track_fades_fade_to_mode(void* p, int s);
 
 extern void music_track_fades_update(NNSSndHandle* p);
 extern "C" void NNS_SndMain(void);
-extern "C" void* NNS_SndArcGetSeqArcParam(int a, int idx);
+extern "C" void* NNS_SndArcGetSeqArcParam(int a, int idx_value);
 extern void capture_effect_set_kind(int self);
 extern "C" void sound_engine_end_sleep(void);
 extern "C" void begin_sleep(void);
@@ -1109,8 +1109,8 @@ void* snd_reg_table_find(SndRegTable* table, int id)
     if (id == 0)
         return 0;
     SndRegTable* reg = table;
-    int idx = id & SND_REG_BUCKET_MASK;
-    SndRegEntry* node = reg->buckets[idx];
+    int idx_value = id & SND_REG_BUCKET_MASK;
+    SndRegEntry* node = reg->buckets[idx_value];
     while (node) {
         if (id == node->id)
             return node;
@@ -1176,14 +1176,14 @@ void snd_reg_table_link(SndRegTable* table, SndRegEntry* n)
 {
     SndRegTable* reg = table;
     SndRegEntry* e = n;
-    int idx = e->id & SND_REG_BUCKET_MASK;
-    SndRegEntry* head = reg->buckets[idx];
+    int idx_value = e->id & SND_REG_BUCKET_MASK;
+    SndRegEntry* head = reg->buckets[idx_value];
     if (head == 0) {
-        reg->buckets[idx] = e;
+        reg->buckets[idx_value] = e;
     } else {
         head->prev = e;
-        e->next = reg->buckets[idx];
-        reg->buckets[idx] = e;
+        e->next = reg->buckets[idx_value];
+        reg->buckets[idx_value] = e;
     }
 }
 
@@ -1194,8 +1194,8 @@ int snd_reg_table_unlink(char* table, char* n)
     SndRegEntry* prev = e->prev;
     SndRegEntry* next = e->next;
     if (prev == 0) {
-        int idx = e->id & SND_REG_BUCKET_MASK;
-        reg->buckets[idx] = next;
+        int idx_value = e->id & SND_REG_BUCKET_MASK;
+        reg->buckets[idx_value] = next;
     } else {
         prev->next = next;
     }

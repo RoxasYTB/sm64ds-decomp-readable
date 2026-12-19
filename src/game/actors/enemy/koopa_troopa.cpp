@@ -1021,25 +1021,25 @@ void daNknk_c::spawn_blue_coin()
     int x = m_pos.x;
     int z = m_pos.z;
     int y = m_pos.y + FX32_CONST(120);
-    FxVec3 pos;
-    pos.x = x;
-    pos.y = y;
-    pos.z = z;
-    dActor_c::spawn(ACTOR_BLUE_COIN, NKNK_BLUE_COIN_PARAM, pos, 0, m_area_id, -1);
+    FxVec3 position;
+    position.x = x;
+    position.y = y;
+    position.z = z;
+    dActor_c::spawn(ACTOR_BLUE_COIN, NKNK_BLUE_COIN_PARAM, position, 0, m_area_id, -1);
 }
 
-void daNknk_c::set_anim_by_index(int idx)
+void daNknk_c::set_anim_by_index(int index)
 {
-    m_anm_model.set_anim((BCAFile*)s_nknk_anim_files[idx]->file_ptr, s_nknk_anim_flags[idx], m_anim_speed, 0);
-    m_anim_index = (u8)idx;
+    m_anm_model.set_anim((BCAFile*)s_nknk_anim_files[index]->file_ptr, s_nknk_anim_flags[index], m_anim_speed, 0);
+    m_anim_index = (u8)index;
 }
 
 void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned int a3, unsigned short a4)
 {
     unsigned int h = (unsigned int)(m_anm_model.curr_frame << 4) >> 16;
     if ((h >= a1 && h <= a2) || (h >= a3 && h <= a4)) {
-        FxVec3 pos;
-        int k, iscb, idx, uid, iscb2;
+        FxVec3 position;
+        int k, iscb, index, uid, iscb2;
         short ang;
         ParticleFx::EffectSystem* ps;
         if (m_footstep != 0)
@@ -1049,22 +1049,22 @@ void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned in
         if (m_anim_index == 1)
             return;
         ang = (m_angle.y + DEG(90));
-        pos.x = m_pos.x;
-        pos.y = m_pos.y;
-        pos.z = m_pos.z;
+        position.x = m_pos.x;
+        position.y = m_pos.y;
+        position.z = m_pos.z;
         iscb = actor_id_value == ACTOR_NOKONOKO;
         k = iscb ? NKNK_DUST_OFFSET_NOKONOKO : NKNK_DUST_OFFSET_SMALL;
-        pos.y = pos.y + (k << 12);
+        position.y = position.y + (k << 12);
         if (h <= a2) {
-            idx = (unsigned short)ang >> 4;
-            pos.x -= k * FX_SinIdx(idx);
-            pos.z -= k * FX_CosIdx(idx);
+            index = (unsigned short)ang >> 4;
+            position.x -= k * FX_SinIdx(index);
+            position.z -= k * FX_CosIdx(index);
         } else {
-            idx = (unsigned short)ang >> 4;
-            pos.x += k * FX_SinIdx(idx);
-            pos.z += k * FX_CosIdx(idx);
+            index = (unsigned short)ang >> 4;
+            position.x += k * FX_SinIdx(index);
+            position.z += k * FX_CosIdx(index);
         }
-        uid = ParticleFx::EffectSystem::New(0, PTCL_FOOTSTEP_DUST, pos.x, pos.y, pos.z, 0, 0);
+        uid = ParticleFx::EffectSystem::New(0, PTCL_FOOTSTEP_DUST, position.x, position.y, position.z, 0, 0);
         ParticleFx::set_self_destruct_flag(NKNK_DUST_SELF_DESTRUCT_FLAG);
         if (uid == 0)
             return;
@@ -1083,7 +1083,7 @@ void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned in
 
 void daNknk_c::spawn_landing_dust()
 {
-    FxVec3 pos;
+    FxVec3 position;
     int t;
     u32 spawned;
     ParticleFx::EffectSystem* particle;
@@ -1091,25 +1091,25 @@ void daNknk_c::spawn_landing_dust()
     if (m_landing_dust_timer != 0)
         return;
 
-    pos.x = m_pos.x;
-    pos.y = m_pos.y;
-    pos.z = m_pos.z;
+    position.x = m_pos.x;
+    position.y = m_pos.y;
+    position.z = m_pos.z;
 
     t = actor_id_value;
     t = t == ACTOR_NOKONOKO;
     {
-        int z_arg = pos.z;
+        int z_arg = position.z;
         if (t != 0) {
-            pos.y = pos.y + FX32_CONST(15);
+            position.y = position.y + FX32_CONST(15);
         } else {
-            pos.y = pos.y + FX32_CONST(10);
+            position.y = position.y + FX32_CONST(10);
         }
 
         spawned = ParticleFx::EffectSystem::New(
                 0,
                 PTCL_LANDING_DUST,
-                pos.x,
-                pos.y,
+                position.x,
+                position.y,
                 z_arg,
                 (const Vector316f*)((void*)0),
                 (dPa_c::level_c::callback_c*)((void*)0)

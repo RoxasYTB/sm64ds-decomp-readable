@@ -348,12 +348,12 @@ extern const short s_left_button_x_by_language[6];
 
 void dScEntry_c::tally_round_winners()
 {
-    int max;
+    int maximum;
     u8 b;
     int t;
     u8* pb;
     int i;
-    int n;
+    int num_items;
     u8* pc;
 
     i = 0;
@@ -367,36 +367,36 @@ void dScEntry_c::tally_round_winners()
     if (g_num_stage_stars[0] != 0 || g_num_stage_stars[1] != 0 || g_num_stage_stars[2] != 0
         || g_num_stage_stars[3] != 0 || g_num_coins[0] != 0 || g_num_coins[1] != 0 || g_num_coins[2] != 0
         || g_num_coins[3] != 0) {
-        max = 0;
-        i = max;
+        maximum = 0;
+        i = maximum;
         pc = (u8*)g_num_stage_stars;
         do {
             t = (s8)*pc;
             i = i + 1;
             pc = pc + 1;
-            if (max < t) {
-                max = t & 0xff;
+            if (maximum < t) {
+                maximum = t & 0xff;
             }
         } while (i < ENTRY_MAX_PLAYERS);
 
-        n = 0;
+        num_items = 0;
         pb = (u8*)g_num_stage_stars;
         pc = g_vs_round_winners;
-        i = n;
+        i = num_items;
         do {
             t = (s8)*pb;
             i = i + 1;
             pb = pb + 1;
-            if (t >= max) {
+            if (t >= maximum) {
                 *pc = 1;
-                n = n + 1;
+                num_items = num_items + 1;
             } else {
                 *pc = 0;
             }
             pc = pc + 1;
         } while (i < ENTRY_MAX_PLAYERS);
 
-        if (n >= ENTRY_MIN_PLAYERS) {
+        if (num_items >= ENTRY_MIN_PLAYERS) {
             {
                 int w;
                 w = 0;
@@ -478,7 +478,7 @@ s32 dScEntry_c::init_result_resources()
     int acc;
     int base;
     int step;
-    int n;
+    int num_items;
 
     G2_SetBG1Control(
             GX_BG_SCRSIZE_TEXT_256x256,
@@ -494,11 +494,11 @@ s32 dScEntry_c::init_result_resources()
     GX_LoadBGPltt(pltt, 0, ENTRY_RESULTS_BG_PLTT_SIZE);
     deallocate(pltt);
 
-    n = g_session_player_count;
-    if (n == ENTRY_MIN_PLAYERS) {
+    num_items = g_session_player_count;
+    if (num_items == ENTRY_MIN_PLAYERS) {
         id0 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN;
         id1 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN;
-    } else if (n == ENTRY_MAX_PLAYERS - 1) {
+    } else if (num_items == ENTRY_MAX_PLAYERS - 1) {
         id0 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN;
         id1 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else {
@@ -509,12 +509,12 @@ s32 dScEntry_c::init_result_resources()
     load_compressed_file_at(id1, G2_GetBG2ScrPtr());
 
     i = 0;
-    if (n > 0) {
+    if (num_items > 0) {
         z = i;
         do {
             set_slot_border_palette(i, z);
             i = i + 1;
-        } while (i < n);
+        } while (i < num_items);
     }
 
     load_compressed_file_at(s_results_top_char_files[get_language_index()], G2_GetOBJCharPtr());
@@ -555,16 +555,16 @@ s32 dScEntry_c::init_result_resources()
     }
 
     k = 0;
-    if (n > 0) {
+    if (num_items > 0) {
         acc = k;
-        step = (ENTRY_MAX_PLAYERS - n) * 0x20 + 0xa0;
-        base = (ENTRY_MAX_PLAYERS - n) * 0x40 + 0xa5;
+        step = (ENTRY_MAX_PLAYERS - num_items) * 0x20 + 0xa0;
+        base = (ENTRY_MAX_PLAYERS - num_items) * 0x40 + 0xa5;
         do {
             unsigned char ch = session_get_slot_of_rank(k);
             DialogMessage::draw_player_name_vs((unsigned short)(base + acc), (signed char)ch, 1);
             k = k + 1;
             acc = acc + step;
-        } while (k < n);
+        } while (k < num_items);
     }
 
     set_steps(&s_entry_results_steps);
@@ -1200,7 +1200,7 @@ void dScEntry_c::render_win_counts()
     int d = ENTRY_MAX_PLAYERS - count;
     int y_base = d * 16 + ENTRY_SCORE_ROW_Y;
     int stride = d * 8 + ENTRY_SCORE_ROW_PITCH;
-    int n, tens;
+    int num_items, tens;
     int i = 0;
 
     if (count > 0) {
@@ -1209,10 +1209,10 @@ void dScEntry_c::render_win_counts()
         do {
             int* p;
 
-            n = *(int*)(g_debug_settings + DEBUG_SETTINGS_WIN_COUNT_ADD)
+            num_items = *(int*)(g_debug_settings + DEBUG_SETTINGS_WIN_COUNT_ADD)
                     + g_vs_round_wins[session_get_slot_of_rank(i)];
-            n = n % ENTRY_SCORE_MODULUS;
-            tens = n / ENTRY_SCORE_BASE;
+            num_items = num_items % ENTRY_SCORE_MODULUS;
+            tens = num_items / ENTRY_SCORE_BASE;
             if (tens != 0) {
                 p = (int*)g_oam::render(
                         false, s_digit_sprite, ENTRY_SCORE_TENS_X, y_base + y_off, 8, -1, FX32_ONE, 0
@@ -1231,7 +1231,7 @@ void dScEntry_c::render_win_counts()
                 int* q = (p + 1);
                 int val = *q;
                 *q = (val & ~ENTRY_OAM_TILE_MASK)
-                        | ((((u32)(val << 22) >> 22) + n % ENTRY_SCORE_BASE) & ENTRY_OAM_TILE_MASK);
+                        | ((((u32)(val << 22) >> 22) + num_items % ENTRY_SCORE_BASE) & ENTRY_OAM_TILE_MASK);
             }
         } while (y_off += stride, ++i < count);
     }
@@ -2207,8 +2207,8 @@ s32 dScEntry_c::behavior()
 
     {
         int i = 0;
-        int n = m_icon_count;
-        if (n > 0) {
+        int num_items = m_icon_count;
+        if (num_items > 0) {
             icon_c* o = m_icons;
             do {
                 o->behavior();

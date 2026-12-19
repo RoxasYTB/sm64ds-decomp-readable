@@ -78,12 +78,12 @@ extern dBgPc g_kc_scratch_pc;
                     + FX_MUL(up_axis.y, (v).y) \
                     + FX_MUL(up_axis.z, (v).z))
 
-#define VERTEX_BLOCK(nn, nnh, den, ea, eb, dot_i, dot_j)                        \
-    den = MUL10(nn, nn) - 0x400;                                              \
+#define VERTEX_BLOCK(normal_len, nnh, den, ea, eb, dot_i, dot_j)                        \
+    den = MUL10(normal_len, normal_len) - 0x400;                                              \
     den += (nnh) - (nnh);                                                     \
     if (is_near_zero_divisor(den)) continue;                                         \
-    t = FX_Div(MUL10(nn, dot_j) - (dot_i), den) >> 2;                  \
-    u = (dot_j) - MUL10(t, nn);                                                \
+    t = FX_Div(MUL10(normal_len, dot_j) - (dot_i), den) >> 2;                  \
+    u = (dot_j) - MUL10(t, normal_len);                                                \
     vx = MUL10(t, (ea)[0]) + MUL10(u, (eb)[0]);                               \
     vy = MUL10(t, (ea)[1]) + MUL10(u, (eb)[1]);                               \
     vz = MUL10(t, (ea)[2]) + MUL10(u, (eb)[2]);                               \
@@ -128,12 +128,12 @@ extern dBgPc g_kc_scratch_pc;
         continue;                                                                  \
     }
 
-#define WIDEN_PUSH_OUT(lo, hi, nc)                                                 \
+#define WIDEN_PUSH_OUT(low_bound, high_bound, nc)                                                 \
     v = (s32)(((s64)depth * (nc)) >> 14) >> 2;                                     \
-    if (v > (hi))                                                                  \
-        (hi) = v;                                                                  \
-    else if (v < (lo))                                                             \
-        (lo) = v;
+    if (v > (high_bound))                                                                  \
+        (high_bound) = v;                                                                  \
+    else if (v < (low_bound))                                                             \
+        (low_bound) = v;
 
 void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceProps& res)
 {
@@ -339,7 +339,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s32 d1h;
     s32 d2h;
     s32 d3h;
-    s32 nn;
+    s32 normal_len;
     s32 nnh;
     s32 z108;
     s32 k1;
@@ -391,7 +391,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s32 raw_z;
     FxVec3 sn;
     FxVec3 tp;
-    FxVec3 vb;
+    FxVec3 vec_b;
     FxVec3 vc;
 
     c = &sphere.centre;
@@ -582,17 +582,17 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         if (!edge_contacts)
                             continue;
                         if (dot2 > dot3) {
-                            nn = EDGENORMAL_DOT(en1, en2);
+                            normal_len = EDGENORMAL_DOT(en1, en2);
                             d1h = dot1 >> 31;
-                            nnh = nn >> 31;
-                            if (MUL10(nn, dot1) > dot2)
+                            nnh = normal_len >> 31;
+                            if (MUL10(normal_len, dot1) > dot2)
                                 goto edge1;
                             goto v12;
                         } else {
-                            nn = EDGENORMAL_DOT(en1, en3);
+                            normal_len = EDGENORMAL_DOT(en1, en3);
                             d1h = dot1 >> 31;
-                            nnh = nn >> 31;
-                            if (MUL10(nn, dot1) > dot3)
+                            nnh = normal_len >> 31;
+                            if (MUL10(normal_len, dot1) > dot3)
                                 goto edge1;
                             goto v31;
                         }
@@ -603,17 +603,17 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         if (!edge_contacts)
                             continue;
                         if (dot3 > dot1) {
-                            nn = EDGENORMAL_DOT(en2, en3);
+                            normal_len = EDGENORMAL_DOT(en2, en3);
                             d2h = dot2 >> 31;
-                            nnh = nn >> 31;
-                            if (MUL10(nn, dot2) > dot3)
+                            nnh = normal_len >> 31;
+                            if (MUL10(normal_len, dot2) > dot3)
                                 goto edge2;
                             goto v23;
                         } else {
-                            nn = EDGENORMAL_DOT(en2, en1);
+                            normal_len = EDGENORMAL_DOT(en2, en1);
                             d2h = dot2 >> 31;
-                            nnh = nn >> 31;
-                            if (MUL10(nn, dot2) > dot1)
+                            nnh = normal_len >> 31;
+                            if (MUL10(normal_len, dot2) > dot1)
                                 goto edge2;
                             goto v12;
                         }
@@ -624,17 +624,17 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         if (!edge_contacts)
                             continue;
                         if (dot1 > dot2) {
-                            nn = EDGENORMAL_DOT(en3, en1);
+                            normal_len = EDGENORMAL_DOT(en3, en1);
                             d3h = dot3 >> 31;
-                            nnh = nn >> 31;
-                            if (MUL10(nn, dot3) > dot1)
+                            nnh = normal_len >> 31;
+                            if (MUL10(normal_len, dot3) > dot1)
                                 goto edge3;
                             goto v31;
                         } else {
-                            nn = EDGENORMAL_DOT(en3, en2);
+                            normal_len = EDGENORMAL_DOT(en3, en2);
                             d3h = dot3 >> 31;
-                            nnh = nn >> 31;
-                            if (MUL10(nn, dot3) > dot2)
+                            nnh = normal_len >> 31;
+                            if (MUL10(normal_len, dot3) > dot2)
                                 goto edge3;
                             goto v23;
                         }
@@ -658,11 +658,11 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         goto tail;
 
                     v12:
-                        VERTEX_BLOCK(nn, nnh, den12, en1, en2, dot1, dot2)
+                        VERTEX_BLOCK(normal_len, nnh, den12, en1, en2, dot1, dot2)
                     v23:
-                        VERTEX_BLOCK(nn, nnh, den23, en2, en3, dot2, dot3)
+                        VERTEX_BLOCK(normal_len, nnh, den23, en2, en3, dot2, dot3)
                     v31:
-                        VERTEX_BLOCK(nn, nnh, den31, en3, en1, dot3, dot1)
+                        VERTEX_BLOCK(normal_len, nnh, den31, en3, en1, dot3, dot1)
 
                     vtail:
                         if (sphere.flags & SPHCRR_WATER_TRACK)
@@ -699,7 +699,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             tp.x = vtx[0] << 6;
                             tp.y = vtx[1] << 6;
                             tp.z = vtx[2] << 6;
-                            KCL_VERTEX(&vb.x, en2, tp.x, tp.y, tp.z)
+                            KCL_VERTEX(&vec_b.x, en2, tp.x, tp.y, tp.z)
                             KCL_VERTEX(&vc.x, en1, tp.x, tp.y, tp.z)
 
                             {
@@ -708,10 +708,10 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                                 tp.y -= c->y;
                                 tp.z -= c->z;
                                 da = AXIS_DOT0(tp);
-                                vb.x -= c->x;
-                                vb.y -= c->y;
-                                vb.z -= c->z;
-                                db = AXIS_DOT0(vb);
+                                vec_b.x -= c->x;
+                                vec_b.y -= c->y;
+                                vec_b.z -= c->z;
+                                db = AXIS_DOT0(vec_b);
                                 vc.x -= c->x;
                                 vc.y -= c->y;
                                 vc.z -= c->z;
@@ -794,7 +794,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     s32 best_dist;
     u32 y, x, z;
     FxVec3 s;
-    FxVec3 e, min, max, best;
+    FxVec3 e, minimum, maximum, best;
     FxVec3 d0, d1, delta, scaled, rel;
     FxVec3 hit;
 
@@ -810,56 +810,56 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     e.y = line_end->y >> 6;
     e.z = line_end->z >> 6;
 
-    min.x = s.x;
-    min.y = s.y;
-    min.z = s.z;
-    max.x = s.x;
-    max.y = s.y;
-    max.z = s.z;
+    minimum.x = s.x;
+    minimum.y = s.y;
+    minimum.z = s.z;
+    maximum.x = s.x;
+    maximum.y = s.y;
+    maximum.z = s.z;
     if (s.x > e.x)
-        min.x = e.x;
+        minimum.x = e.x;
     else
-        max.x = e.x;
-    if (min.y > e.y)
-        min.y = e.y;
+        maximum.x = e.x;
+    if (minimum.y > e.y)
+        minimum.y = e.y;
     else
-        max.y = e.y;
-    if (min.z > e.z)
-        min.z = e.z;
+        maximum.y = e.y;
+    if (minimum.z > e.z)
+        minimum.z = e.z;
     else
-        max.z = e.z;
+        maximum.z = e.z;
 
     f = this->kcl_file;
     origin = &f->origin;
 
-    min.x -= FX32_CONST(0.015625);
-    lo_x = (min.x - origin->x) >> 6;
+    minimum.x -= FX32_CONST(0.015625);
+    lo_x = (minimum.x - origin->x) >> 6;
     if (lo_x < 0)
         lo_x = 0;
-    max.x += FX32_CONST(0.015625);
-    hi_x = (max.x - origin->x) >> 6;
+    maximum.x += FX32_CONST(0.015625);
+    hi_x = (maximum.x - origin->x) >> 6;
     if (hi_x > (s32)~f->x_mask)
         hi_x = ~f->x_mask;
     if (lo_x >= hi_x)
         return 0;
 
-    min.y -= FX32_CONST(0.015625);
-    lo_y = (min.y - origin->y) >> 6;
+    minimum.y -= FX32_CONST(0.015625);
+    lo_y = (minimum.y - origin->y) >> 6;
     if (lo_y < 0)
         lo_y = 0;
-    max.y += FX32_CONST(0.015625);
-    hi_y = (max.y - origin->y) >> 6;
+    maximum.y += FX32_CONST(0.015625);
+    hi_y = (maximum.y - origin->y) >> 6;
     if (hi_y > (s32)~f->y_mask)
         hi_y = ~f->y_mask;
     if (lo_y >= hi_y)
         return 0;
 
-    min.z -= FX32_CONST(0.015625);
-    lo_z = (min.z - origin->z) >> 6;
+    minimum.z -= FX32_CONST(0.015625);
+    lo_z = (minimum.z - origin->z) >> 6;
     if (lo_z < 0)
         lo_z = 0;
-    max.z += FX32_CONST(0.015625);
-    hi_z = (max.z - origin->z) >> 6;
+    maximum.z += FX32_CONST(0.015625);
+    hi_z = (maximum.z - origin->z) >> 6;
     if (hi_z > (s32)~f->z_mask)
         hi_z = ~f->z_mask;
     if (lo_z >= hi_z)

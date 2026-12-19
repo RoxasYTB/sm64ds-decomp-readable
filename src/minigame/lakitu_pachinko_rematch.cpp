@@ -435,20 +435,20 @@ void dScMgPachinko2_c::cup_pick_target(int k)
     int found = 0;
     int i;
     for (i = 0; i < PACHINKO2_NUM_BALLS; i++) {
-        int dx, dy;
+        int dx, delta_y;
         if (m_balls[i].active == 0)
             continue;
         if (m_balls[i].state < BALL_TUMBLE)
             continue;
         dx = (m_balls[i].x - m_cups[k].x) >> 12;
-        dy = (m_balls[i].y - m_cups[k].y) >> 12;
+        delta_y = (m_balls[i].y - m_cups[k].y) >> 12;
         if (dx < -CUP_SENSE_HALF_WIDTH)
             continue;
         if (dx > CUP_SENSE_HALF_WIDTH)
             continue;
-        if (dy < 0)
+        if (delta_y < 0)
             continue;
-        if (dy <= CUP_SENSE_DEPTH) {
+        if (delta_y <= CUP_SENSE_DEPTH) {
             found++;
             break;
         }
@@ -968,9 +968,9 @@ void dScMgPachinko2_c::paddle_check_ball_hits(int idx)
             if (m_balls[i].state >= BALL_FLYING) {
                 if (m_balls[i].vy > FX32_CONST(2)) {
                     int dx = (m_paddles[idx].x - m_balls[i].x) >> 12;
-                    int dy = (m_paddles[idx].y - m_balls[i].y) >> 12;
-                    if (dx >= -PADDLE_HIT_HALF_WIDTH && dx <= PADDLE_HIT_HALF_WIDTH && dy >= 0
-                        && dy <= PADDLE_HIT_DEPTH) {
+                    int delta_y = (m_paddles[idx].y - m_balls[i].y) >> 12;
+                    if (dx >= -PADDLE_HIT_HALF_WIDTH && dx <= PADDLE_HIT_HALF_WIDTH && delta_y >= 0
+                        && delta_y <= PADDLE_HIT_DEPTH) {
                         if (dx >= -PADDLE_CATCH_HALF_WIDTH && dx <= PADDLE_CATCH_HALF_WIDTH) {
                             m_paddles[idx].balls_held++;
                             m_balls[i].visible = 0;
@@ -1085,14 +1085,14 @@ void dScMgPachinko2_c::paddle_state_gather(int i)
 
         {
             int dx = (m_paddles[i].x >> 12) - PACHINKO2_CENTER_X;
-            int dy = (m_paddles[i].y >> 12) - target_y;
+            int delta_y = (m_paddles[i].y >> 12) - target_y;
             if (dx < -PADDLE_GATHER_TOLERANCE)
                 return;
             if (dx > PADDLE_GATHER_TOLERANCE)
                 return;
-            if (dy < -PADDLE_GATHER_TOLERANCE)
+            if (delta_y < -PADDLE_GATHER_TOLERANCE)
                 return;
-            if (dy > PADDLE_GATHER_TOLERANCE)
+            if (delta_y > PADDLE_GATHER_TOLERANCE)
                 return;
         }
 
@@ -1777,21 +1777,21 @@ void dScMgPachinko2_c::clear_aim_line()
 {
     volatile unsigned short fill;
     int n = m_held_ball;
-    int dx, dy;
+    int dx, delta_y;
 
     if (n == 0)
         return;
 
     dx = PACHINKO2_LAUNCH_X - (m_balls[n - 1].x >> 12);
-    dy = PACHINKO2_LAUNCH_Y - (m_balls[n - 1].y >> 12);
+    delta_y = PACHINKO2_LAUNCH_Y - (m_balls[n - 1].y >> 12);
 
     if (dx < -PACHINKO2_LAUNCH_RADIUS)
         return;
     if (dx > PACHINKO2_LAUNCH_RADIUS)
         return;
-    if (dy < -PACHINKO2_LAUNCH_RADIUS)
+    if (delta_y < -PACHINKO2_LAUNCH_RADIUS)
         return;
-    if (dy > PACHINKO2_LAUNCH_RADIUS)
+    if (delta_y > PACHINKO2_LAUNCH_RADIUS)
         return;
     if (m_balls[n - 1].state != BALL_FLYING)
         return;
@@ -1839,7 +1839,7 @@ void dScMgPachinko2_c::draw_aim_line()
     int cx;
     int cy;
     int dx;
-    int dy;
+    int delta_y;
     int adx;
     int ady;
 
@@ -1877,10 +1877,10 @@ void dScMgPachinko2_c::draw_aim_line()
             adx = dx;
             if (dx < 0)
                 adx = -dx;
-            dy = ty - cy;
-            ady = dy;
-            if (dy < 0)
-                ady = -dy;
+            delta_y = ty - cy;
+            ady = delta_y;
+            if (delta_y < 0)
+                ady = -delta_y;
 
             if (adx >= ady) {
                 m_guide_step = adx / 2;
@@ -1892,7 +1892,7 @@ void dScMgPachinko2_c::draw_aim_line()
                         cx++;
                         m_guide_step += ady;
                         if (m_guide_step > adx) {
-                            if (dy >= 0)
+                            if (delta_y >= 0)
                                 cy++;
                             else
                                 cy--;
@@ -1905,7 +1905,7 @@ void dScMgPachinko2_c::draw_aim_line()
                         cx--;
                         m_guide_step += ady;
                         if (m_guide_step > adx) {
-                            if (dy >= 0)
+                            if (delta_y >= 0)
                                 cy++;
                             else
                                 cy--;
@@ -1919,10 +1919,10 @@ void dScMgPachinko2_c::draw_aim_line()
             } else {
                 m_guide_step = ady / 2;
                 for (;;) {
-                    if (dy == 0) {
+                    if (delta_y == 0) {
                         plot_sub_bg2_pixels(cx, cy, AIM_LINE_COLOR);
                         break;
-                    } else if (dy > 0) {
+                    } else if (delta_y > 0) {
                         cy++;
                         m_guide_step += adx;
                         if (m_guide_step > ady) {
@@ -2046,7 +2046,7 @@ void dScMgPachinko2_c::ball_state_wait_grab(int i)
 {
     u8 slot;
     int touched;
-    int dx, dy;
+    int dx, delta_y;
 
     touched = 0;
     slot = g_active_player_slot;
@@ -2056,10 +2056,10 @@ void dScMgPachinko2_c::ball_state_wait_grab(int i)
     }
     if (touched != 0) {
         dx = (m_balls[i].x >> 12) - g_touch_info[slot].x;
-        dy = (m_balls[i].y >> 12) - g_touch_info[slot].y;
+        delta_y = (m_balls[i].y >> 12) - g_touch_info[slot].y;
         m_balls[i].state = BALL_AIM;
         m_balls[i].px = dx << 12;
-        m_balls[i].py = dy << 12;
+        m_balls[i].py = delta_y << 12;
         m_balls[i].spawn_clear = 0;
     }
     draw_aim_line();
@@ -2073,7 +2073,7 @@ void dScMgPachinko2_c::ball_state_aim(int i)
         int sx;
         int sy;
         int dx;
-        int dy;
+        int delta_y;
         int dist;
         int sq;
         int prev;
@@ -2104,9 +2104,9 @@ void dScMgPachinko2_c::ball_state_aim(int i)
             this->m_balls[i].py = ny << 12;
         }
 
-        dy = PACHINKO2_LAUNCH_X - (this->m_balls[i].x >> 12);
+        delta_y = PACHINKO2_LAUNCH_X - (this->m_balls[i].x >> 12);
         dx = PACHINKO2_LAUNCH_Y - (this->m_balls[i].y >> 12);
-        dist = dy * dy + dx * dx;
+        dist = delta_y * delta_y + dx * dx;
         sq = CoreLib::sqrt(dist);
         prev = this->m_balls[i].prev_dist;
         this->m_balls[i].prev_dist = sq;
@@ -2122,18 +2122,18 @@ void dScMgPachinko2_c::ball_state_aim(int i)
             }
         }
     } else {
-        int dy;
+        int delta_y;
         int dx;
         int dist;
         int sq;
 
         this->m_balls[i].state = BALL_FLYING;
-        dy = PACHINKO2_LAUNCH_X - (this->m_balls[i].x >> 12);
+        delta_y = PACHINKO2_LAUNCH_X - (this->m_balls[i].x >> 12);
         dx = PACHINKO2_LAUNCH_Y - (this->m_balls[i].y >> 12);
-        dist = dy * dy + dx * dx;
+        dist = delta_y * delta_y + dx * dx;
         sq = CoreLib::sqrt(dist);
         if (sq >= BALL_MIN_PULL) {
-            this->m_balls[i].angle = CoreLib::atan2(dx, dy);
+            this->m_balls[i].angle = CoreLib::atan2(dx, delta_y);
             this->m_balls[i].speed = CoreLib::sqrt(dist) << 8;
             this->m_balls[i].speed += this->m_balls[i].speed >> 3;
             this->m_balls[i].speed += FX32_CONST(1.5);

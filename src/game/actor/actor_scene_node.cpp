@@ -39,7 +39,7 @@ struct N {
 int N::add_tree_node(struct N* b, struct N* c)
 {
     struct N* t;
-    struct N* n;
+    struct N* count;
     if (b != 0) {
         if (c != 0) {
             b->f0 = c;
@@ -47,10 +47,10 @@ int N::add_tree_node(struct N* b, struct N* c)
             if (t == 0) {
                 c->f4 = b;
             } else {
-                n = t->fc;
-                while (n != 0) {
-                    t = n;
-                    n = n->fc;
+                count = t->fc;
+                while (count != 0) {
+                    t = count;
+                    count = count->fc;
                 }
                 t->fc = b;
                 b->f8 = t;
@@ -74,29 +74,29 @@ struct Node {
     struct Node* f8;
     struct Node* fc;
 
-    int remove_tree_node(struct Node* n);
+    int remove_tree_node(struct Node* count);
 };
 
-int Node::remove_tree_node(struct Node* n)
+int Node::remove_tree_node(struct Node* count)
 {
-    if (n != 0) {
-        if (n->f4 != 0)
+    if (count != 0) {
+        if (count->f4 != 0)
             return 0;
-        if (n->f8 != 0) {
-            n->f8->fc = n->fc;
+        if (count->f8 != 0) {
+            count->f8->fc = count->fc;
         } else {
-            if (n->f0 != 0) {
-                n->f0->f4 = n->fc;
+            if (count->f0 != 0) {
+                count->f0->f4 = count->fc;
             } else {
                 f0 = 0;
             }
         }
-        if (n->fc != 0) {
-            n->fc->f8 = n->f8;
+        if (count->fc != 0) {
+            count->fc->f8 = count->f8;
         }
-        n->f8 = 0;
-        n->fc = 0;
-        n->f0 = 0;
+        count->f8 = 0;
+        count->fc = 0;
+        count->f0 = 0;
     } else {
         return 0;
     }
@@ -114,14 +114,14 @@ TreeNd* TreeNd::get_tree_next()
 
 TreeNd* TreeNd::get_tree_next_not_child()
 {
-    TreeNd* n;
+    TreeNd* count;
     if (next)
         return next;
-    n = parent;
-    while (n) {
-        if (n->next)
-            return n->next;
-        n = n->parent;
+    count = parent;
+    while (count) {
+        if (count->next)
+            return count->next;
+        count = count->parent;
     }
     return 0;
 }
