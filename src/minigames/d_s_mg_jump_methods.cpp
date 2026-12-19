@@ -26,11 +26,10 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
+#include "mg_banner_ids.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
-enum d_s_mg_jump_methods_AssetId {
-    ASSET_D_2D_MG_JUMP_NCL_BIN = 0x00d1
-};
+#define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
 
 
 dScMgJump_c *dScMgJump_c_classInit();
@@ -304,7 +303,7 @@ void dScMgJump_c::State_Intro()
         Jump3D_StartRoundLayout();
         BeginPlay();
     } else if (left == 0x77) {
-        Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
     }
     Heyho_SeparateAll();
 }

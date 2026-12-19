@@ -45,6 +45,7 @@ enum dScMgPanel_c_AssetId {
 #include "dScMgPanel_c.h"
 #include "LevelRng.h"
 #include "SpawnInfo.h"
+#include "mg_banner_ids.h"
 
 #include "Sound.h"
 #include "OamAttr.h"
@@ -1533,7 +1534,7 @@ void dScMgPanel_c::StartRound(int flag) {
 
     mCredits = 3;
     mState = 0;
-    Mg_ShowBanner(0xd, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, 0xd);
     SetSubBg0Offset(0, 0);
 
     gSubScreenLayers &= ~1;
@@ -1690,7 +1691,7 @@ s32 dScMgPanel_c::InitResources() {
     mCredits = 3;
 
     Mg_SetTopScreenYOffset(0x20);
-    Mg_ShowBanner(0xd, 0x80, 0x40, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x40, 0, -1, 0xd);
     mHudScore = 0;
     return 1;
 }

@@ -65,15 +65,13 @@ enum dMeter_c_AssetId {
 };
 
 /* mHealthMeterState, as UpdateHealthMeter dispatches it. */
-enum {
-    HEALTH_METER_IDLE = 0,          /* off screen, waits for a loss or the water */
-    HEALTH_METER_SHOW = 1,          /* on screen, ticks the shown health toward the real one */
-    HEALTH_METER_WAIT_COUNTERS = 2, /* full again: waits for the counters to slide in */
-    HEALTH_METER_SPEND_LIFE = 3,    /* holds, then takes a life and slides the counters out */
-    HEALTH_METER_HIDE = 4,          /* holds, then slides off to HEALTH_METER_IDLE */
-    HEALTH_METER_HIDE_FOR_STAR = 5, /* slides off while a star is collected */
-    HEALTH_METER_STAR_HIDDEN = 6    /* off screen until the star is collected */
-};
+#define HEALTH_METER_IDLE          0 /* off screen, waits for a loss or the water */
+#define HEALTH_METER_SHOW          1 /* on screen, ticks the shown health toward the real one */
+#define HEALTH_METER_WAIT_COUNTERS 2 /* full again: waits for the counters to slide in */
+#define HEALTH_METER_SPEND_LIFE    3 /* holds, then takes a life and slides the counters out */
+#define HEALTH_METER_HIDE          4 /* holds, then slides off to HEALTH_METER_IDLE */
+#define HEALTH_METER_HIDE_FOR_STAR 5 /* slides off while a star is collected */
+#define HEALTH_METER_STAR_HIDDEN   6 /* off screen until the star is collected */
 
 /* The health the meter shows when full. */
 #define METER_FULL_HEALTH 8

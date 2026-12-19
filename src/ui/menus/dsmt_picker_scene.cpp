@@ -67,37 +67,31 @@
 #include "nitro/pad/pad.h"
 
 /* sPickerScene->states[]: the scene's four menu-state machines. */
-enum {
-    PICKER_MACHINE_MAIN = 0,       /* PickerScene_Update */
-    PICKER_MACHINE_DISPLAY = 1,    /* PickerScene_UpdateDisplay */
-    PICKER_MACHINE_SCALE_ANIM = 2, /* PickerScene_UpdateScaleAnim */
-    PICKER_MACHINE_MOVE_ANIM = 3   /* PickerScene_UpdateMoveAnim */
-};
+#define PICKER_MACHINE_MAIN       0 /* PickerScene_Update */
+#define PICKER_MACHINE_DISPLAY    1 /* PickerScene_UpdateDisplay */
+#define PICKER_MACHINE_SCALE_ANIM 2 /* PickerScene_UpdateScaleAnim */
+#define PICKER_MACHINE_MOVE_ANIM  3 /* PickerScene_UpdateMoveAnim */
 
 /* PICKER_MACHINE_MAIN states, as PickerScene_Update dispatches them. The
    menu moves MAIN_DRAWN on to MAIN_FADE_TO_EDIT. */
-enum {
-    MAIN_INTRO = 1,
-    MAIN_DRAW = 2,
-    MAIN_DRAWN = 3,
-    MAIN_EDIT = 4,
-    MAIN_FADE_TO_EDIT = 5
-};
+#define MAIN_INTRO        1
+#define MAIN_DRAW         2
+#define MAIN_DRAWN        3
+#define MAIN_EDIT         4
+#define MAIN_FADE_TO_EDIT 5
 
 /* PICKER_MACHINE_DISPLAY states, as PickerScene_UpdateDisplay dispatches
    them: replay the strokes, fade the trace in, dim or undim the trace
    (R/L), show the board, flash the undone or redone stroke, idle. */
-enum {
-    DISPLAY_REPLAY = 0,
-    DISPLAY_REPLAY_AGAIN = 1,
-    DISPLAY_FADE_IN = 2,
-    DISPLAY_DIM = 3,
-    DISPLAY_UNDIM = 4,
-    DISPLAY_SHOW = 5,
-    DISPLAY_UNDO = 6,
-    DISPLAY_REDO = 7,
-    DISPLAY_IDLE = 8
-};
+#define DISPLAY_REPLAY       0
+#define DISPLAY_REPLAY_AGAIN 1
+#define DISPLAY_FADE_IN      2
+#define DISPLAY_DIM          3
+#define DISPLAY_UNDIM        4
+#define DISPLAY_SHOW         5
+#define DISPLAY_UNDO         6
+#define DISPLAY_REDO         7
+#define DISPLAY_IDLE         8
 
 /* sPickerSprites: the 0x14-byte sprite record. */
 typedef struct Ov007PickerSprites {

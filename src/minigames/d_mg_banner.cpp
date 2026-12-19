@@ -29,6 +29,7 @@
 #include "math/CalcLib.h"
 #include "Matrix2x2.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 struct SlotCharNos {
     int v[3];
@@ -1075,62 +1076,62 @@ void Mg_LoadBannerFiles(void) {
        banner with no per-language files. */
     EntryTable entries = sMgBannerFileTemplate;
 
-    entries.e[0].file = sMgMsgRetryNcgByLanguage[GetGameLanguage()];
-    entries.e[0].sprites = sMgMsgRetrySpritesByLanguage[GetGameLanguage()];
-    entries.e[2].file = sMgMsgQuitNcgByLanguage[GetGameLanguage()];
-    entries.e[2].sprites = sMgMsgQuitSpritesByLanguage[GetGameLanguage()];
-    entries.e[3].file = sMgMsgLevelClearNcgByLanguage[GetGameLanguage()];
-    entries.e[3].sprites = sMgMsgLevelClearSpritesByLanguage[GetGameLanguage()];
-    entries.e[4].file = sMgMsgGoalNcgByLanguage[GetGameLanguage()];
-    entries.e[4].sprites = sMgMsgGoalSpritesByLanguage[GetGameLanguage()];
-    entries.e[5].file = sMgMsgHiScoreNcgByLanguage[GetGameLanguage()];
-    entries.e[5].sprites = sMgMsgHiScoreSpritesByLanguage[GetGameLanguage()];
-    entries.e[6].file = sMgMsgPerfectNcgByLanguage[GetGameLanguage()];
-    entries.e[6].sprites = sMgMsgPerfectSpritesByLanguage[GetGameLanguage()];
-    entries.e[7].file = sMgMsgResultHiScoreNcgByLanguage[GetGameLanguage()];
-    entries.e[7].sprites = sMgMsgResultHiScoreSpritesByLanguage[GetGameLanguage()];
-    entries.e[8].file = sMgMsgGameOverNcgByLanguage[GetGameLanguage()];
-    entries.e[8].sprites = sMgMsgGameOverSpritesByLanguage[GetGameLanguage()];
-    entries.e[9].file = sMgMsgYouWinNcgByLanguage[GetGameLanguage()];
-    entries.e[9].sprites = sMgMsgYouWinSpritesByLanguage[GetGameLanguage()];
-    entries.e[10].file = sMgMsgTooBadNcgByLanguage[GetGameLanguage()];
-    entries.e[10].sprites = sMgMsgTooBadSpritesByLanguage[GetGameLanguage()];
-    entries.e[11].file = sMgMsgDrawNcgByLanguage[GetGameLanguage()];
-    entries.e[11].sprites = sMgMsgDrawSpritesByLanguage[GetGameLanguage()];
-    entries.e[12].file = sMgMsgStartNcgByLanguage[GetGameLanguage()];
-    entries.e[12].sprites = sMgMsgStartSpritesByLanguage[GetGameLanguage()];
-    entries.e[13].file = sMgMsgLevelNcgByLanguage[GetGameLanguage()];
-    entries.e[13].sprites = sMgMsgLevelSpritesByLanguage[GetGameLanguage()];
-    entries.e[14].file = sMgMsgTimeOverNcgByLanguage[GetGameLanguage()];
-    entries.e[14].sprites = sMgMsgTimeOverSpritesByLanguage[GetGameLanguage()];
-    entries.e[15].file = sMgMsgWhereNcgByLanguage[GetGameLanguage()];
-    entries.e[15].sprites = sMgMsgWhereSpritesByLanguage[GetGameLanguage()];
-    entries.e[16].file = sMgMsgLikeNcgByLanguage[GetGameLanguage()];
-    entries.e[16].sprites = sMgMsgLikeSpritesByLanguage[GetGameLanguage()];
-    entries.e[17].file = sMgMsgHateNcgByLanguage[GetGameLanguage()];
-    entries.e[17].sprites = sMgMsgHateSpritesByLanguage[GetGameLanguage()];
-    entries.e[18].file = sMgMsgLoveNcgByLanguage[GetGameLanguage()];
-    entries.e[18].sprites = sMgMsgLoveSpritesByLanguage[GetGameLanguage()];
-    entries.e[19].file = sMgMsgDislikeNcgByLanguage[GetGameLanguage()];
-    entries.e[19].sprites = sMgMsgDislikeSpritesByLanguage[GetGameLanguage()];
-    entries.e[20].file = sMgMsgEsperNcgByLanguage[GetGameLanguage()];
-    entries.e[20].sprites = sMgMsgEsperSpritesByLanguage[GetGameLanguage()];
-    entries.e[21].file = sMgMsgSuperEsperNcgByLanguage[GetGameLanguage()];
-    entries.e[21].sprites = sMgMsgSuperEsperSpritesByLanguage[GetGameLanguage()];
-    entries.e[22].file = sMgMsgNoPairNcgByLanguage[GetGameLanguage()];
-    entries.e[22].sprites = sMgMsgNoPairSpritesByLanguage[GetGameLanguage()];
-    entries.e[23].file = sMgMsgOnePairNcgByLanguage[GetGameLanguage()];
-    entries.e[23].sprites = sMgMsgOnePairSpritesByLanguage[GetGameLanguage()];
-    entries.e[24].file = sMgMsgTwoPairNcgByLanguage[GetGameLanguage()];
-    entries.e[24].sprites = sMgMsgTwoPairSpritesByLanguage[GetGameLanguage()];
-    entries.e[25].file = sMgMsgThreeCardNcgByLanguage[GetGameLanguage()];
-    entries.e[25].sprites = sMgMsgThreeCardSpritesByLanguage[GetGameLanguage()];
-    entries.e[26].file = sMgMsgFullHouseNcgByLanguage[GetGameLanguage()];
-    entries.e[26].sprites = sMgMsgFullHouseSpritesByLanguage[GetGameLanguage()];
-    entries.e[27].file = sMgMsgFourCardNcgByLanguage[GetGameLanguage()];
-    entries.e[27].sprites = sMgMsgFourCardSpritesByLanguage[GetGameLanguage()];
-    entries.e[28].file = sMgMsgFiveCardNcgByLanguage[GetGameLanguage()];
-    entries.e[28].sprites = sMgMsgFiveCardSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_RETRY].file = sMgMsgRetryNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_RETRY].sprites = sMgMsgRetrySpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_QUIT].file = sMgMsgQuitNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_QUIT].sprites = sMgMsgQuitSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LEVEL_CLEAR].file = sMgMsgLevelClearNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LEVEL_CLEAR].sprites = sMgMsgLevelClearSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_GOAL].file = sMgMsgGoalNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_GOAL].sprites = sMgMsgGoalSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_HI_SCORE].file = sMgMsgHiScoreNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_HI_SCORE].sprites = sMgMsgHiScoreSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_PERFECT].file = sMgMsgPerfectNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_PERFECT].sprites = sMgMsgPerfectSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_RESULT_HI_SCORE].file = sMgMsgResultHiScoreNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_RESULT_HI_SCORE].sprites = sMgMsgResultHiScoreSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_GAME_OVER].file = sMgMsgGameOverNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_GAME_OVER].sprites = sMgMsgGameOverSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_YOU_WIN].file = sMgMsgYouWinNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_YOU_WIN].sprites = sMgMsgYouWinSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_TOO_BAD].file = sMgMsgTooBadNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_TOO_BAD].sprites = sMgMsgTooBadSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_DRAW].file = sMgMsgDrawNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_DRAW].sprites = sMgMsgDrawSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_START].file = sMgMsgStartNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_START].sprites = sMgMsgStartSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LEVEL].file = sMgMsgLevelNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LEVEL].sprites = sMgMsgLevelSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_TIME_OVER].file = sMgMsgTimeOverNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_TIME_OVER].sprites = sMgMsgTimeOverSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_WHERE].file = sMgMsgWhereNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_WHERE].sprites = sMgMsgWhereSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LIKE].file = sMgMsgLikeNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LIKE].sprites = sMgMsgLikeSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_HATE].file = sMgMsgHateNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_HATE].sprites = sMgMsgHateSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LOVE].file = sMgMsgLoveNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_LOVE].sprites = sMgMsgLoveSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_DISLIKE].file = sMgMsgDislikeNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_DISLIKE].sprites = sMgMsgDislikeSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_ESPER].file = sMgMsgEsperNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_ESPER].sprites = sMgMsgEsperSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_SUPER_ESPER].file = sMgMsgSuperEsperNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_SUPER_ESPER].sprites = sMgMsgSuperEsperSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_NO_PAIR].file = sMgMsgNoPairNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_NO_PAIR].sprites = sMgMsgNoPairSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_ONE_PAIR].file = sMgMsgOnePairNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_ONE_PAIR].sprites = sMgMsgOnePairSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_TWO_PAIR].file = sMgMsgTwoPairNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_TWO_PAIR].sprites = sMgMsgTwoPairSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_THREE_CARD].file = sMgMsgThreeCardNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_THREE_CARD].sprites = sMgMsgThreeCardSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_FULL_HOUSE].file = sMgMsgFullHouseNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_FULL_HOUSE].sprites = sMgMsgFullHouseSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_FOUR_CARD].file = sMgMsgFourCardNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_FOUR_CARD].sprites = sMgMsgFourCardSpritesByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_FIVE_CARD].file = sMgMsgFiveCardNcgByLanguage[GetGameLanguage()];
+    entries.e[MG_BANNER_FIVE_CARD].sprites = sMgMsgFiveCardSpritesByLanguage[GetGameLanguage()];
 
     for (i = 0; i < MG_BANNER_FILE_NUM; i++) {
         sMgBannerFiles[i] = LoadFile(entries.e[i].file);

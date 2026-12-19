@@ -28,6 +28,7 @@ enum dScMgCup_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "Sound.h"
 #include "nitro/fx/fx_cp.h"
+#include "mg_banner_ids.h"
 
 /* sCupRoundTable: swap count, then two speed-row nibbles.
    StateSetup reads .swaps; SetupSwap reads .lo / .hi. */
@@ -427,7 +428,7 @@ void dScMgCup_c::StateWaitForInput() {
     mTimer -= 1;
     if (mTimer > 0)
         return;
-    Mg_ShowBanner(0xf, 0x80, 0x38, 0, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_WHERE, 0x80, 0x38, 0, -1, 0xd);
     mState = 4;
 }
 
@@ -700,7 +701,7 @@ void dScMgCup_c::StartRound(int msg) {
     if (mLevel > 0x270e) {
         mLevel = 0x270e;
     }
-    Mg_ShowBanner(0xd, 0x80, 0xa0, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, 0xd);
 }
 
 /* Slot 9: submits cups in descending screen-y order. The animation frame

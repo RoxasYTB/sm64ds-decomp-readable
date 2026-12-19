@@ -46,10 +46,8 @@
 #include "Short2.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
-enum d_s_mg_base_AssetId {
-    ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b,
-    ASSET_D_2D_MG_BG_PAUSE_NSC_BIN = 0x0067
-};
+#define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
+#define ASSET_D_2D_MG_BG_PAUSE_NSC_BIN  0x0067
 
 
 #pragma defer_codegen off

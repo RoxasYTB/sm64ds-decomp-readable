@@ -49,6 +49,7 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "cstd.h"
 #include "nitro/gx/gx_load.h"
+#include "mg_banner_ids.h"
 
 /* Everything this file calls or reads that decl_common.h does not declare. */
 extern "C" {
@@ -952,7 +953,7 @@ void dScMgTeresa_c::BigBoo_StateDropIn(int i) {
     mBigBoo[i].yVel = 0;
     mBigBoo[i].state = 1;
     mBigBoo[i].wait = 0x30;
-    Mg_ShowBanner(0xc, 0x80, 0x40, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_START, 0x80, 0x40, 1, -1, 0xd);
 }
 
 void dScMgTeresa_c::BigBoo_Update()
@@ -2049,7 +2050,7 @@ void dScMgTeresa_c::Scene_StateResult() {
         if (Mg_IsNewRecord() != 0) {
             mCountdownShown = 0;
         }
-        Mg_ShowBanner(8, 0x80, 0x60, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0x60, 1, -1, 0xd);
         Mg_SetSharedState(MG_STATE_GAME_OVER);
     }
     mPromptEnabled = 0;
@@ -2230,7 +2231,7 @@ void dScMgTeresa_c::StartRound(int reset) {
     mSceneState = 0;
     FreeGfxSlotsById(0x1d);
     mBannerTimer = 32;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     void *h = LoadFile(0x101);
     DecompressLZ16(h, G2_GetOBJCharPtr());
     Deallocate(h);
@@ -2346,7 +2347,7 @@ s32 dScMgTeresa_c::InitResources()
     SpawnBoos();
     mSceneState = 1;
     mBannerTimer = 32;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     sMgClearBannerX = 0x80;
     sMgClearBannerY = -128;
     mHudScore = 0;

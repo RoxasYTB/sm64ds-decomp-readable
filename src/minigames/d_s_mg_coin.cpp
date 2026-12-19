@@ -58,6 +58,7 @@ enum dScMgCoin_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "Vector2.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 #pragma defer_codegen off /* ROM-ascending emission; dropping this inverts it */
 
@@ -1258,7 +1259,7 @@ void dScMgCoin_c::Phase_StateSettle() {
         if (mCountdown == 32 && mClearedAll == 0)
             this->Caption_Finish();
         if (mCountdown == 32 && mClearedAll != 0) {
-            Mg_ShowBanner(6, 0x80, -0x80, -1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x80, -1, -1, 0xd);
             Mg_PlayJingle(0);
         }
         if (mCountdown <= 0)

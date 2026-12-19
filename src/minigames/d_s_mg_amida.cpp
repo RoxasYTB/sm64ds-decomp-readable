@@ -85,6 +85,7 @@ enum dScMgAmida_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
 #include "nitro/os/ownerInfo.h"
+#include "mg_banner_ids.h"
 
 extern "C" {
 /* --- shared ov004 and main helpers --- */
@@ -1626,7 +1627,7 @@ void dScMgAmida_c::SetupRound() {
     mUnusedRoundFlag = 1;
     G2_BlendNone();
     G2S_SetBlendAlpha(4, 8, 6, 0x10);
-    Mg_ShowBanner(0xd, 0x80, 0x60, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x60, 1, -1, 0xd);
 
     mStartBannerTimer = 60;
     mState = 1;

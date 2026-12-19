@@ -26,9 +26,7 @@
 #include "sound_data.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
-enum d_s_mg_d3d_base_AssetId {
-    ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b
-};
+#define ASSET_D_2D_MG_BG_OPTION_NSC_BIN 0x005b
 
 
 /* An OAM entry, with attributes 0 and 1 stored as one word the way this

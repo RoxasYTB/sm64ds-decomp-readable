@@ -28,6 +28,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "LevelRng.h"
+#include "sound_data.h"
 
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
@@ -1003,7 +1004,7 @@ void Heyho::MotionFlyIn() {
     ApproachLinear2(mDelay, 0, 1);
     if (mDelay != 1)
         return;
-    D3D_PlaySeAtX(0x1c5, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
 }
 
 /* ---- Heyho::StartMotionRegroup ---- */
@@ -1099,14 +1100,14 @@ void Heyho::MotionRegroup() {
                 break;
             }
 
-            D3D_PlaySeAtX(0x1c5, mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
         }
     }
 
     ApproachLinear2(mDelay, 0, 1);
 
     if (mDelay == 1) {
-        D3D_PlaySeAtX(0x1c5, mPos.x);
+        D3D_PlaySeAtX(NCS_SE_MGS_HEIHOFLY, mPos.x);
     }
 
     if (VEC_Mag(&mVel) < FX32_ONE) {
@@ -1812,7 +1813,7 @@ void Heyho::MotionChase() {
 /* ---- Heyho::StartMotionHitSpin ---- */
 void Heyho::StartMotionHitSpin() {
     mPhase = 0;
-    D3D_PlaySeAtX(0x1c8, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_MUGYU, mPos.x);
     mMotion = &Heyho::MotionHitSpin;
 }
 
@@ -1828,7 +1829,7 @@ void Heyho::MotionHitSpin() {
         mScale.z = r0;
         return;
     }
-    D3D_PlaySeAtX(0x1c7, mPos.x);
+    D3D_PlaySeAtX(NCS_SE_MGS_KIERU, mPos.x);
     Settle();
 }
 

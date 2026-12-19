@@ -33,6 +33,7 @@ enum dScMgSound_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "Matrix2x2.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 /* The state/phase dispatch tables hold pointers to members. The compiler
    gives each &dScMgSound_c::... its own {pmf, delta} constant in .data and
@@ -265,7 +266,7 @@ s32 dScMgSound_c::InitResources() {
     mState = 1;
     mIntroTimer = 32;
     Mg_ResetRecordBannerPos();
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     mHudScore = 0;
     return 1;
 }
@@ -401,7 +402,7 @@ void dScMgSound_c::StartRound(int mode) {
     DealNotes();
 
     mIntroTimer = 32;
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
 
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_OTOATE);
 }

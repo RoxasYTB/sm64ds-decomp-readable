@@ -56,6 +56,7 @@ enum dScMgSlots_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56, which is why its
@@ -407,7 +408,7 @@ void FreeGfxSlotsById(int arg);
 void dScMgSlot3_c::StateIntro() {
     if (mReelDrawY == 0x50) {
         mMascot.LookAt(0);
-        Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     }
 
     if (mReelDrawY > 0) {
@@ -443,7 +444,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
         mHudScore = 0;
         Mg_SubmitScore(mHudScore);
-        Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
     } else if (mode == 4) {
         if (mReelDifficulty < 5) {
             mReelDifficulty += 1;

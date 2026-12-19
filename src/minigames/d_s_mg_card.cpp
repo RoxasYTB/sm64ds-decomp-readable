@@ -27,11 +27,10 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
-enum d_s_mg_card_AssetId {
-    ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb
-};
+#define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
 
 /* By-value five-card ordering table. */
@@ -537,8 +536,8 @@ void dScMgCard_c::UpdateState()
             t5 = dScMgCard_c::EvaluateHand(mArray1, &mPlayerHandFace);
             if (sCardSelectLocked[0] != 0 && sCardSelectLocked[0] != 0) {
                 /* the hand-value fanfares sit at sound bank 22 up */
-                Mg_ShowBanner(t4 + 22, 0x80, 0x48, 0, -1, 1);
-                Mg_ShowBanner(t5 + 22, 0x80, 0x78, 0, -1, 2);
+                Mg_ShowBanner(t4 + MG_BANNER_NO_PAIR, 0x80, 0x48, 0, -1, 1);
+                Mg_ShowBanner(t5 + MG_BANNER_NO_PAIR, 0x80, 0x78, 0, -1, 2);
                 if (t4 != t5) {
                     mDealerHandFace = 6;
                     mDealerHandFace2 = 6;

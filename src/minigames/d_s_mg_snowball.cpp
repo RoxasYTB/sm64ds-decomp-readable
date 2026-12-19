@@ -62,6 +62,7 @@ enum dScMgSnowball_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 /* Declarations the recovered sources need that no project header supplies.
  * Each one was checked against include/*.h first; these are the residue. */
@@ -1432,7 +1433,7 @@ s32 dScMgSnowball_c::Behavior() {
         v = mCountdownTimer;
         if (v == 0x3c) {
             mState = 1;
-            Mg_ShowBanner(0xc, 0x80, 0x60, 0, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_START, 0x80, 0x60, 0, -1, 0xd);
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
             Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
@@ -1562,7 +1563,7 @@ s32 dScMgSnowball_c::Behavior() {
     case 2:
         mCrashTimer += 1;
         if (mCrashTimer >= 60) {
-            Mg_SetNextBanner(4);
+            Mg_SetNextBanner(MG_BANNER_GOAL);
             Mg_SetSharedState(MG_STATE_FINISHED);
             mEndDelayTimer = 180;
             mState = 3;
@@ -1662,7 +1663,7 @@ s32 dScMgSnowball_c::Behavior() {
         } else {
             mCrashTimer += 1;
             if (mCrashTimer >= 90) {
-                Mg_SetNextBanner(0xe);
+                Mg_SetNextBanner(MG_BANNER_TIME_OVER);
                 Mg_SetSharedState(MG_STATE_RETRY_PROMPT);
                 mState = 5;
             }

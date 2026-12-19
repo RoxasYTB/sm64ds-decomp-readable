@@ -30,6 +30,7 @@
 #include "math/Quaternion.h"
 #include "math/MtxStack.h"
 #include "MgCamera.h"
+#include "sound_data.h"
 
 #pragma defer_codegen off
 
@@ -550,20 +551,20 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
             scoreIncrement <<= 1;
         switch (hitCount) {
         case 0:
-            D3D_PlaySeAtX(0x131, sTrmpItems[itemIndex].mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGM_RING1, sTrmpItems[itemIndex].mPos.x);
             break;
         case 1:
-            D3D_PlaySeAtX(0x132, sTrmpItems[itemIndex].mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGM_RING2, sTrmpItems[itemIndex].mPos.x);
             break;
         case 2:
-            D3D_PlaySeAtX(0x133, sTrmpItems[itemIndex].mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGM_RING3, sTrmpItems[itemIndex].mPos.x);
             break;
         case 3:
-            D3D_PlaySeAtX(0x134, sTrmpItems[itemIndex].mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGM_RING4, sTrmpItems[itemIndex].mPos.x);
             break;
         case 4:
         default:
-            D3D_PlaySeAtX(0x135, sTrmpItems[itemIndex].mPos.x);
+            D3D_PlaySeAtX(NCS_SE_MGM_RING5, sTrmpItems[itemIndex].mPos.x);
             break;
         }
         ApproachLinear(sTrmp2Score, 0xf423f, scoreIncrement);
@@ -1260,13 +1261,13 @@ int TrmpLine::PushJumper() {
 
             if (offsetTimesHalfLength < 0x400000) {
                 ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 2;
-                D3D_PlaySePannedLoop(0x1b1, mCenter.x,
+                D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                      (sTrmpLinePushWeakPitchEnd * edgeRatio +
                                       sTrmpLinePushWeakPitchMid * (0x1000 - edgeRatio)) >>
                                          12);
             } else {
                 ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 1;
-                D3D_PlaySePannedLoop(0x1ae, mCenter.x,
+                D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                      (sTrmpLinePushStrongPitchEnd * edgeRatio +
                                       sTrmpLinePushStrongPitchMid * (0x1000 - edgeRatio)) >>
                                          12);
@@ -1575,13 +1576,13 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
         offsetTimesHalfLength = FX_MUL(absoluteAlong, halfLength);
         if (offsetTimesHalfLength < 0x400000) {
             ((TrampolineContactView *)bestObj)->contactState = 2;
-            D3D_PlaySePannedLoop(0x1B1, mCenter.x,
+            D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                  (sTrmpLineWeakPitchEnd * edgeRatio +
                                   sTrmpLineWeakPitchMid * (0x1000 - edgeRatio)) >>
                                      0xC);
         } else {
             ((TrampolineContactView *)bestObj)->contactState = 1;
-            D3D_PlaySePannedLoop(0x1AE, mCenter.x,
+            D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                  (sTrmpLineStrongPitchEnd * edgeRatio +
                                   sTrmpLineStrongPitchMid * (0x1000 - edgeRatio)) >>
                                      0xC);

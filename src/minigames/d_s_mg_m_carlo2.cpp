@@ -27,9 +27,7 @@
 #include "sound_data.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
-enum d_s_mg_m_carlo2_AssetId {
-    ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb
-};
+#define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
 
 extern "C" void RenderOamMainScreen(OamAttr *oam, int, int, int, int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);

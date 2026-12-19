@@ -58,6 +58,7 @@ enum dScMgHanachan_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 int sHanaStartCredits = 10;
 int sHanaFieldWigglerCount = 3;
@@ -1806,7 +1807,7 @@ void dScMgHanachan_c::Phase_SetupRound() {
         mTarget = mWiggler + k;
         mTarget->decoy = 0;
         mDelay = 60;
-        Mg_ShowBanner(0xd, 0x80, 0x50, 1, -1, 0xd);
+        Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0x50, 1, -1, 0xd);
         mTimeTick = 0x3c;
         mHit = 0;
         mPhase = &dScMgHanachan_c::Phase_WaitIntro;

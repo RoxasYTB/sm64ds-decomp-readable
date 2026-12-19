@@ -53,16 +53,14 @@
 #include "math/CalcLib.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
-enum d_s_mg_pachinko_AssetId {
-    ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN = 0x005c,
-    ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN = 0x005d,
-    ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN = 0x005e,
-    ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN = 0x005f,
-    ASSET_D_2D_MG_BG_PACHINKO_UP_NCL_BIN = 0x0060,
-    ASSET_D_2D_MG_BG_PACHINKO_UP_NSC_BIN = 0x0061,
-    ASSET_D_2D_MG_PACHINKO_NCG_BIN = 0x00e0,
-    ASSET_D_2D_MG_PACHINKO_NCL_BIN = 0x00e1
-};
+#define ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCG_BIN 0x005c
+#define ASSET_D_2D_MG_BG_PACHINKO_DOWN_NCL_BIN 0x005d
+#define ASSET_D_2D_MG_BG_PACHINKO_DOWN_NSC_BIN 0x005e
+#define ASSET_D_2D_MG_BG_PACHINKO_UP_NCG_BIN   0x005f
+#define ASSET_D_2D_MG_BG_PACHINKO_UP_NCL_BIN   0x0060
+#define ASSET_D_2D_MG_BG_PACHINKO_UP_NSC_BIN   0x0061
+#define ASSET_D_2D_MG_PACHINKO_NCG_BIN         0x00e0
+#define ASSET_D_2D_MG_PACHINKO_NCL_BIN         0x00e1
 
 
 /* The five state tables are pointer-to-member tables on the scene. */

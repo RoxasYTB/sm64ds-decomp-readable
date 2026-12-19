@@ -55,6 +55,7 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "Vector2.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/os/ownerInfo.h"
+#include "mg_banner_ids.h"
 
 /* Value types the board objects pass around; no shared header declares them. */
 /* Nine-word copy of sSmartballCellStartOrder. Kept (#821 r72): a local
@@ -1967,7 +1968,7 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
     if (spd < 0x1000)
         return;
     switch (a1) {
-    case 0x16f: {
+    case NCS_SE_MGM_AB_STAR1: {
         int vol = (spd << 4) >> 12;
         if (vol > 0x7f)
             vol = 0x7f;
@@ -1980,21 +1981,21 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
         }
         break;
     }
-    case 0x171: {
+    case NCS_SE_MGM_AB_KUGI: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
         PlayBank2WithTrackParams(a1, 5, vol, 0, ScreenXToPan(mCurrent.x));
         break;
     }
-    case 0x172: {
+    case NCS_SE_MGM_AB_FUSHA: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
         PlayBank2WithTrackParams(a1, 5, vol, 0, ScreenXToPan(mCurrent.x));
         break;
     }
-    case 0x1a3: {
+    case NCS_SE_MGM_SLB_H_COL: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
@@ -2846,19 +2847,19 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     if (hitSlope == 1) {
         event0.x = savedVel.x;
         event0.y = savedVel.y;
-        PlayHitSound(0x171, &event0);
+        PlayHitSound(NCS_SE_MGM_AB_KUGI, &event0);
     } else if (hitPropeller == 1) {
         event1.x = savedVel.x;
         event1.y = savedVel.y;
-        PlayHitSound(0x172, &event1);
+        PlayHitSound(NCS_SE_MGM_AB_FUSHA, &event1);
     } else if (hitExit == 1) {
         event2.x = savedVel.x;
         event2.y = savedVel.y;
-        PlayHitSound(0x16f, &event2);
+        PlayHitSound(NCS_SE_MGM_AB_STAR1, &event2);
     } else if (hitWing == 1) {
         event3.x = savedVel.x;
         event3.y = savedVel.y;
-        PlayHitSound(0x1a3, &event3);
+        PlayHitSound(NCS_SE_MGM_SLB_H_COL, &event3);
     }
 
     dot = mRadius + 0x10000;
@@ -3415,7 +3416,7 @@ void dScMgSmartball_c::EndRound() {
     mDrainTimer = 0;
     mDraining = 1;
     mRoundEnded = 1;
-    Mg_ShowBanner(6, 0x80, -0x60, -1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_PERFECT, 0x80, -0x60, -1, -1, 0xd);
     Mg_PlayJingle(0);
     for (i = 0; i < mBallCount; i++) {
         if (((i >= 0xd) ? 0 : mpBalls[i])->mIsActive)

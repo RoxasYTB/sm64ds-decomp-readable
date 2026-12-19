@@ -43,6 +43,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 extern "C" void Mg_ShowBanner(int, int, int, int, int, short);
 extern "C" void Mg_SetSharedState(s32);
 extern "C" void FreeGfxSlotsById(int);
@@ -1081,9 +1082,9 @@ void dScMg3DEsp_c::Results() {
             }
             if (rem == 0 && quot != 0) {
                 if (quot <= 2)
-                    Mg_SetNextBanner(0x14);
+                    Mg_SetNextBanner(MG_BANNER_ESPER);
                 else
-                    Mg_SetNextBanner(0x15);
+                    Mg_SetNextBanner(MG_BANNER_SUPER_ESPER);
                 Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
             } else {
                 mLevel++;
@@ -1094,7 +1095,7 @@ void dScMg3DEsp_c::Results() {
         } else {
             mIdleTimer = 0;
             mDone = 0;
-            Mg_ShowBanner(8, 0x80, 0xa0, 1, -1, 0xd);
+            Mg_ShowBanner(MG_BANNER_GAME_OVER, 0x80, 0xa0, 1, -1, 0xd);
             Mg_SetSharedState(MG_STATE_GAME_OVER);
             mEspModel.mMuted = 1;
         }
@@ -1165,7 +1166,7 @@ void dScMg3DEsp_c::StartRound(int a)
     }
     mEspModel.mMuted = 0;
     mEspModel.Reset();
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
 }
 
 /* Vtable slot 3. Releases the files of the two models; InitResources loads
@@ -1298,7 +1299,7 @@ s32 dScMg3DEsp_c::InitResources()
 
     mRunDuringFade = 1;
 
-    Mg_ShowBanner(0xd, 0x80, 0xa8, 1, -1, 0xd);
+    Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, 0xd);
 
     sMgClearBannerX = 0x80;
     sMgClearBannerY = ~0x3f;
