@@ -53,7 +53,7 @@ int daDonketu_c::Behavior() {
     int outcome = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3);
     if (outcome != 0) {
         if (outcome == 2) {
-            Vector3 pos(mPos.x, mPos.y + 0x136000, mPos.z);
+            Vector3 pos(mPos.x, mPos.y + FX32_CONST(310), mPos.z);
             u32 roll = RandomIntInternal(&gActorRng.value);
             int yrot = mPrevAngle.y + 0x8000 + ((roll >> 8) & 0x3ff);
             Vector3_16 rot;
@@ -63,9 +63,9 @@ int daDonketu_c::Behavior() {
 
             dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 2, pos, &rot, mAreaId, -1);
             if (coin) {
-                coin->mHorzSpeed = 0xa000;
+                coin->mHorzSpeed = FX32_CONST(10);
                 coin->mSpeed.x = 0;
-                coin->mSpeed.y = 0x50000;
+                coin->mSpeed.y = FX32_CONST(80);
                 coin->mSpeed.z = 0;
             }
             daBDonketu_c *bigBully = (daBDonketu_c *)dActor_c::FindWithID(mBigBullyID);
@@ -85,7 +85,7 @@ void daDonketu_c::UpdateDeathState() {
     if (UpdateDeathSink() == 0)
         return;
     int pz = mPos.z;
-    int py = mPos.y + 0x136000;
+    int py = mPos.y + FX32_CONST(310);
     int px = mPos.x;
     Vector3 pos;
     pos.x = px;
@@ -99,9 +99,9 @@ void daDonketu_c::UpdateDeathState() {
     rot.y = ang;
     dActor_c *coin = dActor_c::Spawn(ACTOR_COIN, 2, pos, &rot, mAreaId, -1);
     if (coin) {
-        coin->mHorzSpeed = 0xa000;
+        coin->mHorzSpeed = FX32_CONST(10);
         coin->mSpeed.x = 0;
-        coin->mSpeed.y = 0x50000;
+        coin->mSpeed.y = FX32_CONST(80);
         coin->mSpeed.z = 0;
     }
     dActor_c *spawner = dActor_c::FindWithID(mBigBullyID);
@@ -124,7 +124,7 @@ void daDonketu_c::UpdateRunState() {
         if (mStateTimer == 9)
             mStateTimer = 0;
     } else {
-        mHorzSpeed = 0xf000;
+        mHorzSpeed = FX32_CONST(15);
         if (mStateTimer > 44)
             mStateTimer = 0;
     }

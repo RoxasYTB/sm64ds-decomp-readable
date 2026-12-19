@@ -84,8 +84,8 @@ int daObjCtMecha05_c::InitResources() {
     KCL_File *collisionFile = dBgW_Kc::LoadFile(TTC_MovingBar_ClsnFile);
     mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, sObjCtMecha05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mMeshCollider.SetClipRadius(0x1c0000);
-    mMeshCollider.SetClipOffsetY(0x1000);
+    mMeshCollider.SetClipRadius(FX32_CONST(448));
+    mMeshCollider.SetClipOffsetY(FX32_ONE);
     mPrevAngle.y = mAngle.y;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -96,7 +96,7 @@ int daObjCtMecha05_c::InitResources() {
     position.x = mPos.x;
     position.y = mPos.y;
     position.z = mPos.z;
-    position.y = position.y - 0xa000;
+    position.y = position.y - FX32_CONST(10);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(position, 0);
     mGroundY = position.y;
@@ -137,7 +137,7 @@ int daObjCtMecha05_c::Behavior() {
             }
         }
         mState++;
-        mHorzSpeed = -0x8000;
+        mHorzSpeed = -FX32_CONST(8);
         break;
 
     case 1:
@@ -148,7 +148,7 @@ int daObjCtMecha05_c::Behavior() {
                 break;
             }
             mState++;
-            mHorzSpeed = 0x1d000;
+            mHorzSpeed = FX32_CONST(29);
         }
         break;
 
@@ -163,7 +163,7 @@ int daObjCtMecha05_c::Behavior() {
                 break;
             }
         }
-        int m = (mTravel < 0xfa000) ? 0x6666 : -0x6666;
+        int m = (mTravel < FX32_CONST(250)) ? 0x6666 : -0x6666;
         int sp = mHorzSpeed;
         int delta;
         if (FX_MUL(sp, m) >= 0)
@@ -184,7 +184,7 @@ int daObjCtMecha05_c::Behavior() {
     case 3:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
-        mHorzSpeed = -0x5000;
+        mHorzSpeed = -FX32_CONST(5);
         if (mTravel < 0)
             ResetToHome();
         break;
@@ -193,7 +193,7 @@ int daObjCtMecha05_c::Behavior() {
     UpdatePos(0);
     UpdateModelPosAndRotY();
     UpdateShadow();
-    if (IsClsnInRange(0x1c0000, 0x1000) != 0)
+    if (IsClsnInRange(FX32_CONST(448), FX32_ONE) != 0)
         UpdateClsnPosAndRot();
     return 1;
 }
@@ -236,7 +236,7 @@ void daObjCtMecha05_c::UpdateShadow() {
     int distance = mPos.y - mGroundY;
     if (distance < 0)
         distance = -distance;
-    if (distance > 0x9c4000 || distance < 0xa000)
+    if (distance > FX32_CONST(2500) || distance < FX32_CONST(10))
         return;
 
     Vector3 offset;
@@ -257,7 +257,7 @@ void daObjCtMecha05_c::UpdateShadow() {
     mShadowMatrix.t.y = mGroundY >> 3;
     mShadowMatrix.t.z = shadowPos.z >> 3;
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMatrix, 0xdc000, 0x32000, 0x28a000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(220), FX32_CONST(50), FX32_CONST(650), 0xf);
 }
 /* -------------------------------------------------------------------------- */
 /* No separate body lives here. The inline virtual destructor in the class

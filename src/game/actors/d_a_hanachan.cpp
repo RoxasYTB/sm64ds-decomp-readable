@@ -118,14 +118,14 @@ void daHanachan_c::StateDamageStartMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
     {
         int idx;
         for (idx = 0; idx < 5; idx++) {
             if (mAnmModels[idx].Finished())
-                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, 0, 0x1000,
+                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, ANIM_LOOP, FX32_ONE,
                                         0);
         }
     }
@@ -148,8 +148,8 @@ void daHanachan_c::StateDamageStartMain() {
 /* DAMAGE_START entry. */
 void daHanachan_c::StateDamageStartInit() {
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
 /* DAMAGE_WAIT: wait out the timer, then DAMAGE_START. */
@@ -172,14 +172,14 @@ void daHanachan_c::StateDamageStopMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
 
     if (mAnmModels[4].Finished()) {
         int i;
         for (i = 0; i < 5; i++)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, 0, 0x1000, 0);
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     {
@@ -202,8 +202,8 @@ void daHanachan_c::StateDamageStopMain() {
 /* DAMAGE_STOP entry. */
 void daHanachan_c::StateDamageStopInit() {
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
 /* DEAD: poof one segment every five frames while the scales settle, then spawn the star and go to MOVE_START. */
@@ -251,7 +251,7 @@ void daHanachan_c::StateDeadMain() {
     {
         int px = mPos.x;
         int pz = mPos.z;
-        int py = mPos.y + 0x64000;
+        int py = mPos.y + FX32_CONST(100);
         starPos.x = px;
         starPos.y = py;
         starPos.z = pz;
@@ -286,7 +286,7 @@ void daHanachan_c::StateDamageTalkMain() {
 void daHanachan_c::StateDamageTalkInit() {
     int i;
     for (i = 0; i < 5; i++)
-        mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, 0, 0x1000, 0);
+        mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 /* DAMAGE: stop, face the player and start the hurt message, then DAMAGETALK. */
@@ -301,7 +301,7 @@ void daHanachan_c::StateDamageMain() {
     st.x = mSegmentPos[0].x;
     st.y = mSegmentPos[0].y;
     st.z = mSegmentPos[0].z;
-    st.y = st.y + 0x8c000;
+    st.y = st.y + FX32_CONST(140);
     if (!talk->StartTalk(*this, true))
         return;
 
@@ -331,7 +331,7 @@ void daHanachan_c::StateDamageMain() {
 void daHanachan_c::StateDamageInit() {
     mParticle = 0;
     for (int i = 0; i < 5; i++) {
-        mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mdCc_cs1[i].flags |= DCC_CHAR_PROJECTILE;
     }
     if (mHealth > 1)
@@ -356,10 +356,10 @@ void daHanachan_c::StateMoveMain() {
 
     if (mDefeated != 0 && mFalling == 0) {
         daPly_c *cp = ClosestPlayer();
-        if (Vec3_HorzDist(&mPos, &cp->mPos) < 0xc8000) {
+        if (Vec3_HorzDist(&mPos, &cp->mPos) < FX32_CONST(200)) {
             mFalling = 1;
             mVertAccel = -0x1000;
-            mTerminalVelocity = -0x3c000;
+            mTerminalVelocity = -FX32_CONST(60);
             mSpeed.y = 0;
         }
     }
@@ -417,7 +417,7 @@ void daHanachan_c::StateMoveStartMain() {
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkStartAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
 
@@ -425,7 +425,7 @@ void daHanachan_c::StateMoveStartMain() {
         int idx;
         for (idx = 0; idx < 5; idx++) {
             if (mAnmModels[idx].Finished())
-                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, 0, 0x1000,
+                mAnmModels[idx].SetAnim((BCA_File *)sSegmentWalkAnims[idx]->filePtr, ANIM_LOOP, FX32_ONE,
                                         0);
         }
     }
@@ -445,7 +445,7 @@ void daHanachan_c::StateMoveStartMain() {
                 if (health < 4) {
                     if (health > 1) {
                         mSpeed.y = 0x41000 - (((health - 2) * 10) << 12);
-                        mVertAccel = -0x4000;
+                        mVertAccel = -FX32_CONST(4);
                     }
                 }
                 gCamera->mFlags &= ~8;
@@ -466,8 +466,8 @@ void daHanachan_c::StateMoveStartInit() {
     for (i = 0; i < 5; i++)
         mdCc_cs1[i].flags &= ~DCC_CHAR_PROJECTILE;
     mStateTimer = 0;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
 /* MOVE_STOP: when the intro talk ends, start the music and enter MOVE_START. */
@@ -478,20 +478,20 @@ void daHanachan_c::StateMoveStopMain() {
     ApproachLinear(mHorzSpeed, 0, 0x1000);
 
     if (mStateTimer == 0) {
-        mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-        mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkEndAnims[1]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000,
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWalkEndAnims[i]->filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                   0);
     }
 
     if (mAnmModels[4].Finished()) {
         int i;
         for (i = 0; i < 5; i++)
-            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, 0, 0x1000, 0);
+            mAnmModels[i].SetAnim((BCA_File *)sSegmentWaitAnims[i]->filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
 
     player = mPlayer;
@@ -531,7 +531,7 @@ void daHanachan_c::StateDemoCallMain() {
     v.x = mSegmentPos[0].x;
     v.y = mSegmentPos[0].y;
     v.z = mSegmentPos[0].z;
-    v.y = v.y + 0x28000;
+    v.y = v.y + FX32_CONST(40);
     if (player->ShowMessage(*this, sTalkMessageIds[0], &v, 1, 0) == 0)
         return;
     Message::PrepareTalk();
@@ -555,7 +555,7 @@ void daHanachan_c::StateDemoWaitMain() {
     Vec3_Sub(&v, &mPos, &mHomePos);
     len = VEC_Mag(&v);
     player = ClosestPlayer();
-    if (player->mPos.y > mPos.y + 0x12c000) {
+    if (player->mPos.y > mPos.y + FX32_CONST(300)) {
         SetState(STATE_DEMOCALL);
         return;
     }
@@ -658,7 +658,7 @@ void daHanachan_c::HandlePlayerHits() {
         src = &a->mPos;
         playerPos = *src;
         if (IsStompedBy(cyl, a) != 0) {
-            ((daPly_c *)a)->Bounce(0x28000);
+            ((daPly_c *)a)->Bounce(FX32_CONST(40));
             PlayBank3SoundAt(NCS_SE_SCT_HNA_DAMAGE, &mCamSpacePos);
             if ((unsigned int)i > 1) {
                 mSegmentBounceTimer[i] = 0x1e;
@@ -671,7 +671,7 @@ void daHanachan_c::HandlePlayerHits() {
         }
         if (i == 0) {
             v = mPos;
-            ((daPly_c *)a)->Hurt(v, 2, 0xc000, 1, 0, 1);
+            ((daPly_c *)a)->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
             SetState(STATE_DAMAGE_STOP);
         }
     }
@@ -692,7 +692,7 @@ void daHanachan_c::HandlePlayerHits() {
             if (isPlayer == 0)
                 continue;
             hv = mPos;
-            ((daPly_c *)a)->Hurt(hv, 0, 0x5000, 1, 0, 1);
+            ((daPly_c *)a)->Hurt(hv, 0, FX32_CONST(5), 1, 0, 1);
         }
     }
 }
@@ -720,7 +720,7 @@ void daHanachan_c::UpdateSegments() {
         if (mFalling == 0) {
             dBgCh_Gnd ray;
             castPos = mSegmentPos[seg];
-            castPos.y += 0x3c000;
+            castPos.y += FX32_CONST(60);
             ray.SetObjAndPos(castPos, 0);
             if (ray.DetectClsn() != 0) {
                 if (mSegmentPos[seg].y <= ray.clsnY)
@@ -787,7 +787,7 @@ int daHanachan_c::Behavior() {
     Vector3 t1;
 
     if (mFalling != 0) {
-        if (mHomePos.y + mPos.y < -0x1f4000)
+        if (mHomePos.y + mPos.y < -FX32_CONST(500))
             MarkForDestruction();
     }
 
@@ -851,7 +851,7 @@ int daHanachan_c::Behavior() {
 
     if (mHealth == 4) {
         if (mIntroDone != 0)
-            mTextureSequences[0].currFrame = 0x1000;
+            mTextureSequences[0].currFrame = FX32_ONE;
         else
             mTextureSequences[0].currFrame = 0;
     }
@@ -867,7 +867,7 @@ int daHanachan_c::Behavior() {
     mSegmentPos[0].z = mPos.z;
     UpdateSegments();
 
-    mSegmentPos[0].y = mSegmentPos[1].y + 0x1000;
+    mSegmentPos[0].y = mSegmentPos[1].y + FX32_ONE;
     head = mSegmentPos[0];
     head.x += FX_MUL(FX_SinIdx((u16)mSegmentRot[0].y >> 4), 0x64000);
     head.z += FX_MUL(FX_CosIdx((u16)mSegmentRot[0].y >> 4), 0x64000);
@@ -881,9 +881,9 @@ int daHanachan_c::Behavior() {
             part.x += FX_MUL(FX_SinIdx((u16)mSegmentRot[0].y >> 4), 0x23000);
             part.z += FX_MUL(FX_CosIdx((u16)mSegmentRot[0].y >> 4), 0x23000);
             if (n == 0)
-                part.y += 0x89000;
+                part.y += FX32_CONST(137);
             else
-                part.y += 0xb9000;
+                part.y += FX32_CONST(185);
             if (mIntroDone != 0) {
                 mParticle = (void *)Particle::System::New((u32)mParticle, sSegmentParticleIds[n],
                                                           part.x, part.y, part.z, 0, 0);
@@ -906,11 +906,11 @@ int daHanachan_c::Behavior() {
     if (mDriveCamera != 0) {
         dCamera_c *cam = gCamera;
         camA.x = 0;
-        camA.y = 0x80000;
+        camA.y = FX32_CONST(128);
         camA.z = 0;
         camB.x = 0;
-        camB.y = 0x80000;
-        camB.z = 0x1f4000;
+        camB.y = FX32_CONST(128);
+        camB.z = FX32_CONST(500);
         scratch.x = 0;
         scratch.y = 0;
         scratch.z = 0;
@@ -976,9 +976,9 @@ int daHanachan_c::InitResources() {
     i = 0;
     cyl1 = &mdCc_cs1[0];
     cyl2 = &mdCc_cs2[0];
-    cyl1Height = 0x78000;
+    cyl1Height = FX32_CONST(120);
     cyl1Flags = 0x200000;
-    cyl2Height = 0x32000;
+    cyl2Height = FX32_CONST(50);
     one = 1;
     /* These three start at this and step by one element. Measured:
        indexing mSegmentPos[i] / mSegmentRot[i] / mSegmentScale[i] /
@@ -1011,9 +1011,9 @@ int daHanachan_c::InitResources() {
         dExtFrameCtrl_c::LoadFile(*sSegmentWalkEndAnims[i]);
         dExtFrameCtrl_c::LoadFile(*sSegmentDamageAnims[i]);
         animRow->SetFile((BMD_File *)modelFile->filePtr, one, minusOne);
-        (animRow)->SetAnim((BCA_File *)animFile->filePtr, zeroA, 0x1000, zeroA);
+        (animRow)->SetAnim((BCA_File *)animFile->filePtr, zeroA, FX32_ONE, zeroA);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)modelFile->filePtr, *(BTP_File *)texFile->filePtr);
-        texSeq->SetFile(*(BTP_File *)texFile->filePtr, zeroB, 0x1000, zeroB);
+        texSeq->SetFile(*(BTP_File *)texFile->filePtr, zeroB, FX32_ONE, zeroB);
         ((daHanachan_c *)texRow)->mTextureSequences[0].speed = zeroC;
         if (i == 0) {
             ((daHanachan_c *)posRow)->mSegmentPos[0].x = mPos.x;
@@ -1040,11 +1040,11 @@ int daHanachan_c::InitResources() {
             ((daHanachan_c *)rotRow)->mSegmentRot[0].y =
                 ((daHanachan_c *)(c + prev * 6))->mSegmentRot[0].y;
         }
-        ((daHanachan_c *)posRow)->mSegmentScale[0].x = 0x1000;
-        ((daHanachan_c *)posRow)->mSegmentScale[0].y = 0x1000;
-        ((daHanachan_c *)posRow)->mSegmentScale[0].z = 0x1000;
+        ((daHanachan_c *)posRow)->mSegmentScale[0].x = FX32_ONE;
+        ((daHanachan_c *)posRow)->mSegmentScale[0].y = FX32_ONE;
+        ((daHanachan_c *)posRow)->mSegmentScale[0].z = FX32_ONE;
         radius = sSegmentClipRadius[i];
-        cyl1->Init(this, *segPos, radius + 0xA000, cyl1Height, cyl1Flags, 0x26FE0);
+        cyl1->Init(this, *segPos, radius + FX32_CONST(10), cyl1Height, cyl1Flags, 0x26FE0);
         cyl2->Init(this, *segPos, radius, cyl2Height, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26FE0);
         texRow += 0x14;
         animRow++;
@@ -1058,15 +1058,15 @@ int daHanachan_c::InitResources() {
     } while (i < 5);
 
     mVertAccel = -0x1000;
-    mTerminalVelocity = -0x64000;
-    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkAnims[0]->filePtr, 0, 0x1000, 0xc);
+    mTerminalVelocity = -FX32_CONST(100);
+    mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkAnims[0]->filePtr, ANIM_LOOP, FX32_ONE, 0xc);
     for (j = 1; j < 5; j++) {
-        mAnmModels[j].SetAnim((BCA_File *)sSegmentWalkAnims[j]->filePtr, 0, 0x1000,
+        mAnmModels[j].SetAnim((BCA_File *)sSegmentWalkAnims[j]->filePtr, ANIM_LOOP, FX32_ONE,
                               (s16)((5 - j) * 3));
     }
 
     SetState(STATE_DEMOWAIT);
-    mWithMeshClsn.Init(this, 0x14000, 0x14000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
     mHealth = 4;
     UpdateSegmentModels();
     mHomePos.x = mPos.x;

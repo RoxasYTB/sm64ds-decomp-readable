@@ -177,7 +177,7 @@ daObjBlockS_c::~daObjBlockS_c()
 void daObjBlockS_c::UpdateBroken() {
     ResetToHome();
     unsigned b = ((mFlags & ACTOR_FLAG_OFF_SCREEN) != 0);
-    if (b != 0 && DistToCPlayer() > 0x7d0000) {
+    if (b != 0 && DistToCPlayer() > FX32_CONST(2000)) {
         SetState(STATE_IDLE);
         return;
     }
@@ -368,15 +368,15 @@ void daObjBlockS_c::EnterSpitOut() {
     xw = FX_SinIdx((unsigned short)mAngle.y >> 4);
     mPos.x += FX_MUL(xw, 0x50000);
 
-    mPos.y += 0x50000;
+    mPos.y += FX32_CONST(80);
 
     zw = FX_CosIdx((unsigned short)mAngle.y >> 4);
     mPos.z += FX_MUL(zw, 0x50000);
 
     mFlags &= ~0x80000;
 
-    mHorzSpeed = 0x1e000;
-    mSpeed.y = 0xf000;
+    mHorzSpeed = FX32_CONST(30);
+    mSpeed.y = FX32_CONST(15);
     mPrevHolder = mEatingPlayer;
     mEatingPlayer = 0;
     mdCcAcPos_c1.flags |= DCC_EGG;
@@ -534,7 +534,7 @@ void daObjBlockS_c::UpdateIdle() {
     if (!mWithMeshClsn.IsOnGround()) {
         UpdateDropShadow();
     }
-    if (!IsClsnInRangeOnScreen(0x600000, 0)) {
+    if (!IsClsnInRangeOnScreen(FX32_CONST(1536), 0)) {
         return;
     }
     UpdateMeshCollider();
@@ -633,12 +633,12 @@ void daObjBlockS_c::ResetToHome() {
     a1.x = zero.x;
     a1.y = zero.y;
     a1.z = zero.z;
-    mdCcAcPos_c1.Init(this, a1, 0x3c000, 0x6e000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x4d390);
+    mdCcAcPos_c1.Init(this, a1, FX32_CONST(60), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x4d390);
 
     a2.x = zero.x;
     a2.y = zero.y;
     a2.z = zero.z;
-    mdCcAcPos_c2.Init(this, a2, 0x3c000, 0x1e000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mdCcAcPos_c2.Init(this, a2, FX32_CONST(60), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 }
 
 /* Pays out three coins at the crate's position (spread argument 15 units, 0xf000;
@@ -649,7 +649,7 @@ void daObjBlockS_c::SpawnBreakCoins() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    SpawnCoins(v, 3, 0xf000, 0);
+    SpawnCoins(v, 3, FX32_CONST(15), 0);
     mCoinsPaid = 1;
 }
 
@@ -739,7 +739,7 @@ void daObjBlockS_c::HandleHits() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        a->Hurt(v, 1, 0xc000, 1, 0, 1);
+        a->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -755,7 +755,7 @@ void daObjBlockS_c::Kill()
     int x, y, z;
     SpawnBreakCoins();
     x = mPos.x;
-    y = mPos.y + 0x28000;
+    y = mPos.y + FX32_CONST(40);
     z = mPos.z;
     vec.x = x;
     vec.y = y;
@@ -799,7 +799,7 @@ void daObjBlockS_c::HandleWallHit() {
     }
     if (mWithMeshClsn.IsOnWall() == 0)
         return;
-    if (mHorzSpeed > 0x14000) {
+    if (mHorzSpeed > FX32_CONST(20)) {
         Kill();
         return;
     }
@@ -859,16 +859,16 @@ int daObjBlockS_c::UpdateFloorContact() {
     fr = mWithMeshClsn.GetFloorResult();
     switch (fr->surface.clps.GetSurfaceType()) {
     case 6:
-        mClsnYOffsetTarget = 0x1e000;
+        mClsnYOffsetTarget = FX32_CONST(30);
         break;
     case 7:
-        mClsnYOffsetTarget = 0x2d000;
+        mClsnYOffsetTarget = FX32_CONST(45);
         break;
     case 8:
-        mClsnYOffsetTarget = 0x3c000;
+        mClsnYOffsetTarget = FX32_CONST(60);
         break;
     case 9:
-        mClsnYOffsetTarget = 0x64000;
+        mClsnYOffsetTarget = FX32_CONST(100);
         if (mClsnYOffsetTarget == mClsnYOffset) {
             SetState(STATE_BROKEN);
             return 0;
@@ -883,7 +883,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         return 0;
     }
 
-    if (mSpeed.y < -0xb000) {
+    if (mSpeed.y < -FX32_CONST(11)) {
         Kill();
     }
 
@@ -908,18 +908,18 @@ int daObjBlockS_c::UpdateFloorContact() {
     Vec3_Add(&sum, &a1, &a2);
     newAng = cstd::atan2(sum.x, sum.z);
     mHorzSpeed = Vec3_HorzLen(&sum);
-    if (mHorzSpeed > 0x64000)
-        mHorzSpeed = 0x64000;
+    if (mHorzSpeed > FX32_CONST(100))
+        mHorzSpeed = FX32_CONST(100);
     mPrevAngle.y = newAng;
     AngleDiff(mPrevAngle.y, mAngle.y);
 
     {
         s32 m0 = FX_MUL(mFloorNormal.x, mSpeed.x);
         s32 m1 = FX_MUL(mFloorNormal.z, mSpeed.z);
-        mSpeed.y = -(FX_Div(m0 + m1, mFloorNormal.y) + 0x8000);
+        mSpeed.y = -(FX_Div(m0 + m1, mFloorNormal.y) + FX32_CONST(8));
     }
 
-    if (Slope_IsSteep(n, mFloorNormal.y) != 0 && mHorzSpeed > 0x5000) {
+    if (Slope_IsSteep(n, mFloorNormal.y) != 0 && mHorzSpeed > FX32_CONST(5)) {
         int q0 = mAngle.x;
         int q1;
         int sd;
@@ -930,7 +930,7 @@ int daObjBlockS_c::UpdateFloorContact() {
             if (q1 < 0x10) {
                 sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa);
                 if (sd < 0) sd = -sd;
-                if (mSpeed.y > 0xa000)
+                if (mSpeed.y > FX32_CONST(10))
                     Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
                 if (mSpeed.y > sd)
                     mSpeed.y = sd;
@@ -939,7 +939,7 @@ int daObjBlockS_c::UpdateFloorContact() {
     }
 
     if (ApproachLinear(mHorzSpeed, 0, 0x800) == 0 && mClsnYOffsetTarget != 0xa0 &&
-        mHorzSpeed > 0xa000) {
+        mHorzSpeed > FX32_CONST(10)) {
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
     }
@@ -971,7 +971,7 @@ void daObjBlockS_c::UpdateDropShadow() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y -= 0xa000;
+    v.y -= FX32_CONST(10);
     dBgCh_Gnd rg;
     rg.SetObjAndPos(v, 0);
     mGroundY = v.y;
@@ -980,11 +980,11 @@ void daObjBlockS_c::UpdateDropShadow() {
     }
     r5 = mPos.y - mGroundY;
     if (r5 <= 0x1000) r5 = 0x1000;
-    r4 = 0x64000 - FX_MUL(r5, 0x180);
+    r4 = FX32_CONST(100) - FX_MUL(r5, 0x180);
     if (r4 < 0xa000) r4 = 0xa000;
     Matrix4x3_FromRotationY(&mShadowMtx, mAngle.y);
     mShadowMtx.t.x = mPos.x >> 3;
-    mShadowMtx.t.y = (mPos.y - 0x14000) >> 3;
+    mShadowMtx.t.y = (mPos.y - FX32_CONST(20)) >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
     DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + 0x28000, r4, 0xf);
 }
@@ -1123,7 +1123,7 @@ int daObjBlockS_c::Behavior()
     }
 
     b2 = ((mFlags & ACTOR_FLAG_OFF_SCREEN) != 0);
-    if (b2 != 0 && Vec3_HorzDist(&mPos, &mHomePos) && DistToCPlayer() > 0x7d0000) {
+    if (b2 != 0 && Vec3_HorzDist(&mPos, &mHomePos) && DistToCPlayer() > FX32_CONST(2000)) {
         SetState(STATE_BROKEN);
         return 1;
     }
@@ -1131,7 +1131,7 @@ int daObjBlockS_c::Behavior()
     if (mBreakTimer != 0) {
         x = mPos.x;
         z = mPos.z;
-        y = mPos.y + 0x50000;
+        y = mPos.y + FX32_CONST(80);
         v.x = x;
         v.y = y;
         v.z = z;
@@ -1144,7 +1144,7 @@ int daObjBlockS_c::Behavior()
             SpawnBreakCoins();
             x = mPos.x;
             z = mPos.z;
-            y = mPos.y + 0x28000;
+            y = mPos.y + FX32_CONST(40);
             vec.x = x;
             vec.y = y;
             vec.z = z;
@@ -1197,10 +1197,10 @@ int daObjBlockS_c::InitResources()
     mShadowModel.InitCuboid();
     mMeshCollider.SetFile((KCL_File *)dBgW_Kc::LoadFile(*res->collision), mClsnMat, 0x199, mAngle.y,
                           *res->clps);
-    mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mWithMeshClsn.StartDetectingWater();
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     SetState(STATE_IDLE);
     mEatingPlayer = 0;
     ResetToHome();

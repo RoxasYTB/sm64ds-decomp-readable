@@ -98,17 +98,17 @@ s32 daObjFl_Block_c::InitResources() {
 }
 
 s32 daObjFl_Block_c::Behavior() {
-    mMeshCollider.SetClipRadius(0x150000);
+    mMeshCollider.SetClipRadius(FX32_CONST(336));
 
     if (mHadClsn) {
         /* Sink, but no lower than 200 below the spawn height. */
-        mPos.y -= 0x2000;
-        if (mPos.y < mMaxPosY - 0xc8000)
-            mPos.y = mMaxPosY - 0xc8000;
+        mPos.y -= FX32_CONST(2);
+        if (mPos.y < mMaxPosY - FX32_CONST(200))
+            mPos.y = mMaxPosY - FX32_CONST(200);
         mHadClsn = 0;
     } else {
         /* Rise back to the spawn height. */
-        mPos.y += 0x2000;
+        mPos.y += FX32_CONST(2);
         if (mPos.y > mMaxPosY)
             mPos.y = mMaxPosY;
     }

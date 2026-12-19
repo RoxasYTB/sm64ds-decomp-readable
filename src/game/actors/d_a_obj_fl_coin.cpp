@@ -177,7 +177,7 @@ s32 daObjFl_Coin_c::Behavior() {
     switch (mPhase) {
     case 0:
         if (mPieceFlags == (FLCOIN_FLAG_PLAYER_TOUCHED | FLCOIN_FLAG_SCRIPT_WRAPPED)) {
-            if (DistToCPlayer() < 0x3e8000) { /* player within 1000 units */
+            if (DistToCPlayer() < FX32_CONST(1000)) { /* player within 1000 units */
                 mPhase++;
             }
         }
@@ -286,7 +286,7 @@ void daObjFl_Puzzle_c::ShakeThenSlide(int dx, int dz, int slideTicks) {
 
     if (st < 20) {
         if (st & 1) {
-            mShakeOffsetY = -0x6000;
+            mShakeOffsetY = -FX32_CONST(6);
         } else {
             mShakeOffsetY = 0;
         }
@@ -344,22 +344,22 @@ void daObjFl_Puzzle_c::StateWait() {
 
 /* PIECE_STATE_MOVE_NEG_X: 120 units (0x78000) per tick toward -X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegX() {
-    ShakeThenSlide(-0x78000, 0, 4);
+    ShakeThenSlide(-FX32_CONST(120), 0, 4);
 }
 
 /* PIECE_STATE_MOVE_POS_X: 120 units per tick toward +X, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosX() {
-    ShakeThenSlide(0x78000, 0, 4);
+    ShakeThenSlide(FX32_CONST(120), 0, 4);
 }
 
 /* PIECE_STATE_MOVE_NEG_Z: 120 units per tick toward -Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMoveNegZ() {
-    ShakeThenSlide(0, -0x78000, 4);
+    ShakeThenSlide(0, -FX32_CONST(120), 4);
 }
 
 /* PIECE_STATE_MOVE_POS_Z: 120 units per tick toward +Z, 4 ticks. */
 void daObjFl_Puzzle_c::StateMovePosZ() {
-    ShakeThenSlide(0, 0x78000, 4);
+    ShakeThenSlide(0, FX32_CONST(120), 4);
 }
 
 /* Spawns a COIN (0x120, spawn param 2) at this piece's position with the

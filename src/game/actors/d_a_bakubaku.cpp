@@ -125,22 +125,22 @@ s32 daBakubaku_c::InitResources()
     bodyOffset.x = sBakubakuBodyOffset.x;
     bodyOffset.y = sBakubakuBodyOffset.y;
     bodyOffset.z = sBakubakuBodyOffset.z;
-    mBodyClsn.Init(this, bodyOffset, 0x64000, 0x64000, kCcEnemy | kCcCharProjectile, kCcMega);
+    mBodyClsn.Init(this, bodyOffset, FX32_CONST(100), FX32_CONST(100), kCcEnemy | kCcCharProjectile, kCcMega);
 
     headOffset.x = sBakubakuHeadOffset.x;
     headOffset.y = sBakubakuHeadOffset.y;
     headOffset.z = sBakubakuHeadOffset.z;
-    mHeadClsn.Init(this, headOffset, 0x64000, 0x8c000, kCcEnemy | kCcCharProjectile, 0);
+    mHeadClsn.Init(this, headOffset, FX32_CONST(100), FX32_CONST(140), kCcEnemy | kCcCharProjectile, 0);
 
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
 
-    mWithMeshClsn.Init(this, 0x64000, 0, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(100), 0, 0, 0);
 
-    mTerminalVelocity = -0x1e000;
-    mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
+    mTerminalVelocity = -FX32_CONST(30);
+    mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
 
     SetState(&sWanderState);
     return 1;
@@ -166,9 +166,9 @@ s32 daBakubaku_c::Behavior()
     UpdateModelMatrix();
 
     if (mState != &sChaseState) {
-        mAnmModel.speed = 0x1000;
+        mAnmModel.speed = FX32_ONE;
     } else {
-        mAnmModel.speed = 0x2000;
+        mAnmModel.speed = FX32_CONST(2);
     }
 
     mAnmModel.Advance();
@@ -212,9 +212,9 @@ void daBakubaku_c::UpdateModelMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x5a000) >> 3, mPos.z >> 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(90)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0xfa000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(250), FX32_CONST(600), 0xf);
 }
 
 /* Install mState and run its enter hook. The StateFn * read-back of
@@ -233,7 +233,7 @@ int daBakubaku_c::EnterWander() {
     mAngTarget = ((r >> 8) & 0xf) << 0xc;
     r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x3f) + 50;
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     return 1;
 }
 
@@ -254,7 +254,7 @@ int daBakubaku_c::ExecuteWander() {
     ang = Vec3_VertAngle(&mPos, &mSpawnPos);
     ApproachLinear(mPrevAngle.x, ang, 0x100);
     in.z = 0;
-    in.z = 0x5000;
+    in.z = FX32_CONST(5);
     in.x = 0;
     in.y = 0;
     out.x = 0;
@@ -283,7 +283,7 @@ int daBakubaku_c::ExecuteWander() {
 int daBakubaku_c::EnterPause() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
     mStateTimer = ((r >> 8) & 0x1f) + 20;
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
@@ -304,8 +304,8 @@ int daBakubaku_c::ExecutePause() {
 /* Chase enter. */
 int daBakubaku_c::EnterChase() {
     mStateTimer = 300;
-    mAnmModel.speed = 0x2000;
-    mHorzSpeed = 0xa000;
+    mAnmModel.speed = FX32_CONST(2);
+    mHorzSpeed = FX32_CONST(10);
     return 1;
 }
 
@@ -313,7 +313,7 @@ int daBakubaku_c::EnterChase() {
 int daBakubaku_c::ExecuteChase() {
     /* Out of time, chase aborted, or no target: back to wandering. */
     if (mStateTimer == 0 || ShouldReturnHome() == 1 || FindChaseTarget() == 0) {
-        mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mChaseCooldown = 100;
         SetState(&sWanderState);
         return 1;
@@ -323,17 +323,17 @@ int daBakubaku_c::ExecuteChase() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
     int s5 = (int)(((r >> 8) & 3) << 0x1c) >> 0x10;
     ApproachLinear(mPrevAngle.y, mAngTarget, 0x200);
-    if (Vec3_HorzDist(&mPos, &mTargetPos) < 0x258000) {
+    if (Vec3_HorzDist(&mPos, &mTargetPos) < FX32_CONST(600)) {
         int d = AngleDiff(mAngle.y, mAngTarget);
         if (d < (short)(s5 + 0x200)) {
             mAngTarget = Vec3_VertAngle(&mPos, &mTargetPos);
             mFlags = 0;
-            mAnmModel.speed = 0x1000;
+            mAnmModel.speed = FX32_ONE;
             mDiveStartY = mPos.y;
             mStateTimer = 0;
-            mHorzSpeed = 0x14000;
+            mHorzSpeed = FX32_CONST(20);
             mUnusedFlag = 0;
-            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             if (mAngTarget > 0)
                 SetState(&sSurfaceState);
             else
@@ -350,7 +350,7 @@ int daBakubaku_c::EnterDive() {
     mBodyClsn.flags |= kCcCharMove;
     mHeadClsn.flags |= kCcCharMove;
     mMouthOpen = 0;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mLungePhase = 0;
     return 1;
 }
@@ -359,7 +359,7 @@ int daBakubaku_c::EnterDive() {
 int daBakubaku_c::ExecuteDive() {
     s16 speed;
     speed = 0x3000;
-    if (gWaterHeight - 0x64000 > mPos.y)
+    if (gWaterHeight - FX32_CONST(100) > mPos.y)
         speed = 0;
     if (mLungePhase == 0) {
         if (gWaterHeight > mPos.y) {
@@ -382,7 +382,7 @@ int daBakubaku_c::ExecuteDive() {
             rotatedOffset.x = 0;
             rotatedOffset.y = 0;
             rotatedOffset.z = 0;
-            forwardOffset.z = 0xa0000;
+            forwardOffset.z = FX32_CONST(160);
             Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
             MTX_MultVec43(&forwardOffset, &gScratchMtx, &rotatedOffset);
             splashPosition.x += rotatedOffset.x;
@@ -392,7 +392,7 @@ int daBakubaku_c::ExecuteDive() {
             mSplashParticle = Particle::System::NewCheckWaterRipple(
                 mSplashParticle, kPtclMegaSplash, splashPosition.x, gWaterHeight, splashPosition.z,
                 0);
-            splashPosition.y += 0x4b000;
+            splashPosition.y += FX32_CONST(75);
             Particle::System::NewFitWaterRaised(0, kPtclMegaWaterEntryRaised, splashPosition.x,
                                                 splashPosition.y, splashPosition.z, 0);
         }
@@ -408,7 +408,7 @@ int daBakubaku_c::ExecuteDive() {
         Vector3 in2;
         Vector3 out2;
         in2.z = 0;
-        in2.z = 0x14000;
+        in2.z = FX32_CONST(20);
         in2.x = 0;
         in2.y = 0;
         out2.x = 0;
@@ -432,7 +432,7 @@ int daBakubaku_c::ExecuteDive() {
                 mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER; /* profile clip bits 1|2 */
                 mBodyClsn.flags &= ~kCcCharMove;
                 mHeadClsn.flags &= ~kCcCharMove;
-                mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
                 SetState(&sWanderState);
                 return 1;
             }
@@ -452,7 +452,7 @@ int daBakubaku_c::ExecuteDive() {
 int daBakubaku_c::EnterSurface() {
     mLungePhase = 0;
     mMouthOpen = 0;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     return 1;
 }
 
@@ -471,7 +471,7 @@ int daBakubaku_c::ExecuteSurface() {
         Vector3 in;
         Vector3 out;
         in.z = 0;
-        in.z = 0x14000;
+        in.z = FX32_CONST(20);
         in.x = 0;
         in.y = 0;
         out.x = 0;
@@ -494,7 +494,7 @@ int daBakubaku_c::ExecuteSurface() {
             mChaseCooldown = 100;
             mAngTarget = mAngle.y;
             mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
-            mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             SetState(&sWanderState);
         }
     } else {
@@ -577,7 +577,7 @@ void daBakubaku_c::HandleCylinderHit() {
     hv.x = mPos.x;
     hv.y = mPos.y;
     hv.z = mPos.z;
-    f2->Hurt(hv, 2, 0xc000, 1, 0, 1);
+    f2->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Abort the chase: no player, a wall or floor, or too far from home.
@@ -587,7 +587,7 @@ int daBakubaku_c::ShouldReturnHome() {
     if (mWithMeshClsn.IsOnWall() != 0
         || mWithMeshClsn.IsOnGround() != 0)
         return 1;
-    if (Vec3_HorzDist(&mSpawnPos, &mPos) > 0x4b0000)
+    if (Vec3_HorzDist(&mSpawnPos, &mPos) > FX32_CONST(1200))
         return 1;
     if (mState != &sDiveState) {
         if (gWaterHeight < mPos.y)
@@ -618,7 +618,7 @@ int daBakubaku_c::FindChaseTarget() {
     if (d < 0xb4000)
         return 0;
     if (t != &sDiveState && t != &sSurfaceState) {
-        if (Vec3_HorzDist(&mSpawnPos, &mTargetPos) > 0x4b0000)
+        if (Vec3_HorzDist(&mSpawnPos, &mTargetPos) > FX32_CONST(1200))
             return 0;
     }
     return 1;

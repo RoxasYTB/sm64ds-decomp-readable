@@ -411,7 +411,7 @@ the grab bit of dCc_c's hit-flag table (that table is a best-effort reading, see
 include/dCc_c.h). Always returns 1. */
 int daKpaTail_c::InitResources()
 {
-    mdCcAc_c.Init(this, 0x32000, 0x50000, DCC_PLAYER_INTERACT, DCC_GRAB);
+    mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_PLAYER_INTERACT, DCC_GRAB);
     return 1;
 }
 
@@ -458,21 +458,21 @@ int daKpa_c::InitResources()
     dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                              *(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr);
 
-    this->mTextureSequence.SetFile(*(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    this->mTextureSequence.SetFile(*(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 
     this->mTextureSequence.SetFlags(0x40000000);
 
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
-    this->mdCcAcPos_c.Init(this, pos, 0x78000, 0x118000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    this->mdCcAcPos_c.Init(this, pos, FX32_CONST(120), FX32_CONST(280), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
 
     this->mHomePos = this->mPos;
     /* fx32 gravity and terminal velocity. */
-    this->mVertAccel = -0x2000;
-    this->mTerminalVelocity = -0x3c000;
+    this->mVertAccel = -FX32_CONST(2);
+    this->mTerminalVelocity = -FX32_CONST(60);
     this->mTargetPlayer = 0;
-    this->mWithMeshClsn.Init(this, 0x50000, 0x50000, 0, 0);
+    this->mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
     this->mWithMeshClsn.SetLimMovFlag();
 
     this->mState = BOWSER_STATE_IDLE;
@@ -482,9 +482,9 @@ int daKpa_c::InitResources()
     this->mStep = 0;
     this->mDropsShadow = 1;
     this->mBounceOnLand = 0;
-    this->mScale.x = 0x1000;
-    this->mScale.y = 0x1000;
-    this->mScale.z = 0x1000;
+    this->mScale.x = FX32_ONE;
+    this->mScale.y = FX32_ONE;
+    this->mScale.z = FX32_ONE;
     this->mAnimSpeed = 0x1000;
     this->mSkipIdleRoll = 1;
     InitFightState();
@@ -567,7 +567,7 @@ int daKpa_c::Behavior()
     gCamera->mFramedActor = this;
     mdCcAcPos_c.Clear();
     Vector3 v;
-    v.z = 0x50000;
+    v.z = FX32_CONST(80);
     v.x = 0;
     v.y = 0;
     mdCcAcPos_c.SetPosRelativeToActor(v);
@@ -794,7 +794,7 @@ void daKpa_c::SpawnShockwave() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    Earthquake(v, 0x7d0000);
+    Earthquake(v, FX32_CONST(2000));
     dActor_c::Spawn(BOWSER_ACTOR_FIRERING, 0, mPos, 0, this->mAreaId, -1);
 }
 
@@ -885,7 +885,7 @@ void daKpa_c::UpdateModelMatrix() {
         pos.x = this->mPos.x;
         pos.y = this->mPos.y;
         pos.z = this->mPos.z;
-        pos.y = pos.y + 0x32000;
+        pos.y = pos.y + FX32_CONST(50);
         rc.SetObjAndPos(pos, 0);
         if (rc.DetectClsn())
             pos.y = rc.clsnY;
@@ -894,7 +894,7 @@ void daKpa_c::UpdateModelMatrix() {
         Vec3_Asr(&v2, &pos, 3);
         Matrix4x3_FromTranslation(&gScratchMtx, v2.x, v2.y, v2.z);
         this->mShadowMtx = gScratchMtx;
-        DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, 0x140000, 0x64000, 0xf);
+        DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, FX32_CONST(320), FX32_CONST(100), 0xf);
     }
 }
 
@@ -907,7 +907,7 @@ int daKpa_c::SetAnimLookUpAndWalk() {
     InitAnimation(ANIM_WALK_ST, ANIM_PLAY_ONCE);
     int r = Bowser_IsAnimAtLastFrame();
     if (r != 0) {
-        this->mHorzSpeed = 0x3000;
+        this->mHorzSpeed = FX32_CONST(3);
         return 1;
     }
     return 0;
@@ -918,7 +918,7 @@ Play animation 0x11 looping with mHorzSpeed 0x3000 (3.0); return whether it is a
 its last frame. */
 int daKpa_c::SetAnimSlowGait() {
     InitAnimation(ANIM_WALK, 0);
-    this->mHorzSpeed = 0x3000;
+    this->mHorzSpeed = FX32_CONST(3);
     return Bowser_IsAnimAtLastFrame();
 }
 
@@ -982,7 +982,7 @@ void daKpa_c::RunIntroTalk() {
                 scale = 0xc8;
                 pos[1] = y;
                 z = this->mPos.z;
-                y2 = y + 0xc8000;
+                y2 = y + FX32_CONST(200);
                 pos[2] = z;
                 ang = this->mAngle.y;
                 msgs = sIntroTalkMessages;
@@ -1079,7 +1079,7 @@ BOWSER_STATE_PLAY_ANIM_0F, otherwise BOWSER_STATE_TURN_TO_TARGET. */
 void daKpa_c::BitdwActions() {
     if (this->mPickToggle == 0) {
         if (this->mCondFlags & BOWSER_COND_FACING_TARGET) {
-            if (this->mDistToTarget < 0x5dc000)
+            if (this->mDistToTarget < FX32_CONST(1500))
                 this->mState = BOWSER_STATE_ANIM_CHAIN;
             else
                 this->mState = BOWSER_STATE_HOP;
@@ -1119,7 +1119,7 @@ void daKpa_c::BitfsActions() {
 
     if (this->mPickToggle == 0) {
         if ((this->mCondFlags & BOWSER_COND_FACING_TARGET) != 0) {
-            if (this->DistToCPlayer() < 0x514000) {
+            if (this->DistToCPlayer() < FX32_CONST(1300)) {
                 m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
                 if (m < this->mVanishChance) {
                     this->mState = BOWSER_STATE_VANISH_DASH;
@@ -1133,7 +1133,7 @@ void daKpa_c::BitfsActions() {
                 }
             } else {
                 this->mState = BOWSER_STATE_CHARGE;
-                if (this->mDistToCenter > 0x1f4000 && this->mDistToCenter < 0x5dc000) {
+                if (this->mDistToCenter > FX32_CONST(500) && this->mDistToCenter < FX32_CONST(1500)) {
                     m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 10;
                     if (m < 5)
                         this->mState = BOWSER_STATE_JUMP;
@@ -1160,7 +1160,7 @@ target, BOWSER_STATE_TURN_TO_TARGET. */
 void daKpa_c::BitsActionList() {
     dActor_c *a = this;
     if (this->mCondFlags & BOWSER_COND_FACING_TARGET) {
-        if (a->DistToCPlayer() < 0x3e8000) {
+        if (a->DistToCPlayer() < FX32_CONST(1000)) {
             if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 4) {
                 this->mState = BOWSER_STATE_FIREBALLS;
             } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % 10 < 8) {
@@ -1217,12 +1217,12 @@ zeroed. */
 void daKpa_c::ResetFallenOffStage() {
     int vy = this->mSpeed.y;
     if (vy >= 0) return;
-    int thresh = this->mHomePos.y - 0x12c000;
+    int thresh = this->mHomePos.y - FX32_CONST(300);
     int cur = this->mPos.y;
     if (cur >= thresh) return;
     this->mPos.z = 0;
     this->mPos.x = this->mPos.z;
-    this->mPos.y = this->mHomePos.y + 0x7d0000;
+    this->mPos.y = this->mHomePos.y + FX32_CONST(2000);
     this->mSpeed.y = 0;
     this->mHorzSpeed = 0;
 }
@@ -1382,7 +1382,7 @@ void daKpa_c::ActTeleport() {
                 int sub;
                 if (this->mStepCounter-- != 0)
                 {
-                    this->mHorzSpeed = 0x64000;
+                    this->mHorzSpeed = FX32_CONST(100);
                 }
                 else
                 {
@@ -1391,7 +1391,7 @@ void daKpa_c::ActTeleport() {
                 sub = this->GetSubtraction(this->mAngle.y, this->mAngleToTarget);
                 if (sub > 0x4000)
                 {
-                    if ((this->mDistToTarget) > 0x1f4000)
+                    if ((this->mDistToTarget) > FX32_CONST(500))
                     {
                         endDash = 1;
                     }
@@ -1449,7 +1449,7 @@ void daKpa_c::ActSpitFireIntoSky() {
         if (mFireTimer % 5 == 0) {
             Vector3 pos = mPos;
             pos.x += FX_SinIdx((u16)mPrevAngle.y >> 4) * 0xc8;
-            pos.y += 0xb4000;
+            pos.y += FX32_CONST(180);
             pos.z += FX_CosIdx((u16)mPrevAngle.y >> 4) * 0xc8;
             if (frame >= 0xf && frame < 0x14) {
                 dActor_c::Spawn(BOWSER_ACTOR_KOOPAFIRE,
@@ -1508,8 +1508,8 @@ mHealth is 1 and to BOWSER_STATE_IDLE otherwise; mAirborne is cleared on every
 frame of step 2. */
 void daKpa_c::ActHitMine() {
     if (this->mTimer == 0) {
-        this->mHorzSpeed = -0x1c000;
-        this->mSpeed.y = 0x50000;
+        this->mHorzSpeed = -FX32_CONST(28);
+        this->mSpeed.y = FX32_CONST(80);
         this->mAngle.y = this->mAngleToCenter + 0x8000;
         this->mAirborne = 1;
         this->mAngle.x = -0xc00;
@@ -1577,7 +1577,7 @@ int daKpa_c::BowserLand() {
         InitAnimation(ANIM_JUMP2, ANIM_PLAY_ONCE);
         PlayBank3SoundAtPosition(BOWSER_SND_LAND, &mCamSpacePos);
         if(this->mVariantID == 0){
-            b = (this->mDistToTarget >= 0x352000);
+            b = (this->mDistToTarget >= FX32_CONST(850));
             if (!this->mTargetPlayer->IsInAir())
                 (this->mTargetPlayer)->HitByBowserLanding(b);
         }
@@ -1592,8 +1592,8 @@ is above 0x3e8000 (1000 units) set mHorzSpeed to 0x1e000 (30.0). */
 void daKpa_c::ShortSecondHop() {
     if (this->mVariantID != 2) return;
     if (!(this->mCondFlags & BOWSER_COND_RECOVERING)) return;
-    if (this->mDistToCenter > 0x3e8000) {
-        this->mHorzSpeed = 0x1e000;
+    if (this->mDistToCenter > FX32_CONST(1000)) {
+        this->mHorzSpeed = FX32_CONST(30);
     }
 }
 
@@ -1618,9 +1618,9 @@ void daKpa_c::ActBigJump() {
         if (SetAnimJump() == 0)
             return;
         if (this->mVariantID == 2 && (this->mCondFlags & BOWSER_COND_RECOVERING)) {
-            this->mSpeed.y = 0x28000;
+            this->mSpeed.y = FX32_CONST(40);
         } else {
-            this->mSpeed.y = 0x32000;
+            this->mSpeed.y = FX32_CONST(50);
         }
         PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
         this->mStepCounter = 0;
@@ -1678,8 +1678,8 @@ void daKpa_c::ActQuickJump() {
     if (k == 0) {
         if (!SetAnimJump())
             return;
-        this->mSpeed.y = 0x32000;
-        this->mHorzSpeed = 0x19000;
+        this->mSpeed.y = FX32_CONST(50);
+        this->mHorzSpeed = FX32_CONST(25);
         this->mStepCounter = 0;
         this->mStep++;
         PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
@@ -1735,10 +1735,10 @@ void daKpa_c::ActSpitFireOntoFloor() {
             Vector3 pos = mPos;
             Vector3_16 dir = mAngle;
             pos.x += FX_SinIdx((u16)dir.y >> 4) * 0xe8;
-            pos.y += 0x58000;
+            pos.y += FX32_CONST(88);
             pos.z += FX_CosIdx((u16)dir.y >> 4) * 0xe8;
             dir.x = 0x1000;
-            SpawnFireball(pos, &dir, 0x1e000, 0xa000, 0);
+            SpawnFireball(pos, &dir, FX32_CONST(30), FX32_CONST(10), 0);
             PlayBank3SoundAtPosition(BOWSER_SND_FIREBALL, &mCamSpacePos);
         }
     }
@@ -1823,7 +1823,7 @@ void daKpa_c::ActChargeMario() {
         break;
     case CHARGE_STEP_DASH:
         InitAnimation(ANIM_DUSH, 0);
-        this->mHorzSpeed = 0x2a000;
+        this->mHorzSpeed = FX32_CONST(42);
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStepCounter++;
             if (this->mStepCounter > 0xa)
@@ -1842,7 +1842,7 @@ void daKpa_c::ActChargeMario() {
         InitAnimation(ANIM_DUSH_ED, ANIM_PLAY_ONCE);
         this->mParticleHandle =
             Particle::System::New(this->mParticleHandle, kPtclSlideDust, this->mPos.x,
-                                  this->mPos.y + 0x32000, this->mPos.z, 0, 0);
+                                  this->mPos.y + FX32_CONST(50), this->mPos.z, 0, 0);
         if (ApproachLinear(this->mHorzSpeed, 0, 0x1000) != 0)
             this->mStep = CHARGE_STEP_SETTLE;
         break;
@@ -1922,7 +1922,7 @@ void daKpa_c::ActThrown() {
         rg.SetObjAndPos(v, this);
         if (rg.DetectClsn() != 0) {
             int hy = rg.clsnY;
-            if (hy >= this->mHomePos.y - 0x64000)
+            if (hy >= this->mHomePos.y - FX32_CONST(100))
                 referenceY = hy;
         }
     }
@@ -1931,8 +1931,8 @@ void daKpa_c::ActThrown() {
         InitAnimation(ANIM_HOLD, 0);
 
         int dy = this->mPos.y - referenceY;
-        if (dy > 0xc8000 || this->mDistToCenter > 0xdac000) {
-            if (this->mHorzSpeed >= 0x1e000) {
+        if (dy > FX32_CONST(200) || this->mDistToCenter > FX32_CONST(3500)) {
+            if (this->mHorzSpeed >= FX32_CONST(30)) {
                 ApproachLinear(this->mHorzSpeed, 0x1e000, 0x4000);
             }
         }
@@ -1974,8 +1974,8 @@ void daKpa_c::SetGoalInvisible() {
     if (this->mOpacity != 0) return;
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
-    this->mPos.y = this->mHomePos.y - 0x3e8000;
-    if (Vec3_HorzLen(&mPos) < 0xed8000)
+    this->mPos.y = this->mHomePos.y - FX32_CONST(1000);
+    if (Vec3_HorzLen(&mPos) < FX32_CONST(3800))
         return;
     {
         Vector3 zero;
@@ -2014,13 +2014,13 @@ void daKpa_c::ActJumpOntoStage() {
     int hit;
     int ground;
 
-    ground = this->mHomePos.y - 0x7d0000;
+    ground = this->mHomePos.y - FX32_CONST(2000);
     hit = 0;
     if (this->mPos.y >= this->mHomePos.y) {
         dBgCh_Gnd rc;
         {
             int pz = this->mPos.z;
-            int py = this->mHomePos.y + 0x96000;
+            int py = this->mHomePos.y + FX32_CONST(150);
             int px = this->mPos.x;
             pos.x = px;
             pos.y = py;
@@ -2056,7 +2056,7 @@ void daKpa_c::ActJumpOntoStage() {
         if ((((u32)this->mAnmModel.currFrame << 4) >> 16) >= 0x20) {
             this->mAngle.y = this->mAngleToCenter;
             this->mPrevAngle.y = this->mAngle.y;
-            this->mSpeed.y = 0x28000;
+            this->mSpeed.y = FX32_CONST(40);
             PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
             this->mVertAccel = 0;
             this->mTargetOpacity = 0xff;
@@ -2090,8 +2090,8 @@ void daKpa_c::ActJumpOntoStage() {
             } else {
                 if (this->mVariantID == 2) {
                     this->mState = BOWSER_STATE_JUMP;
-                    this->mAnimSpeed = 0x4000;
-                    this->mVertAccel = -0x2000;
+                    this->mAnimSpeed = FX32_CONST(4);
+                    this->mVertAccel = -FX32_CONST(2);
                 }
             }
             if (this->mVariantID == 1) {
@@ -2099,7 +2099,7 @@ void daKpa_c::ActJumpOntoStage() {
                 this->mState = BOWSER_STATE_ARENA_TILT;
                 r = dActor_c::FindWithActorID(BOWSER_ACTOR_KOOPA2BG, 0);
                 if (r) this->mArenaBgUniqueID = r->uniqueID;
-                this->mVertAccel = -0x2000;
+                this->mVertAccel = -FX32_CONST(2);
             }
         }
         ResetFallenOffStage();
@@ -2109,7 +2109,7 @@ void daKpa_c::ActJumpOntoStage() {
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mState = BOWSER_STATE_IDLE;
             this->mCondFlags &= ~BOWSER_COND_RECOVERING;
-            this->mVertAccel = -0x2000;
+            this->mVertAccel = -FX32_CONST(2);
         }
         return;
     }
@@ -2133,13 +2133,13 @@ variant) at his position that receives his mSpinSpeed (daObjKey_c::mSpinSpeed),
 and sound 0xbb. */
 void daKpa_c::SpawnCollectable() {
     Vector3 base = mPos;
-    base.y += 0x32000;
+    base.y += FX32_CONST(50);
 
     mdCcAcPos_c.flags |= BOWSER_CC_DISABLED;
 
     if (mVariantID == 2) {
         Vector3 pos = mPos;
-        pos.y += 0xa0000;
+        pos.y += FX32_CONST(160);
         dActor_c::Spawn(BOWSER_ACTOR_LAST_STAR, 7, pos, 0, mAreaId, -1);
     } else {
         Particle::System::NewSimple(kPtclBowserDefeatA, base.x, base.y, base.z);
@@ -2161,15 +2161,15 @@ and play sound 0xb1. */
 void daKpa_c::FlyBackDead() {
     InitAnimation(ANIM_DAMAGE, ANIM_PLAY_ONCE);
     if (this->mVariantID == 2)
-        this->mHorzSpeed = -0x1c000;
+        this->mHorzSpeed = -FX32_CONST(28);
     else
-        this->mHorzSpeed = -0x19000;
-    this->mSpeed.y = 0x50000;
-    this->mVertAccel = -0x2000;
+        this->mHorzSpeed = -FX32_CONST(25);
+    this->mSpeed.y = FX32_CONST(80);
+    this->mVertAccel = -FX32_CONST(2);
     this->mAngle.y = (short)(this->mAngleToCenter + 0x8000);
     this->mStepCounter = 0;
     this->mStep += 1;
-    this->mdCcAcPos_c.radius = 0xb4000;
+    this->mdCcAcPos_c.radius = FX32_CONST(180);
     PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
 }
 
@@ -2216,7 +2216,7 @@ int daKpa_c::DeadWaitForMario() {
             v.y = targetPos[1];
             v.z = targetPos[2];
             ang = this->mTargetPlayer->mAngle.y;
-            if (Vec3_HorzDist(&mPos, &v) < 0x258000) {
+            if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(600)) {
                 if (this->GetSubtraction(ang, this->mAngleToTarget) > 0x6000) r = 1;
             }
         }
@@ -2237,7 +2237,7 @@ mSpinSpeed, mOpacity drops by 2 while above 2, and until done the looping sound
 int daKpa_c::DeadTwirlUp() {
     int done = 0;
     Vector3 pos = mPos;
-    pos.y += 0x32000;
+    pos.y += FX32_CONST(50);
 
     mParticleHandle = Particle::System::New(mParticleHandle, 0x99, pos.x, pos.y, pos.z, 0, 0);
 
@@ -2250,11 +2250,11 @@ int daKpa_c::DeadTwirlUp() {
         this->mScale.z -= 0x52;
     } else {
         this->mScale.y -= 0x29;
-        this->mSpeed.y = 0xa000;
+        this->mSpeed.y = FX32_CONST(10);
         this->mVertAccel = 0;
     }
 
-    if (this->mScale.y < 0x800)
+    if (this->mScale.y < FX32_CONST(0.5))
         done = 1;
 
     this->mAngle.y += this->mSpinSpeed;
@@ -2318,7 +2318,7 @@ int daKpa_c::DeadDefaultStageEnding() {
         switch (inner) {
         case 0:
             if (this->mTargetPlayer->StartTalk(*this, 1)) {
-                Sound::ChangeMusicVolume(0x14, 0x15666);
+                Sound::ChangeMusicVolume(0x14, FX32_CONST(21.4));
                 this->mTalkStep++;
             }
             break;
@@ -2402,7 +2402,7 @@ int daKpa_c::DeadFinalStageEnding() {
         if (this->mOpacity > 4) {
             this->mOpacity -= 4;
             pos = mPos;
-            pos.y += 0x32000;
+            pos.y += FX32_CONST(50);
             mParticleHandle =
                 Particle::System::New(mParticleHandle, 0x99, pos.x, pos.y, pos.z, 0, 0);
         } else {
@@ -2527,7 +2527,7 @@ IsOnGround call is discarded.) */
 int daKpa_c::CheckFallenOffStage() {
     int state = this->mState;
     if (state != BOWSER_STATE_RECOVER && state != BOWSER_STATE_ARENA_TILT) {
-        if (this->mPos.y < this->mHomePos.y - 0x3e8000)
+        if (this->mPos.y < this->mHomePos.y - FX32_CONST(1000))
             return 1;
         this->mWithMeshClsn.IsOnGround();
     }
@@ -2568,7 +2568,7 @@ void daKpa_c::FreeUpdate() {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
                 v.z = this->mPos.z;
-                f->Hurt(v, 2, 0x8000, 1, 0, 1);
+                f->Hurt(v, 2, FX32_CONST(8), 1, 0, 1);
             }
         }
     }
@@ -2595,13 +2595,13 @@ void daKpa_c::FreeUpdate() {
         this->mLastGroundPos = this->mPos;
         if (this->mBounceOnLand != 0 && this->mWithMeshClsn.JustHitGround()) {
             this->mSpeed.y = (this->mSpeed.y * -60) / 100;
-            if (this->mSpeed.y >= 0x14000)
-                this->mSpeed.y = 0x14000;
+            if (this->mSpeed.y >= FX32_CONST(20))
+                this->mSpeed.y = FX32_CONST(20);
         } else if (this->mGroundNormal.y != 0) {
             this->mSpeed.y = -(FX_Div(FX_MUL(this->mGroundNormal.x, this->mSpeed.x) +
                                           FX_MUL(this->mGroundNormal.z, this->mSpeed.z),
                                       this->mGroundNormal.y) +
-                               0x8000);
+                               FX32_CONST(8));
         }
     }
 
@@ -2736,9 +2736,9 @@ void daKpa_c::BowserLoop() {
         this->mCondFlags |= BOWSER_COND_FACING_TARGET;
     if (toCenter < 0x3800)
         this->mCondFlags |= BOWSER_COND_FACING_CENTER;
-    if (this->mDistToCenter < 0x3e8000)
+    if (this->mDistToCenter < FX32_CONST(1000))
         this->mCondFlags |= BOWSER_COND_NEAR_CENTER;
-    if (this->mDistToTarget < 0x352000)
+    if (this->mDistToTarget < FX32_CONST(850))
         this->mCondFlags |= BOWSER_COND_TARGET_NEAR;
 
     (this->*sBowserHoldStateTable[this->mHoldState].pmf)();
@@ -2858,7 +2858,7 @@ int daKpa_c::UpdateIntroCamera() {
         k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - 0x2000) >> 4;
         v = FX_MUL(dist, 0xA00);
         this->mCamPos.x = this->mPos.x + FX_MUL(v, FX_SinIdx(k));
-        this->mCamPos.y = this->mPos.y + 0xc8000;
+        this->mCamPos.y = this->mPos.y + FX32_CONST(200);
         this->mCamPos.z = this->mPos.z + FX_MUL(v, FX_CosIdx(k));
         cam->SetPos(this->mCamPos);
         this->mCutsceneStep++;
@@ -2893,7 +2893,7 @@ int daKpa_c::UpdateIntroCamera() {
     case 3: {
         int ty, tz, tx;
         tz = FX_CosIdx((u16)this->mAngle.y >> 4) * 0xc0 + this->mPos.z;
-        ty = this->mPos.y + 0xfa000;
+        ty = this->mPos.y + FX32_CONST(250);
         tx = FX_SinIdx((u16)this->mAngle.y >> 4) * 0xc0 + this->mPos.x;
         sp.x = tx;
         sp.y = ty;
@@ -2924,44 +2924,44 @@ Texture pattern by idx: 1 uses gKoopaDamage2StTextureSequenceFile, 2 acb8 and 0x
 with texture-sequence flags 0x40000000); 3 and 5 use ac10, 0xe uses abf0, and
 every other idx (0 included) uses ac28 (these three with flags 0). */
 void daKpa_c::InitAnimation(int idx, int animFlags) {
-    this->mAnmModel.SetAnim((BCA_File *)(sKoopaAnimationFiles[idx]->filePtr), animFlags, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)(sKoopaAnimationFiles[idx]->filePtr), animFlags, FX32_ONE, 0);
     switch (idx) {
     case ANIM_DAMAGE2_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDamage2StTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDamage2StTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDamage2StTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case ANIM_DAMAGE2_ED:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDamage2EdTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDamage2EdTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDamage2EdTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case ANIM_DEAD:
     case ANIM_DEAD_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     case ANIM_THROW:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     case ANIM_HOLD_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaHoldTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaHoldTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaHoldTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case ANIM_DAMAGE:
     default:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     }
@@ -3055,7 +3055,7 @@ void daKpa_c::UpdateFootfalls() {
         quake.x = this->mPos.x;
         quake.y = this->mPos.y;
         quake.z = this->mPos.z;
-        Earthquake(quake, 0x320000);
+        Earthquake(quake, FX32_CONST(800));
     }
 }
 

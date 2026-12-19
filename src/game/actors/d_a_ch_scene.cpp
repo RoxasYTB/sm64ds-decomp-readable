@@ -80,25 +80,25 @@ s32 daChScene_c::InitResources() {
 
     if ((unsigned char)(param1 >> 24) == 0x12) {
         if (IsStarCollectedInLevel(0x12, 1) != 0) {
-            mPos.x += 0x802000;
+            mPos.x += FX32_CONST(2050);
         }
     }
 
     if (gCurrentSublevel == SUBLEVEL_HORISOKO) {
-        mScale.x = 0x2bc0000;
-        mScale.y = 0x3200000;
+        mScale.x = FX32_CONST(11200);
+        mScale.y = FX32_CONST(12800);
     } else if (gCurrentSublevel == SUBLEVEL_RAINBOW_MARIO) {
-        mScale.x = 0x3e80000;
-        mScale.y = 0x3e80000;
+        mScale.x = FX32_CONST(16000);
+        mScale.y = FX32_CONST(16000);
     } else {
         mScale.x = (((param1 & 15) + 1) * 0x64000) >> 1;
         mScale.y = (((param1 >> 4) & 15) + 1) * 0x64000;
     }
 
     if (mAngle.x == 0) {
-        mScale.x += 0x64000;
-        mScale.y += 0x64000;
-        mPos.y -= 0x32000;
+        mScale.x += FX32_CONST(100);
+        mScale.y += FX32_CONST(100);
+        mPos.y -= FX32_CONST(50);
     }
 
     Matrix4x3_FromTranslation(&mInvMat, mPos.x, mPos.y, mPos.z);
@@ -118,15 +118,15 @@ s32 daChScene_c::Behavior() {
     daPly_c *player = gPlayers[gLocalPlayerId];
     if (mHorzSpeed != 0) {
         MTX_MultVec43(&player->mPos, &mInvMat, &out1);
-        if (out1.z > mHorzSpeed || out1.z < -0x300000) {
+        if (out1.z > mHorzSpeed || out1.z < -FX32_CONST(768)) {
             out1.z = mHorzSpeed;
             gScratchMtx = mInvMat;
             MTX_Inverse43(&gScratchMtx, &gScratchMtx);
             MTX_MultVec43(&out1, &gScratchMtx, &player->mPos);
         }
-        mHorzSpeed -= 0x20000;
-        if (mHorzSpeed < -0x300000) {
-            mHorzSpeed = -0x300000;
+        mHorzSpeed -= FX32_CONST(32);
+        if (mHorzSpeed < -FX32_CONST(768)) {
+            mHorzSpeed = -FX32_CONST(768);
             if (gNextSublevel < 0) {
                 LoadDestinationLevel();
                 dScene_c::SetAndStopColorFader();
@@ -146,9 +146,9 @@ s32 daChScene_c::Behavior() {
                             if ((out2.z ^ mScale.z) < 0) {
                                 dCamera_c *cam;
                                 mAngle.z = 0;
-                                if (out2.y > 0x100000) {
+                                if (out2.y > FX32_CONST(256)) {
                                     mAngle.z = 2;
-                                } else if (out2.y > 0x60000) {
+                                } else if (out2.y > FX32_CONST(96)) {
                                     mAngle.z = 1;
                                 }
                                 cam = gCamera;
@@ -165,7 +165,7 @@ s32 daChScene_c::Behavior() {
                                         cam->SetFlag_3();
                                         o = dActor_c::FindWithActorID(ACTOR_DOKAN, 0);
                                         while (o != 0) {
-                                            if (Vec3_Dist(&o->mPos, &mPos) < 0x12c000)
+                                            if (Vec3_Dist(&o->mPos, &mPos) < FX32_CONST(300))
                                                 break;
                                             o = dActor_c::FindWithActorID(ACTOR_DOKAN, o);
                                         }

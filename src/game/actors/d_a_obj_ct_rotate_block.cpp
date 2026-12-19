@@ -152,10 +152,10 @@ int daObjCtRotateBlock_c::Behavior() {
                 break;
             Sound::PlayBank3(NCS_SE_SCT_CHAIR_DOWN, mCamSpacePos);
             mState++;
-            mSpeed.y = -0x5000;
+            mSpeed.y = -FX32_CONST(5);
             break;
         case 1:
-            mSpeed.y += 0x800;
+            mSpeed.y += FX32_CONST(0.5);
             mOffsetY += mSpeed.y;
             if (mOffsetY < 0)
                 break;
@@ -234,13 +234,13 @@ int daObjCtRotateBlock_c::InitResources() {
         vb.y = 0;
         vb.z = 0;
         va.y = 0;
-        va.x = 0x64000;
-        va.z = 0x64000;
+        va.x = FX32_CONST(100);
+        va.z = FX32_CONST(100);
 
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43(&va, &gScratchMtx, &vb);
         VEC_Add(&vb, &mPos, &vb);
-        vb.y -= 0xd2000;
+        vb.y -= FX32_CONST(210);
 
         dBgCh_Gnd ground;
         ground.SetObjAndPos(vb, 0);
@@ -252,7 +252,7 @@ int daObjCtRotateBlock_c::InitResources() {
         vb.x = mPos.x;
         vb.y = mPos.y;
         vb.z = mPos.z;
-        vb.y -= 0xd2000;
+        vb.y -= FX32_CONST(210);
 
         ground.SetObjAndPos(vb, 0);
         s32 probeFloor = vb.y;

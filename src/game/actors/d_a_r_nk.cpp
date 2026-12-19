@@ -214,17 +214,17 @@ int daRNk_c::InitResources()
     mScale.y = 0x14cc;
     mScale.z = 0x14cc;
     /* Body cylinder: radius 120 units, height 300 units. */
-    mdCcAc_c.Init(this, 0x78000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mState = STATE_WAIT_FOR_PLAYER;
     mUnusedAngle = 0;
     mHasFinished = 0;
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mVertAccel = -0x2000;           /* gravity: 2 units a frame squared */
-    mTerminalVelocity = -0x3c000;   /* 60 units a frame */
+    mVertAccel = -FX32_CONST(2);           /* gravity: 2 units a frame squared */
+    mTerminalVelocity = -FX32_CONST(60);   /* 60 units a frame */
     /* Mesh collision: 120 units by 120 units. */
-    mWithMeshClsn.Init(this, 0x78000, 0x78000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
     mPathPtr.FromID(param1 & 0xf);
     mNumPathPts = mPathPtr.NumNodes();
     mCurPathPt = 0;
@@ -299,7 +299,7 @@ void daRNk_c::UpdateModelAndShadow() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     this->mAnmModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, 0xa0000, 0xa0000, 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), 0xf);
 }
 
 /* STATE_WAIT_FOR_PLAYER. Count mStateTimer down first (a declined offer sets
@@ -460,10 +460,10 @@ void daRNk_c::StateRace() {
             this->mStep++;
         return;
     case RACE_STEP_WAIT_TALK_END:
-        Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, 0x6b000, 0);
+        Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, FX32_CONST(107), 0);
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
-        Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, 0x7f000, 0);
+        Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, FX32_CONST(127), 0);
         PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
         Sound::LoadAndSetMusic_Layer2(kMusicRace);
         this->mIsRacing = 1;
@@ -528,7 +528,7 @@ void daRNk_c::StateRace() {
         if (this->mAnmModel.file == (BCA_File *)ANIM_RUN) {
             this->mAnmModel.speed = this->mHorzSpeed >> 3;
         } else {
-            this->mAnmModel.speed = 0x1000;
+            this->mAnmModel.speed = FX32_ONE;
             if (this->mAnmModel.Finished() != 0 &&
                 (this->mAnmModel.file == (BCA_File *)ANIM_RUN_START ||
                  this->mAnmModel.file == (BCA_File *)ANIM_LAND))
@@ -551,7 +551,7 @@ void daRNk_c::StateRace() {
         /* Walked off an edge: kick up 10 units a frame, keep 0xd00/0x1000 (81%)
            of his speed, and go to the in-the-air step. */
         SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
-        this->mSpeed.y = 0xa000;
+        this->mSpeed.y = FX32_CONST(10);
         this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xd00);
         this->mStep = RACE_STEP_JUMP;
         return;
@@ -571,7 +571,7 @@ void daRNk_c::StateRace() {
         if (this->mWithMeshClsn.IsOnGround() == 0)
             return;
         this->mStep = RACE_STEP_RUN;
-        this->mVertAccel = -0x2000;     /* InitResources' gravity again */
+        this->mVertAccel = -FX32_CONST(2);     /* InitResources' gravity again */
         SET_ANIM(this, ANIM_LAND, kAnimPlayOnce);
         this->mAnmModel.currFrame = 0;
         {
@@ -593,7 +593,7 @@ void daRNk_c::StateDecelerate() {
     if (this->mAnmModel.WillHitFrame((unsigned short)(this->mAnmModel.GetFrameCount() - 1)) == 0)
         return;
     this->mState = daRNk_c::STATE_STOP;
-    this->mHorzSpeed = 0x3000;
+    this->mHorzSpeed = FX32_CONST(3);
     this->mStep = 0;
     SET_ANIM(this, ANIM_BRAKE, kAnimPlayOnce);
 }
@@ -863,7 +863,7 @@ int daRNk_c::DetectBowlingBall() {
             if (dist < kBallAheadRange) {
                 if (fixed1 < FX_MUL(this->mHorzSpeed, 0xb33))
                     return BALL_AHEAD_JUMP;
-                this->mHorzSpeed -= 0x2000;
+                this->mHorzSpeed -= FX32_CONST(2);
             }
         } else if (dist < kBallBehindRange && fixed1 > this->mHorzSpeed) {
             return BALL_BEHIND_STOP_AND_JUMP;
@@ -876,8 +876,8 @@ int daRNk_c::DetectBowlingBall() {
    squared (InitResources' is 2), and the in-the-air step of STATE_RACE. */
 void daRNk_c::BeginJump() {
     SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
-    this->mSpeed.y = 0x2d000;
-    this->mVertAccel = -0x4000;
+    this->mSpeed.y = FX32_CONST(45);
+    this->mVertAccel = -FX32_CONST(4);
     this->mStep = RACE_STEP_JUMP;
 }
 
@@ -896,7 +896,7 @@ void daRNk_c::PlayFootsteps() {
         this->mFootstepDone = 1;
         s16 ang = this->mAngle.y + 0x4000; /* a quarter turn: the sideways direction */
         Vector3 pos = this->mPos;
-        pos.y += 0x1e000;
+        pos.y += FX32_CONST(30);
         if (kind <= 8) {
             pos.x -= FX_SinIdx((u16)ang >> 4) * 0x1e;
             pos.z -= FX_CosIdx((u16)ang >> 4) * 0x1e;

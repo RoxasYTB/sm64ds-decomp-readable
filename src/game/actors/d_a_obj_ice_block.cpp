@@ -68,7 +68,7 @@ daObjIceBlock_c *daObjIceBlock_c_classInit() {
 
 s32 daObjIceBlock_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, 0x17);
-    mCollider.Init(this, 0xc8000, 0x12c000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
+    mCollider.Init(this, FX32_CONST(200), FX32_CONST(300), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 

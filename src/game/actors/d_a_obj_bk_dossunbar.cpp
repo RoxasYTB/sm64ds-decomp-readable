@@ -118,12 +118,12 @@ s32 daObjBk_Dossunbar_c::InitResources() {
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
 
     Vector3 depthDir;
-    depthDir.x = 0x1000;
+    depthDir.x = FX32_ONE;
     depthDir.y = 0;
     depthDir.z = 0;
     mMeshCollider.SetDepthByDir();
     mMeshCollider.SetDepthDir(&depthDir);
-    mMeshCollider.SetDepthDirMinDot(0xccd);
+    mMeshCollider.SetDepthDirMinDot(FX32_CONST(0.8));
 
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -180,11 +180,11 @@ void daObjBk_Dossunbar_c::EnterEaseToMid() {
 
 /* State 1 body: ease X towards home minus 0x168000, then wait-mid. */
 void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
-    ApproachAsymptotic(&mPos.x, mHomePos.x - 0x168000, 0x800, 0x46000);
+    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), 0x800, 0x46000);
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
-    mPos.x = mHomePos.x - 0x168000;
+    mPos.x = mHomePos.x - FX32_CONST(360);
     ChangeState(DOSSUNBAR_STATE_WAIT_MID);
 }
 
@@ -223,7 +223,7 @@ void daObjBk_Dossunbar_c::ExecuteEaseHome() {
 /* State 4 enter: X speed rather than a timer. mSpeed.x is dActor_c's
    velocity X (with mSpeed.y / mSpeed.z). */
 void daObjBk_Dossunbar_c::EnterCoastHome() {
-    mSpeed.x = 0xf000;
+    mSpeed.x = FX32_CONST(15);
     Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
@@ -251,7 +251,7 @@ void daObjBk_Dossunbar_c::ExecuteWaitHome() {
 
 /* State 6 enter: X speed toward the out position. */
 void daObjBk_Dossunbar_c::EnterTravelOut() {
-    mSpeed.x = -0x14000;
+    mSpeed.x = -FX32_CONST(20);
     Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
@@ -276,7 +276,7 @@ void daObjBk_Dossunbar_c::Kill() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0xc8000;
+    pos.y += FX32_CONST(200);
     Particle::System::NewSimple(kPtclDossunbarBreak, pos.x, pos.y, pos.z);
     dustPos.x = pos.x;
     dustPos.y = pos.y;

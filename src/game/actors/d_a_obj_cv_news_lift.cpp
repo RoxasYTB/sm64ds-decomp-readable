@@ -120,7 +120,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
         inFrame.y *= 48;
         Vector3 axis;
         axis.x = 0;
-        axis.y = 0x1000;
+        axis.y = FX32_ONE;
         axis.z = 0;
         Quaternion_FromVector3(&mTargetRotation, &axis, &inFrame);
         Quaternion_Normalize((int *)&mTargetRotation);
@@ -212,7 +212,7 @@ s32 daObjCvNewsLift_c::InitResources() {
     probePos.x = mPos.x;
     probePos.y = mPos.y;
     probePos.z = mPos.z;
-    probePos.y -= 0x14000;
+    probePos.y -= FX32_CONST(20);
 
     dBgCh_Gnd ground;
     ground.SetObjAndPos(probePos, 0);
@@ -282,19 +282,19 @@ s32 daObjCvNewsLift_c::Behavior() {
         if (mLoweredPlatform != -1) {
             mMotorSound = Sound::PlayLong(mMotorSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
             mPrevAngle.y = sNewsLiftPlatformYaws[mLoweredPlatform];
-            mHorzSpeed = 0x5000;
+            mHorzSpeed = FX32_CONST(5);
             rayStart[0].x = 0;
-            rayStart[0].y = -0xa000;
-            rayStart[0].z = 0x10e000;
+            rayStart[0].y = -FX32_CONST(10);
+            rayStart[0].z = FX32_CONST(270);
             {
                 Vector3 *ray = &rayStart[1];
-                ray->x = 0x12c000;
-                ray->y = -0xa000;
-                ray->z = 0x10e000;
+                ray->x = FX32_CONST(300);
+                ray->y = -FX32_CONST(10);
+                ray->z = FX32_CONST(270);
                 ray = &rayStart[2];
-                ray->x = -0x12c000;
-                ray->y = -0xa000;
-                ray->z = 0x10e000;
+                ray->x = -FX32_CONST(300);
+                ray->y = -FX32_CONST(10);
+                ray->z = FX32_CONST(270);
             }
             rayFrom[0].x = 0;
             rayFrom[0].y = 0;
@@ -329,7 +329,7 @@ s32 daObjCvNewsLift_c::Behavior() {
                 Vector3 *to = rayTo;
                 for (i = 0; i < 3; i++) {
                     ahead = *start;
-                    ahead.z += 0x28000;
+                    ahead.z += FX32_CONST(40);
                     MTX_MultVec43(start, &gScratchMtx, from);
                     MTX_MultVec43(&ahead, &gScratchMtx, to);
                     VEC_Add(from, &mPos, from);
@@ -351,7 +351,7 @@ s32 daObjCvNewsLift_c::Behavior() {
                     u32 hitSound = 0x1b;
                     for (; j < 3; j++) {
                         line->SetObjAndLine(*from, *to, this);
-                        if (line->DetectClsn() && line->clsnDist <= 0x1f000) {
+                        if (line->DetectClsn() && line->clsnDist <= FX32_CONST(31)) {
                             mHorzSpeed = 0;
                             mBumped = 1;
                             mWobbleTimer = 60;

@@ -152,7 +152,7 @@ int daObjBlockItemTag_c::Behavior() {
         dActor_c *block;
         for (block = dActor_c::Next(0); block != 0; block = dActor_c::Next(block)) {
             if (IsActorID(block, ACTOR_DP_BLOCK_L) || IsActorID(block, ACTOR_BLOCK_L) || IsActorID(block, ACTOR_BLOCK_LL)) {
-                if (Vec3_Dist(&mPos, &block->mPos) < 0x32000) {
+                if (Vec3_Dist(&mPos, &block->mPos) < FX32_CONST(50)) {
                     ((daObjBlockL_c *)block)->mLinkedActor = this;
                     mIsAttached = 1;
                     return 1;

@@ -112,12 +112,12 @@ int daObjYajirusi_c::InitResources() {
 }
 
 int daObjYajirusi_c::Behavior() {
-    if (UpdateKillByMegaChar(-0x2000, 0, 0, 0x96000))
+    if (UpdateKillByMegaChar(-0x2000, 0, 0, FX32_CONST(150)))
         return 1;
-    mMeshCollider.SetClipOffsetY(0xc0000);
-    mMeshCollider.SetClipRadius(0xe0000);
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x10e000, 0x64000, 0x46000, 15);
-    IsClsnInRangeOnScreen(0x600000, 0);
+    mMeshCollider.SetClipOffsetY(FX32_CONST(192));
+    mMeshCollider.SetClipRadius(FX32_CONST(224));
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(270), FX32_CONST(100), FX32_CONST(70), 15);
+    IsClsnInRangeOnScreen(FX32_CONST(1536), 0);
     return 1;
 }
 
@@ -166,7 +166,7 @@ void daObjYajirusi_c::Kill() {
     Vector3 pos;
     Vector3 dustPos;
     fx32 x = mPos.x;
-    fx32 y = mPos.y + 0x28000;
+    fx32 y = mPos.y + FX32_CONST(40);
     fx32 z = mPos.z;
     pos.x = x;
     pos.y = y;

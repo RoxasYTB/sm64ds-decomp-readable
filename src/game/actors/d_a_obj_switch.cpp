@@ -128,7 +128,7 @@ void daObjSwitch_c::OnStoodOn(dActor_c *other) {
             if (player->mIsMega == 0) return;
         }
     }
-    if (Vec3_Dist(&mPos, &other->mPos) < 0x98000)
+    if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(152))
         mPlayerNearby = 1;
 }
 
@@ -137,9 +137,9 @@ int daObjSwitch_c::InitResources()
     u8 idx;
     void *f;
 
-    mDrawScale.x = 0x1000;
-    mDrawScale.y = 0x1000;
-    mDrawScale.z = 0x1000;
+    mDrawScale.x = FX32_ONE;
+    mDrawScale.y = FX32_ONE;
+    mDrawScale.z = FX32_ONE;
     mTargetActorID = 0;
     mTargetActor = 0;
     mHomeAreaId = mAreaId;
@@ -183,7 +183,7 @@ int daObjSwitch_c::InitResources()
             mTimeLimit *= 10;
     }
     mPressTimer = 5;
-    mPos.y += 0x5000;
+    mPos.y += FX32_CONST(5);
     mMusicFadeDone = 1;
     return 1;
 }
@@ -197,7 +197,7 @@ int daObjSwitch_c::Behavior()
     if (IsAreaShowing(mHomeAreaId) == 0) {
         mAreaId = mHomeAreaId;
         mTimer = 1;
-        ScaleOverTime(2, 1, 0x333, 0x1000);
+        ScaleOverTime(2, 1, FX32_CONST(0.2), FX32_ONE);
         SetState(SWITCH_STATE_IDLE);
         a = dActor_c::FindWithID(mTargetActorID);
         if (a != 0) {
@@ -217,7 +217,7 @@ int daObjSwitch_c::Behavior()
     if (IsStarSwitch(this)) {
         id344 = mTargetActorID;
         if (id344 == 0) {
-            ScaleOverTime(2, 3, 0x333, 0x1000);
+            ScaleOverTime(2, 3, FX32_CONST(0.2), FX32_ONE);
             UpdateModelPosAndRotY();
             if (IsClsnInRange(0, 0) != 0) {
                 UpdateClsnMatrix();
@@ -331,7 +331,7 @@ void daObjSwitch_c::StateIdleMain() {
 }
 
 void daObjSwitch_c::StatePressedMain() {
-    ScaleOverTime(2, 3, 0x1000, 0x333);
+    ScaleOverTime(2, 3, FX32_ONE, FX32_CONST(0.2));
     if (mTimer != 3) return;
     Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
@@ -341,7 +341,7 @@ void daObjSwitch_c::StatePressedMain() {
             mAreaId = -1;
         }
     } else {
-        if (gCurrentSublevel == SUBLEVEL_CAVE && mPos.x == -0x140000) {
+        if (gCurrentSublevel == SUBLEVEL_CAVE && mPos.x == -FX32_CONST(320)) {
             SpawnSoundObj(0);
         }
         Event::SetBit(mEventBit);
@@ -385,7 +385,7 @@ void daObjSwitch_c::StateTickingMain() {
 }
 
 void daObjSwitch_c::StateUnpressedMain() {
-    ScaleOverTime(2, 3, 0x333, 0x1000);
+    ScaleOverTime(2, 3, FX32_CONST(0.2), FX32_ONE);
     if (mTimer != 3) return;
     Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
@@ -410,9 +410,9 @@ void daObjSwitch_c::ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target)
     fx32 d = FX_Div((fx32)mTimer, frames);
     fx32 diff = target - base;
     fx32 e = FX_MUL(diff, d);
-    fx32 v = base + FX_Div(e, 0x1000);
+    fx32 v = base + FX_Div(e, FX32_ONE);
     fx32 h = FX_MUL(v, 0x3c000);
-    mDisplacementY = 0x3c000 - h;
+    mDisplacementY = FX32_CONST(60) - h;
     if (mask & 1) mDrawScale.x = v;
     if (mask & 2) mDrawScale.y = v;
     if (mask & 4) mDrawScale.z = v;

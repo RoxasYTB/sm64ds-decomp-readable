@@ -297,7 +297,7 @@ int daWater_Tatumaki_c::InitResources() {
 
     BMD_File *loadedModel = (BMD_File *)gWaterTatumakiModelFile.filePtr;
     dExtAnmTexSRT_c::Prepare(*loadedModel, sWhirlpoolBta);
-    mTextureTransformer.SetFile(sWhirlpoolBta, 0, kAnimSpeed, 0);
+    mTextureTransformer.SetFile(sWhirlpoolBta, ANIM_LOOP, kAnimSpeed, 0);
 
     mTextureTransformer.speed = kAnimSpeed;
     mAnmModel.speed = kAnimSpeed;
@@ -307,7 +307,7 @@ int daWater_Tatumaki_c::InitResources() {
     mCenter.z = mPos.z;
     mCenter.y -= kFunnelDepth;
 
-    mAnmModel.SetAnim((BCA_File *)gWaterTatumakiAnimationFile.filePtr, 0, kAnimSpeed, 0);
+    mAnmModel.SetAnim((BCA_File *)gWaterTatumakiAnimationFile.filePtr, ANIM_LOOP, kAnimSpeed, 0);
 
     SetState(&sSpinState);
     return 1;

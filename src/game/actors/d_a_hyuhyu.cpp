@@ -128,17 +128,17 @@ int daHyuhyu_c::OnAimedAtWithEgg() {
 
 int daHyuhyu_c::InitResources() {
     mVariant = param1 & 0xff;
-    mTerminalVelocity = -0x1e000;
+    mTerminalVelocity = -FX32_CONST(30);
     if (mVariant == 0xff)
         mVariant = 0;
     if (mVariant == 1) {
-        mdCcAc_c.Init(this, 0x3c000, 0x14000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+        mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(20), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
         SetState(&sHyuhyuGustFlyState);
-        mWithMeshClsn.Init(this, 0x14000, 0, 0, 0);
+        mWithMeshClsn.Init(this, FX32_CONST(20), 0, 0, 0);
         mFlags = 0;
         return 1;
     }
-    mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE);
     mFlags = 0x10000000;
     dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
@@ -146,7 +146,7 @@ int daHyuhyu_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHyuhyuModelFile), 1, -1);
     dExtFrameCtrl_c::LoadFile(gHyuhyuAttackAnimationFile);
     dExtFrameCtrl_c::LoadFile(gHyuhyuWaitAnimationFile);
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     SetState(&sHyuhyuWaitState);
     return 1;
 }
@@ -239,7 +239,7 @@ int daHyuhyu_c::SetState(daHyuhyu_c_State *state) {
 
 /* Cloud, waiting: enter. Loop the wait animation. */
 int daHyuhyu_c::StateWaitInit() {
-    mAnmModel.SetAnim((BCA_File *)gHyuhyuWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gHyuhyuWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -268,7 +268,7 @@ int daHyuhyu_c::StateWaitMain() {
 
 /* Cloud, blowing: enter. Play the blow animation once. */
 int daHyuhyu_c::StateBlowInit() {
-    mAnmModel.SetAnim((BCA_File *)gHyuhyuAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gHyuhyuAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -296,7 +296,7 @@ int daHyuhyu_c::StateBlowMain() {
         rot.y = 0;
         rot.z = FX_CosIdx((u16)mAngle.y >> 4);
 
-        pos.y = pos.y + 0x28000;
+        pos.y = pos.y + FX32_CONST(40);
 
         mGustParticle = Particle::System::New(mGustParticle, kPtclFwooshGustA, pos.x, pos.y, pos.z,
                                               (const Vector3_16f *)(&rot), 0);
@@ -350,7 +350,7 @@ int daHyuhyu_c::StateGustFlyMain() {
     Vector3 fwd;
     fwd.x = 0;
     fwd.y = 0;
-    fwd.z = 0x1e000;
+    fwd.z = FX32_CONST(30);
     mPrevAngle.x -= 0x80;
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
@@ -445,9 +445,9 @@ void daHyuhyu_c::HandleCylinderHit() {
                 cap = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, capParam, mPos, &rot, mAreaId, -1);
                 if (cap == 0)
                     return;
-                cap->mHorzSpeed = 0x32000;
+                cap->mHorzSpeed = FX32_CONST(50);
                 cap->mSpeed.x = 0;
-                cap->mSpeed.y = 0x14000;
+                cap->mSpeed.y = FX32_CONST(20);
                 cap->mSpeed.z = 0;
             }
         }

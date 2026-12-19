@@ -89,7 +89,7 @@ s32 daObjFire_c::OnYoshiTryEat() {
 void daObjFire_c::OnTurnIntoEgg(daPly_c &player) {}
 
 int daObjFire_c::InitResources() {
-    mdCcAc_c.Init(this, 0x41000, 0x41000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mFlamePos.x = mPos.x;
     mFlamePos.y = mPos.y;
     mFlamePos.z = mPos.z;
@@ -104,7 +104,7 @@ int daObjFire_c::Behavior() {
     pos.x = mFlamePos.x;
     pos.y = mFlamePos.y;
     pos.z = mFlamePos.z;
-    pos.y += 0x32000;
+    pos.y += FX32_CONST(50);
 
     if (DecIfAbove0_Byte(&mDisappearTimer) != 0) {
         mdCcAc_c.Clear();
@@ -132,7 +132,7 @@ int daObjFire_c::Behavior() {
         particlePos.x = mFlamePos.x;
         particlePos.y = mFlamePos.y;
         particlePos.z = mFlamePos.z;
-        particlePos.y -= 0x1b000;
+        particlePos.y -= FX32_CONST(27);
         Particle::System::NewSimple(kPtclFlameOutPuff, particlePos.x, particlePos.y, particlePos.z);
     }
 

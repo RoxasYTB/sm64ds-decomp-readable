@@ -69,14 +69,14 @@ int daObjPathLift_c::InitResources() {
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(gObjPathliftCollisionFile), mClsnMat, 0x1000, mAngle.y,
                           gPathLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mPathSpeed = 0xa000;
+    mPathSpeed = FX32_CONST(10);
     mHorzSpeed = mPathSpeed;
     BaseInitResources();
     mPathDirection = 1;
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y -= 0x14000;
+    pos.y -= FX32_CONST(20);
     {
         dBgCh_Gnd rg;
         int b;
@@ -107,8 +107,8 @@ int daObjPathLift_c::Behavior() {
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
     UpdateShadow();
-    mMeshCollider.SetClipRadius(0x150000);
-    mMeshCollider.SetClipOffsetY(0x1000);
+    mMeshCollider.SetClipRadius(FX32_CONST(336));
+    mMeshCollider.SetClipOffsetY(FX32_ONE);
     if (IsVsMode()) {
         if (mMeshCollider.IsEnabled() == 0) {
             mMeshCollider.Enable(this);
@@ -180,9 +180,9 @@ void daObjPathLift_c::UpdateShadow() {
 
     t = gGameMode == 1;
     if (t != false) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x118000, 0x7d0000, scaleZ, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), FX32_CONST(2000), scaleZ, 0xf);
     } else {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x118000, groundDepth, scaleZ, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), groundDepth, scaleZ, 0xf);
     }
 }
 /* -------------------------------------------------------------------------- */

@@ -58,8 +58,8 @@ int daObjTbox_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gNumberModelFile);
     dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTBoxModelFile), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), ANIM_PLAY_ONCE, 0x1000, 0);
-    mCylinder.Init(this, 0x96000, 0x96000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mCylinder.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     UpdateModelTransform();
     mOrder = param1;
     mStarID = param1 >> 8;
@@ -197,7 +197,7 @@ void daObjTbox_c::State1() {
         spawnPos.x = mPos.x;
         spawnPos.y = mPos.y;
         spawnPos.z = mPos.z;
-        spawnPos.y += 0xc8000;
+        spawnPos.y += FX32_CONST(200);
 
         if (mIsLastChest == 0) {
             Vector3 numberPos;
@@ -210,7 +210,7 @@ void daObjTbox_c::State1() {
         if (player->mIsUnderwater != 0) {
             dActor_c *bubble = dActor_c::Spawn(ACTOR_OBJ_ABUKU, 0, spawnPos, 0, mAreaId, -1);
             bubble->mSpeed.x = 0;
-            bubble->mSpeed.y = 0x800;
+            bubble->mSpeed.y = FX32_CONST(0.5);
             bubble->mSpeed.z = 0;
         }
     }
@@ -237,7 +237,7 @@ void daObjTbox_c::State2() {
         spawnPos.x = mPos.x;
         spawnPos.y = mPos.y;
         spawnPos.z = mPos.z;
-        spawnPos.y += 0xc8000;
+        spawnPos.y += FX32_CONST(200);
         UntrackAndSpawnStar(mTrackedStarID, mStarID, spawnPos, 4);
     }
 

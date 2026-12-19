@@ -57,13 +57,13 @@ int daKpFr_c::InitResources()
 {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x37000, 0x78000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mdCcAc_c.Init(this, FX32_CONST(55), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mVertAccel = -0x400;
-    mTerminalVelocity = -0x5000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mTerminalVelocity = -FX32_CONST(5);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     SetState(STATE_CHASE);
     mMatrix = IDENTITY_MATRIX4X3;
     return 1;
@@ -84,9 +84,9 @@ int daKpFr_c::Render()
   int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
   if (hidden) return 1;
   mParticle1 = Particle::System::NewCleanParticle(mParticle1, kPtclKeronpaFireA, mPos.x,
-                                                  mPos.y + 0x4b000, mPos.z, 0);
+                                                  mPos.y + FX32_CONST(75), mPos.z, 0);
   mParticle2 = Particle::System::NewCleanParticle(mParticle2, kPtclKeronpaFireB, mPos.x,
-                                                  mPos.y + 0x4b000, mPos.z, 0);
+                                                  mPos.y + FX32_CONST(75), mPos.z, 0);
   return 1;
 }
 
@@ -122,7 +122,7 @@ void daKpFr_c::CallStateBehavior() {
 
 int daKpFr_c::InitChase()
 {
-    mHorzSpeed = 40960;
+    mHorzSpeed = FX32_CONST(10);
     mStateTimer = 105;
     mStateResult = 0;
     return 1;
@@ -177,10 +177,10 @@ void daKpFr_c::UpdateShadow() {
     dBgCh_Gnd ground;
     ground.SetObjAndPos(mPos, this);
     if (ground.DetectClsn() != 0)
-        shadowDepth = (mPos.y - ground.clsnY) + 0x1e000;
+        shadowDepth = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
-        shadowDepth = 0x12c000;
-    DropShadowRadHeight(mShadowModel, mMatrix, 0x64000, shadowDepth, 15);
+        shadowDepth = FX32_CONST(300);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(100), shadowDepth, 15);
 }
 
 /* GetFloorResult is not declared in the shared header yet; keep only that
@@ -195,7 +195,7 @@ void daKpFr_c::FollowGround(dBgCh_Actr *clsn) {
         if (normal.y != 0) {
             int a = FX_MUL(normal.x, mSpeed.x);
             int b = FX_MUL(normal.z, mSpeed.z);
-            mSpeed.y = -(FX_Div(a + b, normal.y) + 0x8000);
+            mSpeed.y = -(FX_Div(a + b, normal.y) + FX32_CONST(8));
         }
     }
     if (clsn->IsOnWall())
@@ -241,14 +241,14 @@ void daKpFr_c::UndoLedgeStep()
     dBgCh_Gnd ground;
     {
         fx32 z = mPos.z;
-        fx32 y = mPos.y + 0x1e000;
+        fx32 y = mPos.y + FX32_CONST(30);
         fx32 x = mPos.x;
         pos.x = x;
         pos.y = y;
         pos.z = z;
     }
     ground.SetObjAndPos(pos, this);
-    if (ground.DetectClsn() == 0 || ground.clsnY < mPos.y - 0x32000) {
+    if (ground.DetectClsn() == 0 || ground.clsnY < mPos.y - FX32_CONST(50)) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;

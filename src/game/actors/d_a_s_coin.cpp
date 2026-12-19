@@ -58,7 +58,7 @@ extern "C" SpawnInfo<daSCoin_c> g_profile_SECRET_COIN = {
 
 s32 daSCoin_c::InitResources()
 {
-    mdCcAc_c.Init(this, 0x64000, 0x40000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mStarID = param1 & 0xf;
     mGroupId = (param1 >> 8) & 0xf;
     mGroupRole = 0;
@@ -130,7 +130,7 @@ void daSCoin_c::SpawnStar()
             pos.x = base[0];
             pos.y = base[1];
             pos.z = base[2];
-            pos.y += 0x12c000;
+            pos.y += FX32_CONST(300);
             daStar_c *star = (daStar_c *)dActor_c::Spawn(
                 ACTOR_STAR, mStarID | 0x40, pos, 0, mAreaId, -1);
             if (star != 0) {
@@ -151,13 +151,13 @@ void daSCoin_c::LinkToBlock()
     if (mBlockScanDone != 0) return;
     for (dActor_c *other = dActor_c::Next(0); other != 0; other = dActor_c::Next(other)) {
         if (HasActorID(other, ACTOR_HATENA_BLOCK) || HasActorID(other, ACTOR_ITEM_BLOCK)) {
-            if (Vec3_Dist(&mPos, &other->mPos) < 0xc8000) {
+            if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(200)) {
                 mClsnDisabled = 1;
                 ((daObjHatenaBlock_c *)other)->mHeldActor = this;
                 break;
             }
         } else if (HasActorID(other, ACTOR_PUSHBLOCK)) {
-            if (Vec3_Dist(&mPos, &other->mPos) < 0xc8000) {
+            if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(200)) {
                 mClsnDisabled = 1;
                 ((daObjPushblock_c *)other)->mLinkedActor = this;
                 break;

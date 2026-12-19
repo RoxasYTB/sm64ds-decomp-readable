@@ -91,16 +91,16 @@ int daObjKanban_c::Behavior() {
         case PLAYER_TALK_STARTING:
             switch (mState) {
             case 0:
-                if (Vec3_HorzDist(&tpos, &pos) < 0x32000) {
+                if (Vec3_HorzDist(&tpos, &pos) < FX32_CONST(50)) {
                     mState += 1;
                 } else if (ApproachLinear(tgt->mAngle.y, Vec3_HorzAngle(&tpos, &pos), 0x800)) {
                     mState += 1;
-                    tgt->SetSignAnim(1, 0, 0x1000, 0);
+                    tgt->SetSignAnim(1, 0, FX32_ONE, 0);
                 }
                 break;
             case 1:
                 if (Vec3_ApproachHorz(&tgt->mPos, &pos, 0xa000)) {
-                    tgt->SetSignAnim(0, 0, 0x1000, 0);
+                    tgt->SetSignAnim(0, 0, FX32_ONE, 0);
                     mState += 1;
                 }
                 break;
@@ -156,7 +156,7 @@ int daObjKanban_c::InitResources() {
     v.x = sKanbanColliderOffset.x;
     v.y = sKanbanColliderOffset.y;
     v.z = sKanbanColliderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x78000, 0x64000, 0x4800002, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(120), FX32_CONST(100), 0x4800002, 0);
     return 1;
 }
 

@@ -109,7 +109,7 @@ int daObjCtKaitendai_c::InitResources() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y = pos.y - 0xa000;
+    pos.y = pos.y - FX32_CONST(10);
 
     {
         dBgCh_Gnd ground;
@@ -176,7 +176,7 @@ int daObjCtKaitendai_c::CleanupResources() {
 void daObjCtKaitendai_c::UpdateShadow() {
     mShadowMat = mModel.mat4x3;
     mShadowMat.t.y = (mGroundY + 0x32000) >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0x258000, 0xc8000, 15);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(200), 15);
 }
 
 /* The four resource handles (model files 0x5c4/0x5c6, collision files

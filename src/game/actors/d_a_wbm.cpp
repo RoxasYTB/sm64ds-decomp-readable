@@ -132,19 +132,19 @@ int daWbm_c::InitResources()
     {
         if (mVariant == 2)
         {
-            mScale.x = 0x800;
-            mScale.y = 0x800;
-            mScale.z = 0x800;
-            mdCcAc_c.Init(this, 0x14000, 0x28000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-            mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
+            mScale.x = FX32_CONST(0.5);
+            mScale.y = FX32_CONST(0.5);
+            mScale.z = FX32_CONST(0.5);
+            mdCcAc_c.Init(this, FX32_CONST(20), FX32_CONST(40), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+            mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
         }
         else
         {
-            mScale.x = 0x1000;
-            mScale.y = 0x1000;
-            mScale.z = 0x1000;
-            mdCcAc_c.Init(this, 0x28000, 0x50000, DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
-            mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+            mScale.x = FX32_ONE;
+            mScale.y = FX32_ONE;
+            mScale.z = FX32_ONE;
+            mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
+            mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
         }
     }
 
@@ -157,8 +157,8 @@ int daWbm_c::InitResources()
 
     if ((unsigned int)(mVariant - 1) <= 1)
     {
-        mVertAccel = -0x3000;
-        mTerminalVelocity = -0x50000;
+        mVertAccel = -FX32_CONST(3);
+        mTerminalVelocity = -FX32_CONST(80);
     }
 
     return 1;
@@ -229,7 +229,7 @@ void daWbm_c::StateFall()
         MarkForDestruction();
         return;
     }
-    if (mPos.y < 0x1800000)
+    if (mPos.y < FX32_CONST(6144))
         return;
     MarkForDestruction();
 }
@@ -262,7 +262,7 @@ void daWbm_c::StateDrop()
         spawnPos.y = pos.y;
         spawnPos.z = pos.z;
     }
-    if (Vec3_HorzDist(&spawnPos, &mPos) > 0x5dc000)
+    if (Vec3_HorzDist(&spawnPos, &mPos) > FX32_CONST(1500))
         return;
     playerY = spawnPos.y;
     bombY = mPos.y;
@@ -306,9 +306,9 @@ void daWbm_c::StateBounce()
             if (ApproachLinear(mSquashScale, 0x300, mSquashSpeed) != 0)
                 mBouncePhase++;
         }
-        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, 0xb00), 0x1000);
+        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, 0xb00), FX32_ONE);
         mScale.y = mSquashScale;
-        mScale.z = 0x2000 - mScale.y;
+        mScale.z = FX32_CONST(2) - mScale.y;
         mScale.x = mScale.z;
     } else if (state == 1) {
         int approach = ApproachLinear(mSquashScale, 0x1000, mSquashSpeed);
@@ -316,7 +316,7 @@ void daWbm_c::StateBounce()
             daPly_c *player;
             mBouncePhase++;
             mSpeed.y = (mBounceCount << 13) + 0x30000;
-            mHorzSpeed = 0x6000;
+            mHorzSpeed = FX32_CONST(6);
             player = ClosestPlayer();
             if (player != 0) {
                 mPrevAngle.y = Vec3_HorzAngle(&mPos, &player->mPos);
@@ -325,20 +325,20 @@ void daWbm_c::StateBounce()
                 return;
             }
         }
-        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, 0x1400), 0x1000);
+        mSquashSpeed = FX_Div(FX_MUL(mSquashSpeed, 0x1400), FX32_ONE);
         mScale.y = mSquashScale;
-        mScale.z = 0x2000 - mScale.y;
+        mScale.z = FX32_CONST(2) - mScale.y;
         mScale.x = mScale.z;
     } else {
         if (mSpeed.y >= 0) {
             mScale.x = 0xf00;
-            mScale.y = 0x1200;
+            mScale.y = FX32_CONST(1.125);
             mScale.z = 0xf00;
         } else {
             mState = 1;
-            mScale.x = 0x1000;
-            mScale.y = 0x1000;
-            mScale.z = 0x1000;
+            mScale.x = FX32_ONE;
+            mScale.y = FX32_ONE;
+            mScale.z = FX32_ONE;
         }
     }
 }
@@ -361,7 +361,7 @@ int daWbm_c::CheckBurstHit()
                 pos.x = mPos.x;
                 pos.y = mPos.y;
                 pos.z = mPos.z;
-                other->Hurt(pos, 1, 0xc000, 1, 0, 1);
+                other->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
                 if (mVariant == 1) {
                     Particle::System::NewSimple(kPtclWaterBombBurstA, mPos.x, mPos.y, mPos.z);
                     Particle::System::NewSimple(kPtclWaterBombBurstB, mPos.x, mPos.y, mPos.z);
@@ -390,9 +390,9 @@ void daWbm_c::Burst()
         dActor_c *frag =
             dActor_c::Spawn(ACTOR_WATERBOMB, 2, mPos, (const Vector3_16 *)0, mAreaId, -1);
         frag->mSpeed.x = 0;
-        frag->mSpeed.y = 0x14000;
+        frag->mSpeed.y = FX32_CONST(20);
         frag->mSpeed.z = 0;
-        frag->mHorzSpeed = 0x14000;
+        frag->mHorzSpeed = FX32_CONST(20);
         frag->mPrevAngle.x = 0;
         frag->mPrevAngle.y = sBurstFragmentAngles[i];
         frag->mPrevAngle.z = 0;
@@ -409,7 +409,7 @@ void daWbm_c::UpdateModelAndShadow() {
     mShadowMat = gScratchMtx;
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     mModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * 0xa0, 0x3e8000, 6);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * 0xa0, FX32_CONST(1000), 6);
 }
 
 /* Stop, start the squash from the current height and count the bounce. */

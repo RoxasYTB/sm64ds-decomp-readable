@@ -106,9 +106,9 @@ s32 daObjNumber_c::InitResources() {
     mStartPos.x = mPos.x;
     mStartPos.y = mPos.y;
     mStartPos.z = mPos.z;
-    mSpeed.y = 0x14000;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x32000;
+    mSpeed.y = FX32_CONST(20);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(50);
     mDelay = 0;
     mOwnerUniqueID = 0;
     mFollowOffsetY = 0;
@@ -131,7 +131,7 @@ s32 daObjNumber_c::Behavior() {
     case 0:
         if (mPos.y < mStartPos.y) {
             mPos.y = mStartPos.y;
-            mSpeed.y = 0xf000;
+            mSpeed.y = FX32_CONST(15);
             mState++;
         }
         break;

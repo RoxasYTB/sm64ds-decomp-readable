@@ -65,7 +65,7 @@ extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_CREATE_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG, 0x013f, 0x013d, 0, 0, 0, 0, 0};
 
 s32 daObjKinokoTag_c::InitResources() {
-    mMovingCylinderClsn.Init(this, 0x12c000, 0x32000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_GROUND_POUND);
+    mMovingCylinderClsn.Init(this, FX32_CONST(300), FX32_CONST(50), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_GROUND_POUND);
     mGroupId = param1;
     dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
     return 1;
@@ -81,7 +81,7 @@ s32 daObjKinokoTag_c::Behavior() {
         if (!mSearchedForPile) {
             other = FindWithActorID(ACTOR_PILE, 0);
             while (other != 0) {
-                if (Vec3_Dist(&mPos, &other->mPos) < 0x96000) {
+                if (Vec3_Dist(&mPos, &other->mPos) < FX32_CONST(150)) {
                     mHasLinkedPile = 1;
                     ((daObjPile_c *)other)->mLinkedTag = this;
                     mSearchedForPile = 1;
@@ -143,7 +143,7 @@ void daObjKinokoTag_c::SpawnMegaMushroom() {
 
             LandingDustAt(spawnPos, true);
             dActor_c *mushroom = Spawn(ACTOR_SCALEUP_KINOKO, 0xd, tag->mPos, 0, mAreaId, -1);
-            mushroom->mSpeed.y = 0x28000;
+            mushroom->mSpeed.y = FX32_CONST(40);
 
             tag->KillAndTrackInDeathTable();
             KillAndTrackInDeathTable();

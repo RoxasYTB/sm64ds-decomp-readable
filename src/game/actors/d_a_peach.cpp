@@ -107,7 +107,7 @@ void daPeach_c::UpdateLookAt() {
     Vector3 *playerPos = &player->mPos;
     target = *playerPos;
     int dist = Vec3_HorzDist(&mPos, &target);
-    target.y = target.y - 0x1e000;
+    target.y = target.y - FX32_CONST(30);
     short yaw = Vec3_HorzAngle(&mPos, &target);
     short pitch = Vec3_VertAngle(&mPos, &target);
     if (dist < 0x15e000 && AngleDiff(yaw, mAngle.y) < 0x3000) {
@@ -133,7 +133,7 @@ void daPeach_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
         if (floorN.y != 0) {
             int x = FX_MUL(floorN.x, mSpeed.x);
             int z = FX_MUL(floorN.z, mSpeed.z);
-            mSpeed.y = -(FX_Div(x + z, floorN.y) + 0x8000);
+            mSpeed.y = -(FX_Div(x + z, floorN.y) + FX32_CONST(8));
         }
     }
     if (clsn->IsOnWall()) {
@@ -179,7 +179,7 @@ void daPeach_c::UpdateModel() {
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mLookHorzAngle);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mLookVertAngle);
     mAnmModel.data.transforms[18] = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x8c000, 0x32000, 15);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(140), FX32_CONST(50), 15);
 }
 
 int daPeach_c::InitState0() {
@@ -190,10 +190,10 @@ int daPeach_c::InitState0() {
 }
 
 int daPeach_c::State0() {
-    mAnmModel.SetAnim((BCA_File *)gPeachJumpAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPeachJumpAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.SetFlags(0x40000000);
-    mHorzSpeed = 0x4000;
-    mSpeed.y = 0xa000;
+    mHorzSpeed = FX32_CONST(4);
+    mSpeed.y = FX32_CONST(10);
     mStateValue = 4;
     return 1;
 }
@@ -203,8 +203,8 @@ int daPeach_c::State2() {
 }
 
 int daPeach_c::InitState2() {
-    mAnmModel.SetAnim((BCA_File *)gPeachRunAnimationFile.filePtr, 0, 0x1000, 0);
-    mHorzSpeed = 0x4000;
+    mAnmModel.SetAnim((BCA_File *)gPeachRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mHorzSpeed = FX32_CONST(4);
     mStateValue = 3;
     return 1;
 }
@@ -219,7 +219,7 @@ int daPeach_c::InitState4() {
 }
 
 int daPeach_c::State1() {
-    mAnmModel.SetAnim((BCA_File *)gPeachWalkAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPeachWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHorzSpeed = 0x1800;
     mStateValue = 2;
     return 1;
@@ -240,7 +240,7 @@ int daPeach_c::State3() {
             msgPos.x = mPos.x;
             msgPos.y = mPos.y;
             msgPos.z = mPos.z;
-            msgPos.y = msgPos.y + 0xa0000;
+            msgPos.y = msgPos.y + FX32_CONST(160);
             if (mTalkPlayer->ShowMessage(*this, 0xd0, &msgPos, 0, 0) != 0)
                 mTalkState += 1;
         }
@@ -254,7 +254,7 @@ int daPeach_c::State3() {
 }
 
 int daPeach_c::InitState1() {
-    mAnmModel.SetAnim((BCA_File *)gPeachWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPeachWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.currFrame = 0;
     mAnmModel.Advance();
     mTalkState = 1;
@@ -284,7 +284,7 @@ int daPeach_c::InitState3() {
 }
 
 int daPeach_c::State4() {
-    mAnmModel.SetAnim((BCA_File *)gPeachOpWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPeachOpWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mStateValue = 0;
     return 1;
 }
@@ -347,13 +347,13 @@ int daPeach_c::InitResources() {
         dExtFrameCtrl_c::LoadFile(*sPeachAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mCylinder.Init(this, 0x90000, 0xc0000, 0x4800004, 0);
-    mWithMeshClsn.Init(this, 0x40000, 0x40000, (Vector3_16 *)0, (Vector3_16 *)0);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mCylinder.Init(this, FX32_CONST(144), FX32_CONST(192), 0x4800004, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(64), FX32_CONST(64), (Vector3_16 *)0, (Vector3_16 *)0);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     SetState(0);
     UpdateModel();
     return 1;

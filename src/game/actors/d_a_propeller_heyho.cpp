@@ -192,9 +192,9 @@ int daPropeller_Heyho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
     mCanSpitFire = param1 & 0xff;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
-    mTerminalVelocity = -0x1e000; /* -30.0 units/frame */
-    mdCcAc_c.Init(this, 0x3c000, 0x32000, DCC_ENEMY, 0x7eff0);
-    mWithMeshClsn.Init(this, 0x50000, 0x3c000, 0, 0);
+    mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, 0x7eff0);
+    mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
     mCoinType = 1;
     mExtraCoinCount = 1;
     mHomePosX = mPos.x;
@@ -284,7 +284,7 @@ int daPropeller_Heyho_c::Behavior()
         }
     }
 
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     mAnmModel.Advance();
     return 1;
 }
@@ -339,9 +339,9 @@ void daPropeller_Heyho_c::UpdateModelAndShadow() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0xa000) >> 3, mPos.z >> 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(10)) >> 3, mPos.z >> 3);
     mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, 0x76000, 0x320000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(118), FX32_CONST(800), 0xf);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -365,7 +365,7 @@ int daPropeller_Heyho_c::St_Wander_Init() {
         (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc);
     this->mStateTimer =
         (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 0x32);
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -411,7 +411,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, 0x100,
                   0x50);
 
-    in.z = 0xa000;
+    in.z = FX32_CONST(10);
     Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
     MTX_MultVec43(&in, &gScratchMtx, &out);
@@ -446,7 +446,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
 
 /* Chase init: plays gPropellerHeyhoWaitAnimationFile (the wander one) at speed 1.0. */
 int daPropeller_Heyho_c::St_Chase_Init() {
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -521,7 +521,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, 0x100,
                   0x50);
 
-    vin.z = 0xf000;
+    vin.z = FX32_CONST(15);
     Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
     MTX_MultVec43(&vin, &gScratchMtx, &this->mSpeed);
@@ -562,7 +562,7 @@ int daPropeller_Heyho_c::St_Dive_Init() {
     this->mStateTimer = 63;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -610,7 +610,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 
     if (mAnmModel.dExtFrameCtrl_c::Finished()) {
         if (mStateStep == 0) {
-            mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack02AnimationFile.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack02AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             mStateStep = 1;
         }
         if (mHitDuringAttack == 1) {
@@ -671,9 +671,9 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     v.z = z;
     abovePlayer.y = player->mGroundY;
     if (gCurrentSublevel == kLevel0x16)
-        abovePlayer.y += 0x32000;
+        abovePlayer.y += FX32_CONST(50);
     else
-        abovePlayer.y += 0x47000;
+        abovePlayer.y += FX32_CONST(71);
     {
         int tx = abovePlayer.x;
         int ty = abovePlayer.y;
@@ -685,11 +685,11 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     vAngle = Vec3_VertAngle(&mPos, &aim);
     ApproachAngle(&mPrevAngle.x, vAngle, 0xa, 0x200, 0x100);
 
-    v.z = 0x11000;
+    v.z = FX32_CONST(17);
     if (mPos.y <= abovePlayer.y + 0x5000 || mPos.y <= player->mPos.y + 0x5000 ||
         Vec3_Dist(&mPos, &mHomePos) > kHomeLeashDist) {
         DecIfAbove0_Short(&mStateTimer);
-        v.z = 0x9000;
+        v.z = FX32_CONST(9);
     }
 
     half = (mPrevAngle.y - mTargetAngY) / 2;
@@ -709,7 +709,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 int daPropeller_Heyho_c::St_Settle_Init() {
     this->mStateStep = 0;
     if (this->mHitDuringAttack == 0) {
-        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     return 1;
 }
@@ -742,7 +742,7 @@ struct BCA_File;
 int daPropeller_Heyho_c::St_Fire_Init() {
     unsigned int flags = 0;
     BCA_File *file = (BCA_File *)gPropellerHeyhoFireAttackAnimationFile.filePtr;
-    this->mAnmModel.SetAnim(file, ANIM_PLAY_ONCE, 0x1000, flags);
+    this->mAnmModel.SetAnim(file, ANIM_PLAY_ONCE, FX32_ONE, flags);
     return 1;
 }
 
@@ -786,7 +786,7 @@ int daPropeller_Heyho_c::St_Fire_Main() {
             fp.z = base->z;
             vel.x = Vec3_VertAngle(&mPos, &fp);
         }
-        SpawnFireball(mPos, &vel, 0x1e000, 0xa000, 1);
+        SpawnFireball(mPos, &vel, FX32_CONST(30), FX32_CONST(10), 1);
         PlayBank3SoundAtPosition(kSndFireSpit, &mCamSpacePos);
     }
     if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
@@ -806,8 +806,8 @@ short daPropeller_Heyho_c::St_Knocked_Init() {
     this->mSpeed.x = 0;
     this->mSpeed.y = 0;
     this->mSpeed.z = 0;
-    this->mSpeed.y = 0x32000;
-    this->mVertAccel = -0x5000;
+    this->mSpeed.y = FX32_CONST(50);
+    this->mVertAccel = -FX32_CONST(5);
     this->mStateTimer = 3;
     this->mFlags = 0;
     return 1;
@@ -827,7 +827,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
         int x, y, z;
         x = this->mPos.x;
         z = this->mPos.z;
-        y = this->mPos.y + 0x50000;
+        y = this->mPos.y + FX32_CONST(80);
         v.x = x;
         v.y = y;
         v.z = z;
@@ -902,7 +902,7 @@ void daPropeller_Heyho_c::HandleContact() {
         return;
 
     if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer)) {
-        hitPlayer->SpinBounce(0x28000);
+        hitPlayer->SpinBounce(FX32_CONST(40));
         this->mDeathState = ENEMY_DEATH_STOMP;
         this->KillByAttack(hitPlayer, 0);
         return;
@@ -927,14 +927,14 @@ void daPropeller_Heyho_c::HandleContact() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        hitPlayer->Hurt(v, 2, 0xc000, 1, 0, 1);
+        hitPlayer->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
     }
     if (this->mHitDuringAttack != 0)
         return;
     if (this->mCurrentState != &sPropellerHeyhoDiveState)
         return;
 
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->mStateStep = 1;
     this->mHitDuringAttack = 1;
 }
@@ -953,7 +953,7 @@ void daPropeller_Heyho_c::DefeatIntoCoins() {
     pos.y = this->mPos.y;
     pos.z = this->mPos.z;
     unsigned int coins = this->mExtraCoinCount + 1;
-    this->SpawnCoins(pos, coins, 0xa000, 0);
+    this->SpawnCoins(pos, coins, FX32_CONST(10), 0);
     this->KillAndTrackInDeathTable();
 }
 

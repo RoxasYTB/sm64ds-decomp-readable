@@ -77,7 +77,7 @@ int daObjWc_Mizu_c::InitResources() {
     m = dExtSimpleModel_c::LoadFile(daObjWc_Obj07_c_ModelFile);
     mModel.SetFile((BMD_File *)m, 1, -1);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)daObjWc_Obj07_c_ModelFile.filePtr, sObjWcMizuTexAnim);
-    mTextureTransformer.SetFile(sObjWcMizuTexAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sObjWcMizuTexAnim, ANIM_LOOP, FX32_ONE, 0);
 
     mUseSpawnPosY = (u8)(param1 & 1);
     if (mUseSpawnPosY == 0) {
@@ -123,11 +123,11 @@ int daObjWc_Mizu_c::Behavior() {
     t = mTargetPosY;
     if (mPos.y != t) {
         if (mPos.y < t) {
-            mPos.y += 0xa000;
+            mPos.y += FX32_CONST(10);
             if (mPos.y > mTargetPosY)
                 mPos.y = mTargetPosY;
         } else {
-            mPos.y -= 0xa000;
+            mPos.y -= FX32_CONST(10);
             if (mPos.y < mTargetPosY)
                 mPos.y = mTargetPosY;
         }
@@ -142,7 +142,7 @@ int daObjWc_Mizu_c::Behavior() {
     gWaterHeight = mWaterHeight;
     UpdateModelTransform();
     UpdateClsnTransform();
-    mTextureTransformer.speed = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
     mTextureTransformer.Advance();
     return 1;
 }

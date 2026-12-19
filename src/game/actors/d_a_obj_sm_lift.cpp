@@ -111,7 +111,7 @@ int daObjSm_Lift_c::Behavior() {
                   256);
     } else {
         if (mNodeStep > 0 && mNodeIndex == 1) {
-            if (Vec3_HorzDist(&mPos, &mBasePos) < 0x10000) {
+            if (Vec3_HorzDist(&mPos, &mBasePos) < FX32_CONST(16)) {
                 mMoving = 0;
                 mPauseTimer = 60;
             }

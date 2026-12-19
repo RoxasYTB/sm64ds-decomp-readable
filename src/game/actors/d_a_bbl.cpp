@@ -44,7 +44,7 @@ int daBbl_c::InitResources() {
     if (mJumps == 0) {
         mdCcAc_c.Init(this, 0, 0, DCC_DISABLED, 0);
     } else {
-        mdCcAc_c.Init(this, 0x32000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+        mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     }
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
@@ -52,11 +52,11 @@ int daBbl_c::InitResources() {
     if (mJumps == 0) {
         mFlags |= MFLAG_CLIP_BEHAVIOR;
     } else {
-        mVertAccel = -0x4000;
-        mTerminalVelocity = -0x3c000;
+        mVertAccel = -FX32_CONST(4);
+        mTerminalVelocity = -FX32_CONST(60);
     }
     mStateTimer = 0;
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     if (mJumps != 0) {
         SetState(&sJumpState);
@@ -96,7 +96,7 @@ int daBbl_c::Behavior() {
             return 1;
     }
 
-    if (IsTooFarAwayFromPlayer(0x5dc000)) {
+    if (IsTooFarAwayFromPlayer(FX32_CONST(1500))) {
         if (mJumps != 0)
             MarkForDestruction();
         return 1;
@@ -172,7 +172,7 @@ int daBbl_c::EnterFountain() {
 int daBbl_c::ExecuteFountain() {
     if (mStateTimer == 0) {
         mStateTimer = 180;
-        Vector3 spawnPos(mPos.x, mPos.y + 0x78000, mPos.z);
+        Vector3 spawnPos(mPos.x, mPos.y + FX32_CONST(120), mPos.z);
         dActor_c::Spawn(ACTOR_BUBBLE, 0, spawnPos, &mPrevAngle, mAreaId, -1);
     }
     return 1;
@@ -182,7 +182,7 @@ int daBbl_c::ExecuteFountain() {
  * and a 135-frame fuse. */
 int daBbl_c::EnterJump() {
     mHorzSpeed = 0;
-    mSpeed.y = 0x14000;
+    mSpeed.y = FX32_CONST(20);
     mStateTimer = 135;
     return 1;
 }
@@ -196,17 +196,17 @@ int daBbl_c::EnterJump() {
 int daBbl_c::ExecuteJump() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         if (mHorzSpeed == 0) {
-            mHorzSpeed = 0x16000;
-            mSpeed.y = 0x32000;
+            mHorzSpeed = FX32_CONST(22);
+            mSpeed.y = FX32_CONST(50);
         } else {
             ApproachLinear(mHorzSpeed, 0x8000, 0x3000);
             mSpeed.y = mSpeed.y * -7 / 10;
         }
     }
     mFireParticle = Particle::System::New(mFireParticle, kPtclLavaBubbleFlame, mPos.x,
-                                          mPos.y + 0x37000, mPos.z, 0, 0);
+                                          mPos.y + FX32_CONST(55), mPos.z, 0, 0);
     mSmokeParticle = Particle::System::New(mSmokeParticle, kPtclLavaBubbleSmoke, mPos.x,
-                                           mPos.y + 0x37000, mPos.z, 0, 0);
+                                           mPos.y + FX32_CONST(55), mPos.z, 0, 0);
     if (mStateTimer == 0)
         MarkForDestruction();
     return 1;

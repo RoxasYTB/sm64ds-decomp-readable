@@ -107,7 +107,7 @@ void daObjBkKillerdai_c::Kill() {
     Vector3 pos;
     Vector3 dustPos;
     fx32 x = mPos.x;
-    fx32 y = mPos.y + 0x96000;
+    fx32 y = mPos.y + FX32_CONST(150);
     fx32 z = mPos.z;
     pos.x = x;
     pos.y = y;
@@ -145,13 +145,13 @@ s32 daObjBkKillerdai_c::Render() {
 /* mPos.y is widened through a long long before the spawn-height add; a
  * plain add misses. */
 s32 daObjBkKillerdai_c::Behavior() {
-    if (UpdateKillByMegaChar(0x2000, 0, 0, 0xc8000))
+    if (UpdateKillByMegaChar(0x2000, 0, 0, FX32_CONST(200)))
         return 1;
     if (!dActor_c::FindWithID(mSpawnedUniqueID)) {
         daPly_c *player = ClosestPlayer();
         int dist = Vec3_HorzDist(&mPos, &player->mPos);
         s16 ang = Vec3_HorzAngle(&mPos, &player->mPos);
-        if (AngleDiff(ang, mAngle.y) < 0x2000 && dist > 0x320000 && dist < 0x5dc000) {
+        if (AngleDiff(ang, mAngle.y) < 0x2000 && dist > 0x320000 && dist < FX32_CONST(1500)) {
             long long yll = mPos.y;
             int z = mPos.z;
             int x = mPos.x;
@@ -191,7 +191,7 @@ s32 daObjBkKillerdai_c::InitResources() {
     }
     if (course == 7) {
         if (gCurrentStarId == 1 || IsStarCollectedInCurLevel(1) == 0) {
-            if (mPos.y >= 0xdac000)
+            if (mPos.y >= FX32_CONST(3500))
                 return 0;
         }
     }

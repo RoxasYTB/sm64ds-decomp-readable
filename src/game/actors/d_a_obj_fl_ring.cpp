@@ -163,7 +163,7 @@ s32 daObjFl_Ring_c::Behavior() {
             v[0] = mPos.x;
             v[1] = mPos.y;
             v[2] = mPos.z;
-            v[1] = mPos.y + 0x1f4000;
+            v[1] = mPos.y + FX32_CONST(500);
             s = (daObj_volcanoCannon_c *)dActor_c::Spawn(ACTOR_OBJ_VOLCANO_CANNON, 0, *(Vector3 *)v, 0, mAreaId, -1);
             s->mSpawner = this;
             s->mKillPosY = mPos.y;
@@ -176,10 +176,10 @@ s32 daObjFl_Ring_c::Behavior() {
     mPrevAngle.y += mPrevAngle.z;
     mAngle.y = mPrevAngle.y;
 
-    mMeshCollider.SetClipRadius(0x780000);
-    mMeshCollider.SetClipOffsetY(0x1000);
+    mMeshCollider.SetClipRadius(FX32_CONST(1920));
+    mMeshCollider.SetClipOffsetY(FX32_ONE);
     UpdateModelPosAndRotY();
-    if (IsClsnInRange(0x780000, 0x1000) != 0)
+    if (IsClsnInRange(FX32_CONST(1920), FX32_ONE) != 0)
         UpdateClsnPosAndRot();
 
     mTriggered = 0;

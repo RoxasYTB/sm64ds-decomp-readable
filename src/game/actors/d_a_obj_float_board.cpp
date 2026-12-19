@@ -87,7 +87,7 @@ int daObjFloatBoard_c::UpdateWaterY() {
     /* Staged through locals: direct member stores schedule differently. */
     int vx = mPos.x;
     int vz = mPos.z;
-    int vy = mPos.y + 0x64000;
+    int vy = mPos.y + FX32_CONST(100);
     vec.x = vx;
     vec.y = vy;
     vec.z = vz;
@@ -150,7 +150,7 @@ int daObjFloatBoard_c::Behavior() {
     short s, co;
     short val1, val2;
 
-    mMeshCollider.SetClipRadius(0x300000);
+    mMeshCollider.SetClipRadius(FX32_CONST(768));
 
     if (UpdateWaterY() != 0) {
         if (ApproachLinear(mSinkOffset, mRider != 0 ? -0x28000 : 0, 0x5000) != 0) {
@@ -234,14 +234,14 @@ int daObjFloatBoard_c::InitResourcesFrom(daObjFloatBoard_c_Resources *fp) {
         vz = mPos.z;
         vx = mPos.x;
         {
-            int t = vy + 0x50000;
+            int t = vy + FX32_CONST(80);
             v.x = vx;
             v.y = t;
             v.z = vz;
         }
         rg.SetObjAndPos(v, this);
         if (rg.DetectClsn()) {
-            mFallbackWaterY = rg.clsnY + 0x3e000;
+            mFallbackWaterY = rg.clsnY + FX32_CONST(62);
         }
     }
     return 1;

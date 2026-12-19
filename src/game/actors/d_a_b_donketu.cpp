@@ -57,7 +57,7 @@ int daBDonketu_c::InitResources() {
 
         {
             int tz = mPos.z;
-            int ty = mPos.y + 0x32000;
+            int ty = mPos.y + FX32_CONST(50);
             int tx = mPos.x;
             probe.x = tx;
             probe.y = ty;
@@ -148,7 +148,7 @@ void daBDonketu_c::UpdateDeathState() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x64000;
+    pos.y += FX32_CONST(100);
     UntrackAndSpawnStar(mTrackStarID, (mStarID | 0x40) & 0xff, pos, 4);
 }
 
@@ -161,7 +161,7 @@ void daBDonketu_c::UpdateRunState() {
         if (mStateTimer == 9)
             mStateTimer = 0;
     } else {
-        mHorzSpeed = 0x14000;
+        mHorzSpeed = FX32_CONST(20);
         if (mStateTimer > 0x23)
             mStateTimer = 0;
     }

@@ -177,8 +177,8 @@ int daBmb_c::InitResources()
     mVariant = (unsigned char)(param1 & 7);
     mNoticeAngle = 0x2000;
     BeginWalk();
-    mdCc_c.Init(this, 0x3c000, 0x50000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0xa6d380);
-    mTerminalVelocity = -0x37000;
+    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(80), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0xa6d380);
+    mTerminalVelocity = -FX32_CONST(55);
 
     if (mVariant == 2) {
         /* Variant 2 starts inert: set the cylinder's flags bit 2 and clear
@@ -203,7 +203,7 @@ int daBmb_c::InitResources()
     mScale.z = FX32_ONE;
     mCarrier = 0;
     mTurnCount = 0;
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mShouldRender = 1;
     mCarryMatrix = 0;
@@ -266,7 +266,7 @@ int daBmb_c::Behavior()
                 spin.x = -0x2000;
                 spin.y = 0;
                 spin.z = 0;
-                KillByInvincibleChar(spin, *player, 0x32000);
+                KillByInvincibleChar(spin, *player, FX32_CONST(50));
                 UpdatePos(&mdCc_c);
                 UpdateWMClsn(mWithMeshClsn, 0);
                 mdCc_c.Clear();
@@ -275,7 +275,7 @@ int daBmb_c::Behavior()
 
             UpdatePos(&mdCc_c);
             if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP && gCurrentStarId == 3) {
-                if (mHorzSpeed == 0x5000) {
+                if (mHorzSpeed == FX32_CONST(5)) {
                     UpdateWMClsn(mWithMeshClsn, 3);
                 } else {
                     UpdateWMClsn(mWithMeshClsn, 2);
@@ -367,10 +367,10 @@ void daBmb_c::BeginWalk() {
     if (mVariant == 1)
         mHorzSpeed = 0;
     else
-        mHorzSpeed = 0x5000;
-    mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, 0, 0x1000, 0);
+        mHorzSpeed = FX32_CONST(5);
+    mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTurnTimer = 512;
-    mVertAccel = -0x2000;
+    mVertAccel = -FX32_CONST(2);
     mCarrier = 0;
 }
 
@@ -397,7 +397,7 @@ void daBmb_c::State0() {
             NoticePlayer();
             if (mChasePlayer != 0) {
                 mHorzSpeed = 0;
-                mSpeed.y = 0x14000;
+                mSpeed.y = FX32_CONST(20);
                 mState = STATE_NOTICE_HOP;
             } else {
                 if (mVariant == 5) {
@@ -405,8 +405,8 @@ void daBmb_c::State0() {
                     ApproachLinear(mPrevAngle.y, ang, 0x200);
                     mAngle.y = mPrevAngle.y;
                 } else {
-                    if (mTurnTimer == 0 || Vec3_Dist(&mPos, &mHomePos) >= 0x500000) {
-                        mHorzSpeed = 0x5000;
+                    if (mTurnTimer == 0 || Vec3_Dist(&mPos, &mHomePos) >= FX32_CONST(1280)) {
+                        mHorzSpeed = FX32_CONST(5);
                         BeginTurn();
                     }
                 }
@@ -440,7 +440,7 @@ void daBmb_c::BeginTurn() {
     daPly_c *o = mChasePlayer;
     if (o == 0) {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
-        if (Vec3_Dist(&mPos, &mHomePos) >= 0x500000)
+        if (Vec3_Dist(&mPos, &mHomePos) >= FX32_CONST(1280))
             return;
         unsigned int r = RandomIntInternal(&gActorRng);
         mTargetAngY += (short)(r >> 0x10);
@@ -461,10 +461,10 @@ void daBmb_c::BeginTurn() {
 
 void daBmb_c::State1() {
     if (mChasePlayer == 0) {
-        mAnmModel.speed = 0x800;
+        mAnmModel.speed = FX32_CONST(0.5);
         ApproachLinear(mPrevAngle.y, mTargetAngY, 0x400);
     } else {
-        mAnmModel.speed = 0x1000;
+        mAnmModel.speed = FX32_ONE;
         ApproachLinear(mPrevAngle.y, mTargetAngY, 0x800);
     }
     mAngle.y = mPrevAngle.y;
@@ -491,7 +491,7 @@ void daBmb_c::State2() {
     }
     if (mWithMeshClsn.IsOnGround()) {
         if (mChasePlayer == 0) {
-            mHorzSpeed = 0x5000;
+            mHorzSpeed = FX32_CONST(5);
         }
         BeginTurn();
     } else {
@@ -506,7 +506,7 @@ void daBmb_c::BeginCarried() {
     mState = STATE_CARRIED;
     mVertAccel = 0;
     mHorzSpeed = 0;
-    mAnmModel.SetAnim((BCA_File *)gBmbCarryAnimFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBmbCarryAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     LightFuse(0x96);
     mdCc_c.flags |= DCC_CHAR_MOVEMENT;
     mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
@@ -570,8 +570,8 @@ void daBmb_c::BeginThrown() {
     mHorzSpeed = a1.v[idx];
     mSpeed.y = a2.v[idx];
     mState = STATE_THROWN;
-    mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, 0, 0x1000, 0);
-    mVertAccel = -0x2000;
+    mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mVertAccel = -FX32_CONST(2);
 }
 
 /* ==========================================================================
@@ -634,11 +634,11 @@ void daBmb_c::BeginRespawn() {
 
     mdCc_c.flags &= ~(DCC_CHAR_MOVEMENT | DCC_EXPLOSION);
     mdCc_c.flags |= DCC_CHAR_PROJECTILE;
-    mdCc_c.radius = 0x3c000;
-    mdCc_c.height = 0x50000;
+    mdCc_c.radius = FX32_CONST(60);
+    mdCc_c.height = FX32_CONST(80);
 
-    mWithMeshClsn.SetRadius(0x32000);
-    mWithMeshClsn.SetHeight(0x32000);
+    mWithMeshClsn.SetRadius(FX32_CONST(50));
+    mWithMeshClsn.SetHeight(FX32_CONST(50));
     param1 = 0;
 }
 
@@ -657,7 +657,7 @@ static inline int IsVsMode(void) {
 
 void daBmb_c::State5()
 {
-    if (DistToCPlayer() < 0x7d0000)
+    if (DistToCPlayer() < FX32_CONST(2000))
         return;
     if ((mFlags & MFLAG_OFF_SCREEN) == 0) {
         if (!IsVsMode())
@@ -678,7 +678,7 @@ void daBmb_c::NoticePlayer() {
     mChasePlayer = 0;
     pl = ClosestPlayer();
     if (!pl) return;
-    if (Vec3_Dist(&mPos, &pl->mPos) > 0x190000)
+    if (Vec3_Dist(&mPos, &pl->mPos) > FX32_CONST(400))
         return;
     {
         const Vector3 &p = pl->mPos;
@@ -776,7 +776,7 @@ void daBmb_c::UpdateAttachedPose() {
                     Vector3_16 head = (const Vector3_16 &)eater->mHeadBoneRot;
                     rot.y = rot.y + 0x1800 - head.y;
                     p.x += FX_SinIdx((u16)rot.y >> 4) * 0x3c;
-                    p.y += 0x14000;
+                    p.y += FX32_CONST(20);
                     p.y += FX_SinIdx((u16)head.y >> 4) * 0x1e;
                     p.z += FX_CosIdx((u16)rot.y >> 4) * 0x3c;
                 }
@@ -820,7 +820,7 @@ void daBmb_c::UpdateShadow() {
     mMatrix.t.y = v >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mMatrix, mScale.x * 0x50, 0x1e000, 0xf);
+    DropShadowRadHeight(mShadowModel, mMatrix, mScale.x * 0x50, FX32_CONST(30), 0xf);
 }
 
 /* ==========================================================================
@@ -989,7 +989,7 @@ void daBmb_c::Explode() {
     mdCc_c.flags &= ~DCC_YOSHI_TONGUE;
     y = mPos.y;
     z = mPos.z;
-    w = y + 0x78000;
+    w = y + FX32_CONST(120);
     v.x = mPos.x;
     v.y = w;
     v.z = z;
@@ -998,7 +998,7 @@ void daBmb_c::Explode() {
         mCoinType = 0;
     }
     PlayBank3SoundAt(NCS_SE_SCT_BMH_EXPLOSION, &mCamSpacePos);
-    v.y = mPos.y + 0x64000;
+    v.y = mPos.y + FX32_CONST(100);
     Particle::System::NewSimple(kPtclBobOmbExplodeA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeB, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeC, v.x, v.y, v.z);
@@ -1011,7 +1011,7 @@ void daBmb_c::Explode() {
         w.x = mPos.x;
         w.y = mPos.y;
         w.z = mPos.z;
-        mCarrier->Hurt(w, 2, 0xc000, 1, 0, 1);
+        mCarrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1);
         mCarrier = 0;
     } else if (mdCc_c.otherOwner) {
         dActor_c *a = dActor_c::FindWithID(mdCc_c.otherOwner);
@@ -1021,7 +1021,7 @@ void daBmb_c::Explode() {
                 w.x = mPos.x;
                 w.y = mPos.y;
                 w.z = mPos.z;
-                ((daPly_c *)a)->Hurt(w, mHurtDamage, 0xc000, 1, 0, 1);
+                ((daPly_c *)a)->Hurt(w, mHurtDamage, FX32_CONST(12), 1, 0, 1);
             }
         }
     }
@@ -1030,7 +1030,7 @@ void daBmb_c::Explode() {
         w.x = mPos.x;
         w.y = mPos.y;
         w.z = mPos.z;
-        mEatingPlayer->Hurt(w, mHurtDamage, 0xc000, 1, 0, 1);
+        mEatingPlayer->Hurt(w, mHurtDamage, FX32_CONST(12), 1, 0, 1);
         mEatingPlayer->ClearMouthObject();
         mEatingPlayer = 0;
     }
@@ -1060,7 +1060,7 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
 void daBmb_c::ExplodeWhenFallenBelowHome() {
     if ((unsigned char)(mVariant + 0xfe) > 1)
         return;
-    if (mPos.y >= mHomePos.y - 0x12c000)
+    if (mPos.y >= mHomePos.y - FX32_CONST(300))
         return;
     {
         unsigned short v = mFuse;
@@ -1113,9 +1113,9 @@ int daBmb_c::UpdateEatenByYoshi() {
         if (mVariant == 2) {
             mVariant = 3;
             mState = STATE_WALK;
-            mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBmbWalkAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             mTurnTimer = 512;
-            mVertAccel = -0x2000;
+            mVertAccel = -FX32_CONST(2);
             mdCc_c.flags &= ~DCC_CHAR_MOVEMENT;
         }
 

@@ -77,7 +77,7 @@ void daObjCtMecha11_c::UpdateShadow() {
     int s = FX_CosIdx((u16)mAngle.x >> 4);
     int sa = s < 0 ? -s : s;
     int scaled = FX_MUL(sa, 0x26c000);
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x12c000, 0x32000, scaled + 0x50000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + 0x50000, 0xf);
 }
 
 void daObjCtMecha11_c::UpdateModel() {
@@ -121,12 +121,12 @@ int daObjCtMecha11_c::Behavior() {
             }
         }
     }
-    mMeshCollider.SetClipRadius(0x180000);
-    mMeshCollider.SetClipOffsetY(0x1000);
+    mMeshCollider.SetClipRadius(FX32_CONST(384));
+    mMeshCollider.SetClipOffsetY(FX32_ONE);
     mAngle.x += mPrevAngle.x;
     UpdateModel();
     UpdateShadow();
-    if (IsClsnInRange(0x180000, 0x1000))
+    if (IsClsnInRange(FX32_CONST(384), FX32_ONE))
         UpdateClsnPosAndRot();
     return 1;
 }
@@ -145,7 +145,7 @@ int daObjCtMecha11_c::InitResources() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    v.y = v.y - 0xa000;
+    v.y = v.y - FX32_CONST(10);
     dBgCh_Gnd rg;
     rg.SetObjAndPos(v, 0);
     mFloorPosY = v.y;

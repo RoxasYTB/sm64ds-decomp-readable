@@ -68,7 +68,7 @@ s32 daObjTdWater_c::InitResources() {
     /* The BMD the SharedFilePtr is holding: the ROM re-reads it out of the
        descriptor rather than reusing LoadFile's return value. */
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTdObjWaterModelFile.filePtr, sObjTdWaterTexAnim);
-    mTextureTransformer.SetFile(sObjTdWaterTexAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sObjTdWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
@@ -83,7 +83,7 @@ s32 daObjTdWater_c::InitResources() {
 }
 
 s32 daObjTdWater_c::Behavior() {
-    mTextureTransformer.speed = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
     mTextureTransformer.Advance();
 
     UpdateModelPosAndRotY();

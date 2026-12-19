@@ -71,7 +71,7 @@ int daObjWc_Obj04_c::InitResources() {
 
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj04_c::Behavior() {
-    mMeshCollider.SetClipRadius(0x100000);
+    mMeshCollider.SetClipRadius(FX32_CONST(256));
 
     switch (mState) {
     case 0:

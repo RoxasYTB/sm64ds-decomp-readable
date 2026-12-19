@@ -104,12 +104,12 @@ void daBttBk_c::HandleCollision() {
     v2.y = v.y;
     v2.z = v.z;
     PoofDustAt(v2);
-    int t = mPos.y + 0x64000;
+    int t = mPos.y + FX32_CONST(100);
     v3.x = v.x;
     v.y = t;
     v3.y = t;
     v3.z = v.z;
-    SpawnCoins(v3, 5, 0xf000, 0);
+    SpawnCoins(v3, 5, FX32_CONST(15), 0);
     Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
     MarkForDestruction();
 }
@@ -130,7 +130,7 @@ void daBttBk_c::UpdateModelTransform() {
         if (hasBit14 != false) {
             if (carrier->mCarryMatrix != 0) {
 
-                int tx = 0xc000, ty = 0x2000, tz = 0;
+                int tx = FX32_CONST(12), ty = FX32_CONST(2), tz = 0;
                 t.x = tx;
                 t.y = ty;
                 t.z = tz;
@@ -152,7 +152,7 @@ void daBttBk_c::UpdateModelTransform() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y = pos.y + 0x14000;
+    pos.y = pos.y + FX32_CONST(20);
     dBgCh_Gnd rg;
     rg.SetObjAndPos(pos, 0);
     int groundY = pos.y;
@@ -169,7 +169,7 @@ void daBttBk_c::UpdateModelTransform() {
         if (sv < 0)
             sv = -sv;
         int result = FX_MUL(sv, 0x28000);
-        DropShadowScaleXYZ(mShadowModel, mShadowMtx, 0x96000, 0x32000, result + 0x96000, 15);
+        DropShadowScaleXYZ(mShadowModel, mShadowMtx, FX32_CONST(150), FX32_CONST(50), result + 0x96000, 15);
     }
 }
 
@@ -211,7 +211,7 @@ int daBttBk_c::StateCarriedMain() {
         Vector3 vec2;
         int x = mPos.x;
         int z = mPos.z;
-        int y = mPos.y + 0xb4000;
+        int y = mPos.y + FX32_CONST(180);
         vec.x = x;
         vec.y = y;
         vec.z = z;
@@ -231,7 +231,7 @@ int daBttBk_c::StateCarriedMain() {
             v3.z = zz;
             vec.y = y2;
             v3.y = y2;
-            SpawnCoins(v3, 5, 0xf000, 0);
+            SpawnCoins(v3, 5, FX32_CONST(15), 0);
         }
 
         Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
@@ -255,7 +255,7 @@ int daBttBk_c::StateFallMain() {
         int v = mSpeed.y * -60;
         mSpeed.y = v / 100;
     } else if (mWithMeshClsn.IsOnGround()) {
-        mSpeed.y = 0xc000;
+        mSpeed.y = FX32_CONST(12);
     }
     UpdatePos(&mdCcAc_c);
     HandleCollision();
@@ -266,7 +266,7 @@ int daBttBk_c::StateFallMain() {
 
 /* State 0 enter. */
 int daBttBk_c::StateFallInit() {
-    mSpeed.y = 0xc000;
+    mSpeed.y = FX32_CONST(12);
     mWithMeshClsn.SetLimMovFlag();
     mState = STATE_FALL;
     return 1;
@@ -317,9 +317,9 @@ int daBttBk_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gBattaBlockModelFile);
     mModel.SetFile(file, 1, 1);
     mShadowModel.InitCuboid();
-    mdCcAc_c.Init(this, 0x64000, 0x78000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_YOSHI_TONGUE);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(120), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_YOSHI_TONGUE);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     {
         int spawnY;
         pos.x = mPos.x;
@@ -337,7 +337,7 @@ int daBttBk_c::InitResources() {
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mCarrier = 0;
     SetState(STATE_FALL);
     UpdateModelTransform();
@@ -352,7 +352,7 @@ void daBttBk_c::OnTurnIntoEgg(daPly_c &player) {
     Vector3 vec2;
     int x = mPos.x;
     int z = mPos.z;
-    int y = mPos.y + 0xb4000;
+    int y = mPos.y + FX32_CONST(180);
     vec.x = x;
     vec.y = y;
     vec.z = z;

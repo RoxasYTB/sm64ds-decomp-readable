@@ -111,7 +111,7 @@ s32 daObjFl_KomaU_c::Behavior() {
                 ((daPly_c *)actor)->Burn();
         }
 
-        out.y += 0x64000;
+        out.y += FX32_CONST(100);
         mParticleID[0][i] =
             Particle::System::New(mParticleID[0][i], kPtclFireBarA, out.x, out.y, out.z, 0, 0);
         mParticleID[1][i] =
@@ -131,7 +131,7 @@ s32 daObjFl_KomaU_c::InitResources() {
 
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlKomaUFiles.model), 1, -1);
     for (i = 0; i < 8; i++)
-        mColliders[i].Init(mPos, 0x4b000, 0x96000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+        mColliders[i].Init(mPos, FX32_CONST(75), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sFlKomaUFiles.collision), mClsnMat, 0x199,

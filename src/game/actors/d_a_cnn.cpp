@@ -133,7 +133,7 @@ int daCnn_c::InitResources() {
     mBarrelRestY = mModel.data.bones[1].transY;
     mVariant = param1 & 3;
     mTimer = 0;
-    mPos.y -= 0x50000;
+    mPos.y -= FX32_CONST(80);
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
@@ -147,14 +147,14 @@ int daCnn_c::InitResources() {
         mTargetAngleY = mAngle.y;
         mState = STATE_AIM;
         PickNextAim();
-        mdCcAc_c.Init(this, 0xa0000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        mdCcAc_c.Init(this, FX32_CONST(160), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     } else {
-        mPos.y -= 0x190000;
+        mPos.y -= FX32_CONST(400);
         mTargetAngleY = mAngle.z;
         mTargetPitch = 0x2000;
         mState = STATE_WAIT_FOR_RIDER;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-        mdCcAc_c.Init(this, 0x50000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        mdCcAc_c.Init(this, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     }
 
     dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
@@ -250,7 +250,7 @@ void daCnn_c::StateFire() {
         mTimer -= 1;
 
     closest = ClosestPlayer();
-    if (Vec3_Dist(&mPos, &closest->mPos) >= 0x800000)
+    if (Vec3_Dist(&mPos, &closest->mPos) >= FX32_CONST(2048))
         return;
 
     timer = mTimer;
@@ -268,7 +268,7 @@ void daCnn_c::StateFire() {
         int idx;
 
         pos = mPos;
-        pos.y += 0x80000;
+        pos.y += FX32_CONST(128);
 
         {
             dActor_c *spawned = dActor_c::Spawn(kWaterBombActorID, 3, pos, 0, mAreaId, -1);
@@ -395,7 +395,7 @@ void daCnn_c::StateLoad() {
         int x, y, z;
         /* z first (statement order) colors y into r2 like the ROM */
         z = mPos.z;
-        y = mPos.y + 0xd0000;
+        y = mPos.y + FX32_CONST(208);
         rider = mPlayer;
         x = mPos.x;
         rider->mPos.x = x;
@@ -419,7 +419,7 @@ void daCnn_c::StateLoad() {
 
     switch (mLoadStep) {
     case LOAD_STEP_RISE:
-        mPos.y += 0xa000;
+        mPos.y += FX32_CONST(10);
         if (mPos.y < mSpawnPos.y)
             break;
         mPos.y = mSpawnPos.y;
@@ -428,7 +428,7 @@ void daCnn_c::StateLoad() {
         quakePos.x = mPos.x;
         quakePos.y = mPos.y;
         quakePos.z = mPos.z;
-        Earthquake(quakePos, 0x1f4000);
+        Earthquake(quakePos, FX32_CONST(500));
         Sound::PlayBank3(NCS_SE_SCT_THO_SET1, mCamSpacePos);
         break;
 
@@ -464,18 +464,18 @@ void daCnn_c::StateLoad() {
 
     case LOAD_STEP_LOWER: {
         u8 settled = 0;
-        mPos.y -= 0x32000;
+        mPos.y -= FX32_CONST(50);
         if (ApproachLinear(mAngle.x, 0, 0x800))
             settled++;
         if (ApproachLinear(mAngle.y, mHomeAngleY, 0x800))
             settled++;
         if (settled != 2)
             break;
-        if (mPos.y > mSpawnPos.y - 0x190000)
+        if (mPos.y > mSpawnPos.y - FX32_CONST(400))
             break;
         mState = STATE_WAIT_FOR_RIDER;
         mdCcAc_c.flags &= ~DCC_DISABLED;
-        mPos.y = mSpawnPos.y - 0x190000;
+        mPos.y = mSpawnPos.y - FX32_CONST(400);
         mPlayer = 0;
         mAngle.y = mHomeAngleY;
         mPrevAngle.y = mAngle.y;

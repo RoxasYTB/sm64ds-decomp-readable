@@ -665,8 +665,8 @@ void StaffRoll::ShowTheEnd() {
     /* 0x1d8/0x1d9 and the position: see DrawTheEnd. */
     endActive = 1;
     endVisible = 1;
-    endX = 524288;
-    endY = 393216;
+    endX = FX32_CONST(128);
+    endY = FX32_CONST(96);
 }
 
 void StaffRoll::HideTheEnd() {
@@ -1099,7 +1099,7 @@ void StaffRoll::OrbitStarAtSwoopEnd(int idx) {
     a = FX_SinCosTable_[(arr[idx].heading >> 4) * 2];
     b = arr[idx].radius;
     arr[idx].y = FX_MUL(a, b) + 0x66000;
-    if (arr[idx].radius > 0x18000) {
+    if (arr[idx].radius > FX32_CONST(24)) {
         arr[idx].radius = arr[idx].radius - 0x10;
     }
     arr[idx].heading += 0x200;
@@ -1133,9 +1133,9 @@ void StaffRoll::FlyStarToTarget(int i) {
         this->stars[i].step += 1;
         this->stars[i].delay = 0;
         this->stars[i].heading = 0xc000;
-        this->stars[i].radius = 0x20000;
-        this->stars[i].x = 0xe0000;
-        this->stars[i].y = 0x46000;
+        this->stars[i].radius = FX32_CONST(32);
+        this->stars[i].x = FX32_CONST(224);
+        this->stars[i].y = FX32_CONST(70);
         return;
     }
 
@@ -1159,9 +1159,9 @@ void StaffRoll::StartStarSwoop(int i) {
         this->stars[i].delay = this->stars[i].delay - 1;
         return;
     }
-    this->stars[i].x = -0x10000;
-    this->stars[i].y = -0x10000;
-    this->stars[i].speed = 0x2000;
+    this->stars[i].x = -FX32_CONST(16);
+    this->stars[i].y = -FX32_CONST(16);
+    this->stars[i].speed = FX32_CONST(2);
     this->stars[i].heading = 0;
     this->stars[i].delay = 0;
     this->stars[i].step = this->stars[i].step + 1;
@@ -1206,7 +1206,7 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
             this->stars[i].y += FX_MUL(tv, spd);
         }
 
-        if (this->stars[i].speed >= 0x2000)
+        if (this->stars[i].speed >= FX32_CONST(2))
             this->stars[i].speed -= 0x120;
 
         dx = (this->stars[i].targetX - this->stars[i].x) >> 12;
@@ -1260,7 +1260,7 @@ void StaffRoll::StarStep8FlyInAndOrbit(int i) {
             this->stars[j].step = 1;
             this->stars[j].loops = 0;
             this->stars[j].phase = 0;
-            this->stars[j].radius = 0x38000;
+            this->stars[j].radius = FX32_CONST(56);
             this->stars[j].heading = sStarStep8ArrivalHeadings[j];
             this->stars[j].orbitTravel = 0;
             this->stars[j].angSpeed = 0x200;
@@ -1307,7 +1307,7 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
             this->holdOrbit == 0) {
             this->stars[i].phase += 1;
             this->stars[i].flyTimer = 0;
-            this->stars[i].speed = 0x2000;
+            this->stars[i].speed = FX32_CONST(2);
         }
 
         if (this->CountUnlockedCharacters() != 3)
@@ -1320,7 +1320,7 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
             return;
         this->stars[i].phase += 1;
         this->stars[i].flyTimer = 0;
-        this->stars[i].speed = 0x2000;
+        this->stars[i].speed = FX32_CONST(2);
         return;
     }
 
@@ -1333,15 +1333,15 @@ void StaffRoll::StarStep7OrbitAndLeave(int i) {
         this->stars[i].step += 1;
         this->stars[i].loops = 0;
         this->stars[i].phase = 0;
-        this->stars[i].radius = 0x38000;
+        this->stars[i].radius = FX32_CONST(56);
         this->stars[i].heading = 0;
         this->stars[i].delay = sStarStep7ReturnOrder[i] << 6;
-        this->stars[i].x = -0x10000;
+        this->stars[i].x = -FX32_CONST(16);
         this->stars[i].y = 0;
         this->stars[i].angSpeed = 0x100;
-        this->stars[i].speed = 0x5800;
-        this->stars[i].targetX = 0x80000;
-        this->stars[i].targetY = 0x28000;
+        this->stars[i].speed = FX32_CONST(5.5);
+        this->stars[i].targetX = FX32_CONST(128);
+        this->stars[i].targetY = FX32_CONST(40);
     }
 }
 
@@ -1380,7 +1380,7 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
             spd = this->stars[idx].speed;
             this->stars[idx].y += FX_MUL(tv, spd);
         }
-        if (this->stars[idx].speed <= -0x2000)
+        if (this->stars[idx].speed <= -FX32_CONST(2))
             this->stars[idx].speed += 0x120;
         {
             int dx = (this->stars[idx].targetX - this->stars[idx].x) >> 12;
@@ -1444,7 +1444,7 @@ void StaffRoll::StarStep6FlyInAndOrbit(int idx) {
                 this->stars[j].step++;
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
-                this->stars[j].radius = 0x38000;
+                this->stars[j].radius = FX32_CONST(56);
                 this->stars[j].heading = sStarStep6ArrivalHeadings[j];
                 if (this->CountUnlockedCharacters() == 3) {
                     if (j == 2)
@@ -1494,9 +1494,9 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         this->stars[i].flyTimer = 0;
 
         if (i == 0 || i == 3) {
-            this->stars[i].speed = 0x2000;
+            this->stars[i].speed = FX32_CONST(2);
         } else {
-            this->stars[i].speed = -0x2000;
+            this->stars[i].speed = -FX32_CONST(2);
         }
 
         if (this->CountUnlockedCharacters() != 3)
@@ -1504,7 +1504,7 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         if (i != 2)
             return;
         if (this->holdOrbit == 0)
-            this->stars[i].speed = 0x2000;
+            this->stars[i].speed = FX32_CONST(2);
         return;
     }
 
@@ -1526,7 +1526,7 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         this->stars[i].step++;
         this->stars[i].loops = 0;
         this->stars[i].phase = 0;
-        this->stars[i].radius = 0x38000;
+        this->stars[i].radius = FX32_CONST(56);
         this->stars[i].heading = 0x8000;
         this->stars[i].delay = (u16)(sStarStep5ReturnOrder[i] << 6);
 
@@ -1536,12 +1536,12 @@ void StaffRoll::StarStep5OrbitAndLeave(int i) {
         }
     }
 
-    this->stars[i].x = 0x110000;
+    this->stars[i].x = FX32_CONST(272);
     this->stars[i].y = 0;
     this->stars[i].angSpeed = 0x100;
-    this->stars[i].speed = 0x5800;
-    this->stars[i].targetX = 0x80000;
-    this->stars[i].targetY = 0x28000;
+    this->stars[i].speed = FX32_CONST(5.5);
+    this->stars[i].targetX = FX32_CONST(128);
+    this->stars[i].targetY = FX32_CONST(40);
 }
 
 void StaffRoll::StarStep4FlyInAndOrbit(int i) {
@@ -1571,7 +1571,7 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
             this->stars[i].y += FX_MUL(tv, spd);
         }
 
-        if (this->stars[i].speed <= -0x2000)
+        if (this->stars[i].speed <= -FX32_CONST(2))
             this->stars[i].speed += 0x120;
 
         dx = (this->stars[i].targetX - this->stars[i].x) >> 12;
@@ -1637,7 +1637,7 @@ void StaffRoll::StarStep4FlyInAndOrbit(int i) {
                 this->stars[j].step++;
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
-                this->stars[j].radius = 0x38000;
+                this->stars[j].radius = FX32_CONST(56);
                 this->stars[j].heading = sStarStep4ArrivalHeadings[j];
                 if (this->CountUnlockedCharacters() == 3) {
                     if (j == 2)
@@ -1693,7 +1693,7 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
 
         this->stars[i].phase++;
         this->stars[i].flyTimer = 0;
-        this->stars[i].speed = -0x2000;
+        this->stars[i].speed = -FX32_CONST(2);
         return;
     }
 
@@ -1706,7 +1706,7 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
 
     {
         this->stars[i].step++;
-        this->stars[i].radius = 0x38000;
+        this->stars[i].radius = FX32_CONST(56);
         this->stars[i].heading = 0x8000;
         this->stars[i].phase = 0;
         this->stars[i].loops = 0;
@@ -1718,12 +1718,12 @@ void StaffRoll::StarStep3OrbitAndLeave(int i) {
         }
     }
 
-    this->stars[i].x = 0x110000;
+    this->stars[i].x = FX32_CONST(272);
     this->stars[i].y = 0;
     this->stars[i].angSpeed = 0x100;
-    this->stars[i].speed = 0x5800;
-    this->stars[i].targetX = 0x80000;
-    this->stars[i].targetY = 0x28000;
+    this->stars[i].speed = FX32_CONST(5.5);
+    this->stars[i].targetX = FX32_CONST(128);
+    this->stars[i].targetY = FX32_CONST(40);
 }
 
 /* recovered: the third of the three per-star approach/orbit updaters in this
@@ -1763,7 +1763,7 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
             this->stars[i].y += FX_MUL(tv, spd);
         }
 
-        if (this->stars[i].speed >= 0x2000)
+        if (this->stars[i].speed >= FX32_CONST(2))
             this->stars[i].speed -= 0x120;
 
         dx = (this->stars[i].targetX - this->stars[i].x) >> 12;
@@ -1829,7 +1829,7 @@ void StaffRoll::StarStep2FlyInAndOrbit(int i) {
                 this->stars[j].step++;
                 this->stars[j].loops = 0;
                 this->stars[j].phase = 0;
-                this->stars[j].radius = 0x38000;
+                this->stars[j].radius = FX32_CONST(56);
                 this->stars[j].heading = sStarStep2ArrivalHeadings[j];
                 this->stars[j].orbitTravel = 0;
             }
@@ -1874,9 +1874,9 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
         this->stars[i].flyTimer = 0;
 
         if (i == 1 || i == 3) {
-            this->stars[i].speed = 0x2000;
+            this->stars[i].speed = FX32_CONST(2);
         } else {
-            this->stars[i].speed = -0x2000;
+            this->stars[i].speed = -FX32_CONST(2);
         }
         return;
     }
@@ -1896,15 +1896,15 @@ void StaffRoll::StarStep1OrbitAndLeave(int i) {
         this->stars[i].step += 1;
         this->stars[i].loops = 0;
         this->stars[i].phase = 0;
-        this->stars[i].radius = 0x38000;
+        this->stars[i].radius = FX32_CONST(56);
         this->stars[i].heading = 0;
         this->stars[i].delay = (unsigned short)(sStarStep1ReturnOrder[i] << 6);
-        this->stars[i].x = -0x10000;
+        this->stars[i].x = -FX32_CONST(16);
         this->stars[i].y = 0;
         this->stars[i].angSpeed = 0x100;
-        this->stars[i].speed = 0x5800;
-        this->stars[i].targetX = 0x80000;
-        this->stars[i].targetY = 0x28000;
+        this->stars[i].speed = FX32_CONST(5.5);
+        this->stars[i].targetX = FX32_CONST(128);
+        this->stars[i].targetY = FX32_CONST(40);
     }
 }
 
@@ -1912,7 +1912,7 @@ void StaffRoll::RearmStarOrbit(int i) {
     if (this->stars[i].frame != 0x10)
         return;
     this->stars[i].step++;
-    this->stars[i].radius = 0x38000;
+    this->stars[i].radius = FX32_CONST(56);
     this->stars[i].heading = sStarOrbitStartHeadings[i];
     this->stars[i].phase = 0;
     this->stars[i].loops = 0;
@@ -2125,8 +2125,8 @@ void StaffRoll::HoldStarFrames() {
 void StaffRoll::CenterStar3() {
     if (this->stars[3].active == 0)
         return;
-    this->stars[3].x = 0x80000;
-    this->stars[3].y = 0x60000;
+    this->stars[3].x = FX32_CONST(128);
+    this->stars[3].y = FX32_CONST(96);
     this->stars[3].delay = 0;
     this->stars[3].state = 1;
     this->stars[3].kiraDefParam = 0xccc;
@@ -2136,8 +2136,8 @@ void StaffRoll::CenterStar3() {
 void StaffRoll::CenterStar2() {
     if (!this->stars[2].active)
         return;
-    this->stars[2].x = 0x80000;
-    this->stars[2].y = 0x60000;
+    this->stars[2].x = FX32_CONST(128);
+    this->stars[2].y = FX32_CONST(96);
     this->stars[2].delay = 0;
     this->stars[2].state = 1;
     this->stars[2].kiraDefParam = 0xccc;
@@ -2147,8 +2147,8 @@ void StaffRoll::CenterStar2() {
 void StaffRoll::CenterStar1() {
     if (this->stars[1].active == 0)
         return;
-    this->stars[1].x = 0x80000;
-    this->stars[1].y = 0x60000;
+    this->stars[1].x = FX32_CONST(128);
+    this->stars[1].y = FX32_CONST(96);
     this->stars[1].delay = 0;
     this->stars[1].state = 1;
     this->stars[1].kiraDefParam = 0xccc;
@@ -2160,8 +2160,8 @@ void StaffRoll::CenterStar0() {
     int i;
     if (c->active == 0)
         return;
-    c->x = 0x80000;
-    c->y = 0x60000;
+    c->x = FX32_CONST(128);
+    c->y = FX32_CONST(96);
     c->delay = 0;
     c->state = 1;
     c->kiraDefParam = 0xccc;
@@ -2182,8 +2182,8 @@ void StaffRoll::ActivateStars() {
         this->stars[i].visible = 0;
         this->stars[i].heading = 0;
         this->stars[i].pad_38 = 0;
-        this->stars[i].x = 0x80000;
-        this->stars[i].y = 0x60000;
+        this->stars[i].x = FX32_CONST(128);
+        this->stars[i].y = FX32_CONST(96);
         this->stars[i].delay = i << 6;
         this->stars[i].frameTimer = 0;
         this->stars[i].kiraTimer = 0;
@@ -2436,14 +2436,14 @@ void daDemo_c::anmModel_c::SetAnimEntry(const AnimEntry *table, unsigned char en
     mAnimEntry = entry;
     e = &table[mAnimEntry];
     flags = (e->loop == 0) ? 0x40000000 : 0;
-    ((dExtAnmModel_c *)this)->SetAnim((BCA_File *)(mAnimFiles[e->anim]->filePtr), flags, 0x1000, 0);
+    ((dExtAnmModel_c *)this)->SetAnim((BCA_File *)(mAnimFiles[e->anim]->filePtr), flags, FX32_ONE, 0);
     {
         dExtAnmTexPat_c *ts = mTexSeq;
         s8 idx;
         if (ts == 0) return;
         idx = e->texSeq;
         if (idx < 0) return;
-        ts->SetFile(*(BTP_File *)mTexSeqFiles[idx]->filePtr, flags, 0x1000, 0);
+        ts->SetFile(*(BTP_File *)mTexSeqFiles[idx]->filePtr, flags, FX32_ONE, 0);
     }
 }
 
@@ -2470,7 +2470,7 @@ int daDemo_c::anmModel_c::LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePt
     for (i = 0; i < mNumAnimFiles; i++) {
         dExtFrameCtrl_c::LoadFile(*mAnimFiles[i]);
     }
-    SetAnim((BCA_File *)(mAnimFiles[0]->filePtr), 0, 0x1000, 0);
+    SetAnim((BCA_File *)(mAnimFiles[0]->filePtr), ANIM_LOOP, FX32_ONE, 0);
     if (texByte) {
         mTexSeq = new dExtAnmTexPat_c;
         if (mTexSeq == 0)
@@ -2482,7 +2482,7 @@ int daDemo_c::anmModel_c::LoadFiles(SharedFilePtr *mdl, int nAnims, SharedFilePt
             BTP_File *btp = dExtAnmTexPat_c::LoadFile(*mTexSeqFiles[i]);
             dExtAnmTexPat_c::Prepare(*(BMD_File *)bmd, *btp);
         }
-        mTexSeq->SetFile(*(BTP_File *)mTexSeqFiles[0]->filePtr, 0, 0x1000, 0);
+        mTexSeq->SetFile(*(BTP_File *)mTexSeqFiles[0]->filePtr, ANIM_LOOP, FX32_ONE, 0);
     }
     mSnapToFloor = (u8)snapToFloor;
     return 1;
@@ -2657,7 +2657,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
         }
         VEC_Add(&this->mPos, &gCamera->pos, &this->mPos);
         if (first > 0x2bc) {
-            this->mPos.y -= 0x96000;
+            this->mPos.y -= FX32_CONST(150);
         }
         if (first != sLastCameraFlightSoundFrame) {
             PlayBank3SoundAt(NCS_SE_SCT_BIRD_FLY, &this->mCamSpacePos);
@@ -2671,7 +2671,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
     this->mOpacity = 0x1f;
     if ((*flag) == 0) {
         /* First call stores the look-at point and registers ~Vector3(). */
-        static __attribute__((aligned(8))) Vector3 sLookTarget(0xffdd6000, 0xbe4000, 0x2ae000);
+        static __attribute__((aligned(8))) Vector3 sLookTarget(0xffdd6000, FX32_CONST(3044), FX32_CONST(686));
         SteerTowardPoint(&sLookTarget, 0x20);
     } else {
         /* sCameraFlightViewTarget is a statically initialized .data VecFx32 (a
@@ -2716,9 +2716,9 @@ int daDemo_c::PlaceFromRecord(unsigned char *p) {
     this->mPrevAngle.y = this->mAngle.y;
     this->mPrevAngle.z = this->mAngle.z;
     this->mMagnitude = p[0xc] << 12;
-    this->mScale.x = 0xb33;
-    this->mScale.y = 0xb33;
-    this->mScale.z = 0xb33;
+    this->mScale.x = FX32_CONST(0.7);
+    this->mScale.y = FX32_CONST(0.7);
+    this->mScale.z = FX32_CONST(0.7);
     rv = mAnmModel->numFramesAndFlags;
     u32 rnd = RandomIntInternal(&gActorRng.value);
     mAnmModel->currFrame = ((unsigned short)(FX_MUL((int)((rnd >> 20) & 0xfff), rv) >> 12)) << 12;
@@ -2753,7 +2753,7 @@ int daDemo_c::UpdateDescent(int a, int arg) {
         mParticleID[1] = 0;
         mParticleID[2] = 0;
     }
-    if (this->mPos.y >= 0x514000) {
+    if (this->mPos.y >= FX32_CONST(1300)) {
         if (mRate < 0x3c000) {
             mRate += 0x5000;
         }
@@ -2773,7 +2773,7 @@ int daDemo_c::UpdateDescent(int a, int arg) {
         struct Vector3 pos;
         int z = this->mPos.z;
         int x = this->mPos.x;
-        int y = this->mPos.y + 0x50000;
+        int y = this->mPos.y + FX32_CONST(80);
         pos.x = x;
         pos.y = y;
         pos.z = z;
@@ -2799,7 +2799,7 @@ int daDemo_c::UpdateFadeIn(int a, int arg) {
         struct Vector3 pos;
         int z = this->mPos.z;
         int x = this->mPos.x;
-        int y = this->mPos.y + 0x50000;
+        int y = this->mPos.y + FX32_CONST(80);
         pos.x = x;
         pos.y = y;
         pos.z = z;
@@ -2814,9 +2814,9 @@ int daDemo_c::UpdateFadeIn(int a, int arg) {
 }
 
 int daDemo_c::UpdateSpin() {
-    this->mScale.x = 0x3000;
-    this->mScale.y = 0x3000;
-    this->mScale.z = 0x3000;
+    this->mScale.x = FX32_CONST(3);
+    this->mScale.y = FX32_CONST(3);
+    this->mScale.z = FX32_CONST(3);
     this->mAngle.y += 0x400;
     this->mOpacity = 0x1f;
 
@@ -2858,8 +2858,8 @@ int daDemo_c::UpdateViewSpaceMessage(unsigned char *in, int sel) {
     if (a != 0 && sel == gKuppaScriptFrame) {
         Vector3 *p = ((simpleModel_c *)this->mModel)->mScale;
         p->x = -0x5d00;
-        p->y = 0x1800;
-        p->z = -0x16000;
+        p->y = FX32_CONST(1.5);
+        p->z = -FX32_CONST(22);
         this->mAngle.x = 0;
         this->mAngle.y = -0x4c40;
         this->mAngle.z = 0;
@@ -2905,9 +2905,9 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     }
 
     /* First call stores each view-space endpoint and registers ~Vector3(). */
-    static Vector3 sViewStart(0x2800, 0xfffee900, -0x4200);
-    static Vector3 sViewEnd(0x3300, 0xfffee900, -0x5e00);
-    static Vector3 sViewIdle(0x4c00, -0xf200, -0xff00);
+    static Vector3 sViewStart(0x2800, 0xfffee900, -FX32_CONST(4.125));
+    static Vector3 sViewEnd(0x3300, 0xfffee900, -FX32_CONST(5.875));
+    static Vector3 sViewIdle(0x4c00, -FX32_CONST(15.125), -0xff00);
 
     if (f1 != 0) {
         base = &sViewStart;
@@ -3235,7 +3235,7 @@ int daDemo_c::Behavior()
                 s32 xx = this->mPos.x;
                 s32 yy = this->mPos.y;
                 s32 zz = this->mPos.z;
-                s32 probeY = yy + 0x96000;
+                s32 probeY = yy + FX32_CONST(150);
                 v.x = xx;
                 v.y = probeY;
                 v.z = zz;
@@ -3333,9 +3333,9 @@ int daDemo_c::InitResources()
                 ->LoadFiles(&gBirdModelFile, 1, sDemoBirdAnimList, 0, 0, 0, -1) == 0)
             return 0;
     }
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     return 1;
 }
 

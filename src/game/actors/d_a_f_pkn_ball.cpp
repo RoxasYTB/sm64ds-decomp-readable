@@ -159,7 +159,7 @@ void daFPknBall_c::UpdateVisuals() {
     Vec3_Asr(&shadowPos, &pos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, shadowPos.x, shadowPos.y, shadowPos.z);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0x28000, 0x64000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(40), FX32_CONST(100), 0xf);
 }
 
 int daFPknBall_c::Render() {
@@ -207,7 +207,7 @@ int daFPknBall_c::Behavior() {
             dustPos1 = mPos;
             if (mMirrored != 0)
                 dustPos1.x *= -1;
-            dustPos1.y += 0x50000;
+            dustPos1.y += FX32_CONST(80);
             dustArg1 = dustPos1;
             DisappearPoofDustAt(dustArg1);
         } else {
@@ -232,15 +232,15 @@ int daFPknBall_c::Behavior() {
                     /* Knocked away from the hitter: a short hop into death state 8. */
                     mFlags &= ~0x10000001;
                     mPrevAngle.y = Vec3_HorzAngle(&((dActor_c *)hitActor)->mPos, &mPos);
-                    mHorzSpeed = 0xa000;
-                    mSpeed.y = 0x28000;
+                    mHorzSpeed = FX32_CONST(10);
+                    mSpeed.y = FX32_CONST(40);
                     mDeathTimer = 30;
                     mSpinRateX = 0;
                     mSpinRateY = 0;
                     mSpinRateZ = 0;
                     mDeathState = ENEMY_DEATH_INVINCIBLE_CHAR;
-                    mVertAccel = -0x2000;
-                    mTerminalVelocity = -0x32000;
+                    mVertAccel = -FX32_CONST(2);
+                    mTerminalVelocity = -FX32_CONST(50);
                     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
                     sparkPos = mPos;
                     sparkPos.y += OnAimedAtWithEgg();
@@ -261,7 +261,7 @@ int daFPknBall_c::Behavior() {
                             dustPos2 = mPos;
                             if (mMirrored != 0)
                                 dustPos2.x *= -1;
-                            dustPos2.y += 0x50000;
+                            dustPos2.y += FX32_CONST(80);
                             dustArg2 = dustPos2;
                             DisappearPoofDustAt(dustArg2);
                         }
@@ -308,7 +308,7 @@ int daFPknBall_c::Behavior() {
             dustPos3 = mPos;
             if (mMirrored != 0)
                 dustPos3.x *= -1;
-            dustPos3.y += 0x50000;
+            dustPos3.y += FX32_CONST(80);
             dustArg3 = dustPos3;
             DisappearPoofDustAt(dustArg3);
         }
@@ -325,13 +325,13 @@ int daFPknBall_c::Behavior() {
 int daFPknBall_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x28000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mStateTimer = 0;
     mUnusedAngle = 0;
     mDistanceFlown = 0;
-    mMaxDistance = 0x5dc000;
+    mMaxDistance = FX32_CONST(1500);
     mVariant = param1 & 7;
     mTrailEffect = 0;
     mSparkEffect = 0;

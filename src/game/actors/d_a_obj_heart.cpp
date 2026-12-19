@@ -95,7 +95,7 @@ s32 daObjHeart_c::Behavior() {
 
     if (mHealTimer > 45)
         spin = 0x8000;
-    ApproachAsymptoticMinStep(&mAnimSpeed, spin, 0x400, 0x2000, 0x80);
+    ApproachAsymptoticMinStep(&mAnimSpeed, spin, 0x400, FX32_CONST(2), 0x80);
     mAnmModel.speed = mAnimSpeed;
     mAnmModel.Advance();
     mdCcAc_c.Clear();
@@ -105,8 +105,8 @@ s32 daObjHeart_c::Behavior() {
 
 s32 daObjHeart_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mAnimSpeed = 0x1000;
     UpdateModelMatrix();
     return 1;

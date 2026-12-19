@@ -87,7 +87,7 @@ int daObjC0_Switch_c::InitResources() {
     BMD_File *mdl = dExtSimpleModel_c::LoadFile(gC0SwitchModelFile);
     mModel.SetFile(mdl, 1, -1);
     if (gSaveBlock.file.flags2 & 0x80000) {
-        mPos.y -= 0x64000;
+        mPos.y -= FX32_CONST(100);
         mPressed = 1;
     }
     UpdateModelPosAndRotY();
@@ -129,7 +129,7 @@ s32 daObjC0_Switch_c::CleanupResources() {
 void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
     if (mPressed)
         return;
-    mPos.y -= 0x64000;
+    mPos.y -= FX32_CONST(100);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mPressed = 1;

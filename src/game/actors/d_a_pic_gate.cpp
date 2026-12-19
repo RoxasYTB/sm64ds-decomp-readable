@@ -198,9 +198,9 @@ void daPicGate_c::HitTest() {
         return;
     }
 
-    if (oa.z <= 0xa000)
+    if (oa.z <= FX32_CONST(10))
         return;
-    if (ob.z > 0xa000)
+    if (ob.z > FX32_CONST(10))
         return;
     if (mWaveTimer != 0)
         return;
@@ -208,14 +208,14 @@ void daPicGate_c::HitTest() {
     y = ob.y << 3;
     ob.x = x;
     ob.y = y;
-    if (x < -0x46000)
+    if (x < -FX32_CONST(70))
         return;
     raw = param1;
     nib = raw & 15;
     lim = (nib + 1) * 0x64000 + 0x46000;
     if (x > lim)
         return;
-    if (y < -0xc8000)
+    if (y < -FX32_CONST(200))
         return;
     nib = (raw >> 4) & 15;
     lim = (nib + 1) * 0x64000 + 0xc8000;
@@ -432,7 +432,7 @@ void daPicGate_c::DrawFlat() {
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     LoadMaterial();
 
-    G3_Scale(0x20000, 0x20000, 0x20000);
+    G3_Scale(FX32_CONST(32), FX32_CONST(32), FX32_CONST(32));
     G3_Begin(GX_BEGIN_QUADS);
 
     for (i = 0, p = mCorners; i < 4; i++, p++) {
@@ -489,7 +489,7 @@ void daPicGate_c::DrawRippleEnvMapped() {
     G3_MultMtx43(&modelView);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&modelView);
-    G3_TexCoord(0x40000, 0x40000);
+    G3_TexCoord(FX32_CONST(64), FX32_CONST(64));
     G3_LightVector(GX_LIGHTID_3, 0, 0, -0x1000);
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     {
@@ -509,7 +509,7 @@ void daPicGate_c::DrawRippleEnvMapped() {
         G3_TexPlttBase(m3->pltAddr, (GXTexFmt)((m3->param >> 26) & 7));
     }
     REG_POLYGON_ATTR = 0x01000088 | ((((u8)((param1 >> 8) & 0x1f)) == 7) ? 0x14 : 0x1f) << 16;
-    G3_Scale(0x10000, 0x10000, 0x10000);
+    G3_Scale(FX32_CONST(16), FX32_CONST(16), FX32_CONST(16));
 
     for (i = 0; i < mCols - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);

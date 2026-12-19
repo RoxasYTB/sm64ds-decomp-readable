@@ -112,20 +112,20 @@ int daPgMthr_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     /* Cylinder 260 x 300. Flags 0x4800004 / vuln 0x900000. */
-    mdCcAc_c.Init(this, 0x104000, 0x12c000, 0x4800004, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
+    mdCcAc_c.Init(this, FX32_CONST(260), FX32_CONST(300), 0x4800004, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
     ChangeState(STATE_STAND);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     /* Mesh radius and height 50.0. */
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     Vector3 pos;
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x14000;
+    pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
     if (ground.DetectClsn())
@@ -189,9 +189,9 @@ void daPgMthr_c::CallStateUpdate() {
 
 /* State 0 enter. Idle anim, stopped, not talking. */
 int daPgMthr_c::StateStandEnter() {
-    mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gPenguinWait1TextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gPenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHorzSpeed = 0;
     mPlayer = 0;
     mCurrentStateId = 0;
@@ -226,8 +226,8 @@ int daPgMthr_c::StateStandUpdate() {
 }
 
 int daPgMthr_c::StateTalkEnter() {
-    mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
+    mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
     mTalkStep = 0;
     mTalkTimer = 60;
     mCurrentStateId = 1;
@@ -249,7 +249,7 @@ int daPgMthr_c::StateTalkUpdate() {
         if (ApproachLinear(mAngle.y, Vec3_HorzAngle(&mPos, &mPlayer->mPos), 0x514)) {
             Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
             Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0x300000, -0x480000);
+            Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(768), -FX32_CONST(1152));
             {
                 Vector3 mouth;
                 mouth.x = gScratchMtx.t.x;
@@ -293,10 +293,10 @@ int daPgMthr_c::StateTalkUpdate() {
 int daPgMthr_c::StateFollowEnter() {
     if (mPlayer == 0 && mGaveStar == 0)
         ChangeState(STATE_STAND);
-    mHorzSpeed = 0x5000;
-    mAnmModel.SetAnim((BCA_File *)gPenguinWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gPenguinAngryTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mHorzSpeed = FX32_CONST(5);
+    mAnmModel.SetAnim((BCA_File *)gPenguinWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gPenguinAngryTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mCurrentStateId = 2;
     return 1;
 }
@@ -327,7 +327,7 @@ void daPgMthr_c::UpdateModelAndShadow() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x140000, 0x50000, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), 0xf);
     if (mLookAngX != 0 || mLookAngY != 0) {
         Matrix4x3 *bone = &mAnmModel.data.transforms[LOOK_BONE];
         gScratchMtx = *bone;
@@ -345,7 +345,7 @@ void daPgMthr_c::UpdateFloorAndWalls(dBgCh_Actr *w) {
         floor->surface.CopyNormalTo(n);
         if (n.y != 0) {
             int s = FX_MUL(n.x, mSpeed.x) + FX_MUL(n.z, mSpeed.z);
-            mSpeed.y = -(FX_Div(s, n.y) + 0x8000);
+            mSpeed.y = -(FX_Div(s, n.y) + FX32_CONST(8));
         }
     }
     if (w->IsOnWall() != 0) {
@@ -403,7 +403,7 @@ void daPgMthr_c::TurnHeadToward(char *b) {
 
     if (dist < LOOK_RANGE && AngleDiff(horzAngle, mAngle.y) < 0x1400) {
         tz = who->mPos.z;
-        ty = who->mPos.y + 0x640000;
+        ty = who->mPos.y + FX32_CONST(1600);
         tx = who->mPos.x;
         lookTarget.x = tx;
         lookTarget.z = tz;

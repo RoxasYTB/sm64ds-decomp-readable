@@ -60,11 +60,11 @@ s32 daObjHmBskt_c::InitResources() {
     mVertAccel = 0;
     mTerminalVelocity = 0;
     mHorzSpeed = 0;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
 
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
@@ -75,7 +75,7 @@ s32 daObjHmBskt_c::InitResources() {
     starPos.x = mPos.x;
     starPos.y = mPos.y;
     starPos.z = mPos.z;
-    starPos.y += 0x3c000;
+    starPos.y += FX32_CONST(60);
     mStarActor = dActor_c::Spawn(ACTOR_STAR, (u8)(param1 & 15) | 0x50, starPos, 0, mAreaId, -1);
 
     return 1;
@@ -91,7 +91,7 @@ s32 daObjHmBskt_c::Behavior() {
         CheckLanding(&mWithMeshClsn);
 
         Vector3 pos = mPos;
-        pos.y += 0x3c000;
+        pos.y += FX32_CONST(60);
         dActor_c *star = mStarActor;
         star->mPos.x = pos.x;
         star->mPos.y = pos.y;
@@ -128,7 +128,7 @@ void daObjHmBskt_c::CheckLanding(dBgCh_Actr *clsn) {
     mStarActor->MarkForDestruction();
     int px = mPos.x;
     int pz = mPos.z;
-    int py = mPos.y + 0x96000;
+    int py = mPos.y + FX32_CONST(150);
     Vector3 p(px, py, pz);
     dActor_c::Spawn(ACTOR_STAR, (unsigned char)(param1 & 15) | 0x20, p, 0, mAreaId, -1);
     Particle::System::NewSimple(kPtclBlockBreakA, mPos.x, mPos.y, mPos.z);

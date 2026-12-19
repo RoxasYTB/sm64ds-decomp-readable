@@ -141,13 +141,13 @@ int daPkn_c::InitResources()
         return 0;
     if (mModel.SetFile((BMD_File *)gAbukuModelFile.filePtr, 1, -1) == 0)
         return 0;
-    mdCcAc_c1.Init(this, 0x32000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x423e0);
-    mdCcAc_c2.Init(this, 0x82000, 0x64000, DCC_CHAR_MOVEMENT, 0x423e0);
+    mdCcAc_c1.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x423e0);
+    mdCcAc_c2.Init(this, FX32_CONST(130), FX32_CONST(100), DCC_CHAR_MOVEMENT, 0x423e0);
     v.x = 0; v.y = 0; v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x46000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mdCcAcPos_c.Init(this, v, FX32_CONST(70), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mState = STATE_WAIT;
     mTargetAngleY = mPrevAngle.y;
     mPlayerDist = 0x7fffffff;
@@ -157,7 +157,7 @@ int daPkn_c::InitResources()
     mStateTimer = 0;
     mCoinType = 3;
     mPlayerAirborne = 0;
-    mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
     mHeadClsnOffset.x = mPos.x;
     mHeadClsnOffset.y = mPos.y;
     mHeadClsnOffset.z = mPos.z;
@@ -184,7 +184,7 @@ int daPkn_c::InitResources()
     mParticleHandle2 = 0;
     mParticleHandle = mParticleHandle2;
     mLoopSoundHandle = 0;
-    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -275,13 +275,13 @@ int daPkn_c::CleanupResources()
 /* -------------------------------------------------------------------------- */
 void daPkn_c::StateWait()
 {
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mClsnEnabled = 1;
     mFlags |= 0x10000000;
-    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
-    if (mPlayerDist < 0x4b0000)
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    if (mPlayerDist < FX32_CONST(1200))
         mState = STATE_SLEEP;
     CheckHits();
 }
@@ -291,10 +291,10 @@ void daPkn_c::StateSleep()
 {
     mClsnEnabled = 1;
     if (mAnmModel.Finished() || mAnmModel.WillHitFrame(0))
-        mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     int thr = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
     if (mPlayerDist < thr && PlayerMovingFast()) {
-        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mState = STATE_WAKE;
         PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
         Particle::System::NewSimple(kPtclPiranhaWakeA, mBubblePos.x, mBubblePos.y, mBubblePos.z);
@@ -302,7 +302,7 @@ void daPkn_c::StateSleep()
         return;
     }
     mLoopSoundHandle = Sound::PlayLong(mLoopSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_PKF_SLEEP_LV, mCamSpacePos, 0);
-    if (mPlayerDist < 0x352000) {
+    if (mPlayerDist < FX32_CONST(850)) {
         Sound::PlaySub(NCS_BGM_PUKKUN, 0, 0x7f, 0x1451, 0);
         mSubSoundFadedOut = 0;
     } else if (mSubSoundFadedOut == 0) {
@@ -371,7 +371,7 @@ void daPkn_c::StateBite()
                     pos1.x = mPos.x;
                     pos1.y = mPos.y;
                     pos1.z = mPos.z;
-                    ((daPly_c *)actor)->Hurt(pos1, 3, 0xc000, 1, 0, 1);
+                    ((daPly_c *)actor)->Hurt(pos1, 3, FX32_CONST(12), 1, 0, 1);
                     return;
                 }
                 if ((flags & 0x40000) == 0)
@@ -436,19 +436,19 @@ void daPkn_c::StateBite()
     pos2.x = mPos.x;
     pos2.y = mPos.y;
     pos2.z = mPos.z;
-    ((daPly_c *)actor)->Hurt(pos2, 3, 0xc000, 1, 0, 1);
+    ((daPly_c *)actor)->Hurt(pos2, 3, FX32_CONST(12), 1, 0, 1);
 }
 
 /* -------------------------------------------------------------------------- */
 void daPkn_c::StateWake()
 {
-    Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, 0xcb33, 0);
+    Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, FX32_CONST(12.7), 0);
     if (CheckHits() != 0) return;
     if (mStateTimer <= 11)
         return;
     if (!mAnmModel.Finished())
         return;
-    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mState = STATE_BITE;
 }
 
@@ -457,7 +457,7 @@ void daPkn_c::StateDoze()
 {
     mClsnEnabled = 1;
     if (mAnmModel.Finished()) {
-        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mState = STATE_SLEEP;
     } else {
         int thresh = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
@@ -475,7 +475,7 @@ void daPkn_c::StateDie()
 {
     Vector3 pos;
 
-    Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, 0xcb33, 0);
+    Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, FX32_CONST(12.7), 0);
     mClsnEnabled = 0;
     if (mStateTimer < 10) {
         pos.x = mPos.x;
@@ -507,16 +507,16 @@ void daPkn_c::StateShrink()
     }
 
     mParticleHandle = Particle::System::New(mParticleHandle, kPtclPiranhaDeathSmokeA, mPos.x,
-                                            mPos.y + 0x1e000, mPos.z, 0, 0);
+                                            mPos.y + FX32_CONST(30), mPos.z, 0, 0);
     mParticleHandle2 = Particle::System::New(mParticleHandle2, kPtclPiranhaDeathSmokeB, mPos.x,
-                                             mPos.y + 0x1e000, mPos.z, 0, 0);
+                                             mPos.y + FX32_CONST(30), mPos.z, 0, 0);
 
     if (scale > 0) {
         scale = scale - 0xa3;
     } else {
         scale = 0;
         if (mCoinType != 0) {
-            Vector3 v(mPos.x, mPos.y + 0x78000, mPos.z);
+            Vector3 v(mPos.x, mPos.y + FX32_CONST(120), mPos.z);
             dActor_c::Spawn(ACTOR_BLUE_COIN, 0, v, 0, mAreaId, -1);
             mCoinType = 0;
         }
@@ -531,11 +531,11 @@ void daPkn_c::StateShrink()
 void daPkn_c::StateGone()
 {
     mClsnEnabled = 0;
-    if (mPlayerDist <= 0x4b0000) return;
+    if (mPlayerDist <= FX32_CONST(1200)) return;
     mState = STATE_REGROW;
     mParticleHandle2 = 0;
     mParticleHandle = mParticleHandle2;
-    mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -586,9 +586,9 @@ int daPkn_c::PlayerMovingFast()
 {
     daPly_c *p = mClosestPlayer;
     if (p == 0) return 0;
-    if (p->mSpeed.y > 0xa000)
+    if (p->mSpeed.y > FX32_CONST(10))
         return 1;
-    return p->mHorzSpeed > 0xa000;
+    return p->mHorzSpeed > FX32_CONST(10);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -614,7 +614,7 @@ int daPkn_c::CheckHits()
                     PlayLandingSound(flags);
                     Die();
                 } else if (JumpedOnByPlayer(mdCcAc_c1, *actor) != 0) {
-                    actor->Bounce(0x28000);
+                    actor->Bounce(FX32_CONST(40));
                     Die();
                 } else if (mdCcAc_c1.hitFlags & DCC_FIRE) {
                     Die();
@@ -623,8 +623,8 @@ int daPkn_c::CheckHits()
                     v.x = mPos.x;
                     v.y = mPos.y;
                     v.z = mPos.z;
-                    actor->Hurt(v, 3, 0xc000, 1, 0, 1);
-                    mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, 0, 0x1000, 0);
+                    actor->Hurt(v, 3, FX32_CONST(12), 1, 0, 1);
+                    mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
                     mAnmModel.SetFlags(0x40000000);
                     mState = STATE_WAKE;
                     PlayBank3SoundAtPosition(NCS_SE_SCT_PKF_AWAKE, &mCamSpacePos);
@@ -656,7 +656,7 @@ int daPkn_c::CheckHits()
                     return 1;
                 }
                 if (JumpedOnByPlayer(mdCcAc_c1, *actor) != 0) {
-                    actor->Bounce(0x28000);
+                    actor->Bounce(FX32_CONST(40));
                     Die();
                     return 1;
                 }
@@ -717,7 +717,7 @@ void daPkn_c::UpdatePose()
        before mHeadClsnOffset.y and ang.x, and no spelling tried (local, index
        local, y read first, split subtraction) gets the ROM's order back. */
     mHeadClsnOffset.y -= FX_SinCosTable_[((u16)ang.x >> 4) << 1] * 0x14 + 0x32000;
-    mHeadClsnOffset.z += 0x32000;
+    mHeadClsnOffset.z += FX32_CONST(50);
 
     bubblePos = mPos;
 
@@ -756,7 +756,7 @@ s32 daPkn_c::OnAimedAtWithEgg()
 void daPkn_c::EnterLunge(int frame)
 {
     mState = STATE_BITE;
-    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnmModel.currFrame = (u16)frame << 12;
 }
 
@@ -766,7 +766,7 @@ void daPkn_c::Die()
 {
     PlayBank3SoundAt(NCS_SE_SCT_PKF_DOWN, &mCamSpacePos);
     mState = STATE_DIE;
-    mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
 /* Six words of section-tail storage no function reads; the ROM keeps them

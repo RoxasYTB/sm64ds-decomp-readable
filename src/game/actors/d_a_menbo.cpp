@@ -179,7 +179,7 @@ void daMenbo_c::HandleContact() {
         return;
     }
     if (JumpedOnByPlayer(mdCcAcPos_c, *(daPly_c *)p)) {
-        ((daPly_c *)p)->Bounce(0x28000);
+        ((daPly_c *)p)->Bounce(FX32_CONST(40));
         mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         return;
@@ -213,7 +213,7 @@ void daMenbo_c::HandleContact() {
         cv.x = mPos.x;
         cv.y = mPos.y;
         cv.z = mPos.z;
-        SpawnCoins(cv, mExtraCoinCount + 1, 0xa000, 0);
+        SpawnCoins(cv, mExtraCoinCount + 1, FX32_CONST(10), 0);
         PoofDust();
         KillAndTrackInDeathTable();
         return;
@@ -221,7 +221,7 @@ void daMenbo_c::HandleContact() {
     hurt.x = mPos.x;
     hurt.y = mPos.y;
     hurt.z = mPos.z;
-    ((daPly_c *)p)->Hurt(hurt, 2, 0xc000, 1, 0, 1);
+    ((daPly_c *)p)->Hurt(hurt, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Ground probe. Mode 2 on course 0x12 skips it and only spawns ripples.
@@ -236,7 +236,7 @@ void daMenbo_c::UpdateSurfaceY() {
     dBgCh_Gnd rg;
     Vector3 v;
     int vz = mPos.z;
-    int vy = mPos.y + 0x32000;
+    int vy = mPos.y + FX32_CONST(50);
     v.x = mPos.x;
     v.y = vy;
     v.z = vz;
@@ -272,7 +272,7 @@ int daMenbo_c::UpdateChaseTarget() {
         v.x = sv[0];
         v.y = sv[1];
         v.z = sv[2];
-        if (Vec3_Dist(&this->mPos, &v) < 0x3ac000) {
+        if (Vec3_Dist(&this->mPos, &v) < FX32_CONST(940)) {
             Vector3 w;
             w.x = v.x;
             w.y = v.y;
@@ -283,7 +283,7 @@ int daMenbo_c::UpdateChaseTarget() {
         }
     }
     if (this->mChaseLatch == 1) {
-        this->mHorzSpeed = 0x9000;
+        this->mHorzSpeed = FX32_CONST(9);
         this->mChaseLatch = 0;
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &this->mAnchorPos);
     }
@@ -309,7 +309,7 @@ int daMenbo_c::St_Idle_Main() {
 int daMenbo_c::St_Idle_Init() {
     mAnimLoops = 0;
     mAnimSpeed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)gMenboWait2AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboWait2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -349,8 +349,8 @@ int daMenbo_c::St_Patrol_Main() {
     a.y = selfY;
     a.z = mPos.z;
     a.y = selfY + 0x64000;
-    in.y = 0x64000;
-    in.z = 0x1f4000;
+    in.y = FX32_CONST(100);
+    in.z = FX32_CONST(500);
 
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, 0x2000);
@@ -382,7 +382,7 @@ int daMenbo_c::St_Patrol_Main() {
         mProbeLatch = (u8)angleSet;
     }
 
-    if (dist > 0x3c0000) {
+    if (dist > FX32_CONST(960)) {
         if (mFarLatch == 0 && mProbeLatch == 0) {
             ha = Vec3_HorzAngle(&mPos, &mAnchorPos);
             mTargetAngleY = ha;
@@ -423,7 +423,7 @@ int daMenbo_c::St_Patrol_Main() {
         mTurnTimer = 10;
         mWanderTimer = 50;
         mSpeedHoldTimer = 30;
-        mHorzSpeed = 0x9000;
+        mHorzSpeed = FX32_CONST(9);
         mAnimSpeed = 0x1000;
     }
 
@@ -431,12 +431,12 @@ int daMenbo_c::St_Patrol_Main() {
 
     if (mTurnTimer == 0 && mSpeedHoldTimer == 0) {
         mAnimSpeed = 0x1000;
-        mHorzSpeed = 0x9000;
+        mHorzSpeed = FX32_CONST(9);
         if (UpdateChaseTarget() == 1) {
             mSpeedHoldTimer = 30;
             mWanderTimer = 30;
-            mAnimSpeed = 0x2000;
-            mHorzSpeed = 0xe000;
+            mAnimSpeed = FX32_CONST(2);
+            mHorzSpeed = FX32_CONST(14);
         }
     }
 
@@ -462,7 +462,7 @@ int daMenbo_c::St_Patrol_Init() {
     mSpeedHoldTimer = 0;
     mWanderTimer = 50;
     mAnimLoops = 0;
-    mAnmModel.SetAnim((BCA_File *)gMenboMove2AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboMove2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -500,7 +500,7 @@ int daMenbo_c::St_WaterRest_Init() {
     r = RandomIntInternal(&gActorRng.value);
     mStateTimer = (short)(((r >> 8) & 0x1f) + 150);
     mAnimSpeed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)gMenboWait1AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -509,7 +509,7 @@ int daMenbo_c::St_WaterRest_Init() {
  * enough, go back to water rest. Off the water, drop the anchor and idle. */
 int daMenbo_c::St_WaterChase_Main() {
     if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 >= 4)
-        mHorzSpeed = 0x19000;
+        mHorzSpeed = FX32_CONST(25);
 
     if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 == 4)
         PlayBank3SoundAtPosition(NCS_SE_SCT_AME_WALK_W, &mCamSpacePos);
@@ -543,7 +543,7 @@ int daMenbo_c::St_WaterChase_Main() {
 
 /* Water-chase entry. The 0x40000000 flag is passed straight through. */
 int daMenbo_c::St_WaterChase_Init() {
-    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnimSpeed = 0x1000;
     mAnimLoops = 0;
     return 1;
@@ -615,7 +615,7 @@ int daMenbo_c::Behavior()
         return 1;
 
     if (mDeathState != ENEMY_DEATH_NONE) {
-        mWithMeshClsn.SetHeight(0xd2000);
+        mWithMeshClsn.SetHeight(FX32_CONST(210));
         UpdateWMClsn(mWithMeshClsn, 0);
         if (UpdateDeath(mWithMeshClsn))
             return 1;
@@ -634,7 +634,7 @@ int daMenbo_c::Behavior()
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            SpawnCoins(v, mExtraCoinCount + 1, 0xa000, 0);
+            SpawnCoins(v, mExtraCoinCount + 1, FX32_CONST(10), 0);
             PoofDust();
             KillAndTrackInDeathTable();
         }
@@ -717,24 +717,24 @@ int daMenbo_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gMenboWait1AnimationFile);
     dExtFrameCtrl_c::LoadFile(gMenboWait2AnimationFile);
 
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
 
     v.x = sMenboCylinderOffset.x;
     v.y = sMenboCylinderOffset.y;
     v.z = sMenboCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, DCC_ENEMY, 0x7eff0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, 0x7eff0);
 
     mAngle.y = mPrevAngle.y;
     mAnimSpeed = 0x1000;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mWithMeshClsn.Init(this, 0xc8000, 0, 0, 0);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
+    mWithMeshClsn.Init(this, FX32_CONST(200), 0, 0, 0);
     mWithMeshClsn.SetNoUpdatePosYFlag();
 
     mCoinType = 1;
     mExtraCoinCount = 2;
-    mVertAccel = -0x3000;
+    mVertAccel = -FX32_CONST(3);
 
     if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
         mSurfaceY = mPos.y;
@@ -747,13 +747,13 @@ int daMenbo_c::InitResources()
 
     {
         dBgCh_Gnd ground;
-        ground.mProbeHeight = 0xbb8000;
+        ground.mProbeHeight = FX32_CONST(3000);
         ground.StartDetectingWater();
         {
             int py = mPos.y;
             int pz = mPos.z;
             int px = mPos.x;
-            int ip = py + 0x32000;
+            int ip = py + FX32_CONST(50);
             pos.x = px;
             pos.y = ip;
             pos.z = pz;

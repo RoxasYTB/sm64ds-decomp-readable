@@ -72,13 +72,13 @@ s32 daKlr_c::InitResources() {
     {
         Vector3 offset;
         offset.x = 0;
-        offset.y = -0x50000;
+        offset.y = -FX32_CONST(80);
         offset.z = 0;
-        mCylClsn.Init(this, offset, 0x78000, 0xa0000, DCC_DISABLED | DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+        mCylClsn.Init(this, offset, FX32_CONST(120), FX32_CONST(160), DCC_DISABLED | DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
     }
     mState = STATE_FLY;
     mStateTimer = 0;
-    mWallClsn.Init(this, 0x32000, 0, 0, 0);
+    mWallClsn.Init(this, FX32_CONST(50), 0, 0, 0);
     mSmokeTrailID = 0;
     return 1;
 }
@@ -115,7 +115,7 @@ s32 daKlr_c::Behavior() {
                         pos.x = mPos.x;
                         pos.y = mPos.y;
                         pos.z = mPos.z;
-                        ((daPly_c *)o)->Hurt(pos, 3, 0xc000, 1, 0, 1);
+                        ((daPly_c *)o)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
                         mState = STATE_SHOT_DOWN;
                         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
                     }
@@ -134,7 +134,7 @@ s32 daKlr_c::Behavior() {
     {
         Vector3 offset;
         offset.x = 0;
-        offset.y = -0x50000;
+        offset.y = -FX32_CONST(80);
         offset.z = 0;
         mCylClsn.SetPosRelativeToActor(offset);
     }
@@ -163,24 +163,24 @@ void daKlr_c::StateFly() {
     Vector3 nose;
     u16 timer = this->mStateTimer;
     if (timer < 40) {
-        this->mHorzSpeed = 0x3000;
+        this->mHorzSpeed = FX32_CONST(3);
         return;
     }
     if (timer < 50) {
         if (timer % 2)
-            this->mHorzSpeed = 0x3000;
+            this->mHorzSpeed = FX32_CONST(3);
         else
-            this->mHorzSpeed = -0x3000;
+            this->mHorzSpeed = -FX32_CONST(3);
         return;
     }
     this->UpdateWMClsn(this->mWallClsn, 0);
-    this->mHorzSpeed = -0x1e000;
+    this->mHorzSpeed = -FX32_CONST(30);
     this->UpdatePosWithHorzSpeedAndAng();
     Vec3_Add(&nose, &this->mPos, &this->mSpeed);
     this->mSmokeTrailID =
         Particle::System::New(this->mSmokeTrailID, kSmokeParticle, nose.x, nose.y, nose.z, 0, 0);
-    this->mHorzSpeed = 0x1e000;
-    if (this->DistToCPlayer() > 0x12c000)
+    this->mHorzSpeed = FX32_CONST(30);
+    if (this->DistToCPlayer() > FX32_CONST(300))
         ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0x200);
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
@@ -216,11 +216,11 @@ void daKlr_c::StateFly() {
 /* State 1: shot down -- pitch over and climb, then burst after 90 frames. */
 void daKlr_c::StateShotDown() {
     if (this->mStateTimer == 0) {
-        this->mHorzSpeed = -0x1e000;
+        this->mHorzSpeed = -FX32_CONST(30);
         this->mCylClsn.flags |= DCC_DISABLED;
     }
     this->mAngle.x += 0x2000;
-    this->mPos.y += 0x14000;
+    this->mPos.y += FX32_CONST(20);
     if (this->mStateTimer <= 90)
         return;
     Particle::System::NewSimple(kBurstParticle, this->mPos.x, this->mPos.y, this->mPos.z);
@@ -237,7 +237,7 @@ void daKlr_c::UpdateModelAndShadow() {
     /* One 0x30-byte block copy. Matrix4x3's own assignment goes member by
        member through Vector3 and comes out 0x18 bytes longer. */
     mModel2.mat4x3 = mModel.mat4x3;
-    DropShadowRadHeight(mShadow, mModel.mat4x3, 0x50000, 0x50000, 15);
+    DropShadowRadHeight(mShadow, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 15);
 }
 
 int daKlr_c::OnAimedAtWithEgg() {

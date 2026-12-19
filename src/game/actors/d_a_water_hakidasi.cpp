@@ -72,8 +72,8 @@ int daWater_Hakidasi_c::State0() {
     player = ClosestPlayer();
     if (player != 0 && player->mIsMetal == 0) { /* daPly_c::mIsMetal */
         dist = DistToCPlayer();
-        if (dist < 0x3e8000) {
-            dist = (0x3e8000 - dist) / 30;
+        if (dist < FX32_CONST(1000)) {
+            dist = (FX32_CONST(1000) - dist) / 30;
             vec.x = 0;
             vec.y = 0;
             vec.z = dist;
@@ -96,7 +96,7 @@ int daWater_Hakidasi_c::State0() {
         }
         mdCcAc_c.Clear();
         mdCcAc_c.dCc_c::Update();
-        if (dist > 0x7d0000 && mRingsPassed < 5) {
+        if (dist > FX32_CONST(2000) && mRingsPassed < 5) {
             mRingsPassed = 0;
         }
     }
@@ -119,7 +119,7 @@ int daWater_Hakidasi_c::State0() {
                     }
                     ring->mSpawner = this;
                     ring->mSpeed.x = 0;
-                    ring->mSpeed.y = 0x5000;
+                    ring->mSpeed.y = FX32_CONST(5);
                     ring->mSpeed.z = 0;
                 }
                 mStateTimer = 80;
@@ -183,7 +183,7 @@ int daWater_Hakidasi_c::State0() {
         rewardPos.x = mPos.x;
         rewardPos.y = mPos.y;
         rewardPos.z = mPos.z;
-        rewardPos.y = rewardPos.y - 0x64000;
+        rewardPos.y = rewardPos.y - FX32_CONST(100);
         mRewardTimer++;
         if (mRewardTimer > 30) {
             dActor_c::Spawn(ACTOR_STAR, mStarID | 0x40, rewardPos, &mAngle, mAreaId, -1);
@@ -263,7 +263,7 @@ s32 daWater_Hakidasi_c::InitResources() {
         (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0)) {
         return 0;
     }
-    mdCcAc_c.Init(this, 0xc8000, 0x190000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState((State *)&sHakidasiState);
     return 1;
 }

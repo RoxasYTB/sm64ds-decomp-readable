@@ -90,7 +90,7 @@ void daManta_c::HurtTouchingPlayer() {
         hit.x = mPos.x;
         hit.y = mPos.y;
         hit.z = mPos.z;
-        ((daPly_c *)actor)->Hurt(hit, 1, 0xc000, 1, 0, 1);
+        ((daPly_c *)actor)->Hurt(hit, 1, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -172,11 +172,11 @@ int daManta_c::ExecuteSwim() {
 
 /* State init. Swim anim at 1.0, empty ring list. */
 int daManta_c::EnterSwim() {
-    mAnmModel.SetAnim((BCA_File *)gMantaSwimAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMantaSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mHitRing = 0;
     mRingWrite = 0;
     mRingRead = 0;
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     int i;
     for (i = 0; i < MANTA_RING_SLOTS; i++)
         mRingIDs[i] = 0;
@@ -300,14 +300,14 @@ int daManta_c::InitResources() {
         mNumNodes = path.NumNodes();
     }
 
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
 
     {
         Vector3 offset;
         offset.x = sMantaHurtOffset.x;
         offset.y = sMantaHurtOffset.y;
         offset.z = sMantaHurtOffset.z;
-        mdCcAcPos_c.Init(this, offset, 0x150000, 0xc8000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+        mdCcAcPos_c.Init(this, offset, FX32_CONST(336), FX32_CONST(200), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     }
 
     {
@@ -325,9 +325,9 @@ int daManta_c::InitResources() {
             mPrevAngle.x = -0xcfd;
             mPrevAngle.y = 0xb50;
             mPrevAngle.z = 0;
-            mPos.x = -0x2048000;
-            mPos.y = -0x708000;
-            mPos.z = 0x29a000;
+            mPos.x = -FX32_CONST(8264);
+            mPos.y = -FX32_CONST(1800);
+            mPos.z = FX32_CONST(666);
             mFlags = 0;
         }
     }

@@ -239,14 +239,14 @@ void daTrsTrap_c::UpdateBookshelf() {
         pp.y = q[1];
         pp.z = q[2];
     }
-    if (pp.x >= -0x5dc000)
+    if (pp.x >= -FX32_CONST(1500))
         mVisible = 0;
     else
         mVisible = 1;
 
     switch (mState) {
     case BOOKSHELF_STATE_WAIT_BOOKS:
-        if ((mBookFlags & 8) == 0 && Vec3_Dist(&mPos, &pp) < 0x320000) {
+        if ((mBookFlags & 8) == 0 && Vec3_Dist(&mPos, &pp) < FX32_CONST(800)) {
             short a = Vec3_HorzAngle(&mPos, &pp);
             if (a <= -0x7000 || a >= 0x7000)
                 mBookFlags |= 8;
@@ -276,7 +276,7 @@ void daTrsTrap_c::UpdateBookshelf() {
     }
         return;
     case BOOKSHELF_STATE_SLIDE:
-        mPos.x += 0x5000;
+        mPos.x += FX32_CONST(5);
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         Sound::PlaySecretSound(this, &mSoundTimer);
         if (mStateTimer > 101)
@@ -359,7 +359,7 @@ void daTrsTrap_c::UpdateStaircase() {
         mState++;
         /* fallthrough */
     case STAIRS_STATE_RISE:
-        mPos.y += 0x8000;
+        mPos.y += FX32_CONST(8);
         mRiseProgress += 8;
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
         if (mRiseProgress <= limit)
@@ -461,12 +461,12 @@ int daTrsTrap_c::InitResources() {
             dx = (bit ^ 1) * 0xc8000;
             if (bit)
                 mVisible = 0;
-            mPos.y = mPos.y - 0x258000 + dx;
+            mPos.y = mPos.y - FX32_CONST(600) + dx;
             pos.x = mPos.x;
             pos.y = mPos.y;
             pos.z = mPos.z;
             for (i = 1; i <= 2; i++) {
-                pos.z -= 0xc8000;
+                pos.z -= FX32_CONST(200);
                 pos.y += dx;
                 sp = dActor_c::Spawn(ACTOR_KAIDAN, 0x100 * i, pos, 0, mAreaId, -1);
                 ((daTrsTrap_c *)sp)->mParentUniqueID = uniqueID;
@@ -532,7 +532,7 @@ int daTrsTrap_c::InitResources() {
         for (; j < 3; j++) {
             base.x = mHomePos.x - sBookSwitchSpawnOffsets[even];
             base.y = mHomePos.y + sBookSwitchSpawnOffsets[odd];
-            base.z = mHomePos.z - 0xb4000;
+            base.z = mHomePos.z - FX32_CONST(180);
             sp = dActor_c::Spawn(actorId, j, base, &v16, mAreaId, neg1);
             ((daBook_c *)sp)->mLinkedActorID = uniqueID;
             even += 2;

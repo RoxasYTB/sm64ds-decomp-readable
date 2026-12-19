@@ -77,14 +77,14 @@ int daEyBm_c::InitResources() {
     if (!mShadowModel.InitCylinder())
         return 0;
 
-    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mWithMeshClsn.Init(this, 0x19000, 0x19000, 0, 0);
+    mdCcAcPos_c.Init(this, sEyBmColliderOffset, FX32_CONST(35), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
+    mWithMeshClsn.Init(this, FX32_CONST(25), FX32_CONST(25), 0, 0);
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mLifeTimer = 150;
     mMatrix = IDENTITY_MATRIX4X3;
     UpdateShadow();
@@ -150,10 +150,10 @@ void daEyBm_c::UpdateShadow() {
     ground.SetObjAndPos(mPos, this);
     fx32 depth;
     if (ground.DetectClsn())
-        depth = (mPos.y - ground.clsnY) + 0x1e000;
+        depth = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
-        depth = 0x1f4000;
-    DropShadowRadHeight(mShadowModel, mMatrix, 0x50000, depth, 0xf);
+        depth = FX32_CONST(500);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(80), depth, 0xf);
 }
 
 /*
@@ -179,7 +179,7 @@ void daEyBm_c::HurtPlayer() {
     position.x = mPos.x;
     position.y = mPos.y;
     position.z = mPos.z;
-    player->Hurt(position, 1, 0xc000, 1, 0, 1);
+    player->Hurt(position, 1, FX32_CONST(12), 1, 0, 1);
     SpawnDestroyEffect();
 }
 

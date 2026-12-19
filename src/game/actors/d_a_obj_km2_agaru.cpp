@@ -93,7 +93,7 @@ s32 daObjKm2_Agaru_c::Behavior() {
         break;
     }
     UpdateModelPosAndRotY();
-    if (IsClsnInRange(0x1f4000, 0))
+    if (IsClsnInRange(FX32_CONST(500), 0))
         UpdateClsnPosAndRot();
     mStoodOn = false;
     return 1;

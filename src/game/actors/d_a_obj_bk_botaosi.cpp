@@ -138,7 +138,7 @@ void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
 
     if (mState == STATE_WOBBLE) {
         if (mWobbleTimer >= 800) {
-            if (other->mPos.y > mPos.y + 0x64000)
+            if (other->mPos.y > mPos.y + FX32_CONST(100))
                 mState++;
         }
     }
@@ -177,7 +177,7 @@ void daObjBk_Botaosi_c::UpdateShadow() {
     }
     if (mState >= STATE_FALL)
         mShadowMat.t.y = mFrontFloorY >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0xc8000, 0x12c000, lean, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(200), FX32_CONST(300), lean, 0xf);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -242,13 +242,13 @@ int daObjBk_Botaosi_c::Behavior() {
                 pos.x = mPos.x;
                 pos.y = mPos.y;
                 pos.z = mPos.z;
-                Earthquake(pos, 0x2000000);
+                Earthquake(pos, FX32_CONST(8192));
                 Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
             }
         } else {
-            mJumpSpeed += 0x2000;
+            mJumpSpeed += FX32_CONST(2);
             mPos.y += mJumpSpeed;
-            int limit = mOriginalPosY + 0x46000;
+            int limit = mOriginalPosY + FX32_CONST(70);
             if (mPos.y > limit) {
                 mPos.y = limit;
             }
@@ -261,7 +261,7 @@ int daObjBk_Botaosi_c::Behavior() {
                 pos.x = mPos.x;
                 pos.y = mPos.y;
                 pos.z = mPos.z;
-                Earthquake(pos, 0x2000000);
+                Earthquake(pos, FX32_CONST(8192));
                 Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
             }
         }
@@ -295,7 +295,7 @@ int daObjBk_Botaosi_c::InitResources() {
     mAngle.y += 0x8000;
     a.x = 0;
     a.y = 0;
-    a.z = -0xfa000;
+    a.z = -FX32_CONST(250);
     b.x = 0;
     b.y = 0;
     b.z = 0;
@@ -303,7 +303,7 @@ int daObjBk_Botaosi_c::InitResources() {
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&a, &gScratchMtx, &b);
     Vec3_Add(&c, &b, &mPos);
-    c.y += 0x14000;
+    c.y += FX32_CONST(20);
     /* The floor probe under the swing's far end. The ROM destroys it on
        each return, which is the scope-exit destructor of this local. */
     dBgCh_Gnd gnd;
@@ -314,7 +314,7 @@ int daObjBk_Botaosi_c::InitResources() {
 
     a.x = 0;
     a.y = 0;
-    a.z = 0x32000;
+    a.z = FX32_CONST(50);
     b.x = 0;
     b.y = 0;
     b.z = 0;
@@ -331,7 +331,7 @@ int daObjBk_Botaosi_c::InitResources() {
     mKnockDir = one;
 
     if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(one) == 0) &&
-        mPos.y >= 0xdac000) {
+        mPos.y >= FX32_CONST(3500)) {
         return 0;
     }
     return 1;

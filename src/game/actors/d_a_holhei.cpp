@@ -147,11 +147,11 @@ int daHolhei_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gHoruheiStruggleAnimationFile);
     dExtFrameCtrl_c::LoadFile(gHoruheiThrowAnimationFile);
     dExtFrameCtrl_c::LoadFile(gHoruheiWalkAnimationFile);
-    mVertAccel = -0x3000;
-    mTerminalVelocity = -0x1e000;
-    mdCc_c.Init(this, 0xc8000, 0xfa000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_EGG);
-    mModel.speed = 0x1000;
-    mMeshClsn.Init(this, 0x118000, 0x118000, 0, 0);
+    mVertAccel = -FX32_CONST(3);
+    mTerminalVelocity = -FX32_CONST(30);
+    mdCc_c.Init(this, FX32_CONST(200), FX32_CONST(250), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_EGG);
+    mModel.speed = FX32_ONE;
+    mMeshClsn.Init(this, FX32_CONST(280), FX32_CONST(280), 0, 0);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
@@ -189,14 +189,14 @@ int daHolhei_c::Behavior()
             int atEdge = 0;
             signed char t = gCurrentSublevel;
             if (t == 0x16) {
-                if (mPos.x > -0x6a4000)
+                if (mPos.x > -FX32_CONST(1700))
                     atEdge = 1;
             } else if (t == 0x15) {
-                if (mPos.z < -0xd0c000)
+                if (mPos.z < -FX32_CONST(3340))
                     atEdge = 1;
             }
             if (atEdge != 0 ||
-                (mHorzSpeed != 0 && IsGoingOffCliff(mMeshClsn, 0x3c000, 0x2888, 0, 1, 0x32000))) {
+                (mHorzSpeed != 0 && IsGoingOffCliff(mMeshClsn, FX32_CONST(60), 0x2888, 0, 1, FX32_CONST(50)))) {
                 mHorzSpeed = 0;
                 mEdgeStop = 1;
                 mPos.x = mPrevPosX;
@@ -291,9 +291,9 @@ void daHolhei_c::UpdateShadow() {
     mShadowMtx.t.y = mPos.y >> 3;
     mShadowMtx.t.z = mPos.z >> 3;
     if (mMeshClsn.IsOnGround() != 0) {
-        DropShadowRadHeight(mShadowModel, mShadowMtx, 0x12c000, 0x32000, 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), 0xf);
     } else {
-        DropShadowRadHeight(mShadowModel, mShadowMtx, 0x12c000, 0x3e8000, 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(1000), 0xf);
     }
 }
 
@@ -303,7 +303,7 @@ void daHolhei_c::UpdateHeldShadow() {
     mShadowMtx.t.x = mHeld->mPos.x >> 3;
     mShadowMtx.t.y = mHeld->mPos.y >> 3;
     mShadowMtx.t.z = mHeld->mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x12c000, 0x32000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(50), 0xf);
 }
 
 /* Coined name. Switches to state p and runs its enter function, if any;
@@ -320,8 +320,8 @@ int daHolhei_c::ChangeState(HolheiState *p) {
 int daHolhei_c::St_TurnHome_Init() {
     mTurnWait = 60;
     mChargeStep = 0;
-    mModel.speed = 0x1000;
-    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
+    mModel.speed = FX32_ONE;
+    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
     return 1;
 }
@@ -342,8 +342,8 @@ int daHolhei_c::St_Walk_Init() {
     mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     mStateTimer =
         (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 0x64);
-    mModel.speed = 0x1000;
-    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
+    mModel.speed = FX32_ONE;
+    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -370,7 +370,7 @@ int daHolhei_c::St_Walk_Main() {
 
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
 
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     pl = ClosestPlayer();
 
     mMoveSound = Sound::PlayLong(mMoveSound, NCS_SEQARC_SCENE, NCS_SE_SCL_HRU_MOVE, mCamSpacePos, 0);
@@ -379,7 +379,7 @@ int daHolhei_c::St_Walk_Main() {
         Vector3 *pos = &pl->mPos;
         plPos = *pos;
 
-        if (Vec3_Dist(&mHomePos, &plPos) < 0x3e8000) {
+        if (Vec3_Dist(&mHomePos, &plPos) < FX32_CONST(1000)) {
             mHorzSpeed = 0;
             ChangeState(&sChargeState);
         }
@@ -422,7 +422,7 @@ int daHolhei_c::St_WallTurn_Main() {
         }
     }
     if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
-        mHorzSpeed = 0xa000;
+        mHorzSpeed = FX32_CONST(10);
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
     return 1;
 }
@@ -441,7 +441,7 @@ int daHolhei_c::St_SlopeTurn_Init() {
 int daHolhei_c::St_SlopeTurn_Main() {
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
     if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
-        mHorzSpeed = 0xa000;
+        mHorzSpeed = FX32_CONST(10);
     else
         mStateTimer = 20;
     if (mStateTimer == 0) {
@@ -454,7 +454,7 @@ int daHolhei_c::St_SlopeTurn_Main() {
 /* Restart the walk animation with the charge not yet begun. */
 int daHolhei_c::St_Charge_Init() {
     mChargeStep = 0;
-    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), 0, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiWalkAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -487,7 +487,7 @@ int daHolhei_c::St_Charge_Main() {
         mTargetAngY = HorzAngleToCPlayer();
         ApproachAngle(&mPrevAngle.y, mTargetAngY, 0x80, 0x200, 0x400);
         if (AngleDiff(mTargetAngY, mAngle.y) < 0x200) {
-            mHorzSpeed = 0x1e000;
+            mHorzSpeed = FX32_CONST(30);
             mChargeStep = 1;
             mChasePos.x = pos.x;
             mChasePos.y = pos.y;
@@ -501,10 +501,10 @@ int daHolhei_c::St_Charge_Main() {
         int s = mChargeStep;
         if (s != 0) {
             if (s == 1) {
-                if (Vec3_Dist(&mPos, &mChasePos) < 0x3c000)
+                if (Vec3_Dist(&mPos, &mChasePos) < FX32_CONST(60))
                     mChargeStep = 2;
             } else {
-                if (Vec3_Dist(&mPos, &mChasePos) > 0xc8000)
+                if (Vec3_Dist(&mPos, &mChasePos) > FX32_CONST(200))
                     ChangeState(&sTurnHomeState);
             }
         }
@@ -521,7 +521,7 @@ int daHolhei_c::St_Grabbed_Init() {
    holder's facing, mark the cylinder, and hop if param1 is 2. */
 int daHolhei_c::St_Grabbed_Main() {
     if (mGrabAnim == 0 && IsFlagSet(this, 0x4000)) {
-        mModel.SetAnim((BCA_File *)(gHoruheiStruggleAnimationFile.filePtr), 0, 0x1000, 0);
+        mModel.SetAnim((BCA_File *)(gHoruheiStruggleAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
         mGrabAnim = 1;
     }
     if (IsFlagSet(this, 0x400) || IsFlagSet(this, 0x2000) || !IsFlagSet(this, 0x100)) {
@@ -530,8 +530,8 @@ int daHolhei_c::St_Grabbed_Main() {
         mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         ChangeState(&sHolheiThrownState);
         if (mHeld->param1 == PLAYER_CHAR_WARIO) {
-            mSpeed.y = 0x50000;
-            mHorzSpeed = 0x14000;
+            mSpeed.y = FX32_CONST(80);
+            mHorzSpeed = FX32_CONST(20);
         }
         mHeld = 0;
     }
@@ -540,10 +540,10 @@ int daHolhei_c::St_Grabbed_Main() {
 
 /* Pop off: gravity, a launch, and a clear of the runtime flags. */
 int daHolhei_c::St_Thrown_Init() {
-    mVertAccel = -0x4000;
-    mSpeed.y = 0x3c000;
-    mHorzSpeed = 0xa000;
-    mTerminalVelocity = -0x64000;
+    mVertAccel = -FX32_CONST(4);
+    mSpeed.y = FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(10);
+    mTerminalVelocity = -FX32_CONST(100);
     PlayBank3SoundAtPosition(NCS_SE_SCT_THROW_B, &mCamSpacePos);
     mFlags = 0;
     return 1;
@@ -564,18 +564,18 @@ int daHolhei_c::St_Thrown_Main() {
         v[0].x = mPos.x;
         v[0].y = mPos.y;
         v[0].z = mPos.z;
-        v[0].y += 0x32000;
+        v[0].y += FX32_CONST(50);
         v[1].x = mPos.x;
         v[1].y = mPos.y;
         v[1].z = mPos.z;
-        SpawnCoins(v[1], mExtraCoinCount + 1, 0xa000, 0);
+        SpawnCoins(v[1], mExtraCoinCount + 1, FX32_CONST(10), 0);
     }
     return 1;
 }
 
 /* Play the lift animation once, from the top. */
 int daHolhei_c::St_Lift_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), ANIM_PLAY_ONCE, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiLiftAnimationFile.filePtr), ANIM_PLAY_ONCE, FX32_ONE, 0);
     mChargeStep = 0;
     return 1;
 }
@@ -591,7 +591,7 @@ int daHolhei_c::St_Lift_Main() {
 
 /* Start an animation, then wait a random few frames facing a random way. */
 int daHolhei_c::St_LiftLoop_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiLiftLoopAnimationFile.filePtr), 0, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiLiftLoopAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     mStateTimer =
         (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x1f) + 0x14);
     mTargetAngY = (short)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
@@ -608,7 +608,7 @@ int daHolhei_c::St_LiftLoop_Main() {
 
 /* Play the throw animation once, from the top. */
 int daHolhei_c::St_Throw_Init() {
-    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), ANIM_PLAY_ONCE, 0x1000, 0);
+    mModel.SetAnim((BCA_File *)(gHoruheiThrowAnimationFile.filePtr), ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 

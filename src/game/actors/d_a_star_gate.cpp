@@ -240,7 +240,7 @@ bool daStarGate_c::St_Wait_Main(daPly_c *player) {
            call returns 0. */
         if (!(gSaveBlock.file.flags1 & (0x8000 << entry->saveFlag))) {
             if (!isSpecial || (mScale.z > 0 && (notEnoughStars || !isMario))) {
-                Vector3 messagePos(mPos.x, mPos.y + 0xb4000, mPos.z);
+                Vector3 messagePos(mPos.x, mPos.y + FX32_CONST(180), mPos.z);
 
                 if (!(isMario && !isSpecial && !notEnoughStars)) {
                     if (daDoor_c::IsKuppaMsgBgmOver() == 0)
@@ -311,7 +311,7 @@ bool daStarGate_c::St_OpenClose_Init(daPly_c *) {
     ShowArea((s8)mAngle.x);
     ShowArea((s8)mAngle.z);
     gCamera->SetFlag_3();
-    mTerminalVelocity = -0x8a000;
+    mTerminalVelocity = -FX32_CONST(138);
     PlayBank3SoundAtPosition(NCS_SE_SCT_AUTODOOR_OPEN, &mCamSpacePos);
     return true;
 }

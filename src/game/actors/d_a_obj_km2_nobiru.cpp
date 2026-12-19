@@ -59,11 +59,11 @@ void daObjKm2_Nobiru_c::OnPendingDestroy() {}
 
 int daObjKm2_Nobiru_c::Render() {
     Vector3 scale;
-    scale.x = 0x1000;
+    scale.x = FX32_ONE;
     /* The scale is read through GetScaleY, because the direct
      * mCollider.scaleY load makes Render differ. */
     scale.y = mCollider.GetScaleY();
-    scale.z = 0x1000;
+    scale.z = FX32_ONE;
     mModel.Render(&scale);
     return 1;
 }

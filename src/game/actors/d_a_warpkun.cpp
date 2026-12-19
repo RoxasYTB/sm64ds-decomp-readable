@@ -45,7 +45,7 @@ s32 daWarpkun_c::InitResources() {
        SetRanges call below may clobber this->param1. */
     u32 spawnParam = param1;
     fx32 radius = ((param1 & 15) + 1) << 18;
-    SetRanges(0, radius, radius + 0x7d0000, 0);
+    SetRanges(0, radius, radius + FX32_CONST(2000), 0);
     fx32 height = (((spawnParam >> 4) & 15) + 1) << 18;
     mdCcAc_c.Init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;

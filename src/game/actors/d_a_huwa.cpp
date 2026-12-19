@@ -86,14 +86,14 @@ void daHuwa_c::KillWithCoins() {
     dust.x = mPos.x;
     dust.y = mPos.y;
     dust.z = mPos.z;
-    dust.y += mdCcAc_c.height - 0x50000;
+    dust.y += mdCcAc_c.height - FX32_CONST(80);
     dustCopy = dust;
     PoofDustAt(dustCopy);
 
     coins.x = mPos.x;
     coins.y = mPos.y;
     coins.z = mPos.z;
-    SpawnCoins(coins, 3, 0xa000, 0);
+    SpawnCoins(coins, 3, FX32_CONST(10), 0);
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
     MTX_Concat43(&mAnmModel.data.transforms[1], &gScratchMtx, &gScratchMtx);
@@ -161,7 +161,7 @@ void daHuwa_c::HandleCylinderHit() {
     }
 
     if (JumpedOnByPlayer(mdCcAc_c, *player) != 0) {
-        player->SpinBounce(0x28000);
+        player->SpinBounce(FX32_CONST(40));
         KillWithCoins();
         return;
     }
@@ -175,7 +175,7 @@ void daHuwa_c::HandleCylinderHit() {
         unsigned char recoil = 1;
         int speed;
         mState = recoil;
-        speed = 0xa000;
+        speed = FX32_CONST(10);
         mStateTimer = 0;
         mHorzSpeed = -speed;
     }
@@ -184,7 +184,7 @@ void daHuwa_c::HandleCylinderHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    player->Hurt(pos, 2, 0xc000, 1, 0, 1);
+    player->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Yaw the model, plant its translation at pos>>3, then the drop shadow.
@@ -197,9 +197,9 @@ void daHuwa_c::UpdateModelTransform() {
     if (IsInYoshiMouth(this))
         return;
     if (mWithMeshClsn.IsOnGround() != 0) {
-        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x1e000, 15);
+        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(30), 15);
     } else {
-        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x50000, 0x96000, 15);
+        DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(150), 15);
     }
 }
 
@@ -248,9 +248,9 @@ int daHuwa_c::Behavior() {
             playerPos.x = src->x;
             playerPos.y = src->y;
             playerPos.z = src->z;
-            if (Vec3_HorzDist(&mHomePos, &playerPos) > 0x3e8000)
+            if (Vec3_HorzDist(&mHomePos, &playerPos) > FX32_CONST(1000))
                 mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
-            else if (Vec3_HorzDist(&mPos, &playerPos) > 0x12c000)
+            else if (Vec3_HorzDist(&mPos, &playerPos) > FX32_CONST(300))
                 mTargetAngY = Vec3_HorzAngle(&mPos, &playerPos);
         } else {
             mTargetAngY = Vec3_HorzAngle(&mPos, &mHomePos);
@@ -270,7 +270,7 @@ int daHuwa_c::Behavior() {
     UpdatePos(0);
     UpdateWMClsn(mWithMeshClsn, 0);
 
-    if (IsGoingOffCliff(mWithMeshClsn, 0x3c000, 0x2888, 1, 1, 0x32000) != 0) {
+    if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), 0x2888, 1, 1, FX32_CONST(50)) != 0) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;
@@ -285,18 +285,18 @@ int daHuwa_c::InitResources() {
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gHuwahuwaModelModelFile);
     mAnmModel.dExtModel_c::SetFile(modelFile, 1, -1);
     dExtFrameCtrl_c::LoadFile(gHuwahuwaMoveAnimationFile);
-    mAnmModel.SetAnim((BCA_File *)gHuwahuwaMoveAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gHuwahuwaMoveAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, DCC_ENEMY, 0xa6efe0);
-    mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(120), DCC_ENEMY, 0xa6efe0);
+    mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mState = 0;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     return 1;
 }
 

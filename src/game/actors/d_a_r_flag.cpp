@@ -40,7 +40,7 @@ daRFlag_c::~daRFlag_c() {}
 void daRFlag_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = (mPos.y + 0x3c000) >> 3;
+    mAnmModel.mat4x3.t.y = (mPos.y + FX32_CONST(60)) >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 }
 
@@ -71,7 +71,7 @@ int daRFlag_c::Behavior() {
                     mHasTouchedFlag = 1;
                     gRaceTimer.StopTimer();
                     mVictoryTimer = 1;
-                    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7F, 0x6B000, 0);
+                    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7F, FX32_CONST(107), 0);
                 }
             }
         }
@@ -95,8 +95,8 @@ int daRFlag_c::Behavior() {
 
 int daRFlag_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjRaceFlagModelFile), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjRaceFlagWaitAnimationFile), 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x35555, 0x294000, DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjRaceFlagWaitAnimationFile), ANIM_LOOP, FX32_ONE, 0);
+    mdCcAc_c.Init(this, 0x35555, FX32_CONST(660), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
     mHasTouchedFlag = 0xff;
     mVictoryTimer = 0;
     return 1;

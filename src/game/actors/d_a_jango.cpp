@@ -221,19 +221,19 @@ int daJango_c::InitResources()
     PathPtr path1;
     path1.FromID(mPathId);
     mPathNodeCount = 4;
-    mTerminalVelocity = -0x1e000;               /* fall speed capped at 30 units/frame */
+    mTerminalVelocity = -FX32_CONST(30);               /* fall speed capped at 30 units/frame */
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     /* Init(radius, height, flags, vulnFlags): radii 100 and 60 units, both 160 high. */
-    mdCcAc_c1.Init(this, 0x64000, 0xa0000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x3eff0);
-    mdCcAc_c2.Init(this, 0x3c000, 0xa0000, DCC_ENEMY, 0);
-    mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
+    mdCcAc_c1.Init(this, FX32_CONST(100), FX32_CONST(160), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x3eff0);
+    mdCcAc_c2.Init(this, FX32_CONST(60), FX32_CONST(160), DCC_ENEMY, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
 
     PathPtr path2;
     path2.FromID(mPathId);
     path2.GetNode(mPathNodePos, mPathNodeIndex);
-    mBlendAnmModel.speed = 0x1000; /* 1.0x */
+    mBlendAnmModel.speed = FX32_ONE; /* 1.0x */
     mHeldActorID = 0;
 
     if (mCarriedItem == CARRIES_STAR) {
@@ -246,7 +246,7 @@ int daJango_c::InitResources()
             mHeldActorID = spawned->uniqueID;
             /* SetRanges(100, 600, 8000, 8000) units: the four clip-volume fields of
                dActor_c.h. The cap below gets the same four numbers. */
-            spawned->SetRanges(0x64000, 0x258000, 0x1f40000, 0x1f40000);
+            spawned->SetRanges(FX32_CONST(100), FX32_CONST(600), FX32_CONST(8000), FX32_CONST(8000));
         }
         /* Start on the path node, already holding the star. */
         mPos.x = mPathNodePos.x;
@@ -268,7 +268,7 @@ int daJango_c::InitResources()
                 spawned = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, mPos, 0, area, -1);
             }
             if (spawned != 0) {
-                spawned->SetRanges(0x64000, 0x258000, 0x1f40000, 0x1f40000);
+                spawned->SetRanges(FX32_CONST(100), FX32_CONST(600), FX32_CONST(8000), FX32_CONST(8000));
                 mHeldActorID = spawned->uniqueID;
             }
         }
@@ -449,23 +449,23 @@ void daJango_c::UpdateModelAndShadow() {
             if (mCarriedItem == CARRIES_STAR)
             {
                 /* Offset (-13.0, 3.0, -4.0), rotation X/Y/Z = 0, -180, -95.6 degrees. */
-                Matrix4x3_FromTranslation(&gScratchMtx, -0xd000, 0x3000, -0x4000);
-                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, -0x8000, -0x4400);
+                Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(13), FX32_CONST(3), -FX32_CONST(4));
+                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, -0x8000, -FX32_CONST(4.25));
             }
             else
             {
                 /* Offset (-7.0, 1.5, 0.0), rotation X/Y/Z = -67.5, -180, -90 degrees. */
-                Matrix4x3_FromTranslation(&gScratchMtx, -0x7000, 0x1800, 0);
-                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x3000, -0x8000, -0x4000);
+                Matrix4x3_FromTranslation(&gScratchMtx, -FX32_CONST(7), 0x1800, 0);
+                Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, -0x3000, -0x8000, -FX32_CONST(4));
             }
             MTX_Concat43(&gScratchMtx, &mHeldMat, &mHeldMat);
             actor->mCarryMatrix = &mHeldMat;
         }
     }
 
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x18000) >> 3, mPos.z >> 3);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(24)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, 0x40000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(64), FX32_CONST(600), 0xf);
 }
 
 /* Select a state: store the record (its address) in mState, then call the
@@ -497,7 +497,7 @@ int daJango_c::EnterFlyPathState() {
     if (mRiseToFarNode == 1) {
         in.x = 0; in.y = 0; in.z = 0;
         out.x = 0; out.y = 0; out.z = 0;
-        in.z = 0x14000;
+        in.z = FX32_CONST(20);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -0x4000);
         MTX_MultVec43(&in, &gScratchMtx, &out);
@@ -505,7 +505,7 @@ int daJango_c::EnterFlyPathState() {
         mStateTimer = 60;
     }
 
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -582,7 +582,7 @@ int daJango_c::UpdateFlyPathState() {
     if (AngleDiff(Vec3_HorzAngle(&mPos, &node), mAngle.y) < 0x2000) {
         int s;
         zero[1] = mPos.y;
-        s = FX_Div(0x14000, len);
+        s = FX_Div(FX32_CONST(20), len);
         Vec3_MulScalar(&scaled, &diff, s);
         VEC_Subtract(&mPos, &scaled, &mPos);
         if (mRiseToFarNode == 1) {
@@ -612,7 +612,7 @@ int daJango_c::EnterCircleState() {
         mHitPlayer = 0;
     }
     mLeaveDelay = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     if (mSilverStarFlag == 2 || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
         mLeaveDelay = 2;
         mStateTimer = 0;
@@ -664,7 +664,7 @@ int daJango_c::UpdateCircleState() {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x1000);
         ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &mSpawnPos), 0x500);
         ApproachLinear(mPrevAngle.z, 0, 0x500);
-        if (Vec3_Dist(&mPos, &mSpawnPos) < 0x1f4000) {
+        if (Vec3_Dist(&mPos, &mSpawnPos) < FX32_CONST(500)) {
             mTimer = 0;
         } else {
             mTimer = 30;
@@ -706,7 +706,7 @@ int daJango_c::UpdateCircleState() {
                 ppos.y = coord;
                 coord = pp[2];
                 ppos.z = coord;
-                if (stage != 0x10 && (mPos.y + 0x28000 < ppos.y || player->mIsUnderwater != 0)) {
+                if (stage != 0x10 && (mPos.y + FX32_CONST(40) < ppos.y || player->mIsUnderwater != 0)) {
                     UpdateCircleVelocity();
                     return 1;
                 }
@@ -728,7 +728,7 @@ int daJango_c::UpdateCircleState() {
 
     if (angD < 0x300) {
         if (mStateParam == 1) {
-            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
+            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
             if (mSilverStarFlag == 2 || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
                 mLeaveDelay--;
                 if (mLeaveDelay <= 0) {
@@ -738,7 +738,7 @@ int daJango_c::UpdateCircleState() {
             mStateParam = 2;
         }
     } else if (mStateParam == 0) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, 0, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
         mStateParam++;
     }
 
@@ -786,7 +786,7 @@ int daJango_c::EnterSwoopState() {
     mSpeed.z = 0;
     PlayBank3SoundAtPosition(SND_AT_SWOOP_ENTER, &mCamSpacePos);
     mStateParam = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 3) << 8) + 0x300;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -826,7 +826,7 @@ int daJango_c::UpdateSwoopState() {
         {
             int y = player->mGroundY;
             t.y = y;
-            t.y = y + 0x28000;
+            t.y = y + FX32_CONST(40);
         }
         tz = t.z;
         ty = t.y;
@@ -844,7 +844,7 @@ int daJango_c::UpdateSwoopState() {
         ApproachLinear(mPrevAngle.y, mTargetAngleY, (s16)(mStateParam + 0x500));
         ApproachLinear(mPrevAngle.x, pitch, (s16)(mStateParam + 0x500));
     }
-    v.z = 0x1e000;
+    v.z = FX32_CONST(30);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
@@ -870,11 +870,11 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
-        found->mVertAccel = -0x2000;
-        found->mTerminalVelocity = -0x32000;
+        found->mVertAccel = -FX32_CONST(2);
+        found->mTerminalVelocity = -FX32_CONST(50);
         found->mCarryMatrix = 0;
         if (mCarriedItem == CARRIES_STAR) {
             ((fBase_c*)found)->MarkForDestruction();
@@ -918,12 +918,12 @@ int daJango_c::UpdateHurtState() {
    velocity words and mVertAccel, and starts jango_fly.bca (4 blend frames,
    flags 0, speed 1.0). */
 int daJango_c::EnterRiseState() {
-    mBlendAnmModel.speed = 0x2000;
+    mBlendAnmModel.speed = FX32_CONST(2);
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
     mVertAccel = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, 0, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -932,15 +932,15 @@ int daJango_c::EnterRiseState() {
    below mPathNodePos.y or above it, it stops, snaps to that height, restores
    the animation speed to 1.0 and enters CIRCLE. */
 int daJango_c::UpdateRiseState() {
-    mSpeed.y = 0x14000;
+    mSpeed.y = FX32_CONST(20);
     ApproachLinear(mPrevAngle.x, 0, 0x300);
     ApproachLinear(mPrevAngle.z, 0, 0x300);
-    if (mPos.y >= mPathNodePos.y - 0x2000) {
+    if (mPos.y >= mPathNodePos.y - FX32_CONST(2)) {
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
         mPos.y = mPathNodePos.y;
-        mBlendAnmModel.speed = 0x1000;
+        mBlendAnmModel.speed = FX32_ONE;
         ChangeState(sCircleState);
     }
     return 1;
@@ -1043,7 +1043,7 @@ int daJango_c::HandleCylinderHit() {
             sp = dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, param, mPos, 0, area, -1);
         }
         if (sp != 0) {
-            sp->SetRanges(0x64000, 0x258000, 0x1f40000, 0x1f40000);
+            sp->SetRanges(FX32_CONST(100), FX32_CONST(600), FX32_CONST(8000), FX32_CONST(8000));
             mHeldActorID = sp->uniqueID;
             ChangeState(sCircleState);
         }
@@ -1057,7 +1057,7 @@ int daJango_c::HandleCylinderHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    r = pl->Hurt(pos, flag, 0xc000, 1, 0, 1);
+    r = pl->Hurt(pos, flag, FX32_CONST(12), 1, 0, 1);
     if (r == 0)
         return r;
     mTimer = 30;
@@ -1099,7 +1099,7 @@ int daJango_c::ChangeTarget() {
         ppos.x = *pp;
         i = bestIdx;
         ppos.y = pp[1];
-        bestDist = 0x10000000;
+        bestDist = FX32_CONST(65536);
         ppos.z = pp[2];
         while (i < 4) {
             path.GetNode(node, i);
@@ -1139,12 +1139,12 @@ void daJango_c::UpdateCircleVelocity() {
     v[1].z = 0;
     v[0].x = 0;
     v[0].y = 0;
-    v[0].z = 0x14000;
+    v[0].z = FX32_CONST(20);
     if (mCarriedItem == CARRIES_NO_STAR && mHeldActorID == 0) {
         if (mTimer == 0) {
             mPrevAngle.y -= 0x100;
         }
-        v[0].z = 0x28000;
+        v[0].z = FX32_CONST(40);
     }
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);

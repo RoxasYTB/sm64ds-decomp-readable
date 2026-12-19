@@ -132,8 +132,8 @@ void daSnowman_c::ReleaseHeldObjects() {
     if (id) {
         a = dActor_c::FindWithID(id);
         if (a) {
-            a->mVertAccel = -0x2000;
-            a->mTerminalVelocity = -0x28000;
+            a->mVertAccel = -FX32_CONST(2);
+            a->mTerminalVelocity = -FX32_CONST(40);
             this->mSnowballID = 0;
         }
     }
@@ -141,15 +141,15 @@ void daSnowman_c::ReleaseHeldObjects() {
     if (id) {
         a = dActor_c::FindWithID(id);
         if (a) {
-            a->mVertAccel = -0x2000;
+            a->mVertAccel = -FX32_CONST(2);
             unsigned int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf;
             a->mPrevAngle.x = 0;
             a->mPrevAngle.y = rv << 0xc;
             a->mPrevAngle.z = 0;
             a->mSpeed.x = 0;
-            a->mSpeed.y = 0x14000;
+            a->mSpeed.y = FX32_CONST(20);
             a->mSpeed.z = 0;
-            a->mHorzSpeed = 0xa000;
+            a->mHorzSpeed = FX32_CONST(10);
             a->mCarryMatrix = 0;
         }
         Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
@@ -193,7 +193,7 @@ void daSnowman_c::RotateTowardPlayer(int idx) {
         this->mInitAngleY = 0;
         this->mTimer = 0;
     } else if (AngleDiff(ang, this->mAngle.y) > 0x200) {
-        lim = -0x2000;
+        lim = -FX32_CONST(2);
         this->mInitAngleY -= 0x100;
         if (this->mInitAngleY < lim) {
             this->mInitAngleY = lim;
@@ -269,7 +269,7 @@ void daSnowman_c::CheckAttacks() {
         if (hit == 0) {
             Vector3 hv;
             hv = this->mPos;
-            found->Hurt(hv, 2, 0xc000, 1, 0, 1);
+            found->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
         }
     }
     if (hit != 1) return;
@@ -323,7 +323,7 @@ int daSnowman_c::StateMeltExecute() {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
                 v.z = this->mPos.z;
-                SpawnCoins(v, this->mExtraCoinCount + 1, 0xa000, 0);
+                SpawnCoins(v, this->mExtraCoinCount + 1, FX32_CONST(10), 0);
             }
             ReleaseHeldObjects();
             this->KillAndTrackInDeathTable();
@@ -338,18 +338,18 @@ int daSnowman_c::StateMeltEnter() {
     this->mTimer = 0;
     this->mStateTimer = 0;
     if (this->mType == 0)
-        this->mVertAccel = -0x2000;
+        this->mVertAccel = -FX32_CONST(2);
     if (this->mCapUniqueID != 0) {
         dActor_c *a = dActor_c::FindWithID(this->mCapUniqueID);
         if (a != 0) {
-            a->mVertAccel = -0x2000;
+            a->mVertAccel = -FX32_CONST(2);
             int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf;
             a->mPrevAngle.x = 0;
             a->mPrevAngle.y = rv << 0xc;
             a->mPrevAngle.z = 0;
-            a->mHorzSpeed = 0xa000;
+            a->mHorzSpeed = FX32_CONST(10);
             a->mSpeed.x = 0;
-            a->mSpeed.y = 0x14000;
+            a->mSpeed.y = FX32_CONST(20);
             a->mSpeed.z = 0;
             a->mCarryMatrix = 0;
         }
@@ -379,7 +379,7 @@ int daSnowman_c::StateDeathExecute() {
             v.x = this->mPos.x;
             v.y = this->mPos.y;
             v.z = this->mPos.z;
-            SpawnCoins(v, this->mExtraCoinCount + 1, 0xa000, 0);
+            SpawnCoins(v, this->mExtraCoinCount + 1, FX32_CONST(10), 0);
         }
         ReleaseHeldObjects();
         this->KillAndTrackInDeathTable();
@@ -393,8 +393,8 @@ int daSnowman_c::StateDeathEnter() {
     if (id != 0) {
         dActor_c *a = dActor_c::FindWithID(id);
         if (a != 0) {
-            a->mVertAccel = -0x2000;
-            a->mTerminalVelocity = -0x28000;
+            a->mVertAccel = -FX32_CONST(2);
+            a->mTerminalVelocity = -FX32_CONST(40);
             this->mSnowballID = 0;
         }
     }
@@ -412,14 +412,14 @@ int daSnowman_c::StateBurrowExecute() {
     pos = this->mHomePos;
     this->mParticleID1 =
         Particle::System::New(this->mParticleID1, kPtclSnowmanSinkA, pos.x, pos.y, pos.z, 0, 0);
-    pos.y = pos.y + 0x1e000;
+    pos.y = pos.y + FX32_CONST(30);
     this->mParticleID2 =
         Particle::System::New(this->mParticleID2, kPtclSnowmanSinkB, pos.x, pos.y, pos.z, 0, 0);
 
     if (this->mHomePos.y > this->mPos.y) {
         ApproachAngle(&this->mAngle.x, this->mInitAngleY, 1, 0x1000, 0x1000);
     }
-    t = this->mHomePos.y - 0x118000;
+    t = this->mHomePos.y - FX32_CONST(280);
     if (t > this->mPos.y) {
         this->mPos.y = t;
         this->mSpeed.y = 0;
@@ -437,15 +437,15 @@ int daSnowman_c::StateBurrowEnter() {
     if (id != 0) {
         dActor_c *a = dActor_c::FindWithID(id);
         if (a != 0) {
-            a->mVertAccel = -0x2000;
-            a->mTerminalVelocity = -0x28000;
+            a->mVertAccel = -FX32_CONST(2);
+            a->mTerminalVelocity = -FX32_CONST(40);
             this->mSnowballID = 0;
         }
     }
-    this->mSpeed.y = 0xa000;
-    this->mVertAccel = -0x4000;
+    this->mSpeed.y = FX32_CONST(10);
+    this->mVertAccel = -FX32_CONST(4);
     this->mInitAngleY = 0;
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanSleepAnimationFile.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -462,7 +462,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
             target->mPos.y = this->mHandPos.y;
             target->mPos.z = this->mHandPos.z;
             if (this->mAnmModel.WillHitFrame(0xa) != 0) {
-                in.x = 0; in.y = 0; in.z = 0x1e000;
+                in.x = 0; in.y = 0; in.z = FX32_CONST(30);
                 out.x = 0; out.y = 0; out.z = 0;
                 v[0].x = 0; v[0].y = 0; v[0].z = 0;
                 player = this->ClosestPlayer();
@@ -481,11 +481,11 @@ int daSnowman_c::StateThrowSnowballExecute() {
                                                       (-cstd::atan2(v[0].y, Vec3_HorzLen(&v[0]))));
                     MTX_MultVec43(&in, &gScratchMtx, &out);
                 }
-                out.y += 0x14000;
+                out.y += FX32_CONST(20);
                 target->mSpeed.x = out.x;
                 target->mSpeed.y = out.y;
                 target->mSpeed.z = out.z;
-                target->mVertAccel = -0x2000;
+                target->mVertAccel = -FX32_CONST(2);
                 this->mSnowballID = 0;
             }
         }
@@ -498,7 +498,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
 
 /* State "throw", enter. */
 int daSnowman_c::StateThrowSnowballEnter() {
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -517,7 +517,7 @@ int daSnowman_c::StateSpawnSnowballExecute() {
         return 1;
     }
 
-    if (FindClosestPlayerDist() > 0x320000) {
+    if (FindClosestPlayerDist() > FX32_CONST(800)) {
         SetState(&sBurrowState);
     }
     return 1;
@@ -538,14 +538,14 @@ int daSnowman_c::StateRotateExecute() {
     RotateTowardPlayer(0);
     if (this->mStateTimer == 0)
         SetState(&sSpawnSnowballState);
-    if (FindClosestPlayerDist() > 0x320000)
+    if (FindClosestPlayerDist() > FX32_CONST(800))
         SetState(&sBurrowState);
     return 1;
 }
 
 /* State "face the player", enter. */
 int daSnowman_c::StateRotateEnter() {
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (this->mType == 2)
         this->mFlags = 0x18000002;
     else
@@ -572,15 +572,15 @@ int daSnowman_c::StateRiseFromGroundExecute() {
 int daSnowman_c::StateRiseFromGroundEnter() {
     struct Vector3 pos;
 
-    this->mSpeed.y = 0x3c000;
-    this->mVertAccel = -0x4000;
+    this->mSpeed.y = FX32_CONST(60);
+    this->mVertAccel = -FX32_CONST(4);
     PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_APPEAR, &this->mCamSpacePos);
     pos.x = this->mHomePos.x;
     pos.y = this->mHomePos.y;
     pos.z = this->mHomePos.z;
     this->mParticleID1 =
         Particle::System::New(this->mParticleID1, kPtclSnowmanRiseA, pos.x, pos.y, pos.z, 0, 0);
-    pos.y = pos.y + 0x1e000;
+    pos.y = pos.y + FX32_CONST(30);
     this->mParticleID2 =
         Particle::System::New(this->mParticleID2, kPtclSnowmanRiseB, pos.x, pos.y, pos.z, 0, 0);
     return 1;
@@ -588,7 +588,7 @@ int daSnowman_c::StateRiseFromGroundEnter() {
 
 /* State "wait buried", execute: rise when a player comes near. */
 int daSnowman_c::StateHideUnhideExecute() {
-    if (FindClosestPlayerDist() < 0x258000)
+    if (FindClosestPlayerDist() < FX32_CONST(600))
         SetState(&sRiseFromGroundState);
     return 1;
 }
@@ -601,7 +601,7 @@ int daSnowman_c::StateHideUnhideEnter() {
     } else if (v == 2) {
         this->mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
     }
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -615,7 +615,7 @@ int daSnowman_c::StateHopExecute() {
     if (this->mWithMeshClsn.IsOnGround()) {
         PlayBank3SoundAtPosition(NCS_SE_SCT_NOK_WALK, &this->mCamSpacePos);
         SetState(&sSnowmanWalkState);
-        this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
+        this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                 0);
         return 1;
     }
@@ -648,8 +648,8 @@ int daSnowman_c::StateWalkExecute() {
 
     if (this->mStateTimer == 0) {
         if (this->mStep == 1) {
-            this->mSpeed.y = 0x14000;
-            this->mVertAccel = -0x4000;
+            this->mSpeed.y = FX32_CONST(20);
+            this->mVertAccel = -FX32_CONST(4);
             this->mStep = 2;
             PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_JUMP, &this->mCamSpacePos);
         }
@@ -670,10 +670,10 @@ int daSnowman_c::StateWalkExecute() {
                     return 1;
             }
             this->mStep = 0;
-            this->mSpeed.y = 0x3a000;
-            this->mVertAccel = -0x4000;
+            this->mSpeed.y = FX32_CONST(58);
+            this->mVertAccel = -FX32_CONST(4);
             this->mAnmModel.SetAnim((BCA_File *)gSnowmanJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE,
-                                    0x1000, 0);
+                                    FX32_ONE, 0);
             PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_JUMP, &this->mCamSpacePos);
             SetState(&sHopState);
         }
@@ -705,7 +705,7 @@ int daSnowman_c::StateWalkEnter() {
         this->mStep = 1;
     }
     this->mStateTimer = 10;
-    this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -757,7 +757,7 @@ void daSnowman_c::UpdateModelMatrices() {
             actor->mPos.y = this->mCapPos.y;
             actor->mPos.z = this->mCapPos.z;
 
-            Matrix4x3_FromTranslation(&gScratchMtx, 0, 0x4000, 0);
+            Matrix4x3_FromTranslation(&gScratchMtx, 0, FX32_CONST(4), 0);
             Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, 0, 0x2000, 0);
             MTX_Concat43(&gScratchMtx, &this->mCapMatrix, &this->mCapMatrix);
             actor->mCarryMatrix = &this->mCapMatrix;
@@ -769,7 +769,7 @@ void daSnowman_c::UpdateModelMatrices() {
     this->mHandPos.z = 0;
     gScratchMtx = this->mAnmModel.mat4x3;
     MTX_Concat43(&this->mAnmModel.data.transforms[3], &gScratchMtx, &gScratchMtx);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0xc000, -0x1000, 0);
+    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, FX32_CONST(12), -0x1000, 0);
 
     this->mHandPos.x = gScratchMtx.t.x;
     this->mHandPos.y = gScratchMtx.t.y;
@@ -781,10 +781,10 @@ void daSnowman_c::UpdateModelMatrices() {
     if (this->mType != 0)
         return;
 
-    Matrix4x3_FromTranslation(&gScratchMtx, this->mPos.x >> 3, (this->mPos.y - 0xe000) >> 3,
+    Matrix4x3_FromTranslation(&gScratchMtx, this->mPos.x >> 3, (this->mPos.y - FX32_CONST(14)) >> 3,
                               this->mPos.z >> 3);
     this->mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, 0x78000, 0xc8000, 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(120), FX32_CONST(200), 0xf);
 }
 
 int daSnowman_c::CleanupResources()
@@ -862,7 +862,7 @@ int daSnowman_c::Behavior()
             param = param | (p->mCharacter << 8);
             cap = dActor_c::Spawn(kMarioCapId, param, mPos, 0, mAreaId, -1);
             if (cap != 0) {
-                cap->SetRanges(0x64000, 0xc8000, 0x1000000, 0x1000000);
+                cap->SetRanges(FX32_CONST(100), FX32_CONST(200), FX32_CONST(4096), FX32_CONST(4096));
                 mCapUniqueID = cap->uniqueID;
             }
         }
@@ -889,7 +889,7 @@ int daSnowman_c::Behavior()
         if (p != 0 && p->mIsVanish == 0)
             mdCcAcPos_c.Update();
     }
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     mAnmModel.Advance();
     return 1;
 }
@@ -939,19 +939,19 @@ int daSnowman_c::InitResources()
         mPathNodeCount = pp.NumNodes();
     }
 
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
-    mTerminalVelocity = -0xc8000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
+    mTerminalVelocity = -FX32_CONST(200);
 
     v.x = sCylinderOffset.x;
     v.y = sCylinderOffset.y;
     v.z = sCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x3c000, 0x96000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_EGG | DCC_FIRE);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(60), FX32_CONST(150), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_EGG | DCC_FIRE);
 
     mAngle.y = mPrevAngle.y;
     mInitAngleY = mAngle.y;
-    mWithMeshClsn.Init(this, 0x14000, 0xf000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(15), 0, 0);
 
     mCoinType = 1;
     mExtraCoinCount = 2;
@@ -961,11 +961,11 @@ int daSnowman_c::InitResources()
         pp.FromID(mPathId);
         pp.GetNode(mPos, mPathNodeIndex);
         mPathNodeIndex = 1;
-        mVertAccel = -0x2000;
+        mVertAccel = -FX32_CONST(2);
         mFlags = 0x10000000;
         SetState(&sSnowmanWalkState);
     } else {
-        mPos.y -= 0x118000;
+        mPos.y -= FX32_CONST(280);
         SetState(&sHideUnhideState);
         if (mType == 3) {
             mCoinType = 0;

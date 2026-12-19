@@ -64,7 +64,7 @@ void daObjCtMecha09_c::UpdateShadow() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = (mGroundY + 0x1000) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x1e0000, 0x32000, 0xfa000, 15);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(480), FX32_CONST(50), FX32_CONST(250), 15);
 }
 
 int daObjCtMecha09_c::CleanupResources() {
@@ -146,16 +146,16 @@ int daObjCtMecha09_c::InitResources() {
         if (distance != 0xff && distance != 0)
             mEndPosY = distance * 0xa000 + mStartPosY;
         else
-            mEndPosY = mStartPosY + 0x1f4000;
+            mEndPosY = mStartPosY + FX32_CONST(500);
     }
-    mTerminalVelocity = -0x3c000;
-    mSpeed.y = 0x6000;
+    mTerminalVelocity = -FX32_CONST(60);
+    mSpeed.y = FX32_CONST(6);
     mDirection = 1;
 
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y -= 0xa000;
+    pos.y -= FX32_CONST(10);
     dBgCh_Gnd ray;
     ray.SetObjAndPos(pos, 0);
     mGroundY = pos.y;

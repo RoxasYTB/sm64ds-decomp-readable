@@ -77,13 +77,13 @@ int daDkk_c::InitResources() {
         vb.z = z;
         va.y = y;
         va.z = z;
-        vb.y = y + 0x7d0000;
+        vb.y = y + FX32_CONST(2000);
         ray.SetObjAndLine(va, vb, this);
         if (ray.DetectClsn()) {
             /* The first result is unused. */
             Vector3 p1 = ray.GetClsnPos();
             Vector3 p2 = ray.GetClsnPos();
-            mRiseY = p2.y - 0x190000;
+            mRiseY = p2.y - FX32_CONST(400);
         }
     }
     return r;
@@ -132,23 +132,23 @@ void daDkk_c::StateFall() {
     Vector3 v[2];
     UpdatePos(0);
     if (mSpeed.y >= 0)
-        mVertAccel = -0x4000;
+        mVertAccel = -FX32_CONST(4);
     else
-        mVertAccel = -0x8000;
+        mVertAccel = -FX32_CONST(8);
     if (mPos.y > mGroundY)
         return;
     mPos.y = mGroundY;
     v[1].x = mPos.x;
     v[1].y = mPos.y;
     v[1].z = mPos.z;
-    Earthquake(v[1], 0x7d0000);
+    Earthquake(v[1], FX32_CONST(2000));
     mTimer = 60;
     mLandCount++;
     mState = STATE_LAND_PAUSE;
     v[0].x = mPos.x;
     v[0].y = mPos.y;
     v[0].z = mPos.z;
-    v[0].y = v[0].y + 0x3c000;
+    v[0].y = v[0].y + FX32_CONST(60);
     Particle::System::NewSimple(kPtclGrindelLanding, v[0].x, v[0].y, v[0].z);
     PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
 }
@@ -162,7 +162,7 @@ void daDkk_c::StateLandPause() {
         return;
     if (mLandCount != 4) {
         mState = STATE_FALL;
-        mSpeed.y = 0x3c000;
+        mSpeed.y = FX32_CONST(60);
         PlayBank3SoundAt(NCS_SE_SCT_ENEMY_JUMP, &mCamSpacePos);
         return;
     }

@@ -80,7 +80,7 @@ void daTor_c::UpdateSpin(s32 scale)
 
     mScale.z = mScale.x;
     mSpinPhase += 0x200;
-    mHorzSpeed = 0xe000;
+    mHorzSpeed = FX32_CONST(14);
     mAngle.y += 0x2c00;
     mdCcAc_c.radius = mScale.x * 0x514;
     mdCcAc_c.height = mScale.y * 0xfa0;
@@ -102,7 +102,7 @@ void daTor_c::State2()
     daPly_c *player = ClosestPlayer();
     if (player) {
         dActor_c *actor = (dActor_c *)player;
-        if (Vec3_HorzDist(&mHomePos, &actor->mPos) > 0x9c4000)
+        if (Vec3_HorzDist(&mHomePos, &actor->mPos) > FX32_CONST(2500))
             mState = 0;
         if (mStateTimer > 360)
             mState = 0;
@@ -121,7 +121,7 @@ void daTor_c::State1()
     mAngleToHome = angle;
 
     mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
-    mHorzSpeed = 0x14000;
+    mHorzSpeed = FX32_CONST(20);
 
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
@@ -143,7 +143,7 @@ void daTor_c::State1()
                 ++mTriggerCount;
         } else {
             ApproachLinear(mPrevAngle.y, mAngleToHome, 0x200);
-            if (Vec3_HorzDist(&mHomePos, &mPos) < 0xc8000)
+            if (Vec3_HorzDist(&mHomePos, &mPos) < FX32_CONST(200))
                 mState = 2;
         }
     } else {
@@ -151,7 +151,7 @@ void daTor_c::State1()
         return;
     }
 
-    if (Vec3_Dist(&mPos, &playerPos) > 0xbb8000 || mChaseTimer >= 900)
+    if (Vec3_Dist(&mPos, &playerPos) > FX32_CONST(3000) || mChaseTimer >= 900)
         mState = 2;
 
     UpdatePos(0);
@@ -186,7 +186,7 @@ void daTor_c::State0()
         mScale.y = 0;
         mScale.z = 0;
         mUnusedTimer = 0;
-        if (DistToCPlayer() < 0x5dc000)
+        if (DistToCPlayer() < FX32_CONST(1500))
             ++mTriggerCount;
         mStateTimer = 0;
         mdCcAc_c.flags &= ~DCC_DISABLED;
@@ -231,7 +231,7 @@ int daTor_c::Behavior()
         dActor_c *o = dActor_c::FindWithID(id);
         if (o != 0) {
             dActor_c *closest = ClosestWithActorID(ACTOR_ONIMASU /* ONIMASU */);
-            if (closest == 0 || Vec3_Dist(&o->mPos, &closest->mPos) > 0x118000) {
+            if (closest == 0 || Vec3_Dist(&o->mPos, &closest->mPos) > FX32_CONST(280)) {
                 /* ov002 player-state helper: stores `this` into the player's
                    tornado slot and switches it into the tornado state. */
                 if (((daPly_c *)o)->EnterTornado(this) != 0)
@@ -252,11 +252,11 @@ int daTor_c::InitResources()
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSandTornadoModelFile), 1, 0x15);
     dExtFrameCtrl_c::LoadFile(gSandTornadoAnimationFile);
     mAnmModel.SetMaterialPolygonIdAt(0x16, 1);
-    mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), ANIM_LOOP, FX32_ONE, 0);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gSandTornadoModelFile.filePtr, sTorTexAnim);
-    mTextureTransformer.SetFile(sTorTexAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sTorTexAnim, ANIM_LOOP, FX32_ONE, 0);
     mdCcAc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
-    mWithMeshClsn.Init(this, 0x50000, 0x50000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(80), 0, 0);
 
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
@@ -265,7 +265,7 @@ int daTor_c::InitResources()
     mState = 0;
     mTriggerCount = 0;
     mVertAccel = -0x1000;
-    mTerminalVelocity = -0x1e000;
+    mTerminalVelocity = -FX32_CONST(30);
     {
         unsigned int t = param1 & 0xff;
         if (t == 0xff)

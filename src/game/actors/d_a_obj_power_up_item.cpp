@@ -127,7 +127,7 @@ void daObjPowerUpItem_c::StateResting()
     {
         int z = mPos.z;
         int x = mPos.x;
-        int y = mPos.y + 0x82000;
+        int y = mPos.y + FX32_CONST(130);
         pos.x = x;
         pos.y = y;
         pos.z = z;
@@ -152,7 +152,7 @@ void daObjPowerUpItem_c::StateOpening()
 {
     if (DecIfAbove0_Byte(&mWobbleTimer)) {
         int a = mWobbleTimer << 12;
-        int fdivResult = FX_Div(a, 0x1c000);
+        int fdivResult = FX_Div(a, FX32_CONST(28));
         unsigned short hw = mWobbleAngle;
         signed short odd = FX_CosIdx(hw >> 4);
         int t1 = FX_MUL(odd, fdivResult);
@@ -184,7 +184,7 @@ void daObjPowerUpItem_c::BeginOpening()
 {
     Vector3 pos;
     int x = mPos.x;
-    int y = mPos.y + 0x82000;
+    int y = mPos.y + FX32_CONST(130);
     int z = mPos.z;
     pos.x = x;
     pos.y = y;
@@ -228,8 +228,8 @@ void daObjPowerUpItem_c::StateLaunched()
     else
         mAngle.y -= delta;
 
-    mWithMeshClsn.SetRadius(0x3c000);
-    mWithMeshClsn.SetHeight(0x3c000);
+    mWithMeshClsn.SetRadius(FX32_CONST(60));
+    mWithMeshClsn.SetHeight(FX32_CONST(60));
     UpdatePos(&mdCcAc_c);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
 
@@ -273,8 +273,8 @@ void daObjPowerUpItem_c::BeginLaunched()
     PlayBank3SoundAtPosition(NCS_SE_FLOWER_LAND, &mCamSpacePos);
     mEffectHandle = 0;
     mVertAccel = 0xfffff998;
-    mTerminalVelocity = -0xf000;
-    mSpeed.y = 0xd000;
+    mTerminalVelocity = -FX32_CONST(15);
+    mSpeed.y = FX32_CONST(13);
 }
 
 /* Switches to state `i` and runs that state's enter action. */
@@ -376,10 +376,10 @@ void daObjPowerUpItem_c::DropShadow() {
     if (mState == FLOWER_STATE_LAUNCHED) {
         int d = mPos.y - mGroundY;
         if (d <= 0x1000) d = 0x1000;
-        r3 = 0x64000 - FX_MUL(d, 0x180);
+        r3 = FX32_CONST(100) - FX_MUL(d, 0x180);
         if (r3 < 0x3c000) r3 = 0x3c000;
     }
-    DropShadowRadHeight(mShadowModel, mShadowMat, r3, 0x3c000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), 0xf);
 }
 
 /* dExtSimpleModel_c matrices: rotates mOpenModel's matrix by mAngle.y, sets its translation
@@ -455,22 +455,22 @@ int daObjPowerUpItem_c::InitResources()
         return 0;
 
     mVertAccel = -0x668;
-    mTerminalVelocity = -0xf000;
+    mTerminalVelocity = -FX32_CONST(15);
     UpdateMatrices();
 
     mScale.x = 0xfa0;
     mScale.y = 0xfa0;
     mScale.z = 0xfa0;
 
-    mdCcAc_c.Init(this, 0x32000, 0x64000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
-    mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
+    mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
+    mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
     mWithMeshClsn.StartDetectingWater();
 
     /* ground probe: a ray starting 0x14000 above the flower */
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x14000;
+    pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
     mGroundY = pos.y;

@@ -88,7 +88,7 @@ s32 daObjWc_Obj05_c::InitResources() {
 
 /* -------------------------------------------------------------------------- */
 s32 daObjWc_Obj05_c::Behavior() {
-    mMeshCollider.SetClipRadius(0x250000);
+    mMeshCollider.SetClipRadius(FX32_CONST(592));
 
     switch (mState) {
     case 0:
@@ -100,10 +100,10 @@ s32 daObjWc_Obj05_c::Behavior() {
         mPrevPlayerOnTop = mPlayerOnTop;
         break;
     case 1: {
-        mPos.y -= 0x14000;
+        mPos.y -= FX32_CONST(20);
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         {
-            int v = mRestPosY - 0xa28000;
+            int v = mRestPosY - FX32_CONST(2600);
             if (mPos.y <= v) {
                 mPos.y = v;
                 mState++;
@@ -116,7 +116,7 @@ s32 daObjWc_Obj05_c::Behavior() {
         if (mDwellTimer >= 110) {
             int snd = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
             mSoundHandle = snd;
-            mPos.y += 0xa000;
+            mPos.y += FX32_CONST(10);
             if (mPos.y >= mRestPosY) {
                 mPos.y = mRestPosY;
                 mState = 0;

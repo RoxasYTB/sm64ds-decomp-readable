@@ -68,7 +68,7 @@ s32 daObjKm1_Ukishima_c::InitResources() {
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
 
     mPrevAngle.y = mAngle.y;
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mTurnTimer = 60;
     return 1;
 }

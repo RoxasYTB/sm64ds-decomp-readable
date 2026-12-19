@@ -131,7 +131,7 @@ void daFPkn_c::SpawnDeathSmoke()
         return;
 
     mParticleHandle1 = Particle::System::New(mParticleHandle1, kPtclPiranhaDeathSmokeA, mPos.x,
-                                             mPos.y + 0x1e000, mPos.z, 0, 0);
+                                             mPos.y + FX32_CONST(30), mPos.z, 0, 0);
     if (mParticleHandle1 != 0) {
         particle = Particle::System::FromUniqueID(mParticleHandle1);
         if (particle != 0) {
@@ -140,7 +140,7 @@ void daFPkn_c::SpawnDeathSmoke()
     }
 
     mParticleHandle2 = Particle::System::New(mParticleHandle2, kPtclPiranhaDeathSmokeB, mPos.x,
-                                             mPos.y + 0x1e000, mPos.z, 0, 0);
+                                             mPos.y + FX32_CONST(30), mPos.z, 0, 0);
     if (mParticleHandle2 == 0)
         return;
     particle = Particle::System::FromUniqueID(mParticleHandle2);
@@ -276,7 +276,7 @@ void daFPkn_c::CheckClsnHits()
             mSpinSpeed = 0x1f40;
             mdCcAc_c.flags |= DCC_DISABLED;
             mFlags &= ~0x10000000;
-            mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mSuppressDeathReward = 0;
             mParticleHandle1 = 0;
         }
@@ -306,7 +306,7 @@ void daFPkn_c::CheckClsnHits()
         daPly_c *player = (daPly_c *)hitter;
         if (JumpedOnByPlayer(mdCcAc_c, *player) != 0) {
             Sound::PlayBank0(SND_JUMPED_ON, mCamSpacePos);
-            ((daPly_c *)hitter)->Bounce(0x28000);
+            ((daPly_c *)hitter)->Bounce(FX32_CONST(40));
             goto activate_path;
         }
     }
@@ -318,7 +318,7 @@ void daFPkn_c::CheckClsnHits()
     pos1.x = mPos.x;
     pos1.y = mPos.y;
     pos1.z = mPos.z;
-    ((daPly_c *)hitter)->Hurt(pos1, 2, 0xc000, 1, 0, 1);
+    ((daPly_c *)hitter)->Hurt(pos1, 2, FX32_CONST(12), 1, 0, 1);
 
 second:
     otherId = mdCcAcPos_c.otherOwner;
@@ -348,7 +348,7 @@ second:
         mSpinSpeed = 0x1f40;
         mdCcAc_c.flags |= DCC_DISABLED;
         mFlags &= ~0x10000000;
-        mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mSuppressDeathReward = 0;
         mParticleHandle1 = 0;
         return;
@@ -361,7 +361,7 @@ second:
     pos2.x = mPos.x;
     pos2.y = mPos.y;
     pos2.z = mPos.z;
-    ((daPly_c *)hitter)->Hurt(pos2, 2, 0xc000, 1, 0, 1);
+    ((daPly_c *)hitter)->Hurt(pos2, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daFPkn_c::StateGrow()
@@ -422,7 +422,7 @@ void daFPkn_c::StateSpit()
             else
                 PlayBank3SoundAt(SND_SPIT_END, &mCamSpacePos);
             mState = STATE_WAIT;
-            mAnmModel.SetAnim((BCA_File *)gPakkunFireEdAnimationFile.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gPakkunFireEdAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         } else if (mStateTimer < 58) {
             targetAngle = mAngle.y;
             player = ClosestPlayer();
@@ -502,7 +502,7 @@ void daFPkn_c::StateWait()
                 coinPos.x = mPos.x;
                 coinPos.y = mPos.y;
                 coinPos.z = mPos.z;
-                SpawnCoins(coinPos, 2, 0xa000, 0);
+                SpawnCoins(coinPos, 2, FX32_CONST(10), 0);
             }
             if (leader->mGroupDefeatedCount == 5) {
                 dActor_c::Spawn(ACTOR_STAR, mStarID | 0x40, mPos, 0, mAreaId, -1);
@@ -527,7 +527,7 @@ void daFPkn_c::StateWait()
         coinPos2.x = mPos.x;
         coinPos2.y = mPos.y;
         coinPos2.z = mPos.z;
-        SpawnCoins(coinPos2, 1, 0xa000, 0);
+        SpawnCoins(coinPos2, 1, FX32_CONST(10), 0);
         KillAndTrackInDeathTable();
         return;
     }
@@ -541,9 +541,9 @@ void daFPkn_c::StateWait()
     }
     if (mStateTimer <= 100)
         return;
-    if (dist <= 0x64000)
+    if (dist <= FX32_CONST(100))
         return;
-    if (dist >= 0x320000)
+    if (dist >= FX32_CONST(800))
         return;
     cmp = actorID == ACTOR_FIREPAKUN;
     if (cmp != false) {
@@ -564,10 +564,10 @@ void daFPkn_c::StateWait()
     cmp = actorID == ACTOR_PAKUN2;
     if (cmp != false) {
         mState = STATE_GROW;
-        mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
         mState = STATE_SPIT;
-        mAnmModel.SetAnim((BCA_File *)gPakkunFireAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gPakkunFireAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mAnmModel.currFrame = 0;
     }
     cmp = actorID == ACTOR_FIREPAKUN;
@@ -698,14 +698,14 @@ int daFPkn_c::InitResources()
     dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     LoadBlueCoinModel();
 
-    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     mdCcAc_c.Init(this, 0, 0, DCC_DISABLED | DCC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
 
     clsnPos.x = 0;
     clsnPos.y = 0;
     clsnPos.z = 0;
-    mdCcAcPos_c.Init(this, clsnPos, 0x4b000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
+    mdCcAcPos_c.Init(this, clsnPos, FX32_CONST(75), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, HIT_DAMAGE & ~HIT_MEGA_CHARACTER);
 
     mScale = 0;
     mRespawnMode = 0;
@@ -743,8 +743,8 @@ int daFPkn_c::InitResources()
             mClsnHeightFactor = 0x96;
             mMaxScale = 0x2000;
             mScaleRate = 0x147;
-            mdCcAcPos_c.radius = 0x64000;
-            mdCcAcPos_c.height = 0x64000;
+            mdCcAcPos_c.radius = FX32_CONST(100);
+            mdCcAcPos_c.height = FX32_CONST(100);
             if (GetBitInDeathTable() != 0)
                 mAlive = 0;
             else

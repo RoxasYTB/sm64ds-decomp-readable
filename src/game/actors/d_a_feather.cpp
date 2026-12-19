@@ -90,10 +90,10 @@ int daFeather_c::InitResources() {
         return 0;
 
     mVertAccel = -0x199;
-    mTerminalVelocity = -0x28000;
-    mdCcAc_c.Init(this, 0x6e000, 0x6e000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    mTerminalVelocity = -FX32_CONST(40);
+    mdCcAc_c.Init(this, FX32_CONST(110), FX32_CONST(110), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     UpdateModelAndShadow();
-    mWithMeshClsn.Init(this, 0x28000, 0xa000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(10), 0, 0);
 
     mAngle.x = 0x4000;
     mAngle.z = -0x4000;
@@ -103,7 +103,7 @@ int daFeather_c::InitResources() {
         mAngle.y = gCamera->mAngleY + 0x4000;
     }
     mLifeTimer = 180;
-    mSpeed.y = 0x3000;
+    mSpeed.y = FX32_CONST(3);
     return 1;
 }
 
@@ -224,7 +224,7 @@ void daFeather_c::UpdateModelAndShadow() {
         mShadowMtx.t.x = mPos.x >> 3;
         mShadowMtx.t.y = mPos.y >> 3;
         mShadowMtx.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMtx, 0x96000, 0x320000, 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(150), FX32_CONST(800), 0xf);
         return;
     }
 
@@ -236,14 +236,14 @@ void daFeather_c::UpdateModelAndShadow() {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        pos.y = pos.y + 0x14000;
+        pos.y = pos.y + FX32_CONST(20);
         rg.SetObjAndPos(pos, this);
         rg.DetectClsn();
 
         r5 = mPos.y - rg.clsnY;
         if (r5 <= 0x1000)
             r5 = 0x1000;
-        r4 = 0x96000 - FX_MUL(r5, 0x180);
+        r4 = FX32_CONST(150) - FX_MUL(r5, 0x180);
         if (r4 < 0xa000)
             r4 = 0xa000;
 

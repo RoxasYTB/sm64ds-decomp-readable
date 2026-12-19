@@ -103,7 +103,7 @@ void daObjFallBlock_c::LinkGroup() {
             Vector3 *b = &r->mPos;
             Vector3 *a = &mPos;
             int ang = Vec3_HorzAngle(a, b);
-            if (Vec3_Dist(a, b) < 0x96000) {
+            if (Vec3_Dist(a, b) < FX32_CONST(150)) {
                 if (AngleDiff(ang, mAngle.y) < 0x4000)
                     mNextInGroup = (daObjFallBlock_c *)r;
                 else
@@ -172,7 +172,7 @@ void daObjFallBlock_c::Kill() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x32000;
+    pos.y += FX32_CONST(50);
     u32 id = 0x48;
     if (IsActorID(this, ACTOR_KM2_KUZURE)) {
         id = 0x49;
@@ -389,15 +389,15 @@ s32 daObjFallBlock_c::InitResourcesFrom(ResourceDescriptor *fp) {
     y = mPos.y;
     v.y = y;
     v.z = mPos.z;
-    v.y = y - 0x64000;
+    v.y = y - FX32_CONST(100);
     {
         dBgCh_Gnd rc;
         rc.SetObjAndPos(v, 0);
         mKillY = v.y;
         if (rc.DetectClsn())
             mKillY = rc.clsnY;
-        mVertAccel = -0x4000;
-        mTerminalVelocity = -0xc8000;
+        mVertAccel = -FX32_CONST(4);
+        mTerminalVelocity = -FX32_CONST(200);
         on = 1;
         mStateTimer = 4;
         mReady = on;

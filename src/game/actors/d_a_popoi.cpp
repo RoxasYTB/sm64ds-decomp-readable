@@ -135,19 +135,19 @@ int daPopoi_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPopoiMove1AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
     mVertAccel = -0x1000;
-    mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x52000, 0x52000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mTerminalVelocity = -FX32_CONST(30);
+    mdCcAc_c.Init(this, FX32_CONST(82), FX32_CONST(82), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     v.x = sPopoiSensorOffset.x;
     v.y = sPopoiSensorOffset.y;
     v.z = sPopoiSensorOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x54000, 0x32000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(84), FX32_CONST(50), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
     mCaughtPlayer = 0;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     mSavedPos.x = mPos.x;
     mSavedPos.y = mPos.y;
     mSavedPos.z = mPos.z;
@@ -206,7 +206,7 @@ int daPopoi_c::Behavior()
      * IsGoingOffCliff gets a downward probe of 60 units (0x3c000), a steepest
      * acceptable slope of 0x2888 (57 degrees), detectWater 0, skipPipeCheck 1 and an
      * upward probe of 50 units (0x32000). */
-    goingOffCliff = IsGoingOffCliff(mWithMeshClsn, 0x3c000, 0x2888, 0, 1, 0x32000);
+    goingOffCliff = IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), 0x2888, 0, 1, FX32_CONST(50));
     if (goingOffCliff != 0 || (slope < 0 ? (s16)-slope : slope) > 0x100) {
         mPos.x = mSavedPos.x;
         mPos.y = mSavedPos.y;
@@ -303,10 +303,10 @@ int daPopoi_c::ChangeState(daPopoi_StateRecord *next) {
 int daPopoi_c::EnterWanderState() {
     mTargetAngleY = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc);
     mStateTimer = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 170);
-    mAnmModel.speed = 0x1000;
-    mHorzSpeed = 0x8000;
+    mAnmModel.speed = FX32_ONE;
+    mHorzSpeed = FX32_CONST(8);
     mUnusedWord = 0;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -347,7 +347,7 @@ int daPopoi_c::UpdateWanderState() {
         mPos.z = mSavedPos.z;
     }
 
-    if (dist > 0x1f4000) {
+    if (dist > FX32_CONST(500)) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         if (mStateTimer < 20)
             mStateTimer = 20;
@@ -372,7 +372,7 @@ int daPopoi_c::UpdateWanderState() {
         pp.x = src->x;
         pp.y = src->y;
         pp.z = src->z;
-        if (Vec3_Dist(&mHomePos, &pp) < 0x3e8000 && player->mIsMetal == 0 && player->mIsMega == 0 &&
+        if (Vec3_Dist(&mHomePos, &pp) < FX32_CONST(1000) && player->mIsMetal == 0 && player->mIsMega == 0 &&
             player->GetHurtState() < 0) {
             ChangeState(&sPopoiChaseState); /* Chase */
             return 1;
@@ -387,8 +387,8 @@ int daPopoi_c::UpdateWanderState() {
 int daPopoi_c::EnterPauseState() {
     mHorzSpeed = 0;
     mStateTimer = 70;
-    mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove2AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = FX32_ONE;
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -407,8 +407,8 @@ int daPopoi_c::UpdatePauseState() {
  * animation (gPopoiMove1AnimationFile). Returns 1. */
 int daPopoi_c::EnterTurnAwayState() {
     mTargetAngleY = mAngle.y + 0x4000;
-    mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = FX32_ONE;
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -433,11 +433,11 @@ int daPopoi_c::UpdateTurnAwayState() {
  * animation ends up at speed 1.0. Returns 1. */
 int daPopoi_c::EnterChaseState() {
     mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8 & 0x3f) + 170);
-    mHorzSpeed = 0x6000;
+    mHorzSpeed = FX32_CONST(6);
     mTurnRate = 0;
     mUnusedWord = 0;
-    mAnmModel.speed = 0x2000;
-    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.speed = FX32_CONST(2);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -494,7 +494,7 @@ int daPopoi_c::UpdateChaseState() {
         mAnmModel.speed = 0x1000 / (5 - spd / 20);
     }
 
-    if (dist > 0x5dc000 || mStateTimer == 0 || IsBlockedAhead() != 0)
+    if (dist > FX32_CONST(1500) || mStateTimer == 0 || IsBlockedAhead() != 0)
         ChangeState(&sPopoiPauseState); /* Pause */
 
     return 1;
@@ -505,8 +505,8 @@ int daPopoi_c::UpdateChaseState() {
  * SetAnim flags 0x40000000 (every other state passes 0). Returns 1. */
 int daPopoi_c::EnterGrabState() {
     mHorzSpeed = 0;
-    mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.speed = FX32_ONE;
+    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
 
@@ -620,8 +620,8 @@ int daPopoi_c::IsBlockedAhead() {
         y = mPos.y;
         start.y = y;
         start.z = mPos.z;
-        start.y = y + 0x28000;
-        dir.z = 0xc8000;
+        start.y = y + FX32_CONST(40);
+        dir.z = FX32_CONST(200);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43(&dir, &gScratchMtx, &out);
         {
@@ -646,10 +646,10 @@ int daPopoi_c::IsBlockedAhead() {
         y = mPos.y;
         start.y = y;
         start.z = mPos.z;
-        start.y = y + 0x28000;
+        start.y = y + FX32_CONST(40);
         dir.x = 0;
         dir.y = 0;
-        dir.z = 0x2c000;
+        dir.z = FX32_CONST(44);
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, 0x3000);
         MTX_MultVec43(&dir, &gScratchMtx, &out);

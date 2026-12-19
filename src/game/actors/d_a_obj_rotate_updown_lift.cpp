@@ -350,7 +350,7 @@ int daObjRotateUpdownLift_c::Behavior()
                 nearby = (daObjRotateUpdownLift_c *)FindWithActorID(ACTOR_UPDOWN_LIFT, 0);
                 if (nearby != 0) {
                     do {
-                        if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < 0xa0000) {
+                        if (nearby != this && Vec3_HorzDist(&mPos, &nearby->mPos) < FX32_CONST(160)) {
                             if (mPlatform0 == 0)
                                 mPlatform0 = nearby;
                             else if (mPlatform1 == 0)
@@ -367,7 +367,7 @@ int daObjRotateUpdownLift_c::Behavior()
                     if (platform0->mIsDead != 0 && platform1->mIsDead != 0)
                         keepSound = 0;
                     if (IsOffScreen(this)) {
-                        if (DistToCPlayer() > 0x7d0000) {
+                        if (DistToCPlayer() > FX32_CONST(2000)) {
                             platform0 = mPlatform0;
                             if (platform0->mIsDead != 0)
                                 platform0->ResetToHome();
@@ -394,7 +394,7 @@ int daObjRotateUpdownLift_c::Behavior()
         py = mPos.y;
         pos.y = py;
         pos.z = mPos.z;
-        pos.y = py - 0x14000;
+        pos.y = py - FX32_CONST(20);
     }
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
@@ -447,9 +447,9 @@ int daObjRotateUpdownLift_c::Behavior()
         isHs = (isHs == 0x1e);
         if (isHs == 0) {
             UpdateShadowAndClip();
-            mMeshCollider.SetClipRadius(0x150000);
-            mMeshCollider.SetClipOffsetY(0x1000);
-            if (IsClsnInRange(0x150000, 0x1000) != 0)
+            mMeshCollider.SetClipRadius(FX32_CONST(336));
+            mMeshCollider.SetClipOffsetY(FX32_ONE);
+            if (IsClsnInRange(FX32_CONST(336), FX32_ONE) != 0)
                 UpdateClsnPosAndRot();
         } else {
             if (IsClsnInRange(0, 0) != 0)
@@ -472,7 +472,7 @@ int daObjRotateUpdownLift_c::InitResources()
 
     if (param1 == 0xffff) {
         mFlags &= ~MFLAG_CLIP_RENDER;
-        SetRanges(0, 0x1000, 0, 0);
+        SetRanges(0, FX32_ONE, 0, 0);
         return 1;
     }
 
@@ -523,7 +523,7 @@ int daObjRotateUpdownLift_c::InitResources()
         py = mPos.y;
         probe.y = py;
         probe.z = mPos.z;
-        probe.y = py - 0x14000;
+        probe.y = py - FX32_CONST(20);
     }
     dBgCh_Gnd ground;
     ground.SetObjAndPos(probe, 0);

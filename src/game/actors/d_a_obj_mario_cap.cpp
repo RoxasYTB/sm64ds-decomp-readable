@@ -352,22 +352,22 @@ int daObjMarioCap_c::InitResources()
 
     mShadowModel.InitCylinder();
 
-    mScale.x = 0x1000; /* 1.0 */
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE; /* 1.0 */
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
 
     flag = 0;
 
     /* dCcAc_c collider: radius and height 30 units, flags 0x800002, vulnFlags 0.
        dBgCh_Actr level-collision: radius 30 units, height 22 units. */
     mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
-    mWithMeshClsn.Init(this, kClsnSizeSmall, 0x16000, 0, 0);
+    mWithMeshClsn.Init(this, kClsnSizeSmall, FX32_CONST(22), 0, 0);
 
     /* Remember where the cap was placed. */
     mHomePos = mPos;
 
     mVertAccel = -0x1000;       /* gravity: -1 unit a frame each frame */
-    mTerminalVelocity = -0x1e000;     /* -30 units a frame */
+    mTerminalVelocity = -FX32_CONST(30);     /* -30 units a frame */
 
     /* Per type: the state record to enter (see the banner), the icon kind and
        the collider size. 0x8000 in vulnFlags is the bit dCc_c.h labels yoshi
@@ -457,7 +457,7 @@ int daObjMarioCap_c::InitResources()
         break;
     }
 
-    mAnmModel.speed = 0x1000; /* animations play at 1.0x */
+    mAnmModel.speed = FX32_ONE; /* animations play at 1.0x */
 
     /* Register with the cap-icon list for this character; flag is the
        cap-bank bit. */
@@ -495,7 +495,7 @@ int daObjMarioCap_c::Behavior()
             mDormant = 0;
             mPopScale = 0x2000;     /* 2.0 */
             mPopIn = 1;
-            mSpeed.y = 0xf000; /* 15 units a frame, upward */
+            mSpeed.y = FX32_CONST(15); /* 15 units a frame, upward */
             SmallPoofDust();
         }
     }
@@ -514,7 +514,7 @@ int daObjMarioCap_c::Behavior()
         UpdatePos(&mdCcAc_c);
         UpdateWMClsn(mWithMeshClsn, 0);
         if (mWithMeshClsn.IsOnGround() != 0) {
-            if (mScale.x == 0x1000) {
+            if (mScale.x == FX32_ONE) {
                 mPopIn = 0;
             }
         }
@@ -640,7 +640,7 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(8, -1, 0) == 1) {
         player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mAnimStarted = 1;
     }
     mPlayer = &player;
@@ -706,7 +706,7 @@ void daObjMarioCap_c::UpdateMatrix()
         int off;
         if (mWithMeshClsn.IsOnGround() == 0) {
             probe = mPos;
-            probe.y = probe.y + 0x28000;
+            probe.y = probe.y + FX32_CONST(40);
             dBgCh_Gnd ray;
             ray.SetObjAndPos(probe, 0);
             y = probe.y;
@@ -725,7 +725,7 @@ void daObjMarioCap_c::UpdateMatrix()
         mShadowMat.t.x = mPos.x >> 3;
         mShadowMat.t.y = (y + (off << 12)) >> 3;
         mShadowMat.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMat, 0x50000, 0x32000, 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(50), 0xf);
     }
 }
 
@@ -769,7 +769,7 @@ int daObjMarioCap_c::Wait() {
         return 1;
     }
     if (mCarryMatrix == 0) {
-        SetRanges(0x32000, 0x32000, kClipFar, kClipFar);
+        SetRanges(FX32_CONST(50), FX32_CONST(50), kClipFar, kClipFar);
     }
     CheckTouch();
     if (gLevelMinY > mPos.y) {
@@ -853,7 +853,7 @@ int daObjMarioCap_c::Fall() {
     if (mWithMeshClsn.IsOnGround()) {
       mHorzSpeed = 0;
       CheckTouch();
-      SetRanges(0x32000, 0x32000, kClipFar, kClipFar);
+      SetRanges(FX32_CONST(50), FX32_CONST(50), kClipFar, kClipFar);
     }
   }
   if (gLevelMinY > mPos.y) {
@@ -982,12 +982,12 @@ int daObjMarioCap_c::Slide()
     Vec3_Add(&out, &ownVel, &slopeVel);
     ang = cstd::atan2(out.x, out.z);
     mHorzSpeed = Vec3_HorzLen(&out);
-    if (mHorzSpeed > 0xf000)
-        mHorzSpeed = 0xf000;
+    if (mHorzSpeed > FX32_CONST(15))
+        mHorzSpeed = FX32_CONST(15);
     mPrevAngle.y = ang;
     mSpeed.y = -(FX_Div(FX_MUL(mFloorNormal.x, mSpeed.x) + FX_MUL(mFloorNormal.z, mSpeed.z),
                         mFloorNormal.y) +
-                 0x8000);
+                 FX32_CONST(8));
     pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
     roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - 0x4000);
     UpdateAngle(mAngle.x, pitch, 4, 0x1000);
@@ -1031,16 +1031,16 @@ int daObjMarioCap_c::InitTaken()
                 v.x = mPos.x;
                 v.y = mPos.y;
                 v.z = mPos.z;
-                v.y += 0x64000;
+                v.y += FX32_CONST(100);
                 dActor_c::Spawn(kActor1UpLogo, 8, v, 0, mAreaId, -1);
             }
         }
     }
 
     mStateTimer = 150;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     return 1;
 }
 
@@ -1088,7 +1088,7 @@ int daObjMarioCap_c::Taken() {
         if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
             PlayerRegainCap();
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mTakenStep = 2;
         }
         break;
@@ -1105,7 +1105,7 @@ int daObjMarioCap_c::Taken() {
 
     if (mAnimStarted == 0) {
         if (mPlayer->IsInNoControlKind(8) == 1) {
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mAnimStarted = 1;
         }
     }
@@ -1154,21 +1154,21 @@ int daObjMarioCap_c::InitAnim()
 
     switch (mType) {
     case 0xa:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         break;
     case 0xf:
         mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
-                          0x1000, 0);
+                          FX32_ONE, 0);
         break;
     case 0x14:
         mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
-                          0x1000, 0);
+                          FX32_ONE, 0);
         break;
     case 0x15:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         break;
     case 0x16:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         break;
     }
 
@@ -1215,8 +1215,8 @@ int daObjMarioCap_c::Anim()
 
         case 0x14:
             if (mAnimStarted == 0) {
-                mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffWaitAnimationFiles[mModelIndex]->filePtr), 0,
-                                  0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffWaitAnimationFiles[mModelIndex]->filePtr), ANIM_LOOP,
+                                  FX32_ONE, 0);
                 mAnimStarted = 1;
             }
             break;

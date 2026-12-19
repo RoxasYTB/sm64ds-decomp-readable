@@ -105,14 +105,14 @@ s32 daJgm_c::InitResources()
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAcPos_c.Init(this, sJgmCylinderOffset, 0x41000, 0x78000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x6eff0);
-    mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
+    mdCcAcPos_c.Init(this, sJgmCylinderOffset, FX32_CONST(65), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x6eff0);
+    mWithMeshClsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mSpawnPos = mPos;
     mSoundHandle = 0;
 
@@ -189,11 +189,11 @@ void daJgm_c::UpdateState()
 
 s32 daJgm_c::EnterHoverState()
 {
-    mHorzSpeed = 0xc000;
-    mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gJugemWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    mTextureSequence.speed = 0x1000;
+    mHorzSpeed = FX32_CONST(12);
+    mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gJugemWaitTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mTextureSequence.speed = FX32_ONE;
     mTimer = 150;
     mState = STATE_HOVER;
     return 1;
@@ -201,12 +201,12 @@ s32 daJgm_c::EnterHoverState()
 
 s32 daJgm_c::UpdateHoverState()
 {
-    mHorzSpeed = 0xc000;
+    mHorzSpeed = FX32_CONST(12);
     if (DecIfAbove0_Byte(&mTimer) == 0) {
         /* Nested on purpose: one flat && chain is 12 bytes shorter. */
         daPly_c *p = ClosestNonVanishPlayer();
         if (p != 0) {
-            if (p->mPos.y < mPos.y && Vec3_HorzDist(&mPos, &p->mPos) < 0x190000 &&
+            if (p->mPos.y < mPos.y && Vec3_HorzDist(&mPos, &p->mPos) < FX32_CONST(400) &&
                 CountSpinies() < 4)
                 SetState(STATE_THROW);
             else
@@ -236,13 +236,13 @@ s32 daJgm_c::UpdateHoverState()
 
 s32 daJgm_c::EnterThrowState()
 {
-    mAnmModel.SetAnim((BCA_File *)gJugemThrowAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gJugemThrowAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.SetFlags(0x40000000);
-    mAnmModel.speed = 0x1000;
+    mAnmModel.speed = FX32_ONE;
     mAnmModel.currFrame = 0;
-    mTextureSequence.SetFile(*(BTP_File *)gJugemThrowTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gJugemThrowTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTextureSequence.SetFlags(0x40000000);
-    mTextureSequence.speed = 0x1000;
+    mTextureSequence.speed = FX32_ONE;
     mTextureSequence.currFrame = 0;
     mState = STATE_THROW;
     return 1;
@@ -312,11 +312,11 @@ s32 daJgm_c::EnterSpitState()
 {
     mFlags &= ~0x80000;
 
-    mHorzSpeed = mEatingPlayer->mHorzSpeed + 0xa000;
+    mHorzSpeed = mEatingPlayer->mHorzSpeed + FX32_CONST(10);
     mPrevAngle.y = mEatingPlayer->mAngle.y;
     mPos = mEatingPlayer->mPos;
     mPos.x += FX_MUL(FX_SinIdx((u16)mPrevAngle.y >> 4), 0x50000);
-    mPos.y += 0x50000;
+    mPos.y += FX32_CONST(80);
     mPos.z += FX_MUL(FX_CosIdx((u16)mPrevAngle.y >> 4), 0x50000);
 
     mAngVelY = 0x7000;
@@ -343,13 +343,13 @@ s32 daJgm_c::UpdateSpitState()
 s32 daJgm_c::EnterFallState()
 {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0xa000;
-    mSpeed.y = 0x28000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(10);
+    mSpeed.y = FX32_CONST(40);
     mTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x4000;
+    mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_CONST(4);
     {
         int aimHeight = OnAimedAtWithEgg();
         Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + aimHeight, mPos.z);
@@ -395,7 +395,7 @@ void daJgm_c::UpdateModels()
     mMatrix.t.y = mPos.y >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mMatrix, 0x5a000, 0x320000, 0xf);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(90), FX32_CONST(800), 0xf);
 
     if (mState != STATE_THROW)
         return;
@@ -406,7 +406,7 @@ void daJgm_c::UpdateModels()
     if (t > 0x3a)
         return;
 
-    Vector3 offset(-0x2000, 0x1800, 0x1000);
+    Vector3 offset(-0x2000, FX32_CONST(1.5), FX32_ONE);
     Vector3 pos;
 
     gScratchMtx = mAnmModel.mat4x3;
@@ -437,13 +437,13 @@ void daJgm_c::UpdateWallAndWater(dBgCh_Actr &collision)
         mTurnDir ^= 1;
     }
     pos = mPos;
-    pos.y += 0x64000;
+    pos.y += FX32_CONST(100);
     {
         dBgCh_Gnd rg;
         rg.SetObjAndPos(pos, 0);
         rg.StartDetectingWater();
         if (rg.DetectClsn() != 0) {
-            int yy = rg.clsnY + 0x3c000;
+            int yy = rg.clsnY + FX32_CONST(60);
             if (mPos.y < yy)
                 mPos.y = yy;
         }
@@ -500,7 +500,7 @@ void daJgm_c::HandlePlayerCollision()
     }
 
     if (JumpedOnByPlayer(mdCcAcPos_c, *player) != 0) {
-        player->Bounce(0x28000);
+        player->Bounce(FX32_CONST(40));
         DieAndDropCoins();
         return;
     }
@@ -510,14 +510,14 @@ void daJgm_c::HandlePlayerCollision()
 
     {
         Vector3 v = mPos;
-        player->Hurt(v, 2, 0xc000, 1, 0, 1);
+        player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
 void daJgm_c::DieAndDropCoins()
 {
     Vector3 t = mPos;
-    SpawnCoins(t, 5, 0x3000, 0);
+    SpawnCoins(t, 5, FX32_CONST(3), 0);
     PoofDust();
     KillAndTrackInDeathTable();
 }
@@ -551,16 +551,16 @@ void daJgm_c::UpdateFlight() {
         mPrevAngle.y = (short)(mAngle.y - TurnOffsetFromDist(hd));
     else
         mPrevAngle.y = (short)(mAngle.y + TurnOffsetFromDist(hd));
-    ApproachLinear(mPos.y, target->y + 0x12c000, 0x2000);
+    ApproachLinear(mPos.y, target->y + FX32_CONST(300), 0x2000);
     UpdatePos(&mdCcAcPos_c);
     UpdateWallAndWater(mWithMeshClsn);
 }
 
 int daJgm_c::TurnOffsetFromDist(int dist)
 {
-    if (dist > 0x190000)
+    if (dist > FX32_CONST(400))
         return 0;
-    int q = FX_Div(0x4000, 0xc8000);
+    int q = FX_Div(FX32_CONST(4), FX32_CONST(200));
     long long m = (long long)q * dist;
     m += 0x800;
     int r = (int)(m >> 12);

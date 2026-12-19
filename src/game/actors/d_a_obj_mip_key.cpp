@@ -80,7 +80,7 @@ int daObj_Mip_Key_c::StateCarried() {
     playerPos = (&other->mPos);
     Vector3 v;
     v = *playerPos;
-    v.y += 0xc8000;
+    v.y += FX32_CONST(200);
     ApproachLinear(mPos.y, v.y, 0xa000);
 
     mPos.x = v.x;
@@ -217,14 +217,14 @@ int daObj_Mip_Key_c::StateLoose() {
     pp.z = ppos->z;
     mPrevAngle.y = Vec3_HorzAngle(&mPos, &pp);
     mPrevAngle.x = Vec3_VertAngle(&mPos, &pp);
-    v.z = 0x14000;
+    v.z = FX32_CONST(20);
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&v, &gScratchMtx, &out);
     ApproachLinear(mSpeed.x, out.x, 0x1000);
     ApproachLinear(mSpeed.y, out.y, 0x1000);
     ApproachLinear(mSpeed.z, out.z, 0x1000);
-    if (pp.y + 0x64000 > mPos.y) {
+    if (pp.y + FX32_CONST(100) > mPos.y) {
         mPlayer = player;
         ChangeState(&sMipKeyCarriedState);
     }
@@ -235,7 +235,7 @@ int daObj_Mip_Key_c::StateLoose() {
 
 int daObj_Mip_Key_c::StateLooseEnter() {
     mStateTimer = 10;
-    mSpeed.y = 81920;
+    mSpeed.y = FX32_CONST(20);
     return 1;
 }
 
@@ -256,8 +256,8 @@ void daObj_Mip_Key_c::UpdateModelAndShadow() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x32000) >> 3, mPos.z >> 3);
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, 0x23000, 0x12c000, 15);
+    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(50)) >> 3, mPos.z >> 3);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), 15);
 }
 
 
@@ -303,7 +303,7 @@ int daObj_Mip_Key_c::InitResources() {
         return 0;
     mShadowModel.InitCylinder();
     mKeyKind = param1 & 0xff;
-    mTerminalVelocity = -0x3c000;
+    mTerminalVelocity = -FX32_CONST(60);
     mMipUniqueId = 0;
     ChangeState(&sMipKeyLooseState);
     return 1;

@@ -145,7 +145,7 @@ int daObjCtMecha04_c::InitResources() {
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)sCtMecha04ModelColumn[variant][0]->filePtr,
                              *animationFiles[variant]);
 
-    mTextureTransformer.SetFile(*animationFiles[mVariant], 0, 0x1000, 0);
+    mTextureTransformer.SetFile(*animationFiles[mVariant], ANIM_LOOP, FX32_ONE, 0);
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
@@ -164,7 +164,7 @@ int daObjCtMecha04_c::InitResources() {
     position.x = mPos.x;
     position.y = mPos.y;
     position.z = mPos.z;
-    position.y -= 0xa000;
+    position.y -= FX32_CONST(10);
 
     {
         dBgCh_Gnd ground;
@@ -238,7 +238,7 @@ int daObjCtMecha04_c::CleanupResources() {
 void daObjCtMecha04_c::UpdateShadow() {
     int heightDiff = mPos.y - mGroundY;
     int absHeightDiff = heightDiff < 0 ? -heightDiff : heightDiff;
-    if (absHeightDiff > 0x7d0000)
+    if (absHeightDiff > FX32_CONST(2000))
         return;
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
@@ -247,11 +247,11 @@ void daObjCtMecha04_c::UpdateShadow() {
     mShadowMat.t.z = mPos.z >> 3;
 
     if (IsLargeBelt(this)) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x1f4000, 0x32000, 0x3e8000, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), 0xf);
         return;
     }
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, 0x1f4000, 0x32000, 0x320000, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), 0xf);
 }
 
 /* No separate body lives here. The inline virtual destructor in the directly

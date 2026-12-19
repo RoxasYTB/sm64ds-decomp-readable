@@ -142,7 +142,7 @@ void daObjGuragura_c::TiltToward(unsigned char *rider) {
     v.y = v.y << 1;
     axis.x = 0;
     axis.z = 0;
-    axis.y = 0x1000;
+    axis.y = FX32_ONE;
     Quaternion_FromVector3(mTiltTarget, &axis, &v);
     Quaternion_Normalize(mTiltTarget);
     mSettleDelay = 10;

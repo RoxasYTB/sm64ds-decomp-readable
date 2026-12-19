@@ -60,11 +60,11 @@ int daChRoom_c::Behavior() {
     if (distX < 0)
         distX = -distX;
     if (distX < mScale.x) {
-        if (local.y > -0x96000) {
+        if (local.y > -FX32_CONST(150)) {
             if (local.y < mScale.y) {
                 int z = local.z;
                 int distZ = (z < 0) ? -z : z;
-                if (distZ > 0x64000 && distZ < 0x190000) {
+                if (distZ > FX32_CONST(100) && distZ < FX32_CONST(400)) {
                     s8 area = (z < 0) ? mAngle.x : mAngle.z;
                     player->mAreaId = area;
                     ChangeArea(area);

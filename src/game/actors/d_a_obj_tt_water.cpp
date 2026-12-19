@@ -61,7 +61,7 @@ int daObjTtWater_c::Behavior() {
             if (Sound::PlaySecretSound(this, &mSoundTimer))
                 MarkForDestruction();
         } else {
-            mPos.y -= 0x1000;
+            mPos.y -= FX32_ONE;
             mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
             if (mPos.y <= mMinPosY) {
                 mPos.y = mMinPosY;
@@ -69,7 +69,7 @@ int daObjTtWater_c::Behavior() {
             }
         }
     }
-    mTextureTransformer.speed = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
     mTextureTransformer.Advance();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
@@ -80,13 +80,13 @@ int daObjTtWater_c::InitResources() {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gTtObjWaterModelFile);
     mModel.SetFile(m, 1, 0x14);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTtObjWaterModelFile.filePtr, sObjTtWaterTexAnim);
-    mTextureTransformer.SetFile(sObjTtWaterTexAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sObjTtWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *mc = dBgW_Kc::LoadFile(gTtObjWaterCollisionFile);
     mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, sObjTtWaterClps);
     mMeshCollider.Enable(this);
-    mMinPosY = mPos.y - 0x3c000;
+    mMinPosY = mPos.y - FX32_CONST(60);
     return Event::GetBit(0xe) == 0;
 }
 

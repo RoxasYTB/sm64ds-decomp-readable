@@ -92,7 +92,7 @@ void daObjPile_c::Sink(int flag) {
         mPos.y -= m << 12;
         mStepsLeft = 0;
     } else {
-        mPos.y -= 0x3c000;
+        mPos.y -= FX32_CONST(60);
         mStepsLeft--;
     }
     mAttackCooldown = 15;
@@ -102,11 +102,11 @@ void daObjPile_c::Sink(int flag) {
         return;
 
     Vector3 pos = mPos;
-    pos.y += 0x17c000;
+    pos.y += FX32_CONST(380);
     if (mBusy == 0) {
         if (GetBitInDeathTable() == 0) {
             Vector3 coinPos = pos;
-            SpawnCoins(coinPos, 5, 0x5000, 0);
+            SpawnCoins(coinPos, 5, FX32_CONST(5), 0);
         }
     }
     TrackInDeathTable();
@@ -157,12 +157,12 @@ s32 daObjPile_c::Render() {
 
 s32 daObjPile_c::Behavior() {
     daPly_c *player = ClosestPlayer();
-    if (mStepsLeft == 3 && GetBitInDeathTable() == 0 && player->mPos.y < mPos.y + 0x64000) {
+    if (mStepsLeft == 3 && GetBitInDeathTable() == 0 && player->mPos.y < mPos.y + FX32_CONST(100)) {
         /* The player is less than 100 units above the pile: watch how far it
            circles the pile, and drop coins once the summed turn passes three
            full turns (0x30000 in 0x10000-per-turn angle units). */
         int angle = HorzAngleToCPlayer();
-        if (DistToCPlayer() > 0x190000) {
+        if (DistToCPlayer() > FX32_CONST(400)) {
             /* Farther than 400 units away. */
             mAngleDelta = 0;
         } else {
@@ -184,8 +184,8 @@ s32 daObjPile_c::Behavior() {
                     v.x = mPos.x;
                     v.y = mPos.y;
                     v.z = mPos.z;
-                    v.y += 0xc8000;
-                    SpawnCoins(Vector3(v.x, v.y, v.z), 5, 0x5000, 0);
+                    v.y += FX32_CONST(200);
+                    SpawnCoins(Vector3(v.x, v.y, v.z), 5, FX32_CONST(5), 0);
                     TrackInDeathTable();
                 }
             }

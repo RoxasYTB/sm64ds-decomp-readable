@@ -141,13 +141,13 @@ int daBrq_c::InitResources() {
         return 0;
 
     if ((unsigned char)((param1 >> 1) & 1)) {
-        SetRanges(0, 0x20d000, 0x1000000, 0xa28000);
+        SetRanges(0, FX32_CONST(525), FX32_CONST(4096), FX32_CONST(2600));
     } else {
-        SetRanges(0, 0x2c1000, 0x1000000, 0xa28000);
+        SetRanges(0, FX32_CONST(705), FX32_CONST(4096), FX32_CONST(2600));
     }
 
-    mdCcAcPos_c.Init(this, sBrqCylinderOffset, 0x2d000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
-    mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
+    mdCcAcPos_c.Init(this, sBrqCylinderOffset, FX32_CONST(45), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    mWithMeshClsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
@@ -213,7 +213,7 @@ void daBrq_c::UpdateState() {
 }
 
 s32 daBrq_c::EnterCooldownState() {
-    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mStateTimer = 60;
     mState = 0;
     return 1;
@@ -229,12 +229,12 @@ s32 daBrq_c::UpdateCooldownState() {
 }
 
 s32 daBrq_c::EnterActiveState() {
-    mAnmModel.SetAnim((BCA_File *)gBirikyuElecAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gBirikyuElecTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    mTextureSequence.speed = 0x1000;
-    mTextureTransformer.SetFile(sBrqElecTexAnimation, 0, 0x1000, 0);
-    mTextureTransformer.speed = 0x2000;
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gBirikyuElecTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mTextureSequence.speed = FX32_ONE;
+    mTextureTransformer.SetFile(sBrqElecTexAnimation, ANIM_LOOP, FX32_ONE, 0);
+    mTextureTransformer.speed = FX32_CONST(2);
     mStateTimer = 15;
     mTurnSpeed = 0;
     mSpinAngle = 0;
@@ -288,15 +288,15 @@ s32 daBrq_c::UpdateActiveState() {
 s32 daBrq_c::EnterDefeatedState() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     mPos.x = mOrbitCenter.x;
     mPos.y = mOrbitCenter.y;
     mPos.z = mOrbitCenter.z;
-    mHorzSpeed = 0xa000;
-    mSpeed.y = 0x28000;
+    mHorzSpeed = FX32_CONST(10);
+    mSpeed.y = FX32_CONST(40);
     mStateTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y, mPos.z);
     mState = 2;
@@ -338,7 +338,7 @@ void daBrq_c::UpdateModelTransform() {
         mMat4x3.t.z = mOrbitCenter.z >> 3;
     }
 
-    shadowDepth = 0x1f4000;
+    shadowDepth = FX32_CONST(500);
     if (gCurrentSublevel == SUBLEVEL_DESERT_PY) {
         Vector3 pos;
         int y;
@@ -346,15 +346,15 @@ void daBrq_c::UpdateModelTransform() {
         y = mPos.y;
         pos.y = y;
         pos.z = mPos.z;
-        pos.y = y - 0xa000;
+        pos.y = y - FX32_CONST(10);
         dBgCh_Gnd ground;
         ground.SetObjAndPos(pos, 0);
         if (ground.DetectClsn() != 0) {
-            shadowDepth = (mPos.y - ground.clsnY) + 0x28000;
+            shadowDepth = (mPos.y - ground.clsnY) + FX32_CONST(40);
         }
     }
 
-    DropShadowRadHeight(mShadowModel, mMat4x3, 0x5a000, shadowDepth, 0xf);
+    DropShadowRadHeight(mShadowModel, mMat4x3, FX32_CONST(90), shadowDepth, 0xf);
 }
 
 s32 daBrq_c::HandlePlayerCollision() {

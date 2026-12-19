@@ -101,7 +101,7 @@ int daObj_volcanoCannon_c::EnterFly() {
     mPrevAngle.y = (short)((r & 0xf) << 0xc);
     mHorzSpeed = (r & 0x1f) + 0x14;
     mHorzSpeed <<= 0xc;
-    mVertAccel = -0x4000;
+    mVertAccel = -FX32_CONST(4);
     mSpeed.y = (r & 0x3f) + 0x28;
     mSpeed.y <<= 0xc;
     return 1;
@@ -140,8 +140,8 @@ int daObj_volcanoCannon_c::Behavior() {
 }
 
 int daObj_volcanoCannon_c::InitResources() {
-    mTerminalVelocity = -0xc8000;
-    mCylinderClsn.Init(this, 0x1e000, 0x1e000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
+    mTerminalVelocity = -FX32_CONST(200);
+    mCylinderClsn.Init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     ChangeState(&sVolcanoCannonFlyState);
     return 1;
 }

@@ -109,7 +109,7 @@ int daObjCtMecha10_c::InitResources() {
         mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj10ModelFile), 1, -1);
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, 0x1000,
+        mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, FX32_ONE,
                               mAngle.y, sObjCtMecha10Clps);
         mMeshCollider.SetEdgeToleranceShift(0);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);

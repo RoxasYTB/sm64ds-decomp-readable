@@ -461,18 +461,18 @@ void daObjKey_c::StateStarJump()
             mJumpTarget.x = v.x;
             mJumpTarget.z = -v.z;
             mJumpTarget.y = JUMP_TARGET_Y;
-            if (v.x >= -0x1f4000)
-                mJumpTarget.x = v.x - 0x12c000;
+            if (v.x >= -FX32_CONST(500))
+                mJumpTarget.x = v.x - FX32_CONST(300);
             else
                 mJumpTarget.x = v.x;
             {
                 int az = v.z < 0 ? -v.z : v.z;
-                if (az < 0xc8000) {
+                if (az < FX32_CONST(200)) {
                     mJumpTarget.z = -v.z;
                     if (v.z >= 0)
-                        mJumpTarget.z -= 0xc8000;
+                        mJumpTarget.z -= FX32_CONST(200);
                     else
-                        mJumpTarget.z += 0xc8000;
+                        mJumpTarget.z += FX32_CONST(200);
                 } else {
                     mJumpTarget.z = -v.z;
                 }

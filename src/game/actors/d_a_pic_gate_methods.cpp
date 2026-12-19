@@ -182,7 +182,7 @@ void daPicGate_c::DrawRippleImage() {
     G3_LightColor(GX_LIGHTID_3, GX_RGB(31, 31, 31));
     this->LoadMaterial();
 
-    G3_Scale(0x20000, 0x20000, 0x20000);
+    G3_Scale(FX32_CONST(32), FX32_CONST(32), FX32_CONST(32));
 
     for (i = 0; i < this->mCols - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);

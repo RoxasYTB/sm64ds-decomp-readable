@@ -147,7 +147,7 @@ void daBook_c::SpawnShootBook() {
                 pos.y = y;
                 {
                     int z = fp[2];
-                    int ny = y + 0x41000;
+                    int ny = y + FX32_CONST(65);
                     pos.z = z;
                     pos.x = nx;
                     pos.y = ny;
@@ -181,7 +181,7 @@ int daBook_c::CheckAttacks() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        mTouchedPlayer->Hurt(v, 0, 0xc000, 1, 0, 1);
+        mTouchedPlayer->Hurt(v, 0, FX32_CONST(12), 1, 0, 1);
         Die();
         return 1;
     }
@@ -191,13 +191,13 @@ int daBook_c::CheckAttacks() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            mTouchedPlayer->Hurt(v, 2, 0xc000, 1, 0, 1);
+            mTouchedPlayer->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
         } else {
             Vector3 v;
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            mTouchedPlayer->Hurt(v, 1, 0xc000, 1, 0, 1);
+            mTouchedPlayer->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
         }
         mCoinType = 0;
         Die();
@@ -205,7 +205,7 @@ int daBook_c::CheckAttacks() {
     }
     if (r != HIT_STOMPED)
         return 0;
-    mTouchedPlayer->Bounce(0x28000);
+    mTouchedPlayer->Bounce(FX32_CONST(40));
     Die();
     return 1;
 }
@@ -303,10 +303,10 @@ void daBook_c::UpdateSwitchBook() {
             mStateTimer -= 1;
             return;
         }
-        mPos.z -= 0x4000;
+        mPos.z -= FX32_CONST(4);
         if (mHomePosZ - mPos.z < 0x28000)
             return;
-        mPos.z = mHomePosZ - 0x28000;
+        mPos.z = mHomePosZ - FX32_CONST(40);
         mState = STATE_SWITCH_READY;
         mdCcAcPos_c.flags &= ~HIT_ATTACKED;
         return;
@@ -324,7 +324,7 @@ void daBook_c::UpdateSwitchBook() {
     case STATE_SWITCH_PUSH: {
         /* slides forward 10 units a frame; once home, checks the push order
          * and tells the partner this book was pushed */
-        mPos.z += 0xa000;
+        mPos.z += FX32_CONST(10);
         if (mPos.z < mHomePosZ)
             return;
         {
@@ -348,8 +348,8 @@ void daBook_c::UpdateSwitchBook() {
             return;
         }
         if (partner->mState == 2) {
-            mPos.x += 0x5000;
-            if (mPos.x < -0x5dc000)
+            mPos.x += FX32_CONST(5);
+            if (mPos.x < -FX32_CONST(1500))
                 return;
             MarkForDestruction();
             return;
@@ -369,7 +369,7 @@ void daBook_c::UpdateSwitchBook() {
  * book that was in flight goes back to winding up). mWithMeshClsn's radius is
  * 100 units on every skid frame, back to Init's 50 when the skid ends. */
 void daBook_c::StateYoshiSkid() {
-    mWithMeshClsn.SetRadius(0x64000);
+    mWithMeshClsn.SetRadius(FX32_CONST(100));
     if (mSpitOutTimer != 0) {
         mSpitOutTimer--;
         if (mSpitOutTimer != 0)
@@ -380,7 +380,7 @@ void daBook_c::StateYoshiSkid() {
     ApproachLinear(mSpeed.y, 0, 0x800);
     ApproachLinear(mHorzSpeed, 0, 0x800);
     if (mSpeed.y == 0 && mHorzSpeed == 0) {
-        mWithMeshClsn.SetRadius(0x32000);
+        mWithMeshClsn.SetRadius(FX32_CONST(50));
         mState = mSavedState;
         if (mState == STATE_FLY)
             mState = STATE_WIND_UP;
@@ -452,7 +452,7 @@ void daBook_c::StateWindUp() {
     }
 
     if (mAnmModel.Finished()) {
-        mAnmModel.SetAnim((BCA_File *)gBookAttackLoopAnimationFile.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBookAttackLoopAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mState = STATE_FLY;
         mHorzSpeed = 0;
         AimAtPlayer();
@@ -515,11 +515,11 @@ void daBook_c::StateTiltBack() {
         if (s == 0)
             return;
         mState = STATE_WIND_UP;
-        mAnmModel.SetAnim((BCA_File *)gBookAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBookAttackAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mUsesAnmModel = 1;
         mStateTimer = 0;
-        mPos.y += 0x32000;
-        mClsnOffset.y = -0x19000;
+        mPos.y += FX32_CONST(50);
+        mClsnOffset.y = -FX32_CONST(25);
     }
     UpdatePos(0);
 }
@@ -536,7 +536,7 @@ void daBook_c::StateWait() {
         v.y = s[1];
         v.z = s[2];
     }
-    if (Vec3_Dist(&mPos, &v) >= 0x190000)
+    if (Vec3_Dist(&mPos, &v) >= FX32_CONST(400))
         return;
     {
         short ang = Vec3_HorzAngle(&mPos, &v);
@@ -544,7 +544,7 @@ void daBook_c::StateWait() {
             return;
     }
     mState = STATE_TILT_BACK;
-    mHorzSpeed = 0x5000;
+    mHorzSpeed = FX32_CONST(5);
     mStateTimer = 0;
     {
         u32 *p234 = &mdCcAcPos_c.flags;
@@ -604,7 +604,7 @@ void daBook_c::UpdateModelMatrix() {
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mHomePosY >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * 0x64, 0x12c000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mScale.x * 0x64, FX32_CONST(300), 0xf);
 }
 
 int daBook_c::CleanupResources() {
@@ -648,7 +648,7 @@ int daBook_c::Behavior() {
             mState = STATE_YOSHI_SKID;
             mEatenByYoshi = 0;
             mSpeed.y = 0;
-            mHorzSpeed = 0x8000;
+            mHorzSpeed = FX32_CONST(8);
         }
         UpdateModelMatrix();
         return 1;
@@ -681,7 +681,7 @@ int daBookGen_c::Behavior() {
             Vector3 *ps = &player->mPos;
             target = *ps;
 
-            if (Vec3_HorzDist(&mPos, &target) < 0x258000) {
+            if (Vec3_HorzDist(&mPos, &target) < FX32_CONST(600)) {
                 short angle = Vec3_HorzAngle(&mPos, &target);
                 if (GetSubtraction(mAngle.y, angle) < 0x2000) {
                     signed char sc = mAreaId;
@@ -714,18 +714,18 @@ int daBook_c::InitResources() {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mdCcAcPos_c.Init(this, mClsnOffset, 0x19000, 0x32000, HIT_ATTACKED | DCC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, mClsnOffset, FX32_CONST(25), FX32_CONST(50), HIT_ATTACKED | DCC_ENEMY, 0);
 
     mLinkedActorID = 0;
     mTouchedPlayer = 0;
-    mScale.x = 0x800;
-    mScale.y = 0x800;
-    mScale.z = 0x800;
+    mScale.x = FX32_CONST(0.5);
+    mScale.y = FX32_CONST(0.5);
+    mScale.z = FX32_CONST(0.5);
     mHomePosX = mPos.x;
     mHomePosY = mPos.y;
     mHomePosZ = mPos.z;
@@ -754,9 +754,9 @@ int daBook_c::InitResources() {
         mCoinType = 0;
         mdCcAcPos_c.flags |= DCC_CHAR_PROJECTILE;
         mdCcAcPos_c.vulnFlags |= DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK;
-        mScale.x = 0x1000;
-        mScale.y = 0x800;
-        mScale.z = 0x800;
+        mScale.x = FX32_ONE;
+        mScale.y = FX32_CONST(0.5);
+        mScale.z = FX32_CONST(0.5);
     } else {
         return 0;
     }

@@ -100,25 +100,25 @@ int daKrpa_c::InitResources() {
         return 0;
 
     offset.x = 0;
-    offset.y = -0x32000;
+    offset.y = -FX32_CONST(50);
     offset.z = 0;
-    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mdCcAcPos_c.Init(this, offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     mVertAccel = 0;
     mTerminalVelocity = 0;
     ChangeState(STATE_IDLE);
-    mScale.x = 0x1000;
-    mScale.y = 0x1000;
-    mScale.z = 0x1000;
+    mScale.x = FX32_ONE;
+    mScale.y = FX32_ONE;
+    mScale.z = FX32_ONE;
     mMatrix = IDENTITY_MATRIX4X3;
 
     dBgCh_Gnd ground;
     ground.SetObjAndPos(mPos, this);
     if (ground.DetectClsn())
-        groundDistance = (mPos.y - ground.clsnY) + 0x1e000;
+        groundDistance = (mPos.y - ground.clsnY) + FX32_CONST(30);
     else
-        groundDistance = 0x1f4000;
+        groundDistance = FX32_CONST(500);
     mGroundDistance = groundDistance;
     UpdateModelAndShadow();
     return 1;
@@ -265,7 +265,7 @@ extern const u32 sKrpaIdleScaleCurve[] = {
 };
 
 int daKrpa_c::EnterIdle() {
-    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     this->mFrameController.SetFrames(sKrpaIdleScaleCurve, 0x64, 1);
     this->mStateTimer = 115;
     this->mStateIndex = 0;
@@ -292,7 +292,7 @@ int daKrpa_c::ExecuteIdle() {
     return 1;
 }
 int daKrpa_c::EnterSpit() {
-    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, 0x1000, 0);
+    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->mFrameController.SetFrames(sKrpaSpitScaleCurve, 0x47, 0);
     this->mStateIndex = 1;
     return 1;
@@ -306,7 +306,7 @@ int daKrpa_c::ExecuteSpit() {
         int offX = FX_MUL(sinv, 0x50000);
         int x = this->mPos.x + offX;
         int z = this->mPos.z + offZ;
-        int y = this->mPos.y - 0x29000;
+        int y = this->mPos.y - FX32_CONST(41);
         firePos.x = x;
         firePos.z = z;
         firePos.y = y;
@@ -346,15 +346,15 @@ int daKrpa_c::ExecuteEaten() {
 int daKrpa_c::EnterKnockedAway() {
     Sound::PlayBank0(NCS_SE_PT_HIT_S, this->mCamSpacePos);
     this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    this->mVertAccel = -0x2000;
-    this->mTerminalVelocity = -0x3c000;
-    this->mHorzSpeed = 0xa000;
-    this->mSpeed.y = 0x28000;
-    this->mScale.x = 0x1000;
-    this->mScale.y = 0x1000;
-    this->mScale.z = 0x1000;
+    this->mVertAccel = -FX32_CONST(2);
+    this->mTerminalVelocity = -FX32_CONST(60);
+    this->mHorzSpeed = FX32_CONST(10);
+    this->mSpeed.y = FX32_CONST(40);
+    this->mScale.x = FX32_ONE;
+    this->mScale.y = FX32_ONE;
+    this->mScale.z = FX32_ONE;
     this->mStateTimer = 45;
-    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, this->mPos.x, this->mPos.y, this->mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, this->mPos.x, this->mPos.y, this->mPos.z);
     this->mStateIndex = 3;
@@ -396,7 +396,7 @@ void daKrpa_c::TrackClosestPlayer() {
         this->mPlayer = 0;
         return;
     }
-    if (Vec3_Dist(&this->mPos, &player->mPos) >= 0x2bc000) {
+    if (Vec3_Dist(&this->mPos, &player->mPos) >= FX32_CONST(700)) {
         this->mPlayer = 0;
         return;
     }

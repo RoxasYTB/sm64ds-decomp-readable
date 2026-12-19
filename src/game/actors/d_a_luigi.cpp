@@ -104,14 +104,14 @@ int daLuigi_c::InitResources() {
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelFile.filePtr,
                              *(BTP_File *)gLTxBodytransTexSeqFile.filePtr);
-    mTextureSequences[0].SetFile(*(BTP_File *)gLTxBodytransTexSeqFile.filePtr, 0, kFxOne, 0);
+    mTextureSequences[0].SetFile(*(BTP_File *)gLTxBodytransTexSeqFile.filePtr, ANIM_LOOP, kFxOne, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
                              *(BTP_File *)gLTxHeadtransTexSeqFile.filePtr);
-    mTextureSequences[1].SetFile(*(BTP_File *)gLTxHeadtransTexSeqFile.filePtr, 0, kFxOne, 0);
+    mTextureSequences[1].SetFile(*(BTP_File *)gLTxHeadtransTexSeqFile.filePtr, ANIM_LOOP, kFxOne, 0);
 
     mShadowModel.InitCylinder();
 
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gLWaitAnimationFile), 0, kFxOne, 0);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gLWaitAnimationFile), ANIM_LOOP, kFxOne, 0);
 
     Vec3_Asr(&t, &mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);

@@ -93,11 +93,11 @@ int daObjKi_Fune_c::Behavior() {
     if (mMeshCollider.IsEnabled() == 0) {
         mMeshCollider.Enable(this);
     }
-    mMeshCollider.SetClipRadius(0x2000000);
+    mMeshCollider.SetClipRadius(FX32_CONST(8192));
     if (mModelIndex == 0) {
         mBobAngle += 0xda;
         mAngle.x = (s16)((FX_SinIdx((u16)mBobAngle >> 4) << 10) >> 12);
-        if (DistToCPlayer() < 0xbb8000) {
+        if (DistToCPlayer() < FX32_CONST(3000)) {
             mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BRIDGESLOPE, mCamSpacePos, 0);
         }
         UpdateModelMatrix();

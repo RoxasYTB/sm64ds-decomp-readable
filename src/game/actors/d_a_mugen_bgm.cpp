@@ -105,9 +105,9 @@ int daMugenBGM_c::Behavior() {
         int az = (z < 0) ? -z : z;
         if (x < 0)
             x = -x;
-        if (x < 0x320000) {
+        if (x < FX32_CONST(800)) {
             int y = rotated.y;
-            if (y > -0x12c000 && y < 0x5dc000 && az > 0x32000 && az < 0xc8000)
+            if (y > -FX32_CONST(300) && y < FX32_CONST(1500) && az > FX32_CONST(50) && az < FX32_CONST(200))
                 gMusicTrackModeOverride = (z < 0) ? 2 : -1;
         }
         return 1;
@@ -123,9 +123,9 @@ int daMugenBGM_c::Behavior() {
         color = 0xd00;
         if (x < 0)
             x = -x;
-        if (x < 0x200000) {
+        if (x < FX32_CONST(512)) {
             int y = rotated.y;
-            if (y > -0x32000 && y < 0x1000000 && rotated.z < 0) {
+            if (y > -FX32_CONST(50) && y < FX32_CONST(4096) && rotated.z < 0) {
                 int d;
                 vol = 0;
                 flag = 127;

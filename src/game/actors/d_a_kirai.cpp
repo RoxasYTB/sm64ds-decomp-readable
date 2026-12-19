@@ -125,7 +125,7 @@ void daKirai_c::Explode() {
     v.x = mPos.x;
     v.y = mPos.y;
     v.z = mPos.z;
-    Earthquake(v, 0x7d0000);
+    Earthquake(v, FX32_CONST(2000));
     mTimer = 0;
     Disarm();
 }
@@ -248,11 +248,11 @@ void daKirai_c::StateArmed() {
     quakePos.x = mPos.x;
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;
-    Earthquake(quakePos, 0x7d0000);
+    Earthquake(quakePos, FX32_CONST(2000));
     hurtPos.x = mPos.x;
     hurtPos.y = mPos.y;
     hurtPos.z = mPos.z;
-    ((daPly_c *)a)->Hurt(hurtPos, 2, 0xc000, 1, 0, 1);
+    ((daPly_c *)a)->Hurt(hurtPos, 2, FX32_CONST(12), 1, 0, 1);
     Disarm();
 }
 
@@ -276,7 +276,7 @@ int daKirai_c::Behavior() {
     mdCcAcPos_c.Clear();
     Vector3 v;
     v.x = 0;
-    v.y = -0x96000;
+    v.y = -FX32_CONST(150);
     v.z = 0;
     mdCcAcPos_c.SetPosRelativeToActor(v);
     mdCcAcPos_c.Update();
@@ -289,9 +289,9 @@ int daKirai_c::InitResources() {
 
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gKoopaBombModelFile), 1, -1);
     v.x = 0;
-    v.y = -0x96000;
+    v.y = -FX32_CONST(150);
     v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
@@ -300,7 +300,7 @@ int daKirai_c::InitResources() {
     z.y = 0;
     z.z = 0;
     Vec3_HorzAngle(&z, &mPos);
-    mHomeYOffset = 0x2ee000;
+    mHomeYOffset = FX32_CONST(750);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;

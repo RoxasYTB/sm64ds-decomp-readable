@@ -168,12 +168,12 @@ int daBgSnmBdy_c::InitResources()
     mModel.SetFile(file, 1, 1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mCylinder.Init(this, 0x82000, 0x104000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    mWithMeshClsn.Init(this, 0x82000, 0x82000, 0, 0);
+    mCylinder.Init(this, FX32_CONST(130), FX32_CONST(260), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x14000;
+    pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
     if (ground.DetectClsn())
@@ -249,15 +249,15 @@ int daBgSnmBdy_c::InitState0()
 {
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mScale.x = 0x800;
-    mScale.y = 0x800;
-    mScale.z = 0x800;
+    mScale.x = FX32_CONST(0.5);
+    mScale.y = FX32_CONST(0.5);
+    mScale.z = FX32_CONST(0.5);
     mRadius = FX_Mul(mScale.x, 0x82000);
     mCylinder.radius = mRadius;
     mCylinder.height = mRadius << 1;
     mWithMeshClsn.SetRadius(mRadius);
     mWithMeshClsn.SetHeight(mRadius);
-    SetRanges(mRadius, mRadius, 0x1000000, 0x1000000);
+    SetRanges(mRadius, mRadius, FX32_CONST(4096), FX32_CONST(4096));
     mFlags |= MFLAG_CLIP_BEHAVIOR;
     mStateValue = 0;
     return 1;
@@ -266,7 +266,7 @@ int daBgSnmBdy_c::InitState0()
 int daBgSnmBdy_c::State0()
 {
     daPly_c *player = ClosestPlayer();
-    if (Vec3_HorzDist(&mPos, &player->mPos) < 0x10e000) {
+    if (Vec3_HorzDist(&mPos, &player->mPos) < FX32_CONST(270)) {
         if (player->StartTalk(*this, 1)) {
             mTalkPlayer = player;
             SetState(1);
@@ -289,7 +289,7 @@ int daBgSnmBdy_c::State1()
     messagePos.x = mPos.x;
     messagePos.y = mPos.y;
     messagePos.z = mPos.z;
-    messagePos.y += 0x96000;
+    messagePos.y += FX32_CONST(150);
     switch (mSubstate) {
     case 0:
         if (mTalkPlayer->ShowMessage(*this, 0xb0, &messagePos, 0, 0) == 0)
@@ -311,8 +311,8 @@ int daBgSnmBdy_c::State1()
 
 int daBgSnmBdy_c::InitState2()
 {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mPathNode = 0;
     mHorzSpeed = 0;
@@ -337,7 +337,7 @@ int daBgSnmBdy_c::State2()
         mCylinder.height = mRadius << 1;
         mWithMeshClsn.SetRadius(mRadius);
         mWithMeshClsn.SetHeight(mRadius);
-        SetRanges(mRadius, mRadius, 0x1000000, 0x1000000);
+        SetRanges(mRadius, mRadius, FX32_CONST(4096), FX32_CONST(4096));
     }
     if (AdvancePath() != 0) {
         if (mPlayerReachedPath != 0 && IsPlayerNearCenter() != 0)
@@ -352,7 +352,7 @@ int daBgSnmBdy_c::State2()
     UpdateGroundCollision(&mWithMeshClsn);
     HurtPlayer();
     if (mPlayerReachedPath == 0) {
-        if (Vec3_Dist(&gBgSnmBdyReachPoint, &mTalkPlayer->mPos) < 0x300000)
+        if (Vec3_Dist(&gBgSnmBdyReachPoint, &mTalkPlayer->mPos) < FX32_CONST(768))
             mPlayerReachedPath = 1;
     }
     return 1;
@@ -373,13 +373,13 @@ int daBgSnmBdy_c::State3() {
         mPrevAngle.y = mAngle.y;
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
-        if (distToLanding < 0x17c000) {
+        if (distToLanding < FX32_CONST(380)) {
             daBgSnmHed_c *head =
                 (daBgSnmHed_c *)dActor_c::FindWithActorID(ACTOR_BIG_SNOWMAN_HEAD, 0); /* BIG_SNOWMAN_HEAD */
             head->mBodyArriving = 1;
             PlayBank3SoundAt(NCS_SE_SCT_GYK_JUMP, &mCamSpacePos);
-            mSpeed.y = 0x1d000;
-            mHorzSpeed = 0xe000;
+            mSpeed.y = FX32_CONST(29);
+            mHorzSpeed = FX32_CONST(14);
             mSubstate++;
         }
     } break;
@@ -389,7 +389,7 @@ int daBgSnmBdy_c::State3() {
             landPos.x = mPos.x;
             landPos.y = mPos.y;
             landPos.z = mPos.z;
-            Earthquake(landPos, 0x5dc000);
+            Earthquake(landPos, FX32_CONST(1500));
             mPos.x = gBgSnmBdyLandingPoint.x;
             mPos.y = gBgSnmBdyLandingPoint.y;
             mPos.z = gBgSnmBdyLandingPoint.z;
@@ -446,7 +446,7 @@ int daBgSnmBdy_c::State5()
     Vector3 clipResult;
     Vector3 homePos;
     Vec3_Asr(&homePos, &mHomePos, 3);
-    if (gClipper.TransformAndClip(gViewMtx, homePos, 0x1f400, clipResult) < 0x1194000)
+    if (gClipper.TransformAndClip(gViewMtx, homePos, FX32_CONST(31.25), clipResult) < 0x1194000)
         return 1;
     mPos.x = mHomePos.x;
     mPos.y = mHomePos.y;
@@ -489,7 +489,7 @@ void daBgSnmBdy_c::UpdateGroundCollision(dBgCh_Actr *mc)
     {
         int alongX = FX_Mul(normal.x, mSpeed.x);
         int alongZ = FX_Mul(normal.z, mSpeed.z);
-        mSpeed.y = -(FX_Div(alongX + alongZ, normal.y) + 0x8000);
+        mSpeed.y = -(FX_Div(alongX + alongZ, normal.y) + FX32_CONST(8));
     }
 }
 
@@ -508,7 +508,7 @@ int daBgSnmBdy_c::HurtPlayer()
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        static_cast<daPly_c *>(actor)->Hurt(pos, 2, 0xc000, 1, 0, 1);
+        static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
     return 1;
 }
@@ -545,7 +545,7 @@ int daBgSnmBdy_c::IsPlayerNearCenter()
     int playerAngle = Vec3_HorzAngle(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos);
     int angleDiff = bodyAngle - playerAngle;
     if ((playerDist < bodyDist && AbsAngle((short)angleDiff) < 0x700) ||
-        Vec3_Dist(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos) < 0x300000)
+        Vec3_Dist(&gBgSnmBdyLandingPoint, &mTalkPlayer->mPos) < FX32_CONST(768))
         return 1;
     return 0;
 }

@@ -151,7 +151,7 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
                     mRollAngVel = 0x100;
             }
         }
-        if (Vec3_Dist(&mPos, &mRestPos) < 0x2000)
+        if (Vec3_Dist(&mPos, &mRestPos) < FX32_CONST(2))
             mRollAngVel = 0;
     } else {
         horz = Vec3_HorzAngle(&mPos, &mHitPos);

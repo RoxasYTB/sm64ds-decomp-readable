@@ -66,7 +66,7 @@ daObjKsWater_c *daObjKsWater_c_classInit() {
 int daObjKsWater_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gKsMizuModelFile), 1, -1);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKsMizuModelFile.filePtr, sObjKsWaterTexAnim);
-    mTextureTransformer.SetFile(sObjKsWaterTexAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sObjKsWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(gKsMizuCollisionFile), mClsnMat, 0x1000, mAngle.y,
@@ -100,10 +100,10 @@ int daObjKsWater_c::Behavior() {
             d = -d;
         if (d < 0x92e000) {
             mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
-            mPos.y -= 0x5000;
+            mPos.y -= FX32_CONST(5);
         }
     }
-    mTextureTransformer.speed = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
     mTextureTransformer.Advance();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();

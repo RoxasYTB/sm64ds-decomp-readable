@@ -53,9 +53,9 @@ s32 daFRing_c::Render() {
     mTextureTransformer2.Update(mAnmModel2.data);
     mAnmModel1.Render(0);
     Vector3 scale;
-    scale.x = 0x800;
-    scale.y = 0x800;
-    scale.z = 0x800;
+    scale.x = FX32_CONST(0.5);
+    scale.y = FX32_CONST(0.5);
+    scale.z = FX32_CONST(0.5);
     mAnmModel2.Render(&scale);
     return 1;
 }
@@ -99,15 +99,15 @@ s32 daFRing_c::InitResources() {
     mAnmModel1.SetMaterialFlags(0x4000);
     mAnmModel2.SetMaterialFlags(0x4000);
 
-    mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
                              *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
                              *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
-    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
+    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
@@ -116,8 +116,8 @@ s32 daFRing_c::InitResources() {
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
-    mTextureTransformer1.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, 0x1000, 0);
-    mTextureTransformer2.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, 0x1000, 0);
+    mTextureTransformer1.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mTextureTransformer2.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     mFrame = 0;
     return 1;

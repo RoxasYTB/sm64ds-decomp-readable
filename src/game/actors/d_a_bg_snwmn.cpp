@@ -68,30 +68,30 @@ s32 daBgSnwmn_c::InitResources() {
     dExtAnmTexPat_c::LoadFile(gdaBgSnwmnBigSnowmanSmileTextureSequenceFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gdaBgSnwmnBigSnowmanHeadModelFile.filePtr,
                              *(BTP_File *)gdaBgSnwmnBigSnowmanSmileTextureSequenceFile.filePtr);
-    mTexSeq.SetFile(*(BTP_File *)gdaBgSnwmnBigSnowmanSmileTextureSequenceFile.filePtr, 0, 0x1000,
+    mTexSeq.SetFile(*(BTP_File *)gdaBgSnwmnBigSnowmanSmileTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
                     0);
 
     if (mShadow.InitCylinder() == 0)
         return 0;
 
-    mCylClsn.Init(this, sBigSnowmanBodyOffset, 0xc3000, 0x17c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    mCylClsn.Init(this, sBigSnowmanBodyOffset, FX32_CONST(195), FX32_CONST(380), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    pos.y += 0x14000;
+    pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
     ground.SetObjAndPos(pos, 0);
     if (ground.DetectClsn())
         mPos.y = ground.clsnY;
     else
         mPos.y = pos.y;
-    mPos.y += 0xc3000;
+    mPos.y += FX32_CONST(195);
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mScale.x = 0x1800;
-    mScale.y = 0x1800;
-    mScale.z = 0x1800;
+    mScale.x = FX32_CONST(1.5);
+    mScale.y = FX32_CONST(1.5);
+    mScale.z = FX32_CONST(1.5);
     UpdateModelTransform();
     return 1;
 }
@@ -123,7 +123,7 @@ s32 daBgSnwmn_c::CleanupResources() {
 void daBgSnwmn_c::UpdateModelTransform() {
     Matrix4x3_FromRotationY(&mModel1.mat4x3, mAngle.y);
     mModel1.mat4x3.t.x = mPos.x >> 3;
-    mModel1.mat4x3.t.y = (mPos.y + 0x13b000) >> 3;
+    mModel1.mat4x3.t.y = (mPos.y + FX32_CONST(315)) >> 3;
     mModel1.mat4x3.t.z = mPos.z >> 3;
 
     Matrix4x3_FromRotationY(&mModel2.mat4x3, mAngle.y);
@@ -131,7 +131,7 @@ void daBgSnwmn_c::UpdateModelTransform() {
     mModel2.mat4x3.t.y = mPos.y >> 3;
     mModel2.mat4x3.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadow, mModel2.mat4x3, 0xe6000, 0x12c000, 15);
+    DropShadowRadHeight(mShadow, mModel2.mat4x3, FX32_CONST(230), FX32_CONST(300), 15);
 }
 
 ModelFile gdaBgSnwmnBigSnowmanBodyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);

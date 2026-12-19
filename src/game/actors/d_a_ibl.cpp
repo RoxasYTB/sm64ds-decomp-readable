@@ -181,7 +181,7 @@ void daIbl_c::CheckContact() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        a->Hurt(v, 2, 0xc000, 1, 0, 1);
+        a->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -216,7 +216,7 @@ void daIbl_c::UpdateWallAndFloor() {
     if (mFloorNormal.y == 0)
         return;
     int s = FX_MUL(mFloorNormal.x, mSpeed.x) + FX_MUL(mFloorNormal.z, mSpeed.z);
-    mSpeed.y = -(FX_Div(s, mFloorNormal.y) + 0x8000);
+    mSpeed.y = -(FX_Div(s, mFloorNormal.y) + FX32_CONST(8));
 }
 
 /* Per-frame model and shadow matrices. The model matrix is the identity with
@@ -395,7 +395,7 @@ void daIbl_c::PathBehavior() {
         /* mVariant was just set to 3, so the != 4 test cannot fail here. */
         if (mVariant != daIbl_KIND_PATH_RAMP && mWithMeshClsn.IsOnGround() != 0) {
             mSpeed.y = 0;
-            mPos.y += 0xf000;
+            mPos.y += FX32_CONST(15);
         } else {
             UpdateWallAndFloor();
         }
@@ -410,15 +410,15 @@ void daIbl_c::PathBehavior() {
             if (mWithMeshClsn.JustHitGround() != 0) {
                 PlayBank3SoundAtPosition(daIbl_SND_LAND, &mCamSpacePos);
                 LandingDust(1);
-                if (vy < -0x14000)
+                if (vy < -FX32_CONST(20))
                     mSpeed.y = (int)(-vy + ((u32)-vy >> 31)) >> 1;
                 mRollSoundHandle = 0;
             } else {
                 mRollSoundHandle =
                     Sound::PlayLong(mRollSoundHandle, 3, daIbl_SND_ROLL, mCamSpacePos, 0);
             }
-            if (mHorzSpeed >= 0x23000) {
-                mHorzSpeed = 0x23000;
+            if (mHorzSpeed >= FX32_CONST(35)) {
+                mHorzSpeed = FX32_CONST(35);
             } else if (mVariant == daIbl_KIND_PATH_RAMP) {
                 ApproachLinear(mHorzSpeed, 0x23000, 0x400);
             } else {
@@ -481,7 +481,7 @@ void daIbl_c::RollOffBehavior() {
             PlayBank3SoundAtPosition(daIbl_SND_LAND, &mCamSpacePos);
             LandingDust(1);
 
-            if (mSpeed.y < -0x8000)
+            if (mSpeed.y < -FX32_CONST(8))
                 mSpeed.y = mSpeed.y * -3 / 2;
         } else {
             mRollSoundHandle =
@@ -534,8 +534,8 @@ void daIbl_c::FreeRollBehavior() {
         mSpeed.x += mFloorNormal.x * 3;
         mSpeed.z += mFloorNormal.z * 3;
         mHorzSpeed = Vec3_HorzLen(&mSpeed);
-        if (mFloorNormal.y == 0x1000 && mHorzSpeed > 0x1c000) {
-            mHorzSpeed = 0x1c000;
+        if (mFloorNormal.y == FX32_ONE && mHorzSpeed > FX32_CONST(28)) {
+            mHorzSpeed = FX32_CONST(28);
             mPrevAngle.y = cstd::atan2(mSpeed.x, mSpeed.z);
             UpdatePosWithHorzSpeedAndAng();
         }
@@ -607,7 +607,7 @@ void daIbl_c::SpawnerBehavior() {
     }
 
     if ((param1 & 0xf) != daIbl_KIND_PATH_RAMP) {
-        if (pos.y >= mPos.y - 0x28000)
+        if (pos.y >= mPos.y - FX32_CONST(40))
             return;
     }
 
@@ -618,7 +618,7 @@ void daIbl_c::SpawnerBehavior() {
     }
 
     if (gCurrentSublevel == SUBLEVEL_HIGH_MT) {
-        if (pos.y < -0x9c4000)
+        if (pos.y < -FX32_CONST(2500))
             return;
         mStateTimer = 63;
     } else {
@@ -694,8 +694,8 @@ int daIbl_c::InitResources()
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gIronBallModelFile), 1, -1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mVertAccel = -0x4000;
-    mTerminalVelocity = -0x46000;
+    mVertAccel = -FX32_CONST(4);
+    mTerminalVelocity = -FX32_CONST(70);
     mVariant = param1 & 0xf;
     /* The spawn word is packed: low nibble was the variant (read above), the
      * rest shifts down in place here. */
@@ -725,33 +725,33 @@ int daIbl_c::InitResources()
         /* Sublevel 0x19 is the half-size ball: speed 10 units/frame, scale
            0.5 (0x800), collider radius and height 30 units. */
         if (d == 0x19) {
-            mHorzSpeed = 0xa000;
-            mDrawScale.x = 0x800;
-            mDrawScale.y = 0x800;
-            mDrawScale.z = 0x800;
-            mdCcAc_c.Init(this, 0x1e000, 0x1e000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
-            mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
+            mHorzSpeed = FX32_CONST(10);
+            mDrawScale.x = FX32_CONST(0.5);
+            mDrawScale.y = FX32_CONST(0.5);
+            mDrawScale.z = FX32_CONST(0.5);
+            mdCcAc_c.Init(this, FX32_CONST(30), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+            mWithMeshClsn.Init(this, FX32_CONST(30), FX32_CONST(30), 0, 0);
             mKillY = -0x640000;        /* -1600 units */
         } else {
-            mDrawScale.x = 0x1000;
-            mDrawScale.y = 0x1000;
-            mDrawScale.z = 0x1000;
-            mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
-            mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
+            mDrawScale.x = FX32_ONE;
+            mDrawScale.y = FX32_ONE;
+            mDrawScale.z = FX32_ONE;
+            mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+            mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
             /* Full size: scale 1.0, collider radius and height 100 units.
                Speed per frame: 25 units in sublevel 0x18, 20 in 6, else 10. */
             d = gCurrentSublevel;
             if (d == 0x18) {
-                mHorzSpeed = 0x19000;
+                mHorzSpeed = FX32_CONST(25);
                 mKillY = 0xfec78000;       /* -5000 units */
             } else if (d == 0x16) {
-                mHorzSpeed = 0xa000;
+                mHorzSpeed = FX32_CONST(10);
                 mKillY = 0xff63c000;       /* -2500 units */
             } else {
                 if (d == 6)
-                    mHorzSpeed = 0x14000;
+                    mHorzSpeed = FX32_CONST(20);
                 else
-                    mHorzSpeed = 0xa000;
+                    mHorzSpeed = FX32_CONST(10);
             }
         }
         UpdatePos(0);
@@ -760,11 +760,11 @@ int daIbl_c::InitResources()
         /* Kind 1, the free roller: no path. mFlags |= 1 clip-tests the ball,
            so its Behavior is skipped while it is off screen. */
         mFlags |= MFLAG_CLIP_BEHAVIOR;
-        mDrawScale.x = 0x1000;
-        mDrawScale.y = 0x1000;
-        mDrawScale.z = 0x1000;
-        mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
-        mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
+        mDrawScale.x = FX32_ONE;
+        mDrawScale.y = FX32_ONE;
+        mDrawScale.z = FX32_ONE;
+        mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
+        mWithMeshClsn.Init(this, FX32_CONST(100), FX32_CONST(100), 0, 0);
         mWithMeshClsn.SetLimMovFlag();
     } else if (kind == daIbl_KIND_SPAWNER) {
         /* Kind 0, the spawner: only picks the distance band, in units.
@@ -773,18 +773,18 @@ int daIbl_c::InitResources()
            elsewhere. */
         d = gCurrentSublevel;
         if (d == 0x19) {
-            mMinSpawnDist = 0x200000;
-            mMaxSpawnDist = 0x1770000;
+            mMinSpawnDist = FX32_CONST(512);
+            mMaxSpawnDist = FX32_CONST(6000);
         } else {
-            mMinSpawnDist = 0x400000;
+            mMinSpawnDist = FX32_CONST(1024);
             if (d == 0x18)
-                mMaxSpawnDist = 0x1b58000;
+                mMaxSpawnDist = FX32_CONST(7000);
             else if (d == 6)
-                mMaxSpawnDist = 0x11f8000;
+                mMaxSpawnDist = FX32_CONST(4600);
             else if (d == 0x16)
-                mMaxSpawnDist = 0x1b58000;
+                mMaxSpawnDist = FX32_CONST(7000);
             else
-                mMaxSpawnDist = 0x1964000;
+                mMaxSpawnDist = FX32_CONST(6500);
         }
     }
 

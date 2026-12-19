@@ -64,8 +64,8 @@ s32 daObjBk_Rotebar_c::Behavior() {
     }
 
     UpdateModelPosAndRotY();
-    mMeshCollider.SetClipRadius(0x320000);
-    if (IsClsnInRange(0x320000, 0))
+    mMeshCollider.SetClipRadius(FX32_CONST(800));
+    if (IsClsnInRange(FX32_CONST(800), 0))
         UpdateClsnPosAndRot();
 
     return 1;

@@ -128,17 +128,17 @@ int daObjCannonShutter_c::Behavior() {
         rotated.z = 0;
         if (mOpenPhase != 0) {
             if (mOpenPhase == 1)
-                slide.z = 0x2000; /* +2.0 forward */
+                slide.z = FX32_CONST(2); /* +2.0 forward */
         } else {
-            slide.y = -0x1000; /* -1.0 down */
+            slide.y = -FX32_ONE; /* -1.0 down */
         }
         Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
         MTX_MultVec43(&slide, &gScratchMtx, &rotated);
         VEC_Add(&mPos, &rotated, &mPos);
-        if (Vec3_Dist(&mHomePos, &mPos) > 0xa000) {
+        if (Vec3_Dist(&mHomePos, &mPos) > FX32_CONST(10)) {
             mOpenPhase = 1; /* past 10.0: go forward */
         }
-        if (Vec3_HorzDist(&mHomePos, &mPos) > 0xc8000) {
+        if (Vec3_HorzDist(&mHomePos, &mPos) > FX32_CONST(200)) {
             /* Past 200.0 out: the cannon is clear. Tell every shutter. */
             daObjCannonShutter_c *other = (daObjCannonShutter_c *)dActor_c::FindWithActorID(ACTOR_CANNON_SHUTTER, 0);
             while (other != 0) {

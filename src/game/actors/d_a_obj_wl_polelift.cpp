@@ -56,7 +56,7 @@ s32 daObjWlPolelift_c::InitResources() {
     offset.x = sWlPoleliftColliderOffset[0];
     offset.y = sWlPoleliftColliderOffset[1];
     offset.z = sWlPoleliftColliderOffset[2];
-    clsn.Init(this, offset, 0x50000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT, 0);
+    clsn.Init(this, offset, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT, 0);
     UpdateModelTransform();
     return 1;
 }
@@ -100,7 +100,7 @@ s32 daObjWlPolelift_c::Behavior() {
             mPos.y = node.y;
             mPos.z = node.z;
         } else {
-            scale = FX_Div(0xa000, length);
+            scale = FX_Div(FX32_CONST(10), length);
             Vec3_MulScalar(&step, &delta, scale);
             VEC_Subtract(&mPos, &step, &mPos);
         }
@@ -132,7 +132,7 @@ s32 daObjWlPolelift_c::Behavior() {
     skipCollision = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (!skipCollision) {
         rayPos = mPos;
-        rayPos.y -= 0x14000;
+        rayPos.y -= FX32_CONST(20);
 
         dBgCh_Gnd ray;
         ray.SetObjAndPos(rayPos, 0);
@@ -177,7 +177,7 @@ void daObjWlPolelift_c::UpdateModelTransform() {
 void daObjWlPolelift_c::UpdateShadow() {
     dropShadowMtx = model.mat4x3;
     dropShadowMtx.t.y = groundY >> 3;
-    DropShadowScaleXYZ(shadow, dropShadowMtx, 0x64000, 0xc8000, 0x64000, 0xf);
+    DropShadowScaleXYZ(shadow, dropShadowMtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), 0xf);
 }
 
 /* _ZN17daObjWlPolelift_cD1Ev and _ZN17daObjWlPolelift_cD0Ev are NOT written

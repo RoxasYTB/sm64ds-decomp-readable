@@ -144,13 +144,13 @@ s32 daRedBombhei_c::InitResources()
     mAnmModel.SetFile(modelFile, 1, -1);
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gRedBombheiWaitAnimFile);
-    mdCcAc_c.Init(this, 0x8c000, 0x8c000, 0x4200004, 0);
+    mdCcAc_c.Init(this, FX32_CONST(140), FX32_CONST(140), 0x4200004, 0);
     ChangeState(STATE_IDLE);
     mShutterID = 0;
 
     {
         int z = mPos.z;
-        int y = mPos.y + 0x64000;
+        int y = mPos.y + FX32_CONST(100);
         pos.x = mPos.x;
         pos.y = y;
         pos.z = z;
@@ -186,7 +186,7 @@ s32 daRedBombhei_c::Behavior()
     if (player != 0) {
         Vector3 *src = &player->mPos;
         playerPos = *src;
-        if (Vec3_HorzDist(&mPos, &playerPos) < 0x12c000) {
+        if (Vec3_HorzDist(&mPos, &playerPos) < FX32_CONST(300)) {
             short angle = Vec3_HorzAngle(&mPos, &playerPos);
             ApproachLinear(mAngle.y, angle, 0x100);
         }
@@ -217,13 +217,13 @@ s32 daRedBombhei_c::CleanupResources()
 void daRedBombhei_c::UpdateModelTransform() {
     Matrix4x3_FromRotationY(&this->mAnmModel.mat4x3, this->mAngle.y);
     this->mAnmModel.mat4x3.t.x = this->mPos.x >> 3;
-    this->mAnmModel.mat4x3.t.y = (this->mPos.y + 0x4000) >> 3;
+    this->mAnmModel.mat4x3.t.y = (this->mPos.y + FX32_CONST(4)) >> 3;
     this->mAnmModel.mat4x3.t.z = this->mPos.z >> 3;
     this->mShadowMat = IDENTITY_MATRIX4X3;
     this->mShadowMat.t.x = this->mPos.x >> 3;
-    this->mShadowMat.t.y = (this->mPos.y - 0x8000) >> 3;
+    this->mShadowMat.t.y = (this->mPos.y - FX32_CONST(8)) >> 3;
     this->mShadowMat.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMat, 0x64000, 0x32000, 15);
+    DropShadowRadHeight(this->mShadowModel, this->mShadowMat, FX32_CONST(100), FX32_CONST(50), 15);
 }
 
 /* Moves the camera point *cur one step toward target, easing the distance
@@ -293,11 +293,11 @@ int daRedBombhei_c::PanCameraToShutter() {
         shutter = dActor_c::FindWithID(id);
         if (shutter != 0) {
             targetLookAt.x = 0;
-            targetLookAt.y = 0x80000;
-            targetLookAt.z = -0xa000;
+            targetLookAt.y = FX32_CONST(128);
+            targetLookAt.z = -FX32_CONST(10);
             targetPos.x = 0;
-            targetPos.y = 0x200000;
-            targetPos.z = 0xc8000;
+            targetPos.y = FX32_CONST(512);
+            targetPos.z = FX32_CONST(200);
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
@@ -373,7 +373,7 @@ void daRedBombhei_c::ShowTalkMessage(int msgID, u8 msgFlag) {
     Vector3 pos;
     int x = this->mPos.x;
     int z = this->mPos.z;
-    int y = this->mPos.y + 0x32000;
+    int y = this->mPos.y + FX32_CONST(50);
     pos.x = x;
     pos.y = y;
     pos.z = z;
@@ -393,7 +393,7 @@ void daRedBombhei_c::ChangeState(int state) {
 }
 
 void daRedBombhei_c::EnterIdle() {
-    mAnmModel.SetAnim((BCA_File *)gRedBombheiWaitAnimFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gRedBombheiWaitAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
 /* State 0 update: start talking when a player walks into the talk cylinder. */

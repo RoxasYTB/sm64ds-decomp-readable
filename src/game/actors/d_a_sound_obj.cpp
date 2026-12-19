@@ -147,7 +147,7 @@ int daSoundObj_c::InitResources()
             break;
         if (actor != this) {
             actor->MarkForDestruction();
-            Sound::PlaySub(current, 127, 0, 0x7f000, 0);
+            Sound::PlaySub(current, 127, 0, FX32_CONST(127), 0);
         }
     }
 
@@ -163,7 +163,7 @@ int daSoundObj_c::Behavior()
     if (done != 0 || mSoundID != gSubSoundID || (mCounter > 10 && gSubVolume <= 127)) {
         MarkForDestruction();
         if (gSubSoundID != 0x22) {
-            Sound::PlaySub(gSubSoundID, 127, 0, 0x7f000, 0);
+            Sound::PlaySub(gSubSoundID, 127, 0, FX32_CONST(127), 0);
         }
     }
     if (param1 != 6) {
@@ -202,7 +202,7 @@ int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter) {
             self->mCounterLimit = 1;
         counter[0]++;
     } else if (self->mCounterLimit == 0) {
-        if (Sound::PlaySub(self->mSoundID, 127, 0, 0xcb33, 1) != 0)
+        if (Sound::PlaySub(self->mSoundID, 127, 0, FX32_CONST(12.7), 1) != 0)
             return 1;
     }
     return 0;

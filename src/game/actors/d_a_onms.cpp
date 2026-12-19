@@ -109,8 +109,8 @@ daOnms_c::~daOnms_c()
 /* State 8: sink, then go once 0x3e8000 below the rest height. */
 void daOnms_c::StateSink()
 {
-    mPos.y -= 0x5000;
-    if (mPos.y < mRestPos.y - 0x3e8000)
+    mPos.y -= FX32_CONST(5);
+    if (mPos.y < mRestPos.y - FX32_CONST(1000))
         MarkForDestruction();
 }
 
@@ -154,14 +154,14 @@ int daOnms_c::StateBounce()
     eq.x = mPos.x;
     eq.y = mPos.y;
     eq.z = mPos.z;
-    Earthquake(eq, 0x5dc000);
+    Earthquake(eq, FX32_CONST(1500));
     PlayBank3SoundAtPosition(NCS_SE_SCT_METALBOX_ROLL, CamPos(this));
 
     /* dustPos is a dead copy the ROM keeps; building dust directly differs. */
     dustPos.x = mPos.x;
     dustPos.y = mPos.y;
     dustPos.z = mPos.z;
-    dustPos.y -= 0x78000;
+    dustPos.y -= FX32_CONST(120);
     dust = dustPos;
     LandingDustAt(dust, 1);
 
@@ -216,13 +216,13 @@ void daOnms_c::StateKnocked()
         dActor_c *o;
         int *p;
         mMoveDir = kDirBounce;
-        mWithMeshClsn.SetRadius(0x78000);
+        mWithMeshClsn.SetRadius(FX32_CONST(120));
         o = mPlayerActor;
         p = &o->mPos.x;
         v1.x = p[0];
         v1.y = p[1];
         v1.z = p[2];
-        Earthquake(v1, 0xff8000);
+        Earthquake(v1, FX32_CONST(4088));
         mPos.x = saved.x;
         mPos.y = saved.y;
         mPos.z = saved.z;
@@ -238,7 +238,7 @@ void daOnms_c::StateKnocked()
         v2.x = p[0];
         v2.y = p[1];
         v2.z = p[2];
-        Earthquake(v2, 0xff8000);
+        Earthquake(v2, FX32_CONST(4088));
         Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, *CamPos(this));
     }
     mPlayerActor = 0;
@@ -306,10 +306,10 @@ void daOnms_c::StateLand()
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        Earthquake(v, 0x860000);
+        Earthquake(v, FX32_CONST(2144));
         PlayBank3SoundAtPosition(NCS_SE_SCT_METALBOX_ROLL, CamPos(this));
     }
-    mPos.y = mRestPos.y + 0x3000;
+    mPos.y = mRestPos.y + FX32_CONST(3);
     StateSitStill();
 }
 
@@ -347,7 +347,7 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
         s16 t = ((mStateTimer + 1) << 12);
         idx = (u16)t >> 4;
     }
-    y = mRestPos.y + 0x3000;
+    y = mRestPos.y + FX32_CONST(3);
     mv = FX_SinIdx(idx);
     mPos.y = y + ((mv * 0x6793a) >> 12);
 
@@ -403,11 +403,11 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     int t = (f & 0xf) + ((f >> 4) & 3);
     if ((t & 3) != 0) return;
     if ((player->param1 & 3) != 2) return;
-    if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= 0xd2000) return;
+    if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= FX32_CONST(210)) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_JUMP, CamPos(this));
     mMoveDir = kDirKnocked;
-    mVertAccel = -0xc000;
-    mTerminalVelocity = -0x48000;
+    mVertAccel = -FX32_CONST(12);
+    mTerminalVelocity = -FX32_CONST(72);
     mSpeed.y = sLaunchVertSpeed[how];
     mHorzSpeed = sLaunchHorzSpeed[how];
     if (how < 2)
@@ -420,7 +420,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     mTumbleVelY = 0;
     mTumbleVelZ = ((-FX_SinIdx(n)) >> 2);
     mFlags &= ~0x2000000;
-    mdCcAcPos_c.radius = 0x1a9000;
+    mdCcAcPos_c.radius = FX32_CONST(425);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -444,7 +444,7 @@ void daOnms_c::CheckPlayerHit()
     } else if (f & (0x80 | 0x100 | 0x200)) {
         Launch(o, 1);
     } else if (BumpedUnderneathByPlayer(*player) != 0) {
-        if (o->mPos.y > mPos.y - 0x64000)
+        if (o->mPos.y > mPos.y - FX32_CONST(100))
             Launch(o, 2);
     }
     mPlayerActor = o;
@@ -518,7 +518,7 @@ int daOnms_c::Behavior()
     mdCcAcPos_c.Clear();
     Vector3 offset;
     offset.x = 0;
-    offset.y = -0xfa000;
+    offset.y = -FX32_CONST(250);
     offset.z = 0;
     mdCcAcPos_c.SetPosRelativeToActor(offset);
     mdCcAcPos_c.Update();
@@ -533,7 +533,7 @@ int daOnms_c::InitResources()
     f = dExtSimpleModel_c::LoadFile(gOnimasuModelFile);
     mModel.SetFile((BMD_File *)f, 1, -1);
 
-    mWithMeshClsn.Init(this, 0xfa000, 0, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(250), 0, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
 
     mMoveKind = param1 & 3;
@@ -549,7 +549,7 @@ int daOnms_c::InitResources()
         NextPathNode();
     }
 
-    mPos.y += 0xfa000;
+    mPos.y += FX32_CONST(250);
     mRestPos.x = mPos.x;
     mRestPos.y = mPos.y;
     mRestPos.z = mPos.z;
@@ -573,9 +573,9 @@ int daOnms_c::InitResources()
     {
         Vector3 offset;
         offset.x = 0;
-        offset.y = -0xfa000;
+        offset.y = -FX32_CONST(250);
         offset.z = 0;
-        mdCcAcPos_c.Init(this, offset, 0xc8000, 0x190000, DCC_CHAR_MOVEMENT, 0x6003c0);
+        mdCcAcPos_c.Init(this, offset, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_MOVEMENT, 0x6003c0);
     }
 
     mPlayerActor = 0;

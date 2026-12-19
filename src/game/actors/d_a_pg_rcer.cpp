@@ -154,18 +154,18 @@ int daPgRcer_c::InitResources()
         return 0;
 
     if (NumStars() == 0x96) {
-        mdCcAc_c.Init(this, 0xd0000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        mdCcAc_c.Init(this, FX32_CONST(208), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         mScale.x = 0x1999;
-        mScale.y = 0x1000;
+        mScale.y = FX32_ONE;
         mScale.z = 0x1999;
-        mWithMeshClsn.Init(this, 0xd0000, 0xd0000, 0, 0);
-        SetRanges(0xf0000, 0xf0000, 0x1c20000, 0x1c20000);
+        mWithMeshClsn.Init(this, FX32_CONST(208), FX32_CONST(208), 0, 0);
+        SetRanges(FX32_CONST(240), FX32_CONST(240), FX32_CONST(7200), FX32_CONST(7200));
     } else {
-        mdCcAc_c.Init(this, 0x82000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-        mScale.x = 0x1000;
-        mScale.y = 0x1000;
-        mScale.z = 0x1000;
-        mWithMeshClsn.Init(this, 0x82000, 0x82000, 0, 0);
+        mdCcAc_c.Init(this, FX32_CONST(130), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+        mScale.x = FX32_ONE;
+        mScale.y = FX32_ONE;
+        mScale.z = FX32_ONE;
+        mWithMeshClsn.Init(this, FX32_CONST(130), FX32_CONST(130), 0, 0);
     }
 
     mStarSlot = TrackStar((u8)((param1 >> 8) & 0xf), 2);
@@ -229,9 +229,9 @@ void daPgRcer_c::CallStateBehavior() {
 int daPgRcer_c::InitStateWaitForMario() {
     mVertAccel = 0;
     mTerminalVelocity = 0;
-    mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, 0, 0x1000,
+    mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
                              0);
     mAction = 0;
     return 1;
@@ -244,7 +244,7 @@ int daPgRcer_c::StateWaitForMario() {
     if (pl == 0)
         return 1;
     int radius = mdCcAc_c.radius;
-    if (Vec3_Dist(&mPos, &pl->mPos) < radius + 0x78000) {
+    if (Vec3_Dist(&mPos, &pl->mPos) < radius + FX32_CONST(120)) {
         if (pl->StartTalk(*this, 1)) {
             mTalkPlayer = pl;
             SetState(STATE_SHOW_INIT_TEXT);
@@ -276,7 +276,7 @@ int daPgRcer_c::StateShowInitText() {
             pos.y = y;
             z = mPos.z;
             pos.z = z;
-            pos.y = y + 0x190000;
+            pos.y = y + FX32_CONST(400);
             eq = (NumStars() == 0x96);
             if (eq != 0)
                 msg = 0xab;
@@ -308,12 +308,12 @@ int daPgRcer_c::StateShowInitText() {
 
 /* State 2: jump into the countdown. */
 int daPgRcer_c::InitStatePrepareForRace() {
-    mAnmModel.SetAnim((BCA_File *)gPenguinJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mSpeed.y = 0x16000;
+    mAnmModel.SetAnim((BCA_File *)gPenguinJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mSpeed.y = FX32_CONST(22);
     mActionStep = PREPARE_STEP_RELEASE_TALK;
-    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, 0x15666, 0);
+    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, FX32_CONST(21.4), 0);
     PlayBank3SoundAt(NCS_SE_SCT_SPN_JUMP, &mCamSpacePos);
     mAction = 2;
     return 1;
@@ -332,17 +332,17 @@ int daPgRcer_c::StatePrepareForRace() {
         UpdatePos(&mdCcAc_c);
         UpdateFloorAndWalls(&mWithMeshClsn);
         if (mWithMeshClsn.JustHitGround() != 0) {
-            mAnmModel.SetAnim((BCA_File *)gPenguinJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
+            mAnmModel.SetAnim((BCA_File *)gPenguinJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                               0);
             ++mActionStep;
         }
         break;
     case PREPARE_STEP_WAIT_ANIM:
         if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
-            mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         }
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-            Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, 0x15666, 0);
+            Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, FX32_CONST(21.4), 0);
             PlayBank3SoundAt(NCS_SE_SCT_READY_GO_SHOT, &mCamSpacePos);
             SetState(STATE_RACE);
         }
@@ -353,11 +353,11 @@ int daPgRcer_c::StatePrepareForRace() {
 
 /* State 3: the race. */
 int daPgRcer_c::InitStateRace() {
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mAnmModel.SetAnim((BCA_File *)gPenguinDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-    mTextureSequence.SetFile(*(BTP_File *)gPenguinSliderTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    mHorzSpeed = 0x30000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mAnmModel.SetAnim((BCA_File *)gPenguinDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gPenguinSliderTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mHorzSpeed = FX32_CONST(48);
     mActionStep = RACE_STEP_START_SLIDE;
     mPlayerFinished = 0;
     mAction = 3;
@@ -371,8 +371,8 @@ int daPgRcer_c::StateRace() {
             AdvancePathNode();
         }
         if (mAnmModel.dExtFrameCtrl_c::Finished()) {
-            mAnmModel.SetAnim((BCA_File *)gPenguinSliderAnimationFile.filePtr, 0, 0x1000, 0);
-            mAnmModel.speed = 0x1000;
+            mAnmModel.SetAnim((BCA_File *)gPenguinSliderAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+            mAnmModel.speed = FX32_ONE;
             mActionStep++;
         }
         UpdatePos(&mdCcAc_c);
@@ -405,7 +405,7 @@ int daPgRcer_c::StateRace() {
         if (FollowPath()) {
             if (mPathNodeIndex >= (int)mPath.NumNodes() - 2) {
                 mAnmModel.SetAnim((BCA_File *)gPenguinStandUpAnimationFile.filePtr, ANIM_PLAY_ONCE,
-                                  0x1000, 0);
+                                  FX32_ONE, 0);
                 mActionStep++;
             } else {
                 AdvancePathNode();
@@ -443,7 +443,7 @@ int daPgRcer_c::StateRace() {
             }
             ApproachLinear(mHorzSpeed, val, 0x800);
         }
-        if (mPenguinFinished == 0 && Vec3_Dist(&sRaceGoalPos, &mPos) < 0x190000) {
+        if (mPenguinFinished == 0 && Vec3_Dist(&sRaceGoalPos, &mPos) < FX32_CONST(400)) {
             if (mPlayerFinished != 0) {
                 mPenguinWon = 0;
             } else {
@@ -453,7 +453,7 @@ int daPgRcer_c::StateRace() {
         }
         mSlideSound = Sound::PlayLong(mSlideSound, NCS_SEQARC_SCENE, NCS_SE_SCL_LPN_SLIDE, mCamSpacePos, 0);
         mDustParticle = Particle::System::New(mDustParticle, kPtclSlideDust, mPos.x,
-                                              mPos.y + 0x32000, mPos.z, 0, 0);
+                                              mPos.y + FX32_CONST(50), mPos.z, 0, 0);
         break;
 
     case RACE_STEP_STAND_UP:
@@ -464,10 +464,10 @@ int daPgRcer_c::StateRace() {
     }
 
     CheckFallCheat();
-    if (Vec3_Dist(&sRaceTalkPos, &mTalkPlayer->mPos) < 0x280000) {
+    if (Vec3_Dist(&sRaceTalkPos, &mTalkPlayer->mPos) < FX32_CONST(640)) {
         mPlayerCheated = 1;
     }
-    if (Vec3_Dist(&sRaceGoalPos, &mTalkPlayer->mPos) < 0x190000) {
+    if (Vec3_Dist(&sRaceGoalPos, &mTalkPlayer->mPos) < FX32_CONST(400)) {
         mPlayerFinished = 1;
     }
     return 1;
@@ -475,12 +475,12 @@ int daPgRcer_c::StateRace() {
 
 /* State 4: walk up to the player. */
 int daPgRcer_c::InitStateFinishRace() {
-    mAnmModel.SetAnim((BCA_File *)gOV019PenguinWalkAnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, 0, 0x1000,
+    mAnmModel.SetAnim((BCA_File *)gOV019PenguinWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
+    mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
                              0);
     mActionStep = FINISH_STEP_WALK_TO_END;
-    mHorzSpeed = 0x5000;
+    mHorzSpeed = FX32_CONST(5);
     mAction = 4;
     return 1;
 }
@@ -528,8 +528,8 @@ int daPgRcer_c::StateFinishRace() {
 
 /* State 5: result, and the star if the penguin did not win. */
 int daPgRcer_c::InitStateShowFinalText() {
-    mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
-    mAnmModel.speed = 0x1000;
+    mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    mAnmModel.speed = FX32_ONE;
     mActionStep = FINAL_TEXT_STEP_WAIT_PLAYER_NEAR;
     mAction = 5;
     return 1;
@@ -540,7 +540,7 @@ int daPgRcer_c::StateShowFinalText() {
     case FINAL_TEXT_STEP_WAIT_PLAYER_NEAR: {
         int radius = mdCcAc_c.radius;
         int d = Vec3_Dist(&mPos, &mTalkPlayer->mPos);
-        if (d < radius + 0x78000) {
+        if (d < radius + FX32_CONST(120)) {
             if (mTalkPlayer->StartTalk(*this, 1) != 0) {
                 ++mActionStep;
             }
@@ -553,7 +553,7 @@ int daPgRcer_c::StateShowFinalText() {
             unsigned int id;
             Vector3 v;
             int z = mPos.z;
-            int y = mPos.y + 0x190000;
+            int y = mPos.y + FX32_CONST(400);
             int x = mPos.x;
             v.x = x;
             v.y = y;
@@ -561,7 +561,7 @@ int daPgRcer_c::StateShowFinalText() {
             if (mPlayerCheated != 0) {
                 id = 0xa9;
                 mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinAngryTextureSequenceFile.filePtr,
-                                         0, 0x1000, 0);
+                                         ANIM_LOOP, FX32_ONE, 0);
                 mPenguinWon = 1;
             } else {
                 if (mPenguinWon != 0)
@@ -582,8 +582,8 @@ int daPgRcer_c::StateShowFinalText() {
                 UntrackAndSpawnStar(mStarSlot, (unsigned char)((param1 >> 8) & 0xf), mPos, 4);
             }
             mTalkPlayer->HasFinishedTalking();
-            mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, 0,
-                                     0x1000, 0);
+            mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, ANIM_LOOP,
+                                     FX32_ONE, 0);
             ++mActionStep;
         }
         break;
@@ -596,7 +596,7 @@ void daPgRcer_c::UpdateModelMatrix() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x140000, 0x50000, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(320), FX32_CONST(80), 0xf);
 }
 
 void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
@@ -608,7 +608,7 @@ void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
         if (floorNormal.y != 0) {
             int x = FX_MUL(floorNormal.x, mSpeed.x);
             int y = FX_MUL(floorNormal.z, mSpeed.z);
-            mSpeed.y = -(FX_Div(x + y, floorNormal.y) + 0x8000);
+            mSpeed.y = -(FX_Div(x + y, floorNormal.y) + FX32_CONST(8));
             if (mSpeed.y > 0)
                 mSpeed.y = 0;
         }
@@ -654,7 +654,7 @@ void daPgRcer_c::CheckFallCheat() {
             if (d < 0)
                 d = -d;
             mFallAccum = mFallAccum + d;
-            if (mFallAccum > 0x7d0000)
+            if (mFallAccum > FX32_CONST(2000))
                 mPlayerCheated = 1;
         }
         return;
@@ -666,7 +666,7 @@ int daPgRcer_c::IsNearPathNode(Vector3 *pos, unsigned int nodeIndex) {
     Vector3 node;
     mPath.GetNode(node, nodeIndex);
     fx32 dist = Vec3_HorzDist(&node, pos);
-    return dist <= 0x320000;
+    return dist <= FX32_CONST(800);
 }
 
 /* The further ahead the player is, in path nodes, the faster the penguin
@@ -674,11 +674,11 @@ int daPgRcer_c::IsNearPathNode(Vector3 *pos, unsigned int nodeIndex) {
 int daPgRcer_c::GetTargetSpeed(int playerLead) {
     int speed = playerLead * 0x54cc + 0x4a800;
 
-    if (speed > 0x65000) {
-        speed = 0x65000;
+    if (speed > FX32_CONST(101)) {
+        speed = FX32_CONST(101);
     }
-    if (speed < 0x30000) {
-        speed = 0x30000;
+    if (speed < FX32_CONST(48)) {
+        speed = FX32_CONST(48);
     }
 
     return speed;

@@ -111,7 +111,7 @@ s32 daKpa3Bg_c::InitResources()
     CopyTexPalFromLevelModel(&mModel.data);
     gLoadTexturesOnRegister = 1;
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sKpa3BgCollisionFiles[mVariant]), mClsnMat, 0x1000,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sKpa3BgCollisionFiles[mVariant]), mClsnMat, FX32_ONE,
                           mAngle.y, *sKpa3BgClpsBlocks[mVariant]);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
@@ -123,7 +123,7 @@ s32 daKpa3Bg_c::InitResources()
     mPhase = 0;
     mTimer = mPhase;
     mVertAccel = 0;
-    mTerminalVelocity = -0x1e000;
+    mTerminalVelocity = -FX32_CONST(30);
     return 1;
 }
 
@@ -210,7 +210,7 @@ void daKpa3Bg_c::StateFall() {
         int row = mVariant;
         u16 ang = sFallPieceRows[row].angle;
         pos.x = FX_SinIdx(ang >> 4) * 870 + (sFallPieceRows[row].x << 12);
-        pos.y = 0x12c000;
+        pos.y = FX32_CONST(300);
         pos.z = FX_CosIdx(ang >> 4) * 870 + (sFallPieceRows[mVariant].z << 12);
         Vec3_AsrInPlace(&pos, 3);
         MTX_MultVec43(&pos, &gViewMtx, &mCamSpacePos);
@@ -219,10 +219,10 @@ void daKpa3Bg_c::StateFall() {
     }
 
     if (mPhase >= 22) {
-        mVertAccel = -0x4000;
+        mVertAccel = -FX32_CONST(4);
     } else {
-        Earthquake(Vector3(mPos), 0x7d0000);
-        mSpeed.y = 0x8000;
+        Earthquake(Vector3(mPos), FX32_CONST(2000));
+        mSpeed.y = FX32_CONST(8);
         mVertAccel = 0;
     }
 
@@ -236,12 +236,12 @@ void daKpa3Bg_c::StateFall() {
         Vector3 dustPos;
 
         dustPos.x = dist * FX_SinIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseX;
-        dustPos.y = 0x133000;
+        dustPos.y = FX32_CONST(307);
         dustPos.z = dist * FX_CosIdx((u16)(s16)(ang + 0x14b0) >> 4) + baseZ;
         PoofDustAt(Vector3(dustPos));
 
         dustPos.x = dist * FX_SinIdx((u16)(s16)(ang - 0x14b0) >> 4) + baseX;
-        dustPos.y = 0x133000;
+        dustPos.y = FX32_CONST(307);
         dustPos.z = dist * FX_CosIdx((u16)(s16)(ang - 0x14b0) >> 4) + baseZ;
         PoofDustAt(Vector3(dustPos));
     }

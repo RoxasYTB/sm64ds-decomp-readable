@@ -80,17 +80,17 @@ s32 daDpLift_c::Behavior() {
         mPos.y = mBasePos.y + wave;
         if (mShakeTimer == 8) {
             mState = STATE_SINK;
-            mSpeed.y = -0xa000;
+            mSpeed.y = -FX32_CONST(10);
         }
         mShakeTimer++;
         break;
     }
     case STATE_SINK: {
-        if (mPos.y <= mMarkerPositions[mNextMarker].y + 0x14000)
+        if (mPos.y <= mMarkerPositions[mNextMarker].y + FX32_CONST(20))
             mNextMarker++;
         mPos.y += mSpeed.y;
-        if (mPos.y < 0x80000) {
-            mPos.y = 0x80000;
+        if (mPos.y < FX32_CONST(128)) {
+            mPos.y = FX32_CONST(128);
             mState = STATE_SETTLE;
             mShakeTimer = 0;
         }
@@ -102,7 +102,7 @@ s32 daDpLift_c::Behavior() {
         mPos.y = wave + 0x80000;
         if (mShakeTimer >= 8) {
             mSpeed.y = 0;
-            mPos.y = 0x80000;
+            mPos.y = FX32_CONST(128);
         }
         mShakeTimer++;
         break;

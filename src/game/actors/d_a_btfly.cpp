@@ -128,7 +128,7 @@ void daBtfly_c::State7()
                     pos.x = mPos.x;
                     pos.y = mPos.y;
                     pos.z = mPos.z;
-                    ((daPly_c *)hit)->Hurt(pos, 2, 0xc000, 1, 0, 1);
+                    ((daPly_c *)hit)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
                 }
             }
         }
@@ -141,7 +141,7 @@ void daBtfly_c::State7()
     {
         Vector3 off;
         off.x = 0;
-        off.y = -0x32000;
+        off.y = -FX32_CONST(50);
         off.z = 0;
         mdCcAcPos_c.SetPosRelativeToActor(off);
     }
@@ -165,7 +165,7 @@ void daBtfly_c::State6()
     mScale += 0x40;
     if (mScale < 0x800)
         return;
-    SetRanges(0x32000, 0x32000, 0x1000000, 0x320000);
+    SetRanges(FX32_CONST(50), FX32_CONST(50), FX32_CONST(4096), FX32_CONST(800));
     mFlutterPhase = 0;
     mStateTimer = 0;
     mState = 7;
@@ -180,7 +180,7 @@ void daBtfly_c::State5()
         return;
     }
 
-    if (mStateTimer > 110 && DistToCPlayer() < 0xc8000 && (unsigned char)(mKind + 0xff) <= 1) {
+    if (mStateTimer > 110 && DistToCPlayer() < FX32_CONST(200) && (unsigned char)(mKind + 0xff) <= 1) {
         mHorzSpeed = 0;
         mStateTimer = 0;
         mState = 6;
@@ -217,7 +217,7 @@ void daBtfly_c::State4()
     if ((typ & 0xc0) != 0) {
         mKind = (u8)(typ >> 6);
     } else {
-        if (DistToCPlayer() >= 0xc8000)
+        if (DistToCPlayer() >= FX32_CONST(200))
             return;
         {
             int sb = (unsigned int)RandomIntInternal(&gActorRng.value) % 3;
@@ -292,7 +292,7 @@ void daBtfly_c::State2()
         int *pp;
         Vec3_Sub(&d, &mPos, &player->mPos);
         v = d;
-        if (Vec3_HorzLen(&v) > 0x4b0000)
+        if (Vec3_HorzLen(&v) > FX32_CONST(1200))
             mState = 3;
 
         pp = &player->mPos.x;
@@ -416,11 +416,11 @@ int daBtfly_c::Behavior()
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
         if (mUseAnimModel != 0) {
             mAnmModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mShadowModel1, mAnmModel.mat4x3, 0x14000, 0x12c000, 0xf);
+            DropShadowRadHeight(mShadowModel1, mAnmModel.mat4x3, FX32_CONST(20), FX32_CONST(300), 0xf);
             mAnmModel.Advance();
         } else {
             mModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mShadowModel2, mModel.mat4x3, 0x64000, 0x12c000, 0xf);
+            DropShadowRadHeight(mShadowModel2, mModel.mat4x3, FX32_CONST(100), FX32_CONST(300), 0xf);
         }
     }
     return 1;
@@ -435,7 +435,7 @@ int daBtfly_c::InitResources()
 
     if (mAnmModel.SetFile(bmd, 1, 1) == 0)
         return 0;
-    mAnmModel.SetAnim((BCA_File *)gButterflyFlyAnimationFile.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gButterflyFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (mShadowModel1.InitCylinder() == 0)
         return 0;
     if (mModel.SetFile((BMD_File *)gIronBallModelFile.filePtr, 1, 1) == 0)
@@ -443,18 +443,18 @@ int daBtfly_c::InitResources()
     if (mShadowModel2.InitCylinder() == 0)
         return 0;
 
-    mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
+    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
     Vector3 v;
     v.x = 0;
-    v.y = -0x32000;
+    v.y = -FX32_CONST(50);
     v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x32000, 0x64000, DCC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(50), FX32_CONST(100), DCC_ENEMY, 0);
 
     int sub = (u8)(param1 & 0x30);
     if (sub != 0x10 && sub != 0x20) {
         mKind = 0;
-        mHorzSpeed = 0x7800;
+        mHorzSpeed = FX32_CONST(7.5);
         mStateTimer = ((u32)RandomIntInternal(&gActorRng.value) >> 16) % 100;
         if ((u32)(u8)(param1 & 0xf) > 1)
             mState = 0;

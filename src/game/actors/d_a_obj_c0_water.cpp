@@ -77,13 +77,13 @@ int daObjC0Water_c::InitResources() {
     dBgW_Kc::LoadFile(gC0WaterCollisionFile);
     mModel.SetFile((BMD_File *)gC0WaterModelFile.filePtr, 1, 0x14);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gC0WaterModelFile.filePtr, sObjC0WaterTexAnim);
-    mTextureTransformer.SetFile(sObjC0WaterTexAnim, 0, 0x1000, 0);
+    mTextureTransformer.SetFile(sObjC0WaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     mMeshCollider.SetFile((KCL_File *)gC0WaterCollisionFile.filePtr, mClsnMat, 0x1000, mAngle.y,
                           sObjC0WaterClps);
     mMeshCollider.Enable(this);
-    mLoweredY = mPos.y - 0x4b0000;
+    mLoweredY = mPos.y - FX32_CONST(1200);
     if (gSaveBlock.file.flags2 & 0x80000) {
         mPos.y = mLoweredY;
     }
@@ -97,7 +97,7 @@ int daObjC0Water_c::Behavior() {
         mPos.y = mLoweredY;
     } else if (gSaveBlock.file.flags2 & 0x80000) {
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
-        mPos.y -= 0x5000;
+        mPos.y -= FX32_CONST(5);
         mWasJustDrained = 1;
         if (mPos.y <= mLoweredY) {
             mPos.y = mLoweredY;
@@ -107,7 +107,7 @@ int daObjC0Water_c::Behavior() {
     gWaterHeight = mPos.y;
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mTextureTransformer.speed = 0x1000;
+    mTextureTransformer.speed = FX32_ONE;
     mTextureTransformer.Advance();
     return 1;
 }
