@@ -78,6 +78,17 @@ enum PlayerCharacter {
 #define PLAYER_CLSN_CEILING   0x4
 #define PLAYER_CLSN_HEAD_BONK 0x8   /* CheckCeilingHit */
 
+/* St_Hurt's mStateStep: the low bits index sHurtAnims (KIND, plus 1 when hit
+   from behind), the high nibble says what hurt (0 or EFFECT drop the star and
+   the cap; with EFFECT, mStateWork carries the effect). */
+#define HURT_KIND_MASK 7
+#define HURT_KIND_SMALL 0
+#define HURT_KIND_BIG 2
+#define HURT_KIND_AIR 4
+#define HURT_KIND_AIR_FROM_BEHIND 5   /* GetHurtState() also returns these */
+#define HURT_SOURCE_MASK 0xf0
+#define HURT_SOURCE_EFFECT 0x10
+
 /* SetAnim's flags: a looping animation wraps around; a one-shot one stops on
    its last frame (dExtFrameCtrl_c::Advance clamps it there). */
 enum PlayerAnimFlags {
