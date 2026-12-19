@@ -47,6 +47,18 @@
 #include "dExtFrameCtrl_c.h"
 #include "mg_limits.h"
 
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_ESP_CARD_BMD           0x01e7
+#define ASSET_ESP_CARD_BTP           0x01e8
+#define ASSET_ESP_CARD_OPEN_BCA      0x01e9
+#define ASSET_ESP_CARD_OPEN_WAIT_BCA 0x01ea
+#define ASSET_ESP_CARD_START_BCA     0x01eb
+#define ASSET_ESP_CARD_WAIT_BCA      0x01ec
+#define ASSET_ESP_HAMON_BCA          0x01ed
+#define ASSET_ESP_HAMON_BMD          0x01ee
+#define ASSET_ESP_IRIE_BMD           0x01ef
+#define ASSET_IRIE_BACK_BMD          0x0202
+
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_3D_ESP_NCG_BIN    0x0008
 #define ASSET_D_2D_MG_3D_ESP_NCL_BIN    0x0009
@@ -1334,16 +1346,16 @@ dScMg3DEsp_c *dScMg3DEsp_c_classInit(void) {
  * Retail order: the four model handles, the five animation handles, the
  * texture sequence, then the seven state tables, which the initializer
  * fills from mwcc's {fn, 0} literal for each &dScMg3DEsp_c member. */
-ModelFileA gEspIrieModelFile(0x1ef);
-ModelFileA gIrieBackModelFile(0x202);
-ModelFileA gEspCardModelFile(0x1e7);
-ModelFileA gEspHamonModelFile(0x1ee);
-AnimFile gEspCardStartAnimFile(0x1eb);
-AnimFile gEspCardWaitAnimFile(0x1ec);
-AnimFile gEspCardOpenAnimFile(0x1e9);
-AnimFile gEspCardOpenWaitAnimFile(0x1ea);
-AnimFile gEspHamonAnimFile(0x1ed);
-TexSeqFile gEspCardTexSeqFile(0x1e8);
+ModelFileA gEspIrieModelFile(ASSET_ESP_IRIE_BMD);
+ModelFileA gIrieBackModelFile(ASSET_IRIE_BACK_BMD);
+ModelFileA gEspCardModelFile(ASSET_ESP_CARD_BMD);
+ModelFileA gEspHamonModelFile(ASSET_ESP_HAMON_BMD);
+AnimFile gEspCardStartAnimFile(ASSET_ESP_CARD_START_BCA);
+AnimFile gEspCardWaitAnimFile(ASSET_ESP_CARD_WAIT_BCA);
+AnimFile gEspCardOpenAnimFile(ASSET_ESP_CARD_OPEN_BCA);
+AnimFile gEspCardOpenWaitAnimFile(ASSET_ESP_CARD_OPEN_WAIT_BCA);
+AnimFile gEspHamonAnimFile(ASSET_ESP_HAMON_BCA);
+TexSeqFile gEspCardTexSeqFile(ASSET_ESP_CARD_BTP);
 
 dScMg3DEsp_cState s3DEspRoundTable[3] = {
     &dScMg3DEsp_c::Wait,

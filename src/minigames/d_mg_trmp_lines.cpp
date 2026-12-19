@@ -34,6 +34,11 @@
 #include "dExtFrameCtrl_c.h"
 #include "mg_limits.h"
 
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_RINGA_BMD 0x021a
+#define ASSET_RINGB_BMD 0x021b
+#define ASSET_RINGC_BMD 0x021c
+
 /* A jumper's contactState, written when it lands on a line */
 #define TRMP_CONTACT_NONE     0
 #define TRMP_CONTACT_HIT      1
@@ -1880,9 +1885,9 @@ inline TrmpLine::TrmpLine() {
 
 /* The ring model handles. The initializer builds them after sTrmpLines,
    in this order. */
-ModelFile sTrmpItemRingAModelFile(0x21a);
-ModelFile sTrmpItemRingBModelFile(0x21b);
-ModelFile sTrmpItemRingCModelFile(0x21c);
+ModelFile sTrmpItemRingAModelFile(ASSET_RINGA_BMD);
+ModelFile sTrmpItemRingBModelFile(ASSET_RINGB_BMD);
+ModelFile sTrmpItemRingCModelFile(ASSET_RINGC_BMD);
 
 /* Lane goals, then the saved copy at +0x10 (sAmidaLaneSaved). */
 int sAmidaLaneTargets[8];

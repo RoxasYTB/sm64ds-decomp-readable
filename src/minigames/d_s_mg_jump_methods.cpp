@@ -29,6 +29,10 @@
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_JUMP_BACK01_BMD 0x0203
+#define ASSET_JUMP_BACK02_BMD 0x0204
+
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
 
@@ -499,8 +503,8 @@ s32 dScMgJump_c::CleanupResources()
  * dScMgJump_c.h; defining it here would emit D0 before D1 and break the
  * ROM order. */
 
-ModelFile gJumpBack01ModelFile(0x203);
-ModelFile gJumpBack02ModelFile(0x204);
+ModelFile gJumpBack01ModelFile(ASSET_JUMP_BACK01_BMD);
+ModelFile gJumpBack02ModelFile(ASSET_JUMP_BACK02_BMD);
 
 /* Sixteen HanaPopup records, then sJumpBackFile. sJump2Popups heads the next gap. */
 unsigned char sHanaPopups[0x144];

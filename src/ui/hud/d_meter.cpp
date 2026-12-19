@@ -103,6 +103,10 @@ enum dMeter_c_AssetId {
 #include "nitro/hw/registers.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
+#define ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN   0x8000
+#define ASSET_D_2D_BATTLE_BTM_ICON_NCL_BIN   0x8001
+#define ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN   0x8002
+#define ASSET_D_2D_BATTLE_UPR_ICON_NCL_BIN   0x8003
 #define ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN 0xa003
 #define ASSET_D_2D_BATTLE_UPR_ICON_E_NCG_BIN 0xa007
 #define ASSET_D_2D_CMN_ICON_E_NCL_BIN        0xa00a
@@ -312,17 +316,17 @@ int dMeter_c::InitResources() {
             DecompressLZ16(h, (u8 *)G2_GetOBJCharPtr() + 0x2000);
             Deallocate(h);
         }
-        h = LoadFile(0x8000);
+        h = LoadFile(ASSET_D_2D_BATTLE_BTM_ICON_NCG_BIN);
         DecompressLZ16(h, (u8 *)G2S_GetOBJCharPtr() + 0x2000);
         Deallocate(h);
-        h = LoadFile(0x8002);
+        h = LoadFile(ASSET_D_2D_BATTLE_CMN_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, 0, 0x120);
         GXS_LoadOBJPltt(h, 0, 0x120);
         Deallocate(h);
-        h = LoadFile(0x8003);
+        h = LoadFile(ASSET_D_2D_BATTLE_UPR_ICON_NCL_BIN);
         GX_LoadOBJPltt(h, 0x120, 0xE0);
         Deallocate(h);
-        h = LoadFile(0x8001);
+        h = LoadFile(ASSET_D_2D_BATTLE_BTM_ICON_NCL_BIN);
         GXS_LoadOBJPltt(h, 0x120, 0xE0);
         Deallocate(h);
     } else {

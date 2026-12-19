@@ -33,6 +33,10 @@
 #include "mg_limits.h"
 #include "mg_profile_ids.h"
 
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_MG_P_HEYHO_MINI_BMD 0x0217
+#define ASSET_MG_P_HEYHO_WAIT_BCA 0x0218
+
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
 extern ModelFile gMgPHeyhoMiniModelFile;
@@ -2169,5 +2173,5 @@ int sHeyhoTakenRows[3];
 char *sJumpAdapters[3];
 }
 
-ModelFile gMgPHeyhoMiniModelFile(0x217);
-AnimFile gMgPHeyhoWaitAnimFile(0x218);
+ModelFile gMgPHeyhoMiniModelFile(ASSET_MG_P_HEYHO_MINI_BMD);
+AnimFile gMgPHeyhoWaitAnimFile(ASSET_MG_P_HEYHO_WAIT_BCA);

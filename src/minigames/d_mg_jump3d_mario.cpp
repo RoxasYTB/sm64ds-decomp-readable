@@ -45,6 +45,15 @@
 #include "dExtFrameCtrl_c.h"
 #include "mg_profile_ids.h"
 
+/* File ids of the models, animations and texture sequences loaded below. */
+#define ASSET_MARIO_MODEL_MG_BMD 0x0216
+#define ASSET_2JMP1_BCA          0x801d
+#define ASSET_JUMP_BCA           0x8078
+#define ASSET_ROLL_JUMP_BCA      0x808e
+#define ASSET_SDOWN_BCA          0x8092
+#define ASSET_STRUGGLE_BCA       0x80a4
+#define ASSET_WJMP_BCA           0x80be
+
 static const int kWallX = 0x6c000;   /* mPos.x clamp: the arena walls */
 static const int kScreenYMax = 0xbc; /* past this mScreenY the Mario damps out */
 static const int kAnimSpeed = 0x800; /* SetAnim speed every install uses */
@@ -904,13 +913,13 @@ dMgJump3DMario_c::dMgJump3DMario_c()
 {
 }
 
-AnimFile sJump3DMarioJumpAnimFile(32888);
-AnimFile sJump3DMarioDoubleJump1AnimFile(32797);
-AnimFile sJump3DMarioRollJumpAnimFile(32910);
-AnimFile sJump3DMarioWallJumpAnimFile(32958);
-AnimFile sJump3DMarioSdownAnimFile(32914);
-AnimFile sJump3DMarioStruggleAnimFile(32932);
-ModelFileA gMarioModelMgModelFile(534);
+AnimFile sJump3DMarioJumpAnimFile(ASSET_JUMP_BCA);
+AnimFile sJump3DMarioDoubleJump1AnimFile(ASSET_2JMP1_BCA);
+AnimFile sJump3DMarioRollJumpAnimFile(ASSET_ROLL_JUMP_BCA);
+AnimFile sJump3DMarioWallJumpAnimFile(ASSET_WJMP_BCA);
+AnimFile sJump3DMarioSdownAnimFile(ASSET_SDOWN_BCA);
+AnimFile sJump3DMarioStruggleAnimFile(ASSET_STRUGGLE_BCA);
+ModelFileA gMarioModelMgModelFile(ASSET_MARIO_MODEL_MG_BMD);
 
 /* The one sprite record Draw hands OAM::Render for the shadow; attr3 == 0xffff
    ends the list. */
