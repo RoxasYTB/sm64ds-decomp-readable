@@ -113,6 +113,116 @@ extern dFdBrightness_c *gSceneFader;
 
 /* ChangeStepsAfterDelay delays: after a menu choice, after a sync. */
 #define ENTRY_MENU_DELAY_FRAMES 20
+
+/* Screen layout and counts of the VS entry scenes, in pixels unless noted (the DS screens are 256x192). */
+#define ENTRY_MAX_PLAYERS              4
+#define ENTRY_MIN_PLAYERS              2
+#define ENTRY_NUM_VS_COURSES           4
+#define ENTRY_MAX_ROUND_WINS           99
+#define ENTRY_VS_STAR_ID               2 /* the star id VS levels are entered with */
+#define ENTRY_SCREEN_CENTER_X          128
+#define ENTRY_OK_ROW_Y                 168 /* the OK / Back buttons of the bottom screen */
+#define ENTRY_SCR_WIDTH_TILES          32
+#define ENTRY_SCREEN_MAP_BYTES         0x800
+#define ENTRY_FRAME_STEP               2
+#define ENTRY_FADE_MAX_BRIGHTNESS      16
+#define ENTRY_BG_PRIORITY_FRONT        2
+#define ENTRY_BG_PRIORITY_BACK         3
+#define ENTRY_BG2_BASE_WAITING         6 /* the screen base of the "one moment" message */
+#define ENTRY_BG2_BASE_ERROR           5
+#define ENTRY_BG2_PAGE_OFFSET          256 /* the control and sound pages sit one screen to the right or below */
+#define ENTRY_RESULTS_BG_PLTT_SIZE     0x1c0
+#define ENTRY_RESULTS_OBJ_PLTT_SIZE    0x140
+#define ENTRY_RESULTS_SUB_OBJ_PLTT_SIZE 0x200
+#define ENTRY_RESULTS_BG1_PRIORITY     2
+#define ENTRY_RESULTS_LANG_CHAR_OFFSET 0x6000 /* where the language's text characters follow the shared ones */
+#define ENTRY_SELECT_PLTT_SIZE         0xc0
+#define ENTRY_SUB_BG_PLTT_FIRST_SIZE   0xe0
+#define ENTRY_SUB_BG_PLTT_SECOND_SIZE  0x120
+
+/* Blend targets (BLDCNT) and fades. */
+#define ENTRY_BLEND_LAYERS_SETTINGS    (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG3)
+#define ENTRY_BLEND_SUB_LAYERS         (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ)
+#define ENTRY_BLEND_ALL_LAYERS         0x1f
+#define ENTRY_BLEND_BRIGHTNESS_DIM     5 /* used as ~5, i.e. -6 */
+#define ENTRY_ERROR_DIM                6
+
+/* The sound settings page. */
+#define ENTRY_SOUND_ROW_Y              56
+#define ENTRY_SOUND_ROW_PITCH          48
+#define ENTRY_BACKLIGHT_ROW_Y          104
+#define ENTRY_SOUND_CURSOR_X           14
+#define ENTRY_SOUND_BACK_X             86
+#define ENTRY_SOUND_MODE_X             172
+#define ENTRY_SOUND_LEFT_ARROW_X       100
+#define ENTRY_SOUND_RIGHT_ARROW_X      244
+#define ENTRY_BACKLIGHT_ON_X           140
+#define ENTRY_BACKLIGHT_OFF_X          204
+#define ENTRY_CAPTION_X_MARGIN         8 /* added to the caption's half width: its left edge sits 8 px from the screen edge */
+#define ENTRY_SOUND_NUM_LABELS         2
+#define ENTRY_SOUND_LABEL_TILE_ROW     6
+#define ENTRY_SOUND_LABEL_TILE_COL     2
+#define ENTRY_SOUND_LABEL_TILES        11
+#define ENTRY_ARROW_Y_UP               172
+#define ENTRY_ARROW_Y_DOWN             174
+#define ENTRY_ARROW_BOB_BIT            8
+#define ENTRY_ARROW_X_LEFT             64
+#define ENTRY_ARROW_X_RIGHT            192
+
+/* The controller mode page and the button pairs. */
+#define ENTRY_CONTROL_TEXT_Y           96
+#define ENTRY_CONTROL_ROW_Y            48
+#define ENTRY_CONTROL_ROW_PITCH        40
+#define ENTRY_CONTROL_CURSOR_X         38
+#define ENTRY_ICON_COUNT_PAIR          2 /* two side-by-side or stacked buttons */
+#define ENTRY_HALF_BUTTON_LEFT_X       80
+#define ENTRY_HALF_BUTTON_RIGHT_X      176
+
+/* Results screen. */
+#define ENTRY_TITLE_Y                  32
+#define ENTRY_RESULT_TEXT_Y            96
+#define ENTRY_RESULT_FIGURE_Y          136
+#define ENTRY_LOSER_FIGURE_LEFT_X      108
+#define ENTRY_LOSER_FIGURE_RIGHT_X     166
+#define ENTRY_LOSER_FIGURE_Y           110
+#define ENTRY_RESULT_FIGURE_PLTT_BASE  0xa /* the figures' palettes, then one per player */
+#define ENTRY_SCORE_ROW_Y              48
+#define ENTRY_SCORE_ROW_PITCH          40
+#define ENTRY_SCORE_MODULUS            100
+#define ENTRY_SCORE_BASE               10
+#define ENTRY_SCORE_TENS_X             206
+#define ENTRY_SCORE_ONES_X             216
+#define ENTRY_OAM_TILE_MASK            0x3ff /* attr2's tile number */
+#define ENTRY_BLINK_FRAMES             3
+#define DEBUG_SETTINGS_WIN_COUNT_ADD   0x1d4 /* offset in gDebugSettings of an int added to every displayed win count */
+
+/* Course select and player select. */
+#define ENTRY_COURSE_ICON_X            32
+#define ENTRY_COURSE_ICON_Y            72
+#define ENTRY_COURSE_ICON_PITCH        64
+#define ENTRY_COURSE_PRESS_FRAMES      8
+#define ENTRY_COURSE_MARKER_START_Y    20 /* the marker starts this far above the screen */
+#define ENTRY_PANEL_TILE_ROW           11
+#define ENTRY_PANEL_TILE_COL           11
+#define ENTRY_PANEL_TILES_HIGH         10
+#define ENTRY_PANEL_TILES_WIDE         9
+#define ENTRY_PANEL_PLTT_BASE          10 /* + the local player id */
+#define ENTRY_WAVE_SHIFT               10 /* FX_SinCosTable_ (20.12) >> 10: a wave of +-4 px */
+#define ENTRY_WAVE_CENTER_Y            96
+#define ENTRY_WAVE_SUB_CENTER_Y        28
+#define ENTRY_QUIT_MESSAGE_FRAMES      180
+#define ENTRY_SETTINGS_STEP_DELAY_FRAMES 2
+#define ENTRY_DISCONNECT_RETRY_Y       72
+#define ENTRY_DISCONNECT_QUIT_Y        120
+#define ENTRY_ALPHA_EV1                0xc
+#define ENTRY_ALPHA_EV2                4
+#define ENTRY_REMOTE_PLAYERS_MASK      0xe /* bits of players 1 to 3 */
+#define ENTRY_SOUND_GROUP              0x2b
+/* mStepPhase while waiting for the players (case 0 waits for them all). */
+#define PLAYER_WAIT_FIRST_HANDSHAKE    1
+#define PLAYER_WAIT_HOST_SIGNAL        2
+#define PLAYER_WAIT_SECOND_HANDSHAKE   3
+#define ENTRY_RESUME_MESSAGE_FRAMES    120
 #define ENTRY_SYNC_DELAY_FRAMES 5
 /* The VS "one moment, please" message the sync screens show. */
 #define VS_MSG_ONE_MOMENT 0x145
@@ -338,7 +448,7 @@ void dScEntry_c::TallyRoundWinners() {
         i = i + 1;
         *pc = 0;
         pc = pc + 1;
-    } while (i < 4);
+    } while (i < ENTRY_MAX_PLAYERS);
 
     if (gNumStageStars[0] != 0 || gNumStageStars[1] != 0 || gNumStageStars[2] != 0 ||
         gNumStageStars[3] != 0 || gNumCoins[0] != 0 || gNumCoins[1] != 0 || gNumCoins[2] != 0 ||
@@ -351,9 +461,9 @@ void dScEntry_c::TallyRoundWinners() {
             i = i + 1;
             pc = pc + 1;
             if (max < t) {
-                max = t & 0xff;
+                max = t & 0xff; // the winners' counts are bytes
             }
-        } while (i < 4);
+        } while (i < ENTRY_MAX_PLAYERS);
 
         n = 0;
         pb = (u8 *)gNumStageStars;
@@ -370,9 +480,9 @@ void dScEntry_c::TallyRoundWinners() {
                 *pc = 0;
             }
             pc = pc + 1;
-        } while (i < 4);
+        } while (i < ENTRY_MAX_PLAYERS);
 
-        if (n >= 2) {
+        if (n >= ENTRY_MIN_PLAYERS) {
             {
                 int w;
                 w = 0;
@@ -380,11 +490,11 @@ void dScEntry_c::TallyRoundWinners() {
                 i = w;
                 do {
                     if (*pc != 0 && w < gNumCoins[i]) {
-                        w = gNumCoins[i] & 0xff;
+                        w = gNumCoins[i] & 0xff; // the coin counts are bytes
                     }
                     i = i + 1;
                     pc = pc + 1;
-                } while (i < 4);
+                } while (i < ENTRY_MAX_PLAYERS);
 
                 pc = gVsRoundWinners;
                 i = 0;
@@ -394,7 +504,7 @@ void dScEntry_c::TallyRoundWinners() {
                     }
                     i = i + 1;
                     pc = pc + 1;
-                } while (i < 4);
+                } while (i < ENTRY_MAX_PLAYERS);
             }
         }
 
@@ -402,13 +512,13 @@ void dScEntry_c::TallyRoundWinners() {
         pb = gVsRoundWins;
         i = 0;
         do {
-            if (*pc != 0 && *pb < 99) {
+            if (*pc != 0 && *pb < ENTRY_MAX_ROUND_WINS) {
                 *pb = *pb + 1;
             }
             i = i + 1;
             pc = pc + 1;
             pb = pb + 1;
-        } while (i < 4);
+        } while (i < ENTRY_MAX_PLAYERS);
     }
 
     b = gVsRoundWins[0];
@@ -424,7 +534,7 @@ void dScEntry_c::TallyRoundWinners() {
         i = i + 1;
         pc = pc + 1;
         pb = pb + 1;
-    } while (i < 4);
+    } while (i < ENTRY_MAX_PLAYERS);
 
     pc = gSessionSlotPresent;
     pb = gVsRoundWins;
@@ -438,7 +548,7 @@ void dScEntry_c::TallyRoundWinners() {
         i = i + 1;
         pc = pc + 1;
         pb = pb + 1;
-    } while (i < 4);
+    } while (i < ENTRY_MAX_PLAYERS);
 }
 
 /* Loads the results screen: the top and bottom graphics, palettes and the player figures. */
@@ -462,14 +572,14 @@ s32 dScEntry_c::InitResultResources() {
 
     LoadCompressedFileAt(FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCG_BIN, G2_GetBG2CharPtr());
     pltt = LoadFile(FILE_D_2D_BATTLE_UPR_RESULTS_BG_NCL_BIN);
-    GX_LoadBGPltt(pltt, 0, 0x1c0);
+    GX_LoadBGPltt(pltt, 0, ENTRY_RESULTS_BG_PLTT_SIZE);
     Deallocate(pltt);
 
     n = gSessionPlayerCount;
-    if (n == 2) {
+    if (n == ENTRY_MIN_PLAYERS) {
         id0 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_NSC_BIN;
         id1 = FILE_D_2D_BATTLE_UPR_2VS_WINNER_TRANSLUCENT_NSC_BIN;
-    } else if (n == 3) {
+    } else if (n == ENTRY_MAX_PLAYERS - 1) {
         id0 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_NSC_BIN;
         id1 = FILE_D_2D_BATTLE_UPR_3VS_WINNER_TRANSLUCENT_NSC_BIN;
     } else {
@@ -490,16 +600,16 @@ s32 dScEntry_c::InitResultResources() {
 
     LoadCompressedFileAt(sResultsTopCharFiles[GetLanguageIndex()], G2_GetOBJCharPtr());
     pltt = LoadFile(FILE_D_2D_BATTLE_UPR_RESULTS_NCL_BIN);
-    GX_LoadOBJPltt(pltt, 0, 0x140);
+    GX_LoadOBJPltt(pltt, 0, ENTRY_RESULTS_OBJ_PLTT_SIZE);
     Deallocate(pltt);
 
-    G2_SetBG1Priority(2);
+    G2_SetBG1Priority(ENTRY_RESULTS_BG1_PRIORITY);
     SetBg1Offset(0, 0);
     LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_RESULTS_NCG_BIN, G2S_GetOBJCharPtr());
     LoadCompressedFileAt(sResultsBottomCharFiles[GetLanguageIndex()],
-                         (u8 *)G2S_GetOBJCharPtr() + 0x6000);
+                         (u8 *)G2S_GetOBJCharPtr() + ENTRY_RESULTS_LANG_CHAR_OFFSET);
     pltt = LoadFile(FILE_D_2D_BATTLE_BTM_RESULTS_NCL_BIN);
-    GXS_LoadOBJPltt(pltt, 0, 0x200);
+    GXS_LoadOBJPltt(pltt, 0, ENTRY_RESULTS_SUB_OBJ_PLTT_SIZE);
     Deallocate(pltt);
 
     TallyRoundWinners();
@@ -515,7 +625,7 @@ s32 dScEntry_c::InitResultResources() {
                 break;
             }
             j = j + 1;
-        } while (j < 4);
+        } while (j < ENTRY_MAX_PLAYERS);
     }
     if (found >= 0) {
         Message::DisplayWinnerTextVS((s8)(u8)found);
@@ -526,8 +636,8 @@ s32 dScEntry_c::InitResultResources() {
     k = 0;
     if (n > 0) {
         acc = k;
-        step = (4 - n) * 0x20 + 0xa0;
-        base = (4 - n) * 0x40 + 0xa5;
+        step = (ENTRY_MAX_PLAYERS - n) * 0x20 + 0xa0; // name tile step between ranks
+        base = (ENTRY_MAX_PLAYERS - n) * 0x40 + 0xa5; // first name tile; both move down for fewer players
         do {
             unsigned char ch = Session_GetSlotOfRank(k);
             Message::DrawPlayerNameVS((unsigned short)(base + acc), (signed char)ch, 1);
@@ -560,11 +670,11 @@ s32 dScEntry_c::InitEntryResources() {
     LoadCompressedFileAt(sCoursePlayerSelectCharFiles[GetLanguageIndex()], G2_GetOBJCharPtr());
 
     pltt = LoadFile(FILE_D_2D_BATTLE_UPR_COURSE_PLAYER_SELECT_NCL_BIN);
-    GX_LoadOBJPltt(pltt, 0, 0xc0);
+    GX_LoadOBJPltt(pltt, 0, ENTRY_SELECT_PLTT_SIZE);
     Deallocate(pltt);
 
     pltt = LoadFile(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN);
-    GX_LoadBGPltt(pltt, 0, 0xc0);
+    GX_LoadBGPltt(pltt, 0, ENTRY_SELECT_PLTT_SIZE);
     Deallocate(pltt);
 
     mStepDelay = 0;
@@ -601,7 +711,7 @@ void dScEntry_c::LeaveSettings() {
 void dScEntry_c::StartMatch() {
     PrepareVsMode();
     u8 course = gVsCourseIndex;
-    LoadLevelNoReturn(sVsCourseSublevels[course], 0, 2, 0);
+    LoadLevelNoReturn(sVsCourseSublevels[course], 0, ENTRY_VS_STAR_ID, 0);
     Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
     gSessionActive = 1;
 }
@@ -611,7 +721,7 @@ void dScEntry_c::StartMatch() {
  * bit 4) that EnterRematchSync raises through SetLocalPlayerReadyForRematch. */
 int dScEntry_c::ArePlayersReadyForRematch() {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ENTRY_MAX_PLAYERS; i++) {
         if (gSessionSlotPresent[i]) {
             int r = IsPlayerReadyForRematch(i);
             if (!r)
@@ -633,7 +743,7 @@ int dScEntry_c::ArePlayersReady() {
         }
         ++player;
         ++active;
-        if (player >= 4)
+        if (player >= ENTRY_MAX_PLAYERS)
             break;
     }
     return 1;
@@ -658,7 +768,7 @@ int dScEntry_c::CheckMenuConfirm(int player) {
 /* Clears the round wins, the match records and the picked course. */
 void dScEntry_c::ResetMatchRecords() {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < ENTRY_MAX_PLAYERS; i++) {
         gVsRoundWinners[i] = 0;
         gVsRoundWins[i] = 0;
     }
@@ -687,7 +797,7 @@ void dScEntry_c::UpdateSettingsSync() {
 void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
-    sEntryGraphCallback.SetBg2ScreenBase(6);
+    sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
     Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
@@ -700,21 +810,21 @@ void dScEntry_c::RenderSoundSettings() {
     unsigned char idx = mSelectedIcon;
     int cursorX, cursorY;
     if (idx < ENTRY_SOUND_ROW_OK) {
-        cursorY = (short)(idx * 48 + 56);
-        cursorX = 14;
+        cursorY = (short)(idx * ENTRY_SOUND_ROW_PITCH + ENTRY_SOUND_ROW_Y);
+        cursorX = ENTRY_SOUND_CURSOR_X;
     } else {
         int j = GetLanguageIndex();
         cursorX = sLeftButtonXByLanguage[j];
-        cursorY = 168;
+        cursorY = ENTRY_OK_ROW_Y;
     }
     OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 
     /* mStepWork[1] counts frames; its bit 3 bobs the three arrows. */
     mStepWork[1] += 1;
-    int arrowY = (mStepWork[1] & 8) ? 172 : 174;
-    OAM::Render(false, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    OAM::Render(false, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    OAM::Render(false, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    int arrowY = (mStepWork[1] & ENTRY_ARROW_BOB_BIT) ? ENTRY_ARROW_Y_UP : ENTRY_ARROW_Y_DOWN;
+    OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_ARROW_X_LEFT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_SCREEN_CENTER_X, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, OAM::BOUNCING_ARROW, ENTRY_ARROW_X_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* Per frame of the sound settings: leave, or change the sound mode and the backlight. */
@@ -751,14 +861,14 @@ void dScEntry_c::UpdateSoundSettings() {
                     if (mode == NUM_SOUND_MODES - 1)
                         newmode = 0;
                     else
-                        newmode = (mode + 1) & 0xff;
+                        newmode = (mode + 1) & 0xff; // the mode is a byte
                     mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].mOn = 0;
                     mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].Press();
                 } else {
                     if (mode == 0)
                         newmode = NUM_SOUND_MODES - 1;
                     else
-                        newmode = (mode - 1) & 0xff;
+                        newmode = (mode - 1) & 0xff; // the mode is a byte
                     mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].mOn = 0;
                     mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].Press();
                 }
@@ -797,13 +907,13 @@ void dScEntry_c::UpdateSoundSettings() {
        their index is mSelectedIcon and palette 3 otherwise. */
     {
         int i;
-        for (i = 0; i < 2; i++) {
-            u16 *p = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + 6 * 32 + 2 + i * 6 * 32;
+        for (i = 0; i < ENTRY_SOUND_NUM_LABELS; i++) {
+            u16 *p = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + ENTRY_SOUND_LABEL_TILE_ROW * ENTRY_SCR_WIDTH_TILES + ENTRY_SOUND_LABEL_TILE_COL + i * ENTRY_SOUND_LABEL_TILE_ROW * ENTRY_SCR_WIDTH_TILES;
             int pal = (i == mSelectedIcon) ? ENTRY_PLTT_LABEL_SELECTED : ENTRY_PLTT_LABEL_NORMAL;
             int j;
-            for (j = 0; j < 11; j++, p++) {
+            for (j = 0; j < ENTRY_SOUND_LABEL_TILES; j++, p++) {
                 *p = (*p & ENTRY_SCR_NO_PALETTE) | pal;
-                p[32] = (p[32] & ENTRY_SCR_NO_PALETTE) | pal;
+                p[ENTRY_SCR_WIDTH_TILES] = (p[ENTRY_SCR_WIDTH_TILES] & ENTRY_SCR_NO_PALETTE) | pal;
             }
         }
     }
@@ -816,30 +926,30 @@ void dScEntry_c::EnterSoundSettings() {
     Message::DisplayOptionsMenuTextVS((GetSoundMode() + VS_MSG_SOUND_MODES));
 
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
-    G2_SetBlendBrightness(0xb, ~5);
+    G2_SetBlendBrightness(ENTRY_BLEND_LAYERS_SETTINGS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
 
     mSelectedIcon = 0;
 
     mIcons[ENTRY_SOUND_ICON_SOUND_CAPTION].Place(ENTRY_ICON_SOUND_CAPTION, 0,
-                    sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 56);
+                    sSoundCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + ENTRY_CAPTION_X_MARGIN, ENTRY_SOUND_ROW_Y);
     mIcons[ENTRY_SOUND_ICON_BACKLIGHT_CAPTION].Place(ENTRY_ICON_BACKLIGHT_CAPTION, 0,
-                    sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + 8, 104);
-    mIcons[ENTRY_SOUND_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, 86, 168);
-    mIcons[ENTRY_SOUND_ICON_MODE].Place(ENTRY_ICON_SOUND_MODE, 0, 172, 56);
-    mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].Place(ENTRY_ICON_LEFT_ARROW, 0, 100, 56);
-    mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].Place(ENTRY_ICON_RIGHT_ARROW, 0, 244, 56);
+                    sBacklightCaptionHalfExtentsByLanguage[GetLanguageIndex()].w + ENTRY_CAPTION_X_MARGIN, ENTRY_BACKLIGHT_ROW_Y);
+    mIcons[ENTRY_SOUND_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, ENTRY_SOUND_BACK_X, ENTRY_OK_ROW_Y);
+    mIcons[ENTRY_SOUND_ICON_MODE].Place(ENTRY_ICON_SOUND_MODE, 0, ENTRY_SOUND_MODE_X, ENTRY_SOUND_ROW_Y);
+    mIcons[ENTRY_SOUND_ICON_LEFT_ARROW].Place(ENTRY_ICON_LEFT_ARROW, 0, ENTRY_SOUND_LEFT_ARROW_X, ENTRY_SOUND_ROW_Y);
+    mIcons[ENTRY_SOUND_ICON_RIGHT_ARROW].Place(ENTRY_ICON_RIGHT_ARROW, 0, ENTRY_SOUND_RIGHT_ARROW_X, ENTRY_SOUND_ROW_Y);
 
     mIcons[ENTRY_SOUND_ICON_MODE].mOn = 1;
 
-    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 140, 104);
-    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, 204, 104);
+    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, ENTRY_BACKLIGHT_ON_X, ENTRY_BACKLIGHT_ROW_Y);
+    mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].Place(ENTRY_ICON_BACKLIGHT_SWITCH, 0, ENTRY_BACKLIGHT_OFF_X, ENTRY_BACKLIGHT_ROW_Y);
 
     if (gBacklightEnabled != 0)
         mIcons[ENTRY_SOUND_ICON_BACKLIGHT_ON].mOn = 1;
     else
         mIcons[ENTRY_SOUND_ICON_BACKLIGHT_OFF].mOn = 1;
 
-    mIcons[ENTRY_SOUND_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
+    mIcons[ENTRY_SOUND_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
 
     mIconCount = ENTRY_SOUND_NUM_ICONS;
 
@@ -852,17 +962,17 @@ void dScEntry_c::EnterSoundSettings() {
 void dScEntry_c::RenderControlSettings() {
     int *tbl = sControllerModeTextsByLanguage[GetLanguageIndex()];
     OamAttr *attr = (OamAttr *)tbl[mStepWork[0]];
-    OAM::Render(false, attr, 128, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, attr, ENTRY_SCREEN_CENTER_X, ENTRY_CONTROL_TEXT_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 
     int cursorX, cursorY;
     unsigned char idx = mSelectedIcon;
     if (idx < ENTRY_CONTROL_ICON_OK) {
-        cursorY = (short)(idx * 40 + 48);
-        cursorX = 38;
+        cursorY = (short)(idx * ENTRY_CONTROL_ROW_PITCH + ENTRY_CONTROL_ROW_Y);
+        cursorX = ENTRY_CONTROL_CURSOR_X;
     } else {
         int j = GetLanguageIndex();
         cursorX = sLeftButtonXByLanguage[j];
-        cursorY = 168;
+        cursorY = ENTRY_OK_ROW_Y;
     }
     OAM::RenderSub(sSelectionCursorSprite, cursorX, cursorY);
 }
@@ -917,7 +1027,7 @@ void dScEntry_c::UpdateControlSettings() {
             mIcons[CONTROLLER_MODE_STANDARD].mOn = 0;
             mIcons[CONTROLLER_MODE_DUAL_HAND].mOn = 0;
             mStepWork[0] = mSelectedIcon;
-            SetBg2Offset(256, 0);
+            SetBg2Offset(ENTRY_BG2_PAGE_OFFSET, 0);
             Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
         mIcons[CONTROLLER_MODE_TOUCH].Select();
@@ -935,7 +1045,7 @@ void dScEntry_c::UpdateControlSettings() {
             mIcons[CONTROLLER_MODE_STANDARD].mOn = 0;
             mIcons[CONTROLLER_MODE_TOUCH].mOn = 0;
             mStepWork[0] = mSelectedIcon;
-            SetBg2Offset(0, 256);
+            SetBg2Offset(0, ENTRY_BG2_PAGE_OFFSET);
             Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
         }
         mIcons[CONTROLLER_MODE_DUAL_HAND].Select();
@@ -952,21 +1062,21 @@ void dScEntry_c::EnterControlSettings() {
 
     i = 0;
     icon = mIcons;
-    y = 48;
+    y = ENTRY_CONTROL_ROW_Y;
     mSelectedIcon = gControllerInputs[gActivePlayerSlot].mode;
 
     for (; i <= CONTROLLER_MODE_DUAL_HAND; i++) {
-        icon->Place(ENTRY_ICON_OPTION_ROW, 0, 128, y);
-        y += 40;
+        icon->Place(ENTRY_ICON_OPTION_ROW, 0, ENTRY_SCREEN_CENTER_X, y);
+        y += ENTRY_CONTROL_ROW_PITCH;
         icon++;
     }
 
     mIcons[mSelectedIcon].mOn = 1;
 
-    mIcons[ENTRY_CONTROL_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, 128, 168);
+    mIcons[ENTRY_CONTROL_ICON_OK].Place(ENTRY_ICON_CENTER_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
 
     r = GetLanguageIndex();
-    mIcons[ENTRY_CONTROL_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, sLeftButtonXByLanguage[r], 168);
+    mIcons[ENTRY_CONTROL_ICON_BACK].Place(ENTRY_ICON_LEFT_BUTTON, 0, sLeftButtonXByLanguage[r], ENTRY_OK_ROW_Y);
 
     mIconCount = ENTRY_CONTROL_NUM_ICONS;
     gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
@@ -977,14 +1087,14 @@ void dScEntry_c::EnterControlSettings() {
     if (mSelectedIcon == CONTROLLER_MODE_STANDARD)
         SetBg2Offset(0, 0);
     else if (mSelectedIcon == 1)
-        SetBg2Offset(256, 0);
+        SetBg2Offset(ENTRY_BG2_PAGE_OFFSET, 0);
     else
-        SetBg2Offset(0, 256);
+        SetBg2Offset(0, ENTRY_BG2_PAGE_OFFSET);
 
     Message::DisplayControlSettingsTextVS(5);
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
-    G2_SetBlendBrightness(0xb, ~5);
+    G2_SetBlendBrightness(ENTRY_BLEND_LAYERS_SETTINGS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
 
     mStepWork[0] = mSelectedIcon;
     ClearLocalPlayerReady();
@@ -995,12 +1105,12 @@ void dScEntry_c::EnterQuitMessage() {
     gMainScreenLayers =
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     gSubScreenLayers = gSubScreenLayers & (~DISPLAY_LAYER_BG0);
-    sEntryGraphCallback.SetBg2ScreenBase(6);
+    sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
     Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x17, -1);
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
-    G2_SetBlendBrightness(0x1f, ~5);
-    mStepDelay = 2;
+    G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
+    mStepDelay = ENTRY_SETTINGS_STEP_DELAY_FRAMES;
 }
 
 /* Fades back to the main menu once the delay runs out. */
@@ -1091,10 +1201,10 @@ void dScEntry_c::EnterQuitConfirm() {
         mRenderStep = sEntryRematchPromptSteps.render;
     }
     gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG0;
-    mIconCount = 2;
+    mIconCount = ENTRY_ICON_COUNT_PAIR;
     mSelectedIcon = 1;
-    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, 80, 168);
-    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, 176, 168);
+    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_LEFT_X, ENTRY_OK_ROW_Y);
+    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
 }
 
 /* Waits for every player to choose a rematch, then starts it. */
@@ -1126,7 +1236,7 @@ void dScEntry_c::UpdateRematchSync() {
 /* Shows the waiting message and marks the local player ready for a rematch. */
 void dScEntry_c::EnterRematchSync() {
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
-    sEntryGraphCallback.SetBg2ScreenBase(6);
+    sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
     Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x1d, -1);
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
@@ -1144,9 +1254,9 @@ void dScEntry_c::EnterRematchSync() {
  * dim by it. mStepWork[0] counts frames and mStepWork[1] is the flag. */
 void dScEntry_c::RenderWinCounts() {
     int count = gSessionPlayerCount;
-    int d = 4 - count;
-    int yBase = d * 16 + 48;
-    int stride = d * 8 + 40;
+    int d = ENTRY_MAX_PLAYERS - count;
+    int yBase = d * 16 + ENTRY_SCORE_ROW_Y; // fewer players: the rows start lower
+    int stride = d * 8 + ENTRY_SCORE_ROW_PITCH; // and are further apart
     int n, tens;
     int i = 0;
 
@@ -1156,29 +1266,29 @@ void dScEntry_c::RenderWinCounts() {
         do {
             int *p;
 
-            n = *(int *)(gDebugSettings + 0x1d4) + gVsRoundWins[Session_GetSlotOfRank(i)];
-            n = n % 100;
-            tens = n / 10;
+            n = *(int *)(gDebugSettings + DEBUG_SETTINGS_WIN_COUNT_ADD) + gVsRoundWins[Session_GetSlotOfRank(i)];
+            n = n % ENTRY_SCORE_MODULUS;
+            tens = n / ENTRY_SCORE_BASE;
             if (tens != 0) {
-                p = (int *)OAM::Render(false, sDigitSprite, 206, yBase + yOff, 8, -1, 0x1000,
+                p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_TENS_X, yBase + yOff, 8, -1, FX32_ONE,
                                        0);
                 if (p != 0) {
                     int *q = (p + 1);
                     int val = *q;
-                    *q = (val & ~0x3ff) | ((tens + ((u32)(val << 22) >> 22)) & 0x3ff);
+                    *q = (val & ~ENTRY_OAM_TILE_MASK) | ((tens + ((u32)(val << 22) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
             }
-            p = (int *)OAM::Render(false, sDigitSprite, 216, yBase + yOff, 8, -1, FX32_ONE, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_ONES_X, yBase + yOff, 8, -1, FX32_ONE, 0);
             if (p != 0) {
                 int *q = (p + 1);
                 int val = *q;
-                *q = (val & ~0x3ff) | ((((u32)(val << 22) >> 22) + n % 10) & 0x3ff);
+                *q = (val & ~ENTRY_OAM_TILE_MASK) | ((((u32)(val << 22) >> 22) + n % ENTRY_SCORE_BASE) & ENTRY_OAM_TILE_MASK);
             }
         } while (yOff += stride, ++i < count);
     }
 
     mStepWork[0]++;
-    if (mStepWork[0] < 3)
+    if (mStepWork[0] < ENTRY_BLINK_FRAMES)
         return;
 
     mStepWork[0] = 0;
@@ -1238,11 +1348,11 @@ void dScEntry_c::EnterRematchPrompt() {
     gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mSelectedIcon = 0;
-    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 72);
-    mIcons[1].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 120);
-    mIconCount = 2;
-    G2_SetBlendAlpha(4, 0x11, 0xc, 4);
-    mDisconnectHideMask = 0xe;
+    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_DISCONNECT_RETRY_Y);
+    mIcons[1].Place(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_DISCONNECT_QUIT_Y);
+    mIconCount = ENTRY_ICON_COUNT_PAIR;
+    G2_SetBlendAlpha(DISPLAY_LAYER_BG2, DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ, ENTRY_ALPHA_EV1, ENTRY_ALPHA_EV2);
+    mDisconnectHideMask = ENTRY_REMOTE_PLAYERS_MASK;
     if (gSessionState != SESSION_NONE)
         gSessionState = SESSION_SYNC_HOST_MASK;
     ClearLocalPlayerReadyForRematch();
@@ -1255,7 +1365,7 @@ void dScEntry_c::EnterRematchPrompt() {
 /* Draws the results: the title, every score and the win or lose text. */
 void dScEntry_c::RenderResults() {
     int id = GetLocalPlayerId();
-    OAM::Render(false, sResultsTitleSprite, 128, 32, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(false, sResultsTitleSprite, ENTRY_SCREEN_CENTER_X, ENTRY_TITLE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     RenderPlayerScores();
 
     u8 *p = gVsRoundWinners + id;
@@ -1268,8 +1378,8 @@ void dScEntry_c::RenderResults() {
     {
         int i = 0;
         do {
-            int fix = (i == mStepWork[1]) ? 0xe00 : 0x1000;
-            OAM::Render(true, sb, 128, 96, -1, -1, fix, 0);
+            int fix = (i == mStepWork[1]) ? FX32_CONST(0.875) : FX32_ONE;
+            OAM::Render(true, sb, ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_TEXT_Y, -1, -1, fix, 0);
             if (sb->attr3 == OAM_ATTR3_LAST)
                 break;
             sb++;
@@ -1279,7 +1389,7 @@ void dScEntry_c::RenderResults() {
         /* mStepWork[1] is the sprite drawn at 0xe00 scale; every third
            frame (mStepWork[0]) it moves one along the string and wraps. */
         mStepWork[0]++;
-        if (mStepWork[0] >= 3) {
+        if (mStepWork[0] >= ENTRY_BLINK_FRAMES) {
             mStepWork[0] = 0;
             mStepWork[1]++;
             if (mStepWork[1] > i)
@@ -1288,14 +1398,14 @@ void dScEntry_c::RenderResults() {
     }
 
     if (*p != 0) {
-        OamAnimation_Draw(&mOamAnimations[2], 128, 136);
-        OamAnimation_Draw(&mOamAnimations[0], 128, 136);
+        OamAnimation_Draw(&mOamAnimations[2], ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_FIGURE_Y);
+        OamAnimation_Draw(&mOamAnimations[0], ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_FIGURE_Y);
     } else {
-        OamAnimation_Draw(&mOamAnimations[0], 128, 136);
-        OamAnimation_Draw(&mOamAnimations[3], 108, 110);
-        OamAnimation_Draw(&mOamAnimations[2], 166, 110);
+        OamAnimation_Draw(&mOamAnimations[0], ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_FIGURE_Y);
+        OamAnimation_Draw(&mOamAnimations[3], ENTRY_LOSER_FIGURE_LEFT_X, ENTRY_LOSER_FIGURE_Y);
+        OamAnimation_Draw(&mOamAnimations[2], ENTRY_LOSER_FIGURE_RIGHT_X, ENTRY_LOSER_FIGURE_Y);
     }
-    OamAnimation_Draw(&mOamAnimations[1], 128, 136);
+    OamAnimation_Draw(&mOamAnimations[1], ENTRY_SCREEN_CENTER_X, ENTRY_RESULT_FIGURE_Y);
 }
 
 /* Per frame of the results: waits for the go signal or the timer, then the rematch prompt. */
@@ -1317,7 +1427,7 @@ void dScEntry_c::UpdateResults() {
                and SetLocalPlayerReady has been sent; this step reads it back. */
             if (mStepWork[3] == 0) {
                 acc = 0;
-                for (i = 0; i < 4; i++) {
+                for (i = 0; i < ENTRY_MAX_PLAYERS; i++) {
                     if (gSessionSlotPresent[i] != 0) {
                         acc |= gPadData[i].pressed & (PAD_BUTTON_SELECT | PAD_BUTTON_START);
                         acc |= gTouchInfo[i].held && gTouchInfo[i].edge;
@@ -1386,13 +1496,13 @@ void dScEntry_c::EnterResults() {
         mOamAnimations[3].Init(&sLoserOamAnim3, 1, 0, 0, 0);
     }
 
-    mOamAnimations[0].palette = id + 0xa;
-    mOamAnimations[1].palette = id + 0xa;
+    mOamAnimations[0].palette = id + ENTRY_RESULT_FIGURE_PLTT_BASE;
+    mOamAnimations[1].palette = id + ENTRY_RESULT_FIGURE_PLTT_BASE;
 
     {
         void *bg0 = G2S_GetBG0ScrPtr();
         volatile int zero = 0;
-        MI_CpuFill32(bg0, zero, 0x800);
+        MI_CpuFill32(bg0, zero, ENTRY_SCREEN_MAP_BYTES);
     }
 
     Message::ClearTextLayerVS(0);
@@ -1475,13 +1585,13 @@ void dScEntry_c::EnterMatchLoading() {
     mStepPhase = MATCH_LOAD_RESOURCES;
     mSawLoadSignal = 0;
     if (gSessionState != SESSION_NONE)
-        gMatchPlayerCount = 4;
+        gMatchPlayerCount = ENTRY_MAX_PLAYERS;
     Link_RaiseLoadRequest();
 }
 
 /* Draws the course select title. */
 void dScEntry_c::RenderCourseSelectTitle() {
-    OAM::Render(0, sCourseSelectTitleSprite, 128, 32, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(0, sCourseSelectTitleSprite, ENTRY_SCREEN_CENTER_X, ENTRY_TITLE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* Per frame of the course select: follows the host's pick and its go signal. */
@@ -1499,7 +1609,7 @@ void dScEntry_c::UpdateCourseSelect() {
             mIcons[gVsCourseIndex].Press();
             mIcons[gVsCourseIndex].mReady = 0;
             index = 0;
-            for (; index < 4; index++) {
+            for (; index < ENTRY_NUM_VS_COURSES; index++) {
                 if (index != gVsCourseIndex)
                     mIcons[index].mOn = 0;
             }
@@ -1524,7 +1634,7 @@ void dScEntry_c::UpdateCourseSelect() {
             touched = false;
             index = 0;
             icon_c *icon = mIcons;
-            for (; index < 4; index++) {
+            for (; index < ENTRY_NUM_VS_COURSES; index++) {
                 if (icon->TouchArea_Update(0)) {
                     touched = true;
                     gVsCourseIndex = index;
@@ -1575,18 +1685,18 @@ void dScEntry_c::EnterCourseSelect() {
 
     icon = mIcons;
     index = 0;
-    x = 32;
-    for (; index < 4; index++) {
-        icon->Place(ENTRY_ICON_COURSE_CHOICE, index, x, 72);
+    x = ENTRY_COURSE_ICON_X;
+    for (; index < ENTRY_NUM_VS_COURSES; index++) {
+        icon->Place(ENTRY_ICON_COURSE_CHOICE, index, x, ENTRY_COURSE_ICON_Y);
         mIcons[index].mOn = 1;
-        mIcons[index].mPressTime = 8;
-        x += 64;
+        mIcons[index].mPressTime = ENTRY_COURSE_PRESS_FRAMES;
+        x += ENTRY_COURSE_ICON_PITCH;
         ++icon;
     }
 
-    gVsCourseIndex = 4;
-    mIcons[4].Place(ENTRY_ICON_COURSE_MARKER, 4, 128, -20);
-    mIconCount = 5;
+    gVsCourseIndex = ENTRY_NUM_VS_COURSES; // none picked yet: the marker icon
+    mIcons[ENTRY_NUM_VS_COURSES].Place(ENTRY_ICON_COURSE_MARKER, ENTRY_NUM_VS_COURSES, ENTRY_SCREEN_CENTER_X, -ENTRY_COURSE_MARKER_START_Y);
+    mIconCount = ENTRY_NUM_VS_COURSES + 1;
     SetLocalPlayerReady();
     ClearGoSignal();
 }
@@ -1638,12 +1748,12 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     LoadCompressedFileAt(FILE_D_2D_BATTLE_PLAYER_SELECT_BG2_NSC_BIN, G2S_GetBG3ScrPtr());
 
     // Color the 9-by-10 tile panel for this player's wireless station.
-    tiles = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + 11 * 32 + 11;
-    palette = (static_cast<u32>(GetLocalPlayerId() + 10) << 28) >> 16;
-    for (row = 0; row < 10; ++row) {
-        for (col = 0; col < 9; ++col)
+    tiles = static_cast<u16 *>(G2S_GetBG2ScrPtr()) + ENTRY_PANEL_TILE_ROW * ENTRY_SCR_WIDTH_TILES + ENTRY_PANEL_TILE_COL;
+    palette = (static_cast<u32>(GetLocalPlayerId() + ENTRY_PANEL_PLTT_BASE) << 28) >> 16;
+    for (row = 0; row < ENTRY_PANEL_TILES_HIGH; ++row) {
+        for (col = 0; col < ENTRY_PANEL_TILES_WIDE; ++col)
             tiles[col] = palette | (tiles[col] & ENTRY_SCR_NO_PALETTE);
-        tiles += 32;
+        tiles += ENTRY_SCR_WIDTH_TILES;
     }
     gSubScreenLayers |= DISPLAY_LAYER_BG2;
     mIconCount = 0;
@@ -1676,11 +1786,11 @@ void dScEntry_c::UpdatePlayerSync() {
         }
         break;
     }
-    case 1:
+    case PLAYER_WAIT_FIRST_HANDSHAKE:
         if (Session_IsHandshakeDone())
             ++mStepPhase;
         break;
-    case 2: {
+    case PLAYER_WAIT_HOST_SIGNAL: {
         int hostReady = Link_IsLoadSignalRaised();
         if (hostReady) {
             Session_ArmHandshake();
@@ -1688,7 +1798,7 @@ void dScEntry_c::UpdatePlayerSync() {
         }
         break;
     }
-    case 3:
+    case PLAYER_WAIT_SECOND_HANDSHAKE:
         if (Session_IsHandshakeDone()) {
             ChangeStepsWithFade(&EntryPlayerSelectIntroSteps);
             u8 observedPlayers = gLinkedPlayerCount;
@@ -1738,25 +1848,25 @@ void dScEntry_c::RenderWaitingText() {
         waving = false;
         do {
             int y;
-            if (phase >= 0 && phase < 0x10000) {
+            if (phase >= 0 && phase < DEG(360)) {
                 waving = true;
                 // The intermediate narrowing preserves the retail ARM shifts.
-                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)phase >> 4)] >> 10) + 96;
+                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)phase >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_CENTER_Y;
             } else {
-                y = 96;
+                y = ENTRY_WAVE_CENTER_Y;
             }
-            OAM::Render(true, glyph, 128, y, -1, -1, FX32_ONE, 0);
+            OAM::Render(true, glyph, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
             if (glyph->attr3 == OAM_ATTR3_LAST)
                 break;
             ++glyph;
-            phase -= 0x2000;
+            phase -= DEG(45);
         } while (true);
 
-        mWaiting.wavePhase += 0x800;
+        mWaiting.wavePhase += DEG(11.25);
         if (!waving)
             mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
     } else {
-        OAM::RenderSub(glyph, 128, 96);
+        OAM::RenderSub(glyph, ENTRY_SCREEN_CENTER_X, ENTRY_WAVE_CENTER_Y);
         mWaiting.waveDelay -= gFrameStep;
         mWaiting.wavePhase = 0;
     }
@@ -1858,10 +1968,10 @@ void dScEntry_c::EnterSoloConfirm() {
 
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mSelectedIcon = 1;
-    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, 80, 168);
-    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, 176, 168);
+    mIcons[0].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_LEFT_X, ENTRY_OK_ROW_Y);
+    mIcons[1].Place(ENTRY_ICON_HALF_BUTTON, 0, ENTRY_HALF_BUTTON_RIGHT_X, ENTRY_OK_ROW_Y);
 
-    mIconCount = 2;
+    mIconCount = ENTRY_ICON_COUNT_PAIR;
     Session_Stop();
     {
         int localPlayer = GetLocalPlayerId();
@@ -1888,12 +1998,12 @@ void dScEntry_c::RenderRecruitText() {
 
             if (ang >= 0 && ang < DEG(360)) {
                 flag = true;
-                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> 10) + 28;
+                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_SUB_CENTER_Y;
             } else {
-                y = 28;
+                y = ENTRY_WAVE_SUB_CENTER_Y;
             }
 
-            OAM::Render(true, attr, 128, y, -1, -1, FX32_ONE, 0);
+            OAM::Render(true, attr, ENTRY_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
 
             if (attr->attr3 == OAM_ATTR3_LAST)
                 break;
@@ -1902,12 +2012,12 @@ void dScEntry_c::RenderRecruitText() {
             ang -= DEG(45);
         } while (1);
 
-        mWaiting.wavePhase += 0x800;
+        mWaiting.wavePhase += DEG(11.25);
 
         if (!flag)
             mWaiting.waveDelay = ENTRY_WAVE_PAUSE_FRAMES;
     } else {
-        OAM::RenderSub(attr, 128, 28);
+        OAM::RenderSub(attr, ENTRY_SCREEN_CENTER_X, ENTRY_WAVE_SUB_CENTER_Y);
         mWaiting.waveDelay -= gFrameStep;
         mWaiting.wavePhase = 0;
     }
@@ -1918,14 +2028,14 @@ void dScEntry_c::RenderRecruitText() {
 void dScEntry_c::UpdateRecruit() {
     int localPlayer = GetLocalPlayerId();
     int playerCount = gSessionPlayerCount;
-    for (int i = 1; i < 4; i++) {
+    for (int i = 1; i < ENTRY_MAX_PLAYERS; i++) {
         Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
     mEntObj->WalkPlayersToSlots();
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_BTL_CONNECTING, 0);
     if (gSessionSlotPresent[localPlayer] == 0)
         return;
-    if (playerCount < 4) {
+    if (playerCount < ENTRY_MAX_PLAYERS) {
         if (mIcons[0].TouchArea_Update(0) == 0) {
             if (CheckMenuConfirm(0) == 0)
                 return;
@@ -1947,7 +2057,7 @@ void dScEntry_c::EnterRecruit() {
     sEntryGraphCallback.SetBg2ScreenBase(1);
     Message::DisplayRecruitTextVS();
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
-    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, 128, 168);
+    mIcons[0].Place(ENTRY_ICON_WIDE_BUTTON, 0, ENTRY_SCREEN_CENTER_X, ENTRY_OK_ROW_Y);
     mIconCount = 1;
     mStepPhase = 0;
     mWaiting.wavePhase = 0;
@@ -1961,7 +2071,7 @@ void dScEntry_c::UpdateStepFadeOut() {
         return;
     ++mFadeBrightness;
     G2S_ChangeBlendBrightness(mFadeBrightness);
-    if (mFadeBrightness < 16)
+    if (mFadeBrightness < ENTRY_FADE_MAX_BRIGHTNESS)
         return;
     mIsFading = 1;
     SetSteps(mPendingSteps);
@@ -1970,7 +2080,7 @@ void dScEntry_c::UpdateStepFadeOut() {
 /* Starts the fade out from brightness 0. */
 void dScEntry_c::EnterStepFadeOut() {
     G2_BlendNone();
-    G2S_SetBlendBrightness(0x1d, 0);
+    G2S_SetBlendBrightness(ENTRY_BLEND_SUB_LAYERS, 0);
     mFadeBrightness = 0;
     mFadeTick = 0;
 }
@@ -1999,14 +2109,14 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
     gSubScreenLayers = gSubScreenLayers & ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
     activePeerMask = 0;
     peerActive = &gSessionSlotPresent[1];
-    for (player = 1; player < 4; player++) {
+    for (player = 1; player < ENTRY_MAX_PLAYERS; player++) {
         if (peerActive[0])
             activePeerMask = activePeerMask | (1 << player);
         peerActive++;
     }
     disconnectFlags = gSessionDisconnectBits;
     if (HasConnectionError()) {
-        sEntryGraphCallback.SetBg2ScreenBase(5);
+        sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_ERROR);
         Session_Leave();
         {
             if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
@@ -2022,13 +2132,13 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
         if (mDisconnectHideMask)
             mRenderStep = 0;
-        G2_SetBlendBrightness(0x1f, -6);
+        G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, -ENTRY_ERROR_DIM);
         G2S_BlendNone();
         Sound::StopLoadedMusic_Layer1(ENTRY_ERROR_MUSIC_FADE_FRAMES);
         Sound_PlayBank2_2D(NCS_SE_BTL_CONNECT_ERROR);
         mEntObj->mSuspended = 1;
     } else {
-        sEntryGraphCallback.SetBg2ScreenBase(6);
+        sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
         if ((Link_IsNotHost() && gSessionSlotPresent[0] == 0) ||
             (Link_IsHost() && activePeerMask == 0)) {
             if (Link_IsNotHost())
@@ -2036,19 +2146,19 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             else
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
             Session_Leave();
-            ChangeStepsAfterDelay(&sEntryQuitMessageSteps, 180);
+            ChangeStepsAfterDelay(&sEntryQuitMessageSteps, ENTRY_QUIT_MESSAGE_FRAMES);
             gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
             if (mDisconnectHideMask)
                 mRenderStep = 0;
-            G2_SetBlendBrightness(0x1f, -6);
+            G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, -ENTRY_ERROR_DIM);
             Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
         } else {
-            for (player = 0; player < 4; player++) {
+            for (player = 0; player < ENTRY_MAX_PLAYERS; player++) {
                 int bit = 1 << player;
                 if (disconnectFlags & bit) {
                     Message::DisplayMessageVS(0x125, 0xb0, 0x1c, (s8)(u8)player);
                     gSessionDisconnectBits = gSessionDisconnectBits & ~bit;
-                    ChangeStepsAfterDelay(resumeSteps, 120);
+                    ChangeStepsAfterDelay(resumeSteps, ENTRY_RESUME_MESSAGE_FRAMES);
                     Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);
                     break;
                 }
@@ -2169,17 +2279,17 @@ s32 dScEntry_c::InitResources() {
 
     {
         void *paletteData = LoadFile(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN);
-        GXS_LoadBGPltt(paletteData, 0, 0xe0);
+        GXS_LoadBGPltt(paletteData, 0, ENTRY_SUB_BG_PLTT_FIRST_SIZE);
         Deallocate(paletteData);
     }
     {
         void *paletteData = LoadFile(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NCL_BIN);
-        GXS_LoadBGPltt(paletteData, 0xe0, 0x120);
+        GXS_LoadBGPltt(paletteData, ENTRY_SUB_BG_PLTT_FIRST_SIZE, ENTRY_SUB_BG_PLTT_SECOND_SIZE);
         Deallocate(paletteData);
     }
 
-    G2_SetBG0Priority(3);
-    G2_SetBG2Priority(2);
+    G2_SetBG0Priority(ENTRY_BG_PRIORITY_BACK);
+    G2_SetBG2Priority(ENTRY_BG_PRIORITY_FRONT);
     G2_SetBG3Priority(1);
     SetBg0Offset(0, 0);
     SetBg2Offset(0, 0);
@@ -2187,8 +2297,8 @@ s32 dScEntry_c::InitResources() {
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
 
     G2S_SetBG0Priority(1);
-    G2S_SetBG2Priority(3);
-    G2S_SetBG3Priority(3);
+    G2S_SetBG2Priority(ENTRY_BG_PRIORITY_BACK);
+    G2S_SetBG3Priority(ENTRY_BG_PRIORITY_BACK);
     SetSubBg0Offset(0, 0);
     SetSubBg2Offset(0, 0);
     SetSubBg3Offset(0, 0);
@@ -2226,7 +2336,7 @@ s32 dScEntry_c::InitResources() {
 
     sEntryGraphCallback.Init(this, 1);
     gGraphCallback = &sEntryGraphCallback;
-    Sound::LoadInitialGroup(0x2b);
+    Sound::LoadInitialGroup(ENTRY_SOUND_GROUP);
 
     {
         if (IsEntryScene(this)) {
@@ -2242,7 +2352,7 @@ s32 dScEntry_c::InitResources() {
         }
     }
 
-    gFrameStep = 2;
+    gFrameStep = ENTRY_FRAME_STEP;
     gSessionActive = 0;
     return 1;
 }
