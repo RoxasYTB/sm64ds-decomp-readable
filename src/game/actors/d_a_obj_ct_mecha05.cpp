@@ -44,6 +44,12 @@ enum daObjCtMecha05_c_AssetId {
 #define STATE_SWING 2
 #define STATE_RETURN 3
 
+/* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
+#define CLOCK_SETTING_SLOW 0
+#define CLOCK_SETTING_FAST 1
+#define CLOCK_SETTING_RANDOM 2
+#define CLOCK_SETTING_STOPPED 3
+
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x5c2, collision file 0x5c3). mwcc emits
  * __sinit_d_a_obj_ct_mecha05.cpp from those definitions. The definitions
@@ -115,7 +121,7 @@ int daObjCtMecha05_c::InitResources() {
 /* mHorzSpeed is reused here as a fix12 travel accumulator rather than a
  * physical speed. */
 int daObjCtMecha05_c::Behavior() {
-    if (gLevelEntryBand == 3) {
+    if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
         int ang;
         /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
@@ -136,7 +142,7 @@ int daObjCtMecha05_c::Behavior() {
     case STATE_WAIT:
         if (DecIfAbove0_Short(&mStateTimer) != 0)
             break;
-        if (gLevelEntryBand == 2) {
+        if (gLevelEntryBand == CLOCK_SETTING_RANDOM) {
             int v = (u16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
             if (v % 2 == 0) {
                 mStateTimer = v % 100 + 20;
@@ -177,7 +183,7 @@ int daObjCtMecha05_c::Behavior() {
         else
             delta = FX_MUL(m, 0x2599);
         mHorzSpeed += delta;
-        if (gLevelEntryBand != 2)
+        if (gLevelEntryBand != CLOCK_SETTING_RANDOM)
             break;
         if (FX_MUL(mTravel, mPrevTravel) >= 0)
             break;

@@ -49,6 +49,12 @@ enum daObjCtMecha03_c_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
+#define CLOCK_SETTING_SLOW 0
+#define CLOCK_SETTING_FAST 1
+#define CLOCK_SETTING_RANDOM 2
+#define CLOCK_SETTING_STOPPED 3
+
 struct CLPS_Block;
 
 extern u8 gLevelEntryBand;
@@ -88,14 +94,14 @@ int daObjCtMecha03_c::InitResources() {
     mMeshCollider.SetClipRadius(FX32_CONST(768));
     mMeshCollider.SetClipOffsetY(-FX32_CONST(512));
 
-    if (gLevelEntryBand != 3) {
+    if (gLevelEntryBand != CLOCK_SETTING_STOPPED) {
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
     return 1;
 }
 
 int daObjCtMecha03_c::Behavior() {
-    if (gLevelEntryBand != 3) {
+    if (gLevelEntryBand != CLOCK_SETTING_STOPPED) {
         if (mSoundTimer != 0) {
             if (DecIfAbove0_Short(&mSoundTimer) == 0) {
                 Sound::PlayBank3(NCS_SE_SCT_FURIKO, mCamSpacePos);
@@ -111,7 +117,7 @@ int daObjCtMecha03_c::Behavior() {
                 }
                 mSwingSpeed += mSwingAccel * mSwingDir;
             }
-            if (gLevelEntryBand == 2 && mSwingSpeed == 0) {
+            if (gLevelEntryBand == CLOCK_SETTING_RANDOM && mSwingSpeed == 0) {
                 u32 roll = RandomIntInternal(&gActorRng.value);
                 if (roll % 3 != 0)
                     mSwingAccel = 0xd;
