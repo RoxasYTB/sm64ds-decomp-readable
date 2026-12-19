@@ -142,13 +142,13 @@ void daPicGate_c::InitContinuousRipple() {
             v->pos.y = y;
             v->pos.z = 0;
             v->normal = kFlatNormal;
-            if (col == this->mCols - 2)
+            if (col == this->mCols - 2) /* the last interval ends exactly on the gate's full width */
                 x = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
             else
                 x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell / (this->mCols - 1);
         }
         x = 0;
-        if (row == this->mRows - 2)
+        if (row == this->mRows - 2) /* ...and on its full height */
             y = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
         else
             y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell / (this->mRows - 1);
@@ -239,13 +239,13 @@ void daPicGate_c::InitProximityRipple() {
             int s = du * col;
             int t = kTexSpan - dv * row;
             v->texCoord = GX_ST(s, t);
-            if (col == this->mCols - 2)
+            if (col == this->mCols - 2) /* the last interval ends exactly on the gate's full width */
                 x = (u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell;
             else
                 x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell) / (this->mCols - 1);
         }
         x = 0;
-        if (row == this->mRows - 2)
+        if (row == this->mRows - 2) /* ...and on its full height */
             y = (u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell;
         else
             y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell) / (this->mRows - 1);
@@ -274,51 +274,51 @@ s32 daPicGate_c::Behavior() {
 s32 daPicGate_c::InitResources() {
     unsigned int state = (unsigned char)((param1 >> PIC_GATE_PARAM_STATE_SHIFT) & PIC_GATE_PARAM_STATE_MASK);
 
-    if (state >= 2) {
-        mRows = 2;
+    if (state >= PIC_GATE_STATE_FIRST_FLAT) {
+        mRows = PIC_GATE_FLAT_GRID_DIM;
         mCols = mRows;
         mNumCells = (u16)(mCols * mRows);
     } else {
         unsigned int size = (unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1;
         switch (size) {
-        case 0:
-        case 1:
-        case 2:
+        case 0: /* 1 cell across: no grid */
+        case 1: /* 1 cells across: no grid */
+        case 2: /* 2 cells across: no grid */
             break;
-        case 3:
-            mRows = sGridRows[0];
+        case 3: /* 3 cells across */
+            mRows = sGridRows[0]; /* grid size of this width, row 0 of sGridRows */
             mCols = mRows;
             break;
-        case 4:
-            mRows = sGridRows[1];
+        case 4: /* 4 cells across */
+            mRows = sGridRows[1]; /* grid size of this width, row 1 of sGridRows */
             mCols = mRows;
             break;
-        case 5:
-            mRows = sGridRows[2];
+        case 5: /* 5 cells across */
+            mRows = sGridRows[2]; /* grid size of this width, row 2 of sGridRows */
             mCols = mRows;
             break;
-        case 6:
-            mRows = sGridRows[3];
+        case 6: /* 6 cells across */
+            mRows = sGridRows[3]; /* grid size of this width, row 3 of sGridRows */
             mCols = mRows;
             break;
-        case 7:
-            mRows = sGridRows[4];
+        case 7: /* 7 cells across */
+            mRows = sGridRows[4]; /* grid size of this width, row 4 of sGridRows */
             mCols = mRows;
             break;
-        case 8:
-            mRows = sGridRows[5];
+        case 8: /* 8 cells across */
+            mRows = sGridRows[5]; /* grid size of this width, row 5 of sGridRows */
             mCols = mRows;
             break;
-        case 9:
-        case 10:
-        case 11:
-        case 12:
-        case 13:
-        case 14:
-        case 15:
+        case 9: /* 9 cells across: no grid */
+        case 10: /* 10 cells across: no grid */
+        case 11: /* 11 cells across: no grid */
+        case 12: /* 12 cells across: no grid */
+        case 13: /* 13 cells across: no grid */
+        case 14: /* 14 cells across: no grid */
+        case 15: /* 15 cells across: no grid */
             break;
-        case 16:
-            mRows = sGridRows[6];
+        case 16: /* 16 cells across */
+            mRows = sGridRows[6]; /* grid size of this width, row 6 of sGridRows */
             mCols = mRows;
             break;
         }
