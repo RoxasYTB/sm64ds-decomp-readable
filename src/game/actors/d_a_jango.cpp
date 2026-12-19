@@ -58,6 +58,7 @@ enum daJango_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define JANGO_NO_ITEM 0xff /* mCarriedItem when the param names no item: replaced by 0 */
 #define JANGO_BEHAVIOR_TIMER_FRAMES 30
 #define JANGO_ENTER_FLY_PATH_STATE_TIMER_FRAMES 60
 #define JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES 2
@@ -245,7 +246,7 @@ int daJango_c::InitResources()
     mHeldItemParam = (param1 >> JANGO_HELD_ITEM_PARAM_SHIFT) & JANGO_HELD_ITEM_PARAM_MASK;
     if (mPathId < 0)
         mPathId = 0;
-    if (mCarriedItem == 0xff)
+    if (mCarriedItem == JANGO_NO_ITEM)
         mCarriedItem = 0;
     if (mCarriedItem == SPAWN_ITEM_SILVER_STAR) {
         mSilverStarFlag = JANGO_SILVER_STAR_MODE;
@@ -584,7 +585,7 @@ int daJango_c::UpdateFlyPathState() {
        it as a test of its own. */
     if (len == 0 || len <= FX32_CONST(20)) {
         mPathPickTick = JANGO_PATH_PICK_PERIOD - 1;
-        if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (u8)(s8)(gCurrentSublevel - 0x18) <= 1) {
+        if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (u8)(s8)(gCurrentSublevel - SUBLEVEL_TIBI_DEKA_D) <= 1) {
             mPathNodeIndex++;
             if (mPathNodeIndex >= JANGO_NUM_PATH_NODES)
                 mPathNodeIndex = 0;
@@ -647,7 +648,7 @@ int daJango_c::EnterCircleState() {
     }
     mLeaveDelay = 0;
     mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
+    if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned char)(signed char)(gCurrentSublevel - SUBLEVEL_TIBI_DEKA_D) <= 1) {
         mLeaveDelay = JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES;
         mStateTimer = 0;
     }
@@ -740,13 +741,13 @@ int daJango_c::UpdateCircleState() {
                 ppos.y = coord;
                 coord = pp[2];
                 ppos.z = coord;
-                if (stage != 0x10 && (mPos.y + FX32_CONST(40) < ppos.y || player->mIsUnderwater != 0)) {
+                if (stage != SUBLEVEL_DESERT_LAND && (mPos.y + FX32_CONST(40) < ppos.y || player->mIsUnderwater != 0)) {
                     UpdateCircleVelocity();
                     return 1;
                 }
                 thr = FX32_CONST(1000);
                 ppos.y = mPos.y;
-                if (stage != 0x10) {
+                if (stage != SUBLEVEL_DESERT_LAND) {
                     thr = FX32_CONST(700);
                 }
                 if (Vec3_Dist(&mPos, &ppos) < thr) {
@@ -763,7 +764,7 @@ int daJango_c::UpdateCircleState() {
     if (angD < DEG(4.21875)) {
         if (mStateParam == 1) {
             mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-            if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
+            if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned)(u8)(s8)(gCurrentSublevel - SUBLEVEL_TIBI_DEKA_D) <= 1u) {
                 mLeaveDelay--;
                 if (mLeaveDelay <= 0) {
                     mLeaveDelay = 0;
