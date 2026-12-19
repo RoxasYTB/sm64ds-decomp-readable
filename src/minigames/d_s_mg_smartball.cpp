@@ -73,6 +73,9 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #define SMARTBALL_CELL_CENTER 4
 #define SMARTBALL_CELL_PITCH 24 /* px between two cells' centres */
 #define SMARTBALL_NUM_LINES 8
+#define SMARTBALL_POPUP_LEFT_DX 16 /* "score x multiplier": the score is drawn 16 px left of the popup */
+/* sSmartballAnaSprites: the hole, then its warning in two speeds. */
+enum { SMARTBALL_ANA_SPRITE_HOLE, SMARTBALL_ANA_SPRITE_WARN_SLOW, SMARTBALL_ANA_SPRITE_WARN_FAST };
 /* Slot-machine results, by what they pay (SMARTBALL_SCORE_SLOT_*): three of a kind on the
  * symbol at offset 0, 1 or 2 symbols. */
 enum { SMARTBALL_AWARD_LOW, SMARTBALL_AWARD_MID, SMARTBALL_AWARD_HIGH };
@@ -2036,11 +2039,11 @@ void cMgSmartball_ana_c::Update() {
         int v = mRespawnTimer;
         int idx;
         if (v < SMARTBALL_ANA_WARN_FAST)
-            idx = 2;
+            idx = SMARTBALL_ANA_SPRITE_WARN_FAST;
         else if (v < SMARTBALL_ANA_WARN_SLOW)
-            idx = 1;
+            idx = SMARTBALL_ANA_SPRITE_WARN_SLOW;
         else
-            idx = 0;
+            idx = SMARTBALL_ANA_SPRITE_HOLE;
         if (idx >= 1) {
             Mg_RenderSpriteBoth(sSmartballAnaSprites[idx], mCurrent.x >> 12, mCurrent.y >> 12, -1,
                                 SMARTBALL_LAYER_MID);
@@ -4787,7 +4790,7 @@ s32 dScMgSmartball_c::Render() {
                     int nd;
                     int *py = &((dScMgSmartball_c *)(g + sb * 8))->mPopupPos[0].y;
                     int *px = &((dScMgSmartball_c *)(g + sb * 8))->mPopupPos[0].x;
-                    Mg_DrawNumber((*px >> 12) - 0x10, *py >> 12, cnt, -1, 0, 0, 0);
+                    Mg_DrawNumber((*px >> 12) - SMARTBALL_POPUP_LEFT_DX, *py >> 12, cnt, -1, 0, 0, 0);
                     nd = 0;
                     u = mPopupScore[sb];
                     if (u != 0) {
