@@ -20,6 +20,7 @@
 #include "nitro/os/system.h"
 #include "nitro/os/interrupt.h"
 #include "nitro/mi/dma.h"
+#include "nitro/gx/g3x.h"
 #include "nitro/hw/registers.h"
 
 #define MIi_GX_LENGTH_ONCE 0x1d8
