@@ -161,10 +161,10 @@ int CARDi_TryReadCardDma(CARDRomStat* cursor)
 {
     CARDiCommon* const c = &g_card_common;
     u32 len;
-    int is_async = 0;
-    int whole_pages = 0;
-    int not_in_tcm = 0;
-    int dma_ok = 0;
+    s32 is_async = 0;
+    s32 whole_pages = 0;
+    s32 not_in_tcm = 0;
+    s32 dma_ok = 0;
     const u32 dst = c->dst;
 
     if (!(dst & 3) && c->dma <= MI_DMA_MAX_NUM)

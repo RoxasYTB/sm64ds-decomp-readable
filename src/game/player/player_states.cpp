@@ -4289,10 +4289,10 @@ int daPly_c::update_sliding(int arg)
     }
 
     {
-        int s1 = r5v + slide.x;
-        int s2 = r4v + slide.z;
-        int fx = FX_MUL(s1, t);
-        int fz = FX_MUL(s2, t);
+        s32 s1 = r5v + slide.x;
+        s32 s2 = r4v + slide.z;
+        s32 fx = FX_MUL(s1, t);
+        s32 fz = FX_MUL(s2, t);
         vel.x = fx;
         vel.z = fz;
         ang = CoreLib::atan2(fx, fz);

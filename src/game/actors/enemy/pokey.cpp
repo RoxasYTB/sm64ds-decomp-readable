@@ -539,13 +539,13 @@ void daSanbo_c::handle_attacks()
 {
     unsigned int hit_id;
     dActor_c* other;
-    int radius;
-    int angle;
+    s32 radius;
+    s32 angle;
     int index;
     s16 sine;
-    int dist;
+    s32 dist;
     s16 cosine;
-    int dist2;
+    s32 dist2;
     unsigned int flag_bits;
     int state;
     daSanbo_c* prev;

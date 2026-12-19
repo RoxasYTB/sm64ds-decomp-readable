@@ -18,16 +18,16 @@ void matrix4_x3_from_scale_rotation_translation(
     int ia = angle_x >> 4;
     int ib = angle_y >> 4;
     int ic = angle_z >> 4;
-    int a0 = FX_SinIdx(ia);
-    int a1 = FX_CosIdx(ia);
-    int b0 = FX_SinIdx(ib);
-    int b1 = FX_CosIdx(ib);
-    int c0 = FX_SinIdx(ic);
-    int c1 = FX_CosIdx(ic);
-    int p00 = (((s64)a0 * c0) >> 12);
-    int p11 = (((s64)a1 * c1) >> 12);
-    int p01 = (((s64)a0 * c1) >> 12);
-    int p10 = (((s64)a1 * c0) >> 12);
+    s32 a0 = FX_SinIdx(ia);
+    s32 a1 = FX_CosIdx(ia);
+    s32 b0 = FX_SinIdx(ib);
+    s32 b1 = FX_CosIdx(ib);
+    s32 c0 = FX_SinIdx(ic);
+    s32 c1 = FX_CosIdx(ic);
+    s32 p00 = (((s64)a0 * c0) >> 12);
+    s32 p11 = (((s64)a1 * c1) >> 12);
+    s32 p01 = (((s64)a0 * c1) >> 12);
+    s32 p10 = (((s64)a1 * c0) >> 12);
 
     output->r.m[0][0] = (((s64)sa * (((s64)b1 * c1) >> 12)) >> 12);
     output->r.m[0][1] = (((s64)sa * (((s64)b1 * c0) >> 12)) >> 12);

@@ -231,14 +231,14 @@ void menu_text_repeat_glyph(int plane, int glyph, int n)
 void menu_text_draw_string(int plane, u8* s, int mode)
 {
     u8 buf[MENU_STRING_MAX];
-    int newline;
+    s32 newline;
     int x0;
     int n;
-    int width;
+    s32 width;
     int i;
     int c;
-    int cont;
-    int flush;
+    s32 cont;
+    s32 flush;
 
     newline = 1;
     cont = 1;

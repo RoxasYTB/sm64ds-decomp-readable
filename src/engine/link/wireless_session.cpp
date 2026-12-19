@@ -701,7 +701,7 @@ void wf_si_send_ack(void)
         WFSiMessage* message;
         u8 kind;
         int packet_size;
-        int fileId;
+        s32 fileId;
 
         mask = area->ack_bitmap;
         if (mask == 0) {
@@ -2227,9 +2227,9 @@ void channel_measure_report(int x)
         return;
     if (x > 0) {
         reply.result = 0;
-        reply.channel = (unsigned short)x;
+        reply.channel = (u16)x;
     } else {
-        reply.result = (short)x;
+        reply.result = (s16)x;
         reply.channel = 0;
     }
     fn(&reply);

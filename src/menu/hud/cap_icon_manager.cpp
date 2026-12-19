@@ -40,10 +40,10 @@ static inline int IsVsMode(void)
 }
 
 typedef struct {
-    unsigned char bank : 1;
-    unsigned char real : 1;
-    unsigned char unlinked : 1;
-    unsigned char skipped : 1;
+    u8 bank : 1;
+    u8 real : 1;
+    u8 unlinked : 1;
+    u8 skipped : 1;
     unsigned char : 4;
 } cap_icon_flags;
 

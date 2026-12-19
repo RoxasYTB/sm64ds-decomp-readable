@@ -93,10 +93,10 @@ int FxVec2::normalize()
 
 void FxVec2::rotate(s16 angle)
 {
-    int s = FX_SinIdx((unsigned short)angle >> 4);
-    int c = FX_CosIdx((unsigned short)angle >> 4);
-    int px = x;
-    int py = y;
+    s32 s = FX_SinIdx((u16)angle >> 4);
+    s32 c = FX_CosIdx((u16)angle >> 4);
+    s32 px = x;
+    s32 py = y;
     x = FX_MUL(c, px) - FX_MUL(s, py);
     y = FX_MUL(s, px) + FX_MUL(c, py);
 }

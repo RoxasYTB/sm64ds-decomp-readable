@@ -469,15 +469,15 @@ s32 dScEntry_c::init_result_resources()
 {
     int k;
     void* pltt;
-    int id0;
-    int id1;
+    s32 id0;
+    s32 id1;
     int i;
     int z;
-    int found;
+    s32 found;
     int j;
-    int acc;
+    s32 acc;
     int base;
-    int step;
+    s32 step;
     int num_items;
 
     G2_SetBG1Control(

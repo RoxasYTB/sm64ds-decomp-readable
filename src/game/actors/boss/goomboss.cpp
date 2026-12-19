@@ -1046,16 +1046,16 @@ FxVec3 daKuriKing_c::goomba_spawn_pos(int n_)
         output->y += FX32_CONST(50);
         output->z = FX_MUL(scale, FX_CosIdx((u16)(s16)difference >> 4));
     } else {
-        int lim;
-        int one;
-        int sign;
-        int rem2;
-        int scale2;
+        s32 lim;
+        s32 one;
+        s32 sign;
+        s32 rem2;
+        s32 scale2;
         int q2;
-        int sum2;
-        int prod2;
-        int prod3;
-        int diff2;
+        s32 sum2;
+        s32 prod2;
+        s32 prod3;
+        s32 diff2;
 
         lim = KURI_KING_SLOTS_SMALL;
         if (m_size_index == KURI_KING_MEDIUM_SIZE_INDEX)

@@ -374,9 +374,9 @@ void dMgTrmpln2Mario_c::bounce_off_line_a()
 
     {
         Vector316 vec16;
-        int y = normal.y;
-        int z = normal.z;
-        int x = normal.x;
+        s32 y = normal.y;
+        s32 z = normal.z;
+        s32 x = normal.x;
         vec16.x = (s16)x;
         vec16.y = (s16)y;
         vec16.z = (s16)z;

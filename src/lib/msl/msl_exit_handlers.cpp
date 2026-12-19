@@ -95,7 +95,7 @@ void exit(int status)
 
 #pragma push
 #pragma defer_codegen off
-int raise(int sig);
+s32 raise(s32 sig);
 extern int __aborting;
 
 void abort(void)
@@ -542,16 +542,16 @@ void* memcpy(void* dest, const void* source, unsigned int num_items)
 #pragma pop
 
 typedef struct {
-    unsigned char justification_options;
-    unsigned char sign_options;
-    unsigned char precision_specified;
-    unsigned char alternate_form;
-    unsigned char argument_options;
-    unsigned char conversion_char;
+    u8 justification_options;
+    u8 sign_options;
+    u8 precision_specified;
+    u8 alternate_form;
+    u8 argument_options;
+    u8 conversion_char;
     char fill_char;
     char pad7;
-    int field_width;
-    int precision;
+    s32 field_width;
+    s32 precision;
 } print_format;
 
 enum {
@@ -714,7 +714,7 @@ int __pformatter(
     long long_num;
     long double long_double_num;
     unsigned char* buff_ptr;
-    unsigned char fill_char = ' ';
+    u8 fill_char = ' ';
     char blank;
     print_format format;
     char conv_buff[MAX_BUFF];

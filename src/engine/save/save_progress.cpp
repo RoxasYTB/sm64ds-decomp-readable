@@ -140,13 +140,13 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
     int ok;
     u16 crc;
     u8 magic[SAVE_MAGIC_SIZE];
-    int retry;
+    s32 retry;
     u32 a2;
     u32 a10;
     u32 off;
     u32 off2;
     u32 b2;
-    int retry2;
+    s32 retry2;
     u32 b10;
     int i;
     u32 j;

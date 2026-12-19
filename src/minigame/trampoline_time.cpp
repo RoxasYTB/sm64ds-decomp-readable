@@ -655,7 +655,7 @@ void dScMgTrampoline_c::state_wait_exit()
     }
     {
         int dst;
-        volatile unsigned short fill;
+        volatile u16 fill;
         dst = (int)G2_GetBG3CharPtr();
         fill = 0;
         MIi_CpuClear16(fill, (char*)dst, TRMP_BG3_CHAR_CLEAR_BYTES);

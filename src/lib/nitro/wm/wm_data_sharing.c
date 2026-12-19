@@ -38,7 +38,7 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
     u16 j;
     u16 mbit;
     u16 bits;
-    volatile unsigned zero;
+    volatile u32 zero;
 
     sys = WM_GetSystemWork();
     r = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);

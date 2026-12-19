@@ -294,7 +294,7 @@ void g_oam::render(
                 u32 a23 = *(u32*)&attr->attr2;
                 u32 a01 = attr->attr01;
                 u32 tile, mosaic, maskbits;
-                int color;
+                s32 color;
                 tile = a23 << 22;
                 tile = tile >> 22;
                 color = ((a01 << 18) >> 31);

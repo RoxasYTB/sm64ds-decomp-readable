@@ -24,12 +24,12 @@ void MenuMeshWave::StepProc(MenuMesh* mesh, int i)
     MenuMenuState* state;
     MenuMeshWaveParams* params;
     int line;
-    int amplitude;
+    s32 amplitude;
     int count;
-    int speed;
-    int spread;
-    int lines;
-    int ticks;
+    s32 speed;
+    s32 spread;
+    s32 lines;
+    s32 ticks;
     int inner;
 
     state = waves[i];

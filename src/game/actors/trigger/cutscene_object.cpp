@@ -113,8 +113,8 @@ typedef void (StaffRollState::*staff_roll_step)(int);
 typedef void (StaffRollState::*staff_roll_cue)();
 
 struct Ent {
-    int out0;
-    int out4;
+    s32 out0;
+    s32 out4;
     char pad8[8];
     int vx;
     char pad14[0x1a];
@@ -1118,10 +1118,10 @@ void StaffRollState::setup_window()
     );
     G2S_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0, true);
     {
-        int a = window[0].left >> 12;
-        int d = window[0].right >> 12;
-        int e = window[0].bottom >> 12;
-        int b = window[0].top >> 12;
+        s32 a = window[0].left >> 12;
+        s32 d = window[0].right >> 12;
+        s32 e = window[0].bottom >> 12;
+        s32 b = window[0].top >> 12;
         G2S_SetWnd1Position(a, b, d, e);
     }
     window[0].bg_x = -WINDOW_BG_START_X;

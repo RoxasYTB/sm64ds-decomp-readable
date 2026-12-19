@@ -9,7 +9,7 @@
 
 int slope_is_steep(unsigned int sel, int normal_y)
 {
-    int threshold;
+    s32 threshold;
     switch (sel) {
         case 4:
             threshold = 0xff0;

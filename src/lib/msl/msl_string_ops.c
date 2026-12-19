@@ -200,7 +200,7 @@ int raise(int sig)
     __cs_ref[MSL_LOCK_SIGNAL_FUNCS] -= 1;
     if (__cs_ref[MSL_LOCK_SIGNAL_FUNCS] == 0)
         OS_UnlockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]);
-    if ((unsigned int)signal_func == 1 || (signal_func == 0 && sig == 1))
+    if ((u32)signal_func == 1 || (signal_func == 0 && sig == 1))
         return 0;
     if (signal_func == 0)
         exit(0);

@@ -213,7 +213,7 @@ struct SelfV {
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual void v18(int a);
+    virtual void v18(s32 a);
     char pad[0xa4];
     int m_credits;
     int m_credits_shown;
@@ -592,7 +592,7 @@ void dScMgHanachan_c::WigglerCard::draw_target()
 void dScMgHanachan_c::WigglerCard::draw_field()
 {
     struct {
-        int A, B, urot, va0x, res;
+        s32 A, B, urot, va0x, res;
     } t;
     Vec2 vb0;
     struct {

@@ -747,11 +747,11 @@ s16 dActor_c::reflect_angle(fx32 normal_x, fx32 normal_z, s16 ang_to_reflect)
 
 int dActor_c::get_subtraction(short a, short b)
 {
-    int d = (short)(b - a);
+    s32 d = (s16)(b - a);
     if (d == -0x8000)
         d = -0x7fff;
     if (d < 0)
-        d = (short)(-d);
+        d = (s16)(-d);
     return d;
 }
 

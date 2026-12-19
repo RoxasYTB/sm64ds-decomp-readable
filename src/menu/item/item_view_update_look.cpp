@@ -36,11 +36,11 @@ void MenuItemView::update_look()
                 int degrees = (progress * (item->wiggle_frames * TITLE_WIGGLE_DEGREES_PER_FRAME)) >> 0xc;
                 int angle = FX_DivS32(degrees << 0x10, DEGREES_PER_TURN);
                 fx16 sine;
-                int decay;
+                s32 decay;
                 u16 id;
-                int wave;
-                int amplitude;
-                int tilt;
+                s32 wave;
+                s32 amplitude;
+                s32 tilt;
 
                 sine = FX_SinIdx((u16)angle >> 4);
                 decay = FX32_ONE - progress;

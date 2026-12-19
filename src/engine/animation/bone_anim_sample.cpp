@@ -69,8 +69,8 @@ int bca_interpolate_track(int v, int index, int shift, int flag, int* tbl)
     int rem;
     int hi;
     int low_bound;
-    int frac;
-    int aligned;
+    s32 frac;
+    s32 aligned;
     int base;
     int t;
 

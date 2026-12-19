@@ -74,14 +74,14 @@ struct TrackingRecord {
 typedef char TrackingRecordSizeMustBe0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
 typedef struct GXOamAffine {
-    unsigned short _0[3];
-    short PA;
-    unsigned short _1[3];
-    short PB;
-    unsigned short _2[3];
-    short PC;
+    u16 _0[3];
+    s16 PA;
+    u16 _1[3];
+    s16 PB;
+    u16 _2[3];
+    s16 PC;
     unsigned short _3[3];
-    short PD;
+    s16 PD;
 } GXOamAffine;
 
 typedef char GXOamAffineSizeMustBe0x20[sizeof(GXOamAffine) == 0x20 ? 1 : -1];

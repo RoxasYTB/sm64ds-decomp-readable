@@ -486,8 +486,8 @@ static inline int elem_selectable(MenuItemView* elem)
 
 static inline int is_fresh_tap(MenuTouch* tp)
 {
-    int armed = 0;
-    int fresh = 0;
+    s32 armed = 0;
+    s32 fresh = 0;
     if (tp->cur.touch != 0) {
         if (tp->prev.touch == 0)
             fresh = 1;

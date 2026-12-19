@@ -323,8 +323,8 @@ void __num2dec_internal(DecimalDigits* d, double x)
     DecimalDigits big;
     double v = x;
     unsigned char neg = (((int*)&x)[1] & MSL_DOUBLE_SIGN_BIT) != 0;
-    int cls;
-    int cls2;
+    s32 cls;
+    s32 cls2;
 
     if (v == 0.0) {
         d->sign = neg;

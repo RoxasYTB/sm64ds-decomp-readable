@@ -259,7 +259,7 @@ void CupShuffleFx::init(int kind, int x, int y, s8 cup)
         this->kind = 0;
         row = 1;
     } else {
-        this->kind = (unsigned char)kind;
+        this->kind = (u8)kind;
         row = 0;
     }
     this->cup = cup;

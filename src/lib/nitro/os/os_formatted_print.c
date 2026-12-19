@@ -100,21 +100,21 @@ int OS_VSPrintf(char* buffer, const char* format, void* args)
 #pragma opt_lifetimes off
 int OS_VSNPrintf(char* buffer, int bufsz, const char* fmt, int* args)
 {
-    int nsave;
-    int pf[3];
-    int zero;
-    int neg1;
-    int ten;
-    int lca;
-    int eight;
-    int uca;
-    int spc;
-    int zch;
-    int sixteen;
-    int one;
-    int two;
-    int minus;
-    int plus;
+    s32 nsave;
+    s32 pf[3];
+    s32 zero;
+    s32 neg1;
+    s32 ten;
+    s32 lca;
+    s32 eight;
+    s32 uca;
+    s32 spc;
+    s32 zch;
+    s32 sixteen;
+    s32 one;
+    s32 two;
+    s32 minus;
+    s32 plus;
     char prefixbuf[2];
     char numbuf[OSPF_NUMBUF_SIZE];
     printfStr str;

@@ -37,10 +37,10 @@ extern "C" void* NNS_SndArcGetSeqArcParam(int kind, int id);
 
 extern "C" int sound_distance_to(const FxVec3* v)
 {
-    int tx = v->x >> 12;
-    int ty = (v->y >> 12) * 2;
-    int tz = v->z >> 12;
-    int sum = tx * tx + ty * ty + tz * tz;
+    s32 tx = v->x >> 12;
+    s32 ty = (v->y >> 12) * 2;
+    s32 tz = v->z >> 12;
+    s32 sum = tx * tx + ty * ty + tz * tz;
     CP_SetSqrt32(sum);
     CP_WaitSqrt();
     return CP_GetSqrtResult32();

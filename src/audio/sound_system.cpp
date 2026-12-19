@@ -99,10 +99,10 @@ struct ElemTable {
     struct Elem arr[1];
 };
 struct Entry {
-    unsigned char kind;
-    unsigned char b1;
-    unsigned char b2;
-    unsigned char b3;
+    u8 kind;
+    u8 b1;
+    u8 b2;
+    u8 b3;
     int w;
 };
 struct List {
@@ -1639,21 +1639,21 @@ extern "C" int NNSi_SndCaptureStart(
         int p15
 )
 {
-    int mode = 0;
-    int align;
-    int total;
-    int blocks;
+    s32 mode = 0;
+    s32 align;
+    s32 total;
+    s32 blocks;
     int q;
-    int fmt1;
-    int fmt2;
+    s32 fmt1;
+    s32 fmt2;
     int m;
     int dd;
-    int pp8;
-    int pp10;
+    s32 pp8;
+    s32 pp10;
     u32 qlen;
-    int stereo;
+    s32 stereo;
     int handle;
-    int chunk;
+    s32 chunk;
     T* green;
 
     dd = (int)((d) & ~0ULL);

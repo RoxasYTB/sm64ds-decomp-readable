@@ -155,38 +155,38 @@ extern "C" int bmd_get_transform_buffer_size(void* cursor)
 }
 
 typedef struct SrcA {
-    int f0, f4, f8, fc, f10;
+    s32 f0, f4, f8, fc, f10;
     u16 f14, f16;
-    int f18, f1c, f20, f24, f28, f2c;
+    s32 f18, f1c, f20, f24, f28, f2c;
 } SrcA;
 
 typedef struct ElemA {
-    int f0, f4, f8, fc;
+    s32 f0, f4, f8, fc;
     u16 f10, f12;
-    int f14, f18, f1c, f20, f24, f28, f2c;
+    s32 f14, f18, f1c, f20, f24, f28, f2c;
 } ElemA;
 
 typedef struct SrcB {
-    int f0, f4;
+    s32 f0, f4;
     s16 f8, fa;
-    int fc, f10, f14, f18;
+    s32 fc, f10, f14, f18;
     u16 f1c, f1e, f20, f22;
-    int f24, f28, f2c, f30, f34, f38, f3c;
+    s32 f24, f28, f2c, f30, f34, f38, f3c;
 } SrcB;
 
 typedef struct ElemB {
-    int f0, f4, f8, fc, f10, f14;
+    s32 f0, f4, f8, fc, f10, f14;
     u16 f18, f1a, f1c, f1e;
-    int f20, f24, f28, f2c;
+    s32 f20, f24, f28, f2c;
     u16 f30, f32;
 } ElemB;
 
 typedef struct T14 {
-    int f0, f4, f8, fc, f10;
+    s32 f0, f4, f8, fc, f10;
 } T14;
 
 typedef struct T16 {
-    int f0, f4, f8, fc;
+    s32 f0, f4, f8, fc;
 } T16;
 
 typedef struct Desc {
