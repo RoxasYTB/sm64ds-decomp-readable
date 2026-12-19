@@ -28,9 +28,9 @@ void fBase_c::SceneTreeNode::reset()
 
 namespace Absorb0203B438 {
 struct N {
-    struct N* f0;
-    struct N* f4;
-    struct N* f8;
+    struct N* unk_0;
+    struct N* unk_4;
+    struct N* unk_8;
     struct N* fc;
 
     int add_tree_node(struct N* b, struct N* c);
@@ -42,10 +42,10 @@ int N::add_tree_node(struct N* b, struct N* c)
     struct N* count;
     if (b != 0) {
         if (c != 0) {
-            b->f0 = c;
-            t = c->f4;
+            b->unk_0 = c;
+            t = c->unk_4;
             if (t == 0) {
-                c->f4 = b;
+                c->unk_4 = b;
             } else {
                 count = t->fc;
                 while (count != 0) {
@@ -53,12 +53,12 @@ int N::add_tree_node(struct N* b, struct N* c)
                     count = count->fc;
                 }
                 t->fc = b;
-                b->f8 = t;
+                b->unk_8 = t;
             }
         } else {
-            if (this->f0 != 0)
+            if (this->unk_0 != 0)
                 return 0;
-            this->f0 = b;
+            this->unk_0 = b;
         }
     } else {
         return 0;
@@ -69,9 +69,9 @@ int N::add_tree_node(struct N* b, struct N* c)
 
 namespace Absorb0203B3C0 {
 struct Node {
-    struct Node* f0;
-    struct Node* f4;
-    struct Node* f8;
+    struct Node* unk_0;
+    struct Node* unk_4;
+    struct Node* unk_8;
     struct Node* fc;
 
     int remove_tree_node(struct Node* count);
@@ -80,23 +80,23 @@ struct Node {
 int Node::remove_tree_node(struct Node* count)
 {
     if (count != 0) {
-        if (count->f4 != 0)
+        if (count->unk_4 != 0)
             return 0;
-        if (count->f8 != 0) {
-            count->f8->fc = count->fc;
+        if (count->unk_8 != 0) {
+            count->unk_8->fc = count->fc;
         } else {
-            if (count->f0 != 0) {
-                count->f0->f4 = count->fc;
+            if (count->unk_0 != 0) {
+                count->unk_0->unk_4 = count->fc;
             } else {
-                f0 = 0;
+                unk_0 = 0;
             }
         }
         if (count->fc != 0) {
-            count->fc->f8 = count->f8;
+            count->fc->unk_8 = count->unk_8;
         }
-        count->f8 = 0;
+        count->unk_8 = 0;
         count->fc = 0;
-        count->f0 = 0;
+        count->unk_0 = 0;
     } else {
         return 0;
     }

@@ -184,22 +184,22 @@ int raise(int sig)
     sig_func signal_func;
     if (sig < 1 || sig > RAISE_MAX_SIGNAL)
         return -1;
-    if (OS_TryLockMutex(&__cs[signal_funcs_access]) == 0) {
-        __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
-        __cs_ref[signal_funcs_access] = 1;
-    } else if (__cs_id[signal_funcs_access] == OSi_ThreadInfo.current->id) {
-        __cs_ref[signal_funcs_access] += 1;
+    if (OS_TryLockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]) == 0) {
+        __cs_id[MSL_LOCK_SIGNAL_FUNCS] = OSi_ThreadInfo.current->id;
+        __cs_ref[MSL_LOCK_SIGNAL_FUNCS] = 1;
+    } else if (__cs_id[MSL_LOCK_SIGNAL_FUNCS] == OSi_ThreadInfo.current->id) {
+        __cs_ref[MSL_LOCK_SIGNAL_FUNCS] += 1;
     } else {
-        OS_LockMutex(&__cs[signal_funcs_access]);
-        __cs_id[signal_funcs_access] = OSi_ThreadInfo.current->id;
-        __cs_ref[signal_funcs_access] = 1;
+        OS_LockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]);
+        __cs_id[MSL_LOCK_SIGNAL_FUNCS] = OSi_ThreadInfo.current->id;
+        __cs_ref[MSL_LOCK_SIGNAL_FUNCS] = 1;
     }
     signal_func = s_signal_handlers[sig - 1];
     if ((unsigned int)signal_func != 1)
         s_signal_handlers[sig - 1] = 0;
-    __cs_ref[signal_funcs_access] -= 1;
-    if (__cs_ref[signal_funcs_access] == 0)
-        OS_UnlockMutex(&__cs[signal_funcs_access]);
+    __cs_ref[MSL_LOCK_SIGNAL_FUNCS] -= 1;
+    if (__cs_ref[MSL_LOCK_SIGNAL_FUNCS] == 0)
+        OS_UnlockMutex(&__cs[MSL_LOCK_SIGNAL_FUNCS]);
     if ((unsigned int)signal_func == 1 || (signal_func == 0 && sig == 1))
         return 0;
     if (signal_func == 0)

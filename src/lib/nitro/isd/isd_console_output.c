@@ -23,7 +23,7 @@ struct Ring {
 };
 
 struct Csl {
-    int f0;
+    int unk_0;
     int max_length;
     int char_count;
     int stored_count;

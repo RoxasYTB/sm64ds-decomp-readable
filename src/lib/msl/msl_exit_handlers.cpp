@@ -42,15 +42,15 @@ extern void (*__console_exit)(void);
 
 void __exit(int status)
 {
-    if (OS_TryLockMutex(&__cs[atexit_funcs_access]) == 0) {
-        __cs_id[atexit_funcs_access] = OSi_ThreadInfo.current->id;
-        __cs_ref[atexit_funcs_access] = 1;
-    } else if (__cs_id[atexit_funcs_access] == OSi_ThreadInfo.current->id) {
-        __cs_ref[atexit_funcs_access]++;
+    if (OS_TryLockMutex(&__cs[MSL_LOCK_ATEXIT_FUNCS]) == 0) {
+        __cs_id[MSL_LOCK_ATEXIT_FUNCS] = OSi_ThreadInfo.current->id;
+        __cs_ref[MSL_LOCK_ATEXIT_FUNCS] = 1;
+    } else if (__cs_id[MSL_LOCK_ATEXIT_FUNCS] == OSi_ThreadInfo.current->id) {
+        __cs_ref[MSL_LOCK_ATEXIT_FUNCS]++;
     } else {
-        OS_LockMutex(&__cs[atexit_funcs_access]);
-        __cs_id[atexit_funcs_access] = OSi_ThreadInfo.current->id;
-        __cs_ref[atexit_funcs_access] = 1;
+        OS_LockMutex(&__cs[MSL_LOCK_ATEXIT_FUNCS]);
+        __cs_id[MSL_LOCK_ATEXIT_FUNCS] = OSi_ThreadInfo.current->id;
+        __cs_ref[MSL_LOCK_ATEXIT_FUNCS] = 1;
     }
 
     while (__atexit_curr_func > 0) {
@@ -59,9 +59,9 @@ void __exit(int status)
         __atexit_funcs[num_items]();
     }
 
-    __cs_ref[atexit_funcs_access]--;
-    if (__cs_ref[atexit_funcs_access] == 0) {
-        OS_UnlockMutex(&__cs[atexit_funcs_access]);
+    __cs_ref[MSL_LOCK_ATEXIT_FUNCS]--;
+    if (__cs_ref[MSL_LOCK_ATEXIT_FUNCS] == 0) {
+        OS_UnlockMutex(&__cs[MSL_LOCK_ATEXIT_FUNCS]);
     }
     if (__console_exit != 0) {
         __console_exit();

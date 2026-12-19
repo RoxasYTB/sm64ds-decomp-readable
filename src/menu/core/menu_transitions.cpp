@@ -189,40 +189,40 @@ void MenuTransition::Begin()
             s32 mask = planes;
             if (screens & TRANSITION_SCREEN_MAIN) {
                 if (mask & GX_WND_PLANEMASK_BG0)
-                    REG_BG0CNT |= BG_CONTROL_MOSAIC;
+                    REG_BG0CNT |= BGCNT_MOSAIC;
                 else
-                    REG_BG0CNT &= ~BG_CONTROL_MOSAIC;
+                    REG_BG0CNT &= ~BGCNT_MOSAIC;
                 if (mask & GX_WND_PLANEMASK_BG1)
-                    REG_BG1CNT |= BG_CONTROL_MOSAIC;
+                    REG_BG1CNT |= BGCNT_MOSAIC;
                 else
-                    REG_BG1CNT &= ~BG_CONTROL_MOSAIC;
+                    REG_BG1CNT &= ~BGCNT_MOSAIC;
                 if (mask & GX_WND_PLANEMASK_BG2)
-                    REG_BG2CNT |= BG_CONTROL_MOSAIC;
+                    REG_BG2CNT |= BGCNT_MOSAIC;
                 else
-                    REG_BG2CNT &= ~BG_CONTROL_MOSAIC;
+                    REG_BG2CNT &= ~BGCNT_MOSAIC;
                 if (mask & GX_WND_PLANEMASK_BG3)
-                    REG_BG3CNT |= BG_CONTROL_MOSAIC;
+                    REG_BG3CNT |= BGCNT_MOSAIC;
                 else
-                    REG_BG3CNT &= ~BG_CONTROL_MOSAIC;
+                    REG_BG3CNT &= ~BGCNT_MOSAIC;
             }
             if (!(screens & TRANSITION_SCREEN_SUB))
                 return;
             if (mask & GX_WND_PLANEMASK_BG0)
-                REG_DB_BG0CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG0CNT |= BGCNT_MOSAIC;
             else
-                REG_DB_BG0CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG0CNT &= ~BGCNT_MOSAIC;
             if (mask & GX_WND_PLANEMASK_BG1)
-                REG_DB_BG1CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG1CNT |= BGCNT_MOSAIC;
             else
-                REG_DB_BG1CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG1CNT &= ~BGCNT_MOSAIC;
             if (mask & GX_WND_PLANEMASK_BG2)
-                REG_DB_BG2CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG2CNT |= BGCNT_MOSAIC;
             else
-                REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG2CNT &= ~BGCNT_MOSAIC;
             if (mask & GX_WND_PLANEMASK_BG3)
-                REG_DB_BG3CNT |= BG_CONTROL_MOSAIC;
+                REG_DB_BG3CNT |= BGCNT_MOSAIC;
             else
-                REG_DB_BG3CNT &= ~BG_CONTROL_MOSAIC;
+                REG_DB_BG3CNT &= ~BGCNT_MOSAIC;
             return;
         }
 

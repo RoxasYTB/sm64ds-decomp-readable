@@ -146,8 +146,8 @@ typedef struct {
     wfs_table_section fat;
 } wfs_table_block;
 struct Pair {
-    int* f0;
-    int f4;
+    int* unk_0;
+    int unk_4;
 };
 typedef struct {
     char stack[0x400];
@@ -163,9 +163,9 @@ typedef struct {
     u8 packet_size_low;
 } open_request;
 typedef struct {
-    u32 f0 : 4;
-    u32 f4 : 4;
-    u32 f8 : 24;
+    u32 unk_0 : 4;
+    u32 unk_4 : 4;
+    u32 unk_8 : 24;
     u32 w1;
     u8 b8;
     u8 b9;
@@ -538,22 +538,22 @@ int wf_si_replace_rom_archive(int* r6)
     r5 = *r6;
     r6++;
     for (r3 = 0; r3 < WFS_NUM_ROM_REGIONS; r3++) {
-        arr[r3].f0 = r6 + 1;
-        arr[r3].f4 = *r6;
-        r6 = (int*)((char*)arr[r3].f0 + ((arr[r3].f4 + WFS_ROM_ALIGN_MASK) & ~WFS_ROM_ALIGN_MASK));
+        arr[r3].unk_0 = r6 + 1;
+        arr[r3].unk_4 = *r6;
+        r6 = (int*)((char*)arr[r3].unk_0 + ((arr[r3].unk_4 + WFS_ROM_ALIGN_MASK) & ~WFS_ROM_ALIGN_MASK));
     }
     FS_LoadArchive(
             h,
             0,
-            (u32)arr[0].f0,
-            arr[0].f4,
-            (u32)arr[1].f0,
-            arr[1].f4,
+            (u32)arr[0].unk_0,
+            arr[0].unk_4,
+            (u32)arr[1].unk_0,
+            arr[1].unk_4,
             &wf_si_read_rom_callback,
             &wf_si_write_rom_callback
     );
-    FS_AttachOverlayTable(MI_PROCESSOR_ARM9, arr[2].f0, arr[2].f4);
-    FS_AttachOverlayTable(MI_PROCESSOR_ARM7, arr[3].f0, arr[3].f4);
+    FS_AttachOverlayTable(MI_PROCESSOR_ARM9, arr[2].unk_0, arr[2].unk_4);
+    FS_AttachOverlayTable(MI_PROCESSOR_ARM7, arr[3].unk_0, arr[3].unk_4);
     return r5;
 }
 
@@ -922,10 +922,10 @@ void wf_si_read_request(FSFile* file)
 void wf_si_set_mp_data(void)
 {
     WFSWork* work = &g_wfs_work;
-    int f0 = work->m_is_parent;
+    int unk_0 = work->m_is_parent;
     u16 a;
     u16 r;
-    if (f0 != 0)
+    if (unk_0 != 0)
         a = (u16)work->parent_packet_size;
     else
         a = (u16)work->child_packet_size;
@@ -933,7 +933,7 @@ void wf_si_set_mp_data(void)
         return;
     {
         unsigned char* sub = work->send_buf;
-        if (f0 != 0)
+        if (unk_0 != 0)
             r = WBT_MpParentSendHook(sub, a);
         else
             r = WBT_MpChildSendHook(sub, a);
@@ -1059,13 +1059,13 @@ void wf_si_on_parent_system_callback(void* arg)
                 d9[2] = m->bb;
             }
 
-            kind = m->f0;
+            kind = m->unk_0;
 
             switch (kind) {
                 case 0: {
-                    u32 nib1 = m->f8;
+                    u32 nib1 = m->unk_8;
                     u32 unk18v = m->w1;
-                    int val_value = (m->f4 << 8) | m->b8;
+                    int val_value = (m->unk_4 << 8) | m->b8;
 
                     if (area->is_changing != 0 || val_value != g_wfs_work.parent_packet_size) {
                         area->is_changing = 1;

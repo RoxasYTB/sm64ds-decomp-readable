@@ -30,18 +30,18 @@ struct Sub {
 };
 
 struct Node {
-    s16 f0;
-    s16 f2;
-    s16 f4;
-    s16 f6;
-    s16 f8;
+    s16 unk_0;
+    s16 unk_2;
+    s16 unk_4;
+    s16 unk_6;
+    s16 unk_8;
     s16 fa;
     s16 fc;
     s16 fe;
-    int f10, f14, f18;
-    u16 f1c, f1e, f20;
-    s16 f22;
-    int f24, f28, f2c;
+    int unk_10, unk_14, unk_18;
+    u16 unk_1c, unk_1e, unk_20;
+    s16 unk_22;
+    int unk_24, unk_28, unk_2c;
     u8 pad_30[0x10];
 };
 
@@ -115,7 +115,7 @@ void MTX_Copy33To44_(void* a, void* b);
 void ModelParts::sample_bone_tree(BMDBone* file_bone, BCAFile* file, int frame)
 {
     struct Node* node = (struct Node*)file_bone;
-    int idx = node->f0;
+    int idx = node->unk_0;
     ModelJoint* bone = &bones[idx];
     BCAFile* anim = file;
     if (bone->anim != 0) {
@@ -123,7 +123,7 @@ void ModelParts::sample_bone_tree(BMDBone* file_bone, BCAFile* file, int frame)
         frame = bone->anim_frame;
     }
     bca_sample_bone((Ctx*)anim, (Src*)&anim->bone_tracks[idx], frame, (Dst*)bone);
-    bone->scaled |= bone[node->f8].scaled;
+    bone->scaled |= bone[node->unk_8].scaled;
     if (node->fa != 0)
         sample_bone_tree(file_bone + node->fa, anim, frame);
     if (node->fc != 0)
@@ -180,7 +180,7 @@ void ModelParts::compose_bone_tree(BMDBone* file_bone)
 {
     struct Node* n = (struct Node*)file_bone;
     Mat4x3 m;
-    int a = n->f0;
+    int a = n->unk_0;
     ModelJoint* bone = &bones[a];
     if (bone->scaled == 0) {
         matrix4_x3_from_rotation_translation(
@@ -200,7 +200,7 @@ void ModelParts::compose_bone_tree(BMDBone* file_bone)
                 bone->trans_z
         );
     }
-    MTX_Concat43(&m, &transforms[a + n->f8], &transforms[a]);
+    MTX_Concat43(&m, &transforms[a + n->unk_8], &transforms[a]);
     if (n->fa != 0)
         compose_bone_tree((BMDBone*)(n + n->fa));
     if (n->fc != 0)
@@ -216,22 +216,22 @@ void ModelParts::update_verts_using_bones()
 void bmd_compose_bind_pose_tree(void* g, struct Node* n)
 {
     Mat4x3 m;
-    s16 a = n->f0;
+    s16 a = n->unk_0;
     matrix4_x3_from_scale_rotation_translation(
             &m,
-            n->f10,
-            n->f14,
-            n->f18,
-            (u16)((unsigned)n->f1c << 4),
-            (u16)((unsigned)n->f1e << 4),
-            (u16)((unsigned)n->f20 << 4),
-            n->f24,
-            n->f28,
-            n->f2c
+            n->unk_10,
+            n->unk_14,
+            n->unk_18,
+            (u16)((unsigned)n->unk_1c << 4),
+            (u16)((unsigned)n->unk_1e << 4),
+            (u16)((unsigned)n->unk_20 << 4),
+            n->unk_24,
+            n->unk_28,
+            n->unk_2c
     );
     {
         Mat4x3* t = ((struct Sub*)((BMDFile*)g)->skin)->blk;
-        MTX_Concat43(&m, &t[a + n->f8], &t[a]);
+        MTX_Concat43(&m, &t[a + n->unk_8], &t[a]);
     }
     if (n->fa != 0)
         bmd_compose_bind_pose_tree(g, n + n->fa);

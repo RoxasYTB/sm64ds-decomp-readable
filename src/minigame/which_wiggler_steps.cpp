@@ -186,10 +186,10 @@ typedef struct {
 } Vec2;
 
 struct B72 {
-    unsigned short f0 : 2;
-    unsigned short f1 : 2;
-    unsigned short f2 : 2;
-    unsigned short f3 : 2;
+    unsigned short unk_0 : 2;
+    unsigned short unk_1 : 2;
+    unsigned short unk_2 : 2;
+    unsigned short unk_3 : 2;
 };
 
 typedef dScMgHanachan_c::WigglerCard WigglerCard;
@@ -1043,13 +1043,13 @@ int dScMgHanachan_c::WigglerCard::get_flag(int n)
         case 0:
             return face;
         case 1:
-            return ((struct B72*)&color)->f0 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct B72*)&color)->unk_0 + WIGGLER_COLOR_SPRITE_BASE;
         case 2:
-            return ((struct B72*)&color)->f1 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct B72*)&color)->unk_1 + WIGGLER_COLOR_SPRITE_BASE;
         case 3:
-            return ((struct B72*)&color)->f2 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct B72*)&color)->unk_2 + WIGGLER_COLOR_SPRITE_BASE;
         default:
-            return ((struct B72*)&color)->f3 + WIGGLER_COLOR_SPRITE_BASE;
+            return ((struct B72*)&color)->unk_3 + WIGGLER_COLOR_SPRITE_BASE;
     }
 }
 

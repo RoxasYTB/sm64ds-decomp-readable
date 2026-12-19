@@ -1765,17 +1765,17 @@ void cMgSmartball_pakkun_c::refresh_frame()
     if (m_is_active == 0)
         return;
     {
-        int f38 = m_action_timer;
-        if (f38 > 0) {
+        int unk_38 = m_action_timer;
+        if (unk_38 > 0) {
             int scale;
             int idx = 1;
             int b, a;
             Mat2x2 matrix;
-            if (f38 < SMARTBALL_PAKKUN_SHRINK_FRAMES) {
-                scale = FX_Div(FX32_CONST(SMARTBALL_PAKKUN_SHRINK_FRAMES), f38 << 12);
+            if (unk_38 < SMARTBALL_PAKKUN_SHRINK_FRAMES) {
+                scale = FX_Div(FX32_CONST(SMARTBALL_PAKKUN_SHRINK_FRAMES), unk_38 << 12);
             } else {
                 scale = FX32_CONST(1.0);
-                if ((f38 - SMARTBALL_PAKKUN_SHRINK_FRAMES) % SMARTBALL_PAKKUN_CHEW_PERIOD
+                if ((unk_38 - SMARTBALL_PAKKUN_SHRINK_FRAMES) % SMARTBALL_PAKKUN_CHEW_PERIOD
                     < SMARTBALL_PAKKUN_CHEW_OPEN)
                     idx = 0;
             }

@@ -55,7 +55,7 @@ TOOLCHAIN = {
     "NitroStaticInit": "the SDK crt0 calls it",
 }
 OPERATORS = re.compile(r"^_Z(nw|na|dl|da)[jmPv]")
-SDK_HW = re.compile(r"^(REG|HW|SDK)_")
+SDK_HW = re.compile(r"^(REG|HW|SDK|reg)_")
 CONSTANTS = {"NULL", "TRUE", "FALSE"}
 SDK_HEADER_DIRS = ("include/nitro/", "include/nnsys/", "include/msl/", "include/runtime/")
 

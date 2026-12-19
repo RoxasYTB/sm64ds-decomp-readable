@@ -168,28 +168,28 @@ enum Fmt {
 };
 
 struct T {
-    int f0;
-    int f4;
-    int f8;
+    int unk_0;
+    int unk_4;
+    int unk_8;
     int fc;
-    int f10;
-    int f14;
-    int f18;
-    int f1c;
-    int f20;
-    int f24;
-    int f28;
-    int f2c;
+    int unk_10;
+    int unk_14;
+    int unk_18;
+    int unk_1c;
+    int unk_20;
+    int unk_24;
+    int unk_28;
+    int unk_2c;
     void (*f30)(int, int, int, int, int);
-    int f34;
+    int unk_34;
     NNSSndFader fade;
-    int f48;
-    int f4c;
+    int unk_48;
+    int unk_4c;
 };
 
 struct Q {
-    struct T* f0;
-    int f4, f8, fc, f10;
+    struct T* unk_0;
+    int unk_4, unk_8, fc, unk_10;
 };
 struct C {
     char pad0[8];
@@ -199,10 +199,10 @@ struct C {
     int block_count;
     FP callback;
     int cb_arg1;
-    int f20;
+    int unk_20;
     int volume;
-    int f28;
-    int f2c;
+    int unk_28;
+    int unk_2c;
     int chan_count;
 
     unsigned char chans[16];
@@ -217,8 +217,8 @@ struct E {
 struct S82 {
     FSArchive arc;
     char* narc;
-    NarcFatBlock* f54;
-    unsigned char* f58;
+    NarcFatBlock* unk_54;
+    unsigned char* unk_58;
 };
 struct StreamCommand {
     char pad0[8];
@@ -1559,7 +1559,7 @@ extern "C" void symbol_dispose_callback(void* mem, u32 size, u32 arc, u32 data2)
 extern "C" void NNSi_SndCaptureInit(void)
 {
     s_capture_thread_started = 0;
-    s_capture_stream.f0 = (0);
+    s_capture_stream.unk_0 = (0);
 }
 
 extern "C" void NNSi_SndCaptureMain(void)
@@ -1567,23 +1567,23 @@ extern "C" void NNSi_SndCaptureMain(void)
     T* green = &s_capture_stream;
     NNSSndFader* sub;
     int v;
-    if (green->f0 == 0)
+    if (green->unk_0 == 0)
         return;
-    if (green->f4 != 0)
+    if (green->unk_4 != 0)
         return;
     sub = &green->fade;
     NNSi_SndFaderUpdate(sub);
-    if (green->f48 != 0) {
+    if (green->unk_48 != 0) {
         if (NNSi_SndFaderIsFinished(sub) != 0) {
             NNSi_SndCaptureStop();
             return;
         }
     }
     v = NNSi_SndFaderGet(sub) >> 8;
-    if (v == green->f4c)
+    if (v == green->unk_4c)
         return;
-    SND_SetChannelVolume(green->f20, v, 0);
-    green->f4c = v;
+    SND_SetChannelVolume(green->unk_20, v, 0);
+    green->unk_4c = v;
 }
 
 extern "C" int
@@ -1591,7 +1591,7 @@ NNS_SndCaptureStartEffect(void* a0, unsigned int a1, int a2, int a3, int a4, voi
 {
     volatile int z;
     NNS_SndCaptureStopEffect();
-    if (s_capture_stream.f0 != 0)
+    if (s_capture_stream.unk_0 != 0)
         return 0;
     z = 0;
     MI_CpuFill32(a0, z, a1);
@@ -1603,9 +1603,9 @@ NNS_SndCaptureStartEffect(void* a0, unsigned int a1, int a2, int a3, int a4, voi
 
 extern "C" void NNS_SndCaptureStopEffect(void)
 {
-    if (s_capture_stream.f0 == 0)
+    if (s_capture_stream.unk_0 == 0)
         return;
-    if (s_capture_stream.f4 != 1)
+    if (s_capture_stream.unk_4 != 1)
         return;
     NNSi_SndCaptureStop();
 }
@@ -1716,24 +1716,24 @@ extern "C" int NNSi_SndCaptureStart(
         else
             m = 0;
         SND_StartTimer(mode, 3, m, 0);
-        green->f0 = 1;
-        green->f4 = a;
-        green->f1c = 0xa;
-        green->f20 = mode;
-        green->f24 = 3;
-        green->f28 = handle;
-        green->f8 = p5;
+        green->unk_0 = 1;
+        green->unk_4 = a;
+        green->unk_1c = 0xa;
+        green->unk_20 = mode;
+        green->unk_24 = 3;
+        green->unk_28 = handle;
+        green->unk_8 = p5;
         green->fc = b;
-        green->f10 = c;
-        green->f14 = dd;
-        green->f18 = 0;
-        green->f2c = p13;
+        green->unk_10 = c;
+        green->unk_14 = dd;
+        green->unk_18 = 0;
+        green->unk_2c = p13;
         green->f30 = (void (*)(int, int, int, int, int))p14;
-        green->f34 = p15;
-        green->f4c = pp10;
+        green->unk_34 = p15;
+        green->unk_4c = pp10;
         NNSi_SndFaderInit(&green->fade);
         NNSi_SndFaderSet(&green->fade, pp10 << 8, 1);
-        green->f48 = 0;
+        green->unk_48 = 0;
         return 1;
     }
 }
@@ -1741,10 +1741,10 @@ extern "C" int NNSi_SndCaptureStart(
 extern "C" void NNSi_SndCaptureStop(void)
 {
     struct T* d = &s_capture_stream;
-    int has = (d->f28 >= 0);
-    int bit_mask = has ? (1 << d->f28) : 0;
+    int has = (d->unk_28 >= 0);
+    int bit_mask = has ? (1 << d->unk_28) : 0;
 
-    SND_StopTimer(d->f20, d->f24, bit_mask, 0);
+    SND_StopTimer(d->unk_20, d->unk_24, bit_mask, 0);
     if (has) {
         u32 x = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
@@ -1752,15 +1752,15 @@ extern "C" void NNSi_SndCaptureStop(void)
         while (OS_ReceiveMessage(&s_capture_queue, 0, 0) != 0) {
         }
     }
-    if (d->f24 != 0)
-        NNS_SndUnlockCapture(d->f24);
-    if (d->f1c != 0)
-        NNS_SndUnlockChannel(d->f1c);
+    if (d->unk_24 != 0)
+        NNS_SndUnlockCapture(d->unk_24);
+    if (d->unk_1c != 0)
+        NNS_SndUnlockChannel(d->unk_1c);
     if (has)
-        NNS_SndFreeAlarm(d->f28);
-    if (d->f4 == 1)
+        NNS_SndFreeAlarm(d->unk_28);
+    if (d->unk_4 == 1)
         SND_SetOutputSelector(0, 0, 0, 0);
-    d->f0 = 0;
+    d->unk_0 = 0;
 }
 
 extern "C" void NNSi_SndCaptureBeginSleep(void)
@@ -1769,14 +1769,14 @@ extern "C" void NNSi_SndCaptureBeginSleep(void)
     int sh;
     int bit_mask;
     u32 cursor;
-    if (G->f0 == 0)
+    if (G->unk_0 == 0)
         return;
-    sh = G->f28;
+    sh = G->unk_28;
     if (sh >= 0)
         bit_mask = 1 << sh;
     else
         bit_mask = 0;
-    SND_StopTimer(G->f20, G->f24, bit_mask, 0);
+    SND_StopTimer(G->unk_20, G->unk_24, bit_mask, 0);
     cursor = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(cursor);
@@ -1787,37 +1787,37 @@ extern "C" void NNSi_SndCaptureEndSleep(void)
     T* green = &s_capture_stream;
     volatile int a;
     volatile int b;
-    if (green->f0 == 0)
+    if (green->unk_0 == 0)
         return;
-    green->f18 = 0;
+    green->unk_18 = 0;
     a = 0;
-    MI_CpuFill32((void*)green->fc, a, green->f14);
+    MI_CpuFill32((void*)green->fc, a, green->unk_14);
     b = 0;
-    MI_CpuFill32((void*)green->f10, b, green->f14);
-    DC_FlushRange((void*)green->fc, green->f14);
-    DC_FlushRange((void*)green->f10, green->f14);
+    MI_CpuFill32((void*)green->unk_10, b, green->unk_14);
+    DC_FlushRange((void*)green->fc, green->unk_14);
+    DC_FlushRange((void*)green->unk_10, green->unk_14);
     {
-        int sh = green->f28;
+        int sh = green->unk_28;
         int bit_mask = (sh >= 0) ? (1 << sh) : 0;
-        SND_StartTimer(green->f20, green->f24, bit_mask, 0);
+        SND_StartTimer(green->unk_20, green->unk_24, bit_mask, 0);
     }
 }
 
 extern "C" void alarm_fired_callback(void* arg)
 {
     struct T* strm = (struct T*)arg;
-    int quot = strm->f14 / strm->f2c;
-    int prod = quot * strm->f18;
+    int quot = strm->unk_14 / strm->unk_2c;
+    int prod = quot * strm->unk_18;
     int e6 = strm->fc + prod;
-    int e5 = strm->f10 + prod;
+    int e5 = strm->unk_10 + prod;
 
     if (s_capture_thread_started != 0) {
         struct Q* slot = &s_capture_messages[s_capture_message_index];
-        slot->f0 = strm;
-        slot->f4 = quot;
-        slot->f8 = prod;
+        slot->unk_0 = strm;
+        slot->unk_4 = quot;
+        slot->unk_8 = prod;
         slot->fc = e6;
-        slot->f10 = e5;
+        slot->unk_10 = e5;
         OS_SendMessage(&s_capture_queue, slot, 0);
         s_capture_message_index = s_capture_message_index + 1;
         if (s_capture_message_index >= 8)
@@ -1825,11 +1825,11 @@ extern "C" void alarm_fired_callback(void* arg)
     } else {
         DC_InvalidateRange((void*)e6, quot);
         DC_InvalidateRange((void*)e5, quot);
-        strm->f30(e6, e5, quot, strm->f8, strm->f34);
+        strm->f30(e6, e5, quot, strm->unk_8, strm->unk_34);
     }
-    strm->f18++;
-    if (strm->f18 >= strm->f2c)
-        strm->f18 = 0;
+    strm->unk_18++;
+    if (strm->unk_18 >= strm->unk_2c)
+        strm->unk_18 = 0;
 }
 
 extern "C" void capture_thread_main(void* arg)
@@ -1839,25 +1839,25 @@ extern "C" void capture_thread_main(void* arg)
     for (;;) {
         OS_ReceiveMessage(&s_capture_queue, &out, 1);
         r = (struct Q*)out;
-        DC_InvalidateRange((void*)r->fc, r->f4);
-        DC_InvalidateRange((void*)r->f10, r->f4);
-        r->f0->f30(r->fc, r->f10, r->f4, r->f0->f8, r->f0->f34);
+        DC_InvalidateRange((void*)r->fc, r->unk_4);
+        DC_InvalidateRange((void*)r->unk_10, r->unk_4);
+        r->unk_0->f30(r->fc, r->unk_10, r->unk_4, r->unk_0->unk_8, r->unk_0->unk_34);
     }
 }
 
 extern "C" void sound_stream_unlock_channels(struct C* o)
 {
-    if (o->f2c == 0) {
+    if (o->unk_2c == 0) {
         return;
     }
-    NNS_SndUnlockChannel(o->f2c);
-    o->f2c = 0;
+    NNS_SndUnlockChannel(o->unk_2c);
+    o->unk_2c = 0;
     o->chan_count = 0;
 }
 
 void C::start_channel_timer()
 {
-    SND_StartTimer(f2c, 0, 1 << f28, 0);
+    SND_StartTimer(unk_2c, 0, 1 << unk_28, 0);
     fc |= SND_STREAM_FLAG_TIMER_ON;
 }
 
@@ -1872,7 +1872,7 @@ extern "C" void sound_stream_begin_sleep(struct C* cursor)
 {
     if (!((cursor->fc << 30) >> 31))
         return;
-    SND_StopTimer(cursor->f2c, 0, 1 << cursor->f28, 0);
+    SND_StopTimer(cursor->unk_2c, 0, 1 << cursor->unk_28, 0);
     u32 x = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(x);
@@ -1882,12 +1882,12 @@ extern "C" void sound_stream_end_sleep(struct C* c)
 {
     if (((c->fc << 30) >> 31) == 0)
         return;
-    while (c->f20 != 0) {
+    while (c->unk_20 != 0) {
         OSIntrMode saved = OS_DisableInterrupts();
         c->advance_block((void*)1);
         OS_RestoreInterrupts(saved);
     }
-    SND_StartTimer(c->f2c, 0, 1 << c->f28, 0);
+    SND_StartTimer(c->unk_2c, 0, 1 << c->unk_28, 0);
 }
 
 extern "C" void sound_stream_set_volume(struct C* c, int volume)
@@ -1910,7 +1910,7 @@ extern "C" void sound_stream_stop_and_release(struct C* obj)
     if ((obj->fc << 0x1e) >> 0x1f) {
         u32 cursor;
         int* flags = &obj->fc;
-        SND_StopTimer(obj->f2c, 0, 1 << obj->f28, 0);
+        SND_StopTimer(obj->unk_2c, 0, 1 << obj->unk_28, 0);
         *flags &= ~SND_STREAM_FLAG_TIMER_ON;
         cursor = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
@@ -1921,7 +1921,7 @@ extern "C" void sound_stream_stop_and_release(struct C* obj)
 
 extern "C" void sound_stream_release(struct C* c)
 {
-    NNS_SndFreeAlarm(c->f28);
+    NNS_SndFreeAlarm(c->unk_28);
     NNS_FndRemoveListObject(&s_sound_stream_list, c);
     c->fc &= ~1;
     c->fc &= ~2;
@@ -1931,16 +1931,16 @@ void C::advance_block(void* arg)
 {
     int i;
     int q = (u32)this->bufSize / (u32)this->block_count;
-    int scaled = q * this->f20;
+    int scaled = q * this->unk_20;
     for (i = 0; i < this->chan_count; i++) {
         int buffer_addr = s_stream_channel_info[this->chans[i]].buffer_addr;
         s_stream_block_addresses[i] = buffer_addr + scaled;
     }
 
     this->callback(arg, this->chan_count, s_stream_block_addresses, q, this->cb_arg0, this->cb_arg1);
-    this->f20++;
-    if (this->f20 >= this->block_count) {
-        this->f20 = 0;
+    this->unk_20++;
+    if (this->unk_20 >= this->block_count) {
+        this->unk_20 = 0;
     }
 }
 
@@ -2521,9 +2521,9 @@ extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* cursor)
 
     FS_InitArchive(&self->arc);
     self->narc = cursor;
-    self->f54 = (NarcFatBlock*)fatb;
+    self->unk_54 = (NarcFatBlock*)fatb;
     fimg_off = fimg + 8;
-    self->f58 = (unsigned char*)fimg_off;
+    self->unk_58 = (unsigned char*)fimg_off;
 
     if (FS_RegisterArchiveName(&self->arc, name, strlen(name)) == 0)
         return 0;
@@ -2557,8 +2557,8 @@ extern "C" int NNS_FndUnmountArchive(struct S82* self)
 extern "C" unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* o, unsigned int i)
 {
     unsigned char* r = 0;
-    if (i < o->f54->file_count) {
-        r = o->f58 + o->f54->files[i].start;
+    if (i < o->unk_54->file_count) {
+        r = o->unk_58 + o->unk_54->files[i].start;
     }
     return r;
 }
@@ -2566,7 +2566,7 @@ extern "C" unsigned char* NNS_FndGetArchiveFileByIndex(struct S82* o, unsigned i
 extern "C" int NNS_FndOpenArchiveFileByIndex(FSFile* file, struct S82* archive, u32 idx)
 {
     int r = 0;
-    if (idx < archive->f54->file_count) {
+    if (idx < archive->unk_54->file_count) {
         FSFileID id;
         id.arc = &archive->arc;
         id.file_id = idx;

@@ -2506,11 +2506,11 @@ void StaffRollState::init()
     g_sub_screen_layers |= GX_PLANEMASK_OBJ;
 
     {
-        void* f6 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
+        void* unk_6 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCG_BIN);
         r5 = load_file(ASSET_D_2D_STAFF_ROLL_CAKE_DOLL_NCL_BIN);
-        decompress_lz16(f6, G2S_GetOBJCharPtr());
+        decompress_lz16(unk_6, G2S_GetOBJCharPtr());
         GXS_LoadOBJPltt(r5, 0, PALETTE_BYTES);
-        deallocate(f6);
+        deallocate(unk_6);
         deallocate(r5);
     }
 
@@ -2995,13 +2995,13 @@ int daDemo_c::update_view_space_slide(unsigned char* src, int first)
 {
     int a = src[0];
     int b = src[1];
-    int f1 = a << 0xc;
-    int f2 = b << 8;
+    int unk_1 = a << 0xc;
+    int unk_2 = b << 8;
     const FxVec3* base;
     int scale;
     FxVec3 delta, diff, scaled, sum;
 
-    if (f1 != 0 && first == g_kuppa_script_frame) {
+    if (unk_1 != 0 && first == g_kuppa_script_frame) {
         this->m_angle.x = DEG(18.28);
         this->m_angle.y = -DEG(161.72);
         this->m_angle.z = DEG(66.094);
@@ -3012,7 +3012,7 @@ int daDemo_c::update_view_space_slide(unsigned char* src, int first)
     static FxVec3 s_view_end(FX32_CONST(3.1875), -FX32_CONST(17.4375), -FX32_CONST(5.875));
     static FxVec3 s_view_idle(FX32_CONST(4.75), -FX32_CONST(15.125), -FX32_CONST(15.9375));
 
-    if (f1 != 0) {
+    if (unk_1 != 0) {
         base = &s_view_start;
         scale = FX32_CONST(1.0);
     } else {
@@ -3036,7 +3036,7 @@ int daDemo_c::update_view_space_slide(unsigned char* src, int first)
     }
     MTX_MultVec43(((anmModel_c*)this->m_anm_model)->m_scale, &g_inv_view_mtx, &this->m_pos);
     vec3_lsl_in_place(&this->m_pos, DEMO_POS_SHIFT);
-    approach_linear(this->m_magnitude, f1, f2);
+    approach_linear(this->m_magnitude, unk_1, unk_2);
     this->m_opacity = this->m_magnitude >> 0xc;
     return 1;
 }

@@ -551,12 +551,12 @@ s32 dScMgRoulette_c::render()
                 m_camera.m_pos.z = d1;
             }
             {
-                int f2 = *(int*)(s_roulette_camera_preset_look_at_z + off);
+                int unk_2 = *(int*)(s_roulette_camera_preset_look_at_z + off);
                 int e2 = *(int*)(s_roulette_camera_preset_look_at_y + off);
                 int d2 = *(int*)(s_roulette_camera_preset_look_at_x + off);
                 m_camera.m_look_at.x = d2;
                 m_camera.m_look_at.y = e2;
-                m_camera.m_look_at.z = f2;
+                m_camera.m_look_at.z = unk_2;
             }
             m_camera.m_fov_angle = angle;
             camera_update_matrices(&m_camera);

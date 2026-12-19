@@ -1803,7 +1803,7 @@ s32 dScMgLuigi_c::init_resources()
 
     g_main_screen_layers |= DISPLAY_LAYER_BG2;
     G2_SetBG2Priority(0);
-    REG_BG2CNT &= ~BG_CONTROL_MOSAIC;
+    REG_BG2CNT &= ~BGCNT_MOSAIC;
     G2_SetBG2Offset(0, 0);
     G2_SetBG2ControlText(
             GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000, GX_BG_CHARBASE_0x10000
@@ -1827,7 +1827,7 @@ s32 dScMgLuigi_c::init_resources()
     GX_LoadOBJPltt(file_data, 0, LUIGI_OBJ_PLTT_BYTES);
 
     G2S_SetBG2Priority(0);
-    REG_DB_BG2CNT &= ~BG_CONTROL_MOSAIC;
+    REG_DB_BG2CNT &= ~BGCNT_MOSAIC;
     G2S_SetBG2Offset(0, 0);
     G2S_SetBG2ControlText(
             GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000

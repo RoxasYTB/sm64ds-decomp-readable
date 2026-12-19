@@ -285,7 +285,7 @@ void daYegg_c::seek_straight()
     u32 id;
     s32 flag;
     s32 b;
-    u32 fb0;
+    u32 unk_b0;
     s32 onwall;
     Vector316f rot;
 
@@ -301,15 +301,15 @@ void daYegg_c::seek_straight()
             return;
         }
     }
-    fb0 = m_flags;
+    unk_b0 = m_flags;
     flag = 0;
-    b = ((fb0 & da_yegg_flag_attached) != 0);
+    b = ((unk_b0 & da_yegg_flag_attached) != 0);
     if (b == 0) {
-        b = ((fb0 & da_yegg_flag_dropped) != 0);
+        b = ((unk_b0 & da_yegg_flag_dropped) != 0);
         if (b != 0) {
             this->change_yegg_state(da_yegg_state_drop);
         } else {
-            b = ((fb0 & da_yegg_flag_flying) != 0);
+            b = ((unk_b0 & da_yegg_flag_flying) != 0);
             if (b != 0) {
                 FxVec3 pos(m_pos.x, m_pos.y + FX32_CONST(40), m_pos.z);
                 rot.x = FX_SinIdx((u16)m_angle.y >> 4);
@@ -349,7 +349,7 @@ void daYegg_c::seek_homing()
     dActor_c* o;
     s32 flag;
     s32 b;
-    u32 fb0;
+    u32 unk_b0;
 
     o = 0;
     if (mTargetId != 0)
@@ -365,15 +365,15 @@ void daYegg_c::seek_homing()
         this->change_yegg_state(da_yegg_state_seek);
         return;
     }
-    fb0 = m_flags;
+    unk_b0 = m_flags;
     flag = 0;
-    b = ((fb0 & da_yegg_flag_attached) != 0);
+    b = ((unk_b0 & da_yegg_flag_attached) != 0);
     if (b == 0) {
-        b = ((fb0 & da_yegg_flag_dropped) != 0);
+        b = ((unk_b0 & da_yegg_flag_dropped) != 0);
         if (b != 0) {
             this->change_yegg_state(da_yegg_state_drop);
         } else {
-            b = ((fb0 & da_yegg_flag_flying) != 0);
+            b = ((unk_b0 & da_yegg_flag_flying) != 0);
             if (b != 0) {
                 if (m_with_mesh_clsn.get_result_flag1() != 0) {
                     handle_wall_hit((int)&m_with_mesh_clsn);
@@ -574,8 +574,8 @@ void daYegg_c::execute_follow_player()
         }
         a4 = m_speed.x;
         {
-            int fd1 = FX_Div(a4, FX32_CONST(32));
-            int r1 = FX_MUL(fd1, YEGG_ROLL_PER_SPEED);
+            int unk_d1 = FX_Div(a4, FX32_CONST(32));
+            int r1 = FX_MUL(unk_d1, YEGG_ROLL_PER_SPEED);
             short a4ang = (-r1);
             ac = m_speed.z;
             if (ac > YEGG_MAX_ROLL_SPEED) {
@@ -584,8 +584,8 @@ void daYegg_c::execute_follow_player()
             }
             ac = m_speed.z;
             {
-                int fd2 = FX_Div(ac, FX32_CONST(32));
-                int r2 = FX_MUL(fd2, YEGG_ROLL_PER_SPEED);
+                int unk_d2 = FX_Div(ac, FX32_CONST(32));
+                int r2 = FX_MUL(unk_d2, YEGG_ROLL_PER_SPEED);
                 m_angle.x = a4ang;
                 m_angle.z = r2;
             }

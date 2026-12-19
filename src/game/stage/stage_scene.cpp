@@ -1693,8 +1693,8 @@ void dScStage_c::ps_render()
         }
     }
 
-    unsigned char f248b = s_pause_state;
-    if ((unsigned char)(f248b + (u8)-PAUSE_STATE_CONTROLS_INIT)
+    unsigned char unk_248b = s_pause_state;
+    if ((unsigned char)(unk_248b + (u8)-PAUSE_STATE_CONTROLS_INIT)
         <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
         if (s_selected_menu_button == CONTROLS_ROW_OK_BACK) {
             if (s_back_button_selected == 0) {
@@ -1794,7 +1794,7 @@ void dScStage_c::ps_render()
         return;
     }
 
-    if (f248b != PAUSE_STATE_OPTIONS) {
+    if (unk_248b != PAUSE_STATE_OPTIONS) {
         return;
     }
 
@@ -4527,8 +4527,8 @@ struct TexPalEntry {
     u32 tex_idx;
     u32 pal_idx;
     char pad1[0x14];
-    u32 f1c;
-    u32 f20;
+    u32 unk_1c;
+    u32 unk_20;
     char pad2[0xc];
 };
 
@@ -4569,8 +4569,8 @@ extern "C" int copy_tex_pal_from_level_model(void* p)
         for (j = 0; j < sm->count; j++) {
             if (strcmp(tex_name, mtex[s->tex_idx].name) == 0
                 && strcmp(pal_name, mpal[s->pal_idx].name) == 0) {
-                e->f1c = s->f1c;
-                e->f20 = s->f20;
+                e->unk_1c = s->unk_1c;
+                e->unk_20 = s->unk_20;
                 found = 1;
             }
             s++;
@@ -5517,12 +5517,12 @@ int dScStage_c::init_resources()
         g_stage_resources_ready = 1;
         m_particle.initialise();
 
-        u8 f2fc = g_prev_return_state;
+        u8 unk_2fc = g_prev_return_state;
         g_vs_exit_screen_active = 0;
         s_vs_exit_screen_step = VS_EXIT_STEP_MENU;
         g_show_touch_screen_arrows = 0;
         s_pause_input_lockout = 0;
-        if (f2fc != 1) {
+        if (unk_2fc != 1) {
             g_level_clear_screen_active = 0;
             g_level_clear_step = LC_STEP_INIT;
         }

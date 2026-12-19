@@ -45,10 +45,10 @@ typedef struct {
 
 typedef struct {
     int pad0, pad4, pad8;
-    int f_c, f10, f14;
-    u16 f18;
+    int f_c, unk_10, unk_14;
+    u16 unk_18;
     u16 h1_a, h1_c, h1_e;
-    int f20, f24, f28;
+    int unk_20, unk_24, unk_28;
 } Dst;
 
 typedef struct {
@@ -144,29 +144,29 @@ void bca_sample_bone(Ctx* ctx, Src* s, int a2, Dst* d)
 {
     u16 v = ctx->h2;
 
-    d->f18 = 0;
-    d->f18 |= s->h2;
-    d->f18 |= s->h6;
-    d->f18 |= s->h_a;
-    d->f18 |= s->b1;
-    d->f18 |= s->b5;
-    d->f18 |= s->b9;
+    d->unk_18 = 0;
+    d->unk_18 |= s->h2;
+    d->unk_18 |= s->h6;
+    d->unk_18 |= s->h_a;
+    d->unk_18 |= s->b1;
+    d->unk_18 |= s->b5;
+    d->unk_18 |= s->b9;
 
-    if (d->f18 == 0) {
+    if (d->unk_18 == 0) {
         d->f_c = BCA_SCALE_ONE;
-        d->f10 = BCA_SCALE_ONE;
-        d->f14 = BCA_SCALE_ONE;
+        d->unk_10 = BCA_SCALE_ONE;
+        d->unk_14 = BCA_SCALE_ONE;
     } else {
         d->f_c = bca_interpolate_track(v, a2, s->b0, s->b1, ctx->p8 + s->h2);
-        d->f10 = bca_interpolate_track(v, a2, s->b4, s->b5, ctx->p8 + s->h6);
-        d->f14 = bca_interpolate_track(v, a2, s->b8, s->b9, ctx->p8 + s->h_a);
+        d->unk_10 = bca_interpolate_track(v, a2, s->b4, s->b5, ctx->p8 + s->h6);
+        d->unk_14 = bca_interpolate_track(v, a2, s->b8, s->b9, ctx->p8 + s->h_a);
     }
 
     d->h1_a = bca_interpolate_angle(v, a2, s->b_c, s->b_d, ctx->pC + s->h_e) << 4;
     d->h1_c = bca_interpolate_angle(v, a2, s->b10, s->b11, ctx->pC + s->h12) << 4;
     d->h1_e = bca_interpolate_angle(v, a2, s->b14, s->b15, ctx->pC + s->h16) << 4;
 
-    d->f20 = bca_interpolate_track(v, a2, s->b18, s->b19, ctx->p10 + s->h1_a);
-    d->f24 = bca_interpolate_track(v, a2, s->b1_c, s->b1_d, ctx->p10 + s->h1_e);
-    d->f28 = bca_interpolate_track(v, a2, s->b20, s->b21, ctx->p10 + s->h22);
+    d->unk_20 = bca_interpolate_track(v, a2, s->b18, s->b19, ctx->p10 + s->h1_a);
+    d->unk_24 = bca_interpolate_track(v, a2, s->b1_c, s->b1_d, ctx->p10 + s->h1_e);
+    d->unk_28 = bca_interpolate_track(v, a2, s->b20, s->b21, ctx->p10 + s->h22);
 }

@@ -1286,34 +1286,34 @@ void dMgTrmpln3DMario_c::state_hard_bounce()
     v = m_pos.x;
 
     if ((v < -FX32_CONST(92) && m_vel.x < 0) || (v > FX32_CONST(92) && m_vel.x > 0)) {
-        int f0 = s_trmp_row_heights[0];
+        int unk_0 = s_trmp_row_heights[0];
         int p = m_pos.y;
 
-        if (p > f0) {
+        if (p > unk_0) {
             m_height_row = 0;
             enter_fall_to_ledge();
             return;
         }
 
-        f0 -= FX32_CONST(32);
-        if (p > f0) {
+        unk_0 -= FX32_CONST(32);
+        if (p > unk_0) {
             if (v > 0) {
                 m_height_row = 0;
                 enter_land();
                 return;
             }
         } else if (v > 0) {
-            int f1 = s_trmp_row_heights[1];
+            int unk_1 = s_trmp_row_heights[1];
 
-            if (p < f1 + FX32_CONST(48)) {
-                if (p > f1) {
+            if (p < unk_1 + FX32_CONST(48)) {
+                if (p > unk_1) {
                     m_height_row = 1;
                     enter_fall_to_ledge();
                     return;
                 }
 
-                f1 -= FX32_CONST(32);
-                if (p > f1) {
+                unk_1 -= FX32_CONST(32);
+                if (p > unk_1) {
                     m_height_row = 1;
                     enter_land();
                     return;
@@ -1465,34 +1465,34 @@ void dMgTrmpln3DMario_c::state_bounce()
     v = m_pos.x;
 
     if ((v < -FX32_CONST(92) && m_vel.x < 0) || (v > FX32_CONST(92) && m_vel.x > 0)) {
-        int f0 = s_trmp_row_heights[0];
+        int unk_0 = s_trmp_row_heights[0];
         int p = m_pos.y;
 
-        if (p > f0) {
+        if (p > unk_0) {
             m_height_row = 0;
             enter_fall_to_ledge();
             return;
         }
 
-        f0 -= FX32_CONST(32);
-        if (p > f0) {
+        unk_0 -= FX32_CONST(32);
+        if (p > unk_0) {
             if (v > 0) {
                 m_height_row = 0;
                 enter_land();
                 return;
             }
         } else if (v > 0) {
-            int f1 = s_trmp_row_heights[1];
+            int unk_1 = s_trmp_row_heights[1];
 
-            if (p < f1 + FX32_CONST(48)) {
-                if (p > f1) {
+            if (p < unk_1 + FX32_CONST(48)) {
+                if (p > unk_1) {
                     m_height_row = 1;
                     enter_fall_to_ledge();
                     return;
                 }
 
-                f1 -= FX32_CONST(32);
-                if (p > f1) {
+                unk_1 -= FX32_CONST(32);
+                if (p > unk_1) {
                     m_height_row = 1;
                     enter_land();
                     return;
@@ -1678,34 +1678,34 @@ void dMgTrmpln3DMario_c::state_fall()
     v = m_pos.x;
 
     if ((v < -FX32_CONST(92) && m_vel.x < 0) || (v > FX32_CONST(92) && m_vel.x > 0)) {
-        int f0 = s_trmp_row_heights[0];
+        int unk_0 = s_trmp_row_heights[0];
         int p = m_pos.y;
 
-        if (p > f0) {
+        if (p > unk_0) {
             m_height_row = 0;
             enter_fall_to_ledge();
             return;
         }
 
-        f0 -= FX32_CONST(32);
-        if (p > f0) {
+        unk_0 -= FX32_CONST(32);
+        if (p > unk_0) {
             if (v > 0) {
                 m_height_row = 0;
                 enter_land();
                 return;
             }
         } else if (v > 0) {
-            int f1 = s_trmp_row_heights[1];
+            int unk_1 = s_trmp_row_heights[1];
 
-            if (p < f1 + FX32_CONST(48)) {
-                if (p > f1) {
+            if (p < unk_1 + FX32_CONST(48)) {
+                if (p > unk_1) {
                     m_height_row = 1;
                     enter_fall_to_ledge();
                     return;
                 }
 
-                f1 -= FX32_CONST(32);
-                if (p > f1) {
+                unk_1 -= FX32_CONST(32);
+                if (p > unk_1) {
                     m_height_row = 1;
                     enter_land();
                     return;

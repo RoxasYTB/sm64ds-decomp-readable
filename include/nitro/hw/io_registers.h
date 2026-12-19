@@ -29,8 +29,8 @@
 #define REG_DB_BG2CNT (*(volatile u16 *)0x0400100c)
 #define REG_DB_BG3CNT (*(volatile u16 *)0x0400100e)
 
-#define BG_CONTROL_PRIORITY_MASK 3u
-#define BG_CONTROL_MOSAIC (1u << 6)
+#define BGCNT_PRIORITY_MASK 3u
+#define BGCNT_MOSAIC (1u << 6)
 
 #define REG_BLDCNT    (*(volatile u16 *)0x04000050)
 #define REG_DB_BLDCNT (*(volatile u16 *)0x04001050)

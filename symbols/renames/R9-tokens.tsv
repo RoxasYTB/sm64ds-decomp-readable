@@ -695,3 +695,15 @@ token	trackBitMask	track_bit_mask
 token	usedCount	used_count
 token	vOffset	v_offset
 token	wndTmp_	wnd_tmp
+token	atexit_funcs_access	MSL_LOCK_ATEXIT_FUNCS
+token	malloc_pool_access	MSL_LOCK_MALLOC_POOL
+token	stdin_access	MSL_LOCK_STDIN
+token	stdout_access	MSL_LOCK_STDOUT
+token	stderr_access	MSL_LOCK_STDERR
+token	files_access	MSL_LOCK_FILES
+token	console_status_access	MSL_LOCK_CONSOLE_STATUS
+token	signal_funcs_access	MSL_LOCK_SIGNAL_FUNCS
+token	thread_access	MSL_LOCK_THREAD
+token	num_critical_regions	MSL_LOCK_REGION_COUNT
+token	BG_CONTROL_PRIORITY_MASK	BGCNT_PRIORITY_MASK
+token	BG_CONTROL_MOSAIC	BGCNT_MOSAIC

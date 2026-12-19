@@ -2096,11 +2096,11 @@ struct State2I {
     int b;
 };
 struct S18A {
-    short f0;
+    short unk_0;
     char pad[0x16];
 };
 struct S18B {
-    u16 f0;
+    u16 unk_0;
     char pad[0x16];
 };
 struct S18B2 {
@@ -3552,10 +3552,10 @@ void daPly_c::update_yoshi_trail()
     if (r6 < 0)
         r6 = 0;
     {
-        unsigned char f6de = m_is_airborne;
+        unsigned char unk_6de = m_is_airborne;
         int ip = (r6 + FX32_CONST(1)) >> 8;
         flags = ip & 0xff;
-        if (f6de != 0)
+        if (unk_6de != 0)
             flags = (flags | YOSHI_TRAIL_FLAG_AIRBORNE) & 0xff;
         if (vel != 0)
             flags = (flags | YOSHI_TRAIL_FLAG_MOVING) & 0xff;
@@ -4949,7 +4949,7 @@ int daPly_c::snap_to_ground()
 {
     FxVec3 half_step;
     FxVec3 pos;
-    u8 f70f;
+    u8 unk_70f;
     s32 p60;
     s32 d;
     s32 p644;
@@ -4957,10 +4957,10 @@ int daPly_c::snap_to_ground()
     s32 zz;
     int idx_value;
 
-    f70f = m_snap_to_floor;
+    unk_70f = m_snap_to_floor;
 
     if (m_ground_y == (s32)PLY_NO_FLOOR_Y) {
-        if (f70f == 0)
+        if (unk_70f == 0)
             return 0;
 
         VEC_Subtract(&m_pos, &m_pre_clsn_pos, &half_step);
@@ -4993,7 +4993,7 @@ int daPly_c::snap_to_ground()
                 return 1;
             }
 
-            if (f70f == 0) {
+            if (unk_70f == 0) {
                 idx_value = (u16)(s16)(this->m_prev_angle.y + DEG(180)) >> 4;
                 zz = FX_SinCosTable_[idx_value * 2 + 1] * 0x50 + this->m_pos.z;
                 xx = FX_SinCosTable_[idx_value * 2] * 0x50 + this->m_pos.x;
@@ -5005,7 +5005,7 @@ int daPly_c::snap_to_ground()
             }
         }
 
-        if (f70f == 1) {
+        if (unk_70f == 1) {
             d = this->m_pos.y - m_ground_y;
             if (d < 0)
                 d = -d;
@@ -10202,7 +10202,7 @@ void daPly_c::update_swim_pitch()
     short lim, v, w, a;
     int step, idx_value;
 
-    lim = (short)FX_MUL(g_controller_inputs_ny[g_active_player_slot].f0, -0x3f00);
+    lim = (short)FX_MUL(g_controller_inputs_ny[g_active_player_slot].unk_0, -0x3f00);
     lim &= 0xfff0;
 
     step = m_prev_angle.x > 0 ? DEG(1.40625) : DEG(2.8125);
@@ -10553,7 +10553,7 @@ int daPly_c::try_enter_water_jump_state()
     FxVec3 a1, a2, b1, b2, nrm;
     int ok;
 
-    if (!(g_controller_inputs_pressed[g_active_player_slot].f0 & PLAYER_INPUT_JUMP))
+    if (!(g_controller_inputs_pressed[g_active_player_slot].unk_0 & PLAYER_INPUT_JUMP))
         return 0;
     if (is_head_underwater())
         return 0;
@@ -10573,7 +10573,7 @@ int daPly_c::try_enter_water_jump_state()
     }
 
     ok = 0;
-    if (g_controller_inputs_ny[g_active_player_slot].f0 >= FX32_CONST(0.625)) {
+    if (g_controller_inputs_ny[g_active_player_slot].unk_0 >= FX32_CONST(0.625)) {
         ok = 1;
     } else {
         int ax, bz, bx, az, by, ay;
@@ -14836,12 +14836,12 @@ int daPly_c::st_yoshi_power_main()
                         if (m_obj_in_mouth->on_yoshi_try_eat() == YOSHI_EAT_SWALLOW
                             || m_obj_in_mouth->on_yoshi_try_eat() == YOSHI_EAT_HURTS) {
                             m_state_step = PLAYER_YOSHI_STEP_SWALLOW;
-                            int f2 = 1;
-                            m_use_alt_body_model = f2;
+                            int unk_2 = 1;
+                            m_use_alt_body_model = unk_2;
                             m_state_timer = YOSHI_SWALLOW_FRAMES;
                             if (m_obj_in_mouth->actor_id_value != da_ply_actor_obj_mario_cap)
-                                f2 = 0;
-                            if (f2 != 0)
+                                unk_2 = 0;
+                            if (unk_2 != 0)
                                 m_state_timer = YOSHI_SWALLOW_CAP_FRAMES;
                             m_unused_yoshi_power_flag = 1;
                             break;
@@ -15295,7 +15295,7 @@ int daPly_c::update_player_contact()
 {
     daPly_c* other;
     u32 flags;
-    u32 f2;
+    u32 unk_2;
     FxVec3 cursor;
     s32 x;
     s32 y;
@@ -15315,9 +15315,9 @@ int daPly_c::update_player_contact()
     if (flags != 0) {
         if ((this)->try_grabbed_by_wario(other, flags) == 1)
             return 0;
-        f2 = flags & ~DCC_GRAB;
-        if (f2 != 0)
-            take_player_attack(other, f2);
+        unk_2 = flags & ~DCC_GRAB;
+        if (unk_2 != 0)
+            take_player_attack(other, unk_2);
     } else {
         if (m_is_no_control != 0)
             return 0;
@@ -21341,7 +21341,7 @@ s32 daPly_c::init_resources()
     int changed;
     int index;
     unsigned int u;
-    u8 f254;
+    u8 unk_254;
     u8 cur;
     int td, tx, tz;
 
@@ -21398,12 +21398,12 @@ s32 daPly_c::init_resources()
     m_opacity = PLAYER_OPACITY_MAX;
     m_floor_path_id = 0xff;
     m_prev_area_id = m_area_id;
-    f254 = g_carried_yoshi_egg_params;
-    if (f254 != 0) {
+    unk_254 = g_carried_yoshi_egg_params;
+    if (unk_254 != 0) {
         if (param1 == PLAYER_CHAR_YOSHI) {
-            m_egg_params = f254;
+            m_egg_params = unk_254;
             spawn_egg();
-            if ((f254 & 0x80) != 0) {
+            if ((unk_254 & 0x80) != 0) {
                 if ((m_loaded_resource_flags & PLAYER_RES_SILVER_STARS) == 0) {
                     load_silver_star_and_number();
                     m_loaded_resource_flags |= PLAYER_RES_SILVER_STARS;
