@@ -323,7 +323,7 @@ s32 dScMB_c::InitResources() {
 
     GX_DispOff();
     GXS_DispOff();
-    Session_Start(2);
+    Session_Start(2); // session mode 2 has no SESSION_ name in Link.h
 
     GX_SetPower(GX_POWER_ALL);
     MultiplayerScreens_SetUpDisplay();

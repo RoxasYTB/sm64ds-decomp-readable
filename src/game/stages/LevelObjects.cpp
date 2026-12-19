@@ -611,9 +611,9 @@ void LoadDoorObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 param) {
         /* All three angles are computed before any is stored: member stores or
            an aggregate initializer are +4 bytes, a u16 param copy 11 words off. */
         Vector3_16 rot;
-        s16 rx = (entry->param >> 8) & 15;
+        s16 rx = (entry->param >> 8) & 15; // param bits 8-11
         s16 ry = entry->angle;
-        s16 rz = (entry->param >> 12) & 15;
+        s16 rz = (entry->param >> 12) & 15; // param bits 12-15
         rot.x = rx;
         rot.y = ry;
         rot.z = rz;

@@ -217,7 +217,9 @@ extern dFdBrightness_c *gSceneFader;
 #define ENTRY_RESUME_MESSAGE_FRAMES    120
 #define ENTRY_SYNC_DELAY_FRAMES 5
 /* The VS "one moment, please" message the sync screens show. */
-#define VS_MSG_ONE_MOMENT 0x145
+#define ENTRY_MSG_MAP_POS(row) ((row) * 0x20 + 5) /* DisplayMessageVS: text map offset of the message, column 5 of the given row */
+#define ENTRY_MSG_FIELD_WIDTH 0xb0 /* DisplayMessageVS: width in pixels of the centred text field */
+#define VS_MSG_ONE_MOMENT ENTRY_MSG_MAP_POS(10)
 
 /* Durations in frames (mStepDelay and the waiting counters). */
 #define ENTRY_QUIT_FRAMES                 20  /* EnterQuit: before the fade */
@@ -790,7 +792,7 @@ void dScEntry_c::EnterSettingsSync() {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
-    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     SetLocalPlayerReady();
@@ -1083,7 +1085,7 @@ void dScEntry_c::EnterControlSettings() {
     else
         SetBg2Offset(0, ENTRY_BG2_PAGE_OFFSET);
 
-    Message::DisplayControlSettingsTextVS(5);
+    Message::DisplayControlSettingsTextVS(5); // VS text table message 5
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     G2_SetBlendBrightness(ENTRY_BLEND_LAYERS_SETTINGS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
@@ -1098,7 +1100,7 @@ void dScEntry_c::EnterQuitMessage() {
         gMainScreenLayers & ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
     gSubScreenLayers = gSubScreenLayers & (~DISPLAY_LAYER_BG0);
     sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
-    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x17, -1);
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x17, -1); // VS text table message 0x17
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mIconCount = 0;
     G2_SetBlendBrightness(ENTRY_BLEND_ALL_LAYERS, ~ENTRY_BLEND_BRIGHTNESS_DIM);
@@ -1183,12 +1185,12 @@ void dScEntry_c::EnterQuitConfirm() {
 
     gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
     if (IsEntryScene(this)) {
-        Message::DisplayDontSaveTextVS(0x19);
+        Message::DisplayDontSaveTextVS(0x19); // VS text table message 0x19
     } else {
         gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG2;
         fh = LoadFile(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(fh);
-        Message::DisplayDontSaveTextVS(0x16);
+        Message::DisplayDontSaveTextVS(0x16); // VS text table message 0x16
         gSubScreenLayers = gSubScreenLayers | DISPLAY_LAYER_BG2;
         mRenderStep = sEntryRematchPromptSteps.render;
     }
@@ -1229,7 +1231,7 @@ void dScEntry_c::UpdateRematchSync() {
 void dScEntry_c::EnterRematchSync() {
     gSubScreenLayers &= ~DISPLAY_LAYER_BG0;
     sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_WAITING);
-    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(VS_MSG_ONE_MOMENT, ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     if (gSessionDisconnectBits == 0) {
@@ -1262,7 +1264,7 @@ void dScEntry_c::RenderWinCounts() {
             n = n % ENTRY_SCORE_MODULUS;
             tens = n / ENTRY_SCORE_BASE;
             if (tens != 0) {
-                p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_TENS_X, yBase + yOff, 8, -1, FX32_ONE,
+                p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_TENS_X, yBase + yOff, 8 /* palette */, -1, FX32_ONE,
                                        0);
                 if (p != 0) {
                     int *q = (p + 1);
@@ -1270,7 +1272,7 @@ void dScEntry_c::RenderWinCounts() {
                     *q = (val & ~ENTRY_OAM_TILE_MASK) | ((tens + ((u32)(val << 22) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
             }
-            p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_ONES_X, yBase + yOff, 8, -1, FX32_ONE, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, ENTRY_SCORE_ONES_X, yBase + yOff, 8 /* palette */, -1, FX32_ONE, 0);
             if (p != 0) {
                 int *q = (p + 1);
                 int val = *q;
@@ -1335,7 +1337,7 @@ void dScEntry_c::EnterRematchPrompt() {
     sEntryGraphCallback.QueueBg2Screen(LoadFile(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN));
     LoadCompressedFileAt(FILE_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN,
                          G2S_GetBG3ScrPtr());
-    Message::DisplayVsExitText(0x1f);
+    Message::DisplayVsExitText(0x1f); // VS text table message 0x1f
 
     gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
@@ -1499,7 +1501,7 @@ void dScEntry_c::EnterResults() {
 
     Message::ClearTextLayerVS(0);
 
-    Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24);
+    Message::DisplayPlayerNameVS(0x40, 0x20, GetLocalPlayerId() << 24 >> 24); // name centred into 0x20 tiles at screen offset 0x40
 
     gSubScreenLayers |= DISPLAY_LAYER_BG0;
 
@@ -1642,7 +1644,7 @@ void dScEntry_c::UpdateCourseSelect() {
                     SetCourseSelectAction(1);
                     RaiseGoSignal();
                 } else if (gPadData[gActivePlayerSlot].pressed & PAD_BUTTON_START) {
-                    SetCourseSelectAction(2);
+                    SetCourseSelectAction(2); // START pressed
                     RaiseGoSignal();
                 }
             }
@@ -1669,9 +1671,9 @@ void dScEntry_c::EnterCourseSelect() {
                          G2S_GetBG3ScrPtr());
 
     if (Link_IsHost() != 0)
-        Message::DisplayMessageVS(0x205, 0xb0, 0x21, -1);
+        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(16), ENTRY_MSG_FIELD_WIDTH, 0x21, -1); // VS text table message 0x21
     else
-        Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
+        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
 
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
 
@@ -1817,7 +1819,7 @@ void dScEntry_c::EnterPlayerSync() {
         gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
         void *screen = LoadFile(FILE_D_2D_BATTLE_FRAMEWORK_WAITING_NSC_BIN);
         sEntryGraphCallback.QueueBg2Screen(screen);
-        Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
+        Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
         mIconCount = 0;
         mWaiting.wavePhase = 0;
@@ -1843,7 +1845,7 @@ void dScEntry_c::RenderWaitingText() {
             if (phase >= 0 && phase < DEG(360)) {
                 waving = true;
                 // The intermediate narrowing preserves the retail ARM shifts.
-                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)phase >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_CENTER_Y;
+                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)phase >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_CENTER_Y; // two table words (sin, cos) per angle step
             } else {
                 y = ENTRY_WAVE_CENTER_Y;
             }
@@ -1896,7 +1898,7 @@ void dScEntry_c::EnterSessionStart() {
     gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     sEntryGraphCallback.QueueBg2Screen(gSessionWaitingScreen);
     gSessionWaitingScreen = 0;
-    Message::DisplayMessageVS(0x225, 0xb0, 0x1d, -1);
+    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(17), ENTRY_MSG_FIELD_WIDTH, 0x1d, -1); // VS text table message 0x1d
     gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2;
     mIconCount = 0;
     mWaiting.wavePhase = 0;
@@ -1955,8 +1957,8 @@ void dScEntry_c::UpdateSoloConfirm() {
    and the recruiting link step is asked to wind down (Session_Stop). */
 void dScEntry_c::EnterSoloConfirm() {
     gSubScreenLayers = gSubScreenLayers & ~DISPLAY_LAYER_BG0;
-    sEntryGraphCallback.SetBg2ScreenBase(2);
-    Message::DisplayDontSaveTextVS(0x11);
+    sEntryGraphCallback.SetBg2ScreenBase(2); // BG2 screen base 2
+    Message::DisplayDontSaveTextVS(0x11); // VS text table message 0x11
 
     gSubScreenLayers = gSubScreenLayers | (DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2);
     mSelectedIcon = 1;
@@ -1990,7 +1992,7 @@ void dScEntry_c::RenderRecruitText() {
 
             if (ang >= 0 && ang < DEG(360)) {
                 flag = true;
-                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_SUB_CENTER_Y;
+                y = (FX_SinCosTable_[2 * ((u16)(s16)(u16)ang >> 4)] >> ENTRY_WAVE_SHIFT) + ENTRY_WAVE_SUB_CENTER_Y; // two table words (sin, cos) per angle step
             } else {
                 y = ENTRY_WAVE_SUB_CENTER_Y;
             }
@@ -2111,13 +2113,13 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         sEntryGraphCallback.SetBg2ScreenBase(ENTRY_BG2_BASE_ERROR);
         Session_Leave();
         {
-            if ((disconnectFlags & 0x30) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
+            if ((disconnectFlags & SESSION_DISCONNECT_LOST_MASK) != 0 || mBehaviorStep == sEntryPlayerSyncBehaviorStep) {
                 if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-                    Message::DisplayMessageVS(0xa5, 0xb0, 0x15, -1);
+                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(5), ENTRY_MSG_FIELD_WIDTH, 0x15, -1); // VS text table message 0x15
                 else
-                    Message::DisplayMessageVS(0xc5, 0xb0, 0x15, -1);
+                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x15, -1); // VS text table message 0x15
             } else {
-                Message::DisplayMessageVS(0xc5, 0xb0, 0x13, -1);
+                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(6), ENTRY_MSG_FIELD_WIDTH, 0x13, -1); // VS text table message 0x13
             }
         }
         mBehaviorStep = 0;
@@ -2134,9 +2136,9 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         if ((Link_IsNotHost() && gSessionSlotPresent[0] == 0) ||
             (Link_IsHost() && activePeerMask == 0)) {
             if (Link_IsNotHost())
-                Message::DisplayMessageVS(0x125, 0xb0, 0x1b, 0);
+                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1b, 0); // VS text table message 0x1b
             else
-                Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
+                Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1a, -1); // VS text table message 0x1a
             Session_Leave();
             ChangeStepsAfterDelay(&sEntryQuitMessageSteps, ENTRY_QUIT_MESSAGE_FRAMES);
             gMainScreenLayers = gMainScreenLayers & ~mDisconnectHideMask;
@@ -2148,7 +2150,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             for (player = 0; player < ENTRY_MAX_PLAYERS; player++) {
                 int bit = 1 << player;
                 if (disconnectFlags & bit) {
-                    Message::DisplayMessageVS(0x125, 0xb0, 0x1c, (s8)(u8)player);
+                    Message::DisplayMessageVS(ENTRY_MSG_MAP_POS(9), ENTRY_MSG_FIELD_WIDTH, 0x1c, (s8)(u8)player); // VS text table message 0x1c
                     gSessionDisconnectBits = gSessionDisconnectBits & ~bit;
                     ChangeStepsAfterDelay(resumeSteps, ENTRY_RESUME_MESSAGE_FRAMES);
                     Sound_PlayBank2_2D(NCS_SE_BTL_ENTRY_REMOVED);

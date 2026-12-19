@@ -201,6 +201,7 @@ enum ParticleId {
     kPtclKeyTrailB = 0x0b5,             /* daObjKey_c::StateFlyToCenter */
     kPtclKeyTrailC = 0x0b6,             /* daObjKey_c::StateFlyToCenter */
     kPtclLavaBubbles = 0x0b7,           /* daObjLava_c::Behavior */
+    kPtclClimbTreeBombhei = 0x0b8,      /* SpawnClimbSlideParticle in SUBLEVEL_BOMBHEI_MAP */
     kPtclClimbTree = 0x0b9,             /* SpawnClimbSlideParticle */
     kPtclClimbTreeSnow = 0x0ba,         /* SpawnClimbSlideParticle */
     kPtclUpdownLiftBreak = 0x0bb,       /* daObjRotateUpdownLift_c::Kill */

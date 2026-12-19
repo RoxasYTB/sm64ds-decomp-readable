@@ -1023,7 +1023,7 @@ s32 dScStarSel_c::InitResources() {
     }
     GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
     ::Initialise3dGraphics(0);
-    G3X_SetClearColor(GX_RGB(31, 31, 31), 0x1F, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), false);
+    G3X_SetClearColor(GX_RGB(31, 31, 31), 0x1F, GX_RGB(31, 31, 31), GX_RGB(31, 1, 0), false); // second argument: the clear alpha, 31 = opaque
     GX::DisableAllBanks();
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_01234_EF);
@@ -1275,7 +1275,7 @@ s32 dScStarSel_c::InitResources() {
             placed = 0;
             nextChr = 0;
             charSprite = sStarSelectCharSpriteStart[row];
-            stepIdx = (unlocked - 2) * STAR_SEL_NUM_CHARACTERS;
+            stepIdx = (unlocked - 2) * STAR_SEL_NUM_CHARACTERS; // unlocked is at least 2 here: the first unlock count with a step table row
             if (row > 0) {
                 yStep = &sStarSelectCharYStep[stepIdx];
                 do {

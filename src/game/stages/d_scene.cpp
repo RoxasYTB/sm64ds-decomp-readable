@@ -107,7 +107,7 @@ void dScene_c::ResetHardwareRegisters()
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
     GX_SetOBJVRamModeBmp(GX_OBJVRAMMODE_BMP_2D_W128);
     GX_HBlankOBJProc(0);
-    REG_DISPCAPCNT = 0x80000000;
+    REG_DISPCAPCNT = 0x80000000; // bit 31: capture enable
 
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
