@@ -452,8 +452,8 @@ void daRedBombhei_c::UpdateTalk() {
     case PLAYER_TALK_STARTING:
         if (ApproachLinear(this->mAngle.y, angle, 0x800) != 0) {
             if (IsRedCoinRole() != 0) {
-                if ((gSaveBlock.file.flags2 & 0x8000) == 0) {
-                    gSaveBlock.file.flags2 |= 0x8000;
+                if ((gSaveBlock.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
+                    gSaveBlock.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
                     msg = 0x15b;
                 } else if (NumRedCoins() <= 3) {
                     msg = 0x15c;

@@ -93,7 +93,7 @@ static inline int IsVsMode(void) {
 /* -------------------------------------------------------------------------- */
 int daObjMcWater_c::InitResources() {
     if (!IsVsMode()) {
-        if (gSaveBlock.file.flags2 & 0x80000) {
+        if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
             mPos.y = -FX32_CONST(700);
         }
     }
@@ -151,7 +151,7 @@ void daObjMcWater_c::SpawnWaterfalls() {
             return;
         vec = sMcWaterVsWaterfallPositions;
     } else {
-        vec = (gSaveBlock.file.flags2 & 0x80000) ? sMcWaterLoweredWaterfallPositions : sMcWaterWaterfallPositions;
+        vec = (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) ? sMcWaterLoweredWaterfallPositions : sMcWaterWaterfallPositions;
     }
     for (i = 0; i < 7; i++) {
         dActor_c::Spawn(ACTOR_WATERFALL, 0, vec[i], 0, mAreaId, -1);

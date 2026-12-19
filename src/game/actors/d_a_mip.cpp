@@ -1070,7 +1070,7 @@ int daMip_c::Behavior()
 
     if (gCurrentSublevel != SUBLEVEL_PLAYROOM) {
         if (mIsDisabled == 1) {
-            if (gSaveBlock.file.flags2 & 0x20000)
+            if (gSaveBlock.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)
                 mIsDisabled = 0;
             return 1;
         }
@@ -1078,7 +1078,7 @@ int daMip_c::Behavior()
         player = ClosestPlayer();
         if (player == 0)
             return 1;
-        if (!(gSaveBlock.file.flags2 & 0x20000) || mCharacterId != player->mCharacter) {
+        if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE) || mCharacterId != player->mCharacter) {
             mIsDisabled = 1;
             return 1;
         }
@@ -1262,7 +1262,7 @@ int daMip_c::InitResources()
 
     if ((rabbitId == 5 && mCharacterId == PLAYER_CHAR_MARIO) || (rabbitId == 1 && mCharacterId == PLAYER_CHAR_LUIGI) ||
         (rabbitId == 6 && mCharacterId == PLAYER_CHAR_YOSHI)) {
-        if (!(gSaveBlock.file.flags2 & 0x80000))
+        if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED))
             return 0;
     }
 

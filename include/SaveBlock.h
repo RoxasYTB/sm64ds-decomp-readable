@@ -79,6 +79,13 @@ enum FileSaveFlags2 {
 #define FILE_FLAGS2_FIRE_EVENT_DONE       0x4000
 #define FILE_FLAGS2_FIRST_CAP_EVENT_DONE  0x10000000
 
+/* More flags2 bits, named by their one writer. */
+#define FILE_FLAGS2_CASTLE_1F_INTRO_DONE      0x200     /* daPly_c, first entry into the castle 1F */
+#define FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE   0x8000    /* daRedBombhei_c's first red-coin talk */
+#define FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN  0x10000   /* daDoor_c, the door of key 5 */
+#define FILE_FLAGS2_LAKITU_TALK_DONE          0x20000   /* daC_Jugem_c::StateTalkInit; wakes daMip_c */
+#define FILE_FLAGS2_BASEMENT_WATER_DRAINED    0x80000   /* daObjC0_Switch_c, the basement switch pillar */
+
 #ifdef __cplusplus
 /* The minigame block: 0x2e4 bytes at block + 0x44, saved to cart slot 3. */
 struct MinigameSaveData {

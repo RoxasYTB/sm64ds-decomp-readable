@@ -564,7 +564,7 @@ int daC_Jugem_c::StateTalkMain()
 int daC_Jugem_c::StateTalkInit()
 {
     SaveBlock *save = &gSaveBlock;
-    save->file.flags2 |= 0x20000;
+    save->file.flags2 |= FILE_FLAGS2_LAKITU_TALK_DONE;
     mTalkStep = 0;
     return 1;
 }
@@ -631,7 +631,7 @@ int daC_Jugem_c::StateHiddenMain()
     if (p != 0) {
         /* Measured: copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
         VecFx32 v = *(VecFx32 *)&p->mPos;
-        if ((gSaveBlock.file.flags2 & 0x10000) != 0 && v.z > -FX32_CONST(40) &&
+        if ((gSaveBlock.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40) &&
             p->SetNoControlState(0x12, -1, 0) != 0) {
             p->mStateTarget = mPos;
             *(VecFx32 *)&mPos = v;

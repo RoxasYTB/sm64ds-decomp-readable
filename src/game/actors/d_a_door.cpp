@@ -660,7 +660,7 @@ int daDoor_c::St_StayClosed_Main(daPly_c *b) {
                             if (b->ShowMessage(*this, (short)msg, &mSpeed, 0, 2) != 0) {
                                 SetState(&sTalkingToPlayerState, (int)b);
                                 if (entry->keyIndex == 5)
-                                    gSaveBlock.file.flags2 |= 0x10000;
+                                    gSaveBlock.file.flags2 |= FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN;
                                 return 1;
                             }
                         }
