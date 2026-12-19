@@ -12,6 +12,21 @@
  *   - the ov004 and ov006 helpers are unnamed in symbols.txt.
  */
 
+#define CARD_RANK_PAIR           1 /* EvaluateHand results, best last */
+#define CARD_RANK_TWO_PAIR       2
+#define CARD_RANK_THREE_OF_KIND  3
+#define CARD_RANK_FULL_HOUSE     4
+#define CARD_RANK_FOUR_OF_KIND   5
+#define CARD_RANK_FIVE_OF_KIND   6
+#define CARD_BUTTON_HALF_W       0x48 /* the touch box around (CARD_HUD_X, CARD_HUD_Y) */
+#define CARD_BUTTON_HALF_H       0x14
+#define CARD_ROW_FIRST_X         0x2c /* x of the first card of a row, then CARD_ROW_STEP apart */
+#define CARD_ROW_STEP            0x28
+#define CARD_PAYOUT_SPRITE_X     40
+#define CARD_PAYOUT_ROW_Y        0xc
+#define CARD_PAYOUT_ROW_STEP     0x10
+#define CARD_PAYOUT_OVERLAY_Y    56
+
 #include "dScMgCard_c.h"
 #include "nitro/hw/registers.h"
 #include "types.h"
@@ -201,7 +216,7 @@ s32 dScMgCard_c::InitResources()
         return 0;
 
     {
-        int y = 0x2c;
+        int y = CARD_ROW_FIRST_X; /* the row position, in pixels before << 12 */
         int i;
         for (i = 0; i < CARD_HAND_SIZE; i++) {
             pos[0] = y << 12;
@@ -209,7 +224,7 @@ s32 dScMgCard_c::InitResources()
             mArray1[i].DealIn(pos);
             pos[1] = FX32_CONST(16);
             mArray2[i].DealIn(pos);
-            y += 0x28;
+            y += CARD_ROW_STEP;
         }
     }
 
@@ -425,14 +440,14 @@ void dScMgCard_c::UpdateState()
             v5 = gTouchInfo[gActivePlayerSlot].x;
             v4 = gTouchInfo[gActivePlayerSlot].y;
             if (dScMgCard_c::AllInState(mArray1, CARD_IN_HAND) != 0) {
-                r = v5 - 0x80;
+                r = v5 - CARD_HUD_X;
                 if (r < 0)
                     r = -r;
-                if (r < 0x48) {
-                    r = v4 - 0x58;
+                if (r < CARD_BUTTON_HALF_W) {
+                    r = v4 - CARD_HUD_Y;
                     if (r < 0)
                         r = -r;
-                    if (r < 0x14) {
+                    if (r < CARD_BUTTON_HALF_H) {
                         sCardSwapRequested = 1;
                         sCardSelectLocked[0] = 1;
                         mState++;
@@ -445,14 +460,14 @@ void dScMgCard_c::UpdateState()
                     }
                 }
             } else {
-                r = v5 - 0x80;
+                r = v5 - CARD_HUD_X;
                 if (r < 0)
                     r = -r;
-                if (r < 0x48) {
-                    r = v4 - 0x58;
+                if (r < CARD_BUTTON_HALF_W) {
+                    r = v4 - CARD_HUD_Y;
                     if (r < 0)
                         r = -r;
-                    if (r < 0x14) {
+                    if (r < CARD_BUTTON_HALF_H) {
                         sCardSwapRequested = 1;
                         sCardSelectLocked[0] = 1;
                         mState++;
@@ -693,14 +708,14 @@ s32 dScMgCard_c::Render()
         }
 
         i = 0;
-        y = 0xc;
+        y = CARD_PAYOUT_ROW_Y;
         for (; i < CARD_NUM_FACES; i++) {
             if (i != hiddenRank)
-                RenderOamMainScreen(sCardPayoutRowSprites[i], 40, y, -1, -1);
-            y += 0x10;
+                RenderOamMainScreen(sCardPayoutRowSprites[i], CARD_PAYOUT_SPRITE_X, y, -1, -1);
+            y += CARD_PAYOUT_ROW_STEP;
         }
 
-        RenderOamMainScreen(sCardPayoutOverlaySprite, 40, 56, -1, -1);
+        RenderOamMainScreen(sCardPayoutOverlaySprite, CARD_PAYOUT_SPRITE_X, CARD_PAYOUT_OVERLAY_Y, -1, -1);
     }
 
     DrawCredits(CARD_CREDITS_X, CARD_CREDITS_Y, 0);
@@ -984,16 +999,16 @@ int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
 
     switch (bestCount) {
     case 2:
-        result = (nextCount == 2) ? 2 : 1;
+        result = (nextCount == 2) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
         break;
     case 3:
-        result = (nextCount == 2) ? 4 : 3;
+        result = (nextCount == 2) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
         break;
     case 4:
-        result = 5;
+        result = CARD_RANK_FOUR_OF_KIND;
         break;
     case 5:
-        result = 6;
+        result = CARD_RANK_FIVE_OF_KIND;
         break;
     default:
         break;
